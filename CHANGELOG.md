@@ -8,6 +8,18 @@ repository history.
 
 ## [Unreleased]
 
+### Bind held metal inputs to mixed refinement checks
+
+- Add an explicit metal mixed-input request that combines the held construction,
+  final native capture, original observations/Free-R/HL, child policy and exact
+  XYZ/group-B scope. Reuse the existing numerical and crystal-link readers.
+- Require the declared added metals to move in XYZ while their B values remain
+  protected. Preserve every Q/f′/f″ and both original experiment identities.
+  Recheck changed policy, request and scientific inputs before native callbacks.
+- Keep the ordinary parent selected and the constructed input held. This binding
+  does not allocate a numbered refinement, activate forces or admit a returned
+  model. Existing parent policies and historical workers remain unchanged.
+
 ### Inspect deposited phosphorothioate connections
 
 - `nasolve cif-doctor sulfur-links MODEL.cif COMPONENT.cif --code CODE`

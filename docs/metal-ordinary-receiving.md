@@ -182,6 +182,83 @@ state and process closure. Preserve the held input and its original selected
 parent; do not fabricate a usable intermediate checkpoint. A01 remains partial
 and A02 quantitative f″ remains gated.
 
+## Mixed input binding for the held construction
+
+`nasolve.metal_mixed_input.bind_metal_mixed_input(run, request_reference=...)`
+now joins the verified construction to the existing mixed numerical owners. The
+ordinary mixed-parent reader remains unchanged: a held metal input cannot become
+a usable same-model parent by changing a flag. This separate opt-in interface
+returns call-local inputs and a guard factory; it allocates no numbered round,
+starts no native job and applies no forces.
+
+The checksummed request has schema 1 and policy
+`source-backed-metal-mixed-input-v1`. Fields are `checkpoint_id`, `held_input`,
+`native_receipt`, ordered `supplementary_phils`, `scope`, `policy` (source plus
+original data/phase bindings) and `runtime` (cell-roundoff and normalization-witness
+options), together with the schema/policy fields. All file references use the
+declared run/dataset/repository anchors and checksums. Selectors and external
+phase identity come from the verified held input, not another caller override.
+The child policy is a separate artifact; original models/restraints are not edited.
+
+The reader reopens both input proofs, binds the constructed model's exact native
+atom order to `ParameterScope`, and requires every declared added metal to be
+mobile in XYZ and excluded from B groups. Existing scope/PHIL checks protect all
+Q/f′/f″, explicit reciprocal XYZ/group-B, one process, original Free-R assignments
+and merged MLHL observations. Original-source numerical owners generate the
+diffraction reference; there is no new phase parser. Registered phosphate
+inspections transfer directly from the declared original registration into the
+constructed model and require complete partner coverage. Existing owners derive
+the image-bond PHIL and eight reference terms per ordinary connection.
+
+`BoundMetalInput.policy` is the composed policy; `receipt()` returns a detached
+copy and `guard()` creates the existing source-bound mixed checks with a distinct
+metal-input summary. Source proofs and call-local metadata are rechecked before
+return and before callbacks. The generic ordinary-parent return observer does
+not accept this guard. The numbered mixed executor still needs its own explicit
+return/write/process contract. `ordinary_refinement_admission` and
+`image_forces_applied` stay false; refinement is `NOT_RUN`. No fixed metal count,
+chain, residue or FT-specific index is hardcoded in the binder; existing upstream
+single-site discovery and unchanged-Coot-parent limits still apply.
+
+The genuine FT request binds **859 XYZ atoms, 42 DNA B groups / 858 atoms** and
+protected Hg B. It preserves all 148 science files and the selected `postmr`
+parent, with 1,151 F/HL rows and 59 original Free-R test assignments. The cold bind
+takes **39.75 s**. A local Sasaki table at 0.920085 Å supplies fixed Hg
+f′ **−8.100144 e**; geometry f″ remains zero for the merged MLHL step. Calculated
+f″ **8.678488 e** is a table value, not a refined anomalous measurement. The prior
+DNA scope/policy supplies explicit parameter proposals, which the new binder
+checks against this constructed model. The held input and all XYZ/B/Q remain exact.
+
+**Validation:** one positive case fails before the API exists. The focused panel
+passes **45 cases plus 34 subtests** in 33.37 s, selecting
+`test_metal_mixed_input.py`, `test_refinement_mixed_parent.py` and
+`test_refinement_external_autosol.py` with `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src`
+and `pytest -q -p no:cacheprovider`. Fourteen installed cases pass in 10.92 s.
+An installed relocated genuine bind passes in **35.34 s**, loading 236 installed
+modules with all 189 transported files exact and original source locations denied.
+Subsequent changes to the child policy, request and original phases refuse before
+callbacks. The 453-object package adds only `metal_mixed_input.py` above the
+received release; all 452 previous objects and frozen workers remain exact.
+
+Methods A966–A969 and local ignored
+`branch-artifacts/Alder/a01-metal-mixed-binding-20261128-01/` retain source pins,
+commands, tests, real binding, relocation and report receipts. Libraries are
+Phenix 2.2.1-6174 / Python 3.11.15 / Gemmi 0.7.5 / NARestraints 1.1.3. These are
+library/input checks, not Phenix refinement or a dry initialization. The explicit
+request and policy use **261,249 bytes**, reference existing source files and are
+retained as one geometry input. **64.75 MB** of owned package/transport scratch
+was retired. Generated data and captures remain local and excluded from Git.
+There is no registry migration or change to CLI/campaign defaults. No full suite.
+
+**Next execution boundary:** freeze this typed binding in the numbered owner,
+derive the versioned worker with both existing image-force owners active, and
+qualify zero-cycle transfer before one bounded reciprocal XYZ/DNA group-B cycle.
+Bind exact returned/written state, original diffraction assignments, maps and
+known-stopped process evidence to that new child. Do not use generic prepared
+ancestry, a V12 coordinate-only policy or a private fitted model as substitutes.
+This input result does not reopen earlier source/phase/discovery questions;
+A01 science stays partial and A02 quantitation gated.
+
 ## Current A01: source-backed Hg placement — 28 November
 
 The existing materializer accepted manually declared positions but did not

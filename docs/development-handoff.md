@@ -15,8 +15,12 @@ Final adapted input qualification now also passes through a metal-specific reade
 with parent/addition proof kept separate from the native constructed model: 38
 local links, both registered partners and D:1 terminal intent. Source/installed
 panels pass 75/8 cases; relocated review and four genuine-copy negative cases pass.
-Shared same-inventory owners stay unchanged. Next is the versioned numbered mixed
-consumer and both applied crystal-link forces; A01 science remains partial and
+Shared same-inventory owners stay unchanged. The subsequent typed mixed-input
+binder also passes: 859 XYZ / 42 DNA B groups, protected Hg B/Q/f′/f″, both image
+definitions and original diffraction assignments. It passes 45 focused cases /
+34 subtests and 14 installed cases, including genuine relocation. This is input
+evidence only. Next is the versioned numbered mixed consumer and both applied
+crystal-link forces; A01 science remains partial and
 A02 gated. [Current metal handoff](metal-development-handoff.md).
 
 **28 November evening integration:** Alder receives released main `f7d8bc44`

@@ -1977,6 +1977,18 @@ unchanged recorded Coot parent and keeps execution, admission and image-force
 flags false. No native job, artifact write or default change occurs. [Detailed
 scope and validation](metal-ordinary-receiving.md#final-native-inputs-for-the-declared-metal-construction).
 
+`metal_mixed_input.bind_metal_mixed_input` consumes an explicit checksummed
+schema-1 request under `source-backed-metal-mixed-input-v1`. It joins the held
+input and final native proof to a separate policy and parameter scope, reusing
+`ParameterScope`, source/phase readers, parameter composition and `SourceMixedGuard`.
+All declared added metals must be in XYZ and outside B groups. Registered image
+inspections originate from the exact recorded registration model and remain
+separate from generic same-model ancestry. The call-local guard factory reopens
+these sources before hooks; it does not supply forces or the ordinary return
+observer. The held node remains unusable. A versioned numbered executor must
+freeze these inputs and independently qualify force activation, written output,
+process closure and any later admission. [Interface and evidence](metal-ordinary-receiving.md#mixed-input-binding-for-the-held-construction).
+
 
 ### Future graphical checkpoint-tree view
 

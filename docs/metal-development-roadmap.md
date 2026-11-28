@@ -1,6 +1,6 @@
 # Post-merge metal-coordination roadmap
 
-Updated **28 November 2026** after released-main integration and source-backed Hg placement. Working
+Updated **28 November 2026** after released-main integration and typed metal mixed-input binding. Working
 branch **Alder**; the earlier forward-queue audit is retained at `60a1f084`. The feature milestones
 **A01–A09** below remain explicitly post-merge work; A09 follows the main build.
 Merge qualification, scientific acceptance and feature completion are separate.
@@ -14,7 +14,13 @@ No experiment, checkpoint or science checkout was removed by this audit.
 
 ## Current integration gate — 28 November
 
-Released main `c9127dda` is received without losing the original registered
+Released main `f7d8bc44` is received at `3d8af524`, above the earlier qualified
+`c9127dda` release. The focused 34-case integration panel and genuine cold metal
+read pass, with the same scientific proof and all 148 source files exact. The
+latest source change adds only the metal mixed-input binder; shared owners and
+historical workers stay intact. Its installed, relocated input review is qualified.
+[Current receiving and validation evidence](metal-release-compatibility.md#released-sulfur-inspector--28-november-evening).
+Earlier released-main integration, retained for context: `c9127dda` was received without losing the original registered
 preparation, frozen workers or phase identities. The focused source checks and
 real retained-input replay are tracked in the [compatibility report](metal-release-compatibility.md).
 The historical assessor reader is repaired and the installed, relocated FT
@@ -197,8 +203,14 @@ native evidence, retaining all 38 local links, both registered partners and D:1
 terminal intent. One 1.559 s interpretation is reused; 75 source/8 installed cases
 and four genuine-copy negatives pass. The relocated read takes 17.23 s. Shared
 same-inventory guards and historical workers remain unchanged.
-**Next scope: phased numbered image-force execution.** Implement the versioned
-mixed consumer with both input proofs, then qualify zero-cycle transfer and one
+**Typed mixed-input binding now passes.** The held construction, original
+experiment, final native capture and both image definitions bind to the existing
+numerical scope/source guard. Genuine FT has 859 XYZ atoms, 42 DNA B groups and
+protected Hg B/all Q/f′/f″. Forty-five source cases / 34 subtests and 14 installed
+cases pass; genuine source/relocated binding takes 39.75/35.34 s with no optimizer.
+This is input evidence, not an ordinary accepted parent or applied-force result.
+**Next scope: phased numbered image-force execution.** Freeze the typed binding
+in the versioned mixed consumer, then qualify zero-cycle transfer and one
 bounded XYZ/DNA group-B cycle with both applied crystal-link forces and exact
 written/process evidence.
 No accepted Hg predecessor, repeated discovery or duplicate phase parser is

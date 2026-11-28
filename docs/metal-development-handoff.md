@@ -35,8 +35,17 @@ pass **75/8 cases**; installed relocated review passes in **17.23 s**, with four
 real-copy negative cases, no source fallback and 64.08 MB scratch removed.
 [Typed interface, genuine evidence and limits](metal-ordinary-receiving.md#final-native-inputs-for-the-declared-metal-construction).
 
-**Next:** the versioned ordinary mixed XYZ/DNA group-B consumer must bind both
-input proofs, apply both crystal-link force constructions and retain exact
+**Mixed input binding is now qualified.** The separate typed binder preserves
+859 XYZ atoms, 42 DNA B groups / 858 atoms, protected Hg B/all Q/f′/f″ and the
+original 1,151 F/HL rows / 59 Free-R assignments. It rebuilds both image inputs
+from the declared original registration. The genuine cold bind takes 39.75 s;
+45 focused cases / 34 subtests and 14 installed cases pass. Installed relocated
+binding takes 35.34 s; three changed-input cases refuse before callbacks.
+All previous runtime objects remain exact and 64.75 MB scratch was retired.
+[Typed request, source controls and limits](metal-ordinary-receiving.md#mixed-input-binding-for-the-held-construction).
+
+**Next:** the versioned ordinary mixed XYZ/DNA group-B consumer must freeze these
+bound inputs, apply both crystal-link force constructions and retain exact
 return/process evidence. No new ordinary mixed child exists yet. A01 remains
 partial; A02 quantitation stays gated. Current science checkout:
 `ScienceCheckouts/Hazel/2026-11-28_ft-metal-inputs/index.html` (small evening
