@@ -39,14 +39,22 @@ real-copy negative cases, no source fallback and 64.08 MB scratch removed.
 input proofs, apply both crystal-link force constructions and retain exact
 return/process evidence. No new ordinary mixed child exists yet. A01 remains
 partial; A02 quantitation stays gated. Current science checkout:
-`ScienceCheckouts/Hazel/2026-11-28_ft-hg-placement/index.html`.
+`ScienceCheckouts/Hazel/2026-11-28_ft-metal-inputs/index.html` (small evening
+report, reusing the unchanged constellation figure). The daytime placement
+report remains retained separately.
 The source dictionaries' neutral N3–H3 declarations are known; the completed
 19 November neutral/anion comparison and the investigator's substitution intent
 remain separately recorded. Routine donor-state automation stays deferred and
 does not become a new A01 prerequisite. Do not repeat the completed comparison,
 preparation, phase binding or discovery search without a changed question/input.
 
-**28 November integration:** Alder receives actual released main `c9127dda`
+**28 November evening integration:** released main `f7d8bc44` is received above
+the metal-native commit `4fa6630a`. The 34 focused integration cases pass; the
+genuine metal review is identical, with all 148 files preserved and no native job.
+The released sulfur reader changes no metal/shared-backbone worker.
+[Integration evidence and limits](metal-release-compatibility.md#released-sulfur-inspector--28-november-evening).
+
+**Earlier 28 November integration:** Alder received actual released main `c9127dda`
 after qualified Cedar `47caea97`, preserving its merge history. Focused source/installed checks pass, including the
 relocated FT parent, phase binding and Coot profile with its original provider.
 Cedar's reader fix preserves historical assessor identity; changed compiler

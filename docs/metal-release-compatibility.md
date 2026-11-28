@@ -145,6 +145,30 @@ processes and recorded simulated child PIDs. Disposable package trees are also
 retired after their retained wheel/source hash and relocated-input receipts.
 
 
+## Released sulfur inspector — 28 November evening
+
+Alder receives released main `f7d8bc44` after metal-native input commit
+`4fa6630a`. Source changes are confined to `cif_deposition_links.py`, the new
+`cif_sulfur_links.py` and `cli.py`. All previous metal and shared-backbone objects
+remain exact. Changelog conflict resolution keeps both feature streams; the
+handoff retains Cedar's current chemistry context and Alder's milestone queue.
+
+Method A964 runs 34 focused cases from `test_metal_native_input.py`,
+`test_cif_sulfur_links.py`, `test_cif_deposition_links.py` and
+`test_release_guide.py`: all pass in 4.39 s. The genuine cold metal-native read
+passes in 17.68 s, returning the exact previous scientific proof with all 148
+source files unchanged. This checks the received source; the unchanged metal
+reader's earlier installed relocation and negative-input evidence remain valid.
+No new installed-package claim, native job, full suite or scientific fit follows.
+
+The local `branch-artifacts/Alder/a01-metal-execution-inputs-20261128-01/released-main/`
+retains exact commands, source hashes, JUnit, result and an initial harness failure:
+Phenix's launcher strips `PYTHONPATH`; strict environment recording failed before
+tests. The corrected harness records requested and observed environments separately
+and retains explicit source insertion. Native libraries are Phenix 2.2.1-6174,
+Python 3.11.15, Gemmi 0.7.5 and NARestraints 1.1.3. No saved artifact is rewritten,
+and no migration or extra metal/refinement permission is introduced.
+
 ## Future Willow join: package ownership
 
 The common copied-package test fixture and the native-recipe damage fixture now

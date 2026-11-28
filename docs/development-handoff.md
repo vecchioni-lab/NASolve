@@ -19,7 +19,17 @@ Shared same-inventory owners stay unchanged. Next is the versioned numbered mixe
 consumer and both applied crystal-link forces; A01 science remains partial and
 A02 gated. [Current metal handoff](metal-development-handoff.md).
 
-**28 November integration:** Alder receives actual released main `c9127dda`
+**28 November evening integration:** Alder receives released main `f7d8bc44`
+after its qualified native-input commit `4fa6630a`. Only the deposition-link
+reader, new sulfur-link reader and CLI differ from the previous 451-object
+runtime; metal readers, shared backbone owners and historical workers stay exact.
+All 34 focused integration cases pass. A genuine cold review takes 17.68 s,
+returns the identical scientific proof and preserves all 148 source files.
+No native job or full suite. Both documentation streams are retained.
+[Validation and retained harness failure](metal-release-compatibility.md#released-sulfur-inspector--28-november-evening).
+Small checkout: `ScienceCheckouts/Hazel/2026-11-28_ft-metal-inputs/index.html`.
+
+**Earlier 28 November integration:** Alder received actual released main `c9127dda`
 after qualified Cedar `47caea97`, preserving its merge history. Focused source/installed checks pass, including the
 relocated FT parent, phase binding and Coot profile with its original provider.
 Cedar's reader fix preserves historical assessor identity; changed compiler
@@ -38,6 +48,12 @@ Updated **27 November 2026**. Active integration target: **Alder**. The everyday
 Pine and the separate Cedar/Willow branches are not changed by this integration. This base
 combines the existing metal feature with the qualified shared chemistry, native
 observation and storage owners; it introduces no new scientific policy.
+
+**Received Cedar release context — 28 November:**
+
+NASolve 0.2.0 is tagged at `c9127dda`. Cedar continues on the same branch. Four of the eight unfamiliar substitutions have completed five ordinary diffraction cycles together. The fifth is an internal phosphorothioate at D:4. Cedar now measures its sulfur side from a declared crystal connection. On 1D97 an explicit link restored all 18 incoming phosphate angles and six signed phosphorus restraints to Phenix.
+
+The D:4 ReadySet dictionary actually flattened the unmodified part of the sugar during local fitting. Its C1′ chiral volume fell from 2.41 to 0.05 Å³ while retaining its sign. A maintained CCP4 phosphorothioate definition combined with the unchanged DA sugar and adenine geometry preserved that centre. After one real Phenix cycle the sugar bond was 1.513 Å and P–S was 1.934 Å. The ordinary DA control fit the host diffraction better. The existing sugar check rejected the faulty ReadySet output, and ordinary acquisition qualified the isolated AS. In the strand that isolated dictionary still expected OP3 and set P–S to 1.868 Å. Keep the four-site parent selected. Next teach ordinary preparation to bind the intended sulfur side, dictionary and two explicit links together. The backbone reader sees their separate Phenix origin and requests review. Compare the source, its actual native forces and the written model before qualifying a fifth ordinary site. [Measurements and current decision](cif-doctor-completion-queue.md#q07--one-mixed-scaffold-ordinary-acceptance-run).
 
 <a id="a01-requestruntime-agreement-and-readyset--27-november"></a>
 <a id="a01-fresh-linked-runtime-and-compact-review--27-november"></a>
@@ -494,18 +510,17 @@ and the compact child lifecycle still precede pruning.
 
 ## Received Cedar release evidence
 
-The last recorded standalone full Cedar pass is C406 at `58965920`, with 12,043 tests passed, 293
-subtests passed and two native opt-in skips. The later combined C407 experiment had one
-location-dependent fixture failure. The fixture correction has focused coverage.
+The post-release sulfur-link code at `10caadc7` passed the unfiltered Cedar suite
+on Python 3.12.14 with 13,186 tests, 319 subtests and two optional native modules
+skipped. The installed reader reproduced seven deposited-model reports after relocation.
 C611 passed 419 focused acquisition and linked-chemistry tests and another 108
 focused preparation and sugar tests. C612–C613 used native Phenix 2.2.1-6174,
 Coot 1.3.3 and NARestraints 1.1.4. The trial used the original scaffold observations
 and Free-R flags.
 
-For the 0.2.0 release, publish the full Cedar history through Pine to main.
-The release review records the unfiltered test result and the fresh two-junction
-Phenix restart for the delivered tree. Cedar continues from that tree with its
-existing handoff, tests and queue. The next chemistry gate is the D:4
-phosphorothioate in Q07. Willow and Alder receive the same main commit and
-validate their own interfaces. [Archived commands and receipts](history/README.md#november-26-cedar-roadmap-audit) ·
+The 0.2.0 release brought the full Cedar history through Pine to main. Its two
+ordinary Phenix restarts retained both crystal junctions. The next small
+integration adds read-only sulfur-link inspection. Cedar's Q07 work continues
+with the unselected D:4 trial and the four-site parent.
+[Archived commands and receipts](history/README.md#november-26-cedar-roadmap-audit) ·
 [CIF Doctor evidence ledger](cif-linked-native-registration-evidence.json).
