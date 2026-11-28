@@ -20,6 +20,7 @@ CONTEXT_POLICY_ID = 'cif-stored-dictionary-sites-v2'
 FULL_MODEL_POLICY_ID = 'cif-stored-dictionary-sites-v3'
 SOURCE_NAMES_POLICY_ID = 'cif-stored-dictionary-sites-v4'
 FURANOSE_POLICY_ID = 'cif-stored-internal-furanose-sites-v1'
+SULFUR_POLICY_ID = 'cif-stored-internal-phosphorothioate-sites-v1'
 CONSTRUCTION_POLICY_ID = 'cif-stored-construction-dictionaries-v1'
 COORDINATE_PLANE_POLICY = 'phenix-component-plane-four-resolved-atoms-v1'
 ANCHOR = 'dictionary_site_directory'
@@ -108,6 +109,32 @@ def _links(model, contexts, expected):
     return [list(pair) for pair in pairs]
 
 
+def _sulfur_resources(count):
+    prefix = 'inputs/phosphorothioate/'
+    return prefix + 'reference.cif', [[f'{prefix}{i:03}.{ext}' for ext in ('cif', 'phil')] for i in range(count)]
+
+
+def _bound_sulfur_reaction(root, controls):
+    reaction = controls['phosphorothioate_reaction']
+    _need(isinstance(reaction, dict) and set(reaction) == {'reference', 'hands', 'links'}
+          and isinstance(reaction['links'], list) and 0 < len(reaction['links']) <= 2 * len(controls['contexts']),
+          'Require a numerical phosphorothioate reference, requested hands and explicit flanking links')
+    reference, pairs = _sulfur_resources(len(reaction['links']))
+    _need((reaction['reference'], reaction['links']) == (reference, pairs),
+          'Frozen phosphorothioate input paths or ordering differ')
+    return root/reference, [(root/cif, root/phil) for cif, phil in pairs]
+
+
+def _native_link_inputs(pairs):
+    """One dictionary definition can be applied at several independently declared sites."""
+    dictionaries = {}
+    selections = []
+    for cif, phil in pairs:
+        shared = dictionaries.setdefault(sha256(_read(cif)).digest(), cif)
+        selections.append((shared, phil))
+    return list(dictionaries.values()), [phil for _, phil in selections], selections
+
+
 def _derive(root, controls, destination):
     saved=resolve_dictionary_snapshot(root/'snapshot'); manifest=saved['manifest']
     _need(saved['qualification_current'], 'Stored native evidence needs requalification')
@@ -137,7 +164,16 @@ def _derive(root, controls, destination):
             'Source-named preparation requires explicit current policy and full native context')
         _need(not terminal, 'Source-named terminal recipe is not qualified')
         options['phosphate_atom_policy']=controls['phosphate_atom_policy']
-    if 'furanose_reaction' in controls:
+    if 'phosphorothioate_reaction' in controls:
+        from .cif_phosphorothioate_sites import prepare_internal_phosphorothioate_sites
+        _need(controls.get('native_context', {}).get('monomer_inventory') == 'full_model' and not terminal
+              and not {'construction_targets', 'phosphate_atom_policy', 'furanose_reaction'} & controls.keys(),
+              'The internal sulfur site requires one chemical reaction and the full model context')
+        reference, pairs = _bound_sulfur_reaction(root, controls)
+        preparation = prepare_internal_phosphorothioate_sites(
+            saved['source'], reference, model, destination, code=manifest['request']['component'],
+            contexts=contexts, hands=controls['phosphorothioate_reaction']['hands'], link_inputs=pairs)
+    elif 'furanose_reaction' in controls:
         from .cif_furanose_reaction import prepare_internal_furanose_sites
         reaction = controls['furanose_reaction']
         _need(isinstance(reaction,dict) and set(reaction)-{'rna_pucker_table'}=={'workbook','contexts'}
@@ -173,6 +209,7 @@ def _report(root, controls, saved, links, policy):
     if controls.get('native_context',{}).get('monomer_inventory')=='full_model':site_policy=FULL_MODEL_POLICY_ID
     if 'phosphate_atom_policy' in controls:site_policy=SOURCE_NAMES_POLICY_ID
     if 'furanose_reaction' in controls:site_policy=FURANOSE_POLICY_ID
+    if 'phosphorothioate_reaction' in controls:site_policy=SULFUR_POLICY_ID
     if 'construction_targets' in controls:site_policy=CONSTRUCTION_POLICY_ID
     return {'schema_version':1,'policy_id':site_policy,'status':'PREPARED_REVIEW',
         'entry_id':saved['entry_id'],'request_key':saved['manifest']['request_key'],
@@ -197,16 +234,23 @@ def _inputs(root, controls):
     from .cif_native_context import native_context_options
     full=controls.get('native_context',{}).get('monomer_inventory')=='full_model'
     policy=[root/'prepared/native_interpretation.phil'] if full else []
+    sulfur = {}
+    if 'phosphorothioate_reaction' in controls:
+        _, pairs = _bound_sulfur_reaction(root, controls)
+        definitions, applications, bindings = _native_link_inputs(pairs)
+        cifs = [*cifs, *definitions]
+        phils = [*phils, *applications]
+        sulfur['link_inputs'] = bindings
     return {'model':root/'inputs/model.pdb',
         'before_dictionaries':[root/'snapshot/entry/dictionary.cif',*cifs],
         'after_dictionaries':[root/'prepared/base_dictionary.cif',root/'prepared/site_modifications.cif',*cifs],
         'before_phils':[*phils,*policy],'after_phils':[*phils,root/'prepared/site_modifications.phil',*policy],
-        **({'native_options':native_context_options(controls['native_context'])} if full else {})}
+        **({'native_options':native_context_options(controls['native_context'])} if full else {}),**sulfur}
 
 
 def prepare_dictionary_sites(snapshot, model, contexts, output, *, consumer, expected_links,
         terminal_resource=None, supplementary_dictionaries=(), supplementary_phils=(), native_context=None, phosphate_atom_policy=None,
-        construction_targets=None, furanose_reaction=None):
+        construction_targets=None, furanose_reaction=None, phosphorothioate_reaction=None):
     """Freeze only explicit inputs and publish a fresh, replayable preparation.
 
     Consumer must equal the saved isolated qualification. Changed installations
@@ -229,6 +273,9 @@ def prepare_dictionary_sites(snapshot, model, contexts, output, *, consumer, exp
     An optional furanose_reaction supplies a workbook and explicit graph port
     contexts for already placed internal residues. Its partners must agree with
     the declared backbone and all native validation still applies.
+
+    An internal phosphorothioate reaction takes an explicit numerical reference,
+    requested phosphorus hands and ordered (link CIF, selection PHIL) pairs.
     """
     output=Path(output).absolute()
     if output.exists() or output.is_symlink():raise FileExistsError(output)
@@ -255,6 +302,18 @@ def prepare_dictionary_sites(snapshot, model, contexts, output, *, consumer, exp
         root=Path(temporary)/'bundle';root.mkdir(mode=0o700)
         for name in _SNAPSHOT_FILES:freeze(Path(snapshot)/name,root/'snapshot'/name)
         freeze(model,root/'inputs/model.pdb')
+        if phosphorothioate_reaction is not None:
+            reaction = phosphorothioate_reaction
+            _need(isinstance(reaction, dict) and set(reaction) == {'reference', 'hands', 'links'}
+                  and isinstance(reaction['links'], (list, tuple)) and 0 < len(reaction['links']) <= 2*len(contexts)
+                  and all(isinstance(pair, (list, tuple)) and len(pair) == 2 for pair in reaction['links']),
+                  'Require the numerical reference, requested hands and each ordered link CIF/PHIL pair')
+            reference, pairs = _sulfur_resources(len(reaction['links']))
+            freeze(reaction['reference'], root/reference)
+            for original_pair, names in zip(reaction['links'], pairs, strict=True):
+                for source, name in zip(original_pair, names, strict=True):
+                    freeze(source, root/name)
+            controls['phosphorothioate_reaction'] = dict(reference=reference, hands=reaction['hands'], links=pairs)
         if furanose_reaction is not None:
             _need(isinstance(furanose_reaction,dict) and set(furanose_reaction)-{'rna_pucker_table'}=={'workbook','contexts'},
                 'Require a graph-reaction workbook and explicit port contexts')
@@ -300,14 +359,14 @@ def read_dictionary_sites(output):
     root=Path(output).absolute();report=_json(_read(root/'site_receipt.json'))
     _need(type(report.get('schema_version')) is int and report['schema_version']==1
         and report.get('policy_id') in {POLICY_ID,CONTEXT_POLICY_ID,FULL_MODEL_POLICY_ID,SOURCE_NAMES_POLICY_ID,
-            CONSTRUCTION_POLICY_ID,FURANOSE_POLICY_ID}, 'Unknown site preparation schema/policy')
+            CONSTRUCTION_POLICY_ID,FURANOSE_POLICY_ID,SULFUR_POLICY_ID}, 'Unknown site preparation schema/policy')
     _need(report.get('files')==_files(root), 'Site artifact inventory or checksum differs')
     controls={k:report[k] for k in ('consumer','contexts','expected_links','terminal_resource',
         'supplementary_dictionaries','supplementary_phils')}
     if 'coordinate_plane_policy' in report:
         _need(report['coordinate_plane_policy']==COORDINATE_PLANE_POLICY, 'Unknown coordinate plane policy')
         controls['coordinate_plane_policy']=COORDINATE_PLANE_POLICY
-    if report['policy_id'] in {CONTEXT_POLICY_ID,FULL_MODEL_POLICY_ID,SOURCE_NAMES_POLICY_ID,FURANOSE_POLICY_ID}:
+    if report['policy_id'] in {CONTEXT_POLICY_ID,FULL_MODEL_POLICY_ID,SOURCE_NAMES_POLICY_ID,FURANOSE_POLICY_ID,SULFUR_POLICY_ID}:
         _need('native_context' in report, 'Missing frozen native context')
         controls['native_context']=report['native_context']
     if 'phosphate_atom_policy' in report:
@@ -315,11 +374,18 @@ def read_dictionary_sites(output):
     if report['policy_id']==FURANOSE_POLICY_ID:
         _need('furanose_reaction' in report, 'Missing frozen furanose reaction')
         controls['furanose_reaction']=report['furanose_reaction']
+    if report['policy_id'] == SULFUR_POLICY_ID:
+        _need('phosphorothioate_reaction' in report, 'Missing frozen phosphorothioate chemistry')
+        controls['phosphorothioate_reaction'] = report['phosphorothioate_reaction']
     if report['policy_id']==CONSTRUCTION_POLICY_ID:
         _need('construction_targets' in report, 'Missing canonical construction identities')
         controls['construction_targets']=report['construction_targets']
     inputs=_inputs(root,controls)
     allowed={'snapshot/'+name for name in _SNAPSHOT_FILES}|{'inputs/model.pdb'}
+    if 'phosphorothioate_reaction' in controls:
+        reference, pairs = _bound_sulfur_reaction(root, controls)
+        allowed.add(reference.relative_to(root).as_posix())
+        allowed.update(p.relative_to(root).as_posix() for pair in pairs for p in pair)
     reaction=controls.get('furanose_reaction',{})
     if reaction:allowed.add('inputs/furanose/Ligands.xlsx')
     table = reaction.get('rna_pucker_table')
@@ -419,6 +485,7 @@ def _site_native_checks(before, after, prepared, *, pucker=None):
     from .cif_linked_control import _heavy_proxy_checks
     from .cif_linked_preparation import atom_rows, component_values
     from .cif_linked_qualification import _site
+    from .cif_native_sulfur import normalized_sulfur_volumes, sulfur_site_roles
     from .cif_terminal_qualification import _proxy_subset
     checks=[]
     def check(name, value, **evidence):
@@ -465,9 +532,17 @@ def _site_native_checks(before, after, prepared, *, pucker=None):
         # This adapter changes component-local leaving groups, not declared
         # inter-site mechanics. Include soft pair/stack proxies as exact named
         # evidence; never infer new bonds or exempt a whole origin category.
+        sulfur = sulfur_site_roles(prepared.get('preparations', [prepared['preparation']]))
         for kind in sorted(NATIVE_KINDS):
-            check('preserved-cross-site-proxies:'+kind,
-                _cross_site_proxies(before,kind)==_cross_site_proxies(after,kind))
+            if kind == 'chirality' and sulfur:
+                before_hands, initial = normalized_sulfur_volumes(before, sulfur)
+                after_hands, final = normalized_sulfur_volumes(after, sulfur)
+                check('preserved-cross-site-chirality-with-derived-phosphorus-targets',
+                      _cross_site_proxies(before_hands, kind) == _cross_site_proxies(after_hands, kind),
+                      before=initial, after=final)
+            else:
+                check('preserved-cross-site-proxies:'+kind,
+                    _cross_site_proxies(before,kind)==_cross_site_proxies(after,kind))
         mappings={r['site']:r for r in after['monomer_mappings']['rows']}
         plans={r['site']:r for r in prepared['preparation']['sites']}
         atoms={r['i_seq']:r for r in after['atoms']};details=after['geometry']['proxy_details']
@@ -497,10 +572,15 @@ def _site_native_checks(before, after, prepared, *, pucker=None):
                 p=next(i for i,a in atoms.items() if _site(a)==site and a['atom_id']=='P')
                 neighbors={next(i for i in r['i_seqs'] if i!=p) for r in details['bond_simple'] if p in r['i_seqs']}
                 angles={min(tuple(r['i_seqs']),tuple(r['i_seqs'])[::-1]) for r in details['angle']}
-                from .cif_phosphate_names import phosphate_names
-                names=phosphate_names(component_values(path,code),leaving_required=terminal)
-                expected={(site,names['OP3']) if terminal else (context['incoming_site'],"O3'"),
-                    (site,"O5'"),(site,names['OP1']),(site,names['OP2'])}
+                if site in sulfur:
+                    roles, _ = sulfur[site]
+                    expected = {(context['incoming_site'], "O3'"), (site, roles['carbon_linked_oxygen']),
+                                (site, roles['retained_oxygen']), (site, roles['sulfur'])}
+                else:
+                    from .cif_phosphate_names import phosphate_names
+                    names=phosphate_names(component_values(path,code),leaving_required=terminal)
+                    expected={(site,names['OP3']) if terminal else (context['incoming_site'],"O3'"),
+                        (site,"O5'"),(site,names['OP1']),(site,names['OP2'])}
                 check(('terminal' if terminal else 'linked')+'-phosphate-tetrahedral-coverage:'+site,
                     {(_site(atoms[i]),atoms[i]['atom_id']) for i in neighbors}==expected
                     and all(min((a,p,b),(b,p,a)) in angles for a,b in combinations(neighbors,2)))

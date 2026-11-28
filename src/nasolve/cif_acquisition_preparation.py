@@ -19,6 +19,7 @@ from .cif_repair_attempt import _root, _members, _inventory
 from .cif_interpretation_controls import control_fields, control_inputs, control_kwargs, reject_shadow_controls
 
 POLICY_ID = 'cif-acquired-bundle-preparation-v1'
+LINKED_POLICY_ID = 'cif-acquired-bundle-preparation-applied-links-v1'
 ANCHOR = 'acquisition_preparation_directory'
 
 
@@ -110,6 +111,63 @@ def _furanose_inputs(inputs, site, allowed=None):
     return {'furanose_reaction':reopened}
 
 
+def _phosphorothioate_reaction(item, bind):
+    """Keep one distinct chemical owner and both ordered file roles for each explicit link."""
+    reaction = item['phosphorothioate_reaction']
+    contexts = item['contexts']
+    _need(isinstance(reaction, dict) and set(reaction) == {'reference', 'hands', 'links'}
+          and all(item.get(k) is None for k in ('terminal_resource', 'phosphate_atom_policy', 'furanose_reaction'))
+          and isinstance(contexts, (list, tuple)) and contexts
+          and isinstance(reaction['hands'], dict) and isinstance(reaction['links'], (list, tuple))
+          and 0 < len(reaction['links']) <= 2*len(contexts)
+          and all(isinstance(pair, (list, tuple)) and len(pair) == 2 for pair in reaction['links']),
+          'Require one explicit phosphorothioate reaction with a numerical reference, requested hands and ordered link pairs')
+    _need(all(isinstance(c, dict) and isinstance(c.get('site'), str) for c in contexts)
+          and len(reaction['hands']) == len(contexts) and set(reaction['hands']) == {c['site'] for c in contexts}
+          and all(hand in ('positive', 'negative') for hand in reaction['hands'].values()),
+          'Phosphorothioate hands must cover each declared site exactly once')
+    return {'phosphorothioate_reaction': dict(reference=bind(reaction['reference'], 'cif'), hands=reaction['hands'],
+            links=[[bind(cif, 'cif'), bind(phil, 'phil')] for cif, phil in reaction['links']])}
+
+
+def _freeze_phosphorothioate(item, files, originals):
+    if item.get('phosphorothioate_reaction') is None:
+        return {}
+
+    def freeze(path, suffix):
+        _need(isinstance(path, (str, os.PathLike)), 'Require explicit phosphorothioate input paths')
+        path = Path(path)
+        data = _read(path)
+        _need(originals.setdefault(path, data) == data, 'Shared phosphorothioate input changed during freezing')
+        name = f'phosphorothioate/{sha256(data).hexdigest()}.{suffix}'
+        files[name] = data
+        return name
+
+    return _phosphorothioate_reaction(item, freeze)
+
+
+def _phosphorothioate_inputs(inputs, site, allowed=None):
+    if 'phosphorothioate_reaction' not in site:
+        return {}
+
+    def reopen(name, suffix):
+        _need(isinstance(name, str) and re.fullmatch(r'phosphorothioate/[0-9a-f]{64}\.' + suffix, name),
+              'Invalid frozen phosphorothioate input reference')
+        path = inputs / name
+        _need(sha256(_read(path)).hexdigest() == path.stem, 'Frozen phosphorothioate input differs')
+        if allowed is not None:
+            allowed.add(name)
+        return path
+
+    return _phosphorothioate_reaction(site, reopen)
+
+
+def _policy(controls):
+    sites = controls.get('sites')
+    _need(isinstance(sites, dict), 'Invalid acquisition preparation sites')
+    return LINKED_POLICY_ID if any(isinstance(s, dict) and 'phosphorothioate_reaction' in s for s in sites.values()) else POLICY_ID
+
+
 def _bindings(root, controls):
     _need(set(controls)-{'interpretation_controls'} == {'components','sites','consumer','expected_links','native_context','supplementary_phils'},
         'Unexpected acquired preparation controls')
@@ -124,6 +182,8 @@ def _bindings(root, controls):
     if reader_phils: folders.add('reader_controls')
     if any(isinstance(s,dict) and 'furanose_reaction' in s for s in controls['sites'].values()):
         folders.add('furanose')
+    if _policy(controls) == LINKED_POLICY_ID:
+        folders.add('phosphorothioate')
     _members(root/'inputs', {'model.pdb'}, folders)
     _members(root/'inputs/acquisitions', set(), set(codes))
     names = controls['supplementary_phils']
@@ -137,7 +197,7 @@ def _bindings(root, controls):
     items = []; bindings = {}
     for code in codes:
         site = controls['sites'][code]
-        _need(isinstance(site, dict) and set(site)-{'furanose_reaction'} ==
+        _need(isinstance(site, dict) and set(site)-{'furanose_reaction', 'phosphorothioate_reaction'} ==
               {'attempt_number','contexts','terminal_resource','phosphate_atom_policy'},
             'Unexpected component preparation controls')
         request = root/'inputs/acquisitions'/code
@@ -153,7 +213,8 @@ def _bindings(root, controls):
             attempt_number=number, attempt_sha256=intent['record_sha256'], attempt_id=intent['attempt_id'],
             entry_id=saved['entry_id'], request_directory=dict(anchor=ANCHOR,path=f'inputs/acquisitions/{code}'))
         item = dict(snapshot=saved['source'].parent.parent, contexts=site['contexts'],
-            phosphate_atom_policy=site['phosphate_atom_policy'], **_furanose_inputs(root/'inputs',site,allowed))
+            phosphate_atom_policy=site['phosphate_atom_policy'], **_furanose_inputs(root/'inputs',site,allowed),
+            **_phosphorothioate_inputs(root/'inputs',site,allowed))
         resource = site['terminal_resource']
         if resource is not None:
             _need(_safe(resource) and resource.startswith(f'inputs/resources/{code}/'), 'Invalid terminal resource reference')
@@ -168,7 +229,7 @@ def _bindings(root, controls):
 
 def _intent(root, controls):
     files, directories = _capture(root/'inputs')
-    return dict(schema_version=1, policy_id=POLICY_ID, controls=controls,
+    return dict(schema_version=1, policy_id=_policy(controls), controls=controls,
         input_files=_inventory(files), input_directories=directories)
 
 
@@ -203,6 +264,15 @@ def _report(root, intent):
                 _need(pucker_reference_permission(table) == pucker_reference_permission(local)
                       and all(child_tables[m][1] == data for m, (_, data, _) in original.items()),
                       'Prepared RNA table differs from the acquired declaration')
+        sulfur = child['report'].get('phosphorothioate_reaction')
+        _need(('phosphorothioate_reaction' in site) == (sulfur is not None), 'Prepared phosphorothioate chemistry owner differs')
+        if sulfur is not None:
+            from .cif_dictionary_sites import _bound_sulfur_reaction
+            reference, pairs = _bound_sulfur_reaction(child_root, child['report'])
+            declared = item['phosphorothioate_reaction']
+            _need(_bytes(sulfur['hands']) == _bytes(declared['hands']) and _read(reference) == _read(declared['reference'])
+                  and [[_read(c), _read(p)] for c, p in pairs] == [[_read(c), _read(p)] for c, p in declared['links']],
+                  'Prepared phosphorothioate reference, hands or link order differ from the acquired declaration')
     _need([_read(root/name) for name in controls['supplementary_phils']]
         == [_read(root/'bundle'/name) for name in r['supplementary_phils']], 'Prepared shared PHIL bytes differ')
     expected_controls, _ = control_inputs(root, controls)
@@ -211,7 +281,7 @@ def _report(root, intent):
           and [_read(p) for p in expected_controls] == [_read(p) for p in actual_controls],
           'Prepared interpretation control role or bytes differ')
     files, directories = _capture(root); files.pop('acquisition_preparation.json',None)
-    report = dict(schema_version=1, policy_id=POLICY_ID, status='PREPARED_REVIEW',
+    report = dict(schema_version=1, policy_id=_policy(controls), status='PREPARED_REVIEW',
         intent_sha256=intent['record_sha256'], selected_attempts=bindings,
         bundle=dict(anchor=ANCHOR,path='bundle'), files=_inventory(files), directories=directories,
         native_execution='NOT_RUN', scientific_qualification='NOT_ASSESSED', automatic_adoption=False,
@@ -260,7 +330,7 @@ def prepare_acquired_dictionary_bundle(source_selection, components, model, outp
     for item in components:
         _need(isinstance(item,dict) and {'code','request_directory','attempt_number','contexts'} <= item.keys()
             and item.keys() <= {'code','request_directory','attempt_number','contexts','terminal_resource',
-                                'phosphate_atom_policy','furanose_reaction'},
+                                'phosphate_atom_policy','furanose_reaction','phosphorothioate_reaction'},
             'Unknown acquired component request')
         code = item['code']; _need(code in codes and code not in sites, 'Duplicate or unselected acquisition component')
         request = _root(item['request_directory']); saved = read_acquisition_result(request,item['attempt_number'])
@@ -275,7 +345,8 @@ def prepare_acquired_dictionary_bundle(source_selection, components, model, outp
             resources.update({f'resources/{code}/'+name:data for name,data in files.items()})
             originals.update({resource.parent/name:data for name,data in files.items()})
         sites[code] = dict(attempt_number=item['attempt_number'], contexts=item['contexts'], terminal_resource=relative,
-            phosphate_atom_policy=item.get('phosphate_atom_policy'), **_freeze_furanose(item,resources,originals))
+            phosphate_atom_policy=item.get('phosphate_atom_policy'), **_freeze_furanose(item,resources,originals),
+            **_freeze_phosphorothioate(item,resources,originals))
     _need(set(sites) == set(codes), 'Complete selected-source coverage is required')
     controls = _json(_bytes(dict(components=codes, sites=sites, consumer=consumer, expected_links=expected_links,
         native_context=native_context, supplementary_phils=[f'inputs/phils/{i:03}.phil' for i in range(len(supplementary_phils))])))

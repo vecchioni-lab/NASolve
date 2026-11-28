@@ -1153,3 +1153,40 @@ def test_linked_rna_table_travels_once_and_must_match_acquisition(furanose_reque
     with pytest.raises(ValueError,match='checksum'):_furanose_inputs(moved,controls)
     ref['path']='../numerical-table.cif'
     with pytest.raises(ValueError,match='reference'):_furanose_inputs(moved,controls)
+
+
+def test_explicit_sulfur_survives_outer_request_preparation_and_result_replay(case, tmp_path):
+    from nasolve.cif_acquisition_sources import freeze_acquisition_sources
+    from nasolve.cif_dictionary_store import resolve_dictionary_snapshot
+    from tests.test_cif_phosphorothioate_preparation import public_inputs
+
+    module, args, root, sdk, store, generations, calls = case
+    originals = tmp_path/"sulfur-inputs"
+    component, common = public_inputs(originals)
+    snapshot = resolve_dictionary_snapshot(component["snapshot"])
+    code = snapshot["manifest"]["request"]["component"]
+    generation = dict(next(iter(generations.values())),
+                      bond_representation_policy=snapshot["manifest"]["request"]["recipe"]["bond_representation_policy"])
+    selected = originals/"sources"
+    freeze_acquisition_sources([code], selected, explicit_sources={code:snapshot["source"]})
+    reaction = component["phosphorothioate_reaction"]
+    item = dict(code=code, generation=generation, contexts=component["contexts"],
+                retained_snapshot=component["snapshot"], phosphorothioate_reaction=reaction)
+    pairs = [[p.read_bytes() for p in pair] for pair in reaction["links"]]
+    reference = reaction["reference"].read_bytes()
+    args = dict(args, **common, source_selection=selected, components=[item])
+    module.initialize_dictionary_request(output=root, **args)
+    root = root.rename(tmp_path/"relocated-request")
+    shutil.rmtree(originals)
+    first = module.execute_dictionary_request_attempt(root, sdk, store, generation={code:generation})
+    complete = module.read_dictionary_request_result(root, 1)
+    assert calls and complete["result"] == first["result"] and not first["result"]["automatic_adoption"]
+    outer = read_record(root/"request.json")["configuration"]["controls"]["sites"][code]["phosphorothioate_reaction"]
+    prepared = read_record(root/"attempts/attempt-0001/preparation/preparation_intent.json")
+    assert prepared["controls"]["sites"][code]["phosphorothioate_reaction"] == outer
+    assert outer["hands"] == reaction["hands"] and (root/"inputs"/outer["reference"]).read_bytes() == reference
+    bundle = complete["preparation"]["bundle"]
+    assert [[p.read_bytes() for p in pair] for pair in bundle["link_inputs"]] == pairs
+    derivation, = bundle["preparations"]
+    site, = derivation["sites"]
+    assert site["site_geometry"]["phosphorus"]["declared_hand"] == reaction["hands"]["D:4"]
