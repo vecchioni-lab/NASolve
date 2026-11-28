@@ -8,6 +8,15 @@ repository history.
 
 ## [Unreleased]
 
+- On Cedar, `cif-doctor prepare-phosphorothioate` writes a candidate internal
+  deoxy phosphorothioate dictionary using the source leaving-atom declarations
+  and a supplied numerical reference for the same nucleotide. Explicit mixed
+  preparations retain the sulfur hand, two strand links and their selections
+  together. Native checks verify the four neighbours, six angles and signed
+  volume that Phenix actually uses.
+- On Cedar, `cif-doctor link-restraints` compares applied CIF bonds, angles,
+  torsions and signed centres with the written Phenix geometry and coordinates.
+  A numbered round can reopen the exact source files from its native command.
 - `nasolve cif-doctor sulfur-links MODEL.cif COMPONENT.cif --code CODE`
   reads an explicitly linked phosphorothioate in its crystal image. The report
   identifies the sulfur side and measures four bond lengths, six phosphate

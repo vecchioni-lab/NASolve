@@ -115,7 +115,20 @@
   "development": {
     "chemistry_capabilities": "docs/cif-doctor.md#current-capability-boundary",
     "chemistry_queue": "docs/cif-doctor-completion-queue.md#pipeline-position",
-    "unreleased_on_cedar": {},
+    "unreleased_on_cedar": {
+      "internal_phosphorothioate": {
+        "mode": "candidate",
+        "argv": ["nasolve", "cif-doctor", "prepare-phosphorothioate", "SOURCE.cif", "REFERENCE.cif", "--code", "CODE", "--output", "NEW.cif", "--json"],
+        "guide": "docs/cif-doctor.md#prepare-an-internal-phosphorothioate",
+        "result": "Writes a fresh internal component. Explicit five-component preparation checks both strand links, the local sulfur hand and three deoxyribose hands. Ordinary fifth-site mutation-card selection is still open."
+      },
+      "native_link_restraints": {
+        "mode": "inspection",
+        "argv": ["nasolve", "cif-doctor", "link-restraints", "RUN", "--checkpoint", "ID", "--link", "LINK.cif", "APPLY.phil", "--json"],
+        "guide": "docs/cif-doctor.md#check-which-link-restraints-phenix-used",
+        "result": "Checks each declared link against its input selections, written coordinates, native values and reported origin at the start and end of refinement."
+      }
+    },
     "separate_branch_work": {"willow": "Advanced ASU recutting, diagnosis and backbone export", "Alder": "Metal-site recipe building and inspection"},
     "planned": {"AutoPhase public name": "docs/autophase-rename-plan.json", "Helix analysis for publication": "docs/helical-geometry-plan.json"}
   }

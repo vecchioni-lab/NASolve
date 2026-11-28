@@ -677,7 +677,7 @@ sections below retain exact methods, failures and evidence-time next steps.
 | Ordinary supported DNA/modified bases | Connected-base construction, source audits and qualified cached dictionaries feed ordinary PostMR. If Coot turns a source-defined base away from its parent, ordinary construction can now rotate that base as a rigid body and recheck the named angle. DP and IMC both exercise this recovery in the mixed model. The full-model L-DNA recipe has an ordinary native-membership control. | A recipe/membership pass is not complete refinement or scientific validation. Explicit v3 policies now survive isolated storage, source requalification and opt-in current-site preparation/native binding. Checked preparation and cache-miss recovery have an explicit PostMR/campaign route (C219–C225); C251 adds explicit later alternatives. C270–C272 qualify chosen-model phasing and inspection; default enablement and real refinement qualification remain separate. |
 | Two 2′-O-methyl sugars in the held-out scaffold design | In isolation, the same source-order recovery removed an unlisted C1′–P bond for SJO and an unlisted C1′–N1 bond for UY1. `cif-doctor explain-pucker` checked each native starting geometry against its observed Phenix table. | SJO selected the same pucker twice. UY1 selected different puckers from the source and generated coordinates. Four separate literal Phenix controls passed. The two UY1 tables and original native choices reopen from the retained files. One checked PostMR command now constructs and fits UY1 from the four-site card. Its exact parent completed five diffraction cycles with the adenine pair and both phosphate links preserved. The host supplied the diffraction data. A residual A:20 phosphate contact and SJO’s different source chemistry remain under review. [Two-sugar measurements](cif-doctor-completion-queue.md#q07--one-mixed-scaffold-ordinary-acceptance-run). |
 | Internal RNA with a free 2′ hydroxyl | Ordinary Coot, checked ReadySet and five Phenix cycles retained all twelve sugar hands, 38 backbone links and all 26 ring bonds within two restraint widths for 2MG, 5MC and 6MZ. A genuine 6MZ cache miss recovered the source graph after the native builder added one false bond. It produced exactly the same refinement inputs as the cache hit. | Three of 50 pairing distances still exceeded three widths. The unmodified host supplied the diffraction data. The source OP2 proton remains in each linked chemical definition. C-linked bases, locked sugars and a specified phosphorothioate have separate checks. Phenix did not expose formal charges in this comparison. [Three-site native measurements](cif-doctor-completion-queue.md#q07--one-mixed-scaffold-ordinary-acceptance-run). |
-| Internal phosphorothioates | The catalogue identifies source atom roles. The optional `sulfur-links` command measures a declared crystal link and distinguishes the sulfur side. Explicit links restored 18 incoming angles and six signed phosphorus restraints in a published duplex. | A D:4 sulfur model kept its sugar, phosphorus hand and both flanking links after one diagnostic Phenix cycle. The ordinary DNA control fit the host diffraction better. Automatic preparation of a fifth substituted site remains under review. [Sulfur controls and next test](cif-doctor-completion-queue.md#q07--one-mixed-scaffold-ordinary-acceptance-run). |
+| Internal phosphorothioates | The catalogue identifies source atom roles. The optional `sulfur-links` command measures a declared crystal link. On Cedar, an explicitly requested internal deoxy residue can bind both strand links and its signed phosphorus geometry in a five-component preparation. | AS at D:4 retained its three sugar hands and both links through one diagnostic Phenix cycle. The unmodified DNA control fit the host diffraction slightly better. Ordinary construction of the fifth substitution from a mutation card remains open. [Sulfur controls and next test](cif-doctor-completion-queue.md#q07--one-mixed-scaffold-ordinary-acceptance-run). |
 | Catalogue and source chemistry | All 618 rows / 599 codes of the pinned NAR workbook are inventoried; graph-defined ports and exact atom/H/charge/stereo comparisons are reusable. | Catalogue coverage is not native support. Source intent, missing mappings and unqualified families remain explicit. |
 | FANA | Source-defined arabino/ribo distinction; isolated A/C/T/U candidates and explicit-policy GFL controls pass native checks. | This does not automatically insert any FANA into an arbitrary model. Whole-sugar construction is a separate operation. |
 | L-FANA | One explicitly derived L-FANA-C identity has native component, NAR-binding, three-site placement, exact topology, sampled derivative and bounded geometry evidence. C133 qualifies source-projected L-DNA flank definitions around it. | The geometry trial remains at its iteration limit. Phosphate state, formal-charge readback and ordinary whole-model mutation remain open; L-FANA A/G/T/U are not all established by the C control. |
@@ -6506,6 +6506,56 @@ unknown or the specified leaving oxygen remains. An unreadable input returns 1.
 The default maximum incoming O3′–P distance is 2.2 Å, adjustable with
 `--max-step`. The JSON includes both input hashes. The command measures existing
 coordinates and performs no refinement. [Worked sulfur comparison](cif-doctor-completion-queue.md#q07--one-mixed-scaffold-ordinary-acceptance-run).
+
+### Prepare an internal phosphorothioate
+
+Available on Cedar. Supply the original CCD definition and a compatible numerical
+dictionary for the same deoxynucleotide. Use a fresh output path.
+
+```sh
+nasolve cif-doctor prepare-phosphorothioate SOURCE.cif REFERENCE.cif --code AS --output internal-AS.cif --json
+```
+
+The source names the leaving oxygen. The numerical reference supplies the bond
+lengths, angles and their uncertainties. Cedar checks the base and sugar
+connectivity, three sugar hands, sulfur bond order and the charge assignment.
+It removes the actual leaving oxygen and the outgoing 3′ hydroxyl hydrogen.
+The resulting component has formal charge −1. An existing output file is
+preserved. The incoming O3′ belongs to the preceding residue. The two flanking
+link definitions and the sulfur side must be specified for the particular
+strand. AS and PST use different names for their leaving oxygens.
+
+For an already constructed site, the checked dictionary preparation accepts an
+explicit `phosphorothioate_reaction`. Supply the same numerical reference, the
+incoming and outgoing link CIF/selection PHIL pairs, and the hand for each
+selected residue. The signed ordering is preceding O3′, retained nonbridging
+oxygen, sulfur, about phosphorus. The hand is local to that ordering. Each
+occupied site must have both named flanks. The preparation keeps the references
+with the model and checks their contents again when reopened. It also checks
+the three deoxyribose chiral centres. A centre below half of its matched
+reference volume goes to review even if its sign has survived. A successful
+component write alone does not select a model or establish an experimental
+sulfur assignment.
+
+### Check which link restraints Phenix used
+
+Available on Cedar. Supply one dedicated link CIF and its matching residue
+selection PHIL for each applied link. For a saved round, use the exact
+run-relative paths recorded as Phenix inputs or their absolute equivalents.
+
+```sh
+nasolve cif-doctor link-restraints RUN --checkpoint refine-001 --link inputs/in.cif inputs/in.phil --link inputs/out.cif inputs/out.phil --json
+nasolve cif-doctor link-restraints refined.pdb --geometry refined_final.geo --link in.cif in.phil --link out.cif out.phil --preparation-model entrance.pdb
+```
+
+The checkpoint command checks both zero-cycle and final geometry. It verifies
+the input file checksums, actual selections, bond and angle targets, torsion
+periods, restraint widths and the measured hand. A chirality declaration can
+supply only a sign. Phenix chooses the target volume and width in that case.
+Some native paths label an explicit link as ordinary covalent geometry. The
+report distinguishes numerical agreement from evidence about which source
+installed the force. Exit 0 means the requested comparison matched. Exit 2
+means it needs review. Exit 1 means an input could not be used.
 
 ### Source attachment topology and ports (C106)
 
