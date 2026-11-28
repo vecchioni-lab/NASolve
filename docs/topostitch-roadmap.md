@@ -27,7 +27,7 @@ earlier history is not renumbered. An update number does not close a scientific 
 | W318 | Reconcile Willow with the Cedar release while preserving scientific gates | RECORDED |
 | W319 | Expose verified refined-child cut inspection through the installed viewer | RECORDED |
 | W320 | Separate the added-Hg hypothesis from genuine refinement descent | RECORDED |
-| W321 | Observe atom-image capacity across an explicit connection scheme | IN_PROGRESS |
+| W321 | Observe atom-image capacity across an explicit connection scheme | RECORDED |
 
 ## Finish lines
 
@@ -92,16 +92,16 @@ Keep logical sites, coordinate copies, chemistry intent and immutable source ide
 
 Give both tools exact atom/site image identity, including stabilizers, reciprocal operators and lattice translations.
 
-**Delivered:** Metric-bounded periodic enumeration and exact reciprocal image records exist; physical orbit distinctness is still explicitly unvalidated. Optional selected present-atom orbit/overlap audit reports stabilizer observations, coincident source labels and uncertainty without merging identities; public 8D93 selected coordinates are distinct within that scope. Improving serialized fits repeat the exact selected-image coincidence audit; ambiguous moved candidates are withheld without re-searching partner indices. W47 binds exact forward/reciprocal incidence to fresh selected source/transformed atom audits. Periodic fitting requires one partner in that scope; screw/centering/translation and ambiguity controls pass. Complete molecular/global identity remains open. W50 extends the same bounded orbit engine to all present ATOM/HETATM records, retaining unregistered content and occupancy/identity ambiguity. Two exact public-derived sources have no coordinate-orbit coincidences; physical molecular identity remains open.
+**Delivered:** Metric-bounded periodic enumeration and exact reciprocal image records exist; physical orbit distinctness is still explicitly unvalidated. Optional selected present-atom orbit/overlap audit reports stabilizer observations, coincident source labels and uncertainty without merging identities; public 8D93 selected coordinates are distinct within that scope. Improving serialized fits repeat the exact selected-image coincidence audit; ambiguous moved candidates are withheld without re-searching partner indices. W47 binds exact forward/reciprocal incidence to fresh selected source/transformed atom audits. Periodic fitting requires one partner in that scope; screw/centering/translation and ambiguity controls pass. Complete molecular/global identity remains open. W50 extends the same bounded orbit engine to all present ATOM/HETATM records, retaining unregistered content and occupancy/identity ambiguity. Two exact public-derived sources have no coordinate-orbit coincidences; physical molecular identity remains open. W321 combines selected-end atom-orbit evidence and reciprocal incidence across one explicit multi-edge proposal. It detects cross-edge aliases without merging identities or accepting a connection; the no-connection alternative and uncertainty remain explicit.
 
 **Closure audit:**
 
 - Qualify selected atom/site orbits and coincident/special-position cases; do not infer identity from endpoint centers or duplicate labels.
 - Check nonorthogonal cells, screw/centering operations, self images, coordinates outside the cell and bounded failure; preserve uncertainty instead of merging ambiguous sites.
 
-**Next action:** Qualify physical partner capacity and complete molecular/image equivalences; the selected-source coordinate precondition is now consumed by periodic fitting.
-**Evidence:** [E_SOFTWARE](#e_software), [E_IMAGE_AUDIT](#e_image_audit), [E_POST_IMAGE](#e_post_image), [E_SINGLE_EDGE_CAPACITY](#e_single_edge_capacity), [E_PRESENT_MODEL_ORBITS](#e_present_model_orbits).
-**Last audit:** 2026-11-14, Linden, [earlier work](https://github.com/vecchioni-lab/NASolve/commit/19a58a2ee08cb0ed33b18b821b0bab02d61f1ed9); All-present-coordinate observation only; F02 remains PARTIAL, special-position identity and molecular graph equivalence remain open..
+**Next action:** Bind any physical-equivalence claim to declared complete strand/atom identities and a reviewed mapping; selected coordinate coincidence alone cannot establish a molecular identity. Reuse the existing orbit engine and W321 joint incidence; do not add another symmetry implementation.
+**Evidence:** [E_SOFTWARE](#e_software), [E_IMAGE_AUDIT](#e_image_audit), [E_POST_IMAGE](#e_post_image), [E_SINGLE_EDGE_CAPACITY](#e_single_edge_capacity), [E_PRESENT_MODEL_ORBITS](#e_present_model_orbits), [E_EXPLICIT_SCHEME_CAPACITY](#e_explicit_scheme_capacity).
+**Last audit:** 2026-11-28, Linden, [W321](https://github.com/vecchioni-lab/NASolve/commit/cacad3ab6c7dd341d4e467bd436903f510bd1e59); Explicit selected-coordinate scheme audit qualified; physical molecular equivalence, missing-atom completeness and connection acceptance remain open. No milestone closure.
 
 ## Roadmap A — working sticky-end repair
 
@@ -154,16 +154,16 @@ Reduce manual end declarations while retaining true nicks, protected junctions, 
 
 Identify which duplex ends should meet and in which image/register, with a no-connection alternative.
 
-**Delivered:** Exact nearby images and factorized one-partner alternatives exist; no physical/global assignment is approved. Periodic fitting now returns IMAGE_IDENTITY_REVIEW_REQUIRED with zero solver calls for selected-coordinate coincidences or occupancy uncertainty; no connection is automatically selected. W47 binds exact forward/reciprocal incidence to fresh selected source/transformed atom audits. Periodic fitting requires one partner in that scope; screw/centering/translation and ambiguity controls pass. Complete molecular/global identity remains open. W177 records newly explicit investigator intent for FT B7 O3-prime to B1 P symmetry continuation. The current directed target-P operator is coordinate-derived -x+y,-x,z, reciprocal to the P-fixed view; C/D crossover remains tentative. No geometry, native angle/exclusion or molecular assignment qualification; D1 terminal intent is unchanged. W178 records investigator confirmation of FT C/D crossover conditional on A21, verified by Hazel in the exact current/PostMR/MR models. Both B7-to-B1 and C/D topology are now declared; residue/image realization remains source-derived and native-unqualified. New v2 intent supersedes prior tentativeness without rewriting historical receipts.
+**Delivered:** Exact nearby images and factorized one-partner alternatives exist; no physical/global assignment is approved. Periodic fitting now returns IMAGE_IDENTITY_REVIEW_REQUIRED with zero solver calls for selected-coordinate coincidences or occupancy uncertainty; no connection is automatically selected. W47 binds exact forward/reciprocal incidence to fresh selected source/transformed atom audits. Periodic fitting requires one partner in that scope; screw/centering/translation and ambiguity controls pass. Complete molecular/global identity remains open. W177 records newly explicit investigator intent for FT B7 O3-prime to B1 P symmetry continuation. The current directed target-P operator is coordinate-derived -x+y,-x,z, reciprocal to the P-fixed view; C/D crossover remains tentative. No geometry, native angle/exclusion or molecular assignment qualification; D1 terminal intent is unchanged. W178 records investigator confirmation of FT C/D crossover conditional on A21, verified by Hazel in the exact current/PostMR/MR models. Both B7-to-B1 and C/D topology are now declared; residue/image realization remains source-derived and native-unqualified. New v2 intent supersedes prior tentativeness without rewriting historical receipts. W321 combines selected-end atom-orbit evidence and reciprocal incidence across one explicit multi-edge proposal. It detects cross-edge aliases without merging identities or accepting a connection; the no-connection alternative and uncertainty remain explicit.
 
 **Closure audit:**
 
 - A selected edge has verified physical image identity, sequence/register/orientation and capacity; wrong, ambiguous, self-orbit and impossible cases stay distinct.
 - Standalone use binds a concrete choice; opt-in inference freezes its scope and alternatives without creating undeclared covalent links.
 
-**Next action:** 3LNA V51 external annotation-retention observation is complete: NOT RETAINED, with coordinates/thermal state and physical geometry preserved. Keep source-bound declared intent distinct from absent processed-file annotations; curator action and independent 5LNA return remain open. Close one explicit canonical periodic pairing before broad automatic scheme selection.
-**Evidence:** [E_SOFTWARE](#e_software), [E_IMAGE_AUDIT](#e_image_audit), [E_SINGLE_EDGE_CAPACITY](#e_single_edge_capacity), [E_FT_USER_CONTINUATION_INTENT](#e_ft_user_continuation_intent), [E_FT_CONFIRMED_CROSSOVER_INTENT](#e_ft_confirmed_crossover_intent), [E_PROCESSED_3LNA_V51_OBSERVATION](#e_processed_3lna_v51_observation).
-**Last audit:** 2026-11-20, Linden; new investigator confirmation and exact model condition relayed by Hazel/Rowan, [W178](https://github.com/vecchioni-lab/NASolve/commit/94e9baedc21e247142167c866a30beb5dbfc41e0); C/D intent confirmed, exact native geometry still unqualified; S03 remains PARTIAL.
+**Next action:** Before consuming a proposed scheme, bind its sequence/register, declared strands and exact images, including explicit no-connection and unresolved alternatives. W321 supplies a read-only joint-capacity observation, not automatic choice. Preserve the prior 3LNA annotation-retention finding and close one explicit canonical pairing before broad inference. Curator action and the independent 5LNA return remain open.
+**Evidence:** [E_SOFTWARE](#e_software), [E_IMAGE_AUDIT](#e_image_audit), [E_SINGLE_EDGE_CAPACITY](#e_single_edge_capacity), [E_FT_USER_CONTINUATION_INTENT](#e_ft_user_continuation_intent), [E_FT_CONFIRMED_CROSSOVER_INTENT](#e_ft_confirmed_crossover_intent), [E_PROCESSED_3LNA_V51_OBSERVATION](#e_processed_3lna_v51_observation), [E_EXPLICIT_SCHEME_CAPACITY](#e_explicit_scheme_capacity).
+**Last audit:** 2026-11-28, Linden, [W321](https://github.com/vecchioni-lab/NASolve/commit/cacad3ab6c7dd341d4e467bd436903f510bd1e59); Explicit selected-coordinate scheme audit qualified; physical molecular equivalence, missing-atom completeness and connection acceptance remain open. No milestone closure.
 
 <a id="s04"></a>
 ### S04 — Place an intact duplex by bounded bending or straightening
@@ -2554,6 +2554,13 @@ Existing viewer exposes explicit run/parent-preview/refresh digest with same-chi
 [Evidence contract](topostitch-periodic.md#w320--separate-metal-insertion-from-refinement-descent) at [W320](https://github.com/vecchioni-lab/NASolve/commit/65765a4bdd6b3c0716c4cd68869304152a5c8621).
 Seven manifest files verify; removing the added Hg record reproduces the original858-atom parent byte-for-byte.859-atom hypothesis is BUILT_REVIEW/native_readyFalse, no coordination restraints, while registry contains only originalpostmr. Existing direct-child/bijection contracts identify the missing admission boundary without new code/tests/refinement. Fresh cut must start on actually admitted metal parent before same-inventory child descent.
 **Limit:** File/hash and contract audit, not Alder chemistry/installed qualification or an admitted metal checkpoint. No independent Hg-image ownership, coordination-edge inference or anomalous-recovery qualification. Existing neutral-scattering controls do not satisfy the deferred nonzero-fdp stress test.
+
+<a id="e_explicit_scheme_capacity"></a>
+### E_EXPLICIT_SCHEME_CAPACITY — Explicit multi-edge present-atom capacity audit
+
+[Evidence contract](topostitch-periodic.md#explicit-multi-edge-image-audit-w321) at [W321](https://github.com/vecchioni-lab/NASolve/commit/cacad3ab6c7dd341d4e467bd436903f510bd1e59).
+Existing W50 orbit observations and W47 reciprocal incidence are composed over explicitly chosen edges. Two individually passing lattice-copy edges yield 84 selected atom-image coincidences and require review; the distinct-copy control passes only its selected scope. Fourteen fail-before regressions, 219 source and 219 relocated-installed checks pass; complete suite: 14763 passed, 328 subtests, 18 scoped skips. All 399 installed package objects and ten frozen worker policies match.
+**Limit:** Read-only conditional capacity, not physical molecular equivalence, scheme choice, geometry or runtime authority. Whole-model budget applies. Initial full run used wrong NARestraints 1.1.3 and was interrupted after baseline reproduction; corrected 1.1.4 run is the qualified result. No new refinement.
 
 ## Deferred extensions, not hidden blockers
 

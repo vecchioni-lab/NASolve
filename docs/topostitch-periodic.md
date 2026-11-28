@@ -121,6 +121,53 @@ auto-selection or a connection approval. The full F02/S03 milestones remain part
 There is no refinement or new force/chemistry owner. Existing reports, workers,
 registrations and checkpoint schemas are unchanged.
 
+### W321 qualification and reproducibility
+
+Implementation `cacad3ab6c7dd341d4e467bd436903f510bd1e59` changes only the existing image and
+inspector modules plus regressions in `tests/test_topostitch_images.py`. All 15
+pre-existing image definitions and ten qualified native-worker policies are
+unchanged. Fourteen new regressions fail against `ad9addac`. The synthetic controls
+contain 168 atoms each: the lattice-copy case has 84 selected orbit contacts,
+whereas the laterally displaced case has zero. Both single-edge checks and the
+label-based matcher admit the pair; only the joint audit exposes the alias.
+
+With Python 3.12.14, Gemmi 0.7.5, NumPy 2.5.5, SciPy 1.18.1, pytest 9.2.0 and
+NARestraints 1.1.4 (`fc25d05aecb948005b6107fc70ec6bf106b1efc9`):
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -m pytest -q -p no:cacheprovider \
+  tests/test_topostitch_images.py tests/test_topostitch_pairings.py \
+  tests/test_topostitch_periodic.py tests/test_topostitch_coordinates.py \
+  tests/test_topostitch_inspect.py tests/test_topostitch_registration.py \
+  tests/test_topostitch_discovery.py tests/test_topostitch_fit.py
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -m pytest -q -rs -p no:cacheprovider --disable-warnings
+```
+
+The first command passes **219** checks (12.16 s); the complete suite passes
+**14,763 tests and 328 subtests**, with **18 skips** (3420.89 s).
+Exact skip reasons are retained in `full-nar114.log`. The same focused command,
+from a relocated test tree with `PYTHONPATH` pointing to the relocated installation,
+passes **219** checks (10.78 s) after the original build/install paths are removed.
+All 399 package objects match source and `python -m pip check` passes. This proves
+that installed code/synthetic-input relocation, not complete dependency-environment
+or crystallographic-run portability. No Phenix/Coot execution occurred.
+
+The first full attempt used inherited NARestraints 1.1.3 and was deliberately
+interrupted. Its UY1 C5-versus-N1 glycosidic conflict also reproduces on untouched
+`ad9addac`; W318's actual full-test receipt specifies 1.1.4. Correcting only the
+private dependency restores 85 affected/control checks (22.75 s). Historical
+native captures requiring 1.1.3 retain their original pins. The failed attempt,
+baseline diagnosis and corrected pass are separate evidence, not one passing run.
+
+Local evidence resolves from the declared NASolve repository anchor at
+`branch-artifacts/willow/w321-scheme-capacity/validation.json`, which binds sibling
+logs, the synthetic replay, source hashes, worker audit and tested wheels by
+checksum. These ignored artifacts and the existing science checkout stay outside
+Git; no unpublished coordinates or diffraction inputs are included. The optional
+descriptive schema is additive, with no checkpoint/registration migration. Next
+bind any physical scheme claim to declared strand identity, sequence/register and
+exact images; coordinate coincidences alone must never merge molecules.
+
 ## Assignment manifest
 
 The input is a strict schema-1 `topostitch-end-assignments` object:

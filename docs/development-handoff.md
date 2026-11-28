@@ -1,5 +1,15 @@
 # NASolve development handoff — Willow
 
+**W321 explicit connection-scheme audit, 2026-11-28.** Two individually passing
+connection pairs can reuse periodic atoms under different labels. The opt-in
+`--audit-scheme` now checks chosen ends together using existing orbit/incidence
+owners. The synthetic lattice-copy case exposes 84 coincidences; the distinct
+control passes only its selected scope. No model moves and no connection is chosen.
+Code `cacad3ab6c7dd341d4e467bd436903f510bd1e59` passes 219 source and 219 relocated-installed
+checks; the complete suite passes **14,763 tests and 328 subtests**, with
+18 scoped skips. F02/S03 remain partial.
+[Method, exact validation and limits](topostitch-periodic.md#explicit-multi-edge-image-audit-w321).
+
 **W319 installed refined-child inspection, 2026-11-28.**
 `nasolve-topostitch-view` now opens the exact saved child refresh through installed
 history/image owners. Supply `--run`, `--parent-preview` and `--refresh-sha256`,
@@ -18,10 +28,10 @@ and current. [Responsibility handoff](topostitch-preview.md#metal-containing-par
 requires Alder/ordinary admission of the metal-containing parent before Willow
 binds a fresh cut and follows its same-inventory child. No new code or refinement.
 
-**W318 remains the release foundation:** published main `c9127dda` is integrated;
-the last full suite at `48319ea3` passes 14,738 tests and 328 subtests with 18
+**W318 remains the release foundation:** published release `c9127dda` is integrated;
+its full suite at `48319ea3` passes 14,738 tests and 328 subtests with 18
 scoped skips. W319 is a focused read-only caller patch, not a new full-suite or
-native-refinement qualification. Default Pine and main are unchanged. Rowan owns
+native-refinement qualification. This qualification is Willow-specific. Rowan owns
 Cedar/Pine/main; Linden owns Willow.
 
 The [0.2.0 public workflow guide](current-behavior.json) describes the commands
@@ -76,17 +86,21 @@ maintained fixed-weight product mode or recommended production weight.
 
 ## Next decisions
 
-**Active evening scope, W321:** the cross-edge counterexample is reproduced and
-the bounded read-only composition is implemented. W50 already detects the atom
-aliases; W47 owns reciprocal incidence, and the coordinate adapter rejects shared
-overhang sites. No new image algorithm was needed. Two individually passing
-synthetic pairs separated by one lattice cell are now marked for review together;
-a genuinely disjoint control passes only the recorded scope. Fourteen regressions
-fail against `ad9addac`; 219 focused checks pass. Complete suite and relocated
-installed validation are running from isolated task-owned folders. No native job
-is active. Source changes affect only the existing image/inspection modules and
-image tests. Last published state remains `ad9addac`; W318 is the last full-tested
-baseline. Hazel still owns actual Hg admission and its later cut input.
+**Release integration queued:** Rowan published read-only sulfur inspection at
+`f7d8bc44b7c716402ab910a440be3adf3a592fcc`. W321 remains on the previously
+integrated `c9127dda` release plus Willow work. Inspect/merge the newer release
+at the next clean source boundary, preserving both handoffs and requalifying
+the combined installation. Do not treat separate branch tests as a combined
+release qualification. Rowan reports no source conflicts in his rehearsal.
+
+**W321 completed scope:** cross-edge capacity observation is installed and tested.
+All 15 original image helper definitions and ten frozen worker policies are
+unchanged. The initial full run incorrectly used NARestraints 1.1.3; untouched
+`ad9addac` reproduces the UY1 role conflict. Matching W318's actual 1.1.4 pin fixes
+the environment, with 85 affected/control checks passing and no product workaround.
+The interrupted attempt and diagnosis remain in the existing W321 evidence anchor.
+No native job was launched. Complete molecular identity, physical scheme selection
+and broad geometry remain open; do not interpret a scoped audit as acceptance.
 
 **Checkout queue, 28 November:** W319 delivers the installed P05 inspection
 caller. W320 identifies the parent/atom-inventory boundary with Alder. Next,

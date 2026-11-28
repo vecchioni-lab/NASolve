@@ -4,7 +4,7 @@
   "updated": "2026-11-28",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
-  "audited_code_commit": "85bb0c2d6cbae108031ecf55eada430577affe93",
+  "audited_code_commit": "cacad3ab6c7dd341d4e467bd436903f510bd1e59",
   "runtime_authority": false,
   "finish_lines": {
     "explicit_stitch": "One explicitly chosen canonical connection can be placed, locally qualified, compared against a matched refinement control and inspected as an immutable unselected child (S01, S03-S07). Final altered-arm end-to-end demonstration: pass the frozen geotest panel (B09), including X11_18 in P4_3 and X11_22, after the general geometry/refinement gates.",
@@ -100,25 +100,28 @@
         "Optional selected present-atom orbit/overlap audit reports stabilizer observations, coincident source labels and uncertainty without merging identities; public 8D93 selected coordinates are distinct within that scope.",
         "Improving serialized fits repeat the exact selected-image coincidence audit; ambiguous moved candidates are withheld without re-searching partner indices.",
         "W47 binds exact forward/reciprocal incidence to fresh selected source/transformed atom audits. Periodic fitting requires one partner in that scope; screw/centering/translation and ambiguity controls pass. Complete molecular/global identity remains open.",
-        "W50 extends the same bounded orbit engine to all present ATOM/HETATM records, retaining unregistered content and occupancy/identity ambiguity. Two exact public-derived sources have no coordinate-orbit coincidences; physical molecular identity remains open."
+        "W50 extends the same bounded orbit engine to all present ATOM/HETATM records, retaining unregistered content and occupancy/identity ambiguity. Two exact public-derived sources have no coordinate-orbit coincidences; physical molecular identity remains open.",
+        "W321 combines selected-end atom-orbit evidence and reciprocal incidence across one explicit multi-edge proposal. It detects cross-edge aliases without merging identities or accepting a connection; the no-connection alternative and uncertainty remain explicit."
       ],
       "acceptance": [
         "Qualify selected atom/site orbits and coincident/special-position cases; do not infer identity from endpoint centers or duplicate labels.",
         "Check nonorthogonal cells, screw/centering operations, self images, coordinates outside the cell and bounded failure; preserve uncertainty instead of merging ambiguous sites."
       ],
-      "next_action": "Qualify physical partner capacity and complete molecular/image equivalences; the selected-source coordinate precondition is now consumed by periodic fitting.",
+      "next_action": "Bind any physical-equivalence claim to declared complete strand/atom identities and a reviewed mapping; selected coordinate coincidence alone cannot establish a molecular identity. Reuse the existing orbit engine and W321 joint incidence; do not add another symmetry implementation.",
       "evidence": [
         "E_SOFTWARE",
         "E_IMAGE_AUDIT",
         "E_POST_IMAGE",
         "E_SINGLE_EDGE_CAPACITY",
-        "E_PRESENT_MODEL_ORBITS"
+        "E_PRESENT_MODEL_ORBITS",
+        "E_EXPLICIT_SCHEME_CAPACITY"
       ],
       "last_audit": {
-        "date": "2026-11-14",
-        "code_commit": "19a58a2ee08cb0ed33b18b821b0bab02d61f1ed9",
+        "date": "2026-11-28",
+        "human_update": 321,
+        "code_commit": "cacad3ab6c7dd341d4e467bd436903f510bd1e59",
         "reviewer": "Linden",
-        "scope": "All-present-coordinate observation only; F02 remains PARTIAL, special-position identity and molecular graph equivalence remain open."
+        "scope": "Explicit selected-coordinate scheme audit qualified; physical molecular equivalence, missing-atom completeness and connection acceptance remain open. No milestone closure"
       }
     },
     {
@@ -195,27 +198,29 @@
         "Periodic fitting now returns IMAGE_IDENTITY_REVIEW_REQUIRED with zero solver calls for selected-coordinate coincidences or occupancy uncertainty; no connection is automatically selected.",
         "W47 binds exact forward/reciprocal incidence to fresh selected source/transformed atom audits. Periodic fitting requires one partner in that scope; screw/centering/translation and ambiguity controls pass. Complete molecular/global identity remains open.",
         "W177 records newly explicit investigator intent for FT B7 O3-prime to B1 P symmetry continuation. The current directed target-P operator is coordinate-derived -x+y,-x,z, reciprocal to the P-fixed view; C/D crossover remains tentative. No geometry, native angle/exclusion or molecular assignment qualification; D1 terminal intent is unchanged.",
-        "W178 records investigator confirmation of FT C/D crossover conditional on A21, verified by Hazel in the exact current/PostMR/MR models. Both B7-to-B1 and C/D topology are now declared; residue/image realization remains source-derived and native-unqualified. New v2 intent supersedes prior tentativeness without rewriting historical receipts."
+        "W178 records investigator confirmation of FT C/D crossover conditional on A21, verified by Hazel in the exact current/PostMR/MR models. Both B7-to-B1 and C/D topology are now declared; residue/image realization remains source-derived and native-unqualified. New v2 intent supersedes prior tentativeness without rewriting historical receipts.",
+        "W321 combines selected-end atom-orbit evidence and reciprocal incidence across one explicit multi-edge proposal. It detects cross-edge aliases without merging identities or accepting a connection; the no-connection alternative and uncertainty remain explicit."
       ],
       "acceptance": [
         "A selected edge has verified physical image identity, sequence/register/orientation and capacity; wrong, ambiguous, self-orbit and impossible cases stay distinct.",
         "Standalone use binds a concrete choice; opt-in inference freezes its scope and alternatives without creating undeclared covalent links."
       ],
-      "next_action": "3LNA V51 external annotation-retention observation is complete: NOT RETAINED, with coordinates/thermal state and physical geometry preserved. Keep source-bound declared intent distinct from absent processed-file annotations; curator action and independent 5LNA return remain open. Close one explicit canonical periodic pairing before broad automatic scheme selection.",
+      "next_action": "Before consuming a proposed scheme, bind its sequence/register, declared strands and exact images, including explicit no-connection and unresolved alternatives. W321 supplies a read-only joint-capacity observation, not automatic choice. Preserve the prior 3LNA annotation-retention finding and close one explicit canonical pairing before broad inference. Curator action and the independent 5LNA return remain open.",
       "evidence": [
         "E_SOFTWARE",
         "E_IMAGE_AUDIT",
         "E_SINGLE_EDGE_CAPACITY",
         "E_FT_USER_CONTINUATION_INTENT",
         "E_FT_CONFIRMED_CROSSOVER_INTENT",
-        "E_PROCESSED_3LNA_V51_OBSERVATION"
+        "E_PROCESSED_3LNA_V51_OBSERVATION",
+        "E_EXPLICIT_SCHEME_CAPACITY"
       ],
       "last_audit": {
-        "date": "2026-11-20",
-        "human_update": 178,
-        "code_commit": "94e9baedc21e247142167c866a30beb5dbfc41e0",
-        "reviewer": "Linden; new investigator confirmation and exact model condition relayed by Hazel/Rowan",
-        "scope": "C/D intent confirmed, exact native geometry still unqualified; S03 remains PARTIAL"
+        "date": "2026-11-28",
+        "human_update": 321,
+        "code_commit": "cacad3ab6c7dd341d4e467bd436903f510bd1e59",
+        "reviewer": "Linden",
+        "scope": "Explicit selected-coordinate scheme audit qualified; physical molecular equivalence, missing-atom completeness and connection acceptance remain open. No milestone closure"
       }
     },
     {
@@ -11209,6 +11214,15 @@
       "limitation": "File/hash and contract audit, not Alder chemistry/installed qualification or an admitted metal checkpoint. No independent Hg-image ownership, coordination-edge inference or anomalous-recovery qualification. Existing neutral-scattering controls do not satisfy the deferred nonzero-fdp stress test.",
       "alder_placement_commit": "cd5a75e021608ab492d9a6484167fc5bf8cfa075",
       "owner_qualification": "Hazel reports83 source/28 installed passes and0.55s relocated real-hypothesis replay. Fetched runtime delta is limited to metal discovery/materialize; no ordinary metal-parent/child admission or topology edges. No Alder source merged into Willow."
+    },
+    "E_EXPLICIT_SCHEME_CAPACITY": {
+      "kind": "Explicit multi-edge present-atom capacity audit",
+      "date": "2026-11-28",
+      "human_update": 321,
+      "code_commit": "cacad3ab6c7dd341d4e467bd436903f510bd1e59",
+      "reference": "docs/topostitch-periodic.md#explicit-multi-edge-image-audit-w321",
+      "result": "Existing W50 orbit observations and W47 reciprocal incidence are composed over explicitly chosen edges. Two individually passing lattice-copy edges yield 84 selected atom-image coincidences and require review; the distinct-copy control passes only its selected scope. Fourteen fail-before regressions, 219 source and 219 relocated-installed checks pass; complete suite: 14763 passed, 328 subtests, 18 scoped skips. All 399 installed package objects and ten frozen worker policies match.",
+      "limitation": "Read-only conditional capacity, not physical molecular equivalence, scheme choice, geometry or runtime authority. Whole-model budget applies. Initial full run used wrong NARestraints 1.1.3 and was interrupted after baseline reproduction; corrected 1.1.4 run is the qualified result. No new refinement."
     }
   },
   "benchmarks": [
@@ -13125,8 +13139,8 @@
       {
         "number": 321,
         "title": "Observe atom-image capacity across an explicit connection scheme",
-        "state": "IN_PROGRESS",
-        "code_commit": null
+        "state": "RECORDED",
+        "code_commit": "cacad3ab6c7dd341d4e467bd436903f510bd1e59"
       }
     ]
   },

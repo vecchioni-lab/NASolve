@@ -12,11 +12,13 @@ to check support for a particular modification. [Chemistry capability table](cif
 
 ## What's current?
 
+- **W321 joint connection audit:** [method and limits](topostitch-periodic.md#explicit-multi-edge-image-audit-w321) catches lattice-copy aliases across explicitly chosen edges. 219 source/219 relocated-installed checks; complete suite 14,763 tests and 328 subtests, 18 scoped skips. Read-only; physical identity and scheme acceptance remain open.
+
 - **W320 metal-parent boundary:** [Alder/Willow responsibility handoff](topostitch-preview.md#metal-containing-parent-handoff-w320) distinguishes the real 859-atom Hg hypothesis from its original 858-atom registered parent. No cut refresh across insertion, guessed coordination or new refinement. Explicit metal-parent/child admission is next.
 
 - **W319 refined-child inspection:** [installed command and exact-model labels](topostitch-preview.md#installed-refined-child-cut-inspection-w319) reopens saved alternative cuts through the existing history/image/preference checks. 123 source/123 installed checks and the declared 862-atom real example pass. Viewed child and current selection stay distinct; no new refinement or approval.
 
-- **W318 release compatibility:** [combined package and qualified worker preservation](topostitch-periodic.md#w318--release-compatibility-without-changing-qualified-worker-bytes) retains all five Willow commands alongside Cedar 0.2.0. Published main is integrated; the full suite passes 14,738 tests and 328 subtests, with 18 scoped skips. The fixture-only follow-up passes 89 source and 89 installed checks. No new fit or scientific acceptance.
+- **W318 release compatibility:** [combined package and qualified worker preservation](topostitch-periodic.md#w318--release-compatibility-without-changing-qualified-worker-bytes) retains all five Willow commands alongside Cedar 0.2.0. Published release `c9127dda` is integrated; the W318 full suite passes 14,738 tests and 328 subtests, with 18 scoped skips. The fixture-only follow-up passes 89 source and 89 installed checks. No new fit or scientific acceptance.
 
 - **Latest W315:** [coupled-sugar movement comparison](topostitch-periodic.md#w315--coupled-sugars-move-but-the-torsion-does-not-recover)
   moves atoms by up to0.463 Å and reaches the bond target, but fails its
