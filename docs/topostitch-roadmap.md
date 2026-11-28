@@ -9,7 +9,7 @@ owns the current code/validation edge, and cited evidence owns scientific claims
 A recut changes representation; a bend changes the physical structure. Neither
 operation authorizes a chemical nick or chemistry change.
 
-**Current update: W320 — Separate the added-Hg hypothesis from genuine refinement descent.** Next: W321.
+**Current update: W321 — Observe atom-image capacity across an explicit connection scheme.** Next: W322.
 
 Use these numbers in human updates. Exact commits remain in the machine ledger;
 earlier history is not renumbered. An update number does not close a scientific gate.
@@ -18,7 +18,6 @@ earlier history is not renumbered. An update number does not close a scientific 
 
 | Update | Work | Record |
 | --- | --- | --- |
-| W311 | Verify the five and six atom native derivatives | RECORDED |
 | W312 | Shorten the image bond without resolving the torsion | RECORDED |
 | W313 | Bind coupled sugars to the actual D7/C8 source | RECORDED |
 | W314 | Check coupled derivatives including both C1 atoms | RECORDED |
@@ -28,6 +27,7 @@ earlier history is not renumbered. An update number does not close a scientific 
 | W318 | Reconcile Willow with the Cedar release while preserving scientific gates | RECORDED |
 | W319 | Expose verified refined-child cut inspection through the installed viewer | RECORDED |
 | W320 | Separate the added-Hg hypothesis from genuine refinement descent | RECORDED |
+| W321 | Observe atom-image capacity across an explicit connection scheme | IN_PROGRESS |
 
 ## Finish lines
 

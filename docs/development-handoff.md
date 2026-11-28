@@ -76,6 +76,18 @@ maintained fixed-weight product mode or recommended production weight.
 
 ## Next decisions
 
+**Active evening scope, W321:** the cross-edge counterexample is reproduced and
+the bounded read-only composition is implemented. W50 already detects the atom
+aliases; W47 owns reciprocal incidence, and the coordinate adapter rejects shared
+overhang sites. No new image algorithm was needed. Two individually passing
+synthetic pairs separated by one lattice cell are now marked for review together;
+a genuinely disjoint control passes only the recorded scope. Fourteen regressions
+fail against `ad9addac`; 219 focused checks pass. Complete suite and relocated
+installed validation are running from isolated task-owned folders. No native job
+is active. Source changes affect only the existing image/inspection modules and
+image tests. Last published state remains `ad9addac`; W318 is the last full-tested
+baseline. Hazel still owns actual Hg admission and its later cut input.
+
 **Checkout queue, 28 November:** W319 delivers the installed P05 inspection
 caller. W320 identifies the parent/atom-inventory boundary with Alder. Next,
 receive an explicitly admitted metal-containing parent and genuine first child

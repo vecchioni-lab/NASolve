@@ -8,6 +8,12 @@ repository history.
 
 ## [Unreleased]
 
+- Willow's read-only inspector can audit an explicitly proposed set of periodic
+  connections with `--audit-scheme`. It combines the existing all-atom orbit
+  observations and reciprocal incidence to expose cross-edge aliases and multiple
+  partners. Uncertainty remains review-only; no model, chemistry, checkpoint or
+  existing report is changed. The additive descriptive report needs no migration.
+
 - Willow's installed `nasolve-topostitch-view` can reopen a saved cut on a verified
   refinement child using explicit run, parent-preview and refresh-digest inputs.
   It reuses the existing history, image and preference checks and displays the

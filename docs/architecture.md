@@ -5387,6 +5387,13 @@ coordinate scope; nontrivial lattice translations, ambiguity and unresolved
 molecular/global identity remain explicit. Periodic fitting consumes this scoped
 precondition without selecting a connection or creating chemical bonds.
 
+W321's opt-in explicit-scheme observer composes that reciprocal incidence with
+the existing whole-model atom-orbit reader. It retains evidence for all chosen
+end scopes together, exposing cross-edge aliases that separate edge checks can
+miss. Counts outside the selected scope remain visible. No end equivalence is
+inferred, and no connection, chemistry, movement or checkpoint is authorized.
+[Method and descriptive schema](topostitch-periodic.md#explicit-multi-edge-image-audit-w321).
+
 TopoStitch currently has five additive entry points, outside the campaign/PostMR
 CLI. `nasolve-topostitch-inspect` composes verified coordinate/periodic
 observations, NARestraints contacts, factorized pairing alternatives, existing

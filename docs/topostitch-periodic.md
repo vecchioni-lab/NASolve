@@ -69,6 +69,58 @@ supplies F02 evidence; global partner capacity, full molecular orbit identity,
 Pine cut/scattering invariance remain open. Periodic fitting now consumes the
 source audit as a conservative precondition; see the preview guide.
 
+## Explicit multi-edge image audit (W321)
+
+An end label is not proof of a distinct physical end. Two edge pairs can each
+pass the selected-image audit, yet the second pair can be a lattice-translated
+copy of the first. The factorized matcher correctly treats different labels as
+different inputs; it has never claimed to establish their physical independence.
+
+```sh
+nasolve-topostitch-inspect model.pdb ends.json --radius 20 --periodic \
+  --audit-scheme 0 3
+```
+
+Use indices from the screen with the **same exact model, assignments, radius and
+search bounds**. The command recomputes that screen; indices are not persistent
+connection IDs. An empty `--audit-scheme` expresses no proposed connections.
+The option composes with `--audit-image`, contacts, pairing alternatives and
+registered manifests, and writes only JSON to stdout. Ordinary output is unchanged
+when the option is absent.
+
+The Python entry point is `topostitch_images.inspect_periodic_scheme_identity`,
+with the same model/assignment/hash/search inputs as the single-edge observer and
+an explicit `candidate_indices` list. It accepts no saved candidate report as
+authority. Repeated, negative, Boolean or out-of-range indices refuse. The existing
+coordinate adapter still owns canonical end support and disjoint overhang sites.
+
+**Method.** Reuse W50's complete present-atom orbit observation, then retain the
+present overhang, terminal-pair and inner-pair atoms of all chosen ends together.
+Any selected coincidence, stabilizer or selected occupancy/identity uncertainty
+requires review. No labels are merged, and near coincidences are not transitively
+closed. Reuse W47's exact forward/reciprocal incidence for each chosen edge and
+combine neighbors by end label and full operator, including lattice translations.
+Shared supporting frame atoms alone do not merge end identities. The observer
+checks source bytes again before returning and binds the assignments, fresh screen,
+selected indices, orbit report and numerical policy by hashes.
+
+The additive schema-1 `topostitch-scheme-image-identity` lives under
+`scheme_image_identity`. Its outcomes are `NO_CONNECTIONS_PROPOSED`,
+`CAPACITY_REVIEW_REQUIRED`, `ONE_PARTNER_IN_SELECTED_SCOPE` or
+`MULTIPLE_PARTNERS_IN_SELECTED_SCOPE`. Per-end counts remain visible even when
+coordinate uncertainty takes precedence. Atoms retain source-record indices;
+reported coincidences preserve exact operators. Counts of findings outside the
+selected scope remain visible, but those findings are not a packing assessment.
+The work budget covers the **whole-model** orbit search before selection; existing
+`--max-atom-tests` and coincidence tolerance apply. Exceeding it returns no partial
+report. A larger model may need an explicitly larger budget.
+
+This is a conservative observation of one proposed scheme, not complete molecular
+identity, special-position equivalence, missing-atom coverage, geometry validation,
+auto-selection or a connection approval. The full F02/S03 milestones remain partial.
+There is no refinement or new force/chemistry owner. Existing reports, workers,
+registrations and checkpoint schemas are unchanged.
+
 ## Assignment manifest
 
 The input is a strict schema-1 `topostitch-end-assignments` object:

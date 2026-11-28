@@ -11390,8 +11390,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 320,
-    "next": 321,
+    "current": 321,
+    "next": 322,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -13121,6 +13121,12 @@
         "title": "Separate the added-Hg hypothesis from genuine refinement descent",
         "state": "RECORDED",
         "code_commit": "65765a4bdd6b3c0716c4cd68869304152a5c8621"
+      },
+      {
+        "number": 321,
+        "title": "Observe atom-image capacity across an explicit connection scheme",
+        "state": "IN_PROGRESS",
+        "code_commit": null
       }
     ]
   },

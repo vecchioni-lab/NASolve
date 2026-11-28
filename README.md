@@ -1356,6 +1356,13 @@ against the installed NARestraints role mappings and recipes. These measurements
 do not approve a connection or apply restraints. Add `--pairings` to list
 compatible one-partner choices, including leaving ends unconnected. Independent
 groups are kept separate to avoid expanding every whole-crystal combination.
+For a particular combination, add `--periodic --audit-scheme 0 3`, using indices
+from the same model, assignments and radius. This checks atom-image coincidences
+across the proposed edges and counts their reciprocal partners. Two individually
+distinct edges can still reuse one physical end under different labels. Ambiguous
+copies remain review findings; a scoped pass does not choose or approve a scheme.
+[Multi-edge audit and limits](docs/topostitch-periodic.md#explicit-multi-edge-image-audit-w321).
+
 For logical construct-site definitions, use `--registration registration.json`
 with a checksum-bound logical manifest; explicit copy mappings handle renamed
 chains and residue numbering without guessing missing sites. A discovery
