@@ -120,7 +120,7 @@
         "mode": "candidate",
         "argv": ["nasolve", "cif-doctor", "prepare-phosphorothioate", "SOURCE.cif", "REFERENCE.cif", "--code", "CODE", "--output", "NEW.cif", "--json"],
         "guide": "docs/cif-doctor.md#prepare-an-internal-phosphorothioate",
-        "result": "Writes a fresh internal component. Explicit five-component preparation checks both strand links, the local sulfur hand and three deoxyribose hands. Ordinary fifth-site mutation-card selection is still open."
+        "result": "Writes a fresh internal component. Explicit five-component preparation checks both strand links, the local sulfur hand and three deoxyribose hands. A source-built candidate retained these through five diagnostic Phenix cycles on unmodified host data. Ordinary fifth-site mutation-card selection is still open."
       },
       "native_link_restraints": {
         "mode": "inspection",
