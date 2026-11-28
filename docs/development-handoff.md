@@ -102,6 +102,14 @@ The interrupted attempt and diagnosis remain in the existing W321 evidence ancho
 No native job was launched. Complete molecular identity, physical scheme selection
 and broad geometry remain open; do not interpret a scoped audit as acceptance.
 
+**Next-step reuse audit:** the registered inspector already composes declared
+strand discovery/site mappings with W321 and retains incomplete registration
+coverage in the top-level report. Inspect that existing composition before adding
+an adapter. Registration proves declared correspondence, not physical copy
+identity; a consumer must not promote the scoped partner count alone into
+acceptance. Identify a concrete missing reviewed-copy declaration before new code;
+do not create another strand-discovery or periodic-graph owner.
+
 **Checkout queue, 28 November:** W319 delivers the installed P05 inspection
 caller. W320 identifies the parent/atom-inventory boundary with Alder. Next,
 receive an explicitly admitted metal-containing parent and genuine first child
