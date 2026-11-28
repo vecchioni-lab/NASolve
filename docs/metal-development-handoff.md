@@ -13,8 +13,10 @@ relocation replay takes **15.89 s**, with 226 package modules, all 166 transport
 files exact and original source paths denied. No native optimization or full
 suite. The four changed runtime objects leave all historical workers exact.
 Methods A952–A955 and `branch-artifacts/Alder/a01-metal-input-20261128-01/` retain
-commands, source pins, genuine evidence and harness failures. The original 146
-science files stay exact; 55.03 MB of package/transport scratch was removed.
+commands, source pins, genuine evidence and harness failures. Subsequent genuine
+publication changes only the mutable registry (145 old files exact), adding the
+8,980-byte held input and empty lock. The original parent remains current;
+55.03 MB of package/transport scratch was removed.
 [Interface, schema compatibility, evidence and limits](metal-ordinary-receiving.md#held-metal-construction-in-the-ordinary-registry).
 
 The prior source-backed placement and retained recipe remain the scientific
@@ -23,10 +25,19 @@ Q=1/B=72.95 Å²/Hg(II). The historical recipe's zero-degree angle is at A:12 N3
 not Hg; its two distance and one angle terms reached the native manager once.
 These are preparation measurements, not a new fit. [Retained recipe evidence](metal-ordinary-receiving.md#retained-hg-recipe-reaches-the-fresh-native-manager).
 
-**Next:** qualify the final ordinary-adapted input capture and both crystal-link
-forces, then implement the versioned ordinary mixed XYZ/DNA group-B consumer.
-The saved preparation capture cannot substitute for execution-input evidence
-because one PHIL needs the existing 61→76-byte namespace adaptation. A01 remains
+**Final native input qualification now passes.** One 1.559 s Phenix 2.2.1-6174
+interpretation uses the adapted policy and ordinary D:1 terminal protection.
+The metal-specific reader keeps exact parent/hypothesis ancestry separate from
+the constructed model's native evidence: 38 local links, both registered partners,
+eight native reference terms per crystal connection and unchanged terminal intent.
+Both generic source/inventory refusals remain intact. Source/installed panels
+pass **75/8 cases**; installed relocated review passes in **17.23 s**, with four
+real-copy negative cases, no source fallback and 64.08 MB scratch removed.
+[Typed interface, genuine evidence and limits](metal-ordinary-receiving.md#final-native-inputs-for-the-declared-metal-construction).
+
+**Next:** the versioned ordinary mixed XYZ/DNA group-B consumer must bind both
+input proofs, apply both crystal-link force constructions and retain exact
+return/process evidence. No new ordinary mixed child exists yet. A01 remains
 partial; A02 quantitation stays gated. Current science checkout:
 `ScienceCheckouts/Hazel/2026-11-28_ft-hg-placement/index.html`.
 The source dictionaries' neutral N3–H3 declarations are known; the completed
@@ -44,7 +55,7 @@ installed objects remain exact, with 2 guide and 31 installed public-interface
 tests passing. [Validation and delivery evidence](metal-release-compatibility.md).
 A01 remains partial; no new fit or f″ result is implied.
 
-Updated **28 November 2026** (retained ordinary metal input). Active feature branch: **Alder**. The
+Updated **28 November 2026** (retained metal input and final native-input review). Active feature branch: **Alder**. The
 [root integration handoff](development-handoff.md) owns the current combined
 source, full validation and delivery. The [A01–A09 roadmap](metal-development-roadmap.md)
 owns feature completion. The earlier chronological diary is preserved as

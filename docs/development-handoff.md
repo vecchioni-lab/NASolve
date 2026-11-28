@@ -11,9 +11,13 @@ relocation replay passes in 15.89 s with original code/science paths denied.
 The four changed runtime objects preserve all historical workers; schema 6 is
 explicit and older readers refuse it. No full suite or new native refinement.
 [API, evidence, failures and compatibility](metal-ordinary-receiving.md#held-metal-construction-in-the-ordinary-registry).
-Next is final adapted native input/registered-force qualification, then the
-versioned numbered mixed XYZ/DNA group-B consumer. A01 science remains partial
-and A02 gated. [Current metal handoff](metal-development-handoff.md).
+Final adapted input qualification now also passes through a metal-specific reader,
+with parent/addition proof kept separate from the native constructed model: 38
+local links, both registered partners and D:1 terminal intent. Source/installed
+panels pass 75/8 cases; relocated review and four genuine-copy negative cases pass.
+Shared same-inventory owners stay unchanged. Next is the versioned numbered mixed
+consumer and both applied crystal-link forces; A01 science remains partial and
+A02 gated. [Current metal handoff](metal-development-handoff.md).
 
 **28 November integration:** Alder receives actual released main `c9127dda`
 after qualified Cedar `47caea97`, preserving its merge history. Focused source/installed checks pass, including the

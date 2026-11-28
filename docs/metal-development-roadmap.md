@@ -191,11 +191,18 @@ unselected and unusable for refinement. Genuine FT review preserves 859 atoms,
 six restraints and the original 1,151 rows/59 Free-R assignments in an 8,980-byte
 record, without duplicating model/data/capture. Focused source and installed
 panels pass 162/29 cases; the installed relocated cold read passes in 15.89 s.
-**Next scope: final execution-input capture, then phased numbered image-force
-execution.** Reuse the existing namespace adapter and independently qualify both
-crystal links; then implement the versioned mixed consumer and bounded cycle.
+**Final execution-input capture and native reference review now pass.** The
+metal-specific reader separates exact parent/addition proof from constructed-model
+native evidence, retaining all 38 local links, both registered partners and D:1
+terminal intent. One 1.559 s interpretation is reused; 75 source/8 installed cases
+and four genuine-copy negatives pass. The relocated read takes 17.23 s. Shared
+same-inventory guards and historical workers remain unchanged.
+**Next scope: phased numbered image-force execution.** Implement the versioned
+mixed consumer with both input proofs, then qualify zero-cycle transfer and one
+bounded XYZ/DNA group-B cycle with both applied crystal-link forces and exact
+written/process evidence.
 No accepted Hg predecessor, repeated discovery or duplicate phase parser is
-needed. [Held-input API, evidence and remaining boundary](metal-ordinary-receiving.md#held-metal-construction-in-the-ordinary-registry).
+needed. [Native-input API, evidence and remaining boundary](metal-ordinary-receiving.md#final-native-inputs-for-the-declared-metal-construction).
 The known neutral donor declarations and completed neutral/anion comparison
 remain recorded; routine donor-state automation stays deferred. Do not turn that
 known history into a new prerequisite or repeat the completed comparison.

@@ -86,16 +86,101 @@ before subprocess denial, and the publication inventory initially omitted the
 existing registry owner's empty lock file. The saved successful publication was
 reopened rather than repeated. The original 146 science files stay unchanged;
 55.03 MB of package/transport scratch was removed, separately from the first
-failed import's accounted scratch. Generated science and test captures are local
-and excluded from Git.
+failed import's accounted scratch. After qualification, A956 publishes the same
+held input on the genuine run in **44.95 s**: 145 of 146 existing files remain
+exact; only the mutable checkpoint registry changes, with one 8,980-byte input
+and the existing owner's empty lock added. The original parent remains current.
+Generated science and test captures are local and excluded from Git.
 
-**Next:** qualify a capture of the final adapted execution inputs and both
-registered crystal-link forces. Then add the versioned mixed consumer using the
+The final adapted input capture is qualified in the next section. **Next:**
+add the versioned mixed consumer with both registered crystal-link forces, using the
 existing numbered writer, source guards and process/return verification. The
 preparation-only receipt cannot stand in for that execution evidence. Keep the
 859-atom XYZ/42 DNA group-B scope explicit, Hg B and all Q/f′/f″ protected, and
 external phases labelled as experimental rather than ordinary AutoSol approval.
 A01 scientific acceptance and A02 quantitation remain separate.
+
+## Final native inputs for the declared metal construction
+
+`nasolve.metal_native_input.review_metal_native_input(run, checkpoint=...,
+native_receipt=..., supplementary_phils=[...])` is a read-only metal-specific
+join. Supply an exact held checkpoint, the completed final native capture and
+every additional PHIL in order. The current policy requires its checked parent
+to be byte-identical to the recorded Coot construction. A changed prepared parent
+needs a separately qualified policy; no filename search or implicit ancestor is
+used. The result is schema 1, policy `source-backed-metal-native-input-v1`.
+
+Three roles stay distinct: the ordinary parent and construction record, the
+verified hypothesis that adds Hg without changing any parent atom, and the native
+capture of that constructed model. The existing generic backbone reader expects
+registration on the Coot model itself and a candidate with the same inventory.
+The genuine FT registration instead names an earlier source, and its metal
+hypothesis adds one atom. Both generic refusals are retained and remain correct;
+this change does not weaken those owners or rewrite registration checksums.
+
+The new reader reopens the held checkpoint/hypothesis, checks all five original
+registered-source references and transfers their named atoms into the constructed
+model. It independently checks the complete local/open-end inventory, unchanged
+DNA connectivity, registered partner coverage and terminal intent. Only then does
+it compare the constructed model with its own native capture to qualify native
+inputs and reference terms. This same-model stage is explicitly **not** proof of
+generic Coot descent, an accepted Hg parent or a refined return. The input order
+must match the existing ordinary namespace adapter plus exactly the supplied
+supplements. Supplement matching does not itself authorize a scientific policy.
+
+The receipt names the parent, hypothesis, model, native capture, registered
+sources, frame transfers and supplements separately. `execution_ready`,
+`ordinary_refinement_admission`, `generic_coot_descent` and `image_forces_applied`
+remain false; refinement is `NOT_RUN` and science is `NOT_ASSESSED`. The reader
+runs no native process and writes no registry or artifact. Existing schemas,
+shared backbone owners, workers and command defaults remain unchanged.
+
+For genuine FT, the ordinary terminal-phosphate harvester supplies six D:1
+P-centred angles at sigma 1°. One **Phenix 2.2.1-6174** input interpretation then
+completes in **1.559 s**, with the final 76-byte NCS policy and exact inherited
+restraints/metal recipe/terminal supplement. A 300 s owned outer process bounds
+the harvester and review; native capture has its own 120 s budget. The two
+2.1 Å / sigma 0.02 Hg–N3 terms and the unchanged terminal angle at A:12 N3 are
+present. The capture is reused for subsequent reviews; there is no second native
+interpretation after the source/inventory refusals.
+
+The typed cold review completes in **17.99 s**, preserving all 148 source files.
+It accounts for 38 local DNA links, both B:1/C:8 registered partners and D:1
+terminal intent, with native reference terms for each crystal connection. These
+are input/reference checks; applied image forces remain unqualified on a new
+ordinary mixed child. The Hg model's XYZ/B/Q and all R/f″ values are unchanged.
+Methods A957–A962 and `branch-artifacts/Alder/a01-metal-execution-inputs-20261128-01/`
+retain exact commands, capture, two generic-reader refusals, source pins and tests.
+
+**Validation:** 75 focused cases pass in 13.35 s with `PYTHONDONTWRITEBYTECODE=1
+PYTHONPATH=src` and `pytest -q -p no:cacheprovider`, selecting
+`tests/test_metal_native_input.py tests/test_metal_checkpoint.py
+tests/test_prepared_crystal_backbone.py tests/test_refinement_prepared_backbone.py`.
+Eight installed cases pass after build-source removal. One positive case fails
+before the API exists. The first focused panel's two fixture errors assumed DNA
+records used ATOM; the fixture uses HETATM. Those errors and the corrected final
+panel are retained. Unit tests control native geometry at its existing owner
+boundary; the genuine capture checks use no mocked scientific owner.
+
+Installed relocated review passes in **17.23 s**, using 232 installed modules
+with the original code/science paths denied. Four subsequent real-copy negative
+cases reject an extra atom, a moved DNA atom, a substituted registered source and
+the valid older preparation capture with its incompatible ordered input prefix.
+All 187 transported files are restored and exact; **64.08 MB** of owned
+package/transport scratch is removed. The 451-object package adds only
+`metal_native_input.py`; all 450 previous objects, shared owners and historical
+workers are unchanged. Exact bootstrap/commands and library versions are in
+`validation.json` and `package/commands.json`; native libraries are Phenix
+2.2.1-6174 / Python 3.11.15 / Gemmi 0.7.5 / NARestraints 1.1.3. No full suite,
+additional native interpretation, optimization or f″ trial. Generated evidence
+is retained locally and excluded from Git; no migration is required.
+
+**Next:** bind this metal-specific proof and the held experiment to a versioned
+numbered mixed consumer. Qualify both image-force constructions, zero-cycle
+transfer and then one bounded reciprocal XYZ/DNA group-B cycle with exact written
+state and process closure. Preserve the held input and its original selected
+parent; do not fabricate a usable intermediate checkpoint. A01 remains partial
+and A02 quantitative f″ remains gated.
 
 ## Current A01: source-backed Hg placement — 28 November
 

@@ -1965,6 +1965,18 @@ registry/report updates do not invalidate frozen input ancestry. A subsequent
 mixed executor must independently qualify final adapted inputs, crystal forces
 and returned state. [Interface, validation and limits](metal-ordinary-receiving.md#held-metal-construction-in-the-ordinary-registry).
 
+`metal_native_input.review_metal_native_input` then joins a completed final native
+capture to the held model. Exact parent/hypothesis replay proves the construction
+delta; the generic same-inventory backbone owner remains unchanged. Explicit
+registered-source transfer supplies the constructed model's complete local/image
+inventory and terminal intent. A separate same-model native stage checks its
+reference terms and exact adapted restraint/supplement order. This stage is
+labelled constructed-input qualification, never generic Coot descent or a refined
+return. Schema-1 review policy `source-backed-metal-native-input-v1` requires an
+unchanged recorded Coot parent and keeps execution, admission and image-force
+flags false. No native job, artifact write or default change occurs. [Detailed
+scope and validation](metal-ordinary-receiving.md#final-native-inputs-for-the-declared-metal-construction).
+
 
 ### Future graphical checkpoint-tree view
 

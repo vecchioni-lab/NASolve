@@ -8,6 +8,18 @@ repository history.
 
 ## [Unreleased]
 
+### Verify final native inputs for a declared metal construction
+
+- Add an opt-in metal-specific reader that keeps the checked ordinary parent,
+  exact hypothesis addition and constructed model's native capture as separate
+  evidence. Reuse the explicit registered-source transfer, whole-backbone,
+  native-reference and ordered-restraint readers without relaxing their generic
+  same-inventory rules.
+- Require unchanged DNA/local connectivity, complete registered partner coverage,
+  terminal intent and exact adapted input/supplement order. Reject changed source
+  atoms, substituted evidence and late input changes. No checkpoint promotion,
+  native job, refinement or image-force application is enabled by this reader.
+
 ### Retain a metal construction with its experiment in the ordinary registry
 
 - Add an explicit, unselected `metal-construction` REVIEW checkpoint that keeps
