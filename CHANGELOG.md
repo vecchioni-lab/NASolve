@@ -10,7 +10,9 @@ repository history.
 
 - Willow now includes the released sulfur-link inspector and explicit-connection
   alternate-conformer parsing from main. TopoStitch remains opt-in; W322 records
-  the combined-source and installation qualification.
+  the combined-source and installation qualification. The current handoff is
+  consolidated, and construct-registration guidance now distinguishes historical
+  stock-proxy limits from qualified explicit phosphate enforcement.
 
 - `nasolve cif-doctor sulfur-links MODEL.cif COMPONENT.cif --code CODE`
   reads an explicitly linked phosphorothioate in its crystal image. The report

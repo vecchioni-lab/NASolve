@@ -27,7 +27,7 @@ earlier history is not renumbered. An update number does not close a scientific 
 | W319 | Expose verified refined-child cut inspection through the installed viewer | RECORDED |
 | W320 | Separate the added-Hg hypothesis from genuine refinement descent | RECORDED |
 | W321 | Observe atom-image capacity across an explicit connection scheme | RECORDED |
-| W322 | Integrate the released connection reader without changing Willow science | IN_PROGRESS |
+| W322 | Integrate the released connection reader without changing Willow science | RECORDED |
 
 ## Finish lines
 
@@ -2561,6 +2561,13 @@ Seven manifest files verify; removing the added Hg record reproduces the origina
 [Evidence contract](topostitch-periodic.md#explicit-multi-edge-image-audit-w321) at [W321](https://github.com/vecchioni-lab/NASolve/commit/cacad3ab6c7dd341d4e467bd436903f510bd1e59).
 Existing W50 orbit observations and W47 reciprocal incidence are composed over explicitly chosen edges. Two individually passing lattice-copy edges yield 84 selected atom-image coincidences and require review; the distinct-copy control passes only its selected scope. Fourteen fail-before regressions, 219 source and 219 relocated-installed checks pass; complete suite: 14763 passed, 328 subtests, 18 scoped skips. All 399 installed package objects and ten frozen worker policies match.
 **Limit:** Read-only conditional capacity, not physical molecular equivalence, scheme choice, geometry or runtime authority. Whole-model budget applies. Initial full run used wrong NARestraints 1.1.3 and was interrupted after baseline reproduction; corrected 1.1.4 run is the qualified result. No new refinement.
+
+<a id="e_published_main_compatibility_w322"></a>
+### E_PUBLISHED_MAIN_COMPATIBILITY_W322 — Published main and Willow integration qualification
+
+[Evidence contract](topostitch-periodic.md#w322--published-main-compatibility-and-relocated-installation) at [W322](https://github.com/vecchioni-lab/NASolve/commit/c2999ef9ffffb66621a40ae3550232813bfa332a).
+226 source and 226 relocated installed passes, each with 14 subtests; smoke 164/6; full 14780 passed, 18 skipped, 328 subtests. 400 installed files and 991 source/test hashes exact; ten frozen policies unchanged.
+**Limit:** No new native execution, scientific selection, chemistry construction, checkpoint schema migration or GUI interaction.
 
 ## Deferred extensions, not hidden blockers
 

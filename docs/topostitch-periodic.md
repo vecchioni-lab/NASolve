@@ -17002,3 +17002,65 @@ No scientific payload is committed. The audit stops at the currently absent
 admitted metal-containing checkpoint/child; it does not synthesize that history
 or run another refinement. Next intake is Hazel's explicit qualified parent/child
 references when available, followed by one fresh parent cut and read-only descent.
+
+## W322 — Published main compatibility and relocated installation
+
+**30 November 2026.** Merge `c2999ef9ffffb66621a40ae3550232813bfa332a`
+combines Willow `6aef5b9ebf3bbad641b59c69249d127804444381` with published main
+`f7d8bc44b7c716402ab910a440be3adf3a592fcc`. The exact tested tree is
+`43ed2c8560430d0bc195988b0427085813c84db7`. Incoming runtime changes are the
+explicit sulfur-link inspector, its CLI route and alternate-conformer aliases
+in the connection reader; these files match published main exactly. All other
+runtime/test files match premerge Willow. No new checkpoint/request schema,
+chemistry construction, movement or selection behavior is introduced.
+
+The sulfur inspector measures a declared phosphorothioate in its crystal image;
+it does not build or refine the mixed scaffold. Existing TopoStitch commands and
+all ten frozen native worker policies retain their original bytes. Supporting
+documentation is consolidated after this tested merge: the current handoff links
+immutable evidence instead of repeating its diary, and the construct-registration
+page distinguishes historical stock-proxy failures from the now-qualified explicit
+registered-phosphate force route. Automatic connection inference remains open.
+
+| Check | Result |
+| --- | --- |
+| Two incoming sulfur regressions against premerge Willow | 2 expected failures |
+| Affected source panel | 226 passed, 14 subtests; 56.31 s |
+| Smoke profile | 164 passed, 6 subtests; 47.85 s |
+| Same affected panel against relocated installation | 226 passed, 14 subtests; 33.19 s |
+| Unfiltered combined full suite | 14,780 passed, 18 skipped, 328 subtests; 3462.14 s |
+| Installed bytes / frozen source and tests | 400 package files / 991 source-test files exact |
+| Console entry points / worker policies | Six entry-point helps and sulfur help pass; ten policies unchanged |
+
+Commands use the private Python 3.12.14 environment with NARestraints 1.1.4,
+Gemmi 0.7.5, NumPy 2.5.5, SciPy 1.18.1 and pytest 9.2.0. The full environment is
+retained in `environment.json` below. `TEST_PYTHON` is that environment's Python;
+these are recorded commands, not an instruction to use a historical temporary path.
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src "$TEST_PYTHON" -m pytest -q -p no:cacheprovider tests/test_cif_sulfur_links.py tests/test_cif_deposition_links.py tests/test_deposition_geometry.py tests/test_deposition_ordinary_steps.py tests/test_topostitch_cif_annotations.py tests/test_topostitch_cif_output.py tests/test_topostitch_images.py tests/test_topostitch_inspect.py tests/test_topostitch_view.py tests/test_cli.py tests/test_release_guide.py
+PYTHONDONTWRITEBYTECODE=1 "$TEST_PYTHON" scripts/run_tests.py smoke
+PYTHONDONTWRITEBYTECODE=1 "$TEST_PYTHON" scripts/run_tests.py full
+```
+
+The profile runner sets `PYTHONPATH=src` and removes inherited selection options.
+The installed panel uses the same tests from the relocated checks directory with
+`PYTHONPATH` set only to the relocated installation. Original build, installed and
+fail-before export paths were removed before that panel. `pip check` passes.
+The first affected invocation named a nonexistent test module and ran no tests;
+the corrected command above is the qualified run. No failure is hidden by selection.
+
+Wheel `nasolve-0.2.0-py3-none-any.whl` has SHA-256
+`d12cf0185941c56dda7a74ac3c1fa543956444bcac8cafca068770ac8143b134`.
+Local NASolve anchor `branch-artifacts/willow/w322-main-compatibility/` retains
+`validation.json`, source/installed/worker manifests, environment, command logs and
+the wheel. The receipt has SHA-256
+`cce6b7c425b50379c35ba2210105bdd0d31c79079ac255dfa347482a20a93a0e`.
+Generated evidence and scientific inputs remain uncommitted. This qualifies
+installation relocation, not relocation or scientific acceptance of a campaign.
+No new Phenix/Coot execution occurred; existing captures retain their own pins.
+
+**Next:** W323 reads the genuine W300 parent's original pairing declarations and
+native plane memberships before any wider motion. A separate receiving checkpoint
+will address the current schema-2-only snapshot using the trusted checkpoint owner;
+higher schemas and Alder worker receipts are not implicitly admitted by this merge.

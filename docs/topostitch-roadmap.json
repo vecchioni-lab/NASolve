@@ -4,7 +4,7 @@
   "updated": "2026-11-30",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
-  "audited_code_commit": "cacad3ab6c7dd341d4e467bd436903f510bd1e59",
+  "audited_code_commit": "c2999ef9ffffb66621a40ae3550232813bfa332a",
   "runtime_authority": false,
   "finish_lines": {
     "explicit_stitch": "One explicitly chosen canonical connection can be placed, locally qualified, compared against a matched refinement control and inspected as an immutable unselected child (S01, S03-S07). Final altered-arm end-to-end demonstration: pass the frozen geotest panel (B09), including X11_18 in P4_3 and X11_22, after the general geometry/refinement gates.",
@@ -11223,6 +11223,23 @@
       "reference": "docs/topostitch-periodic.md#explicit-multi-edge-image-audit-w321",
       "result": "Existing W50 orbit observations and W47 reciprocal incidence are composed over explicitly chosen edges. Two individually passing lattice-copy edges yield 84 selected atom-image coincidences and require review; the distinct-copy control passes only its selected scope. Fourteen fail-before regressions, 219 source and 219 relocated-installed checks pass; complete suite: 14763 passed, 328 subtests, 18 scoped skips. All 399 installed package objects and ten frozen worker policies match.",
       "limitation": "Read-only conditional capacity, not physical molecular equivalence, scheme choice, geometry or runtime authority. Whole-model budget applies. Initial full run used wrong NARestraints 1.1.3 and was interrupted after baseline reproduction; corrected 1.1.4 run is the qualified result. No new refinement."
+    },
+    "E_PUBLISHED_MAIN_COMPATIBILITY_W322": {
+      "kind": "Published main and Willow integration qualification",
+      "date": "2026-11-30",
+      "human_update": 322,
+      "code_commit": "c2999ef9ffffb66621a40ae3550232813bfa332a",
+      "reference": "docs/topostitch-periodic.md#w322--published-main-compatibility-and-relocated-installation",
+      "result": "226 source and 226 relocated installed passes, each with 14 subtests; smoke 164/6; full 14780 passed, 18 skipped, 328 subtests. 400 installed files and 991 source/test hashes exact; ten frozen policies unchanged.",
+      "limitation": "No new native execution, scientific selection, chemistry construction, checkpoint schema migration or GUI interaction.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w322-main-compatibility/validation.json",
+          "sha256": "cce6b7c425b50379c35ba2210105bdd0d31c79079ac255dfa347482a20a93a0e",
+          "size": 9026
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -13145,8 +13162,8 @@
       {
         "number": 322,
         "title": "Integrate the released connection reader without changing Willow science",
-        "state": "IN_PROGRESS",
-        "code_commit": null
+        "state": "RECORDED",
+        "code_commit": "c2999ef9ffffb66621a40ae3550232813bfa332a"
       }
     ]
   },

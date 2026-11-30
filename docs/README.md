@@ -12,112 +12,36 @@ to check support for a particular modification. [Chemistry capability table](cif
 
 ## What's current?
 
-- **W322 active integration:** published sulfur-link and alternate-conformer parsing are being brought into Willow. Actual combined-tree/full and installed validation remain pending; W321 is the last full-tested source. [Current checkpoint](development-handoff.md).
+- **W322 compatibility:** published sulfur-link inspection and alternate-conformer
+  parsing are integrated into Willow. Source/relocated checks each pass 226 tests
+  and 14 subtests; smoke passes 164 and 6. The actual combined full suite passes
+  14,780 tests and 328 subtests, with 18 scoped skips. All ten frozen worker policies retain their bytes.
+  [Exact qualification](topostitch-periodic.md#w322--published-main-compatibility-and-relocated-installation).
+- **Next local context audit:** bind the genuine PDU parent's original pair intent
+  to exact residues/images before proposing a wider movement window. Verified
+  covalent partners do not establish complete duplex coverage. [Current queue](development-handoff.md#next-bounded-checkpoint).
+- **Connection-scheme inspection:** W321 detects cross-edge atom-image aliases
+  in an explicitly chosen set. Physical molecular identity and selection remain
+  open. [Method and limits](topostitch-periodic.md#explicit-multi-edge-image-audit-w321).
+- **Pine child/cut inspection:** W319 reopens exact saved child cuts, alternatives
+  and preference without changing selection. W320 keeps metal insertion separate
+  from refinement descent; Alder must first admit the new parent and genuine child.
+  [Installed caller](topostitch-preview.md#installed-refined-child-cut-inspection-w319) ·
+  [Alder responsibility](topostitch-preview.md#metal-containing-parent-handoff-w320).
+- **Latest science:** W315's coupled sugars shorten the bond but do not recover
+  the donor torsion; stop repeated fits without discriminating evidence. W304's
+  ordinary three-cycle child retains both connections and improves R statistics,
+  with mixed local geometry/maps. [Movement](topostitch-periodic.md#w315--coupled-sugars-move-but-the-torsion-does-not-recover) ·
+  [Refinement](topostitch-periodic.md#w304--three-cycle-ordinary-recovery-with-map-review).
+- **Still open:** general density-supported deformation, physical strand/register
+  assignment, mixed-fragment entity policy, TLS restart and the persistent GUI
+  edit/review/refine loop. W317's actual-browser check stopped before page load;
+  backend tests do not establish human interaction. [Audited roadmap](topostitch-roadmap.md).
 
-- **W321 joint connection audit:** [method and limits](topostitch-periodic.md#explicit-multi-edge-image-audit-w321) catches lattice-copy aliases across explicitly chosen edges. 219 source/219 relocated-installed checks; complete suite 14,763 tests and 328 subtests, 18 scoped skips. Read-only; physical identity and scheme acceptance remain open.
-
-- **W320 metal-parent boundary:** [Alder/Willow responsibility handoff](topostitch-preview.md#metal-containing-parent-handoff-w320) distinguishes the real 859-atom Hg hypothesis from its original 858-atom registered parent. No cut refresh across insertion, guessed coordination or new refinement. Explicit metal-parent/child admission is next.
-
-- **W319 refined-child inspection:** [installed command and exact-model labels](topostitch-preview.md#installed-refined-child-cut-inspection-w319) reopens saved alternative cuts through the existing history/image/preference checks. 123 source/123 installed checks and the declared 862-atom real example pass. Viewed child and current selection stay distinct; no new refinement or approval.
-
-- **W318 release compatibility:** [combined package and qualified worker preservation](topostitch-periodic.md#w318--release-compatibility-without-changing-qualified-worker-bytes) retains all five Willow commands alongside Cedar 0.2.0. Published release `c9127dda` is integrated; the W318 full suite passes 14,738 tests and 328 subtests, with 18 scoped skips. The fixture-only follow-up passes 89 source and 89 installed checks. No new fit or scientific acceptance.
-
-- **Latest W315:** [coupled-sugar movement comparison](topostitch-periodic.md#w315--coupled-sugars-move-but-the-torsion-does-not-recover)
-  moves atoms by up to0.463 Å and reaches the bond target, but fails its
-  torsion-progress criterion and remains unconverged. Stop repeat fits;
-  W316 now passes the P05 installed review/reopen audit.
-
-- **Prior lifecycle qualification, W316:** [installed child/review reopening](topostitch-periodic.md#w316--reopen-a-reviewed-cut-without-selecting-a-scientific-result)
-  preserves the same model, cuts, synthetic review and current selection after
-  relocation. The verified-child composition still needs a thin production caller;
-  no persistent GUI or combined-release qualification is claimed. W317's actual
-  browser check stopped before page load on a local-file protocol refusal;
-  rotation/download remain unqualified.
-
-- **Scientific receiver, W310:** [registered zero-step observer](topostitch-preview.md)
-  exposes full-native baseline and explicit mask projections inside the caller's
-  authenticated force lifetime. Existing verified child-cut comparison remains
-  available; no new checkpoint or preference registry.
-
-- **Latest science, W304:** [one versus three ordinary cycles](topostitch-periodic.md#w304--three-cycle-ordinary-recovery-with-map-review)
-  improves both image bond distances and worst angles; torsions/maps remain
-  mixed. All 862 atoms and 124 Free retained. Both children stay unselected.
-
-- **Latest demonstration, W303:** [two cuts of one refined molecule](topostitch-periodic.md#w303--two-cuts-of-the-same-refined-molecule)
-  preserve all atoms and image bonds. The existing inspector offers the choice;
-  neither preference nor approval is fabricated. No new fit or product code.
-
-- **Saved-refresh reader, W302:** [verified child-cut inspection](topostitch-preview.md#reopen-a-verified-refined-child-cut-w302)
-  rederives saved refreshes before displaying their lineage and fresh-review
-  status. Same 862 atoms/edges as W301; no new fit. 209 source/209 relocated
-  checks and full suite (3,125 tests + 238 subtests) pass. Ordinary comparisons
-  still require cuts of the same source and graph.
-
-- **Refresh producer, W301:** [checkpoint-bound child recut](topostitch-preview.md#refresh-a-cut-onto-its-exact-refinement-child-w301)
-  carries the exact parent's chosen cut onto its direct refinement child, always
-  unreviewed. Both W300 links and all 862 atoms reproduce without a new fit.
-  177 source/177 relocated checks and the full suite (3,117 tests + 238 subtests)
-  pass. Saved-refresh readback and persistent scientist review are next.
-
-- **Latest native refinement, W300:** [two-connection restart](topostitch-periodic.md#w300--restart-both-connections-and-refresh-the-child-cut)
-  preserves both links and all 862 atoms through an ordinary child and fresh recut.
-  Rwork/Rfree 0.199/0.267; local geometry remains mixed, child unselected.
-  Cold replay and headless ChimeraX comparison pass. Maintained child-preview
-  refresh is next; persistent graphical review and seam acceptance remain open.
-
-- **Receiving foundation, W299:** [joint recut correspondence](topostitch-periodic.md#w299--bind-both-phosphate-links-to-the-recut-preview)
-  binds both Cedar-inspected phosphate links to an exact preview while retaining
-  separate native/display operators. Genuine parent check, 111 source/111 relocated
-  checks and the complete Willow suite (3,105 tests + 238 subtests) pass. No fit or
-  checkpoint adoption in W299; W300 exercises the ordinary child/preview composition.
-
-- **Latest scientific audit, W298:** [whole-model density context](topostitch-periodic.md#w298--audit-whole-model-density-before-wider-motion)
-  places weak endpoint bases in a model-wide pattern and reproduces saved
-  atomic/solvent-mask cancellation. No new fit or wider motion. The proposed
-  B-only sensitivity is parked pending a genuine ordinary parent; the current
-  Refine Doctor cannot admit these standalone experimental outputs.
-
-- **Latest endpoint-base experiment, W297:** [endpoint bases](topostitch-periodic.md#w297--release-endpoint-bases-while-holding-their-partners)
-  adds opt-in canonical base release with opposite partners held: 37 moving/825
-  held in the diagnostic. Join 1.609 Å; pair angles improve, but both bases remain
-  weak in own maps and one stack angle worsens. Rwork/Rfree 0.313/0.361, unselected.
-  235 native-source/235 relocated-installed focused checks and actual installed
-  preflight/fit pass. Raw post-exit packing is observed, not accepted. The broader
-  suite was interrupted and is not a pass. Source remains the 5W6W-derived PDU case.
-- **Shared/previous controls:** [W295 source reading](topostitch-periodic.md#w295--share-source-diffraction-reading-with-alder)
-  removes Willow/Alder parser duplication; [W294 frame policy](topostitch-periodic.md#w294--complete-ordinary-preflight-with-explicit-frame-roundoff)
-  retains old defaults; [W293 derivatives](topostitch-periodic.md#w293--qualify-coupled-forces-and-isolate-native-worker-imports)
-  and [W292 scope](topostitch-periodic.md#w292--map-a-coupled-sugar-scope-before-wider-native-motion)
-  support the broader receiver. These receipts retain their original limits.
-- **W291:** [review a window before motion](topostitch-preview.md#review-a-window-before-generating-coordinates-w291)
-  exposes moving residues, fixed anchors/context and links through the normal
-  preview command. 161 focused source / 161 relocated-installed checks and the
-  complete Willow suite (3,010 tests + 234 subtests, no skips) pass. Genuine PDU
-  inspection reports missing declared pairs without inventing a window.
-- **W290:** [endpoint-map inspection](topostitch-periodic.md#w290--inspect-the-closed-phosphate-and-its-fixed-sugar-boundary)
-  confirms similar density around both recovered phosphates and weak support at
-  several fixed sugar atoms. W296 tests the coupled scope;
-  complete returned packing acceptance remains open.
-- **W288 is the six-atom comparator:** the original 2.824 Å gap recovers to
-  1.616 Å near the seeded result at matched coordinate weights. Residual torsions
-  and poor diffraction still prevent acceptance. Do not rerun the weight panel.
-- **W287:** [saved annotation replay](topostitch-preview.md#reopen-a-saved-annotation-proposal-w287)
-  reproduces an explicit review from bound original inputs. 81 source / 81 installed
-  checks at that checkpoint; no metadata application or scientific approval.
-- **Pine output:** whole-original-asym diagnostic CIF save/replay/inspection is
-  available through the explicit cut-preview/view commands. Mixed-fragment entity
-  policy, ordinary parent/TLS restart and persistent human operation/refine loop
-  remain separate gates. [Scope](topostitch.md).
-- **Shared owners:** Willow/Pine supplies topology/motion/review; Cedar owns chemistry
-  and ordinary runtime; Alder owns protected metals and parameter authority. Check
-  those branches before integration. Local Pine still lacks Willow's five extra
-  entry points; a branch install is not a merged release.
-- **Exact history:** [periodic/native evidence](topostitch-periodic.md) and
-  [preview/API contracts](topostitch-preview.md) retain methods, failures and pins.
-  Earlier synthetic recovery, native controls and software PASS results retain
-  their recorded scopes. W290 adds read-only map calculations and 20 cold checks;
-  W296 adds the explicit coupled-sugar fit. None of these
-  receipts qualifies a combined branch release.
+The [handoff](development-handoff.md) is the current action boundary. Exact older
+methods, source identities, negative outcomes and validation live in the
+[periodic evidence](topostitch-periodic.md), [preview contracts](topostitch-preview.md)
+and Git history. No old milestone's next-step paragraph overrides the maintained queue.
 
 ## Publication demonstration plan
 

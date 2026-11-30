@@ -1182,25 +1182,28 @@ available. Show declared intent, geometric evidence and enforcement support as
 separate user-visible states. The persistent editable record and GUI are still
 planned; W48–W50 provide read-only graph/image observations, not that authority.
 
-**Current phosphate rule (user clarification, 2026-11-14):** when a site is
-declared to continue covalently through symmetry, retain its P, OP1 and OP2;
-do not add terminal OP3 or dephosphorylate it merely because the incoming partner
-is absent from the literal Cartesian/ASU neighborhood. A separately declared
-true terminal phosphate remains a different case. Keep the intended bond in
-Pine's semantic record, but do **not** generate or activate the symmetry bond
-alone: earlier Cedar/PostMR work established bond support without a supported
-surrounding phosphate-angle restraint route. Bond-only enforcement can permit
-wrong orientation or clashes. Creative angle-policy work is deferred until it
-can be qualified as a complete local geometry/native policy; no new enforcement
-or atom editing is authorized by recording the intent.
+**Phosphate intent (user clarification, 2026-11-14):** when a site is declared
+to continue covalently through symmetry, retain P, OP1 and OP2; do not add
+terminal OP3 or dephosphorylate it because the partner is absent from the literal
+ASU neighborhood. A separately declared true terminal phosphate is different.
+Keep the bond in Pine's semantic record. Recording intent does not itself edit
+atoms or activate forces, and a bond alone can leave wrong angles or clashes.
 
-W68 narrows this limitation: existing source-native symmetry-angle energies and
-gradients can be transported correctly in memory, but the tested native proxy
-pickle loses image operators, the ordinary angle-edit interface does not carry
-them, and the tested geometry manager omits unit-cell context during angle
-evaluation. Correct proxies alone therefore do not qualify enforcement. The [angle/lifecycle audit](topostitch-periodic.md#w68--inspect-source-seam-angles-and-proxy-persistence)
-is a diagnostic, not a supported restraint route. Cedar must qualify the complete
-reconstruction/refinement lifecycle and surrounding chemistry before activation.
+**Current explicit enforcement:** Cedar's qualified registered-phosphate route
+now carries the declared bond, surrounding angles/torsions and corresponding
+exclusions through ordinary native preflight/refinement. W300 demonstrates a
+genuine child retaining two connections, and W304 retains the later comparison.
+Use the [two-connection chemistry contract](backbone-chemistry.md#two-crossovers-in-the-pdupdu-test-scaffold)
+and [ordinary registered-phosphate workflow](cif-doctor.md#carrying-crystal-phosphates-through-a-numbered-refinement).
+This is opt-in, source/identity/image-bound support; it neither infers new
+connections nor establishes general successful geometry or automatic adoption.
+
+W68 remains evidence about the stock interfaces it tested: proxy pickling lost
+image operators, ordinary angle edits could not carry them, and the tested
+manager omitted unit-cell context. Its [angle/lifecycle audit](topostitch-periodic.md#w68--inspect-source-seam-angles-and-proxy-persistence)
+does not qualify those mechanisms. The later explicit native route supplies its
+own qualified complete force/lifecycle handling; do not replace it with a bare
+bond edit or claim that the historical proxy failure has disappeared.
 
 The implemented W66 read-only projection now exposes these distinctions from a
 verified representative packet through `observe_relabel_backbone_intent` and
@@ -1227,14 +1230,12 @@ intended connection becomes geometrically sensible, verify that unrelated
 coordinates are preserved, and re-run Phenix geometry interpretation after
 every repair.
 
-Likewise, NASolve must not automatically force a symmetry-spanning covalent bond
-yet. Phenix supports custom bonds to symmetry copies, but the full
-symmetry-spanning phosphate angle geometry must be validated separately. A
-bond-distance restraint without trustworthy O3-prime-P-O angle control may
-still permit a locally wrong phosphate orientation or clash. Until a dedicated
-live experiment demonstrates safe behavior, symmetry-bond enforcement remains
-disabled for automatic preparation/refinement; explicit future experiments must
-remain separate and visibly provenance-tagged.
+Automatic connection inference and adoption remain separate gates. An explicit
+registered-phosphate request must retain the exact construct partners, images,
+source chemistry, complete local force policy and genuine checkpoint ancestry.
+The supported ordinary route above replaces the earlier future-only enforcement
+plan; a distance-only edit is still insufficient. A recut or geometric nearest
+neighbor must not silently activate that request or change the model's chemistry.
 
 ### Blind topology-surgery validation
 
