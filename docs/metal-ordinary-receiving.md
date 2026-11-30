@@ -482,10 +482,90 @@ reduced prospectively to ±20°, preserving the guard; the analytic safe bound i
 `base-roll-02/` holds the successful geometry and cold review. No production
 source/schema/default change, migration, pruning or repeated scientific suite.
 
-Next consult the completed pair/flank placement controls with Rowan before
-choosing a coupled motion that changes local donor approach. Keep the native
-DT/DF definitions, Hg(II), both crystal links and original experiment explicit.
-A01 remains partial; A02 quantitative f″ remains gated.
+### Whole-nucleotide motion opens the pocket but strains the joins
+
+This distinct private question lets the sugar follow its base. W196–197 supplies
+an existing interior-window scope/protection precedent on synthetic 5W6W data;
+it is not FT_Hg validation. The completed A571–582 seed moved the different
+A11/B5 canonical flank and largely relaxed back. A690–706 used earlier custom
+thymine/Hg chemistry. None is relabelled as the present comparison.
+
+The complete source-defined DT base establishes a least-squares plane normal.
+Intact B:4 rotates about N3 along that normal; B:3/B:5 receive two-thirds of the
+angle and B:2/B:6 one-third. B:1/B:7, the other strands, both donors and Hg remain
+fixed. Axis sign is chosen from the geometric O4-clearance derivative before
+any diffraction score. Existing pinned Willow W324 arithmetic moves **100 atoms**
+and preserves **759** exactly. Every nucleotide retains its internal distances,
+angles, chirality and plane geometry. Six ordinary inter-residue bonds and their
+angles are measured explicitly; both registered crystal connections remain fixed.
+This tests one prescribed taper, not an optimized closure path or generalized
+coupled-pair constructor.
+
+The initial prospective ±10° range would move an atom 1.535 Å and is refused
+before emitting a pose. Retaining the 1.5 Å guard gives declared 0/±5/±9° samples,
+with maximum motion **1.382 Å**. A system-Python planner attempt also stops before
+plan/native execution because Bio is absent; the existing environment succeeds
+with the unchanged planner. These observations remain recorded.
+
+| Central DT rotation | Hg···O4, Å | Longest crossed backbone bond, Å | Δ work MLHL, native FFT | Δ raw geometry |
+| --- | ---: | ---: | ---: | ---: |
+| −9° | 1.469 | 1.719 | +0.008005 | +1771.9 |
+| −5° | 1.608 | 1.660 | +0.002853 | +530.4 |
+| 0° | 1.780 | 1.618 | 0 | 0 |
+| +5° | 1.948 | 1.783 | +0.001489 | +696.6 |
+| +9° | 2.081 | 1.922 | +0.005685 | +2221.0 |
+
+The exact saved Fcalc/Fmodel, indexed original F/HL/Free-R, captured masks/scales
+and MLHL core replay without fitting those quantities for the scored poses.
+Native FFT and direct summation agree on the finite direction of change; at +9°
+direct ΔMLHL is +0.005627. The infinitesimal direct likelihood derivative is
+−0.0001434 per degree, so the finite result does not prove that exactly zero is
+a continuous optimum. The raw geometry derivative is +12.8977 per degree.
+No finer grid, Free-R ranking, new maps, atomic optimization or selected pose
+follows. Rwork/Rfree remain the source **0.3280/0.3365**; Hg B/Q/f′/f″ remain
+protected, and f″=0 is unmeasured.
+
+Cold attribution reconstructs the actual native simple bond and angle objects
+for every term touching the motion. At +9°, backbone bond terms add **1535.00**
+and backbone angles **636.09** raw units; other inter-residue DNA bonds/angles
+add 17.66/47.96. Internal nucleotide contributions remain unchanged. B:3 O3′–B:4 P
+stretches 1.618 → **1.922 Å** and B:1 O3′–B:2 P 1.616 → **1.905 Å**; their observed
+native target is 1.607 Å. Nonbonded improves **14.31** raw units, but does not
+compensate for the backbone cost in the complete geometry sum. Likelihood and
+geometry units remain separate; no combined weight is inferred.
+
+Native nonbonded observations include both strands and all crystal images in
+the active manager. Within the reported contact range, both source and +9° have
+five proxies touching A, 98 touching B and one touching Hg; categories can overlap
+and these are proxy counts, not unique physical interactions. C/D have no contact
+in that listed range, but stay in the full calculation. Native total restraint
+counts vary **11,159–11,179** with neighbour refresh. All static chemical/image
+terms remain exact, as do all fixed fractional and Cartesian coordinates.
+
+The owned process completes and stops in **18.11 s** using Phenix **2.2.1-6174**:
+**16** position/algorithm evaluations, **33** probe likelihood calls and two replay
+calls, zero atomic optimizations. Four central derivative checks pass at 10⁻³
+and 10⁻⁴ degrees. Both crystal-image gradient owners run four times; full atomic,
+array and callback restoration passes. Independent cold read reconstructs all
+16 poses and the exact summed bond/angle changes. The seven-case saved-state
+reader panel is reused, not rerun. No full suite is repeated for private evidence
+and documentation; all 1,167 runtime/test pins remain at the full-tested source.
+
+Methods A1079–A1087 and `a01-numbered-mixed-20261130-01/coupled-flank-01/` retain
+geometry, commands, protected inputs, full scoring evidence, cold attribution,
+contact observations and reader notes. The four-file **687 kB** appendix is
+`ScienceCheckouts/Hazel/2026-11-30_ft-Hg-frozen-score/coupled-flank.html` with
+**17** checked links. It appends to the existing checkout without modifying its
+original files or duplicating models/maps. Its editable SVG preserves the
+constellation style and separates raw geometry from work likelihood.
+
+**Next boundary:** scope an existing backbone-closing owner under an explicit
+donor-approach proposal, preserving the intended base orientation, protected
+endpoints and both-strand context before a receiving experiment. No weaker
+chemical restraint, arbitrary larger rotation, unchanged fit or chemical-state
+transition is justified by these negatives. Current native DT/DF, Hg(II), both
+crystal links and original experiment remain explicit. A01 is partial and A02
+quantitative f″ remains gated. No runtime/schema/default or migration change.
 
 ### Delivery qualification and reproducibility
 

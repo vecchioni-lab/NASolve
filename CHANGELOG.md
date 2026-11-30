@@ -8,6 +8,16 @@ repository history.
 
 ## [Unreleased]
 
+### Record the coupled nucleotide and flank placement limit
+
+- Test a source-qualified whole-thymine and tapered-neighbour motion while
+  preserving Hg, both N3 donors, outer DNA and both crystal connections. The
+  contact can open, but all four finite alternatives worsen the captured work
+  likelihood and native geometry; backbone junction terms dominate the cost.
+- Retain exact pose/derivative/restoration checks and append a compact editable
+  figure/table to the existing checkout. No model, chemistry, runtime, schema
+  or refinement default changes; no new f″ parent or repeated full suite.
+
 ### Bound the fixed-donor thymine roll
 
 - Reuse the source-defined base inventory and Willow motion arithmetic to test

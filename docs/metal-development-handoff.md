@@ -118,10 +118,25 @@ Methods A1075/A1076 and `base-roll-02/` retain the evidence. The initial strict
 scalar-type refusal and 1.5 Å motion-bound stop remain recorded; the successful
 range was reduced before any pose scoring, without loosening the shared guard.
 
-**Next science boundary:** consult the completed coupled pair/flank controls
-with Rowan before choosing a motion that can change the local donor approach.
-Keep sugar angles, chirality, stacking and all local contacts visible. No finer
-Hg/base-roll grid, new chemical state, selected endpoint or f″ run is queued.
+**Whole-nucleotide/tapered-flank control is complete.** W196–197 supplies a
+scope/protection precedent on synthetic data; A571–582 moved a different A11/B5
+flank and A690–706 used earlier chemistry. The distinct current-chemistry control
+rotates intact B:4 around fixed N3 and fades the angle through B:3/B:5 then
+B:2/B:6. All 100 moving atoms retain internal nucleotide geometry; the other
+759 atoms, Hg/donors and both crystal connections stay exact. At +9°, Hg···O4
+opens 1.780 → 2.081 Å, but B:3→B:4 reaches 1.922 Å and B:1→B:2 1.905 Å.
+Work ΔMLHL is +0.005685 (direct +0.005627), raw geometry +2221; backbone
+bonds/angles account for +2171, while nonbonded improves −14.31. All four finite
+alternatives worsen both complete scores. Four derivatives, 16 cold pose hashes,
+full native term attribution and exact restoration pass. The owned scoring
+process stops in 18.11 s; no atomic fit, new map or pose selection follows.
+
+**Next science boundary:** scope an existing backbone-closing owner under an
+explicit donor-approach proposal, with the source-qualified paired window and
+both-strand context. Define the protected endpoints and preservation of intended
+base orientation before a receiving experiment. This is a design dependency,
+not a new generalized constructor or accepted seed. No larger/finer motion grid,
+weaker chemical restraint, unchanged fit, new chemical state or f″ run is queued.
 Coordinate shared ownership before software changes.
 Methods A1050/A1051 and `history-scope-01/` record the cold audit and Cedar cross-reference;
 the [receiving descriptor](metal-ordinary-receiving.md#historical-receiver-and-chemical-context-audit)
@@ -133,6 +148,13 @@ Methods A1059–A1072 and `hg-azimuth-01/native-score-02/` retain the successful
 4.47 MB native diagnostic and its cold review. The four-file 387 kB score report
 is `ScienceCheckouts/Hazel/2026-11-30_ft-Hg-frozen-score/index.html`, with twelve
 checked links. Inputs/models/maps remain linked once.
+The same checkout now contains `coupled-flank.html`: four appended files,
+687 kB, 17 checked links, original files unchanged. Methods A1079–A1087 and
+`coupled-flank-01/` retain the five geometry poses, 18.11 s score, full native
+bond/angle attribution and both-strand contact observations. The prospective
+±10° range exceeded the 1.5 Å motion cap; it was reduced to ±9° before scoring,
+without loosening the guard. The missing-Bio planner invocation and precise
+fixed-mask clarification are recorded; no scientific fit was repeated.
 
 The optional diagnostic boundary is now qualified separately: six small native
 tests cover native-array conversion and six early/late restoration scenarios.

@@ -39,9 +39,16 @@ now reuses pinned Willow motion arithmetic. Holding C1′, N3 and Hg fixed,
 ±20° gives Hg···O4 1.710–1.837 Å. Its exact unrestricted-circle maximum is
 1.897 Å, below the observed native 1–4 threshold of 2.016 Å: this isolated
 motion cannot clear the contact. Five cold pose checks and three altered-record
-refusals pass with zero native scores/fits. Next consult the completed coupled
-pair/flank controls before choosing a motion that can change the donor approach.
-No finer Hg/base-roll grid, unchanged fit or chemical-state change is queued.
+refusals pass with zero native scores/fits. The distinct whole-DT/tapered-flank
+control now completes: 100 B:2–B:6 atoms move, 759 atoms and both crystal links
+stay exact. At +9°, Hg···O4 opens to 2.081 Å, but a backbone bond reaches
+1.922 Å, work ΔMLHL is +0.005685 and raw geometry rises 2221. Backbone bond/angle
+terms contribute 2171 of that cost. All four finite alternatives worsen both
+scores; native FFT/direct summation agree. Four derivatives, all 16 cold poses
+and full restoration pass; the owned process stops in 18.11 s. No fit or pose
+selection follows. Next scope backbone closure under an explicit donor-approach
+proposal, reusing existing owners and both-strand context. No finer motion grid,
+unchanged fit or chemical-state change is queued.
 
 Public AutoRefine dispatch now reproduces the same model, geometry and numerical
 map coefficients in a second unselected child. The 68-case installed dispatch

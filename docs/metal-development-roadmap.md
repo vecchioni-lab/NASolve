@@ -137,10 +137,17 @@ The 0.88 MB matched-map checkout is `ScienceCheckouts/Hazel/2026-11-30_ft-starti
    distances, but only open O4 to 1.837 Å. The analytic all-angle maximum is
    1.897 Å, below the native 1–4 threshold of 2.016 Å; this isolated motion is
    ruled out without a native score. Sugar-angle, chirality, stacking and contact
-   observations remain. Next consult prior coupled pair/flank controls with
-   Rowan before choosing a motion that can change the local donor approach.
-   No finer Hg/base-roll grid, new chemical-state transition or unchanged
-   refinement is queued.
+   observations remain. After the prior-work comparison, the distinct intact
+   DT/tapered B:2–B:6 motion now opens O4 to 2.081 Å at +9° while keeping Hg,
+   donors, 759 fixed atoms and both crystal links exact. The cost is a 1.922 Å
+   backbone bond, +0.005685 work MLHL and +2221 raw geometry, of which +2171 is
+   backbone bonds/angles. All four finite alternatives worsen both scores;
+   direct/FFT agree and all 16 poses cold-replay. No native fit or pose adoption.
+   Next scope an existing backbone-closing owner under an explicit donor-approach
+   proposal, using a source-qualified paired window and both-strand context.
+   Define fixed endpoints and preservation of intended base orientation before
+   a receiving experiment. No larger/finer motion grid, weaker chemical restraint,
+   new chemical-state transition or unchanged refinement is queued.
    Consult the topology owner before changing a shared receiver. This private
    diagnostic does not broaden ordinary mixed-group-B admission. Older
    six-atom fixed-B receivers are different controls. Keep native FFT and
