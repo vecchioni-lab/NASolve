@@ -322,11 +322,12 @@ The metal recipe is an explicitly rebound N3/N3 proposal with its original
 unqualified-chemistry warning. A neutral-source label describes its ligand
 source history, not the current Hg scattering charge.
 
-Next trace donor assignment/approach authority and inspect the actual Hg···O4
-contact before proposing a chemically distinct control. A prototype S/N drawing
-is not donor authority, and a human endpoint remains comparison evidence.
-Coordinate shared receiver changes with the topology owner. A01 remains partial,
-with no same-recipe fit, selected solution or A02 quantitative parent queued.
+The donor trace reuses the already recorded investigator confirmation that Hg
+replaces both N3 hydrogens and the completed 19 November neutral/anion comparison.
+Routine donor-state automation remains deferred, not a new A01 prerequisite;
+the retained neutral-source proposal is explicit. A prototype S/N drawing is not
+donor authority, and a human endpoint remains comparison evidence. Do not repeat
+the earlier chemical-state comparison or transplant its private aliases/targets.
 
 Evidence is local under `branch-artifacts/Alder/a01-numbered-mixed-20261130-01/history-scope-01/`.
 `audit.json` and `source-context.json` retain methods, hashes, native terms and
@@ -336,6 +337,48 @@ current Hg2+, while its complete scattering inventory was correct; A1051 repairs
 that display by exact atom identity. Neither reader issue required a fit.
 This documentation-only checkpoint changes no runtime, schema or defaults;
 the 1,167 source/test pins remain at the fully tested `cee8eb42` scope.
+
+### Geometry-only rotation about the two donor atoms
+
+The exact saved unrounded final-XYZ endpoint defines a 0.552 Å-radius circle for
+Hg around the fixed A:12 N3–B:4 N3 axis. Rotating on it preserves both Hg–N3
+distances, 2.094/2.082 Å, the 149.35° bridge and the imported donor-vertex angle
+to numerical precision. All DNA and B/Q/f′/f″ remain fixed. This is a distinct
+azimuthal direction from the earlier toward-axis and along-axis force probes.
+It does not add local approach angles, an O4 bond or a new chemical state.
+
+| Geometry-only pose | Hg displacement, Å | Hg···O4 DT, Å | Hg···S1 DF, Å |
+| --- | ---: | ---: | ---: |
+| Current endpoint | 0 | 1.780 | 3.331 |
+| −90° about the donor axis | 0.780 | 2.466 | 2.720 |
+| Analytic maximum O4 clearance, −155.49° | 1.079 | 2.715 | 2.435 |
+
+Eight predefined 45° positions and the analytic O4-distance maximum are inspected.
+All nine crystal operators participate in a metric-bounded search for any atom
+image within 3 Å over the entire circle; the nearest contacts are in the identity
+copy. The two donor distances and triangle angles agree within 10⁻¹⁰, and a full
+turn closes within 10⁻¹² Å. The repulsion threshold 2.016 Å is not an ideal Hg–O
+bond length; new sulfur proximity is not a coordination assignment.
+
+The existing, checksum-verified human endpoint has Hg–N3 2.109/2.104 Å,
+Hg···O4 3.028 Å and Hg···S1 3.969 Å. It is not used as a seed or target, and its
+stored f″ is ignored. No diffraction score, native fit, new map, scientific
+selection or quantitative parent follows from this geometric construction.
+The stretched DNA remains unchanged. The next bounded question is whether a
+frozen work-diffraction score and complete native geometry support another point
+on the circle; retain the exact protected experiment and both image owners.
+
+Methods A1054–A1056 and `a01-numbered-mixed-20261130-01/hg-azimuth-01/` retain
+the source checks, full contact inventory and analytic figure recipe. The initial
+reader correctly stopped on different D:1 PDB/native ordering; complete atom-label
+binding fixes that reader without changing the model. A temporary native-hierarchy
+lifetime error stopped the first renderer before any figure; the corrected
+renderer holds its hierarchy explicitly. Neither issue ran refinement.
+
+The visually inspected, four-file 352 kB interim is
+`ScienceCheckouts/Hazel/2026-11-30_ft-Hg-placement-freedom/index.html` with ten
+checked links and editable SVG. Scientific inputs remain linked once. Runtime,
+schemas and defaults are unchanged; no repeat of the full suite or prior fits.
 
 ### Delivery qualification and reproducibility
 

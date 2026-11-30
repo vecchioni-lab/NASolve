@@ -27,9 +27,12 @@ Geometry remains unacceptable. This private diagnostic does not weaken the
 ordinary mixed contract. The historical audit now confirms that combined
 retention/approach restraints already ran with all atoms and both links. Older
 custom thymine targets, neutral Hg and starting states confound the comparison.
-Keep current Hg(II), native DT and source-faithful DF/HOP2. Next trace donor
-assignment/approach authority against the remaining contact before proposing a
-distinct physical control; no second unchanged cycle or state change is queued.
+Keep current Hg(II), native DT and source-faithful DF/HOP2. Donor intent is already
+confirmed and its matched comparison complete; routine state automation remains
+deferred. A geometry-only Hg rotation preserves both donor distances and the
+149.35° bridge while opening O4 1.780 → 2.715 Å, with S1 approaching 2.435 Å.
+No pose is selected. Next qualify one frozen work/geometry score on this circle;
+no second unchanged refinement or chemical-state change is queued.
 
 Public AutoRefine dispatch now reproduces the same model, geometry and numerical
 map coefficients in a second unselected child. The 68-case installed dispatch

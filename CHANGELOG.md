@@ -8,6 +8,14 @@ repository history.
 
 ## [Unreleased]
 
+### Record the fixed-donor Hg placement freedom
+
+- Add a geometry-only FT_Hg diagnostic and editable figure: rotating Hg about
+  the fixed N3–N3 axis preserves the existing recipe while opening the short O4
+  contact. The accompanying sulfur approach remains visible; no pose is adopted.
+- Reuse the already confirmed N3 substitution intent and completed donor-state
+  comparison. No chemistry, refinement, schema or runtime default changes.
+
 ### Distinguish historical FT_Hg restraint comparisons
 
 - Record that tighter base and donor-approach restraints were already tested

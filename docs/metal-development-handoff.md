@@ -84,14 +84,27 @@ XYZ/B. Do not restore the looser custom dictionary to reproduce the old picture.
 Keep current Hg(II), prepared DF, native DT and retained DF HOP2/OP2; Cedar's
 explicit chemical-state authority owns any phosphate-state change.
 
-**Next science boundary:** trace the declared N3 donor assignment/approach and
-inspect the remaining Hg···O4 contact before proposing a chemically distinct
-control. The imported recipe itself retains its unqualified-chemistry warning.
+**Donor trace and geometric discriminator complete:** the investigator's N3-H
+replacement intent and 19 November neutral/anion comparison already exist;
+routine state automation remains deferred, not a new A01 prerequisite. At the
+saved unrounded endpoint, Hg can rotate on a 0.552 Å circle about the fixed N3–N3
+axis. Both Hg–N3 distances and the 149.35° bridge stay exact. At −90°, Hg···O4
+opens 1.780 → 2.466 Å and Hg···S1 is 2.720 Å. The maximum-O4 pose gives
+2.715/2.435 Å, so sulfur approach must remain part of the assessment. Nine
+crystal operators and a metric-bounded contact search reveal no closer image.
+These are geometry-only probes; the distorted DNA is unchanged.
+
+**Next science boundary:** qualify one bounded frozen work-diffraction and
+complete native geometry score at these declared positions, with all DNA and
+B/Q/f′/f″ protected. Do not infer a better fit from geometric clearance alone.
+No new native refinement, state change, selected endpoint or f″ run is queued.
 Coordinate shared ownership with the topology lead before software changes.
-No unchanged fit, state change, selected endpoint or f″ run is queued. Methods
-A1050/A1051 and `history-scope-01/` record the cold audit and Cedar cross-reference;
+Methods A1050/A1051 and `history-scope-01/` record the cold audit and Cedar cross-reference;
 the [receiving descriptor](metal-ordinary-receiving.md#historical-receiver-and-chemical-context-audit)
 retains the detailed limits and reader corrections.
+Methods A1054–A1056 and `hg-azimuth-01/` retain the exact geometry, source/human
+comparison and 352 kB illustrated interim with ten checked links at
+`ScienceCheckouts/Hazel/2026-11-30_ft-Hg-placement-freedom/index.html`.
 
 The optional diagnostic boundary is now qualified separately: six small native
 tests cover native-array conversion and six early/late restoration scenarios.

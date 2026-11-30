@@ -124,9 +124,14 @@ The 0.88 MB matched-map checkout is `ScienceCheckouts/Hazel/2026-11-30_ft-starti
    heavy-bond and 30 angle targets/widths differ, together with neutral versus
    Hg(II) scattering, background f′ and starting XYZ/B; the earlier straighter
    bridge is not a matched result. Preserve current Hg(II), native DT and
-   source-faithful DF including HOP2/OP2. Trace donor assignment/approach authority
-   and inspect the remaining contact before proposing a distinct physical test.
-   No new chemical-state transition or same-recipe fit is queued.
+   source-faithful DF including HOP2/OP2. Donor intent and the 19 November
+   neutral/anion comparison are already recorded; routine state automation stays
+   deferred. A distinct geometry-only control rotates Hg about fixed N3–N3,
+   preserving both donor lengths and the bridge while opening O4 from 1.780 to
+   2.715 Å; the latter pose approaches S1 at 2.435 Å. Next qualify one bounded
+   frozen work/geometry score of this circle, retaining all DNA and non-XYZ
+   parameters. Geometry alone does not select a pose or repair the DNA.
+   No new chemical-state transition or same-recipe refinement is queued.
    Consult the topology owner before changing a shared receiver. This private
    diagnostic does not broaden ordinary mixed-group-B admission. Older
    six-atom fixed-B receivers are different controls. Keep native FFT and
