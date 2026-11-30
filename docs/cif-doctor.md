@@ -254,6 +254,33 @@ nasolve cif-doctor phosphate-image final.pdb --phosphate B:1 --o3 B:7 \
   --o3-image=-x+y,-x,z --geometry final.geo
 ```
 
+To compare the written OP1 and OP2 positions in a candidate with a known
+junction, declare the reference PDB, its P and O3′ sites, and its donor image.
+
+```sh
+nasolve cif-doctor phosphate-image candidate.pdb --phosphate A:4 --o3 A:3 \
+  --o3-image=x,y,z --compare-oxygen-order host.pdb B:8 B:7 \
+  --reference-o3-image=x,y,z --json
+```
+
+Each model supplies its own crystal frame. The reader forms three vectors
+from the selected O3′ to O5′, OP1 and OP2, in that order. Their determinant
+in Å³ is six times the signed tetrahedral volume. The report gives both
+determinants, both model hashes and the four P–O distances in each model.
+Matching signs give `SAME` and opposing signs give `OPPOSITE`. Either result
+returns exit 0. Swapping the two written names reverses the sign.
+
+The four occupied oxygen positions must each lie 1.2–2.1 Å from P and
+enclose it. An occupied OP3/O3P or an extra same-residue heavy atom in that
+coordination sphere requires review. The numerical bound propagates the
+rounding of each coordinate field through its declared image, at the written
+unit-cell parameters. An unresolved sign or a P indistinguishable from an
+oxygen face gives `UNASSESSED` and exit 2. The candidate can also be a named
+checkpoint or a registered continuation. A nearest-image search alone leaves
+the comparison open. This coordinate reading uses literal OP1 and OP2.
+Absolute phosphorus stereochemistry, protonation and covalent linkage need
+separate chemical evidence.
+
 Add `--na-val-2026` to compare the written coordinates with the outer limits
 from the NA Valence Geometry Working Group. The same option works with a saved
 checkpoint and a registered continuation. Assign the endpoints and the crystal

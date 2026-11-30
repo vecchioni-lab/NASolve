@@ -4,6 +4,7 @@ from math import dist, isfinite, sqrt
 from pathlib import Path
 
 from .cif_phosphate_angles import printed_phosphate_angles
+from .cif_phosphate_oxygen_order import with_oxygen_order_reference
 from .refinement_contact_geometry import _contacts
 from .refinement_link_geometry import _model_labels, _printed_rows
 from .topostitch_contacts import _angle
@@ -53,7 +54,7 @@ class PhosphateEndpointUnavailable(ValueError):
 
 def inspect_phosphate_image(model, *, phosphate=None, o3=None, o3_image=None, nearest_image=False, geometry=None,
                             native_receipt=None, registered=None, duplex_partners=None, partner_images=None,
-                            na_val_2026=False):
+                            na_val_2026=False, oxygen_order_reference=None):
     """Inspect a manual pair or resolve an explicit registered continuation on this model."""
     if registered is not None:
         from .cif_phosphate_continuation import inspect_registered_continuation
@@ -66,7 +67,8 @@ def inspect_phosphate_image(model, *, phosphate=None, o3=None, o3_image=None, ne
         result = _inspect_coordinates(model, phosphate=phosphate, o3=o3, o3_image=o3_image, nearest_image=nearest_image,
                                       geometry=geometry, native_receipt=native_receipt)
     result = with_duplex_direction(model, result, duplex_partners, partner_images)
-    return with_population_reference(model, result, na_val_2026)
+    result = with_population_reference(model, result, na_val_2026)
+    return with_oxygen_order_reference(model, result, oxygen_order_reference)
 
 
 def with_population_reference(model, inspection, requested):
@@ -85,7 +87,8 @@ def with_duplex_direction(model, inspection, partners, images):
     return dict(inspection, duplex_direction=inspect_duplex_direction(model, inspection, partners, images))
 
 
-def _inspect_coordinates(model, *, phosphate, o3, o3_image=None, nearest_image=False, geometry=None, native_receipt=None):
+def _inspect_coordinates(model, *, phosphate, o3, o3_image=None, nearest_image=False, geometry=None, native_receipt=None,
+                         measure_oxygen_order=False):
     """Compare coordinates and optional printed terms without assigning a partner.
 
     Apply the full image (including its cell translation) to O3' and its C3'.
@@ -94,6 +97,8 @@ def _inspect_coordinates(model, *, phosphate, o3, o3_image=None, nearest_image=F
     """
     if (o3_image is not None) == nearest_image:
         raise ValueError("Choose either one explicit O3' image or the nearest-image comparison")
+    if measure_oxygen_order and nearest_image:
+        raise ValueError("Named oxygen order requires an explicitly declared donor image")
     model = Path(model)
     try:
         raw, labels = _model_labels(model)
@@ -106,17 +111,28 @@ def _inspect_coordinates(model, *, phosphate, o3, o3_image=None, nearest_image=F
     fields = {phosphate: {"P", "OP1", "OP2", "OP3", "O5'"}}
     fields.setdefault(o3, set()).update(("O3'", "C3'"))
     atoms = {}
+    if measure_oxygen_order:
+        from .cif_doctor import _rounding_halfwidth
+        from .cif_phosphate_oxygen_order import measure_named_oxygens
+        precision_atoms = {(phosphate, name) for name in ("P", "O5'", "OP1", "OP2")}
+        precision_atoms.add((o3, "O3'"))
+        halfwidths = {}
     for line in raw.decode("ascii").splitlines():
         if line[:6] not in {"ATOM  ", "HETATM"}:
             continue
         identity, xyz = labels[line[12:27]]
         site, _, name = identity
-        if name not in fields.get(site, ()):
+        if name not in fields.get(site, ()) and not (measure_oxygen_order and site == phosphate):
             continue
         occupancy = float(line[54:60])
         if not isfinite(occupancy) or not 0 <= occupancy <= 1:
             raise ValueError(f"Invalid occupancy for {site} {name}")
         atoms[site, name] = (identity, xyz, line[76:78].strip().upper(), occupancy)
+        if measure_oxygen_order and (site, name) in precision_atoms:
+            widths = tuple(_rounding_halfwidth(line[i:i+8].strip()) for i in (30, 38, 46))
+            if min(widths) <= 0:
+                raise ValueError(f"Unknown coordinate precision for {site} {name}")
+            halfwidths[site, name] = widths
 
     def point(site, name, element, *, apply_image=False, required=False):
         atom = atoms.get((site, name))
@@ -176,6 +192,8 @@ def _inspect_coordinates(model, *, phosphate, o3, o3_image=None, nearest_image=F
         printed["geometry_sha256"] = sha256(data).hexdigest()
         if geometry.read_bytes() != data:
             raise ValueError("Printed geometry changed during inspection")
+    if measure_oxygen_order:
+        observations["named_oxygen_order"] = measure_named_oxygens(phosphate, o3, atoms, halfwidths, point, op, cell)
     if native_receipt is not None:
         from .cif_phosphate_reference import read_phosphate_references
         observations["native_reference_links"] = read_phosphate_references(native_receipt, raw, phosphate=phosphate, o3=o3,

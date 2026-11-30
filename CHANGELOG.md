@@ -61,6 +61,10 @@ repository history.
 - The deposition-link and sulfur-link readers accept either spelling of the
   connection's alternate-conformer field. Conflicting identifiers now produce
   an explicit input error.
+- CIF Doctor can compare the written order of OP1 and OP2 at two explicitly
+  named phosphate junctions. Each model supplies its own O3′ crystal image.
+  The read-only report includes both signed determinants and their coordinate
+  rounding bounds, with ambiguous or unsupported junctions marked for review.
 
 ## [0.2.0] - 2026-11-28
 

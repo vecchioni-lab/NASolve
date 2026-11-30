@@ -389,6 +389,10 @@ def build_parser() -> argparse.ArgumentParser:
     phosphate_image.add_argument("model", type=Path, metavar="PDB_OR_RUN", help="exact written PDB with CRYST1, or a numbered run with --checkpoint")
     phosphate_image.add_argument("--na-val-2026", action="store_true",
                                 help="compare standard DNA or RNA junction bonds and angles with published outer limits")
+    phosphate_image.add_argument("--compare-oxygen-order", nargs=3, metavar=("REFERENCE_PDB", "P_SITE", "O3_SITE"),
+                                 help="compare the written order of O5', OP1 and OP2 about each declared donor O3'")
+    phosphate_image.add_argument("--reference-o3-image", metavar="XYZ",
+                                 help="full donor image in the reference PDB for --compare-oxygen-order")
     phosphate_image.add_argument("--checkpoint", help="read this checkpoint ID or bookmark and its recorded final geometry")
     phosphate_image.add_argument("--phosphate", metavar="CHAIN:NUMBER", help="coordinate site containing P for an explicit or nearest-image inspection")
     phosphate_image.add_argument("--o3", metavar="CHAIN:NUMBER", help="coordinate site containing O3' for an explicit or nearest-image inspection")
@@ -1887,6 +1891,10 @@ def _cif_phosphate_image(args: argparse.Namespace) -> int:
         options = dict(phosphate=args.phosphate, o3=args.o3, o3_image=args.o3_image,
                        nearest_image=args.nearest_image, native_receipt=args.native_receipt, registered=registered,
                        duplex_partners=args.duplex_partners, partner_images=args.partner_images, na_val_2026=args.na_val_2026)
+        if (args.compare_oxygen_order is None) != (args.reference_o3_image is None):
+            raise ValueError("--compare-oxygen-order and --reference-o3-image are required together")
+        if args.compare_oxygen_order is not None:
+            options["oxygen_order_reference"] = (*args.compare_oxygen_order, args.reference_o3_image)
         if args.registration_checkpoint is not None:
             if args.checkpoint is None or registered is None:
                 raise ValueError("--registration-checkpoint needs a numbered run, --checkpoint and --registered-continuation")
@@ -1915,10 +1923,22 @@ def _cif_phosphate_image(args: argparse.Namespace) -> int:
         print(f"CIF Doctor: {exc}", file=sys.stderr)
         return 1
     population = result.get("na_val_2026")
-    partial = population is not None and population["status"] != "MEASURED"
+    comparison = result.get("oxygen_order_comparison")
+    partial = any(row is not None and row["status"] != "MEASURED" for row in (population, comparison))
     if args.json:
         print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))
     else:
+        if comparison is not None:
+            for role in ("candidate", "reference"):
+                row = comparison[role]
+                if row["status"] == "MEASURED":
+                    print(f"{role.capitalize()} {row['phosphate_site']} P, {row['o3_site']} O3' in {row['o3_image']}. "
+                          f"Named oxygen determinant {row['ordered_volume_A3']:+.4f} Å³ "
+                          f"(rounding bound {row['rounding_bound_A3']:.4f} Å³).")
+                else:
+                    print(f"{role.capitalize()} oxygen order unassessed. {row['reason']}.")
+            if comparison["relation"]:
+                print(f"The two named oxygen orders are {comparison['relation'].lower()}.")
         if population is not None:
             print(f"Population reference {population['source']}")
             if population["status"] == "UNASSESSED":

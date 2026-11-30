@@ -114,6 +114,12 @@
       "result": "Compares declared overhangs and crystal images. Candidates, contacts and alternative pairings are observations for review. Coordinates and topology stay as supplied.",
       "guide": "README.md#inspect-a-sticky-end-or-a-phosphate-across-symmetry"
     },
+    "named_phosphate_oxygen_order": {
+      "mode": "inspection",
+      "argv": ["nasolve", "cif-doctor", "phosphate-image", "CANDIDATE.pdb", "--phosphate", "A:4", "--o3", "A:3", "--o3-image=x,y,z", "--compare-oxygen-order", "REFERENCE.pdb", "B:8", "B:7", "--reference-o3-image=x,y,z", "--json"],
+      "result": "Compares the sign of det(O5′−O3′, OP1−O3′, OP2−O3′) at two declared crystal images. Both signs and their coordinate rounding bounds are reported. Exit 2 flags an unassessed comparison. Interpretation of absolute phosphorus stereochemistry and protonation requires separate evidence.",
+      "guide": "docs/cif-doctor.md#inspecting-a-phosphate-at-a-crystal-boundary"
+    },
     "crystal_phosphate_refinement": {
       "mode": "opt_in",
       "argv": ["nasolve", "autorefine", "RUN", "--from", "PARENT", "--registration-checkpoint", "REGISTERED_ID", "--registered-continuations", "1", "2", "--registration", "REGISTRATION.json", "--discovery-input", "DISCOVERY.json", "--backbone-continuations", "LINKS.json", "--native-receipt", "RECEIPT.json"],
