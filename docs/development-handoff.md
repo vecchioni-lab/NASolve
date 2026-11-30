@@ -18,6 +18,14 @@ No native execution, model change or scientific selection.
 
 W322 already integrated published main `f7d8bc44b7c716402ab910a440be3adf3a592fcc`.
 [Prior combined-source qualification](topostitch-periodic.md#w322--published-main-compatibility-and-relocated-installation).
+Current observed main is `c438d8a0346e26e59e024d95f6a11a2f31ff601b`, 12 unmerged
+commits beyond that base. W335's read-only audit finds 36 source/18 test changes,
+including sulfur-aware checkpoint validation and declared-dataset relocation.
+The numerical motion modules and native request/path owners are unchanged;
+combined-source compatibility is **not tested**. No merge or new native admission.
+Before integration, qualify affected source/installed callers, relocated checked
+history and the required full suite. Pinned W324 remains available for Hazel.
+
 
 The incoming sulfur-link inspector measures explicitly declared phosphorothioate
 geometry. It does not construct/refine D:4 or close Cedar Q07. Use the
@@ -105,11 +113,15 @@ derivatives; no new native call, finite model or fit. This excludes that one
 direction, not the whole window.
 [Negative result and exact scope](topostitch-periodic.md#w335--test-recovery-with-the-gained-torsion-held).
 
-**Next:** discuss one explicit angle-recovery/nonworsening constraint with Rowan,
-retaining epsilon, bond lengths, the same 73/789 scope and native restraint weights.
-Require a discriminating direction/control before any optimizer; do not fit W335
-unchanged or infer success from a lower total score alone. Wider-window admission,
-chemical acceptance and ordinary refinement recovery remain separate gates.
+**Next window, agreed with Rowan:** one finite constrained-recovery trial from
+W334's exact full-precision seed. Retain epsilon 51.26248187952023° and require
+D7 O3′–C3′–C2′ no worse than its original **115.70897340790948°**, minimizing
+the unchanged corrected native geometry target. Keep the same 73/789 scope,
+rigid paired cores, 0.1 Å source-displacement cap and both image groups. Native
+bond restraints remain active; W335's diagnostic freezing of measured lengths is
+not a new scientific restraint. Fix solver/call/time/iteration limits and returned
+geometry/contact tolerances before execution. No fresh solver or native run was
+started in W335. [Recorded experiment](topostitch-periodic.md#next-gate-finite-recovery-of-the-five-degree-seed).
 
 W315's stopping decision still applies before any new fit: seek discriminating
 spatial density or independent geometry support. Keep both held stacked neighbours,
@@ -136,7 +148,7 @@ preview as pristine source. [W151 sequence and source audit](topostitch-periodic
 
 ## Latest movement, refinement and stopping decisions
 
-- **W315, latest movement diagnostic:** the 19-atom D7/C8 trial reaches 1.60677 Å
+- **W315, latest optimized movement diagnostic:** the 19-atom D7/C8 trial reaches 1.60677 Å
   with maximum atom motion 0.46310 Å, preserving six sugar hands, fixed bases and
   the other seam. It stops at 50 iterations; donor-torsion error improves only
   0.03049°, failing the predeclared 35° criterion, and five directed contacts

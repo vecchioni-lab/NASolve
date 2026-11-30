@@ -246,7 +246,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "Do not fit W335 unchanged: its lower total native target still worsens the named donor angle. Review with Rowan whether an explicit angle-nonworsening/recovery constraint can coexist with retained epsilon and covalent lengths under the same73/789 scope. Define a single discriminating direction/control before any optimizer. No automatic window expansion, native restraint weakening or adoption; chemical and diffraction recovery remain open.",
+      "next_action": "NEXT WINDOW, agreed with Rowan: one finite constrained-recovery experiment from the exact W334 full-precision seed. Retain epsilon51.26248187952023 degrees and require D7 O3-C3-C2<=115.70897340790948 degrees (original pre-turn value), while minimizing the unchanged corrected native geometry target in the73/789 partition. Keep rigid paired cores, original atom-displacement cap and both image groups. Native covalent restraints stay active; unlike W335 local diagnosis, do not freeze every observed bond length as a new scientific restraint. Declare solver/call/iteration/time bounds, tolerances and returned chemical/contact checks before execution. No solver implementation or native run in the closed W335 window. See docs/topostitch-periodic.md#next-gate-finite-recovery-of-the-five-degree-seed.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -11404,6 +11404,12 @@
           "path": "branch-artifacts/willow/w335-fixed-epsilon-recovery/validation.json",
           "sha256": "051ea94a92f79c2393df78554b3afdae2845cc949581c18d00fa0c9acc25e8dd",
           "size": 7791
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w335-fixed-epsilon-recovery/incoming-main-audit.json",
+          "sha256": "8881c64f3f36281058ef08936172eb0076f7b7835ecc0642bc9114c92bfc0831",
+          "size": 5743
         }
       ]
     }

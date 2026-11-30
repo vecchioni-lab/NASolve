@@ -17901,7 +17901,46 @@ No new native gradient, geometry fit, finite model, reflection change or scienti
 selection. Existing W334 installation/affected-test evidence applies unchanged;
 last unfiltered full-tested revision remains W324.
 
-**Next decision:** do not launch this direction as a repair simply because its
-aggregate target falls. An explicit angle-recovery or nonworsening constraint
-would be a separate, reviewable local experiment while retaining epsilon, bond
-lengths, held anchors and original native weights. No automatic scope expansion.
+**Decision:** do not launch this direction as a repair simply because its
+aggregate target falls. Rowan agreed that W335 closes the diagnostic; a fresh
+constrained solver belongs in a separate work window.
+
+### Next gate: finite recovery of the five-degree seed
+
+Start from W334's exact full-precision constructed points, with no PDB rounding
+or new MR/refinement initialization. Retain epsilon **51.26248187952023°** and
+require the D7 O3′–C3′–C2′ angle to be no worse than the original pre-turn
+**115.70897340790948°**. This recovers the extra strain introduced by the turn;
+it does not claim to reach the native ideal 109.4° or repair the full torsion.
+Minimize the unchanged complete corrected native geometry target within the same
+two rigid paired cores, 31 flexible atoms, 789 held atoms and 0.1 Å maximum
+source displacement. Both registered image junctions remain active. Ordinary
+native covalent restraints can recover lengths; W335's first-order freezing of
+measured lengths was a discriminator, not a new chemical-restraint policy.
+
+Before execution, declare the numerical constraint tolerances and complete
+native-call, iteration and wall-clock budgets, including any returned derivative
+checks. Preserve all non-coordinate state and every existing run. Compare with
+the retained W304 source and W334 finite seed; do not regenerate those controls.
+Report solver termination, actual constraint residuals, both image junctions,
+signed sugar centres, same-image covalent geometry, paired cores, six stacks and
+new/worsened contacts. A converged score alone is insufficient. Refuse over-cap,
+inventory/state changes and unqualified returned forces. Failed feasibility is
+a useful endpoint, not permission to expand the window or weaken restraints.
+Only a chemically qualified candidate can proceed to the existing ordinary
+refinement-recovery gate with the same observations and Free set. This experiment
+is **planned, not implemented or run** in W335.
+
+**Incoming-main audit:** observed main
+`c438d8a0346e26e59e024d95f6a11a2f31ff601b` is 12 commits beyond Willow's integrated
+`f7d8bc44b7c716402ab910a440be3adf3a592fcc` base, changing 36 source and 18 test
+files. Direct numerical motion, corrected plane force and scalar-geometry modules
+are untouched. Native `_ref_path`, execution-request and refinement-input readers
+are text-identical; checked-history read adds phosphorothioate topology checks,
+and observation relocation uses the declared dataset anchor/checksum. Manual
+coordinate/reflection imports now use separate destination directories, so
+consumers must follow recorded references. This static surface audit grants no
+combined-runtime compatibility: no merge occurred. Combined integration still
+requires affected callers, relocated checked histories and full qualification.
+The local `incoming-main-audit.json` pins revisions, paths and owner-function
+hashes; W324's installation remains retained for Hazel replay.
