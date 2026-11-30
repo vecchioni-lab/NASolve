@@ -9,7 +9,7 @@ owns the current code/validation edge, and cited evidence owns scientific claims
 A recut changes representation; a bend changes the physical structure. Neither
 operation authorizes a chemical nick or chemistry change.
 
-**Current update: W323 — Keep crossover connectivity separate from local duplex stacking.** Next: W324.
+**Current update: W324 — Observe checked checkpoint history without widening motion admission.** Next: W325.
 
 Use these numbers in human updates. Exact commits remain in the machine ledger;
 earlier history is not renumbered. An update number does not close a scientific gate.
@@ -18,7 +18,6 @@ earlier history is not renumbered. An update number does not close a scientific 
 
 | Update | Work | Record |
 | --- | --- | --- |
-| W314 | Check coupled derivatives including both C1 atoms | RECORDED |
 | W315 | Coupled sugars move but torsion recovery fails its criterion | RECORDED |
 | W316 | Reopen installed child and cut review without selecting it | RECORDED |
 | W317 | Record browser protocol limit without claiming interaction | RECORDED |
@@ -28,6 +27,7 @@ earlier history is not renumbered. An update number does not close a scientific 
 | W321 | Observe atom-image capacity across an explicit connection scheme | RECORDED |
 | W322 | Integrate the released connection reader without changing Willow science | RECORDED |
 | W323 | Keep crossover connectivity separate from local duplex stacking | RECORDED |
+| W324 | Observe checked checkpoint history without widening motion admission | IN_PROGRESS |
 
 ## Finish lines
 

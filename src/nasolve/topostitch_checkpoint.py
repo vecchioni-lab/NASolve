@@ -33,7 +33,7 @@ def _reference(value):
     return {k:value[k] for k in ('anchor','relative_path','sha256','size')}
 
 
-def _snapshot(run_directory, checkpoint, expected_checkpoint_id, preview_pin, *, registry_reader=None):
+def _snapshot(run_directory, checkpoint, expected_checkpoint_id, preview_pin, *, registry_reader=None, read_only_history=False):
     registry_path=checkpoints.registry_path(Path(run_directory))
     run=registry_path.parent.parent
     report_path=run/'report.json'
@@ -41,9 +41,15 @@ def _snapshot(run_directory, checkpoint, expected_checkpoint_id, preview_pin, *,
     registry_bytes=registry_path.read_bytes()  # Deliberately require a saved registry.
     reader=checkpoints.read_registry if registry_reader is None else registry_reader
     resolved,registry=reader(run)
-    if (resolved!=run or registry!=_json(registry_bytes)
-            or type(registry.get('schema_version')) is not int or registry['schema_version']!=2):
-        raise ValueError('Require an unchanged saved schema-2 checkpoint registry')
+    if resolved!=run or registry!=_json(registry_bytes):
+        raise ValueError('Require an unchanged saved checkpoint registry')
+    # Read-only consumers can observe qualified checked histories. This does not
+    # widen motion/restart intake, or opt future registry schemas in at a merge.
+    schemas = ({2, 3, 4, 5} & checkpoints.READABLE_SCHEMA_VERSIONS
+               if read_only_history else {2})
+    if type(registry.get('schema_version')) is not int or registry['schema_version'] not in schemas:
+        scope = 'supported read-only' if read_only_history else 'schema-2'
+        raise ValueError(f'Require an unchanged saved {scope} checkpoint registry')
     parent=checkpoints.resolve_checkpoint(registry,checkpoint)
     if parent.get('id')!=expected_checkpoint_id:
         raise ValueError('Selected checkpoint identity differs from the requested parent')
@@ -86,7 +92,9 @@ def inspect_checkpoint_inputs(run_directory, *, expected_checkpoint_id,
     ``read_registry`` contract; it must authenticate supported history or raise.
     It is executable application code, never an artifact-supplied callback.
     This adapter pins its returned registry to the actual saved bytes and reuses
-    the existing anchored input resolver. Schema 2 only; no migration is implied.
+    the existing anchored input resolver. Supported saved schemas 2–5 are read
+    only after owner authentication; legacy and newer schemas remain refused.
+    No migration or wider motion/restart admission is implied.
 
     A refined descendant may be observed without calling it an original checked
     preparation or admitting its chemistry, thermal model, Free-R interpretation,
@@ -105,7 +113,7 @@ def inspect_checkpoint_inputs(run_directory, *, expected_checkpoint_id,
 
     def read():
         context,source=_snapshot(run_directory,checkpoint,expected_checkpoint_id,None,
-                                 registry_reader=registry_reader)
+                                 registry_reader=registry_reader, read_only_history=True)
         if sha256(source).hexdigest()!=model_pin:
             raise ValueError('Checkpoint model differs from the expected source bytes')
         # No invented preview receipt or original-preparation claim.

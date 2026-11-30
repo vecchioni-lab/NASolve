@@ -11439,8 +11439,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 323,
-    "next": 324,
+    "current": 324,
+    "next": 325,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -13188,6 +13188,12 @@
         "title": "Keep crossover connectivity separate from local duplex stacking",
         "state": "RECORDED",
         "code_commit": "c2999ef9ffffb66621a40ae3550232813bfa332a"
+      },
+      {
+        "number": 324,
+        "title": "Observe checked checkpoint history without widening motion admission",
+        "state": "IN_PROGRESS",
+        "code_commit": null
       }
     ]
   },

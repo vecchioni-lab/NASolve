@@ -4979,7 +4979,9 @@ qualification is a tested combined-branch 3LNA restart.
 
 A refined checkpoint has valid input history but is not an original PostMR
 preparation. `inspect_checkpoint_inputs` in `nasolve.topostitch_checkpoint`
-now observes a saved schema-2 parent independently of a bend preview:
+observes a saved parent independently of a bend preview. W280 initially scoped
+this to schema 2; W324 additionally accepts authenticated checked schemas 3–5
+through the same owning reader:
 
 ```python
 observed = inspect_checkpoint_inputs(
@@ -5005,8 +5007,20 @@ receipt and grants no chemistry, motion, thermal, native restart, selection or
 scientific authority. It does not infer Free-R semantics, convert observations
 or replace a source-frame/recut mapping. Existing bend/preparation readers and
 schemas remain unchanged, including refusal to treat a refined descendant as
-an original checked preparation. Schema 3 and legacy migration are outside this
-adapter's declared scope. Snapshot checks are not locks; dispatch must revalidate.
+an original checked preparation. W324 does not migrate legacy data and refuses
+unqualified newer registry versions, including schema 7 even if a future reader
+advertises it. The separate motion/execution snapshot still requires schema 2.
+Snapshot checks are not locks; dispatch must revalidate.
+
+**W324 method and limits:** the observer intersects its tested read-only versions
+with the checkpoint owner's supported set. That owner authenticates preparation,
+lineage and execution evidence first; Willow then pins the returned record to
+saved bytes and binds the original ordered inputs. This lets an inspector read
+an already-qualified preparation without pretending it is a bend-ready or
+metal-ready parent. Dependency mismatches remain errors: C642's retained history
+requires its recorded NARestraints 1.1.5 development compiler; public 1.1.4 correctly
+refuses that history. No dependency upgrade is added by this receiving patch.
+[W324 qualification](topostitch-periodic.md#w324--observe-checked-history-without-admitting-motion).
 
 **Exact read-only control:** the owner-declared, already relocated PDU lineage
 from Cedar C579 reopens at `refine-003`: 862 atoms, original observations and
@@ -5455,7 +5469,7 @@ refresh = build_checkpoint_recut_preview(
 ```
 
 The trusted registry reader authenticates supported checkpoint history; Willow
-checks exact saved schema-2 bytes, input hashes, the **direct refinement-child**
+checks exact saved registry bytes through the input observer, input hashes, the **direct refinement-child**
 relationship and the parent-preview source. The existing graph-descent owner
 requires complete unique atom identity, the same cell/space group and unambiguous
 unchanged crystal representatives. Every atom survives, including unregistered

@@ -9,6 +9,8 @@ import pytest
 from nasolve import checkpoints
 from tests.test_checkpoints import make_checkpoint_run
 from tests.test_topostitch_preview import setup_preview, build
+from tests.test_cif_postmr_publication import alternative_preparation
+from tests.test_autosol_selected_reference import selected_run
 
 
 @pytest.fixture
@@ -239,16 +241,83 @@ def test_checkpoint_input_change_during_owner_read_is_refused(bound, change):
     assert len(calls) == 2
 
 
-def test_checkpoint_input_inspection_does_not_admit_selection_or_new_schema(bound):
+@pytest.mark.parametrize('schema', [1, 6, 7, True, 3.0])
+def test_checkpoint_input_inspection_does_not_admit_selection_or_unsupported_schema(bound, schema, monkeypatch):
     with pytest.raises(ValueError, match='checkpoint identity'):
         inspect_inputs(bound, checkpoint=None)
     run = bound[0]; path = checkpoints.registry_path(run)
-    record = json.loads(path.read_bytes()); record['schema_version'] = 3
+    if schema == 7:
+        monkeypatch.setattr(checkpoints, 'READABLE_SCHEMA_VERSIONS', checkpoints.READABLE_SCHEMA_VERSIONS | {7})
+    record = json.loads(path.read_bytes()); record['schema_version'] = schema
     path.write_text(json.dumps(record))
     def reader(run):
         return run, json.loads(path.read_bytes())
-    with pytest.raises(ValueError, match='schema-2'):
+    with pytest.raises(ValueError, match='saved .*registry'):
         inspect_inputs(bound, registry_reader=reader)
+
+
+def observe_checked(run, identifier, **kwargs):
+    from nasolve.topostitch_checkpoint import inspect_checkpoint_inputs
+    record = json.loads(checkpoints.registry_path(run).read_bytes())
+    parent = next(row for row in record['checkpoints'] if row['id'] == identifier)
+    return inspect_checkpoint_inputs(run, checkpoint=identifier,
+        expected_checkpoint_id=identifier, expected_model_sha256=parent['model']['sha256'],
+        registry_reader=checkpoints.read_registry, **kwargs)
+
+
+@pytest.mark.parametrize('alternative', [False, True])
+def test_checked_published_inputs_are_observed_without_admitting_motion(alternative_preparation, alternative):
+    from nasolve.topostitch_checkpoint import load_checkpoint_bend_motion
+    from tests.test_cif_postmr_publication import snapshot
+    publication, run, _, reads = alternative_preparation
+    identifier = 'postmr'
+    if alternative:
+        publication.publish_preparation_alternative(run, attempt_number=2)
+        identifier = 'prepare-002'
+    before = snapshot(run)
+    result = observe_checked(run, identifier)
+    assert result['context']['checkpoint_id'] == identifier
+    assert result['history_validation'] == 'DELEGATED_TO_EXPLICIT_REGISTRY_READER'
+    assert not any(result[key] for key in ('runtime_authority', 'chemical_admission',
+        'motion_admission', 'native_restart_qualified', 'selection_applied', 'scientific_acceptance'))
+    assert observe_checked(run, identifier, expected_context_sha256=result['context_sha256']) == result
+    assert checkpoints.read_registry(run)[1]['current'] == 'postmr'
+    assert snapshot(run) == before
+    # Read-only acceptance cannot widen the separate motion/restart boundary.
+    with pytest.raises(ValueError, match='schema-2'):
+        load_checkpoint_bend_motion(run, run/'missing-preview', checkpoint=identifier,
+            expected_checkpoint_id=identifier, expected_receipt_sha256='0'*64)
+    assert snapshot(run) == before
+
+
+def test_checked_site_reference_history_keeps_exact_selected_inputs(selected_run, tmp_path):
+    from tests.test_autosol_selected_reference import run_autosol
+    from tests.test_cif_postmr_publication import snapshot
+    run, _, _, identifier = selected_run
+    run_autosol(run, tmp_path)  # Existing synthetic executable fixture; no Phenix.
+    registry = checkpoints.read_registry(run)[1]
+    assert registry['schema_version'] == 5
+    before = snapshot(run)
+    result = observe_checked(run, identifier)
+    expected = checkpoints.resolve_checkpoint(registry, identifier)
+    assert result['context']['source_model_sha256'] == expected['model']['sha256']
+    assert result['context']['inputs'][0] == dict(role='model', **expected['model'])
+    assert not result['native_restart_qualified'] and not result['selection_applied']
+    assert snapshot(run) == before
+
+
+def test_checked_history_tampering_is_refused_by_the_existing_owner(alternative_preparation):
+    from tests.test_cif_postmr_publication import snapshot
+    _, run, _, _ = alternative_preparation
+    observe_checked(run, 'postmr')
+    path = run/'PostMR/report.json'
+    record = json.loads(path.read_bytes()); record['checked_preparation']['attempt_number'] = 99
+    from nasolve.campaign_records import write_record
+    write_record(path, record, replace=True)
+    before = snapshot(run)
+    with pytest.raises(checkpoints.CheckpointError, match='published checked preparation'):
+        observe_checked(run, 'postmr')
+    assert snapshot(run) == before
 
 
 @pytest.fixture

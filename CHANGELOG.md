@@ -8,6 +8,12 @@ repository history.
 
 ## [Unreleased]
 
+- TopoStitch's read-only checkpoint inspector can observe supported checked
+  histories in saved registry schemas 3–5 through Cedar's trusted reader, while
+  preserving exact model, metadata and anchored input bindings. Motion/restart
+  intake remains schema-2-only; legacy and future registry versions are refused.
+  Existing observation reports and selected models are unchanged.
+
 - Willow now includes the released sulfur-link inspector and explicit-connection
   alternate-conformer parsing from main. TopoStitch remains opt-in; W322 records
   the combined-source and installation qualification. The current handoff is

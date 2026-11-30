@@ -17122,3 +17122,31 @@ evidence, not proof of the subsequent live two-link worker's behavior.
 checked histories through their trusted checkpoint owner, retaining exact saved
 bytes and anchored inputs. Keep ordinary movement/admission limits separate;
 Alder's future schema 7 and mixed-worker evidence require explicit integration.
+
+## W324 — Observe checked history without admitting motion
+
+**Qualification in progress, 30 November 2026.** The existing W280 input observer
+refuses schema 3 even after Cedar authenticates the publication. W173's separate
+preparation-field inspector already reads checked roots; it is not a replacement
+for exact arbitrary-parent input snapshots and refuses refined descendants.
+The missing interface is a read-only receiving boundary, not another history parser.
+
+W324 reuses the owning registry reader and anchored input resolver for saved
+schemas 2–5, retaining exact metadata equality, unique usable parent, ordered
+model/observations/phases/restraints, checksums and repeated context checks.
+Version 1, noninteger and future versions remain refused. Motion/execution callers
+still require schema 2. The observation report format and selection are unchanged;
+no chemistry, native restart, metal eligibility or scientific authority is granted.
+
+Four new regressions fail against the original schema-2 gate. Positive fixtures
+use existing checked-publication, alternative-publication and AutoSol-reference
+owners for schemas 3, 4 and 5; synthetic tool fixtures do not execute Phenix.
+Negative controls preserve unsupported/future versions, rehashed publication
+tampering and the strict motion boundary. Exact final counts and source pin will
+be recorded after affected, workflow, installed and full validation.
+
+Rowan's declared C642 real schema-3 source is a separate read-only check. Public
+NARestraints 1.1.4 refuses its recorded reconstruction; this is expected dependency
+protection. Its supplied 1.1.5 development environment is being used without
+changing the original publication. This historical dependency is not a new NASolve
+runtime requirement and does not qualify Alder's future schema 7.

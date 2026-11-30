@@ -54,13 +54,18 @@ Do not impose ordinary adjacent-step stacking across those crossover bonds.
 Preserve each local duplex separately; no wider motion was admitted.
 [Exact context and limits](topostitch-periodic.md#w323--keep-crossover-connectivity-separate-from-duplex-stacking).
 
-**W324 next: read-only checked-history receiving.** Reuse the checkpoint owner's
+**W324 in progress: read-only checked-history receiving.** Reuse the checkpoint owner's
 supported history validation while retaining exact saved-byte, model and anchored
-input bindings. The current observer unnecessarily requires schema 2 even after
-the owner authenticates a higher supported schema. Qualify one real schema-3
+input bindings. The patch removes the observer's schema-2-only refusal after owner authentication,
+while motion/execution intake remains schema 2. Qualify one real schema-3
 publication plus supported-schema and tampered/unsupported controls. Keep movement
 admission and Alder's future schema 7 separate; worker success does not make a
 REVIEW child reusable. No new registry parser, metal policy or native execution.
+Four new regressions fail at the old gate. Focused consumers and installation are
+being checked before the required full provenance-boundary regression. The real
+C642 source correctly refuses with public NARestraints 1.1.4; Rowan supplied its
+recorded 1.1.5 development environment for the read-only comparison. Preserve
+that dependency distinction and all original files.
 
 **Prior work prevents redundant implementation:** W291 already exposes missing
 pairs/windows; the registered inspector already combines discovery/site mappings
@@ -121,8 +126,9 @@ can close this specific gap. Reuse the shared density and saved-export inspector
 W320's 858→859-atom Hg hypothesis is `BUILT_REVIEW`, not refinement descent.
 Alder/ordinary owners must explicitly admit the metal-containing parent and its
 genuine first child before Willow binds a fresh cut. The current Willow checkpoint
-snapshot also requires registry schema 2: checked schema 3+ and any newer Alder
-registry need a separately qualified composition with their owning trusted reader.
+snapshot for movement still requires registry schema 2. W324 is qualifying
+read-only schemas 3–5 through their owning reader; newer Alder schema 7 remains
+outside that patch until separately integrated and qualified.
 Do not confuse worker/request schema versions with the registry version. Preserve the existing
 same-inventory descent checks and original selected parent. Do not guess metal
 coordination, create synthetic history or launch a duplicate native job.
