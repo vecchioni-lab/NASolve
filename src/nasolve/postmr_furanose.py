@@ -211,7 +211,8 @@ def build_substitution(choice, frame, prepared, run, report):
             canonical_at_edge=False if equivalent_base else None)
         _need(placement['policy_id'] == choice.placement_policy,
               'The host and target do not support the selected sugar placement')
-        prepare_furanose_bridge_seed(temp/'placement', root/'seed', **_FIT, inherit_equivalent_base_b=equivalent_base)
+        prepare_furanose_bridge_seed(temp/'placement', root/'seed', **_FIT,
+                                     inherit_equivalent_base_b=equivalent_base, fallback_to_host_median=equivalent_base)
     choice.verify()
     with prepared.open('xb') as handle:
         handle.write(_read(root/'seed/model.pdb'))
@@ -235,9 +236,12 @@ def read_substitution(root):
           and 'ordinary_backbone' in placed
           and 'phosphate_leaving_atom' in placed and 'base_frame_source' in placed,
           'Furanose seed differs from the qualified source, ordinary partners or mapped base')
-    displacement = (dict(base_b_policy=BASE_B_POLICY) if policy == MODEL_BASE_POLICY_ID
-                    else dict(site_b_policy=SITE_MEDIAN_POLICY))
-    _need(seed['config'] == dict(_FIT, **displacement),
+    if policy == MODEL_BASE_POLICY_ID:
+        matched_base = dict(_FIT, base_b_policy=BASE_B_POLICY)
+        supported = (matched_base, dict(matched_base, site_b_policy=SITE_MEDIAN_POLICY))
+    else:
+        supported = (dict(_FIT, site_b_policy=SITE_MEDIAN_POLICY),)
+    _need(seed['config'] in supported,
           'Furanose seed differs from the supported fit and displacement policy')
     return dict(snapshot=original, model=root/'seed/model.pdb', host_frame=placement/'frame.pdb',
                 context=placed['context'], workbook=placement/'Ligands.xlsx', code=code,

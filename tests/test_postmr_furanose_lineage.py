@@ -1,4 +1,5 @@
 """An opt-in locked sugar is traceable to the same scaffold, dictionary and pair of neighbours."""
+import json
 from shutil import rmtree
 from unittest.mock import patch
 
@@ -92,6 +93,8 @@ def test_closed_sugar_construction_keeps_the_source_ports_and_replays_from_its_d
     with patch('subprocess.Popen',side_effect=AssertionError('Construction replay started an external tool')):
         record = sealed(run,selection,consumer,frame)
         assert record['policy_id'] == FURANOSE_POLICY_ID and not record['automatic_adoption']
+        seed = json.loads((run/'PostMR/Coot/furanose/seed/seed.json').read_text())
+        assert seed['policy_id'].endswith('-v4') and seed['site_displacement']['status'] == 'HOST_RESIDUE_MEDIAN'
         built = read_postmr_construction(run)
         ctx = built['furanose_substitution']['context']
         assert ctx['site'] == 'A:11' and ctx['ports']['phosphate']['leaving_atom'] == 'OXT'

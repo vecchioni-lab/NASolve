@@ -1609,10 +1609,18 @@ separate 5 Å diagnostic allowance to expose their junctions for this test.
 They still exceed the ordinary 2 Å limit. Whole-duplex clashes, stacking,
 outer junctions and diffraction remain to be tested for those two residues.
 
-The source flag for 10C names a doubly bonded O3P with no hydrogen. LCA and
-LCC flag OP2 while a distinct protonated OP3 remains unflagged. Automatic
-construction requests review on all three. ATL, 9V9, LCG and TLN passed this
-source flag check. Five other catalogue rows need a different topology.
+In the source copies used for C499, 10C named a doubly bonded O3P with no
+hydrogen, and LCA and LCC flagged OP2 while a distinct protonated OP3 remained
+unflagged. These copies still require review. The current wwPDB LCC revision
+instead marks OP3 as departing. That source passed checked construction at A:4.
+One Phenix cycle exposed a separate starting-B problem: all 22 LCC heavy atoms
+had B = 20 Å² in a site whose original 19 atoms had median B = 239.25 Å².
+Giving the replacement this median brought P–OP2 from 2.007 to 1.615 Å and
+the C6′–C4′ bridge from 2.029 to 1.640 Å. Both guanine contacts O2–N2 and
+N3–N1 remained long. The paired control used ordinary DG and the unmodified
+host diffraction data. The LCC–2MG pair in the eight-site design still needs
+testing. ATL, 9V9, LCG and TLN passed the original source flag check.
+Five other catalogue rows need a different topology.
 
 Done when the held-out code uses the same maintained rules as ATL, including
 negative stereochemical and incompatible-host controls, with no code-specific

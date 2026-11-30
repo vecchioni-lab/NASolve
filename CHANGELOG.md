@@ -8,6 +8,12 @@ repository history.
 
 ## [Unreleased]
 
+- Checked PostMR now initializes a newly constructed locked sugar from the
+  original site's median isotropic B when exact base-atom transfer is
+  unavailable. The median requires a complete, fully occupied host and a
+  complete replacement. The seed records the decision and can be reopened
+  alongside earlier construction records.
+
 - `nasolve cif-doctor catalogue --oxygen-phosphates` reads the carbon-linked,
   departing and retained oxygens of an isolated phosphate from the selected
   source’s primary atom IDs, bonds, formal charges, hydrogens and leaving

@@ -32,6 +32,7 @@
       "mode": "opt_in",
       "argv": ["nasolve", "postmr", "RUN", "--checked-preparation"],
       "result": "Checks the effective dictionaries and matching model and restraints. A qualified preparation can become a review checkpoint. Scientific support depends on the component, backbone and site.",
+      "locked_sugar_starting_b": "For whole-residue construction on a mapped base frame, transfer exactly matched base B values first. If chemistry or mapping prevents transfer, try the median isotropic B of the complete, fully occupied original residue. Record the outcome in the seed. Historical v1–v3 seeds replay their original policies.",
       "guide": "docs/cif-doctor.md#current-capability-boundary"
     },
     "modified_residue_catalogue": {

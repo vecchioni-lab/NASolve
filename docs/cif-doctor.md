@@ -5855,6 +5855,18 @@ commands, counts, scope and hashes are recorded under
 
 ### Graph-bound connected furanose construction seed (C146)
 
+Checked PostMR chooses starting isotropic B values when it replaces an entire
+sugar and base on a verified base frame. If the workbook and chemical graphs
+identify every corresponding base atom, the replacement keeps those individual
+base B values. If correspondence fails, a v4 seed tries the median B of the
+entire original residue. Both the host and replacement must have their complete
+connected heavy-atom inventories and full occupancy. The host must have positive
+isotropic B values and unambiguous atom records. If these checks fail, the
+replacement keeps its original B values and the seed records the reason.
+Coordinates, occupancy and the other residues are preserved by this step.
+Earlier seeds replay under the policy recorded at construction. Use the
+refined model and its geometry table to assess the resulting bonds and pairs.
+
 `prepare_furanose_bridge_seed(placement, output, endpoint_weight=...,
 max_base_displacement=...)` consumes an exact base-anchored placement capsule and
 writes a fresh diagnostic seed. The graph binds three acyclic single-bond rotors:
