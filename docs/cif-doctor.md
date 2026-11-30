@@ -272,6 +272,15 @@ a native match. The JSON counts these rows separately.
 A crossing row for a nonidentity donor must print the matching relative image.
 `--json` retains the row origins, operators and coordinate agreement.
 
+Read the two sugar linkage angles alongside the six angles centered on P.
+C3′–O3′–P follows the donor sugar in its selected crystal image.
+P–O5′–C5′ stays with the receiving sugar. The phosphate and its four oxygens
+can keep their shape while one of these outer angles bends. The
+`sugar_linkage_angles` record gives the same coordinate and Phenix evidence
+for these two angles, with its own coverage counts. The six-angle exit status
+continues to describe the phosphorus center. Missing sugar carbons leave
+their respective outer angles open.
+
 Missing or unoccupied oxygens leave the affected angles open. A tied donor
 image can still leave the three angles within the phosphate residue measurable.
 An occupied extra terminal oxygen or a conflicting local substituent requires

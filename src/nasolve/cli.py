@@ -390,7 +390,7 @@ def build_parser() -> argparse.ArgumentParser:
     phosphate_image.add_argument("--na-val-2026", action="store_true",
                                 help="compare standard DNA or RNA junction bonds and angles with published outer limits")
     phosphate_image.add_argument("--all-phosphate-angles", action="store_true",
-                                 help="measure all six named O–P–O angles and compare them with the supplied native GEO")
+                                 help="measure six O–P–O angles and both neighboring sugar linkage angles against the supplied native GEO")
     phosphate_image.add_argument("--compare-oxygen-order", nargs=3, metavar=("REFERENCE_PDB", "P_SITE", "O3_SITE"),
                                  help="compare the written order of O5', OP1 and OP2 about each declared donor O3'")
     phosphate_image.add_argument("--reference-o3-image", metavar="XYZ",

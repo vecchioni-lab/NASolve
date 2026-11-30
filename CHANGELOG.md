@@ -12,7 +12,9 @@ repository history.
   O–P–O angles at a named ordinary phosphate, including beside modified
   residues. A supplied Phenix GEO or a checkpoint's final GEO gives the
   printed targets, widths and weights for the rows that match the written
-  positions and crystal image. Missing evidence is reported for each angle.
+  positions and crystal image. The same inspection reports C3′–O3′–P and
+  P–O5′–C5′ separately, so strain where the phosphate meets either sugar is
+  visible. Missing evidence is reported for each angle.
 
 - Checked PostMR now initializes a newly constructed locked sugar from the
   original site's median isotropic B when exact base-atom transfer is

@@ -5,7 +5,9 @@ from pathlib import Path
 
 from .cif_phosphate_angles import printed_phosphate_angles
 from .cif_phosphate_oxygen_order import with_oxygen_order_reference
-from .cif_phosphate_six_angles import LOCAL_OXYGENS, OXYGEN_PAIRS, phosphate_angle_scope, read_six_angles
+from .cif_phosphate_six_angles import (
+    LOCAL_OXYGENS, OXYGEN_PAIRS, PHOSPHATE_TRIPLETS, SUGAR_TRIPLETS, phosphate_angle_scope, read_six_angles,
+)
 from .refinement_contact_geometry import _contacts
 from .refinement_link_geometry import _model_labels, _printed_rows
 from .topostitch_contacts import _angle
@@ -167,6 +169,7 @@ def _inspect_coordinates(model, *, phosphate, o3, o3_image=None, nearest_image=F
         triplets["O3'-P-" + name] = (o_atom, p_atom, (phosphate, name, "O", False))
     original_angles = tuple(triplets)
     if all_phosphate_angles:
+        triplets["P-O5'-C5'"] = (p_atom, (phosphate, "O5'", "O", False), (phosphate, "C5'", "C", False))
         for left, right in OXYGEN_PAIRS:
             if left != "O3'":
                 triplets[f"{left}-P-{right}"] = ((phosphate, left, "O", False), p_atom, (phosphate, right, "O", False))
@@ -187,41 +190,43 @@ def _inspect_coordinates(model, *, phosphate, o3, o3_image=None, nearest_image=F
     distance = dist(p, oxygen) if p is not None and oxygen is not None else None
     printed = None
     angle_table = None
+    sugar_tables = None
     if geometry is not None:
         geometry = Path(geometry)
         data = geometry.read_bytes()
-        if op is None or distance is None:
+        resolved = op is not None and distance is not None
+        text = data.decode("utf-8") if resolved or all_phosphate_angles else None
+        if not resolved:
             printed = dict(status="UNASSESSED", reason="Comparing printed terms requires one resolved O3' image")
             if op is not None:
                 printed["reason"] = "Comparing printed terms requires occupied P and O3' endpoints"
-            if all_phosphate_angles:
-                # A tie at the donor cannot change three angles wholly inside the phosphorus residue.
-                local = {k: v for k, v in samples.items() if not any(v["image_atoms"])}
-                angle_table = printed_phosphate_angles(data.decode("utf-8"), labels, local, gemmi.Op("x,y,z"), gemmi,
-                                                       members, include_weight=True)
         else:
-            text = data.decode("utf-8")
             images = (op, _inverse(op, gemmi.Op("x,y,z")))
             printed = {kind: _printed_evidence(kind, text, labels, ends, images, gemmi, members, distance)
                        for kind in ("bonds", "nonbonded")}
-            angle_table = printed_phosphate_angles(text, labels, samples, op, gemmi, members,
-                                                   include_weight=all_phosphate_angles)
-            printed["angles"] = angle_table
-            if all_phosphate_angles and angle_table["matches"] is not None:
-                original_rows = [{k: v for k, v in row.items() if k != "weight"}
-                                 for row in angle_table["matches"] if row["angle"] in original_angles]
-                printed["angles"] = dict(angle_table, matches=original_rows)
-            elif all_phosphate_angles and angle_table["status"] == "UNASSESSED":
-                # An invalid operator on a newly selected in-residue row must not invalidate a legacy donor read.
-                original = {key: sample for key, sample in samples.items() if sample["name"] in original_angles}
-                printed["angles"] = printed_phosphate_angles(text, labels, original, op, gemmi, members)
+        if resolved or all_phosphate_angles:
+            groups = {"original": (original_angles, False)}
+            if all_phosphate_angles:
+                groups["phosphate"] = ({"-".join(t) for t in PHOSPHATE_TRIPLETS}, True)
+                sugar_names = ["-".join(t) for t in SUGAR_TRIPLETS]
+                groups.update({name: ({name}, True) for name in sugar_names})
+            if not resolved:
+                # The local sugar arm and three central angles do not depend on the donor image.
+                samples = {k: v for k, v in samples.items() if not any(v["image_atoms"])}
+            tables = printed_phosphate_angles(text, labels, samples, op or gemmi.Op("x,y,z"), gemmi, members, groups)
+            if resolved:
+                printed["angles"] = tables["original"]
+            if all_phosphate_angles:
+                angle_table = tables["phosphate"]
+                sugar_tables = {name: tables[name] for name in sugar_names}
         printed["geometry_sha256"] = sha256(data).hexdigest()
         if geometry.read_bytes() != data:
             raise ValueError("Printed geometry changed during inspection")
     if all_phosphate_angles:
         image = op.triplet() if op is not None else None
         reason, missing = phosphate_angle_scope(phosphate, o3, atoms, p, image)
-        observations["all_phosphate_angles"] = read_six_angles(angles, angle_table, image, reason=reason, missing=missing)
+        observations["all_phosphate_angles"] = read_six_angles(angles, angle_table, image, sugar_tables=sugar_tables,
+                                                               reason=reason, missing=missing)
     if measure_oxygen_order:
         observations["named_oxygen_order"] = measure_named_oxygens(phosphate, o3, atoms, halfwidths, point, op, cell)
     if native_receipt is not None:

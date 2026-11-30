@@ -41,6 +41,62 @@ def read(args, capsys, expected=0):
 
 
 @pytest.mark.parametrize("image", ["x,y,z", SCREW])
+def test_sugar_linkage_angles_use_their_own_vertex_and_crystal_images(tmp_path, capsys, image):
+    model, geo = tmp_path / "model.pdb", tmp_path / "model.geo"
+    write_model(model, donor_image=image == SCREW)
+    donor = (-6.9, -4.1, -5.9) if image == SCREW else (6.9, 5.9, 5.9)
+    carbons = [("C3'", "DG", 3, donor), ("C5'", "LCC", 4, (6.9, 3.1, 4.1))]
+    lines = model.read_text().splitlines()[:-1]
+    for i, (name, code, site, xyz) in enumerate(carbons, 6):
+        coords = "".join(f"{c:8.3f}" for c in xyz)
+        index = next(j for j, line in enumerate(lines) if line.startswith("ATOM") and int(line[22:26]) == site)
+        lines.insert(index, f"ATOM  {i:5} {name:>4} {code:>3} A{site:4}    {coords}  1.00 20.00           C")
+    model.write_text("\n".join([*lines, "END", ""]))
+    printed(model, geo, donor_image=image if image == SCREW else None)
+    labels = {line[12:16].strip(): f'pdb="{line[12:27]}"' for line in lines if line.startswith("ATOM")}
+    donor_op = "  " + image if image == SCREW else ""
+    rows = ["angle " + labels["P"], "      " + labels["O3'"] + donor_op, "      " + labels["C3'"] + donor_op,
+            "  ideal model delta sigma weight residual", "  119.70 125.26 -5.56 1.20e+00 6.94e-01 2.15e+01",
+            "angle " + labels["C5'"], "      " + labels["O5'"], "      " + labels["P"],
+            "  ideal model delta sigma weight residual", "  120.90 144.74 -23.84 1.60e+00 3.91e-01 2.22e+02"]
+    geo.write_text(geo.read_text().replace("restraints: 6", "restraints: 8") + "\n".join(rows) + "\n")
+    args = [*candidate_command(model, "--o3-image=" + image), "--geometry", str(geo), "--all-phosphate-angles"]
+    six = read(args, capsys)["all_phosphate_angles"]
+    assert six["native_count"] == 6
+    sugars = six["sugar_linkage_angles"]
+    assert sugars["coordinate_count"] == sugars["native_count"] == 2
+    donor_row = sugars["angles"]["C3'-O3'-P"]
+    acceptor_row = sugars["angles"]["P-O5'-C5'"]
+    assert donor_row["coordinate_degrees"] == pytest.approx(125.26439)
+    assert donor_row["printed_rows"][0]["image_relation"] == ("REQUESTED_IMAGE" if image == SCREW else "NOT_PRINTED")
+    assert acceptor_row["signed_widths"] == pytest.approx((144.73561 - 120.9)/1.6)
+    assert main(args) == 0
+    assert "Sugar linkage angles" in capsys.readouterr().out
+
+    # A bad operator on the receiving sugar angle cannot erase the six independently valid P angles.
+    invalid = rows.copy()
+    invalid[5] += "  -x,-y,z"
+    geo.write_text(geo.read_text().replace("\n".join(rows), "\n".join(invalid)))
+    mixed = read(args, capsys)["all_phosphate_angles"]
+    assert mixed["native_count"] == 6
+    sugars = mixed["sugar_linkage_angles"]
+    assert sugars["native_status"] == "PARTIAL"
+    assert sugars["angles"]["C3'-O3'-P"]["native_status"] == "MATCHED"
+    assert sugars["angles"]["P-O5'-C5'"]["native_status"] == "UNASSESSED"
+    assert "space group" in sugars["angles"]["P-O5'-C5'"]["native_reason"].lower()
+
+    geo.write_text(geo.read_text().replace("\n".join(invalid), "\n".join(rows)))
+    lines = [line[:54] + "  0.00" + line[60:] if line[12:16].strip() == "O3'" else line for line in lines]
+    model.write_text("\n".join([*lines, "END", ""]))
+    partial = read(args, capsys, 2)["all_phosphate_angles"]
+    assert partial["native_count"] == 3
+    arms = partial["sugar_linkage_angles"]
+    assert arms["coordinate_count"] == arms["native_count"] == 1
+    assert arms["angles"]["P-O5'-C5'"]["native_status"] == "MATCHED"
+    assert "O3'" in arms["angles"]["C3'-O3'-P"]["coordinate_reason"]
+
+
+@pytest.mark.parametrize("image", ["x,y,z", SCREW])
 def test_six_positions_and_native_targets_preserve_the_default(tmp_path, capsys, image):
     model, geo = tmp_path / "model.pdb", tmp_path / "model.geo"
     write_model(model, donor_image=image == SCREW)
@@ -53,6 +109,9 @@ def test_six_positions_and_native_targets_preserve_the_default(tmp_path, capsys,
         assert digest == "1c44382b37369bc4675536bed9a16f4202a79485934443d89e0fc574a78baddc"
     result = read([*args, "--all-phosphate-angles"], capsys)
     six = result.pop("all_phosphate_angles")
+    flanks = six["sugar_linkage_angles"]
+    assert flanks["coordinate_count"] == flanks["native_count"] == 0
+    assert "C5'" in flanks["angles"]["P-O5'-C5'"]["coordinate_reason"]
     assert result == before and len(before["coordinate_angles_degrees"]) == 4
     assert len(before["printed_geometry"]["angles"]["matches"]) == 3
     assert six["coordinate_count"] == six["native_count"] == 6
