@@ -103,12 +103,20 @@ bound; eight base/sugar joins and six flexible-to-held attachments remain explic
 future obligations. 135 source and 15 cold checks pass; no coordinates or native
 force evaluation. [Partition and limits](topostitch-periodic.md#w330--separate-paired-base-cores-from-backbone-accommodation).
 
-**Next:** compose the existing rigid-body and Cartesian-mask arithmetic over
-explicitly disjoint parts, with exact pullback and focused tests. This fills a
-mathematical gap without changing chemistry, optimizer or native admission.
-The proposed 105-parameter family must separately qualify its native derivatives
-and both connections before a finite trial. W329's two directions do not grant
-that qualification. Keep the named outer phosphates and neighbours held.
+**W331 arithmetic installed:** `PartitionedMotion` composes existing rigid-body
+and Cartesian-mask mathematics over explicit disjoint parts. Source and
+relocated-installed panels each pass 233 tests; smoke passes 164 tests and six
+subtests. All 400 previous package files remain byte-identical; the wheel adds
+one module. The installed W330 zero binding retains 105 parameters, 73 possible
+moving atoms and 789 fixed. Existing native interfaces explicitly refuse the new
+type; no native motion or new optimizer. [Evidence and limits](topostitch-periodic.md#w331--compose-rigid-cores-and-flexible-coordinates).
+Last full-tested revision remains W324; W331 is focused qualification only.
+
+**Next:** separately qualify the entire source-bound 105-parameter family under
+both native junction groups, with two declared finite-difference steps and a
+bounded derivative-only observation. Retain raw/corrected comparisons, exact
+source/scattering state and packing restoration. Keep all named outer phosphate
+anchors fixed. No finite fitting or selection before the native derivative gate.
 
 W315's stopping decision still applies before any new fit: seek discriminating
 spatial density or independent geometry support. Keep both held stacked neighbours,
@@ -198,6 +206,8 @@ Use **NASolve** as the local anchor for `branch-artifacts/willow/` and the share
 GitHub workspace as the anchor for **ScienceCheckouts**. These ignored artifacts
 remain local; this handoff is not permission to publish models or observations.
 
+- W331 installed arithmetic: `w331-partitioned-motion/validation.json`;
+  233 source/installed checks each, smoke 164 plus six subtests; no native motion.
 - W330 source-bound accommodation: `w330-four-residue-accommodation/validation.json`;
   135 source and 15 cold checks; four canonical residues, no new motion.
 - W329 fresh native derivatives: `w329-coupled-mode-derivatives/validation.json`;

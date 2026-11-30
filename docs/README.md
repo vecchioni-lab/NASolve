@@ -35,14 +35,17 @@ to check support for a particular modification. [Chemistry capability table](cif
   junctions; the corrected plane force passes and the raw one fails. Internal
   accommodation is now partitioned by W330 into rigid paired base/C1 cores,
   flexible backbone atoms and explicitly held outer phosphates. Arithmetic and
-  native qualification remain separate gates; no finite repair or sweep.
+  native qualification remain separate gates. W331 implements the arithmetic:
+  233 source/installed checks each, unchanged prior package and native interfaces.
+  No finite repair or sweep.
   [Scientific boundary](topostitch-periodic.md#w323--keep-crossover-connectivity-separate-from-duplex-stacking) ·
   [Paired scope](topostitch-periodic.md#w325--bind-two-paired-bodies-and-both-held-neighbours) ·
   [Child context](topostitch-periodic.md#w326--carry-paired-context-through-the-real-refined-child) ·
   [Local response](topostitch-periodic.md#w327--compare-two-local-paired-rotation-directions) ·
   [Saved-force distinction](topostitch-periodic.md#w328--reuse-the-saved-complete-geometry-gradient) ·
   [Fresh two-mode check](topostitch-periodic.md#w329--qualify-two-coupled-pair-directions-with-fresh-native-forces) ·
-  [Accommodation partition](topostitch-periodic.md#w330--separate-paired-base-cores-from-backbone-accommodation).
+  [Accommodation partition](topostitch-periodic.md#w330--separate-paired-base-cores-from-backbone-accommodation) ·
+  [Installed arithmetic](topostitch-periodic.md#w331--compose-rigid-cores-and-flexible-coordinates).
 - **Connection-scheme inspection:** W321 detects cross-edge atom-image aliases
   in an explicitly chosen set. Physical molecular identity and selection remain
   open. [Method and limits](topostitch-periodic.md#explicit-multi-edge-image-audit-w321).

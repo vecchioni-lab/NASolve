@@ -237,7 +237,7 @@
         "Native controls demonstrate recovery in scoped canonical models, with separate noiseless and experimental-data evidence. Geometry, packing and diffraction outcomes remain mixed. Larger-displacement and collective warm-start diagnostics do not establish a general accepted end repair.",
         "Local receiving supports separately qualified six-atom, coupled-sugar and endpoint-base scopes. W297 released endpoint bases while holding their partners, improving pair tilt but leaving stacking/map tradeoffs. This is not qualification of whole paired-junction motion.",
         "W229 prevents automatic expansion of the current interior window; W231 distinguishes crossover connectivity from ordinary stacking. W291 already exposes declared window scope. Do not invent chemical overhangs, relax protected/route guards or add another window inspector.",
-        "W325 binds two proposed moving pairs (82 atoms), four held paired neighbours and both crystal operators to the exact W300 source. All 780 other atoms remain held; original stack-declaration asymmetry is retained. Zero-motion ownership checks pass, but no candidate, native fit or geometric feasibility is claimed. W326 carries the named scope through genuine W300-to-W304 descent and authenticates the existing W310 child capture; all six pair planes, six literal stacks and both image connections survive. W327 distinguishes two infinitesimal rigid-pair directions: both preserve the central junction geometry but trade off partner-backbone attachment and stacking. Neither direction dominates; internal accommodation remains open. W328 reuses the saved complete gradient: a common pair rotation is predicted downhill at fixed epsilon, whereas relative rotation is uphill. W329 freshly qualifies exactly those two local directions with both native junctions active; the corrected force passes, whereas the raw plane force fails. This is a derivative qualification, not a finite repair. W330 narrows the proposed accommodation to paired base/C1 rigid cores plus31 flexible backbone atoms, holding nine additional outer phosphate atoms; all covalent and sugar/stack obligations are recorded. This is a source-bound partition, not an implemented or qualified motion family.",
+        "W325 binds two proposed moving pairs (82 atoms), four held paired neighbours and both crystal operators to the exact W300 source. All 780 other atoms remain held; original stack-declaration asymmetry is retained. Zero-motion ownership checks pass, but no candidate, native fit or geometric feasibility is claimed. W326 carries the named scope through genuine W300-to-W304 descent and authenticates the existing W310 child capture; all six pair planes, six literal stacks and both image connections survive. W327 distinguishes two infinitesimal rigid-pair directions: both preserve the central junction geometry but trade off partner-backbone attachment and stacking. Neither direction dominates; internal accommodation remains open. W328 reuses the saved complete gradient: a common pair rotation is predicted downhill at fixed epsilon, whereas relative rotation is uphill. W329 freshly qualifies exactly those two local directions with both native junctions active; the corrected force passes, whereas the raw plane force fails. This is a derivative qualification, not a finite repair. W330 narrows the proposed accommodation to paired base/C1 rigid cores plus31 flexible backbone atoms, holding nine additional outer phosphate atoms; all covalent and sugar/stack obligations are recorded. W331 implements only its reusable mixed-coordinate arithmetic, with explicit source/order/cap checks and analytical pullback; native movement admission remains open.",
         "The detailed earlier progression and numeric controls remain in the evidence entries below and the [preceding S04 ledger](https://github.com/vecchioni-lab/NASolve/blob/e4d44eb6c8bb827f5736fe645fc8d3b5aebf9760/docs/topostitch-roadmap.json). This summary changes navigation, not those scientific results or acceptance gates."
       ],
       "acceptance": [
@@ -246,7 +246,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "Compose existing rigid-body and Cartesian-mask arithmetic for explicitly disjoint source-bound parts, with analytical pullback and focused numerical/refusal tests. Preserve the narrower W330 proposal:42 paired-base/C1 atoms,31 flexible atoms,9 additional held phosphate atoms and780 outside held. No new optimizer, chemical inference, native admission or fit. Qualify that specific partition separately under both native groups before any movement trial; W329 only qualifies two rigid directions.",
+      "next_action": "Qualify all105 parameters of the source-bound W330 partition under both registered native junctions in a fresh derivative-only diagnostic. Predeclare two step sizes, tolerance and full-gradient/process budgets with Rowan. Preserve raw/corrected force distinctions, held phosphates, complete state and packing restoration. No optimizer, finite trial or scientific selection follows merely from arithmetic tests.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -357,14 +357,15 @@
         "E_PAIRED_AXIS_RESPONSE",
         "E_SAVED_PAIRED_GRADIENT",
         "E_COUPLED_PAIR_DERIVATIVES",
-        "E_FOUR_RESIDUE_ACCOMMODATION"
+        "E_FOUR_RESIDUE_ACCOMMODATION",
+        "E_PARTITIONED_MOTION_ARITHMETIC"
       ],
       "last_audit": {
         "date": "2026-11-30",
-        "human_update": 330,
-        "code_commit": "5b968e0b27c51e5b6cccf542a32e2ded34abd0cb",
-        "reviewer": "Linden, read-only scope agreed with Rowan",
-        "scope": "Four-residue chemical partition with explicit outer phosphate anchors; no coordinates or native forces"
+        "human_update": 331,
+        "code_commit": "638e6c3fbf791197572e0b4443c28591f87635e9",
+        "reviewer": "Linden, implementation scope coordinated with Rowan",
+        "scope": "Additive arithmetic, independent periodic derivatives, unchanged old interfaces and relocated installation; not native repair"
       }
     },
     {
@@ -11316,6 +11317,23 @@
           "size": 4346
         }
       ]
+    },
+    "E_PARTITIONED_MOTION_ARITHMETIC": {
+      "kind": "Additive mixed rigid/flexible arithmetic and installed qualification",
+      "date": "2026-11-30",
+      "human_update": 331,
+      "code_commit": "638e6c3fbf791197572e0b4443c28591f87635e9",
+      "reference": "docs/topostitch-periodic.md#w331--compose-rigid-cores-and-flexible-coordinates",
+      "result": "233 source and233 relocated-installed checks pass; smoke164 plus6 subtests. Independent derivatives at zero/nonzero rotation include two explicit image contacts. Installed W330 zero binding has105 parameters,73 movable and789 fixed atoms. All400 previous package files unchanged; new wheel has401 files; six entrypoints and pipcheck pass.",
+      "limitation": "Arithmetic only; old native motion interfaces refuse the new type. No native mixed-gradient qualification, optimizer, finite repair, density or scientific selection. Last full-tested runtime remains W324; full gate required before integration/release.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w331-partitioned-motion/validation.json",
+          "sha256": "86ace5bd23f04cefc8dacffa34b1c077a138fde5e3496c78166ec1ec36aef670",
+          "size": 6354
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -11497,8 +11515,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 330,
-    "next": 331,
+    "current": 331,
+    "next": 332,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -13288,6 +13306,12 @@
         "title": "Bind paired base cores and held phosphate anchors before internal accommodation",
         "state": "RECORDED",
         "code_commit": "5b968e0b27c51e5b6cccf542a32e2ded34abd0cb"
+      },
+      {
+        "number": 331,
+        "title": "Install bounded mixed rigid and flexible coordinate arithmetic",
+        "state": "RECORDED",
+        "code_commit": "638e6c3fbf791197572e0b4443c28591f87635e9"
       }
     ]
   },

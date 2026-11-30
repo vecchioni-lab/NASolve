@@ -17585,3 +17585,53 @@ pullback and source/order/cap checks. No new optimizer, chemistry inference or
 native-admission change belongs in that patch. Before any finite trial, this
 specific family needs its own native derivative and returned-geometry qualification
 under both registered groups. W329's two qualified directions do not cover it.
+
+
+## W331 — Compose rigid cores and flexible coordinates
+
+**Additive mathematical API, 30 November 2026.** The existing rigid-motion and
+coordinate-mask owners now compose through `PartitionedMotion`. It accepts
+explicit disjoint unit-weight rigid parts and flexible atom indices, with one
+complete reference frame, source digest and displacement cap. Rigid parameters
+remain degrees/Å; flexible parameters are Cartesian Å. The analytical pullback
+uses existing SO(3) derivatives and preserves independent parameter/mask ordering.
+[Human descriptor, methods and API boundary](topostitch-preview.md#compose-rigid-cores-with-flexible-backbone-coordinates-w331).
+
+The implementation is isolated in one new module. All **400 existing package
+files remain byte-identical** to W324, including transport arithmetic and frozen
+native workers. Existing six-parameter objective/trial interfaces still refuse
+the new type. No optimizer, chemistry admission, CLI, dependency, saved schema or
+model-selection behavior changes. No migration is required.
+
+**Tests and installation:** the new regression first failed because the module
+did not exist. Source affected panel passes **233 tests**; smoke passes **164
+and six subtests**. Independent energy differences exercise every mixed
+parameter at zero and nonzero rotations, with two explicitly imaged contacts and
+fixed atoms. Refusal cases cover overlapping/incomplete parts, altered source or
+reference/cap, non-rigid weights, nonfinite gradients and over-cap force calls.
+
+A wheel built offline with `pip wheel --no-deps --no-build-isolation` installs
+using the already qualified host dependencies. After moving the installed tree
+and checks and removing the owned build source, the same affected panel passes
+**233 tests**. All **401 installed package files** match source; six entrypoint
+help commands and `pip check` pass. This does not claim a fresh network resolution
+of dependencies. The installed W330 zero binding assembles **105 parameters,
+73 potentially moving atoms and 789 held**, with both image contexts and all
+nine extra phosphate anchors retained. No coordinate candidate is written.
+
+Local NASolve anchor `branch-artifacts/willow/w331-partitioned-motion/` holds
+`validation.json`, exact commands/results, wheel, source/installed manifests,
+logs and `zero-partition.json`. The source-specific zero runner is in the usual
+ignored runners directory. Scientific inputs and generated reports remain local.
+Code commit `638e6c3fbf791197572e0b4443c28591f87635e9` is the tested implementation.
+The last unfiltered full-tested revision is W324
+`5b968e0b27c51e5b6cccf542a32e2ded34abd0cb`; this isolated additive patch received
+focused checks, not a repeated full pass. Integration/release still needs its
+full gate.
+
+**Next:** qualify this specific family against the complete corrected native
+geometry target with both registered connections active and two predeclared step
+sizes. Exact fixed atoms, state, plane definitions, image bonds and packing
+restoration remain required. W329's two infinitesimal rigid modes do not qualify
+all 105 new parameters. No finite repair, chemical acceptance or diffraction
+support follows from W331's mathematical tests.
