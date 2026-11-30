@@ -108,13 +108,19 @@ The 0.88 MB matched-map checkout is `ScienceCheckouts/Hazel/2026-11-30_ft-starti
    serialization; models/maps remain valid outputs, but its retained state is
    partial. The cold read now verifies the 859 atoms, original experiment and
    recorded normalization; partial-F arrays, explicit mask indexing and target
-   evaluations are absent. Qualify serialization/failure restoration on isolated
-   fixtures without repeating that fit. At the next independently
-   justified fit, record DF C1′–N1 and N1–C2 directional responses with the actual
-   multiplier, complete geometry and both image owners, fixed scattering/data/
-   masks/scales and restoration. Reuse A430/C590; distinguish native FFT from
-   direct-summation derivative checks. Printed aggregate bond RMS includes
-   supplied DNA distances and is not a force decomposition.
+   evaluations are absent. Six isolated native capture/restoration tests now
+   pass. A separately initialized frozen score at the saved endpoint reproduces
+   Rwork/Rfree and saved mask values. Both complete geometry and work diffraction
+   favour shortening C1′–N1; N1–C2 shows opposed preferences. All eight directional
+   comparisons and restoration pass with both image owners. This is a fresh
+   scoring state, not historical optimizer-force recovery; the geometry and
+   likelihood units remain separate. Scope one final XYZ-only check after the
+   open-XYZ/B return, with all B/Q/f′/f″ held and no restraint change. Qualify the
+   existing coordinate-only owner and recorded stopping/selection boundaries
+   before execution; do not relax ordinary mixed-group-B admission. Older
+   six-atom fixed-B receivers are different controls. Keep native FFT and
+   direct-summation derivative scopes distinct. Printed aggregate bond RMS
+   includes supplied DNA distances and is not a force decomposition.
    The partial-base starting-B audit and single control have been joined with
    the construction owner. The existing whole-residue/equivalent-base policies
    do not automatically apply to this changed base. Preserve this general

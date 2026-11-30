@@ -63,19 +63,27 @@ the local DF/contact failures. The earlier public one-cycle return exactly
 reproduces the independent receiver's PDB/mmCIF/geometry and numerical MTZ
 columns; its binary MTZ differs. That remains mechanical qualification evidence.
 
-**Next science boundary:** qualify complete native-array serialization and
-failure restoration on isolated fixtures. The partial-state cold read is complete.
-Do not repeat the completed B-only fit solely to recover optional diagnostics.
-The older saved result lacks complete masks/scales, likelihood core and unrounded
-atomic state; the new partial snapshot lacks partial-F arrays and contains no
-directional evaluations. Exact retrospective force attribution is unavailable.
-At the next independently justified native experiment, collect same-state
-work-diffraction and complete-restraint
-directional responses for DF C1′–N1 and N1–C2 while both image owners are active;
-record the actual multiplier once, fixed B/Q/f′/f″, data/Free-R/HL, masks/scales,
-and restoration. Reuse A430/C590 methods, distinguishing native FFT from direct
-summation derivative diagnostics. Do not infer causality from the printed weight
-grid or call a newly reconstructed state the old fitted state.
+**Next science boundary:** scope one final XYZ-only check after the completed
+open-XYZ/B return, preserving all B/Q/f′/f″, the experiment and existing restraints.
+First qualify the existing coordinate-only native owner for that private scope;
+do not weaken the ordinary mixed-group-B contract or select the current model.
+The experiment would test a final coordinate adjustment, not another starting-B,
+angle or weight grid. Earlier six-atom fixed-B phosphate receivers and zero-data
+geometry preparation are different controls. Source/history review and the exact
+budget must precede a fit.
+
+The optional diagnostic boundary is now qualified separately: six small native
+tests cover native-array conversion and six early/late restoration scenarios.
+A new frozen score at the saved unrounded endpoint completes 12 calls in a
+15.95 s owned process, with both image owners and no atomic optimization. Fresh
+mask/nuisance-scale initialization reproduces saved Rwork/Rfree within 8e−16;
+saved mask values also agree. This does not reconstruct historical partial-F
+arrays or the earlier optimizer core. All eight directional checks pass:
+both work diffraction and complete geometry favour shortening C1′–N1; for
+N1–C2, geometry favours shortening and work diffraction favours extension.
+Native FFT gradient signs agree with the separately checked direct-sum
+directions. Atomic state, fixed arrays and bindings restore exactly. Keep the
+components in separate units; no historical combined weight is inferred.
 
 Review the completed 23 November base/attachment-retention and donor-approach
 controls and 24 November coupled Hg/DNA controls before selecting that experiment.
@@ -155,6 +163,12 @@ source checks, commands, failures and measurements.
   including source interpretation, outputs and evidence occupies about 20.24 MB;
   models/maps are linked once. Runtime source and tests are unchanged, so the
   joined full/native gates above remain the applicable product validation.
+- Frozen-direction checkout:
+  `ScienceCheckouts/Hazel/2026-11-30_ft-frozen-directions/index.html`, one inspected
+  SVG/PNG figure, six small files, 15 checked links and 0.37 MB. Methods
+  A1023/A1027–A1035, `diagnostic-fixture-01/` and `frozen-endpoint-01/` retain exact
+  commands, source bindings, failures and cold checks. Native diagnostic storage
+  is about 3.56 MB; no new maps, atomic fit or product runtime change.
 
 Work window: **23:00 London**, with a compact science checkout then and a 16:40
 interim for the shared 17:00 report. No optimizer is active. The full-test owner

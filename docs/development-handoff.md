@@ -14,8 +14,13 @@ worsens to 1.860 Å and Hg···O4 remains short at 1.721 Å. This does not repa
 pocket or justify a new default. Its optional post-fit diagnostic is incomplete;
 a cold read verifies the saved 859-atom state and original 1,151 observations /
 59 free assignments, but cannot recover the missing directional evaluations.
-Next, qualify complete diagnostic capture and failure restoration on isolated
-fixtures, without repeating the completed fit solely for diagnostics.
+Six small native capture/restoration tests now pass. A separate frozen score at
+the saved endpoint reproduces Rwork/Rfree and shows that both complete geometry
+and work diffraction favour shortening C1′–N1; N1–C2 has opposed preferences.
+Both registered image owners remain active and all eight directional comparisons
+pass. No atomic optimization or historical-force reconstruction is claimed.
+Next, scope one final XYZ-only check with all B/Q/f′/f″ held, using the existing
+coordinate-only owner after qualification; the mixed contract is not weakened.
 
 Public AutoRefine dispatch now reproduces the same model, geometry and numerical
 map coefficients in a second unselected child. The 68-case installed dispatch
@@ -35,6 +40,8 @@ Science checkouts: `ScienceCheckouts/Hazel/2026-11-30_ft-numbered-mixed/index.ht
 and `ScienceCheckouts/Hazel/2026-11-30_ft-cycle-count/index.html`.
 The separate B-only comparison is
 `ScienceCheckouts/Hazel/2026-11-30_ft-starting-B/index.html`.
+The 0.37 MB local-direction figure and report are
+`ScienceCheckouts/Hazel/2026-11-30_ft-frozen-directions/index.html`.
 
 **28 November evening integration:** Alder receives released main `f7d8bc44`
 after its qualified native-input commit `4fa6630a`. Only the deposition-link

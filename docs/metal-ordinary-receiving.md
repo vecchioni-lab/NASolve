@@ -197,6 +197,43 @@ The fit is not repeated to fix this diagnostic. A first preflight
 output-directory failure and read-only caller errors are preserved separately.
 Runtime code/tests are unchanged; no full suite is repeated for this evidence.
 
+### Two local directions at a newly initialized frozen score
+
+The optional post-fit capture failure is qualified separately on six small
+native tests, including the original Miller-index failure and six early/late
+restoration scenarios. No completed FT refinement is repeated for that repair.
+One subsequent private diagnostic uses the saved unrounded 859-atom endpoint,
+original observations/Free-R/HL and the same complete restraints, including
+both crystal-phosphate corrections. Fresh solvent-mask and nuisance-scale
+initialization changes no atomic parameter or observation. Its Rwork/Rfree
+reproduce the saved values within 8e−16; saved mask values also match. Its new
+MLHL core and explicit zero partial-F arrays are declared, not attributed to the
+unrecorded historical optimizer state.
+
+| Positive movement extends the bond | Complete geometry slope | Work-MLHL slope | Local preference |
+| --- | ---: | ---: | --- |
+| DF C1′–N1, 1.860 Å | +149.99 | +0.000040 | Both favour shortening |
+| DF N1–C2, 1.599 Å | +58.86 | −0.000397 | Geometry favours shortening; work score favours extension |
+
+Slopes are separate native units per Å, not a combined weighted objective.
+Two central step sizes (0.0001/0.00001 Å) pass all eight component comparisons
+using direct summation; native FFT gradient signs agree. Both image owners are
+active, all 1,092 work rows exclude the 59 free rows, and atomic/scattering state,
+fixed arrays and bindings restore exactly. Twelve target calls close in a
+15.95 s owned process. A cold reader independently checks the saved observations,
+indices, projections, derivative tests and source hashes without new evaluations.
+The Hg contact and DNA strain remain unacceptable; no coordinate/model selection,
+f″ parent, new map or historical force attribution follows.
+
+The inspected six-file checkout is 0.37 MB with 15 local links:
+`ScienceCheckouts/Hazel/2026-11-30_ft-frozen-directions/index.html`. Methods
+A1023/A1027–A1035 and `a01-numbered-mixed-20261130-01/frozen-endpoint-01/`
+retain the exact scope, commands, full state and cold checks. The native evidence
+occupies about 3.56 MB. Environment-selection and phase-row caller errors are
+recorded; no native execution was repeated for those readers. No maintained
+runtime/schema/default change or new full suite. A final held-B coordinate pass
+is the next scoped question, not an implemented or accepted stage.
+
 ### Delivery qualification and reproducibility
 
 The coordinated unfiltered gate passes on `cee8eb42`: **15200 passed, 215 skipped, 351 subtests passed in 4294.88s (1:11:34)**.

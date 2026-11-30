@@ -8,6 +8,15 @@ repository history.
 
 ## [Unreleased]
 
+### Record two local frozen-state bond responses
+
+- Retain an explicitly fresh, source-bound FT_Hg scoring diagnostic: geometry
+  and work diffraction both favour shortening the base–sugar attachment, while
+  the internal N1–C2 bond has opposed preferences. Small native capture and
+  failure-restoration checks pass; the previous atomic fit is not repeated.
+- Add a compact editable figure and exact evidence links. No new chemical
+  target, selected model, runtime/schema change or quantitative f″ parent.
+
 ### Record the matched new-base starting-B control
 
 - Document one source-graph-qualified FT_Hg comparison changing only nine new
