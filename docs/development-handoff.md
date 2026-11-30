@@ -94,12 +94,21 @@ The corrected force error is at most 6.91×10⁻⁶ target units/degree; uncorre
 plane forces miss by more than 1 unit/degree. No fit, refinement or new candidate.
 [Exact derivative qualification](topostitch-periodic.md#w329--qualify-two-coupled-pair-directions-with-fresh-native-forces).
 
-**Next:** audit the existing coupled-sugar and paired-body primitives for internal
-accommodation within the same scope. Name the minimum movable coordinates and
-held-neighbour constraints before another experiment, coordinated with Rowan.
-The two qualified directions are reusable primitives; their fixed-axis rigid
-family still cannot meet the old 35° useful-change criterion within the old 3 Å
-cap. Do not release partners, expand the window or infer all-variable qualification.
+**W330 accommodation partition recorded:** two paired base+C1 cores contain
+42 atoms; 31 sugar/backbone atoms could move independently. P/OP1/OP2 on D7,
+A16 and A8 stay fixed, adding nine held atoms to the 780 outside. C8's connecting
+phosphate remains potentially flexible. All 12 signed sugar centres, four
+monomer planes, two pair planes, five pair distances and six stack planes are
+bound; eight base/sugar joins and six flexible-to-held attachments remain explicit
+future obligations. 135 source and 15 cold checks pass; no coordinates or native
+force evaluation. [Partition and limits](topostitch-periodic.md#w330--separate-paired-base-cores-from-backbone-accommodation).
+
+**Next:** compose the existing rigid-body and Cartesian-mask arithmetic over
+explicitly disjoint parts, with exact pullback and focused tests. This fills a
+mathematical gap without changing chemistry, optimizer or native admission.
+The proposed 105-parameter family must separately qualify its native derivatives
+and both connections before a finite trial. W329's two directions do not grant
+that qualification. Keep the named outer phosphates and neighbours held.
 
 W315's stopping decision still applies before any new fit: seek discriminating
 spatial density or independent geometry support. Keep both held stacked neighbours,
@@ -189,6 +198,8 @@ Use **NASolve** as the local anchor for `branch-artifacts/willow/` and the share
 GitHub workspace as the anchor for **ScienceCheckouts**. These ignored artifacts
 remain local; this handoff is not permission to publish models or observations.
 
+- W330 source-bound accommodation: `w330-four-residue-accommodation/validation.json`;
+  135 source and 15 cold checks; four canonical residues, no new motion.
 - W329 fresh native derivatives: `w329-coupled-mode-derivatives/validation.json`;
   two local directions only, 16 full gradients, 34 cold checks.
 - W328 saved-gradient projection: `w328-saved-pair-gradient/validation.json`;

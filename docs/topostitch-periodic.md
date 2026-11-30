@@ -9612,7 +9612,7 @@ Exact cold entry points under main `branch-artifacts/willow/runners/`:
 `w161-recovery-context.py`, `w161-weight-screen.py`, `w161-scene.py`,
 `w161-checkout.py`, `w161-archive.py`. Controllers use
 `PYTHONDONTWRITEBYTECODE=1 /private/tmp/willow-w94-pivot/env/bin/python -B`;
-map/mesh workers run through the bound Phenix2.2.1-6174 SDK with 180 s ownership.
+map/mesh workers run through the bound Phenix 2.2.1-6174 SDK with 180 s ownership.
 The weight review launches no native tool. Eight focused roadmap tests,
 roadmap `--write`/`--check` and `git diff --check` cover docs-only publication.
 No runtime/schema/install change or migration, full-suite rerun or scientific
@@ -16515,7 +16515,7 @@ mask refuses motion at every held endpoint-base, outer-phosphate and control
 junction atom. The first reader attempt stopped before scope work because it
 looked for a direct ledger capture reference. The successful retry follows the
 existing ledger→W310 verification→capture hash chain; failure is retained.
-Both execute under Phenix2.2.1-6174 Python with Cedar d3d71cde66ca3fe953c182773672fd5d5dbd3a8a
+Both execute under Phenix 2.2.1-6174 Python with Cedar d3d71cde66ca3fe953c182773672fd5d5dbd3a8a
 readers; successful read2.554 seconds. Exact commands, source hashes and process
 receipts are local at NASolve anchor
 `branch-artifacts/willow/w313-coupled-scope-audit/launch-v2.json`; invocation:
@@ -16680,7 +16680,7 @@ Original scientific evidence is byte-identical; temporary copies are removed.
 
 The installed `nasolve-topostitch-view --help` check passes. All Python owner files
 and the inspector HTML match the two pinned sources. Python 3.11.15,
-Gemmi 0.7.5, using the Phenix2.2.1-6174 Python environment; **no Phenix
+Gemmi 0.7.5, using the Phenix 2.2.1-6174 Python environment; **no Phenix
 refinement or Coot process was launched**. No browser interaction was tested.
 The earlier W310 full qualification remains unchanged; this is a new read-only
 real-data integration smoke, not a repeated full suite or combined-release audit.
@@ -17523,3 +17523,65 @@ structure. It grants no packing, density or diffraction acceptance. W328's rigid
 reach limitation still applies. Audit existing coupled-sugar and rigid-base tools
 for a minimal internal accommodation family within the same named scope, with
 held-neighbour constraints explicit, before proposing another experiment.
+
+
+## W330 — Separate paired base cores from backbone accommodation
+
+**Source-bound design audit, 30 November 2026; no coordinates or native forces.**
+W329 qualifies two local rigid directions but W328 shows why that fixed-axis
+family cannot supply the required finite torsion correction. Before adding
+parameters, inspect all four named canonical residues in the authenticated W304
+capture. The existing two-residue `prepare_coupled_sugars` contract does not
+cover the partners A16/A8 and must not be relabelled to admit them.
+
+| Proposed part | Atoms | Future role |
+| --- | ---: | --- |
+| D7/A16 paired nucleobases plus their two C1′ atoms | 21 | One proper rigid body |
+| C8/A8 paired nucleobases plus their two C1′ atoms | 21 | One proper rigid body |
+| Remaining sugars/backbone, including C8 P/OP1/OP2 | 31 | Explicit Cartesian accommodation |
+| D7, A16 and A8 P/OP1/OP2 | 9 | Additional held outer phosphate anchors |
+| All atoms outside the original 82-atom region | 780 | Held, including the four neighbouring pairs |
+
+Thus at most 73 atoms are potentially mobile and 789 remain held. Two six-parameter
+rigid bodies plus 31 Cartesian atoms give 105 nominal parameters, not 246 independent
+Cartesian coordinates. This is a proposed family, not a fitted model or a newly
+admitted scope. Each rigid body retains its original image operator; no new
+partner inference or altered chemical identity is introduced.
+
+**What stays intact by construction:** the complete native C1-dependent monomer
+plane for each residue lies inside its rigid core. Both source paired planes and
+all five hydrogen-bond distance restraints are internal to those two cores. A
+proper rigid transformation preserves their distances and relative geometry,
+including any original defects. This preserves existing pair geometry; it does
+not establish ideal pairing or repair an imperfect source.
+
+**What must still be solved:** eight covalent C1′–C2′/O4′ joins link the rigid
+cores to flexible sugar atoms. Six flexible-to-held phosphate attachments remain:
+three held P–moving O5′ bonds and three moving O3′–held P bonds. Three incoming
+O3′–P joins are entirely fixed by the extra anchors. Twelve signed sugar centres
+and all six original, asymmetric stack-plane declarations remain explicit
+obligations during any future motion. Presence of these restraints is not proof
+that a finite closure exists. Both registered crystal junctions remain recorded;
+the second connection stays outside the moving partition.
+
+**Ownership check:** the captured same-image bond array includes 94 covalent
+restraints and 5 base-pair distance restraints. Their origin labels are checked
+against the installed Phenix 2.2.1-6174 registry (0 covalent, 2 hydrogen bonds),
+without creating a geometry manager. Do not count all bond-array entries as
+covalent chemistry. The first read-only draft used an incorrect ledger key and
+stopped; the first successful partition used an overly broad bond-context label.
+Both are retained; `partition-v2.json` is the corrected authoritative report.
+
+**Validation:** 135 source checks and 15 independent cold checks pass against the
+qualified W324 installation. Inputs and captures retain their checksums. Local
+NASolve anchor `branch-artifacts/willow/w330-four-residue-accommodation/` retains
+criteria, final partition, origin metadata, cold readback, `validation.json` and
+draft history. Producers remain under the usual ignored runners directory.
+No model or raw scientific artifacts are committed; no repeated full suite.
+
+**Next implementation boundary:** compose existing `TaperedMotion` and
+`CoordinateMask` arithmetic over disjoint explicit parts, with an exact gradient
+pullback and source/order/cap checks. No new optimizer, chemistry inference or
+native-admission change belongs in that patch. Before any finite trial, this
+specific family needs its own native derivative and returned-geometry qualification
+under both registered groups. W329's two qualified directions do not cover it.
