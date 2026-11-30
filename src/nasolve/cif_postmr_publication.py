@@ -50,10 +50,14 @@ def _payload(run, report, checked, exact, *, created, previous_report_sha256, fi
     request = read_record(checked.request_directory/'request.json')
     config = request['configuration']
     if 'registered_backbone' in config:
+        from .cif_complete_request import _check_registered_chemistry
         from .cif_registered_topology import publication_topology
+        _need('model_context' not in config, 'Select one preparation context owner')
+        sites = config.get('controls', {}).get('sites', {})
+        _check_registered_chemistry(report, any('phosphorothioate_reaction' in site for site in sites.values()))
         topology = publication_topology(run, checked, exact, config)
     else:
-        topology = prepared_model_topology(config['model_context'])
+        topology = prepared_model_topology(config['model_context'], model=checked.request_directory/'inputs/model.pdb')
     _need(_intent(report) == topology['intent'],
           'Run chemical intent differs from the checked preparation')
     inputs = report.get('inputs')
@@ -388,6 +392,9 @@ def _check_new_mutation_intent(run, report, request, exact, *, fitted_site=None)
     construction = verified['report']
     original = request/'inputs/construction'/construction['inputs']['reference_model']['path']
     choices = {}
+    if 'phosphorothioates' in verified:
+        choices['sulfur_targets'] = {site: code for code, row in verified['phosphorothioates'].items()
+                                     for site in row['hands']}
     if 'furanose_substitution' in verified:
         sugar = verified['furanose_substitution']
         _need(not sugar.get('unfitted_pairing_edge_seed') or (fitted_site is not None and fitted_site == sugar['context']['site']),

@@ -1,6 +1,6 @@
 # CIF Doctor completion queue
 
-Updated 28 November 2026, during the fifth-site phosphorothioate tests. Use this queue to choose the next experiment, the [handoff](development-handoff.md)
+Updated 30 November 2026, after the five-site diffraction run. Use this queue to choose the next experiment, the [handoff](development-handoff.md)
 to resume it, and the [capability table](cif-doctor.md#current-capability-boundary) for supported chemistry. The [historical index](history/README.md#november-26-cedar-roadmap-audit) preserves the exact earlier
 queue, measurements and decisions.
 
@@ -11,7 +11,7 @@ selected after ReadySet, and what Phenix actually refines. The ordinary checked 
 delivers the chosen model and restraints. The main scientific gap is deciding when a
 corrected chemical definition gives acceptable geometry in the returned structure. In the
 PDU controls, switching the diffraction score reversed the local pull on the methyl tip.
-Four substitutions from one mutation card have completed ordinary five-cycle refinement. The fifth, an internal phosphorothioate, retained its sugar and both backbone links in one diagnostic diffraction cycle. The normal preparation still needs to bind the chemical definition, its explicit links and the requested sulfur side to the selected model. Keep the four-site checkpoint as parent. [Original blueprint](https://github.com/vecchioni-lab/NASolve/blob/ef83f1b3741f8de2ad074114183ec243ab9b3d2a/docs/cif-restraint-audit-methods.md).
+Five substitutions from one mutation card have completed ordinary five-cycle refinement against the unmodified host data. The D:4 phosphorothioate retained its sulfur side and both backbone links. A contact with the D:5 phosphate persists. ReadySet now writes the complete five-component dictionary using the linking class from the chemical source. The selected ReadySet route and the checked fallback returned identical coordinates after five cycles. SJO's original phosphate names lose the native angles and torsions at both strand junctions. Mapping the two retained oxygens restores those forces and changes the sugar restraints. Its local placement and sugar geometry remain under review. Preserve the prior four-site control. [Original blueprint](https://github.com/vecchioni-lab/NASolve/blob/ef83f1b3741f8de2ad074114183ec243ab9b3d2a/docs/cif-restraint-audit-methods.md).
 
 | Job | In laboratory terms | What still closes it |
 | --- | --- | --- |
@@ -48,7 +48,7 @@ Four substitutions from one mutation card have completed ordinary five-cycle ref
    verified starting values during ordinary construction. Two sites passed a fresh
    five-cycle run with three of 50 pair distances still outside three widths.
    Resolve the linked OP2 chemistry separately before promoting the panel.
-   C618–C619 completed ordinary three-site construction with and without a saved 6MZ dictionary and checked the five-cycle return. C624 placed the fourth substitution with a different sugar attachment. Five cycles retained its pairing edge, both phosphate links and appropriate ring geometry. C637–C640 repeated ordinary construction from a cold start, fitted the fourth sugar, checked the effective restraints, and carried the fitted checkpoint through ordinary diffraction refinement. C641 automated acquisition of the fitted candidate’s native reading. C642 combined the stages in ordinary checked PostMR and reproduced the exact refinement inputs. C645–C646 measured the fifth sulfur site and compared two matched one-cycle diffraction returns. Bind the exact link force sources and their native readback before the first ordinary five-site run. The four pseudouridine attachment corrections ship in NARestraints 1.1.4. Record what was constructed, what Phenix kept after
+   C618–C619 completed ordinary three-site construction with and without a saved 6MZ dictionary and checked the five-cycle return. C624 placed the fourth substitution with a different sugar attachment. Five cycles retained its pairing edge, both phosphate links and appropriate ring geometry. C637–C640 repeated ordinary construction from a cold start, fitted the fourth sugar, checked the effective restraints, and carried the fitted checkpoint through ordinary diffraction refinement. C641 automated acquisition of the fitted candidate’s native reading. C642 combined the stages in ordinary checked PostMR and reproduced the exact refinement inputs. C645–C650 measured the fifth sulfur site, bound its two link definitions and checked the active forces before and after refinement. A source-built sulfur model completed five diagnostic cycles beside its unchanged DA control. C651 carries the same declaration through ordinary construction and checkpoint inspection. A real five-site card produced the expected model and restraint set. Check its local sugar fit and five-cycle diffraction return before extending the panel. The four pseudouridine attachment corrections ship in NARestraints 1.1.4. Record what was constructed, what Phenix kept after
    refinement, and which sites require review. The known 13-change scaffold and the
    unfamiliar panel answer different questions. [Mixed-scaffold criteria](#q07--one-mixed-scaffold-ordinary-acceptance-run).
 3. **Join the branches on a returned molecule.** Willow/Pine owns strand identity, residue
@@ -1004,6 +1004,24 @@ The two public crystals provide a check on real sulfur. We omitted the nonbridgi
 
 C647 reopened the actual AS ReadySet output through the existing PostMR check. Both the single-component and combined dictionaries were quarantined. They put C1′, C3′ and C4′ under a tight plane and labelled three sugar bonds aromatic. The ordinary source-preserving builder qualified an isolated AS in one fresh attempt. Phenix verified its declared geometry in two fixed-coordinate reads. On the 860-atom scaffold with the two explicit links, that dictionary restored signed restraints at all three sugar centres and targeted C2′–C3′ at 1.529 Å. It still expected OP3 and targeted P–S at 1.868 Å and P–OP1 at 1.572 Å. The linked monoanion comparison targeted 1.949 and 1.509 Å respectively. All 193 supplied restraints and all 3,598 geometry terms outside D:4 were identical. Ordinary linked preparation correctly requested a standard nonbridging oxygen at OP2. Reuse the working sugar check and acquisition. The missing operation is to describe the sulfur side, retained oxygen, leaving oxygen and internal phosphate charge from the source and site, then verify both explicit links in Phenix. This comparison kept all coordinates fixed.
 
+C648–C650 carried the internal sulfur through explicit site preparation and tested it on the four-site host. AS and PST have different leaving-oxygen labels. Both are resolved from the source, preserving three sugar hands, the ordinary internucleotide bonds and the minus-one internal charge. GS has different sulfur chemistry. SC's numerical dictionary names an unbonded base C2 in a sugar torsion. Both require review. On the saved faulty AS fit, C1′ retained the expected sign with only 2.2% of its reference volume. The site check caught the flattened sugar. Its current screening floor is half the source-matched volume for this deoxy reaction.
+
+The five-component, 860-atom preparation bound both named flanks of D:4 and reopened after relocation. Phenix 2.2.1-6174 passed 80 native mechanics checks. Across the baseline and internal dictionaries, its intended phosphorus volume changed from 3.160 to 3.242 Å³. Each value follows independently from the three bonded lengths and three intervening angles; the sulfur side and restraint weight stayed the same. Phenix read the numerical component as NON-POLYMER with undetermined native class. The source specifies DNA LINKING and the two links carry strand connectivity. All five native formal-charge readings were unavailable. The existing policy permits a separate diagnostic refinement with those readings explicitly unresolved.
+
+One diagnostic macrocycle using the whole internal AS dictionary preserved the 38 backbone connections, 50 pair distances and all 14 applied link forces at entrance and return. D:4 finished with P–S 1.930 Å, O3′–P bonds of 1.584 and 1.602 Å, sugar C2′–C3′ 1.519 Å, and paired-base contacts of 2.92 and 2.79 Å. Rwork/Rfree were 0.2275/0.2325; unmodified DA on the same host data gave 0.2270/0.2311. All 125 held-out reflections kept their original assignment. These are host-data mechanics controls. The ordinary mutation card still needs to declare and construct the fifth sulfur site and carry its exact links through five cycles.
+
+A separate five-cycle test built the sulfur position directly from the four-site parent. On the two nonbridging P–O directions, only one placement gave the signed hand specified by the incoming link. Extending that direction to the sourced P–S target of 1.949 Å preserved all 839 atoms outside D:4, the rest of its sugar and base, and all starting occupancies and B factors. Swapping the host OP1 and OP2 names gave the identical output file. Selecting the opposite hand moved sulfur to the other side and the positive-hand link correctly rejected it.
+
+In five complete Phenix 2.2.1-6174 cycles, P–S finished at 1.946 Å and the flanking O3′–P bonds at 1.610 and 1.613 Å. The D:4 sugar C2′–C3′ finished at 1.528 Å and the two base-pair distances at 2.91 and 2.80 Å. All 19 monitored sugar centres kept their hand and at least 90% of their starting chiral volume. Both arms retained 38 backbone bonds, 50 supplied distances, six protected D:1 phosphate angles and 57 plane parallels. The sulfur model retained both explicit bonds, eight angles, three torsions and one signed phosphorus restraint at entrance and return. One contact between D:4 C2′ and D:5 OP2 remained in both final models. Against the original host data, Rwork/Rfree were 0.2307/0.2379 with sulfur and 0.2334/0.2388 with DA. All 2,267 work/test assignments agreed, including the 125 held out. The data contain ordinary DNA at this site. Keep the existing four-site checkpoint selected.
+
+A comparison with the previously measured crystals leaves one numerical question open. Phenix kept the nonbridging O–P–S target at 116.65° with a width of 1.50°. The angle measured 118.94° at entrance and 117.49° in the returned coordinates. At the four 5JLW/5JLX sites from one study it measures 124.0–124.8°. At six sites in the independent 1D97 duplex it spans 110.5–121.7°. The successful hand and backbone tests qualify the mechanics. Establishing a transferable angle or restraint width still needs independent sulfur data.
+
+C651 ran the five-site mutation card through fresh molecular replacement (TFZ 17.1, LLG 359), checked PostMR and five Phenix 2.2.1-6174 diffraction cycles. A local sugar fit moved 21 UY1 atoms and held 839 other atoms fixed. ReadySet's combined dictionary writer stopped on a missing component type. Independent fixed-coordinate Phenix interpretation verified the fallback files before refinement. The resulting D:4 P–S measured 1.939 Å and its two O3′–P links measured 1.601 and 1.612 Å. The nonbridging O–P–S angle was 117.5°. Both geometry files contained the two specified link bonds, eight angles, three torsions and one signed phosphorus term, alongside 38 backbone links, 50 supplied distances and 57 pair-plane parallels. The returned model retained all 19 monitored sugar hands and the six protected D:1 angles. Rwork/Rfree were 0.2282/0.2346 on the same 2,267 reflections, including all 125 original test assignments. D:4 C2′ remained 2.895 Å from D:5 OP2. The host experiment contains ordinary DNA at D:4. Sulfur at a symmetry cut, a transferable sulfur angle or torsion weight, and automatic absolute Rp/Sp assignment remain open.
+
+With released NARestraints 1.1.4, a separate cold run used only D:4 phosphorothioate on the 42-residue DNA host. Molecular replacement, checked ReadySet and one Phenix diffraction cycle returned the requested phosphorus hand and all 14 sulfur-link restraints. All 38 backbone links, 50 pair distances, 57 pairs of planes and the 125 test reflections survived. P–S finished at 1.909 Å against 1.949 ± 0.020 Å. Three local contacts still exceed 0.4 Å of overlap. This qualifies the ordinary single-substitution path on the released compiler.
+
+The proposed sixth substitution is SJO at C:9, opposite 5MC A:7. Three native readings compared an ordinary DG control and two spellings of SJO on fixed coordinates. Both SJO dictionaries preserved the same atoms, SJO sugar hand and three base-pair contacts. With source names O1 and O2P, Phenix found both O3′–P bonds but supplied zero cross-link angles or torsions. Assigning OP1 and OP2 to those same two retained atoms restored four angles and three torsions at each junction and changed the native monomer assignment to RNA with the 3′-endo table. One phosphate oxygen explicitly retains its proton in this source projection. The two methyl carbons approach the neighbours at 2.35 and 2.37 Å. Check the sugar forces on the linked host and test local placement before putting a sixth substitution through diffraction. The other 41 residues kept all 3,590 bystander geometry restraints in the three readings.
+
 C595 uses the published NARestraints workbook and loader together. A fresh
 Cedar installation follows the latest stable package. The environment check
 can compare versions or run offline. Numbered release archives and workbook
@@ -1773,6 +1791,29 @@ never let a whitelist waive unrelated chemistry checks. Ask for scientific inten
 only after available evidence and proven usable fallbacks cannot settle it.
 
 ### Q14 — Recover missing challenges and calibrate scientific findings
+
+The first archive pilot covered 57 modified sites in six entries from five
+studies. The chemistry-only screen nominated two sites. Both exact measurements
+were already flagged in the deposited validation reports. In 6JV5 A5 an ordinary
+local Phenix fit restored the 5-methylcytosine substituent bond from 1.391 Å to
+1.504 Å. The independent small-molecule reference is 1.50 ± 0.02 Å. Providing
+that extra target gave 1.499 Å and the same reported Rwork/Rfree. In 3P4A D414
+the 2′-fluorine has strong working-set omit density near its deposited position.
+Moving the sugar group improved the flagged angle while worsening two other sugar
+angles and slightly lowering the local map correlation. Retain that site for
+review. The screened moieties in 8PFQ and 4C5X and both sulfur-side controls in
+5JLW/5JLX warranted no coordinate change. Forty-eight sites came from 3P4A.
+The next archive trial should test whether the audit adds information beyond
+wwPDB and routine local refinement in a new study. Keep the original Free-R
+assignments, sound-site controls and the option to leave an unusual site alone.
+[6JV5](https://www.rcsb.org/structure/6JV5) · [3P4A](https://www.rcsb.org/structure/3P4A).
+
+Pair reassignment needs a separate pilot with the lab's topology program.
+Record the atoms, interacting edges, relative orientation and crystal image
+before assigning a Saenger class where one applies. Include independently
+annotated noncanonical pairs, modified donors and acceptors, and ambiguous
+low-resolution contacts. Preserve the deposited pairing whenever alternatives
+remain unresolved. [Leontis and Westhof, geometric classification](https://pubmed.ncbi.nlm.nih.gov/11345429/).
 
 **Open; separate tasks with explicit evidence availability.** The original
 8RO/DE and failed 1AP artifacts remain unclosed historical-source questions.

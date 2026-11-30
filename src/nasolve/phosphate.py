@@ -178,16 +178,18 @@ def _atoms(lines: list[str]) -> list[_Atom]:
     return result
 
 
-def _one(atoms: list[_Atom], name: str, site: str) -> _Atom:
-    matches = [a for a in atoms if a.name == name]
+def _one(atoms: list[_Atom], name: str, site: str, *, source_element: str | None = None) -> _Atom:
+    # A bound component supplies exact written names and elements. The ordinary
+    # oxygen reader still recognizes its historical PDB aliases.
+    matches = [a for a in atoms if (a.line[12:16].strip() if source_element else a.name) == name]
     if len(matches) != 1:
         raise PhosphateError(f"Phosphate {site}: expected one {name}, found {len(matches)}")
     atom = matches[0]
     if atom.line[16:17].strip():
         raise PhosphateError(f"Phosphate {site}: ambiguous alternate conformation for {name}")
     element = atom.line[76:78].strip().upper()
-    expected = "P" if name == "P" else "O"
-    if element and element != expected:
+    expected = source_element or ("P" if name == "P" else "O")
+    if (element or source_element) and element != expected:
         raise PhosphateError(f"Phosphate {site}: {name} has element {element}, expected {expected}")
     return atom
 
@@ -294,6 +296,7 @@ def _process_phosphates(
     inspect_sites: tuple[str, ...] = (),
     allow_op3_sites: tuple[str, ...] = (),
     passthrough_sites: tuple[str, ...] = (),
+    phosphorothioates: Mapping | None = None,
 ) -> dict[str, object]:
     """Remove only OP3/O3P with a verified incoming nucleotide O3'-P link.
 
@@ -309,13 +312,39 @@ def _process_phosphates(
         )
     if destination is not None and source.resolve() == destination.resolve():
         raise PhosphateError("Phosphate cleanup requires a separate output; preserve the raw model")
-    lines = source.read_text(encoding="utf-8").splitlines(keepends=True)
+    if phosphorothioates is not None and not isinstance(phosphorothioates, Mapping):
+        raise PhosphateError("Require phosphorothioate declarations keyed by component")
+    data = source.read_bytes()
+    input_sha256 = sha256(data).hexdigest()
+    # Match the historical text reader's universal newlines for ordinary models.
+    model_text = data.decode("utf-8")
+    if not phosphorothioates:
+        model_text = model_text.replace("\r\n", "\n").replace("\r", "\n")
+    lines = model_text.splitlines(keepends=True)
     atoms = _atoms(lines)
+    sulfur_sites = {}
+    chemical_digests = {}
+    if phosphorothioates:
+        from .cif_phosphorothioate_audit import (
+            check_declared_contacts, check_phosphate_neighbors, checked_sites, sulfur_measurement,
+        )
+        if passthrough:
+            raise PhosphateError("A source-bound phosphorothioate audit cannot skip experimental passthrough sites")
+        if destination is not None and destination.exists() and any(
+                path is not None and destination.samefile(path) for path in (source, reference_model)):
+            raise PhosphateError("Phosphate cleanup requires an output separate from its coordinate inputs")
+        sulfur_sites, chemical_digests = checked_sites(source, phosphorothioates, input_sha256, destination=destination)
+        if allowed & sulfur_sites.keys():
+            raise PhosphateError("An internal phosphorothioate conflicts with a declared terminal OP3 site")
+        check_declared_contacts(sulfur_sites, atoms, _MAX_PO)
     groups: dict[tuple[int, int, str, str], list[_Atom]] = defaultdict(list)
     for atom in atoms:
         groups[atom.key].append(atom)
     sugar_names = {"C1'", "C2'", "C3'", "C4'", "C5'", "O3'", "O4'", "O5'"}
     requested = set(check_sites) | set(inspect_sites) | allowed
+    if sulfur_sites:
+        # Every other phosphorus must still satisfy its ordinary chemistry.
+        requested.update(a.site for a in atoms if a.name in {"P", "OP1", "OP2", "OP3"})
     targets = [
         group for group in groups.values()
         if group[0].site not in passthrough
@@ -327,11 +356,14 @@ def _process_phosphates(
     missing_sites = set(check_sites) - {group[0].site for group in targets}
     if missing_sites:
         raise PhosphateError("Previously repaired phosphate site disappeared: " + ", ".join(sorted(missing_sites)))
-    reference = _atoms(reference_model.read_text(encoding="utf-8").splitlines(keepends=True)) if reference_model else []
+    reference_data = reference_model.read_bytes() if reference_model else None
+    reference = _atoms(reference_data.decode("utf-8").splitlines(keepends=True)) if reference_data else []
+    if sulfur_sites and reference_model:
+        check_declared_contacts(sulfur_sites, reference, _MAX_PO)
     report: dict[str, object] = {"removed": [], "retained": [], "checked": [],
         "connectivity_distance_range_angstrom": [_MIN_PO, _MAX_PO],
         "angle_range_degrees": [60., 160.],
-        "input_sha256": sha256(source.read_bytes()).hexdigest(),
+        "input_sha256": input_sha256,
         "mode": "op3-explicit-opt-in-v1",
         "allow_op3_sites": list(allow_op3_sites),
         "experimental_passthrough_sites": sorted(passthrough),
@@ -341,6 +373,7 @@ def _process_phosphates(
         ]}
     removed_atoms = []
     unverified_incoming = []
+    phosphorus_neighbors = {}
     seen_sites: set[str] = set()
     for group in targets:
         site = group[0].site
@@ -350,9 +383,16 @@ def _process_phosphates(
         if len({a.name for a in group} & sugar_names) < 2:
             raise PhosphateError(f"Phosphate {site}: OP3 or its request is not on an identifiable nucleotide")
         p = _one(group, "P", site)
-        oxygen_names = ("OP1", "OP2", "O5'")
-        oxygens = [_one(group, n, site) for n in oxygen_names]
-        extra = _one(group, "OP3", site) if any(a.name == "OP3" for a in group) else None
+        witness = sulfur_sites.get(site)
+        sulfur = extra = None
+        if witness:
+            roles = witness["chemistry"]["roles"]
+            oxygens = [_one(group, roles[k], site, source_element="O")
+                       for k in ("retained_oxygen", "carbon_linked_oxygen")]
+            sulfur = _one(group, roles["sulfur"], site, source_element="S")
+        else:
+            oxygens = [_one(group, n, site) for n in ("OP1", "OP2", "O5'")]
+            extra = _one(group, "OP3", site) if any(a.name == "OP3" for a in group) else None
         incoming = _incoming(p, atoms)
         reference_p = [a for a in reference if a.site == site and a.name == "P"]
         if len(reference_p) > 1:
@@ -385,22 +425,28 @@ def _process_phosphates(
             oxygens.append(incoming)
         elif extra is not None:
             oxygens.append(extra)
+        if sulfur_sites:
+            # Include a confirmed departing OP3 until its ordinary cleanup.
+            phosphorus_neighbors[p] = {a for a in (*oxygens, sulfur, extra) if a is not None}
         lengths = {}
         for oxygen in oxygens:
             length = dist(p.xyz, oxygen.xyz)
-            label = f"{oxygen.site}/{oxygen.name}"
+            name = oxygen.line[12:16].strip() if witness else oxygen.name
             if not _MIN_PO <= length <= _MAX_PO:
                 raise PhosphateError(f"Phosphate {site}: implausible P-{oxygen.name} distance {length:.3f} A")
-            lengths[label] = round(length, 4)
-        angles = {}
-        for first, second in combinations(oxygens, 2):
+            lengths[f"{oxygen.site}/{name}"] = round(length, 4)
+        angles, sulfur_angles = {}, {}
+        for first, second in combinations([*oxygens, sulfur] if sulfur else oxygens, 2):
             u = tuple(x - y for x, y in zip(first.xyz, p.xyz))
             v = tuple(x - y for x, y in zip(second.xyz, p.xyz))
             cosine = sum(x * y for x, y in zip(u, v)) / (dist(first.xyz, p.xyz) * dist(second.xyz, p.xyz))
             angle = degrees(acos(max(-1., min(1., cosine))))
             if not 60. <= angle <= 160.:
                 raise PhosphateError(f"Phosphate {site}: implausible {first.name}-P-{second.name} angle {angle:.1f} degrees")
-            angles[f"{first.site}/{first.name}-P-{second.site}/{second.name}"] = round(angle, 2)
+            measured = sulfur_angles if second == sulfur else angles
+            first_name = first.line[12:16].strip() if witness else first.name
+            second_name = second.line[12:16].strip() if witness else second.name
+            measured[f"{first.site}/{first_name}-P-{second.site}/{second_name}"] = round(angle, 2)
         outgoing_site = None
         own_o3 = [a for a in group if a.name == "O3'"]
         if own_o3:
@@ -412,12 +458,16 @@ def _process_phosphates(
                 raise PhosphateError(f"Phosphate {site}: ambiguous outgoing O3'-P connection")
             if outgoing:
                 outgoing_site = outgoing[0].site
-        if site in inspect_sites and incoming is None and extra is None:
+        if (site in inspect_sites or sulfur_sites) and incoming is None and extra is None:
             # An open incoming bond does not excuse the three local oxygens or the outgoing link.
             unverified_incoming.append(site)
         details = {"site": site, "residue": p.line[17:20].strip(),
             "incoming_site": incoming.site if incoming else None, "outgoing_site": outgoing_site,
             "p_o_distances_angstrom": lengths, "o_p_o_angles_degrees": angles}
+        if witness:
+            if details["incoming_site"] != witness["incoming_site"] or outgoing_site != witness["outgoing_site"]:
+                raise PhosphateError(f"Phosphate {site}: written strand connections differ from its declared flanks")
+            details.update(sulfur_measurement(p, sulfur, witness), o_p_s_angles_degrees=sulfur_angles)
         report["checked"].append(details)
         if extra is not None and incoming is not None:
             removed_atoms.append(extra)
@@ -426,6 +476,13 @@ def _process_phosphates(
         elif extra is not None:
             report["retained"].append({**details, "atom": extra.line[12:16].strip(),
                 "reason": "explicitly-requested-unlinked-phosphate"})
+    if sulfur_sites:
+        check_phosphate_neighbors(sulfur_sites, atoms, lines, phosphorus_neighbors, _MAX_PO)
+        changed_chemistry = any(sha256(path.read_bytes()).hexdigest() != digest
+                                for path, digest in chemical_digests.items())
+        if (changed_chemistry or source.read_bytes() != data
+                or (reference_model and reference_model.read_bytes() != reference_data)):
+            raise PhosphateError("A model, chemical source or link changed during the phosphorothioate audit")
     if unverified_incoming:
         raise UnverifiedIncomingPhosphate(unverified_incoming, report)
     removed_indices = {a.index for a in removed_atoms}
@@ -461,7 +518,10 @@ def _process_phosphates(
         output.append(line)
     cleaned = "".join(output)
     if destination is not None:
-        destination.write_text(cleaned, encoding="utf-8")
+        if sulfur_sites:
+            destination.write_bytes(cleaned.encode("utf-8"))
+        else:
+            destination.write_text(cleaned, encoding="utf-8")
     report["output_sha256"] = sha256(cleaned.encode("utf-8")).hexdigest()
     return report
 
@@ -469,17 +529,19 @@ def _process_phosphates(
 def sanitize_phosphates(
     source: Path, destination: Path, *, reference_model: Path | None = None,
     check_sites: tuple[str, ...] = (), allow_op3_sites: tuple[str, ...] = (),
-    passthrough_sites: tuple[str, ...] = (),
+    passthrough_sites: tuple[str, ...] = (), phosphorothioates: Mapping | None = None,
 ) -> dict[str, object]:
     """Remove verified internal extras; retain terminal OP3 only with consent.
 
     Unrequested unlinked OP3 stops preparation, rather than deleting an oxygen
     and pretending an incomplete phosphate is sound. Raw inputs are preserved.
+    Supplying phosphorothioates checks the entire mixed phosphate inventory,
+    both occupied flanks and the separately declared hand before writing.
     """
     return _process_phosphates(
         source, destination, reference_model=reference_model,
         check_sites=check_sites, allow_op3_sites=allow_op3_sites,
-        passthrough_sites=passthrough_sites,
+        passthrough_sites=passthrough_sites, phosphorothioates=phosphorothioates,
     )
 
 
@@ -487,12 +549,18 @@ def audit_phosphates(
     source: Path, *, allow_op3_sites: tuple[str, ...] = (),
     inspect_sites: tuple[str, ...] = (), check_sites: tuple[str, ...] = (),
     reference_model: Path | None = None, passthrough_sites: tuple[str, ...] = (),
+    phosphorothioates: Mapping | None = None,
 ) -> dict[str, object]:
-    """Read-only gate: a model needing cleanup is not checkpoint-ready."""
+    """Audit a model before using it as a checkpoint.
+
+    Each optional phosphorothioate component supplies its chemical source,
+    numerical reference, internal contexts, ordered hands and link CIF/PHIL
+    pairs. The report keeps P–S measurements separate from P–O measurements.
+    """
     result = _process_phosphates(
         source, None, allow_op3_sites=allow_op3_sites,
         inspect_sites=inspect_sites, check_sites=check_sites,
-        reference_model=reference_model, passthrough_sites=passthrough_sites,
+        reference_model=reference_model, passthrough_sites=passthrough_sites, phosphorothioates=phosphorothioates,
     )
     if result["removed"]:
         sites = ", ".join(row["site"] for row in result["removed"])

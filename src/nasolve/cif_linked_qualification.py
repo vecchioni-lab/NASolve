@@ -83,8 +83,12 @@ def site_definition_checks(linked: dict, preparations: list[dict]) -> list[dict]
             classification = {}
             if 'expected_native_group' in expected or 'expected_native_classification' in expected:
                 source_class = expected.get('expected_native_classification')
-                matches = (matches and 'expected_native_group' in expected
-                           and group in ('DNA','RNA','non-polymer') and source_class in ('DNA','RNA')
+                from .cif_phosphorothioate_sites import POLICY_ID as sulfur_policy
+                known_class = group in ('DNA','RNA','non-polymer') and source_class in ('DNA','RNA')
+                if preparation.get('policy_id') == sulfur_policy:
+                    known_class = (expected.get('source_polymer_type') == 'DNA LINKING'
+                                   and group.upper() == 'NON-POLYMER' and source_class == 'undetermined')
+                matches = (matches and 'expected_native_group' in expected and known_class
                            and observed_class == {'status':'RECORDED','value':source_class})
                 classification['expected_native_classification'] = source_class
             check('effective-site-polymer-group:'+site,matches,expected=group,observed=metadata.get('group'),

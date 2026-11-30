@@ -342,6 +342,22 @@ def build_parser() -> argparse.ArgumentParser:
     sulfur_links.add_argument("--max-step", type=float, default=2.2, metavar="ANGSTROMS",
                              help="longest incoming O3′–P bond for measuring the hand (default 2.2 Å)")
     sulfur_links.add_argument("--json", action="store_true", help="include atom roles, crystal images, four lengths and six angles")
+    sulfur_component = cif_sub.add_parser("prepare-phosphorothioate",
+        help="write a candidate internal deoxy phosphorothioate dictionary from two explicit chemical sources")
+    sulfur_component.add_argument("source", type=Path, help="CCD definition with declared leaving atoms")
+    sulfur_component.add_argument("reference", type=Path, help="numerical dictionary for the same component's dianionic free monomer")
+    sulfur_component.add_argument("--code", required=True, help="exact component ID shared by both dictionaries")
+    sulfur_component.add_argument("--output", type=Path, required=True, help="new component CIF for the internal monoanion")
+    sulfur_component.add_argument("--json", action="store_true", help="include charge, sugar chirality, retained phosphate targets and checksums")
+    link_forces = cif_sub.add_parser("link-restraints", help="check which restraints Phenix applied between two linked residues")
+    link_forces.add_argument("model", type=Path, metavar="PDB_OR_RUN", help="written PDB or numbered refinement run")
+    location = link_forces.add_mutually_exclusive_group(required=True)
+    location.add_argument("--geometry", type=Path, metavar="GEO", help="Phenix geometry written for this PDB")
+    location.add_argument("--checkpoint", help="use the recorded entrance and final geometry for this checkpoint")
+    link_forces.add_argument("--link", nargs=2, type=Path, action="append", required=True, metavar=("CIF", "PHIL"),
+                             help="link dictionary and its residue-selection PHIL; repeat for each link, using frozen paths in a run")
+    link_forces.add_argument("--preparation-model", type=Path, help="explicit entrance PDB for a standalone file comparison")
+    link_forces.add_argument("--json", action="store_true", help="include each requested and observed restraint and source checksum")
     deposition_geometry = cif_sub.add_parser("deposition-geometry", help="remeasure nucleic-acid bond and angle findings from a wwPDB validation CIF")
     deposition_geometry.add_argument("model", type=Path, help="exact coordinate mmCIF assessed by the report")
     deposition_geometry.add_argument("--validation", type=Path, required=True, help="matching wwPDB validation-data mmCIF")
@@ -2277,6 +2293,48 @@ def _cif_deposition_links(args: argparse.Namespace) -> int:
 
 def _cif_doctor(args: argparse.Namespace) -> int:
     """Offline assessment/preparation and explicitly requested native candidates."""
+    if args.cif_action == "prepare-phosphorothioate":
+        from .cif_internal_phosphorothioate import prepare_internal_phosphorothioate
+        try:
+            result = prepare_internal_phosphorothioate(args.source.expanduser(), args.reference.expanduser(), args.code,
+                                                       output=args.output.expanduser())
+        except (ValueError, OSError) as exc:
+            print(f"CIF Doctor: {exc}", file=sys.stderr)
+            return 1
+        if args.json:
+            print(json.dumps(result, indent=2, allow_nan=False))
+        elif result["status"] == "PREPARED":
+            print(f"Wrote the internal {args.code} dictionary to {args.output}.")
+            print("Both backbone links and the requested sulfur side still need to be checked on the model.")
+        else:
+            print("Review: " + " ".join(result["review_reasons"]))
+        return 0 if result["status"] == "PREPARED" else 2
+    if args.cif_action == "link-restraints":
+        from .refinement_link_inspection import inspect_link_restraints
+        try:
+            result = inspect_link_restraints(args.model, args.link, geometry=args.geometry, checkpoint=args.checkpoint,
+                                             preparation_model=args.preparation_model)
+        except (OSError, ValueError, RuntimeError) as exc:
+            print(f"CIF Doctor: {exc}", file=sys.stderr)
+            return 1
+        if args.json:
+            print(json.dumps(result, indent=2, allow_nan=False))
+        else:
+            for stage, forces in result["stages"].items():
+                if forces is None:
+                    continue
+                matched = sum(forces["matched_counts"].values())
+                requested = sum(forces["expected_counts"].values())
+                consistent = sum(forces["numerically_consistent_counts"].values())
+                print(f"{stage.capitalize()} verified the source and values for {matched} of {requested} link restraints.")
+                if consistent != matched:
+                    print(f"The printed values agree for {consistent} of {requested} restraints.")
+                for reason in forces["review_reasons"]:
+                    print(reason)
+            for reason in result["review_reasons"]:
+                print(reason)
+            print(result["status"])
+        return 0 if result["status"] == "MATCH" else 2
     if args.cif_action == "sulfur-links":
         from .cif_sulfur_links import inspect_sulfur_links
         try:

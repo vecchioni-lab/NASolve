@@ -10,7 +10,7 @@ from contextlib import nullcontext
 from tempfile import TemporaryDirectory
 
 from .cif_acquisition_sources import _codes, freeze_acquisition_sources, read_acquisition_sources
-from .cif_complete_request import CAPTURE_ARTIFACT_POLICY, STAGED_ARTIFACT_POLICY, _LIMITS, _compiler_input, _compiler_references, _continuation_fields, _construction_input, initialize_dictionary_request
+from .cif_complete_request import CAPTURE_ARTIFACT_POLICY, STAGED_ARTIFACT_POLICY, _LIMITS, _check_registered_chemistry, _compiler_input, _compiler_references, _continuation_fields, _construction_input, initialize_dictionary_request
 from .cif_dictionary_sites import _consumer, _need, _read
 from .cif_generation_acquisition import generation_dictionary_options
 from .cif_acquisition_attempt import _generation_binding
@@ -23,7 +23,7 @@ from .cif_restraint_context import derive_restraint_context
 
 
 def initialize_postmr_dictionary_request(model, report, components, source_output, output, *,
-        consumer, ready_set_executable, supplementary_phils, data_root=None, continuation_options=None, literal_na_inputs=None, explicit_na_policy=None, frozen_sources=None, construction_inputs=None, automatic_plane_support=False, bond_targets=None, automatic_bond_targets=False, select_anionic_phosphate=False, reader_control_policy=None, source_ribose_workbook=None, select_native_rna_pucker=False, saved_connected_order_store=None, automatic_connected_order=False, registered_preparation=None, registered_execution_policy=None, **execution_limits):
+        consumer, ready_set_executable, supplementary_phils, data_root=None, continuation_options=None, literal_na_inputs=None, explicit_na_policy=None, frozen_sources=None, construction_inputs=None, automatic_plane_support=False, bond_targets=None, automatic_bond_targets=False, select_anionic_phosphate=False, reader_control_policy=None, source_ribose_workbook=None, select_native_rna_pucker=False, saved_connected_order_store=None, automatic_connected_order=False, registered_preparation=None, registered_execution_policy=None, phosphorothioates=None, **execution_limits):
     """Freeze ordinary sources and derived contexts for one existing request.
 
     Components specify code/generation and optional retained_snapshot,
@@ -160,11 +160,12 @@ def initialize_postmr_dictionary_request(model, report, components, source_outpu
           'PostMR request destinations overlap an input or installation')
     registered_input = None
     if registered_preparation is None:
-        model_context = derive_prepared_model_context(model, report, codes)
+        model_context = derive_prepared_model_context(model, report, codes, phosphorothioates=phosphorothioates)
     else:
         from .cif_registered_preparation_input import capture_registered_backbone
         _need(isinstance(registered_preparation,dict) and 'report' not in registered_preparation,
               'Registered preparation uses the explicit ordinary report intent')
+        _check_registered_chemistry(report, bool(phosphorothioates))
         registered_input = dict(registered_preparation,report=report)
         model_context = capture_registered_backbone(model,codes,registered_input)['view']
     restraint_context = derive_restraint_context(model, phils) if phils else None
@@ -178,14 +179,26 @@ def initialize_postmr_dictionary_request(model, report, components, source_outpu
     if frozen_sources is None:
         freeze_acquisition_sources(codes, sources, data_root=data_root,
                                    ready_set_executable=ready_set_executable)
-    if frozen_sources is not None or select_anionic_phosphate or source_ribose_workbook is not None or saved_connected_order_store is not None:
+    if frozen_sources is not None or select_anionic_phosphate or source_ribose_workbook is not None or saved_connected_order_store is not None or phosphorothioates:
         selected = read_acquisition_sources(sources)
         _need(selected['report']['components'] == codes,
               'Frozen source components differ from the complete prepared-model request')
+    if phosphorothioates:
+        from .cif_internal_phosphorothioate import SOURCE_TYPE_POLICY
+        for item in components:
+            code = item['code']
+            if code in phosphorothioates:
+                authority = phosphorothioates[code]
+                _need(_read(authority['source']) == _read(selected['sources'][code]['source']),
+                      'Prepared phosphorothioate chemical source differs from the selected dictionary: ' + code)
+                item['phosphorothioate_reaction'] = dict(reference=authority['reference'], hands=authority['hands'],
+                                                       links=authority['links'], component_type_policy=SOURCE_TYPE_POLICY)
     if select_anionic_phosphate:
         from .cif_anionic_phosphate import select_anionic_phosphate as select_state
         for item in components:
             code = item["code"]
+            if 'phosphorothioate_reaction' in item:
+                continue
             policy = select_state(selected["sources"][code]["source"], code, item["contexts"])
             if policy is not None:
                 item["phosphate_atom_policy"] = policy
@@ -195,7 +208,8 @@ def initialize_postmr_dictionary_request(model, report, components, source_outpu
         model_bytes = _read(model)
         _need(sha256(model_bytes).hexdigest() == model_context['model_sha256'], 'Prepared RNA model changed')
         for item in components:
-            if (any(item.get(k) is not None for k in ('furanose_reaction','terminal_resource','phosphate_atom_policy'))
+            if (any(item.get(k) is not None for k in ('furanose_reaction','phosphorothioate_reaction',
+                                                      'terminal_resource','phosphate_atom_policy'))
                     or not item['generation'].get('bond_representation_policy')):
                 continue
             code = item['code']

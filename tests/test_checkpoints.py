@@ -301,6 +301,37 @@ class CheckpointTests(unittest.TestCase):
             _, current_after, _ = list_checkpoints(run)
             self.assertEqual(current_after, record.checkpoint_id)
 
+    def test_paired_manual_import_keeps_both_files_after_relocation(self):
+        for model_name, mtz_name in (("observations", "observations"), ("map", "MAP")):
+            with self.subTest(model=model_name, mtz=mtz_name), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                author = root / "author"
+                run = make_checkpoint_run(author)
+                model = author / "editor" / model_name
+                mtz = author / "beamline" / mtz_name
+                model.parent.mkdir()
+                mtz.parent.mkdir()
+                model.write_text(pdb_record("ATOM", 1, "P", "DA", "A", 1) + "END\n")
+                mtz.write_bytes(b"replacement observations")
+                inputs = {role: (path.read_bytes(), file_sha256(path))
+                          for role, path in (("model", model), ("observations", mtz))}
+                imported = add_checkpoint(run, name="edited", model=model, reflections=mtz)
+
+                moved = root / "relocated"
+                run.parent.parent.rename(moved)
+                shutil.rmtree(author)
+                run = moved / "AutoMR" / run.name
+                self.assertEqual(select_checkpoint(run, "edited").checkpoint_id, imported.checkpoint_id)
+                _, registry = initialize_registry(run)
+                child = resolve_checkpoint(registry, "edited")
+                paths = inherited_paths(child, run)
+                self.assertNotEqual(paths["model"].parent, paths["observations"].parent)
+                for role, (data, digest) in inputs.items():
+                    self.assertEqual(paths[role].read_bytes(), data)
+                    self.assertEqual(child[role]["sha256"], digest)
+                    self.assertEqual(child[role]["anchor"], "run")
+                    self.assertEqual(child[role]["relative_path"], paths[role].relative_to(run.resolve()).as_posix())
+
     def test_manual_import_inherits_terminal_geometry_protection(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

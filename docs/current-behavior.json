@@ -47,6 +47,21 @@
       "guide": "docs/cif-doctor.md#measure-a-declared-phosphorothioate-link",
       "result": "Measures each explicitly linked phosphorothioate from its source atom roles and crystal image. Exit 2 identifies a site or source that needs review."
     },
+    "internal_phosphorothioate": {
+      "mode": "candidate",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve", "cif-doctor", "prepare-phosphorothioate", "SOURCE.cif", "REFERENCE.cif", "--code", "CODE", "--output", "NEW.cif", "--json"],
+      "guide": "docs/cif-doctor.md#prepare-an-internal-phosphorothioate",
+      "result": "Writes a fresh internal component. A mutation card can place it at a canonical deoxy site with an explicit signed phosphorus hand and two named same-image strand links. Inspection verifies the chemical sources, both link selections and every modeled polymer residue’s heavy-atom identity.",
+      "validation": "Released NARestraints 1.1.4 carried D:4 sulfur alone through checked preparation and one Phenix cycle on host DNA data. Five ordinary Phenix cycles on the same host data retained D:4 sulfur alongside four RNA modifications. The UY1 pairing used the NARestraints 1.1.5 candidate from upstream PR 8."
+    },
+    "native_link_restraints": {
+      "mode": "inspection",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve", "cif-doctor", "link-restraints", "RUN", "--checkpoint", "ID", "--link", "LINK.cif", "APPLY.phil", "--json"],
+      "guide": "docs/cif-doctor.md#check-which-link-restraints-phenix-used",
+      "result": "Checks each declared link against its input selections, written coordinates, native values and reported origin at the start and end of refinement."
+    },
     "whole_model_restraints": {
       "mode": "opt_in",
       "argv": ["nasolve", "postmr", "RUN", "--restraint-scope", "all"],

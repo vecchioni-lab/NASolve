@@ -15,6 +15,13 @@ from nasolve.campaign_records import write_record
 from nasolve.checkpoints import _file_reference
 
 
+def test_mixed_worker_keeps_its_qualified_path_resolver():
+    from nasolve.refinement_mixed_execution import _code
+
+    native_sources = _code()
+    assert "code/_nasolve_refinement/run_context.py" in native_sources
+
+
 def setup(tmp_path, monkeypatch):
     case, binding = fixture.setup(tmp_path, monkeypatch)
     monkeypatch.setattr(binding, '_phosphate_inputs', lambda *a:dict(
