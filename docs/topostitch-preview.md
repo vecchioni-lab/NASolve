@@ -5,6 +5,52 @@ window and terminal motion. It preserves the source model and fixed anchors.
 This is a controlled trial generator: it does not find the best placement, close
 an atomistic backbone, refine a model or recommend campaign adoption.
 
+## Compose rigid cores with flexible backbone coordinates (W331)
+
+`topostitch_partitioned_motion.PartitionedMotion` combines already declared rigid
+atom groups with explicitly listed flexible atoms. Its purpose is to preserve
+paired-base geometry while allowing sugar/backbone accommodation. It supplies
+coordinate arithmetic and derivatives only; it does not infer DNA pairing, grant
+chemical permission, find an optimum or qualify a finite repair.
+
+**Methods:** each rigid part is an existing `TaperedMotion` with unit weights on
+its atoms. Its parameters remain three rotation-vector components in degrees and
+three translations in Å. Flexible atoms contribute three Cartesian displacements
+in Å each. Parts must be disjoint and cover the outer `CoordinateMask` exactly;
+all parts share the complete reference coordinates, source digest and displacement
+cap. Parameter order is rigid-part order followed by flexible-index order;
+Cartesian output follows the independent outer-mask order. The pullback reuses
+the established SO(3) derivative for rigid parts and the identity Jacobian for
+flexible coordinates. Both motion and gradient evaluation enforce the same cap.
+
+All references are in one source ASU Cartesian frame. Existing image transport
+and the native objective must accumulate symmetry-contact forces into that frame
+before passing the complete masked gradient. Supplying separately imaged
+references is refused. A supplied source digest binds the caller's inputs; it is
+not independent authentication of a model or crystal frame.
+
+The W330 source audit suggests two 21-atom paired base/C1′ cores and 31 flexible
+backbone atoms, with nine outer phosphate atoms additionally held: 105 nominal
+parameters and 789 fixed atoms. That design is one potential consumer, not a
+built-in atom selection or general admission policy. Rigid motion preserves
+existing core defects as well as desirable geometry. Covalent joins, sugar
+hand/pucker, neighbouring stacks, contacts and diffraction still require their
+own qualification.
+
+**Compatibility and pipeline role:** this is an additive Python API in a separate
+module. Existing six-parameter `NativeMaskedObjective.evaluate_motion` and
+`run_native_motion_trial` continue to require `TaperedMotion` and refuse the new
+type. No native worker, saved request, CLI, artifact schema, optimizer, dependency
+or default changes. The next gate is source-specific native derivative checking
+with both registered connections active, before a bounded finite trial.
+
+**Evidence:** independent finite differences cover every mixed parameter at zero
+and nonzero rotation, with two explicit crystal-image contacts and a held atom.
+Tests preserve rigid-core distances and exact fixed coordinates, permute the outer
+mask order, and refuse overlap, incomplete coverage, frame/source/cap mismatch,
+non-unit weights, malformed forces and over-cap gradient calls. These are
+mathematical and interface checks, not a new Phenix refinement result.
+
 ## Release the two endpoint bases (W297)
 
 The schema-1 native phosphate request accepts

@@ -8,6 +8,13 @@ repository history.
 
 ## [Unreleased]
 
+- TopoStitch adds an explicit mathematical composition of disjoint rigid atom
+  groups and flexible Cartesian atoms, with shared source/order/displacement
+  checks and an analytical gradient pullback. It preserves fixed atoms and
+  existing refinement interfaces; chemical scope, symmetry-force qualification
+  and finite repair remain separate gates. No CLI, artifact schema, optimizer
+  or automatic model-selection behavior changes.
+
 - TopoStitch's read-only checkpoint inspector can observe supported checked
   histories in saved registry schemas 3–5 through Cedar's trusted reader, while
   preserving exact model, metadata and anchored input bindings. Motion/restart
