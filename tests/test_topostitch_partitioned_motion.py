@@ -109,3 +109,44 @@ def test_new_arithmetic_does_not_widen_existing_native_motion_admission():
     with pytest.raises(ValueError,match='source-bound TaperedMotion'):
         run_native_motion_trial(lambda p:None,m,initial_parameters=[0.]*18,
                                 max_iterations=1,max_optimizer_calls=1,max_evaluations=60)
+
+
+def test_bounded_ray_reaches_one_declared_scalar_target():
+    from nasolve.topostitch_partitioned_motion import continue_partitioned_ray
+    m=example();direction=[0.]*18;direction[2]=30.;direction[12]=.2
+    def angle(x):return math.degrees(math.atan2(x[1][1]-x[0][1],x[1][0]-x[0][0]))
+    result=continue_partitioned_ray(m,direction,angle,target_delta=5.,max_scale=.5,max_evaluations=20,value_tolerance=1e-8)
+    assert result['status']=='TARGET_REACHED' and result['scale']==pytest.approx(1/6,abs=1e-10)
+    assert result['observed_delta']==pytest.approx(5.,abs=1e-8)
+    assert result['evaluations']<=20 and result['optimization'] is False
+    assert result['parameters']==pytest.approx([x/6 for x in direction])
+
+
+def test_ray_never_promotes_a_failed_bracket_or_exhausted_budget():
+    from nasolve.topostitch_partitioned_motion import continue_partitioned_ray
+    m=example();direction=[0.]*18;direction[12]=1.
+    fn=lambda xyz:(xyz[7][0]-m.mask.reference[7][0])**2
+    absent=continue_partitioned_ray(m,direction,fn,target_delta=2.,max_scale=1.,max_evaluations=20,value_tolerance=1e-8)
+    assert absent['status']=='TARGET_NOT_BRACKETED' and absent['parameters'] is None
+    capped=continue_partitioned_ray(m,direction,fn,target_delta=.3,max_scale=1.,max_evaluations=3,value_tolerance=1e-8)
+    assert capped['status']=='EVALUATION_LIMIT' and capped['evaluations']==3 and capped['parameters'] is None
+
+
+@pytest.mark.parametrize('fault',['zero_direction','negative_scale','bad_target','nonfinite_measure','overcap','changing_measure'])
+def test_ray_refuses_invalid_inputs_or_unrepeatable_measurement(fault):
+    from nasolve.topostitch_partitioned_motion import continue_partitioned_ray
+    m=example();direction=[0.]*18;direction[12]=1.;scale=1.;target=.2;counter=0
+    def measure(xyz):
+        nonlocal counter
+        counter+=1
+        if fault=='nonfinite_measure':return float('nan')
+        return xyz[7][0]+(counter*.001 if fault=='changing_measure' else 0.)
+    if fault=='zero_direction':direction=[0.]*18
+    elif fault=='negative_scale':scale=-1.
+    elif fault=='bad_target':target=True
+    elif fault=='overcap':scale=21.
+    if fault=='changing_measure':
+        result=continue_partitioned_ray(m,direction,measure,target_delta=target,max_scale=scale,max_evaluations=20,value_tolerance=1e-8)
+        assert result['status']!='TARGET_REACHED' and result['parameters'] is None
+    else:
+        with pytest.raises(ValueError):continue_partitioned_ray(m,direction,measure,target_delta=target,max_scale=scale,max_evaluations=20,value_tolerance=1e-8)

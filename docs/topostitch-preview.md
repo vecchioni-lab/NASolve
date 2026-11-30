@@ -53,6 +53,26 @@ mask order, and refuse overlap, incomplete coverage, frame/source/cap mismatch,
 non-unit weights, malformed forces and over-cap gradient calls. These are
 mathematical and interface checks, not a new Phenix refinement result.
 
+### Bounded scalar continuation (W334)
+
+`continue_partitioned_ray(motion, direction, measure, target_delta=...,
+max_scale=..., max_evaluations=..., value_tolerance=...)` follows one fixed
+mixed-parameter direction from zero. The caller supplies a continuous scalar
+measurement of complete ASU coordinates and owns angular unwrapping and physical
+intent. SciPy's bounded Brent root solver finds a bracketed target change; it
+does not minimize geometry or search alternative directions. The scalar scale
+is not an atom-displacement limit: the motion's own cap remains enforced.
+
+All actual measurements, including repeated endpoint/source checks, count toward
+the declared budget. Missing brackets, exhaustion, unconverged roots, endpoint
+mismatch or changed measurements return no parameters. Invalid inputs and
+coordinate-cap violations refuse. No monotonicity or first-root claim follows
+from bracketing alone. Successful output is a finite displacement only; native
+returned derivatives, full/written chemical geometry, contacts and refinement
+remain separate scientific gates. Existing six-parameter native admission stays
+unchanged. Tests cover a nonlinear rigid rotation, explicit flexible motion,
+budget/bracket failures, repeated-measurement consistency and cap refusal.
+
 ## Release the two endpoint bases (W297)
 
 The schema-1 native phosphate request accepts

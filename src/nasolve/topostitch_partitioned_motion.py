@@ -106,3 +106,81 @@ class PartitionedMotion:
         if not all(math.isfinite(v) for v in result):
             raise ValueError('Accumulated partition gradient exceeds finite range')
         return tuple(result)
+
+
+def continue_partitioned_ray(motion, direction, measure, *, target_delta,
+                             max_scale, max_evaluations, value_tolerance):
+    """Reach one scalar change along a fixed parameter ray, without relaxation.
+
+    ``measure`` receives complete ASU coordinates and must return a finite,
+    continuous scalar over the declared bracket. The caller owns angular
+    unwrapping, physical intent and native qualification. ``max_scale`` scales
+    the supplied direction; it is not an atom-displacement limit. The motion's
+    own bound remains active at every probe. No monotonicity, first-root or
+    chemical-acceptance claim follows from bracketing a root.
+
+    Use SciPy's bounded Brent root solver, not a geometry optimizer. Every actual
+    measurement, including repeated endpoint/source checks, consumes the budget.
+    A missing bracket, exhausted budget, unconverged root or changed measurement
+    returns no parameters. Invalid inputs and coordinate-bound violations refuse.
+    """
+    if not isinstance(motion, PartitionedMotion) or not callable(measure):
+        raise ValueError('Require explicit partitioned motion and scalar measurement')
+    direction = motion.parameters(direction)
+    if not any(direction):
+        raise ValueError('Require a nonzero fixed parameter direction')
+    for name,value in (('target_delta',target_delta),('max_scale',max_scale),('value_tolerance',value_tolerance)):
+        if type(value) not in (int,float) or not math.isfinite(value) or (value == 0 if name=='target_delta' else value <= 0):
+            raise ValueError('Invalid declared '+name)
+    if type(max_evaluations) is not int or not 3 <= max_evaluations <= 10000:
+        raise ValueError('Require a bounded scalar measurement budget')
+    try:
+        import scipy
+        from scipy.optimize import brentq
+    except ImportError as exc:
+        raise RuntimeError('Scalar continuation requires NASolve[topology-fit]') from exc
+    trace=[];cache={}
+    result=dict(status='UNASSESSED',parameters=None,scale=None,observed_delta=None,
+                evaluations=0,trace=trace,optimization=False,scientific_acceptance=False,
+                solver='scipy.optimize.brentq',scipy_version=scipy.__version__)
+    class LimitReached(RuntimeError):
+        pass
+    def evaluate(scale, *, repeat=False):
+        if scale in cache and not repeat:return cache[scale]
+        if len(trace)>=max_evaluations:raise LimitReached
+        if not math.isfinite(scale) or not 0 <= scale <= max_scale:
+            raise ValueError('Scalar continuation left the declared bracket')
+        parameters=[scale*v for v in direction]
+        points=motion.mask.expand(motion.displacements(parameters))
+        value=measure(points)
+        if type(value) not in (int,float) or not math.isfinite(value):
+            raise ValueError('Require a finite scalar measurement')
+        value=float(value);trace.append(dict(scale=scale,value=value,repeat=repeat))
+        if not repeat:cache[scale]=value
+        return value
+    try:
+        baseline=evaluate(0.);upper=evaluate(float(max_scale));target=baseline+target_delta
+        if not math.isfinite(target) or target==baseline:
+            raise ValueError('Target scalar exceeds finite range or loses the requested change')
+        if (baseline<target and upper<target) or (baseline>target and upper>target):
+            result['status']='TARGET_NOT_BRACKETED'
+        else:
+            scale,info=brentq(lambda x:evaluate(float(x))-target,0.,float(max_scale),
+                xtol=1e-12,rtol=1e-14,maxiter=max_evaluations,full_output=True,disp=False)
+            if not info.converged:
+                result['status']='ROOT_NOT_CONVERGED'
+            else:
+                first=evaluate(float(scale));last=evaluate(float(scale),repeat=True)
+                restored=evaluate(0.,repeat=True)
+                if first!=last or restored!=baseline:
+                    result['status']='MEASUREMENT_CHANGED'
+                elif abs(last-target)>value_tolerance:
+                    result['status']='TARGET_MISMATCH'
+                else:
+                    result.update(status='TARGET_REACHED',scale=float(scale),
+                                  parameters=tuple(float(scale)*v for v in direction),
+                                  observed_delta=last-baseline)
+    except LimitReached:
+        result['status']='EVALUATION_LIMIT'
+    result['evaluations']=len(trace)
+    return result

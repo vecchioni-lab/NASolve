@@ -8,6 +8,12 @@ repository history.
 
 ## [Unreleased]
 
+- An explicit mixed-coordinate ray can now stop at one declared scalar change
+  using a bounded Brent root solve. Missing brackets, exhausted measurement
+  budgets or changed measurements return no endpoint. This is finite placement
+  along a caller-supplied direction, not geometry minimization or native adoption;
+  the existing optional topology-fit dependency supplies SciPy.
+
 - TopoStitch adds an explicit mathematical composition of disjoint rigid atom
   groups and flexible Cartesian atoms, with shared source/order/displacement
   checks and an analytical gradient pullback. It preserves fixed atoms and
