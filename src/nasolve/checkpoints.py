@@ -13,12 +13,12 @@ import re
 import shutil
 from dataclasses import dataclass
 from datetime import datetime, timezone
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Mapping
 
 from .phosphate import PhosphateError
 from .ligand_profiles import checkpoint_phosphorothioates, validate_model_phosphate_policy
-from .run_context import DATASET_ANCHOR, artifact_reference, declared_dataset_relative_path, resolve_artifact_path
+from .run_context import DATASET_ANCHOR, artifact_reference, resolve_artifact_path
 
 
 class CheckpointError(RuntimeError):
@@ -251,6 +251,20 @@ def _phase_reference(report: Mapping[str, object], run: Path) -> dict[str, objec
     }
 
 
+def _declared_dataset_relative_path(value: object, original_dataset: object) -> str | None:
+    """Read a recorded absolute path relative to its recorded dataset, using the producer's path syntax."""
+    if not isinstance(value, str) or not isinstance(original_dataset, str):
+        return None
+    flavor = PureWindowsPath if PureWindowsPath(original_dataset).is_absolute() else PurePosixPath
+    file, root = flavor(value), flavor(original_dataset)
+    if not root.is_absolute() or not file.is_absolute() or '..' in root.parts or '..' in file.parts:
+        return None
+    try:
+        return file.relative_to(root).as_posix()
+    except ValueError:
+        return None
+
+
 def _required_observations(report: Mapping[str, object], run: Path) -> Path:
     """Resolve pinned observations from the checked receipt or the dataset declared at MR."""
     inputs = report.get("inputs")
@@ -271,7 +285,7 @@ def _required_observations(report: Mapping[str, object], run: Path) -> Path:
         return path
     expected = inputs.get("reflections_sha256")
     if expected is not None:
-        relative = declared_dataset_relative_path(inputs.get("reflections"), report.get("dataset"))
+        relative = _declared_dataset_relative_path(inputs.get("reflections"), report.get("dataset"))
         if relative is not None:
             reference = {"anchor": DATASET_ANCHOR, "relative_path": relative, "sha256": expected}
             _require_portable_checksum(reference, "authoritative reflections")

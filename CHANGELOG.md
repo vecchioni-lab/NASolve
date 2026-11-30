@@ -22,7 +22,9 @@ repository history.
 - A checked preparation can now publish its first checkpoint after the dataset
   directory is renamed. When the AutoMR report records the original dataset
   and a reflection checksum, NASolve follows the same path within the new
-  dataset and verifies its contents before using it.
+  dataset and verifies its contents before using it. This recovery uses the
+  checkpoint publisher and preserves the path resolver already qualified for
+  native refinement workers.
 - Fresh checked PostMR preparations carry the chemical source’s DNA linking
   type into the internal phosphorothioate dictionary. ReadySet can use that
   field when combining DNA and RNA component lists. Earlier requests reopen
