@@ -4,15 +4,20 @@ Updated **2026-11-30**. Linden owns Willow/TopoStitch/Pine topology; Rowan
 coordinates Cedar/Pine/main, and Hazel owns Alder. The everyday Pine checkout,
 other owners' work and scientific runs remain separate.
 
-**W322 compatibility qualified:** published main
-`f7d8bc44b7c716402ab910a440be3adf3a592fcc` is integrated at `c2999ef9ffffb66621a40ae3550232813bfa332a`.
-Affected source and relocated-installed checks each pass **226 tests and 14
-subtests**; smoke passes **164 tests and 6 subtests**. The unfiltered full suite
-passes **14,780 tests and 328 subtests, with 18 scoped skips** on the actual combined tree. All 400 installed package
-files match source, six entry points open, and ten frozen worker policies retain
-their exact bytes. Private validation uses NARestraints 1.1.4; historical native
-captures retain their own pins. No new Phenix/Coot execution or model change.
-[Exact commands, source/wheel hashes, limits and retained evidence](topostitch-periodic.md#w322--published-main-compatibility-and-relocated-installation).
+**W324 read-only history qualified:** source `5b968e0b27c51e5b6cccf542a32e2ded34abd0cb`
+lets the inspector read checked registry schemas 3–5 after Cedar authenticates the
+history, while keeping motion/restart admission at schema 2. Affected source and
+relocated-installed panels each pass **271 tests, 2 existing skips**; workflow
+passes **2,520 tests and 45 subtests**. The frozen-source full suite passes
+**14,788 tests and 328 subtests, with 18 scoped skips**.
+All 400 installed files match source and the ten frozen workers retain their bytes.
+The real C642 checked history reopens unchanged after relocation, using its recorded
+NARestraints 1.1.5 compiler; public 1.1.4 correctly refuses that historical input.
+No native execution, model change or scientific selection.
+[Exact commands, dependency and evidence](topostitch-periodic.md#w324--observe-checked-history-without-admitting-motion).
+
+W322 already integrated published main `f7d8bc44b7c716402ab910a440be3adf3a592fcc`.
+[Prior combined-source qualification](topostitch-periodic.md#w322--published-main-compatibility-and-relocated-installation).
 
 The incoming sulfur-link inspector measures explicitly declared phosphorothioate
 geometry. It does not construct/refine D:4 or close Cedar Q07. Use the
@@ -54,21 +59,24 @@ Do not impose ordinary adjacent-step stacking across those crossover bonds.
 Preserve each local duplex separately; no wider motion was admitted.
 [Exact context and limits](topostitch-periodic.md#w323--keep-crossover-connectivity-separate-from-duplex-stacking).
 
-**W324 in progress: read-only checked-history receiving.** Reuse the checkpoint owner's
-supported history validation while retaining exact saved-byte, model and anchored
-input bindings. The patch removes the observer's schema-2-only refusal after owner authentication,
-while motion/execution intake remains schema 2. Qualify one real schema-3
-publication plus supported-schema and tampered/unsupported controls. Keep movement
-admission and Alder's future schema 7 separate; worker success does not make a
-REVIEW child reusable. No new registry parser, metal policy or native execution.
-Four new regressions fail at the old gate. Focused consumers and installation are
-being checked before the required full provenance-boundary regression. The real
-C642 source correctly refuses with public NARestraints 1.1.4; Rowan supplied its
-recorded 1.1.5 development environment for the read-only comparison. Preserve
-that dependency distinction and all original files.
+**Next: paired-junction ownership/feasibility read, coordinated with Rowan.**
+Describe each crossover endpoint together with its declared base-pair partner,
+with both spatially stacked neighbours held and both crystal operators explicit.
+Reuse existing discovery, image transport, `CoordinateMask` and endpoint audit;
+do not relabel a crossover as a chemical overhang or relax the continuous-route
+window guard. First bind the W300 source/intent and exact inventory, without
+writing coordinates or changing native admission. A zero-motion scope check is
+not proof that the proposed motion can preserve geometry.
 
-**Prior work prevents redundant implementation:** W291 already exposes missing
-pairs/windows; the registered inspector already combines discovery/site mappings
+W315's stopping decision still applies before any new fit: seek discriminating
+spatial density or independent geometry support. W323 uses W300 refine-003;
+W315 used W304's returned source. Matching site labels do not transfer native
+capture, movement or restart authority. The existing two-link ordinary route
+remains the intended recovery owner; do not add another restricted one-link worker.
+
+**Prior work prevents redundant implementation:** W229 rules out automatic window
+expansion; W231 already distinguishes crossovers from ordinary stacked steps.
+W291 already exposes missing pairs/windows; the registered inspector already combines discovery/site mappings
 with W321 and keeps incomplete coverage at the top level. Registration validates
 declared correspondence, not physical-copy identity. W321's scoped partner count
 cannot independently approve a connection. No second strand-discovery or periodic
@@ -126,7 +134,7 @@ can close this specific gap. Reuse the shared density and saved-export inspector
 W320's 858→859-atom Hg hypothesis is `BUILT_REVIEW`, not refinement descent.
 Alder/ordinary owners must explicitly admit the metal-containing parent and its
 genuine first child before Willow binds a fresh cut. The current Willow checkpoint
-snapshot for movement still requires registry schema 2. W324 is qualifying
+snapshot for movement still requires registry schema 2. W324 qualifies
 read-only schemas 3–5 through their owning reader; newer Alder schema 7 remains
 outside that patch until separately integrated and qualified.
 Do not confuse worker/request schema versions with the registry version. Preserve the existing
@@ -147,6 +155,10 @@ Use **NASolve** as the local anchor for `branch-artifacts/willow/` and the share
 GitHub workspace as the anchor for **ScienceCheckouts**. These ignored artifacts
 remain local; this handoff is not permission to publish models or observations.
 
+- W324 checked-history qualification: `w324-checked-history/validation.json`;
+  real C642 input archive and one shared historical compiler reference.
+- W323 original pair context: `w323-duplex-context/audit.json` and the editable
+  `crossover-context.svg`; no new coordinates or fit.
 - W322 software qualification: `w322-main-compatibility/validation.json`, source
   and installed manifests, logs, wheel and exact frozen-worker audit.
 - W321 scheme audit: `w321-scheme-capacity/validation.json`; no native run.
@@ -158,9 +170,9 @@ remain local; this handoff is not permission to publish models or observations.
   ChimeraX comparison and fixed-frame phosphate drawing. W304 retains the later
   three-cycle sibling separately.
 
-Phenix scientific executions cited above used **2.2.1-6174**. New W322 validation
-is host-side software/install qualification only. A focused pass is not a full
-pass, and relocation of a package is not portability of a scientific campaign.
+Phenix scientific executions cited above used **2.2.1-6174**. W324 validation
+is host-side software/install and exact historical readback only. A focused pass
+is not a full pass, and relocation of a package is not portability of a scientific campaign.
 
 ## Remaining demonstrations and work discipline
 

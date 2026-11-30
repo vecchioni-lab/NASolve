@@ -12,6 +12,12 @@ to check support for a particular modification. [Chemistry capability table](cif
 
 ## What's current?
 
+- **Checked history inspection:** W324 reads authenticated saved schemas 3–5
+  without widening motion/restart admission. Source/relocated panels each pass
+  271 tests (2 existing skips); workflow passes 2,520 tests and 45 subtests; full
+  passes 14,788 tests and 328 subtests, with 18 scoped skips. The genuine C642 readback
+  survives relocation with its recorded compiler; no native run or model change.
+  [Method and qualification](topostitch-periodic.md#w324--observe-checked-history-without-admitting-motion).
 - **W322 compatibility:** published sulfur-link inspection and alternate-conformer
   parsing are integrated into Willow. Source/relocated checks each pass 226 tests
   and 14 subtests; smoke passes 164 and 6. The actual combined full suite passes
@@ -19,8 +25,9 @@ to check support for a particular modification. [Chemistry capability table](cif
   [Exact qualification](topostitch-periodic.md#w322--published-main-compatibility-and-relocated-installation).
 - **Local duplex context:** W323 binds eight source-declared local pairs to
   captured plane membership. Declared crossover bonds join distinct duplex
-  contexts; ordinary adjacent-step stacking must not bridge them. Next is
-  read-only checked-history receiving. [Scientific boundary](topostitch-periodic.md#w323--keep-crossover-connectivity-separate-from-duplex-stacking)
+  contexts; ordinary adjacent-step stacking must not bridge them. Next is a
+  read-only paired-junction scope with both held stacked neighbours and explicit images. W229/W231's prior
+  restrictions remain; no wider motion is admitted. [Scientific boundary](topostitch-periodic.md#w323--keep-crossover-connectivity-separate-from-duplex-stacking)
   · [Current queue](development-handoff.md#next-bounded-checkpoint).
 - **Connection-scheme inspection:** W321 detects cross-edge atom-image aliases
   in an explicitly chosen set. Physical molecular identity and selection remain

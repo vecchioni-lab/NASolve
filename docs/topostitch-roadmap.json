@@ -4,7 +4,7 @@
   "updated": "2026-11-30",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
-  "audited_code_commit": "c2999ef9ffffb66621a40ae3550232813bfa332a",
+  "audited_code_commit": "5b968e0b27c51e5b6cccf542a32e2ded34abd0cb",
   "runtime_authority": false,
   "finish_lines": {
     "explicit_stitch": "One explicitly chosen canonical connection can be placed, locally qualified, compared against a matched refinement control and inspected as an immutable unselected child (S01, S03-S07). Final altered-arm end-to-end demonstration: pass the frozen geotest panel (B09), including X11_18 in P4_3 and X11_22, after the general geometry/refinement gates.",
@@ -1390,7 +1390,8 @@
         "W316 installed Willow/Cedar compatibility smoke reproduces the genuine W301 child refresh, compares two cuts, saves explicitly synthetic review input and reopens byte-identically after staged inputs and installations move. Current postmr stays unchanged; stale review and implicit-current/explicit-child mismatch refuse. 20 preparation / 25 cold-reopen checks. No deployed verified-child caller exists yet; branch-specific map_origin/preparation_attempt remain separate.",
         "W318 qualifies composed Cedar authenticated history/image owners, distinct Coot map_origin/preparation_attempt fields, all Willow commands and exact historical worker bytes against published main. Full14738/328subtests and installed/focused checks pass with scoped skips. No production caller or scientific gate is claimed.",
         "W319 exposes the existing verified-child/cut/preference API through nasolve-topostitch-view with installed authenticated owners. Explicit viewed/current labels and fresh-review state survive relocation.123 source/123 installed checks and13 declared real-case checks pass. No model selection or native refinement.",
-        "W320 audits the actual Alder858\u2192859 added-Hg hypothesis and unchanged original parent. Placement is not checkpoint/refinement descent; explicit admitted metal parent must precede a fresh cut and same-inventory child. No new run or capability claimed."
+        "W320 audits the actual Alder858\u2192859 added-Hg hypothesis and unchanged original parent. Placement is not checkpoint/refinement descent; explicit admitted metal parent must precede a fresh cut and same-inventory child. No new run or capability claimed.",
+        "W324 lets the read-only checkpoint observer receive authenticated checked histories in schemas 3\u20135 without widening motion/restart. Real C642 source/relocated readback preserves exact context and 413 files under its recorded compiler. Schema 7 and scientific adoption remain separately gated."
       ],
       "acceptance": [
         "Use the shared model tree and exact selection/Coot APIs; keep inspect, select and approve distinct, preserve current choice and return refinement diagnostics to the same session.",
@@ -1409,14 +1410,15 @@
         "E_INSTALLED_CHILD_REVIEW_REOPEN",
         "E_CEDAR_RELEASE_COMPATIBILITY",
         "E_INSTALLED_CHILD_VIEW_CLI",
-        "E_METAL_RECUT_PARENT_BOUNDARY"
+        "E_METAL_RECUT_PARENT_BOUNDARY",
+        "E_CHECKED_HISTORY_OBSERVER"
       ],
       "last_audit": {
-        "date": "2026-11-28",
-        "code_commit": "65765a4bdd6b3c0716c4cd68869304152a5c8621",
-        "reviewer": "Linden",
-        "human_update": 320,
-        "scope": "Real added-Hg hypothesis/registered-parent boundary audited with Hazel; no metal parent/child admission or scientific gate claimed. P05 stays partial."
+        "date": "2026-11-30",
+        "code_commit": "5b968e0b27c51e5b6cccf542a32e2ded34abd0cb",
+        "reviewer": "Linden, read-only boundary coordinated with Rowan and Hazel",
+        "human_update": 324,
+        "scope": "Checked-history observation only; no new motion, metal admission, GUI interaction or milestone closure."
       }
     },
     {
@@ -11249,13 +11251,30 @@
       "code_commit": "c2999ef9ffffb66621a40ae3550232813bfa332a",
       "reference": "docs/topostitch-periodic.md#w323--keep-crossover-connectivity-separate-from-duplex-stacking",
       "result": "Eight local declared pairs have captured parallelity. Crossover pair centres 17.348/18.969 \u00c5 apart, tilted 60.062/72.782 degrees; four within-duplex flanks 3.206\u20134.027 \u00c5/3.105\u20135.662 degrees.23 original files preserved.",
-      "limitation": "Input intent, not complete construct/experimental sequence authority. No movement, native execution, registration or scientific adoption.",
+      "limitation": "Input intent, not complete construct/experimental sequence authority. No movement, native execution, registration or scientific adoption. Source-specific extension of W229/W231; crossover radial projections are not a duplex diagnosis.",
       "artifacts": [
         {
           "anchor": "NASolve",
           "path": "branch-artifacts/willow/w323-duplex-context/verification.json",
           "sha256": "bfb56d8bafb238c28333474589f258f82b6103992572674d1cef551389812335",
           "size": 1456
+        }
+      ]
+    },
+    "E_CHECKED_HISTORY_OBSERVER": {
+      "kind": "Read-only checked checkpoint history receiving",
+      "date": "2026-11-30",
+      "human_update": 324,
+      "code_commit": "5b968e0b27c51e5b6cccf542a32e2ded34abd0cb",
+      "reference": "docs/topostitch-periodic.md#w324--observe-checked-history-without-admitting-motion",
+      "result": "271 source and 271 relocated-installed checks, with 2 existing skips each; workflow 2,520 tests and 45 subtests; full 14,788 tests and 328 subtests, with 18 skips. The real C642 original/relocated observation is identical, with 413 files preserved. All 400 installed files and 991 source/test hashes are verified.",
+      "limitation": "Read-only schemas 2\u20135 after owner authentication. Motion/restart remains schema 2; schema 7, metal admission and native execution are outside scope. Historical C642 needs its recorded 1.1.5 compiler.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w324-checked-history/validation.json",
+          "sha256": "43de29d0f20c6c07cc944e6369e1a4c78a9d3b9ce62845022bc515679f110bf1",
+          "size": 16718
         }
       ]
     }
@@ -13192,8 +13211,8 @@
       {
         "number": 324,
         "title": "Observe checked checkpoint history without widening motion admission",
-        "state": "IN_PROGRESS",
-        "code_commit": null
+        "state": "RECORDED",
+        "code_commit": "5b968e0b27c51e5b6cccf542a32e2ded34abd0cb"
       }
     ]
   },

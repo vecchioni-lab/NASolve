@@ -17123,30 +17123,106 @@ checked histories through their trusted checkpoint owner, retaining exact saved
 bytes and anchored inputs. Keep ordinary movement/admission limits separate;
 Alder's future schema 7 and mixed-worker evidence require explicit integration.
 
+W229/W231 already established the declaration limit and the crossover/stacking
+distinction on earlier source contexts. W323 extends that evidence to this genuine
+W300 parent, both seams and eight captured pair memberships; it is not a new
+universal discovery. The duplex-projection helper assumes adjacent stacked pairs.
+Across the crossovers, only its pair-centre separation and plane angle are used;
+its radial phosphate projections are not interpreted as a duplex diagnosis.
+[Prior scope limit](#w229--the-current-interior-window-cannot-simply-grow) ·
+[Prior crossover context](#w231--distinguish-the-central-crossover-from-a-stacked-duplex-step).
+
 ## W324 — Observe checked history without admitting motion
 
-**Qualification in progress, 30 November 2026.** The existing W280 input observer
-refuses schema 3 even after Cedar authenticates the publication. W173's separate
-preparation-field inspector already reads checked roots; it is not a replacement
-for exact arbitrary-parent input snapshots and refuses refined descendants.
-The missing interface is a read-only receiving boundary, not another history parser.
+**Qualified read-only receiving, 30 November 2026.** Source
+`5b968e0b27c51e5b6cccf542a32e2ded34abd0cb` removes the W280 observer's schema-2-only
+refusal after Cedar has authenticated a supported checked history. W173's
+preparation-field inspector remains separate: it describes original preparation
+authority and does not replace exact input snapshots for arbitrary descendants.
 
-W324 reuses the owning registry reader and anchored input resolver for saved
-schemas 2–5, retaining exact metadata equality, unique usable parent, ordered
-model/observations/phases/restraints, checksums and repeated context checks.
-Version 1, noninteger and future versions remain refused. Motion/execution callers
-still require schema 2. The observation report format and selection are unchanged;
-no chemistry, native restart, metal eligibility or scientific authority is granted.
+The existing trusted history reader authenticates preparation, lineage and saved
+execution evidence. Willow then requires its returned record to match the saved
+registry, a unique usable expected parent, complete anchored/checksummed model,
+observations, optional phases and ordered restraints, and repeated context checks.
+The read-only observer accepts the intersection of owner support and tested schemas
+2–5. It refuses legacy, noninteger and future versions, including 7 even when a
+future reader advertises it. Motion/execution callers still require schema 2.
+No second history parser, new report schema, input migration or model selection
+is introduced. Inspection grants no chemistry, motion, metal or restart authority.
 
-Four new regressions fail against the original schema-2 gate. Positive fixtures
-use existing checked-publication, alternative-publication and AutoSol-reference
-owners for schemas 3, 4 and 5; synthetic tool fixtures do not execute Phenix.
-Negative controls preserve unsupported/future versions, rehashed publication
-tampering and the strict motion boundary. Exact final counts and source pin will
-be recorded after affected, workflow, installed and full validation.
+| Validation | Result |
+| --- | --- |
+| Incoming regression controls against old reader | Four expected failures at the old schema-2 gate |
+| Nine affected source modules | 271 passed, 2 existing skips; 53.68 s |
+| Same modules from relocated installation | 271 passed, 2 existing skips; 54.45 s |
+| Workflow profile | 2,520 passed, 45 subtests; 1354.32 s |
+| Unfiltered full suite on the frozen source | 14,788 passed, 18 skipped, 328 subtests; 3810.29 s |
+| Roadmap/guide checks | 11 passed; roadmap structure and references synchronized |
+| Installed bytes / console commands | All 400 package files exact; six helps, sulfur help and pip check pass |
 
-Rowan's declared C642 real schema-3 source is a separate read-only check. Public
-NARestraints 1.1.4 refuses its recorded reconstruction; this is expected dependency
-protection. Its supplied 1.1.5 development environment is being used without
-changing the original publication. This historical dependency is not a new NASolve
-runtime requirement and does not qualify Alder's future schema 7.
+The positive regression fixtures reuse the existing schema-3 checked publication,
+schema-4 preparation alternative and schema-5 AutoSol-reference owners. Synthetic
+executables do not run Phenix. Controls reject rehashed publication tampering,
+unsupported/future schemas and motion admission, while preserving input bytes,
+current selection and old observation semantics. Existing relocation, rebound
+context, input drift, same-inventory child and cut-view checks remain in the panel.
+Only the checkpoint observer and its tests change at runtime/test level; all ten
+frozen worker implementations remain byte-identical to W322.
+
+Commands use the W322 private Python 3.12.14 environment with NARestraints 1.1.4:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src "$TEST_PYTHON" -m pytest -q -p no:cacheprovider tests/test_topostitch_checkpoint.py tests/test_topostitch_execution.py tests/test_topostitch_preparation.py tests/test_topostitch_native_window.py tests/test_topostitch_view.py tests/test_topostitch_cut_comparison.py tests/test_topostitch_cut_preference.py tests/test_topostitch_export_view.py tests/test_topostitch_recut_view.py
+PYTHONDONTWRITEBYTECODE=1 "$TEST_PYTHON" scripts/run_tests.py workflow
+PYTHONDONTWRITEBYTECODE=1 "$TEST_PYTHON" scripts/run_tests.py full --junitxml="$TASK_TMP/full.xml"
+```
+
+The installed panel uses the same nine modules from the relocated export, with
+`PYTHONPATH` pointing only to the relocated installation. Both original exported
+source and installation locations are gone. The imported module root is verified,
+and no pytest Python-path override substitutes the source checkout. Wheel SHA-256:
+`1ceba1df760abdde440640ec01754cb6f88b45ea259a79b38719ad6b72d02045`.
+
+**Genuine history:** Rowan's C642 four-site publication has a usable schema-3
+`postmr`, not a new metal refinement child. With its recorded NARestraints compiler,
+the trusted owner reads it successfully before the old Willow observer refuses.
+The new installed observer reads the same exact model and 13 ordered inputs in
+159.48 s without changing selection, metadata, bytes or timestamps. A fresh owned
+copy is relocated after its staging path is removed; file-open guards forbid
+fallback to both the old copy and Rowan's original dataset. Its complete observation
+and context digest remain identical, all 413 files survive, and the read completes
+in 153.91 s. The original owner's 413 hashes are independently unchanged.
+
+Public NARestraints 1.1.4 correctly refuses that historical reconstruction.
+C642's dependency is the separately retained 1.1.5 PR8 candidate at upstream commit
+`d1a0c9c322fb9293e148097397e7f80d358b855c`, wheel SHA-256
+`87a5acd7ac4fa62516b4ddf5bd7801b58f1dd5ebea2379604514179963955ca4`.
+One durable wheel/receipt lives under GitHub-workspace anchor
+`NASolve-lab-notes/live-validation/narestraints-1.1.5-pr8/`; no second wheel copy
+or public dependency upgrade is introduced. The receipt binds all source modules
+and the workbook. This replay is dependency-specific readback, not qualification
+of Alder schema 7, whole-model metal geometry, new native execution or a campaign.
+
+Setup errors remain explicit. The first workflow attempt lacked process-group
+signalling permission and was interrupted; an isolated lifecycle reproduction
+confirms `PermissionError` at `os.killpg`. The permissioned profile above passes.
+An initial tampering-test expectation reached checksum protection before the
+intended semantic mismatch; the final fixture rehashes via the existing record
+owner. The first real-case receipt writer used a run anchor for dataset-level
+observations after successful reading; the corrected, fully retained repeat uses
+the explicit dataset anchor. None of these corrections changes scientific inputs.
+
+Local NASolve anchor `branch-artifacts/willow/w324-checked-history/` retains
+`validation.json`, exact commands, logs, source/installed manifests, wheel and the
+real-case receipts. `c642-readonly-inputs.zip` retains all 413 verified input members;
+its 27.7 MB replaces the disposable 43.9 MB copy. The original remains untouched.
+`dependency-reference.json` points to the single historical compiler wheel.
+The replay runner is `branch-artifacts/willow/runners/w324_checked_history.py` with
+explicit dataset, model digest, output and forbidden-old-root arguments. Generated
+models, reflections, captures and installations remain uncommitted.
+
+**Next:** retain W229/W231's prior scope restrictions. W323 adds source-bound
+pair context for W300; it does not newly discover the crossover/stacking distinction.
+A wider paired starting shape must name both held stack neighbours, exact images,
+protected junctions and ordinary two-link recovery. The old one-link restricted
+fit is not that interface. No repeated fit or automatic window expansion follows.
