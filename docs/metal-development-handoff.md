@@ -105,11 +105,24 @@ pose hashes and exact restoration pass. The owner stops in 14.08 s. A first
 initialization stopped before pose scoring on cell last-bit normalization;
 the exact-cell reader correction and failed attempt remain. No fit was repeated.
 
-**Next science boundary:** inspect prior coupled-placement controls and reuse
-the existing motion owner before a donor/anchor-preserving DNA control around
-the supported Hg position. Keep sugar angles, chirality, stacking and all local
-contacts visible. No finer Hg-only grid, new chemical state, selected endpoint
-or f″ run is queued. Coordinate shared ownership before software changes.
+**Fixed-donor thymine roll is closed as an isolated remedy.** After comparing
+the earlier whole-nucleotide and DF N1-pivot controls, the source graph selects
+all nine DT base atoms; eight move about fixed C1′–N3 using pinned Willow W324
+arithmetic. Hg and both donors remain exact. Five poses over ±20° give Hg···O4
+1.710–1.837 Å and preserve all internal base distances and the glycosidic length.
+Sugar angles and stacking change; chirality signs remain. The exact all-angle
+maximum is only 1.897 Å, below this native ordinary 1–4 threshold of 2.016 Å.
+No finer roll grid or native score is warranted. Five independent cold poses and
+three altered-record refusals pass; no fit, selected model or new f″ result.
+Methods A1075/A1076 and `base-roll-02/` retain the evidence. The initial strict
+scalar-type refusal and 1.5 Å motion-bound stop remain recorded; the successful
+range was reduced before any pose scoring, without loosening the shared guard.
+
+**Next science boundary:** consult the completed coupled pair/flank controls
+with Rowan before choosing a motion that can change the local donor approach.
+Keep sugar angles, chirality, stacking and all local contacts visible. No finer
+Hg/base-roll grid, new chemical state, selected endpoint or f″ run is queued.
+Coordinate shared ownership before software changes.
 Methods A1050/A1051 and `history-scope-01/` record the cold audit and Cedar cross-reference;
 the [receiving descriptor](metal-ordinary-receiving.md#historical-receiver-and-chemical-context-audit)
 retains the detailed limits and reader corrections.

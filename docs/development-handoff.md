@@ -34,9 +34,14 @@ deferred. A geometry-only Hg rotation preserves both donor distances and the
 No pose is selected. The frozen score now reproduces the saved state exactly:
 all eight alternative samples worsen work likelihood, despite contact relief.
 Seven focused reader checks, four derivatives and all 24 cold pose hashes pass;
-the owned process stops in 14.08 s. Next inspect prior coupled DNA placement
-and the existing motion owner before a donor/anchor-preserving base control.
-No finer Hg-only grid, unchanged fit or chemical-state change is queued.
+the owned process stops in 14.08 s. A distinct source-qualified thymine roll
+now reuses pinned Willow motion arithmetic. Holding C1′, N3 and Hg fixed,
+±20° gives Hg···O4 1.710–1.837 Å. Its exact unrestricted-circle maximum is
+1.897 Å, below the observed native 1–4 threshold of 2.016 Å: this isolated
+motion cannot clear the contact. Five cold pose checks and three altered-record
+refusals pass with zero native scores/fits. Next consult the completed coupled
+pair/flank controls before choosing a motion that can change the donor approach.
+No finer Hg/base-roll grid, unchanged fit or chemical-state change is queued.
 
 Public AutoRefine dispatch now reproduces the same model, geometry and numerical
 map coefficients in a second unselected child. The 68-case installed dispatch

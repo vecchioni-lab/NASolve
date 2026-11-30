@@ -8,6 +8,15 @@ repository history.
 
 ## [Unreleased]
 
+### Bound the fixed-donor thymine roll
+
+- Reuse the source-defined base inventory and Willow motion arithmetic to test
+  an intact thymine roll with Hg, N3 and C1′ fixed. An analytic all-angle bound
+  rules it out as the sole remedy for the short Hg···O4 contact, avoiding a new
+  refinement grid. Sugar-angle, handedness and stacking changes remain recorded.
+- This private geometry study changes no scientific input, runtime, schema or
+  default. No model is selected and quantitative f″ remains gated.
+
 ### Record the frozen Hg placement score
 
 - Reconstruct the saved FT_Hg scattering state without new scale or likelihood

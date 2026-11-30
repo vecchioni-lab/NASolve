@@ -131,10 +131,15 @@ The 0.88 MB matched-map checkout is `ScienceCheckouts/Hazel/2026-11-30_ft-starti
    2.715 Å; the latter pose approaches S1 at 2.435 Å. The completed saved-state
    score now shows that all eight alternative samples worsen work likelihood.
    Native FFT and direct summation agree; the exact original state and all 24
-   poses cold-replay. No Hg-only pose is selected. Next inspect prior coupled
-   DNA controls and reuse the existing motion owner for a donor/anchor-preserving
-   base hypothesis, with explicit sugar-angle, chirality, stacking and contact
-   checks. No finer Hg-only grid, new chemical-state transition or unchanged
+   poses cold-replay. No Hg-only pose is selected. The distinct DT base roll
+   about fixed C1′–N3 now reuses pinned Willow motion arithmetic and the complete
+   source-defined base graph. Five ±20° poses preserve Hg/donors/internal base
+   distances, but only open O4 to 1.837 Å. The analytic all-angle maximum is
+   1.897 Å, below the native 1–4 threshold of 2.016 Å; this isolated motion is
+   ruled out without a native score. Sugar-angle, chirality, stacking and contact
+   observations remain. Next consult prior coupled pair/flank controls with
+   Rowan before choosing a motion that can change the local donor approach.
+   No finer Hg/base-roll grid, new chemical-state transition or unchanged
    refinement is queued.
    Consult the topology owner before changing a shared receiver. This private
    diagnostic does not broaden ordinary mixed-group-B admission. Older

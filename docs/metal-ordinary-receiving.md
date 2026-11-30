@@ -437,10 +437,55 @@ checked links at `ScienceCheckouts/Hazel/2026-11-30_ft-Hg-frozen-score/index.htm
 Its editable figure displays geometry and data costs on separate axes. No
 production source, schema or default change and no repeated full suite.
 
-Next inspect prior coupled DNA-placement controls and the existing transport
-owner before a donor/anchor-preserving base motion around the supported Hg
-position. Sugar-angle, handedness, stacking and contact checks remain necessary.
 The current stretched DNA is unchanged; A01 remains partial and A02 is gated.
+
+### Intact thymine roll cannot clear the contact on its own
+
+The prior P–O3′ whole-nucleotide grid and DF N1-pivot profiles are different
+controls. A new geometry-only question keeps Hg, both N3 donors and thymine C1′
+fixed, then rotates its intact source-defined base about C1′–N3. The maintained
+source-graph cut selects nine base atoms from the installed DT dictionary;
+eight move and N3 stays exactly fixed. Pinned Willow W324 `TaperedMotion` and
+`CoordinateMask` supply existing degree-based rotation and a 1.5 Å displacement
+bound. No new motion engine or chemical-state definition is introduced.
+
+Five prospective poses at −20, −10, 0, +10 and +20° preserve all internal base
+pairwise distances, the glycosidic length, both metal distances and the existing
+metal angle. Hg···O4 changes from 1.780 Å to a sampled maximum of **1.837 Å**,
+while the outermost base atom moves **1.305 Å**. The two sugar-side junction
+angles change from 109.02/116.94° to 103.84/122.66° in that opening direction;
+source handedness remains, but neither sign retention nor small numerical
+invariance proves chemical acceptance. Stacking plane and centroid observations
+against B:3/B:5 and a full nine-operator 3 Å proximity listing remain in the
+record. The proximity list is descriptive, not a replacement nonbonded energy.
+
+An independent cold calculation gives a stronger stopping rule. O4 and Hg lie
+1.612524 and 0.221491 Å from the rotation axis, with 0.485396 Å axial separation.
+Thus even unrestricted 360° rotation has maximum separation
+`sqrt(axial² + (radius_O4 + radius_Hg)²)` = **1.897161 Å**. That is below the
+observed native ordinary 1–4 nonbonded threshold **2.016 Å**, which is not an
+ideal Hg–O coordination distance. Sugar/stacking and the displacement bound can
+only reduce attainable clearance. This rules out this isolated roll as the sole
+contact remedy; it does not rule out coupled donor, sugar, flank or Hg movement.
+No native score, optimization, new map, selected model or finer grid follows.
+
+Methods `A1075_base_roll_geometry.py` and `A1076_review_base_roll.py` run with
+`PYTHONDONTWRITEBYTECODE=1`, Phenix **2.2.1-6174** Python and the declared Alder
+source. Geometry completes in **1.17 s**; five pose hashes/independent rotation
+identities pass, and changed displacement, angle and contact records are all
+refused. The first reader supplied NumPy scalar types to a strict shared API;
+conversion to built-in floats corrects the caller only. The initial ±30° plan
+then stopped before its first pose because it exceeded 1.5 Å. The range was
+reduced prospectively to ±20°, preserving the guard; the analytic safe bound is
+23.026°. Both stops and their methods remain under
+`a01-numbered-mixed-20261130-01/base-roll-reader-01/` and `base-roll-01/`;
+`base-roll-02/` holds the successful geometry and cold review. No production
+source/schema/default change, migration, pruning or repeated scientific suite.
+
+Next consult the completed pair/flank placement controls with Rowan before
+choosing a coupled motion that changes local donor approach. Keep the native
+DT/DF definitions, Hg(II), both crystal links and original experiment explicit.
+A01 remains partial; A02 quantitative f″ remains gated.
 
 ### Delivery qualification and reproducibility
 
