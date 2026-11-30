@@ -76,6 +76,116 @@ def test_owned_readyset_process_scope_preserves_inputs_and_reads_without_executi
     assert state['state']=='STOPPED' and not state['retry_authorized'] and inventory(tmp_path)==before
 
 
+@pytest.mark.parametrize('failed_child', [None, 'baseline', 'endpoint'])
+def test_each_continuation_read_qualifies_its_exact_parent_once(continuation, monkeypatch, failed_child):
+    from nasolve import cif_runtime_readyset
+
+    module, parent, sdk, output, state = continuation
+    state['fail'] = failed_child
+    expected = module.execute_runtime_continuation(parent, sdk, output)
+    assert expected['selected'] == ('verified_parent_runtime' if failed_child else 'readyset_checked_model')
+    target = output/'inputs/runtime'/cif_runtime_readyset.MANIFEST_FILE
+    resolve = cif_runtime_readyset.resolve_runtime_bundle
+    calls = []
+
+    def counted(path):
+        if path == target:
+            calls.append(path)
+        return resolve(path)
+
+    monkeypatch.setattr(cif_runtime_readyset, 'resolve_runtime_bundle', counted)
+    with patch('subprocess.Popen', side_effect=AssertionError('Replay executed a worker')):
+        for expected_calls in (1, 2):
+            assert module.read_runtime_continuation(output)['report'] == expected
+            assert len(calls) == expected_calls
+
+
+@pytest.fixture
+def compact_continuation_parent(monkeypatch):
+    from nasolve import cif_component_runtime
+    prepare = cif_component_runtime.prepare_repaired_component_runtime_bundle
+    monkeypatch.setattr(cif_component_runtime, 'prepare_repaired_component_runtime_bundle',
+                        lambda *a, **k: prepare(*a, **k, compact_evidence=True))
+
+
+@pytest.mark.parametrize(('defect', 'message'), [
+    ('model', 'inventory changed'), ('dictionary', 'inventory changed'),
+    ('archive', 'Compact evidence binding changed'), ('manifest', 'Runtime manifest changed'),
+    ('manifest_spacing', 'Runtime manifest changed'), ('hierarchy', 'qualified original or repaired parent'),
+])
+def test_parent_replacement_between_native_and_readyset_fails_at_next_use(
+        compact_continuation_parent, continuation, monkeypatch, defect, message):
+    from nasolve import cif_component_runtime
+
+    module, parent, sdk, output, state = continuation
+    expected = module.execute_runtime_continuation(parent, sdk, output)
+    assert expected['selected'] == 'readyset_checked_model'
+    native = module._native
+    mutations = []
+
+    def replace_after_baseline(root, child, inputs, consumer, **kwargs):
+        result = native(root, child, inputs, consumer, **kwargs)
+        if inputs.get('manifest_path') and not mutations:
+            manifest = inputs['manifest']
+            path = inputs['manifest_path']
+            if defect == 'model':
+                path = inputs['model']
+            elif defect == 'dictionary':
+                path = inputs['dictionaries'][0]
+            elif defect == 'archive':
+                path = path.parent/manifest['evidence_storage']['archive']['relative_path']
+            original = path.read_bytes()
+            if defect in {'manifest', 'hierarchy'}:
+                changed = json.loads(original)
+                if defect == 'hierarchy':
+                    changed['policy_id'] = cif_component_runtime.CONTINUATION_POLICY_ID
+                else:
+                    changed['decision']['notes'].append('Replaced after native baseline')
+                replacement = json.dumps(changed).encode()
+            elif defect == 'manifest_spacing':
+                replacement = original.replace(b' ', b'\t', 1)
+                assert json.loads(replacement) == manifest
+            else:
+                replacement = original[:-1] + bytes([original[-1] ^ 1])
+            assert replacement != original
+            info = path.stat()
+            path.write_bytes(replacement)
+            os.utime(path, ns=(info.st_atime_ns, info.st_mtime_ns))
+            mutations.append(path)
+        return result
+
+    monkeypatch.setattr(module, '_native', replace_after_baseline)
+    with patch('subprocess.Popen', side_effect=AssertionError('Replay executed a worker')):
+        with pytest.raises(ValueError, match=message):
+            module.read_runtime_continuation(output)
+    assert len(mutations) == 1
+
+
+def test_failed_child_cannot_hide_parent_replacement_during_final_comparison(continuation, monkeypatch):
+    from nasolve import cif_runtime_readyset
+
+    module, parent, sdk, output, state = continuation
+    state['fail'] = 'baseline'
+    expected = module.execute_runtime_continuation(parent, sdk, output)
+    assert expected['selected'] == 'verified_parent_runtime'
+    endpoint_inputs = cif_runtime_readyset._readyset_endpoint_inputs
+    changes = []
+
+    def changed(view, directory, **kwargs):
+        assert directory is None
+        model = view['model']
+        assert model.is_relative_to(output/'inputs/runtime')
+        model.write_bytes(model.read_bytes() + b'REMARK replaced during comparison\n')
+        changes.append(model)
+        return endpoint_inputs(view, directory, **kwargs)
+
+    monkeypatch.setattr(cif_runtime_readyset, '_readyset_endpoint_inputs', changed)
+    with patch('subprocess.Popen', side_effect=AssertionError('Replay executed a worker')):
+        with pytest.raises(ValueError, match='Selected parent runtime changed during continuation'):
+            module.read_runtime_continuation(output)
+    assert len(changes) == 1
+
+
 @pytest.mark.parametrize('continuation',[False,True],indirect=True)
 def test_continuation_joins_real_worker_ownership_and_exact_selected_parent(continuation):
     m,parent,sdk,out,state=continuation;before=inventory(parent)

@@ -8,6 +8,9 @@ repository history.
 
 ## [Unreleased]
 
+- Reopening a checked ReadySet continuation qualifies its starting model and
+  restraints once per read. Each subsequent comparison verifies the same
+  manifest, evidence archive and selected files against that qualification.
 - An ordinary mutation card can specify an internal deoxy
   phosphorothioate, its sulfur side and both neighboring residues. Checked
   PostMR verifies the chemical source, numerical dictionary and exact two

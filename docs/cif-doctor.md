@@ -1305,6 +1305,13 @@ optional evidence after comparison. Missing/failed optional evidence selects
 `verified_parent_runtime`; a damaged/unqualified parent raises. Canonical output
 overlap is rejected before execution. No new recovery owner is introduced.
 
+The owned continuation reader qualifies its starting model and restraints once
+per read. Before each subsequent ReadySet or endpoint comparison, it reopens
+the same manifest, checks its bytes and permitted parent type, and verifies the
+complete file inventory, any evidence archive and the ordered model, CIF and
+PHIL inputs. Each comparison also checks the parent files again on exit. A
+separate read repeats the full qualification.
+
 `prepare_runtime_readyset_bundle` uses the existing bounded atomic publisher with
 policy `cif-qualified-selected-runtime-readyset-bundle-v1`. The parent proof and
 optional ReadySet/native/serialization evidence are frozen under fixed bundle
