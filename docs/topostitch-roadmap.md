@@ -1,6 +1,6 @@
 # TopoStitch and Pine completion roadmap
 
-**Current audited work queue: 2026-11-28.** Generated from
+**Current audited work queue: 2026-11-30.** Generated from
 [the machine-readable ledger](topostitch-roadmap.json); edit that ledger and run
 `python scripts/audit_topostitch_roadmap.py --write`, then `--check`.
 This is one queue with two linked tracks, not two competing implementations.
@@ -9,7 +9,7 @@ owns the current code/validation edge, and cited evidence owns scientific claims
 A recut changes representation; a bend changes the physical structure. Neither
 operation authorizes a chemical nick or chemistry change.
 
-**Current update: W321 — Observe atom-image capacity across an explicit connection scheme.** Next: W322.
+**Current update: W322 — Integrate the released connection reader without changing Willow science.** Next: W323.
 
 Use these numbers in human updates. Exact commits remain in the machine ledger;
 earlier history is not renumbered. An update number does not close a scientific gate.
@@ -18,7 +18,6 @@ earlier history is not renumbered. An update number does not close a scientific 
 
 | Update | Work | Record |
 | --- | --- | --- |
-| W312 | Shorten the image bond without resolving the torsion | RECORDED |
 | W313 | Bind coupled sugars to the actual D7/C8 source | RECORDED |
 | W314 | Check coupled derivatives including both C1 atoms | RECORDED |
 | W315 | Coupled sugars move but torsion recovery fails its criterion | RECORDED |
@@ -28,6 +27,7 @@ earlier history is not renumbered. An update number does not close a scientific 
 | W319 | Expose verified refined-child cut inspection through the installed viewer | RECORDED |
 | W320 | Separate the added-Hg hypothesis from genuine refinement descent | RECORDED |
 | W321 | Observe atom-image capacity across an explicit connection scheme | RECORDED |
+| W322 | Integrate the released connection reader without changing Willow science | IN_PROGRESS |
 
 ## Finish lines
 

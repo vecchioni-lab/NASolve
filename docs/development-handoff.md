@@ -1,5 +1,22 @@
 # NASolve development handoff — Willow
 
+**W322 active compatibility checkpoint, 2026-11-30.** Integrating published
+main `f7d8bc44b7c716402ab910a440be3adf3a592fcc` into Willow `6aef5b9e`.
+Only the shared connection reader, sulfur inspector and main CLI change in
+production; the current TopoStitch and frozen worker code are retained.
+Saturday's combined rehearsal was focused, not a combined full gate. The actual
+merged tree and installed package require validation before this checkpoint closes.
+No new native run, overlap experiment, model edit or metal-child admission.
+
+**Shared Cedar release context:** the new command reads an explicitly declared
+phosphorothioate connection, its source roles and crystal image. Ambiguous or
+undeclared links remain review findings. D:4 sulfur construction/refinement is
+still a separate Q07 gate; the four-site parent remains the accepted selection.
+Use the [Cedar completion queue](cif-doctor-completion-queue.md#q07--one-mixed-scaffold-ordinary-acceptance-run)
+and [capability table](cif-doctor.md#current-capability-boundary) for current scope.
+The complete [incoming release handoff](https://github.com/vecchioni-lab/NASolve/blob/f7d8bc44b7c716402ab910a440be3adf3a592fcc/docs/development-handoff.md)
+is retained in Git rather than copied into this Willow queue.
+
 **W321 explicit connection-scheme audit, 2026-11-28.** Two individually passing
 connection pairs can reuse periodic atoms under different labels. The opt-in
 `--audit-scheme` now checks chosen ends together using existing orbit/incidence
@@ -86,12 +103,12 @@ maintained fixed-weight product mode or recommended production weight.
 
 ## Next decisions
 
-**Release integration queued:** Rowan published read-only sulfur inspection at
-`f7d8bc44b7c716402ab910a440be3adf3a592fcc`. W321 remains on the previously
-integrated `c9127dda` release plus Willow work. Inspect/merge the newer release
-at the next clean source boundary, preserving both handoffs and requalifying
-the combined installation. Do not treat separate branch tests as a combined
-release qualification. Rowan reports no source conflicts in his rehearsal.
+**W322 acceptance:** reconcile the published-main source exactly, run affected
+connection/CLI/TopoStitch tests and the smoke profile, then the unfiltered full
+suite and a relocated installed check. Pin NARestraints 1.1.4 in a private test
+environment; keep the older native captures' own reader pins. Retain exact source,
+test, wheel and worker digests. Only after this closes, choose the smallest real
+strand/register evidence gap from the existing registration/discovery contracts.
 
 **W321 completed scope:** cross-edge capacity observation is installed and tested.
 All 15 original image helper definitions and ten frozen worker policies are

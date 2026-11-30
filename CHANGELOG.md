@@ -8,6 +8,20 @@ repository history.
 
 ## [Unreleased]
 
+- Willow now includes the released sulfur-link inspector and explicit-connection
+  alternate-conformer parsing from main. TopoStitch remains opt-in; W322 records
+  the combined-source and installation qualification.
+
+- `nasolve cif-doctor sulfur-links MODEL.cif COMPONENT.cif --code CODE`
+  reads an explicitly linked phosphorothioate in its crystal image. The report
+  identifies the sulfur side and measures four bond lengths, six phosphate
+  angles and the donor-side angle when its carbon is present. Ambiguous atoms
+  and undeclared connections go to review. The command reads both input files
+  without changing them.
+- The deposition-link and sulfur-link readers accept either spelling of the
+  connection's alternate-conformer field. Conflicting identifiers now produce
+  an explicit input error.
+
 - Willow's read-only inspector can audit an explicitly proposed set of periodic
   connections with `--audit-scheme`. It combines the existing all-atom orbit
   observations and reciprocal incidence to expose cross-edge aliases and multiple

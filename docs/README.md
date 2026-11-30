@@ -1,6 +1,6 @@
 # NASolve documentation map
 
-Updated **2026-11-28** for **`willow`**. Start with the
+Updated **2026-11-30** for **`willow`**. Start with the
 [current development handoff](development-handoff.md) for the proven edge,
 remaining gates and next bounded task. Historical handoffs are evidence, not
 current instructions; other branches retain their own status and validation pins.
@@ -11,6 +11,8 @@ their inputs and which operations change a model. Use the chemistry table
 to check support for a particular modification. [Chemistry capability table](cif-doctor.md#current-capability-boundary).
 
 ## What's current?
+
+- **W322 active integration:** published sulfur-link and alternate-conformer parsing are being brought into Willow. Actual combined-tree/full and installed validation remain pending; W321 is the last full-tested source. [Current checkpoint](development-handoff.md).
 
 - **W321 joint connection audit:** [method and limits](topostitch-periodic.md#explicit-multi-edge-image-audit-w321) catches lattice-copy aliases across explicitly chosen edges. 219 source/219 relocated-installed checks; complete suite 14,763 tests and 328 subtests, 18 scoped skips. Read-only; physical identity and scheme acceptance remain open.
 
