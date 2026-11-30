@@ -80,10 +80,18 @@ stacking; neither dominates. Twenty-eight primary checks and 72 analytical
 derivative comparisons pass. Maximum probe motion is below 0.0003 Å; no model
 or native evaluation. [Response and figure](topostitch-periodic.md#w327--compare-two-local-paired-rotation-directions).
 
-**Next, coordinated with Rowan:** define partner-sugar/backbone accommodation
-inside the same named 82-atom scope, with both connections and the four neighbours
-held as declared. Audit existing force/geometry owners before a new fit. No
-window expansion, finite extrapolation, new one-link worker or W315 repetition.
+**W328 saved-force distinction:** the existing complete W310 gradient predicts
+that a common rotation of both pairs lowers geometry strain while keeping epsilon
+fixed; relative rotation increases epsilon but initially raises the geometry target.
+These are saved-vector projections, not fresh native derivatives or density support.
+[Projection and fixed-axis reach limits](topostitch-periodic.md#w328--reuse-the-saved-complete-geometry-gradient).
+
+**Next, agreed with Rowan:** check only those common and symmetric-relative modes
+in one fresh derivative-only two-link observation. Same W304 source and 82 atoms;
+±0.001°/±0.0005°, at most 20 full-gradient calls, 300 seconds, one CPU. No fit or
+sweep. Keep the four neighbours and other connection held. This rigid family
+cannot achieve the old 35° useful-change criterion within the old 3 Å cap; the
+check qualifies a possible coupling primitive, not the complete repair.
 
 W315's stopping decision still applies before any new fit: seek discriminating
 spatial density or independent geometry support. Keep both held stacked neighbours,
@@ -173,6 +181,8 @@ Use **NASolve** as the local anchor for `branch-artifacts/willow/` and the share
 GitHub workspace as the anchor for **ScienceCheckouts**. These ignored artifacts
 remain local; this handoff is not permission to publish models or observations.
 
+- W328 saved-gradient projection: `w328-saved-pair-gradient/validation.json`;
+  existing complete geometry vectors, no new native evaluation.
 - W327 local response: `w327-pair-axis-response/validation.json` and
   `paired-axis-response.svg`; tiny geometric probes, no new coordinate model.
 - W326 child context: `w326-paired-child-context/validation.json`; actual

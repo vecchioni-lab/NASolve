@@ -237,7 +237,7 @@
         "Native controls demonstrate recovery in scoped canonical models, with separate noiseless and experimental-data evidence. Geometry, packing and diffraction outcomes remain mixed. Larger-displacement and collective warm-start diagnostics do not establish a general accepted end repair.",
         "Local receiving supports separately qualified six-atom, coupled-sugar and endpoint-base scopes. W297 released endpoint bases while holding their partners, improving pair tilt but leaving stacking/map tradeoffs. This is not qualification of whole paired-junction motion.",
         "W229 prevents automatic expansion of the current interior window; W231 distinguishes crossover connectivity from ordinary stacking. W291 already exposes declared window scope. Do not invent chemical overhangs, relax protected/route guards or add another window inspector.",
-        "W325 binds two proposed moving pairs (82 atoms), four held paired neighbours and both crystal operators to the exact W300 source. All 780 other atoms remain held; original stack-declaration asymmetry is retained. Zero-motion ownership checks pass, but no candidate, native fit or geometric feasibility is claimed. W326 carries the named scope through genuine W300-to-W304 descent and authenticates the existing W310 child capture; all six pair planes, six literal stacks and both image connections survive. W327 distinguishes two infinitesimal rigid-pair directions: both preserve the central junction geometry but trade off partner-backbone attachment and stacking. Neither direction dominates; internal accommodation remains open.",
+        "W325 binds two proposed moving pairs (82 atoms), four held paired neighbours and both crystal operators to the exact W300 source. All 780 other atoms remain held; original stack-declaration asymmetry is retained. Zero-motion ownership checks pass, but no candidate, native fit or geometric feasibility is claimed. W326 carries the named scope through genuine W300-to-W304 descent and authenticates the existing W310 child capture; all six pair planes, six literal stacks and both image connections survive. W327 distinguishes two infinitesimal rigid-pair directions: both preserve the central junction geometry but trade off partner-backbone attachment and stacking. Neither direction dominates; internal accommodation remains open. W328 reuses the saved complete gradient: a common pair rotation is predicted downhill at fixed epsilon, whereas relative rotation is uphill. These remain unqualified directional predictions, not a finite repair.",
         "The detailed earlier progression and numeric controls remain in the evidence entries below and the [preceding S04 ledger](https://github.com/vecchioni-lab/NASolve/blob/e4d44eb6c8bb827f5736fe645fc8d3b5aebf9760/docs/topostitch-roadmap.json). This summary changes navigation, not those scientific results or acceptance gates."
       ],
       "acceptance": [
@@ -246,7 +246,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "Define a bounded partner-sugar/backbone accommodation diagnostic inside the existing 82-atom paired scope, using the now-identified attachment and stacking obligations. Keep the four neighbouring pairs and other junction held. Reuse existing chemical/native owners; do not infer a finite repair from W327 tangents, enlarge the window, choose a rigid direction by aggregate score, or repeat W315.",
+      "next_action": "Check only the common and symmetric-relative paired directions in a fresh derivative-only observation inside the existing two-link lifetime: same W304 source and 82 atoms, \u00b10.001/\u00b10.0005 degrees, at most 20 full-gradient calls, 300 seconds and one CPU. Preserve saved W310 projections separately; no fit or parameter sweep. Fixed-axis rigid reach does not meet the old 35-degree useful-change criterion even at the old 3 \u00c5 cap, so any later repair still needs a justified accommodation mechanism.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -354,14 +354,15 @@
         "E_CROSSOVER_DUPLEX_CONTEXT",
         "E_PAIRED_JUNCTION_OWNERSHIP",
         "E_PAIRED_CHILD_NATIVE_CONTEXT",
-        "E_PAIRED_AXIS_RESPONSE"
+        "E_PAIRED_AXIS_RESPONSE",
+        "E_SAVED_PAIRED_GRADIENT"
       ],
       "last_audit": {
         "date": "2026-11-30",
-        "human_update": 327,
+        "human_update": 328,
         "code_commit": "5b968e0b27c51e5b6cccf542a32e2ded34abd0cb",
-        "reviewer": "Linden, two-direction diagnostic coordinated with Rowan",
-        "scope": "Local geometric sensitivity only; no native fit, finite repair or physical milestone closure"
+        "reviewer": "Linden, fresh two-mode check scoped with Rowan",
+        "scope": "Saved full-gradient projection and conditional fixed-axis reach; no new native evaluation"
       }
     },
     {
@@ -11262,6 +11263,23 @@
           "size": 7429
         }
       ]
+    },
+    "E_SAVED_PAIRED_GRADIENT": {
+      "kind": "Saved complete geometry projection and conditional rigid-axis reach",
+      "date": "2026-11-30",
+      "human_update": 328,
+      "code_commit": "5b968e0b27c51e5b6cccf542a32e2ded34abd0cb",
+      "reference": "docs/topostitch-periodic.md#w328--reuse-the-saved-complete-geometry-gradient",
+      "result": "27 primary and 6 cold checks pass. Saved corrected donor/acceptor projections are +8.433/+3.799 target units per degree epsilon. Common physical rotation keeps epsilon fixed and projects \u22124.634; symmetric relative rotation projects +6.116. Raw/corrected plane contributions remain distinct. Fixed-axis relative reach is at most 7.940 degrees at 1 \u00c5 and 23.860 at 3 \u00c5.",
+      "limitation": "No fresh native derivative, density response, finite model or selected mixture. Fixed-axis bounds apply only to the two rigid families, not general paired/backbone movement. A downhill saved geometry projection is not diffraction or repair acceptance.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w328-saved-pair-gradient/validation.json",
+          "sha256": "53ebda65af326c391528608f29b53b2e348ebf324bc8b876c4cc5eb300c3b6c4",
+          "size": 3927
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -11443,8 +11461,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 327,
-    "next": 328,
+    "current": 328,
+    "next": 329,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -13214,6 +13232,12 @@
       {
         "number": 327,
         "title": "Compare local paired rotations and expose partner-backbone strain",
+        "state": "RECORDED",
+        "code_commit": "5b968e0b27c51e5b6cccf542a32e2ded34abd0cb"
+      },
+      {
+        "number": 328,
+        "title": "Separate saved coupled geometry predictions from fresh derivatives",
         "state": "RECORDED",
         "code_commit": "5b968e0b27c51e5b6cccf542a32e2ded34abd0cb"
       }

@@ -30,11 +30,13 @@ to check support for a particular modification. [Chemistry capability table](cif
   existing native capture: six pair planes, six stack planes and both connections
   survive. W327 distinguishes two tiny paired rotations: each preserves the central
   junction but transfers strain to neighbouring attachments/stacks. Neither wins;
-  next is bounded internal accommodation, not a larger rigid rotation. No new fit.
+  W328 then reuses the complete saved gradient to distinguish common and relative
+  paired modes. Next is a bounded fresh derivative check, not a fit or sweep.
   [Scientific boundary](topostitch-periodic.md#w323--keep-crossover-connectivity-separate-from-duplex-stacking) ·
   [Paired scope](topostitch-periodic.md#w325--bind-two-paired-bodies-and-both-held-neighbours) ·
   [Child context](topostitch-periodic.md#w326--carry-paired-context-through-the-real-refined-child) ·
-  [Local response](topostitch-periodic.md#w327--compare-two-local-paired-rotation-directions).
+  [Local response](topostitch-periodic.md#w327--compare-two-local-paired-rotation-directions) ·
+  [Saved-force distinction](topostitch-periodic.md#w328--reuse-the-saved-complete-geometry-gradient).
 - **Connection-scheme inspection:** W321 detects cross-edge atom-image aliases
   in an explicitly chosen set. Physical molecular identity and selection remain
   open. [Method and limits](topostitch-periodic.md#explicit-multi-edge-image-audit-w321).

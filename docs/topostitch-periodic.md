@@ -17405,3 +17405,61 @@ the same 82-atom scope. Keep the four held neighbours, both registered connectio
 actual stack terms and the distinction between a base-pair body and its flexible
 backbone. Audit existing owner support before a new fit. No automatic expansion,
 aggregate-score direction selection or repetition of W315 follows from this read.
+
+
+## W328 — Reuse the saved complete geometry gradient
+
+**Read-only projection, 30 November 2026.** W310 already saved the raw and
+order-corrected full 862-atom geometry gradients at the exact W304 coordinates.
+Reuse that source before creating another manager. The ledger/verification chain,
+complete/restored observation, both registered groups, atom mapping, preserved
+state and explicit PDB/MTZ native-frame distinction all revalidate. The full
+geometry target remains **6243.857291685891**; it includes native nonbonded and
+both crystal-junction terms but **not diffraction**.
+
+Project those vectors onto W327's analytical angular velocities. The existing
+`TaperedMotion.pullback` independently agrees within 2.67×10⁻¹⁴. This is not a
+new force evaluation or a finite-difference qualification of wider base movement.
+
+| Local direction | Raw recorded projection | Order-corrected recorded projection |
+| --- | ---: | ---: |
+| Donor pair, per +1° epsilon | +5.21660 | +8.43296 |
+| Acceptor pair, per +1° epsilon | +1.61188 | +3.79880 |
+| Common physical rotation of both pairs; epsilon unchanged | −3.60472 | −4.63416 |
+| Symmetric relative rotation; epsilon increases | +3.41424 | +6.11588 |
+
+Units are native geometry-target units per degree of the named local mode.
+The common mode combines normalized donor/acceptor directions as **(−1,+1)**;
+the relative mode uses **(+½,+½)**. Thus the separate W327 directions do not
+exhaust coupled behaviour: common motion is predicted to relieve geometry strain
+without changing epsilon. No optimized mixture is chosen. The raw and corrected
+plane contributions differ materially and remain explicit; the old equivalence
+on five/six backbone atoms must not be transferred to base-containing movement.
+Neither a smaller uphill projection nor a downhill common projection establishes
+a finite repair, acceptable contacts, useful torsion recovery or density support.
+
+**Conditional rigid reach.** The most distant atoms sit 13.25058 and 15.85088 Å
+from this fixed axis. For a rigid body, displacement is
+`2 r |sin(theta/2)|`. Starting continuously at zero within a fixed radial cap,
+the maximum relative epsilon change is bounded by the sum of the two
+`2 asin(cap/(2 r_max))` angles: **7.94032° at 1 Å**, **23.86020° at 3 Å**.
+Even the latter cannot meet W315's 35° useful-change criterion. This restricts
+only these two fixed-axis rigid families; it is not an impossibility claim for
+flexible sugars, a different motion family or the general 82-atom scope. The caps
+are explicit comparisons, not new permission to move atoms. Other geometric
+constraints can narrow this family further.
+
+**Validation:** 27 primary and 6 cold checks pass, with no native calls or new
+coordinates. Local NASolve anchor `branch-artifacts/willow/w328-saved-pair-gradient/`
+retains `validation.json`, `projection.json`, `coupled-basis.json`,
+`fixed-axis-bound.json` and the cold readback. The runner is
+`branch-artifacts/willow/runners/w328_saved_pair_gradient.py`; its exact installed
+command and hash are recorded. W324's full-tested runtime remains unchanged;
+no new installation or repeated suite. Scientific artifacts remain uncommitted.
+
+**Next, agreed with Rowan:** a fresh two-mode derivative-only observation inside
+the existing two-link lifetime, keeping the saved W310 projections separate.
+Use the same source and 82 atoms, ±0.001° and ±0.0005° probes, at most 20 full
+native gradients, 300 seconds and one CPU. No fit, parameter sweep or finite
+repair claim. Passing would qualify only these local coupled directions;
+partner-sugar/backbone accommodation and density remain separate repair gates.
