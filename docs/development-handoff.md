@@ -1,68 +1,24 @@
 # NASolve development handoff — integrated development base
 
-**A01 metal update — 30 November:** matched one/five-cycle FT runs now return
-both crystal links, original Free-R/HL and the protected XYZ/DNA group-B scope
-through ordinary AutoRefine. Both schema-7 REVIEW children remain unselected;
-the original postmr model stays selected. Rwork/Rfree change from
-**0.3274/0.3383 to 0.3102/0.3400** and reduce DF bond strain, but the Hg···O4
-contact contracts to **1.288 Å**. Neither model is accepted for quantitative f″.
-Environmental B is previewed only. A separate matched one-cycle control changes
-only the nine new DF base B fields from 20 to 42.25 Å², preserving the eleven
-scaffold fields and all other starting coordinates and scattering parameters.
-Rwork/Rfree are **0.3257/0.3383**; DF N1–C2 improves to 1.599 Å, but C1′–N1
-worsens to 1.860 Å and Hg···O4 remains short at 1.721 Å. This does not repair the
-pocket or justify a new default. Its optional post-fit diagnostic is incomplete;
-a cold read verifies the saved 859-atom state and original 1,151 observations /
-59 free assignments, but cannot recover the missing directional evaluations.
-Six small native capture/restoration tests now pass. A separate frozen score at
-the saved endpoint reproduces Rwork/Rfree and shows that both complete geometry
-and work diffraction favour shortening C1′–N1; N1–C2 has opposed preferences.
-Both registered image owners remain active and all eight directional comparisons
-pass. No atomic optimization or historical-force reconstruction is claimed.
-The subsequent final XYZ-only check now completes with all B/Q/f′/f″ held.
-C1′–N1/N1–C2 improve to 1.730/1.491 Å, Hg···O4 opens to 1.779 Å, and Rwork/Rfree
-are 0.3280/0.3365. Six focused checks, independent native preflight and the
-195.11 s fit pass with both crystal links; the complete indexed return is saved.
-Geometry remains unacceptable. This private diagnostic does not weaken the
-ordinary mixed contract. The historical audit now confirms that combined
-retention/approach restraints already ran with all atoms and both links. Older
-custom thymine targets, neutral Hg and starting states confound the comparison.
-Keep current Hg(II), native DT and source-faithful DF/HOP2. Donor intent is already
-confirmed and its matched comparison complete; routine state automation remains
-deferred. A geometry-only Hg rotation preserves both donor distances and the
-149.35° bridge while opening O4 1.780 → 2.715 Å, with S1 approaching 2.435 Å.
-No pose is selected. The frozen score now reproduces the saved state exactly:
-all eight alternative samples worsen work likelihood, despite contact relief.
-Seven focused reader checks, four derivatives and all 24 cold pose hashes pass;
-the owned process stops in 14.08 s. A distinct source-qualified thymine roll
-now reuses pinned Willow motion arithmetic. Holding C1′, N3 and Hg fixed,
-±20° gives Hg···O4 1.710–1.837 Å. Its exact unrestricted-circle maximum is
-1.897 Å, below the observed native 1–4 threshold of 2.016 Å: this isolated
-motion cannot clear the contact. Five cold pose checks and three altered-record
-refusals pass with zero native scores/fits. The distinct whole-DT/tapered-flank
-control now completes: 100 B:2–B:6 atoms move, 759 atoms and both crystal links
-stay exact. At +9°, Hg···O4 opens to 2.081 Å, but a backbone bond reaches
-1.922 Å, work ΔMLHL is +0.005685 and raw geometry rises 2221. Backbone bond/angle
-terms contribute 2171 of that cost. All four finite alternatives worsen both
-scores; native FFT/direct summation agree. Four derivatives, all 16 cold poses
-and full restoration pass; the owned process stops in 18.11 s. No fit or pose
-selection follows. A subsequent intact-B4 calculation holds both actual backbone
-bond lengths, Hg and N3, with 19 mobile/840 fixed atoms. Its two-root numerical
-enclosure is below 1.900 Å Hg···O4, short of the native 2.016 Å threshold. The
-illustrated closed pose reaches only 1.816 Å and still distorts a junction angle.
-All 334 interval leaves are covered; 1,002 independent 55-digit checks and two
-altered-record refusals pass. This is a conservatively padded numerical bound,
-not a formally certified interval proof or a new native score. The subsequent
-matched flexible-sugar comparison now completes: ten atoms relax under the
-prescribed 0/+9° rigid base/C1′ orientations. At +9°, Hg···O4 reaches 2.081 Å
-with both joins, C1′–N1 and handedness retained, no active parameter bound and
-0.962 Å maximum movement. Raw geometry is +35.9 relative to the source, while
-frozen work MLHL worsens +0.003479; the 0° control also worsens likelihood and
-has two active bounds. Six sampled derivatives, 225 exact cold poses and full
-restoration pass in a 74.96 s owned process. Remaining donor approach, flank
-contacts and junction angles prevent acceptance. Audit the recorded coupled
-donor/approach-restraint controls before defining another receiving experiment;
-no unchanged fit, finer rigid grid or chemical-state change is queued.
+**A01 metal update — 30 November:** ordinary mixed XYZ/DNA group-B return is
+qualified, but FT_Hg geometry remains under review and A02 quantitative f″ stays
+gated. Both numbered REVIEW children remain unselected; current stays `postmr`.
+The evening controls establish that rigid nucleotide motion cannot clear the
+Hg···O4 contact while retaining both backbone links within the tested motion cap.
+Flexible sugar accommodation can open it to 2.081 Å, but worsens the frozen work
+score and leaves phosphate/contact strain. The final matched current-chemistry
+comparison adds only four donor-direction angles to two bounded XYZ fits from
+the same written model, holding all B/Q/f′/f″. Hg···O4 improves 1.425 → 1.802 Å
+and the bridge 135.4° → 147.6°, but DF C1′–N1 remains 1.789 Å; Rwork/Rfree are
+0.3164/0.3388 versus 0.3156/0.3379. Neither endpoint is accepted.
+Next scope: preserve chemically qualified base shapes while moving the coupled
+pair, sugars and flanks. Do not freeze the already distorted DF or repeat an
+unchanged fit/weight grid. Both final native processes stopped in about 30 s;
+all 1,167 runtime/test pins remain exact. Detailed methods, failed preparations
+and original experiment checks are in the
+[receiving descriptor](metal-ordinary-receiving.md#matched-current-chemistry-donor-directions).
+The compact paired-map checkout is
+`ScienceCheckouts/Hazel/2026-11-30_ft-Hg-frozen-score/current-approach.html`.
 
 Public AutoRefine dispatch now reproduces the same model, geometry and numerical
 map coefficients in a second unselected child. The 68-case installed dispatch

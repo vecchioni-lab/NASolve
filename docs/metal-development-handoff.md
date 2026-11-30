@@ -7,248 +7,84 @@ interface, methods, schemas, compatibility and scientific limitations.
 
 ## Current bounded work
 
-The first mixed XYZ/DNA group-B child now runs through the ordinary AutoRefine
-Python entry, using the existing process owner, cold preflight admission and
-guarded registry receiver. Genuine public dispatch and installed relocation are
-qualified. The joined Cedar/Alder candidate is `cee8eb42`, with parents
-`dd5e8aed` and `7057a6ef`. Historical native workers, original source dependencies
-and the captured `run_context` identity remain exact.
+**A01 is partial; A02 quantitative f″ remains gated. All native jobs are stopped.**
+Ordinary AutoRefine can return the protected XYZ/DNA group-B result through its
+existing process, preflight and schema-7 registry owners. Public dispatch and
+installed relocation are qualified. Generic mixed-child continuation remains
+refused; Willow's receiver is not qualified for schema 7. There is no new CLI or
+campaign default. The two numbered REVIEW children remain unselected, and the
+original `postmr` checkpoint stays selected.
 
-The coordinated unfiltered gate passes on `cee8eb42`: **15200 passed, 215 skipped, 351 subtests passed in 4294.88s (1:11:34)**.
-Named Alder and `origin/Alder` now contain the qualified tree at `845583ab`,
-including released-main ancestry `c438d8a0`; all 1,167 runtime/test pins match
-the fully tested `cee8eb42`. Reuse saved
-outputs for reader checks; do not repeat fits to test publication or relocation.
-Generic continuation of a mixed child remains refused until its protected scope
-and both crystal connections are explicitly supported. There is no new CLI or
-campaign default. Willow's receiving boundary is not yet qualified for schema 7.
+The scientific checks below change documentation and private evidence only.
+All **1,167** runtime/test pins remain identical to full-tested `cee8eb42`;
+reuse its recorded full gate and native supplement below. The five-file
+current delivery is recorded in `approach-current-02/documentation-delivery.json`.
+Do not rerun scientific fits to test publication, relocation or these docs.
 
-## Scientific result retained for review
+## Current scientific conclusion and next scope
 
-The same-start **one-versus-five-cycle comparison is complete** through the
-ordinary public entry. Phenix **2.2.1-6174** used the exact same input binding,
-ordered scientific files, worker bytes, 859 mobile XYZ atoms and 42 DNA B groups.
-Only the requested cycle count changed. Five-cycle preflight took 9.69 s, the
-fit 1,297.29 s within its 1,500 s cap, and dispatch/cold read 1,592.52 s. Both
-native processes stopped. All 327 prior files outside the mutable registry/report
-remain exact. `refine-003` and `refine-004` are sibling REVIEW children of the
-same `metal-001`, unselected; current remains `postmr`.
+| Completed comparison | Finding | Consequence |
+| --- | --- | --- |
+| Open XYZ/group-B and final fixed-B XYZ | Better global fit does not prevent a short Hg···O4 contact and distorted DF attachment. | No accepted quantitative parent. |
+| Rigid thymine motion with both backbone lengths retained | Conservative two-root numerical enclosure stays below 1.900 Å Hg···O4, short of the native 2.016 Å threshold. | This restricted rigid motion is insufficient; not a formal interval proof. |
+| Matched 0/+9° base with ten flexible sugar/backbone atoms | +9° reaches 2.081 Å, preserves the attachment, joins and handedness; work ΔMLHL +0.003479 and residual phosphate/contact strain remain. | Construction feasibility only; no exported or selected pose. |
+| Matched current-chemistry four-angle refinement | Hg···O4 opens 1.425 → 1.802 Å and the bridge 135.4° → 147.6°; DF C1′–N1 stays too long at 1.789 Å. | Donor directions help the contact but do not preserve the base/attachment. |
 
-| Measurement | One cycle | Five cycles |
-| --- | ---: | ---: |
-| Rwork / Rfree | 0.3274 / 0.3383 | 0.3102 / 0.3400 |
-| Two Hg–N3 distances, Å | 2.063 / 2.144 | 2.024 / 2.052 |
-| N3–Hg–N3, degrees | 142.9 | 123.3 |
-| Hg···O4 DT contact, Å | 1.753 | 1.288 |
-| Two crystal P–O3′ distances, Å | 1.527 / 1.620 | 1.635 / 1.630 |
-| DF N1–C2, Å; native target 1.396 | 1.641 | 1.492 |
-| DF C1′–N1, Å; native target 1.499 | 1.844 | 1.697 |
-| DF / DT base mean B, Å² | 30.24 / 65.87 | 32.48 / 85.03 |
+The last comparison starts both arms from the same written fixed-B endpoint,
+not the +9° flexible-sugar pose. Native DT, source-faithful DF/HOP2, Hg(II),
+original restraint widths, the experiment and both crystal connections match.
+Only four source H3-direction angle hypotheses are added. Each complete
+Phenix **2.2.1-6174** run has one bounded XYZ cycle, 25 maximum iterations and
+all B/Q/f′/f″ held. Rwork/Rfree are **0.3156/0.3379** (control) and
+**0.3164/0.3388** (four angles). Existing automatic XYZ weighting responds to the
+restraints; this is not a fixed-weight force comparison or convergence claim.
+Original 1,151 observations, 59 Free-R assignments and HL values survive the
+witnessed common F/sigma normalization. Both image owners restore; written
+coordinates match the full return within 0.000501 Å per Cartesian component.
+f″=0 remains **unmeasured**. The map coefficients use 1,092 work reflections,
+without missing-data filling; model-assisted MLHL maps are not independent
+atom-count evidence.
 
-More cycles improve the DF bond lengths and Rwork, but Rfree does not improve,
-the bridge bends further and the Hg···O4 contact is too short to accept. Both
-models remain unaccepted; completing five cycles is not convergence. Do not
-launch another unchanged cycle or weight grid. Hg moves 0.468 Å from the common
-start while its B=72.95 Å², every Q=1 and f′/f″ stay protected. f″=0 is
-**unmeasured**. Five-cycle metal-B previews are 58.75 Å² (equal base means) and
-67.49 Å² (donors), not applied. Original 1,151 F/HL rows and 59 Free-R flags
-remain exact. Each 1,092-coefficient map excludes Free-R, does not fill missing
-data and is model-assisted MLHL, not independent atom-count evidence.
+**Next bounded scope:** define a general base-shape-preserving coupled
+pair/sugar/flank construction and refinement comparison, reusing Cedar chemical
+identity and Willow motion/connection owners. First establish chemically
+qualified source base geometry; holding the already distorted DF rigid is not
+a repair. Retain both crystal links, explicit moving/held boundaries, sugar
+handedness, donor geometry, neighbouring contacts, maps and Rwork/Rfree in the
+acceptance record. This scope is planned, not implemented. No unchanged
+whole-model retry, angle/weight grid, weaker dictionary or chemical-state change
+is queued. Apply environmental metal B only after accepting open XYZ/B geometry,
+then freeze XYZ/B/f′ for the existing f″ response machinery.
 
-The printed bond RMS combines 958 covalent, 47 other supplied DNA, two metal
-and two crystal-link distances. Covalent RMS improves 0.0223 → 0.0139 Å; the
-supplied DNA distances still contribute 95.0 → 97.2% of the squared deviations.
-These unweighted statistics do not attribute forces or target energy or excuse
-the local DF/contact failures. The earlier public one-cycle return exactly
-reproduces the independent receiver's PDB/mmCIF/geometry and numerical MTZ
-columns; its binary MTZ differs. That remains mechanical qualification evidence.
+## Evidence and small checkout
 
-**Final fixed-B XYZ control is complete.** One coordinate-only cycle from the
-written post-B child preserves every B/Q/f′/f″, the original experiment and
-existing restraints. C1′–N1 improves 1.860 → 1.730 Å, N1–C2 1.599 → 1.491 Å,
-and Hg···O4 opens 1.721 → 1.779 Å; the bridge straightens 143.1 → 149.3°.
-Rwork/Rfree change 0.3257/0.3383 → 0.3280/0.3365. Both links remain active,
-returning P–O3′ 1.656/1.651 Å. The geometry still fails scientific acceptance.
-Six synthetic refusal checks and complete independent native preflight pass;
-the single fit closes in 195.11 s with 563 XYZ calls and no group-B calls.
-All 859 fixed states, the 1,151-row experiment, complete indexed unrounded
-return and restored callbacks are independently checked. This is a private
-diagnostic using existing Alder/Willow owners, not ordinary continuation.
+The [receiving descriptor](metal-ordinary-receiving.md#matched-current-chemistry-donor-directions)
+retains methods, measurements and limitations. Under local evidence root
+`branch-artifacts/Alder/a01-numbered-mixed-20261130-01/`:
 
-**Historical scope audit is complete:** the combined tighter-base and four
-donor-approach restraints already ran with all 859 XYZ atoms, 42 DNA B groups
-and both crystal links on 24 November. Their straighter bridge is not a matched
-control: all 21 thymine heavy-bond and 30 angle targets/widths differ from
-current native DT, alongside neutral Hg versus Hg(II), background f′ and starting
-XYZ/B. Do not restore the looser custom dictionary to reproduce the old picture.
-Keep current Hg(II), prepared DF, native DT and retained DF HOP2/OP2; Cedar's
-explicit chemical-state authority owns any phosphate-state change.
+- `rigid-closure-01/` and `rigid-closure-02/`, methods A1090–A1096: the preserved
+  domain refusal, numerical enclosure and independent high-precision checks.
+- `flexible-sugar-01/`, methods A1099–A1108: 74.96 s native geometry study,
+  six sampled derivatives, 225 exact cold poses and packing observations.
+- `approach-current-01/` and `approach-current-02/`, methods A1111–A1125:
+  source-matched four-angle inputs, preserved layout refusal, native preparation,
+  two dry preflights, two complete 30.25/30.37 s fits and cold model/map review.
+  Resolve arms through the latter `plan.json`; the control is reused from `-01`.
+  Process receipts retain exact commands, versions, method hashes and closure.
 
-**Donor trace and geometric discriminator complete:** the investigator's N3-H
-replacement intent and 19 November neutral/anion comparison already exist;
-routine state automation remains deferred, not a new A01 prerequisite. At the
-saved unrounded endpoint, Hg can rotate on a 0.552 Å circle about the fixed N3–N3
-axis. Both Hg–N3 distances and the 149.35° bridge stay exact. At −90°, Hg···O4
-opens 1.780 → 2.466 Å and Hg···S1 is 2.720 Å. The maximum-O4 pose gives
-2.715/2.435 Å, so sulfur approach must remain part of the assessment. Nine
-crystal operators and a metric-bounded contact search reveal no closer image.
-These are geometry-only probes; the distorted DNA is unchanged.
+The latest checkout is
+`ScienceCheckouts/Hazel/2026-11-30_ft-Hg-frozen-score/current-approach.html`:
+paired maps, compact measurements and editable SVG; **531 kB**, four added files,
+**22** checked links, all sixteen preceding report files unchanged. Models/maps
+are linked once, not copied. The two important coordinate-changing diagnostic
+nodes occupy about **38.8 MB**, chiefly source-pinned native receipts/validation
+and geometry output. Retain these nodes pending shared storage-owner compaction;
+they are distinct from cheap regenerable fixed-XYZ f″ trials. Scientific inputs,
+models, maps and native captures remain local and excluded from Git.
 
-**Frozen azimuth score complete:** the saved endpoint reproduces Fcalc, Fmodel,
-MLHL and Rwork/Rfree exactly without new masks, scales or likelihood fitting.
-All eight alternative samples worsen work likelihood. At −90°, native FFT
-ΔMLHL is +0.01065 while raw nonbonded penalty falls 0.3125; direct summation
-agrees. Static restraints remain exact, and native neighbour-list counts vary
-11,164–11,169, so separate raw units are retained. No pose is selected.
-Seven focused reader tests, four derivatives, all 24 independently reconstructed
-pose hashes and exact restoration pass. The owner stops in 14.08 s. A first
-initialization stopped before pose scoring on cell last-bit normalization;
-the exact-cell reader correction and failed attempt remain. No fit was repeated.
-
-**Fixed-donor thymine roll is closed as an isolated remedy.** After comparing
-the earlier whole-nucleotide and DF N1-pivot controls, the source graph selects
-all nine DT base atoms; eight move about fixed C1′–N3 using pinned Willow W324
-arithmetic. Hg and both donors remain exact. Five poses over ±20° give Hg···O4
-1.710–1.837 Å and preserve all internal base distances and the glycosidic length.
-Sugar angles and stacking change; chirality signs remain. The exact all-angle
-maximum is only 1.897 Å, below this native ordinary 1–4 threshold of 2.016 Å.
-No finer roll grid or native score is warranted. Five independent cold poses and
-three altered-record refusals pass; no fit, selected model or new f″ result.
-Methods A1075/A1076 and `base-roll-02/` retain the evidence. The initial strict
-scalar-type refusal and 1.5 Å motion-bound stop remain recorded; the successful
-range was reduced before any pose scoring, without loosening the shared guard.
-
-**Whole-nucleotide/tapered-flank control is complete.** W196–197 supplies a
-scope/protection precedent on synthetic data; A571–582 moved a different A11/B5
-flank and A690–706 used earlier chemistry. The distinct current-chemistry control
-rotates intact B:4 around fixed N3 and fades the angle through B:3/B:5 then
-B:2/B:6. All 100 moving atoms retain internal nucleotide geometry; the other
-759 atoms, Hg/donors and both crystal connections stay exact. At +9°, Hg···O4
-opens 1.780 → 2.081 Å, but B:3→B:4 reaches 1.922 Å and B:1→B:2 1.905 Å.
-Work ΔMLHL is +0.005685 (direct +0.005627), raw geometry +2221; backbone
-bonds/angles account for +2171, while nonbonded improves −14.31. All four finite
-alternatives worsen both complete scores. Four derivatives, 16 cold pose hashes,
-full native term attribution and exact restoration pass. The owned scoring
-process stops in 18.11 s; no atomic fit, new map or pose selection follows.
-
-**Intact-nucleotide two-link closure is now bounded.** Both actual B3→B4 and
-B4→B5 lengths stay at their measured source values, 1.618/1.603 Å, while Hg/N3,
-840 atoms and both crystal links stay fixed. The best finite source-branch pose
-reaches Hg···O4 1.816 Å with 0.556 Å maximum motion; internal sugar/base geometry
-and C1′–N1 remain exact. A junction angle still changes 113.1° → 91.2°.
-A conservative numerical enclosure covers both closure roots over the necessary
-P-displacement domain and stays below 1.900 Å, short of the 2.016 Å native
-threshold. All 334 leaf intervals, 1,002 independent 55-digit Decimal points and
-two altered-record refusals pass. The first domain attempt stopped before a
-pose and remains preserved. There are zero native scores/fits. The enclosure
-uses declared rounding padding, not a formally certified interval library; its
-scope is this source, rigid B4, fixed anchors/donors and the 1.5 Å movement cap.
-
-**The matched flexible-sugar control now completes.** The source-defined DT
-base/C1′ core is held at 0/+9° about exact N3, with zero translation and no
-post-hoc coordinate snapping. Ten other B4 atoms relax against complete native
-geometry under both outgoing source-length constraints. At +9°, Hg···O4 is
-2.081 Å, C1′–N1 remains 1.471 Å and all four recorded chirality signs survive.
-Maximum movement is 0.962 Å with no active box bound; raw geometry is +35.914
-relative to the source. The matched 0° control gives −61.963 but reaches two
-Cartesian bounds. Both frozen work scores worsen: +0.003479/+0.003159 for
-9°/0°, with native direct summation agreeing. Six sampled native directional
-checks, 225 exact cold poses, independent Rodrigues comparisons and complete
-restoration pass. The owned process stops after 74.96 s; two geometry-only
-optimizations converge in 51/53 iterations. No product/native admission is
-inferred from Willow's separate phosphate result.
-
-**Next science boundary:** audit the recorded coupled donor/approach-restraint
-controls against the current chemistry before defining a distinct pair/flank
-proposal. The +9° donor approach is still 85.1°, the incoming phosphate angle
-115.5° against its 104° target, and a neighbouring-sugar contact is 2.737 Å
-against its native 3.440 Å threshold. This is full-precision construction
-feasibility, not an accepted seed. Any exported model needs its own rounded
-readback. No unchanged whole-model fit, finer rigid grid, weaker chemistry,
-new chemical state or f″ run is queued. Coordinate shared ownership first.
-Methods A1050/A1051 and `history-scope-01/` record the cold audit and Cedar cross-reference;
-the [receiving descriptor](metal-ordinary-receiving.md#historical-receiver-and-chemical-context-audit)
-retains the detailed limits and reader corrections.
-Methods A1054–A1056 and `hg-azimuth-01/` retain the exact geometry, source/human
-comparison and 352 kB illustrated interim with ten checked links at
-`ScienceCheckouts/Hazel/2026-11-30_ft-Hg-placement-freedom/index.html`.
-Methods A1059–A1072 and `hg-azimuth-01/native-score-02/` retain the successful
-4.47 MB native diagnostic and its cold review. The four-file 387 kB score report
-is `ScienceCheckouts/Hazel/2026-11-30_ft-Hg-frozen-score/index.html`, with twelve
-checked links. Inputs/models/maps remain linked once.
-The same checkout now contains `coupled-flank.html`: four appended files,
-687 kB, 17 checked links, original files unchanged. Methods A1079–A1087 and
-`coupled-flank-01/` retain the five geometry poses, 18.11 s score, full native
-bond/angle attribution and both-strand contact observations. The prospective
-±10° range exceeded the 1.5 Å motion cap; it was reduced to ±9° before scoring,
-without loosening the guard. The missing-Bio planner invocation and precise
-fixed-mask clarification are recorded; no scientific fit was repeated.
-The four-file `rigid-closure.html` appendix adds **313 kB** and **15** checked
-links to that same folder, preserving all eight previous files. Methods
-A1090–A1096 and `rigid-closure-01/` / `rigid-closure-02/` retain the stopped
-attempt, complete numerical enclosure, independent cold checks and editable
-figure. No model/map copies or new checkout directory were created.
-The `flexible-sugar.html` appendix adds **330 kB**, four files and **18** checked
-links, preserving the twelve earlier files. Methods A1099–A1108 and
-`flexible-sugar-01/` retain the source partition, sampled force qualification,
-two native geometry controls, independent cold review and packing observations.
-The native evidence occupies about **4.2 MB** before presentation files; no
-new model/map output or dataset copies. Original inputs and selected postmr
-checkpoint remain unchanged.
-
-The optional diagnostic boundary is now qualified separately: six small native
-tests cover native-array conversion and six early/late restoration scenarios.
-A new frozen score at the saved unrounded endpoint completes 12 calls in a
-15.95 s owned process, with both image owners and no atomic optimization. Fresh
-mask/nuisance-scale initialization reproduces saved Rwork/Rfree within 8e−16;
-saved mask values also agree. This does not reconstruct historical partial-F
-arrays or the earlier optimizer core. All eight directional checks pass:
-both work diffraction and complete geometry favour shortening C1′–N1; for
-N1–C2, geometry favours shortening and work diffraction favours extension.
-Native FFT gradient signs agree with the separately checked direct-sum
-directions. Atomic state, fixed arrays and bindings restore exactly. Keep the
-components in separate units; no historical combined weight is inferred.
-
-The completed 23 November base/attachment-retention and donor-approach controls
-and 24 November coupled Hg/DNA controls remain unaccepted. Comparison A1002/A1003
-confirms identical reflection bytes and phase numbers, but starting XYZ RMS
-0.581 Å, different residue B, 26 halved DF restraint widths in the older trial,
-and four additional hypothetical donor-approach angles. A cycle-count-only
-comparison cannot be inferred from those results. The older pooled/covalent
-weight-eligibility experiment also remains a completed, unadopted control. No
-unchanged weight grid or donor-state study is queued. Crossovers join tilted duplex contexts; ordinary adjacent-step stacking
-does not apply across them. Human endpoints remain comparisons, not priors.
-
-**Completed starting-B control:** A1015 uses the maintained source-graph cut on
-the installed DA CCD and exact prepared DF dictionary: ten host-base atoms,
-nine new-base atoms and eleven retained scaffold atoms. Only the nine new-base
-B fields change 20 → 42.25 Å² (host-base median 42.245, explicit PDB rounding).
-Every other PDB byte stays exact. This is a separate private input, not a held
-parent edit or new construction default. The same one-cycle policy, 859 mobile
-XYZ atoms, 42 B groups, metal environment and original experiment are retained.
-Fresh interpretation takes 2.40 s, successful preflight 6.49 s, and the owned
-fit closes in 260.34 s. All processes stop; the ordinary registry is unchanged.
-
-Rwork/Rfree are **0.3257/0.3383**, versus **0.3274/0.3383**. DF N1–C2 improves
-1.641 → 1.599 Å, but C1′–N1 worsens 1.844 → 1.860 Å and Hg···O4 shortens
-1.753 → 1.721 Å. The bridge remains about 143°. Returned DF/DT base mean B is
-45.59/63.14 Å²; metal-B previews 54.36/63.10 Å² are not applied. The seed change
-does not repair the pocket. Starting-B inheritance remains separate from later
-metal calibration. The older separate-B-group control is not this experiment.
-No second B grid, construction default, selected endpoint or f″ trial follows.
-
-The optional post-fit force probe stops before directional evaluation because
-its retained helper cannot serialize a native Miller-index flex array. A partial
-state is saved; native model/map files were already written and remain exact.
-Do not infer complete force recovery or repeat the fit for this failure. The
-first preflight's absent output subfolder and read-only caller errors are also
-recorded and corrected without an additional fit. A1025 cold-reads the 209,693-byte
-snapshot: all 859 atoms agree with the printed output within rounding; Q/f′/f″,
-1,151 original HL/Free-R rows and both recorded F/sigma normalization events agree
-exactly. Partial-F arrays, explicit mask indexing, fresh-core targets, directional
-evaluations and post-error gradient-flag restoration evidence are absent. This
-is not a historical target replay. Methods A1015–A1025 and `seed-b-only-01/` retain
-source checks, commands, failures and measurements.
+Earlier controls, failures and full-precision records remain in the receiving
+descriptor, ignored evidence and Git history through `9d4428c7`. They are evidence,
+not a parallel queue. The linked roadmap remains the single forward work list.
 
 ## Validation and evidence
 
@@ -299,10 +135,9 @@ source checks, commands, failures and measurements.
   linked once. All B/Q/f′/f″ are fixed, and no ordinary registry changes.
   Runtime/tests remain identical to the joined full-tested revision.
 
-Work window: **23:00 London**, with a compact science checkout then and a 16:40
-interim for the shared 17:00 report. No optimizer is active. The full-test owner
-has its own bounded process record. Coordinate delivery and schema-7 intake with
-the integration and topology owners before changing shared readers.
+Work window closes at **23:00 London** with the compact checkout linked above.
+All owned native processes are stopped. Coordinate delivery and schema-7 intake
+with the integration and topology owners before changing shared readers.
 
 ## Earlier evidence
 

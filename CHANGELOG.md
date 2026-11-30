@@ -8,6 +8,18 @@ repository history.
 
 ## [Unreleased]
 
+### Record matched donor-direction refinement in the current chemistry
+
+- Isolate four added donor-angle hypotheses in two bounded FT_Hg XYZ fits with
+  identical starting coordinates, fixed B/Q/f′/f″, source monomers, original
+  diffraction and crystal connections. The unwanted Hg···O4 contact improves,
+  but DF base/attachment distortion prevents acceptance and quantitative f″.
+- Retain native input matching, dry preflights, complete outputs and cold
+  model/map checks in a compact paired-map checkout. Condense the current
+  handoff and queue around the remaining coupled base/sugar/flank problem;
+  prior controls and failed preparations remain traceable. No product runtime,
+  schema, default or migration change; scientific artifacts remain local.
+
 ### Qualify a bounded flexible-sugar placement comparison
 
 - Reuse explicit rigid-core/Cartesian motion to compare two prescribed thymine

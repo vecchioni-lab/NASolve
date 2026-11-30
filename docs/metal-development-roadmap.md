@@ -94,87 +94,41 @@ The 0.88 MB matched-map checkout is `ScienceCheckouts/Hazel/2026-11-30_ft-starti
 
 ## Immediate bridge from A01 to quantitative trials
 
-1. **Resolve the remaining whole-model geometry/fit question.** Inspect the
-   current native targets and maps before choosing one distinct coupled placement
-   or retention hypothesis. Reuse the completed 23 November base/attachment-weight
-   and donor-approach controls, the sulfur-angle audit, and the later coupled
-   Hg/DNA and phosphate evidence. Do not rerun those unchanged controls or a new
-   angle/weight grid. Evaluate both links, local DNA chemistry, coordination, maps
-   and Rwork/Rfree together. Target Rwork remains below 0.30; low R alone cannot
-   accept distorted chemistry. Straight and bent Hg bridges are hypotheses, and
-   a human endpoint is not ground truth. The completed B-only input comparison
-   does not justify another B grid or changed construction default. Its optional
-   post-fit probe stopped before directional evaluation on Miller-index array
-   serialization; models/maps remain valid outputs, but its retained state is
-   partial. The cold read now verifies the 859 atoms, original experiment and
-   recorded normalization; partial-F arrays, explicit mask indexing and target
-   evaluations are absent. Six isolated native capture/restoration tests now
-   pass. A separately initialized frozen score at the saved endpoint reproduces
-   Rwork/Rfree and saved mask values. Both complete geometry and work diffraction
-   favour shortening C1′–N1; N1–C2 shows opposed preferences. All eight directional
-   comparisons and restoration pass with both image owners. This is a fresh
-   scoring state, not historical optimizer-force recovery; the geometry and
-   likelihood units remain separate. The final XYZ-only check after open XYZ/B
-   is now complete: all B/Q/f′/f″ fixed, unchanged restraints, C1′–N1/N1–C2
-   improve to 1.730/1.491 Å and Hg···O4 opens to 1.779 Å. Rwork/Rfree are
-   0.3280/0.3365; scientific acceptance still fails. Reuse its complete indexed
-   return and paired maps; no second unchanged cycle. The historical audit is
-   now complete: the earlier combined tighter-base and four donor-approach
-   restraints already ran in a whole-model two-link receiver. All 21 thymine
-   heavy-bond and 30 angle targets/widths differ, together with neutral versus
-   Hg(II) scattering, background f′ and starting XYZ/B; the earlier straighter
-   bridge is not a matched result. Preserve current Hg(II), native DT and
-   source-faithful DF including HOP2/OP2. Donor intent and the 19 November
-   neutral/anion comparison are already recorded; routine state automation stays
-   deferred. A distinct geometry-only control rotates Hg about fixed N3–N3,
-   preserving both donor lengths and the bridge while opening O4 from 1.780 to
-   2.715 Å; the latter pose approaches S1 at 2.435 Å. The completed saved-state
-   score now shows that all eight alternative samples worsen work likelihood.
-   Native FFT and direct summation agree; the exact original state and all 24
-   poses cold-replay. No Hg-only pose is selected. The distinct DT base roll
-   about fixed C1′–N3 now reuses pinned Willow motion arithmetic and the complete
-   source-defined base graph. Five ±20° poses preserve Hg/donors/internal base
-   distances, but only open O4 to 1.837 Å. The analytic all-angle maximum is
-   1.897 Å, below the native 1–4 threshold of 2.016 Å; this isolated motion is
-   ruled out without a native score. Sugar-angle, chirality, stacking and contact
-   observations remain. After the prior-work comparison, the distinct intact
-   DT/tapered B:2–B:6 motion now opens O4 to 2.081 Å at +9° while keeping Hg,
-   donors, 759 fixed atoms and both crystal links exact. The cost is a 1.922 Å
-   backbone bond, +0.005685 work MLHL and +2221 raw geometry, of which +2171 is
-   backbone bonds/angles. All four finite alternatives worsen both scores;
-   direct/FFT agree and all 16 poses cold-replay. No native fit or pose adoption.
-   The subsequent intact-B4 control now holds both actual strand-link lengths
-   and N3/Hg. A conservative numerical enclosure covers both closure roots and
-   remains below 1.900 Å Hg···O4 under the retained 1.5 Å motion cap, short of
-   the 2.016 Å native threshold. All 334 interval leaves, 1,002 independent
-   high-precision points and two altered-record refusals pass; zero native
-   scores/fits. The finite closed pose also distorts a junction angle. This
-   source-specific numerical bound does not exclude flexible sugar/backbone.
-   The explicit rigid base/C1′ and ten-flexible-atom comparison now completes
-   in the current native context. Both prescribed 0/+9° geometry relaxations
-   preserve the four core/held connections, source outgoing lengths and recorded
-   handedness. The +9° opening reaches 2.081 Å with 0.962 Å maximum movement,
-   no active parameter bound and +35.9 raw geometry. Frozen work MLHL still
-   worsens +0.003479 (0° control +0.003159, two active bounds). Six sampled
-   derivatives, all 225 cold poses and full restoration pass in 74.96 s.
-   Next audit prior coupled donor/approach-restraint controls before declaring
-   a distinct current-chemistry pair/flank proposal. Remaining donor approach,
-   incoming phosphate angle and neighbouring sugar contact must be explicit.
-   This full-precision feasibility result is not an accepted model; any written
-   model needs a separate rounded-coordinate readback. No finer rigid grid,
-   weaker chemistry, new chemical-state transition or unchanged fit is queued.
-   Consult the topology owner before changing a shared receiver. This private
-   diagnostic does not broaden ordinary mixed-group-B admission. Older
-   six-atom fixed-B receivers are different controls. Keep native FFT and
-   direct-summation derivative scopes distinct. Printed aggregate bond RMS
-   includes supplied DNA distances and is not a force decomposition.
-   The partial-base starting-B audit and single control have been joined with
-   the construction owner. The existing whole-residue/equivalent-base policies
-   do not automatically apply to this changed base. Preserve this general
-   partial-replacement boundary rather than introducing a DF-specific correction.
-   The A1013 work-only calculation quantifies the proposed variable: changing
-   those nine atoms from 20 to 42.25 Å² scales their isolated amplitude contribution
-   by 0.805 at 5.057 Å, median 0.897. It does not predict total F, R or forces.
+1. **Preserve base chemistry during coupled pair/sugar/flank placement.**
+   A01 still lacks an accepted FT_Hg endpoint. Define one source-qualified,
+   general construction/refinement comparison using the existing Cedar chemistry
+   and Willow motion/connection owners. Establish chemically valid source base
+   shapes first; holding the already distorted DF rigid is not a repair. Record
+   the exact moving/held boundary and both crystal links. Assess base/sugar
+   geometry, attachment lengths, handedness, donor approach, neighbouring
+   contacts, maps and Rwork/Rfree together. Rwork below 0.30 remains the target;
+   low R alone does not accept distorted chemistry. Straight and bent metal
+   bridges remain hypotheses, and human endpoints are comparisons, not priors.
+
+   Reuse the completed evidence in the
+   [receiving descriptor](metal-ordinary-receiving.md#matched-current-chemistry-donor-directions):
+   open XYZ/B and final fixed-B XYZ controls; starting-B and historical
+   chemistry audits; frozen Hg rotation; fixed-donor base roll; tapered rigid
+   flanks; the two-link rigid bound; and matched flexible-sugar accommodation.
+   The latter opens Hg···O4 to 2.081 Å while retaining the backbone lengths but
+   worsens work likelihood and leaves phosphate/contact strain. The final
+   source-matched four-angle comparison now completes: 1.425 → 1.802 Å Hg···O4,
+   bridge 135.4° → 147.6°, but DF C1′–N1 1.789 Å and Rwork/Rfree 0.3164/0.3388.
+   Its two bounded fits share current DT/DF/Hg(II), all starting XYZ/B/Q/f′/f″
+   and original experiment. Exactly four native angles differ; the existing
+   automatic XYZ weight policy responds. Neither output is accepted. Repeating
+   the same donor-angle comparison is not the next step.
+
+   Preserve current native DT, source-faithful DF including HOP2/OP2 and Hg(II).
+   Donor substitution intent and the 19 November neutral/anion comparison are
+   already recorded; routine state automation stays deferred. Keep partial-base
+   starting-B inheritance separate from post-refinement metal calibration; the
+   single nine-atom B control does not justify a changed construction default.
+   No unchanged whole-model fit, finer rigid grid, new angle/weight grid, weaker
+   dictionary or unapproved chemical-state transition is queued. Any private
+   full-precision construction needs its own rounded-coordinate readback before
+   use as a written seed. Coordinate shared ownership before implementation;
+   this proposed motion scope does not broaden ordinary mixed-group-B admission.
 2. **Only then prepare quantitative trials.** Derive metal B from the accepted
    open-XYZ/B base-only or donor environment, excluding sugar/backbone and retaining
    between-base mismatch. Freeze XYZ/B/f′ and demonstrate a small fixed-Q f″

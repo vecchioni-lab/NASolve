@@ -692,14 +692,102 @@ separately check the written Hg/N3 positions, lengths, contact and handedness.
 All 1,167 product runtime/test pins remain unchanged from the full-tested source;
 no full suite is repeated for this private scientific diagnostic.
 
-**Next boundary:** audit the historical coupled donor/approach-restraint controls
-against the current source chemistry before defining a distinct pair/flank
-proposal. Preserve the qualified source experiment, native DT/DF, Hg(II), both
-crystal links and chemical-state authority. The remaining donor approach,
-junction angle and neighbouring contacts must guide the proposal rather than
-an unchanged full-model retry. A01 is partial and A02 quantitative f″ remains
-gated. No product runtime, schema, default or migration change; no new chemical
-state or selected endpoint follows.
+### Matched current-chemistry donor directions
+
+**Purpose and prior-work boundary.** Test whether missing metal approach angles
+explain the short oxygen contact, while retaining the current chemical inputs.
+The 23/24 November controls already tested four angles, but used custom QT1,
+neutral Hg, tighter DF widths and other starting XYZ/B. Those results cannot
+supply this matched comparison. No earlier control is rerun unchanged.
+
+**Methods.** Both arms begin from the same written final fixed-B XYZ endpoint
+(`fixed-b-xyz-01/refined_001.pdb`, SHA-256 prefix `c43ca40c`). Each uses native DT,
+source-faithful DF/HOP2, Hg(II), original base widths, the two Hg–N3 distances,
+existing donor-vertex collinearity term and both physical crystal connections.
+The treatment adds only C2/C4–N3–Hg direction hypotheses at each donor. They
+substitute Hg for H3 in the recorded source angle terms: DF **115.9 ± 2.72°**
+and **119.52 ± 1.945°**; DT **116.5 ± 3°** for each. These are declared
+hypotheses, not independently calibrated Hg coordination ideals. No O4 bond,
+nonbonded exclusion, sulfur change or chemical-state transition is introduced.
+
+Native preparation verifies identical 859-atom XYZ/ADP/Q/f′/f″, monomer targets,
+source widths, diffraction and links; exactly four added angle proxies and all
+other proxy details match. Two genuine dry preflights return the identical full
+initialized state hash (`f8f83f73…`), Rwork/Rfree **0.3564/0.3386**. These fresh
+initialization scores are distinct from the earlier saved final score. Both
+complete Phenix **2.2.1-6174** executions use one XYZ cycle, maximum 25 iterations,
+one processor, and all B/Q/f′/f″ fixed. Existing automatic XYZ weighting remains
+active; selected wx values are **30.469/31.821**, wx_scale 0.5. The intervention
+is an added restraint recipe under this policy, not a fixed-weight force test.
+
+| Written-model measurement | Existing recipe | Four added angles |
+| --- | ---: | ---: |
+| Rwork / Rfree | 0.3156 / 0.3379 | 0.3164 / 0.3388 |
+| Hg···O4 DT, Å | 1.425 | 1.802 |
+| Hg–N3 DF / DT, Å | 2.036 / 2.038 | 2.027 / 1.985 |
+| N3–Hg–N3, degrees | 135.4 | 147.6 |
+| DF C1′–N1, Å | 1.774 | 1.789 |
+| DF N1–C2 / N3–C2, Å | 1.527 / 1.346 | 1.536 / 1.435 |
+| DF N1/N3–C2–S1, degrees | 139.5 / 103.4 | 139.2 / 104.8 |
+| DT C1′–N1, Å | 1.504 | 1.504 |
+| B3→B4 / B4→B5, Å | 1.620 / 1.607 | 1.618 / 1.607 |
+| B7→B1 / D7→C8 crystal links, Å | 1.634 / 1.616 | 1.642 / 1.637 |
+| Owned native fit duration, s | 30.25 | 30.37 |
+
+**Interpretation.** The four angles partly relieve the unwanted contact and
+straighten the bridge, without preserving the DF base and attachment. Its
+C1′–N1 remains too long, sulfur directions are distorted and the DT approach
+angles remain far from the proposed targets. Neither model meets acceptance;
+Rwork remains above 0.30. Completion of this bounded cycle is not convergence.
+Mean DF/DT base B remains **45.59/63.14 Å²**, Hg B **72.95 Å²**, Q **1**, and
+f″ **0, unmeasured**. This private comparison neither selects an ordinary
+checkpoint nor authorizes environmental-B assignment or quantitative f″.
+
+**Validation.** Cold review checks all 859 non-XYZ states and the original
+**1,151** observations, **59** Free-R assignments and HL values after witnessed
+common F/sigma normalization. Both crystal-image owners and hooks restore.
+All written Cartesian coordinates agree with the complete unrounded return
+within **0.000501 Å** per component. Each 2Fo−Fc/Fo−Fc map has **1,092 work-only**
+coefficients, no free reflections or missing-data filling. These are
+model-assisted MLHL maps, not independent atom-count evidence. The two
+preparations, two dry preflights and two complete fits are verified stopped.
+The unchanged six-check fixed-XYZ guard qualification is reused; no full suite
+or product test is repeated for this docs/private-experiment change. All
+1,167 runtime/test pins remain identical to full-tested `cee8eb42`.
+
+**Retained failures and reproduction.** The first treatment layout is refused
+before native preparation because its output lies under a source-input parent.
+A sibling `inputs/` layout preserves the exact recipe bytes; the successful
+control preparation is reused. A first cold comparator incorrectly required the
+two distinct native-receipt hashes to match. Its corrected reader verifies each
+receipt against its own pinned input, then compares the physical inventories;
+only the receipt identity is exempted. Both failed helpers remain preserved,
+with no repeated fit. Methods **A1111–A1125**, `approach-current-01/` and
+`approach-current-02/` retain plans, exact argv/environment/version, source hashes,
+phase results, full native outputs, cold measurements and process closure.
+The latter `plan.json` explicitly points to the reused `-01/control` and new
+`-02/approach` arms; do not discover them by basename. Invoke the retained
+A1118 owner with `<control|approach> <prepare|preflight|refine>` only as a new
+numbered experiment, never to overwrite these completed outputs.
+
+The four-file **531 kB** paired-map appendix is
+`ScienceCheckouts/Hazel/2026-11-30_ft-Hg-frozen-score/current-approach.html`,
+with editable SVG, exact rendering metadata and **22** checked links. All sixteen
+earlier report files remain exact. No dataset/model/map copies are added to the
+report or Git. The two coordinate-changing evidence nodes occupy about **38.8 MB**,
+mostly native receipts/validation and geometry outputs. Preserve these important
+source-pinned nodes pending shared storage-owner compaction; their retention is
+different from regenerable fixed-XYZ f″ trial output.
+
+**Next boundary:** define a general base-shape-preserving coupled pair/sugar/flank
+construction/refinement comparison with the existing Cedar/Willow owners.
+First establish chemically qualified source base shapes; freezing this already
+distorted DF would preserve the problem. Hold explicit external boundaries and
+both crystal links, then evaluate sugar handedness, attachment, donor geometry,
+packing, maps and R statistics together. This is planned work, not an implemented
+new constructor. No unchanged fit, angle/weight grid, weaker chemical dictionary
+or new state transition is queued. A01 stays partial and A02 gated. No product
+runtime, schema, compatibility, default or migration change follows.
 
 ### Delivery qualification and reproducibility
 
