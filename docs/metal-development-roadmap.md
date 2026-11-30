@@ -15,8 +15,9 @@ No experiment, checkpoint or science checkout was removed by this audit.
 ## Current integration gate — 28 November
 
 The 30 November mixed worker/registry consumer is a new development candidate,
-with focused and genuine execution evidence. Its workflow profile, installed
-portability and final shared-runtime gate remain; the released baseline below
+with focused and genuine execution evidence. The receiver workflow profile and
+explicit-dispatch focused panels pass. Genuine public-entry execution, installed
+portability and the final shared-runtime gate remain; the released baseline below
 does not qualify these later changes.
 
 Released main `f7d8bc44` is received at `3d8af524`, above the earlier qualified
@@ -92,7 +93,9 @@ inputs and are not matched comparisons to this fresh ordinary model.
 
 1. **Finish the ordinary execution interface and qualify delivery.** Route an
    explicit mixed request through existing AutoRefine round allocation, owned
-   process execution and the now-qualified saved-return consumer. Keep the exact
+   process execution and the now-qualified saved-return consumer. This public
+   entry is implemented with 135 host and 113 native-library cases passing; its
+   genuine dispatch and release qualification remain. Keep the exact
    held input, external phase origin, both image force owners and output lineage.
    Qualify installed relocation and the coordinated unfiltered gate on the settled
    source. Generic continuation remains refused until its protected scope is

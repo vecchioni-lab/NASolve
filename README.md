@@ -1034,15 +1034,17 @@ An opt-in [held metal-input API](docs/metal-ordinary-receiving.md#held-metal-con
 can now retain a source-backed model, coordination recipe, native preparation
 evidence and AutoSol experiment together in the ordinary registry. It keeps the
 original parent selected and adds only a small input record. The new registry
-requires a compatible reader and Phenix Python; it does not yet enable ordinary
-mixed refinement or accept the geometry.
+requires a compatible reader and Phenix Python; the held input itself is not a
+refined or accepted geometry.
 
 The explicit [numbered mixed worker and saved-return API](docs/metal-ordinary-receiving.md#numbered-mixed-return-and-ordinary-review--30-november)
 now preserves open XYZ/DNA group-B execution, protected metal B/Q/f′/f″ and both
 crystal-link forces through an independently checked model/map return. A completed
-run can enter registry schema 7 as an unselected REVIEW child. Public dispatch and
-continuation remain under development; this does not accept the geometry or start
-an anomalous scan.
+run can enter registry schema 7 as an unselected REVIEW child. An explicit
+`MixedRequest` routes the first mixed trial through the ordinary AutoRefine Python
+entry, with bounded processes and retained failed attempts. This development
+route still needs installed/native delivery qualification. Continuation of a
+mixed return remains held; no geometry acceptance or anomalous scan is implied.
 
 After the W AutoMR/PostMR stages generate a model, inspect its fixed A:12/B:4
 pair and observation-associated wavelength with:

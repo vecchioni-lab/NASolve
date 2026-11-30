@@ -48,6 +48,37 @@ pin the whole mutable registry as scientific ancestry. Changed source/phase/
 process/output files refuse. The guarded save preserves a competing newer
 selection, and leaves the completed output available for reconciliation.
 
+### Explicit ordinary AutoRefine dispatch
+
+`execute_autorefine(..., metal_mixed_request=MixedRequest(reference))` joins
+those existing owners for the first mixed child of a held construction. The caller
+explicitly names the held checkpoint, its current registry **record** checksum,
+Phenix Python/version, one to five cycles and `AutoRefine/metal-mixed-v1`. This
+development path requires reciprocal XYZ, DNA group B, original experimental
+phases, fixed Q/f′/f″ and one process. It rejects conflicting flags and late
+restraint overrides; the checked input owns the scientific policy. The ordinary
+CLI and campaign defaults are unchanged.
+
+The call validates the input before allocating an immutable numbered round.
+It then runs zero-cycle preflight, cold admission, refinement, saved-return
+qualification and unselected ordinary publication. Default native deadlines are
+120/600 seconds, with explicit positive limits no greater than 1,800 seconds per
+phase. The existing process owner persists live identity, cleans up its own
+process group on interruption, and requires verified closure. Saved PIDs are
+never used to stop a later process.
+
+An incomplete attempt retains its input, logs and process records. The next
+explicit mixed attempt skips occupied round numbers without overwriting them;
+generic AutoRefine retains its existing collision refusal. Competing registry
+changes refuse publication and retain the completed result. A previous process
+without verified closure holds a new launch; a saved PID is never treated as a
+live handle. A verified interrupted owner may proceed to a new number. If publication
+succeeds but report writing fails, `mixed-failure.json` says `REPORT_INCOMPLETE`
+with `checkpoint_published=true`, so recovery does not repeat a fit. Process,
+failure and anchored round reports use schema 1. Public dispatch qualification
+and installed relocation remain before release; continuation of a mixed child
+is still explicitly refused.
+
 ### Genuine FT rehearsal and scientific limit
 
 One zero-cycle phase completed in **11.27 s**, followed by one completed cycle
@@ -90,8 +121,22 @@ then pass in **47.97 s**, retaining all 255 prior files except the registry.
 The first publication caller supplied a file SHA in place of the internal record
 SHA and was correctly refused; A985 corrects only that caller and preserves the
 failure. No fit is repeated. These are focused checks, not a full gate or an
-installed portability claim. Workflow profile, public dispatch, installed
-relocation and the coordinated unfiltered gate remain before integration.
+installed portability claim. The receiver workflow profile subsequently passes
+2,529 cases / 45 subtests in 1,333.48 s on frozen `2178ce2b`. Genuine public
+dispatch, installed relocation and the coordinated unfiltered gate remain.
+
+The explicit dispatch regression fails at receiver commit `2178ce2b` because
+the entry is absent. After implementation, 135 affected AutoRefine/Refine Doctor/
+process cases and 65 subtests pass in 55.66 s, including conflicting choices,
+interrupted and unverified process closure, failed preflight/refinement, competing
+publication, and report failure after successful publication. The native-library
+dispatch/input panel passes 113 cases in 105.96 s. Genuine public-entry execution
+is still pending at this documentation checkpoint.
+Three additional regressions demonstrate that an unresolved earlier owner could
+otherwise be skipped; the final 33-case dispatch panel passes in 2.60 s after
+adding that pre-allocation guard. A verified interrupted owner still permits a
+fresh number. Current and archived handoff links resolve (69 local/other links
+inspected, no missing relative file targets); scientific artifacts are untouched.
 
 ## Held metal construction in the ordinary registry
 

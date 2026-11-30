@@ -10,6 +10,11 @@ repository history.
 
 ### Retain a numbered mixed XYZ/B return for ordinary review
 
+- Add an explicit `MixedRequest` to the ordinary AutoRefine Python entry. It
+  verifies the held input before allocating a round, runs bounded preflight and
+  refinement with the existing process owner, and publishes the checked return
+  without selecting it. Conflicting strategies refuse; interrupted attempts
+  retain their inputs, logs and process proof, and retries use a fresh number.
 - Freeze explicit metal inputs in a numbered mixed worker, qualify zero-cycle
   preflight before refinement, and preserve the original Free-R/HL experiment,
   mobile metal XYZ, protected metal B/Q/f′/f″ and both crystal-link force owners.

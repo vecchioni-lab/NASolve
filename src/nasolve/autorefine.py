@@ -36,6 +36,7 @@ from .run_context import artifact_reference, resolve_artifact_path
 
 if TYPE_CHECKING:
     from .refinement_phosphate import PhosphateRequest
+    from .refinement_mixed_autorefine import MixedRequest
 
 
 class AutoRefineError(RuntimeError):
@@ -1720,6 +1721,24 @@ def _update_run_report(run: Path, round_payload: Mapping[str, object]) -> None:
     _write_json(run / "report.json", report)
 
 
+def _allocate_round(run: Path, registry: Mapping[str, object], *, skip_existing: bool = False):
+    """Reserve an immutable ordinary round; explicit mixed retries may skip attempts."""
+    checkpoint_id = next_checkpoint_id(registry, "refine")
+    number = int(checkpoint_id.rsplit("-", 1)[1])
+    while True:
+        directory = run / "AutoRefine" / f"round_{number:03d}"
+        try:
+            directory.mkdir(parents=True)
+        except FileExistsError as exc:
+            if skip_existing:
+                number += 1
+                continue
+            raise AutoRefineError(
+                f"Refinement round already exists; refusing to overwrite {directory}"
+            ) from exc
+        return f"refine-{number:03d}", directory
+
+
 def execute_autorefine(
     run_directory: Path,
     refine_executable: Path,
@@ -1750,6 +1769,7 @@ def execute_autorefine(
     counted_pair_geometry: bool = False,
     observe_declared_sites: bool = False,
     phosphate_request: PhosphateRequest | None = None,
+    metal_mixed_request: MixedRequest | None = None,
     progress: Callable[[str, Path], None] | None = None,
 ) -> AutoRefineResult:
     """Run one quiet refinement round and append an immutable checkpoint.
@@ -1758,6 +1778,21 @@ def execute_autorefine(
     that path never initializes a missing registry. Ordinary callers retain the
     existing initialization behavior. Later saves still use the registry guard.
     """
+    if metal_mixed_request is not None:
+        from .refinement_mixed_autorefine import execute
+        return execute(run_directory, metal_mixed_request, phenix_version=phenix_version,
+            environment=environment, from_checkpoint=from_checkpoint,
+            expected_registry_sha256=expected_registry_sha256, recipe=recipe,
+            macro_cycles=macro_cycles, processor_count=processor_count,
+            use_experimental_phases=use_experimental_phases, real_space_sites=real_space_sites,
+            adp_mode=adp_mode, refine_occupancies=refine_occupancies, anomalous_mode=anomalous_mode,
+            refine_coordinates=refine_coordinates, anomalous_groups=anomalous_groups,
+            extra_restraints=extra_restraints, terminal_geometry_protection=terminal_geometry_protection,
+            auto_select_success=auto_select_success, correct_native_parallelity=correct_native_parallelity,
+            phenix_python_executable=phenix_python_executable, counted_protocol=counted_protocol,
+            counted_pair_request=counted_pair_request, counted_frame=counted_frame,
+            counted_pair_geometry=counted_pair_geometry, observe_declared_sites=observe_declared_sites,
+            phosphate_request=phosphate_request, progress=progress)
     from .refinement_parallelity import (
         V6_POLICY_ID, V7_POLICY_ID, V8_POLICY_ID, V9_POLICY_ID, V11_POLICY_ID, V12_POLICY_ID, require_runtime_continuation,
         validate_declared_site_choice, validate_runtime_choice,
@@ -2018,15 +2053,7 @@ def execute_autorefine(
                 bind_planned_inputs(phosphate_intent, model, restraints, terminal_protection=protection)
         except (OSError, ValueError, RuntimeError) as exc:
             raise AutoRefineError(f"Registered phosphate starting inputs differ: {exc}") from exc
-    checkpoint_id = next_checkpoint_id(registry, "refine")
-    round_number = int(checkpoint_id.rsplit("-", 1)[1])
-    round_directory = run / "AutoRefine" / f"round_{round_number:03d}"
-    try:
-        round_directory.mkdir(parents=True)
-    except FileExistsError as exc:
-        raise AutoRefineError(
-            f"Refinement round already exists; refusing to overwrite {round_directory}"
-        ) from exc
+    checkpoint_id, round_directory = _allocate_round(run, registry)
 
     pre_refinement_geometry: Path | None = None
     pre_refinement_geometry_log: Path | None = None

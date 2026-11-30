@@ -2009,6 +2009,19 @@ they explicitly preserve the mixed scope and crystal forces. Scientific geometry
 environmental-B preparation and f″ acceptance are separate.
 [Methods, evidence and delivery limits](metal-ordinary-receiving.md#numbered-mixed-return-and-ordinary-review--30-november).
 
+`execute_autorefine(..., metal_mixed_request=MixedRequest(...))` now dispatches
+this explicit held-input route before generic preparation. It rejects conflicting
+strategies, binds the exact input before allocation, then uses the shared round
+allocator, existing campaign process owner, cold admission and registry receiver.
+The ordinary default collision behavior is unchanged; only mixed retries skip
+occupied attempt numbers. Preflight/refinement have separately bounded deadlines
+and durable live identity/closure records. No saved PID is signalled. A competing
+registry write preserves both the newer choice and the completed output. A report
+failure after append records `REPORT_INCOMPLETE`, not failed scientific execution.
+The new anchored round report and process records use schema 1; historical native
+workers and generic continuation refusals are unchanged. This is an opt-in Python
+interface, not a CLI, campaign default or scientific selection policy.
+
 
 ### Future graphical checkpoint-tree view
 

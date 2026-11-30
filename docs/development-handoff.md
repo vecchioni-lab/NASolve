@@ -11,12 +11,16 @@ restraints. Environmental B is previewed only, and no f″ job follows.
 The new worker and saved-return receiver reuse existing native/process/registry
 owners. The execution capsule is 6,037 bytes; publication changes only the
 registry and preserves 255 existing run files. **261 focused native/shared tests
-and 14 subtests pass**. Public AutoRefine dispatch, installed relocation and the
-coordinated full gate remain before integration. Historical worker bytes and
+and 14 subtests pass**. The receiver workflow profile passes 2,529 tests / 45
+subtests in 1,333.48 s. Explicit public AutoRefine dispatch now passes 135 affected
+host cases / 65 subtests and 113 native-library cases. Genuine public-entry
+execution, installed relocation and the coordinated full gate remain before
+integration. Historical worker bytes and
 older registry reads stay intact; old readers explicitly refuse schema 7.
 [Methods and remaining limits](metal-ordinary-receiving.md#numbered-mixed-return-and-ordinary-review--30-november).
 The [roadmap](metal-development-roadmap.md) owns the next steps; the
-[metal handoff](metal-development-handoff.md) records exact commands and failures.
+[metal handoff](metal-development-handoff.md) records the current bounded state;
+its linked archive retains the previous experiment history and failures.
 Science checkout: `ScienceCheckouts/Hazel/2026-11-30_ft-numbered-mixed/index.html`.
 
 **28 November evening integration:** Alder receives released main `f7d8bc44`

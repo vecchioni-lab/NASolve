@@ -55,7 +55,7 @@ def _code():
     return code
 
 
-def prepare_execution(run, *, checkpoint, parent, mixed_request, python_executable, macro_cycles):
+def prepare_execution(run, *, checkpoint, parent, mixed_request, python_executable, macro_cycles, _bound=None):
     """Freeze the typed metal input in a fresh, already-allocated ordinary round.
 
     No process or registry mutation occurs here. Cycles are explicitly bounded;
@@ -68,8 +68,10 @@ def prepare_execution(run, *, checkpoint, parent, mixed_request, python_executab
     run = Path(run).resolve()
     directory = path_in(run, _directory(checkpoint))
     _need(directory.is_dir(), 'Ordinary owner must allocate the numbered round first')
-    bound = bind_metal_mixed_input(run, request_reference=mixed_request)
+    bound = _bound if _bound is not None else bind_metal_mixed_input(run, request_reference=mixed_request)
     binding = bound.receipt()
+    _need(binding['request'] == mixed_request, 'Mixed input binding belongs to another request')
+    bound._recheck()
     _need(parent == binding['checkpoint_id'], 'Mixed round parent differs from its held construction')
     _need(binding['phosphate']['inspections'], 'Mixed policy requires declared crystal-link owners')
     payload = _code()
