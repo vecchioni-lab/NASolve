@@ -8,7 +8,7 @@ repository history.
 
 ## [Unreleased]
 
-- On Cedar, an ordinary mutation card can specify an internal deoxy
+- An ordinary mutation card can specify an internal deoxy
   phosphorothioate, its sulfur side and both neighboring residues. Checked
   PostMR verifies the chemical source, numerical dictionary and exact two
   link selections, then places sulfur on the matching phosphate oxygen ray.
@@ -23,13 +23,17 @@ repository history.
   directory is renamed. When the AutoMR report records the original dataset
   and a reflection checksum, NASolve follows the same path within the new
   dataset and verifies its contents before using it.
-- On Cedar, `cif-doctor prepare-phosphorothioate` writes a candidate internal
+- Fresh checked PostMR preparations carry the chemical source’s DNA linking
+  type into the internal phosphorothioate dictionary. ReadySet can use that
+  field when combining DNA and RNA component lists. Earlier requests reopen
+  with the dictionary representation recorded when the request was made.
+- `cif-doctor prepare-phosphorothioate` writes a candidate internal
   deoxy phosphorothioate dictionary using the source leaving-atom declarations
   and a supplied numerical reference for the same nucleotide. Explicit mixed
   preparations retain the sulfur hand, two strand links and their selections
   together. Native checks verify the four neighbours, six angles and signed
   volume that Phenix actually uses.
-- On Cedar, `cif-doctor link-restraints` compares applied CIF bonds, angles,
+- `cif-doctor link-restraints` compares applied CIF bonds, angles,
   torsions and signed centres with the written Phenix geometry and coordinates.
   A numbered round can reopen the exact source files from its native command.
 - `nasolve cif-doctor sulfur-links MODEL.cif COMPONENT.cif --code CODE`

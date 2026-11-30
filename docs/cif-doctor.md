@@ -6509,7 +6509,7 @@ coordinates and performs no refinement. [Worked sulfur comparison](cif-doctor-co
 
 ### Prepare an internal phosphorothioate
 
-Available on Cedar. Supply the original CCD definition and a compatible numerical
+Available in source checkouts after v0.2.0. Supply the original CCD definition and a compatible numerical
 dictionary for the same deoxynucleotide. Use a fresh output path.
 
 ```sh
@@ -6537,6 +6537,11 @@ the chemical identity and heavy-atom inventory of every polymer residue. Termina
 and symmetry-related sulfur links need separate qualification.
 [Mutation card and example](../README.md#the-nasolvetxt-input-file).
 
+The five-site test included the C-linked nucleoside UY1 as a pairing partner.
+That pairing used the NARestraints 1.1.5 candidate. The published 1.1.4
+workbook assigns a different oxygen on UY1. Preserve the compiler and workbook
+used for each saved run. [Upstream UY1 pairing correction](https://github.com/vecchioni-lab/NARestraints/pull/8).
+
 For an already constructed site, the checked dictionary preparation accepts an
 explicit `phosphorothioate_reaction`. Supply the same numerical reference, the
 incoming and outgoing link CIF/selection PHIL pairs, and the hand for each
@@ -6549,9 +6554,25 @@ reference volume goes to review even if its sign has survived. A successful
 component write alone does not select a model or establish an experimental
 sulfur assignment.
 
+Fresh checked PostMR requests record
+`cif-phosphorothioate-source-linking-type-v1` in the sulfur preparation.
+It copies the verified chemical source's `_chem_comp.type` into the prepared
+component list and keeps the numerical reference's `_chem_comp.group`.
+An inconsistent numerical type or ambiguous component metadata requires review.
+On the five-site model this let the Phenix 2.2.1-6174 ReadySet CIF writer keep
+the four RNA linking types and the AS DNA linking type in either component
+order. At identical coordinates Phenix gave identical bond, angle and chiral
+restraints, all 38 backbone links, geometry residual and gradients. Earlier
+requests still reproduce their original CIF bytes when reopened.
+
+On the five-site scaffold, ReadySet wrote one combined component dictionary.
+Phenix refined the same 860-atom starting model with the resulting 15 inputs
+and with the 19 inputs from the independently checked fallback. The returned
+coordinate files were byte-identical after five diffraction cycles.
+
 ### Check which link restraints Phenix used
 
-Available on Cedar. Supply one dedicated link CIF and its matching residue
+Available in source checkouts after v0.2.0. Supply one dedicated link CIF and its matching residue
 selection PHIL for each applied link. For a saved round, use the exact
 run-relative paths recorded as Phenix inputs or their absolute equivalents.
 

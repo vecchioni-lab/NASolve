@@ -11,6 +11,7 @@ from tempfile import TemporaryDirectory
 from .cif_dictionary_store import (
     _bytes, _hash, _json, recipe_representation_policy, resolve_dictionary_snapshot,
 )
+from .cif_internal_phosphorothioate import component_type_options
 from .cif_linked_preparation import _model_inventory, prepare_linked_component
 from .cif_postmr_cached_model import cached_preparation_replays, _consumer_matches
 from .cif_terminal_preparation import load_terminal_recipe, prepare_terminal_component
@@ -116,8 +117,8 @@ def _sulfur_resources(count):
 
 def _bound_sulfur_reaction(root, controls):
     reaction = controls['phosphorothioate_reaction']
-    _need(isinstance(reaction, dict) and set(reaction) == {'reference', 'hands', 'links'}
-          and isinstance(reaction['links'], list) and 0 < len(reaction['links']) <= 2 * len(controls['contexts']),
+    component_type_options(reaction)
+    _need(isinstance(reaction['links'], list) and 0 < len(reaction['links']) <= 2 * len(controls['contexts']),
           'Require a numerical phosphorothioate reference, requested hands and explicit flanking links')
     reference, pairs = _sulfur_resources(len(reaction['links']))
     _need((reaction['reference'], reaction['links']) == (reference, pairs),
@@ -172,7 +173,8 @@ def _derive(root, controls, destination):
         reference, pairs = _bound_sulfur_reaction(root, controls)
         preparation = prepare_internal_phosphorothioate_sites(
             saved['source'], reference, model, destination, code=manifest['request']['component'],
-            contexts=contexts, hands=controls['phosphorothioate_reaction']['hands'], link_inputs=pairs)
+            contexts=contexts, hands=controls['phosphorothioate_reaction']['hands'], link_inputs=pairs,
+            **component_type_options(controls['phosphorothioate_reaction']))
     elif 'furanose_reaction' in controls:
         from .cif_furanose_reaction import prepare_internal_furanose_sites
         reaction = controls['furanose_reaction']
@@ -304,8 +306,8 @@ def prepare_dictionary_sites(snapshot, model, contexts, output, *, consumer, exp
         freeze(model,root/'inputs/model.pdb')
         if phosphorothioate_reaction is not None:
             reaction = phosphorothioate_reaction
-            _need(isinstance(reaction, dict) and set(reaction) == {'reference', 'hands', 'links'}
-                  and isinstance(reaction['links'], (list, tuple)) and 0 < len(reaction['links']) <= 2*len(contexts)
+            type_options = component_type_options(reaction)
+            _need(isinstance(reaction['links'], (list, tuple)) and 0 < len(reaction['links']) <= 2*len(contexts)
                   and all(isinstance(pair, (list, tuple)) and len(pair) == 2 for pair in reaction['links']),
                   'Require the numerical reference, requested hands and each ordered link CIF/PHIL pair')
             reference, pairs = _sulfur_resources(len(reaction['links']))
@@ -313,7 +315,8 @@ def prepare_dictionary_sites(snapshot, model, contexts, output, *, consumer, exp
             for original_pair, names in zip(reaction['links'], pairs, strict=True):
                 for source, name in zip(original_pair, names, strict=True):
                     freeze(source, root/name)
-            controls['phosphorothioate_reaction'] = dict(reference=reference, hands=reaction['hands'], links=pairs)
+            controls['phosphorothioate_reaction'] = dict(reference=reference, hands=reaction['hands'], links=pairs,
+                                                       **type_options)
         if furanose_reaction is not None:
             _need(isinstance(furanose_reaction,dict) and set(furanose_reaction)-{'rna_pucker_table'}=={'workbook','contexts'},
                 'Require a graph-reaction workbook and explicit port contexts')

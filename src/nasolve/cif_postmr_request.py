@@ -166,13 +166,15 @@ def initialize_postmr_dictionary_request(model, report, components, source_outpu
         _need(selected['report']['components'] == codes,
               'Frozen source components differ from the complete prepared-model request')
     if phosphorothioates:
+        from .cif_internal_phosphorothioate import SOURCE_TYPE_POLICY
         for item in components:
             code = item['code']
             if code in phosphorothioates:
                 authority = phosphorothioates[code]
                 _need(_read(authority['source']) == _read(selected['sources'][code]['source']),
                       'Prepared phosphorothioate chemical source differs from the selected dictionary: ' + code)
-                item['phosphorothioate_reaction'] = {k: authority[k] for k in ('reference', 'hands', 'links')}
+                item['phosphorothioate_reaction'] = dict(reference=authority['reference'], hands=authority['hands'],
+                                                       links=authority['links'], component_type_policy=SOURCE_TYPE_POLICY)
     if select_anionic_phosphate:
         from .cif_anionic_phosphate import select_anionic_phosphate as select_state
         for item in components:

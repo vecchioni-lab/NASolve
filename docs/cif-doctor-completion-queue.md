@@ -11,7 +11,7 @@ selected after ReadySet, and what Phenix actually refines. The ordinary checked 
 delivers the chosen model and restraints. The main scientific gap is deciding when a
 corrected chemical definition gives acceptable geometry in the returned structure. In the
 PDU controls, switching the diffraction score reversed the local pull on the methyl tip.
-Five substitutions from one mutation card have completed ordinary five-cycle refinement against the unmodified host data. The D:4 phosphorothioate retained its sulfur side and both backbone links. A contact with the D:5 phosphate persists. Next qualify the ReadySet writer with the linking class from the verified chemical source, then address the remaining SJO and two bridged sugars. Preserve the prior four-site control. [Original blueprint](https://github.com/vecchioni-lab/NASolve/blob/ef83f1b3741f8de2ad074114183ec243ab9b3d2a/docs/cif-restraint-audit-methods.md).
+Five substitutions from one mutation card have completed ordinary five-cycle refinement against the unmodified host data. The D:4 phosphorothioate retained its sulfur side and both backbone links. A contact with the D:5 phosphate persists. ReadySet now writes the complete five-component dictionary using the linking class from the chemical source. The selected ReadySet route and the checked fallback returned identical coordinates after five cycles. The next local test addresses SJO’s phosphate names before composing it with the other five sites. Preserve the prior four-site control. [Original blueprint](https://github.com/vecchioni-lab/NASolve/blob/ef83f1b3741f8de2ad074114183ec243ab9b3d2a/docs/cif-restraint-audit-methods.md).
 
 | Job | In laboratory terms | What still closes it |
 | --- | --- | --- |

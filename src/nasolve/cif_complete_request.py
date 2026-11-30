@@ -311,8 +311,9 @@ def _configuration(inputs, controls, limits, maximum, *, qualify_no_repair=False
         _furanose_inputs(inputs,site,allowed)
         sulfur = _phosphorothioate_inputs(inputs,site,allowed)
         if sulfur:
+            reaction = sulfur['phosphorothioate_reaction']
             sulfur_inputs[code] = dict(source=selected['sources'][code]['source'], contexts=contexts,
-                                      **sulfur['phosphorothioate_reaction'])
+                                      reference=reaction['reference'], hands=reaction['hands'], links=reaction['links'])
         _need(site['retained'] in (None, f'retained/{code}'), 'Invalid retained reference')
         retained = inputs/site['retained'] if site['retained'] is not None else None
         if retained is not None: allowed.update(f'retained/{code}/'+n for n in _tree(retained))

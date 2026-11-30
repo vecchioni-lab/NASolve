@@ -172,7 +172,8 @@ def test_single_acquisition_keeps_exact_attempt_and_site_bindings(case,tmp_path)
     assert inventory(out)==before
 
 
-def test_an_explicit_sulfur_request_keeps_the_hand_and_ordered_link_files_after_relocation(tmp_path):
+@pytest.mark.parametrize("source_typed", [False, True], ids=["historical", "source-typed"])
+def test_an_explicit_sulfur_request_keeps_the_hand_and_ordered_link_files_after_relocation(tmp_path, source_typed):
     from nasolve import cif_acquisition_preparation as module
     from nasolve.campaign_records import read_record, write_record
     from nasolve.cif_acquisition_sources import freeze_acquisition_sources, read_acquisition_sources
@@ -190,6 +191,9 @@ def test_an_explicit_sulfur_request_keeps_the_hand_and_ordered_link_files_after_
     selected = read_acquisition_sources(selection)["sources"][code]
     item = acquired_item(work, selected, component["snapshot"], code, component["contexts"], common["consumer"])
     item["phosphorothioate_reaction"] = dict(reference=reference, hands=hands, links=links)
+    if source_typed:
+        from nasolve.cif_internal_phosphorothioate import SOURCE_TYPE_POLICY
+        item["phosphorothioate_reaction"]["component_type_policy"] = SOURCE_TYPE_POLICY
     with patch("subprocess.Popen", side_effect=AssertionError("Preparation must not execute a native job")):
         report = module.prepare_acquired_dictionary_bundle(selection, [item], output=out, **common)
     assert report["policy_id"] == module.LINKED_POLICY_ID
@@ -206,7 +210,11 @@ def test_an_explicit_sulfur_request_keeps_the_hand_and_ordered_link_files_after_
     assert [[p.read_bytes() for p in pair] for pair in reopened["bundle"]["link_inputs"]] == contents
     p = out/"preparation_intent.json"
     tampered = read_record(p)
-    tampered["controls"]["sites"][code]["phosphorothioate_reaction"]["links"].reverse()
+    saved_reaction = tampered["controls"]["sites"][code]["phosphorothioate_reaction"]
+    if source_typed:
+        assert saved_reaction.pop("component_type_policy") == SOURCE_TYPE_POLICY
+    else:
+        saved_reaction["links"].reverse()
     write_record(p, tampered, replace=True)
     with pytest.raises(ValueError, match="phosphorothioate"):
         module.read_acquired_dictionary_bundle(out)

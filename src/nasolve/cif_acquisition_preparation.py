@@ -15,6 +15,7 @@ from .cif_component_runtime import _tree
 from .cif_dictionary_bundle import prepare_dictionary_bundle, read_dictionary_bundle, _context
 from .cif_dictionary_sites import _consumer, _need, _read, _resource, _safe, read_dictionary_sites
 from .cif_dictionary_store import _bytes, _json
+from .cif_internal_phosphorothioate import component_type_options
 from .cif_repair_attempt import _root, _members, _inventory
 from .cif_interpretation_controls import control_fields, control_inputs, control_kwargs, reject_shadow_controls
 
@@ -115,8 +116,8 @@ def _phosphorothioate_reaction(item, bind):
     """Keep one distinct chemical owner and both ordered file roles for each explicit link."""
     reaction = item['phosphorothioate_reaction']
     contexts = item['contexts']
-    _need(isinstance(reaction, dict) and set(reaction) == {'reference', 'hands', 'links'}
-          and all(item.get(k) is None for k in ('terminal_resource', 'phosphate_atom_policy', 'furanose_reaction'))
+    type_options = component_type_options(reaction)
+    _need(all(item.get(k) is None for k in ('terminal_resource', 'phosphate_atom_policy', 'furanose_reaction'))
           and isinstance(contexts, (list, tuple)) and contexts
           and isinstance(reaction['hands'], dict) and isinstance(reaction['links'], (list, tuple))
           and 0 < len(reaction['links']) <= 2*len(contexts)
@@ -127,7 +128,7 @@ def _phosphorothioate_reaction(item, bind):
           and all(hand in ('positive', 'negative') for hand in reaction['hands'].values()),
           'Phosphorothioate hands must cover each declared site exactly once')
     return {'phosphorothioate_reaction': dict(reference=bind(reaction['reference'], 'cif'), hands=reaction['hands'],
-            links=[[bind(cif, 'cif'), bind(phil, 'phil')] for cif, phil in reaction['links']])}
+            links=[[bind(cif, 'cif'), bind(phil, 'phil')] for cif, phil in reaction['links']], **type_options)}
 
 
 def _freeze_phosphorothioate(item, files, originals):
@@ -270,9 +271,10 @@ def _report(root, intent):
             from .cif_dictionary_sites import _bound_sulfur_reaction
             reference, pairs = _bound_sulfur_reaction(child_root, child['report'])
             declared = item['phosphorothioate_reaction']
-            _need(_bytes(sulfur['hands']) == _bytes(declared['hands']) and _read(reference) == _read(declared['reference'])
+            _need(component_type_options(sulfur) == component_type_options(declared)
+                  and _bytes(sulfur['hands']) == _bytes(declared['hands']) and _read(reference) == _read(declared['reference'])
                   and [[_read(c), _read(p)] for c, p in pairs] == [[_read(c), _read(p)] for c, p in declared['links']],
-                  'Prepared phosphorothioate reference, hands or link order differ from the acquired declaration')
+                  'Prepared phosphorothioate reference, hands, ordered links or type policy differ from the acquired declaration')
     _need([_read(root/name) for name in controls['supplementary_phils']]
         == [_read(root/'bundle'/name) for name in r['supplementary_phils']], 'Prepared shared PHIL bytes differ')
     expected_controls, _ = control_inputs(root, controls)

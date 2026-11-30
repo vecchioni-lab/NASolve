@@ -171,7 +171,7 @@ def _publish(staging, destination):
 
 
 def prepare_internal_phosphorothioate_sites(source, numerical_reference, model, output, *, code,
-                                            contexts, hands, link_inputs):
+                                            contexts, hands, link_inputs, component_type_policy=None):
     """Prepare site files in a fresh directory only after all owned sites and both flanks bind."""
     source, reference, model, output = map(Path, (source,numerical_reference,model,output))
     if output.exists() or output.is_symlink():
@@ -188,7 +188,7 @@ def prepare_internal_phosphorothioate_sites(source, numerical_reference, model, 
     available = {frozenset(s for s,_ in request["sites"]):term_groups[request["input_index"]] for request in bound["inputs"]}
     if len(available) != len(edges) or {frozenset(pair) for pair in edges} != set(available):
         raise ValueError("The explicit link list must cover only the declared incoming and outgoing flanks")
-    product = prepare_internal_phosphorothioate(source,reference,code)
+    product = prepare_internal_phosphorothioate(source, reference, code, component_type_policy=component_type_policy)
     if product["status"] != "PREPARED":
         raise ValueError("The internal component requires review: " + "; ".join(product["review_reasons"]))
     text = product.pop("cif_text")

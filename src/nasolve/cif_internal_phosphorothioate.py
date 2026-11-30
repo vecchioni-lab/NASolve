@@ -18,10 +18,12 @@ from .cif_doctor import assess_dictionaries, source_stereocentre_conflicts
 from .cif_linked_preparation import _prune, _render, atom_rows, component_values
 from .cif_stereochemistry_audit import _graph, _stereo, audit_candidate_stereochemistry
 from .cif_sulfur_phosphate import source_sulfur_phosphates
+from .curated_ligands import _dictionary_category
 from .dictionary_compatibility import normalize_torsion_block
 from .postmr_restoration import _SUGAR, _SUGAR_EDGES
 
 POLICY_ID = "cif-internal-deoxy-phosphorothioate-v1"
+SOURCE_TYPE_POLICY = "cif-phosphorothioate-source-linking-type-v1"
 _CHIR = "_chem_comp_chir."
 _SUGAR_HAND = {"C1'": "R", "C3'": "S", "C4'": "R"}
 _H = {"H", "D"}
@@ -29,6 +31,17 @@ _RESTRAINT_CATEGORIES = {"_chem_comp_atom", "_chem_comp_bond", "_chem_comp_angle
                          "_chem_comp_tor", "_chem_comp_chir", "_chem_comp_plane_atom"}
 _ISOLATED_ANNOTATIONS = {"_chem_comp_acedrg", "_pdbx_chem_comp_descriptor",
                          "_pdbx_chem_comp_identifier", "_pdbx_chem_comp_description_generator"}
+
+
+def component_type_options(reaction):
+    """Validate the frozen reaction fields and retain the exact optional rendering choice."""
+    if not isinstance(reaction, dict) or set(reaction) - {"component_type_policy"} != {"reference", "hands", "links"}:
+        raise ValueError("Require a phosphorothioate reference, requested hands and ordered links")
+    if "component_type_policy" not in reaction:
+        return {}
+    if reaction["component_type_policy"] != SOURCE_TYPE_POLICY:
+        raise ValueError("Unknown phosphorothioate component type policy")
+    return {"component_type_policy": SOURCE_TYPE_POLICY}
 
 
 def _input(path, code):
@@ -166,7 +179,7 @@ def _phosphate_terms(values, roles):
     return list(result.values())
 
 
-def _build(source, reference, code):
+def _build(source, reference, code, component_type_policy):
     sv, source_record = _input(source, code)
     rv, reference_record = _input(reference, code)
     if any(tag.startswith(("_chem_comp_chir.", "_chem_comp_angle.", "_chem_comp_tor.", "_chem_comp_plane_atom."))
@@ -199,6 +212,19 @@ def _build(source, reference, code):
     model = {k: v for k, v in rv.items() if k.split(".", 1)[0] in _RESTRAINT_CATEGORIES
              or k in {"_chem_comp.id", "_chem_comp.three_letter_code", "_chem_comp.group", "_chem_comp.name",
                       "_chem_comp.number_atoms_all", "_chem_comp.number_atoms_nh", "_chem_comp.desc_level"}}
+    type_evidence = {}
+    if component_type_policy is not None:
+        if component_type_policy != SOURCE_TYPE_POLICY:
+            raise ValueError("Unknown phosphorothioate component type policy")
+        # Select a single complete metadata table before copying the one field.
+        # A second table or a repeated tag must not hide a conflicting native type.
+        source_type = _dictionary_category(source, "_chem_comp", component=code)["type"]
+        numerical_type = _dictionary_category(reference, "_chem_comp", component=code).get("type")
+        if source_type != sv["_chem_comp.type"] or (numerical_type is not None
+                and [" ".join(v.upper().split()) for v in numerical_type] != source_type):
+            raise ValueError("Numerical reference conflicts with the source polymer classification")
+        model["_chem_comp.type"] = source_type
+        type_evidence = dict(component_type_policy=SOURCE_TYPE_POLICY, source_component_type=source_type[0])
     row = model[_CHIR+"atom_id_centre"].index(roles["phosphorus"])
     for key in model:
         if key.startswith(_CHIR):
@@ -216,15 +242,18 @@ def _build(source, reference, code):
         raise ValueError("Require numerical atom energy types throughout the component")
     return _render(model, code), dict(roles=roles, removed_atoms=[leaving, hydrogen], formal_charge=-1,
         sugar_chirality=hands, retained_phosphate_terms=targets, torsion_normalization=torsions,
-        reference_review_findings=sorted(set(findings)))
+        reference_review_findings=sorted(set(findings)), **type_evidence)
 
 
-def prepare_internal_phosphorothioate(source: Path, numerical: Path, code: str, *, output: Path | None = None) -> dict:
+def prepare_internal_phosphorothioate(source: Path, numerical: Path, code: str, *, output: Path | None = None,
+                                      component_type_policy: str | None = None) -> dict:
     """Render one diagnostic internal component, or publish it at a new explicit path.
 
     Both supplied files must refer to the same chemical identity. Their content
     digests identify the caller's chosen references. A scientific refusal
     returns REVIEW. An inaccessible input or occupied output raises OSError.
+    SOURCE_TYPE_POLICY retains the source linking type and rejects a conflicting
+    numerical classification. An absent policy reproduces the historical CIF.
     """
     source, numerical = Path(source), Path(numerical)
     originals = [p.read_bytes() for p in (source, numerical)]
@@ -235,7 +264,7 @@ def prepare_internal_phosphorothioate(source: Path, numerical: Path, code: str, 
                           "The named incoming bond, its target widths and the signed P hand require separate evidence.",
                           "The supplied formal charges describe the component representation; partial charges are unassessed."])
     try:
-        text, details = _build(source, numerical, code)
+        text, details = _build(source, numerical, code, component_type_policy)
     except (KeyError, ValueError) as exc:
         record["review_reasons"] = [str(exc)]
         return record
