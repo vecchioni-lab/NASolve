@@ -17944,3 +17944,150 @@ combined-runtime compatibility: no merge occurred. Combined integration still
 requires affected callers, relocated checked histories and full qualification.
 The local `incoming-main-audit.json` pins revisions, paths and owner-function
 hashes; W324's installation remains retained for Hazel replay.
+
+
+## W336 — Recover the sugar angle while retaining local epsilon
+
+**Scientific question:** can W334's five-degree local backbone torsion change
+survive while its extra sugar-angle strain is recovered? This is epsilon,
+C4′–C3′–O3′–P across the declared crystal image, not a whole-helix twist.
+An independent Gemmi dihedral calculation confirms the source/seed values
+46.3° and 51.3°; the small coordinated atom movements rotate both defining
+planes. W335 already showed that a lower aggregate geometry score need not
+improve this particular angle, so it is not rerun as an unconstrained fit.
+
+**One predeclared experiment:** retain the exact W334 full-precision seed,
+73-mobile/789-fixed inventory, two rigid paired-base/C1′ cores, 31 flexible
+backbone atoms, both registered image groups and unchanged corrected native
+geometry target. A local SLSQP driver imposes epsilon = 51.26248187952023° and
+D7 O3′–C3′–C2′ ≤ 115.70897340790948° (the original pre-turn angle). These
+full-precision numbers are machine constraints; human results use appropriate
+significant figures. Native covalent restraints stay active. W335's diagnostic
+freezing of measured bond lengths is not introduced as a new chemical policy.
+
+**Bounds and algorithm:** the existing `PartitionedMotion` owns coordinates,
+fixed atoms, source/order and the 0.1 Å displacement cap. To keep even infeasible
+SLSQP probes inside that cap, use conservative parameter boxes with a 1% margin.
+Each rigid body allocates half of 0.099 Å to rotation and half to translation;
+rotation-component bounds follow its largest atom radius and the bound
+|R(θ)r−r| ≤ |θ||r|. Each free coordinate is bounded by 0.099/√3 Å. Variables
+are scaled by those bounds. This is a safe subset, not the entire allowed atom
+ball; failure cannot rule out the full 0.1 Å budget. Geometry constraints use
+centred 10⁻⁵ differences in scaled variables, with 10⁻⁴° endpoint tolerance.
+Declare 80 iterations, 400 objective calls, SLSQP ftol 10⁻⁸, one CPU and a
+300-second owned-process limit. All native weights remain unchanged.
+
+| Measurement | Source | +5° seed | Constrained return |
+| --- | ---: | ---: | ---: |
+| Local epsilon | 46.3° | 51.3° | 51.3° |
+| D7 sugar angle; native ideal 109.4° | 115.7° | 118.2° | 115.7° |
+| Image O3′–P distance | 1.641 Å | 1.642 Å | 1.613 Å |
+| Largest atom displacement from source | 0 | 0.036 Å | 0.099 Å |
+| Complete native geometry target | 6243.86 | 6254.29 | 6172.44 |
+| Native nonbonded target | 1409.50 | 1410.01 | 1393.80 |
+
+The solver reaches the **80-iteration limit after 189 objective calls**. Both
+constraints are feasible, but this is not convergence or a qualified minimum.
+Twenty parameter components sit at inscribed-box bounds, including all three
+C8 OP1 components. The other B7→B1 junction remains exact. All twelve signed
+sugar centres retain their source-relative signs, paired-core geometry is
+preserved, and six stack-plane angles change by at most 0.29°. Opposite-strand
+A16/A8 atoms now move up to 0.073/0.063 Å: the accommodation is no longer confined
+to the donor sugar.
+
+The largest same-image covalent length change, 0.041 Å, improves C8 P–OP2 from
+1.517 to 1.476 Å against its 1.480 Å ideal. C8 OP2–P–O5′ improves from 100.4°
+to 105.5° against 108.0°. Worst recorded local covalent distance/angle nominal
+deviations decrease from 2.31/3.93σ to 1.88/3.62σ. These recorded proxy deviations
+are not a new whole-model validation score. Three positive directed contact
+records appear, three clear, 33 existing positives worsen and 69 improve. The
+new raw penalties are 0.000185 and a reciprocal pair of 0.00693 each. This
+explains the small contact cost without declaring packing or chemistry accepted.
+
+**Original export refusal and saved-return audit:** the first local adapter
+passed native held coordinates directly to the exact PDB writer. It correctly
+refused `Fixed ASU coordinates changed` after the fit and before writing a model
+or performing its returned-force audit. Prior-work review found the established
+`topostitch_phosphate.py` owner already restores literal source coordinates only
+after proving native immobility. No production guard was changed or relaxed.
+
+A separate fresh preflight reads the exact saved 189-call solver result; it
+contains no second optimization. Native held atoms are exact relative to their
+native reference, but 757 representations differ from literal PDB values by at
+most 1.82×10⁻¹⁴ Å. After that proof, only held sites receive their original
+source bytes. A fresh complete native evaluation compares both representations:
+target difference below 10⁻¹², maximum gradient difference below 9×10⁻¹⁰. The
+original refusal, failed process result, raw roundoff records and successful
+normalization remain separate immutable evidence. Every earlier source/run and
+runtime file remains unchanged. The failed process is stopped.
+
+**Returned qualification:** Phenix 2.2.1-6174 saved-endpoint diagnostic preflight,
+not ordinary diffraction refinement. All 105 mixed parameters pass differences
+at both declared steps: 210 comparisons, worst error 0.000115737 versus 0.001.
+Raw plane forces still fail 18 comparisons. Exactly 434 complete gradients are
+counted in each image group, within the 450-call budget; execution takes 103.5 s.
+The original source, scattering state, reflections, native hooks, packing and
+selection restore. A tightened 434-call refusal consumes no further evaluation.
+All **559 cold checks** pass, including the one-fit/iteration-limit distinction,
+constraints, fixed-coordinate normalization and exact masked PDB serialization.
+
+The written PDB retains **4.95° epsilon gain**, with the donor angle 115.68° and
+image bond 1.613 Å. Its rounding is separate from the full-precision constraint
+claim. It retains all 789 fixed coordinate records and every non-coordinate byte;
+historical source R statistics are not measurements of this return. No new
+Rwork/Rfree, ordinary receiving run, adopted checkpoint or native CIF LINK record
+is fabricated. The viewer's dashed connections annotate the registered intent.
+
+**Implementation and focused verification:** this is one ignored local experiment,
+not a new public SLSQP interface or broader native motion admission. The driver
+reuses installed W334 arithmetic and the existing observed native-phase owner.
+Seven small controls cover feasible constraints, safe boxes, wrong returned
+coordinates, incomplete forces, evaluation exhaustion, iteration stopping and
+infeasibility. They fail before the local driver exists and then pass in 1.97 s:
+
+```text
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/linden-w334/relocated/installed /private/tmp/linden-w322/env/bin/python -m pytest -q -p no:cacheprovider branch-artifacts/willow/runners/w336_solver_checks.py --basetemp=/private/tmp/linden-w336-qualified
+```
+
+A feasible synthetic case and budget refusal also pass under the actual native
+Python/SciPy; source hashes of the minimizer and compiled SLSQP implementation
+are recorded. No runtime package changed: W334's installed 401-file manifest,
+241 source/installed tests and smoke evidence remain applicable. Last full-tested
+revision stays W324; no unchanged full suite or wheel rebuild was repeated.
+
+NASolve anchor `branch-artifacts/willow/w336-constrained-recovery/` holds criteria,
+the original iteration-limited optimization, failed export log and local solver
+controls. `returned-audit/` holds the independent native qualification,
+`recovered-unrefined.pdb`, normalized full-precision points, costs and
+`validation.json`. The first owned diagnostic uses round016; the saved-return
+observation alone uses round017. Neither changes checkpoint selection. The
+editable `recovery-comparison.svg` and three-model `open_comparison.py` are linked
+from the existing science checkout. ChimeraX 1.12 loads all three 862-atom models
+and executes eight controls headlessly; no interactive GUI test is claimed.
+All models, native records, local experiment code and figures remain excluded
+from Git; committed documentation binds their hashes and scope.
+
+**Pipeline result:** this establishes one source-specific finite feasible return
+with less sugar-angle strain, not S04 completion or a general large-turn repair.
+Review the retained model and active bounds with Rowan before choosing a bounded
+convergence continuation or ordinary recovery test. No automatic increase in
+iteration/displacement budgets, window expansion or second fit. Pine's edit,
+identity and adoption gates and the incoming-main integration/full-suite gate
+remain separate.
+
+**Export-owner review:** the production phosphate path already calls
+`_verify_return` before restoring held source coordinates and calling
+`_masked_result`. W336 does not reveal a missing production safeguard. A future
+admitted mixed-motion receiver should reuse this sequence, including refusal of
+real held-site motion; extracting an unused helper now would not close that
+admission gate. No additional fit or runtime change follows this checkpoint.
+
+**Documentation/checkout closure:** the roadmap profile passes all eight tests
+(`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src /private/tmp/linden-w322/env/bin/python
+-m pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py
+--basetemp=/private/tmp/linden-w336-docs-final`); `git diff --check` is clean.
+The same science checkout now leads with W336 and folds earlier context below.
+All 20 local links and 37 retained scientific artifact references revalidate.
+`checkout-closure.json`, bound in the roadmap ledger, records the visual files,
+archived prior page and model links. No new checkout directory or duplicated
+coordinate set was created; generated scientific files remain local-only.

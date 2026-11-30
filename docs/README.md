@@ -41,7 +41,9 @@ to check support for a particular modification. [Chemistry capability table](cif
   image groups active. W333 identifies the remaining local obstacle: preserving
   bonds allows a torsion change, but preserving all measured angles locks the
   region. W334 constructs and force-checks one finite +5° turn; it retains
-  covalent lengths but worsens donor sugar strain. Controlled recovery remains open.
+  covalent lengths but worsens donor sugar strain. W336 retains that local turn
+  while recovering the donor angle to 115.7°; its return is feasible but iteration-limited,
+  with qualified forces and no ordinary refinement or adoption.
   [Scientific boundary](topostitch-periodic.md#w323--keep-crossover-connectivity-separate-from-duplex-stacking) ·
   [Paired scope](topostitch-periodic.md#w325--bind-two-paired-bodies-and-both-held-neighbours) ·
   [Child context](topostitch-periodic.md#w326--carry-paired-context-through-the-real-refined-child) ·
@@ -51,7 +53,8 @@ to check support for a particular modification. [Chemistry capability table](cif
   [Accommodation partition](topostitch-periodic.md#w330--separate-paired-base-cores-from-backbone-accommodation) ·
   [Installed arithmetic](topostitch-periodic.md#w331--compose-rigid-cores-and-flexible-coordinates) ·
   [Full mixed derivative gate](topostitch-periodic.md#w332--qualify-all-mixed-parameters-under-both-native-junctions) ·
-  [Local accommodation limit](topostitch-periodic.md#w333--distinguish-torsion-motion-from-angle-strain).
+  [Local accommodation limit](topostitch-periodic.md#w333--distinguish-torsion-motion-from-angle-strain) ·
+  [Constrained local return](topostitch-periodic.md#w336--recover-the-sugar-angle-while-retaining-local-epsilon).
 - **Connection-scheme inspection:** W321 detects cross-edge atom-image aliases
   in an explicitly chosen set. Physical molecular identity and selection remain
   open. [Method and limits](topostitch-periodic.md#explicit-multi-edge-image-audit-w321).
@@ -60,7 +63,7 @@ to check support for a particular modification. [Chemistry capability table](cif
   from refinement descent; Alder must first admit the new parent and genuine child.
   [Installed caller](topostitch-preview.md#installed-refined-child-cut-inspection-w319) ·
   [Alder responsibility](topostitch-preview.md#metal-containing-parent-handoff-w320).
-- **Latest science:** W315's coupled sugars shorten the bond but do not recover
+- **Earlier movement control:** W315's coupled sugars shorten the bond but do not recover
   the donor torsion; stop repeated fits without discriminating evidence. W304's
   ordinary three-cycle child retains both connections and improves R statistics,
   with mixed local geometry/maps. [Movement](topostitch-periodic.md#w315--coupled-sugars-move-but-the-torsion-does-not-recover) ·

@@ -70,58 +70,45 @@ Four monomer planes, two pair planes, five pair distances, 12 signed sugar centr
 eight base/sugar joins and six outer attachments are explicit obligations.
 [Exact partition and provenance](topostitch-periodic.md#w330--separate-paired-base-cores-from-backbone-accommodation).
 
-**Implemented and force-qualified (W331–W332):** the additive `PartitionedMotion`
-API combines existing rigid-body and Cartesian-mask arithmetic. Source and
-relocated-installed panels each pass 233 tests; smoke passes 164 plus six subtests.
-All 400 previous package files remain byte-identical; existing native motion
-interfaces refuse the new type. The exact 105-parameter family passes both native
-derivative steps (210 comparisons, worst error 0.000114981 against 0.001), with
-428 evaluations in each image group and complete state/packing restoration.
-No fitting, candidate or selection. Last full-tested revision remains W324.
-[Installed arithmetic](topostitch-periodic.md#w331--compose-rigid-cores-and-flexible-coordinates) ·
-[Native derivative gate](topostitch-periodic.md#w332--qualify-all-mixed-parameters-under-both-native-junctions).
+**Current local recovery, W336:** one constrained native geometry fit preserves
+W334's **5.0° local epsilon gain** and recovers the D7 sugar angle from 118.2°
+to its original **115.7°**. The image bond shortens 1.641 → 1.613 Å; maximum
+atom movement is 0.099 Å, all 789 held atoms and twelve sugar signs survive.
+The complete native geometry target falls from the seed's 6254.29 to 6172.44.
+Three new small positive directed contact records appear and three clear;
+total repulsion decreases. Both registered native image connections stay active.
 
-**W333 local discriminator:** preserving bond lengths leaves 63 first-order
-directions and 85.32% of epsilon leverage. Preserving all current covalent/image
-angles too leaves none (rank 105), stable at both declared thresholds. The
-bond-preserving positive-epsilon direction raises the saved geometry target and
-initially worsens D7 O3′–C3′–C2′, already 115.709° versus 109.4° ideal. These
-are strict local constraints at a flawed source, not a proof of global
-impossibility. 238 primary and 123 cold checks pass, including 24,465 independent
-scalar derivative comparisons; no native calls or finite model.
-[Scientific interpretation](topostitch-periodic.md#w333--distinguish-torsion-motion-from-angle-strain).
+This is **feasible but not converged**: 80 iterations, 189 objective calls and
+20 active components of conservative parameter boxes inside the 0.1 Å cap.
+There is no diffraction refinement, new Rwork/Rfree or adopted checkpoint.
+The written PDB retains 4.95° epsilon gain after rounding. The original exact
+export refusal is retained: the local adapter initially omitted the established
+held-source restoration step. A fresh saved-endpoint-only audit measures native
+roundoff, proves immobility, restores fixed source bytes and checks full forces;
+it does not rerun the optimizer. All 210 returned derivative comparisons and
+559 cold checks pass, with 434 complete calls in each image group. Source,
+scattering state, observations, hooks and selection remain unchanged.
+[Methods, limitations and exact evidence](topostitch-periodic.md#w336--recover-the-sugar-angle-while-retaining-local-epsilon).
 
-**W334 finite seed, not repair:** one fixed W333 direction reaches epsilon +5°
-(maximum atom displacement 0.035723 Å). All 105 returned native derivatives
-pass both steps; 432 calls per image group, 59.97 s, 549 cold checks. The image
-bond changes only 0.000563 Å, all 12 sugar signs survive, the other junction
-is fixed, and no new positive contact appears. But D7 O3′–C3′–C2′ worsens
-115.709° → 118.179° (ideal 109.4°); native geometry target rises by 10.4368.
-The new scalar-continuation API passes 241 source and 241 relocated-installed
-tests, plus 164 smoke tests and six subtests; all 400 pre-W331 files are unchanged.
-No geometry minimization, diffraction refinement or adoption. The written PDB
-rounds epsilon progress to 5.0103° and retains historical source headers.
-[Methods, cost and qualified installation](topostitch-periodic.md#w334--measure-the-cost-of-a-finite-five-degree-turn).
+**Reusable edge and prior work:** W331/W334 supply installed mixed-coordinate
+arithmetic and scalar continuation. The W336 SLSQP driver is an ignored local
+experiment, not a new public solver or native-admission API. Its seven small
+controls and native-Python feasible/budget controls pass. Existing W334 source/
+installed panels each pass 241 tests; all 400 pre-W331 files remain unchanged.
+No runtime package changed here; last full-tested revision remains W324.
+W333's angle lock and W335's failed downhill direction remain useful negative
+controls. [Installed arithmetic](topostitch-preview.md#compose-rigid-cores-with-flexible-backbone-coordinates-w331).
 
-**W335 recovery discriminator:** retaining moving covalent/image bond lengths
-and gained epsilon gives 43 independent constraints and 62 local directions;
-condition 2.059, rank stable at both thresholds. The single projected native
-steepest-descent direction lowers the total geometry penalty but still opens
-the donor sugar angle (+2.924° per collective Cartesian norm Å). It fails the
-local recovery criterion. 117 cold checks include 4,515 independent constraint
-derivatives; no new native call, finite model or fit. This excludes that one
-direction, not the whole window.
-[Negative result and exact scope](topostitch-periodic.md#w335--test-recovery-with-the-gained-torsion-held).
-
-**Next window, agreed with Rowan:** one finite constrained-recovery trial from
-W334's exact full-precision seed. Retain epsilon 51.26248187952023° and require
-D7 O3′–C3′–C2′ no worse than its original **115.70897340790948°**, minimizing
-the unchanged corrected native geometry target. Keep the same 73/789 scope,
-rigid paired cores, 0.1 Å source-displacement cap and both image groups. Native
-bond restraints remain active; W335's diagnostic freezing of measured lengths is
-not a new scientific restraint. Fix solver/call/time/iteration limits and returned
-geometry/contact tolerances before execution. No fresh solver or native run was
-started in W335. [Recorded experiment](topostitch-periodic.md#next-gate-finite-recovery-of-the-five-degree-seed).
+**Next:** review the feasible but iteration-limited W336 return with Rowan before
+another native run. Keep the exact source/seed/return, bounds and contact costs;
+do not silently raise budgets or repeat W335. A convergence continuation or
+ordinary refinement-recovery trial needs its own explicit criterion and chemical
+qualification. This local 5° gate neither meets the earlier 35° useful-repair
+criterion nor establishes a larger or density-supported backbone repair. The production
+phosphate exporter already verifies native immobility before restoring fixed
+source coordinates. Define the admitted mixed-motion receiving/export consumer
+before extracting any shared helper; no additional helper or fit is warranted
+for this local experiment.
 
 W315's stopping decision still applies before any new fit: seek discriminating
 spatial density or independent geometry support. Keep both held stacked neighbours,
@@ -148,7 +135,7 @@ preview as pristine source. [W151 sequence and source audit](topostitch-periodic
 
 ## Latest movement, refinement and stopping decisions
 
-- **W315, latest optimized movement diagnostic:** the 19-atom D7/C8 trial reaches 1.60677 Å
+- **W315, earlier unconstrained movement diagnostic:** the 19-atom D7/C8 trial reaches 1.60677 Å
   with maximum atom motion 0.46310 Å, preserving six sugar hands, fixed bases and
   the other seam. It stops at 50 iterations; donor-torsion error improves only
   0.03049°, failing the predeclared 35° criterion, and five directed contacts
@@ -211,6 +198,8 @@ Use **NASolve** as the local anchor for `branch-artifacts/willow/` and the share
 GitHub workspace as the anchor for **ScienceCheckouts**. These ignored artifacts
 remain local; this handoff is not permission to publish models or observations.
 
+- W336 constrained local recovery: `w336-constrained-recovery/returned-audit/validation.json`;
+  finite constraints achieved, iteration-limited; saved return audited without refitting.
 - W335 fixed-epsilon recovery: `w335-fixed-epsilon-recovery/validation.json`;
   one downhill direction fails donor-angle recovery, no native run or model.
 - W334 finite +5° continuation: `w334-plus5-continuation/validation.json`;
