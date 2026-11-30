@@ -403,6 +403,20 @@ sides. Repeated exposures can check reproducibility while sharing the same
 crystal and model-derived phases. Keep data from the native collection local
 under its existing permissions.
 
+When a first fragment recurs in two crystals, use that fragment to fix the
+crystal image and any allowed origin shift before comparing a second fragment.
+Record how many pairs of placements were compared. Opposite strand directions
+can occupy the same region and give similar density. Compare named paired bases,
+the directions of the strands and the available backbone exits. A gap still
+requires a chemically plausible connection before the pieces can form one model.
+
+Evaluate a proposed second fragment in maps phased by the first fragment alone.
+Atoms used in the second search can benefit from selection on those same working
+observations. An unsearched neighboring pair tests a further prediction. Compare
+its rings, sugars and phosphates by strand with geometrically matched alternative
+sites. Record disagreements between crystals or working-data halves and retain a
+locally supported piece when the next residue remains uncertain.
+
 **Inspection files.** Save the exact placed coordinates and a measured-index
 map-coefficient MTZ with named total and difference columns. Coot can load
 the coordinates and both maps for inspection. For ChimeraX, save maps in
