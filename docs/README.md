@@ -17,9 +17,11 @@ to check support for a particular modification. [Chemistry capability table](cif
   and 14 subtests; smoke passes 164 and 6. The actual combined full suite passes
   14,780 tests and 328 subtests, with 18 scoped skips. All ten frozen worker policies retain their bytes.
   [Exact qualification](topostitch-periodic.md#w322--published-main-compatibility-and-relocated-installation).
-- **Next local context audit:** bind the genuine PDU parent's original pair intent
-  to exact residues/images before proposing a wider movement window. Verified
-  covalent partners do not establish complete duplex coverage. [Current queue](development-handoff.md#next-bounded-checkpoint).
+- **Local duplex context:** W323 binds eight source-declared local pairs to
+  captured plane membership. Declared crossover bonds join distinct duplex
+  contexts; ordinary adjacent-step stacking must not bridge them. Next is
+  read-only checked-history receiving. [Scientific boundary](topostitch-periodic.md#w323--keep-crossover-connectivity-separate-from-duplex-stacking)
+  · [Current queue](development-handoff.md#next-bounded-checkpoint).
 - **Connection-scheme inspection:** W321 detects cross-edge atom-image aliases
   in an explicitly chosen set. Physical molecular identity and selection remain
   open. [Method and limits](topostitch-periodic.md#explicit-multi-edge-image-audit-w321).

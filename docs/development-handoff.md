@@ -46,21 +46,21 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W323 proposal: source-bound local duplex context for the genuine W300 parent.**
-First consult the retained 23–25 November design declarations and exact original
-restraints, then compare their named partners with the actual parent identities,
-crystal images and junction boundaries. The investigator confirmed B7 O3′→B1 P
-and D7 O3′→C8 P for this 5W6W-derived PDU scaffold; that confirmation establishes
-covalent partners, not a complete duplex register. The original secondary-
-structure input explicitly names D7–A16 and C8–A8 among 17 pair declarations.
-Those are restraint intent, not independent proof of experimental oligo identity.
+**W323 recorded:** eight local endpoint/flank pair declarations in the genuine
+W300 parent match the original restraint input and captured parallelity membership.
+Both declared crossover bonds connect distinct tilted duplex contexts: their
+pair centres are 17–19 Å apart, versus 3.2–4.0 Å for the local within-duplex steps.
+Do not impose ordinary adjacent-step stacking across those crossover bonds.
+Preserve each local duplex separately; no wider motion was admitted.
+[Exact context and limits](topostitch-periodic.md#w323--keep-crossover-connectivity-separate-from-duplex-stacking).
 
-Acceptance is a compact, reviewable inventory of supported local partners and
-remaining declarations, with exact source references. Reuse registration,
-discovery, graph/image and native-input owners. Preserve unknown boundaries,
-protected junctions and noncanonical identities. Do not overwrite the existing
-registration, claim complete pairing coverage, widen motion or launch a fit from
-this audit. Resolve a concrete missing declaration before adding an adapter.
+**W324 next: read-only checked-history receiving.** Reuse the checkpoint owner's
+supported history validation while retaining exact saved-byte, model and anchored
+input bindings. The current observer unnecessarily requires schema 2 even after
+the owner authenticates a higher supported schema. Qualify one real schema-3
+publication plus supported-schema and tampered/unsupported controls. Keep movement
+admission and Alder's future schema 7 separate; worker success does not make a
+REVIEW child reusable. No new registry parser, metal policy or native execution.
 
 **Prior work prevents redundant implementation:** W291 already exposes missing
 pairs/windows; the registered inspector already combines discovery/site mappings

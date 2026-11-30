@@ -17064,3 +17064,61 @@ No new Phenix/Coot execution occurred; existing captures retain their own pins.
 native plane memberships before any wider motion. A separate receiving checkpoint
 will address the current schema-2-only snapshot using the trusted checkpoint owner;
 higher schemas and Alder worker receipts are not implicitly admitted by this merge.
+
+## W323 — Keep crossover connectivity separate from duplex stacking
+
+**Read-only original-input audit, 30 November 2026.** The investigator-declared
+B7 O3′→B1 P and D7 O3′→C8 P connections belong to the 5W6W-derived PDU scaffold.
+They establish covalent partners, not one continuous stacked duplex across each
+junction. Before widening W315's motion scope, the installed W322 package reads
+W300's genuine `refine-003` model, original restraint files and authenticated
+original interpretation capture. No discovery, fit, refinement or atom edit runs.
+
+The original input contains 17 literal base-pair and 34 stacking-pair declarations.
+Eight selected endpoint/flank pairs all have explicit source declarations and
+captured parallelity memberships: D7/A16, C8/A8, D6/A17, C9/A7, B7/A9, B1/A15,
+B6/A10 and B2/A14. Their components agree with the original model. These are
+restraint intent and native membership, not independent proof of experimental
+oligo identity or a complete construct-wide pairing inventory.
+
+The existing phosphate/duplex inspector applies the exact declared donor image
+to both donor and its paired partner. It then measures the two pair centres and
+plane tilt; `MEASURED` means the projection exists, not that the pairs are adjacent.
+
+| Declared connection / local step | O3′–P (Å) | Pair-centre separation (Å) | Pair tilt (°) |
+| --- | ---: | ---: | ---: |
+| B:7 → B:1 (central_join) | 1.670 | 17.348 | 60.062 |
+| D:7 → C:8 (crossover) | 1.635 | 18.969 | 72.782 |
+| D:6 → D:7 (D_flank) | 1.628 | 3.409 | 5.197 |
+| C:8 → C:9 (C_flank) | 1.615 | 3.206 | 3.922 |
+| B:6 → B:7 (B_donor_flank) | 1.639 | 4.027 | 5.662 |
+| B:1 → B:2 (B_acceptor_flank) | 1.610 | 4.001 | 3.105 |
+
+**Decision:** both crystal crossovers have short covalent bonds while their paired
+base centres occupy widely separated, tilted duplexes. The four within-duplex
+flanks are much closer and nearly aligned. Do not impose an ordinary adjacent-step
+stacking target across these crossover bonds. Preserve each supported local
+pair/stack context separately; junction-aware movement needs its own declared
+scope and density/geometry acceptance. No wider movement is admitted here.
+
+Source model SHA-256:
+`69d3f1183bd952aa31237176dd65e37400278aac80c6bf624045ceea677c219f`.
+The existing capture used Phenix **2.2.1-6174**; this audit launches no native tool.
+Twenty-three source files verify before/after. Runtime code is W322 merge
+`c2999ef9ffffb66621a40ae3550232813bfa332a`, executed from its relocated wheel.
+No product change or redundant regression suite is introduced for these readings.
+
+Local NASolve anchor `branch-artifacts/willow/w323-duplex-context/` retains
+`audit.json`, `verification.json` and the execution log. The audit SHA-256 is
+`0ab9ff0cdab84265db5abce822598bb9a6388cf0525613426eb754d7fe63e883`.
+The one-time runner is `branch-artifacts/willow/runners/w323_duplex_context.py`;
+its `--nasolve-anchor` and `--output` arguments are explicit and it refuses an
+existing output. Inputs use declared run-relative paths and checked hashes.
+Generated scientific tables remain local. The audit does not alter registration,
+selection, metal policy or any checkpoint. The original capture is interpretation
+evidence, not proof of the subsequent live two-link worker's behavior.
+
+**Next receiving checkpoint:** allow read-only inspection of already-supported
+checked histories through their trusted checkpoint owner, retaining exact saved
+bytes and anchored inputs. Keep ordinary movement/admission limits separate;
+Alder's future schema 7 and mixed-worker evidence require explicit integration.

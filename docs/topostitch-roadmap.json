@@ -419,7 +419,8 @@
         "E_COUPLED_NATIVE_RUNTIME",
         "E_EXPLICIT_NATIVE_FRAME",
         "E_COUPLED_SUGAR_INSTALLED_RECOVERY",
-        "E_ENDPOINT_BASE_INSTALLED_RECOVERY"
+        "E_ENDPOINT_BASE_INSTALLED_RECOVERY",
+        "E_CROSSOVER_DUPLEX_CONTEXT"
       ],
       "last_audit": {
         "date": "2026-11-27",
@@ -11240,6 +11241,23 @@
           "size": 9026
         }
       ]
+    },
+    "E_CROSSOVER_DUPLEX_CONTEXT": {
+      "kind": "Source-bound local pair context on genuine W300 parent",
+      "date": "2026-11-30",
+      "human_update": 323,
+      "code_commit": "c2999ef9ffffb66621a40ae3550232813bfa332a",
+      "reference": "docs/topostitch-periodic.md#w323--keep-crossover-connectivity-separate-from-duplex-stacking",
+      "result": "Eight local declared pairs have captured parallelity. Crossover pair centres 17.348/18.969 \u00c5 apart, tilted 60.062/72.782 degrees; four within-duplex flanks 3.206\u20134.027 \u00c5/3.105\u20135.662 degrees.23 original files preserved.",
+      "limitation": "Input intent, not complete construct/experimental sequence authority. No movement, native execution, registration or scientific adoption.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w323-duplex-context/verification.json",
+          "sha256": "bfb56d8bafb238c28333474589f258f82b6103992572674d1cef551389812335",
+          "size": 1456
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -11421,8 +11439,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 322,
-    "next": 323,
+    "current": 323,
+    "next": 324,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -13162,6 +13180,12 @@
       {
         "number": 322,
         "title": "Integrate the released connection reader without changing Willow science",
+        "state": "RECORDED",
+        "code_commit": "c2999ef9ffffb66621a40ae3550232813bfa332a"
+      },
+      {
+        "number": 323,
+        "title": "Keep crossover connectivity separate from local duplex stacking",
         "state": "RECORDED",
         "code_commit": "c2999ef9ffffb66621a40ae3550232813bfa332a"
       }
