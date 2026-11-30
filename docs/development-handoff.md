@@ -86,12 +86,20 @@ fixed; relative rotation increases epsilon but initially raises the geometry tar
 These are saved-vector projections, not fresh native derivatives or density support.
 [Projection and fixed-axis reach limits](topostitch-periodic.md#w328--reuse-the-saved-complete-geometry-gradient).
 
-**Next, agreed with Rowan:** check only those common and symmetric-relative modes
-in one fresh derivative-only two-link observation. Same W304 source and 82 atoms;
-±0.001°/±0.0005°, at most 20 full-gradient calls, 300 seconds, one CPU. No fit or
-sweep. Keep the four neighbours and other connection held. This rigid family
-cannot achieve the old 35° useful-change criterion within the old 3 Å cap; the
-check qualifies a possible coupling primitive, not the complete repair.
+**W329 fresh force check passes:** both common and symmetric-relative paired
+motions agree with finite native energy differences at both tiny step sizes.
+Exactly 16 full gradients include both crystal connections; all 82 scoped atoms
+and 780 held atoms keep their identities, and the native source/state/hooks restore.
+The corrected force error is at most 6.91×10⁻⁶ target units/degree; uncorrected
+plane forces miss by more than 1 unit/degree. No fit, refinement or new candidate.
+[Exact derivative qualification](topostitch-periodic.md#w329--qualify-two-coupled-pair-directions-with-fresh-native-forces).
+
+**Next:** audit the existing coupled-sugar and paired-body primitives for internal
+accommodation within the same scope. Name the minimum movable coordinates and
+held-neighbour constraints before another experiment, coordinated with Rowan.
+The two qualified directions are reusable primitives; their fixed-axis rigid
+family still cannot meet the old 35° useful-change criterion within the old 3 Å
+cap. Do not release partners, expand the window or infer all-variable qualification.
 
 W315's stopping decision still applies before any new fit: seek discriminating
 spatial density or independent geometry support. Keep both held stacked neighbours,
@@ -181,6 +189,8 @@ Use **NASolve** as the local anchor for `branch-artifacts/willow/` and the share
 GitHub workspace as the anchor for **ScienceCheckouts**. These ignored artifacts
 remain local; this handoff is not permission to publish models or observations.
 
+- W329 fresh native derivatives: `w329-coupled-mode-derivatives/validation.json`;
+  two local directions only, 16 full gradients, 34 cold checks.
 - W328 saved-gradient projection: `w328-saved-pair-gradient/validation.json`;
   existing complete geometry vectors, no new native evaluation.
 - W327 local response: `w327-pair-axis-response/validation.json` and

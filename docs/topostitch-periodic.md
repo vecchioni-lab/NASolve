@@ -17463,3 +17463,63 @@ Use the same source and 82 atoms, ±0.001° and ±0.0005° probes, at most 20 fu
 native gradients, 300 seconds and one CPU. No fit, parameter sweep or finite
 repair claim. Passing would qualify only these local coupled directions;
 partner-sugar/backbone accommodation and density remain separate repair gates.
+
+
+## W329 — Qualify two coupled pair directions with fresh native forces
+
+**Complete native diagnostic preflight, 30 November 2026; no refinement.**
+At the genuine W304 three-cycle child, rotate the intact D7/A16 and C8/A8
+pairs about the same imaged D7 C3′–O3′ axis. Test only two predeclared modes:
+common physical rotation `(1,1)` and symmetric-relative rotation `(−½,+½)`.
+The former preserves epsilon; the latter increases it by one degree per degree
+of its parameter. Both preserve the central bond, four phosphate angles and
+zeta/alpha. All 780 other atoms remain fixed. These statements concern tiny local
+probes; the six flanking attachments and stacking interactions still contribute
+to the complete native geometry target.
+
+The existing V12 owner prepares a fresh, unselected diagnostic round 013 in the
+owned W310 copy. Its historical Cedar sources and frozen workers match the
+original recorded hashes. The trusted observation phase lends the live Phenix
+model while both registered phosphate groups are active. Current qualified
+Willow mathematics supplies rigid motion and analytical pullback; it does not
+replace native geometry or create a second refinement executor.
+
+| Mode | Corrected derivative | Finite difference at 0.001° | At 0.0005° | Raw force prediction |
+| --- | ---: | ---: | ---: | ---: |
+| Common; epsilon fixed | −4.634159768 | −4.634152860 | −4.634158034 | −3.604723369 |
+| Relative; epsilon increases | +6.115875637 | +6.115876520 | +6.115875860 | +3.414237639 |
+
+Units are native geometry-target units per mode-degree, not diffraction units.
+Maximum corrected discrepancy is **6.91×10⁻⁶**, below the predeclared 0.001
+absolute tolerance. Halving the step reduces both errors. The raw force misses
+by **1.0294** and **2.7016**, establishing that the existing order-corrected
+parallelity treatment is necessary for these base-containing directions. The
+fresh complete baseline target **6243.857291685891** and all 2586 gradient
+components match W310 exactly.
+
+Exactly **16 complete gradients** run in each of the two groups, below the 20-call
+cap; observation completes in 11.62 seconds against a 300-second limit, with one CPU.
+The largest atom probe is **0.0002766501 Å**. Both registered operators, source
+identity/mapping, native crystal frame, chemical geometry signature and scattering
+state remain bound. Final zero evaluation repeats exactly; the original 8,069-row
+packing observation repeats, with unchanged live nonbonded policy. Reflection
+membership stays 1,785 work/124 free. Both hooks restore, the original W304 dataset
+and all previous W310 files remain byte-identical, and selection is unchanged.
+The phase's ordinary preflight count remains separately reported as 1; the
+observer's explicit joint and per-group counters establish the full 16 calls.
+
+**Validation and artifacts:** 34 independent cold-read checks pass. The anchored
+folder `branch-artifacts/willow/w329-coupled-mode-derivatives/` holds predeclared
+`criteria.json`, `derivatives.json`, `restoration.json`, `completion.json`,
+`launch.json`, source inventory, process receipts/logs and `validation.json`.
+The four producers are under `branch-artifacts/willow/runners/w329_*.py`;
+`cold-producer.json` binds the independent readback. Exact invocation, versions,
+hashes and qualified W324 runtime provenance are recorded. Raw science remains
+uncommitted. There is no product change, dependency change or repeat full suite.
+
+**Boundary and next step:** this qualifies two directions at one starting model,
+not all 246 Cartesian variables, a general widened mask or a finite repaired
+structure. It grants no packing, density or diffraction acceptance. W328's rigid
+reach limitation still applies. Audit existing coupled-sugar and rigid-base tools
+for a minimal internal accommodation family within the same named scope, with
+held-neighbour constraints explicit, before proposing another experiment.
