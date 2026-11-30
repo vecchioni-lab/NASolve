@@ -143,11 +143,20 @@ The 0.88 MB matched-map checkout is `ScienceCheckouts/Hazel/2026-11-30_ft-starti
    backbone bond, +0.005685 work MLHL and +2221 raw geometry, of which +2171 is
    backbone bonds/angles. All four finite alternatives worsen both scores;
    direct/FFT agree and all 16 poses cold-replay. No native fit or pose adoption.
-   Next scope an existing backbone-closing owner under an explicit donor-approach
-   proposal, using a source-qualified paired window and both-strand context.
-   Define fixed endpoints and preservation of intended base orientation before
-   a receiving experiment. No larger/finer motion grid, weaker chemical restraint,
-   new chemical-state transition or unchanged refinement is queued.
+   The subsequent intact-B4 control now holds both actual strand-link lengths
+   and N3/Hg. A conservative numerical enclosure covers both closure roots and
+   remains below 1.900 Å Hg···O4 under the retained 1.5 Å motion cap, short of
+   the 2.016 Å native threshold. All 334 interval leaves, 1,002 independent
+   high-precision points and two altered-record refusals pass; zero native
+   scores/fits. The finite closed pose also distorts a junction angle. This
+   source-specific numerical bound does not exclude flexible sugar/backbone.
+   Next qualify an explicit rigid base/C1′ core plus flexible sugar/backbone
+   through the existing partitioned-motion owner. Bind every flexible-to-held
+   connection; assess glycosidic attachment, both strand joins, chirality, donor
+   approach and neighbouring stacking separately. Existing phosphate-only
+   evidence does not qualify this current metal-site native context. No finer
+   rigid grid, weaker chemical restraint, new chemical-state transition or
+   unchanged refinement is queued.
    Consult the topology owner before changing a shared receiver. This private
    diagnostic does not broaden ordinary mixed-group-B admission. Older
    six-atom fixed-B receivers are different controls. Keep native FFT and

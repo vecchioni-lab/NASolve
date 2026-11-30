@@ -131,13 +131,27 @@ alternatives worsen both complete scores. Four derivatives, 16 cold pose hashes,
 full native term attribution and exact restoration pass. The owned scoring
 process stops in 18.11 s; no atomic fit, new map or pose selection follows.
 
-**Next science boundary:** scope an existing backbone-closing owner under an
-explicit donor-approach proposal, with the source-qualified paired window and
-both-strand context. Define the protected endpoints and preservation of intended
-base orientation before a receiving experiment. This is a design dependency,
-not a new generalized constructor or accepted seed. No larger/finer motion grid,
-weaker chemical restraint, unchanged fit, new chemical state or f″ run is queued.
-Coordinate shared ownership before software changes.
+**Intact-nucleotide two-link closure is now bounded.** Both actual B3→B4 and
+B4→B5 lengths stay at their measured source values, 1.618/1.603 Å, while Hg/N3,
+840 atoms and both crystal links stay fixed. The best finite source-branch pose
+reaches Hg···O4 1.816 Å with 0.556 Å maximum motion; internal sugar/base geometry
+and C1′–N1 remain exact. A junction angle still changes 113.1° → 91.2°.
+A conservative numerical enclosure covers both closure roots over the necessary
+P-displacement domain and stays below 1.900 Å, short of the 2.016 Å native
+threshold. All 334 leaf intervals, 1,002 independent 55-digit Decimal points and
+two altered-record refusals pass. The first domain attempt stopped before a
+pose and remains preserved. There are zero native scores/fits. The enclosure
+uses declared rounding padding, not a formally certified interval library; its
+scope is this source, rigid B4, fixed anchors/donors and the 1.5 Å movement cap.
+
+**Next science boundary:** compare an explicit rigid base/C1′ core with flexible
+sugar/backbone using the existing partitioned-motion owner. Bind all connections
+to held atoms; inspect glycosidic attachment, both strand joins, chirality, donor
+approach and adjacent stacking separately. Willow's phosphate demonstration is
+not native admission for this metal context. This is a bounded feasibility
+comparison, not a new generalized constructor or accepted seed. No larger/finer
+rigid grid, weaker chemical restraint, unchanged fit, new chemical state or f″
+run is queued. Coordinate shared ownership before software changes.
 Methods A1050/A1051 and `history-scope-01/` record the cold audit and Cedar cross-reference;
 the [receiving descriptor](metal-ordinary-receiving.md#historical-receiver-and-chemical-context-audit)
 retains the detailed limits and reader corrections.
@@ -155,6 +169,11 @@ bond/angle attribution and both-strand contact observations. The prospective
 ±10° range exceeded the 1.5 Å motion cap; it was reduced to ±9° before scoring,
 without loosening the guard. The missing-Bio planner invocation and precise
 fixed-mask clarification are recorded; no scientific fit was repeated.
+The four-file `rigid-closure.html` appendix adds **313 kB** and **15** checked
+links to that same folder, preserving all eight previous files. Methods
+A1090–A1096 and `rigid-closure-01/` / `rigid-closure-02/` retain the stopped
+attempt, complete numerical enclosure, independent cold checks and editable
+figure. No model/map copies or new checkout directory were created.
 
 The optional diagnostic boundary is now qualified separately: six small native
 tests cover native-array conversion and six early/late restoration scenarios.

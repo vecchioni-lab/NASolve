@@ -8,6 +8,16 @@ repository history.
 
 ## [Unreleased]
 
+### Bound intact-nucleotide placement with both backbone links closed
+
+- Preserve both actual strand-link lengths while rotating the intact thymine
+  around its held N3 donor. A source-bound numerical enclosure of both closure
+  roots remains below the native Hg···O4 contact threshold; this restricted
+  motion cannot repair the pocket within the retained displacement cap.
+- Retain independent high-precision checks, failed domain initialization and a
+  small editable checkout. No native fit, selected model, runtime, schema or
+  default changes. Flexible sugar/backbone accommodation is the next comparison.
+
 ### Record the coupled nucleotide and flank placement limit
 
 - Test a source-qualified whole-thymine and tapered-neighbour motion while

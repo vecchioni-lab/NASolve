@@ -559,13 +559,77 @@ contact observations and reader notes. The four-file **687 kB** appendix is
 original files or duplicating models/maps. Its editable SVG preserves the
 constellation style and separates raw geometry from work likelihood.
 
-**Next boundary:** scope an existing backbone-closing owner under an explicit
-donor-approach proposal, preserving the intended base orientation, protected
-endpoints and both-strand context before a receiving experiment. No weaker
-chemical restraint, arbitrary larger rotation, unchanged fit or chemical-state
-transition is justified by these negatives. Current native DT/DF, Hg(II), both
-crystal links and original experiment remain explicit. A01 is partial and A02
-quantitative f″ remains gated. No runtime/schema/default or migration change.
+### Intact nucleotide with both backbone lengths closed
+
+The next bounded calculation preserves both actual B:3 O3′–B:4 P and
+B:4 O3′–B:5 P lengths from the outset. They are held at their measured source
+values **1.618323/1.602994 Å**, not reset to the native 1.607 Å ideal or given
+weaker restraint weights. The whole B:4 nucleotide moves rigidly about fixed
+N3; Hg, the other donor, B:3/B:5 anchors, 840 atoms and both crystal connections
+remain exact. Nineteen atoms can move within the same 1.5 Å cap. Internal base,
+sugar and glycosidic geometry therefore remain unchanged.
+
+**Methods.** P lies on the intersection circle of spheres around N3 and the
+fixed incoming O3′. The moving O3′ lies on spheres around N3, P and the held
+outgoing P. The two intersection signs give proper rigid frames reconstructed
+through the pinned W324 motion arithmetic. The local two-constraint Jacobian
+has rank two, leaving one tangent; its estimated 2.01 Å movement requirement
+exceeds the cap but is not itself a finite exclusion. A first finite domain
+estimate crosses an intersection endpoint and stops before generating a pose.
+The corrected calculation explicitly derives the feasible branch endpoints
+before evaluation. All source and failed-attempt evidence is preserved.
+
+Twenty-one finite geometry evaluations take **0.23 s**. The best found
+source-sign pose reaches Hg···O4 **1.815874 Å** with **0.555932 Å** maximum atom
+motion and closure residuals no greater than 1.2×10⁻¹⁵ Å. Both branch folds
+remain within the cap, so this single-sign search is not treated as a global
+exclusion. A separate conservative interval calculation encloses **both signs**
+over the complete necessary P≤1.5 Å domain. Ignoring the other atoms' caps makes
+that domain larger than the admissible whole-nucleotide family. The largest
+upper enclosure is **1.899844 Å**, below the predeclared 1.900 Å goal and the
+observed **2.016 Å** native ordinary 1–4 threshold; the latter is not an ideal
+Hg–O coordination distance.
+
+The interval calculation processes **666** boxes and retains **334** covering
+leaves with no unresolved gaps. Arithmetic is outward rounded; derived source
+constants have 10⁻¹⁰ padding and trigonometric values 2×10⁻¹⁴ padding. An
+independent **55-digit Decimal** implementation derives dot/cross expressions
+from the exact binary source coordinates and checks **1,002** leaf endpoints
+and midpoints (812 real intersections), plus all recorded finite evaluations.
+Altered endpoint displacement and missing-leaf controls both refuse. This is
+a conservatively padded numerical enclosure, **not a formal proof from an
+interval-certified library**. It applies only to this source, rigid nucleotide,
+fixed Hg/N3 and B3/B5 anchors, and retained cap; flexible sugar/backbone and
+neighbour motion remain outside the exclusion.
+
+At the illustrated closed pose, DT C1′–N1 stays **1.471 Å** and its two sugar
+attachment angles remain unchanged. C4–N3–Hg changes only **76.11 → 77.24°**.
+Incoming O3′–P–OP2 instead changes **113.07 → 91.23°**, and the outgoing
+C3′–O3′–P angle **120.29 → 125.57°**. Length closure alone is not chemical
+qualification. No native geometry/diffraction score, optimizer, refinement,
+model/map output or selected checkpoint follows from this calculation.
+
+Methods **A1090–A1096**, `rigid-closure-01/` and `rigid-closure-02/` under the
+existing local numbered-mixed evidence root retain exact source/method pins,
+the first stopped attempt, prospective plans, finite displacements, complete
+intervals and cold review. Geometry generation uses the Phenix **2.2.1-6174**
+Python environment; no Phenix refinement worker is executed. The four-file
+**313 kB** appendix is
+`ScienceCheckouts/Hazel/2026-11-30_ft-Hg-frozen-score/rigid-closure.html`, with
+**15** checked links and all eight earlier files unchanged. No models/maps are
+duplicated. All 1,167 runtime/test pins remain at the full-tested source; only
+private evidence and documentation change, so no full suite is repeated.
+
+**Next boundary:** use the existing source-defined partitioned-motion owner
+for a rigid base/C1′ core and flexible sugar/backbone. Explicitly bind every
+connection to held atoms and qualify the current metal-site native context;
+the W331 owner and W336 phosphate-only feasibility result do not themselves
+admit an Alder fit. Keep donor approach, glycosidic geometry, sugar handedness,
+both strand joins and neighbouring stacking as separate measured criteria.
+Current native DT/DF, Hg(II), both crystal links and original experiment remain
+explicit. A01 is partial and A02 quantitative f″ remains gated. No runtime,
+schema, default or migration change; no new chemical-state transition or
+unchanged refinement is queued.
 
 ### Delivery qualification and reproducibility
 

@@ -46,9 +46,16 @@ stay exact. At +9°, Hg···O4 opens to 2.081 Å, but a backbone bond reaches
 terms contribute 2171 of that cost. All four finite alternatives worsen both
 scores; native FFT/direct summation agree. Four derivatives, all 16 cold poses
 and full restoration pass; the owned process stops in 18.11 s. No fit or pose
-selection follows. Next scope backbone closure under an explicit donor-approach
-proposal, reusing existing owners and both-strand context. No finer motion grid,
-unchanged fit or chemical-state change is queued.
+selection follows. A subsequent intact-B4 calculation holds both actual backbone
+bond lengths, Hg and N3, with 19 mobile/840 fixed atoms. Its two-root numerical
+enclosure is below 1.900 Å Hg···O4, short of the native 2.016 Å threshold. The
+illustrated closed pose reaches only 1.816 Å and still distorts a junction angle.
+All 334 interval leaves are covered; 1,002 independent 55-digit checks and two
+altered-record refusals pass. This is a conservatively padded numerical bound,
+not a formally certified interval proof or a new native score. Next compare an
+explicit rigid base/C1′ core with flexible sugar/backbone, qualifying all held
+attachments, chirality, donor approach and stacking in the current metal context.
+No finer rigid-motion grid, unchanged fit or chemical-state change is queued.
 
 Public AutoRefine dispatch now reproduces the same model, geometry and numerical
 map coefficients in a second unselected child. The 68-case installed dispatch
