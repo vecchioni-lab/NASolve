@@ -382,6 +382,39 @@ library. Every Phaser candidate retains its search scores and provenance.
 Changing experimental symmetry or other high-risk assumptions requires an
 explicit preset policy or user intervention.
 
+#### Reviewing a weak molecular-replacement placement
+
+These are design notes for MR Doctor. The current AutoMR gate still applies.
+Keep a weak placement as a named experiment when it predicts something a
+crystallographer can check.
+
+| Laboratory question | What the Doctor should retain or compare |
+|---|---|
+| Which diffraction is genuinely different? | Identify the sample, mount and sweep. Multiple reductions of one sweep share their observations. Record the unit cell, indexing and reindexing operator, directional resolution and completeness, observed absences, and how many lattices were indexed and integrated. Compare different constructs as separate experiments. |
+| What did Phaser actually place? | Record the scattering assumed for the whole asymmetric unit separately from the size and number of search fragments. Keep the returned component identities and transforms along with their final TFZ and LLG. On a seeded search, count a new component only when a new, distinct body appears in the return. |
+| Can the body occupy that site? | Test close contacts with all relevant crystal images at the intended occupancy. Inspect the connection to the next visible strand segment and identify which neighboring atoms were already present in the search model. Allow partial order and preserve alternative registers when the sequence repeats. |
+| Can it predict DNA withheld from the phases? | Omit a prespecified part of the seed or project a genuinely unbuilt neighbor. Calculate total and signed difference maps from measured working reflections. Compare density at the proposed atoms with the same atoms in plausible rotated and translated alternatives. Use a known homolog with a comparable directional resolution limit to check sensitivity. |
+| What makes it worth fitting? | Follow a physically admissible body when an omitted stretch has position-specific density and a plausible connection. Freeze the initial pose before a local fit and keep the parent available for comparison. If every candidate fails, name the observation that would justify another search, such as a better-separated lattice or a new crystal with coverage along the missing direction. |
+
+For cross-reduction comparisons, protect the original test reflections and
+their equivalents under every admitted change of basis. For comparisons of
+two separately flagged sweeps, use the union of their test orbits on both
+sides. Repeated exposures can check reproducibility while sharing the same
+crystal and model-derived phases. Keep data from the native collection local
+under its existing permissions.
+
+**Inspection files.** Save the exact placed coordinates and a measured-index
+map-coefficient MTZ with named total and difference columns. Coot can load
+the coordinates and both maps for inspection. For ChimeraX, save maps in
+the model's coordinate frame, verify values after any display crop or
+cell translation, and mark the peak and relevant symmetry axis separately.
+An orthographic view and paired sections through the same physical point
+make it easier to compare sweeps. Record the sigma levels, the atoms that
+supplied phases, and which atoms were withheld. A figure alone cannot
+reproduce those selections. A compact run list, data fingerprints, mask and
+map counts, native versions and a signed interpretation let the next operator
+resume without retaining every temporary map.
+
 ### PostMR Doctor
 
 Potential branches include isolating the failed mutation, applying changes one
