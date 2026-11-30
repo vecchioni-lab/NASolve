@@ -410,6 +410,16 @@ can occupy the same region and give similar density. Compare named paired bases,
 the directions of the strands and the available backbone exits. A gap still
 requires a chemically plausible connection before the pieces can form one model.
 
+For an ordered intervening repeat, identify its first P and last O3′ from a
+verified continuous strand in the reference. Measure their straight-line span
+and the two flanking O3′–P bonds. These three lengths bound the distance an
+unchanged repeat can cover even when both joins hinge freely. Check both strand
+directions and their crystal images. At the closest candidates, test the actual
+exit directions as well. An excessive gap rules out that rigid repeat at those
+placements. A gap inside the bound still needs sterically and chemically
+plausible joins. Record the repeat count and any evidence for disorder before
+using the result to assign strand direction.
+
 Evaluate a proposed second fragment in maps phased by the first fragment alone.
 Atoms used in the second search can benefit from selection on those same working
 observations. An unsearched neighboring pair tests a further prediction. Compare
