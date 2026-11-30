@@ -28,10 +28,13 @@ to check support for a particular modification. [Chemistry capability table](cif
   preserving the actual stacking declarations and both crystal connections.
   W326 carries that scope through the genuine refined child and authenticates its
   existing native capture: six pair planes, six stack planes and both connections
-  survive. No deformation or new fit; next is a discriminating geometry/density check.
+  survive. W327 distinguishes two tiny paired rotations: each preserves the central
+  junction but transfers strain to neighbouring attachments/stacks. Neither wins;
+  next is bounded internal accommodation, not a larger rigid rotation. No new fit.
   [Scientific boundary](topostitch-periodic.md#w323--keep-crossover-connectivity-separate-from-duplex-stacking) ·
   [Paired scope](topostitch-periodic.md#w325--bind-two-paired-bodies-and-both-held-neighbours) ·
-  [Child context](topostitch-periodic.md#w326--carry-paired-context-through-the-real-refined-child).
+  [Child context](topostitch-periodic.md#w326--carry-paired-context-through-the-real-refined-child) ·
+  [Local response](topostitch-periodic.md#w327--compare-two-local-paired-rotation-directions).
 - **Connection-scheme inspection:** W321 detects cross-edge atom-image aliases
   in an explicitly chosen set. Physical molecular identity and selection remain
   open. [Method and limits](topostitch-periodic.md#explicit-multi-edge-image-audit-w321).

@@ -17338,3 +17338,70 @@ Choose a discriminating geometry/density diagnostic before a new fit. Keep W315'
 stopping decision, both connections, the fixed neighbours and the actual asymmetric
 stack declarations. A future OP1/OP2 sign comparison still needs a named measured
 reference; no universal sign or silent oxygen relabeling follows.
+
+
+## W327 — Compare two local paired rotation directions
+
+**Geometric diagnostic, 30 November 2026.** W326 binds the exact W304 child,
+its two declared image connections, six local pairs and original stack terms.
+The next question is whether moving an intact pair offers a useful direction
+for the stubborn donor torsion. This is a two-direction local comparison,
+not a new native fit or a candidate model.
+
+**Method.** Rotate either the full D7/A16 pair or C8/A8 pair about the same
+imaged D7 C3′–O3′ axis. Reuse `TaperedMotion`, proper crystallographic image
+transport and the existing angle/dihedral/plane arithmetic. Preserve all other
+coordinates. Use central differences at **±0.001° and ±0.0005°** and normalize
+both directions to **+1° of epsilon** locally, the shorter route from 46.26248°
+toward the existing −140° target. The target and its periodicity one are checked
+against the saved ordinary request; no new torsion target is chosen.
+
+Both directions preserve the crossover O3′–P length, all four junction angles,
+zeta, alpha and all within-pair distances. The other registered connection is
+held. The maximum actual probe displacement is **0.000277 Å**. One degree is a
+slope unit; **no one-degree pose was generated**, and these tangents cannot be
+extrapolated into the roughly 174° remaining torsion correction.
+
+| Rotated intact pair | Strong partner-strand bond slopes, Å per degree of epsilon | Stack-tilt slopes, degrees per degree of epsilon |
+| --- | --- | --- |
+| D7/A16 | A15→A16 +0.17836; A16→A17 −0.18604 | A16/A17 +0.42151; D6/D7 +0.62895; A15/A16 −0.08773 |
+| C8/A8 | A7→A8 −0.24047; A8→A9 +0.16619 | A7/A8 +0.29865; C8/C9 −0.85656; A8/A9 +0.59054 |
+
+All **six moving/held attachment bonds and 24 boundary angles** are retained,
+including unaffected rows; no favourable subset is selected. The donor direction
+reduces the sum of squared nominal angle deviations but increases the bond sum;
+the acceptor direction does the reverse. Stack changes also trade off. **Neither
+direction dominates.** The useful inference is that the paired partner's
+sugar/phosphate attachments must participate in any accommodation; rigid pair
+rotation alone does not qualify a repair. It does not prove that a larger window
+is necessary or that accommodation within the current scope will succeed.
+
+Plane slopes use the geometric acute angle of each actual captured stack-plane
+membership. They are **not** native parallelity deltas or energies. Likewise,
+nominal bond/angle deviations are scalar descriptions, not the full native target.
+Packing, density, other torsions and finite-angle recovery remain unassessed.
+The original asymmetric 2/1 and 2/1 stacking declarations stay intact.
+
+**Validation:** 28 primary checks, 7 cold checks and **72 analytical derivative
+comparisons** pass. Independent angular-velocity formulas reproduce all 60
+bond/angle slopes within **1.42×10⁻⁸**, and 12 stack-angle slopes within
+**3.09×10⁻⁹**; Gemmi independently reproduces baseline epsilon. Step halving
+agrees within **4.25×10⁻⁸**. Bound source/capture/checkpoint files are unchanged.
+No new native manager, force evaluation, refinement, coordinate output or model
+selection. W324's full-tested installed runtime is unchanged; no repeated suite
+or installation. Phenix 2.2.1-6174 Python is used only for the Matplotlib figure.
+
+Local NASolve anchor `branch-artifacts/willow/w327-pair-axis-response/` retains
+`validation.json`, the immutable request, response and cold check, and editable
+`paired-axis-response.svg` plus PNG. The PNG was visually checked. Exact commands
+and script hashes are in the receipt; the three small producers are under the
+usual `branch-artifacts/willow/runners/` anchor. The initial cold checker supplied
+NumPy arrays to the strict Cartesian-vector interface; the corrected list
+conversion passes, with the initial script/log preserved in `cold-preparation.zip`.
+The primary assay completed on its first run. Raw scientific outputs remain local.
+
+**Next:** define a bounded partner-sugar/backbone accommodation diagnostic inside
+the same 82-atom scope. Keep the four held neighbours, both registered connections,
+actual stack terms and the distinction between a base-pair body and its flexible
+backbone. Audit existing owner support before a new fit. No automatic expansion,
+aggregate-score direction selection or repetition of W315 follows from this read.

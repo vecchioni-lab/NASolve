@@ -237,7 +237,7 @@
         "Native controls demonstrate recovery in scoped canonical models, with separate noiseless and experimental-data evidence. Geometry, packing and diffraction outcomes remain mixed. Larger-displacement and collective warm-start diagnostics do not establish a general accepted end repair.",
         "Local receiving supports separately qualified six-atom, coupled-sugar and endpoint-base scopes. W297 released endpoint bases while holding their partners, improving pair tilt but leaving stacking/map tradeoffs. This is not qualification of whole paired-junction motion.",
         "W229 prevents automatic expansion of the current interior window; W231 distinguishes crossover connectivity from ordinary stacking. W291 already exposes declared window scope. Do not invent chemical overhangs, relax protected/route guards or add another window inspector.",
-        "W325 binds two proposed moving pairs (82 atoms), four held paired neighbours and both crystal operators to the exact W300 source. All 780 other atoms remain held; original stack-declaration asymmetry is retained. Zero-motion ownership checks pass, but no candidate, native fit or geometric feasibility is claimed. W326 carries the named scope through genuine W300-to-W304 descent and authenticates the existing W310 child capture; all six pair planes, six literal stacks and both image connections survive.",
+        "W325 binds two proposed moving pairs (82 atoms), four held paired neighbours and both crystal operators to the exact W300 source. All 780 other atoms remain held; original stack-declaration asymmetry is retained. Zero-motion ownership checks pass, but no candidate, native fit or geometric feasibility is claimed. W326 carries the named scope through genuine W300-to-W304 descent and authenticates the existing W310 child capture; all six pair planes, six literal stacks and both image connections survive. W327 distinguishes two infinitesimal rigid-pair directions: both preserve the central junction geometry but trade off partner-backbone attachment and stacking. Neither direction dominates; internal accommodation remains open.",
         "The detailed earlier progression and numeric controls remain in the evidence entries below and the [preceding S04 ledger](https://github.com/vecchioni-lab/NASolve/blob/e4d44eb6c8bb827f5736fe645fc8d3b5aebf9760/docs/topostitch-roadmap.json). This summary changes navigation, not those scientific results or acceptance gates."
       ],
       "acceptance": [
@@ -246,7 +246,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "Choose a discriminating geometry/density diagnostic on the now-bound W304 paired scope before any new pose or fit. Preserve both registered connections, four held neighbours, original one-versus-two stack declarations and W315 stopping criteria. Reuse existing geometry, image and native owners; no automatic window expansion or relaxed route guards.",
+      "next_action": "Define a bounded partner-sugar/backbone accommodation diagnostic inside the existing 82-atom paired scope, using the now-identified attachment and stacking obligations. Keep the four neighbouring pairs and other junction held. Reuse existing chemical/native owners; do not infer a finite repair from W327 tangents, enlarge the window, choose a rigid direction by aggregate score, or repeat W315.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -353,14 +353,15 @@
         "E_ENDPOINT_BASE_INSTALLED_RECOVERY",
         "E_CROSSOVER_DUPLEX_CONTEXT",
         "E_PAIRED_JUNCTION_OWNERSHIP",
-        "E_PAIRED_CHILD_NATIVE_CONTEXT"
+        "E_PAIRED_CHILD_NATIVE_CONTEXT",
+        "E_PAIRED_AXIS_RESPONSE"
       ],
       "last_audit": {
         "date": "2026-11-30",
-        "human_update": 326,
+        "human_update": 327,
         "code_commit": "5b968e0b27c51e5b6cccf542a32e2ded34abd0cb",
-        "reviewer": "Linden, lineage/native-context scope coordinated with Rowan",
-        "scope": "Read-only direct-child binding and restraint membership; no new fit or physical milestone closure"
+        "reviewer": "Linden, two-direction diagnostic coordinated with Rowan",
+        "scope": "Local geometric sensitivity only; no native fit, finite repair or physical milestone closure"
       }
     },
     {
@@ -11244,6 +11245,23 @@
           "size": 3486
         }
       ]
+    },
+    "E_PAIRED_AXIS_RESPONSE": {
+      "kind": "Local donor-pair versus acceptor-pair geometric response",
+      "date": "2026-11-30",
+      "human_update": 327,
+      "code_commit": "5b968e0b27c51e5b6cccf542a32e2ded34abd0cb",
+      "reference": "docs/topostitch-periodic.md#w327--compare-two-local-paired-rotation-directions",
+      "result": "28 primary checks, 7 cold checks and 72 analytical derivative comparisons pass. Both directions change epsilon while preserving the crossover bond, four angles, zeta/alpha and each intact pair. Six attachment bonds, 24 boundary angles and six actual stack memberships distinguish collateral responses; neither direction dominates. Maximum probe motion is below 0.0003 \u00c5.",
+      "limitation": "Tiny reversible geometric probes, not new coordinates, native force evaluation, finite closure, density/packing support or an accepted repair. Nominal scalar changes and geometric plane tilts are not the complete native objective.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w327-pair-axis-response/validation.json",
+          "sha256": "a154d0c86628934aa41891252a5317894ee5ecc09cfe33a0b033333dea4edbb2",
+          "size": 7429
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -11425,8 +11443,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 326,
-    "next": 327,
+    "current": 327,
+    "next": 328,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -13190,6 +13208,12 @@
       {
         "number": 326,
         "title": "Carry paired context through the genuine refined child",
+        "state": "RECORDED",
+        "code_commit": "5b968e0b27c51e5b6cccf542a32e2ded34abd0cb"
+      },
+      {
+        "number": 327,
+        "title": "Compare local paired rotations and expose partner-backbone strain",
         "state": "RECORDED",
         "code_commit": "5b968e0b27c51e5b6cccf542a32e2ded34abd0cb"
       }

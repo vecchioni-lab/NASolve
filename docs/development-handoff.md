@@ -73,10 +73,17 @@ The existing W310 capture authenticates the exact three-cycle child; 32 primary
 and 9 cold checks pass. No coordinates or native execution.
 [Child/context evidence](topostitch-periodic.md#w326--carry-paired-context-through-the-real-refined-child).
 
-**Next, coordinated with Rowan:** choose a discriminating geometry/density check
-on this bound paired scope before proposing a pose or wider movement mask. Reuse
-the history, image, geometry and native owners. No new registry parser, one-link
-worker, automatic window expansion or repetition of W315.
+**W327 local response recorded:** rotating either intact pair about the imaged
+D7 C3′–O3′ axis changes epsilon while preserving the crossover bond, four angles
+and zeta/alpha. The two directions trade off opposite-strand attachment and
+stacking; neither dominates. Twenty-eight primary checks and 72 analytical
+derivative comparisons pass. Maximum probe motion is below 0.0003 Å; no model
+or native evaluation. [Response and figure](topostitch-periodic.md#w327--compare-two-local-paired-rotation-directions).
+
+**Next, coordinated with Rowan:** define partner-sugar/backbone accommodation
+inside the same named 82-atom scope, with both connections and the four neighbours
+held as declared. Audit existing force/geometry owners before a new fit. No
+window expansion, finite extrapolation, new one-link worker or W315 repetition.
 
 W315's stopping decision still applies before any new fit: seek discriminating
 spatial density or independent geometry support. Keep both held stacked neighbours,
@@ -166,6 +173,10 @@ Use **NASolve** as the local anchor for `branch-artifacts/willow/` and the share
 GitHub workspace as the anchor for **ScienceCheckouts**. These ignored artifacts
 remain local; this handoff is not permission to publish models or observations.
 
+- W327 local response: `w327-pair-axis-response/validation.json` and
+  `paired-axis-response.svg`; tiny geometric probes, no new coordinate model.
+- W326 child context: `w326-paired-child-context/validation.json`; actual
+  three-cycle child, original pairing/stacks and both registered images.
 - W325 paired scope: `w325-paired-junction-scope/validation.json` and
   `paired-scope.svg`; no candidate coordinates or native fit.
 - W324 checked-history qualification: `w324-checked-history/validation.json`;
@@ -175,6 +186,8 @@ remain local; this handoff is not permission to publish models or observations.
 - W322 software qualification: `w322-main-compatibility/validation.json`, source
   and installed manifests, logs, wheel and exact frozen-worker audit.
 - W321 scheme audit: `w321-scheme-capacity/validation.json`; no native run.
+- Current science checkout: ScienceCheckouts
+  `Linden/2026-11-30_paired-junction-context/index.html`.
 - Latest child/cut demonstration: ScienceCheckouts
   `Linden/2026-11-28_refined-child-cuts/report.html`.
 - Latest local movement comparison: ScienceCheckouts
