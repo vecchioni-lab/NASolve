@@ -1617,7 +1617,14 @@ One Phenix cycle exposed a separate starting-B problem: all 22 LCC heavy atoms
 had B = 20 Å² in a site whose original 19 atoms had median B = 239.25 Å².
 Giving the replacement this median brought P–OP2 from 2.007 to 1.615 Å and
 the C6′–C4′ bridge from 2.029 to 1.640 Å. Both guanine contacts O2–N2 and
-N3–N1 remained long. The paired control used ordinary DG and the unmodified
+N3–N1 remained long. C655 then reproduced the median-B control through ordinary
+checked preparation and one AutoRefine cycle. The final coordinates and native
+geometry file matched the control byte for byte. AutoRefine selected the
+checkpoint at Rwork/Rfree 0.2207/0.2251. Five contacts still overlapped by
+at least 0.4 Å, and the outgoing phosphate angle remained 7.39 restraint
+widths from its target. Inspect the native geometry with
+`nasolve cif-doctor residue-geometry` at that site before accepting its chemistry.
+The paired control used ordinary DG and the unmodified
 host diffraction data. The LCC–2MG pair in the eight-site design still needs
 testing. ATL, 9V9, LCG and TLN passed the original source flag check.
 Five other catalogue rows need a different topology.
