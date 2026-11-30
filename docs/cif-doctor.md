@@ -6544,6 +6544,8 @@ the chemical identity and heavy-atom inventory of every polymer residue. Termina
 and symmetry-related sulfur links need separate qualification.
 [Mutation card and example](../README.md#the-nasolvetxt-input-file).
 
+Released NARestraints 1.1.4 supported D:4 alone from ordinary molecular replacement through checked preparation and one diffraction cycle on this host. Both strand links and the sulfur hand survived. Three local contacts remained crowded.
+
 The five-site test included the C-linked nucleoside UY1 as a pairing partner.
 That pairing used the NARestraints 1.1.5 candidate. The published 1.1.4
 workbook assigns a different oxygen on UY1. Preserve the compiler and workbook

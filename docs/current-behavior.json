@@ -53,7 +53,7 @@
       "argv": ["nasolve", "cif-doctor", "prepare-phosphorothioate", "SOURCE.cif", "REFERENCE.cif", "--code", "CODE", "--output", "NEW.cif", "--json"],
       "guide": "docs/cif-doctor.md#prepare-an-internal-phosphorothioate",
       "result": "Writes a fresh internal component. A mutation card can place it at a canonical deoxy site with an explicit signed phosphorus hand and two named same-image strand links. Inspection verifies the chemical sources, both link selections and every modeled polymer residue’s heavy-atom identity.",
-      "validation": "Five ordinary Phenix cycles on unmodified host data retained D:4 sulfur alongside four RNA modifications. The UY1 pairing used the NARestraints 1.1.5 candidate from upstream PR 8."
+      "validation": "Released NARestraints 1.1.4 carried D:4 sulfur alone through checked preparation and one Phenix cycle on host DNA data. Five ordinary Phenix cycles on the same host data retained D:4 sulfur alongside four RNA modifications. The UY1 pairing used the NARestraints 1.1.5 candidate from upstream PR 8."
     },
     "native_link_restraints": {
       "mode": "inspection",
