@@ -8,6 +8,21 @@ repository history.
 
 ## [Unreleased]
 
+### Retain a numbered mixed XYZ/B return for ordinary review
+
+- Freeze explicit metal inputs in a numbered mixed worker, qualify zero-cycle
+  preflight before refinement, and preserve the original Free-R/HL experiment,
+  mobile metal XYZ, protected metal B/Q/f′/f″ and both crystal-link force owners.
+  Reuse the native output observer and keep historical workers exact.
+- Add cold sealing and ordinary REVIEW publication of a completed mixed return,
+  including exact written model/maps and owned-process closure. The original
+  selected parent stays unchanged; no scientific acceptance or f″ run is implied.
+- Introduce opt-in checkpoint registry schema 7 for these explicit mixed children;
+  their request/worker/execution schemas are separately versioned. Preserve old
+  reads and refuse generic continuations that would lose the protected scope or
+  registered crystal connections. All operational input references are anchored
+  and checksummed; historical absolute commands remain provenance only.
+
 ### Bind held metal inputs to mixed refinement checks
 
 - Add an explicit metal mixed-input request that combines the held construction,

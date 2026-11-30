@@ -14,6 +14,7 @@ from nasolve.refinement_parameter_scope import make_scope
 
 
 def setup(tmp_path, monkeypatch):
+    pytest.importorskip('iotbx', reason='Explicit native Phenix library required')
     from iotbx import pdb
     from nasolve.refinement_parameter_native import capture_atoms
     case,_=case_input(tmp_path,monkeypatch)

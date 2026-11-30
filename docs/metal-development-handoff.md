@@ -1,5 +1,81 @@
 # Metal development handoff — current state
 
+**Active A01 — 30 November:** qualify an explicit numbered mixed consumer of
+the held FT_Hg construction. Prior-work review confirms that the 28 November
+parent/native/mixed-input qualifications already cover the 859-atom model,
+original 1,151 F/HL rows and 59 Free-R assignments, 42 DNA B groups and both
+registered image definitions. The 27 November compact zero-cycle worker and
+earlier private complete return are prerequisites, not an ordinary mixed child.
+Do not repeat construction, discovery, phase parsing or the old scientific fit.
+
+The remaining boundary is to freeze these exact inputs in an ordinary numbered
+round, activate both image-force owners, and retain synchronized written return
+and stopped-process evidence. Qualify zero-cycle transfer before one native cycle;
+retain the selected parent, Hg B and all Q/f′/f″. Historical V11/V12 coordinate-only
+workers remain exact. This is a runtime/provenance compatibility change: use
+focused regressions during development and coordinate one unfiltered gate at a
+settled source with the integration lead. Last full evidence is main `f7d8bc44`
+(13,187 cases / 319 subtests); the later three-branch rehearsal was focused only.
+The first genuine numbered-input rehearsal passes (148 original files exact).
+The subsequent explicit geometry policy enables XYZ/ADP weight optimization,
+disables automatic metal linking, and requests paired work-only/nonfilled MLHL
+map coefficients. Its Phenix 2.2.1-6174 zero-cycle phase completes in 11.27 s
+including process ownership, and cold admission passes in 35.75 s. Both crystal
+connections retain one native bond, four angles and three dihedrals; no atoms or
+B values move. An initial reader omitted the native bond from its expected family
+inventory; the unchanged saved phase was reread after fixing that reader. The
+native job was not repeated. Rwork/Rfree 0.3854/0.3836 are initialization values,
+not a refined solution. Focused checks pass 40 cases / 8 subtests at that edge.
+
+**Completed and stopped, 11:49:53 UTC:** the one-cycle process (PID/PGID 69370)
+returned in 244.52 s within its 600 s cap. Cold native readback passes in 35.17 s:
+594 XYZ and 84 group-B observations, restored callbacks, exact written PDB/mmCIF
+and paired maps. Rwork/Rfree are **0.3274/0.3383** (native starting scale stage
+0.3523/0.3740). Both image owners remain active; Hg XYZ moves 0.331 Å while
+Hg B=72.95 Å², all Q and f′/f″ stay fixed. Its process record is
+`branch-artifacts/Alder/a01-numbered-mixed-20261130-01/native-02/refine-process.json`;
+no native optimization remains active. The two crystal P–O3′ distances change
+3.241/3.081 → 1.527/1.620 Å; Hg–N3 changes 2.762/2.220 → 2.063/2.144 Å.
+Scientific acceptance remains open: DF N1–C2 stretches 1.388 → 1.641 Å and
+C2 sulfur angles become 133.6°/101.9°. The native `.geo` contains the original
+bond targets; this is not evidence of missing DF restraints. Consult the prior
+23 November base-retention and donor-approach controls before choosing another
+scientific arm. Returned environmental-B previews are 48.05 Å² (equal base
+means) and 56.79 Å² (donors), not applied. The 1,092 map coefficients exclude
+all 59 original Free-R reflections; no filling or new anomalous fit.
+Methods A972–A978 and the same artifact directory retain exact source hashes,
+commands, failed-reader/atom-label evidence and the unselected rehearsal. Ordinary
+AutoRefine dispatch remains the next boundary; saved-return publication is now
+qualified below.
+Interim checkout is due about 16:40 London; the authorized Alder work window now
+extends to 23:00, with bounded owned jobs.
+
+**Saved science review, 30 November noon:** A979 confirms the same captured native
+DF targets in the written `.geo`; N1–C2 target 1.396 Å and C1′–N1 target 1.499 Å
+return at 1.641 and 1.844 Å. Original-width RMS base/attachment deviations rise
+1.788/1.538 → 3.283/4.629; these are restraint deviations, not experimental
+uncertainties. The changed geometry is not accepted. A980–A981 render and publish
+three matched constellation/map views with complete input hashes, no new fit or
+map coefficients. Checkout: `ScienceCheckouts/Hazel/2026-11-30_ft-numbered-mixed/`
+(10 files, 991,980 bytes, 17 checked links). Focused `A972 ... focused-03` passes
+41 cases / 8 subtests in 38.35 s. No full gate yet. Rowan approved continuing
+the separate ordinary mixed consumer; Cedar retains the current registry schema,
+so Alder owns schema 7 if needed. Its sulfur-source field remains separate.
+
+**Ordinary publication, 30 November 12:27:** the saved cycle is now an actual
+`refine-002 → metal-001 → postmr` REVIEW child in the isolated rehearsal. Registry
+schema 7 retains original current `postmr`; the held input remains unusable.
+All 255 prior run files except the mutable registry are exact. A985 publishes and
+cold-reads the result in 47.97 s; no Phenix rerun. A984's first caller mistakenly
+supplied the file SHA rather than the record SHA and was correctly refused;
+both records remain. A983's 6,037-byte execution capsule references 13 proof/output
+files and replays in 49.54 s. Scientific acceptance and generic continuation remain
+held. The shared native panel passes 261 tests / 14 subtests in 207.65 s.
+The optional-library host fixture now explicitly skips native-only cases before
+importing iotbx (46 skips, three pure checks pass); the native panel actually runs
+those cases. Workflow profile, public dispatch, installation/relocation and the
+coordinated full gate remain before integration. No source commit yet.
+
 **Current A01 — 28 November evening:** a metal construction can now retain its
 checked ordinary parent, coordination recipe, native preparation evidence and
 external AutoSol experiment together in the ordinary checkpoint registry. The

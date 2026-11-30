@@ -1,27 +1,23 @@
 # NASolve development handoff — integrated development base
 
-**A01 metal update — 28 November evening:** the ordinary registry now has an
-explicit held metal input, keeping the original checked preparation, source-backed
-hypothesis, recipe/native evidence and external AutoSol/Free-R/HL experiment
-together. It is unselected REVIEW and unusable for refinement. Genuine isolated
-FT review retains 859 atoms, six restraints and 1,151 rows/59 Free-R assignments
-in an 8,980-byte record. No model/data/native capture is duplicated by publication.
-**162 focused cases / 18 subtests and 29 installed cases pass**; installed
-relocation replay passes in 15.89 s with original code/science paths denied.
-The four changed runtime objects preserve all historical workers; schema 6 is
-explicit and older readers refuse it. No full suite or new native refinement.
-[API, evidence, failures and compatibility](metal-ordinary-receiving.md#held-metal-construction-in-the-ordinary-registry).
-Final adapted input qualification now also passes through a metal-specific reader,
-with parent/addition proof kept separate from the native constructed model: 38
-local links, both registered partners and D:1 terminal intent. Source/installed
-panels pass 75/8 cases; relocated review and four genuine-copy negative cases pass.
-Shared same-inventory owners stay unchanged. The subsequent typed mixed-input
-binder also passes: 859 XYZ / 42 DNA B groups, protected Hg B/Q/f′/f″, both image
-definitions and original diffraction assignments. It passes 45 focused cases /
-34 subtests and 14 installed cases, including genuine relocation. This is input
-evidence only. Next is the versioned numbered mixed consumer and both applied
-crystal-link forces; A01 science remains partial and
-A02 gated. [Current metal handoff](metal-development-handoff.md).
+**A01 metal update — 30 November:** one genuine numbered FT cycle now returns
+both crystal links, original Free-R/HL and the complete protected XYZ/DNA group-B
+scope. Its exact model/maps and stopped-process evidence are registered as an
+unselected schema-7 REVIEW child; the original postmr model remains selected.
+Rwork/Rfree **0.3274/0.3383** and improved Hg/link distances do not accept the
+geometry: DF N1–C2 and C1′–N1 stretch to 1.641/1.844 Å despite their native
+restraints. Environmental B is previewed only, and no f″ job follows.
+
+The new worker and saved-return receiver reuse existing native/process/registry
+owners. The execution capsule is 6,037 bytes; publication changes only the
+registry and preserves 255 existing run files. **261 focused native/shared tests
+and 14 subtests pass**. Public AutoRefine dispatch, installed relocation and the
+coordinated full gate remain before integration. Historical worker bytes and
+older registry reads stay intact; old readers explicitly refuse schema 7.
+[Methods and remaining limits](metal-ordinary-receiving.md#numbered-mixed-return-and-ordinary-review--30-november).
+The [roadmap](metal-development-roadmap.md) owns the next steps; the
+[metal handoff](metal-development-handoff.md) records exact commands and failures.
+Science checkout: `ScienceCheckouts/Hazel/2026-11-30_ft-numbered-mixed/index.html`.
 
 **28 November evening integration:** Alder receives released main `f7d8bc44`
 after its qualified native-input commit `4fa6630a`. Only the deposition-link

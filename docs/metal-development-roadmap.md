@@ -1,6 +1,6 @@
 # Post-merge metal-coordination roadmap
 
-Updated **28 November 2026** after released-main integration and typed metal mixed-input binding. Working
+Updated **30 November 2026** after the first numbered mixed return and ordinary REVIEW publication. Working
 branch **Alder**; the earlier forward-queue audit is retained at `60a1f084`. The feature milestones
 **A01–A09** below remain explicitly post-merge work; A09 follows the main build.
 Merge qualification, scientific acceptance and feature completion are separate.
@@ -13,6 +13,11 @@ recoverable in Git at `5d2eeed9`; their old “next” statements are not parall
 No experiment, checkpoint or science checkout was removed by this audit.
 
 ## Current integration gate — 28 November
+
+The 30 November mixed worker/registry consumer is a new development candidate,
+with focused and genuine execution evidence. Its workflow profile, installed
+portability and final shared-runtime gate remain; the released baseline below
+does not qualify these later changes.
 
 Released main `f7d8bc44` is received at `3d8af524`, above the earlier qualified
 `c9127dda` release. The focused 34-case integration panel and genuine cold metal
@@ -55,215 +60,71 @@ and `src/nasolve/metal/cli.py` own their exact options.
 
 ## Current A01 evidence and protected-site boundary
 
-**A01 is partial; A02 scientific quantitation remains gated.** The retained
-private protected reciprocal route completes one cycle with both crystal links: 573 XYZ
-and 81 group-B observations, exact returned/written state, restored hooks and
-verified process closure. One output replay reproduces that state exactly and
-captures paired work-only, nonfilled MLHL maps without changing it. This closes
-the execution gap; timing optimization is no longer the immediate blocker.
+**A01 remains partial; A02 scientific quantitation remains gated.** The genuine
+ordinary FT construction has now completed one numbered reciprocal XYZ/DNA
+group-B cycle with both crystal links active. Its exact return is published as
+an unselected schema-7 REVIEW child, `refine-002 → metal-001 → postmr`, and
+reopens through the ordinary registry. The held input remains unusable; the
+original selected model stays unchanged. This is a mechanical receiving
+milestone, not scientific acceptance or a complete public dispatch route.
 
-Scope remains 859 XYZ atoms and 42 DNA B groups (858 atoms). Hg B and all Q/f′/f″
-are protected, while Hg XYZ can move. The v3 guard retains original ordered
-Free-R/HL and witnesses native common F/sigma normalization. Source files stay
-exact. Real-space/sliced and multiprocess scopes remain unqualified.
+The completed cycle has 859 mobile XYZ atoms and 42 DNA B groups; Hg XYZ moves,
+while Hg B=72.95 Å² and every Q/f′/f″ remain fixed. Original 1,151 observation/HL
+rows and 59 Free-R assignments, restored force callbacks, exact written model,
+paired work-only/nonfilled maps and stopped process are checked. The 6,037-byte
+execution record refers to existing files. No additional native fit was needed
+to publish the saved return.
 
-Rwork/Rfree **0.3098/0.3422**, weak phosphate/sugar density and B1 OP2–P–O5′
-**87.5°** versus its 108° target keep scientific acceptance open. The PDB equals
-the earlier parameter-scope control byte for byte. Older five-cycle original/
-constructed controls (Rfree 0.3371/0.3362) remain evidence, not a reason to repeat
-unchanged fits. Returned base B means **50.86/119.57 Å²** yield previews of
-**85.21 Å²** (base mean) or **93.95 Å²** (donors); neither is applied.
+Rwork/Rfree are **0.3274/0.3383**. Hg–N3 improves to **2.063/2.144 Å** and the
+crystal P–O3′ distances become **1.527/1.620 Å**, but DF N1–C2 and C1′–N1 stretch
+to **1.641/1.844 Å** against native targets 1.396/1.499 Å. Returned base-only and
+donor-only B previews are **48.05/56.79 Å²**; neither is applied. The model cannot
+be treated as a quantitative f″ parent merely because execution completed.
 
-A subsequent fixed-map spatial analysis finds a continuous negative difference
-signal across both N3 donors and Hg (−1.93 to −2.48σ), with positive ordinary
-support throughout (+3.81 to +5.43σ). It does not isolate Hg excess or justify
-changing metal count/Q. This question is closed for the retained model; it is not
-a new fit or geometry acceptance. [Evidence and contour-level implications](metal-development-handoff.md#a01-retained-ft-pocket-density-interpretation--late-26-november).
-
-The [retained endpoint handoff](metal-development-handoff.md#current-a01--complete-protected-return-and-paired-maps)
-owns exact validation and retained failures. Checkout:
-`ScienceCheckouts/Hazel/2026-11-26_ft-protected-return/index.html`.
-The previous timing stops and storage audit stay preserved at their original pins.
+[Current methods, evidence and compatibility](metal-ordinary-receiving.md#numbered-mixed-return-and-ordinary-review--30-november).
+Science checkout: `ScienceCheckouts/Hazel/2026-11-30_ft-numbered-mixed/`.
+Earlier prerequisite details remain in the receiving descriptor and evidence
+handoff; the superseded roadmap narrative is preserved in Git at `92f50067`.
+The earlier private one-cycle and five-cycle fits use different construction
+inputs and are not matched comparisons to this fresh ordinary model.
 
 ## Immediate bridge from A01 to quantitative trials
 
-New-import source consistency is now checked in the existing metal input owner:
-conflicting recorded observation/phase sources and changing records refuse.
-The [supply route](metal-ordinary-receiving.md#supply-an-ordinary-parent-for-metal-intake)
-is demonstrated with a controlled prepared-publication fixture; the real private
-FT parent remains unavailable to ordinary intake. This does not close A01 or
-qualify mixed execution/geometry, and needs no repeated native control.
-
-The indexed phase join also has existing qualified owners: a 14-case read-only
-control on the original FT arrays distinguishes row reorder, wrong index, swapped
-HL and permitted F/σ normalization. Reuse those owners in the missing ordinary
-binding; do not create another phase parser or repeat the unchanged FT fit.
-[Evidence and source-specific limits](metal-ordinary-receiving.md#indexed-phase-evidence-reuse-the-numerical-owners).
-
-The explicit ordinary-parent binding now joins those numerical owners to a
-verified checkpoint and newly declared child policy/scope. Controlled native-array
-and installed dry-dispatch checks pass; it adds no ordinary numbered executor or
-new FT endpoint. [Exact interface and evidence](metal-ordinary-receiving.md#explicit-ordinary-parent-binding--26-november).
-Do not repeat the completed binding controls as a substitute for the next owner
-integration and genuinely matched scientific parent.
-
-A genuine PDU parent has now been reread by the pinned installed ordinary owner
-and its input roles reviewed by the receiving interface: seven inherited restraints
-plus a separately generated symmetry bond, with starting and returned models kept
-distinct. This completes the transfer-inventory prerequisite, not native admission.
-It has no approved HL; it cannot substitute for phased FT or qualify A02.
-[Exact evidence and remaining holds](metal-ordinary-receiving.md#read-only-transfer-from-the-maintained-ordinary-owner).
-The 27 November isolated receiving rehearsal now includes the intact pinned
-prepared-backbone/phosphate chain and rereads this genuine parent with the
-combined ordinary owner. Historical worker bytes stay exact, including V10–V12;
-focused and relocated installed checks pass. Delivery to the active branch remains
-separate. Do not repeat the inventory: the next owner step is a versioned mixed
-child using these source roles and the existing writer/process proofs, plus a
-genuine phased FT parent. An unphased PDU control cannot satisfy that requirement.
-
-Five older FT anomalous/f″ trials now have a fresh offline replay inventory.
-They share the original observations but use earlier model/B states, and their
-model-phased maps do not independently settle current Q/count. That decision is
-parked; do not repeat unchanged trials or transplant their fitted values.
-[Current evidence and small inspection improvement](metal-development-handoff.md#a01-evidence-inventory-and-bounded-inspection-improvement--27-november).
-
-**Chosen next A01 milestone — ordinary FT metal-site handoff.** One unselected,
-numbered child must carry genuinely admitted FT source data/Free-R/AutoSol HL,
-prepared restraints and both crystal links through reciprocal XYZ/DNA group-B
-execution, protected Hg B/Q/f′/f″, exact written return and inspectable maps. The
-compact relocated worker has now passed real zero-cycle initialization; this
-prerequisite does not close the milestone. Explicit external-phase input binding
-is now qualified; a versioned numbered mixed policy remains. Reuse the existing parent, writer and
-process owners, including an immutable input declaration that survives legitimate
-registry updates. [Acceptance boundary and evidence](metal-ordinary-receiving.md#compact-source-bound-worker--27-november).
-
-The missing prepared FT parent is now localized one level earlier: the ordinary
-local-only context cannot admit incoming B:1/C:8 image bonds. The new explicit
-registered-context adapter accounts for all 38 local and two image links without
-changing chemistry or model coordinates. Its real-source read, focused tests and
-relocated installed checks pass. The complete-request owner now freezes the
-explicit registered role and rederives local component contexts; execution remains
-blocked. Native input review now binds the exact retained FT capture and all
-nine original inputs, with matched local reference terms at both image junctions.
-**Genuine ordinary construction is now recorded:** fresh MR/Coot DF:T, a C196
-producer record, C80 full-model restraints and frozen registered request intake.
-That initial preparation contains no Hg and does not qualify the earlier private neutral control.
-The exact-source DF acquisition now has linked-frame native/derivative
-qualification as an unchanged original diagnostic runtime. Its compact embedded
-capture passes registered review after relocation without old source access.
-**The original runtime now binds to the genuine frozen complete request and construction**
-with exact chemistry, compiled restraints and registered context; installed relocated
-readback passes. ReadySet separately preserves all 858 named XYZ/B/Q states.
-**New original-only registered execution now returns through the complete owner**,
-with a cache hit, native registered review, stopped process evidence and archived
-relocated readback (47.79→10.50 MB). The old held request retains zero attempts.
-**Original-only registered publication/topology now passes on genuine FT inputs**:
-858 unchanged atoms, 38 local links, both image partners and D:1 terminal intent
-survive ordinary checkpoint/Coot/model and relocated installed readers. The
-checkpoint remains REVIEW; the two image bonds are still physically open at
-3.241/3.081 Å. This closes publication mechanics, not A01 science.
-**Retained Hg AutoSol input binding now passes:** the fresh original MR model,
-observations and sequence exactly match the saved producer. A new explicit
-schema-2 request binds 1,151 HL/observation rows and 59 original Free-R assignments
-while preserving the unphased parent and experimental provenance. Raw HA
-occupancy 1.6 is discovery only. Genuine and relocated installed reads pass;
-source/installed panels each pass 130 cases plus 42 subtests. The 432,745-byte
-input review avoids another dataset clone or identical AutoSol search.
-**Source-backed Hg placement is now complete as a review hypothesis.** One
-retained AutoSol Hg uses the same closest image at both explicit N3 anchors;
-all 858 original DNA records are retained in the 859-atom model. The 2.762/2.220 Å
-distances and 163.9° angle are unrefined. Q=1/B=72.95 Å²/Hg(II) are explicit initial
-states, not quantitative results. It is BUILT_REVIEW with no active Hg restraints
-and no ordinary checkpoint selection. Source/installed panels pass 83/28 cases;
-real installed relocation replay passes in 0.55 s. The 1.17 MB hypothesis is an
-important retained geometry node, not a new f″ trial. [Exact source/schema and
-validation evidence](metal-ordinary-receiving.md#current-a01-source-backed-hg-placement--28-november).
-**One retained coordination recipe now has native delivery evidence.** A separate
-sibling uses identical 859-atom model bytes, two 2.1 Å / sigma 0.02 Hg–N3 terms,
-and the original terminal Hg–A:12 N3–B:4 N3 angle (0 / 2°). Phenix receives those
-exact terms in 1.698 s; independent cold review takes 1.184 s. The A:12 vertex
-measures 7.169°, distinct from the 163.899° Hg-centred angle. No optimization or
-chemical acceptance follows. Do not rerun the completed native interpretation.
-**Ordinary model registration works; full metal evidence intake remains.**
-A disposable real-input check imports the 859-atom Hg model as an unselected
-manual REVIEW child without changing its 858-atom parent. It inherits only the
-five DNA restraints/no phases. The native preparation capture also lacks the
-ordinary full-model PHIL's existing namespace adaptation (one prefix row,
-61→76 bytes); exact Hg recipe delivery alone does not qualify execution.
-**Verified-metal intake is now retained as a held ordinary input.** Schema-6
-`metal-NNN` keeps the original checked parent, exact hypothesis/recipe, native
-preparation evidence and declared AutoSol/Free-R/HL experiment together. It stays
-unselected and unusable for refinement. Genuine FT review preserves 859 atoms,
-six restraints and the original 1,151 rows/59 Free-R assignments in an 8,980-byte
-record, without duplicating model/data/capture. Focused source and installed
-panels pass 162/29 cases; the installed relocated cold read passes in 15.89 s.
-**Final execution-input capture and native reference review now pass.** The
-metal-specific reader separates exact parent/addition proof from constructed-model
-native evidence, retaining all 38 local links, both registered partners and D:1
-terminal intent. One 1.559 s interpretation is reused; 75 source/8 installed cases
-and four genuine-copy negatives pass. The relocated read takes 17.23 s. Shared
-same-inventory guards and historical workers remain unchanged.
-**Typed mixed-input binding now passes.** The held construction, original
-experiment, final native capture and both image definitions bind to the existing
-numerical scope/source guard. Genuine FT has 859 XYZ atoms, 42 DNA B groups and
-protected Hg B/all Q/f′/f″. Forty-five source cases / 34 subtests and 14 installed
-cases pass; genuine source/relocated binding takes 39.75/35.34 s with no optimizer.
-This is input evidence, not an ordinary accepted parent or applied-force result.
-**Next scope: phased numbered image-force execution.** Freeze the typed binding
-in the versioned mixed consumer, then qualify zero-cycle transfer and one
-bounded XYZ/DNA group-B cycle with both applied crystal-link forces and exact
-written/process evidence.
-No accepted Hg predecessor, repeated discovery or duplicate phase parser is
-needed. [Native-input API, evidence and remaining boundary](metal-ordinary-receiving.md#final-native-inputs-for-the-declared-metal-construction).
-The known neutral donor declarations and completed neutral/anion comparison
-remain recorded; routine donor-state automation stays deferred. Do not turn that
-known history into a new prerequisite or repeat the completed comparison.
-Reuse Cedar's selected-site reference and exact phase-label owners. The standard
-I/Br/Se AutoSol gate is not integrated free-metal screening for new datasets.
-Mixed-species producer admission needs a later explicit extension. Reuse Cedar 025561e1
-for the full-model compiler handoff; do not reimplement or recompile it.
-[Fresh construction evidence](metal-ordinary-receiving.md#genuine-ordinary-ft-construction--27-november-afternoon).
-The published original supplies an ordinary REVIEW parent; the separate explicit
-phase input binds without upgrading that parent. Numbered execution, applied
-image forces and scientific acceptance remain open.
-[Implementation boundary](metal-ordinary-receiving.md#registered-phosphate-context-before-preparation--27-november).
-
-Only two next decisions govern the near-term work:
-
-1. **Scientifically qualify the inspectable FT_Hg model.** The protected return,
-   actual group-B execution, serialized state, map capture and stopped processes
-   are complete for the current one-cycle control. Address the weak/strained
-   phosphate and sugar context through a distinct coupled-placement hypothesis
-   with the existing chemistry/topology owners; inspect coordination, both crystal
-   links, local chemistry, maps and Rwork/Rfree. A01's Rwork target remains below
-   0.3, and a low R value alone does not accept geometry. Straight and bent metal
-   bridges remain hypotheses; the human endpoint is not ground truth. Reuse the
-   older five-cycle comparisons instead of repeating them as new science.
-2. **Admit the endpoint through the existing owners before quantitative fan-out.**
-   Receive the prepared-parent and numbered-runtime interfaces deliberately,
-   connect the now-qualified explicit parent binding to numbered mixed execution,
-   and close the output lineage. The explicit post-exit receiver now checks the
-   exact returned native state and unchanged parent sources; synchronized written
-   model and process closure must still come from the existing owners. Do not
-   invent ordinary ancestry for the private
-   FT control or treat the genuine PDU example without HL as phased FT admission.
-   Once the geometry is scientifically qualified, derive metal B from refined
-   base-only/donor atoms (exclude sugar/backbone; retain between-base mismatch),
-   freeze XYZ/B/f′ and demonstrate a small fixed-Q f″ response set. Establish A04
+1. **Finish the ordinary execution interface and qualify delivery.** Route an
+   explicit mixed request through existing AutoRefine round allocation, owned
+   process execution and the now-qualified saved-return consumer. Keep the exact
+   held input, external phase origin, both image force owners and output lineage.
+   Qualify installed relocation and the coordinated unfiltered gate on the settled
+   source. Generic continuation remains refused until its protected scope is
+   explicitly preserved; registry schema 7 is distinct from schema-1 worker and
+   execution records. Coordinate Willow's receiving reader at this boundary.
+2. **Resolve the remaining whole-model geometry/fit question.** Inspect the
+   current native targets and maps before choosing one distinct coupled placement
+   or retention hypothesis. Reuse the completed 23 November base/attachment-weight
+   and donor-approach controls, the sulfur-angle audit, and the later coupled
+   Hg/DNA and phosphate evidence. Do not rerun those unchanged controls or a new
+   angle/weight grid. Evaluate both links, local DNA chemistry, coordination, maps
+   and Rwork/Rfree together. Target Rwork remains below 0.30; low R alone cannot
+   accept distorted chemistry. Straight and bent Hg bridges are hypotheses, and
+   a human endpoint is not ground truth.
+3. **Only then prepare quantitative trials.** Derive metal B from the accepted
+   open-XYZ/B base-only or donor environment, excluding sugar/backbone and retaining
+   between-base mismatch. Freeze XYZ/B/f′ and demonstrate a small fixed-Q f″
+   response set. The existing f″ worker uses model phases without external HL;
+   phase lineage alone does not qualify a downstream MLHL policy. Establish A04
    regeneration/retirement authority before broad grids or campaigns.
-   The existing frozen f″ worker uses model phases without external HL restraints;
-   keep that distinction from MLHL geometry explicit until the downstream phase
-   policy is qualified. Preserved phase lineage alone does not resolve it.
 
-No serial 90/180-second fits merely to increase callback counts; no repeat of the
-unchanged zero-cycle, normalization, source-selector or group-membership controls.
-No new angle/weight/start-pose grid without a distinct scientific question and
-matched comparison. Do not disable weight optimization, loosen protected-state
-checks, clamp high B, or change chemical state to obtain a pass. Reuse the existing
-force/placement/retention evidence before revisiting FT geometry. Routine donor-state
-automation and A09 hydration remain deferred. Mixed Au/Ag, clusters and anomalous
-background cases follow the first qualified endpoint; cluster placement/rotation
-and coupled DNA accommodation retain their [explicit contract](metal-restraint-builder.md#cluster-placement-and-coupled-dna-accommodation-20-november-intent).
+Do not repeat completed construction, discovery, phase parsing, native input
+capture, group membership or scale-normalization checks without a changed input
+or unresolved question. Do not disable weight optimization, loosen protected-state
+checks, clamp high B or change chemical state merely to obtain a pass. Routine
+donor-state automation remains deferred; the known neutral N3–H declarations and
+19 November neutral/anion comparison remain explicit. General free-metal screening,
+mixed-species producers and no-metal continuation are later A03/A06/A07 work;
+the standard I/Br/Se route does not already provide them. A09 hydration remains
+post-development. Mixed Au/Ag, clusters and anomalous-background cases follow the
+first qualified endpoint; cluster rotation and coupled DNA accommodation retain
+their [explicit contract](metal-restraint-builder.md#cluster-placement-and-coupled-dna-accommodation-20-november-intent).
 
 ## Shared interfaces: reuse rather than parallel implementations
 
@@ -340,7 +201,7 @@ the exact source pin, counts, commands and remaining integration boundaries.
 
 | Milestone | Current evidence | Post-merge completion gate | Dependencies |
 | --- | --- | --- | --- |
-| **A01 — Ligand geometry and open XYZ/B foundation** | PARTIAL; complete protected one-cycle XYZ/group-B return and paired maps; FT_Hg geometry and numbered mixed-refinement admission remain | Qualify exact source chemistry, linkage/terminal context, all intended NARestraints and metal recipe terms; demonstrate open XYZ/B refinement, explicit phase/Free-R policy, active-state B export and inspectable maps. FT_Hg first, then mixed Au/Ag. | Merged development base |
+| **A01 — Ligand geometry and open XYZ/B foundation** | PARTIAL; genuine numbered XYZ/group-B return and ordinary REVIEW publication; public dispatch, delivery gate and FT_Hg geometry remain | Qualify exact source chemistry, linkage/terminal context, all intended NARestraints and metal recipe terms; demonstrate open XYZ/B refinement, explicit phase/Free-R policy, active-state B export and inspectable maps. FT_Hg first, then mixed Au/Ag. | Merged development base |
 | **A02 — Controlled f″/Q quantitation** | PARTIAL; frozen fits, B environments and matched comparisons implemented | Use qualified endpoints; freeze XYZ/all ADPs/f′, prepare metal B from the refined environment, and qualify Q/start/budget responses, mixed elements, cluster sums/cancellation and anomalous-background controls. | A01 |
 | **A03 — Editable recipes and structural alternatives** | PARTIAL; recipe core and candidate comparisons implemented | Source-backed ligand/metal-state targets, saved editable recipes, count/identity alternatives, optional chi flips and multiple/adjacent sites; preserve ambiguity and human choice. | A01–A02 |
 | **A04 — Lean storage and regeneration** | PARTIAL; [inventory/forecast, compact projection and exact input transport](metal-campaign-storage.md) implemented; explicit parent transport, retained execution/cold review and compact publication with declared protected references qualified on bounded controls; v1 one-shot admission and opt-in mixed-scope ledger admission qualified on small controls; ordinary parent closure and retained-child budget admission qualified; owned native preflight qualified; whole audited-session admission and successful/verified-stopped-failure settlement qualified; sealed partial-preflight settlement, read-only held-session diagnosis and forward session/reservation process binding qualified; unsealed-attempt recovery, accepted scientific regeneration, scheduler-wide accounting and pruning pending | Shared pristine parents, compact frozen-trial records, protected important nodes, size-capped map retention, cold native regeneration, crash-safe retirement and campaign disk reservations. | Qualified A01–A02 examples; before large fan-out |

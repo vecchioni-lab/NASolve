@@ -1037,6 +1037,13 @@ original parent selected and adds only a small input record. The new registry
 requires a compatible reader and Phenix Python; it does not yet enable ordinary
 mixed refinement or accept the geometry.
 
+The explicit [numbered mixed worker and saved-return API](docs/metal-ordinary-receiving.md#numbered-mixed-return-and-ordinary-review--30-november)
+now preserves open XYZ/DNA group-B execution, protected metal B/Q/f′/f″ and both
+crystal-link forces through an independently checked model/map return. A completed
+run can enter registry schema 7 as an unselected REVIEW child. Public dispatch and
+continuation remain under development; this does not accept the geometry or start
+an anomalous scan.
+
 After the W AutoMR/PostMR stages generate a model, inspect its fixed A:12/B:4
 pair and observation-associated wavelength with:
 

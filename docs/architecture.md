@@ -1989,6 +1989,26 @@ observer. The held node remains unusable. A versioned numbered executor must
 freeze these inputs and independently qualify force activation, written output,
 process closure and any later admission. [Interface and evidence](metal-ordinary-receiving.md#mixed-input-binding-for-the-held-construction).
 
+`refinement_mixed_execution` now freezes that binding in an existing numbered
+round under `round-local-metal-mixed-execution-v1`. `cif_mixed_phase` composes the
+existing source guard, grouped image forces and native/output observer. Cold
+preflight qualification seals the exact admission before a bounded refinement
+command is returned. Historical workers remain byte-identical. The shared
+post-exit observer retains the stricter ordinary-parent observer's type/identity
+checks; a source guard does not acquire ordinary ancestry by observation alone.
+
+`refinement_mixed_checkpoint` seals exact saved phases, written outputs and
+successful stopped-process evidence, then uses the existing guarded append to
+publish an unselected REVIEW child in registry schema 7. Request/worker/execution
+schemas remain separately numbered at 1. The ordinary reader passes its validated
+held-input registry context through native input binding to avoid recursive child
+reads. All operational sources remain anchored/checksummed; absolute native
+commands are checked as historical provenance only. The held input remains
+unusable and the current model is unchanged. Generic continuations refuse until
+they explicitly preserve the mixed scope and crystal forces. Scientific geometry,
+environmental-B preparation and f″ acceptance are separate.
+[Methods, evidence and delivery limits](metal-ordinary-receiving.md#numbered-mixed-return-and-ordinary-review--30-november).
+
 
 ### Future graphical checkpoint-tree view
 

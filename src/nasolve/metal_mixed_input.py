@@ -68,7 +68,7 @@ def _diffraction(arrays, sources):
     return DiffractionReference(record, expected_sha256=scope_digest(record)), observation, phases, record
 
 
-def bind_metal_mixed_input(run, *, request_reference):
+def bind_metal_mixed_input(run, *, request_reference, _registry=None):
     """Read explicit policy/scope and original experiment for a held construction.
 
     The caller supplies a checksummed schema-1 request, exact held input and final
@@ -93,8 +93,9 @@ def bind_metal_mixed_input(run, *, request_reference):
     _need(isinstance(request['supplementary_phils'], list), 'Require explicit ordered supplemental PHIL references')
     receipt = _file(run, request['native_receipt'], 'metal final native receipt')
     supplements = [_file(run, ref, 'metal supplemental PHIL') for ref in request['supplementary_phils']]
+    context = {} if _registry is None else {'_registry':_registry}
     review = review_metal_native_input(run, checkpoint=request['checkpoint_id'], native_receipt=receipt,
-                                     supplementary_phils=supplements)
+                                     supplementary_phils=supplements, **context)
     _need(review['held_input'] == request['held_input'], 'Declared held input differs from the exact checkpoint')
     _need(review['native_receipt'] == request['native_receipt']
           and review['supplementary_phils'] == request['supplementary_phils'], 'Declared native input identities differ')
@@ -145,7 +146,7 @@ def bind_metal_mixed_input(run, *, request_reference):
         _need(_file(run,request['policy']['source'],'metal child policy').read_bytes()==original_policy,
               'Metal child policy changed')
         _need(review_metal_native_input(run,checkpoint=request['checkpoint_id'],native_receipt=receipt,
-              supplementary_phils=supplements)==review, 'Metal source/native proof changed')
+              supplementary_phils=supplements, **context)==review, 'Metal source/native proof changed')
         _need(_metadata_snapshot(run)==before,'Ordinary metadata changed during metal binding')
     recheck()
     value = dict(schema_version=1,policy_id=POLICY_ID,status='METAL_MIXED_INPUTS_BOUND_NOT_EXECUTED',

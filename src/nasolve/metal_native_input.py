@@ -74,7 +74,7 @@ def _registered_native_review(run, parent, hypothesis, model, receipt, supplemen
         native_candidate=native, image_forces_applied=False, scientific_acceptance=False)
 
 
-def review_metal_native_input(run, *, checkpoint, native_receipt, supplementary_phils=()):
+def review_metal_native_input(run, *, checkpoint, native_receipt, supplementary_phils=(), _registry=None):
     """Read final adapted inputs without promoting the held geometry.
 
     Supply an exact held metal checkpoint, a completed native capture and every
@@ -88,7 +88,9 @@ def review_metal_native_input(run, *, checkpoint, native_receipt, supplementary_
     from .metal.context import _metadata_snapshot
     run = cp.registry_path(Path(run)).parent.parent
     before = _metadata_snapshot(run)
-    actual_run, registry = cp.read_registry(run)
+    # A registry reader may reuse its already-verified held-input inventory.
+    # Reentering read_registry here would recurse through a mixed child's proof.
+    actual_run, registry = cp.read_registry(run) if _registry is None else (run, _registry)
     node = cp.resolve_checkpoint(registry, checkpoint)
     _need(actual_run == run and node['id'] == checkpoint and node.get('kind') == KIND
           and node.get('usable') is False, 'Require an exact held metal construction checkpoint')

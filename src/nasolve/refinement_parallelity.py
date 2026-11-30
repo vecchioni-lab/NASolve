@@ -25,10 +25,11 @@ V9_POLICY_ID = 'round-local-declared-sites-execution-v9'
 V10_POLICY_ID = 'round-local-registered-phosphate-execution-v10'
 V11_POLICY_ID = 'round-local-registered-phosphate-execution-v11'
 V12_POLICY_ID = 'round-local-registered-phosphate-set-execution-v12'
+MIXED_POLICY_ID = 'round-local-metal-mixed-execution-v1'
 PHOSPHATE_POLICIES = (V10_POLICY_ID, V11_POLICY_ID, V12_POLICY_ID)
 DECLARED_SITE_POLICIES = (V9_POLICY_ID, *PHOSPHATE_POLICIES)
 _COUNTED_POLICIES = (V5_POLICY_ID, V6_POLICY_ID, V7_POLICY_ID, V8_POLICY_ID)
-_WRITTEN_POLICIES = (V6_POLICY_ID, V7_POLICY_ID, V8_POLICY_ID, *PHOSPHATE_POLICIES)
+_WRITTEN_POLICIES = (V6_POLICY_ID, V7_POLICY_ID, V8_POLICY_ID, *PHOSPHATE_POLICIES, MIXED_POLICY_ID)
 _PAIR_GEOMETRY_POLICIES = (V7_POLICY_ID, V8_POLICY_ID)
 POLICY_ID = V3_POLICY_ID  # Ordinary requests keep their existing default.
 ADMISSION_REFUSAL_POLICY_ID = 'preflight-admission-refusal-v1'
@@ -91,6 +92,7 @@ _RUNTIME_POLICIES[V9_POLICY_ID] = _RUNTIME_POLICIES[V3_POLICY_ID]
 _RUNTIME_POLICIES[V10_POLICY_ID] = _RUNTIME_POLICIES[V8_POLICY_ID]
 _RUNTIME_POLICIES[V11_POLICY_ID] = _RUNTIME_POLICIES[V10_POLICY_ID]
 _RUNTIME_POLICIES[V12_POLICY_ID] = _RUNTIME_POLICIES[V11_POLICY_ID]
+_RUNTIME_POLICIES[MIXED_POLICY_ID] = _RUNTIME_POLICIES[V12_POLICY_ID]
 _V2_ENTRY = b'''from pathlib import Path
 import sys
 root=Path(__file__).resolve().parent
@@ -428,6 +430,8 @@ def validate_runtime_choice(enabled, python_executable, *, runtime_policy=None):
 
 def require_runtime_continuation(registry, selected, enabled, *, run=None, allow_counted=False, observe_declared_sites=False,
                                  registered_phosphate=False):
+    from .refinement_mixed_checkpoint import require_mixed_continuation
+    require_mixed_continuation(registry,selected)
     ancestors=_checked_ancestors(registry,selected)
     if run is not None:
         # Ordinary owners have already validated the registry. Read only the
@@ -473,15 +477,21 @@ def requires_checked_plane_forces(registry, selected):
     return bool(_checked_ancestors(registry,selected))
 
 
-def _phase(run, root, phase, code, request, *, require_complete):
+def _phase(run, root, phase, code, request, *, require_complete, mixed_arguments=None):
     """Interpret already-hash-checked files, never launch the native consumer."""
     result_path=path_in(run,root+'/'+phase+'/result.json')
     if not result_path.is_file():
         _need(not require_complete,'Successful native execution lacks runtime evidence')
         return None
     result=json.loads(result_path.read_text())
-    expected_arguments=_preflight_arguments(request) if phase=='preflight' else request['command'][1:]
-    if phase=='preflight' and 'preflight_mode' not in request:
+    if request['policy_id'] == MIXED_POLICY_ID:
+        _need(isinstance(mixed_arguments,list) and mixed_arguments,
+              'Mixed runtime evidence requires independently derived arguments')
+        expected_arguments = mixed_arguments
+    else:
+        _need(mixed_arguments is None, 'Historical runtime cannot use mixed arguments')
+        expected_arguments=_preflight_arguments(request) if phase=='preflight' else request['command'][1:]
+    if phase=='preflight' and 'preflight_mode' not in request and request['policy_id'] != MIXED_POLICY_ID:
         _need(not require_complete,'Legacy argument-only preflight cannot qualify refinement')
     _need(isinstance(result,dict) and result.get('schema_version')==1
           and type(result.get('schema_version')) is int

@@ -1,8 +1,97 @@
 # Ordinary receiving for mixed XYZ/group-B refinement
 
-Updated 28 November 2026. A01 mechanical integration; A01 science remains partial
-and A02 quantitation is gated. Verified construction inputs can now be retained
-in the ordinary registry. Numbered mixed refinement remains the next boundary.
+Updated 30 November 2026. A01 mechanical integration; A01 science remains partial
+and A02 quantitation is gated. A numbered mixed worker now returns the constructed
+Hg model and both crystal links together. Its ordinary registry consumer now
+reopens an actual REVIEW child; scientific acceptance remains separate.
+
+## Numbered mixed return and ordinary review — 30 November
+
+The opt-in `round-local-metal-mixed-execution-v1` policy freezes the previously
+verified metal construction, original observations/Free-R/HL, ordered restraints,
+explicit parameter scope and both crystal-link definitions inside an existing
+`AutoRefine/round_NNN/mixed_runtime/` directory. The native worker uses the existing
+source guard, native parallelity/output owner and grouped crystal-phosphate force
+owner. It changes neither historical worker bytes nor the held construction.
+
+The worker first performs a zero-cycle preflight. The host independently reads
+the saved native evidence and seals its admission before returning a refinement
+command. One to five explicitly requested cycles are supported. All 859 FT XYZ
+positions, including Hg, are mobile; the 42 DNA group-B variables are active,
+while Hg B and all Q/f′/f″ stay protected. Current scope is reciprocal XYZ,
+single-process Phenix 2.2.1-6174 with MLHL and the declared original experiment.
+Real-space and multiprocess refinement are not qualified by this policy.
+
+`refinement_mixed_checkpoint.finish_execution` receives completed preflight and
+refinement phases plus their original owned-process records. It verifies the
+exact commands, process IDs, bounded durations, stopped groups, request/phase
+identity, both restored force owners, original experiment and written outputs.
+It seals a small immutable `execution.json`; it launches no process and changes
+no selected model. A historical absolute command is provenance only: each full
+input path must agree with its declared anchor, and operational reads resolve
+the current run/dataset/repository references and checksums.
+
+`publish_completed_execution` uses the existing guarded registry append to
+receive that exact return as an unselected `refine-NNN` REVIEW child. Registry
+**schema 7** distinguishes this meaning from the held-input schema 6; worker,
+request and execution records retain their separate schema 1. The held input
+remains unusable. The returned child is mechanically reusable, not scientifically
+accepted. It retains original observations, explicitly declared external AutoSol
+phases, ordered inherited/metal restraints and a `mixed_execution` output record.
+Generic refinement or a manual descendant cannot discard the protected scope
+and crystal links; continuation needs its own qualified explicit interface.
+No automatic selection, schema rewrite of old registries, or f″ run follows.
+
+The ordinary reader reuses its call-local verified registry while checking the
+held input's native evidence. It does not recursively reopen the same child or
+pin the whole mutable registry as scientific ancestry. Changed source/phase/
+process/output files refuse. The guarded save preserves a competing newer
+selection, and leaves the completed output available for reconciliation.
+
+### Genuine FT rehearsal and scientific limit
+
+One zero-cycle phase completed in **11.27 s**, followed by one completed cycle
+in **244.52 s**, with both owned processes stopped. Independent cold reads pass:
+594 XYZ and 84 group-B observations, exact written PDB/mmCIF and paired map
+coefficients. Rwork/Rfree are **0.3274/0.3383**, from the native starting scale
+stage 0.3523/0.3740. Preflight values 0.3854/0.3836 describe initialization and
+must not be relabelled as the fitted starting scale stage.
+
+Hg–N3 distances improve 2.762/2.220 → 2.063/2.144 Å; the two crystal P–O3′
+distances change 3.241/3.081 → 1.527/1.620 Å. However, DF N1–C2 stretches
+1.388 → 1.641 Å against its actual native 1.396 Å target, and C1′–N1 reaches
+1.844 Å against 1.499 Å. The saved native report contains those targets. This
+is a returned-geometry problem, not evidence of a missing dictionary. Consult
+the [sulfur-angle audit](metal-df-c2-angle-audit.md) and retained 23 November
+base/attachment-weight and donor-approach controls before proposing another arm.
+
+Returned equal-base/donor B previews are **48.05/56.79 Å²**, not applied. Hg B
+remains 72.95 Å², Q=1 and f″=0 unmeasured. The ordinary and difference maps each
+contain 1,092 work reflections, exclude all 59 original Free-R reflections and
+do not fill missing data. These model-assisted MLHL maps do not independently
+validate atom count or occupancy. All 148 original scientific source files remain
+unchanged; no existing run is pruned.
+
+Methods A972–A983 and `branch-artifacts/Alder/a01-numbered-mixed-20261130-01/`
+retain the exact command vectors, source hashes, native/tool versions, harness
+failures and cold evidence. The genuine execution capsule is **6,037 bytes**, with
+13 referenced proof/output files; sealing and cold replay take 49.54 s without
+a native job or registry change. The small science checkout is
+`ScienceCheckouts/Hazel/2026-11-30_ft-numbered-mixed/`: three matched editable
+constellation/map figures, compact measurements and links to retained native
+files. The checkout is 991,980 bytes, with 17 verified links.
+
+Current development validation: two new worker/observer regressions fail at
+`92f50067`; 43 focused cases / 8 subtests pass after input-path hardening. The new
+publication positive regression fails before its implementation; 17 controlled
+checkpoint cases pass. The broader native/shared panel passes **261 cases and
+14 subtests in 207.65 s**. Genuine ordinary publication and cold registry read
+then pass in **47.97 s**, retaining all 255 prior files except the registry.
+The first publication caller supplied a file SHA in place of the internal record
+SHA and was correctly refused; A985 corrects only that caller and preserves the
+failure. No fit is repeated. These are focused checks, not a full gate or an
+installed portability claim. Workflow profile, public dispatch, installed
+relocation and the coordinated unfiltered gate remain before integration.
 
 ## Held metal construction in the ordinary registry
 

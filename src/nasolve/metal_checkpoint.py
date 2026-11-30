@@ -11,6 +11,7 @@ from pathlib import Path
 import re
 
 CHECKPOINT_SCHEMA = 6
+MIXED_CHECKPOINT_SCHEMA = 7
 POLICY_ID = 'source-backed-metal-checkpoint-v1'
 KIND = 'metal-construction'
 
@@ -140,7 +141,8 @@ Unrelated later report/registry publication is allowed; scientific inputs and th
 exact parent payload remain frozen. Nothing upgrades this input to a refined node.
 """
     from .campaign_records import path_in, read_record
-    if not any(isinstance(n, dict) and _marked(n) for n in registry['checkpoints']):
+    from .refinement_mixed_checkpoint import _marked as mixed_marked,validate_checkpoint
+    if not any(isinstance(n, dict) and (_marked(n) or mixed_marked(n)) for n in registry['checkpoints']):
         return
     _need(all(isinstance(n, dict) and isinstance(n.get('id'), str) for n in registry['checkpoints']),
           'Malformed metal checkpoint lineage')
@@ -149,7 +151,7 @@ exact parent payload remain frozen. Nothing upgrades this input to a refined nod
     for node in registry['checkpoints']:
         if not _marked(node):
             continue
-        _need(registry['schema_version'] == CHECKPOINT_SCHEMA, 'Metal input requires checkpoint schema 6')
+        _need(registry['schema_version'] in {CHECKPOINT_SCHEMA,MIXED_CHECKPOINT_SCHEMA}, 'Metal input requires checkpoint schema 6 or 7')
         identifier = node.get('id')
         _need(isinstance(identifier, str) and re.fullmatch(r'metal-[0-9]{3,}', identifier),
               'Malformed metal checkpoint identity')
@@ -176,11 +178,14 @@ exact parent payload remain frozen. Nothing upgrades this input to a refined nod
         _need(record['scientific_acceptance'] == 'NOT_ASSESSED' and record['execution_ready'] is False
               and record['refinement'] == 'NOT_RUN', 'Metal input is not a refined or accepted model')
         _need(node == _payload(run, record, reference, hypothesis), 'Metal checkpoint differs from its verified input')
-    # Until a mixed consumer is qualified, a manual/refined child cannot erase
-    # this hold by merely copying a model or inheriting a restraint list.
+    # A held construction admits only its exact versioned mixed return. Further
+    # child policies must explicitly preserve the returned state and image forces.
     for node in registry['checkpoints']:
         parent = indexed.get(node.get('parent'))
-        _need(parent is None or not _marked(parent), 'A metal construction needs the qualified mixed execution consumer')
+        if mixed_marked(node) or parent is not None and _marked(parent):
+            validate_checkpoint(run,node,registry)
+        _need(parent is None or not mixed_marked(parent),
+              'A mixed refinement needs its qualified continuation consumer')
 
 
 def publish_metal_checkpoint(run, *, hypothesis, native_receipt, selectors, label):
@@ -195,7 +200,7 @@ adaptation or applied crystal forces. No model/MTZ/capture is copied.
     from .campaign_records import now, path_in, write_record
     from .metal.context import _metadata_snapshot
     run, registry = cp.read_registry(Path(run))
-    _need(registry.get('schema_version') in {3,4,5,CHECKPOINT_SCHEMA}
+    _need(registry.get('schema_version') in {3,4,5,CHECKPOINT_SCHEMA,MIXED_CHECKPOINT_SCHEMA}
           and isinstance(registry.get('record_sha256'), str),
           'Metal publication requires an existing checked ordinary registry')
     before = _metadata_snapshot(run)
@@ -235,7 +240,7 @@ adaptation or applied crystal forces. No model/MTZ/capture is copied.
         again = _review_inputs(run, parent, hypothesis_ref, native_ref, selectors)
         _need(again == (verified, experiment, native) and _metadata_snapshot(run) == before,
               'Metal or ordinary inputs changed before publication')
-        registry['schema_version'] = CHECKPOINT_SCHEMA
+        registry['schema_version'] = max(registry['schema_version'],CHECKPOINT_SCHEMA)
         cp.append_checkpoint(run, registry, payload, select=False)
         return cp.checkpoint_record(payload, run)
     except Exception as exc:

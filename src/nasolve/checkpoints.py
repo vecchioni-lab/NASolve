@@ -38,7 +38,7 @@ class CheckpointRecord:
 
 
 SCHEMA_VERSION = 2
-READABLE_SCHEMA_VERSIONS = {1, SCHEMA_VERSION, 3, 4, 5, 6}
+READABLE_SCHEMA_VERSIONS = {1, SCHEMA_VERSION, 3, 4, 5, 6, 7}
 AUTOMATIC_STATUSES = {"READY", "SUCCESS", "USER_APPROVED"}
 REUSABLE_STATUSES = AUTOMATIC_STATUSES | {"REVIEW"}
 
@@ -432,8 +432,8 @@ def _initialize_registry_with_preparations(run_directory):
 
 
 def save_registry(run: Path, registry: dict[str, object]) -> Path:
-    checked = registry.get("schema_version") in {3, 4, 5, 6} or any("checked_preparation" in i for i in _items(registry))
-    registry["schema_version"] = (registry["schema_version"] if registry.get("schema_version") in {4, 5, 6} else 3) if checked else SCHEMA_VERSION
+    checked = registry.get("schema_version") in {3, 4, 5, 6, 7} or any("checked_preparation" in i for i in _items(registry))
+    registry["schema_version"] = (registry["schema_version"] if registry.get("schema_version") in {4, 5, 6, 7} else 3) if checked else SCHEMA_VERSION
     registry["run_directory"] = "."
     for item in _items(registry):
         for key in ("model", "observations", "phases"):
@@ -663,6 +663,11 @@ def add_checkpoint(
         bookmarks[label] = base["id"]
         save_registry(run, registry)
         return checkpoint_record(base, run)
+    from .refinement_mixed_checkpoint import require_mixed_continuation
+    try:
+        require_mixed_continuation(registry,base)
+    except ValueError as exc:
+        raise CheckpointError(str(exc)) from exc
 
     source_model = model.expanduser().resolve()
     if not source_model.is_file():

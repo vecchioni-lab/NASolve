@@ -1,0 +1,21 @@
+{
+  "cif_mixed_phase.py": "e0e69211f2ff0c2a674d2d622066619ff7c354c2f94f4520369835638524222c",
+  "run_context.py": "fe74d57f39647b831cf0cf1b7a7f7ed4b8ed46c350ad14ac72c8fbd8c5fc783f",
+  "refinement_mixed_observation.py": "64211131b3578e5fec919f567d27019e423ad038fc1e6456a53a2f357f23ffd4",
+  "refinement_mixed_runtime.py": "1b67f034f3d864a888f1a52b1d89de79fcaf6d8758049c444fd2bf22c6de9997",
+  "refinement_mixed_source_guard.py": "cec19b322b81113918a4de858f232161b4798b3736a0c516d8de6b87a768608b",
+  "refinement_parameter_scope.py": "1184f98b3bee482388d166c0521a78ce46e23fa449d03211da38c655339eea7a",
+  "refinement_parameter_native.py": "b540790e488daaf7159591ab3352007e00952ea82f26f23cae89c73b851b8b69",
+  "refinement_diffraction_observation.py": "4e8d0c8a19ca144c53af3a5e65c576f4ece678e3592e3e26096a2a5562402a6b",
+  "refinement_diffraction_source.py": "8d841aeec4dd9b6fc48575e682e99bec2c5ff29be595e766dc5e3a52ad1eeaa0",
+  "refinement_normalization.py": "5519685d13f8e7b5c721c974074f4eb281f353842cf7528daadc8f8f5afe81e5",
+  "refinement_runtime_timing.py": "810972127e7e06928185d5880cb6ca0b1ec888f556deab31568e16e6826429d1",
+  "refinement_parameter_files.py": "0e15a4477fd4b42a38e567579913884b1c82c1a7e0f20b7878186e1817fd8810",
+  "refinement_parameter_composition.py": "cd11c0a8cbb4a20a8ce66ce75963e3f2ad269e5e239ef06d5545399741b928c6",
+  "refinement_parameter_text.py": "18ac1728820c2095c562da3ef78f3fbe93a39e99bdd17132f20d5eaacf24f647",
+  "metal/recipe.py": "63c8f9b00a1e4f13f7d4ad92db59f61a93b4348eb2ab34c9fbb7f03238f32640",
+  "metal/_xyz_native.py": "e9ea851c72344327b27750a69b761147e003341abe3f856c76a92351483f32b2",
+  "metal/_diffraction_audit.py": "1ec2153282254f6f52e5b016c2cee5fdaa581764a18956d5ac68c69a1971b3a4",
+  "data/refinement-mixed-native-profile.json": "1d4b89cbd5fdccb65fefd3e3f5fb90c0e971e60039f1cf8ca15cfed4dd6100ea",
+  "data/refinement-mixed-normalization-native-profile.json": "2c48c2f2ab9bdf39ece286081533b910f1d3052b52d926014f998f9fb8a865d7"
+}
