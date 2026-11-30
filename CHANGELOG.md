@@ -27,6 +27,10 @@ repository history.
   reads and refuse generic continuations that would lose the protected scope or
   registered crystal connections. All operational input references are anchored
   and checksummed; historical absolute commands remain provenance only.
+- Qualify genuine public one/five-cycle FT executions and installed cold
+  relocation while preserving the original native dependencies and worker
+  identities. Record matched geometry/maps/B evidence and retain both models
+  for review; successful execution does not accept their metal chemistry.
 
 ### Bind held metal inputs to mixed refinement checks
 

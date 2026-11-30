@@ -1095,9 +1095,11 @@ now preserves open XYZ/DNA group-B execution, protected metal B/Q/f′/f″ and 
 crystal-link forces through an independently checked model/map return. A completed
 run can enter registry schema 7 as an unselected REVIEW child. An explicit
 `MixedRequest` routes the first mixed trial through the ordinary AutoRefine Python
-entry, with bounded processes and retained failed attempts. This development
-route still needs installed/native delivery qualification. Continuation of a
+entry, with bounded processes and retained failed attempts. Genuine native
+dispatch and installed relocated readback are qualified. Continuation of a
 mixed return remains held; no geometry acceptance or anomalous scan is implied.
+The [receiving report](docs/metal-release-compatibility.md) records the joined-source
+validation and delivery boundary.
 
 After the W AutoMR/PostMR stages generate a model, inspect its fixed A:12/B:4
 pair and observation-associated wavelength with:

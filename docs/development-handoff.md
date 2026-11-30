@@ -1,27 +1,30 @@
 # NASolve development handoff — integrated development base
 
-**A01 metal update — 30 November:** one genuine numbered FT cycle now returns
-both crystal links, original Free-R/HL and the complete protected XYZ/DNA group-B
-scope. Its exact model/maps and stopped-process evidence are registered as an
-unselected schema-7 REVIEW child; the original postmr model remains selected.
-Rwork/Rfree **0.3274/0.3383** and improved Hg/link distances do not accept the
-geometry: DF N1–C2 and C1′–N1 stretch to 1.641/1.844 Å despite their native
-restraints. Environmental B is previewed only, and no f″ job follows.
+**A01 metal update — 30 November:** matched one/five-cycle FT runs now return
+both crystal links, original Free-R/HL and the protected XYZ/DNA group-B scope
+through ordinary AutoRefine. Both schema-7 REVIEW children remain unselected;
+the original postmr model stays selected. Rwork/Rfree change from
+**0.3274/0.3383 to 0.3102/0.3400** and reduce DF bond strain, but the Hg···O4
+contact contracts to **1.288 Å**. Neither model is accepted for quantitative f″.
+Environmental B is previewed only. Next, qualify the scope of one new-base
+starting-B comparison while preserving the existing sugar/backbone B fields.
 
-The new worker and saved-return receiver reuse existing native/process/registry
-owners. The execution capsule is 6,037 bytes; publication changes only the
-registry and preserves 255 existing run files. **261 focused native/shared tests
-and 14 subtests pass**. The receiver workflow profile passes 2,529 tests / 45
-subtests in 1,333.48 s. Explicit public AutoRefine dispatch now passes 135 affected
-host cases / 65 subtests and 113 native-library cases. Genuine public-entry
-execution, installed relocation and the coordinated full gate remain before
-integration. Historical worker bytes and
-older registry reads stay intact; old readers explicitly refuse schema 7.
+Public AutoRefine dispatch now reproduces the same model, geometry and numerical
+map coefficients in a second unselected child. The 68-case installed dispatch
+panel and genuine relocated ordinary read pass. The joined installed reader passes after source/transport relocation: 305 unchanged files, 468 installed objects, 26.64 s for the positive cold read. The 58.26 MB disposable package/transport tree is retired.
+The coordinated unfiltered gate passes on `cee8eb42`: **15200 passed, 215 skipped, 351 subtests passed in 4294.88s (1:11:34)**. Shared Cedar/Alder owners coexist; the exact historical native payload and
+`run_context` fingerprint remain. Registry schema 7 is opt-in; old readers and
+generic mixed continuations explicitly refuse. No f″ parent is accepted.
+The native-library supplement passes 213 cases / 52 subtests on the same source;
+two unchanged explicit opt-in modules remain skipped. It is a separate focused
+scope from the host full suite and original-provider native replay.
+
 [Methods and remaining limits](metal-ordinary-receiving.md#numbered-mixed-return-and-ordinary-review--30-november).
 The [roadmap](metal-development-roadmap.md) owns the next steps; the
 [metal handoff](metal-development-handoff.md) records the current bounded state;
 its linked archive retains the previous experiment history and failures.
-Science checkout: `ScienceCheckouts/Hazel/2026-11-30_ft-numbered-mixed/index.html`.
+Science checkouts: `ScienceCheckouts/Hazel/2026-11-30_ft-numbered-mixed/index.html`
+and `ScienceCheckouts/Hazel/2026-11-30_ft-cycle-count/index.html`.
 
 **28 November evening integration:** Alder receives released main `f7d8bc44`
 after its qualified native-input commit `4fa6630a`. Only the deposition-link

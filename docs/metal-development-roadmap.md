@@ -1,6 +1,6 @@
 # Post-merge metal-coordination roadmap
 
-Updated **30 November 2026** after the first numbered mixed return and ordinary REVIEW publication. Working
+Updated **30 November 2026** after genuine public dispatch, installed relocation and joined-source qualification. Working
 branch **Alder**; the earlier forward-queue audit is retained at `60a1f084`. The feature milestones
 **A01–A09** below remain explicitly post-merge work; A09 follows the main build.
 Merge qualification, scientific acceptance and feature completion are separate.
@@ -12,29 +12,16 @@ define behavior and intent. Earlier per-experiment roadmap paragraphs remain
 recoverable in Git at `5d2eeed9`; their old “next” statements are not parallel tasks.
 No experiment, checkpoint or science checkout was removed by this audit.
 
-## Current integration gate — 28 November
+## Current integration gate — 30 November
 
-The 30 November mixed worker/registry consumer is a new development candidate,
-with focused and genuine execution evidence. The receiver workflow profile and
-explicit-dispatch focused panels pass. Genuine public-entry execution, installed
-portability and the final shared-runtime gate remain; the released baseline below
-does not qualify these later changes.
-
-Released main `f7d8bc44` is received at `3d8af524`, above the earlier qualified
-`c9127dda` release. The focused 34-case integration panel and genuine cold metal
-read pass, with the same scientific proof and all 148 source files exact. The
-latest source change adds only the metal mixed-input binder; shared owners and
-historical workers stay intact. Its installed, relocated input review is qualified.
-[Current receiving and validation evidence](metal-release-compatibility.md#released-sulfur-inspector--28-november-evening).
-Earlier released-main integration, retained for context: `c9127dda` was received without losing the original registered
-preparation, frozen workers or phase identities. The focused source checks and
-real retained-input replay are tracked in the [compatibility report](metal-release-compatibility.md).
-The historical assessor reader is repaired and the installed, relocated FT
-read is qualified. The final main delta is documentation only; 448 installed
-objects remain identical and the public interface checks pass. The local
-delivery receipt records the normal Alder push at `37c158f6`. The subsequent
-Hg-placement step is recorded below. This is integration work; A01 remains partial,
-A02 gated, and A01–A09 remain explicitly post-merge feature milestones.
+The ordinary mixed dispatcher `dd5e8aed` and Cedar compatibility `7057a6ef`
+join at `cee8eb42`, retaining historical native-worker identities. The public
+entry reproduces its independently received FT result, and installed relocation
+reopens that result with changed-input refusals. The coordinated unfiltered gate passes on `cee8eb42`: **15200 passed, 215 skipped, 351 subtests passed in 4294.88s (1:11:34)**.
+Named-branch delivery is recorded separately after qualification. This is a
+development integration; A01 scientific acceptance and A02 quantitation remain
+open. The [compatibility report](metal-release-compatibility.md) retains current
+qualification and the earlier released-main `f7d8bc44` receiving evidence.
 
 ## Original aim and usable entry points
 
@@ -54,7 +41,7 @@ and `src/nasolve/metal/cli.py` own their exact options.
 | --- | --- | --- |
 | Build explicit metal hypotheses on generated DNA | `metal inspect`, `preview`, `build`, `geometry`, verification and legacy-restraint import; source-backed single-site placement API with bounded image choice | General construction across multiple site contexts; source-qualified chemistry and whole-model optimization. W A:12/B:4 is the current importer, not a universal site rule. A01/A03. |
 | Discover sites from anomalous data and retain phases | Declared phase-restrained XYZ API and existing upstream AutoSol mechanisms | Integrated free-metal screen, covalent I/Br/Se anchors, coherent cluster image mapping, evidence-led count alternatives and explicit no-metal continuation. A03/A06/A07. |
-| Obtain an open XYZ/B model | Existing XYZ API and historical returned controls; explicit mixed-scope writer/guard and timing | Current reciprocal XYZ/group-B route now returns checked output and paired maps with process closure; scientific geometry/fit and ordinary admission remain. Historical controls do not qualify a later guard. A01. |
+| Obtain an open XYZ/B model | Existing XYZ API and historical returned controls; explicit mixed-scope writer/guard and timing | Current reciprocal XYZ/group-B route now returns checked output and paired maps with process closure; scientific geometry/fit and protected continuation remain. Historical controls do not qualify a later guard. A01. |
 | Quantify anomalous response | `metal fdp`, explicit occupancy scans, comparisons and signed cluster atom-equivalent summaries | Scientifically qualified parents, response/convergence controls, adaptive branching and ambiguity handling. f″ fits hold Q fixed per point; sibling trials vary Q. A02/A03. |
 | Inspect and choose | Verified saved-result catalog, `serve-workbench`, grouped reviews, map/Coot inspection | Dedicated user GUI session, editing, coupled execution/selection and side-by-side geometry decisions. A05/A06. |
 | Run many datasets without excessive storage | Compact records, input/parent transport, owned child/session and budget mechanisms | Accepted scientific regeneration, safe output retirement and campaign-wide scheduling. Compression/readback alone does not authorize deletion. A04 before fan-out. |
@@ -62,12 +49,13 @@ and `src/nasolve/metal/cli.py` own their exact options.
 ## Current A01 evidence and protected-site boundary
 
 **A01 remains partial; A02 scientific quantitation remains gated.** The genuine
-ordinary FT construction has now completed one numbered reciprocal XYZ/DNA
-group-B cycle with both crystal links active. Its exact return is published as
-an unselected schema-7 REVIEW child, `refine-002 → metal-001 → postmr`, and
-reopens through the ordinary registry. The held input remains unusable; the
+ordinary FT construction has completed matched one/five-cycle reciprocal
+XYZ/DNA group-B runs with both crystal links active. The exact returns are
+unselected schema-7 REVIEW siblings `refine-003` and `refine-004` of the same
+`metal-001 → postmr`, and reopen through the ordinary registry. The held input remains unusable; the
 original selected model stays unchanged. This is a mechanical receiving
-milestone, not scientific acceptance or a complete public dispatch route.
+milestone. The public caller also reproduces the result as unselected
+`refine-003`; neither checkpoint is scientifically accepted.
 
 The completed cycle has 859 mobile XYZ atoms and 42 DNA B groups; Hg XYZ moves,
 while Hg B=72.95 Å² and every Q/f′/f″ remain fixed. Original 1,151 observation/HL
@@ -86,22 +74,19 @@ be treated as a quantitative f″ parent merely because execution completed.
 Science checkout: `ScienceCheckouts/Hazel/2026-11-30_ft-numbered-mixed/`.
 Earlier prerequisite details remain in the receiving descriptor and evidence
 handoff; the superseded roadmap narrative is preserved in Git at `92f50067`.
-The earlier private one-cycle and five-cycle fits use different construction
-inputs and are not matched comparisons to this fresh ordinary model.
+A same-start five-cycle public sibling `refine-004` now closes that budget
+comparison: exact input/worker/scope bytes, Rwork/Rfree 0.3102/0.3400, improved
+DF C1′–N1 / N1–C2 at 1.697/1.492 Å, but Hg···O4 worsens to 1.288 Å and
+the N3–Hg–N3 angle bends to 123.3°. Links are 1.635/1.630 Å. Both remain
+unaccepted. More unchanged cycles are not the next hypothesis. Five-cycle base/
+donor B previews are 58.75/67.49 Å², not applied; Hg B/Q/f′/f″ stay protected.
+The matched-map checkout is `ScienceCheckouts/Hazel/2026-11-30_ft-cycle-count/`.
+Earlier private five-cycle controls used different starting XYZ/B, 26 tighter DF
+widths and four extra donor-direction angles; retain that scope distinction.
 
 ## Immediate bridge from A01 to quantitative trials
 
-1. **Finish the ordinary execution interface and qualify delivery.** Route an
-   explicit mixed request through existing AutoRefine round allocation, owned
-   process execution and the now-qualified saved-return consumer. This public
-   entry is implemented with 135 host and 113 native-library cases passing; its
-   genuine dispatch and release qualification remain. Keep the exact
-   held input, external phase origin, both image force owners and output lineage.
-   Qualify installed relocation and the coordinated unfiltered gate on the settled
-   source. Generic continuation remains refused until its protected scope is
-   explicitly preserved; registry schema 7 is distinct from schema-1 worker and
-   execution records. Coordinate Willow's receiving reader at this boundary.
-2. **Resolve the remaining whole-model geometry/fit question.** Inspect the
+1. **Resolve the remaining whole-model geometry/fit question.** Inspect the
    current native targets and maps before choosing one distinct coupled placement
    or retention hypothesis. Reuse the completed 23 November base/attachment-weight
    and donor-approach controls, the sulfur-angle audit, and the later coupled
@@ -109,8 +94,23 @@ inputs and are not matched comparisons to this fresh ordinary model.
    angle/weight grid. Evaluate both links, local DNA chemistry, coordination, maps
    and Rwork/Rfree together. Target Rwork remains below 0.30; low R alone cannot
    accept distorted chemistry. Straight and bent Hg bridges are hypotheses, and
-   a human endpoint is not ground truth.
-3. **Only then prepare quantitative trials.** Derive metal B from the accepted
+   a human endpoint is not ground truth. The current saved return lacks the full
+   state required for retrospective force attribution. At the next independently
+   justified fit, record DF C1′–N1 and N1–C2 directional responses with the actual
+   multiplier, complete geometry and both image owners, fixed scattering/data/
+   masks/scales and restoration. Reuse A430/C590; distinguish native FFT from
+   direct-summation derivative checks. Printed aggregate bond RMS includes
+   supplied DNA distances and is not a force decomposition.
+   Before choosing the next native arm, join the partial-base starting-B audit
+   with the construction owner: nine new DF atoms start at B=20 while eleven
+   scaffold B fields are retained, all in one native group. A declared seed-B
+   control must preserve that scaffold and explain its source and chemical scope;
+   the existing whole-residue/equivalent-base policies do not automatically apply.
+   This is a general partial-replacement boundary, not a DF-specific correction.
+   The A1013 work-only calculation quantifies the proposed variable: changing
+   those nine atoms from 20 to 42.25 Å² scales their isolated amplitude contribution
+   by 0.805 at 5.057 Å, median 0.897. It does not predict total F, R or forces.
+2. **Only then prepare quantitative trials.** Derive metal B from the accepted
    open-XYZ/B base-only or donor environment, excluding sugar/backbone and retaining
    between-base mismatch. Freeze XYZ/B/f′ and demonstrate a small fixed-Q f″
    response set. The existing f″ worker uses model phases without external HL;
@@ -162,49 +162,20 @@ jobs, branch integration, artifact schema or deletion policy changed.
 
 ## Merge checkpoint
 
-Cedar→Alder integration resolves the editorial/package conflicts. Installed and
-independent delivery checks pass. Its full runtime execution had one test-fixture
-failure; the reviewed test-only correction passes the complete affected module
-in both scratch layouts. Under the clarified focused cadence, that aggregate
-evidence qualifies development integration without a fresh all-green full claim. The
-[root integration handoff](development-handoff.md) owns that gate. It is not
-a Pine/release merge and closes no scientific milestone.
-
-Merging is the integration checkpoint: agree the destination with the project
-owners, reconcile shared interfaces and conflicts, validate the affected
-compatibility/integration contracts, and document which capabilities remain
-experimental or disabled. Existing scientific records and readers must remain
-usable. The post-merge feature qualifications below do not become merge blockers
-by being listed here. Merge readiness and a scientifically complete supported
-release are different decisions.
-
-Historical pre-integration evidence (not the current conflict state):
-a pinned 18 November Cedar/Alder rehearsal passes the 755 distinct affected
-metal/CLI/phase tests and an installed/relocated package check. Only the temporary
-package-resource conflict was resolved; five documentation/contract conflicts
-remain. Pine is still the proposed eventual destination, and this reference-base
-check is neither an active merge nor its release qualification. Compact storage
-must reuse the integrated Cedar owners. See the handoff for failed setup checks,
-reruns and exact scope; no scientific gate closes through this rehearsal.
-
-A later C406/Alder delta rehearsal passes 166 focused tests plus source-free
-installed replay of the new recorder and compact records. It preserves the same
-five unresolved documentation/contract conflicts after the temporary package
-resource union. No active merge, full receiving-branch gate or native run follows.
-
-The separate final Alder source gate now passes the complete tracked suite;
-installed/relocated native map sampling also reproduces the saved values exactly.
-A later frozen source gate also qualifies the read-only compact projection, with
-installed source-free replay of single-metal and cluster samples. These checks
-qualify the inventory, projection and shared sampling implementations, not the
-receiving branch, compact retirement or A01/A02 science. See the handoff for
-the exact source pin, counts, commands and remaining integration boundaries.
+Shared source qualification and delivery are recorded in the
+[root handoff](development-handoff.md) and [receiving compatibility report](metal-release-compatibility.md).
+Earlier rehearsal conflicts and failed full-gate evidence remain in Git and the
+immutable handoff archive; they are not the current integration state. Agree the
+destination with project owners and preserve existing scientific records and
+readers. Merge readiness does not close a scientific milestone or qualify a
+complete automatic screen. Protected continuation and Willow schema-7 intake
+still require explicit receiving work.
 
 ## Post-merge milestones
 
 | Milestone | Current evidence | Post-merge completion gate | Dependencies |
 | --- | --- | --- | --- |
-| **A01 — Ligand geometry and open XYZ/B foundation** | PARTIAL; genuine numbered XYZ/group-B return and ordinary REVIEW publication; public dispatch, delivery gate and FT_Hg geometry remain | Qualify exact source chemistry, linkage/terminal context, all intended NARestraints and metal recipe terms; demonstrate open XYZ/B refinement, explicit phase/Free-R policy, active-state B export and inspectable maps. FT_Hg first, then mixed Au/Ag. | Merged development base |
+| **A01 — Ligand geometry and open XYZ/B foundation** | PARTIAL; genuine public XYZ/group-B dispatch, ordinary REVIEW publication and installed relocation qualified; FT_Hg chemistry/fit and protected continuation remain | Qualify exact source chemistry, linkage/terminal context, all intended NARestraints and metal recipe terms; demonstrate open XYZ/B refinement, explicit phase/Free-R policy, active-state B export and inspectable maps. FT_Hg first, then mixed Au/Ag. | Merged development base |
 | **A02 — Controlled f″/Q quantitation** | PARTIAL; frozen fits, B environments and matched comparisons implemented | Use qualified endpoints; freeze XYZ/all ADPs/f′, prepare metal B from the refined environment, and qualify Q/start/budget responses, mixed elements, cluster sums/cancellation and anomalous-background controls. | A01 |
 | **A03 — Editable recipes and structural alternatives** | PARTIAL; recipe core and candidate comparisons implemented | Source-backed ligand/metal-state targets, saved editable recipes, count/identity alternatives, optional chi flips and multiple/adjacent sites; preserve ambiguity and human choice. | A01–A02 |
 | **A04 — Lean storage and regeneration** | PARTIAL; [inventory/forecast, compact projection and exact input transport](metal-campaign-storage.md) implemented; explicit parent transport, retained execution/cold review and compact publication with declared protected references qualified on bounded controls; v1 one-shot admission and opt-in mixed-scope ledger admission qualified on small controls; ordinary parent closure and retained-child budget admission qualified; owned native preflight qualified; whole audited-session admission and successful/verified-stopped-failure settlement qualified; sealed partial-preflight settlement, read-only held-session diagnosis and forward session/reservation process binding qualified; unsealed-attempt recovery, accepted scientific regeneration, scheduler-wide accounting and pruning pending | Shared pristine parents, compact frozen-trial records, protected important nodes, size-capped map retention, cold native regeneration, crash-safe retirement and campaign disk reservations. | Qualified A01–A02 examples; before large fan-out |

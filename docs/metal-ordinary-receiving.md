@@ -75,9 +75,9 @@ without verified closure holds a new launch; a saved PID is never treated as a
 live handle. A verified interrupted owner may proceed to a new number. If publication
 succeeds but report writing fails, `mixed-failure.json` says `REPORT_INCOMPLETE`
 with `checkpoint_published=true`, so recovery does not repeat a fit. Process,
-failure and anchored round reports use schema 1. Public dispatch qualification
-and installed relocation remain before release; continuation of a mixed child
-is still explicitly refused.
+failure and anchored round reports use schema 1. Genuine public dispatch and
+installed relocation are qualified below. Continuation of a mixed child remains
+explicitly refused; neither execution nor portability accepts its chemistry.
 
 ### Genuine FT rehearsal and scientific limit
 
@@ -103,40 +103,104 @@ do not fill missing data. These model-assisted MLHL maps do not independently
 validate atom count or occupancy. All 148 original scientific source files remain
 unchanged; no existing run is pruned.
 
-Methods A972–A983 and `branch-artifacts/Alder/a01-numbered-mixed-20261130-01/`
-retain the exact command vectors, source hashes, native/tool versions, harness
-failures and cold evidence. The genuine execution capsule is **6,037 bytes**, with
-13 referenced proof/output files; sealing and cold replay take 49.54 s without
-a native job or registry change. The small science checkout is
+The public caller then completed a matched preflight (11.09 s) and one-cycle
+fit (240.94 s), with both processes stopped. Dispatch and cold registry read took
+443.36 s. The new unselected `refine-003` reproduces `refine-002`: PDB, mmCIF and
+final-geometry bytes match; all numerical MTZ columns, indices, cell, symmetry
+and wavelengths match despite different binary MTZ hashes. This qualifies the
+caller boundary, not a new scientific geometry hypothesis. All 254 prior files
+outside the mutable report/registry stay exact; their earlier bytes are retained.
+
+The printed bond RMS of 0.099 Å combines 958 covalent bonds (0.0223 Å RMS),
+47 other supplied DNA distances (0.4455 Å RMS), two crystal connections and two
+metal distances. The supplied DNA set contributes 95.0% of squared deviations.
+These unweighted distance statistics do not attribute forces or target energy.
+Local DF outliers remain unacceptable. Exact retrospective force attribution
+also lacks the retained full masks/scales/likelihood core and unrounded atomic
+state; capture a bounded same-state diagnostic during the next independently
+justified native experiment. The [current roadmap](metal-development-roadmap.md)
+owns its scope and the no-repeat boundary.
+
+### Same-start cycle-budget comparison
+
+The same ordinary construction then completed five cycles as sibling
+`refine-004 → metal-001 → postmr`. The input binding, ordered scientific files,
+worker bytes, 859 mobile XYZ atoms, 42 DNA B groups, fixed scattering scope and
+both crystal links match the one-cycle request exactly; only the requested cycle
+count changes. Preflight took 9.69 s, refinement 1,297.29 s within its 1,500 s cap,
+and complete dispatch/cold read 1,592.52 s. Both processes stopped; 327 prior
+files outside the mutable registry/report remain exact. It stays REVIEW and
+unselected. This is a same-start budget comparison, not continuation or a claim
+of convergence.
+
+Rwork/Rfree change **0.3274/0.3383 → 0.3102/0.3400**. DF C1′–N1 improves
+**1.844 → 1.697 Å** and N1–C2 **1.641 → 1.492 Å**, still above native targets.
+Hg–N3 becomes 2.024/2.052 Å, but the bridge bends 142.9 → 123.3° and the
+Hg···DT O4 contact contracts **1.753 → 1.288 Å**. Crystal P–O3′ distances are
+1.635/1.630 Å. The short contact and local chemistry prevent scientific adoption;
+Rwork alone cannot select the five-cycle return.
+
+Five-cycle DF/DT base means are 32.48/85.03 Å². Equal-base/donor metal-B previews
+are 58.75/67.49 Å², not applied; Hg B=72.95, Q=1 and unmeasured f″=0 remain
+fixed. Each native map retains only 1,092 work coefficients and no Free-R data.
+The new base's nine B=20 values and eleven inherited scaffold values share one
+DF group: the observed group shifts are +10.24/+12.48 Å² after one/five cycles.
+The starting-B provenance audit does not establish a cause or authorize a new
+inheritance policy. Source-equivalent and whole-residue construction policies
+have different prerequisites from this DA-to-DF partial-base replacement.
+
+Methods A1002–A1011 retain the prior-control differences, exact execution,
+geometry/B/map reads and three inspected paired figures. The 1.08 MB checkout
+`ScienceCheckouts/Hazel/2026-11-30_ft-cycle-count/` has 23 verified local links
+and points to the important 9.62 MB native attempt instead of copying it. Its
+initial publication precheck failed on a not-yet-created destination path;
+resolving that path fixed only the report caller, with no scientific rerun.
+A01 stays partial and A02 quantitative f″ stays gated. No unchanged cycle,
+weight or donor-angle grid follows this comparison.
+
+### Delivery qualification and reproducibility
+
+The coordinated unfiltered gate passes on `cee8eb42`: **15200 passed, 215 skipped, 351 subtests passed in 4294.88s (1:11:34)**.
+The joined candidate has parents `dd5e8aed` (ordinary mixed dispatch) and
+`7057a6ef` (Cedar compatibility). Cedar's prepublication recovery lives with the
+checkpoint publisher, preserving the exact `run_context.py` fingerprint required
+by frozen metal workers. Historical data and native payloads are not rewritten.
+
+A focused Phenix supplement passes the 213 native-library cases skipped by the host: **213 passed / 52 subtests, 210.32 s** on the same frozen source. Two unchanged historical opt-in modules remain skipped (counted-owner and pinned live-nonbonded controls). This supplement uses Phenix 2.2.1-6174 / NARestraints 1.1.4 and performs no scientific dataset fit. The full host result and native supplement are separate scopes,
+not a claim that every native opt-in control has been rerun.
+
+The source receiver panel passes 261 tests / 14 subtests (207.65 s); its workflow
+profile passes 2,529 / 45 (1,333.48 s) on `2178ce2b`. Dispatch adds 135 affected
+host tests / 65 subtests (55.66 s), 113 native cases (105.96 s), and a final
+33-case process-closure panel (2.60 s). New positives fail on the earlier source;
+three additional cases fail before the unresolved-owner guard.
+
+The installed dispatcher panel passes **68 tests in 78.63 s** on `dd5e8aed`.
+The original package read qualifies 305 transported files and retires 79.17 MB
+of scratch. The joined installed reader passes after source/transport relocation: 305 unchanged files, 468 installed objects, 26.64 s for the positive cold read. The 58.26 MB disposable package/transport tree is retired. Original source/build paths are unavailable or denied;
+the real model/maps and ordinary Coot profile reopen. Changed maps, changed
+phases and a generic continuation refuse. No optimizer runs during relocation.
+
+Native execution and cold replay use Phenix **2.2.1-6174**, Python 3.11.15,
+Gemmi 0.7.5 and the original **NARestraints 1.1.3**. The unfiltered host suite
+uses Python 3.12.14 / NARestraints 1.1.4. Native-library evidence is recorded
+separately from host environment skips. The installed merged package contains
+468 source/data objects; no source-tree import fallback is allowed.
+
+Methods A972–A1003 and `branch-artifacts/Alder/a01-numbered-mixed-20261130-01/`
+retain exact commands, hashes, output/process identities and failed harnesses.
+A984 supplied a file SHA instead of the internal registry checksum; A985 fixed
+only that caller. A991 completed the cold registry read but passed a node ID
+where a node record was required; A992/A993 corrected only the harness and reused
+its existing installed package. Both failures are preserved without repeating a
+fit. The execution capsule is **6,037 bytes**, referring to 13 proof/output files.
+
+The local science checkout is
 `ScienceCheckouts/Hazel/2026-11-30_ft-numbered-mixed/`: three matched editable
-constellation/map figures, compact measurements and links to retained native
-files. The checkout is 991,980 bytes, with 17 verified links.
-
-Current development validation: two new worker/observer regressions fail at
-`92f50067`; 43 focused cases / 8 subtests pass after input-path hardening. The new
-publication positive regression fails before its implementation; 17 controlled
-checkpoint cases pass. The broader native/shared panel passes **261 cases and
-14 subtests in 207.65 s**. Genuine ordinary publication and cold registry read
-then pass in **47.97 s**, retaining all 255 prior files except the registry.
-The first publication caller supplied a file SHA in place of the internal record
-SHA and was correctly refused; A985 corrects only that caller and preserves the
-failure. No fit is repeated. These are focused checks, not a full gate or an
-installed portability claim. The receiver workflow profile subsequently passes
-2,529 cases / 45 subtests in 1,333.48 s on frozen `2178ce2b`. Genuine public
-dispatch, installed relocation and the coordinated unfiltered gate remain.
-
-The explicit dispatch regression fails at receiver commit `2178ce2b` because
-the entry is absent. After implementation, 135 affected AutoRefine/Refine Doctor/
-process cases and 65 subtests pass in 55.66 s, including conflicting choices,
-interrupted and unverified process closure, failed preflight/refinement, competing
-publication, and report failure after successful publication. The native-library
-dispatch/input panel passes 113 cases in 105.96 s. Genuine public-entry execution
-is still pending at this documentation checkpoint.
-Three additional regressions demonstrate that an unresolved earlier owner could
-otherwise be skipped; the final 33-case dispatch panel passes in 2.60 s after
-adding that pre-allocation guard. A verified interrupted owner still permits a
-fresh number. Current and archived handoff links resolve (69 local/other links
-inspected, no missing relative file targets); scientific artifacts are untouched.
+constellation/map figures and compact measurements. Earlier report versions are
+preserved, all six figure files remain exact, and the geometry update checks 25
+links. Generated observations, coordinates, maps and native captures are excluded
+from Git. No scientific source or numbered run is pruned.
 
 ## Held metal construction in the ordinary registry
 
@@ -226,10 +290,9 @@ exact; only the mutable checkpoint registry changes, with one 8,980-byte input
 and the existing owner's empty lock added. The original parent remains current.
 Generated science and test captures are local and excluded from Git.
 
-The final adapted input capture is qualified in the next section. **Next:**
-add the versioned mixed consumer with both registered crystal-link forces, using the
-existing numbered writer, source guards and process/return verification. The
-preparation-only receipt cannot stand in for that execution evidence. Keep the
+The final adapted input capture below is consumed by the qualified numbered
+route above. Its preparation-only receipt remains distinct from the execution
+evidence and cannot authorize a different worker or continuation. Keep the
 859-atom XYZ/42 DNA group-B scope explicit, Hg B and all Q/f′/f″ protected, and
 external phases labelled as experimental rather than ordinary AutoSol approval.
 A01 scientific acceptance and A02 quantitation remain separate.
@@ -309,7 +372,7 @@ workers are unchanged. Exact bootstrap/commands and library versions are in
 additional native interpretation, optimization or f″ trial. Generated evidence
 is retained locally and excluded from Git; no migration is required.
 
-**Next:** bind this metal-specific proof and the held experiment to a versioned
+**Subsequent step, now implemented above:** bind this metal-specific proof and the held experiment to a versioned
 numbered mixed consumer. Qualify both image-force constructions, zero-cycle
 transfer and then one bounded reciprocal XYZ/DNA group-B cycle with exact written
 state and process closure. Preserve the held input and its original selected

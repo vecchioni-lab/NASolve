@@ -1,8 +1,62 @@
-# Alder receiving compatibility — 28 November 2026
+# Alder receiving compatibility — 30 November 2026
 
 This is release integration evidence, not a new crystallographic result. A01
 remains partial and A02 quantitative trials remain gated. The metal roadmap is
 still the single forward queue.
+
+## Joined ordinary mixed refinement — 30 November
+
+Before this change, a held metal construction had checked inputs but no ordinary
+mixed XYZ/DNA group-B execution and return. The explicit Python AutoRefine entry
+now owns bounded preflight/refinement, preserves both crystal connections and
+fixed scattering scope, and publishes an unselected schema-7 REVIEW child.
+Historical registry reads remain supported; older readers refuse schema 7 and
+generic mixed-child continuation stays held. No default CLI/campaign route,
+automatic selection, data migration or scientific-acceptance rule changes.
+
+The joined candidate is `cee8eb42bfafd2d2b086c90158dde769df2d2298`, tree
+`24eb2bbb5e012576713343afbfa1c3658dab5938`, with parents `dd5e8aed` (Alder)
+and `7057a6ef` (Cedar). The checkpoint publication owner holds Cedar's new
+prepublication path recovery, so the historical `run_context.py` fingerprint
+`fe74d57f39647b831cf0cf1b7a7f7ed4b8ed46c350ad14ac72c8fbd8c5fc783f` stays exact.
+The source closure retains old native policies and the separate source guards.
+
+The coordinated unfiltered gate passes on `cee8eb42`: **15200 passed, 215 skipped, 351 subtests passed in 4294.88s (1:11:34)**.
+The complete suite uses the released Python 3.12.14 / NARestraints 1.1.4 host
+environment, `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src`, and
+`scripts/run_tests.py full`; exact arguments, source hashes, XML, process identity
+and stop evidence are in `full-joined-01/`. This is the single shared gate;
+no duplicate standalone Alder full was run.
+
+A focused Phenix supplement passes the 213 native-library cases skipped by the host: **213 passed / 52 subtests, 210.32 s** on the same frozen source. Two unchanged historical opt-in modules remain skipped (counted-owner and pinned live-nonbonded controls). This supplement uses Phenix 2.2.1-6174 / NARestraints 1.1.4 and performs no scientific dataset fit. Exact skipped-node selection and results are retained in
+`joined-native-skips-01-*`; original-input replay below remains on 1.1.3.
+
+The 68-case installed dispatch panel at `dd5e8aed` passes in 78.63 s.
+The joined installed reader passes after source/transport relocation: 305 unchanged files, 468 installed objects, 26.64 s for the positive cold read. The 58.26 MB disposable package/transport tree is retired. The final joined build is removed before the cold read and the
+original transport path is gone; original repository/artifact fallbacks are
+denied. All imported NASolve modules come from its installed package.
+Three refusals cover changed map, changed phase and generic continuation.
+Native cold reads use Phenix 2.2.1-6174 / Python 3.11.15 / Gemmi 0.7.5 and
+the original NARestraints 1.1.3 provider. These checks launch no optimizer.
+
+The genuine public caller separately completes preflight and one cycle, with
+verified process closure, in 443.36 s overall. Its model/geometry bytes and MTZ
+numerical columns reproduce the prior independent return. The fitted chemistry
+remains unaccepted: Rwork/Rfree 0.3274/0.3383, stretched DF bonds and unmeasured
+f″. A01 stays partial and A02 gated. Willow schema-7 intake remains unqualified.
+
+Exact commands and results are retained under
+`branch-artifacts/Alder/a01-numbered-mixed-20261130-01/`, especially
+`public-dispatch-01/`, `package-01/`, `package-joined-01/`, and `full-joined-01/`;
+methods A987–A1003 are in the ignored runners directory. Previous caller/harness
+failures remain preserved. Generated diffraction, coordinates, maps and native
+captures are excluded from Git. Disposable package scratch is removed only after
+qualification; numbered scientific runs remain intact.
+
+## Earlier released-base qualification — 28 November
+
+The sections below retain the earlier release evidence and its original scope.
+Their then-current next actions are superseded by the 30 November route above.
 
 ## Scope and behavior
 
