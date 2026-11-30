@@ -24,8 +24,12 @@ C1′–N1/N1–C2 improve to 1.730/1.491 Å, Hg···O4 opens to 1.779 Å, and 
 are 0.3280/0.3365. Six focused checks, independent native preflight and the
 195.11 s fit pass with both crystal links; the complete indexed return is saved.
 Geometry remains unacceptable. This private diagnostic does not weaken the
-ordinary mixed contract. Next audit earlier retention/approach controls against
-this exact whole-model receiver; no second unchanged cycle is queued.
+ordinary mixed contract. The historical audit now confirms that combined
+retention/approach restraints already ran with all atoms and both links. Older
+custom thymine targets, neutral Hg and starting states confound the comparison.
+Keep current Hg(II), native DT and source-faithful DF/HOP2. Next trace donor
+assignment/approach authority against the remaining contact before proposing a
+distinct physical control; no second unchanged cycle or state change is queued.
 
 Public AutoRefine dispatch now reproduces the same model, geometry and numerical
 map coefficients in a second unselected child. The 68-case installed dispatch

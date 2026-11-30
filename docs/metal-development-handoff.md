@@ -75,12 +75,23 @@ All 859 fixed states, the 1,151-row experiment, complete indexed unrounded
 return and restored callbacks are independently checked. This is a private
 diagnostic using existing Alder/Willow owners, not ordinary continuation.
 
-**Next science boundary:** audit the earlier tighter base/attachment and
-donor-approach controls against this exact whole-model, two-link receiver before
-proposing a distinct physical test. Smaller masks, different input coordinates
-or weights are not matched evidence. Coordinate shared ownership with the
-topology lead before software changes. No second unchanged XYZ cycle, weight
-grid, selected endpoint or f″ run is queued.
+**Historical scope audit is complete:** the combined tighter-base and four
+donor-approach restraints already ran with all 859 XYZ atoms, 42 DNA B groups
+and both crystal links on 24 November. Their straighter bridge is not a matched
+control: all 21 thymine heavy-bond and 30 angle targets/widths differ from
+current native DT, alongside neutral Hg versus Hg(II), background f′ and starting
+XYZ/B. Do not restore the looser custom dictionary to reproduce the old picture.
+Keep current Hg(II), prepared DF, native DT and retained DF HOP2/OP2; Cedar's
+explicit chemical-state authority owns any phosphate-state change.
+
+**Next science boundary:** trace the declared N3 donor assignment/approach and
+inspect the remaining Hg···O4 contact before proposing a chemically distinct
+control. The imported recipe itself retains its unqualified-chemistry warning.
+Coordinate shared ownership with the topology lead before software changes.
+No unchanged fit, state change, selected endpoint or f″ run is queued. Methods
+A1050/A1051 and `history-scope-01/` record the cold audit and Cedar cross-reference;
+the [receiving descriptor](metal-ordinary-receiving.md#historical-receiver-and-chemical-context-audit)
+retains the detailed limits and reader corrections.
 
 The optional diagnostic boundary is now qualified separately: six small native
 tests cover native-array conversion and six early/late restoration scenarios.
@@ -95,9 +106,8 @@ Native FFT gradient signs agree with the separately checked direct-sum
 directions. Atomic state, fixed arrays and bindings restore exactly. Keep the
 components in separate units; no historical combined weight is inferred.
 
-Review the completed 23 November base/attachment-retention and donor-approach
-controls and 24 November coupled Hg/DNA controls before selecting that experiment.
-Their five-cycle endpoints remain unaccepted. Pinned comparison A1002/A1003
+The completed 23 November base/attachment-retention and donor-approach controls
+and 24 November coupled Hg/DNA controls remain unaccepted. Comparison A1002/A1003
 confirms identical reflection bytes and phase numbers, but starting XYZ RMS
 0.581 Å, different residue B, 26 halved DF restraint widths in the older trial,
 and four additional hypothetical donor-approach angles. A cycle-count-only

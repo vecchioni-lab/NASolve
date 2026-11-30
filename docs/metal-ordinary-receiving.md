@@ -268,9 +268,74 @@ A1037–A1047 and `a01-numbered-mixed-20261130-01/fixed-b-xyz-01/` preserve comm
 inputs, source checks and results; the paired 0.94 MB report is
 `ScienceCheckouts/Hazel/2026-11-30_ft-final-XYZ/index.html` with 23 checked links.
 Native files are linked once. No product runtime/schema/default changes, repeated
-full suite, selected endpoint or quantitative f″ fit follows. Audit earlier
-retention/approach controls in their actual input/receiver context before choosing
-any further physical experiment.
+full suite, selected endpoint or quantitative f″ fit follows. The following
+audit closes the earlier retention/approach comparison before another physical
+experiment is selected.
+
+### Historical receiver and chemical-context audit
+
+The combined tighter-base and four donor-approach restraints were already tested
+on 24 November with 859 mobile XYZ atoms, 42 DNA B groups and both crystal links.
+Those were five-cycle controls, with actual native maximum iterations 25 despite
+an inherited descriptive field saying 60. The real-space stage processed no DNA
+residues. They are not missing whole-model experiments to repeat.
+
+The old original/constructed returns have bridges 174.0/173.7°, DF C1′–N1
+1.536/1.543 Å and Rwork/Rfree 0.3066/0.3371 and 0.3059/0.3362. They remain
+unaccepted: for example, the older original DT C1′–N1 is 1.421 Å and DT C4–N3
+is 1.320 Å. Comparing only Hg geometry hides residual DNA strain.
+
+Methods A1050/A1051 reuse A1002/A1003's original-data and recipe comparisons,
+then read the saved written models, native geometry reports, interpreted monomer
+definitions and actual fixed scattering states. Fifty input files are checked;
+no native fit or target evaluation runs. Printed geometry is checked against model
+rounding. Old final geometry reports are pinned at this audit, not retroactively
+assigned an absent historical checksum.
+
+| Assumption | Older combined control | Current source context |
+| --- | --- | --- |
+| Thymine restraints | Custom QT1 | Native DT; all 21 heavy-bond and 30 angle target/width pairs differ |
+| Example C4–N3 target / width, Å | 1.414 / 0.033 | 1.382 / 0.008 |
+| Example C2–N3–C4 target / width, degrees | 123.7 / 2.68 | 127.2 / 0.6 |
+| Hg scattering type | Neutral Hg | Explicit Hg(II) |
+| Background f′ | Fixed element-specific values | Fixed zero |
+| DF base retention | Ten bond and sixteen angle widths halved | Prepared source widths |
+| Donor approach | Four additional hypothetical angles | Two distances and the imported donor-vertex collinearity term |
+
+Reflection bytes and phase numbers agree, but starting XYZ RMS differs by
+0.581 Å and B values differ. Older maps included Free-R, whereas current maps are
+work-only. These differences confound interpretation; none is proven to cause
+the remaining short contact. Restoring a loose custom DT dictionary or neutral
+Hg to recover the earlier picture is not justified. All f″ values here are zero
+and unmeasured. The native Hg/O4 nonbonded threshold is 2.016 Å; that repulsion
+parameter is not an ideal Hg–O coordination distance.
+
+Current chemistry stays **explicit Hg(II), prepared source-faithful DF and native
+DT**. DF's retained OP2/HOP2 state is deliberate, not a newly found repair bug.
+The [current preparation owner](../src/nasolve/cif_preparation_qualification.py)
+does not normalize nonreacting phosphate protonation. The
+[16 November source record](history/metal-foundation-pause-2026-11-16.md)
+preserves this exact state, and the
+[Cedar completion queue](cif-doctor-completion-queue.md) assigns explicit
+chemical-state transition authority to Q13. No such transition is introduced.
+The metal recipe is an explicitly rebound N3/N3 proposal with its original
+unqualified-chemistry warning. A neutral-source label describes its ligand
+source history, not the current Hg scattering charge.
+
+Next trace donor assignment/approach authority and inspect the actual Hg···O4
+contact before proposing a chemically distinct control. A prototype S/N drawing
+is not donor authority, and a human endpoint remains comparison evidence.
+Coordinate shared receiver changes with the topology owner. A01 remains partial,
+with no same-recipe fit, selected solution or A02 quantitative parent queued.
+
+Evidence is local under `branch-artifacts/Alder/a01-numbered-mixed-20261130-01/history-scope-01/`.
+`audit.json` and `source-context.json` retain methods, hashes, native terms and
+cross-references. The first bare-PHIL reader failed on list-valued scalars; its
+correction is preserved. A1050's neutral-only Hg display selector was empty for
+current Hg2+, while its complete scattering inventory was correct; A1051 repairs
+that display by exact atom identity. Neither reader issue required a fit.
+This documentation-only checkpoint changes no runtime, schema or defaults;
+the 1,167 source/test pins remain at the fully tested `cee8eb42` scope.
 
 ### Delivery qualification and reproducibility
 

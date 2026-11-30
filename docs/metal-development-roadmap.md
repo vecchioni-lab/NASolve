@@ -118,9 +118,15 @@ The 0.88 MB matched-map checkout is `ScienceCheckouts/Hazel/2026-11-30_ft-starti
    is now complete: all B/Q/f′/f″ fixed, unchanged restraints, C1′–N1/N1–C2
    improve to 1.730/1.491 Å and Hg···O4 opens to 1.779 Å. Rwork/Rfree are
    0.3280/0.3365; scientific acceptance still fails. Reuse its complete indexed
-   return and paired maps; no second unchanged cycle. Next audit the earlier
-   tighter-base/attachment and donor-approach controls against this exact
-   whole-model two-link receiver before proposing a different physical test.
+   return and paired maps; no second unchanged cycle. The historical audit is
+   now complete: the earlier combined tighter-base and four donor-approach
+   restraints already ran in a whole-model two-link receiver. All 21 thymine
+   heavy-bond and 30 angle targets/widths differ, together with neutral versus
+   Hg(II) scattering, background f′ and starting XYZ/B; the earlier straighter
+   bridge is not a matched result. Preserve current Hg(II), native DT and
+   source-faithful DF including HOP2/OP2. Trace donor assignment/approach authority
+   and inspect the remaining contact before proposing a distinct physical test.
+   No new chemical-state transition or same-recipe fit is queued.
    Consult the topology owner before changing a shared receiver. This private
    diagnostic does not broaden ordinary mixed-group-B admission. Older
    six-atom fixed-B receivers are different controls. Keep native FFT and

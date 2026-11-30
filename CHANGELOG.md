@@ -8,6 +8,16 @@ repository history.
 
 ## [Unreleased]
 
+### Distinguish historical FT_Hg restraint comparisons
+
+- Record that tighter base and donor-approach restraints were already tested
+  together in the whole-model, two-crystal-link receiver. Their older thymine
+  dictionary, neutral-Hg scattering and starting states prevent a matched
+  interpretation of the straighter bridge.
+- Preserve explicit Hg(II), the current DF/DT dictionaries and retained DF
+  phosphate protonation. This read-only audit changes no chemical state,
+  runtime, schema or refinement default and avoids a duplicate fit.
+
 ### Record a final coordinate-only FT_Hg control
 
 - Document one bounded XYZ-only cycle after group-B refinement, preserving
