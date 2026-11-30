@@ -4,6 +4,7 @@ Existing adapters own source chemistry, lossless serialization and native select
 This execution is never resumed in place; enclosing requests own durable retries.
 """
 import math
+from functools import partial
 from pathlib import Path
 from time import monotonic
 
@@ -14,6 +15,7 @@ from . import cif_component_runtime as frozen_tree
 from .cif_component_runtime import _tree, prepare_runtime_readyset_bundle, component_runtime_evidence
 from .cif_dictionary_sites import _need, _read, _bind_capture_inputs
 from .cif_dictionary_bundle import read_dictionary_bundle
+from .cif_dictionary_bundle_readyset import _readyset_endpoint_inputs
 from .cif_dictionary_store import _bytes, _json, _snapshot_destination
 from .cif_native_validation import inspect_native_bundle, NATIVE_POLICY_ID
 from .cif_native_asu import POLICY_ID as NATIVE_NONBONDED_POLICY, validate_policy as validate_nonbonded_policy
@@ -22,8 +24,9 @@ from .cif_postmr_cache import verify_current_consumer
 from .cif_postmr_readyset import read_readyset_consumption, WORKER
 from .cif_readyset_atom_order import _derive, prepare_readyset_atom_order, read_readyset_atom_order
 from .cif_repair_attempt import _members, _root
-from .cif_runtime_bundle import resolve_runtime_bundle
-from .cif_runtime_readyset import (_parent, _selected_view, audit_runtime_readyset_consumption,
+from .cif_runtime_bundle import MANIFEST_FILE, resolve_runtime_bundle
+from .cif_runtime_readyset import (_parent, _parent_manifest, _selected_parent_view, _selected_view,
+                                  _inspect_selected_readyset, audit_runtime_readyset_consumption,
                                   runtime_readyset_endpoint_inputs, inspect_runtime_readyset)
 from .cif_runtime_continuation_process import RuntimeContinuationProcesses, inspect_runtime_continuation_processes
 
@@ -95,7 +98,7 @@ def _native(root, child, inputs, consumer, *, nonbonded_policy=None):
     return receipt, finished['status'] == 'COMPLETED' and record['status'] == 'REVIEW'
 
 
-def _readyset(root, child, parent):
+def _readyset(root, child, parent_view):
     job, finished = child['job'], child['finished']; directory = root/'readyset'
     _need(child['state'] == 'STOPPED' and 'identity' in child
           and finished['status'] in {'COMPLETED','FAILED','TIMED_OUT'}, 'ReadySet worker is not known stopped')
@@ -108,17 +111,18 @@ def _readyset(root, child, parent):
           'ReadySet observation and owned invocation differ')
     # This binding also applies to failed observations. Successful interpretation
     # still passes the complete shared observer checker below.
-    with _selected_view(parent['manifest_path']) as (_, view):
+    with parent_view() as (_, view):
         for name in ('model','source','dictionary'):
             _need(_read(path_in(directory,report['inputs'][name]['path'])) == _read(view[name]),
                   'ReadySet observation used another selected input')
         _need(set(report.get('component_inputs',{})) == set(view['component_dictionaries']), 'ReadySet component owners differ')
         for code,p in view['component_dictionaries'].items():
             _need(_read(path_in(directory,report['component_inputs'][code]['path'])) == _read(p), 'ReadySet component input differs')
-    try:
-        return runtime_readyset_endpoint_inputs(parent['manifest_path'],directory)
-    except (ValueError, OSError, KeyError, TypeError, IndexError):
-        return None
+    with parent_view() as (_, view):
+        try:
+            return _readyset_endpoint_inputs(view, directory)
+        except (ValueError, OSError, KeyError, TypeError, IndexError):
+            return None
 
 
 def _serialization(parent, inputs, raw, enabled):
@@ -134,7 +138,23 @@ def _serialization(parent, inputs, raw, enabled):
 
 def _replay(root, config, state):
     """Reconstruct the prescribed phase chain and exact final public inputs."""
-    parent = _parent(root/'inputs/runtime'); consumer = _selected_consumer(parent)
+    manifest_path = root/'inputs/runtime'/MANIFEST_FILE
+    manifest_bytes = _read(manifest_path)
+    parent = _parent(manifest_path)
+    consumer = _selected_consumer(parent)
+
+    def parent_view():
+        # The first full qualification applies only to this read of this exact parent.
+        path, _ = _parent_manifest(manifest_path)
+        _need(_read(path) == manifest_bytes, 'Runtime manifest changed')
+        checked = frozen_tree._checked_resource_paths(path, parent['manifest'])
+        return _selected_parent_view(checked)
+
+    def compare(baseline, readyset, endpoint, *, order=None):
+        with parent_view() as (checked, view):
+            return _inspect_selected_readyset(checked, view, baseline, readyset, endpoint,
+                                              atom_order_directory=order, **policy_fields)
+
     phases = state['phases']; expected = {'native-baseline'}
     _need('native-baseline' in phases and all(p['state'] == 'STOPPED' for p in phases.values()),
           'Continuation has unknown or unfinished native work')
@@ -147,19 +167,20 @@ def _replay(root, config, state):
     readyset = endpoint = order = None; serialization = dict(status='NOT_NEEDED'); raw = None
     if usable:
         expected.add('readyset'); _need('readyset' in phases, 'Completed baseline lacks its ReadySet phase')
-        readyset = root/'readyset'; inputs = _readyset(root,phases['readyset'],parent)
+        readyset = root/'readyset'; inputs = _readyset(root,phases['readyset'],parent_view)
         if inputs is not None:
             expected.add('native-endpoint'); _need('native-endpoint' in phases, 'Qualified ReadySet observation lacks final native capture')
             endpoint, _ = _native(root,phases['native-endpoint'],inputs,consumer,nonbonded_policy=native_policy)
-            raw = inspect_runtime_readyset(parent['manifest_path'],baseline,readyset,endpoint,**policy_fields)
+            raw = compare(baseline, readyset, endpoint)
             serialization = _serialization(parent,inputs,raw,config['restore_serialization'])
             if serialization['status'] == 'APPLIED':
                 expected.add('native-ordered'); _need('native-ordered' in phases, 'Lossless serialization lacks fresh native capture')
                 order = root/'atom-order'; read_readyset_atom_order(order)
-                ordered = runtime_readyset_endpoint_inputs(parent['manifest_path'],readyset,atom_order_directory=order)
+                with parent_view() as (_, view):
+                    ordered = _readyset_endpoint_inputs(view, readyset, atom_order_directory=order)
                 endpoint, _ = _native(root,phases['native-ordered'],ordered,consumer,nonbonded_policy=native_policy)
     _need(set(phases) == expected and (root/'atom-order').exists() == (order is not None), 'Unexpected continuation phase or serialization')
-    review = inspect_runtime_readyset(parent['manifest_path'],baseline,readyset,endpoint,atom_order_directory=order,**policy_fields)
+    review = compare(baseline, readyset, endpoint, order=order)
     roots = dict(runtime=root/'inputs/runtime', baseline=baseline.parent,
                  readyset=readyset, endpoint=None if endpoint is None else endpoint.parent,
                  **({'atom-order':order} if order is not None else {}))
@@ -293,7 +314,7 @@ def execute_runtime_continuation(manifest, phenix, output, *, native_timeout_sec
             audit_runtime_readyset_consumption(frozen['manifest_path'],phenix,readyset,
                 timeout_seconds=limit('readyset'),_process_runner=processes.runner('readyset'))
             unchanged();state=inspect_runtime_continuation_processes(output)
-            inputs=_readyset(output,state['phases']['readyset'],frozen)
+            inputs=_readyset(output,state['phases']['readyset'],partial(_selected_view, frozen['manifest_path']))
             if inputs is not None:
                 endpoint,_=capture('endpoint',inputs)
                 raw=inspect_runtime_readyset(frozen['manifest_path'],baseline,readyset,endpoint,**policy_fields)

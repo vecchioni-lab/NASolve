@@ -8,6 +8,39 @@ repository history.
 
 ## [Unreleased]
 
+- Reopening a checked ReadySet continuation qualifies its starting model and
+  restraints once per read. Each subsequent comparison verifies the same
+  manifest, evidence archive and selected files against that qualification.
+- An ordinary mutation card can specify an internal deoxy
+  phosphorothioate, its sulfur side and both neighboring residues. Checked
+  PostMR verifies the chemical source, numerical dictionary and exact two
+  link selections, then places sulfur on the matching phosphate oxygen ray.
+  Reopening a manual or refined checkpoint checks the written model against
+  the same chemistry and the heavy-atom inventory of every polymer residue.
+  The optional card and its source files travel with the
+  numbered run. Campaigns retain these requests for review.
+- Manual imports supplying both a model and reflections place them in separate
+  directories inside the new checkpoint. Files with the same name or differing
+  capitalization retain their original contents and checksums after relocation.
+- A checked preparation can now publish its first checkpoint after the dataset
+  directory is renamed. When the AutoMR report records the original dataset
+  and a reflection checksum, NASolve follows the same path within the new
+  dataset and verifies its contents before using it. This recovery uses the
+  checkpoint publisher and preserves the path resolver already qualified for
+  native refinement workers.
+- Fresh checked PostMR preparations carry the chemical source’s DNA linking
+  type into the internal phosphorothioate dictionary. ReadySet can use that
+  field when combining DNA and RNA component lists. Earlier requests reopen
+  with the dictionary representation recorded when the request was made.
+- `cif-doctor prepare-phosphorothioate` writes a candidate internal
+  deoxy phosphorothioate dictionary using the source leaving-atom declarations
+  and a supplied numerical reference for the same nucleotide. Explicit mixed
+  preparations retain the sulfur hand, two strand links and their selections
+  together. Native checks verify the four neighbours, six angles and signed
+  volume that Phenix actually uses.
+- `cif-doctor link-restraints` compares applied CIF bonds, angles,
+  torsions and signed centres with the written Phenix geometry and coordinates.
+  A numbered round can reopen the exact source files from its native command.
 - `nasolve cif-doctor sulfur-links MODEL.cif COMPONENT.cif --code CODE`
   reads an explicitly linked phosphorothioate in its crystal image. The report
   identifies the sulfur side and measures four bond lengths, six phosphate

@@ -250,6 +250,7 @@ def initialize_ordinary_postmr_request(run_directory, phenix: PhenixInstallation
         record = initialize_postmr_dictionary_request(inputs.model_path,inputs.run_report,components,None,request,
             consumer=configured.consumer,ready_set_executable=None,supplementary_phils=list(inputs.supplementary_phils),
             literal_na_inputs=literal_inputs,frozen_sources=sources,construction_inputs=inputs.run_directory,
+            **({'phosphorothioates': inputs.phosphorothioates} if inputs.phosphorothioates else {}),
             **({'explicit_na_policy': inputs.explicit_na_policy} if inputs.explicit_na_policy is not None else {}),
             **source_chemistry,
             continuation_options=continuation_options,

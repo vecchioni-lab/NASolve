@@ -294,8 +294,9 @@ def assess_run(
     if refined_links:
         from .campaigns import _canonical
         from .refinement_chemistry import _preparation_context
-        from .refinement_link_geometry import read_prepared_link_geometry, summarize_round_links
+        from .refinement_link_geometry import read_prepared_link_geometry, recorded_link_options, summarize_round_links
         context = _preparation_context(run, registry, verified, selected)
+        link_options = recorded_link_options(run, selected, context)
         metrics = selected.get("metrics", {})
         recorded = isinstance(metrics, Mapping) and "inter_residue_bonds" in metrics
     if refined_links or contact_sites or bond_targets or refined_planes:
@@ -317,7 +318,8 @@ def assess_run(
             (coords, coords_ref), (geo, geo_ref) = files
             observations_at_stage = {}
             if refined_links:
-                observations_at_stage["links"] = read_prepared_link_geometry(context, coords, geo, allow_unassessed=recorded)
+                observations_at_stage["links"] = read_prepared_link_geometry(context, coords, geo, allow_unassessed=recorded,
+                                                                            **link_options)
             if contact_sites:
                 observations_at_stage["contacts"] = read_refined_contacts(
                     coords, geo, contact_sites, minimum_overlap=minimum_contact_overlap)

@@ -48,6 +48,10 @@ _AUTOMR_FIELDS = (
     "mode", "frame", "pair", "force", "model", "sequence_file", "mirror",
     "allow_p1_standard", "restraint_scope",
 )
+_SULFUR_CAMPAIGN_HOLD = (
+    "Campaign selections do not freeze the complete phosphorothioate source and both link pairs. "
+    "Run this mutation card as an individual AutoMR dataset."
+)
 
 
 def _canonical(value: Any) -> bytes:
@@ -243,6 +247,8 @@ def _intent_config(intent: AutoMRIntent) -> dict[str, Any]:
         "mode": intent.mode, "frame": intent.frame, "pair": intent.pair,
         "force": intent.force,
         **({"restraint_scope": intent.restraint_scope} if intent.restraint_scope is not None else {}),
+        **({"phosphorothioate_recipe": intent.phosphorothioate_recipe}
+           if intent.phosphorothioate_recipe is not None else {}),
         "mirror": intent.mirror, "allow_p1_standard": intent.allow_p1_standard,
         "model_selector": intent.model,
         "model_family": intent.model_family,
@@ -284,6 +290,8 @@ def _plan_dataset(root: Path, dataset: Path, preset: ProjectPreset, staging: Pat
         if sequence_thread is not None and intent.sequence_reference is None:
             intent.sequence_reference = sequence_thread["sequence_reference"]
         entry["effective_config"] = _intent_config(intent)
+        if intent.phosphorothioate_recipe is not None:
+            raise AutoMRInputError(_SULFUR_CAMPAIGN_HOLD)
 
         located_frames = None
         if configured_mode != "nonstandard":
@@ -744,6 +752,8 @@ def _validate_plan(payload: Any) -> None:
                          f"{name}.allow_unreviewed_backbone")
             if config.get("restraint_scope") not in (None, "all"):
                 raise CampaignError("Malformed campaign restraint_scope")
+            if "phosphorothioate_recipe" in config and entry["status"] != "BLOCKED":
+                raise CampaignError(_SULFUR_CAMPAIGN_HOLD)
             if "backbones" in config:
                 from .backbone import BackboneError, validate_backbone_sites
                 try:

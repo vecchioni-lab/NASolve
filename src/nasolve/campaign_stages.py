@@ -16,11 +16,13 @@ from pathlib import Path
 from typing import Any, Callable
 
 from .automr import prepare_automr
-from .automr_input import DatasetFiles, ResolvedAutoMRInput, format_intent, normalize_frame
+from .automr_input import (
+    DatasetFiles, ResolvedAutoMRInput, card_has_phosphorothioate_recipe, format_intent, normalize_frame,
+)
 from .autorefine import execute_autorefine
 from .autosol import execute_autosol
 from .campaign_records import path_in
-from .campaigns import CampaignError, _contained, _file_identity, _safe_relative
+from .campaigns import CampaignError, _SULFUR_CAMPAIGN_HOLD, _contained, _file_identity, _safe_relative
 from .config import load_config
 from .coot_runtime import CootDiscoveryError, discover_coot
 from .phenix_runtime import PhenixInstallation, discover_phenix
@@ -99,6 +101,11 @@ def _frozen_selection(root: Path, dataset: dict[str, Any], attempt: Path) -> Res
     name = dataset["id"]
     effective = _object(dataset.get("effective_config"), "Frozen effective configuration")
     inputs = _object(dataset.get("inputs"), "Frozen inputs")
+    if "phosphorothioate_recipe" in effective:
+        raise CampaignStageError(_SULFUR_CAMPAIGN_HOLD)
+    original_card = inputs.get("config", inputs.get("discovery:nasolve.txt"))
+    if original_card is not None and card_has_phosphorothioate_recipe(_reference(root, original_card, dataset=name)):
+        raise CampaignStageError(_SULFUR_CAMPAIGN_HOLD)
     mode = effective.get("mode")
     if mode not in {"standard", "nonstandard"}:
         raise CampaignStageError("Frozen campaign selection has an unsupported mode")

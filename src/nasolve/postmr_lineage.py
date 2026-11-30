@@ -19,6 +19,7 @@ CANONICAL_POLICY_ID = 'postmr-canonical-construction-lineage-v1'
 SITE_DICTIONARY_POLICY_ID = 'postmr-site-dictionary-construction-lineage-v1'
 PROJECTION_POLICY_ID = 'postmr-projected-dictionary-construction-lineage-v1'
 FURANOSE_POLICY_ID = 'postmr-internal-furanose-construction-lineage-v1'
+SULFUR_POLICY_ID = 'postmr-internal-phosphorothioate-construction-lineage-v1'
 RECORD_PATH = 'PostMR/Coot/construction.json'
 
 
@@ -67,10 +68,12 @@ def _controls(value, dictionaries):
         _need(all(isinstance(action[k],str) and action[k] for k in ('site','before','after','method'))
               and all(action[k] is None or isinstance(action[k],str) and action[k]
                       for k in ('parent_code','deposition_code')), 'Invalid construction action fields')
-        _need(action['method'] in {'none','component-normalization','coot-mutate-base','coot-parent-overlap','base-anchored-furanose'},
+        _need(action['method'] in {'none','component-normalization','coot-mutate-base','coot-parent-overlap',
+                                   'base-anchored-furanose','source-placed-phosphorothioate'},
               'Unknown construction method')
     _need(len({a['site'] for a in actions})==len(actions), 'Duplicate construction site')
-    _need(set(dictionaries)=={a['after'] for a in actions if a['method'] in {'coot-parent-overlap','component-normalization','base-anchored-furanose'}},
+    _need(set(dictionaries)=={a['after'] for a in actions if a['method'] in {'coot-parent-overlap','component-normalization',
+                                                                           'base-anchored-furanose','source-placed-phosphorothioate'}},
           'Consumed construction dictionaries differ from mutation actions')
     for key in ('allow_op3_sites','passthrough_sites'):
         _need(isinstance(value[key],list) and all(isinstance(s,str) for s in value[key])
@@ -197,10 +200,20 @@ def _canonical_closure(root, reference, inputs, controls):
     return saved, files
 
 
-def _furanose_closure(root, references, record):
-    from tempfile import TemporaryDirectory
+def _prepared_phosphate_frame(coot, original, controls, temp):
     from .backbone import ensure_five_prime_phosphates
     from .phosphate import sanitize_phosphates
+    if controls['allow_op3_sites']:
+        ensure_five_prime_phosphates(coot, temp/'terminal.pdb', controls['allow_op3_sites'])
+        coot = temp/'terminal.pdb'
+    scaffold = temp/'scaffold.pdb'
+    sanitize_phosphates(coot, scaffold, reference_model=original, allow_op3_sites=controls['allow_op3_sites'],
+                        passthrough_sites=controls['passthrough_sites'])
+    return scaffold
+
+
+def _furanose_closure(root, references, record):
+    from tempfile import TemporaryDirectory
     from .postmr import FURANOSE_METHOD, residue_name
     from .postmr_furanose import DIRECTORY, read_substitution
     from .cif_component_runtime import _tree
@@ -213,23 +226,20 @@ def _furanose_closure(root, references, record):
     controls = record['controls']
     actions = [a for a in controls['actions'] if a['method'] == FURANOSE_METHOD]
     site, code = saved['context']['site'], saved['code']
+    product = (record['phosphorothioate_substitution']['parent'] if 'phosphorothioate_substitution' in record
+               else record['outputs']['prepared'])
     _need(len(actions) == 1 and actions[0]['site'] == site and actions[0]['after'] == code
           and actions[0]['parent_code'] is None and actions[0]['deposition_code'] is None
           and site not in controls['allow_op3_sites'] and site not in controls['passthrough_sites']
           and actions[0]['before'] == residue_name(saved['host_frame'], site)
           and _read(saved['snapshot']['source']) == _read(_resolve(record['inputs']['dictionaries'][code], root))
-          and _read(saved['model']) == _read(_resolve(record['outputs']['prepared'], root)),
+          and _read(saved['model']) == _read(_resolve(product, root)),
           'Furanose construction differs from the requested action, source or prepared model')
     coot = _resolve(record['outputs']['after_coot'], root)
     original = _resolve(record['inputs']['reference_model'], root)
     with TemporaryDirectory(prefix='postmr-furanose-frame-') as temporary:
         temp = Path(temporary).resolve(strict=True)
-        if controls['allow_op3_sites']:
-            ensure_five_prime_phosphates(coot, temp/'terminal.pdb', controls['allow_op3_sites'])
-            coot = temp/'terminal.pdb'
-        sanitize_phosphates(coot, temp/'scaffold.pdb', reference_model=original,
-            allow_op3_sites=controls['allow_op3_sites'], passthrough_sites=controls['passthrough_sites'])
-        _need(_read(temp/'scaffold.pdb') == _read(saved['host_frame']),
+        _need(_read(_prepared_phosphate_frame(coot, original, controls, temp)) == _read(saved['host_frame']),
               'Furanose frame differs from the recorded Coot model and phosphate intent')
     return saved, {DIRECTORY+'/'+n:data for n,data in _tree(root/DIRECTORY).items()}
 
@@ -279,6 +289,10 @@ def finish_postmr_construction(run, started, prepared_model, construction):
     else:
         _need(not (root/'PostMR/Coot/construction_projections').exists(),
               'Construction projection evidence cannot be silently omitted')
+    if 'phosphorothioate_substitution' in construction:
+        from .postmr_phosphorothioate import PARENT_PATH
+        record['phosphorothioate_substitution'] = {**construction['phosphorothioate_substitution'],
+                                                  'parent': _reference(root/PARENT_PATH, root)}
     if any(a['method'] == 'base-anchored-furanose' for a in started['controls']['actions']):
         from .postmr_furanose import DIRECTORY
         record['furanose_substitution'] = {
@@ -288,6 +302,8 @@ def finish_postmr_construction(run, started, prepared_model, construction):
         _furanose_closure(root, record['furanose_substitution'], record)
     else:
         _need(not (root/'PostMR/Coot/furanose').exists(), 'Furanose construction cannot be silently omitted')
+    if 'phosphorothioate_substitution' in record:
+        record['policy_id'] = SULFUR_POLICY_ID
     decisions = {site: item['base_displacement'] for site, item in construction.get('coordinate_restoration', {}).items()
                  if 'base_displacement' in item}
     if decisions:
@@ -319,6 +335,7 @@ def read_postmr_construction(run):
     site_choices = 'site_dictionaries' in r
     projections = 'construction_projections' in r
     furanose = 'furanose_substitution' in r
+    sulfur = 'phosphorothioate_substitution' in r
     fields = {'schema_version','policy_id','status','scientific_qualification','native_interpretation',
               'automatic_adoption','inputs','outputs','controls','evidence','record_sha256'}
     if canonical: fields.add('canonical_parent_input')
@@ -327,10 +344,11 @@ def read_postmr_construction(run):
     if site_choices: fields.add('site_dictionaries')
     if projections: fields.add('construction_projections')
     if furanose: fields.add('furanose_substitution')
+    if sulfur: fields.add('phosphorothioate_substitution')
     _need(set(r)==fields
           and type(r['schema_version']) is int and r['schema_version']==(2 if base_displacement else 1)
           and (not base_displacement or canonical)
-          and r['policy_id']==(FURANOSE_POLICY_ID if furanose else PROJECTION_POLICY_ID if projections else
+          and r['policy_id']==(SULFUR_POLICY_ID if sulfur else FURANOSE_POLICY_ID if furanose else PROJECTION_POLICY_ID if projections else
                                SITE_DICTIONARY_POLICY_ID if site_choices else
                                CANONICAL_POLICY_ID if canonical else POLICY_ID)
           and r['status']=='CONSTRUCTION_RETURNED'
@@ -339,6 +357,8 @@ def read_postmr_construction(run):
     _, reference = _inputs(root,r['inputs']); _controls(r['controls'],r['inputs']['dictionaries'])
     _need(furanose == any(a['method'] == 'base-anchored-furanose' for a in r['controls']['actions']),
           'Furanose evidence and construction action must agree')
+    _need(sulfur == any(a['method'] == 'source-placed-phosphorothioate' for a in r['controls']['actions']),
+          'Phosphorothioate evidence and construction action must agree')
     _need(isinstance(r['outputs'],dict) and set(r['outputs'])=={'after_coot','prepared'}, 'Invalid construction output inventory')
     for key,name in [('after_coot','after_coot.pdb'),('prepared','prepared_model.pdb')]:
         _resolve(r['outputs'][key],root)
@@ -368,14 +388,20 @@ def read_postmr_construction(run):
     if furanose:
         substitution, members = _furanose_closure(root, r['furanose_substitution'], r)
         files.update(members)
+    if sulfur:
+        from .postmr_phosphorothioate import read_substitutions
+        authorities, members = read_substitutions(root, r, coot=root/r['outputs']['after_coot']['path'],
+            original=reference, prepared=root/r['outputs']['prepared']['path'],
+            sugar_model=substitution['model'] if furanose else None)
+        files.update(members)
     # Check declared identities with the ordinary caller's existing parser. This
     # is a model/action join, not a second chemistry or geometry validator.
-    from .postmr import FURANOSE_METHOD, PostMRPreparationError, residue_name
+    from .postmr import FURANOSE_METHOD, SULFUR_METHOD, PostMRPreparationError, residue_name
     try:
         for action in r['controls']['actions']:
             _need(residue_name(reference,action['site']) == action['before']
                   and residue_name(root/r['outputs']['after_coot']['path'],action['site']) ==
-                      (action['before'] if action['method'] == FURANOSE_METHOD else action['after'])
+                      (action['before'] if action['method'] in {FURANOSE_METHOD, SULFUR_METHOD} else action['after'])
                   and residue_name(root/r['outputs']['prepared']['path'],action['site']) == action['after'],
                   'Construction action differs from recorded model identities')
     except PostMRPreparationError as exc:
@@ -385,4 +411,5 @@ def read_postmr_construction(run):
                 dictionaries={c:root/ref['path'] for c,ref in r['inputs']['dictionaries'].items()},
                 **({'site_dictionary_paths': selected} if site_choices else {}),
                 **({'projection_contexts': projection_contexts, 'projection_sources': projection_sources} if projections else {}),
-                **({'furanose_substitution': substitution} if furanose else {}))
+                **({'furanose_substitution': substitution} if furanose else {}),
+                **({'phosphorothioates': authorities} if sulfur else {}))

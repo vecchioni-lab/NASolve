@@ -7,13 +7,16 @@ import os
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Collection, Mapping
+from typing import TYPE_CHECKING, Collection, Mapping
 
 from .phosphate import PhosphateError, validate_op3_sites, validate_phosphate_intent
 from .backbone import BackboneError, validate_backbone_sites
 from .presets import PresetError, ProjectPreset, load_preset
 from .residue_aliases import LigandCodeError, ResolvedLigand, resolve_ligand, resolve_pair
 from .sequence_syntax import SequenceSyntaxError, canonical_sequence
+
+if TYPE_CHECKING:
+    from .phosphorothioate_recipe import ResolvedPhosphorothioateRecipe
 
 
 class AutoMRInputError(RuntimeError):
@@ -56,6 +59,7 @@ class AutoMRIntent:
     allow_unreviewed_backbone: bool = False
     sequence_reference: str | None = None
     restraint_scope: str | None = None
+    phosphorothioate_recipe: str | None = None
 
 
 @dataclass(frozen=True)
@@ -98,6 +102,7 @@ class ResolvedAutoMRInput:
     force_text: str | None = None
     force_pair: tuple[str, str] | None = None
     restraint_scope: str | None = None
+    phosphorothioate_recipe: ResolvedPhosphorothioateRecipe | None = None
 
 
 _ALLOWED_SECTIONS = {"automr", "sequences", "mutations", "backbones"}
@@ -116,6 +121,7 @@ _ALLOWED_AUTOMR_KEYS = {
     "five_prime_phosphate_sites",
     "allow_unreviewed_backbone",
     "restraint_scope",
+    "phosphorothioate_recipe",
 }
 
 
@@ -261,6 +267,11 @@ def _parser() -> configparser.ConfigParser:
     return parser
 
 
+def card_has_phosphorothioate_recipe(path: Path) -> bool:
+    """Recognize the explicit INI option without reinterpreting older effective cards."""
+    return path.is_file() and re.search(rb"(?m)^[ \t]*phosphorothioate_recipe[ \t]*=", path.read_bytes()) is not None
+
+
 def read_intent(path: Path | None) -> AutoMRIntent:
     """Read the canonical INI-style ``nasolve.txt`` input file."""
     if path is None:
@@ -342,6 +353,7 @@ def read_intent(path: Path | None) -> AutoMRIntent:
         pair=automr.get("pair") or None,
         force=automr.get("force") or None,
         restraint_scope=validate_restraint_scope(automr.get("restraint_scope")),
+        phosphorothioate_recipe=automr.get("phosphorothioate_recipe"),
         model=automr.get("model") or None,
         model_family=_validated_model_family(automr.get("model_family")),
         sequence_file=automr.get("sequence_file") or None,
@@ -842,6 +854,17 @@ def resolve_automr_input(
         validate_phosphate_intent(phosphate_intent, allow_op3)
     except PhosphateError as exc:
         raise AutoMRInputError(str(exc)) from exc
+    sulfur_recipe = None
+    if intent.phosphorothioate_recipe is not None:
+        from .phosphorothioate_recipe import resolve_phosphorothioate_recipe
+        try:
+            sulfur_recipe = resolve_phosphorothioate_recipe(
+                dataset.root, intent.phosphorothioate_recipe,
+                {site: ligand.ligand_code for site, ligand in resolved_mutations.items()},
+                allow_op3, backbone_sites,
+            )
+        except (ValueError, OSError) as exc:
+            raise AutoMRInputError(f"Invalid phosphorothioate recipe: {exc}") from exc
 
     return ResolvedAutoMRInput(
         dataset=dataset,
@@ -852,6 +875,7 @@ def resolve_automr_input(
         force_text=force_text,
         force_pair=force_pair,
         restraint_scope=restraint_scope,
+        phosphorothioate_recipe=sulfur_recipe,
         model=model,
         model_source=model_source,
         model_pair=model_pair,
@@ -948,6 +972,8 @@ def format_intent(resolved: ResolvedAutoMRInput) -> str:
         lines.append(f"sequence_reference = {reference_text}")
     if resolved.restraint_scope is not None:
         lines.append("restraint_scope = " + validate_restraint_scope(resolved.restraint_scope))
+    if resolved.phosphorothioate_recipe is not None:
+        lines.append("phosphorothioate_recipe = " + resolved.phosphorothioate_recipe.selector)
     if resolved.mirror:
         lines.append("mirror = true")
     if resolved.allow_unreviewed_backbone:
