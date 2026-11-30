@@ -6,8 +6,16 @@ through ordinary AutoRefine. Both schema-7 REVIEW children remain unselected;
 the original postmr model stays selected. Rwork/Rfree change from
 **0.3274/0.3383 to 0.3102/0.3400** and reduce DF bond strain, but the Hg···O4
 contact contracts to **1.288 Å**. Neither model is accepted for quantitative f″.
-Environmental B is previewed only. Next, qualify the scope of one new-base
-starting-B comparison while preserving the existing sugar/backbone B fields.
+Environmental B is previewed only. A separate matched one-cycle control changes
+only the nine new DF base B fields from 20 to 42.25 Å², preserving the eleven
+scaffold fields and all other starting coordinates and scattering parameters.
+Rwork/Rfree are **0.3257/0.3383**; DF N1–C2 improves to 1.599 Å, but C1′–N1
+worsens to 1.860 Å and Hg···O4 remains short at 1.721 Å. This does not repair the
+pocket or justify a new default. Its optional post-fit diagnostic is incomplete;
+a cold read verifies the saved 859-atom state and original 1,151 observations /
+59 free assignments, but cannot recover the missing directional evaluations.
+Next, qualify complete diagnostic capture and failure restoration on isolated
+fixtures, without repeating the completed fit solely for diagnostics.
 
 Public AutoRefine dispatch now reproduces the same model, geometry and numerical
 map coefficients in a second unselected child. The 68-case installed dispatch
@@ -25,6 +33,8 @@ The [roadmap](metal-development-roadmap.md) owns the next steps; the
 its linked archive retains the previous experiment history and failures.
 Science checkouts: `ScienceCheckouts/Hazel/2026-11-30_ft-numbered-mixed/index.html`
 and `ScienceCheckouts/Hazel/2026-11-30_ft-cycle-count/index.html`.
+The separate B-only comparison is
+`ScienceCheckouts/Hazel/2026-11-30_ft-starting-B/index.html`.
 
 **28 November evening integration:** Alder receives released main `f7d8bc44`
 after its qualified native-input commit `4fa6630a`. Only the deposition-link

@@ -15,7 +15,9 @@ qualified. The joined Cedar/Alder candidate is `cee8eb42`, with parents
 and the captured `run_context` identity remain exact.
 
 The coordinated unfiltered gate passes on `cee8eb42`: **15200 passed, 215 skipped, 351 subtests passed in 4294.88s (1:11:34)**.
-Named Alder delivery is recorded separately after qualification. Reuse saved
+Named Alder and `origin/Alder` now contain the qualified tree at `845583ab`,
+including released-main ancestry `c438d8a0`; all 1,167 runtime/test pins match
+the fully tested `cee8eb42`. Reuse saved
 outputs for reader checks; do not repeat fits to test publication or relocation.
 Generic continuation of a mixed child remains refused until its protected scope
 and both crystal connections are explicitly supported. There is no new CLI or
@@ -61,14 +63,14 @@ the local DF/contact failures. The earlier public one-cycle return exactly
 reproduces the independent receiver's PDB/mmCIF/geometry and numerical MTZ
 columns; its binary MTZ differs. That remains mechanical qualification evidence.
 
-**Next science boundary:** scope one new-base starting-B contrast against the
-retained one-cycle baseline, preserving the eleven existing scaffold B values.
-Qualify source-graph membership and a distinct input identity before a new fit;
-do not edit the sealed held model or silently adopt a new construction default.
-The saved result lacks complete masks/scales,
-likelihood core and unrounded final atomic state. Exact retrospective force
-attribution is therefore unavailable. At the next independently justified native
-experiment, collect the same-state work-diffraction and complete-restraint
+**Next science boundary:** qualify complete native-array serialization and
+failure restoration on isolated fixtures. The partial-state cold read is complete.
+Do not repeat the completed B-only fit solely to recover optional diagnostics.
+The older saved result lacks complete masks/scales, likelihood core and unrounded
+atomic state; the new partial snapshot lacks partial-F arrays and contains no
+directional evaluations. Exact retrospective force attribution is unavailable.
+At the next independently justified native experiment, collect same-state
+work-diffraction and complete-restraint
 directional responses for DF C1′–N1 and N1–C2 while both image owners are active;
 record the actual multiplier once, fixed B/Q/f′/f″, data/Free-R/HL, masks/scales,
 and restoration. Reuse A430/C590 methods, distinguishing native FFT from direct
@@ -86,21 +88,36 @@ weight-eligibility experiment also remains a completed, unadopted control. No
 unchanged weight grid or donor-state study is queued. Crossovers join tilted duplex contexts; ordinary adjacent-step stacking
 does not apply across them. Human endpoints remain comparisons, not priors.
 
-The read-only A1008 starting-displacement audit finds nine new DF base atoms at
-B=20 Å² and eleven sugar/phosphate atoms with exactly retained host B fields.
-The original A:12 DA has whole-residue median B=45.73 Å² (base median 42.245 Å²).
-All twenty DF atoms share one B group, with common shifts +10.24 / +12.48 Å²
-after one / five cycles. This does not establish the cause of the deformation.
-Cedar's complete-residue
-median and equivalent/methylated-base policies have different chemistry and
-consumer requirements; none authorizes silently overwriting this partial-base
-replacement. Coordinate any new initialization hypothesis with that owner.
-Starting-B inheritance remains distinct from the metal environmental-B estimate
-made after an accepted open-XYZ/B refinement. No B values changed in this audit.
-The read-only A1013 calculation uses all 1,092 work reflections: a hypothetical
-20 → 42.25 Å² change would scale only the nine-atom base contribution by 0.805
-at 5.057 Å (median factor 0.897). This is not a total-amplitude, R, force or f″
-prediction. No model or f-model was generated.
+**Completed starting-B control:** A1015 uses the maintained source-graph cut on
+the installed DA CCD and exact prepared DF dictionary: ten host-base atoms,
+nine new-base atoms and eleven retained scaffold atoms. Only the nine new-base
+B fields change 20 → 42.25 Å² (host-base median 42.245, explicit PDB rounding).
+Every other PDB byte stays exact. This is a separate private input, not a held
+parent edit or new construction default. The same one-cycle policy, 859 mobile
+XYZ atoms, 42 B groups, metal environment and original experiment are retained.
+Fresh interpretation takes 2.40 s, successful preflight 6.49 s, and the owned
+fit closes in 260.34 s. All processes stop; the ordinary registry is unchanged.
+
+Rwork/Rfree are **0.3257/0.3383**, versus **0.3274/0.3383**. DF N1–C2 improves
+1.641 → 1.599 Å, but C1′–N1 worsens 1.844 → 1.860 Å and Hg···O4 shortens
+1.753 → 1.721 Å. The bridge remains about 143°. Returned DF/DT base mean B is
+45.59/63.14 Å²; metal-B previews 54.36/63.10 Å² are not applied. The seed change
+does not repair the pocket. Starting-B inheritance remains separate from later
+metal calibration. The older separate-B-group control is not this experiment.
+No second B grid, construction default, selected endpoint or f″ trial follows.
+
+The optional post-fit force probe stops before directional evaluation because
+its retained helper cannot serialize a native Miller-index flex array. A partial
+state is saved; native model/map files were already written and remain exact.
+Do not infer complete force recovery or repeat the fit for this failure. The
+first preflight's absent output subfolder and read-only caller errors are also
+recorded and corrected without an additional fit. A1025 cold-reads the 209,693-byte
+snapshot: all 859 atoms agree with the printed output within rounding; Q/f′/f″,
+1,151 original HL/Free-R rows and both recorded F/sigma normalization events agree
+exactly. Partial-F arrays, explicit mask indexing, fresh-core targets, directional
+evaluations and post-error gradient-flag restoration evidence are absent. This
+is not a historical target replay. Methods A1015–A1025 and `seed-b-only-01/` retain
+source checks, commands, failures and measurements.
 
 ## Validation and evidence
 
@@ -133,6 +150,11 @@ prediction. No model or f-model was generated.
   three visually inspected SVG/PNG pairs, 23 checked links and 1.08 MB total.
   Native model/map files are linked, not copied. The five-cycle attempt is
   9.62 MB and retained as an important XYZ/B node; no cheap-f″ pruning is implied.
+- Starting-B checkout: `ScienceCheckouts/Hazel/2026-11-30_ft-starting-B/index.html`,
+  two inspected SVG/PNG pairs, 19 checked links, 0.88 MB. The full private control
+  including source interpretation, outputs and evidence occupies about 20.24 MB;
+  models/maps are linked once. Runtime source and tests are unchanged, so the
+  joined full/native gates above remain the applicable product validation.
 
 Work window: **23:00 London**, with a compact science checkout then and a 16:40
 interim for the shared 17:00 report. No optimizer is active. The full-test owner

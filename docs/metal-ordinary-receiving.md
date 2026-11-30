@@ -158,6 +158,45 @@ resolving that path fixed only the report caller, with no scientific rerun.
 A01 stays partial and A02 quantitative f″ stays gated. No unchanged cycle,
 weight or donor-angle grid follows this comparison.
 
+### Private matched starting-B control
+
+A separate input changes only the nine new DF base B fields from 20 to
+42.25 Å², the original DA base median rounded from 42.245. The maintained
+source-graph selector verifies complete 10/9-atom host/target bases and eleven
+retained scaffold atoms. All other PDB bytes—including XYZ, Q and metal B—are
+exact. This is an initialization hypothesis for a changed base, not chemical
+atom correspondence or later metal environmental-B calibration.
+
+Phenix 2.2.1-6174 completes a new source interpretation (2.40 s), guarded
+preflight (6.49 s) and one-cycle fit (260.34 s including process ownership and
+the optional post-fit diagnostic). It uses the same 859 XYZ/42 group-B scope,
+three metal terms, original data/Free-R/HL and both registered crystal links as
+`refine-003`. Automatic weights may respond under the same policy. The private
+input/return uses existing numerical/force owners without ordinary admission,
+parent replacement or registry selection. Processes stop and sources stay exact.
+
+Rwork/Rfree are **0.3257/0.3383**, versus **0.3274/0.3383**. N1–C2 improves
+1.641 → 1.599 Å, while C1′–N1 worsens 1.844 → 1.860 Å and Hg···O4 shortens
+1.753 → 1.721 Å. The bridge remains about 143°. The B change alone does not
+repair the pocket. DF/DT base means become 45.59/63.14 Å²; equal-base/donor
+metal-B previews 54.36/63.10 Å² are not assigned. No default or f″ parent advances.
+
+Methods A1015–A1025 and `a01-numbered-mixed-20261130-01/seed-b-only-01/`
+retain exact source membership, input/command hashes, process closure, saved
+measurements and two paired editable map figures. The 0.88 MB report
+`ScienceCheckouts/Hazel/2026-11-30_ft-starting-B/` has 19 verified local links.
+Native data remain local and are linked, not duplicated in the report.
+The optional force probe fails before directional evaluations on a native
+Miller-index array conversion. Its partial snapshot lacks partial-F arrays and
+cannot establish exact retrospective forces. Native outputs are already written
+and unchanged. A separate cold read verifies all 859 atoms within output
+rounding, the original 1,151 F/HL rows and 59 free assignments, and both observed
+F/sigma normalization events. It cannot supply the absent partial-F arrays,
+explicit mask indexing, fresh-core targets or post-error flag-restoration proof.
+The fit is not repeated to fix this diagnostic. A first preflight
+output-directory failure and read-only caller errors are preserved separately.
+Runtime code/tests are unchanged; no full suite is repeated for this evidence.
+
 ### Delivery qualification and reproducibility
 
 The coordinated unfiltered gate passes on `cee8eb42`: **15200 passed, 215 skipped, 351 subtests passed in 4294.88s (1:11:34)**.
@@ -165,6 +204,8 @@ The joined candidate has parents `dd5e8aed` (ordinary mixed dispatch) and
 `7057a6ef` (Cedar compatibility). Cedar's prepublication recovery lives with the
 checkpoint publisher, preserving the exact `run_context.py` fingerprint required
 by frozen metal workers. Historical data and native payloads are not rewritten.
+Named Alder was pushed at `845583ab`, incorporating released-main `c438d8a0`
+ancestry without changing the qualified runtime/test files.
 
 A focused Phenix supplement passes the 213 native-library cases skipped by the host: **213 passed / 52 subtests, 210.32 s** on the same frozen source. Two unchanged historical opt-in modules remain skipped (counted-owner and pinned live-nonbonded controls). This supplement uses Phenix 2.2.1-6174 / NARestraints 1.1.4 and performs no scientific dataset fit. The full host result and native supplement are separate scopes,
 not a claim that every native opt-in control has been rerun.

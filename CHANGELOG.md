@@ -8,6 +8,16 @@ repository history.
 
 ## [Unreleased]
 
+### Record the matched new-base starting-B control
+
+- Document one source-graph-qualified FT_Hg comparison changing only nine new
+  base B fields while preserving inherited scaffold values and the original
+  mixed-refinement policy. The attachment and Hg contact remain unacceptable;
+  no construction default, selected model or quantitative f″ parent advances.
+- Retain paired map figures, exact input/process evidence and the optional
+  diagnostic's partial-state limitation. No runtime/schema change or repeated
+  full suite; completed native outputs are reused for inspection.
+
 ### Retain a numbered mixed XYZ/B return for ordinary review
 
 - Add an explicit `MixedRequest` to the ordinary AutoRefine Python entry. It

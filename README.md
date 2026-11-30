@@ -1072,8 +1072,9 @@ The commands below provide explicit construction, diagnostics and inspection.
 They are not yet an integrated automatic metal-screen workflow. The current
 [metal roadmap](docs/metal-development-roadmap.md#original-aim-and-usable-entry-points)
 distinguishes these usable entry points from the remaining geometry, ordinary
-parent admission and campaign steps. A protected private XYZ/group-B cycle now
-returns paired maps; that execution result does not accept its geometry. A saved
+parent admission and campaign steps. An explicit protected XYZ/group-B API now
+returns paired maps and an ordinary REVIEW checkpoint; that execution result
+does not accept its geometry. A saved
 review bundle is not a selected solution.
 
 New metal imports check that the checkpoint's observations and optional phase

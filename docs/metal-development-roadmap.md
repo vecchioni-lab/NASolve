@@ -18,7 +18,8 @@ The ordinary mixed dispatcher `dd5e8aed` and Cedar compatibility `7057a6ef`
 join at `cee8eb42`, retaining historical native-worker identities. The public
 entry reproduces its independently received FT result, and installed relocation
 reopens that result with changed-input refusals. The coordinated unfiltered gate passes on `cee8eb42`: **15200 passed, 215 skipped, 351 subtests passed in 4294.88s (1:11:34)**.
-Named-branch delivery is recorded separately after qualification. This is a
+Named Alder delivery is `845583ab`, including released-main `c438d8a0` ancestry
+with the same qualified runtime/test files. This is a
 development integration; A01 scientific acceptance and A02 quantitation remain
 open. The [compatibility report](metal-release-compatibility.md) retains current
 qualification and the earlier released-main `f7d8bc44` receiving evidence.
@@ -84,6 +85,13 @@ The matched-map checkout is `ScienceCheckouts/Hazel/2026-11-30_ft-cycle-count/`.
 Earlier private five-cycle controls used different starting XYZ/B, 26 tighter DF
 widths and four extra donor-direction angles; retain that scope distinction.
 
+One separately declared one-cycle starting-B control is also complete. The source
+graphs identify nine new DF base atoms and eleven retained scaffold atoms; only
+the nine starting B fields change 20 → 42.25 Å². Rwork/Rfree are 0.3257/0.3383,
+DF N1–C2 is 1.599 Å, but C1′–N1 stretches to 1.860 Å and Hg···O4 is 1.721 Å.
+It does not repair the pocket and is not a new default or ordinary checkpoint.
+The 0.88 MB matched-map checkout is `ScienceCheckouts/Hazel/2026-11-30_ft-starting-B/`.
+
 ## Immediate bridge from A01 to quantitative trials
 
 1. **Resolve the remaining whole-model geometry/fit question.** Inspect the
@@ -94,19 +102,23 @@ widths and four extra donor-direction angles; retain that scope distinction.
    angle/weight grid. Evaluate both links, local DNA chemistry, coordination, maps
    and Rwork/Rfree together. Target Rwork remains below 0.30; low R alone cannot
    accept distorted chemistry. Straight and bent Hg bridges are hypotheses, and
-   a human endpoint is not ground truth. The current saved return lacks the full
-   state required for retrospective force attribution. At the next independently
+   a human endpoint is not ground truth. The completed B-only input comparison
+   does not justify another B grid or changed construction default. Its optional
+   post-fit probe stopped before directional evaluation on Miller-index array
+   serialization; models/maps remain valid outputs, but its retained state is
+   partial. The cold read now verifies the 859 atoms, original experiment and
+   recorded normalization; partial-F arrays, explicit mask indexing and target
+   evaluations are absent. Qualify serialization/failure restoration on isolated
+   fixtures without repeating that fit. At the next independently
    justified fit, record DF C1′–N1 and N1–C2 directional responses with the actual
    multiplier, complete geometry and both image owners, fixed scattering/data/
    masks/scales and restoration. Reuse A430/C590; distinguish native FFT from
    direct-summation derivative checks. Printed aggregate bond RMS includes
    supplied DNA distances and is not a force decomposition.
-   Before choosing the next native arm, join the partial-base starting-B audit
-   with the construction owner: nine new DF atoms start at B=20 while eleven
-   scaffold B fields are retained, all in one native group. A declared seed-B
-   control must preserve that scaffold and explain its source and chemical scope;
-   the existing whole-residue/equivalent-base policies do not automatically apply.
-   This is a general partial-replacement boundary, not a DF-specific correction.
+   The partial-base starting-B audit and single control have been joined with
+   the construction owner. The existing whole-residue/equivalent-base policies
+   do not automatically apply to this changed base. Preserve this general
+   partial-replacement boundary rather than introducing a DF-specific correction.
    The A1013 work-only calculation quantifies the proposed variable: changing
    those nine atoms from 20 to 42.25 Å² scales their isolated amplitude contribution
    by 0.805 at 5.057 Å, median 0.897. It does not predict total F, R or forces.
