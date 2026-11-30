@@ -231,8 +231,46 @@ A1023/A1027–A1035 and `a01-numbered-mixed-20261130-01/frozen-endpoint-01/`
 retain the exact scope, commands, full state and cold checks. The native evidence
 occupies about 3.56 MB. Environment-selection and phase-row caller errors are
 recorded; no native execution was repeated for those readers. No maintained
-runtime/schema/default change or new full suite. A final held-B coordinate pass
-is the next scoped question, not an implemented or accepted stage.
+runtime/schema/default change or new full suite. The following private control
+addresses the final held-B coordinate question without adding ordinary admission.
+
+### One final coordinate-only pass after group B
+
+The written post-B child feeds one private XYZ-only cycle. Only the strategy
+line changes from `individual_sites + group_adp` to `individual_sites`; all
+859 B/Q/f′/f″, seven chemical files, two crystal connections and the original
+F/HL/Free-R experiment remain protected. Native automatic XYZ weighting stays
+enabled; one process, the native 25-iteration setting, a 3 Å displacement bound
+and a 750 s process limit define this experiment. PDB rounding at the input is
+explicit; this is not an exact unrounded continuation of a historical target.
+
+The adapter reuses Alder's pinned callback/restoration and witnessed-normalization
+owners with Willow W324's complete-state return and coordinate-mask checks from
+its immutable 400-file installation at source `5b968e0b`. It supplies no forces
+and is explicitly private; it neither relaxes `ParameterScope`'s active group-B
+contract nor creates schema-7 continuation authority. Six synthetic tests check
+fixed non-XYZ fields, identity, reflections, motion bounds and optimizer flags.
+Fresh interpretation and independent native preflight pass before the fit.
+
+One Phenix 2.2.1-6174 cycle closes in 195.11 s, with 563 XYZ target calls and no
+group-B optimizer calls. C1′–N1 improves 1.860 → 1.730 Å, N1–C2 1.599 → 1.491 Å,
+C2–S1 1.711 → 1.674 Å and Hg···O4 opens 1.721 → 1.779 Å. The bridge straightens
+143.1 → 149.3°. Rwork/Rfree change 0.3257/0.3383 → 0.3280/0.3365. The two
+P–O3′ links return 1.656/1.651 Å. These are partial improvements, not accepted
+chemistry or demonstrated convergence. DF/DT base mean B stays 45.59/63.14 Å²;
+Hg B=72.95 Å², Q=1 and f″=0 remain fixed, with f″ unmeasured.
+
+Cold review verifies the complete 859-atom unrounded state, all 1,151 original
+F/HL/Free-R rows through two witnessed common normalizations, both restored image
+owners, exact written outputs and rounding. Each map still has 1,092 work-only,
+nonfilled coefficients. The complete indexed return is 253,820 bytes. Methods
+A1037–A1047 and `a01-numbered-mixed-20261130-01/fixed-b-xyz-01/` preserve commands,
+inputs, source checks and results; the paired 0.94 MB report is
+`ScienceCheckouts/Hazel/2026-11-30_ft-final-XYZ/index.html` with 23 checked links.
+Native files are linked once. No product runtime/schema/default changes, repeated
+full suite, selected endpoint or quantitative f″ fit follows. Audit earlier
+retention/approach controls in their actual input/receiver context before choosing
+any further physical experiment.
 
 ### Delivery qualification and reproducibility
 

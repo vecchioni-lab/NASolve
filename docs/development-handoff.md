@@ -19,8 +19,13 @@ the saved endpoint reproduces Rwork/Rfree and shows that both complete geometry
 and work diffraction favour shortening C1′–N1; N1–C2 has opposed preferences.
 Both registered image owners remain active and all eight directional comparisons
 pass. No atomic optimization or historical-force reconstruction is claimed.
-Next, scope one final XYZ-only check with all B/Q/f′/f″ held, using the existing
-coordinate-only owner after qualification; the mixed contract is not weakened.
+The subsequent final XYZ-only check now completes with all B/Q/f′/f″ held.
+C1′–N1/N1–C2 improve to 1.730/1.491 Å, Hg···O4 opens to 1.779 Å, and Rwork/Rfree
+are 0.3280/0.3365. Six focused checks, independent native preflight and the
+195.11 s fit pass with both crystal links; the complete indexed return is saved.
+Geometry remains unacceptable. This private diagnostic does not weaken the
+ordinary mixed contract. Next audit earlier retention/approach controls against
+this exact whole-model receiver; no second unchanged cycle is queued.
 
 Public AutoRefine dispatch now reproduces the same model, geometry and numerical
 map coefficients in a second unselected child. The 68-case installed dispatch
@@ -42,6 +47,8 @@ The separate B-only comparison is
 `ScienceCheckouts/Hazel/2026-11-30_ft-starting-B/index.html`.
 The 0.37 MB local-direction figure and report are
 `ScienceCheckouts/Hazel/2026-11-30_ft-frozen-directions/index.html`.
+The 0.94 MB paired final-XYZ comparison is
+`ScienceCheckouts/Hazel/2026-11-30_ft-final-XYZ/index.html`.
 
 **28 November evening integration:** Alder receives released main `f7d8bc44`
 after its qualified native-input commit `4fa6630a`. Only the deposition-link

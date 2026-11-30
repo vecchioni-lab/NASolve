@@ -114,10 +114,15 @@ The 0.88 MB matched-map checkout is `ScienceCheckouts/Hazel/2026-11-30_ft-starti
    favour shortening C1′–N1; N1–C2 shows opposed preferences. All eight directional
    comparisons and restoration pass with both image owners. This is a fresh
    scoring state, not historical optimizer-force recovery; the geometry and
-   likelihood units remain separate. Scope one final XYZ-only check after the
-   open-XYZ/B return, with all B/Q/f′/f″ held and no restraint change. Qualify the
-   existing coordinate-only owner and recorded stopping/selection boundaries
-   before execution; do not relax ordinary mixed-group-B admission. Older
+   likelihood units remain separate. The final XYZ-only check after open XYZ/B
+   is now complete: all B/Q/f′/f″ fixed, unchanged restraints, C1′–N1/N1–C2
+   improve to 1.730/1.491 Å and Hg···O4 opens to 1.779 Å. Rwork/Rfree are
+   0.3280/0.3365; scientific acceptance still fails. Reuse its complete indexed
+   return and paired maps; no second unchanged cycle. Next audit the earlier
+   tighter-base/attachment and donor-approach controls against this exact
+   whole-model two-link receiver before proposing a different physical test.
+   Consult the topology owner before changing a shared receiver. This private
+   diagnostic does not broaden ordinary mixed-group-B admission. Older
    six-atom fixed-B receivers are different controls. Keep native FFT and
    direct-summation derivative scopes distinct. Printed aggregate bond RMS
    includes supplied DNA distances and is not a force decomposition.

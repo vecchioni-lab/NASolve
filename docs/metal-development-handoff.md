@@ -63,14 +63,24 @@ the local DF/contact failures. The earlier public one-cycle return exactly
 reproduces the independent receiver's PDB/mmCIF/geometry and numerical MTZ
 columns; its binary MTZ differs. That remains mechanical qualification evidence.
 
-**Next science boundary:** scope one final XYZ-only check after the completed
-open-XYZ/B return, preserving all B/Q/f′/f″, the experiment and existing restraints.
-First qualify the existing coordinate-only native owner for that private scope;
-do not weaken the ordinary mixed-group-B contract or select the current model.
-The experiment would test a final coordinate adjustment, not another starting-B,
-angle or weight grid. Earlier six-atom fixed-B phosphate receivers and zero-data
-geometry preparation are different controls. Source/history review and the exact
-budget must precede a fit.
+**Final fixed-B XYZ control is complete.** One coordinate-only cycle from the
+written post-B child preserves every B/Q/f′/f″, the original experiment and
+existing restraints. C1′–N1 improves 1.860 → 1.730 Å, N1–C2 1.599 → 1.491 Å,
+and Hg···O4 opens 1.721 → 1.779 Å; the bridge straightens 143.1 → 149.3°.
+Rwork/Rfree change 0.3257/0.3383 → 0.3280/0.3365. Both links remain active,
+returning P–O3′ 1.656/1.651 Å. The geometry still fails scientific acceptance.
+Six synthetic refusal checks and complete independent native preflight pass;
+the single fit closes in 195.11 s with 563 XYZ calls and no group-B calls.
+All 859 fixed states, the 1,151-row experiment, complete indexed unrounded
+return and restored callbacks are independently checked. This is a private
+diagnostic using existing Alder/Willow owners, not ordinary continuation.
+
+**Next science boundary:** audit the earlier tighter base/attachment and
+donor-approach controls against this exact whole-model, two-link receiver before
+proposing a distinct physical test. Smaller masks, different input coordinates
+or weights are not matched evidence. Coordinate shared ownership with the
+topology lead before software changes. No second unchanged XYZ cycle, weight
+grid, selected endpoint or f″ run is queued.
 
 The optional diagnostic boundary is now qualified separately: six small native
 tests cover native-array conversion and six early/late restoration scenarios.
@@ -169,6 +179,12 @@ source checks, commands, failures and measurements.
   A1023/A1027–A1035, `diagnostic-fixture-01/` and `frozen-endpoint-01/` retain exact
   commands, source bindings, failures and cold checks. Native diagnostic storage
   is about 3.56 MB; no new maps, atomic fit or product runtime change.
+- Final-XYZ checkout: `ScienceCheckouts/Hazel/2026-11-30_ft-final-XYZ/index.html`,
+  two inspected SVG/PNG pairs, 23 checked links and 0.94 MB. Methods A1037–A1047
+  and `fixed-b-xyz-01/` retain exact input/command/qualification and cold-review
+  evidence. Complete indexed return is 253,820 bytes; native outputs remain
+  linked once. All B/Q/f′/f″ are fixed, and no ordinary registry changes.
+  Runtime/tests remain identical to the joined full-tested revision.
 
 Work window: **23:00 London**, with a compact science checkout then and a 16:40
 interim for the shared 17:00 report. No optimizer is active. The full-test owner

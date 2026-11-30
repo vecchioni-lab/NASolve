@@ -8,6 +8,16 @@ repository history.
 
 ## [Unreleased]
 
+### Record a final coordinate-only FT_Hg control
+
+- Document one bounded XYZ-only cycle after group-B refinement, preserving
+  every B/Q/f′/f″ and the original experiment, chemical inputs and crystal links.
+  The DF bonds and short Hg contact partly recover, but the model remains under
+  review and quantitative f″ stays gated.
+- Retain paired maps, a complete indexed return and focused native checks using
+  existing Alder/Willow owners. No product runtime, schema or default changes;
+  no repeated full suite or earlier fit.
+
 ### Record two local frozen-state bond responses
 
 - Retain an explicitly fresh, source-bound FT_Hg scoring diagnostic: geometry
