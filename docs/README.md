@@ -23,12 +23,12 @@ to check support for a particular modification. [Chemistry capability table](cif
   and 14 subtests; smoke passes 164 and 6. The actual combined full suite passes
   14,780 tests and 328 subtests, with 18 scoped skips. All ten frozen worker policies retain their bytes.
   [Exact qualification](topostitch-periodic.md#w322--published-main-compatibility-and-relocated-installation).
-- **Local duplex context:** W323 binds eight source-declared local pairs to
-  captured plane membership. Declared crossover bonds join distinct duplex
-  contexts; ordinary adjacent-step stacking must not bridge them. Next is a
-  read-only paired-junction scope with both held stacked neighbours and explicit images. W229/W231's prior
-  restrictions remain; no wider motion is admitted. [Scientific boundary](topostitch-periodic.md#w323--keep-crossover-connectivity-separate-from-duplex-stacking)
-  · [Current queue](development-handoff.md#next-bounded-checkpoint).
+- **Local duplex context:** W323 binds original pair declarations to captured
+  planes; W325 names two proposed moving pairs and four held paired neighbours,
+  preserving the actual stacking declarations and both crystal connections.
+  No new deformation or fit. Next is the genuine-child/native-context join.
+  [Scientific boundary](topostitch-periodic.md#w323--keep-crossover-connectivity-separate-from-duplex-stacking) ·
+  [Paired scope](topostitch-periodic.md#w325--bind-two-paired-bodies-and-both-held-neighbours).
 - **Connection-scheme inspection:** W321 detects cross-edge atom-image aliases
   in an explicitly chosen set. Physical molecular identity and selection remain
   open. [Method and limits](topostitch-periodic.md#explicit-multi-edge-image-audit-w321).

@@ -59,20 +59,25 @@ Do not impose ordinary adjacent-step stacking across those crossover bonds.
 Preserve each local duplex separately; no wider motion was admitted.
 [Exact context and limits](topostitch-periodic.md#w323--keep-crossover-connectivity-separate-from-duplex-stacking).
 
-**Next: paired-junction ownership/feasibility read, coordinated with Rowan.**
-Describe each crossover endpoint together with its declared base-pair partner,
-with both spatially stacked neighbours held and both crystal operators explicit.
-Reuse existing discovery, image transport, `CoordinateMask` and endpoint audit;
-do not relabel a crossover as a chemical overhang or relax the continuous-route
-window guard. First bind the W300 source/intent and exact inventory, without
-writing coordinates or changing native admission. A zero-motion scope check is
-not proof that the proposed motion can preserve geometry.
+**W325 ownership read recorded:** D7/A16 and C8/A8 give an explicit 82-atom
+paired scope, with all other 780 atoms held, including four named neighbouring
+pairs. Source pair membership, asymmetric stacking declarations and both image
+connections bind to W300 refine-003. Zero-motion and refusal checks pass; no
+coordinates, native job or geometric-feasibility claim.
+[Scope, schematic and limits](topostitch-periodic.md#w325--bind-two-paired-bodies-and-both-held-neighbours).
+
+**Next, coordinated with Rowan:** carry that scope through the genuine W300→W304
+lineage and bind the actual child/native context before proposing a pose or wider
+movement mask. Reuse the history, image and native owners; no new registry parser
+or one-link worker. W315 used W304's returned source, while W323/W325 use W300
+refine-003. Site labels do not transfer capture or movement authority.
 
 W315's stopping decision still applies before any new fit: seek discriminating
-spatial density or independent geometry support. W323 uses W300 refine-003;
-W315 used W304's returned source. Matching site labels do not transfer native
-capture, movement or restart authority. The existing two-link ordinary route
-remains the intended recovery owner; do not add another restricted one-link worker.
+spatial density or independent geometry support. Keep both held stacked neighbours,
+the actual one-versus-two stacking declarations and protected-junction intent.
+OP1/OP2 ordered signs must be compared with a named measured reference; no universal
+sign gate or silent oxygen relabeling. The existing two-link ordinary route remains
+the intended recovery owner. Do not relax the continuous-route preview guard.
 
 **Prior work prevents redundant implementation:** W229 rules out automatic window
 expansion; W231 already distinguishes crossovers from ordinary stacked steps.
@@ -155,6 +160,8 @@ Use **NASolve** as the local anchor for `branch-artifacts/willow/` and the share
 GitHub workspace as the anchor for **ScienceCheckouts**. These ignored artifacts
 remain local; this handoff is not permission to publish models or observations.
 
+- W325 paired scope: `w325-paired-junction-scope/validation.json` and
+  `paired-scope.svg`; no candidate coordinates or native fit.
 - W324 checked-history qualification: `w324-checked-history/validation.json`;
   real C642 input archive and one shared historical compiler reference.
 - W323 original pair context: `w323-duplex-context/audit.json` and the editable

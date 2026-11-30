@@ -17226,3 +17226,60 @@ pair context for W300; it does not newly discover the crossover/stacking distinc
 A wider paired starting shape must name both held stack neighbours, exact images,
 protected junctions and ordinary two-link recovery. The old one-link restricted
 fit is not that interface. No repeated fit or automatic window expansion follows.
+
+## W325 — Bind two paired bodies and both held neighbours
+
+**Read-only ownership check, 30 November 2026.** Reuse the exact W300
+`refine-003` source from W323 (SHA-256
+`69d3f1183bd952aa31237176dd65e37400278aac80c6bf624045ceea677c219f`),
+its unchanged checked input context and original pair/stack evidence. This is not
+W304's returned model or a continuation of the W315 fit. The installed W324
+code `5b968e0b27c51e5b6cccf542a32e2ded34abd0cb` supplies the existing checkpoint,
+canonical atom-role, crystallographic image, coordinate-mask and endpoint owners.
+
+| Local duplex | Proposed moving pair | Held paired neighbours |
+| --- | --- | --- |
+| Donor-side, image `-y,x-y,z` | D7 / A16 | D6 / A17 and B1 / A15 |
+| Acceptor-side, reference image | C8 / A8 | C9 / A7 and B7 / A9 |
+
+The proposed bodies contain **82 full-occupancy canonical heavy atoms**. All
+**780 other atoms** remain held, including the modified residues and **164 atoms**
+in the four named neighbouring pairs. The six selected pairs retain their original
+captured parallelity membership. The outer ordinary steps each have two literal
+stacking declarations; the crossover-facing sides have only A15–A16 and A8–A9.
+Do not invent the missing complementary declaration, chemical route or complete
+physical-copy inventory. Covalent continuation and stacking remain separate.
+
+Both existing connections retain their source distances and operator composition
+in one explanatory frame. D7(image)→C8 is **1.634683 Å**, with both endpoints in
+the proposed scope. B7→image(B1) is **1.670036 Å**, with both endpoints held;
+this is the same source connection originally expressed as image(B7)→B1.
+Distance differences from re-expression are at most **5.11×10⁻¹⁵ Å**. No fit,
+coordinates, restraints, topology or current checkpoint changed.
+
+The existing bounded mask and exact endpoint auditor preserve all 862 records
+at zero movement. Deliberate held-atom motion and motion above the diagnostic
+1 Å cap are refused. That cap is a mathematical check, not permission for a
+future deformation. The continuous-antiparallel-route preview guard is unchanged;
+this request cannot execute a bend or broaden a native movement mask. Geometric
+feasibility, packing and diffraction support are **not tested**.
+
+Local NASolve anchor `branch-artifacts/willow/w325-paired-junction-scope/` retains
+`validation.json`, the immutable request/read, original preparatory read archive
+and an editable `paired-scope.svg` with its PNG. The figure was visually checked;
+it is a schematic, not a new coordinate model. Runners are under
+`branch-artifacts/willow/runners/w325_paired_junction_scope.py` and
+`w325_scope_figure.py`. The read uses Python 3.12.14, Gemmi 0.7.5 and NARestraints
+1.1.4 in the qualified relocated installation. Phenix 2.2.1-6174's Python is used
+only for Matplotlib 3.11.1 plotting, with no native crystallographic execution.
+Exact commands/anchors, hashes and zero/refusal evidence are in the receipt.
+All 991 source/test hashes still match W324. No product change, new installation
+or repeated suite; W324's full and focused qualification is reused.
+
+**Next boundary:** carry this declared scope through the genuine W300→W304
+lineage and bind the actual child/native context before any pose or wider-mask
+admission. Coordinate that join with Cedar; site labels alone do not transfer
+source authority. W315's stopping decision remains: no new fit without a
+geometry/density discriminator. Any future OP1/OP2 ordered-sign comparison must
+name its measured reference; it is not a universal correctness gate or a reason
+to relabel oxygens. No milestone's physical-repair gate closes here.
