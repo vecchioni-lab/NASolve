@@ -112,11 +112,20 @@ moving atoms and 789 fixed. Existing native interfaces explicitly refuse the new
 type; no native motion or new optimizer. [Evidence and limits](topostitch-periodic.md#w331--compose-rigid-cores-and-flexible-coordinates).
 Last full-tested revision remains W324; W331 is focused qualification only.
 
-**Next:** separately qualify the entire source-bound 105-parameter family under
-both native junction groups, with two declared finite-difference steps and a
-bounded derivative-only observation. Retain raw/corrected comparisons, exact
-source/scattering state and packing restoration. Keep all named outer phosphate
-anchors fixed. No finite fitting or selection before the native derivative gate.
+**W332 native derivative gate passes:** all 105 mixed parameters agree at both
+predeclared steps (210 comparisons); maximum error 0.000114981 against a 0.001
+absolute tolerance. Both groups count all 428 full gradients. Exact baseline,
+source/scattering state, packing and hooks restore; selection stays unchanged.
+A tightened callback limit refuses another call without native evaluation.
+The maximum probe is 0.0001 Å; no fit or finite candidate. Raw plane forces fail
+18 comparisons. [Evidence and limits](topostitch-periodic.md#w332--qualify-all-mixed-parameters-under-both-native-junctions).
+
+**Next:** inspect the saved mixed-force response and explicit attachment geometry
+for a local torsion-improving accommodation direction, coordinated with Rowan.
+Separate a useful geometric direction from merely stretching base/sugar or outer
+joins before another fit. Keep the 73/789 partition and both image connections.
+Any finite trial needs predeclared limits, returned native geometry and the usual
+refinement/recovery gates; derivative correctness alone is not a repair.
 
 W315's stopping decision still applies before any new fit: seek discriminating
 spatial density or independent geometry support. Keep both held stacked neighbours,
@@ -206,6 +215,8 @@ Use **NASolve** as the local anchor for `branch-artifacts/willow/` and the share
 GitHub workspace as the anchor for **ScienceCheckouts**. These ignored artifacts
 remain local; this handoff is not permission to publish models or observations.
 
+- W332 full mixed native derivatives: `w332-partitioned-native-derivatives/validation.json`;
+  105 parameters, 210 differences, 428 full gradients, 546 cold checks; no fit.
 - W331 installed arithmetic: `w331-partitioned-motion/validation.json`;
   233 source/installed checks each, smoke 164 plus six subtests; no native motion.
 - W330 source-bound accommodation: `w330-four-residue-accommodation/validation.json`;

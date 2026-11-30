@@ -41,8 +41,10 @@ own qualification.
 module. Existing six-parameter `NativeMaskedObjective.evaluate_motion` and
 `run_native_motion_trial` continue to require `TaperedMotion` and refuse the new
 type. No native worker, saved request, CLI, artifact schema, optimizer, dependency
-or default changes. The next gate is source-specific native derivative checking
-with both registered connections active, before a bounded finite trial.
+or default changes. W332 subsequently qualifies all 105 parameters of the specific W330 partition
+at its exact starting source with both registered connections active. This does
+not widen native admission or qualify displaced points; a bounded finite trial
+and returned chemical geometry remain separate gates.
 
 **Evidence:** independent finite differences cover every mixed parameter at zero
 and nonzero rotation, with two explicit crystal-image contacts and a held atom.

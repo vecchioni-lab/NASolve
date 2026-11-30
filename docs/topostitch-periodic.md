@@ -17635,3 +17635,60 @@ sizes. Exact fixed atoms, state, plane definitions, image bonds and packing
 restoration remain required. W329's two infinitesimal rigid modes do not qualify
 all 105 new parameters. No finite repair, chemical acceptance or diffraction
 support follows from W331's mathematical tests.
+
+
+## W332 — Qualify all mixed parameters under both native junctions
+
+**Complete native diagnostic preflight, 30 November 2026; no fitting.**
+The installed W331 arithmetic is bound to W330's exact source partition:
+42 paired base/C1′ core atoms in two proper rigid bodies, 31 flexible atoms,
+nine additional held outer phosphate atoms and 780 outside held atoms.
+Both rigid bodies are parameterized in the shared source ASU Cartesian frame;
+the native objective retains their explicit crystal contacts and image gradients.
+No monomer, pairing or stacking definition changes.
+
+Every one of the **105 parameters** is checked at two predeclared scales:
+rotation-vector components at **0.001°/0.0005°**, all translation/Cartesian
+components at **10⁻⁴/10⁻⁵ Å**. The absolute derivative tolerance remains
+**0.001 native target units per parameter unit**. This is a derivative test,
+not 105 independently relaxed coordinates or a parameter sweep.
+
+All **210 comparisons pass**. The worst corrected discrepancy is
+**0.0001149813665**, for A8 DC C4′ z at 10⁻⁴ Å. The raw plane force fails
+18 comparisons, with maximum discrepancy **6.67515244**. Each probe preserves
+all rigid-core internal distances within 10⁻¹⁰ Å and all 789 fixed atoms exactly.
+Maximum atom displacement is **0.0001 Å**. This establishes initial-point force
+consistency for the stated family, not chemical acceptability after a large move.
+
+**Execution:** a fresh unselected diagnostic round014 uses the existing frozen
+V12 owner and trusted observation phase under Phenix **2.2.1-6174**. Exactly
+**428 complete gradients** are counted by each registered connection, below the
+440-call cap. The native observation completes in **61.51 seconds**, within the
+300-second, one-CPU bound. Baseline geometry target and full saved gradient match
+W310 exactly; source/model/scattering state, static geometry and packing restore.
+The 1,785 work/124 free reflection assignments and selected checkpoint are unchanged.
+The observer's counters include its probe calls; the ordinary phase count of one
+is reported separately rather than confused with the full count.
+
+After those prescribed evaluations, a tightened limit of 428 refuses one further
+callback before any native call, with unchanged counters. This exercises budget
+refusal without deliberately exhausting the original 440-call allowance. Existing
+process ownership provides the deadline; no detached worker or production
+phosphate receipt remains. Earlier W310 rounds and the original W304 dataset
+remain byte-identical.
+
+**Cold validation:** 546 explicit checks recompute every saved finite difference,
+check both step sets and parameter units, source/partition/runner hashes, actual
+counts, core geometry and restoration. The local NASolve anchor
+`branch-artifacts/willow/w332-partitioned-native-derivatives/` holds criteria,
+`derivatives.json`, full launch/process receipts, restoration/completion,
+`cold-check.json` and `validation.json`. Producers remain under the usual ignored
+runners directory. No new runtime implementation, repeated suite/install or
+committed raw scientific data.
+
+**Next discriminator:** use the saved complete mixed-force vector and explicit
+geometric responses to distinguish torsion-improving accommodation from stretching
+base/sugar or outer phosphate attachments. Agree the bounded scope with Rowan.
+No finite trial is authorized by a derivative pass alone: retain declared
+movement/evaluation limits, returned native chemical/packing observations and
+ordinary matched refinement before any scientific selection.

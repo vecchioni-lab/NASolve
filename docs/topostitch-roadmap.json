@@ -237,7 +237,7 @@
         "Native controls demonstrate recovery in scoped canonical models, with separate noiseless and experimental-data evidence. Geometry, packing and diffraction outcomes remain mixed. Larger-displacement and collective warm-start diagnostics do not establish a general accepted end repair.",
         "Local receiving supports separately qualified six-atom, coupled-sugar and endpoint-base scopes. W297 released endpoint bases while holding their partners, improving pair tilt but leaving stacking/map tradeoffs. This is not qualification of whole paired-junction motion.",
         "W229 prevents automatic expansion of the current interior window; W231 distinguishes crossover connectivity from ordinary stacking. W291 already exposes declared window scope. Do not invent chemical overhangs, relax protected/route guards or add another window inspector.",
-        "W325 binds two proposed moving pairs (82 atoms), four held paired neighbours and both crystal operators to the exact W300 source. All 780 other atoms remain held; original stack-declaration asymmetry is retained. Zero-motion ownership checks pass, but no candidate, native fit or geometric feasibility is claimed. W326 carries the named scope through genuine W300-to-W304 descent and authenticates the existing W310 child capture; all six pair planes, six literal stacks and both image connections survive. W327 distinguishes two infinitesimal rigid-pair directions: both preserve the central junction geometry but trade off partner-backbone attachment and stacking. Neither direction dominates; internal accommodation remains open. W328 reuses the saved complete gradient: a common pair rotation is predicted downhill at fixed epsilon, whereas relative rotation is uphill. W329 freshly qualifies exactly those two local directions with both native junctions active; the corrected force passes, whereas the raw plane force fails. This is a derivative qualification, not a finite repair. W330 narrows the proposed accommodation to paired base/C1 rigid cores plus31 flexible backbone atoms, holding nine additional outer phosphate atoms; all covalent and sugar/stack obligations are recorded. W331 implements only its reusable mixed-coordinate arithmetic, with explicit source/order/cap checks and analytical pullback; native movement admission remains open.",
+        "W325 binds two proposed moving pairs (82 atoms), four held paired neighbours and both crystal operators to the exact W300 source. All 780 other atoms remain held; original stack-declaration asymmetry is retained. Zero-motion ownership checks pass, but no candidate, native fit or geometric feasibility is claimed. W326 carries the named scope through genuine W300-to-W304 descent and authenticates the existing W310 child capture; all six pair planes, six literal stacks and both image connections survive. W327 distinguishes two infinitesimal rigid-pair directions: both preserve the central junction geometry but trade off partner-backbone attachment and stacking. Neither direction dominates; internal accommodation remains open. W328 reuses the saved complete gradient: a common pair rotation is predicted downhill at fixed epsilon, whereas relative rotation is uphill. W329 freshly qualifies exactly those two local directions with both native junctions active; the corrected force passes, whereas the raw plane force fails. This is a derivative qualification, not a finite repair. W330 narrows the proposed accommodation to paired base/C1 rigid cores plus31 flexible backbone atoms, holding nine additional outer phosphate atoms; all covalent and sugar/stack obligations are recorded. W331 implements only its reusable mixed-coordinate arithmetic, with explicit source/order/cap checks and analytical pullback; native movement admission remains open. W332 qualifies all105 mixed parameters at the exact source under both native image groups;210 derivative comparisons pass with state/packing restoration. No finite trial or chemical acceptance follows.",
         "The detailed earlier progression and numeric controls remain in the evidence entries below and the [preceding S04 ledger](https://github.com/vecchioni-lab/NASolve/blob/e4d44eb6c8bb827f5736fe645fc8d3b5aebf9760/docs/topostitch-roadmap.json). This summary changes navigation, not those scientific results or acceptance gates."
       ],
       "acceptance": [
@@ -246,7 +246,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "Qualify all105 parameters of the source-bound W330 partition under both registered native junctions in a fresh derivative-only diagnostic. Predeclare two step sizes, tolerance and full-gradient/process budgets with Rowan. Preserve raw/corrected force distinctions, held phosphates, complete state and packing restoration. No optimizer, finite trial or scientific selection follows merely from arithmetic tests.",
+      "next_action": "Before a finite trial, use W332 saved gradients and explicit geometric responses to distinguish torsion-improving accommodation from base/sugar or outer-attachment strain. Coordinate a bounded discriminator with Rowan; retain the73/789 partition and both image groups. Any later fit needs declared target, displacement/evaluation limits, returned native geometry and ordinary refinement gates; no W315 repetition by changed label.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -358,14 +358,15 @@
         "E_SAVED_PAIRED_GRADIENT",
         "E_COUPLED_PAIR_DERIVATIVES",
         "E_FOUR_RESIDUE_ACCOMMODATION",
-        "E_PARTITIONED_MOTION_ARITHMETIC"
+        "E_PARTITIONED_MOTION_ARITHMETIC",
+        "E_PARTITIONED_NATIVE_DERIVATIVES"
       ],
       "last_audit": {
         "date": "2026-11-30",
-        "human_update": 331,
+        "human_update": 332,
         "code_commit": "638e6c3fbf791197572e0b4443c28591f87635e9",
-        "reviewer": "Linden, implementation scope coordinated with Rowan",
-        "scope": "Additive arithmetic, independent periodic derivatives, unchanged old interfaces and relocated installation; not native repair"
+        "reviewer": "Linden, full105 check scoped with Rowan",
+        "scope": "Complete native derivatives at one source;428 evaluations, no optimization or model selection"
       }
     },
     {
@@ -11334,6 +11335,23 @@
           "size": 6354
         }
       ]
+    },
+    "E_PARTITIONED_NATIVE_DERIVATIVES": {
+      "kind": "All105 mixed-coordinate native derivative qualification",
+      "date": "2026-11-30",
+      "human_update": 332,
+      "code_commit": "638e6c3fbf791197572e0b4443c28591f87635e9",
+      "reference": "docs/topostitch-periodic.md#w332--qualify-all-mixed-parameters-under-both-native-junctions",
+      "result": "All105 parameters pass both predeclared step sizes:210 derivatives, maximum corrected error0.000114981 atA8 C4-prime z, below0.001. Exactly428 full gradients in both image groups,61.51s. Maximum probe0.0001 \u00c5. Raw force fails18 comparisons. State/source/packing/hooks/selection restore; tightened callback limit refuses without another native call.546 cold checks.",
+      "limitation": "Complete derivative-only native preflight at one source, not a finite fit or displaced-point qualification. No chemical/density/packing acceptance or selected model. Original440-call cap not deliberately exhausted; refusal exercised with tightened428 limit.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w332-partitioned-native-derivatives/validation.json",
+          "sha256": "75f35910eed332f47787b96e062e1b080c33df6402c8f998b72ba01cf1bdb31d",
+          "size": 28967
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -11515,8 +11533,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 331,
-    "next": 332,
+    "current": 332,
+    "next": 333,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -13310,6 +13328,12 @@
       {
         "number": 331,
         "title": "Install bounded mixed rigid and flexible coordinate arithmetic",
+        "state": "RECORDED",
+        "code_commit": "638e6c3fbf791197572e0b4443c28591f87635e9"
+      },
+      {
+        "number": 332,
+        "title": "Qualify every mixed coordinate under both registered native connections",
         "state": "RECORDED",
         "code_commit": "638e6c3fbf791197572e0b4443c28591f87635e9"
       }
