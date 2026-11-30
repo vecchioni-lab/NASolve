@@ -620,16 +620,86 @@ Python environment; no Phenix refinement worker is executed. The four-file
 duplicated. All 1,167 runtime/test pins remain at the full-tested source; only
 private evidence and documentation change, so no full suite is repeated.
 
-**Next boundary:** use the existing source-defined partitioned-motion owner
-for a rigid base/C1′ core and flexible sugar/backbone. Explicitly bind every
-connection to held atoms and qualify the current metal-site native context;
-the W331 owner and W336 phosphate-only feasibility result do not themselves
-admit an Alder fit. Keep donor approach, glycosidic geometry, sugar handedness,
-both strand joins and neighbouring stacking as separate measured criteria.
-Current native DT/DF, Hg(II), both crystal links and original experiment remain
-explicit. A01 is partial and A02 quantitative f″ remains gated. No runtime,
-schema, default or migration change; no new chemical-state transition or
-unchanged refinement is queued.
+### Matched flexible-sugar accommodation
+
+The next comparison now allows the sugar/backbone to accommodate the prescribed
+base opening. The source graph selects the complete nine-atom DT base plus
+C1′ as a rigid core. N3 is the exact rotation origin and is excluded from the
+nine moving core atoms; translation stays zero. No atom is snapped back after
+rotation. The ten remaining B4 atoms supply 30 flexible Cartesian parameters.
+All **840** other coordinates, including Hg, both donors and both crystal-link
+endpoints, remain exact. This reuses the pinned W334 `PartitionedMotion`
+arithmetic (401-file manifest), without importing its phosphate-only native
+qualification as metal-site authority.
+
+**Methods.** Two SLSQP geometry-only optimizations use the predeclared **0/+9°**
+core orientations. The complete current Phenix geometry and both image-force
+owners stay active. Two equality constraints preserve the measured outgoing
+source bond lengths; the C1′–N1 bond stays rigid. All four flexible-to-core/held
+covalent connections are inventoried. The original native targets and weights
+are unchanged. Each flexible Cartesian component is bounded by
+0.95×1.5/√3 Å, a conservative box inside the existing displacement cap. One
+constant divisor of 100 conditions the complete raw geometry objective; no
+relative family weights or variable normalization are introduced. The saved
+work likelihood is observed at each pose with exact source masks/scales/MLHL
+core, and is never optimized or used to select an angle.
+
+| Prescribed base orientation | Hg···O4 (Å) | Δ raw geometry | Δ work MLHL, FFT | Active Cartesian bounds |
+| --- | ---: | ---: | ---: | ---: |
+| Saved source | 1.780 | 0 | 0 | — |
+| 0° with flexible sugar | 1.780 | −61.963 | +0.003159 | 2 |
+| +9° with flexible sugar | 2.081 | +35.914 | +0.003479 | 0 |
+
+Both controls converge: **53/51** iterations and **105/99** objective calls for
+0/+9°. The positive opening removes 2940.736 raw units from its initially
+strained sugar configuration. Both source outgoing lengths remain within
+6.96×10⁻¹³ Å, C1′–N1 stays **1.471 Å**, and all four recorded chirality signs
+survive. The +9° maximum movement is **0.962 Å**. Native direct-summation work
+changes are +0.003165/+0.003481. The +9° minus 0° FFT difference is +0.000320;
+no statistical significance is assigned. The 0° box boundary prevents treating
+that control as an unrestricted optimum.
+
+Length accommodation is now demonstrated, but geometry and diffraction are
+not accepted. The +9° C4–N3–Hg approach is **85.07°**, incoming O3′–P–O5′
+**115.51°** against its existing **104°** target, and B3 C2′···B4 O5′ is
+**2.737 Å** against the native **3.440 Å** ordinary nonbonded threshold.
+Raw nonbonded cost rises 14.812 despite clearing the Hg oxygen contact.
+Neighbouring-base centroid/plane observations remain separate from the native
+geometry totals. The source DF geometry and all held neighbouring residues
+are outside this repair scope.
+
+**Validation and storage.** Phenix **2.2.1-6174**, one owned **74.96 s** process,
+stopped with full source/scattering/callback restoration. Six **sampled** native
+directional derivatives qualify selected core/flexible directions, not every
+possible flexible variable. All **225** poses cold-reconstruct exactly in the
+native model cell and independently agree with Rodrigues rotations. An altered
+parameter record refuses; the source-only partition check also rejects a
+translated core with held N3. Both registered image-gradient owners run
+**208** times. Exact source Fcalc/MLHL and Rwork/Rfree replay succeeds; raw
+bond/angle changes independently reconstruct from retained native terms.
+There are **451** probe likelihood calls plus two source replay calls, zero
+native diffraction-refinement cycles, and two private geometry optimizations.
+
+Methods **A1099–A1108** and `flexible-sugar-01/` retain the contract, prospective
+plan, exact command/process, compact parameters/displacements, source-pinned
+native inventories, cold geometry and full-model packing observations. Native
+evidence is about **4.2 MB** before presentation files. The four-file **330 kB**
+appendix is `ScienceCheckouts/Hazel/2026-11-30_ft-Hg-frozen-score/flexible-sugar.html`
+with **18** checked links; the twelve preceding files remain unchanged.
+There are no new model/map exports or dataset copies. Full-precision feasibility
+does not establish rounded-PDB preservation; any exported-model handoff must
+separately check the written Hg/N3 positions, lengths, contact and handedness.
+All 1,167 product runtime/test pins remain unchanged from the full-tested source;
+no full suite is repeated for this private scientific diagnostic.
+
+**Next boundary:** audit the historical coupled donor/approach-restraint controls
+against the current source chemistry before defining a distinct pair/flank
+proposal. Preserve the qualified source experiment, native DT/DF, Hg(II), both
+crystal links and chemical-state authority. The remaining donor approach,
+junction angle and neighbouring contacts must guide the proposal rather than
+an unchanged full-model retry. A01 is partial and A02 quantitative f″ remains
+gated. No product runtime, schema, default or migration change; no new chemical
+state or selected endpoint follows.
 
 ### Delivery qualification and reproducibility
 

@@ -8,6 +8,18 @@ repository history.
 
 ## [Unreleased]
 
+### Qualify a bounded flexible-sugar placement comparison
+
+- Reuse explicit rigid-core/Cartesian motion to compare two prescribed thymine
+  orientations with ten flexible sugar/backbone atoms. Both source strand-link
+  lengths, the base–sugar attachment, held donors/Hg and recorded handedness
+  survive the geometry-only relaxations; the opening no longer requires the
+  large rigid-flank backbone strain.
+- Keep worse frozen diffraction scores, remaining contacts/angles and the
+  bounded control visible. Retain sampled native derivatives, exact cold poses,
+  complete restoration and a compact editable report. No accepted model,
+  exported coordinates, f″ result, product runtime or schema/default change.
+
 ### Bound intact-nucleotide placement with both backbone links closed
 
 - Preserve both actual strand-link lengths while rotating the intact thymine

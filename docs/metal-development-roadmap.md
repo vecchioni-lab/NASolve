@@ -150,13 +150,19 @@ The 0.88 MB matched-map checkout is `ScienceCheckouts/Hazel/2026-11-30_ft-starti
    high-precision points and two altered-record refusals pass; zero native
    scores/fits. The finite closed pose also distorts a junction angle. This
    source-specific numerical bound does not exclude flexible sugar/backbone.
-   Next qualify an explicit rigid base/C1′ core plus flexible sugar/backbone
-   through the existing partitioned-motion owner. Bind every flexible-to-held
-   connection; assess glycosidic attachment, both strand joins, chirality, donor
-   approach and neighbouring stacking separately. Existing phosphate-only
-   evidence does not qualify this current metal-site native context. No finer
-   rigid grid, weaker chemical restraint, new chemical-state transition or
-   unchanged refinement is queued.
+   The explicit rigid base/C1′ and ten-flexible-atom comparison now completes
+   in the current native context. Both prescribed 0/+9° geometry relaxations
+   preserve the four core/held connections, source outgoing lengths and recorded
+   handedness. The +9° opening reaches 2.081 Å with 0.962 Å maximum movement,
+   no active parameter bound and +35.9 raw geometry. Frozen work MLHL still
+   worsens +0.003479 (0° control +0.003159, two active bounds). Six sampled
+   derivatives, all 225 cold poses and full restoration pass in 74.96 s.
+   Next audit prior coupled donor/approach-restraint controls before declaring
+   a distinct current-chemistry pair/flank proposal. Remaining donor approach,
+   incoming phosphate angle and neighbouring sugar contact must be explicit.
+   This full-precision feasibility result is not an accepted model; any written
+   model needs a separate rounded-coordinate readback. No finer rigid grid,
+   weaker chemistry, new chemical-state transition or unchanged fit is queued.
    Consult the topology owner before changing a shared receiver. This private
    diagnostic does not broaden ordinary mixed-group-B admission. Older
    six-atom fixed-B receivers are different controls. Keep native FFT and

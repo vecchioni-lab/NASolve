@@ -144,14 +144,28 @@ pose and remains preserved. There are zero native scores/fits. The enclosure
 uses declared rounding padding, not a formally certified interval library; its
 scope is this source, rigid B4, fixed anchors/donors and the 1.5 Å movement cap.
 
-**Next science boundary:** compare an explicit rigid base/C1′ core with flexible
-sugar/backbone using the existing partitioned-motion owner. Bind all connections
-to held atoms; inspect glycosidic attachment, both strand joins, chirality, donor
-approach and adjacent stacking separately. Willow's phosphate demonstration is
-not native admission for this metal context. This is a bounded feasibility
-comparison, not a new generalized constructor or accepted seed. No larger/finer
-rigid grid, weaker chemical restraint, unchanged fit, new chemical state or f″
-run is queued. Coordinate shared ownership before software changes.
+**The matched flexible-sugar control now completes.** The source-defined DT
+base/C1′ core is held at 0/+9° about exact N3, with zero translation and no
+post-hoc coordinate snapping. Ten other B4 atoms relax against complete native
+geometry under both outgoing source-length constraints. At +9°, Hg···O4 is
+2.081 Å, C1′–N1 remains 1.471 Å and all four recorded chirality signs survive.
+Maximum movement is 0.962 Å with no active box bound; raw geometry is +35.914
+relative to the source. The matched 0° control gives −61.963 but reaches two
+Cartesian bounds. Both frozen work scores worsen: +0.003479/+0.003159 for
+9°/0°, with native direct summation agreeing. Six sampled native directional
+checks, 225 exact cold poses, independent Rodrigues comparisons and complete
+restoration pass. The owned process stops after 74.96 s; two geometry-only
+optimizations converge in 51/53 iterations. No product/native admission is
+inferred from Willow's separate phosphate result.
+
+**Next science boundary:** audit the recorded coupled donor/approach-restraint
+controls against the current chemistry before defining a distinct pair/flank
+proposal. The +9° donor approach is still 85.1°, the incoming phosphate angle
+115.5° against its 104° target, and a neighbouring-sugar contact is 2.737 Å
+against its native 3.440 Å threshold. This is full-precision construction
+feasibility, not an accepted seed. Any exported model needs its own rounded
+readback. No unchanged whole-model fit, finer rigid grid, weaker chemistry,
+new chemical state or f″ run is queued. Coordinate shared ownership first.
 Methods A1050/A1051 and `history-scope-01/` record the cold audit and Cedar cross-reference;
 the [receiving descriptor](metal-ordinary-receiving.md#historical-receiver-and-chemical-context-audit)
 retains the detailed limits and reader corrections.
@@ -174,6 +188,13 @@ links to that same folder, preserving all eight previous files. Methods
 A1090–A1096 and `rigid-closure-01/` / `rigid-closure-02/` retain the stopped
 attempt, complete numerical enclosure, independent cold checks and editable
 figure. No model/map copies or new checkout directory were created.
+The `flexible-sugar.html` appendix adds **330 kB**, four files and **18** checked
+links, preserving the twelve earlier files. Methods A1099–A1108 and
+`flexible-sugar-01/` retain the source partition, sampled force qualification,
+two native geometry controls, independent cold review and packing observations.
+The native evidence occupies about **4.2 MB** before presentation files; no
+new model/map output or dataset copies. Original inputs and selected postmr
+checkpoint remain unchanged.
 
 The optional diagnostic boundary is now qualified separately: six small native
 tests cover native-array conversion and six early/late restoration scenarios.

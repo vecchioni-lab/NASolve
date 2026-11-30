@@ -52,10 +52,17 @@ enclosure is below 1.900 Å Hg···O4, short of the native 2.016 Å threshold. 
 illustrated closed pose reaches only 1.816 Å and still distorts a junction angle.
 All 334 interval leaves are covered; 1,002 independent 55-digit checks and two
 altered-record refusals pass. This is a conservatively padded numerical bound,
-not a formally certified interval proof or a new native score. Next compare an
-explicit rigid base/C1′ core with flexible sugar/backbone, qualifying all held
-attachments, chirality, donor approach and stacking in the current metal context.
-No finer rigid-motion grid, unchanged fit or chemical-state change is queued.
+not a formally certified interval proof or a new native score. The subsequent
+matched flexible-sugar comparison now completes: ten atoms relax under the
+prescribed 0/+9° rigid base/C1′ orientations. At +9°, Hg···O4 reaches 2.081 Å
+with both joins, C1′–N1 and handedness retained, no active parameter bound and
+0.962 Å maximum movement. Raw geometry is +35.9 relative to the source, while
+frozen work MLHL worsens +0.003479; the 0° control also worsens likelihood and
+has two active bounds. Six sampled derivatives, 225 exact cold poses and full
+restoration pass in a 74.96 s owned process. Remaining donor approach, flank
+contacts and junction angles prevent acceptance. Audit the recorded coupled
+donor/approach-restraint controls before defining another receiving experiment;
+no unchanged fit, finer rigid grid or chemical-state change is queued.
 
 Public AutoRefine dispatch now reproduces the same model, geometry and numerical
 map coefficients in a second unselected child. The 68-case installed dispatch
