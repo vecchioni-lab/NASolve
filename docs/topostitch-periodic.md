@@ -17758,3 +17758,95 @@ criteria, `analysis.json`, cold readback and `validation.json`; producers are in
 the ignored runners directory. All values are tied to this exact W304 source and
 its native definitions. The existing W331 source/install and W332 force evidence
 remain valid; no repeated suite or installation for this read-only diagnostic.
+
+
+## W334 — Measure the cost of a finite five-degree turn
+
+**Purpose and behavior:** turn the W333 first-order direction into one finite,
+inspectable structure and test its returned forces. Previously only local
+infinitesimal mixed-coordinate probes were qualified. A new additive scalar
+continuation now reaches one declared measurement on a caller-supplied fixed ray.
+It does not choose an alternative direction, minimize energy or authorize native
+movement/adoption. No CLI, schema, dependency or existing worker changes.
+
+**Methods:** retain the exact W304 source, W330 73-mobile/789-fixed partition,
+both registered image connections and W333 bond-preserving maximum-epsilon ray.
+Use `continue_partitioned_ray` with continuous unwrapped epsilon change, target
++5°, scale bracket [0, 0.1], 32-measurement budget, 10⁻⁶° target tolerance and
+0.1 Å atom cap. The bounded Brent solver reaches scale 0.04822939186318422 in
+nine measurements. The output repeats its endpoint and source measurement to
+check callback stability. Missing brackets, budget exhaustion or unstable values
+return no endpoint. This is a **finite displacement**, not geometry optimization.
+
+| Quantity | W304 source | Full-precision +5° construction |
+| --- | ---: | ---: |
+| Epsilon | 46.26248° | 51.26248° |
+| D7 O3′–image C8 P bond | 1.641364 Å | 1.641928 Å |
+| D7 O3′–C3′–C2′ angle; ideal 109.4° | 115.70897° | 118.17863° |
+| Complete native geometry target | 6243.85729 | 6254.29410 |
+| Nonbonded target | 1409.49637 | 1410.01260 |
+
+The largest atom moves 0.035723 Å; all 789 held atoms are exact. All 94 recorded
+same-image covalent distances change by at most 0.000999 Å. All twelve signed
+sugar centres retain their source-relative signs. The two rigid paired cores
+preserve their internal geometry, including existing defects. Six neighbouring
+stack-plane angles change by at most 0.008025°. Opposite-strand A16 and A8 move
+at most 0.000309 Å and 0.000000941 Å, respectively. The other registered B7→B1
+junction is exactly unchanged. At D7→C8, zeta changes 143.44864°→140.76618° and
+alpha 135.42562°→134.08517°; preserving the whole junction was not claimed.
+
+No new positive directed nonbonded contact appears among the same 8,069 pair
+records. Sixty-three existing positive contacts worsen and 38 improve; this is
+an inventory observation, not packing acceptance. The native geometry penalty
+rises by 10.43681, including increased sugar-angle and chirality penalties.
+The main local angle opens by 2.46966°, farther from its native ideal. That is
+the specific recovery problem exposed by this construction.
+
+**Returned-force qualification:** complete Phenix 2.2.1-6174 diagnostic preflight,
+not refinement. All 105 parameters pass independent differences at both declared
+steps: 210 comparisons, worst corrected error 0.000114984 versus 0.001 tolerance.
+Raw plane forces still fail 18 comparisons (maximum error 6.68045). Both image
+groups count exactly 432 complete gradient calls within a 450-call/300-second
+bound; execution takes 59.97 s. The original source, scattering state, request,
+selection, native hooks and packing restore exactly. A tightened 432-call limit
+refuses another callback without evaluation; the original 450 cap was not
+exhausted deliberately. Cold readback passes 549 checks.
+
+**Runtime validation:** implementation `4c2fe535268f4441f6cb035f891817f75b45cf8d`.
+Eight new regressions fail before implementation by missing-function import.
+With `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src`, affected tests are:
+
+```text
+/private/tmp/linden-w322/env/bin/python -m pytest -q -p no:cacheprovider tests/test_topostitch_partitioned_motion.py tests/test_topostitch_mask.py tests/test_topostitch_transport.py tests/test_topostitch_trial.py --basetemp=/private/tmp/linden-w334-affected-final
+/private/tmp/linden-w322/env/bin/python scripts/run_tests.py smoke --junitxml=/private/tmp/linden-w334/smoke.xml
+```
+
+They pass 241 tests in 0.80 s and 164 tests plus six subtests in 9.11 s. Build
+an offline wheel with `pip wheel --no-deps --no-build-isolation`, install with
+`pip install --no-deps --target`, relocate it and remove its build-source tree.
+The same affected panel from the relocated installation passes 241 in 0.79 s;
+all 401 package hashes match source, all 400 pre-W331 files retain their bytes,
+six command help probes and `pip check` pass. Dependencies are the already
+qualified host environment, not a fresh network resolution. Last full-tested
+revision remains W324 `5b968e0b27c51e5b6cccf542a32e2ded34abd0cb`; no unfiltered
+suite repeated for this isolated arithmetic addition. Full qualification remains
+required before integration/release. Native old interfaces still refuse the
+mixed motion type; this local runner does not widen their admission policy.
+
+**Artifacts and limits:** NASolve anchor
+`branch-artifacts/willow/w334-plus5-continuation/` retains predeclared criteria,
+`unrefined-plus5.pdb`, full-precision construction, returned derivatives, original
+proxy scalar cost readback, packing, source/installation receipts and
+`validation.json`. Native forces apply to the full-precision endpoint only.
+The PDB's rounded epsilon change is 5.010325°; its source refinement headers
+are retained historical provenance, not a new Rwork/Rfree result. The original
+capture authenticates reused proxy definitions, not an independently interpreted
+candidate. The editable `finite-cost.svg` compares the measured torsion and
+sugar-angle cost without exaggerating coordinate movement. Generated models,
+reflections, force arrays and figures remain local and excluded from Git.
+
+**Pipeline decision:** the +5° seed does not meet W315's earlier 35° useful-repair
+criterion or close S04. With Rowan, next evaluate one fixed-window recovery
+direction at this endpoint, preserving gained epsilon to first order. State its
+rank/conditioning, donor-angle response and native force slope before any fit.
+No weakening chemical restraints, automatic expansion or scientific adoption.

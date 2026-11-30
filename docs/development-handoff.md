@@ -83,13 +83,24 @@ impossibility. 238 primary and 123 cold checks pass, including 24,465 independen
 scalar derivative comparisons; no native calls or finite model.
 [Scientific interpretation](topostitch-periodic.md#w333--distinguish-torsion-motion-from-angle-strain).
 
-**Next:** agree a source-supported angle-accommodation/continuation experiment
-with Rowan before another finite fit. Keep this partition, both image groups,
-native chemical restraints and all returned hand/stack/contact/diffraction gates.
-State which poor sugar/junction angles may recover and what useful torsion
-progress would distinguish it from W315. Do not freeze every flawed source angle,
-silently weaken restraints or widen the window. Reuse the existing force and
-response evidence rather than rerunning it.
+**W334 finite seed, not repair:** one fixed W333 direction reaches epsilon +5°
+(maximum atom displacement 0.035723 Å). All 105 returned native derivatives
+pass both steps; 432 calls per image group, 59.97 s, 549 cold checks. The image
+bond changes only 0.000563 Å, all 12 sugar signs survive, the other junction
+is fixed, and no new positive contact appears. But D7 O3′–C3′–C2′ worsens
+115.709° → 118.179° (ideal 109.4°); native geometry target rises by 10.4368.
+The new scalar-continuation API passes 241 source and 241 relocated-installed
+tests, plus 164 smoke tests and six subtests; all 400 pre-W331 files are unchanged.
+No geometry minimization, diffraction refinement or adoption. The written PDB
+rounds epsilon progress to 5.0103° and retains historical source headers.
+[Methods, cost and qualified installation](topostitch-periodic.md#w334--measure-the-cost-of-a-finite-five-degree-turn).
+
+**Next, agreed with Rowan:** at this returned point, evaluate one bounded recovery
+direction while preserving gained epsilon to first order. State the constraint
+rank/conditioning, donor-angle response and native target slope before further
+fitting. Keep the same 73/789 scope, both image groups and native restraints.
+If the fixed window cannot help, record that stopping result. A constrained
+optimizer, wider window and ordinary recovery remain separate decisions.
 
 W315's stopping decision still applies before any new fit: seek discriminating
 spatial density or independent geometry support. Keep both held stacked neighbours,
@@ -179,6 +190,8 @@ Use **NASolve** as the local anchor for `branch-artifacts/willow/` and the share
 GitHub workspace as the anchor for **ScienceCheckouts**. These ignored artifacts
 remain local; this handoff is not permission to publish models or observations.
 
+- W334 finite +5° continuation: `w334-plus5-continuation/validation.json`;
+  returned forces pass; donor sugar strain increases, no accepted repair.
 - W333 local accommodation: `w333-local-accommodation/validation.json`;
   two fixed comparisons, local rank/strain evidence only.
 - W332 full mixed native derivatives: `w332-partitioned-native-derivatives/validation.json`;

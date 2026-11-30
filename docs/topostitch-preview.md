@@ -43,8 +43,8 @@ module. Existing six-parameter `NativeMaskedObjective.evaluate_motion` and
 type. No native worker, saved request, CLI, artifact schema, optimizer, dependency
 or default changes. W332 subsequently qualifies all 105 parameters of the specific W330 partition
 at its exact starting source with both registered connections active. This does
-not widen native admission or qualify displaced points; a bounded finite trial
-and returned chemical geometry remain separate gates.
+not widen native admission. W334 separately checks one full-precision displaced
+endpoint; finite chemical recovery remains a separate gate.
 
 **Evidence:** independent finite differences cover every mixed parameter at zero
 and nonzero rotation, with two explicit crystal-image contacts and a held atom.
@@ -72,6 +72,14 @@ returned derivatives, full/written chemical geometry, contacts and refinement
 remain separate scientific gates. Existing six-parameter native admission stays
 unchanged. Tests cover a nonlinear rigid rotation, explicit flexible motion,
 budget/bracket failures, repeated-measurement consistency and cap refusal.
+
+The first source-specific use advances epsilon exactly +5° along W333's fixed
+tangent, then checks all 105 native derivatives at the returned full-precision
+point. That endpoint passes derivative tests but increases an already strained
+sugar angle. It is an unrefined construction, not an optimized or accepted model.
+The written PDB's +5.0103° includes coordinate rounding. The runtime panel passes
+241 tests in source and relocated installation; smoke passes 164 plus six subtests.
+[Scientific result and exact validation](topostitch-periodic.md#w334--measure-the-cost-of-a-finite-five-degree-turn).
 
 ## Release the two endpoint bases (W297)
 

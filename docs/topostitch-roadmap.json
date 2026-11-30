@@ -237,7 +237,7 @@
         "Native controls demonstrate recovery in scoped canonical models, with separate noiseless and experimental-data evidence. Geometry, packing and diffraction outcomes remain mixed. Larger-displacement and collective warm-start diagnostics do not establish a general accepted end repair.",
         "Local receiving supports separately qualified six-atom, coupled-sugar and endpoint-base scopes. W297 released endpoint bases while holding their partners, improving pair tilt but leaving stacking/map tradeoffs. This is not qualification of whole paired-junction motion.",
         "W229 prevents automatic expansion of the current interior window; W231 distinguishes crossover connectivity from ordinary stacking. W291 already exposes declared window scope. Do not invent chemical overhangs, relax protected/route guards or add another window inspector.",
-        "W325 binds two proposed moving pairs (82 atoms), four held paired neighbours and both crystal operators to the exact W300 source. All 780 other atoms remain held; original stack-declaration asymmetry is retained. Zero-motion ownership checks pass, but no candidate, native fit or geometric feasibility is claimed. W326 carries the named scope through genuine W300-to-W304 descent and authenticates the existing W310 child capture; all six pair planes, six literal stacks and both image connections survive. W327 distinguishes two infinitesimal rigid-pair directions: both preserve the central junction geometry but trade off partner-backbone attachment and stacking. Neither direction dominates; internal accommodation remains open. W328 reuses the saved complete gradient: a common pair rotation is predicted downhill at fixed epsilon, whereas relative rotation is uphill. W329 freshly qualifies exactly those two local directions with both native junctions active; the corrected force passes, whereas the raw plane force fails. This is a derivative qualification, not a finite repair. W330 narrows the proposed accommodation to paired base/C1 rigid cores plus31 flexible backbone atoms, holding nine additional outer phosphate atoms; all covalent and sugar/stack obligations are recorded. W331 implements only its reusable mixed-coordinate arithmetic, with explicit source/order/cap checks and analytical pullback; native movement admission remains open. W332 qualifies all105 mixed parameters at the exact source under both native image groups;210 derivative comparisons pass with state/packing restoration. No finite trial or chemical acceptance follows. W333 isolates the local obstacle: bond-length preservation leaves a torsion-changing tangent, but retaining every measured covalent/image angle locks the proposed region. The positive-epsilon tangent initially worsens an existing donor sugar-angle outlier and raises the native target. This supports explicit controlled angle accommodation, not another blind fit or scope expansion.",
+        "W325 binds two proposed moving pairs (82 atoms), four held paired neighbours and both crystal operators to the exact W300 source. All 780 other atoms remain held; original stack-declaration asymmetry is retained. Zero-motion ownership checks pass, but no candidate, native fit or geometric feasibility is claimed. W326 carries the named scope through genuine W300-to-W304 descent and authenticates the existing W310 child capture; all six pair planes, six literal stacks and both image connections survive. W327 distinguishes two infinitesimal rigid-pair directions: both preserve the central junction geometry but trade off partner-backbone attachment and stacking. Neither direction dominates; internal accommodation remains open. W328 reuses the saved complete gradient: a common pair rotation is predicted downhill at fixed epsilon, whereas relative rotation is uphill. W329 freshly qualifies exactly those two local directions with both native junctions active; the corrected force passes, whereas the raw plane force fails. This is a derivative qualification, not a finite repair. W330 narrows the proposed accommodation to paired base/C1 rigid cores plus31 flexible backbone atoms, holding nine additional outer phosphate atoms; all covalent and sugar/stack obligations are recorded. W331 implements only its reusable mixed-coordinate arithmetic, with explicit source/order/cap checks and analytical pullback; native movement admission remains open. W332 qualifies all105 mixed parameters at the exact source under both native image groups;210 derivative comparisons pass with state/packing restoration. No finite trial or chemical acceptance follows. W333 isolates the local obstacle: bond-length preservation leaves a torsion-changing tangent, but retaining every measured covalent/image angle locks the proposed region. The positive-epsilon tangent initially worsens an existing donor sugar-angle outlier and raises the native target. This supports explicit controlled angle accommodation, not another blind fit or scope expansion. W334 follows exactly that fixed tangent to a finite +5-degree epsilon endpoint and qualifies all105 returned native derivatives. Covalent changes remain below0.001A with no new positive contact, but donor sugar angle worsens by2.47 degrees. This is an unrefined construction and measured recovery target, not a repair.",
         "The detailed earlier progression and numeric controls remain in the evidence entries below and the [preceding S04 ledger](https://github.com/vecchioni-lab/NASolve/blob/e4d44eb6c8bb827f5736fe645fc8d3b5aebf9760/docs/topostitch-roadmap.json). This summary changes navigation, not those scientific results or acceptance gates."
       ],
       "acceptance": [
@@ -246,7 +246,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "Define a source-supported angle-accommodation/continuation experiment with Rowan before any finite fit. Keep the same73/789 partition, both image groups and native chemical target; record which currently poor donor sugar/junction angles may recover, useful epsilon progress, displacement/contact/hand/stack limits and ordinary refinement recovery. Do not freeze all measured flawed angles, silently weaken native restraints, expand the window or treat local nullity as global impossibility. Reuse W332 forces/W333 response instead of repeating diagnostics.",
+      "next_action": "After W334 closure, use the returned point for one fixed-window recovery-direction feasibility calculation: preserve gained epsilon to first order, state rank/conditioning and donor-angle response with native force projection. Keep73/789 scope and both image groups. No new optimizer, window expansion, weakened chemical restraints or refinement before that discriminator. Ordinary chemical/diffraction recovery and independent useful-progress criterion remain open.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -360,14 +360,15 @@
         "E_FOUR_RESIDUE_ACCOMMODATION",
         "E_PARTITIONED_MOTION_ARITHMETIC",
         "E_PARTITIONED_NATIVE_DERIVATIVES",
-        "E_LOCAL_ACCOMMODATION_TANGENT"
+        "E_LOCAL_ACCOMMODATION_TANGENT",
+        "E_FINITE_TORSION_CONTINUATION"
       ],
       "last_audit": {
         "date": "2026-11-30",
-        "human_update": 333,
-        "code_commit": "638e6c3fbf791197572e0b4443c28591f87635e9",
-        "reviewer": "Linden, two fixed comparisons scoped with Rowan",
-        "scope": "Local geometric nullspace and saved-force projection; no finite coordinate model"
+        "human_update": 334,
+        "code_commit": "4c2fe535268f4441f6cb035f891817f75b45cf8d",
+        "reviewer": "Linden, fixed scalar continuation scoped with Rowan",
+        "scope": "Finite displacement, returned105 native derivatives and chemical cost; no optimization or adoption"
       }
     },
     {
@@ -11370,6 +11371,23 @@
           "size": 8042
         }
       ]
+    },
+    "E_FINITE_TORSION_CONTINUATION": {
+      "kind": "Fixed-ray finite displacement and returned native derivative qualification",
+      "date": "2026-11-30",
+      "human_update": 334,
+      "code_commit": "4c2fe535268f4441f6cb035f891817f75b45cf8d",
+      "reference": "docs/topostitch-periodic.md#w334--measure-the-cost-of-a-finite-five-degree-turn",
+      "result": "One bounded scalar continuation reaches epsilon+5 degrees in9 measurements; maximum atom move0.035723A. Returned105 parameters pass210 native derivative comparisons;432 full gradients per image group,59.97s;549 cold checks. D7 O3-C3-C2 angle worsens115.709 to118.179 degrees, geometry target+10.4368;12 sugar signs retained,94 covalent lengths change<=0.000999A, no new positive contacts, other junction fixed. Source/install241 tests each,smoke164+6 subtests.",
+      "limitation": "Finite unrefined construction, not geometry minimization, useful35-degree repair, chemical acceptance or diffraction evidence. Original source refinement headers remain provenance, not new statistics. Written PDB epsilon change5.0103 degrees is distinct from full-precision+5. Controlled recovery remains open.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w334-plus5-continuation/validation.json",
+          "sha256": "da785a74673b22d452d90a26e8db25527b0350cfb276e685267cc23c45784c5c",
+          "size": 32769
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -11551,8 +11569,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 333,
-    "next": 334,
+    "current": 334,
+    "next": 335,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -13360,6 +13378,12 @@
         "title": "Identify angle accommodation needed for a local torsion change",
         "state": "RECORDED",
         "code_commit": "638e6c3fbf791197572e0b4443c28591f87635e9"
+      },
+      {
+        "number": 334,
+        "title": "Construct and force-check a finite five-degree torsion turn",
+        "state": "RECORDED",
+        "code_commit": "4c2fe535268f4441f6cb035f891817f75b45cf8d"
       }
     ]
   },

@@ -40,7 +40,8 @@ to check support for a particular modification. [Chemistry capability table](cif
   W332 qualifies all 105 mixed parameters at the actual native source, with both
   image groups active. W333 identifies the remaining local obstacle: preserving
   bonds allows a torsion change, but preserving all measured angles locks the
-  region. Controlled angle accommodation remains open; no finite repair or sweep.
+  region. W334 constructs and force-checks one finite +5° turn; it retains
+  covalent lengths but worsens donor sugar strain. Controlled recovery remains open.
   [Scientific boundary](topostitch-periodic.md#w323--keep-crossover-connectivity-separate-from-duplex-stacking) ·
   [Paired scope](topostitch-periodic.md#w325--bind-two-paired-bodies-and-both-held-neighbours) ·
   [Child context](topostitch-periodic.md#w326--carry-paired-context-through-the-real-refined-child) ·
