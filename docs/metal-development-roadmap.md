@@ -128,10 +128,14 @@ The 0.88 MB matched-map checkout is `ScienceCheckouts/Hazel/2026-11-30_ft-starti
    neutral/anion comparison are already recorded; routine state automation stays
    deferred. A distinct geometry-only control rotates Hg about fixed N3–N3,
    preserving both donor lengths and the bridge while opening O4 from 1.780 to
-   2.715 Å; the latter pose approaches S1 at 2.435 Å. Next qualify one bounded
-   frozen work/geometry score of this circle, retaining all DNA and non-XYZ
-   parameters. Geometry alone does not select a pose or repair the DNA.
-   No new chemical-state transition or same-recipe refinement is queued.
+   2.715 Å; the latter pose approaches S1 at 2.435 Å. The completed saved-state
+   score now shows that all eight alternative samples worsen work likelihood.
+   Native FFT and direct summation agree; the exact original state and all 24
+   poses cold-replay. No Hg-only pose is selected. Next inspect prior coupled
+   DNA controls and reuse the existing motion owner for a donor/anchor-preserving
+   base hypothesis, with explicit sugar-angle, chirality, stacking and contact
+   checks. No finer Hg-only grid, new chemical-state transition or unchanged
+   refinement is queued.
    Consult the topology owner before changing a shared receiver. This private
    diagnostic does not broaden ordinary mixed-group-B admission. Older
    six-atom fixed-B receivers are different controls. Keep native FFT and

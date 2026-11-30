@@ -94,17 +94,32 @@ opens 1.780 → 2.466 Å and Hg···S1 is 2.720 Å. The maximum-O4 pose gives
 crystal operators and a metric-bounded contact search reveal no closer image.
 These are geometry-only probes; the distorted DNA is unchanged.
 
-**Next science boundary:** qualify one bounded frozen work-diffraction and
-complete native geometry score at these declared positions, with all DNA and
-B/Q/f′/f″ protected. Do not infer a better fit from geometric clearance alone.
-No new native refinement, state change, selected endpoint or f″ run is queued.
-Coordinate shared ownership with the topology lead before software changes.
+**Frozen azimuth score complete:** the saved endpoint reproduces Fcalc, Fmodel,
+MLHL and Rwork/Rfree exactly without new masks, scales or likelihood fitting.
+All eight alternative samples worsen work likelihood. At −90°, native FFT
+ΔMLHL is +0.01065 while raw nonbonded penalty falls 0.3125; direct summation
+agrees. Static restraints remain exact, and native neighbour-list counts vary
+11,164–11,169, so separate raw units are retained. No pose is selected.
+Seven focused reader tests, four derivatives, all 24 independently reconstructed
+pose hashes and exact restoration pass. The owner stops in 14.08 s. A first
+initialization stopped before pose scoring on cell last-bit normalization;
+the exact-cell reader correction and failed attempt remain. No fit was repeated.
+
+**Next science boundary:** inspect prior coupled-placement controls and reuse
+the existing motion owner before a donor/anchor-preserving DNA control around
+the supported Hg position. Keep sugar angles, chirality, stacking and all local
+contacts visible. No finer Hg-only grid, new chemical state, selected endpoint
+or f″ run is queued. Coordinate shared ownership before software changes.
 Methods A1050/A1051 and `history-scope-01/` record the cold audit and Cedar cross-reference;
 the [receiving descriptor](metal-ordinary-receiving.md#historical-receiver-and-chemical-context-audit)
 retains the detailed limits and reader corrections.
 Methods A1054–A1056 and `hg-azimuth-01/` retain the exact geometry, source/human
 comparison and 352 kB illustrated interim with ten checked links at
 `ScienceCheckouts/Hazel/2026-11-30_ft-Hg-placement-freedom/index.html`.
+Methods A1059–A1072 and `hg-azimuth-01/native-score-02/` retain the successful
+4.47 MB native diagnostic and its cold review. The four-file 387 kB score report
+is `ScienceCheckouts/Hazel/2026-11-30_ft-Hg-frozen-score/index.html`, with twelve
+checked links. Inputs/models/maps remain linked once.
 
 The optional diagnostic boundary is now qualified separately: six small native
 tests cover native-array conversion and six early/late restoration scenarios.

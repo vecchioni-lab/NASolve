@@ -8,6 +8,15 @@ repository history.
 
 ## [Unreleased]
 
+### Record the frozen Hg placement score
+
+- Reconstruct the saved FT_Hg scattering state without new scale or likelihood
+  fitting. All sampled alternative Hg positions worsen the work likelihood even
+  when they relieve the short oxygen contact; no alternative is adopted.
+- Retain separate native geometry/data scores, exact pose checks, focused reader
+  validation and an editable figure. This private diagnostic changes no product
+  runtime, schema, chemical definition or refinement default.
+
 ### Record the fixed-donor Hg placement freedom
 
 - Add a geometry-only FT_Hg diagnostic and editable figure: rotating Hg about

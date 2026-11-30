@@ -31,8 +31,12 @@ Keep current Hg(II), native DT and source-faithful DF/HOP2. Donor intent is alre
 confirmed and its matched comparison complete; routine state automation remains
 deferred. A geometry-only Hg rotation preserves both donor distances and the
 149.35° bridge while opening O4 1.780 → 2.715 Å, with S1 approaching 2.435 Å.
-No pose is selected. Next qualify one frozen work/geometry score on this circle;
-no second unchanged refinement or chemical-state change is queued.
+No pose is selected. The frozen score now reproduces the saved state exactly:
+all eight alternative samples worsen work likelihood, despite contact relief.
+Seven focused reader checks, four derivatives and all 24 cold pose hashes pass;
+the owned process stops in 14.08 s. Next inspect prior coupled DNA placement
+and the existing motion owner before a donor/anchor-preserving base control.
+No finer Hg-only grid, unchanged fit or chemical-state change is queued.
 
 Public AutoRefine dispatch now reproduces the same model, geometry and numerical
 map coefficients in a second unselected child. The 68-case installed dispatch

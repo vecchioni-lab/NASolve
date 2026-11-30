@@ -364,9 +364,9 @@ The existing, checksum-verified human endpoint has Hg–N3 2.109/2.104 Å,
 Hg···O4 3.028 Å and Hg···S1 3.969 Å. It is not used as a seed or target, and its
 stored f″ is ignored. No diffraction score, native fit, new map, scientific
 selection or quantitative parent follows from this geometric construction.
-The stretched DNA remains unchanged. The next bounded question is whether a
-frozen work-diffraction score and complete native geometry support another point
-on the circle; retain the exact protected experiment and both image owners.
+The stretched DNA remains unchanged. The following frozen score tests whether
+work diffraction and complete native geometry support another point on the
+circle, retaining the exact experiment and both image owners.
 
 Methods A1054–A1056 and `a01-numbered-mixed-20261130-01/hg-azimuth-01/` retain
 the source checks, full contact inventory and analytic figure recipe. The initial
@@ -379,6 +379,68 @@ The visually inspected, four-file 352 kB interim is
 `ScienceCheckouts/Hazel/2026-11-30_ft-Hg-placement-freedom/index.html` with ten
 checked links and editable SVG. Scientific inputs remain linked once. Runtime,
 schemas and defaults are unchanged; no repeat of the full suite or prior fits.
+
+### Frozen likelihood opposes the sampled Hg-only escape
+
+One private scoring process reconstructs the saved final-XYZ diffraction state:
+the complete indexed F/sigmas, original HL/Free-R assignments, masks, partial-F,
+scale arrays and captured returned-manager likelihood parameters. New Fcalc from
+the matching native atoms agrees exactly, as do Fmodel, MLHL and the baseline
+Rwork/Rfree **0.3280/0.3365**. No scales, likelihood, masks or atoms are refined.
+This replays the captured returned-manager core, not a historical optimizer
+object or a standalone portable refinement checkpoint.
+
+Eight predefined alternative positions plus the original are scored with native
+FFT and separately labelled direct summation. Both favour the original among
+these samples. At −90°, opening Hg···O4 to 2.466 Å costs **+0.01065 work MLHL**
+and saves **0.3125 raw nonbonded units**. At the maximum-O4 position the work cost
+is +0.01520. Only nonbonded geometry energy changes: both Hg–N3 distances, the
+existing angle, all DNA and other restraint families remain invariant. Raw
+restraint and likelihood units are kept separate. Native neighbour-list counts
+vary 11,164–11,169; no fixed normalized-geometry score or combined weight is
+inferred. No Free-R ranking, new map, confidence interval or selected pose follows.
+
+Four central-derivative comparisons pass at 10⁻⁴ and 10⁻⁵ radians. The work
+derivative at the starting point is slightly negative for positive rotation,
+whereas the raw geometry derivative is positive. The finite result therefore
+does not prove a continuous optimum at exactly zero; a finer Hg-only search is
+not justified as a cure for the DNA/contact problem. Both registered image
+owners remain active; their gradients are observed four times each. All fixed
+arrays, atomic parameters/flags, algorithm and callbacks restore exactly.
+
+The first initialization stops before pose scoring because the default native
+cell constructor changes the last floating-point digits of γ. A corrected
+reader preserves the recorded cell without disabling compatibility checks.
+**Seven native synthetic tests pass in 0.200 s** (rounded); the trigonal case
+fails with the earlier reader and passes with the correction. The same panel
+checks complete nonzero-partial-F replay and changed index, flag, atom, target,
+scale and array refusals. A new live geometry owner then completes the bounded
+diagnostic in **14.08 s**. There are **24 position/algorithm evaluations, 49
+counted probe likelihood calls and two replay likelihood calls**, with zero
+atomic optimizations. The earlier stopped initialization is preserved.
+
+Cold review independently reconstructs all 24 pose hashes using the captured
+native **model cell**, retains its last-bit distinction from the observation
+cell, and verifies the complete frozen source and process closure. The first
+cold reader used the observation cell for that Cartesian round-trip and was
+correctly refused; rereading the saved result fixed it without another native
+process. These are numerical provenance distinctions with no physical angle
+interpretation. A future standalone snapshot needs its native model-frame
+context explicitly; the private replay already requires that qualified owner.
+
+Methods A1059–A1072 and `a01-numbered-mixed-20261130-01/hg-azimuth-01/` retain
+both reader generations, focused commands/results, failures and the successful
+`native-score-02/cold-review.json`. The complete successful diagnostic occupies
+4.47 MB; the stopped first initialization 3.02 MB. Important scientific inputs
+are not pruned. The visually inspected four-file report is 387 kB with twelve
+checked links at `ScienceCheckouts/Hazel/2026-11-30_ft-Hg-frozen-score/index.html`.
+Its editable figure displays geometry and data costs on separate axes. No
+production source, schema or default change and no repeated full suite.
+
+Next inspect prior coupled DNA-placement controls and the existing transport
+owner before a donor/anchor-preserving base motion around the supported Hg
+position. Sugar-angle, handedness, stacking and contact checks remain necessary.
+The current stretched DNA is unchanged; A01 remains partial and A02 is gated.
 
 ### Delivery qualification and reproducibility
 
