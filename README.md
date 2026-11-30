@@ -755,6 +755,59 @@ Command-line frame and pair options override values from `nasolve.txt`; the
 effective configuration is always frozen in the new run directory. Use
 `--config PATH` to read a different input file.
 
+### Declare an internal phosphorothioate
+
+For an internal deoxy substitution, name the component in `[mutations]` and
+give its chemical recipe under `[automr]`. This example requests AS at D:4.
+
+```ini
+[automr]
+mode = nonstandard
+phosphorothioate_recipe = chemistry/recipe.json
+
+[mutations]
+D:4 = AS
+```
+
+Place `chemistry/recipe.json` under the dataset directory. The six filenames
+below are relative to the recipe's directory. Match their spelling and case.
+
+```json
+{
+  "schema_version": 1,
+  "components": {
+    "AS": {
+      "source": "chemical-source.cif",
+      "reference": "maintained-numerical.cif",
+      "sites": {
+        "D:4": {"hand": "positive", "incoming_site": "D:3", "outgoing_site": "D:5"}
+      },
+      "links": [
+        ["incoming.cif", "incoming.phil"],
+        ["outgoing.cif", "outgoing.phil"]
+      ]
+    }
+  }
+}
+```
+
+Supply the original component CIF for chemical identity and the separate
+maintained numerical dictionary for bond and angle targets and uncertainties.
+Each link CIF has a matching PHIL file selecting its two residues. Here D:3
+donates its O3′ to D:4 P, and D:4 donates its O3′ to D:5 P. Choose `positive`
+or `negative` for the signed volume of the preceding O3′, retained nonbridging
+oxygen and sulfur, in that order about P. An absolute Rp/Sp assignment requires
+independent stereochemical evidence.
+
+Run AutoMR for the individual dataset, then use
+`./nasolve postmr RUN --checked-preparation` with its printed run directory.
+The numbered run keeps the original recipe, both dictionaries and the ordered
+link files under `Model/phosphorothioate/`, with SHA-256 checks on reopening.
+Campaign planning holds datasets that request this recipe. Its current scope
+is two flanks in the same strand and crystal image. Terminal sulfur and
+symmetry-linked sulfur need separate qualification. Experimental occupancy
+requires evidence from the crystal.
+
 ## Residue aliases
 
 Aliases are case-sensitive. DNA and RNA tokens are deliberately distinct.

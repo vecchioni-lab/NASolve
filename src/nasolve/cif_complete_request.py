@@ -188,6 +188,8 @@ def _construction_input(directory, model, sources, model_context):
     _need(model_context is not None and _read(value['model']) == _read(model),
           'Construction lineage differs from the exact prepared model')
     controls = value['report']['controls']; plan = model_context['intent']['post_mr_plan']
+    _need(value['report'].get('phosphorothioate_substitution', {}).get('recipe') ==
+          plan.get('phosphorothioate_recipe'), 'Construction and preparation declared different phosphorothioate recipes')
     _need(controls['allow_op3_sites'] == sorted(plan['allow_op3_sites'])
           and controls['passthrough_sites'] == sorted(plan['backbone_policy']['experimental_passthrough_sites']),
           'Construction lineage differs from prepared phosphate/backbone intent')
@@ -294,6 +296,7 @@ def _configuration(inputs, controls, limits, maximum, *, qualify_no_repair=False
     _need(_same(expected_support,plane_support), 'Frozen complete plane support changed')
     allowed.update('plane-support/'+name for name in support_files)
     model_sites = _model_inventory(inputs/'model.pdb'); all_contexts = []; components = {}
+    sulfur_inputs = {}
     for code in codes:
         site = controls['sites'][code]
         _need(isinstance(site,dict) and set(site)-{'furanose_reaction', 'phosphorothioate_reaction'} ==
@@ -306,7 +309,10 @@ def _configuration(inputs, controls, limits, maximum, *, qualify_no_repair=False
               'Require each selected model site exactly once')
         all_contexts.extend(contexts)
         _furanose_inputs(inputs,site,allowed)
-        _phosphorothioate_inputs(inputs,site,allowed)
+        sulfur = _phosphorothioate_inputs(inputs,site,allowed)
+        if sulfur:
+            sulfur_inputs[code] = dict(source=selected['sources'][code]['source'], contexts=contexts,
+                                      **sulfur['phosphorothioate_reaction'])
         _need(site['retained'] in (None, f'retained/{code}'), 'Invalid retained reference')
         retained = inputs/site['retained'] if site['retained'] is not None else None
         if retained is not None: allowed.update(f'retained/{code}/'+n for n in _tree(retained))
@@ -332,7 +338,8 @@ def _configuration(inputs, controls, limits, maximum, *, qualify_no_repair=False
     _need(not retained or model_context is not None,
           'Retained terminal phosphates require frozen prepared-model intent')
     if model_context is not None:
-        derived = validate_prepared_model_context(inputs/'model.pdb', model_context)
+        derived = validate_prepared_model_context(inputs/'model.pdb', model_context,
+                                                 phosphorothioates=sulfur_inputs)
         if retained:
             _need(_same(controls['native_context'], prepared_native_context(inputs/'model.pdb',derived,
                 custom_restraints=controls['native_context']['custom_restraints'],
@@ -370,6 +377,15 @@ def _configuration(inputs, controls, limits, maximum, *, qualify_no_repair=False
     construction_ref = {}
     if construction_inputs is not None:
         bound = _construction_input(inputs/'construction',inputs/'model.pdb',selected['sources'],model_context)
+        declared = bound.get('phosphorothioates', {})
+        _need(set(declared) == set(sulfur_inputs), 'Phosphorothioate request is missing its construction chemistry')
+        for code, recipe in declared.items():
+            active = sulfur_inputs[code]
+            _need(active['hands'] == recipe['hands']
+                  and all(_read(active[k]) == _read(recipe[k]) for k in ('source', 'reference'))
+                  and [[_read(p) for p in pair] for pair in active['links']] ==
+                      [[_read(p) for p in pair] for pair in recipe['links']],
+                  'Construction and numerical preparation use different phosphorothioate chemistry')
         if 'furanose_substitution' in bound:
             substitution = bound['furanose_substitution']
             code = substitution['code']

@@ -66,7 +66,8 @@ def _payload(run, report, checked, exact, *, created, previous_report_sha256, fi
         refinement_restraints=[_reference(p, run) for p in (*checked.restraint_paths, *checked.dictionary_paths)],
         view_dictionaries=[_reference(p, run) for p in checked.dictionary_paths if not is_modification_only(p)],
         mutation_actions=deepcopy(exact['construction_inputs']['report']['controls']['actions']),
-        checked_model_topology=prepared_model_topology(request['configuration']['model_context']),
+        checked_model_topology=prepared_model_topology(request['configuration']['model_context'],
+                                                     model=checked.request_directory/'inputs/model.pdb'),
         phosphate_policy=dict(mode='op3-explicit-opt-in-v1', allow_op3_sites=list(requested_op3_sites(report))),
         anomalous=dict(trigger_elements=sorted(DEFAULT_ANOMALOUS_ELEMENTS), candidates=candidates,
                        autosol_required=bool(candidates), iodine_expectations=audit_iodine_targets(checked.model_path, candidates)),
@@ -381,6 +382,9 @@ def _check_new_mutation_intent(run, report, request, exact, *, fitted_site=None)
     construction = verified['report']
     original = request/'inputs/construction'/construction['inputs']['reference_model']['path']
     choices = {}
+    if 'phosphorothioates' in verified:
+        choices['sulfur_targets'] = {site: code for code, row in verified['phosphorothioates'].items()
+                                     for site in row['hands']}
     if 'furanose_substitution' in verified:
         sugar = verified['furanose_substitution']
         _need(not sugar.get('unfitted_pairing_edge_seed') or (fitted_site is not None and fitted_site == sugar['context']['site']),

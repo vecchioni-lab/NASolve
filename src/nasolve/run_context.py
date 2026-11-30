@@ -100,6 +100,20 @@ def _legacy_parts(value: str) -> list[tuple[str, ...]]:
     return unique
 
 
+def declared_dataset_relative_path(value: object, original_dataset: object) -> str | None:
+    """Read a recorded absolute path relative to its recorded dataset, using the producer's path syntax."""
+    if not isinstance(value, str) or not isinstance(original_dataset, str):
+        return None
+    flavor = PureWindowsPath if PureWindowsPath(original_dataset).is_absolute() else PurePosixPath
+    file, root = flavor(value), flavor(original_dataset)
+    if not root.is_absolute() or not file.is_absolute() or '..' in root.parts or '..' in file.parts:
+        return None
+    try:
+        return file.relative_to(root).as_posix()
+    except ValueError:
+        return None
+
+
 def _legacy_rebased_candidates(value: str, run: Path) -> list[Path]:
     dataset = dataset_directory(run)
     repository = repository_directory(run)
@@ -210,6 +224,7 @@ __all__ = [
     "REPOSITORY_ANCHOR",
     "RUN_ANCHOR",
     "artifact_reference",
+    "declared_dataset_relative_path",
     "dataset_directory",
     "repository_directory",
     "resolve_artifact_path",

@@ -1,6 +1,6 @@
 # NASolve development handoff
 
-Updated 28 November 2026. Four Q07 substitutions have completed five ordinary diffraction cycles from one mutation card.
+Updated 30 November 2026. Five Q07 substitutions have completed five ordinary diffraction cycles from one mutation card.
 Q06 keeps the PDU B:4 site under review. The aim is for a scientist to use a supported modified nucleotide without hand-editing a CIF. Coot builds the
 residue, NARestraints supplies the intended pairs and stacks, and Cedar checks what
 ReadySet and Phenix actually use. The [completion queue](cif-doctor-completion-queue.md#pipeline-position) owns the work order. The [capability table](cif-doctor.md#current-capability-boundary) owns the support
@@ -8,9 +8,9 @@ claims.
 
 ## Where to resume
 
-NASolve 0.2.0 is tagged at `c9127dda`. Four of the eight unfamiliar Q07 substitutions have completed five ordinary diffraction cycles together. Keep that parent selected. On Cedar the fifth, an internal phosphorothioate at D:4, now has a source-checked internal dictionary and two explicit strand links. The mixed five-component preparation reopens after relocation. Paired fixed-coordinate Phenix reads passed all 80 native mechanics checks. Formal charges are written in the component files but unavailable in this Phenix readback.
+NASolve 0.2.0 is tagged at `c9127dda`. C651 carried 2MG, 5MC, 6MZ, UY1 and the D:4 phosphorothioate through molecular replacement, checked preparation and five Phenix cycles. The five-site trial has its own selected checkpoint. The earlier four-site control remains available for comparison. Both use the diffraction from the original unmodified DNA crystal.
 
-A separate five-cycle Phenix test started from the four-site scaffold and placed sulfur on the side specified by the chemical link. All 38 backbone connections, 50 supplied distances, 14 sulfur-link forces and 19 sugar configurations survived. D:4 finished with P–S at 1.946 Å. Both arms retained a close contact between the D:4 sugar and D:5 phosphate. The ordinary DA and sulfur models gave Rfree of 0.2388 and 0.2379 on the same unmodified host data. The next milestone is to supply the requested hand and both strand neighbours from the mutation card before checking the constructed phosphates. Then take that five-site card through ordinary refinement with the original Free-R assignments. [Q07 measurements and limits](cif-doctor-completion-queue.md#q07--one-mixed-scaffold-ordinary-acceptance-run).
+The sulfur retained its requested side and both strand bonds. All 19 monitored sugar configurations, 38 backbone links and 125 Free-R assignments survived. The D:4 sugar still crowds the next phosphate. ReadySet stopped while combining dictionaries with different component-list columns. The independently checked fallback supplied all 19 refinement files. Next check whether preserving the source's DNA linking classification lets ReadySet write the complete set with the same native restraints. SJO, LCC and URX remain to be placed together with these five. [Q07 measurements and limits](cif-doctor-completion-queue.md#q07--one-mixed-scaffold-ordinary-acceptance-run).
 
 The six-entry public archive pilot found one short methyl bond that ordinary Phenix repaired and one fluorinated sugar whose density supported restraint review. Neither case established a diffraction advantage for adding a bespoke restraint. [Q14 pilot and proposed follow-up](cif-doctor-completion-queue.md#q14--recover-missing-challenges-and-calibrate-scientific-findings).
 

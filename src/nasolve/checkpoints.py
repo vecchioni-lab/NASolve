@@ -17,8 +17,8 @@ from pathlib import Path
 from typing import Mapping
 
 from .phosphate import PhosphateError
-from .ligand_profiles import validate_model_phosphate_policy
-from .run_context import artifact_reference, resolve_artifact_path
+from .ligand_profiles import checkpoint_phosphorothioates, validate_model_phosphate_policy
+from .run_context import DATASET_ANCHOR, artifact_reference, declared_dataset_relative_path, resolve_artifact_path
 
 
 class CheckpointError(RuntimeError):
@@ -252,13 +252,7 @@ def _phase_reference(report: Mapping[str, object], run: Path) -> dict[str, objec
 
 
 def _required_observations(report: Mapping[str, object], run: Path) -> Path:
-    """Use a checked preparation's declared anchor, retaining the frozen checksum.
-
-    Legacy input strings keep their resolver. Checked receipts already carry an
-    explicit run/dataset/repository reference; do not fall back to a historical
-    dataset name or host path when that declared reference is missing or changed.
-    Both callers hash the resolved bytes against inputs.reflections_sha256.
-    """
+    """Resolve pinned observations from the checked receipt or the dataset declared at MR."""
     inputs = report.get("inputs")
     if not isinstance(inputs, Mapping):
         raise CheckpointError("Run report has no frozen AutoMR inputs")
@@ -275,6 +269,16 @@ def _required_observations(report: Mapping[str, object], run: Path) -> Path:
         path = _ref_path(reference, "authoritative reflections", run, verify_checksum=False)
         assert path is not None
         return path
+    expected = inputs.get("reflections_sha256")
+    if expected is not None:
+        relative = declared_dataset_relative_path(inputs.get("reflections"), report.get("dataset"))
+        if relative is not None:
+            reference = {"anchor": DATASET_ANCHOR, "relative_path": relative, "sha256": expected}
+            _require_portable_checksum(reference, "authoritative reflections")
+            path = resolve_artifact_path(reference, run)
+            if path is None:
+                raise CheckpointError(f"Declared dataset reflections are missing or differ from their frozen checksum: {relative}")
+            return path
     return _required_file(inputs.get("reflections"), "authoritative reflections", run)
 
 
@@ -286,10 +290,12 @@ def _root_payload(report: Mapping[str, object], run: Path) -> dict[str, object]:
         raise CheckpointError("Run report has no frozen AutoMR inputs")
     model = _required_file(postmr.get("prepared_model"), "PostMR prepared model", run)
     try:
-        validate_model_phosphate_policy(model, report)
+        model_audit = validate_model_phosphate_policy(model, report, run=run)
     except PhosphateError as exc:
         raise CheckpointError(str(exc)) from exc
     model_sha256 = _sha256(model)
+    if model_sha256 != model_audit["input_sha256"]:
+        raise CheckpointError("PostMR coordinates changed during phosphate validation")
     expected_model_sha256 = postmr.get("prepared_sha256")
     if expected_model_sha256 is not None and not isinstance(
         expected_model_sha256, str
@@ -385,13 +391,22 @@ def _read_registry_with_preparations(run_directory: Path):
         ):
             raise CheckpointError("Checkpoint registry has no PostMR root")
         verified = _validate_preparation(run, report, registry)
+        from .cif_model_context import validate_prepared_model_topology
         from .refinement_inputs import validate_checkpoint_refinement_inputs
         from .refinement_parallelity import validate_checkpoint_execution
         try:
+            phosphorothioates = checkpoint_phosphorothioates(report, run)
             for item in checkpoints:
                 if isinstance(item, dict):
                     validate_checkpoint_refinement_inputs(run, item)
                     validate_checkpoint_execution(run, item, registry)
+                    if (phosphorothioates and item.get("usable") is True
+                            and not (verified and item.get("kind") in {"postmr", "preparation"})):
+                        # Published preparations were remeasured above. Imported and
+                        # refined coordinates have their own bytes and phosphorus hand.
+                        model = _ref_path(item.get("model"), "model", run)
+                        validate_prepared_model_topology(model, report["postmr"]["checked_model_topology"],
+                                                         phosphorothioates=phosphorothioates)
         except (OSError, ValueError, RuntimeError) as exc:
             raise CheckpointError(str(exc)) from exc
         return run, registry, verified
@@ -665,7 +680,7 @@ def add_checkpoint(
         raise CheckpointError(f"Manual checkpoint model does not exist: {source_model}")
     try:
         _, frozen_report = _run_and_report(run)
-        validate_model_phosphate_policy(source_model, frozen_report)
+        model_audit = validate_model_phosphate_policy(source_model, frozen_report, run=run)
     except PhosphateError as exc:
         raise CheckpointError(f"Manual model phosphate validation failed: {exc}") from exc
     source_reflections: Path | None = None
@@ -675,14 +690,22 @@ def add_checkpoint(
             raise CheckpointError(
                 f"Manual checkpoint reflections do not exist: {source_reflections}"
             )
+    model_data = source_model.read_bytes()
+    if hashlib.sha256(model_data).hexdigest() != model_audit["input_sha256"]:
+        raise CheckpointError("Manual model changed during phosphate validation or import")
     checkpoint_id = next_checkpoint_id(registry, "manual")
     destination_dir = run / "AutoRefine" / "Checkpoints" / checkpoint_id
     destination_dir.mkdir(parents=True)
-    destination_model = destination_dir / source_model.name
-    shutil.copyfile(source_model, destination_model)
+    model_directory = destination_dir
+    if source_reflections is not None:
+        model_directory = destination_dir / "coordinates"
+        model_directory.mkdir()
+    destination_model = model_directory / source_model.name
+    destination_model.write_bytes(model_data)
     observations = base.get("observations")
     if source_reflections is not None:
-        destination_reflections = destination_dir / source_reflections.name
+        destination_reflections = destination_dir / "observations" / source_reflections.name
+        destination_reflections.parent.mkdir()
         shutil.copyfile(source_reflections, destination_reflections)
         observations = _file_reference(destination_reflections, run)
     payload = {
@@ -693,7 +716,7 @@ def add_checkpoint(
         "usable": True,
         "recipe": "manual-import",
         "label": label,
-        "model": _file_reference(destination_model, run),
+        "model": _file_reference(destination_model, run, sha256=model_audit["input_sha256"]),
         "observations": observations,
         "phases": base.get("phases"),
         "restraints": base.get("restraints", []),

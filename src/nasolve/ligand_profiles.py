@@ -343,8 +343,39 @@ def write_linked_profile(
     return profile, paths
 
 
-def validate_model_phosphate_policy(model: Path, report: Mapping[str, object]) -> dict[str, object]:
-    """Validate both default OP3 policy and the identities frozen in the PHIL."""
+def checkpoint_phosphorothioates(report: Mapping[str, object], run: Path | None) -> dict:
+    """Reopen the run's chemistry and bind the checked topology to the current intent."""
+    from .cif_dictionary_store import _bytes
+    from .cif_model_context import _intent
+    from .phosphorothioate_recipe import frozen_phosphorothioate_inputs
+
+    postmr = report.get("postmr")
+    topology = postmr.get("checked_model_topology") if isinstance(postmr, Mapping) else None
+    version_two = isinstance(topology, Mapping) and topology.get("schema_version") == 2
+    plan = report.get("post_mr_plan")
+    if run is None:
+        if version_two or (isinstance(plan, Mapping) and "phosphorothioate_recipe" in plan):
+            raise PhosphateError("A phosphorothioate checkpoint requires its host run")
+        return {}
+    try:
+        # The frozen card and run-local manifest also expose a deleted declaration.
+        inputs = frozen_phosphorothioate_inputs(run, dict(report))
+        if bool(inputs) != version_two:
+            raise ValueError("A phosphorothioate recipe and schema 2 checked model topology must occur together")
+        if inputs and _bytes(topology.get("intent")) != _bytes(_intent(dict(report))):
+            raise ValueError("Checked phosphorothioate topology differs from the frozen run intent")
+    except (OSError, ValueError) as exc:
+        raise PhosphateError(f"Checked preparation phosphate policy: {exc}") from exc
+    return inputs
+
+
+def validate_model_phosphate_policy(
+    model: Path, report: Mapping[str, object], *, run: Path | None = None,
+) -> dict[str, object]:
+    """Measure the current coordinates against the frozen backbone and chemical sources."""
+    from .cif_model_context import validate_prepared_model_topology
+
+    phosphorothioates = checkpoint_phosphorothioates(report, run)
     allowed = requested_op3_sites(report)
     backbone = requested_backbone_policy(report)
     passthrough = tuple(backbone["experimental_passthrough_sites"])
@@ -367,22 +398,28 @@ def validate_model_phosphate_policy(model: Path, report: Mapping[str, object]) -
             for item in modifications
         ):
             raise PhosphateError("Malformed linked-phosphate modification inventory")
-    result = audit_phosphates(
-        model, allow_op3_sites=allowed,
-        check_sites=tuple(item["site"] for item in modifications),
-        passthrough_sites=passthrough,
-    )
+    topology = postmr.get("checked_model_topology") if isinstance(postmr, Mapping) else None
+    try:
+        if phosphorothioates:
+            # The sulfur-aware topology audit measures every phosphorus, including
+            # the ordinary sites named by a linked phosphate profile.
+            result = validate_prepared_model_topology(model, topology, phosphorothioates=phosphorothioates)
+        else:
+            result = audit_phosphates(
+                model, allow_op3_sites=allowed,
+                check_sites=tuple(item["site"] for item in modifications),
+                passthrough_sites=passthrough,
+            )
+            if topology is not None:
+                validate_prepared_model_topology(model, topology)
+    except PhosphateError:
+        raise
+    except (ValueError, OSError) as exc:
+        raise PhosphateError(f"Checked preparation topology: {exc}") from exc
     actual = {item["site"]: (item["incoming_site"], item["outgoing_site"]) for item in result["checked"]}
     if any(actual.get(item["site"]) != (item["incoming_site"], item.get("outgoing_site"))
            for item in modifications):
         raise PhosphateError("Phosphate backbone link differs from the frozen site modification")
-    topology = postmr.get("checked_model_topology") if isinstance(postmr, Mapping) else None
-    if topology is not None:
-        from .cif_model_context import validate_prepared_model_topology
-        try:
-            validate_prepared_model_topology(model, topology)
-        except (ValueError, OSError) as exc:
-            raise PhosphateError(f"Checked preparation topology: {exc}") from exc
     return result
 
 

@@ -93,7 +93,7 @@ def _measure(plan, root, number, binding, state):
         'Local fit inputs differ from the checked preparation')
     returned = path_in(root,'native/relaxed.pdb')
     geometry = path_in(root,'native/relaxed.geo')
-    clean, coordinates = read_fitted_furanose_model(plan.seed_directory, returned)
+    clean, coordinates = read_fitted_furanose_model(plan.seed_directory, returned, phosphorothioates=plan.phosphorothioates)
     data = _read(geometry)
     counts = _force_counts(data)
     _need(counts == dict(plan.requested_restraints), 'Printed local-fit forces differ from the checked native request')

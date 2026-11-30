@@ -8,6 +8,21 @@ repository history.
 
 ## [Unreleased]
 
+- On Cedar, an ordinary mutation card can specify an internal deoxy
+  phosphorothioate, its sulfur side and both neighboring residues. Checked
+  PostMR verifies the chemical source, numerical dictionary and exact two
+  link selections, then places sulfur on the matching phosphate oxygen ray.
+  Reopening a manual or refined checkpoint checks the written model against
+  the same chemistry and the heavy-atom inventory of every polymer residue.
+  The optional card and its source files travel with the
+  numbered run. Campaigns retain these requests for review.
+- Manual imports supplying both a model and reflections place them in separate
+  directories inside the new checkpoint. Files with the same name or differing
+  capitalization retain their original contents and checksums after relocation.
+- A checked preparation can now publish its first checkpoint after the dataset
+  directory is renamed. When the AutoMR report records the original dataset
+  and a reflection checksum, NASolve follows the same path within the new
+  dataset and verifies its contents before using it.
 - On Cedar, `cif-doctor prepare-phosphorothioate` writes a candidate internal
   deoxy phosphorothioate dictionary using the source leaving-atom declarations
   and a supplied numerical reference for the same nucleotide. Explicit mixed

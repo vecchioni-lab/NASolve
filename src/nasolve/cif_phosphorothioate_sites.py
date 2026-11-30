@@ -92,7 +92,7 @@ def _sugar(product, ideal, xyz, observed, expected, site):
 
 
 def _edge_terms(terms, donor, acceptor, roles, coordinates, hand):
-    """Check the actual named terms, independent of row or terminal atom ordering."""
+    """Check named source terms and, when supplied, their occupied coordinates."""
     d = lambda atom: (donor, atom)
     a = lambda atom: (acceptor, atom)
     o3, c3 = d("O3'"), d("C3'")
@@ -132,12 +132,15 @@ def _edge_terms(terms, donor, acceptor, roles, coordinates, hand):
                     raise ValueError("The CIF phosphorus sign contradicts the separately declared ordered hand")
             elif o3 not in ends[1:] or not set(ends[1:]) <= {o3,o5,keep,tip}:
                 raise ValueError("Unexpected oxygen labeling term on the outgoing ordinary phosphate")
-            actual = _observed("chirality",[coordinates[e] for e in ends])
-            if actual * parameters["volume_sign"] <= VOLUME_EPSILON:
-                raise ValueError("The occupied coordinates disagree with the supplied chiral linkage term")
+            if coordinates is not None:
+                actual = _observed("chirality",[coordinates[e] for e in ends])
+                if actual * parameters["volume_sign"] <= VOLUME_EPSILON:
+                    raise ValueError("The occupied coordinates disagree with the supplied chiral linkage term")
             signed = term["source_row"]
     if len(bonds) != 1 or (hand and (found_angles != angles or signed is None)):
         raise ValueError("Require one bond on each flank and four angles plus one signed hand on every owned phosphate")
+    if coordinates is None:
+        return
     distance = dist(coordinates[o3], coordinates[p])
     if not bonds[0]["source_parameters"]["target"]/2 < distance <= _MAX_O3_P:
         raise ValueError(f"Named same-image O3′–P contact is outside the linked-site range: {distance:.4g} Å")
