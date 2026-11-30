@@ -17692,3 +17692,69 @@ base/sugar or outer phosphate attachments. Agree the bounded scope with Rowan.
 No finite trial is authorized by a derivative pass alone: retain declared
 movement/evaluation limits, returned native chemical/packing observations and
 ordinary matched refinement before any scientific selection.
+
+
+## W333 — Distinguish torsion motion from angle strain
+
+**Two predeclared first-order comparisons, 30 November 2026.** Reuse W332's
+complete corrected native force vector and W330's source-bound partition. Ask
+whether epsilon can change locally while measured covalent geometry stays fixed.
+This is a linear diagnostic, not an optimizer, parameter sweep or finite model.
+
+**Methods:** construct the exact 219-by-105 Cartesian motion Jacobian from the
+existing analytical pullback. Its Gram matrix defines the physical norm of all
+73 moving atom velocities; whitening removes arbitrary degree-versus-Å weighting.
+The metric is positive definite (eigenvalues 0.01337468–21, condition 1570.13).
+Canonical captured bond/angle derivatives and both explicitly imaged junctions
+supply constraint rows. Normalize nonzero rows and use a relative singular-value
+threshold of 10⁻¹⁰, with a fixed 10⁻⁸ stability comparison. A zero row remains
+recorded; it is not an unreported missing connection. Preserve source measured
+lengths/angles, not their ideal targets. Zeta/alpha and other torsions, stacking,
+nonbonded and density terms are not hard constraints in these two comparisons.
+
+| Fixed first-order quantities | Active rows | Rank | Remaining dimension | Epsilon leverage retained |
+| --- | ---: | ---: | ---: | ---: |
+| All moving covalent and image-bond lengths | 42 | 42 | 63 | 85.32% |
+| Those lengths plus all active covalent/image angles | 122 | 105 | 0 | 0% |
+
+Both ranks are stable at the two thresholds. Resolved condition numbers are
+1.87 and 877.17; the latter's smallest singular value is 0.00209, clearly above
+the declared rank threshold. These dimensions describe local mathematical
+motions, not freely rotatable molecular torsions or finite feasible structures.
+
+For the bond-preserving direction of greatest positive epsilon change, the
+local epsilon slope is 105.174° per unit **collective Cartesian displacement
+norm**. This norm is neither RMS nor a maximum individual-atom displacement;
+no one-Å step was generated. The saved complete geometry-force slope is **+108.227**
+in the corresponding units. The constrained downhill geometry direction instead
+initially *decreases* epsilon, at −30.897° per unit norm. Therefore a blind
+geometry descent is not evidence of useful progress toward the prescribed turn.
+
+The largest collateral angle change is D7 **O3′–C3′–C2′**: it increases about
+**0.487° per +1° epsilon**, from a source value **115.709°** against a native
+ideal **109.4°**. Imaged O3′–P–OP1 and O3′–P–OP2 and neighbouring donor sugar
+angles follow. Zeta/alpha also change in the bond-only tangent and are explicitly
+reported; it must not be described as preserving the entire junction geometry.
+This identifies an accommodation problem rather than a missing covalent bond.
+
+**Interpretation:** this small region cannot move to first order if every
+currently measured covalent/image angle is frozen. Those angles already contain
+source strain, so that is not a physical instruction to preserve them, a global
+impossibility proof or permission to enlarge the window. The next experiment
+needs explicit, controlled angle accommodation/recovery and a useful epsilon
+progress criterion; it must retain the native chemical target and held anchors.
+No restraint weakening, finite candidate or scientific acceptance follows here.
+
+**Validation:** 238 primary checks pass. Independent angular-velocity kinematics
+reconstruct the Cartesian metric; 123 cold checks include all **24,465** scalar
+constraint derivatives, with maximum discrepancy **2.42×10⁻⁸**. The two tiny
+directional arithmetic probes verify projected constraints and epsilon; the
+largest atom moves 7.41×10⁻⁶ Å in memory only. No new native gradient/energy,
+refinement, coordinate file or selected model. All bound source/capture bytes
+remain unchanged.
+
+Local NASolve anchor `branch-artifacts/willow/w333-local-accommodation/` retains
+criteria, `analysis.json`, cold readback and `validation.json`; producers are in
+the ignored runners directory. All values are tied to this exact W304 source and
+its native definitions. The existing W331 source/install and W332 force evidence
+remain valid; no repeated suite or installation for this read-only diagnostic.

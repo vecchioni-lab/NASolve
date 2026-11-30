@@ -38,7 +38,9 @@ to check support for a particular modification. [Chemistry capability table](cif
   native qualification remain separate gates. W331 implements the arithmetic:
   233 source/installed checks each, unchanged prior package and native interfaces.
   W332 qualifies all 105 mixed parameters at the actual native source, with both
-  image groups active. No finite repair or sweep.
+  image groups active. W333 identifies the remaining local obstacle: preserving
+  bonds allows a torsion change, but preserving all measured angles locks the
+  region. Controlled angle accommodation remains open; no finite repair or sweep.
   [Scientific boundary](topostitch-periodic.md#w323--keep-crossover-connectivity-separate-from-duplex-stacking) ·
   [Paired scope](topostitch-periodic.md#w325--bind-two-paired-bodies-and-both-held-neighbours) ·
   [Child context](topostitch-periodic.md#w326--carry-paired-context-through-the-real-refined-child) ·
@@ -47,7 +49,8 @@ to check support for a particular modification. [Chemistry capability table](cif
   [Fresh two-mode check](topostitch-periodic.md#w329--qualify-two-coupled-pair-directions-with-fresh-native-forces) ·
   [Accommodation partition](topostitch-periodic.md#w330--separate-paired-base-cores-from-backbone-accommodation) ·
   [Installed arithmetic](topostitch-periodic.md#w331--compose-rigid-cores-and-flexible-coordinates) ·
-  [Full mixed derivative gate](topostitch-periodic.md#w332--qualify-all-mixed-parameters-under-both-native-junctions).
+  [Full mixed derivative gate](topostitch-periodic.md#w332--qualify-all-mixed-parameters-under-both-native-junctions) ·
+  [Local accommodation limit](topostitch-periodic.md#w333--distinguish-torsion-motion-from-angle-strain).
 - **Connection-scheme inspection:** W321 detects cross-edge atom-image aliases
   in an explicitly chosen set. Physical molecular identity and selection remain
   open. [Method and limits](topostitch-periodic.md#explicit-multi-edge-image-audit-w321).

@@ -51,81 +51,45 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W323 recorded:** eight local endpoint/flank pair declarations in the genuine
-W300 parent match the original restraint input and captured parallelity membership.
-Both declared crossover bonds connect distinct tilted duplex contexts: their
-pair centres are 17–19 Å apart, versus 3.2–4.0 Å for the local within-duplex steps.
-Do not impose ordinary adjacent-step stacking across those crossover bonds.
-Preserve each local duplex separately; no wider motion was admitted.
-[Exact context and limits](topostitch-periodic.md#w323--keep-crossover-connectivity-separate-from-duplex-stacking).
+**Bound scientific context (W323–W330):** the genuine W300 → W304 refined
+child preserves all 862 identities, both registered image connections and the
+original paired/stacking declarations. These are crossover joins between distinct
+duplex directions, not ordinary stacked steps. The proposed accommodation now
+uses two paired base/C1′ rigid cores (42 atoms), 31 flexible sugar/backbone atoms
+and nine additional held P/OP1/OP2 anchors on D7, A16 and A8. Thus 73 atoms are
+potentially mobile and 789 remain fixed. C8's connecting phosphate stays flexible.
+Four monomer planes, two pair planes, five pair distances, 12 signed sugar centres,
+eight base/sugar joins and six outer attachments are explicit obligations.
+[Exact partition and provenance](topostitch-periodic.md#w330--separate-paired-base-cores-from-backbone-accommodation).
 
-**W325 ownership read recorded:** D7/A16 and C8/A8 give an explicit 82-atom
-paired scope, with all other 780 atoms held, including four named neighbouring
-pairs. Source pair membership, asymmetric stacking declarations and both image
-connections bind to W300 refine-003. Zero-motion and refusal checks pass; no
-coordinates, native job or geometric-feasibility claim.
-[Scope, schematic and limits](topostitch-periodic.md#w325--bind-two-paired-bodies-and-both-held-neighbours).
+**Implemented and force-qualified (W331–W332):** the additive `PartitionedMotion`
+API combines existing rigid-body and Cartesian-mask arithmetic. Source and
+relocated-installed panels each pass 233 tests; smoke passes 164 plus six subtests.
+All 400 previous package files remain byte-identical; existing native motion
+interfaces refuse the new type. The exact 105-parameter family passes both native
+derivative steps (210 comparisons, worst error 0.000114981 against 0.001), with
+428 evaluations in each image group and complete state/packing restoration.
+No fitting, candidate or selection. Last full-tested revision remains W324.
+[Installed arithmetic](topostitch-periodic.md#w331--compose-rigid-cores-and-flexible-coordinates) ·
+[Native derivative gate](topostitch-periodic.md#w332--qualify-all-mixed-parameters-under-both-native-junctions).
 
-**W326 child context recorded:** the genuine W300 refine-003 → W304 refine-004
-lineage preserves all 862 ordered identities, the crystal frame, both registered
-operators, six paired planes and all six literal stack planes (2/1 and 2/1).
-The existing W310 capture authenticates the exact three-cycle child; 32 primary
-and 9 cold checks pass. No coordinates or native execution.
-[Child/context evidence](topostitch-periodic.md#w326--carry-paired-context-through-the-real-refined-child).
+**W333 local discriminator:** preserving bond lengths leaves 63 first-order
+directions and 85.32% of epsilon leverage. Preserving all current covalent/image
+angles too leaves none (rank 105), stable at both declared thresholds. The
+bond-preserving positive-epsilon direction raises the saved geometry target and
+initially worsens D7 O3′–C3′–C2′, already 115.709° versus 109.4° ideal. These
+are strict local constraints at a flawed source, not a proof of global
+impossibility. 238 primary and 123 cold checks pass, including 24,465 independent
+scalar derivative comparisons; no native calls or finite model.
+[Scientific interpretation](topostitch-periodic.md#w333--distinguish-torsion-motion-from-angle-strain).
 
-**W327 local response recorded:** rotating either intact pair about the imaged
-D7 C3′–O3′ axis changes epsilon while preserving the crossover bond, four angles
-and zeta/alpha. The two directions trade off opposite-strand attachment and
-stacking; neither dominates. Twenty-eight primary checks and 72 analytical
-derivative comparisons pass. Maximum probe motion is below 0.0003 Å; no model
-or native evaluation. [Response and figure](topostitch-periodic.md#w327--compare-two-local-paired-rotation-directions).
-
-**W328 saved-force distinction:** the existing complete W310 gradient predicts
-that a common rotation of both pairs lowers geometry strain while keeping epsilon
-fixed; relative rotation increases epsilon but initially raises the geometry target.
-These are saved-vector projections, not fresh native derivatives or density support.
-[Projection and fixed-axis reach limits](topostitch-periodic.md#w328--reuse-the-saved-complete-geometry-gradient).
-
-**W329 fresh force check passes:** both common and symmetric-relative paired
-motions agree with finite native energy differences at both tiny step sizes.
-Exactly 16 full gradients include both crystal connections; all 82 scoped atoms
-and 780 held atoms keep their identities, and the native source/state/hooks restore.
-The corrected force error is at most 6.91×10⁻⁶ target units/degree; uncorrected
-plane forces miss by more than 1 unit/degree. No fit, refinement or new candidate.
-[Exact derivative qualification](topostitch-periodic.md#w329--qualify-two-coupled-pair-directions-with-fresh-native-forces).
-
-**W330 accommodation partition recorded:** two paired base+C1 cores contain
-42 atoms; 31 sugar/backbone atoms could move independently. P/OP1/OP2 on D7,
-A16 and A8 stay fixed, adding nine held atoms to the 780 outside. C8's connecting
-phosphate remains potentially flexible. All 12 signed sugar centres, four
-monomer planes, two pair planes, five pair distances and six stack planes are
-bound; eight base/sugar joins and six flexible-to-held attachments remain explicit
-future obligations. 135 source and 15 cold checks pass; no coordinates or native
-force evaluation. [Partition and limits](topostitch-periodic.md#w330--separate-paired-base-cores-from-backbone-accommodation).
-
-**W331 arithmetic installed:** `PartitionedMotion` composes existing rigid-body
-and Cartesian-mask mathematics over explicit disjoint parts. Source and
-relocated-installed panels each pass 233 tests; smoke passes 164 tests and six
-subtests. All 400 previous package files remain byte-identical; the wheel adds
-one module. The installed W330 zero binding retains 105 parameters, 73 possible
-moving atoms and 789 fixed. Existing native interfaces explicitly refuse the new
-type; no native motion or new optimizer. [Evidence and limits](topostitch-periodic.md#w331--compose-rigid-cores-and-flexible-coordinates).
-Last full-tested revision remains W324; W331 is focused qualification only.
-
-**W332 native derivative gate passes:** all 105 mixed parameters agree at both
-predeclared steps (210 comparisons); maximum error 0.000114981 against a 0.001
-absolute tolerance. Both groups count all 428 full gradients. Exact baseline,
-source/scattering state, packing and hooks restore; selection stays unchanged.
-A tightened callback limit refuses another call without native evaluation.
-The maximum probe is 0.0001 Å; no fit or finite candidate. Raw plane forces fail
-18 comparisons. [Evidence and limits](topostitch-periodic.md#w332--qualify-all-mixed-parameters-under-both-native-junctions).
-
-**Next:** inspect the saved mixed-force response and explicit attachment geometry
-for a local torsion-improving accommodation direction, coordinated with Rowan.
-Separate a useful geometric direction from merely stretching base/sugar or outer
-joins before another fit. Keep the 73/789 partition and both image connections.
-Any finite trial needs predeclared limits, returned native geometry and the usual
-refinement/recovery gates; derivative correctness alone is not a repair.
+**Next:** agree a source-supported angle-accommodation/continuation experiment
+with Rowan before another finite fit. Keep this partition, both image groups,
+native chemical restraints and all returned hand/stack/contact/diffraction gates.
+State which poor sugar/junction angles may recover and what useful torsion
+progress would distinguish it from W315. Do not freeze every flawed source angle,
+silently weaken restraints or widen the window. Reuse the existing force and
+response evidence rather than rerunning it.
 
 W315's stopping decision still applies before any new fit: seek discriminating
 spatial density or independent geometry support. Keep both held stacked neighbours,
@@ -215,6 +179,8 @@ Use **NASolve** as the local anchor for `branch-artifacts/willow/` and the share
 GitHub workspace as the anchor for **ScienceCheckouts**. These ignored artifacts
 remain local; this handoff is not permission to publish models or observations.
 
+- W333 local accommodation: `w333-local-accommodation/validation.json`;
+  two fixed comparisons, local rank/strain evidence only.
 - W332 full mixed native derivatives: `w332-partitioned-native-derivatives/validation.json`;
   105 parameters, 210 differences, 428 full gradients, 546 cold checks; no fit.
 - W331 installed arithmetic: `w331-partitioned-motion/validation.json`;
