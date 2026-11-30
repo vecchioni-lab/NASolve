@@ -389,6 +389,8 @@ def build_parser() -> argparse.ArgumentParser:
     phosphate_image.add_argument("model", type=Path, metavar="PDB_OR_RUN", help="exact written PDB with CRYST1, or a numbered run with --checkpoint")
     phosphate_image.add_argument("--na-val-2026", action="store_true",
                                 help="compare standard DNA or RNA junction bonds and angles with published outer limits")
+    phosphate_image.add_argument("--all-phosphate-angles", action="store_true",
+                                 help="measure all six named O–P–O angles and compare them with the supplied native GEO")
     phosphate_image.add_argument("--compare-oxygen-order", nargs=3, metavar=("REFERENCE_PDB", "P_SITE", "O3_SITE"),
                                  help="compare the written order of O5', OP1 and OP2 about each declared donor O3'")
     phosphate_image.add_argument("--reference-o3-image", metavar="XYZ",
@@ -1891,6 +1893,8 @@ def _cif_phosphate_image(args: argparse.Namespace) -> int:
         options = dict(phosphate=args.phosphate, o3=args.o3, o3_image=args.o3_image,
                        nearest_image=args.nearest_image, native_receipt=args.native_receipt, registered=registered,
                        duplex_partners=args.duplex_partners, partner_images=args.partner_images, na_val_2026=args.na_val_2026)
+        if args.all_phosphate_angles:
+            options["all_phosphate_angles"] = True
         if (args.compare_oxygen_order is None) != (args.reference_o3_image is None):
             raise ValueError("--compare-oxygen-order and --reference-o3-image are required together")
         if args.compare_oxygen_order is not None:
@@ -1924,10 +1928,16 @@ def _cif_phosphate_image(args: argparse.Namespace) -> int:
         return 1
     population = result.get("na_val_2026")
     comparison = result.get("oxygen_order_comparison")
+    six_angles = result.get("all_phosphate_angles")
     partial = any(row is not None and row["status"] != "MEASURED" for row in (population, comparison))
+    if six_angles is not None:
+        partial |= six_angles["coordinate_status"] != "COMPLETE" or six_angles["native_status"] not in {"COMPLETE", "NOT_SUPPLIED"}
     if args.json:
         print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))
     else:
+        if six_angles is not None:
+            from .cif_phosphate_six_angles import print_six_angles
+            print_six_angles(six_angles)
         if comparison is not None:
             for role in ("candidate", "reference"):
                 row = comparison[role]
@@ -2009,6 +2019,8 @@ def _cif_phosphate_image(args: argparse.Namespace) -> int:
             if result["o3_image"] is None:
                 print("The saved coordinate precision leaves the image ambiguous. Supply --o3-image to inspect a chosen copy.")
                 return 2 if partial else 0
+        if six_angles is not None and result["distance_A"] is None:
+            return 2
         print(f"{result['phosphate'][0]} P to {result['o3'][0]} O3' in image {result['o3_image']} measures {result['distance_A']:.3f} Å.")
         present = [name for name, atom in result["phosphate_atoms"].items() if atom is not None]
         print("Phosphate site contains " + ", ".join(present) + ".")
@@ -2020,8 +2032,10 @@ def _cif_phosphate_image(args: argparse.Namespace) -> int:
                       f"{direction['c1_midpoints']['midpoint_A']:+.3f} Å from sugar positions.")
             else:
                 print(f"Duplex direction unavailable. {direction['reason']}.")
-        print("Angles from the written coordinates")
+        print("Angle at the donor O3' from the written coordinates" if six_angles is not None else "Angles from the written coordinates")
         for name, angle in result["coordinate_angles_degrees"].items():
+            if six_angles is not None and name in six_angles["angles"]:
+                continue
             print(f"  {name}  {angle:.2f}°" if angle is not None else f"  {name}  unavailable")
         if result["printed_geometry"] is not None:
             for kind in ("bonds", "nonbonded"):
@@ -2039,11 +2053,16 @@ def _cif_phosphate_image(args: argparse.Namespace) -> int:
             if angles["matches"] is None:
                 print(f"Printed bond angles  {angles.get('reason') or angles['status']}")
             else:
-                print(f"Printed angles involving these atoms  {len(angles['matches'])}")
+                matches = angles["matches"]
+                if six_angles is None:
+                    print(f"Printed angles involving these atoms  {len(matches)}")
+                else:
+                    matches = [row for row in matches if row["angle"] not in six_angles["angles"]]
+                    print(f"Printed angles at the donor O3'  {len(matches)}")
                 descriptions = {"ASYMMETRIC_UNIT": "matches the asymmetric unit alone",
                                 "CRYSTAL_MATE": "matches the named crystal mate alone", "BOTH": "fits both coordinate readings",
                                 "NEITHER": "differs from both coordinate readings", "UNAVAILABLE": "coordinate comparison unavailable"}
-                for row in angles["matches"]:
+                for row in matches:
                     image_note = " (different image printed)" if row["image_relation"] == "OTHER_IMAGE" else ""
                     print(f"  {row['angle']}  GEO {row['model_degrees']:.2f}° {descriptions[row['coordinate_agreement']]}{image_note}")
         reference = result.get("native_reference_links")

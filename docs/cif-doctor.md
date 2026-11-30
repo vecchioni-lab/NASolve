@@ -254,6 +254,32 @@ nasolve cif-doctor phosphate-image final.pdb --phosphate B:1 --o3 B:7 \
   --o3-image=-x+y,-x,z --geometry final.geo
 ```
 
+To inspect all six angles at P beside a standard or modified residue, use
+the literal OP1, OP2 and O5′ at the phosphorus site and the O3′ donor image.
+For example, the following reads an outgoing phosphate at A5.
+
+```sh
+nasolve cif-doctor phosphate-image RUN --checkpoint refine-001 \
+  --phosphate A:5 --o3 A:4 --o3-image=x,y,z --all-phosphate-angles
+```
+
+`--all-phosphate-angles` also works on a PDB with optional `--geometry`, or
+with a registered or saved continuation. Each angle shows its written value.
+A unique native row with matching coordinates gives the printed model angle,
+target, sigma, weight and signed deviation (PDB angle minus target, divided
+by sigma). A zero-weight row still supplies a geometric target and counts as
+a native match. The JSON counts these rows separately.
+A crossing row for a nonidentity donor must print the matching relative image.
+`--json` retains the row origins, operators and coordinate agreement.
+
+Missing or unoccupied oxygens leave the affected angles open. A tied donor
+image can still leave the three angles within the phosphate residue measurable.
+An occupied extra terminal oxygen or a conflicting local substituent requires
+review. Exit 2 flags incomplete coordinates or incomplete coverage in a
+supplied GEO. Without a GEO, six measured coordinates give exit 0. Linkage,
+substituent chemistry, forces and phosphorus stereochemistry each require
+independent evidence.
+
 To compare the written OP1 and OP2 positions in a candidate with a known
 junction, declare the reference PDB, its P and O3′ sites, and its donor image.
 

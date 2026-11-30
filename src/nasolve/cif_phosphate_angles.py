@@ -112,7 +112,7 @@ def visit_printed_angles(text, labels, visit):
     return sections
 
 
-def printed_phosphate_angles(text, labels, samples, mate, gemmi, members):
+def printed_phosphate_angles(text, labels, samples, mate, gemmi, members, *, include_weight=False):
     """Read complete native bond-angle sections. Values describe the written PDB and cell."""
     matches = []
     identity = gemmi.Op("x,y,z")
@@ -121,7 +121,10 @@ def printed_phosphate_angles(text, labels, samples, mate, gemmi, members):
         reverse = atoms not in samples
         sample = samples.get(atoms[::-1] if reverse else atoms)
         if sample is not None:
-            matches.append(_compare(atoms, ops, sample, reverse, origin, values, mate, identity, gemmi, members))
+            row = _compare(atoms, ops, sample, reverse, origin, values, mate, identity, gemmi, members)
+            if include_weight:
+                row["weight"] = float(values[4])
+            matches.append(row)
 
     try:
         sections = visit_printed_angles(text, labels, collect)

@@ -10,6 +10,17 @@ from .phosphate import _MAX_PO, _MIN_PO
 OXYGENS = ("O3'", "O5'", "OP1", "OP2")
 
 
+def additional_phosphate_atom(phosphate, atoms, p, *, sulfur_distance=_MAX_PO):
+    """Find an occupied extra terminal atom or heavy atom in the local phosphate sphere."""
+    for (site, name), (_, xyz, element, occupancy) in atoms.items():
+        if site != phosphate or not occupancy or element in {"H", "D", "T"} or name in {"P", "O5'", "OP1", "OP2"}:
+            continue
+        distance_limit = sulfur_distance if element == "S" else _MAX_PO
+        if name in {"OP3", "O3P"} or dist(p, xyz) <= distance_limit:
+            return name
+    return None
+
+
 def _volume_and_bound(points, radii):
     """Bound the change in a triple product under the written coordinate rounding.
 
@@ -46,11 +57,9 @@ def measure_named_oxygens(phosphate, o3, atoms, halfwidths, point, op, cell):
         radii.append(hypot(*widths))
         result["P_O_lengths_A"][name] = dist(p, xyz)
 
-    for (site, name), (_, xyz, element, occupancy) in atoms.items():
-        if site != phosphate or not occupancy or element in {"H", "D", "T"} or name in {"P", "O5'", "OP1", "OP2"}:
-            continue
-        if name in {"OP3", "O3P"} or dist(p, xyz) <= _MAX_PO:
-            return dict(result, reason=f"Additional occupied {name} at {phosphate} is incompatible with this four-oxygen reading")
+    extra = additional_phosphate_atom(phosphate, atoms, p)
+    if extra is not None:
+        return dict(result, reason=f"Additional occupied {extra} at {phosphate} is incompatible with this four-oxygen reading")
     for name, length in result["P_O_lengths_A"].items():
         if not _MIN_PO <= length <= _MAX_PO:
             return dict(result, reason=f"P to {name} distance is outside the {_MIN_PO}–{_MAX_PO} Å coordination window")

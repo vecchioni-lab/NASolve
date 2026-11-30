@@ -114,6 +114,12 @@
       "result": "Compares declared overhangs and crystal images. Candidates, contacts and alternative pairings are observations for review. Coordinates and topology stay as supplied.",
       "guide": "README.md#inspect-a-sticky-end-or-a-phosphate-across-symmetry"
     },
+    "all_phosphate_angles": {
+      "mode": "inspection",
+      "argv": ["nasolve", "cif-doctor", "phosphate-image", "RUN", "--checkpoint", "refine-001", "--phosphate", "A:5", "--o3", "A:4", "--o3-image=x,y,z", "--all-phosphate-angles", "--json"],
+      "result": "Measures the six O–P–O angles from donor O3′ in its selected crystal image and literal O5′, OP1 and OP2 at P. The optional all_phosphate_angles record reports coordinate and native coverage separately. A unique matching printed Phenix row supplies the target, sigma, weight and signed PDB deviation in sigma units. Zero-weight target matches are counted separately. Exit 2 flags incomplete coordinates or incomplete supplied GEO coverage. Available on a written PDB, a named checkpoint, or a registered or saved continuation.",
+      "guide": "docs/cif-doctor.md#inspecting-a-phosphate-at-a-crystal-boundary"
+    },
     "named_phosphate_oxygen_order": {
       "mode": "inspection",
       "argv": ["nasolve", "cif-doctor", "phosphate-image", "CANDIDATE.pdb", "--phosphate", "A:4", "--o3", "A:3", "--o3-image=x,y,z", "--compare-oxygen-order", "REFERENCE.pdb", "B:8", "B:7", "--reference-o3-image=x,y,z", "--json"],
