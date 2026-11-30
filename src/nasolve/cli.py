@@ -332,6 +332,8 @@ def build_parser() -> argparse.ArgumentParser:
                                help="explicit CCD directory containing a/data_CODE.cif etc.; no discovery")
     cif_catalogue.add_argument("--sulfur-phosphates", action="store_true",
                                help="read the source bond orders, leaving atoms and roles at phosphorus bonded to sulfur")
+    cif_catalogue.add_argument("--oxygen-phosphates", action="store_true",
+                               help="read source phosphate oxygen roles, explicit hydrogens and atom-name collisions")
     cif_catalogue.add_argument("--json", action="store_true", help="print the complete coverage census")
     sulfur_links = cif_sub.add_parser("sulfur-links", help="measure a declared phosphorothioate backbone link and its sulfur side")
     sulfur_links.add_argument("model", type=Path, help="coordinate mmCIF with an explicit covalent O3′–phosphorus connection")
@@ -1770,7 +1772,8 @@ def _cif_catalogue(args: argparse.Namespace) -> int:
     from .cif_catalogue import audit_catalogue
 
     try:
-        report = audit_catalogue(args.workbook, args.ccd_root, sulfur_phosphates=args.sulfur_phosphates)
+        report = audit_catalogue(args.workbook, args.ccd_root, sulfur_phosphates=args.sulfur_phosphates,
+                                 oxygen_phosphates=args.oxygen_phosphates)
         if args.json:
             print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False))
         else:
@@ -1782,6 +1785,10 @@ def _cif_catalogue(args: argparse.Namespace) -> int:
             if args.sulfur_phosphates:
                 counts = summary["sulfur_phosphate_centers"]
                 print(f"Found {sum(counts.values())} source phosphorus centres bonded to sulfur.")
+            if args.oxygen_phosphates:
+                counts = summary["oxygen_phosphate_centers"]
+                print(f"Source oxygen roles identified at {counts.get('SOURCE_ROLES_IDENTIFIED', 0)} "
+                      f"of {sum(counts.values())} phosphorus centres.")
             print("Native qualification: not assessed; no linkage profile assigned or chemistry changed.")
             print("Use --json for exact worksheet rows, source hashes, findings and next actions.")
         return 2  # A completed census is review evidence, never a support certificate.

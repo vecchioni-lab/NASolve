@@ -40,6 +40,15 @@
       "result": "Surveys the supplied NARestraints workbook and component-source directory. Consult the chemistry capability table for evidence of construction or refinement.",
       "guide": "docs/cif-doctor.md#current-capability-boundary"
     },
+    "oxygen_phosphate_source_roles": {
+      "mode": "inspection",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve", "cif-doctor", "catalogue", "--workbook", "WORKBOOK.xlsx", "--ccd-root", "CCD_DIRECTORY", "--oxygen-phosphates", "--json"],
+      "guide": "docs/cif-doctor.md#catalogue-coverage-census-c105",
+      "result": "Reads each source hash, local primary atoms, charges, bonds, leaving flags and conflicting alternate IDs. One carbon-linked phosphate with a single marked neutral O–H or O–D can identify the two retained oxygens. Multiple phosphorus atoms, sulfur substitution, P–O–P or unresolved declarations require review.",
+      "outputs": ["components[].source.declarations.oxygen_phosphates", "summary.oxygen_phosphate_centers"],
+      "effect": "Read-only isolated-source finding. Product charge, native atom names, linkage geometry and model construction require separate evidence."
+    },
     "sulfur_link_measurement": {
       "mode": "inspection",
       "availability": "main after v0.2.0, with the topology extra",

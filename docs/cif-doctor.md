@@ -6418,6 +6418,27 @@ nasolve cif-doctor catalogue --workbook /path/to/Ligands.xlsx \
 
 Add `--sulfur-phosphates` to inspect phosphorus atoms bonded to sulfur. The JSON lists their immediate neighbours, source bond orders, charges, attached hydrogens and leaving-atom flags. For a single terminal sulfur it identifies each role when the source declares one carbon-linked oxygen, one retained terminal oxygen and one leaving oxygen. Multiple sulfurs, a bridging sulfur or ambiguous roles carry their own findings. Internal product charge and phosphorus hand still require a linked structure and a chemical definition.
 
+Add `--oxygen-phosphates` to read the isolated source roles of a phosphate
+monoester. The audit requires one phosphorus with four oxygen neighbours, one
+neutral carbon–O–P bridge and one source-marked neutral terminal hydroxyl
+with an explicit H or D. It records the two retained oxygens, their bond orders, formal
+charges and attached hydrogens. A neutral P with one P=O or a charge-separated
+P⁺ with four single bonds can be read when the oxygen declarations agree.
+Multiple P atoms, P–S or P–O–P bonds, ambiguous leaving flags and incomplete
+or conflicting local states stay under review. The result describes the
+isolated component. A linked product needs separate chemical and site evidence.
+
+Each source record retains its CCD hash. The `oxygen_phosphates` finding uses
+primary atom IDs for every bond. It lists collisions where an alternate ID
+of one atom is the primary ID of another and either atom touches the inspected
+neighbourhood. In the tested SJO source, O1P is the flagged hydroxyl and its
+alternate ID O1 belongs to a different, retained oxygen. The installed LCC
+source (SHA-256 `b051934e…`) flags OP2. The September 2026 CCD revision
+(`d579ddb4…`) flags OP3 with the same local bonds. The explicit source
+directory determines which declaration is read. The construction
+guard protects OP1, OP2, O1P and O2P. Both catalogue options can be used
+together.
+
 Both paths are explicit. The command reads only the chosen workbook and exact
 `{first_character_lower}/data_{exact_code}.cif` resources. It performs no discovery,
 network request, native execution, generation, mutation or output-file write.

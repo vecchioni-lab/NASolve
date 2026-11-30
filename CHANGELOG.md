@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- `nasolve cif-doctor catalogue --oxygen-phosphates` reads the carbon-linked,
+  departing and retained oxygens of an isolated phosphate from the selected
+  source’s primary atom IDs, bonds, formal charges, hydrogens and leaving
+  flags. It reports colliding alternate names and unresolved chemistry.
+
 - Reopening a checked ReadySet continuation qualifies its starting model and
   restraints once per read. Each subsequent comparison verifies the same
   manifest, evidence archive and selected files against that qualification.

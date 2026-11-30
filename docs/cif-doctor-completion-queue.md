@@ -1020,6 +1020,10 @@ C651 ran the five-site mutation card through fresh molecular replacement (TFZ 17
 
 With released NARestraints 1.1.4, a separate cold run used only D:4 phosphorothioate on the 42-residue DNA host. Molecular replacement, checked ReadySet and one Phenix diffraction cycle returned the requested phosphorus hand and all 14 sulfur-link restraints. All 38 backbone links, 50 pair distances, 57 pairs of planes and the 125 test reflections survived. P–S finished at 1.909 Å against 1.949 ± 0.020 Å. Three local contacts still exceed 0.4 Å of overlap. This qualifies the ordinary single-substitution path on the released compiler.
 
+The optional [catalogue oxygen audit](cif-doctor.md#catalogue-coverage-census-c105)
+now identifies SJO’s marked O1P and its collision with retained O1. The required
+linked-state chemistry and placement checks follow.
+
 The proposed sixth substitution is SJO at C:9, opposite 5MC A:7. Three native readings compared an ordinary DG control and two spellings of SJO on fixed coordinates. Both SJO dictionaries preserved the same atoms, SJO sugar hand and three base-pair contacts. With source names O1 and O2P, Phenix found both O3′–P bonds but supplied zero cross-link angles or torsions. Assigning OP1 and OP2 to those same two retained atoms restored four angles and three torsions at each junction and changed the native monomer assignment to RNA with the 3′-endo table. One phosphate oxygen explicitly retains its proton in this source projection. The two methyl carbons approach the neighbours at 2.35 and 2.37 Å. Check the sugar forces on the linked host and test local placement before putting a sixth substitution through diffraction. The other 41 residues kept all 3,590 bystander geometry restraints in the three readings.
 
 C595 uses the published NARestraints workbook and loader together. A fresh
