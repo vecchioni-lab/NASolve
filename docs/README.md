@@ -26,9 +26,12 @@ to check support for a particular modification. [Chemistry capability table](cif
 - **Local duplex context:** W323 binds original pair declarations to captured
   planes; W325 names two proposed moving pairs and four held paired neighbours,
   preserving the actual stacking declarations and both crystal connections.
-  No new deformation or fit. Next is the genuine-child/native-context join.
+  W326 carries that scope through the genuine refined child and authenticates its
+  existing native capture: six pair planes, six stack planes and both connections
+  survive. No deformation or new fit; next is a discriminating geometry/density check.
   [Scientific boundary](topostitch-periodic.md#w323--keep-crossover-connectivity-separate-from-duplex-stacking) ·
-  [Paired scope](topostitch-periodic.md#w325--bind-two-paired-bodies-and-both-held-neighbours).
+  [Paired scope](topostitch-periodic.md#w325--bind-two-paired-bodies-and-both-held-neighbours) ·
+  [Child context](topostitch-periodic.md#w326--carry-paired-context-through-the-real-refined-child).
 - **Connection-scheme inspection:** W321 detects cross-edge atom-image aliases
   in an explicitly chosen set. Physical molecular identity and selection remain
   open. [Method and limits](topostitch-periodic.md#explicit-multi-edge-image-audit-w321).

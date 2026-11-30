@@ -237,7 +237,7 @@
         "Native controls demonstrate recovery in scoped canonical models, with separate noiseless and experimental-data evidence. Geometry, packing and diffraction outcomes remain mixed. Larger-displacement and collective warm-start diagnostics do not establish a general accepted end repair.",
         "Local receiving supports separately qualified six-atom, coupled-sugar and endpoint-base scopes. W297 released endpoint bases while holding their partners, improving pair tilt but leaving stacking/map tradeoffs. This is not qualification of whole paired-junction motion.",
         "W229 prevents automatic expansion of the current interior window; W231 distinguishes crossover connectivity from ordinary stacking. W291 already exposes declared window scope. Do not invent chemical overhangs, relax protected/route guards or add another window inspector.",
-        "W325 binds two proposed moving pairs (82 atoms), four held paired neighbours and both crystal operators to the exact W300 source. All 780 other atoms remain held; original stack-declaration asymmetry is retained. Zero-motion ownership checks pass, but no candidate, native fit or geometric feasibility is claimed.",
+        "W325 binds two proposed moving pairs (82 atoms), four held paired neighbours and both crystal operators to the exact W300 source. All 780 other atoms remain held; original stack-declaration asymmetry is retained. Zero-motion ownership checks pass, but no candidate, native fit or geometric feasibility is claimed. W326 carries the named scope through genuine W300-to-W304 descent and authenticates the existing W310 child capture; all six pair planes, six literal stacks and both image connections survive.",
         "The detailed earlier progression and numeric controls remain in the evidence entries below and the [preceding S04 ledger](https://github.com/vecchioni-lab/NASolve/blob/e4d44eb6c8bb827f5736fe645fc8d3b5aebf9760/docs/topostitch-roadmap.json). This summary changes navigation, not those scientific results or acceptance gates."
       ],
       "acceptance": [
@@ -246,7 +246,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "Bind the W325 declared paired scope through genuine W300-to-W304 lineage and the actual native child context before any pose or wider movement admission. Preserve four held neighbouring pairs, original stack-declaration asymmetry and both connections. W315 remains stopped pending a geometry/density discriminator; do not repeat a fit or silently relax protected/route guards.",
+      "next_action": "Choose a discriminating geometry/density diagnostic on the now-bound W304 paired scope before any new pose or fit. Preserve both registered connections, four held neighbours, original one-versus-two stack declarations and W315 stopping criteria. Reuse existing geometry, image and native owners; no automatic window expansion or relaxed route guards.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -352,14 +352,15 @@
         "E_COUPLED_SUGAR_INSTALLED_RECOVERY",
         "E_ENDPOINT_BASE_INSTALLED_RECOVERY",
         "E_CROSSOVER_DUPLEX_CONTEXT",
-        "E_PAIRED_JUNCTION_OWNERSHIP"
+        "E_PAIRED_JUNCTION_OWNERSHIP",
+        "E_PAIRED_CHILD_NATIVE_CONTEXT"
       ],
       "last_audit": {
         "date": "2026-11-30",
-        "human_update": 325,
+        "human_update": 326,
         "code_commit": "5b968e0b27c51e5b6cccf542a32e2ded34abd0cb",
-        "reviewer": "Linden, ownership boundary coordinated with Rowan",
-        "scope": "Read-only exact-source paired scope; no movement, native execution or physical milestone closure."
+        "reviewer": "Linden, lineage/native-context scope coordinated with Rowan",
+        "scope": "Read-only direct-child binding and restraint membership; no new fit or physical milestone closure"
       }
     },
     {
@@ -11217,13 +11218,30 @@
       "code_commit": "5b968e0b27c51e5b6cccf542a32e2ded34abd0cb",
       "reference": "docs/topostitch-periodic.md#w325--bind-two-paired-bodies-and-both-held-neighbours",
       "result": "82 proposed moving atoms, 780 held, including 164 atoms in four held paired neighbours. Six original paired groups; stack declarations 2/1 and 2/1. Both connection images/distances preserved; zero-motion and held/over-cap refusal checks pass.",
-      "limitation": "No candidate coordinates, native execution, movement admission or geometric feasibility. W300 source only; W304/native transport remains next. W315 stopping rule retained.",
+      "limitation": "No candidate coordinates, native execution, movement admission or geometric feasibility. W300 source scope; W326 separately binds the genuine W304 child/native context. W315 stopping rule retained.",
       "artifacts": [
         {
           "anchor": "NASolve",
           "path": "branch-artifacts/willow/w325-paired-junction-scope/validation.json",
           "sha256": "83a2e15cb495c226b4284310bab5feba759f5d2abdfedc1d111925ff6522ce9e",
           "size": 5539
+        }
+      ]
+    },
+    "E_PAIRED_CHILD_NATIVE_CONTEXT": {
+      "kind": "Paired scope through genuine refinement descent and existing native capture",
+      "date": "2026-11-30",
+      "human_update": 326,
+      "code_commit": "5b968e0b27c51e5b6cccf542a32e2ded34abd0cb",
+      "reference": "docs/topostitch-periodic.md#w326--carry-paired-context-through-the-real-refined-child",
+      "result": "32 source/owner checks and 9 cold checks pass. All 862 identities, crystal frame, six pair-plane memberships/parameters, six literal stack planes (2/1 and 2/1), and both registered image connections survive into W304 refine-004. 38 input hashes/sizes verified; current remains postmr.",
+      "limitation": "Read-only scope/context qualification, not a deformation, new native force evaluation, live derivative admission, geometric feasibility or scientific selection. All 780 non-scope atoms remain prospective held context.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w326-paired-child-context/validation.json",
+          "sha256": "16deaae6ee6fcc3144e61ac7ad84343824ccc89b0d8d419b50e0ecc5297aecbb",
+          "size": 3486
         }
       ]
     }
@@ -11407,8 +11425,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 325,
-    "next": 326,
+    "current": 326,
+    "next": 327,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -13166,6 +13184,12 @@
       {
         "number": 325,
         "title": "Bind two paired bodies and both held stacked neighbours",
+        "state": "RECORDED",
+        "code_commit": "5b968e0b27c51e5b6cccf542a32e2ded34abd0cb"
+      },
+      {
+        "number": 326,
+        "title": "Carry paired context through the genuine refined child",
         "state": "RECORDED",
         "code_commit": "5b968e0b27c51e5b6cccf542a32e2ded34abd0cb"
       }

@@ -17283,3 +17283,58 @@ source authority. W315's stopping decision remains: no new fit without a
 geometry/density discriminator. Any future OP1/OP2 ordered-sign comparison must
 name its measured reference; it is not a universal correctness gate or a reason
 to relabel oxygens. No milestone's physical-repair gate closes here.
+
+
+## W326 — Carry paired context through the real refined child
+
+**Read-only lineage and native-context check, 30 November 2026.** W325's two
+proposed moving pairs and four held neighbours now bind through the genuine
+W300 `refine-003` parent to W304's three-cycle `refine-004` child. The latter is
+SHA-256 `3a297be5fc30fa7133cce639e3d28ae7666d19893679bd2be09402e361ac1003`;
+it must not be confused with W300's one-cycle sibling with the same checkpoint
+number. No coordinates or new refinement were produced.
+
+**Method.** The qualified W324 installed owners authenticate the saved registry,
+execution, direct parent, ordered inputs and exact child bytes. All 862 ordered
+atom identities and the conventional crystal frame match the source scope. The
+existing W310 ledger → verification → native-receipt chain authenticates the
+complete saved child capture. Cedar's capture/atom readers bind its 862 atom
+identities and coordinates; its literal parser reads only the two hash-matched
+original pair/stack inputs. Other prepared restraints and the PDU dictionary
+remain under their owning input/execution checks, not this narrow PHIL parser.
+The original source and returned child remain separate immutable contexts.
+
+All **six named pair planes** survive, with unchanged captured target/weight
+parameters. All **six literal stacking declarations** have corresponding native
+parallelity groups: **2/1 and 2/1** around the two proposed moving pairs. No
+missing complementary stack is invented. The registered D7→C8 and B7→B1
+connections retain their exact O3′, P and symmetry-operator declarations.
+Thus the prospective scope remains **82 atoms**, with **780 held**, including
+**164 atoms** in the four named paired neighbours. Current remains `postmr`.
+
+**Validation:** 32 owner/source checks and 9 cold checks pass; all 38 input hashes
+and sizes revalidate. The cold pass also compares original/child pair-plane
+parameters and verifies a native plane for every literal stack. The installed
+runtime remains `5b968e0b27c51e5b6cccf542a32e2ded34abd0cb`, last full-tested at
+14,788 passing tests, 18 skips and 328 subtests (W324). No runtime/test change,
+new installation or repeated full suite. Phenix **2.2.1-6174** identifies the
+historical capture only; this check neither invokes Phenix nor evaluates forces.
+
+The exact command, installed runtime binding, script hash and results are in
+NASolve anchor `branch-artifacts/willow/w326-paired-child-context/validation.json`.
+`context-review.json` retains the named groups, declarations and capture references;
+`cold-verification.json` records the independent readback. The producer is
+`branch-artifacts/willow/runners/w326_paired_child_context.py`. Failed preparatory
+reads are retained in `preparation-history.zip`: two overreached the literal PHIL
+parser's scope, and one used the wrong crystal-group return type. All stopped
+before output or scientific-input mutation; final parsing is checksum-scoped.
+Raw scientific inputs/captures stay local and uncommitted. No schema or migration.
+
+**Limits and next step.** This is context qualification, not wider motion
+admission, live derivative qualification, geometric feasibility or a new repair.
+The W325 editable scope schematic still describes these owners; W326 verifies
+that its named groups survive into the child, not that any drawn body moved.
+Choose a discriminating geometry/density diagnostic before a new fit. Keep W315's
+stopping decision, both connections, the fixed neighbours and the actual asymmetric
+stack declarations. A future OP1/OP2 sign comparison still needs a named measured
+reference; no universal sign or silent oxygen relabeling follows.

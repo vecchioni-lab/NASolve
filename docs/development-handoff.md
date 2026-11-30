@@ -66,11 +66,17 @@ connections bind to W300 refine-003. Zero-motion and refusal checks pass; no
 coordinates, native job or geometric-feasibility claim.
 [Scope, schematic and limits](topostitch-periodic.md#w325--bind-two-paired-bodies-and-both-held-neighbours).
 
-**Next, coordinated with Rowan:** carry that scope through the genuine W300→W304
-lineage and bind the actual child/native context before proposing a pose or wider
-movement mask. Reuse the history, image and native owners; no new registry parser
-or one-link worker. W315 used W304's returned source, while W323/W325 use W300
-refine-003. Site labels do not transfer capture or movement authority.
+**W326 child context recorded:** the genuine W300 refine-003 → W304 refine-004
+lineage preserves all 862 ordered identities, the crystal frame, both registered
+operators, six paired planes and all six literal stack planes (2/1 and 2/1).
+The existing W310 capture authenticates the exact three-cycle child; 32 primary
+and 9 cold checks pass. No coordinates or native execution.
+[Child/context evidence](topostitch-periodic.md#w326--carry-paired-context-through-the-real-refined-child).
+
+**Next, coordinated with Rowan:** choose a discriminating geometry/density check
+on this bound paired scope before proposing a pose or wider movement mask. Reuse
+the history, image, geometry and native owners. No new registry parser, one-link
+worker, automatic window expansion or repetition of W315.
 
 W315's stopping decision still applies before any new fit: seek discriminating
 spatial density or independent geometry support. Keep both held stacked neighbours,
