@@ -17850,3 +17850,58 @@ criterion or close S04. With Rowan, next evaluate one fixed-window recovery
 direction at this endpoint, preserving gained epsilon to first order. State its
 rank/conditioning, donor-angle response and native force slope before any fit.
 No weakening chemical restraints, automatic expansion or scientific adoption.
+
+
+## W335 — Test recovery with the gained torsion held
+
+**Question:** can the native geometry forces relieve W334's sugar-angle cost
+without losing its epsilon progress? Rowan and Linden scoped one fixed-window
+local direction before any fit. Use the corrected native gradient already
+qualified at W334's full-precision endpoint; do not run another native engine.
+
+**Methods:** rebuild the mixed-coordinate Jacobian at the returned nonzero
+parameter vector, retaining the same source reference and all 789 held atoms.
+Use its Cartesian Gram matrix to remove degree/Å weighting. Project the complete
+native downhill force against the derivatives of every moving covalent/image
+bond length and epsilon, normalized by their physical gradient norms. Covalent
+angles remain soft under their original native chemical weights. Normalize the
+one resulting direction to unit collective Cartesian speed. This is a local
+differential, not a one-Å movement, optimizer or new coordinate candidate.
+
+The 43 constraint rows have rank 43 and nullity 62 at relative thresholds 10⁻¹⁰
+and 10⁻⁸. Their resolved condition number is **2.05928**. The projection therefore
+has ample local degrees of freedom and no detected rank instability. Its full
+native target slope is **−428.01966 per collective Cartesian norm Å**, but the
+D7 O3′–C3′–C2′ angle slope is **+2.92424° per the same norm**. The angle already
+stands at 118.17863° against a 109.4° native ideal. Thus the single chosen downhill
+direction **fails the angle-recovery criterion**, despite improving total geometry
+to first order. This does not exclude other directions or prove the window cannot
+recover. No unapproved parameter sweep follows a negative result.
+
+Tiny ±10⁻⁵ and ±5×10⁻⁶ collective-norm arithmetic probes confirm the derivatives.
+Maximum individual probe movement is 4.11×10⁻⁶ Å. The epsilon directional
+residual is below 1.14×10⁻⁸° per unit norm and covalent residuals below
+6.44×10⁻¹⁰ Å per unit norm. All held atoms remain exact. Cartesian gradient work
+matches the pulled-back target slope independently.
+
+**Cold verification:** 117 checks pass, including all **4,515** scalar constraint
+derivatives at the returned point (maximum error 2.25×10⁻¹⁰). A numerical
+Cartesian Jacobian reconstructs the metric. An independent equality-constrained
+linear solve reproduces the direction without reusing the SVD projection. The
+failed biological criterion is retained explicitly. The initial diagnostic
+caller used a NumPy array where the existing API requires a list/tuple; that
+pre-execution failure and original script are archived locally. Correcting the
+caller representation did not change product code, criteria or native admission.
+
+NASolve anchor `branch-artifacts/willow/w335-fixed-epsilon-recovery/` retains
+criteria, direction, preparation history, cold check and validation. Producers
+are in the ignored runners directory. Run both with W334's installed package on
+`PYTHONPATH`, `PYTHONDONTWRITEBYTECODE=1`, and explicit NASolve/output anchors.
+No new native gradient, geometry fit, finite model, reflection change or scientific
+selection. Existing W334 installation/affected-test evidence applies unchanged;
+last unfiltered full-tested revision remains W324.
+
+**Next decision:** do not launch this direction as a repair simply because its
+aggregate target falls. An explicit angle-recovery or nonworsening constraint
+would be a separate, reviewable local experiment while retaining epsilon, bond
+lengths, held anchors and original native weights. No automatic scope expansion.

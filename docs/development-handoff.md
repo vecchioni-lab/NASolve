@@ -95,12 +95,21 @@ No geometry minimization, diffraction refinement or adoption. The written PDB
 rounds epsilon progress to 5.0103° and retains historical source headers.
 [Methods, cost and qualified installation](topostitch-periodic.md#w334--measure-the-cost-of-a-finite-five-degree-turn).
 
-**Next, agreed with Rowan:** at this returned point, evaluate one bounded recovery
-direction while preserving gained epsilon to first order. State the constraint
-rank/conditioning, donor-angle response and native target slope before further
-fitting. Keep the same 73/789 scope, both image groups and native restraints.
-If the fixed window cannot help, record that stopping result. A constrained
-optimizer, wider window and ordinary recovery remain separate decisions.
+**W335 recovery discriminator:** retaining moving covalent/image bond lengths
+and gained epsilon gives 43 independent constraints and 62 local directions;
+condition 2.059, rank stable at both thresholds. The single projected native
+steepest-descent direction lowers the total geometry penalty but still opens
+the donor sugar angle (+2.924° per collective Cartesian norm Å). It fails the
+local recovery criterion. 117 cold checks include 4,515 independent constraint
+derivatives; no new native call, finite model or fit. This excludes that one
+direction, not the whole window.
+[Negative result and exact scope](topostitch-periodic.md#w335--test-recovery-with-the-gained-torsion-held).
+
+**Next:** discuss one explicit angle-recovery/nonworsening constraint with Rowan,
+retaining epsilon, bond lengths, the same 73/789 scope and native restraint weights.
+Require a discriminating direction/control before any optimizer; do not fit W335
+unchanged or infer success from a lower total score alone. Wider-window admission,
+chemical acceptance and ordinary refinement recovery remain separate gates.
 
 W315's stopping decision still applies before any new fit: seek discriminating
 spatial density or independent geometry support. Keep both held stacked neighbours,
@@ -190,6 +199,8 @@ Use **NASolve** as the local anchor for `branch-artifacts/willow/` and the share
 GitHub workspace as the anchor for **ScienceCheckouts**. These ignored artifacts
 remain local; this handoff is not permission to publish models or observations.
 
+- W335 fixed-epsilon recovery: `w335-fixed-epsilon-recovery/validation.json`;
+  one downhill direction fails donor-angle recovery, no native run or model.
 - W334 finite +5° continuation: `w334-plus5-continuation/validation.json`;
   returned forces pass; donor sugar strain increases, no accepted repair.
 - W333 local accommodation: `w333-local-accommodation/validation.json`;
