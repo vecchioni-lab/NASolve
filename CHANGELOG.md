@@ -8,6 +8,19 @@ repository history.
 
 ## [Unreleased]
 
+### Compare preserved-base rotation with matched DNA accommodation
+
+- Complete two small, opposite thymine rotations and matched native-geometry
+  relaxation of the same sixty sugar/backbone atoms. Preserve both base cores,
+  Hg, original chemistry/weights, eight strand joins and scattering state.
+- Show that attachment accommodation removes most of the added geometry penalty
+  while preserving the small work-reflection preference. Retain the unresolved
+  Hg contact/donor geometry and larger original diffraction deficit; neither
+  result is a selected model or quantitative f″ parent.
+- Publish a compact editable comparison, close the small-rotation series and
+  scope the native target/weight interface before diffraction-driven retained-
+  core refinement. No runtime, schema, default or migration change.
+
 ### Record the work-gradient boundary for preserved base motion
 
 - Verify twenty direct-summation work derivatives through ten allowed base/

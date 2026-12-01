@@ -18,7 +18,7 @@ original `postmr` checkpoint stays selected.
 The scientific checks below change documentation and private evidence only.
 All **1,167** runtime/test pins remain identical to full-tested `cee8eb42`;
 reuse its recorded full gate and native supplement below. The current documentation-only delivery is recorded in
-`a01-base-shape-20261201-01/work-gradient-02/documentation-delivery.json`.
+`a01-base-shape-20261201-01/attachment-response-01/documentation-delivery.json`.
 Do not rerun scientific fits to test publication or these docs.
 
 ## Current scientific conclusion and next scope
@@ -53,15 +53,26 @@ known distinction as a new Phenix diagnosis. Raw geometry is **19/20** per
 algorithm: B:5 at 1e-4 Å narrowly exceeds its bound, while all ten 1e-5 Å
 checks pass. No tolerance changes and no new search.
 
-**Next bounded scope:** one small retained-state finite comparison using the
-supported direct-summation diagnostic, original flags and fixed Hg, to test
-whether a guarded allowed direction can improve coordination evidence while
-respecting the work reflections. Reuse the shared motion/ray owners and exact
-source context. Report the two objectives in their own units; no inferred joint
-weight or larger optimizer. Keep the nine active bounds and geometric limits.
-Current ordinary XYZ/B still lacks qualified arbitrary internally rigid moving
-cores. Preserve the unconstrained return and source/native error distinction.
-A01 remains partial; environmental B and A02 f″ follow accepted open XYZ/B.
+Two finite DT rotations and their matched attachment accommodation now close
+that small-rotation question. Moving the core by ±0.10 Å with the surroundings
+fixed adds **50.19 / 62.61** raw geometry units. Relaxing the same sixty sugar/
+backbone atoms reduces these to **1.265 / 1.221**, with direct work changes
+**−0.0001344 / +0.0001304** versus the unrotated coupled pose. C1′–O4′ returns
+to **1.414 / 1.416 Å** and C1′–C2′ to **1.514 / 1.515 Å**. All eight joins,
+both prescribed cores and signed volumes survive. The inward Hg···O4/approach
+remain **2.043 Å / 83.63°**, the outward **2.143 Å / 86.60°**; relaxing the
+surroundings does not repair that prescribed metal geometry. The small inward
+gain recovers only about 1.4% of the earlier work-score deficit. Neither is accepted.
+
+**Next bounded scope:** audit the existing native target/weight and parameter
+interface for shape-preserving diffraction-driven motion. Bind a prospective
+weight to its actual scoring consumer; do not transplant the last XYZ weight
+onto a different final state or infer a joint objective from these two units.
+Reuse the full native chemistry and shared motion/source owners. Ordinary XYZ/B
+still lacks qualified arbitrary internally rigid moving cores. No finer rotation
+grid or repeated derivative panel. Preserve the unconstrained return and source/
+native error distinction. A01 stays partial; environmental B and A02 f″ follow
+accepted open XYZ/B.
 
 ## Evidence and small checkout
 
@@ -100,6 +111,20 @@ poses and **80** independently recomputed checks. `work-gradient-02/` contains
 the completed evidence; `work-gradient-01/` refused before native initialization.
 The strict FFT/direct distinction is already recorded in the historical handoff;
 its new nonzero-angle partition context does not requalify all native parameters.
+
+The finite/attachment appendix is `attachment-response.html`: **153,326 bytes**,
+four files including an inspected editable figure, **16** checked links and all
+ten earlier files unchanged. `finite-dt-01/` retains the predeclared opposite
+poses, 24.40 s native comparison and six reconstructed scoring states. Its
+0.25 Å inward negative control refuses before native scoring (Hg···O4 1.968 Å,
+below the existing ordinary 2.016 Å clash floor, not a chemical target).
+`attachment-response-01/` retains the two matched 144-iteration, 403/401-call
+geometry solves, **301.90 s** owned execution and **813** reconstructed poses.
+Methods A1176–A1188 record exact input/method pins and restoration. The initial
+cold reader's missing-summary-field refusal is preserved; the corrected reader
+checks retained arrays directly, with no native rerun. All source B/Q/f′/f″,
+work/free/HL, masks/scales/core and chemistry weights are unchanged. No model,
+maps, registry selection or diffraction refinement is produced.
 
 ## Validation and evidence
 

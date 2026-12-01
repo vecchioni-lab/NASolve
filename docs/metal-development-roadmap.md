@@ -1,6 +1,6 @@
 # Post-merge metal-coordination roadmap
 
-Updated **1 December 2026** after coupled source-core and flank placement controls. Working
+Updated **1 December 2026** after matched base-rotation and attachment controls. Working
 branch **Alder**; the earlier forward-queue audit is retained at `60a1f084`. The feature milestones
 **A01–A09** below remain explicitly post-merge work; A09 follows the main build.
 Merge qualification, scientific acceptance and feature completion are separate.
@@ -112,15 +112,24 @@ The 0.88 MB matched-map checkout is `ScienceCheckouts/Hazel/2026-11-30_ft-starti
    pass. No threshold is relaxed. Reuse this evidence and the prior FFT/direct
    distinction; another identical derivative panel is not the next step.
 
-   **Next bounded step:** one guarded finite comparison from the retained state,
-   using the supported direct diagnostic and shared motion/ray owners. Keep Hg,
-   original flags, source shapes and nine active bounds explicit. Determine
-   whether the allowed motion can help coordination evidence while respecting
-   work reflections; assess geometry and likelihood separately in their own
-   units. No larger optimizer or inferred joint weight follows from derivative
-   agreement alone. Current ordinary mixed XYZ/B admits Cartesian parameters,
-   not arbitrary moving rigid bases; its later retention interface still needs
-   an explicit source/consumer contract and qualification.
+   The finite comparison and matched attachment response now close the small-
+   rotation question. Two opposite 0.10 Å DT-core motions add 50.19/62.61 raw
+   geometry units with the surrounding DNA fixed. Relaxing the same sixty
+   sugar/backbone atoms under unchanged chemistry and weights reduces these to
+   1.265/1.221, while direct work changes remain −0.0001344/+0.0001304. Eight
+   joins and the intact cores survive. The inward data preference also worsens
+   Hg···O4 and donor approach; it recovers only about 1.4% of the earlier work-
+   score deficit. Neither arm is accepted. Do not refine this into a finer grid.
+
+   **Next bounded step:** audit and bind the existing native target/weight and
+   parameter interface needed to retain base shapes during a diffraction-driven
+   step. Reuse qualified motion, full native geometry and source/array owners.
+   A last recorded XYZ weight is not automatically valid for the later frozen
+   scoring state; establish its consumer/context before combining objectives.
+   Current ordinary mixed XYZ/B admits Cartesian parameters, not arbitrary moving
+   rigid bases. Scope that missing retention contract before a new caller or
+   larger optimizer. Keep original flags, explicit bounds, Hg and component
+   units visible; no inferred joint weight or relaxation of source guards.
 
    Preserve source chemistry, explicit bounds and weights, original unrestrained
    returns and the distinction between construction and native refinement errors.

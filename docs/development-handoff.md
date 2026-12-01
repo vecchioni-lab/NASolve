@@ -13,13 +13,19 @@ crystallographic solution. No model, new maps or f″ result is selected.
 The small work-gradient check now passes **20/20 direct-summation** samples
 across ten allowed motions. Tiny-step FFT differences remain unqualified (0/20),
 and one larger-step geometry comparison narrowly fails while all smaller-step
-checks pass. No tolerances change. Next is one guarded finite comparison using
-the supported direct diagnostic, fixed Hg and original flags, before any larger
-search or joint objective. All processes are stopped; no runtime/schema change.
-[Methods and limits](metal-ordinary-receiving.md#work-reflection-derivatives-through-coupled-motion--1-december).
-The geometry figure and 8.4 kB derivative table are respectively
-`ScienceCheckouts/Hazel/2026-12-01_ft-core-sugar/coupled-placement.html` and
-`ScienceCheckouts/Hazel/2026-12-01_ft-core-sugar/work-gradient.html`.
+checks pass. No tolerances change. The finite comparison and matched attachment
+accommodation are now complete: two opposite 0.10 Å core motions initially add
+50.19/62.61 raw geometry units; relaxing the same sixty sugar/backbone atoms
+reduces these to 1.265/1.221. Direct work changes remain −0.0001344/+0.0001304.
+The sugar attachment recovers, but prescribed Hg contact/donor geometry remains
+unresolved. This closes the small-rotation series; no model or f″ parent is adopted.
+Next is the existing native target/weight/parameter interface audit for preserved
+base motion, not a finer grid or an inferred joint objective. All processes are
+stopped; no runtime/schema change.
+[Methods and limits](metal-ordinary-receiving.md#finite-base-rotation-and-matched-attachment-response--1-december).
+The 153 kB illustrated comparison is
+`ScienceCheckouts/Hazel/2026-12-01_ft-core-sugar/attachment-response.html`;
+it links the earlier coupled geometry figure and derivative table unchanged.
 
 Public AutoRefine dispatch now reproduces the same model, geometry and numerical
 map coefficients in a second unselected child. The 68-case installed dispatch

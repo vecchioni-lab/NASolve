@@ -1054,12 +1054,108 @@ scientific payload enters Git. All 1,167 runtime/test pins still match the
 recorded full-tested source. No new full suite, runtime/schema/default change
 or migration. The current checkpoint remains `postmr`, with no accepted f″ parent.
 
-**Next boundary:** one guarded finite comparison with the supported direct
-work diagnostic, fixed Hg and original flags. Reuse shared motion/ray owners;
-measure whether coordination evidence and work reflections can improve together
-without mixing their units into an inferred objective. Retain the nine bounds,
-source chemistry and original unrestrained return. Derivative agreement alone
-does not qualify a larger search or an ordinary moving-core XYZ/B caller.
+The finite comparison and matched attachment response below now close that
+small-rotation question. Derivative agreement remains separate from admission
+of an ordinary moving-core XYZ/B caller. The roadmap owns the next queue.
+
+### Finite base rotation and matched attachment response — 1 December
+
+**Purpose and behavior.** A fixed-sugar rotation can overstate the cost of moving
+an intact base. This comparison first measures two prescribed opposite DT-core
+rotations, then lets exactly the same sixty sugar/backbone atoms accommodate
+each position. It tests whether the small direct work-score preference survives
+recovery of the attachment. It does not select a metal geometry or optimize
+diffraction. Previous held-orientation controls used different core positions
+and only twenty flexible atoms; their completed results are not rerun here.
+
+The qualified nonzero-angle DT rotation direction is sampled at **±0.10 Å** of
+maximum first-order core motion (actual maximum 0.099997 Å). Hg and both N3
+donor positions stay fixed. Two source-compatible base/C1′ cores, the original
+conservative boxes and 1.5 Å original displacement cap remain in force. A
+larger 0.25 Å inward proposal is refused before native scoring: Hg···O4 would
+be 1.968 Å, below its existing native ordinary nonbonded floor of 2.016 Å.
+As established in the earlier contact audit, this is a clash guard, not a
+calibrated Hg–O coordination target.
+
+| Prescribed DT pose | Δ raw geometry, fixed surroundings | Δ raw geometry, accommodated DNA | Δ direct work, fixed surroundings | Δ direct work, accommodated DNA |
+| --- | --- | --- | --- | --- |
+| Inward, 0.10 Å maximum core motion | +50.19286 | +1.26482 | −0.00015584 | −0.00013438 |
+| Outward, 0.10 Å maximum core motion | +62.60576 | +1.22146 | +0.00015180 | +0.00013037 |
+
+All changes are relative to the same unrotated coupled endpoint. Raw geometry
+and frozen direct work MLHL have separate units; no joint score is inferred.
+The inward response recovers **97.48%** of the added geometry penalty and most
+of its small work-score gain. However, the preceding coupled endpoint was
+already worse than the original by +0.00973095 direct work MLHL: this inward
+gain recovers only about **1.4%** of that deficit, not a whole-model solution.
+
+| Returned attachment/metal measure | Unrotated coupled | Inward, accommodated | Outward, accommodated |
+| --- | --- | --- | --- |
+| DT O4′–C1′ (Å), native 1.420 ± 0.011 | 1.41489 | 1.41402 | 1.41577 |
+| DT C2′–C1′ (Å), native 1.518 ± 0.010 | 1.51444 | 1.51383 | 1.51503 |
+| O4′–C1′–N1 (°), native 108.0 | 108.01 | 108.18 | 107.86 |
+| O4′–C1′–C2′ (°), native 105.9 | 105.10 | 104.96 | 105.24 |
+| C2′–C1′–N1 (°), native 114.3 | 115.07 | 115.52 | 114.66 |
+| Hg···O4 (Å) | 2.09323 | 2.04321 | 2.14293 |
+| C4–N3–Hg (°) | 85.11 | 83.63 | 86.60 |
+
+These angles describe the restrained model, not experimental fractional-degree
+accuracy. The base shapes and their C1′–N1 bonds remain exact. Sugar recovery
+does not change the prescribed metal geometry: the inward direction still
+shortens Hg···O4 and worsens the donor approach. Neither arm is accepted.
+
+**Methods and evidence.** The finite comparison uses six native scoring poses,
+independently reconstructed, and completes in **24.40 s**. The accommodation
+uses the existing native full-geometry objective and SLSQP loop, with exactly
+the same terms, weights, constant numerical scale, limits and closure Jacobian
+as the completed coupled control. Only the **180 Cartesian sugar/backbone
+parameters** are optimized; all twelve core-motion parameters are prescribed.
+Both arms start from the same saved attachment state and converge in **144
+iterations**, with **403 / 401** objective calls. Their complete owned Phenix
+**2.2.1-6174** execution takes **301.90 s**; **813** scoring poses independently
+reconstruct. This is actual geometry minimization, with zero diffraction cycles.
+
+Eight original polymer joins, eighteen sugar stereocentres and five additional
+named-atom phosphate signed volumes survive. Final join residuals are below
+2.4e-12 Å, a solver/reconstruction check rather than chemical precision. All
+nine original active-bound entries persist (six core parameters now prescribed,
+three free Cartesian coordinates at their bounds). Hg, original B/Q/f′/f″,
+1,092 work rows, 59 excluded free assignments, AutoSol HL, masks/scales/MLHL
+core and both registered crystal links remain fixed. Native state and callbacks
+restore and both processes stop. Source Rwork/Rfree stay 0.32797/0.33653; no new
+R statistics, maps or anomalous response are claimed.
+
+Evidence lives under `a01-base-shape-20261201-01/finite-dt-01/` and
+`attachment-response-01/` at the Alder artifact anchor. Plans, process receipts,
+exact inputs/method pins, compressed scoring records and cold reviews are kept.
+The initial accommodation cold reader expected a summary field present only in
+the derivative probe; its refusal is retained. A1188 reads the original indexed
+reflection capture directly. No native fit or derivative sweep was repeated.
+Completed commands, using the declared `ALDER_RUNNERS` convention, are:
+
+```bash
+env PYTHONDONTWRITEBYTECODE=1 /Users/svecchio/Applications/phenix-2.2.1-6174/bin/phenix.python "$ALDER_RUNNERS/A1176_plan_finite_dt_rotation.py"
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 "$ALDER_RUNNERS/A1179_run_finite_dt.py"
+env PYTHONDONTWRITEBYTECODE=1 /Users/svecchio/Applications/phenix-2.2.1-6174/bin/phenix.python "$ALDER_RUNNERS/A1180_review_finite_dt.py"
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 "$ALDER_RUNNERS/A1181_plan_attachment_accommodation.py"
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 "$ALDER_RUNNERS/A1184_run_attachment_response.py"
+env PYTHONDONTWRITEBYTECODE=1 /Users/svecchio/Applications/phenix-2.2.1-6174/bin/phenix.python "$ALDER_RUNNERS/A1188_review_attachment_response.py"
+```
+
+The inspected four-file appendix is
+`ScienceCheckouts/Hazel/2026-12-01_ft-core-sugar/attachment-response.html`,
+**153,326 bytes**, with editable SVG, PNG, exact summary and **16** checked links.
+All ten preceding files are unchanged; models/maps are linked, not copied.
+No runtime, schema, compatibility, defaults or migration change; all 1,167
+runtime/test pins match the recorded full-tested source. No full suite is rerun.
+No scientific payload is committed or checkpoint selected. A01 remains partial;
+A02 environmental-B/f″ quantitation remains gated.
+
+**Next boundary:** reuse this completed attachment evidence when auditing the
+native target/weight and parameter consumer for shape-preserving diffraction
+motion. A last observed XYZ weight cannot simply be transplanted onto a later
+frozen scoring state. Qualify that context and the missing retained-core caller
+before any combined objective. No finer small-rotation grid is queued.
 
 ### Delivery qualification and reproducibility
 
