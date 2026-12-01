@@ -4,7 +4,7 @@
   "updated": "2026-12-01",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
-  "audited_code_commit": "5b968e0b27c51e5b6cccf542a32e2ded34abd0cb",
+  "audited_code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4",
   "runtime_authority": false,
   "finish_lines": {
     "explicit_stitch": "One explicitly chosen canonical connection can be placed, locally qualified, compared against a matched refinement control and inspected as an immutable unselected child (S01, S03-S07). Final altered-arm end-to-end demonstration: pass the frozen geotest panel (B09), including X11_18 in P4_3 and X11_22, after the general geometry/refinement gates.",
@@ -246,7 +246,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "Review the W336 feasible but iteration-limited returned model with Rowan before another native run. Retain its exact full-precision state, source/seed controls, 20 active inscribed-box coordinates, original export refusal and saved-return qualification. Do not silently raise iteration/displacement budgets or repeat the rejected W335 direction. Any next continuation/convergence test or ordinary receiving/refinement needs its own bounded criterion, chemical/contact review and same original observations/Free set; the +5-degree local gate does not meet the older 35-degree useful-repair criterion or close general S04. Production phosphate export already verifies native immobility before restoring held source coordinates. Define the admitted mixed-motion receiving/export consumer before extracting any helper; do not duplicate that owner for a local experiment.",
+      "next_action": "W338: receive W336 through existing manual REVIEW checkpoint import, unselected beneath genuine W304 refine-004, then authenticate a fresh capture of the imported coordinates and compare numerical restraints with the exact source. Preserve both image intents, all chemical/scattering identities and original observations/Free set. Define a separate bounded ordinary recovery only after this receiving check: equal additional cycles/choices/flags for unchanged W304 and W336, preserving each actual interpreted target set; do not run it if receiving reveals a controlling blocker. No new motion-admission API or silent fit-budget expansion.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -1334,7 +1334,8 @@
         "W318 qualifies composed Cedar authenticated history/image owners, distinct Coot map_origin/preparation_attempt fields, all Willow commands and exact historical worker bytes against published main. Full14738/328subtests and installed/focused checks pass with scoped skips. No production caller or scientific gate is claimed.",
         "W319 exposes the existing verified-child/cut/preference API through nasolve-topostitch-view with installed authenticated owners. Explicit viewed/current labels and fresh-review state survive relocation.123 source/123 installed checks and13 declared real-case checks pass. No model selection or native refinement.",
         "W320 audits the actual Alder858\u2192859 added-Hg hypothesis and unchanged original parent. Placement is not checkpoint/refinement descent; explicit admitted metal parent must precede a fresh cut and same-inventory child. No new run or capability claimed.",
-        "W324 lets the read-only checkpoint observer receive authenticated checked histories in schemas 3\u20135 without widening motion/restart. Real C642 source/relocated readback preserves exact context and 413 files under its recorded compiler. Schema 7 and scientific adoption remain separately gated."
+        "W324 lets the read-only checkpoint observer receive authenticated checked histories in schemas 3\u20135 without widening motion/restart. Real C642 source/relocated readback preserves exact context and 413 files under its recorded compiler. Schema 7 and scientific adoption remain separately gated.",
+        "W337 qualifies the current published-main composition and its installed/relocated consumers. Old W304/C642 contexts remain unchanged; no additional motion or selection authority."
       ],
       "acceptance": [
         "Use the shared model tree and exact selection/Coot APIs; keep inspect, select and approve distinct, preserve current choice and return refinement diagnostics to the same session.",
@@ -1354,14 +1355,15 @@
         "E_CEDAR_RELEASE_COMPATIBILITY",
         "E_INSTALLED_CHILD_VIEW_CLI",
         "E_METAL_RECUT_PARENT_BOUNDARY",
-        "E_CHECKED_HISTORY_OBSERVER"
+        "E_CHECKED_HISTORY_OBSERVER",
+        "E_PUBLISHED_MAIN_COMPATIBILITY_W337"
       ],
       "last_audit": {
-        "date": "2026-11-30",
-        "code_commit": "5b968e0b27c51e5b6cccf542a32e2ded34abd0cb",
-        "reviewer": "Linden, read-only boundary coordinated with Rowan and Hazel",
-        "human_update": 324,
-        "scope": "Checked-history observation only; no new motion, metal admission, GUI interaction or milestone closure."
+        "date": "2026-12-01",
+        "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4",
+        "reviewer": "Linden, integration coordinated with Rowan",
+        "human_update": 337,
+        "scope": "Published-main composition, installed readers and exact old-history relocation; no native scientific run or milestone closure."
       }
     },
     {
@@ -11436,6 +11438,29 @@
           "size": 7198
         }
       ]
+    },
+    "E_PUBLISHED_MAIN_COMPATIBILITY_W337": {
+      "kind": "Published-main integration and relocated installed/history qualification",
+      "date": "2026-12-01",
+      "human_update": 337,
+      "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4",
+      "reference": "docs/topostitch-periodic.md#w337--qualify-published-main-and-older-refinement-readers",
+      "result": "Published main c438d8a integrated; full 15083 passed/18 skipped/330 subtests. Source and relocated-installed affected panels each 1076 passed/3 skipped/59 subtests. All 410 package files and ten frozen workers verified. W304 installed readback and exact relocated C642 context/413 files preserved with recorded compiler 1.1.5 and NumPy 2.5.3; public 1.1.4 correctly refuses. Old/current readers both refuse NumPy 2.5.5 on its version field alone; model and numerical fields unchanged.",
+      "limitation": "No native scientific execution, model mutation, adoption, mixed-motion admission or unpublished Cedar/Alder merge. Original harness setup failures are separately retained; exact combined tree qualifies after correction.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w337-main-integration/validation.json",
+          "sha256": "f4a6cd776a6f1a8fe977eb0fe3b8e1292146959af8fa7b31b7ca154e60691781",
+          "size": 18930
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w337-main-integration/diagnostic-provenance.json",
+          "sha256": "6e440593627c1dfd46328abb4d04a36330fdf5dbe7e7d697debd15adcdf3ead9",
+          "size": 3024
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -11617,8 +11642,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 337,
-    "next": 338,
+    "current": 338,
+    "next": 339,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -13448,6 +13473,12 @@
       {
         "number": 337,
         "title": "Qualify published main with Willow installed consumers",
+        "state": "RECORDED",
+        "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4"
+      },
+      {
+        "number": 338,
+        "title": "Receive the finite return as an unselected manual-review child",
         "state": "IN_PROGRESS",
         "code_commit": null
       }

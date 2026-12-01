@@ -4,28 +4,24 @@ Updated **2026-12-01**. Linden owns Willow/TopoStitch/Pine topology; Rowan
 coordinates Cedar/Pine/main, and Hazel owns Alder. The everyday Pine checkout,
 other owners' work and scientific runs remain separate.
 
-**W324 read-only history qualified:** source `5b968e0b27c51e5b6cccf542a32e2ded34abd0cb`
-lets the inspector read checked registry schemas 3–5 after Cedar authenticates the
-history, while keeping motion/restart admission at schema 2. Affected source and
-relocated-installed panels each pass **271 tests, 2 existing skips**; workflow
-passes **2,520 tests and 45 subtests**. The frozen-source full suite passes
-**14,788 tests and 328 subtests, with 18 scoped skips**.
-All 400 installed files match source and the ten frozen workers retain their bytes.
-The real C642 checked history reopens unchanged after relocation, using its recorded
-NARestraints 1.1.5 compiler; public 1.1.4 correctly refuses that historical input.
-No native execution, model change or scientific selection.
-[Exact commands, dependency and evidence](topostitch-periodic.md#w324--observe-checked-history-without-admitting-motion).
+**W337 published-main integration qualified:** Willow now includes main
+`c438d8a0346e26e59e024d95f6a11a2f31ff601b`, including sulfur-aware checkpoint
+validation and declared-dataset manual imports. The exact combined revision
+`42a0d43f40ce24fef28c75f8625c34be8f08c5d4` passes **15,083 full-suite tests,
+18 scoped skips and 330 subtests**. Affected source and relocated-installed
+panels each pass **1,076 tests, 3 skips and 59 subtests**.
+All 410 installed files match source and all ten frozen native workers retain
+their bytes. The original W304 parent reads unchanged; the real C642 checked
+history reopens with identical context after relocation, using its recorded
+NARestraints 1.1.5 and NumPy 2.5.3. Public NARestraints 1.1.4 and NumPy 2.5.5
+still refuse that historical input.
+No earlier refinement, selection or scientific coordinate was changed.
+[Exact integration evidence](topostitch-periodic.md#w337--qualify-published-main-and-older-refinement-readers).
 
-W322 already integrated published main `f7d8bc44b7c716402ab910a440be3adf3a592fcc`.
-[Prior combined-source qualification](topostitch-periodic.md#w322--published-main-compatibility-and-relocated-installation).
-Current observed main is `c438d8a0346e26e59e024d95f6a11a2f31ff601b`, 12 unmerged
-commits beyond that base. W335's read-only audit finds 36 source/18 test changes,
-including sulfur-aware checkpoint validation and declared-dataset relocation.
-The numerical motion modules and native request/path owners are unchanged;
-combined-source compatibility is **not tested**. No merge or new native admission.
-Before integration, qualify affected source/installed callers, relocated checked
-history and the required full suite. Pinned W324 remains available for Hazel.
-
+W324's authenticated schema 3–5 read-only inspection remains distinct from the
+schema-2 motion/restart boundary. Pinned W324 and W334 packages remain available
+for Hazel. The incoming release does not widen motion or scientific admission.
+[Earlier checked-history qualification](topostitch-periodic.md#w324--observe-checked-history-without-admitting-motion).
 
 Published main also carries checked internal phosphorothioate construction,
 polymer inventory validation and relocated manual model/reflection imports.
@@ -65,15 +61,15 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**Active W337 — published-main compatibility:** integrate published main
-`c438d8a0346e26e59e024d95f6a11a2f31ff601b` into Willow, preserving W336 and its
-pinned runtime. Reuse W322/W324 owners for affected source/installed checks,
-exact frozen-worker audit and relocated real checked-history readback; complete
-the unfiltered combined-source full gate before finalizing the merge. No new
-scientific fit, mixed-motion admission or unpublished Cedar/Alder merge.
-The prior Willow checkpoint is `99b51b1daa0b6e182d7984491175702f355b6d4b`;
-no native jobs are active. Local progress is under NASolve anchor
-`branch-artifacts/willow/w337-main-integration/progress.json`.
+**Active W338 — receive the saved return for manual review:** use the existing
+`add_checkpoint` owner to import W336's exact PDB as an unselected `REVIEW` child
+of genuine W304 `refine-004`, preserving all earlier files, observations, chemical
+and scattering identities, and both registered image intents. Then obtain one
+fresh Phenix 2.2.1-6174 interpretation of the actual imported coordinates and
+compare numerical proxy parameters with the authenticated W310 source capture.
+Same residue names do not prove the same sugar/pucker interpretation. No optimizer,
+ordinary refinement, automatic selection or new shared motion-admission API.
+W337 is complete; its full-tested revision and commands are in the receipt above.
 
 **Bound scientific context (W323–W330):** the genuine W300 → W304 refined
 child preserves all 862 identities, both registered image connections and the
@@ -111,20 +107,21 @@ arithmetic and scalar continuation. The W336 SLSQP driver is an ignored local
 experiment, not a new public solver or native-admission API. Its seven small
 controls and native-Python feasible/budget controls pass. Existing W334 source/
 installed panels each pass 241 tests; all 400 pre-W331 files remain unchanged.
-No runtime package changed here; last full-tested revision remains W324.
+W336 changed no runtime package; W337 now supplies the combined full-suite qualification.
 W333's angle lock and W335's failed downhill direction remain useful negative
 controls. [Installed arithmetic](topostitch-preview.md#compose-rigid-cores-with-flexible-backbone-coordinates-w331).
 
-**Next:** review the feasible but iteration-limited W336 return with Rowan before
-another native run. Keep the exact source/seed/return, bounds and contact costs;
-do not silently raise budgets or repeat W335. A convergence continuation or
-ordinary refinement-recovery trial needs its own explicit criterion and chemical
-qualification. This local 5° gate neither meets the earlier 35° useful-repair
-criterion nor establishes a larger or density-supported backbone repair. The production
-phosphate exporter already verifies native immobility before restoring fixed
-source coordinates. Define the admitted mixed-motion receiving/export consumer
-before extracting any shared helper; no additional helper or fit is warranted
-for this local experiment.
+**Next:** complete the agreed W338 manual-review intake and fresh-coordinate
+interpretation before defining ordinary refinement recovery. Keep the original
+W336 source/seed/return, active bounds and contact costs. A recovery comparison
+must state its cycle budget, preserve the original observations/Free set and
+report any changed numerical restraints. Use equal additional cycles for the
+unchanged W304 control and W336 return so extra refinement is not mistaken for
+a construction effect; preserve each model's actual target set. No silent budget increase or repeated
+W335 direction. The local 5° gate does not meet the older 35° useful-repair
+criterion or establish a larger density-supported repair. Production export
+already verifies native immobility before restoring held source coordinates;
+no unused helper is needed to receive this PDB.
 
 W315's stopping decision still applies before any new fit: seek discriminating
 spatial density or independent geometry support. Keep both held stacked neighbours,
@@ -214,6 +211,8 @@ Use **NASolve** as the local anchor for `branch-artifacts/willow/` and the share
 GitHub workspace as the anchor for **ScienceCheckouts**. These ignored artifacts
 remain local; this handoff is not permission to publish models or observations.
 
+- W337 software qualification: `w337-main-integration/validation.json`;
+  exact full-tested merge, relocated package and recorded-dependency readback.
 - W336 constrained local recovery: `w336-constrained-recovery/returned-audit/validation.json`;
   finite constraints achieved, iteration-limited; saved return audited without refitting.
 - W335 fixed-epsilon recovery: `w335-fixed-epsilon-recovery/validation.json`;
@@ -255,7 +254,7 @@ remain local; this handoff is not permission to publish models or observations.
   ChimeraX comparison and fixed-frame phosphate drawing. W304 retains the later
   three-cycle sibling separately.
 
-Phenix scientific executions cited above used **2.2.1-6174**. W324 validation
+Phenix scientific executions cited above used **2.2.1-6174**. W324/W337 validation
 is host-side software/install and exact historical readback only. A focused pass
 is not a full pass, and relocation of a package is not portability of a scientific campaign.
 

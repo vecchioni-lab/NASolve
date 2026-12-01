@@ -1,6 +1,6 @@
 # NASolve documentation map
 
-Updated **2026-11-30** for **`willow`**. Start with the
+Updated **2026-12-01** for **`willow`**. Start with the
 [current development handoff](development-handoff.md) for the proven edge,
 remaining gates and next bounded task. Historical handoffs are evidence, not
 current instructions; other branches retain their own status and validation pins.
@@ -12,17 +12,15 @@ to check support for a particular modification. [Chemistry capability table](cif
 
 ## What's current?
 
-- **Checked history inspection:** W324 reads authenticated saved schemas 3–5
-  without widening motion/restart admission. Source/relocated panels each pass
-  271 tests (2 existing skips); workflow passes 2,520 tests and 45 subtests; full
-  passes 14,788 tests and 328 subtests, with 18 scoped skips. The genuine C642 readback
-  survives relocation with its recorded compiler; no native run or model change.
-  [Method and qualification](topostitch-periodic.md#w324--observe-checked-history-without-admitting-motion).
-- **W322 compatibility:** published sulfur-link inspection and alternate-conformer
-  parsing are integrated into Willow. Source/relocated checks each pass 226 tests
-  and 14 subtests; smoke passes 164 and 6. The actual combined full suite passes
-  14,780 tests and 328 subtests, with 18 scoped skips. All ten frozen worker policies retain their bytes.
-  [Exact qualification](topostitch-periodic.md#w322--published-main-compatibility-and-relocated-installation).
+- **W337 installed compatibility:** published main `c438d8a` is integrated.
+  The combined full suite passes 15,083 tests and 330 subtests, with 18 scoped
+  skips. Affected source/relocated-installed panels each pass 1,076 tests;
+  all ten frozen native workers retain their bytes. W304 reads unchanged and
+  relocated C642 reproduces its original context with the recorded compiler.
+  Earlier refinements and selection are untouched; no new native scientific run.
+  [Exact qualification](topostitch-periodic.md#w337--qualify-published-main-and-older-refinement-readers).
+- **Checked history inspection:** W324's read-only schema 3–5 support remains
+  separate from motion/restart admission. [Method and limits](topostitch-periodic.md#w324--observe-checked-history-without-admitting-motion).
 - **Local duplex context:** W323 binds original pair declarations to captured
   planes; W325 names two proposed moving pairs and four held paired neighbours,
   preserving the actual stacking declarations and both crystal connections.
@@ -85,7 +83,7 @@ records A2T7 rotation, ASU recuts combined with bending, standard test data
 including DOHU, and metal cases coordinated with Hazel. These are downstream
 demonstration goals with explicit evidence gates, not completed-result claims.
 
-Cedar chemistry and ordinary refinement are being reconciled into this Willow
+Published Cedar chemistry and ordinary refinement are integrated into this Willow
 checkout. Consult the [CIF Doctor work order](cif-doctor-completion-queue.md) and
 [implemented chemistry scope](cif-doctor.md#current-capability-boundary) for their
 separate scientific evidence; a branch merge does not qualify new chemistry.

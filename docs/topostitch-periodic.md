@@ -18091,3 +18091,77 @@ All 20 local links and 37 retained scientific artifact references revalidate.
 `checkout-closure.json`, bound in the roadmap ledger, records the visual files,
 archived prior page and model links. No new checkout directory or duplicated
 coordinate set was created; generated scientific files remain local-only.
+
+
+## W337 — Qualify published main and older refinement readers
+
+**Integration, 1 December 2026.** Willow now includes published main
+`c438d8a0346e26e59e024d95f6a11a2f31ff601b`, twelve commits beyond its previous
+integration base. The resulting full-tested merge is `42a0d43f40ce24fef28c75f8625c34be8f08c5d4`;
+its tree is `1210ab75c28a146ce1d267d6b1546108238d8a29`. No unpublished Cedar/Alder source is used.
+Before this gate the incoming sulfur-aware checkpoint and relocation changes
+were audited statically only. They are now exercised together with Willow.
+
+**Method and scope.** Preserve both branches' additive changelog entries and
+Willow's current handoff, linking Cedar's separate queue. The automatic
+`autorefine.py` composition retains both run-aware validation and Willow's
+geometry-summary fallback. All other incoming source/test files match main
+exactly. A frozen Git snapshot of the combined tree provides the complete suite,
+fixtures and required revision metadata. The ten native worker policies retain
+their prior bytes; no native scientific calculation is executed.
+
+The affected source and relocated-installed panels each pass **1,076 tests,
+3 skips and 59 subtests**. The unfiltered full suite passes
+**15,083 tests, 18 skips and 330 subtests** in 3721.8 s.
+Skips remain explicit native-library or installed-owner conditions, recorded
+individually in the receipt; this host-Python pass is not a new native Phenix run.
+
+A clean wheel builds and installs; all **410 package files** match source,
+all **eight entry-point help checks** pass and dependency checking is clean.
+After moving the source, build, installation and historical dataset so their
+original validation paths no longer exist, the same affected panel passes.
+The C642 checked history retains its original observation and all **413 files**
+under its recorded NARestraints 1.1.5 and NumPy 2.5.3. The ordinary 1.1.4 environment
+correctly refuses this historical compiler mismatch. Both old and current readers
+also refuse NumPy 2.5.5: the
+regenerated model bytes and all numerical report fields are identical, but the
+recorded NumPy version differs. The reference replay reuses an existing 2.5.3
+installation read-only; no shared environment or reader was patched. The original W304
+`refine-004` is also read unchanged through the installed checkpoint owner.
+These are bounded reader/installation results, not a claim that every old
+campaign or scientific input has been qualified.
+
+**Retained setup failures.** The first frozen source export lacked Git metadata,
+so two existing ATL controls failed at `git rev-parse`. That owned run was stopped;
+adding a local validation commit with the identical source tree fixed all three
+ATL checks. An unsupported test-wrapper `--basetemp` argument then refused before
+collection. The successful invocation uses the supported `--junitxml` option and
+an owned `TMPDIR`. Both original logs remain separate; no product behavior or
+regression expectation was changed to make the checks pass.
+
+**Reproduction and provenance.** Under the NASolve anchor,
+`branch-artifacts/willow/w337-main-integration/validation.json` binds all exact
+commands, process exit records, source/package manifests, JUnit results, historical
+compiler reference and readbacks. `diagnostic-provenance.json` separately binds
+the old/current reader comparison and its exact producer. Runners are
+`branch-artifacts/willow/runners/w337_validate.py`, `w337_installed.py` and
+`w337_finish_install.py` (the recorded-NumPy continuation).
+The full command is the existing `scripts/run_tests.py full --junitxml=...`,
+with `PYTHONDONTWRITEBYTECODE=1`, source `PYTHONPATH` and inherited test filters
+cleared. Installed imports are asserted against the relocated package before
+running the 31 affected modules. Generated logs, wheel, datasets and scientific
+coordinates remain local and excluded from Git. Last full-tested revision is
+this merge; subsequent documentation-only updates do not repeat the suite.
+
+**Compatibility and next gate.** No old refinement, model, registry selection,
+restraint declaration or Free-R set was rewritten. Existing schema/read-only
+admission boundaries and pinned W324/W334 installations remain intact. W338 will
+receive the sealed W336 PDB through the existing manual REVIEW owner and inspect
+fresh numerical restraints before proposing ordinary recovery. No new helper,
+optimizer or broader mixed-motion execution authority follows from this merge.
+
+The documentation closure passes all **8 roadmap tests** with
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src /private/tmp/linden-w322/env/bin/python
+-m pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py
+--basetemp=/private/tmp/linden-w337-docs`; the roadmap synchronization audit and
+`git diff --check` also pass. No second full run follows these documentation changes.

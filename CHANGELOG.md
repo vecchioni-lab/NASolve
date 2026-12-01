@@ -8,6 +8,13 @@ repository history.
 
 ## [Unreleased]
 
+- Willow integrates published main `c438d8a`, including sulfur-aware checkpoint
+  validation and portable manual imports, with affected source/installed and
+  relocated checked-history qualification. Older W304/C642 contexts remain
+  readable without changing their refinements; the combined full suite passes
+  15,083 tests (18 scoped skips). No wider motion admission.
+
+
 - An explicit mixed-coordinate ray can now stop at one declared scalar change
   using a bounded Brent root solve. Missing brackets, exhausted measurement
   budgets or changed measurements return no endpoint. This is finite placement
