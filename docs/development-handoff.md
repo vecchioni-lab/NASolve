@@ -84,10 +84,19 @@ Two offline inspectors and an editable slice figure are in the existing checkout
 No independent validation, automatic red-density gate or adoption is claimed.
 [Exact map methods and limits](topostitch-periodic.md#w340--inspect-both-recovered-models-in-each-fixed-map).
 
-**Next W341, proposed:** inspect W336's saved active parameter boxes against the
-actual Cartesian motion and attachment budgets before deciding on another fit.
-Reuse existing derivatives and endpoint evidence; no cap/window widening or
-new refinement is implied. Today's shared **5% weekly usage floor** remains.
+**W341 saved-bound audit complete:** twenty parameter limits were active while
+the paired cores moved at most **0.071/0.063 Å**, below the 0.1 Å atom cap.
+Only C8 OP1 reached the 0.099 Å reserve. Removing those artificial parameter
+faces exposes substantial downhill saved force even when the reserve is retained
+to first order. Forty-three cold checks reproduce the geometry and derivatives;
+no native force call, model file, fit or cap/window expansion. Some attachment
+bonds still worsen, and tangent feasibility is not finite chemical acceptance.
+[Exact bound audit](topostitch-periodic.md#w341--distinguish-parameter-limits-from-the-atom-motion-limit).
+
+**Next W342, proposed:** validate exact per-atom radius constraints in the local
+driver, retaining the reserve, owner guard and original partition. Mathematical
+controls and refusal/budget checks precede any separately reviewed native fit.
+Today's shared **5% weekly usage floor** remains in force.
 
 **W338 receiving complete:** the existing manual import creates an unselected
 `REVIEW` child beneath genuine W304 `refine-004`. All 862 identities and every
@@ -139,7 +148,7 @@ W336 changed no runtime package; W337 now supplies the combined full-suite quali
 W333's angle lock and W335's failed downhill direction remain useful negative
 controls. [Installed arithmetic](topostitch-preview.md#compose-rigid-cores-with-flexible-backbone-coordinates-w331).
 
-**Next:** resolve the saved parameter-bound question before any further
+**Next:** qualify exact-radius local-driver arithmetic before any further
 construction. The local 5° result does not establish the older 35° useful-repair
 gate or a larger density-supported repair. Lower local strain and Rfree below
 0.3 are not sufficient for adoption when the matched control fits better.
@@ -232,6 +241,8 @@ Use **NASolve** as the local anchor for `branch-artifacts/willow/` and the share
 GitHub workspace as the anchor for **ScienceCheckouts**. These ignored artifacts
 remain local; this handoff is not permission to publish models or observations.
 
+- W341 saved parameter-bound audit: `w341-saved-bound-audit/validation.json`;
+  artificial box restrictions identified without widening motion or fitting.
 - W340 fixed-map spatial review: `w340-saved-endpoint-density/validation.json`;
   two offline views, editable slices, direct Fourier checks, no model selection.
 - W339 matched ordinary recovery: `w339-matched-ordinary-recovery/validation.json`;

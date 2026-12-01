@@ -241,7 +241,8 @@
         "The detailed earlier progression and numeric controls remain in the evidence entries below and the [preceding S04 ledger](https://github.com/vecchioni-lab/NASolve/blob/0c46c864a47f64eda785862060c3bddeeafa6753/docs/topostitch-roadmap.json). This summary changes navigation, not those scientific results or acceptance gates.",
         "W338 receives the exact finite return through existing manual REVIEW import; one fresh native interpretation retains all numerical proxy targets and both original image declarations. Original source/history and current selection stay unchanged; no recovery or adoption claim.",
         "W339 compares the finite return with an unchanged-parent control after equal ordinary three-cycle recovery. Both retain chemistry inventory and crystal connections; local geometry/R-value tradeoffs remain, with no demonstrated seed advantage or adoption.",
-        "W340 fixes comparison regions before reading saved maps, then inspects both endpoint positions in each map. Direct Fourier controls distinguish tiny coordinate effects from interpolation and changed model-assisted maps; no new physical repair or automatic acceptance follows."
+        "W340 fixes comparison regions before reading saved maps, then inspects both endpoint positions in each map. Direct Fourier controls distinguish tiny coordinate effects from interpolation and changed model-assisted maps; no new physical repair or automatic acceptance follows.",
+        "W341 saved-state audit identifies conservative axis-box restrictions inside the existing Cartesian cap; exact-radius local-driver controls are the next arithmetic gate, not larger movement or chemical acceptance."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -249,7 +250,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "W341 proposed: audit the saved W336 active conservative parameter boxes against actual Cartesian displacement and boundary-attachment budgets, using saved endpoint/derivatives only. Distinguish a numerical box limit from chemical strain before choosing further construction. Reuse earlier W333/W336 evidence; do not repeat infinitesimal rank diagnostics, weights or native fits, enlarge the window/cap, or adopt either W339 child.",
+      "next_action": "W342 proposed: replace conservative axis-box restrictions in the ignored local driver with exact per-atom squared-radius constraints and derivatives, preserving the0.099A reserve, original0.1A owner guard,73/789 partition and epsilon/sugar constraints. Validate mathematical controls, refusal before native callbacks and budgets first. No shared runtime patch, cap/window widening, native fit or adoption without a separate bounded gate.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -369,14 +370,15 @@
         "E_CONSTRAINED_LOCAL_RECOVERY",
         "E_MANUAL_RECOVERY_RECEIVING",
         "E_MATCHED_ORDINARY_LOCAL_RETURN",
-        "E_MATCHED_ENDPOINT_FIXED_MAPS"
+        "E_MATCHED_ENDPOINT_FIXED_MAPS",
+        "E_SAVED_PARAMETER_BOUND_AUDIT"
       ],
       "last_audit": {
         "date": "2026-12-01",
-        "human_update": 340,
+        "human_update": 341,
         "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4",
         "reviewer": "Linden",
-        "scope": "Read-only density interpretation qualified; no independent validation or general geometry/adoption closure."
+        "scope": "Saved derivative and cap audit qualified; nonlinear finite recovery and scientific acceptance remain open."
       }
     },
     {
@@ -11524,6 +11526,23 @@
           "size": 18254
         }
       ]
+    },
+    "E_SAVED_PARAMETER_BOUND_AUDIT": {
+      "kind": "Saved-endpoint tangent-cone and independent attachment audit",
+      "date": "2026-12-01",
+      "human_update": 341,
+      "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4",
+      "reference": "docs/topostitch-periodic.md#w341--distinguish-parameter-limits-from-the-atom-motion-limit",
+      "result": "Twenty parameter-box faces active at W336 endpoint. Rigid-core maxima0.071/0.063A remain below0.1A cap; only C8OP1 reaches0.099A reserve. Saved-gradient Cartesian-unit descent magnitudes0.764 with boxes,253 without,222 retaining the reserve to first order. Independent reconstruction and gradient/attachment checks pass43 controls. Tiny1e-5A probes retain789 held atoms and0.1A cap;10 mobile attachment bonds improve,4 worsen in reserve control.",
+      "limitation": "Fixed-derivative calculation, not fresh energy evaluation or a finite chemical repair. Reserve-tangent finite probe exceeds0.099A by5.1e-10A at second order, so finite steps require exact nonlinear radius constraints. Original solver remains iteration-limited. No native calls, model files, widened cap/window or adoption.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w341-saved-bound-audit/validation.json",
+          "sha256": "cf87ae2d0f3429d89eb1b1c6de40a2ece00def0e49b28dc2675b32044b66cf2e",
+          "size": 69741
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -11705,8 +11724,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 340,
-    "next": 341,
+    "current": 341,
+    "next": 342,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -13554,6 +13573,12 @@
       {
         "number": 340,
         "title": "Compare both recovered endpoints in fixed saved maps",
+        "state": "RECORDED",
+        "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4"
+      },
+      {
+        "number": 341,
+        "title": "Distinguish conservative parameter limits from the true atom-motion limit",
         "state": "RECORDED",
         "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4"
       }

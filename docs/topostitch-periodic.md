@@ -18419,3 +18419,78 @@ Documentation closure: **8 roadmap tests pass (0.07 s)** under
 --basetemp=/private/tmp/linden-w340-docs`; roadmap synchronization and
 `git diff --check` pass. All 28 links in the updated existing checkout resolve.
 `closure.json` binds the report, commands and validation; no jobs remain active.
+
+
+## W341 — Distinguish parameter limits from the atom-motion limit
+
+**Question, 1 December 2026.** W336 stops at its iteration budget with twenty
+active parameter-box components. Do those conservative coordinates restrict
+recovery before the actual atom-displacement limit? W339/W340 found no clear
+refinement or spatial advantage from the seed, so this audit reuses the saved
+W336 state and qualified complete gradient instead of launching another fit.
+
+The two paired cores reached maximum atom motions of **0.071 and 0.063 Å**.
+Only C8 OP1 reached **0.099 Å**, the original safety reserve inside the **0.1 Å**
+owner guard. Most active parameter faces therefore do not coincide with an
+atom reaching its physical movement budget.
+
+**Method.** Reconstruct the exact 105-parameter endpoint with the installed
+mixed-motion owner; bind the original native gradient and all 789 fixed sites.
+Use the analytical Cartesian Jacobian to express direction length in Cartesian
+coordinates, then project the saved negative gradient into the epsilon-preserving,
+donor-angle-nonworsening tangent cone. Nonnegative least squares supplies the
+half-space projection; primal/dual and complementarity checks pass. Two finite
+constraint-difference steps agree within 8.6e-9 in scaled derivatives. This is a
+fixed local derivative calculation, not a native geometry minimization.
+
+| Local constraint set | Available downhill slope magnitude per unit Cartesian direction |
+| --- | ---: |
+| Original active parameter faces | 0.764 |
+| Actual 0.1 Å cap, without parameter faces | 253 |
+| Without parameter faces, plus inward/tangent 0.099 Å reserve constraint | 222 |
+
+Values are internal geometry-target derivatives, not expected finite energy gains
+or diffraction scores. The reserve control was declared separately after the first
+comparison: it tests whether the conclusion depended merely on spending the
+0.001 Å safety margin at OP1. The large remaining descent persists with that
+first-order reserve constraint. It does not prove finite feasibility or convergence.
+
+Geometry-only probes of **1e-5 and 5e-6 Å maximum atom movement** preserve the
+original epsilon/sugar tolerances, all 789 fixed atoms and the actual 0.1 Å guard.
+The reserve-tangent larger probe exceeds 0.099 Å by **5.1e-10 Å** at second order;
+this is explicitly retained and is why finite steps need exact nonlinear radius
+constraints. No tolerance/guard is relaxed. In this reserve probe, ten of the
+fourteen mobile base/sugar and outer-attachment bonds improve and four worsen;
+all three fully held incoming bonds stay exact. No collective chemical acceptance
+is inferred from the downhill total derivative.
+
+**Independent checks and evidence.** Forty-three cold checks reconstruct the
+finite rotation with independent SciPy rotation arithmetic, contract the saved
+Cartesian gradient against independent finite differences, verify caps/held sites,
+and measure all seventeen named attachments. No new native force call, coordinate
+file, refinement, cap/window expansion or adopted checkpoint. The original local
+caller correctly refused NumPy scalars at the installed owner boundary; that log
+and producer are retained, followed by an explicit Python-float conversion only.
+No product code changed.
+
+Under the NASolve anchor, `branch-artifacts/willow/w341-saved-bound-audit/` holds
+frozen `criteria.json`, `analysis.json`, `reserve-control.json`,
+`reserve-analysis.json`, `validation.json`, retained logs and the editable
+`parameter-limits.svg` figure. Existing local producers `w341_bounds.py`,
+`w341_bounds_v2.py`, `w341_reserve.py` and `w341_verify.py` retain the exact caller
+lineage; their hashes are bound. The figure PNG was visually checked and the
+existing science checkout links it. Scientific artifacts remain excluded from Git.
+
+**Next gate.** Local-driver-only exact per-atom squared-radius constraints should
+retain the 0.099 Å reserve, 0.1 Å owner guard, 73/789 partition and epsilon/sugar
+targets. Validate derivatives, strict out-of-bounds refusal and budgets on mathematical
+controls before a separately bounded native test. No general chemical admission,
+shared API change or larger movement follows from this diagnostic. The installed
+runtime and W337 full-suite evidence remain unchanged.
+
+Documentation validation: all **8 roadmap tests pass (0.07 s)** under
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src /private/tmp/linden-w322/env/bin/python
+-m pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py
+--basetemp=/private/tmp/linden-w341-docs`. Roadmap synchronization,
+`git diff --check` and all 31 checkout links pass. Local `closure.json` binds
+the report and commands; no native process remains active.
