@@ -1,6 +1,6 @@
 # NASolve development handoff — Willow
 
-Updated **2026-11-30**. Linden owns Willow/TopoStitch/Pine topology; Rowan
+Updated **2026-12-01**. Linden owns Willow/TopoStitch/Pine topology; Rowan
 coordinates Cedar/Pine/main, and Hazel owns Alder. The everyday Pine checkout,
 other owners' work and scientific runs remain separate.
 
@@ -58,6 +58,16 @@ own exact methods and validation. Historical milestone `Next` paragraphs are not
 additional current queues.
 
 ## Next bounded checkpoint
+
+**Active W337 — published-main compatibility:** integrate published main
+`c438d8a0346e26e59e024d95f6a11a2f31ff601b` into Willow, preserving W336 and its
+pinned runtime. Reuse W322/W324 owners for affected source/installed checks,
+exact frozen-worker audit and relocated real checked-history readback; complete
+the unfiltered combined-source full gate before finalizing the merge. No new
+scientific fit, mixed-motion admission or unpublished Cedar/Alder merge.
+The prior Willow checkpoint is `99b51b1daa0b6e182d7984491175702f355b6d4b`;
+no native jobs are active. Local progress is under NASolve anchor
+`branch-artifacts/willow/w337-main-integration/progress.json`.
 
 **Bound scientific context (W323–W330):** the genuine W300 → W304 refined
 child preserves all 862 identities, both registered image connections and the

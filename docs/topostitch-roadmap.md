@@ -1,6 +1,6 @@
 # TopoStitch and Pine completion roadmap
 
-**Current audited work queue: 2026-11-30.** Generated from
+**Current audited work queue: 2026-12-01.** Generated from
 [the machine-readable ledger](topostitch-roadmap.json); edit that ledger and run
 `python scripts/audit_topostitch_roadmap.py --write`, then `--check`.
 This is one queue with two linked tracks, not two competing implementations.
@@ -9,7 +9,7 @@ owns the current code/validation edge, and cited evidence owns scientific claims
 A recut changes representation; a bend changes the physical structure. Neither
 operation authorizes a chemical nick or chemistry change.
 
-**Current update: W336 — Recover donor sugar geometry while retaining the local five-degree turn.** Next: W337.
+**Current update: W337 — Qualify published main with Willow installed consumers.** Next: W338.
 
 Use these numbers in human updates. Exact commits remain in the machine ledger;
 earlier history is not renumbered. An update number does not close a scientific gate.
@@ -18,7 +18,6 @@ earlier history is not renumbered. An update number does not close a scientific 
 
 | Update | Work | Record |
 | --- | --- | --- |
-| W327 | Compare local paired rotations and expose partner-backbone strain | RECORDED |
 | W328 | Separate saved coupled geometry predictions from fresh derivatives | RECORDED |
 | W329 | Qualify common and relative paired motion under both native junctions | RECORDED |
 | W330 | Bind paired base cores and held phosphate anchors before internal accommodation | RECORDED |
@@ -28,6 +27,7 @@ earlier history is not renumbered. An update number does not close a scientific 
 | W334 | Construct and force-check a finite five-degree torsion turn | RECORDED |
 | W335 | Test one fixed-epsilon recovery direction before fitting | RECORDED |
 | W336 | Recover donor sugar geometry while retaining the local five-degree turn | RECORDED |
+| W337 | Qualify published main with Willow installed consumers | IN_PROGRESS |
 
 ## Finish lines
 

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "topostitch-development-roadmap",
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
   "audited_code_commit": "5b968e0b27c51e5b6cccf542a32e2ded34abd0cb",
@@ -11617,8 +11617,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 336,
-    "next": 337,
+    "current": 337,
+    "next": 338,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -13444,6 +13444,12 @@
         "title": "Recover donor sugar geometry while retaining the local five-degree turn",
         "state": "RECORDED",
         "code_commit": "4c2fe535268f4441f6cb035f891817f75b45cf8d"
+      },
+      {
+        "number": 337,
+        "title": "Qualify published main with Willow installed consumers",
+        "state": "IN_PROGRESS",
+        "code_commit": null
       }
     ]
   },
