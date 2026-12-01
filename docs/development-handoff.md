@@ -126,25 +126,27 @@ predeclared bounds on a returned candidate. W342's stricter diagnostic wrapper
 is not the native optimizer policy. Join-equality retraction is separate;
 there is no claim that radius feasibility preserves joins.
 
-**Current priority — campaign pilot audit complete:** on Simon's return Rowan
-requested an evidence-based audit of published main for roughly 200 NAPrep/
-AlphaFold/unusual-symmetry datasets, before resuming W345. Recommend a small
-pilot on main `bbe2cc60`, with no Pine/Willow merge prerequisite. Prepared
-nonstandard PDB+sequence campaigns already exist; copy-count/registration,
-metadata layout and actual NAPrep export assumptions need explicit review.
-Ginkgo already contains unmerged MTZ-header/optional-metadata work; review its
-current compatibility if needed rather than recreate it.
-[Exact boundaries and source pins](campaign-model-roadmap.md#pilot-readiness-audit--1-december-2026).
-No merge, campaign or native job was run for this audit.
+**W345 repeated-step control complete:** seven mathematical controls and 133 cold
+checks pass. Twenty fixed-direction steps using a saved-force linear stand-in
+retain the **0.099 Å original reserve**, both rigid cores and **789 held atoms**.
+Actual returned sugar **115.709°** and epsilon **51.2625°** meet the predeclared
+final tolerances. An injected later failure retains exactly the clean two-step
+pose and records the failed trial separately. Changed replay, budgets and final
+qualification failures do not silently accept a result. The cumulative movement
+is only **0.000200 Å**: numerical bookkeeping, not a new molecular repair.
+All 410 installed files remain unchanged. No native run or full suite.
+[Exact evidence and limits](topostitch-periodic.md#w345--retain-the-last-accepted-pose-through-repeated-steps-and-failure).
 
-**W345 parked, unrun:** `w345_repeat.py` and `w345_checks.py` are written but
-untested. The NASolve-anchored
-`branch-artifacts/willow/w345-repeated-step-control/interruption.json` preserves
-pre-interruption pins. After the pilot audit handoff, resume the requested local
-repeated-step control only within the coordinated work order: fake objectives,
-actual returned sugar/radius and last-accepted retention after later failure.
-No chemical optimizer or native fit is established by W344.
+**Next:** bind a single source-consistent native adapter to Hazel's submitted/
+stored-coordinate witness, original-cap checks and complete gradient frame.
+Do not repeat the fake-loop panel or call W345 a constrained optimizer. Native
+objective consistency, geometry-constrained direction selection and final chemical
+qualification remain open. Ordinary exceptions retain the last pose; process
+interrupts propagate and crash-persistent resume has not been demonstrated.
 
+The campaign pilot audit is delivered; the collaborator owns their campaign.
+No Pine/Willow merge prerequisite was found for a small pilot on main `bbe2cc60`.
+[Input limits and prior Ginkgo work](campaign-model-roadmap.md#pilot-readiness-audit--1-december-2026).
 Hazel owns the separate native representation witness: combine one qualified
 package namespace, submitted/stored coordinates, actual-native original-cap
 checks and gradient-frame evidence without weakening exact coordinate identity.

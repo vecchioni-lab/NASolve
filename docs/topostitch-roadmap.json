@@ -243,7 +243,7 @@
         "W339 compares the finite return with an unchanged-parent control after equal ordinary three-cycle recovery. Both retain chemistry inventory and crystal connections; local geometry/R-value tradeoffs remain, with no demonstrated seed advantage or adoption.",
         "W340 fixes comparison regions before reading saved maps, then inspects both endpoint positions in each map. Direct Fourier controls distinguish tiny coordinate effects from interpolation and changed model-assisted maps; no new physical repair or automatic acceptance follows.",
         "W341 saved-state audit identifies conservative axis-box restrictions inside the existing Cartesian cap; exact-radius local-driver controls are the next arithmetic gate, not larger movement or chemical acceptance.",
-        "W342 qualifies exact-radius arithmetic; W344 demonstrates one radius-feasible restored step with a fake objective while preserving rigid cores and the original physical cap after stage re-anchoring. No native recovery or chemical acceptance follows. W343 separately assesses the pinned Cedar merge without changing branches."
+        "W342 qualifies exact-radius arithmetic; W344 demonstrates one radius-feasible restored step with a fake objective while preserving rigid cores and the original physical cap after stage re-anchoring. No native recovery or chemical acceptance follows. W343 separately assesses the pinned Cedar merge without changing branches. W345 qualifies repeated fixed-direction fake steps and last-accepted retention after later failure, with actual final sugar/radius checks; it remains a numerical control, not a native optimizer."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -251,7 +251,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "Hazel reviewed W344 local interface. Before native integration, stage one source-consistent package and qualify submitted/stored coordinate evidence, original-cap checks on actual native sites and gradient/frame handling without relaxing exact pose identity. Then qualify repeated constrained stepping, final epsilon/sugar and closure/sign criteria, and failure/last-accepted evidence. Preserve0.099A reserve,0.1A guard and current partition; no native fit before these gates, no public solver or automatic adoption. New main integration is a separate task.",
+      "next_action": "Bind one source-consistent native adapter using Hazel submitted/stored-coordinate witness, actual-native original-cap checks and gradient frame; then qualify constrained direction selection and final chemistry. Do not repeat fake-loop controls or infer native admission. No cap/window expansion or automatic adoption.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -375,14 +375,15 @@
         "E_SAVED_PARAMETER_BOUND_AUDIT",
         "E_LOCAL_EXACT_RADIUS_CONTROLS",
         "E_ISOLATED_CEDAR_MERGE_ASSESSMENT",
-        "E_LOCAL_MIXED_FEASIBLE_STEP"
+        "E_LOCAL_MIXED_FEASIBLE_STEP",
+        "E_REPEATED_FEASIBLE_STEP_RETENTION"
       ],
       "last_audit": {
         "date": "2026-12-01",
-        "human_update": 344,
+        "human_update": 345,
         "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4",
         "reviewer": "Linden",
-        "scope": "One fake-objective feasible step only; native constrained recovery and chemical acceptance remain open. S04 remains partial."
+        "scope": "Repeated fake-objective feasibility and failure retention only; native optimizer/chemical repair remain open."
       }
     },
     {
@@ -11598,6 +11599,23 @@
           "size": 4141
         }
       ]
+    },
+    "E_REPEATED_FEASIBLE_STEP_RETENTION": {
+      "kind": "Repeated fake-objective control and later-failure retention",
+      "date": "2026-12-01",
+      "human_update": 345,
+      "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4",
+      "reference": "docs/topostitch-periodic.md#w345--retain-the-last-accepted-pose-through-repeated-steps-and-failure",
+      "result": "7 mathematical controls and133 cold checks pass.20 fixed-direction steps/41 fake calls retain0.099A original reserve and789 held atoms; actual sugar115.708956deg and epsilon51.262476deg satisfy prior bounds. Injected call7 failure returns identical clean two-step state, with failed proposal separate.410 installed files unchanged.",
+      "limitation": "Only0.000200A cumulative numerical control with saved-force linear stand-in. No fresh native energy, constrained direction selection, convergence, crash persistence, model export or chemical acceptance.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w345-repeated-step-control/validation.json",
+          "sha256": "dad83b06472db219713926d4b28fe99dae84c978c2c5783852f3aae6b5e18ebf",
+          "size": 13478
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -11779,8 +11797,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 344,
-    "next": 345,
+    "current": 345,
+    "next": 346,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -13652,6 +13670,12 @@
       {
         "number": 344,
         "title": "Restore one mixed-coordinate trial inside the original physical limit",
+        "state": "RECORDED",
+        "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4"
+      },
+      {
+        "number": 345,
+        "title": "Retain accepted geometry through repeated steps and later failure",
         "state": "RECORDED",
         "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4"
       }

@@ -18673,3 +18673,65 @@ Documentation closure: **8 roadmap tests pass in 0.06 s** with
 -m pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py
 --basetemp=/private/tmp/linden-w344-docs`; generated-roadmap synchronization and
 `git diff --check` pass. No native process is active.
+
+
+## W345 — Retain the last accepted pose through repeated steps and failure
+
+**Purpose, 1 December 2026.** Extend W344's local one-step proof to bounded
+repetition and truthful failure returns before native integration. Reuse the
+pinned W344 restoration/Armijo helper unchanged. The caller supplies a fixed
+mixed-coordinate direction; the driver does not derive a constrained direction,
+claim stationarity or replace a chemical optimizer. Every objective pose still
+passes the original-coordinate radius guard. Identical parameter queries must
+reproduce their target, complete gradient and coordinate hash.
+
+The local driver retains accepted parameters, coordinates, target/gradient and
+history separately from the latest attempted trial. Ordinary callback failure,
+changed replay and exhausted budgets preserve the last accepted pose. Final
+qualification measures those actual returned coordinates even after a budget
+stop; a failed qualifier or out-of-bound chemistry never becomes acceptance.
+Process interrupts propagate. This is in-memory failure retention, not a durable
+process-interruption/resume mechanism or native model-state restoration.
+
+**Evidence.** Seven mathematical controls pass in **0.007 s**. On sealed W336,
+a clean two-step control and a deliberately failed third-step trial return
+identical last-accepted states. The injected failure occurs on objective call 7;
+it spends its call and records the attempted parameters without adopting them.
+A twenty-step control uses **41 fake calls** and stops at its declared limit,
+not convergence. Its cumulative maximum change is **0.000200 Å**. Actual final
+radius is within **0.099 Å**; donor sugar is **115.708956°** against the original
+**115.708973°** ceiling, and epsilon **51.262476°** against **51.262482°**, with the
+unchanged **0.0001°** numerical qualification tolerance. These extra digits identify
+a tight internal check; externally this is sugar **115.7°**, epsilon **51.3°**,
+and no claim of a meaningful additional repair.
+
+**133 cold checks** reconstruct every accepted pose independently with SciPy
+rotation vectors, verify exact held atoms, reproduce stand-in targets, measure
+the returned sugar angle from Cartesian vectors, and check the exact final radius
+and failed-versus-accepted state distinction. A 2e-14 Å tolerance applies only to
+independent reconstruction roundoff; the actual returned coordinates receive the
+strict 0.099 Å test. All **410 installed files** remain byte-identical. No native
+force calls, model export, schema/API change, chemical acceptance or full-suite
+rerun. The full-tested runtime remains `42a0d43f40ce24fef28c75f8625c34be8f08c5d4`.
+
+Evidence is NASolve-anchored
+`branch-artifacts/willow/w345-repeated-step-control/validation.json`, binding the
+criteria, controls, saved results and local runners `w345_repeat.py`,
+`w345_checks.py`, `w345_verify.py` and unchanged `w344_step.py`. Commands use
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/linden-w337/relocated/installed
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /private/tmp/linden-w322/env/bin/python -B
+branch-artifacts/willow/runners/w345_checks.py`, then the same with
+`w345_verify.py`. Artifacts remain local and excluded from Git.
+
+**Next:** a shared native adapter contract with Hazel's submitted/stored-position
+witness and source-consistent package, followed by qualified constrained direction
+selection. Do not interpret successful fixed-direction repetition as a complete
+optimizer or repeat it as a substitute for the missing native boundary.
+
+Documentation closure: **8 roadmap tests pass in 0.07 s** using
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src /private/tmp/linden-w322/env/bin/python
+-m pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py
+--basetemp=/private/tmp/linden-w345-docs`; synchronization and `git diff --check`
+pass. No native process is active. Rowan approved coordinating the next native
+adapter boundary directly with Hazel; her representation witness remains the
+producer, and Willow owns its consumer contract/refusal audit.
