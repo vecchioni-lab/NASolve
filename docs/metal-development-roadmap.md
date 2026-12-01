@@ -121,15 +121,25 @@ The 0.88 MB matched-map checkout is `ScienceCheckouts/Hazel/2026-11-30_ft-starti
    Hg···O4 and donor approach; it recovers only about 1.4% of the earlier work-
    score deficit. Neither arm is accepted. Do not refine this into a finer grid.
 
-   **Next bounded step:** audit and bind the existing native target/weight and
-   parameter interface needed to retain base shapes during a diffraction-driven
-   step. Reuse qualified motion, full native geometry and source/array owners.
-   A last recorded XYZ weight is not automatically valid for the later frozen
-   scoring state; establish its consumer/context before combining objectives.
-   Current ordinary mixed XYZ/B admits Cartesian parameters, not arbitrary moving
-   rigid bases. Scope that missing retention contract before a new caller or
-   larger optimizer. Keep original flags, explicit bounds, Hg and component
-   units visible; no inferred joint weight or relaxation of source guards.
+   The native target/weight audit is complete: the original run selected **5.0**,
+   whereas **15.698** was its last evaluated trial. Selection subsequently
+   restores a model and refreshes masks/target functors; the later returned
+   likelihood core is another state. Native geometry uses its live normalization
+   count, not the raw residual plotted in the diagnostic. A private selected-
+   state reader passes fifteen fake-native checks without installing hooks or
+   altering the ordinary runtime. No new native fit was needed for that audit.
+
+   **Next bounded step:** bind this reader to the actual completed native XYZ
+   selection stage, its original data/Free-R/HL, selected model, live weights,
+   masks/scales/core and geometry normalization. Reuse the existing source and
+   lifecycle owners. A genuine receipt belongs on the next justified native
+   comparison, not an unchanged rerun to recover the already printed 5.0.
+   Then qualify one common-start/common-witnessed-target comparison of Cartesian
+   versus preserved-core motion with the same allowed sugar/flank response.
+   Current ordinary mixed XYZ/B admits 3N Cartesian parameters, not the coupled
+   192-parameter motion; that new consumer needs its own explicit qualification.
+   Keep Hg, B/Q/f′/f″, original flags, bounds and component units explicit for
+   that first comparison. No borrowed joint weight or relaxed source guard.
 
    Preserve source chemistry, explicit bounds and weights, original unrestrained
    returns and the distinction between construction and native refinement errors.

@@ -1151,11 +1151,83 @@ runtime/test pins match the recorded full-tested source. No full suite is rerun.
 No scientific payload is committed or checkpoint selected. A01 remains partial;
 A02 environmental-B/f″ quantitation remains gated.
 
-**Next boundary:** reuse this completed attachment evidence when auditing the
-native target/weight and parameter consumer for shape-preserving diffraction
-motion. A last observed XYZ weight cannot simply be transplanted onto a later
-frozen scoring state. Qualify that context and the missing retained-core caller
-before any combined objective. No finer small-rotation grid is queued.
+The following source/weight audit uses this completed attachment evidence; no
+finer small-rotation grid is queued.
+
+### Selected native weight and scoring-state boundary — 1 December
+
+The original fixed-B XYZ run selected **5.0**. Its saved
+`last_observed_xyz_weights.wx` is **15.6979307619**, the final trial evaluated,
+not the chosen result. The exact owner-declared `refine-native.log` records
+the **Best weight** row at line **8467**, followed by 25 selected iterations /
+27 function evaluations. This is a read-only finding in the completed run;
+no fit was repeated and no preceding diagnostic combined scores with that value.
+
+Installed Phenix `xyz_reciprocal_space.run_all` tries weights, uses its scorer
+to select one, restores that trial's coordinates, force-updates masks and
+recreates target functors. A callback on the last XYZ target evaluation therefore
+cannot stand for the subsequent selection. The original capture also explicitly
+identifies a fresh returned-manager MLHL core after output, not a preserved
+optimizer core. Even the correct printed weight does not by itself bind the
+later combined objective.
+
+The native consumer forms
+`T = (wx × wx_scale) × work target + w × normalized geometry target`.
+With native normalization enabled, geometry is the raw residual divided by
+`max(1, live restraint count)`. The attachment-response records contain counts
+from **11,162 to 11,179**. They used a deliberately different geometry-only
+objective, raw residual divided by the constant numerical scale 100, with the
+work score reported separately. Do not substitute that raw residual into the
+native weighted target. The native weight generator can also copy/shake/filter
+coordinates and gradients and update masks; it is not the frozen diagnostic
+context merely because the same reflections are involved.
+
+**Private reader and qualification.** A1193's `observe_selected_xyz` reads the
+native-shaped scorer selection and live weight object separately from an
+optional same-stage last-trial observation. Missing trial information remains
+unknown. It checks caller-supplied scientific-state fingerprints before/after
+capture, detects weight/selection changes, detaches the compact result and
+rejects invalid captures. It installs no hooks, changes no native fields, supplies
+no optimizer and admits no checkpoint. The future caller must authenticate the
+actual Phenix object and bind its fingerprint/capture to full model/data/flags/
+HL/masks/scales/core and geometry state. Those actual native bindings are not yet
+qualified by the fake-native tests.
+
+The focused **15-case** panel passes in **0.11 s** under Python **3.12.14**.
+It covers selected-versus-last-tried values, unknown trial, wrong-stage trial,
+invalid weights, detached evidence, mutations during capture and exceptions.
+Before the reader existed, collection refused with ModuleNotFoundError; the
+record distinguishes that collection failure from failing behavioral cases.
+The exact completed command is:
+
+```bash
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src "$NASOLVE_ROOT/.venv/bin/python" -m pytest -q -p no:cacheprovider "$ALDER_RUNNERS/A1192_test_selected_xyz_receipt.py" --junitxml="$ALDER_ARTIFACTS/a01-base-shape-20261201-01/target-weight-boundary-01/reader-tests.xml"
+```
+
+`NASOLVE_ROOT` is the declared everyday checkout; `ALDER_ARTIFACTS` its ignored
+`branch-artifacts/Alder` anchor and `ALDER_RUNNERS` that anchor's `runners/`.
+The recorded command runs from the active Alder source with `PYTHONPATH=src`.
+Methods A1191/A1194 validate the source audit and test/publication evidence.
+`target-weight-boundary-01/audit.json` binds thirteen installed/project method
+boundaries and the original owner/log/returned-state lineage through declared
+anchors/checksums. No new native target evaluation occurs.
+
+The two-file **6,747-byte** appendix is
+`ScienceCheckouts/Hazel/2026-12-01_ft-core-sugar/selected-weight.html`, with
+**9** checked links and all fourteen earlier files unchanged. The prototype,
+tests and scientific evidence remain local in the ignored Alder artifact tree;
+public runtime/test pins and schemas are unchanged, so the recorded full gate
+still applies. No full suite, new refinement, model/map output or f″ parent.
+
+**Next boundary:** bind the reader at actual native XYZ selection using the
+existing source/lifecycle owners, then qualify the retained-core parameter
+consumer. The smallest scientific comparison is a common start and witnessed
+target/weight context for Cartesian versus preserved-base motion, with the same
+allowed attachment/flank atoms and fixed B/Q/f′/f″. Current ordinary admission
+requires 3N Cartesian parameters (240 for eighty atoms), not 192 coupled
+parameters. Do not weaken that existing contract. Capture a genuine selected-
+stage receipt on the next justified experiment, not an unchanged rerun solely
+to recover the already printed weight. A01 remains partial and A02 gated.
 
 ### Delivery qualification and reproducibility
 

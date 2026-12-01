@@ -19,13 +19,18 @@ accommodation are now complete: two opposite 0.10 Å core motions initially add
 reduces these to 1.265/1.221. Direct work changes remain −0.0001344/+0.0001304.
 The sugar attachment recovers, but prescribed Hg contact/donor geometry remains
 unresolved. This closes the small-rotation series; no model or f″ parent is adopted.
-Next is the existing native target/weight/parameter interface audit for preserved
-base motion, not a finer grid or an inferred joint objective. All processes are
-stopped; no runtime/schema change.
+The target/weight audit finds that Phenix selected **5.0** in the original
+fixed-B XYZ run; the last recorded trial was **15.698**, not the selected weight.
+Native geometry is normalized, unlike the raw diagnostic component. A private
+read-only selected-stage reader passes fifteen fake-native checks; actual native
+caller binding remains next, before a common-state retained-core comparison.
+All processes are stopped; no runtime/schema change or inferred joint objective.
 [Methods and limits](metal-ordinary-receiving.md#finite-base-rotation-and-matched-attachment-response--1-december).
 The 153 kB illustrated comparison is
 `ScienceCheckouts/Hazel/2026-12-01_ft-core-sugar/attachment-response.html`;
 it links the earlier coupled geometry figure and derivative table unchanged.
+The 6.7 kB `selected-weight.html` appendix in the same folder records the audit
+and the private reader's qualification limits.
 
 Public AutoRefine dispatch now reproduces the same model, geometry and numerical
 map coefficients in a second unselected child. The 68-case installed dispatch

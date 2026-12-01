@@ -18,7 +18,7 @@ original `postmr` checkpoint stays selected.
 The scientific checks below change documentation and private evidence only.
 All **1,167** runtime/test pins remain identical to full-tested `cee8eb42`;
 reuse its recorded full gate and native supplement below. The current documentation-only delivery is recorded in
-`a01-base-shape-20261201-01/attachment-response-01/documentation-delivery.json`.
+`a01-base-shape-20261201-01/target-weight-boundary-01/documentation-delivery.json`.
 Do not rerun scientific fits to test publication or these docs.
 
 ## Current scientific conclusion and next scope
@@ -64,15 +64,23 @@ remain **2.043 Å / 83.63°**, the outward **2.143 Å / 86.60°**; relaxing the
 surroundings does not repair that prescribed metal geometry. The small inward
 gain recovers only about 1.4% of the earlier work-score deficit. Neither is accepted.
 
-**Next bounded scope:** audit the existing native target/weight and parameter
-interface for shape-preserving diffraction-driven motion. Bind a prospective
-weight to its actual scoring consumer; do not transplant the last XYZ weight
-onto a different final state or infer a joint objective from these two units.
-Reuse the full native chemistry and shared motion/source owners. Ordinary XYZ/B
-still lacks qualified arbitrary internally rigid moving cores. No finer rotation
-grid or repeated derivative panel. Preserve the unconstrained return and source/
-native error distinction. A01 stays partial; environmental B and A02 f″ follow
-accepted open XYZ/B.
+The native target/weight audit now distinguishes selected **5.0** from the last
+evaluated **15.698** in the original fixed-B XYZ run. The native scorer restores
+the selected model and refreshes masks/core after the final optimizer callback.
+The retained returned-manager core is a separate state. Native geometry is
+normalized by its live count; raw diagnostic scores cannot be combined with a
+borrowed weight. A private read-only selected-state reader passes **15** fake-
+native checks, with no installed hooks or actual Phenix caller qualification.
+
+**Next bounded scope:** bind that reader to the actual completed native XYZ
+selection stage, original indexed data/Free-R/HL, selected state and live target/
+weight/normalization context. Reuse the existing lifecycle/source owners. Capture
+a genuine receipt on the next justified common-start Cartesian versus preserved-
+core comparison, not an unchanged rerun just to recover printed weight 5.0.
+Ordinary XYZ/B still lacks a qualified 192-parameter retained-core consumer.
+No finer rotation grid or repeated derivative panel. Preserve the unconstrained
+return and source/native error distinction. A01 stays partial; environmental B
+and A02 f″ follow accepted open XYZ/B.
 
 ## Evidence and small checkout
 
@@ -125,6 +133,17 @@ cold reader's missing-summary-field refusal is preserved; the corrected reader
 checks retained arrays directly, with no native rerun. All source B/Q/f′/f″,
 work/free/HL, masks/scales/core and chemistry weights are unchanged. No model,
 maps, registry selection or diffraction refinement is produced.
+
+`target-weight-boundary-01/` contains the source-bound audit, **13** pinned
+installed/project method boundaries and the original log/returned-state lineage.
+Methods A1191–A1195 retain the audit, private reader, tests and publication.
+The reader panel passes **15 tests in 0.11 s**, Python **3.12.14**, with exact
+command/XML and helper/test hashes in `reader-qualification.json`. Before the
+new helper existed, collection failed with ModuleNotFoundError; this is not
+reported as fifteen behavioral failures. The two-file **6,747-byte**
+`selected-weight.html` appendix has **9** checked links and preserves all
+fourteen earlier report files. No native target evaluation, new optimizer or
+public runtime change. Caller/source/state capture remains explicitly unqualified.
 
 ## Validation and evidence
 

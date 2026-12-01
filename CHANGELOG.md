@@ -8,6 +8,15 @@ repository history.
 
 ## [Unreleased]
 
+### Distinguish selected refinement weights from the last evaluated trial
+
+- Audit the original fixed-B XYZ selection: Phenix chose 5.0, while the final
+  observed optimizer trial used 15.698. Bind that distinction to the native
+  selection stage and keep the later returned likelihood state separate.
+- Record native geometry normalization and a private read-only selected-state
+  reader with fifteen focused fake-native checks. Actual Phenix caller binding
+  remains next; no new fit, runtime change, weighted-score adoption or migration.
+
 ### Compare preserved-base rotation with matched DNA accommodation
 
 - Complete two small, opposite thymine rotations and matched native-geometry
