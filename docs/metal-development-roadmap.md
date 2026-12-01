@@ -171,14 +171,22 @@ The 0.88 MB matched-map checkout is `ScienceCheckouts/Hazel/2026-11-30_ft-starti
    all eight joins and original safeguards; target improves by 0.002011, while
    Hg···O4 slightly shortens from 2.093 to 2.091 Å. No chemical acceptance.
 
-   **Next bounded step:** qualify bounded iterative retracted motion with
-   last-valid-state recovery. Account for eight redundant radial coordinates
-   (184 tangent degrees of freedom) rather than assume an invertible
-   192-coordinate metric. Keep post-retraction and actual-native cap checks,
-   source chemistry, fixed weights and explicit score/gradient pose binding.
-   Reuse existing construction/derivative evidence; do not repeat the panel.
-   Then run one common-start/common-witnessed-target comparison of Cartesian
-   versus preserved-core motion with the same allowed sugar/flank response.
+   The bounded iterative assay now returns ten accepted numerical steps using
+   20 gradient-target calls plus two scalar replay checks. It stops by step
+   limit, not convergence. Eight rank-aware metric controls, sixteen iteration
+   controls and 216 cold checks pass. Frozen Rwork/Rfree improve to 0.3299/0.3397;
+   intended N3 distances improve toward 2.100 Å. O4 shortens to 2.071 Å but stays
+   above its exact current 2.016 Å nonbonded threshold. Neither that trend nor
+   fractional angle changes establish a new chemical failure or justify an O4
+   ideal/hold. No pose is adopted.
+
+   **Next bounded step:** the planned common-start/common-witnessed-target
+   comparison of Cartesian versus intact-core motion, with the same allowed
+   sugar/flank response and explicit source/bound/scattering scope. Preserve
+   the distinction between numerical stopping and scientific acceptance.
+   Fix and qualify outer failure-finalization separately before claiming
+   end-to-end durable recovery or ordinary runtime integration. Do not repeat
+   the derivative panel or extend the same assay simply to lower its score.
    Reuse the genuine single-trial receipt; do not rerun it merely for a weight.
    Current ordinary mixed XYZ/B admits 3N Cartesian parameters, not the coupled
    192-parameter motion; its complete optimizer lifecycle still needs explicit

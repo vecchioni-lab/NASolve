@@ -8,6 +8,18 @@ repository history.
 
 ## [Unreleased]
 
+### Record bounded intact-core refinement and its scientific limits
+
+- Qualify rank-aware private descent and a ten-step native assay with explicit
+  budgets, fresh-objective refusal and last-valid-state retention. Twenty
+  gradient-target calls plus two scalar replay checks; 216 cold checks pass.
+- Show improved frozen fit and intended N3 contacts, while qualifying O4
+  shortening against its exact current native threshold. Preserve the initial
+  interpretation and its correction; do not infer a new clash or accept a model.
+- Add an inspected constellation/trajectory checkout and current wind-down
+  handoff. No runtime/schema/default or migration change; full-tested pins
+  unchanged. Outer cleanup-write failure recovery remains explicitly pending.
+
 ### Preserve finite strand joins through the native coupled score
 
 - Qualify private disjoint-join correction and its analytic force pullback.

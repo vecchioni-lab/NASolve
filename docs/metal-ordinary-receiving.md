@@ -1686,6 +1686,96 @@ the last valid state; then compare Cartesian versus retained-core refinement
 from the same source. Do not repeat derivative panels or infer improved Hg
 chemistry merely from decreasing aggregate score.
 
+### Bounded retracted refinement assay and contact context — 1 December
+
+**Purpose.** Move intact source bases and their flexible surroundings through
+one witnessed native target, with finite strand closure and bounded numerical
+steps. This is a private comparison tool, not a public refinement mode or a
+scientifically accepted FT_Hg solution.
+
+**Rank-aware direction.** A1308 obtains the physical-metric descent from the
+Cartesian Jacobian's SVD. The declared topology has 184 tangent directions and
+eight radial nulls; unexpected rank or gradient outside that tangent space
+refuses. A zero resolved force does not claim convergence. Eight controls pass
+in 0.14 s, including a singular direct-inverse counterexample, coordinate-unit
+invariance and invalid-input refusals. A1310 checks two saved native poses:
+rank 184, nonzero condition 49.46, independent Cartesian projection agreement
+within 6.614e-17 Å. No new native calls are used for these checks.
+
+**Iteration and peer review.** W345 provides fixed-direction recovery evidence,
+not an inherited optimizer. The separate A1317 loop recomputes direction at each
+accepted pose, evaluates bounded Armijo trials and independently checks requested
+and actual-native finite displacement. Chemistry gates must pass even if the
+score improves. Linden found an initial-call budget bypass for reused evaluators;
+the successor requires a fresh zero-call objective before any target. Sixteen
+controls pass in 0.15 s, including late error/interruption, finite geometry and
+step refusal, reused budget refusal, and preservation of the primary error if
+writing its failure checkpoint also fails. The first plan remains unexecuted.
+
+The reviewed successor `retracted-iteration-02` uses at most ten accepted steps,
+36 gradient-target calls, eight candidates per step, 0.02 Å tangent proposals,
+0.025 Å actual steps and a 180 s owned timeout. Original 1.5 Å cap, 1.499 Å
+reserve, 1e-8 Å joins, 3e-12 Å rigid-core check, 23 signs, held atoms, source
+chemistry and witnessed weight remain. A1320–A1322 execute **20 gradient-target
+calls plus 2 separate scalar replay checks** in **Phenix 2.2.1-6174**, **30.75 s**.
+Ten numerical steps are accepted, then the declared step limit stops the assay.
+No convergence, model selection or extra anomalous/ADP/occupancy fit is claimed.
+All calls restore the native state and the process group is verified stopped.
+
+**Results.** Total movement is **0.05081 Å**; weighted target change **−0.009468**.
+Frozen Rwork/Rfree change **0.3302/0.3405 → 0.3299/0.3397**. Geometry normalization
+remains 11,170 terms. A1323 cold review independently binds all accepted receipts,
+actual step/slope decisions, final state, joins, signs, cores, bounds and source
+pins: **216 checks**, no further native calls.
+
+The current native geometry source is the declared
+`selected-native-stage-01/probe/geometry-inventories.json.gz` (SHA
+`503a9833ce44c901ebf1fbe4e39db63c0fab825815a48b794d1bf1a3bb756e1c`). Its selected
+simple nonbonded pair [504,858] has `vdw_distance=2.016 Å`; intended Hg–N3 bonds
+[235,858] and [502,858] have 2.100 Å targets, weight 2500 and origin 4. A1327 binds
+those exact terms to the accepted sequence. Hg–N3 A:12 improves **2.120 → 2.100 Å**;
+B:4 improves **2.113 → 2.108 Å**. Hg···O4 shortens **2.093 → 2.071 Å** but remains
+above its repulsion threshold throughout, ending **0.05509 Å** above it. The
+threshold is not an ideal coordination length. Neither shortening nor the small
+angle changes proves a new clash, coordination failure or alternative donor state.
+The provisional report's stronger “worsening contact” wording is explicitly
+corrected; original figure/report source and all numerical evidence remain.
+No new O4 restraint or straightness acceptance rule follows.
+
+**Commands and evidence.** From the everyday checkout, recorded executions were:
+
+```bash
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider branch-artifacts/Alder/runners/A1309_test_tangent_metric.py
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider branch-artifacts/Alder/runners/A1318_test_bounded_retracted_iteration.py
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src .venv/bin/python branch-artifacts/Alder/runners/A1322_run_retracted_iteration.py
+env PYTHONDONTWRITEBYTECODE=1 .venv/bin/python branch-artifacts/Alder/runners/A1323_review_retracted_iteration.py
+env PYTHONDONTWRITEBYTECODE=1 .venv/bin/python branch-artifacts/Alder/runners/A1327_audit_iteration_contacts.py
+```
+
+Do not rerun immutable native outputs. `tangent-metric-01/review.json`,
+`retracted-iteration-02/consumer-manifest.json` and `contact-context.json` retain
+explicit anchors/checksums. The contact audit SHA is
+`371cdd8fcb226232e42a841d3da33211efb6e32f50686153a5e7e8f09c3a43e4`.
+The current six-file `iteration.html` checkout is **319,404 bytes**, with six
+checked links and an inspected PNG/editable SVG in the established constellation
+style. A1328 records the coordinate frame, sources and plotting method; no new
+maps or exaggerated displacement. Host plotting first lacked matplotlib; the
+installed Phenix Python rendered it without new target calls. Report metrics use
+four significant figures; raw JSON remains full precision. Thirty earlier files
+are preserved, with the explicit current-report interpretation correction tracked
+by `checkout-publication-v2.json`.
+
+**Limits and next gate.** Only the last successfully committed atomic checkpoint
+is assured. A1317 preserves the primary helper error if failure-checkpoint writing
+fails, but A1320's outer `finally` writes can still mask it; no end-to-end durable
+crash recovery is qualified. The inherited A1321 initialization docstring says
+“no-motion”; the actual bounded moving scope is the explicit reviewed plan above.
+No runtime/schema/default, dependency or migration change; all 1,167 runtime/test
+pins remain at full-tested `cee8eb42`. Generated runs/models and private diagnostics
+stay out of Git. Next is the planned matched Cartesian/intact-core comparison
+and separate outer failure-finalization qualification, not an automatic extension
+or a new O4 restraint. A01 remains partial; A02 quantitative f″ remains gated.
+
 ### Delivery qualification and reproducibility
 
 The coordinated unfiltered gate passes on `cee8eb42`: **15200 passed, 215 skipped, 351 subtests passed in 4294.88s (1:11:34)**.

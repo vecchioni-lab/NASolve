@@ -76,8 +76,18 @@ The small report is `ScienceCheckouts/Hazel/2026-12-01_ft-core-sugar/finite-join
 Human-facing checkouts use four significant figures; full precision stays in
 the underlying records.
 
-**Next:** bounded retracted optimization with explicit rank deficiency and
-last-valid-state recovery, then matched scientific comparison.
+The bounded ten-step assay is now complete: 20 gradient-target calls plus two
+scalar replay checks, 30.75 s, 216 cold checks. Frozen Rwork/Rfree improve
+0.3302/0.3405 → 0.3299/0.3397; total motion is 0.05081 Å. Both intended Hg–N3
+contacts move toward their 2.100 Å targets. Hg···O4 shortens 2.093 → 2.071 Å but
+stays above the exact current 2.016 Å repulsion threshold; no new clash or
+chemical failure is inferred. The corrected report makes that distinction.
+No convergence, accepted model, f″ result or public runtime change.
+
+**Next:** the planned matched Cartesian/intact-core scientific comparison;
+end-to-end failure-finalization remains unqualified. Latest direct wind-down
+supersedes 23:00: finish by 16:08 London on 1 December, then await the later push.
+Current compact checkout: `ScienceCheckouts/Hazel/2026-12-01_ft-core-sugar/iteration.html`.
 [Methods and limits](metal-ordinary-receiving.md#selected-pose-motion-and-restoring-native-evaluation--1-december).
 The existing constellation figure remains in
 `ScienceCheckouts/Hazel/2026-12-01_ft-core-sugar/attachment-response.html`;
