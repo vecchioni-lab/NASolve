@@ -37,7 +37,7 @@
     },
     "mixed_sugar_construction": {
       "mode": "opt_in",
-      "availability": "Cedar source checkout after v0.2.0",
+      "availability": "source checkout after v0.2.0",
       "argv": ["nasolve", "postmr", "RUN", "--checked-preparation", "--locked-sugar-site", "A:4", "--dictionary-input-policy", "source-preserving-v2", "--data-root", "RESOURCES"],
       "guide": "docs/cif-doctor.md#source-preserving-dictionary-input-in-ordinary-commands-c276",
       "result": "Builds each named locked site in order. One qualified C-linked sugar may follow with a local fit. Each sugar takes the preceding whole model and records its own source and backbone partners. Any declared phosphorothioate is placed afterward.",

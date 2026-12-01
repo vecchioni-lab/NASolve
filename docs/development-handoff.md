@@ -186,6 +186,8 @@ transferable handoff still needs an installed combined-source check. [Integratio
 
 ## Validation and release
 
+The six-site runtime at `199f49d8cf971c309cc0fd2051a3da418ff65ec4` passed unfiltered regression on 1 December. The run completed 13,551 tests and 321 subtests with two opt-in native Phenix test modules skipped in 56 minutes 45 seconds. It used the released NARestraints 1.1.4. The six-site diffraction experiment used the reviewed 1.1.5 candidate for the UY1 pairing assignment. Independent integration trials ran the ordered sugar handoff on Pine and Willow and three registered-source checks on Alder. The branch overlaps identified on those trials were confined to documentation and one shared function docstring. [Six-site scientific evidence](cif-doctor-completion-queue.md#q07--one-mixed-scaffold-ordinary-acceptance-run).
+
 For NASolve 0.2.0, the current release interfaces are indexed in the
 [workflow guide](current-behavior.json). A retained metal-site checkpoint exposed
 a distinction between an update to dictionary comparison and a change in

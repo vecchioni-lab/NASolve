@@ -17,8 +17,11 @@ to check support for a particular modification. [Chemistry capability table](cif
   refinement the chosen model and restraints. Supported-route preparation,
   failure recovery and handoff have passed their Q04/Q05 controls. Q06 now asks
   which chemical features survive in the returned model. Two PDU replays locate
-  the bend in cycle three. The known mixed scaffold has also completed native
-  refinement. Held-out chemistry, automatic use across the catalogue and native
+  the bend in cycle three. The known mixed scaffold has completed native
+  refinement. A separate diversity test carried six of eight specified substitutions
+  through five Phenix cycles on a single card. Its locked cytidine and partner
+  admit two phosphate starts for inspection. The experiment used the unmodified
+  host crystal. Held-out chemistry, automatic use across the catalogue and native
   100-dataset capacity remain open. [Current handoff](development-handoff.md) ·
   [Work order](cif-doctor-completion-queue.md#pipeline-position) ·
   [Support by chemistry](cif-doctor.md#current-capability-boundary).
