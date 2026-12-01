@@ -165,13 +165,18 @@ The 0.88 MB matched-map checkout is `ScienceCheckouts/Hazel/2026-11-30_ft-starti
    unchanged 1e-8 Å strand-join gate. Eleven focused tests and 111 cold checks
    pass. The tiny score/R changes do not resolve Hg geometry or qualify A01.
 
-   **Next bounded step:** qualify a finite join-preserving construction on saved
-   coordinates, reusing earlier closure work and coordinating with Linden and
-   Rowan. Preserve the original join tolerance, rigid cores, 23 signs, actual
-   native pose binding and original displacement cap. Check pure derivatives,
-   refusals and last-valid-state retention before another bounded native step.
-   Do not repeat negligible tangent steps or silently relax the gate. The
-   complete optimizer and exception/last-accepted-state lifecycle remain open.
+   Finite closure and native composition now pass: 26 pure construction cases,
+   14 composition cases (all 192 derivative columns at two poses), four native
+   derivative samples and 99 cold checks. The corrected 0.01000 Å proposal keeps
+   all eight joins and original safeguards; target improves by 0.002011, while
+   Hg···O4 slightly shortens from 2.093 to 2.091 Å. No chemical acceptance.
+
+   **Next bounded step:** qualify bounded iterative retracted motion with
+   last-valid-state recovery. Account for eight redundant radial coordinates
+   (184 tangent degrees of freedom) rather than assume an invertible
+   192-coordinate metric. Keep post-retraction and actual-native cap checks,
+   source chemistry, fixed weights and explicit score/gradient pose binding.
+   Reuse existing construction/derivative evidence; do not repeat the panel.
    Then run one common-start/common-witnessed-target comparison of Cartesian
    versus preserved-core motion with the same allowed sugar/flank response.
    Reuse the genuine single-trial receipt; do not rerun it merely for a weight.

@@ -18,7 +18,7 @@ original `postmr` checkpoint stays selected.
 The scientific checks below change documentation and private evidence only.
 All **1,167** runtime/test pins remain identical to full-tested `cee8eb42`;
 reuse its recorded full gate and native supplement below. The current documentation-only delivery is recorded in
-`a01-base-shape-20261201-01/native-coupled-step-01/documentation-delivery.json`.
+`a01-base-shape-20261201-01/finite-join-native-01/documentation-delivery.json`.
 Do not rerun scientific fits to test publication or these docs.
 
 ## Current scientific conclusion and next scope
@@ -108,17 +108,35 @@ restoration pass. Rwork/Rfree change 0.330206265/0.340504279 to
 Hg geometry. Eleven focused controls and **111 cold checks** pass; no model
 is adopted and A02 remains gated.
 
-**Next bounded scope:** qualify finite join-preserving motion using the shared
-package before another native step. The existing tangent direction preserves
-joins only to first order; halving exposes second-order drift. Preserve the
-original join tolerance rather than repeatedly taking negligible steps or
-loosening it. Review prior closure/attachment work with Linden and Rowan; use
-retained coordinates for pure construction and derivative/negative controls
-first. Keep last valid state, actual-native pose binding, original physical cap,
-source chemistry, weights and degree/Å units explicit. The full optimizer and
-matched Cartesian/intact-core comparison remain open; ordinary mixed XYZ/B
-still admits 3N, not this private adapter. No finer angle grid or repeated native
-derivative panel; environmental B and A02 f″ follow accepted open XYZ/B.
+Finite join-preserving motion now passes its native compatibility check. Four
+mobile/mobile joins preserve their midpoint; four mobile/held joins retain the
+held endpoint. Exact zero preserves the selected model. The actual **0.01000 Å**
+proposal keeps all eight joins (largest error **5.269e-12 Å**), both cores,
+23 signs and original physical limits. **26** construction tests and **14**
+composition tests pass; the latter include all 192 derivative columns at two
+poses. Ten native scores plus two separate scalar replay checks finish in
+17.78 s; four native derivative samples pass (maximum **6.910e-9**, bound 1e-8).
+Ninety-nine cold checks pass. A deliberately invalid move refuses before native
+mutation or evaluation counters change. Baseline target and all 240 Cartesian
+forces are exact; the corrected 192-parameter gradient explicitly changes and
+matches an independent projection.
+
+Frozen Rwork rounds **0.3302 → 0.3302**, Rfree **0.3405 → 0.3404**; target change
+is **−0.002011**. Hg···O4 slightly shortens **2.093 → 2.091 Å**, so numerical
+descent is not improved metal chemistry. No structure or f″ parent is selected.
+The small report is `ScienceCheckouts/Hazel/2026-12-01_ft-core-sugar/finite-joins.html`.
+Human-facing checkouts use four significant figures; full precision stays in
+the underlying records.
+
+**Next bounded scope:** qualify a complete, bounded retracted optimizer and
+last-valid-state recovery before the matched Cartesian/intact-core comparison.
+The eight normalized radial coordinates are redundant: use the physical tangent
+space rather than invert an assumed full-rank 192-coordinate metric. Preserve
+actual-native pose/gradient binding, original caps, fixed source chemistry and
+weights; chemistry and diffraction acceptance remain separate from numerical
+convergence. Reuse the completed pure and four-direction native checks, rather
+than repeat derivative panels. Ordinary mixed XYZ/B still admits 3N, not this
+private motion. Environmental B and A02 f″ follow accepted open XYZ/B.
 
 ## Evidence and small checkout
 

@@ -8,6 +8,16 @@ repository history.
 
 ## [Unreleased]
 
+### Preserve finite strand joins through the native coupled score
+
+- Qualify private disjoint-join correction and its analytic force pullback.
+  Ten native compatibility scores preserve a 0.01000 Å proposal; four sampled
+  derivatives pass, with an explicit rejected move and 99 cold checks.
+- Record 26 construction and 14 composition tests, remaining redundant radial
+  coordinates and bounded-optimizer scope. No accepted model or runtime/schema
+  change. Use four significant figures in science checkouts while preserving
+  full-precision numerical evidence.
+
 ### Measure the first bounded coupled native refinement step
 
 - Record one source-bound Phenix line search and its finite strand-join limit.

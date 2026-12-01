@@ -27,6 +27,11 @@ Raise a disagreement when a measurement, chemical assumption or proposed task
 points elsewhere. Branch owners can challenge the coordinator, and the coordinator
 can bring the same question to Simon. Name the observation that would settle it.
 
+Use four significant figures for R statistics and distances in human-facing
+science checkouts, with scientific notation when the exponent matters. Preserve
+full precision in machine-readable evidence. If before/after values round to
+the same displayed number, say so instead of implying a visible improvement.
+
 For new ChimeraX scripts, use a grey background, silhouettes, soft lighting,
 an orthographic camera and thin nucleic-acid ring fills. Set the camera with
 `run(session, "camera ortho")` before framing or saving the figure.

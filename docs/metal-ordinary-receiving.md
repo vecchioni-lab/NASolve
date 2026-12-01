@@ -1599,6 +1599,93 @@ coordinates, with pure derivative/negative controls and peer review before
 another native comparison. Keep the original tolerance and source chemistry;
 no repeated tiny-step optimization, model selection or A02 admission follows.
 
+### Finite polymer-join retraction and native compatibility — 1 December
+
+**Purpose and prior work.** The preceding tangent step was limited by finite
+join drift. A463's older rigid-residue/Hg nearest-seed SLSQP closure and A1146's
+current equality-constrained geometry solve do not provide a reusable
+analytic finite retraction. Their different states/consumers were inspected;
+neither experiment was rerun. W344/W345 explicitly exclude equality retraction.
+
+**Construction.** A1288 normalizes each of eight disjoint O3′–P vectors to its
+selected-reference length. Four joins preserve a moving midpoint; four keep
+one external endpoint fixed. Reference-unit-vector subtraction makes zero
+exactly the selected coordinates; selected lengths must independently satisfy
+the original 1e-8 Å gate. The analytic Cartesian pullback uses the transverse
+projector and midpoint derivative. Overlap, collapse, invalid values and changed
+held endpoints refuse. This is explicit current topology, not an inference of
+arbitrary polymer chemistry. It preserves lengths, not all adjacent angles.
+
+A1291 composes this correction with the unchanged W347 private package. Its
+explicit Domain subclass retains the original concrete type checks and bounded
+restoration, then checks corrected coordinates against the original cap/reserve.
+The raw pose must also remain inside the old reserve: a conservative restriction,
+not a claim that every feasible corrected pose is admitted. Native coordinates
+are separately witnessed after storage and target evaluation. Eight radial
+coordinates become redundant; the tangent dimension is 184, not an invertible
+192-dimensional Cartesian metric. Public 3N runtime is unchanged.
+
+**Validation.** A1289 gives **26 passed in 0.36 s**, covering saved finite poses,
+all 36 mobile endpoint columns at two poses, eight random adjoints and eight
+refusal cases. The composition tests initially refused host collection without
+cctbx; the Phenix run then correctly refused two test-generated NumPy scalar
+parameter tuples. A1294 converts only those test inputs to built-in floats,
+retaining W347's strict numeric types. A1295 records **14 passed in 1.03 s**
+under Phenix imports, including all 192 composed derivative columns at two
+poses, exact zero, reserve/restoration and invalid input tests. No native score
+is called by those test panels.
+
+A1298–A1300 perform the reviewed native comparison in **Phenix 2.2.1-6174**:
+**10 target calls plus 2 separate scalar replay checks**, owned process **17.78 s**.
+The selected baseline matches the previous target and all 240 Cartesian forces
+exactly; the 192-parameter gradient changes as required and matches an independent
+join projection with zero discrepancy. One finite corrected proposal and four
+central derivatives follow. All four pass the unchanged 1e-8 bound, maximum
+**6.910e-9**. A deliberately out-of-cap 10 Å request refuses before native
+mutation, receipts or evaluation counters change. Every scored pose keeps
+all eight joins, 23 signs, both cores, held atoms and original bounds; exact
+scattering/cache restoration and process closure pass.
+
+**Science readback.** Actual movement is **0.01000 Å**, maximum original join
+residual **5.269e-12 Å**, frozen weighted target change **−0.002011**.
+Rwork **0.3302 → 0.3302**, Rfree **0.3405 → 0.3404** at four significant figures.
+Hg···O4 B:4 slightly shortens **2.093 → 2.091 Å**; Hg–N3 A:12 changes
+**2.120 → 2.118 Å**. N3–Hg–N3 rounds to **155.6°** before and after. These
+are frozen-scattering/likelihood comparisons, not a macrocycle or chemical
+acceptance. No model, maps, f″ parent or ordinary continuation is adopted.
+
+A1302 cold review passes **99 checks** with no native calls, including the
+baseline Cartesian record digest and independently recomputed derivative/gate
+values. A1301 had a Path-joining typo and refused before reading references;
+only that reviewer was corrected. Evidence and full precision are under
+`a01-base-shape-20261201-01/finite-join-retraction-01/` and
+`finite-join-native-01/`, with anchored checksums in the consumer manifest.
+Recorded commands (do not rerun immutable outputs):
+
+```bash
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider branch-artifacts/Alder/runners/A1289_test_join_retraction.py
+env PYTHONDONTWRITEBYTECODE=1 .venv/bin/python branch-artifacts/Alder/runners/A1295_run_retracted_motion_tests.py
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src .venv/bin/python branch-artifacts/Alder/runners/A1300_run_retracted_native.py
+env PYTHONDONTWRITEBYTECODE=1 .venv/bin/python branch-artifacts/Alder/runners/A1302_review_retracted_native.py
+```
+
+`finite-joins.html` and its JSON add **22,557 bytes**, preserving 28 earlier
+report files after Simon's explicit four-significant-figure update to
+`coupled-step.html`. Raw numerical evidence remains unchanged. Local links were
+checked; attempted browser visual inspection was blocked for the local file URL,
+so no automated visual-verification claim is made. The report contains tables
+using the existing style, with no new image/model/map copies.
+
+**Compatibility and next scope.** All 1,167 runtime/test pins remain identical to
+full-tested `cee8eb42`; reuse its full gate and Phenix supplement. No public
+schema, dependency, interface or migration change. Generated scientific data
+and private diagnostic methods stay out of Git; their explicit development
+paths are not presented as portable campaign references. Next qualify bounded
+iterative retracted motion, its rank-deficient tangent metric, and recovery of
+the last valid state; then compare Cartesian versus retained-core refinement
+from the same source. Do not repeat derivative panels or infer improved Hg
+chemistry merely from decreasing aggregate score.
+
 ### Delivery qualification and reproducibility
 
 The coordinated unfiltered gate passes on `cee8eb42`: **15200 passed, 215 skipped, 351 subtests passed in 4294.88s (1:11:34)**.

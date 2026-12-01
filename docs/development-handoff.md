@@ -56,9 +56,28 @@ restoration pass. Rwork/Rfree change 0.330206265/0.340504279 to
 Hg geometry. Eleven focused controls and **111 cold checks** pass; no model
 is adopted and A02 remains gated.
 
-**Next:** qualify a finite join-preserving construction on saved coordinates,
-then review one bounded native comparison. The small checkout is
-`ScienceCheckouts/Hazel/2026-12-01_ft-core-sugar/coupled-step.html`.
+Finite join-preserving motion now passes its native compatibility check. Four
+mobile/mobile joins preserve their midpoint; four mobile/held joins retain the
+held endpoint. Exact zero preserves the selected model. The actual **0.01000 Å**
+proposal keeps all eight joins (largest error **5.269e-12 Å**), both cores,
+23 signs and original physical limits. **26** construction tests and **14**
+composition tests pass; the latter include all 192 derivative columns at two
+poses. Ten native scores plus two separate scalar replay checks finish in
+17.78 s; four native derivative samples pass (maximum **6.910e-9**, bound 1e-8).
+Ninety-nine cold checks pass. A deliberately invalid move refuses before native
+mutation or evaluation counters change. Baseline target and all 240 Cartesian
+forces are exact; the corrected 192-parameter gradient explicitly changes and
+matches an independent projection.
+
+Frozen Rwork rounds **0.3302 → 0.3302**, Rfree **0.3405 → 0.3404**; target change
+is **−0.002011**. Hg···O4 slightly shortens **2.093 → 2.091 Å**, so numerical
+descent is not improved metal chemistry. No structure or f″ parent is selected.
+The small report is `ScienceCheckouts/Hazel/2026-12-01_ft-core-sugar/finite-joins.html`.
+Human-facing checkouts use four significant figures; full precision stays in
+the underlying records.
+
+**Next:** bounded retracted optimization with explicit rank deficiency and
+last-valid-state recovery, then matched scientific comparison.
 [Methods and limits](metal-ordinary-receiving.md#selected-pose-motion-and-restoring-native-evaluation--1-december).
 The existing constellation figure remains in
 `ScienceCheckouts/Hazel/2026-12-01_ft-core-sugar/attachment-response.html`;
