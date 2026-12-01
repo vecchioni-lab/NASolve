@@ -18735,3 +18735,58 @@ Documentation closure: **8 roadmap tests pass in 0.07 s** using
 pass. No native process is active. Rowan approved coordinating the next native
 adapter boundary directly with Hazel; her representation witness remains the
 producer, and Willow owns its consumer contract/refusal audit.
+
+
+## W346 — Consume native coordinate and gradient witnesses without widening scope
+
+**Purpose, 1 December 2026.** Independently read Hazel's native handoff before
+connecting the local feasible-step driver. Verify exact anchored source bytes,
+submitted/stored coordinates, actual original-frame displacement, restoration,
+post-target position identity and declared gradient scope. This consumer runs no
+native target and does not change an installed package.
+
+The first manifest binds 20 files and four further source/geometry references.
+Its three scored poses retain the same actual-coordinate hash after scoring;
+all five attempts restore the captured state. Reconstructing full requested,
+native and fractional arrays from the selected reference and mobile rows reproduces
+their hashes; the actual original-frame radius is at most 1.5 Å. Fourteen
+corruption controls refuse altered poses, restoration, frame/cap, gradient size,
+case/order, unsafe references and premature iterative admission. Gradient length
+alone is explicitly insufficient evidence of actual native ordering.
+
+An initial reader refused because it equated the plan's baseline **48 moving /
+811 held** selection with the expanded partition's **80 moving / 779 held**.
+The producer uses the first for the stored 144-component baseline comparison,
+and the second for 240 native components pulled to 192 mixed parameters. Those
+roles are now explicit; the failed reader and refusal record remain immutable.
+This is not a change to Hazel's experiment or a reason to rerun it.
+
+The updated manifest binds a separate completed **14-call** native check. Every
+record now observes the actual 80-index force order and repeats the coordinate
+witness after scoring. The consumer independently recomputes all six central
+differences at one rotated pose and their parameter-gradient contractions:
+maximum error **3.794e-9**, below the predeclared **1e-8** absolute tolerance.
+Ten further corruption controls reject missing/permuted order, changed post-target
+positions, targets, steps, tolerances, gradients, restoration and adoption claims.
+The 20 updated manifest references plus four source references verify. No native
+calls are repeated by Willow. This qualifies six sampled directions at one pose,
+not all 192 columns, arbitrary future poses or a complete optimizer.
+
+Both experiments concern Alder's **859 atoms / 192 parameters / 1.5 Å cap**.
+They do not qualify Willow's **862 atoms / 105 parameters / 0.099 Å reserve**.
+The source-compatible package seam remains before combining the helpers; no
+class-check bypass or silent relabelling of round-tripped native coordinates.
+The original native experiments used Phenix **2.2.1-6174**. Willow's commands
+were read-only Python audits, not dry-run or complete Phenix refinement.
+
+Evidence: NASolve anchor `branch-artifacts/willow/w346-native-witness-consumer/`,
+`validation.json` and `gradient-validation.json`; local runners
+`w346_consumer_v2.py` and `w346_gradient_consumer.py`. The original
+`w346_consumer.py` and `initial-refusal.json` preserve the scope misunderstanding.
+The consumer manifests use declared `alder_artifacts` paths under
+`branch-artifacts/Alder`, with SHA/size verification and no basename search.
+Commands: `PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1
+/private/tmp/linden-w322/env/bin/python -B branch-artifacts/willow/runners/<runner>`.
+No runtime/schema change, scientific model export, native fit or adoption.
+Existing full-tested runtime remains `42a0d43`; source/manifest audit is not a new
+full-suite pass or proof of portable native execution.

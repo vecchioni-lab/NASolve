@@ -251,7 +251,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "Bind one source-consistent native adapter using Hazel submitted/stored-coordinate witness, actual-native original-cap checks and gradient frame; then qualify constrained direction selection and final chemistry. Do not repeat fake-loop controls or infer native admission. No cap/window expansion or automatic adoption.",
+      "next_action": "Qualify a source-consistent private W334 motion/helper package with relative imports and exact class identity, preserving ordinary Alder imports. Then coordinate one explicitly bounded A01 diagnostic motion with original1.5A cap, native pose/order/restoration witnesses and final8 joins/23 signs. No unrestricted optimizer or cross-case Willow admission.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -376,14 +376,15 @@
         "E_LOCAL_EXACT_RADIUS_CONTROLS",
         "E_ISOLATED_CEDAR_MERGE_ASSESSMENT",
         "E_LOCAL_MIXED_FEASIBLE_STEP",
-        "E_REPEATED_FEASIBLE_STEP_RETENTION"
+        "E_REPEATED_FEASIBLE_STEP_RETENTION",
+        "E_NATIVE_WITNESS_CONSUMER"
       ],
       "last_audit": {
         "date": "2026-12-01",
-        "human_update": 345,
+        "human_update": 346,
         "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4",
         "reviewer": "Linden",
-        "scope": "Repeated fake-objective feasibility and failure retention only; native optimizer/chemical repair remain open."
+        "scope": "Native witness read-only consumer passes for separate Alder context; package seam and bounded motion remain next."
       }
     },
     {
@@ -11616,6 +11617,29 @@
           "size": 13478
         }
       ]
+    },
+    "E_NATIVE_WITNESS_CONSUMER": {
+      "kind": "Read-only native witness consumer and refusal audit",
+      "date": "2026-12-01",
+      "human_update": 346,
+      "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4",
+      "reference": "docs/topostitch-periodic.md#w346--consume-native-coordinate-and-gradient-witnesses-without-widening-scope",
+      "result": "Both20-file manifests plus4 source refs verify. Three original scored states and14 updated states bind post-target coordinates; updated80-index native force ordering observed. Six sampled derivatives at one rotated pose independently reproduce max3.794e-9<1e-8.14 storage and10 gradient refusal controls pass. Baseline48 versus expanded80 selections remain separate.",
+      "limitation": "Zero new native calls. Alder859-atom/192-parameter/1.5A proof only; no Willow862/.099 transfer, all-pose/full-optimizer qualification, package integration or ordinary adoption.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w346-native-witness-consumer/validation.json",
+          "sha256": "e0cdb8d81cbe0416b47fbdc31443c2a08265b8213509d5b04e0677af4bc16400",
+          "size": 3419
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w346-native-witness-consumer/gradient-validation.json",
+          "sha256": "f4adf0a7d1ea683e2e070afb8b39a872d9973a67dd88b18850a4627516e37b3c",
+          "size": 2952
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -11797,8 +11821,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 345,
-    "next": 346,
+    "current": 346,
+    "next": 347,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -13676,6 +13700,12 @@
       {
         "number": 345,
         "title": "Retain accepted geometry through repeated steps and later failure",
+        "state": "RECORDED",
+        "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4"
+      },
+      {
+        "number": 346,
+        "title": "Consume native pose and sampled-gradient witnesses with exact scope",
         "state": "RECORDED",
         "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4"
       }

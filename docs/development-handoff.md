@@ -137,12 +137,26 @@ is only **0.000200 Å**: numerical bookkeeping, not a new molecular repair.
 All 410 installed files remain unchanged. No native run or full suite.
 [Exact evidence and limits](topostitch-periodic.md#w345--retain-the-last-accepted-pose-through-repeated-steps-and-failure).
 
-**Next:** bind a single source-consistent native adapter to Hazel's submitted/
-stored-coordinate witness, original-cap checks and complete gradient frame.
-Do not repeat the fake-loop panel or call W345 a constrained optimizer. Native
-objective consistency, geometry-constrained direction selection and final chemical
-qualification remain open. Ordinary exceptions retain the last pose; process
-interrupts propagate and crash-persistent resume has not been demonstrated.
+**W346 native-witness consumer complete:** both pinned Alder manifests and
+source references verify. Storage evidence binds three scored poses and all five
+restorations; fourteen refusal controls pass. Updated gradient evidence binds all
+14 scored poses to their post-target coordinates and explicitly observed 80-atom
+force ordering. Six finite differences at one nonzero pose reproduce within
+3.8e-9 (declared tolerance 1e-8); ten additional refusal controls pass. No native
+calls were repeated. Baseline 48/811 selection and expanded 80/779 selection
+remain separate; the initial mistaken equality check is retained as a reader
+refusal. This is Alder's 859-atom, 192-parameter, 1.5 Å context, not Willow's
+862-atom, 105-parameter, 0.099 Å context.
+[Exact audit and limits](topostitch-periodic.md#w346--consume-native-coordinate-and-gradient-witnesses-without-widening-scope).
+
+**Next W347 — private package seam:** Linden owns a source-qualified private
+W334 motion package with explicitly relative local-helper imports and unchanged
+ordinary Alder imports; Hazel must not duplicate it. Qualify class identity and
+re-anchored domain/refusal arithmetic under Phenix Python without target calls.
+Then jointly bound one A01 native diagnostic motion with frozen sources/weights,
+original 1.5 Å cap and returned eight joins/23 signed-volume checks. Six sampled
+directions at one pose do not establish an unrestricted optimizer. No such motion
+has yet run. Ordinary process-interruption persistence remains unqualified.
 
 The campaign pilot audit is delivered; the collaborator owns their campaign.
 No Pine/Willow merge prerequisite was found for a small pilot on main `bbe2cc60`.
