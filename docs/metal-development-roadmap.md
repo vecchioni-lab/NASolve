@@ -159,13 +159,19 @@ The 0.88 MB matched-map checkout is `ScienceCheckouts/Hazel/2026-11-30_ft-starti
    post-target coordinates; 56 cold checks pass. This is sampled evidence,
    not a full optimizer or all-pose guarantee.
 
-   **Next bounded step:** receive the expanded witness through the shared
-   consumer and bind its single source-consistent package. Integrate
-   with Willow's W344 feasible-step helper in one pinned package, retaining its
-   exact point/type checks and explicit degree/Å units. Linden owns its local
-   feasible-step proof; avoid a duplicate optimizer. Join lengths and signed
-   volumes qualify returned candidates, not every exploratory objective call.
-   Qualify the complete optimizer and exception/last-accepted-state handoff.
+   Shared W347 package binding and the first native line search now pass.
+   Eight line-search targets (plus two separate replay scalar checks) retain a
+   0.00015625 Å numerical step; six larger score-lowering proposals fail the
+   unchanged 1e-8 Å strand-join gate. Eleven focused tests and 111 cold checks
+   pass. The tiny score/R changes do not resolve Hg geometry or qualify A01.
+
+   **Next bounded step:** qualify a finite join-preserving construction on saved
+   coordinates, reusing earlier closure work and coordinating with Linden and
+   Rowan. Preserve the original join tolerance, rigid cores, 23 signs, actual
+   native pose binding and original displacement cap. Check pure derivatives,
+   refusals and last-valid-state retention before another bounded native step.
+   Do not repeat negligible tangent steps or silently relax the gate. The
+   complete optimizer and exception/last-accepted-state lifecycle remain open.
    Then run one common-start/common-witnessed-target comparison of Cartesian
    versus preserved-core motion with the same allowed sugar/flank response.
    Reuse the genuine single-trial receipt; do not rerun it merely for a weight.

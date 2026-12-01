@@ -8,6 +8,16 @@ repository history.
 
 ## [Unreleased]
 
+### Measure the first bounded coupled native refinement step
+
+- Record one source-bound Phenix line search and its finite strand-join limit.
+  Eight target calls retain a 0.00015625 Å numerical step; six larger improving
+  proposals fail the unchanged join gate. Eleven focused controls and 111 cold
+  checks pass, including exact archived baseline record/digest verification.
+- Queue finite join-preserving construction before further refinement. Add a
+  compact science table; no accepted model, f″ result, runtime/schema change or
+  migration. Reuse the unchanged full-tested runtime and native supplement.
+
 ### Verify force delivery through rotated native coordinates
 
 - Record six sampled nonzero-pose derivatives through the native storage

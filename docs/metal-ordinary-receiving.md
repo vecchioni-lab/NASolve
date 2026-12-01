@@ -1536,6 +1536,69 @@ iterative native admission or convergence. The shared consumer/source-package
 boundary and bounded motion remain next. Public runtime/schema and 1,167
 previously full-tested pins stay unchanged; no model, maps or f″ result is adopted.
 
+### First bounded coupled native step — 1 December
+
+**Purpose and behavior.** The qualified selected-state adapter now makes one
+fixed-direction native line search through Willow's W347 private package. The
+80 moving atoms comprise two intact base/C1′ cores plus sixty flexible atoms;
+Hg and all scattering parameters stay fixed. Ordinary package identities and
+public 3N admission are unchanged. This diagnostic does not select a structure.
+
+**Methods.** A1271 projects a physical-metric descent direction onto the eight
+linearized join constraints. A1273/A1274 bind the request, actual native sites,
+force order, fixed weight/cache and restoration. A1279–A1281 test an initial
+0.01 Å step with up to eight halvings, retaining the last valid state. Actual
+native coordinates must meet eight join residuals ≤1e-8 Å, 23 orientation signs,
+both rigid cores, 779 held atoms, the original 1.5 Å cap and 1.499 Å reserve.
+The package is W347 (manifest `0fd93f304acf953accb72690884caa2593916f1b4f4d52e279ee8bdbfc0297e6`);
+Rowan reviewed all ten pins in `preexecution-review-v2.json` before execution.
+The v2 reader correction permits historical references without an optional size
+field while always verifying their declared SHA. No basename lookup is used.
+
+**Result.** Eight line-search target calls (baseline plus seven proposals),
+separate from two scalar replay checks, finish in **15.90 s** in Phenix
+**2.2.1-6174**. All proposals lower the score, but six fail the join gate.
+The retained step is **0.00015625 Å**, target change **−4.06817787e-5**,
+maximum join error **6.323154e-9 Å**. Rwork changes **0.3302062646 →
+0.3302057760**, Rfree **0.3405042789 → 0.3405024110**, using frozen scales,
+likelihood and scattering terms. Hg···O4 changes **2.09323162 → 2.09319757 Å**;
+N3–Hg–N3 changes **155.586964 → 155.586618°**. This tiny motion does not resolve
+the chemistry. All state restores, the process group stops, and no model/maps
+are exported or adopted. f″=0 remains unmeasured.
+
+**Validation and reproducibility.** A1275 gives **11 passed in 0.42 s** on
+saved-data consumer/failure controls, not a full suite. A1283 independently
+checks 111 conditions without native calls, including the archived baseline
+record by exact values and canonical SHA
+`53f6b25daba4b32bf4f9a04aeaa7dc86c85349a524488ed5a2159cb2ebfbe2f9`.
+A1282's exact cross-runtime NumPy join arithmetic comparison refused at baseline;
+its preserved successor allows only 1e-13 Å arithmetic discrepancy and separately
+requires identical decisions at the original 1e-8 Å scientific gate. Neither
+the native gate nor its tolerance changes. Commands, from the everyday checkout:
+
+```bash
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider branch-artifacts/Alder/runners/A1275_test_native_step_contract.py
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src .venv/bin/python branch-artifacts/Alder/runners/A1281_run_coupled_native_step.py
+env PYTHONDONTWRITEBYTECODE=1 .venv/bin/python branch-artifacts/Alder/runners/A1283_review_coupled_native_step.py
+```
+
+The numbered native output is immutable: these are recorded commands, not a
+request to rerun it. Evidence lives in
+`branch-artifacts/Alder/a01-base-shape-20261201-01/native-coupled-step-01/`.
+`coupled-step.html` and its JSON table add **17,418 bytes**, preserving all 26
+older checkout files. Private generated evidence remains excluded from Git.
+All 1,167 public runtime/test pins still match `cee8eb42`; reuse its full suite
+and Phenix supplement. No schema, public interface, compatibility or migration
+change. These local diagnostic runners retain explicit development paths and
+are not advertised as portable campaign artifacts.
+
+**Limitation and next experiment.** The tangent direction preserves joins only
+to first order. Finite second-order drift forces negligible motion despite a
+favorable score. Qualify a finite join-preserving construction from retained
+coordinates, with pure derivative/negative controls and peer review before
+another native comparison. Keep the original tolerance and source chemistry;
+no repeated tiny-step optimization, model selection or A02 admission follows.
+
 ### Delivery qualification and reproducibility
 
 The coordinated unfiltered gate passes on `cee8eb42`: **15200 passed, 215 skipped, 351 subtests passed in 4294.88s (1:11:34)**.

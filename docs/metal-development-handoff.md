@@ -18,7 +18,7 @@ original `postmr` checkpoint stays selected.
 The scientific checks below change documentation and private evidence only.
 All **1,167** runtime/test pins remain identical to full-tested `cee8eb42`;
 reuse its recorded full gate and native supplement below. The current documentation-only delivery is recorded in
-`a01-base-shape-20261201-01/native-gradient-witness-01/documentation-delivery.json`.
+`a01-base-shape-20261201-01/native-coupled-step-01/documentation-delivery.json`.
 Do not rerun scientific fits to test publication or these docs.
 
 ## Current scientific conclusion and next scope
@@ -97,16 +97,28 @@ and bind post-target sites to their exact storage witness. Fifty-six cold checks
 pass, including exact replay of the earlier rotated-pose score/gradient. This
 samples one pose; it is not all 192 columns or a complete optimizer.
 
-**Next bounded scope:** receive this expanded evidence through Linden's consumer
-and bind a single source-consistent package before a bounded native motion.
-Reuse W344/W345 feasible-step and failure-retention controls; no duplicate fake
-optimizer. Keep last accepted state, original physical cap and degree/Å units
-explicit. Eight join lengths, signed volumes and chemical/diffraction review
-qualify returned candidates separately from trial bounds. The full optimizer
-and matched Cartesian/intact-core comparison remain open; ordinary mixed XYZ/B
-still admits 3N, not this private adapter.
-No finer angle grid or repeated derivative panel; environmental B and A02 f″
-follow accepted open XYZ/B.
+The first bounded coupled native step now completes: **8 line-search target
+calls**, separate from **2 scalar replay checks**, in Phenix 2.2.1-6174. Seven
+halved proposals improve the frozen weighted score, but the first six exceed
+the unchanged eight-join tolerance of 1e-8 Å. The retained numerical step is
+only **0.00015625 Å**, score change **−4.06818e-5**, largest join error **6.323e-9 Å**.
+All 23 signs, both base cores, held atoms, original physical cap and exact state
+restoration pass. Rwork/Rfree change 0.330206265/0.340504279 to
+0.330205776/0.340502411: this is not scientifically meaningful resolution of
+Hg geometry. Eleven focused controls and **111 cold checks** pass; no model
+is adopted and A02 remains gated.
+
+**Next bounded scope:** qualify finite join-preserving motion using the shared
+package before another native step. The existing tangent direction preserves
+joins only to first order; halving exposes second-order drift. Preserve the
+original join tolerance rather than repeatedly taking negligible steps or
+loosening it. Review prior closure/attachment work with Linden and Rowan; use
+retained coordinates for pure construction and derivative/negative controls
+first. Keep last valid state, actual-native pose binding, original physical cap,
+source chemistry, weights and degree/Å units explicit. The full optimizer and
+matched Cartesian/intact-core comparison remain open; ordinary mixed XYZ/B
+still admits 3N, not this private adapter. No finer angle grid or repeated native
+derivative panel; environmental B and A02 f″ follow accepted open XYZ/B.
 
 ## Evidence and small checkout
 

@@ -45,10 +45,20 @@ Six sampled directions at the rotated pose now pass (maximum discrepancy
 and post-target coordinates; 56 cold checks pass. The compact table is
 `ScienceCheckouts/Hazel/2026-12-01_ft-core-sugar/native-gradient.html`.
 
-**Next:** receive this evidence through the shared consumer and combine the
-adapter with Willow's feasible-step helper in one pinned package. Its exact point/type contracts remain strict. The eight strand joins and signed volumes
-qualify returned candidates; they are not asserted at every trial. The complete
-optimizer and matched Cartesian/intact-core refinement remain next.
+The first bounded coupled native step now completes: **8 line-search target
+calls**, separate from **2 scalar replay checks**, in Phenix 2.2.1-6174. Seven
+halved proposals improve the frozen weighted score, but the first six exceed
+the unchanged eight-join tolerance of 1e-8 Å. The retained numerical step is
+only **0.00015625 Å**, score change **−4.06818e-5**, largest join error **6.323e-9 Å**.
+All 23 signs, both base cores, held atoms, original physical cap and exact state
+restoration pass. Rwork/Rfree change 0.330206265/0.340504279 to
+0.330205776/0.340502411: this is not scientifically meaningful resolution of
+Hg geometry. Eleven focused controls and **111 cold checks** pass; no model
+is adopted and A02 remains gated.
+
+**Next:** qualify a finite join-preserving construction on saved coordinates,
+then review one bounded native comparison. The small checkout is
+`ScienceCheckouts/Hazel/2026-12-01_ft-core-sugar/coupled-step.html`.
 [Methods and limits](metal-ordinary-receiving.md#selected-pose-motion-and-restoring-native-evaluation--1-december).
 The existing constellation figure remains in
 `ScienceCheckouts/Hazel/2026-12-01_ft-core-sugar/attachment-response.html`;
