@@ -18790,3 +18790,54 @@ Commands: `PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1
 No runtime/schema change, scientific model export, native fit or adoption.
 Existing full-tested runtime remains `42a0d43`; source/manifest audit is not a new
 full-suite pass or proof of portable native execution.
+
+
+## W347 — Share one private motion type without replacing Alder
+
+**Purpose, 1 December 2026.** Remove the class-identity conflict between current
+Alder and the older qualified motion package before a shared diagnostic. A small
+private bundle carries the exact W334 `topostitch_transport.py` and
+`topostitch_partitioned_motion.py`, plus W344/W345 helpers with only their imports
+changed to explicit relative imports. The loader verifies every file/hash/size
+before importing under `_nasolve_motion_w347`. It neither aliases ordinary
+`nasolve` classes nor bypasses `isinstance` checks. This is a private arithmetic
+bundle; the crystallographic-image factory and full NASolve runtime are not
+bundled or advertised as available through it.
+
+**Validation:** 17 checks inside Phenix **2.2.1-6174 Python** show exact type
+identity across the partition, domain, loop and actual Alder `SelectedMotion`
+constructor. Ordinary Alder modules and source bytes are unchanged. Repeated
+loading preserves identity; a wrong manifest or mixed-namespace mask refuses.
+The real **859-atom / 80-mobile / 192-parameter** selected pose reconstructs
+exactly. Coupled trial coordinates agree with the native adapter's pure coordinate
+method and retain held atoms. Re-anchoring keeps the **original 1.5 Å cap**;
+a locally allowed over-cap proposal refuses. A restoration control returns inside
+the explicitly declared **1.499 Å test reserve**. The **3 Å local envelope** is
+only a bound relative to the new anchor, not a larger physical allowance.
+
+No native target, geometry minimization or refinement was invoked. Two launch
+failures preceded the check: a nonexistent executable path launched no child;
+the correct Phenix launcher replaced PYTHONPATH and ordinary NASolve import then
+failed. The final version receives explicit source anchors as arguments in its
+isolated child. Original scripts and `launch-record.json` preserve both outcomes.
+
+Source bundle: NASolve-anchored `branch-artifacts/willow/runners/w347_motion/`,
+manifest SHA `0fd93f304acf953accb72690884caa2593916f1b4f4d52e279ee8bdbfc0297e6`.
+Loader `runners/w347_load.py` SHA
+`25bfeeef6fe5acc759397b938716ae36649c260eca2d0ccf696ceaa87aedc939`.
+Evidence `branch-artifacts/willow/w347-private-package/validation.json` binds the
+check producer, loader and actual source-state references. Invocation:
+`PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+/Users/svecchio/Applications/phenix-2.2.1-6174/bin/phenix.python -B
+branch-artifacts/willow/runners/w347_check_v2.py
+../NASolve-metal-coordination/src branch-artifacts/Alder/runners`.
+The host command is execution provenance, not the sole operational artifact path.
+The bundle takes an explicit root; no portable full-native-runtime claim follows.
+
+**Boundary:** the fake Objective still requires exact returned request points.
+It must not be fed native round-tripped points or claim the submitted points were
+actually scored. Hazel owns a separate bridge that retains request-space poses
+for arithmetic and explicit actual-native receipts for scoring/qualification.
+The joint next trial must bind the accepted parameters/target/gradient to that
+specific native receipt and check the returned native geometry. No ordinary
+runtime, schema, default, installed environment or full-suite qualification changes.

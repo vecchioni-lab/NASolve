@@ -149,14 +149,25 @@ refusal. This is Alder's 859-atom, 192-parameter, 1.5 Å context, not Willow's
 862-atom, 105-parameter, 0.099 Å context.
 [Exact audit and limits](topostitch-periodic.md#w346--consume-native-coordinate-and-gradient-witnesses-without-widening-scope).
 
-**Next W347 — private package seam:** Linden owns a source-qualified private
-W334 motion package with explicitly relative local-helper imports and unchanged
-ordinary Alder imports; Hazel must not duplicate it. Qualify class identity and
-re-anchored domain/refusal arithmetic under Phenix Python without target calls.
-Then jointly bound one A01 native diagnostic motion with frozen sources/weights,
-original 1.5 Å cap and returned eight joins/23 signed-volume checks. Six sampled
-directions at one pose do not establish an unrestricted optimizer. No such motion
-has yet run. Ordinary process-interruption persistence remains unqualified.
+**W347 private package seam complete:** 17 arithmetic/import checks pass in
+Phenix 2.2.1-6174 Python with zero target calls. The private namespace shares exact
+W334 motion types across relative-import helpers and the reconstructed Alder
+SelectedMotion. Ordinary Alder imports/source remain unchanged; mixed namespace
+masks refuse. The real A01 source and original **1.5 Å cap** survive re-anchoring;
+**3 Å** is only the derived local arithmetic envelope, and the explicit test
+reserve is **1.499 Å**. No movement was fitted.
+[Source pins and scope](topostitch-periodic.md#w347--share-one-private-motion-type-without-replacing-alder).
+
+**Next — joint bounded A01 diagnostic:** Hazel owns the explicit NativeObjective
+bridge and producer. Request-space poses serve step arithmetic; separate native
+receipts must own actual returned coordinates and final geometry. Linden reviews
+the frozen bridge/plan before execution. Proposed initial maximum atom step
+0.02 Å, at most eight halvings/ten target calls, no direction reselection, unchanged
+weights/cache/source, original 1.5 Å cap and explicit reserve. Keep the existing
+eight-join tolerance and 23 signs; reduce a failed trial rather than relax them.
+Retain the last accepted native receipt, not merely the latest evaluated pose.
+The bundled fake Objective is not itself a native coordinate adapter. No native
+motion has run under this joint proposal and no ordinary adoption is authorized.
 
 The campaign pilot audit is delivered; the collaborator owns their campaign.
 No Pine/Willow merge prerequisite was found for a small pilot on main `bbe2cc60`.

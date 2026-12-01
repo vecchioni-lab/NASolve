@@ -251,7 +251,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "Qualify a source-consistent private W334 motion/helper package with relative imports and exact class identity, preserving ordinary Alder imports. Then coordinate one explicitly bounded A01 diagnostic motion with original1.5A cap, native pose/order/restoration witnesses and final8 joins/23 signs. No unrestricted optimizer or cross-case Willow admission.",
+      "next_action": "Review Hazel explicit native bridge and frozen one-step A01 plan: request-space arithmetic separate from actual-native receipt, fixed source/cache/weights, original1.5A cap and explicit reserve, <=0.02A initial step, <=8 halvings/10 target calls, unchanged8-join tolerance and23 signs. No direction reselection, automatic adoption or Willow cap transfer. Execute only after shared boundary review.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -377,14 +377,15 @@
         "E_ISOLATED_CEDAR_MERGE_ASSESSMENT",
         "E_LOCAL_MIXED_FEASIBLE_STEP",
         "E_REPEATED_FEASIBLE_STEP_RETENTION",
-        "E_NATIVE_WITNESS_CONSUMER"
+        "E_NATIVE_WITNESS_CONSUMER",
+        "E_PRIVATE_MOTION_PACKAGE_SEAM"
       ],
       "last_audit": {
         "date": "2026-12-01",
-        "human_update": 346,
+        "human_update": 347,
         "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4",
         "reviewer": "Linden",
-        "scope": "Native witness read-only consumer passes for separate Alder context; package seam and bounded motion remain next."
+        "scope": "Private type/domain seam qualified; explicit native bridge and bounded joint motion remain next."
       }
     },
     {
@@ -11640,6 +11641,23 @@
           "size": 2952
         }
       ]
+    },
+    "E_PRIVATE_MOTION_PACKAGE_SEAM": {
+      "kind": "Private source-qualified package identity and original-cap controls",
+      "date": "2026-12-01",
+      "human_update": 347,
+      "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4",
+      "reference": "docs/topostitch-periodic.md#w347--share-one-private-motion-type-without-replacing-alder",
+      "result": "17 checks pass in Phenix2.2.1-6174 Python without native target calls. W334 motion source bytes unchanged, relative helper imports share one class namespace, actual Alder SelectedMotion uses that type, ordinary Alder imports untouched. Original1.5A cap retained after reanchor; explicit test reserve1.499A and local envelope3A remain distinct.",
+      "limitation": "Private arithmetic bundle only; fake Objective not a native representation adapter. No live fit, unrestricted optimizer, portable native runtime, product installation or scientific adoption.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w347-private-package/validation.json",
+          "sha256": "1890046308c87c7037b95d0f5c77946981a7196cc9a7c3d2a21b3a1647556200",
+          "size": 3061
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -11821,8 +11839,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 346,
-    "next": 347,
+    "current": 347,
+    "next": 348,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -13706,6 +13724,12 @@
       {
         "number": 346,
         "title": "Consume native pose and sampled-gradient witnesses with exact scope",
+        "state": "RECORDED",
+        "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4"
+      },
+      {
+        "number": 347,
+        "title": "Qualify private motion package identity and original physical cap",
         "state": "RECORDED",
         "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4"
       }
