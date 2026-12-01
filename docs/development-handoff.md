@@ -1,24 +1,24 @@
 # NASolve development handoff — integrated development base
 
-**A01 metal update — 30 November:** ordinary mixed XYZ/DNA group-B return is
+**A01 metal update — 1 December:** ordinary mixed XYZ/DNA group-B return is
 qualified, but FT_Hg geometry remains under review and A02 quantitative f″ stays
 gated. Both numbered REVIEW children remain unselected; current stays `postmr`.
-The evening controls establish that rigid nucleotide motion cannot clear the
-Hg···O4 contact while retaining both backbone links within the tested motion cap.
-Flexible sugar accommodation can open it to 2.081 Å, but worsens the frozen work
-score and leaves phosphate/contact strain. The final matched current-chemistry
-comparison adds only four donor-direction angles to two bounded XYZ fits from
-the same written model, holding all B/Q/f′/f″. Hg···O4 improves 1.425 → 1.802 Å
-and the bridge 135.4° → 147.6°, but DF C1′–N1 remains 1.789 Å; Rwork/Rfree are
-0.3164/0.3388 versus 0.3156/0.3379. Neither endpoint is accepted.
-Next scope: preserve chemically qualified base shapes while moving the coupled
-pair, sugars and flanks. Do not freeze the already distorted DF or repeat an
-unchanged fit/weight grid. Both final native processes stopped in about 30 s;
-all 1,167 runtime/test pins remain exact. Detailed methods, failed preparations
-and original experiment checks are in the
-[receiving descriptor](metal-ordinary-receiving.md#matched-current-chemistry-donor-directions).
-The compact paired-map checkout is
-`ScienceCheckouts/Hazel/2026-11-30_ft-Hg-frozen-score/current-approach.html`.
+Three new geometry controls preserve a source-consistent DF core, its 1.499 Å
+attachment, four original polymer joins and seven monitored sugar hands while
+allowing independent sugar/backbone motion. The compatible observed DT core
+is retained; its generic ideal template is not native-compatible here. Opening
+DT by 9° reaches 2.081 Å Hg···O4, but frozen work likelihood worsens by 0.004467
+and DF crowds the preceding sugar at 2.971 Å. Source consistency is not an
+independent calibration of Hg-bound chemistry.
+Next scope: one coupled base orientation/placement and attachment comparison
+under the same starting data/weights. The preceding held-orientation controls
+locate the boundary strain; do not repeat an unchanged whole-model fit or
+expand a sugar box as if that alone moved the crowded base. All native jobs
+are stopped; 590 poses and sampled derivatives are checked. All 1,167 runtime/
+test pins remain exact. Methods and prior controls are in the
+[receiving descriptor](metal-ordinary-receiving.md#source-consistent-cores-with-flexible-sugars--1-december).
+The 519 kB editable checkout is
+`ScienceCheckouts/Hazel/2026-12-01_ft-core-sugar/index.html`.
 
 Public AutoRefine dispatch now reproduces the same model, geometry and numerical
 map coefficients in a second unselected child. The 68-case installed dispatch

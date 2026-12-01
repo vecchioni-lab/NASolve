@@ -789,6 +789,102 @@ new constructor. No unchanged fit, angle/weight grid, weaker chemical dictionary
 or new state transition is queued. A01 stays partial and A02 gated. No product
 runtime, schema, compatibility, default or migration change follows.
 
+### Source-consistent cores with flexible sugars — 1 December
+
+**Purpose and pipeline role.** Preserve the declared base shape during placement
+rather than allowing DF's distorted attachment to survive as an implicit rigid
+reference. This is a private A01 construction control before open XYZ/B
+acceptance and A02 f″ quantitation. Source agreement is not independent chemical
+calibration; no new Hg-bound target, protonation, charge or ordinary default is
+established. The selected ordinary `postmr` checkpoint remains unchanged.
+
+**Prior work and sources.** The November 30 rigid-closure, flexible-sugar and
+four-donor-angle comparisons already locate the coupled base/attachment problem.
+Cedar's graph-derived base fragment and source frame are reused; two independent
+graph cuts agree on each nine-heavy-atom base, with C1′ retained in its core.
+The current DF dictionary (SHA-256 `11bbe89831ad762573bd220b7b05679c7bdecaafcd0f401808c28c673fb96f81`)
+agrees with its exact native core terms to 0.018 widths. Its C2–S1 target is
+1.638 Å and its declared sulfur angles are 126.83°/115.92°; this is not the older
+QF1 reference. The original DF endpoint reaches 6.10 widths. The generic CCD
+ideal DT reaches 6.17 widths against this native DT context, while the observed
+DT core reaches only 0.99. Therefore use source-consistent DF and observed DT,
+not both generic ideal templates. The existing DF chemical-source uncertainty
+and HOP2/OP2 declaration remain explicit.
+
+**Method.** The unchanged W334 partition owner combines two rigid ten-atom
+base/C1′ cores with twenty independent Cartesian sugar/backbone atoms. Hg and
+both N3 donors are held; 38 atoms can move and 821 stay fixed. Each of three
+controls has a prescribed core orientation: original cores, restored DF at 0°,
+and restored DF with DT opened 9°. SLSQP minimizes the same full raw native
+geometry cost (divided by the constant 100 solely for numerical scale), with
+four exact original polymer-length equalities, the same Cartesian bounds and
+1.5 Å whole-atom cap. Both crystal-link owners stay active. All B/Q/f′/f″,
+original observations/Free-R/HL, masks, scales and MLHL core remain frozen.
+Work likelihood is observed, not optimized; no diffraction cycles run.
+
+| Control | Iterations / objective calls | Δ raw geometry | Δ frozen work MLHL, FFT / direct |
+| --- | --- | --- | --- |
+| Original cores | 80 / 176 | −82.4060 | +0.00300206 / +0.00299533 |
+| Source DF / observed DT | 79 / 173 | +2.6514 | +0.00413607 / +0.00413236 |
+| Source DF / DT +9° | 75 / 169 | +100.5580 | +0.00446658 / +0.00445752 |
+
+Both source-DF controls retain C1′–N1 at **1.49928 Å** versus original 1.73070;
+DT stays 1.47132 Å. The +9° case opens Hg···O4 from **1.77956 to 2.08123 Å**.
+All four original polymer lengths survive within 10⁻⁷ Å, all seven sugar-hand
+signs survive, and core terms retain their exact source widths. Nevertheless,
+DF C7···A:11 C2′ is **2.97069 Å** against the native ordinary nonbonded threshold
+3.860 Å; that threshold is not a metal coordination target. DF C1′–C2′ and
+C1′–O4′ remain 1.59740/1.47531 Å, its C4′–C5′–O5′ angle reaches **125.917°**
+against 109.72°, and C5′ y reaches its Cartesian bound. The +9° DT also retains
+B:3 C2′···B:4 O5′ at 2.73677 Å against 3.44 Å. This locates residual packing
+and attachment strain, not an accepted structure or grounds to widen a box
+without changing the coupled placement question.
+
+**Validation and evidence.** Phenix **2.2.1-6174** completes the three controls
+in one owned **189.29 s** process, then stops. Thirty finite-difference
+comparisons over fifteen sampled directions pass at two step sizes. An
+independent Rodrigues reconstruction verifies all **590** recorded poses and
+rejects a changed parameter record. Original diffraction replay is exact, the
+constant native restraint inventory is checked, all non-XYZ scattering values
+survive and both image/scoring owners restore. The first pure partition check
+refused NumPy scalars; A1130 converts the caller's values to builtin floats,
+without relaxing the shared guard. A1129's refusal remains retained.
+
+Evidence root: `branch-artifacts/Alder/a01-base-shape-20261201-01/`.
+`source-core-audit.json`, `partition.json` and `native-01/plan.json` declare
+source/consumer/context. `native-01/cold-review.json` and `packing-review.json`
+retain exact measurements and input hashes. The process receipt pins every
+method and command. From the active source checkout, the completed commands are:
+
+```bash
+env PYTHONDONTWRITEBYTECODE=1 /Users/svecchio/Applications/phenix-2.2.1-6174/bin/phenix.python "$ALDER_RUNNERS/A1128_audit_source_cores.py"
+env PYTHONDONTWRITEBYTECODE=1 /Users/svecchio/Applications/phenix-2.2.1-6174/bin/phenix.python "$ALDER_RUNNERS/A1130_pair_core_contract.py"
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 "$ALDER_RUNNERS/A1132_plan_pair_core.py"
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 "$ALDER_RUNNERS/A1134_run_pair_core.py"
+env PYTHONDONTWRITEBYTECODE=1 /Users/svecchio/Applications/phenix-2.2.1-6174/bin/phenix.python "$ALDER_RUNNERS/A1135_review_pair_core.py"
+env PYTHONDONTWRITEBYTECODE=1 /Users/svecchio/Applications/phenix-2.2.1-6174/bin/phenix.python "$ALDER_RUNNERS/A1136_review_pair_contacts.py"
+```
+
+`ALDER_RUNNERS` denotes the everyday checkout's ignored
+`branch-artifacts/Alder/runners`; it is a task-specific path substitution, not
+basename discovery. These immutable controls refuse existing outputs. Consult
+their retained evidence rather than rerunning them. The 519 kB four-file figure
+and report is `ScienceCheckouts/Hazel/2026-12-01_ft-core-sugar/index.html`, with
+19 checked links, editable SVG and rendering provenance. Original endpoint maps
+are reused unchanged at 2mFo−DFc 1σ/2σ and mFo−DFc ±3σ; they are not newly refined
+candidate maps. No model/map copies or scientific data enter Git. Native
+evidence is about 6.03 MB before the report. All 1,167 runtime/test pins remain
+identical to full-tested `cee8eb42`; documentation/link checks replace another
+unchanged suite. No schema, compatibility or migration change.
+
+**Next boundary.** Allow one coupled core orientation/placement and attachment
+comparison with the same source shapes, data and weights. Measure the crowded
+base and its neighbouring sugar explicitly; merely expanding the sugar box
+cannot move the held core or neighbour. Qualify work gradients separately if a
+later objective includes diffraction. Full open XYZ/B acceptance, environmental
+metal B and fixed-XYZ/B/f′ f″ trials remain downstream; A01 is partial and A02
+gated. No pose from this geometry-only comparison is exported or selected.
+
 ### Delivery qualification and reproducibility
 
 The coordinated unfiltered gate passes on `cee8eb42`: **15200 passed, 215 skipped, 351 subtests passed in 4294.88s (1:11:34)**.

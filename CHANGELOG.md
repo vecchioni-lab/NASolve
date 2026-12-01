@@ -8,6 +8,18 @@ repository history.
 
 ## [Unreleased]
 
+### Preserve source base shapes while accommodating the attached sugars
+
+- Record three matched FT_Hg geometry controls using the current native DF
+  source core, the compatible observed DT core and independent sugar/backbone
+  motion. Four original strand joins and seven sugar hands survive; the
+  source-consistent DF attachment remains 1.499 Å.
+- Retain the remaining neighbouring contact, boundary strain and worse frozen
+  diffraction scores. Publish a compact editable figure, exact reconstruction
+  and derivative evidence; queue one coupled orientation/placement comparison.
+  Source consistency is not independent chemical calibration. No accepted
+  model, f″ result, runtime, schema, default or migration change.
+
 ### Record matched donor-direction refinement in the current chemistry
 
 - Isolate four added donor-angle hypotheses in two bounded FT_Hg XYZ fits with
