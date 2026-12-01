@@ -18165,3 +18165,74 @@ The documentation closure passes all **8 roadmap tests** with
 -m pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py
 --basetemp=/private/tmp/linden-w337-docs`; the roadmap synchronization audit and
 `git diff --check` also pass. No second full run follows these documentation changes.
+
+
+## W338 — Receive the return with unchanged numerical restraints
+
+**Scientific question, 1 December 2026:** can the finite W336 model enter the
+ordinary checkpoint path without losing its original crystal connections or
+silently changing the sugar targets? W336 already qualified its source-specific
+finite geometry return; no new optimizer, deformation or shared helper is needed.
+
+**Existing-owner method.** From the W337 qualified installed package, copy the
+genuine W304 dataset into a separate local working dataset and use
+`checkpoints.add_checkpoint` to import the exact sealed W336 PDB beneath
+`refine-004`. It becomes **`manual-002`, status REVIEW**, without selection.
+All **862 atom identities** and every non-coordinate byte match the original;
+precisely **73 XYZ records** change. All 269 original source files, earlier
+checkpoint records, original observations, restraint/phase references and
+terminal geometry protection remain intact. Current remains `postmr`.
+The manual record has empty metrics: original R values in the PDB header are
+historical provenance, not measurements of this unrefined model.
+
+**Fresh interpretation, not refinement.** One complete native dictionary/model
+interpretation uses **Phenix 2.2.1-6174**, the actual imported PDB and the same
+nonmodel input bytes as the authenticated W310 capture of W304. It is neither
+optimization nor a `phenix.refine` execution. The exact interpreter executable,
+862 native atom correspondences and all numerical proxy parameters match:
+
+| Proxy family | Unchanged records |
+| --- | ---: |
+| Simple bonds | 1,007 |
+| Angles | 1,563 |
+| Chirality | 165 |
+| Constant dihedrals | 340 |
+| Dihedrals | 473 |
+| Parallelity | 57 |
+| Planarity | 44 |
+
+Total **3,649**; no ASU bond proxy is added in this interpretation capture.
+The separate ordinary phosphate-intent owner follows the original construction
+and both registered continuations into the manual child, binds its fresh capture
+and reproduces the **identical image-bond PHIL**. This preserves the distinction
+between declared crystal intent and force groups attached during a later native
+execution. No new covalent bond record or force-evaluation claim is fabricated.
+The changed coordinates do **not** trigger a changed sugar/pucker target set in
+this case; matching residue names alone would not have established that.
+
+**Cold verification and provenance.** An independent invocation reopens the
+manual checkpoint through installed owners, authenticates both captures and all
+3,649 proxy rows, recomputes inherited intent, verifies unchanged selection and
+rechecks every original source file. It does not repeat native execution. Under
+the NASolve anchor, `branch-artifacts/willow/w338-manual-review-receiving/`
+holds `criteria.json`, `intake.json`, `native-interpretation.json`,
+`cold-verification.json` and `validation.json`. The two local producers are
+`branch-artifacts/willow/runners/w338_manual_review.py` and `w338_verify.py`;
+both use explicit anchors and the qualified relocated installation. The native
+receipt retains its complete command, execution and input provenance. Raw models,
+captures and local runners remain excluded from Git.
+
+**Pipeline boundary.** Receiving is now demonstrated for this exact manual return;
+geometry acceptance, convergence, ordinary recovery and automatic adoption are
+still unproven. Runtime/schema behavior is unchanged, so W337's full-tested merge
+`42a0d43f40ce24fef28c75f8625c34be8f08c5d4`, installed panel and worker evidence
+remain applicable. No repeated suite or installation is needed for this local
+experiment/documentation update. W339 will use separate run folders and equal
+three-cycle budgets for unchanged W304 and W336, with original HKL/Free
+assignments and no automatic selection. It is a controlled recovery question,
+not a search across many candidates or new Free-R-based optimization.
+
+`closure.json` binds all three exact caller commands, the frozen 270-file
+working dataset and the completed 8-test roadmap check (0.07 s); the original
+269-file dataset remains unchanged. Roadmap synchronization and `git diff --check`
+pass. No jobs remain active at W338 closure.

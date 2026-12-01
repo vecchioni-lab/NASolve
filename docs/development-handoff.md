@@ -61,15 +61,24 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**Active W338 — receive the saved return for manual review:** use the existing
-`add_checkpoint` owner to import W336's exact PDB as an unselected `REVIEW` child
-of genuine W304 `refine-004`, preserving all earlier files, observations, chemical
-and scattering identities, and both registered image intents. Then obtain one
-fresh Phenix 2.2.1-6174 interpretation of the actual imported coordinates and
-compare numerical proxy parameters with the authenticated W310 source capture.
-Same residue names do not prove the same sugar/pucker interpretation. No optimizer,
-ordinary refinement, automatic selection or new shared motion-admission API.
-W337 is complete; its full-tested revision and commands are in the receipt above.
+**Active W339 — matched ordinary recovery:** compare the unchanged W304
+`refine-004` and W336 `manual-002` in separate preserved run folders. Give each
+three additional ordinary cycles, one CPU, the same original observations/Free
+assignments and refinement choices; leave `postmr` selected. Freeze both parent
+contexts and local geometry before dispatch. Compare returned atom/chemical
+identity, both connections, epsilon and phosphate/sugar angles, pair/stack planes
+and whole-model R values. Do not attribute extra-cycle improvement to construction.
+Respect today's shared **5% weekly-usage floor**; no new native jobs at that floor.
+
+**W338 receiving complete:** the existing manual import creates an unselected
+`REVIEW` child beneath genuine W304 `refine-004`. All 862 identities and every
+non-coordinate byte survive; precisely 73 XYZ records differ. A fresh Phenix
+2.2.1-6174 interpretation retains all **3,649 numerical proxies**, all nonmodel
+input pins and both inherited image-bond declarations. There is no sugar-target
+reclassification. Cold owner readback preserves all 269 original source files,
+earlier checkpoints and selection. No optimization, ordinary refinement or new
+R statistics; the PDB headers remain historical provenance and manual metrics
+are empty. [Exact receiving evidence](topostitch-periodic.md#w338--receive-the-return-with-unchanged-numerical-restraints).
 
 **Bound scientific context (W323–W330):** the genuine W300 → W304 refined
 child preserves all 862 identities, both registered image connections and the
@@ -111,17 +120,12 @@ W336 changed no runtime package; W337 now supplies the combined full-suite quali
 W333's angle lock and W335's failed downhill direction remain useful negative
 controls. [Installed arithmetic](topostitch-preview.md#compose-rigid-cores-with-flexible-backbone-coordinates-w331).
 
-**Next:** complete the agreed W338 manual-review intake and fresh-coordinate
-interpretation before defining ordinary refinement recovery. Keep the original
-W336 source/seed/return, active bounds and contact costs. A recovery comparison
-must state its cycle budget, preserve the original observations/Free set and
-report any changed numerical restraints. Use equal additional cycles for the
-unchanged W304 control and W336 return so extra refinement is not mistaken for
-a construction effect; preserve each model's actual target set. No silent budget increase or repeated
-W335 direction. The local 5° gate does not meet the older 35° useful-repair
-criterion or establish a larger density-supported repair. Production export
-already verifies native immobility before restoring held source coordinates;
-no unused helper is needed to receive this PDB.
+**Next:** execute only the predeclared W339 matched recovery. Preserve the W336
+source/seed/return and its iteration-limit/contact costs. Retain each model's
+actual interpreted target set; stop at a more important receiving/chemistry
+blocker rather than launching or repeating refinement. The 5° local result does
+not establish the older 35° useful-repair gate or a larger density-supported repair.
+No new optimizer, window expansion or shared admission helper follows this intake.
 
 W315's stopping decision still applies before any new fit: seek discriminating
 spatial density or independent geometry support. Keep both held stacked neighbours,
@@ -211,6 +215,8 @@ Use **NASolve** as the local anchor for `branch-artifacts/willow/` and the share
 GitHub workspace as the anchor for **ScienceCheckouts**. These ignored artifacts
 remain local; this handoff is not permission to publish models or observations.
 
+- W338 manual receiving: `w338-manual-review-receiving/validation.json`;
+  one fresh native interpretation, exact targets, unselected review child.
 - W337 software qualification: `w337-main-integration/validation.json`;
   exact full-tested merge, relocated package and recorded-dependency readback.
 - W336 constrained local recovery: `w336-constrained-recovery/returned-audit/validation.json`;

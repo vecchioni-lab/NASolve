@@ -53,6 +53,11 @@ to check support for a particular modification. [Chemistry capability table](cif
   [Full mixed derivative gate](topostitch-periodic.md#w332--qualify-all-mixed-parameters-under-both-native-junctions) ·
   [Local accommodation limit](topostitch-periodic.md#w333--distinguish-torsion-motion-from-angle-strain) ·
   [Constrained local return](topostitch-periodic.md#w336--recover-the-sugar-angle-while-retaining-local-epsilon).
+- **W338 manual receiving:** the finite returned model is now an unselected
+  review child of its genuine refined parent. Fresh Phenix interpretation retains
+  all 3,649 numerical proxy parameters and both image declarations; original
+  coordinates/history remain intact. Matched ordinary recovery is next.
+  [Method and limits](topostitch-periodic.md#w338--receive-the-return-with-unchanged-numerical-restraints).
 - **Connection-scheme inspection:** W321 detects cross-edge atom-image aliases
   in an explicitly chosen set. Physical molecular identity and selection remain
   open. [Method and limits](topostitch-periodic.md#explicit-multi-edge-image-audit-w321).
