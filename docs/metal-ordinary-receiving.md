@@ -1229,6 +1229,68 @@ parameters. Do not weaken that existing contract. Capture a genuine selected-
 stage receipt on the next justified experiment, not an unchanged rerun solely
 to recover the already printed weight. A01 remains partial and A02 gated.
 
+### Native weighted target at identical coordinates — 1 December
+
+**Purpose and pipeline role.** Before fitting intact bases and neighbouring DNA
+against diffraction, verify that the installed native weighted scalar and
+Cartesian gradients survive atom selection and the coupled-motion conversion.
+This is one no-motion diagnostic at the retained coupled pose, not another
+geometry search or a scientific candidate ranking.
+
+**Method.** A1198–A1202 reuse source-qualified native initialization, both crystal-
+phosphate owners, the parallelity kernel, exact indexed returned-manager replay,
+and the installed W334 motion partition. The installed
+`mmtbx.refinement.minimization.lbfgs.compute_target` consumes a real native
+`fmodels` container with its target functor explicitly rebound to the witnessed
+replay core. It is called on a minimal diagnostic context; the LBFGS constructor,
+automatic weight selector and complete optimizer lifecycle are not invoked.
+No replacement force or objective is installed.
+
+The one full-precision pose, original 1,092 work/59 free assignments, AutoSol HL,
+masks/scales/core, B/Q/f′/f″ and full geometry stay fixed. Direct summation is
+explicitly selected, reusing A1171's derivative evidence. Work-only, geometry-
+only and combined profiles use declared test coefficients `wx=2.75`,
+`wx_scale=0.4`, `w=0.6`, with the absent component set to zero. These are not
+automatically selected weights. Historical weight 5.0 remains linked to its
+original stage and is not used here.
+
+**Results.** All six scalar and packed-gradient comparisons agree exactly with
+the independently read component calculation: three profiles with gradients for
+all 859 atoms (2,577 entries), then the selected 80 (240 entries). The selected
+gradient equals the corresponding entries of the all-atom gradient. Sixty
+direction readbacks through the 192-parameter transform agree within
+**4.13e-11**. This is packing/weighted assembly qualification, not sixty new
+finite-difference derivative tests. The native normalized geometry is
+**4827.390640968 / 11170 = 0.432174632**. Negative controls detect omitted
+diffraction scaling and substitution of the raw geometry residual.
+
+The owned Phenix **2.2.1-6174** diagnostic completes in **13.46 s**, with six
+installed target calls, 21 counted target-functor calls inside the probe and
+zero optimizations. Independent cold review uses retained arrays and makes no
+native calls. Scattering coordinates/flags, Fcalc, fixed arrays, algorithm and
+cache identity restore exactly; both crystal owners and parallelity callback
+restore, and the process is verified stopped. Exact commands:
+
+```bash
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src "$NASOLVE_ROOT/.venv/bin/python" "$ALDER_RUNNERS/A1201_run_native_target_readback.py"
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src "$NASOLVE_ROOT/.venv/bin/python" "$ALDER_RUNNERS/A1202_review_native_target_readback.py"
+```
+
+The existing anchors above apply. The owner records the actual Phenix Python
+argument vector, source/method pins, timeouts and process identity in
+`native-target-readback-01/process.json`. Plan, complete compressed components/
+gradients, original source references and cold review remain local. A1203/A1204
+publish the **10,054-byte**, two-file `native-target.html` table with eight
+checked links, preserving all sixteen earlier checkout files. No model/map copy.
+
+**Limits and follow-up.** Actual native selected-stage capture, a complete
+192-parameter optimizer and its restoration/exception behavior are still
+unqualified. Reuse this completed assembly check before the next justified
+common-start Cartesian/preserved-core comparison; do not transplant an old
+weight or broaden the ordinary 3N guard. No runtime/test, schema, compatibility
+or migration change, new fit or accepted f″ parent. The 1,167 pins remain at the
+recorded full-tested revision; no full suite is repeated. A01 stays partial.
+
 ### Delivery qualification and reproducibility
 
 The coordinated unfiltered gate passes on `cee8eb42`: **15200 passed, 215 skipped, 351 subtests passed in 4294.88s (1:11:34)**.

@@ -22,15 +22,21 @@ unresolved. This closes the small-rotation series; no model or f″ parent is ad
 The target/weight audit finds that Phenix selected **5.0** in the original
 fixed-B XYZ run; the last recorded trial was **15.698**, not the selected weight.
 Native geometry is normalized, unlike the raw diagnostic component. A private
-read-only selected-stage reader passes fifteen fake-native checks; actual native
-caller binding remains next, before a common-state retained-core comparison.
-All processes are stopped; no runtime/schema change or inferred joint objective.
+read-only selected-stage reader passes fifteen fake-native checks. A subsequent
+13.46 s no-motion diagnostic now qualifies installed native score assembly:
+six weighted scalar/gradient comparisons agree exactly for all 859 versus the
+selected 80 atoms; sixty coupled-motion direction readbacks agree within
+4.13e-11. Explicit test coefficients are not a selected refinement weight.
+Actual selected-stage capture and the complete retained-core optimizer remain
+next. All processes are stopped; no new fit, runtime/schema change or adoption.
 [Methods and limits](metal-ordinary-receiving.md#finite-base-rotation-and-matched-attachment-response--1-december).
 The 153 kB illustrated comparison is
 `ScienceCheckouts/Hazel/2026-12-01_ft-core-sugar/attachment-response.html`;
 it links the earlier coupled geometry figure and derivative table unchanged.
 The 6.7 kB `selected-weight.html` appendix in the same folder records the audit
 and the private reader's qualification limits.
+The 10 kB `native-target.html` table records the completed no-motion check and
+its limits; no earlier report file was changed.
 
 Public AutoRefine dispatch now reproduces the same model, geometry and numerical
 map coefficients in a second unselected child. The 68-case installed dispatch

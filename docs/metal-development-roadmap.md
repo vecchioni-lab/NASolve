@@ -129,7 +129,14 @@ The 0.88 MB matched-map checkout is `ScienceCheckouts/Hazel/2026-11-30_ft-starti
    state reader passes fifteen fake-native checks without installing hooks or
    altering the ordinary runtime. No new native fit was needed for that audit.
 
-   **Next bounded step:** bind this reader to the actual completed native XYZ
+   A subsequent no-motion check now qualifies installed target assembly at the
+   same coupled pose: six scalar/gradient comparisons agree exactly for all
+   859 versus the selected 80 atoms, and sixty 192-parameter direction readbacks
+   agree within 4.13e-11. Explicit test coefficients are separate from historical
+   selected weights. The 13.46 s diagnostic calls the installed target method,
+   not the optimizer constructor; it is not a selected-stage receipt or a fit.
+
+   **Next bounded step:** bind the reader to the actual completed native XYZ
    selection stage, its original data/Free-R/HL, selected model, live weights,
    masks/scales/core and geometry normalization. Reuse the existing source and
    lifecycle owners. A genuine receipt belongs on the next justified native
@@ -137,7 +144,8 @@ The 0.88 MB matched-map checkout is `ScienceCheckouts/Hazel/2026-11-30_ft-starti
    Then qualify one common-start/common-witnessed-target comparison of Cartesian
    versus preserved-core motion with the same allowed sugar/flank response.
    Current ordinary mixed XYZ/B admits 3N Cartesian parameters, not the coupled
-   192-parameter motion; that new consumer needs its own explicit qualification.
+   192-parameter motion; its complete optimizer lifecycle still needs explicit
+   qualification beyond the now-completed target-assembly check.
    Keep Hg, B/Q/f′/f″, original flags, bounds and component units explicit for
    that first comparison. No borrowed joint weight or relaxed source guard.
 

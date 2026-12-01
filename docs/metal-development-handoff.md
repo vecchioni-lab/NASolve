@@ -18,7 +18,7 @@ original `postmr` checkpoint stays selected.
 The scientific checks below change documentation and private evidence only.
 All **1,167** runtime/test pins remain identical to full-tested `cee8eb42`;
 reuse its recorded full gate and native supplement below. The current documentation-only delivery is recorded in
-`a01-base-shape-20261201-01/target-weight-boundary-01/documentation-delivery.json`.
+`a01-base-shape-20261201-01/native-target-readback-01/documentation-delivery.json`.
 Do not rerun scientific fits to test publication or these docs.
 
 ## Current scientific conclusion and next scope
@@ -72,12 +72,20 @@ normalized by its live count; raw diagnostic scores cannot be combined with a
 borrowed weight. A private read-only selected-state reader passes **15** fake-
 native checks, with no installed hooks or actual Phenix caller qualification.
 
+The next no-motion check now verifies installed native target assembly at the
+same coupled pose: six scalar/gradient comparisons agree exactly for all 859
+versus the selected 80 atoms; sixty readbacks through the 192-parameter motion
+agree within **4.13e-11**. This uses declared test coefficients, not the historical
+selected weight. The native optimizer constructor and selected stage are not
+executed. Reuse this completed boundary rather than repeating its arithmetic.
+
 **Next bounded scope:** bind that reader to the actual completed native XYZ
 selection stage, original indexed data/Free-R/HL, selected state and live target/
 weight/normalization context. Reuse the existing lifecycle/source owners. Capture
 a genuine receipt on the next justified common-start Cartesian versus preserved-
 core comparison, not an unchanged rerun just to recover printed weight 5.0.
-Ordinary XYZ/B still lacks a qualified 192-parameter retained-core consumer.
+Ordinary XYZ/B still lacks a qualified 192-parameter retained-core optimizer;
+the completed target-assembly check does not qualify its complete lifecycle.
 No finer rotation grid or repeated derivative panel. Preserve the unconstrained
 return and source/native error distinction. A01 stays partial; environmental B
 and A02 f″ follow accepted open XYZ/B.
@@ -144,6 +152,17 @@ reported as fifteen behavioral failures. The two-file **6,747-byte**
 `selected-weight.html` appendix has **9** checked links and preserves all
 fourteen earlier report files. No native target evaluation, new optimizer or
 public runtime change. Caller/source/state capture remains explicitly unqualified.
+
+`native-target-readback-01/` retains methods A1198–A1204, the declared six-call
+plan, **13.46 s** Phenix 2.2.1-6174 execution and independent cold arithmetic.
+All original indexed data/Free-R/HL, masks/scales/core and B/Q/f′/f″ remain fixed;
+scattering flags/coordinates and callbacks restore exactly. Work-only, geometry-
+only and combined test profiles agree for 2,577 versus 240 Cartesian gradient
+entries; all sixty sampled direction readbacks agree after the 192-parameter
+pullback. Native geometry count is 11,170. No finite-difference grid or fit is
+repeated. The two-file **10,054-byte** `native-target.html` table has **8** checked
+links and preserves all sixteen earlier report files. No new models/maps,
+ordinary admission or genuine selected-stage receipt.
 
 ## Validation and evidence
 

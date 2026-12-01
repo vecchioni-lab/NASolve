@@ -8,6 +8,15 @@ repository history.
 
 ## [Unreleased]
 
+### Verify native target assembly before retained-base refinement
+
+- Compare the installed Phenix weighted scalar and gradients at one fixed pose
+  for all atoms versus the selected base/backbone atoms. Six calls and sixty
+  coupled-motion direction readbacks pass; source scattering and geometry restore.
+- Keep diagnostic test coefficients separate from a genuinely selected native
+  weight. This qualifies score assembly only, not the complete optimizer or a
+  new scientific solution. No runtime, schema, default or migration change.
+
 ### Distinguish selected refinement weights from the last evaluated trial
 
 - Audit the original fixed-B XYZ selection: Phenix chose 5.0, while the final
