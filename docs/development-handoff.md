@@ -73,11 +73,21 @@ automatic numerical coordinate weights differ despite identical settings.
 Neither model is adopted; `postmr` stays selected.
 [Exact comparison and limitations](topostitch-periodic.md#w339--compare-the-local-return-with-equal-ordinary-recovery).
 
-**Next W340 — spatial evidence:** freeze seam, donor-sugar and paired/stacking
-regions before reading the saved maps. Compare both endpoints in each fixed map,
-with the same original Free assignments. Reuse the existing inspector; no new
-native fit, candidate sweep or automatic adoption. Today's shared **5% weekly
-usage floor** remains in force.
+**W340 fixed-map review complete:** all 862 atoms are sampled in both endpoint
+positions in each saved map, with five regions frozen beforehand. At 4.19 Å,
+D7 O3′ and C8 P have ordinary-map support around 2.85σ and 2.4σ, but the tiny
+endpoint changes are not convincingly distinguished. B1 P retains negative
+difference density; within either fixed map its movement changes the direct
+sample by less than 0.01σ. Changing maps is not evidence that this shift repaired
+it. All 528 direct Fourier comparisons preserve symmetry; 133 cold checks pass.
+Two offline inspectors and an editable slice figure are in the existing checkout.
+No independent validation, automatic red-density gate or adoption is claimed.
+[Exact map methods and limits](topostitch-periodic.md#w340--inspect-both-recovered-models-in-each-fixed-map).
+
+**Next W341, proposed:** inspect W336's saved active parameter boxes against the
+actual Cartesian motion and attachment budgets before deciding on another fit.
+Reuse existing derivatives and endpoint evidence; no cap/window widening or
+new refinement is implied. Today's shared **5% weekly usage floor** remains.
 
 **W338 receiving complete:** the existing manual import creates an unselected
 `REVIEW` child beneath genuine W304 `refine-004`. All 862 identities and every
@@ -129,7 +139,7 @@ W336 changed no runtime package; W337 now supplies the combined full-suite quali
 W333's angle lock and W335's failed downhill direction remain useful negative
 controls. [Installed arithmetic](topostitch-preview.md#compose-rigid-cores-with-flexible-backbone-coordinates-w331).
 
-**Next:** complete the read-only W340 map/geometry comparison before any further
+**Next:** resolve the saved parameter-bound question before any further
 construction. The local 5° result does not establish the older 35° useful-repair
 gate or a larger density-supported repair. Lower local strain and Rfree below
 0.3 are not sufficient for adoption when the matched control fits better.
@@ -222,6 +232,8 @@ Use **NASolve** as the local anchor for `branch-artifacts/willow/` and the share
 GitHub workspace as the anchor for **ScienceCheckouts**. These ignored artifacts
 remain local; this handoff is not permission to publish models or observations.
 
+- W340 fixed-map spatial review: `w340-saved-endpoint-density/validation.json`;
+  two offline views, editable slices, direct Fourier checks, no model selection.
 - W339 matched ordinary recovery: `w339-matched-ordinary-recovery/validation.json`;
   two complete three-cycle runs, mixed geometry/diffraction outcome, no adoption.
 - W338 manual receiving: `w338-manual-review-receiving/validation.json`;

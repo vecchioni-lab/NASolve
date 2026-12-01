@@ -60,9 +60,13 @@ to check support for a particular modification. [Chemistry capability table](cif
   [Method and limits](topostitch-periodic.md#w338--receive-the-return-with-unchanged-numerical-restraints).
 - **W339 matched recovery:** equal three-cycle refinement preserves both crystal
   joins and all atoms. The local seed improves some geometry, while the unchanged
-  control has lower R values and greater epsilon advance. Saved-map comparison
-  is next; neither model is adopted.
+  control has lower R values and greater epsilon advance. W340 saved-map comparison
+  finds no clear positional discriminator; neither model is adopted.
   [Comparison and limits](topostitch-periodic.md#w339--compare-the-local-return-with-equal-ordinary-recovery).
+- **W340 fixed-map inspection:** both endpoint positions can be inspected in each
+  saved map, with two explicit crystal-image views and editable phosphate slices.
+  Direct Fourier checks separate tiny changes from interpolation artifacts.
+  [Methods and limits](topostitch-periodic.md#w340--inspect-both-recovered-models-in-each-fixed-map).
 - **Connection-scheme inspection:** W321 detects cross-edge atom-image aliases
   in an explicitly chosen set. Physical molecular identity and selection remain
   open. [Method and limits](topostitch-periodic.md#explicit-multi-edge-image-audit-w321).

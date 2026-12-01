@@ -240,7 +240,8 @@
         "W325\u2013W335 bind two paired duplex contexts and both crystal joins, then qualify a 73-mobile/789-fixed partition with rigid paired-base/C1 cores and 31 flexible backbone atoms. Exact native forces and local constraint analyses distinguish torsion progress from sugar strain; these are retained in the linked evidence, not repeated experiments. W334 constructs a +5-degree local epsilon seed but worsens donor sugar geometry. W336 supplies one feasible constrained return: epsilon gain survives and the donor angle recovers to 115.7 degrees, with lower total geometry target and all 12 sugar signs retained. It stops at 80 iterations, so no convergence, ordinary refinement or acceptance is claimed.",
         "The detailed earlier progression and numeric controls remain in the evidence entries below and the [preceding S04 ledger](https://github.com/vecchioni-lab/NASolve/blob/0c46c864a47f64eda785862060c3bddeeafa6753/docs/topostitch-roadmap.json). This summary changes navigation, not those scientific results or acceptance gates.",
         "W338 receives the exact finite return through existing manual REVIEW import; one fresh native interpretation retains all numerical proxy targets and both original image declarations. Original source/history and current selection stay unchanged; no recovery or adoption claim.",
-        "W339 compares the finite return with an unchanged-parent control after equal ordinary three-cycle recovery. Both retain chemistry inventory and crystal connections; local geometry/R-value tradeoffs remain, with no demonstrated seed advantage or adoption."
+        "W339 compares the finite return with an unchanged-parent control after equal ordinary three-cycle recovery. Both retain chemistry inventory and crystal connections; local geometry/R-value tradeoffs remain, with no demonstrated seed advantage or adoption.",
+        "W340 fixes comparison regions before reading saved maps, then inspects both endpoint positions in each map. Direct Fourier controls distinguish tiny coordinate effects from interpolation and changed model-assisted maps; no new physical repair or automatic acceptance follows."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -248,7 +249,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "W340: read the saved W339 maps and local geometry without another native fit. Freeze seam, donor-sugar and paired/stacking comparison regions before map inspection; compare both endpoints against each fixed map, retain original Free assignments and distinguish global amplitude scaling from observations. Use the existing inspector, preserve postmr selection and propose the next bounded milestone from spatial evidence, not an automatic weight or candidate sweep.",
+      "next_action": "W341 proposed: audit the saved W336 active conservative parameter boxes against actual Cartesian displacement and boundary-attachment budgets, using saved endpoint/derivatives only. Distinguish a numerical box limit from chemical strain before choosing further construction. Reuse earlier W333/W336 evidence; do not repeat infinitesimal rank diagnostics, weights or native fits, enlarge the window/cap, or adopt either W339 child.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -367,14 +368,15 @@
         "E_FIXED_EPSILON_RECOVERY_DIRECTION",
         "E_CONSTRAINED_LOCAL_RECOVERY",
         "E_MANUAL_RECOVERY_RECEIVING",
-        "E_MATCHED_ORDINARY_LOCAL_RETURN"
+        "E_MATCHED_ORDINARY_LOCAL_RETURN",
+        "E_MATCHED_ENDPOINT_FIXED_MAPS"
       ],
       "last_audit": {
         "date": "2026-12-01",
-        "human_update": 339,
+        "human_update": 340,
         "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4",
         "reviewer": "Linden",
-        "scope": "Matched ordinary recovery recorded; general placement and scientific acceptance remain open."
+        "scope": "Read-only density interpretation qualified; no independent validation or general geometry/adoption closure."
       }
     },
     {
@@ -11505,6 +11507,23 @@
           "size": 25117
         }
       ]
+    },
+    "E_MATCHED_ENDPOINT_FIXED_MAPS": {
+      "kind": "Predeclared fixed-map spatial comparison and direct Fourier cross-check",
+      "date": "2026-12-01",
+      "human_update": 340,
+      "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4",
+      "reference": "docs/topostitch-periodic.md#w340--inspect-both-recovered-models-in-each-fixed-map",
+      "result": "Five comparison regions and two crystal-image scenes fixed before reading spatial maps. All862 atoms sampled in both positions in all4 saved unfilled maps;1902 coefficients/124Free retained. Direct checks at all66 displayed atoms,528 comparisons, preserve symmetry within4.5e-15. D7 O3/C8 P have2Fo support around2.85/2.4sigma but tiny position differences; B1 P negative difference remains, movement changes its direct density below0.01sigma within either fixed map.133 cold checks pass, two offline inspectors and editable slices supplied.",
+      "limitation": "Model-assisted4.19A maps includingFree reflections, not independent validation or ranking. Per-map sigma scales. Grid/image interpolation differs by up to0.142sigma; direct samples used for tiny center differences. No automatic red-density gate, new fit, adopted model or browser interaction qualification.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w340-saved-endpoint-density/validation.json",
+          "sha256": "1a416c8110fdf9a0fc16e256e4daffc7dcd67d3c5f751de366497529d0b3c0c6",
+          "size": 18254
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -11686,8 +11705,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 339,
-    "next": 340,
+    "current": 340,
+    "next": 341,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -13529,6 +13548,12 @@
       {
         "number": 339,
         "title": "Compare unchanged and locally turned models after equal ordinary recovery",
+        "state": "RECORDED",
+        "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4"
+      },
+      {
+        "number": 340,
+        "title": "Compare both recovered endpoints in fixed saved maps",
         "state": "RECORDED",
         "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4"
       }

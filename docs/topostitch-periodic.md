@@ -18324,3 +18324,98 @@ Documentation validation: all **8 roadmap tests pass (0.07 s)** with
 --basetemp=/private/tmp/linden-w339-docs`. Roadmap synchronization and
 `git diff --check` pass. Local `closure.json` records this scope; no repeated
 full suite, install build or native job follows a documentation-only closure.
+
+
+## W340 — Inspect both recovered models in each fixed map
+
+**Question and frozen scope, 1 December 2026.** W339's turned endpoint has better
+local geometry but worse final R values than its equal-cycle control. Following
+investigator guidance, inspect maps before choosing another motion. Five regions
+are fixed from W330/W339 before spatial map reading: D7–C8 seam, D7 donor sugar,
+two paired cores, all six original stacking comparisons and the B7–B1 second seam.
+Two display-image assignments are also frozen. No region is selected for looking
+particularly favourable in the maps.
+
+**Method.** Reuse the maintained exact coefficient selector and offline density
+inspector, Hazel's unchanged A72 periodic 123-point/1.5 Å sphere sampler, and the
+W144 direct Fourier check. Read both completed ordinary outputs with Phenix
+2.2.1-6174/cctbx. The unfilled `2FOFCWT_no_fill/PH2FOFCWT_no_fill` and
+`FOFCWT/PHFOFCWT` arrays each contain **1,902 coefficients including 124 Free**.
+The saved declarations retain isotropization, no sharpening, no missing-data fill
+and no exclusion of Free reflections. Original input/flags, coordinates and
+`postmr` selection remain unchanged; no refinement or coefficient regeneration.
+
+Both endpoint positions are sampled in each fixed map at all **862 atoms**.
+The existing sampler reports centre and sphere observations, with all predefined
+region memberships retained. Each map uses its own whole-cell sigma scale.
+Display boxes contain 44 backbone atoms at D7–C8 with its two paired partners,
+and 22 atoms at B7–B1. Registered operators move the donor and its paired partner
+together; no alignment or displacement exaggeration. Meshes sample the same box
+at 0.5 Å; phosphate-centred O3′/P/O5′ slices sample ±3 Å at 0.1 Å. Fine sampling
+does not increase the **4.19 Å** experimental resolution. Original native
+covalent paths and explicitly registered seams supply display bonds.
+
+| Fixed map | Sample at control / turned position: C8 P, 2mFo–DFc | D7 O3′, 2mFo–DFc | B1 P, mFo–DFc |
+| --- | ---: | ---: | ---: |
+| Control recovery | 2.42 / 2.44σ | 2.87 / 2.87σ | −2.38 / −2.37σ |
+| Turned recovery | 2.38 / 2.40σ | 2.84 / 2.85σ | −1.77 / −1.78σ |
+
+These are direct Fourier centre values. The D7–C8 endpoints have ordinary-map
+support, but these tiny position differences are not a persuasive discriminator.
+B1 P remains in negative difference density; its position change contributes
+less than 0.01σ within either fixed map. The larger difference between map owners
+must not be attributed to that small coordinate movement. Model phases, scattering
+parameters, automatic numerical weights and per-map normalization also differ.
+No new calibrated significance threshold, preferred model or causal diagnosis
+follows. The original Free set is retained, but its inclusion in these ordinary
+maps means this inspection is not independent validation or a work-only search
+objective. No additional Free-R-guided candidate search is performed.
+
+**Numerical display audit.** Eight-point interpolation differs between equivalent
+crystal images by up to **0.142σ**. This repeats the known W144 grid-interpolation
+limitation, not broken crystallographic symmetry. Direct Fourier evaluation of
+all **66 predefined displayed atoms**, both endpoints in all four maps
+(**528 comparisons**), preserves equivalent-image values within 4.5e-15.
+Use those direct centre values when discussing tiny changes. Sphere and mesh
+samples remain interpolated. Mesh vertex/level checks and lattice-translation
+controls pass; these checks establish numerical representation, not physical
+acceptance.
+
+**Artifacts and checks.** Under the NASolve anchor,
+`branch-artifacts/willow/w340-saved-endpoint-density/` contains frozen `plan.json`,
+`samples.json.gz`, `sections.json.gz`, `direct-check.json`, `execution.json`,
+`validation.json`, two scene payloads and standalone `d7-c8.html` / `b7-b1.html`.
+`fixed-map-sections-v2.svg` is the editable four-panel figure; its PNG was visually
+checked. The first figure is retained as a layout precursor. The existing
+ScienceCheckouts/Linden paired-junction report links these exact local artifacts.
+The default difference contour remains **3.5σ**, with the existing map selector
+and contour/contrast controls. No browser interaction was independently exercised;
+both packed HTML payloads are statically decoded and matched to their source scenes.
+
+Local producers are `w340_plan.py`, `w340_maps.py`, `w340_launch.py`,
+`w340_direct.py`, `w340_figure.py` and `w340_verify.py` under the ignored runners
+folder. The configured process receipt binds command, producer and plan. The
+first direct interpreter invocation refused its missing installation environment
+before reading any map; a launcher environment-merge typo also stopped before
+launch. Both are recorded, the original log retained, and the configured read
+completes once. No native refinement is repeated. Independent cold verification
+passes **133 checks**, including unchanged inputs, source/native bond correspondence,
+complete labels/Free counts, exact packed display coordinates and original selection.
+The direct check and cold verifier command scopes are saved with their producer
+hashes; all scientific files remain local and excluded from Git.
+
+**Pipeline role and next question.** This supplies a spatial interpretation of
+the matched recovery, not a density-driven optimizer or a general accepted stitch.
+A useful next bounded audit is whether W336's twenty active conservative parameter
+box components, rather than the actual Cartesian motion budget or chemistry,
+limited its geometry recovery. Inspect saved values/derivatives first; do not
+repeat W333's infinitesimal rank test, widen a window/cap, sweep numerical weights
+or launch another fit from these map observations alone. Runtime and package are
+unchanged; full-tested revision remains W337's `42a0d43f`.
+
+Documentation closure: **8 roadmap tests pass (0.07 s)** under
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src /private/tmp/linden-w322/env/bin/python
+-m pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py
+--basetemp=/private/tmp/linden-w340-docs`; roadmap synchronization and
+`git diff --check` pass. All 28 links in the updated existing checkout resolve.
+`closure.json` binds the report, commands and validation; no jobs remain active.
