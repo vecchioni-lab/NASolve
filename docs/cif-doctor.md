@@ -1975,7 +1975,7 @@ nasolve cif-doctor prepare-run RUN --dictionary-input-policy source-preserving-v
 
 On a fresh internal mutation that Coot cannot route through a canonical parent, `nasolve cif-doctor prepare-run RUN --dictionary-input-policy source-preserving-v2` can check for a C-linked uracil-like base on a 2′-O-methyl ribose. It reads the mutation, the original host, the source bonds and the installed NARestraints workbook. One such site can be constructed alongside ordinary substitutions. The diagnostic checks both Phenix sugar tables and keeps the raw seed available for a local fit before refinement. [Four-site test and current scope](cif-doctor-completion-queue.md#q07--one-mixed-scaffold-ordinary-acceptance-run).
 
-For ordinary refinement, `nasolve postmr RUN --checked-preparation --dictionary-input-policy source-preserving-v2` handles that local fit and the fixed-coordinate Phenix reading, then publishes the fitted model for review. This route has been exercised with one C-linked site alongside three ordinary mutations. A saved intermediate can also be examined independently.
+For ordinary refinement, `nasolve postmr RUN --checked-preparation --dictionary-input-policy source-preserving-v2` handles that local fit and the fixed-coordinate Phenix reading, then publishes the fitted model for review. The four-site and six-site W controls both reached a checked fitted checkpoint. A saved intermediate can also be examined independently.
 
 After a diagnostic preparation, use the printed `nasolve cif-doctor fit-sugar RUN --attempt N` command to minimize the selected sugar with the complete restraint set that Phenix read. It saves the candidate coordinates and the local contact measurements under the run. `--read-fit M` reopens an exact fit offline. If a fit failed and its process has stopped, `--after-fit M` preserves its outputs and starts a new numbered fit. To make the candidate available to ordinary refinement, use `nasolve cif-doctor publish-preparation RUN --attempt N --sugar-fit M`. On first use it asks Phenix to read the exact fitted coordinates with the original ordered dictionaries and restraint files. It checks the assigned residues, named forces, targets and weights and keeps a compact copy of the evidence under the run. An existing exact reading can be supplied with `--native-receipt PATH/native_receipt.json`. If a native reading fails, its files stay in its numbered directory. Once that process has stopped, repeat the publication command with `--after-native-read K` to start a fresh interpretation. The completed geometry fit is reused. Later calls with the same fit number reopen offline. `nasolve autorefine RUN --from postmr` can then refine the published candidate against the run’s own observations. `--as-alternative` on a later preparation leaves the current checkpoint selected.
 
@@ -1992,6 +1992,23 @@ For example, in the TLN control it reported O4 moving 4.739 Å at A:11
 against a 2.000 Å limit. End residues, ambiguous leaving atoms and a
 bridged sugar that cannot fit its neighbours still need review. Campaign
 cards do not yet expose this site option.
+
+To combine internal whole-sugar placements, repeat `--locked-sugar-site` for
+each locked site in the order to be built. With `source-preserving-v2`, one
+C-linked site that needs a local fit can follow those placements. A sulfur
+substitution in the card then uses the resulting model. Each sugar has its
+own checked dictionary and two recorded backbone partners. The whole model
+produced at each step must match the one read by the next. Older single-site
+records keep their original format and still use their recorded compiler.
+
+For example, a card that requests LCC at A:4 and UY1 at A:19 can use
+`nasolve postmr RUN --checked-preparation --locked-sugar-site A:4 --dictionary-input-policy source-preserving-v2 --data-root RESOURCES`.
+Here `RESOURCES/ligands/LCC.cif` supplies the reviewed source with OP3
+marked as the leaving oxygen. The installed Phenix 2.2.1-6174 copy used in
+this experiment marked OP2 instead. The run records the exact source used.
+The resource directory also supplies any frame-specific restraint templates
+required by the chosen preparation. The UY1 pairing assignment in this test
+uses the checked NARestraints 1.1.5 candidate from upstream PR 8.
 
 A schema-2 campaign can freeze it without adding commands or paths:
 

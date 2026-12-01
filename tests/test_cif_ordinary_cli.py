@@ -92,6 +92,24 @@ def test_resume_cannot_override_saved_plane_choice(tmp_path):
     assert exc.value.code==2
 
 
+def test_fresh_preparation_forwards_ordered_sugars_and_source_directory(tmp_path):
+    (tmp_path / 'ligands').mkdir()
+    with patch('nasolve.cli.load_config', return_value=object()), \
+         patch('nasolve.cli.discover_phenix', return_value='phenix'), \
+         patch('nasolve.cli.discover_coot', return_value=None), \
+         patch('nasolve.cif_ordinary_postmr.prepare_checked_postmr', return_value=outcome(tmp_path)) as prepare:
+        assert main(['cif-doctor', 'prepare-run', str(tmp_path), '--data-root', str(tmp_path),
+                     '--locked-sugar-site', 'B:3', '--locked-sugar-site', 'A:4']) == 0
+    assert prepare.call_args.kwargs['locked_sugar_site'] == ('B:3', 'A:4')
+    assert prepare.call_args.kwargs['data_root'] == tmp_path.resolve()
+
+
+def test_postmr_rejects_missing_local_ligand_directory_before_work(tmp_path, capsys):
+    with patch('nasolve.cli.load_config', side_effect=AssertionError('No scientific work or configuration writes')):
+        assert main(['postmr', str(tmp_path), '--checked-preparation', '--data-root', str(tmp_path / 'typo')]) == 2
+    assert 'ligands directory' in capsys.readouterr().err
+
+
 @pytest.mark.parametrize('worker', ['STOPPED', 'STOPPED_UNFINISHED'])
 def test_unfinished_preparation_explains_exhausted_request_from_recorded_children(tmp_path, capsys, worker):
     repair = {'state': worker}

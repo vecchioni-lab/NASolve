@@ -1,4 +1,4 @@
-"""One source-qualified internal sugar substitution after ordinary scaffold construction."""
+"""Source-qualified internal sugar substitutions on an ordinary scaffold."""
 from dataclasses import dataclass
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -17,6 +17,58 @@ from .cif_whole_furanose import (MODEL_BASE_POLICY_ID, MODEL_EDGE_POLICY_ID, _ur
 from .phenix_runtime import PhenixInstallation
 
 DIRECTORY = 'PostMR/Coot/furanose'
+
+
+def substitution_paths(count):
+    """Keep the historical single-site layout and give each further construction step its own seed."""
+    if count == 1:
+        return (Path(DIRECTORY),)
+    return tuple(Path("PostMR/Coot/furanose_steps") / f"{i:03d}" for i in range(1, count + 1))
+
+
+def construction_sugars(verified):
+    """Read the ordered decoded substitutions from either generation of construction evidence."""
+    if "furanose_substitutions" in verified:
+        return tuple(verified["furanose_substitutions"])
+    single = verified.get("furanose_substitution")
+    return (single,) if single else ()
+
+
+def pending_sugar(verified):
+    """Select the single outstanding local fit bound to the final sugar construction."""
+    sugars = construction_sugars(verified)
+    pending = [s for s in sugars if s.get("unfitted_pairing_edge_seed")]
+    if not pending:
+        return {}
+    _need(len(pending) == 1 and pending[0] is sugars[-1],
+          "The local fit must be bound to a single final pairing-edge seed")
+    return pending[0]
+
+
+def acquire_substitutions(choices, coot_directory):
+    """Each catalogue choice receives an owned acquisition before Coot construction."""
+    base = coot_directory / "furanose_acquisition"
+    if len(choices) > 1:
+        base.mkdir()
+    qualified = []
+    for index, choice in enumerate(choices, 1):
+        if isinstance(choice, CatalogueSubstitution):
+            destination = base if len(choices) == 1 else base / f"{index:03d}"
+            try:
+                choice = choice.acquire(destination)
+            except (OSError, ValueError, RuntimeError) as exc:
+                raise ValueError(f"Isolated dictionary preparation failed at {choice.site}: {exc}") from exc
+        qualified.append(choice)
+    by_code = {}
+    for choice in qualified:
+        if by_code.setdefault(choice.code, choice.entry_id) != choice.entry_id:
+            raise ValueError(f"Multiple sites of {choice.code} selected different numerical chemistry")
+    reviewing = [s for s in qualified if s.placement_policy == MODEL_EDGE_POLICY_ID]
+    if reviewing and (len(reviewing) != 1 or reviewing[0] is not qualified[-1]):
+        raise ValueError("The one sugar requiring a local fit must be the final sugar built")
+    return tuple(qualified)
+
+
 _LOCKED = 'two-o-four-c-methylene-furanose-phosphate-v1'
 _FIT = dict(endpoint_weight=1000.0, max_base_displacement=2.0)
 
@@ -192,10 +244,10 @@ def capture_substitution(selection, consumer):
     return choice
 
 
-def build_substitution(choice, frame, prepared, run, report):
+def build_substitution(choice, frame, prepared, run, report, *, stage=None):
     """Install the verified base-anchored seed on the phosphate-prepared Coot frame."""
     choice.verify()
-    root = run/DIRECTORY
+    root = run / (DIRECTORY if stage is None else stage)
     root.mkdir(exist_ok=False)
     _freeze(root/'snapshot', choice.files, ['entry'])
     saved = resolve_dictionary_snapshot(root/'snapshot')
@@ -214,8 +266,26 @@ def build_substitution(choice, frame, prepared, run, report):
         prepare_furanose_bridge_seed(temp/'placement', root/'seed', **_FIT,
                                      inherit_equivalent_base_b=equivalent_base, fallback_to_host_median=equivalent_base)
     choice.verify()
-    with prepared.open('xb') as handle:
-        handle.write(_read(root/'seed/model.pdb'))
+    model = root/'seed/model.pdb'
+    if prepared is not None:
+        with prepared.open('xb') as handle:
+            handle.write(_read(model))
+    return model
+
+
+def build_substitutions(choices, frame, prepared, run, report):
+    """Use each complete seed as the next substrate, with one copy of each intermediate."""
+    if len(choices) == 1:
+        build_substitution(choices[0], frame, prepared, run, report)
+        return
+    steps = substitution_paths(len(choices))
+    (run / steps[0].parent).mkdir()
+    for index, (choice, step) in enumerate(zip(choices, steps, strict=True), 1):
+        try:
+            destination = prepared if index == len(choices) else None
+            frame = build_substitution(choice, frame, destination, run, report, stage=step)
+        except (OSError, ValueError) as exc:
+            raise ValueError(f"Sugar construction at {choice.site} stopped: {exc}") from exc
 
 
 def read_substitution(root):

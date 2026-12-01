@@ -180,8 +180,11 @@ def build_parser() -> argparse.ArgumentParser:
     postmr.add_argument("--coot", help="one-run Coot executable override")
     postmr.add_argument("--checked-preparation", action="store_true",
                         help="check/repair dictionaries and save the exact model/restraints as a review checkpoint; retain independently checked fallbacks")
-    sugar_help = "build one internal locked sugar from the mutation card, source chemistry and NARestraints workbook"
-    postmr.add_argument("--locked-sugar-site", metavar="CHAIN:RESIDUE", help=sugar_help+" (requires --checked-preparation)")
+    sugar_help = "build this internal locked sugar from its card, source chemistry and workbook; repeat in construction order"
+    resource_help = "NASolve resource root for this preparation, including ligands/CODE.cif and any required restraint templates"
+    postmr.add_argument("--locked-sugar-site", action="append", metavar="CHAIN:RESIDUE",
+                        help=sugar_help+" (requires --checked-preparation)")
+    postmr.add_argument("--data-root", type=Path, metavar="DIRECTORY", help=resource_help)
     postmr.add_argument("--dictionary-input-policy", choices=(ORDINARY_INPUT_POLICY, SOURCE_SELECTED_INPUT_POLICY),
                         help="choose the Phenix input recipe (v1 uses one fixed representation, v2 selects a representation for each source)")
     postmr.add_argument("--automatic-plane-support", action="store_true",
@@ -287,7 +290,8 @@ def build_parser() -> argparse.ArgumentParser:
     checked = cif_sub.add_parser("prepare-run", help="build and check modified-residue preparation; does not start refinement")
     checked.add_argument("run", type=Path, help="accepted AutoMR run; requires a fresh PostMR directory")
     checked.add_argument("--store", type=Path, help="optional dictionary-cache location; otherwise use the normal local cache")
-    checked.add_argument("--locked-sugar-site", metavar="CHAIN:RESIDUE", help=sugar_help)
+    checked.add_argument("--locked-sugar-site", action="append", metavar="CHAIN:RESIDUE", help=sugar_help)
+    checked.add_argument("--data-root", type=Path, metavar="DIRECTORY", help=resource_help)
     checked.add_argument("--coot", help="one-run Coot executable override")
     checked.add_argument("--allow-mr-review", action="store_true", help="explicitly allow a recorded MR_REVIEW result")
     checked.add_argument("--modified-pairs-only", action="store_true", help="restrain only pairs containing a modified nucleotide")
@@ -1069,6 +1073,20 @@ def _automr(args: argparse.Namespace) -> int:
     return 0
 
 
+def _postmr_source_options(args):
+    options = {}
+    sites = getattr(args, "locked_sugar_site", None)
+    if sites:
+        options["locked_sugar_site"] = sites[0] if len(sites) == 1 else tuple(sites)
+    root = getattr(args, "data_root", None)
+    if root is not None:
+        root = root.expanduser().resolve()
+        if not (root / "ligands").is_dir():
+            raise PostMRPreparationError(f"The requested NASolve data root must contain its ligands directory: {root}")
+        options["data_root"] = root
+    return options
+
+
 def _postmr(args: argparse.Namespace) -> int:
     try:
         if getattr(args,"locked_sugar_site",None) is not None and not getattr(args,"checked_preparation",False):
@@ -1077,6 +1095,7 @@ def _postmr(args: argparse.Namespace) -> int:
             raise PostMRPreparationError("--automatic-plane-support requires --checked-preparation")
         if getattr(args, "dictionary_input_policy", None) is not None and not getattr(args, "checked_preparation", False):
             raise PostMRPreparationError("--dictionary-input-policy requires --checked-preparation")
+        source_options = _postmr_source_options(args)
         config = load_config()
         run = _workspace_run(args.run, config)
         phenix = discover_phenix(config, explicit=args.phenix_root)
@@ -1102,7 +1121,7 @@ def _postmr(args: argparse.Namespace) -> int:
             restraint_scope=args.restraint_scope,
             allow_unreviewed_backbone=args.allow_unreviewed_backbone,
             checked_preparation=getattr(args, "checked_preparation", False),
-            **({"locked_sugar_site": args.locked_sugar_site} if getattr(args,"locked_sugar_site",None) is not None else {}),
+            **source_options,
             **({"automatic_plane_support": True} if getattr(args, "automatic_plane_support", False) else {}),
             **({"dictionary_input_policy": args.dictionary_input_policy}
                if getattr(args, "dictionary_input_policy", None) is not None else {}),
@@ -2222,7 +2241,7 @@ def _cif_checked_preparation(args: argparse.Namespace) -> int:
                 from .cif_generation_input import ordinary_generation_options
                 generation_options = ordinary_generation_options(args.dictionary_input_policy)
                 result = prepare_checked_postmr(run, phenix, store_root=args.store,
-                    **({"locked_sugar_site":args.locked_sugar_site} if args.locked_sugar_site is not None else {}),
+                    **_postmr_source_options(args),
                     coot_executable=coot.executable if coot else None,
                     allow_mr_review=args.allow_mr_review, restraint_scope=args.restraint_scope,
                     modified_pairs_only=args.modified_pairs_only,

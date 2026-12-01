@@ -168,6 +168,13 @@ successful refinement. Preserve interrupted work and use the saved attempt's
 [continuation/publication commands](docs/cif-doctor.md#ordinary-postmr-with-checked-preparation-c224);
 do not rerun construction over a partial PostMR directory.
 
+For internal locked sugars on the mutation card, give each site with
+`--locked-sugar-site CHAIN:NUMBER` in construction order. A card can also
+carry one C-linked sugar through local fitting with
+`--dictionary-input-policy source-preserving-v2`. The chemistry guide shows
+how to select a reviewed component dictionary when the installed one marks
+the wrong phosphate oxygen for removal. [Mixed-sugar preparation](docs/cif-doctor.md#source-preserving-dictionary-input-in-ordinary-commands-c276).
+
 If PostMR reports an anomalous heavy-atom candidate, run the conditional
 MR-SAD layer:
 

@@ -8,6 +8,13 @@ repository history.
 
 ## [Unreleased]
 
+- Checked PostMR can construct several internal sugars in order on a single
+  mutation card. Repeat `--locked-sugar-site` for locked sites. Source-selected
+  preparation can also fit one C-linked sugar after those sites. Each build
+  records the whole model it received and passed on. A site-specific sulfur
+  declaration follows the sugar steps. Fresh PostMR commands accept a local
+  chemical resource directory through `--data-root`.
+
 - `cif-doctor build-phosphate-arm` can build a five-atom starting alternative
   for a phosphate next to a modified sugar. The original model supplies OP1
   and OP2. A measured junction supplies the starting backbone conformation.
