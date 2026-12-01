@@ -105,15 +105,22 @@ The 0.88 MB matched-map checkout is `ScienceCheckouts/Hazel/2026-11-30_ft-starti
    The [receiving descriptor](metal-ordinary-receiving.md#coupled-source-cores-and-neighbouring-backbone--1-december)
    retains complete controls and the budget stop; do not rerun their optimizations.
 
-   **Next bounded step:** a small native work-reflection directional-derivative
-   check through this same motion partition, with fixed Hg and original flags,
-   before another search. Existing pure closure and native geometry checks have
-   distinct scopes; neither proves work-gradient delivery or all 192 native
-   derivatives. Record source/held/moving identities, phases and both physical
-   crystal links. Only after that check define a reviewed joint objective and
-   retention interface; current ordinary mixed XYZ/B admits Cartesian coordinates,
-   not arbitrary moving rigid bases. A native rigid-body option alone does not
-   establish that attachment and coordination restraints participate.
+   The work-gradient delivery check now passes twenty direct-summation samples
+   through ten allowed motions. All 1,092 work indices and 59 excluded free
+   assignments are retained. Tiny-step FFT checks remain unqualified; a single
+   larger-step geometry mismatch also stays visible, while smaller-step checks
+   pass. No threshold is relaxed. Reuse this evidence and the prior FFT/direct
+   distinction; another identical derivative panel is not the next step.
+
+   **Next bounded step:** one guarded finite comparison from the retained state,
+   using the supported direct diagnostic and shared motion/ray owners. Keep Hg,
+   original flags, source shapes and nine active bounds explicit. Determine
+   whether the allowed motion can help coordination evidence while respecting
+   work reflections; assess geometry and likelihood separately in their own
+   units. No larger optimizer or inferred joint weight follows from derivative
+   agreement alone. Current ordinary mixed XYZ/B admits Cartesian parameters,
+   not arbitrary moving rigid bases; its later retention interface still needs
+   an explicit source/consumer contract and qualification.
 
    Preserve source chemistry, explicit bounds and weights, original unrestrained
    returns and the distinction between construction and native refinement errors.

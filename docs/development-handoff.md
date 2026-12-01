@@ -10,13 +10,16 @@ continuation closes eight strand joins and retains both base/C1′ shapes, all
 2.093 Å; the preceding-sugar contact improves to 3.297 Å. Nine bounds and poor
 sugar/donor angles remain; frozen work ΔMLHL is +0.009773, so this is not a joint
 crystallographic solution. No model, new maps or f″ result is selected.
-Next scope: a small native work-reflection directional-derivative check through
-these allowed motions, with fixed Hg and original flags, before any new search.
-All processes stopped and 424 + 565 poses independently reconstruct. No product
-runtime/schema change; 1,167 source/test pins stay exact. Methods and limitations:
-[receiving descriptor](metal-ordinary-receiving.md#coupled-source-cores-and-neighbouring-backbone--1-december).
-The 548 kB editable appendix is
-`ScienceCheckouts/Hazel/2026-12-01_ft-core-sugar/coupled-placement.html`.
+The small work-gradient check now passes **20/20 direct-summation** samples
+across ten allowed motions. Tiny-step FFT differences remain unqualified (0/20),
+and one larger-step geometry comparison narrowly fails while all smaller-step
+checks pass. No tolerances change. Next is one guarded finite comparison using
+the supported direct diagnostic, fixed Hg and original flags, before any larger
+search or joint objective. All processes are stopped; no runtime/schema change.
+[Methods and limits](metal-ordinary-receiving.md#work-reflection-derivatives-through-coupled-motion--1-december).
+The geometry figure and 8.4 kB derivative table are respectively
+`ScienceCheckouts/Hazel/2026-12-01_ft-core-sugar/coupled-placement.html` and
+`ScienceCheckouts/Hazel/2026-12-01_ft-core-sugar/work-gradient.html`.
 
 Public AutoRefine dispatch now reproduces the same model, geometry and numerical
 map coefficients in a second unselected child. The 68-case installed dispatch

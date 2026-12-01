@@ -8,6 +8,16 @@ repository history.
 
 ## [Unreleased]
 
+### Record the work-gradient boundary for preserved base motion
+
+- Verify twenty direct-summation work derivatives through ten allowed base/
+  backbone directions. Retain the failed tiny-step FFT comparisons and the one
+  larger-step geometry mismatch without relaxing thresholds; smaller-step
+  geometry checks pass. Original work/free assignments and scattering restore.
+- Append a small numerical table and scope one guarded finite comparison before
+  another search. This is sampled diagnostic evidence, with no new optimizer,
+  native fit, accepted model, schema or default change.
+
 ### Complete a bounded coupled base and backbone geometry comparison
 
 - Allow two intact source-consistent base cores and neighbouring sugar/backbone

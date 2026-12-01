@@ -993,6 +993,74 @@ with the existing owners rather than replacing the optimizer by default.
 A01 stays partial; A02 and environmental-B quantitation remain downstream of
 an accepted open XYZ/B endpoint. No scientific selection changes.
 
+### Work-reflection derivatives through coupled motion — 1 December
+
+The next check asks whether native work-reflection gradients reach the same
+nonzero-angle rigid-core/Cartesian partition. It does not optimize coordinates
+or B. Prior A1029/A1062 work checked other Cartesian/Hg directions; the earlier
+November 21–22 strict FFT failures already establish why native FFT baselines
+and direct-summation derivative diagnostics must stay separate. This new context
+is not grounds to repeat that earlier diagnosis or describe a new Phenix bug.
+
+Ten directions cover inward rotations/translations of both bases and six
+sugar/backbone tangents. All eight polymer joins are retained to first order;
+second-order forward samples stay inside every recorded box and the whole-atom
+cap. Steps are **1e-4 / 1e-5 Å** of maximum first-order atom motion. The largest
+finite join drift is 1.12e-8 Å; these probes are not adopted finite placements.
+Fixed Hg, source B/Q/f′/f″, original observations/Free-R/HL, masks/scales/MLHL
+core and both crystal-image owners remain unchanged.
+
+| Component | Direct summation | Native FFT |
+| --- | --- | --- |
+| Work gradient vs numerical difference | **20/20 pass**, max error 3.65e-9 | **0/20 pass**, max error 0.02204 |
+| Raw geometry vs numerical difference | **19/20 pass** | Same **19/20 pass** |
+| Raw geometry at the smaller step alone | **10/10 pass** | Same **10/10 pass** |
+
+Work tolerance was declared as 2e-6 absolute plus 2e-5 relative; geometry as
+1e-3 absolute plus 3e-5 relative. No threshold changes. The B:5 tangent at 1e-4 Å
+has geometry error **0.00101415** against **0.00100004**; its smaller step passes.
+That finite-step limitation stays visible. Work checks are separately qualified
+for direct summation, not converted into a blanket algorithm-level pass.
+Parameter-space and Cartesian work derivatives agree within **1.54e-11**.
+All native work derivative indices match the original **1,092** work rows and
+exclude the **59** free assignments. A deliberately altered pose refuses;
+setting every work gradient to zero would fail all forty work comparisons.
+
+Phenix **2.2.1-6174** completes the owned diagnostic in **47.54 s** and restores
+all callbacks/scattering state. A cold reader independently reconstructs **86**
+poses and recomputes all **80** derivative comparisons. There are zero searches,
+refinement cycles, new maps or model exports. Evidence is
+`a01-base-shape-20261201-01/work-gradient-02/` under the Alder artifact anchor.
+`work-gradient-01/` retains a preparation refusal: interpretation text occupied
+the reserved source-qualification reference field. The corrected sibling plan
+uses a separate text field, with identical directions/steps/tolerances; the
+first process stopped before Phenix initialization.
+
+Methods A1163/A1168 declare the plan, A1164 evaluates it, A1170 owns the process,
+and A1171 performs the cold read. Exact completed commands, using the earlier
+`ALDER_RUNNERS` anchor convention, are:
+
+```bash
+env PYTHONDONTWRITEBYTECODE=1 /Users/svecchio/Applications/phenix-2.2.1-6174/bin/phenix.python "$ALDER_RUNNERS/A1163_plan_coupled_work_derivatives.py"
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 "$ALDER_RUNNERS/A1168_restage_coupled_work_plan.py"
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 "$ALDER_RUNNERS/A1170_run_coupled_work.py"
+env PYTHONDONTWRITEBYTECODE=1 /Users/svecchio/Applications/phenix-2.2.1-6174/bin/phenix.python "$ALDER_RUNNERS/A1171_review_coupled_work.py"
+```
+
+The compact two-file numerical appendix is
+`ScienceCheckouts/Hazel/2026-12-01_ft-core-sugar/work-gradient.html`, **8,427 bytes**
+and **12** checked links; all eight earlier report files remain exact. No
+scientific payload enters Git. All 1,167 runtime/test pins still match the
+recorded full-tested source. No new full suite, runtime/schema/default change
+or migration. The current checkpoint remains `postmr`, with no accepted f″ parent.
+
+**Next boundary:** one guarded finite comparison with the supported direct
+work diagnostic, fixed Hg and original flags. Reuse shared motion/ray owners;
+measure whether coordination evidence and work reflections can improve together
+without mixing their units into an inferred objective. Retain the nine bounds,
+source chemistry and original unrestrained return. Derivative agreement alone
+does not qualify a larger search or an ordinary moving-core XYZ/B caller.
+
 ### Delivery qualification and reproducibility
 
 The coordinated unfiltered gate passes on `cee8eb42`: **15200 passed, 215 skipped, 351 subtests passed in 4294.88s (1:11:34)**.

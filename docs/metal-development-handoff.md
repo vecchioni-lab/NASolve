@@ -18,7 +18,7 @@ original `postmr` checkpoint stays selected.
 The scientific checks below change documentation and private evidence only.
 All **1,167** runtime/test pins remain identical to full-tested `cee8eb42`;
 reuse its recorded full gate and native supplement below. The current documentation-only delivery is recorded in
-`a01-base-shape-20261201-01/coupled-02/documentation-delivery.json`.
+`a01-base-shape-20261201-01/work-gradient-02/documentation-delivery.json`.
 Do not rerun scientific fits to test publication or these docs.
 
 ## Current scientific conclusion and next scope
@@ -44,17 +44,24 @@ work score (+0.009731). Geometry convergence is not crystallographic acceptance.
 The earlier seven-term control means six sugar centres plus one phosphate
 signed volume, not seven sugar stereocentres; its numerical evidence is unchanged.
 
-**Next bounded scope:** qualify a small native work-reflection directional-
-derivative sample through this same allowed-motion partition before another
-search. Keep Hg fixed, original Free-R/HL/scattering state and both crystal links.
-Reuse the completed geometry gradients and pure closure checks with their actual
-scope; they do not qualify a work-gradient objective or every native parameter.
-No ordinary caller currently retains arbitrary internally rigid moving bases
-through open XYZ/B. Preserve the unconstrained return; do not bypass the existing
-parameter guard, introduce a second optimizer or assume a native rigid-body
-checkbox carries the attachment restraint objective. Source chemistry, weights
-and movement bounds stay explicit. A01 remains partial and A02 quantitative f″
-remains gated; environmental metal B follows accepted open XYZ/B geometry.
+The native work-gradient sample is complete: **20/20 direct-summation work
+checks pass**, ten directions at two step sizes, maximum error 3.65e-9. All 1,092
+work indices and 59 excluded free assignments are verified. Parameter/Cartesian
+adjoints agree within 1.54e-11. Tiny-step FFT numerical derivatives remain
+unqualified (**0/20**), as in the earlier retained scope; do not repeat that
+known distinction as a new Phenix diagnosis. Raw geometry is **19/20** per
+algorithm: B:5 at 1e-4 Å narrowly exceeds its bound, while all ten 1e-5 Å
+checks pass. No tolerance changes and no new search.
+
+**Next bounded scope:** one small retained-state finite comparison using the
+supported direct-summation diagnostic, original flags and fixed Hg, to test
+whether a guarded allowed direction can improve coordination evidence while
+respecting the work reflections. Reuse the shared motion/ray owners and exact
+source context. Report the two objectives in their own units; no inferred joint
+weight or larger optimizer. Keep the nine active bounds and geometric limits.
+Current ordinary XYZ/B still lacks qualified arbitrary internally rigid moving
+cores. Preserve the unconstrained return and source/native error distinction.
+A01 remains partial; environmental B and A02 f″ follow accepted open XYZ/B.
 
 ## Evidence and small checkout
 
@@ -84,6 +91,15 @@ unchanged original endpoint maps. The local evidence tree is about **22 MB**
 including controls and private figure drafts, with no data/model/map copies in
 the report or Git. Methods A1142–A1160 retain preparation refusals, continuation,
 exact source hashes and cold reviews; no unchanged full suite is repeated.
+
+The latest numerical appendix is `work-gradient.html` in the same checkout:
+**8,427 bytes**, two files and **12** checked links, all eight preceding files
+unchanged. Methods A1163–A1173 retain the ten-direction plan, preparation-key
+refusal and corrected plan, one **47.54 s** Phenix diagnostic, **86** reconstructed
+poses and **80** independently recomputed checks. `work-gradient-02/` contains
+the completed evidence; `work-gradient-01/` refused before native initialization.
+The strict FFT/direct distinction is already recorded in the historical handoff;
+its new nonzero-angle partition context does not requalify all native parameters.
 
 ## Validation and evidence
 
