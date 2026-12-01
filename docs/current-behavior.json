@@ -126,6 +126,12 @@
       "result": "Compares named OP1 and OP2 order at two declared crystal images with coordinate rounding bounds. For two measurable junctions, reference_in_candidate_frame gives both reference P–O vectors carried into the candidate’s O3′–P–O5′ frame, each named oxygen displacement and their RMS in Å. Exit 2 flags an unassessed order comparison. Absolute phosphorus stereochemistry and protonation require separate evidence.",
       "guide": "docs/cif-doctor.md#inspecting-a-phosphate-at-a-crystal-boundary"
     },
+    "reference_phosphate_arm": {
+      "mode": "opt_in",
+      "argv": ["nasolve", "cif-doctor", "build-phosphate-arm", "HOST.pdb", "--phosphate", "A:5", "--o3", "A:4", "--o3-image=x,y,z", "--reference", "2X2Q.cif.gz", "A:70", "A:69", "--reference-o3-image=x,y,z", "--output", "arm-alternative"],
+      "result": "Writes seed.pdb and construction.json in a new directory. The donor O3′ and both sugar rings stay fixed. Five atoms on an ordinary receiving nucleotide can move. OP1 and OP2 keep the host assignments. Local Phenix fitting and comparison with the parent are separate steps. The seed is unselected.",
+      "guide": "docs/cif-doctor.md#building-a-phosphate-start-beside-a-modified-sugar"
+    },
     "crystal_phosphate_refinement": {
       "mode": "opt_in",
       "argv": ["nasolve", "autorefine", "RUN", "--from", "PARENT", "--registration-checkpoint", "REGISTERED_ID", "--registered-continuations", "1", "2", "--registration", "REGISTRATION.json", "--discovery-input", "DISCOVERY.json", "--backbone-continuations", "LINKS.json", "--native-receipt", "RECEIPT.json"],

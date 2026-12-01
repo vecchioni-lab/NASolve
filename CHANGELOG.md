@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- `cif-doctor build-phosphate-arm` can build a five-atom starting alternative
+  for a phosphate next to a modified sugar. The original model supplies OP1
+  and OP2. A measured junction supplies the starting backbone conformation.
+  The output records both inputs and the bonds and angles for local fitting.
+
 - Comparing two phosphate oxygen orders now reports how far OP1 and OP2
   differ after aligning the local O3′–P–O5′ backbone directions.
 

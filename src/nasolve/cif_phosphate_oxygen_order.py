@@ -93,6 +93,11 @@ def measure_named_oxygens(phosphate, o3, atoms, halfwidths, point, op, cell):
     for name, length in result["P_O_lengths_A"].items():
         if not _MIN_PO <= length <= _MAX_PO:
             return dict(result, reason=f"P to {name} distance is outside the {_MIN_PO}–{_MAX_PO} Å coordination window")
+    return assess_oxygen_tetrahedron(positions, radii, p, hypot(*halfwidths[phosphate, "P"]), result)
+
+
+def assess_oxygen_tetrahedron(positions, radii, p, p_radius, result):
+    """Check the order of four oxygen positions and whether they enclose P at the written precision."""
     volume, bound = _volume_and_bound(positions, radii)
     result["ordered_volume_A3"] = volume
     if not isfinite(bound):
@@ -101,7 +106,6 @@ def measure_named_oxygens(phosphate, o3, atoms, halfwidths, point, op, cell):
     if abs(volume) <= bound:
         return dict(result, reason="Named oxygen order is unresolved at the written coordinate precision")
     # Inside a tetrahedron, replacing any one vertex with P preserves its sign.
-    p_radius = hypot(*halfwidths[phosphate, "P"])
     unresolved_face = False
     for i in range(len(positions)):
         vertices = positions.copy()

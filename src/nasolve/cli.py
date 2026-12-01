@@ -395,6 +395,17 @@ def build_parser() -> argparse.ArgumentParser:
                                  help="compare named OP1/OP2 order and displacement in the two O3'-P-O5' backbone frames")
     phosphate_image.add_argument("--reference-o3-image", metavar="XYZ",
                                  help="full donor image in the reference PDB for --compare-oxygen-order")
+    arm = cif_sub.add_parser("build-phosphate-arm", help="build a five-atom reference start for a local sugar and phosphate fit")
+    arm.add_argument("model", type=Path, help="starting PDB with an internal four-oxygen phosphate")
+    arm.add_argument("--phosphate", required=True, metavar="CHAIN:NUMBER", help="ordinary receiving nucleotide")
+    arm.add_argument("--o3", required=True, metavar="CHAIN:NUMBER", help="donating nucleotide")
+    arm.add_argument("--o3-image", required=True, metavar="XYZ", help="donor image in the receiver's coordinate frame")
+    arm.add_argument("--reference", required=True, nargs=3, metavar=("MODEL", "P_SITE", "O3_SITE"),
+                     help="measured PDB or mmCIF and the two author residue identifiers")
+    arm.add_argument("--reference-o3-image", required=True, metavar="XYZ", help="donor image in the reference frame")
+    arm.add_argument("--reference-model", type=int, help="model number for a multi-model reference")
+    arm.add_argument("--output", required=True, type=Path, help="new directory for the unselected seed and measurements")
+    arm.add_argument("--json", action="store_true", help="print construction geometry and input fingerprints")
     phosphate_image.add_argument("--checkpoint", help="read this checkpoint ID or bookmark and its recorded final geometry")
     phosphate_image.add_argument("--phosphate", metavar="CHAIN:NUMBER", help="coordinate site containing P for an explicit or nearest-image inspection")
     phosphate_image.add_argument("--o3", metavar="CHAIN:NUMBER", help="coordinate site containing O3' for an explicit or nearest-image inspection")
@@ -2437,6 +2448,23 @@ def _cif_doctor(args: argparse.Namespace) -> int:
         return 0 if result["status"] == "OBSERVED" and rings_ready else 2
     if args.cif_action == "phosphate-image":
         return _cif_phosphate_image(args)
+    if args.cif_action == "build-phosphate-arm":
+        from .cif_phosphate_arm import build_phosphate_arm
+
+        reference, p_site, o3_site = args.reference
+        try:
+            result = build_phosphate_arm(args.model, reference, args.output, phosphate=args.phosphate,
+                o3=args.o3, o3_image=args.o3_image, reference_phosphate=p_site, reference_o3=o3_site,
+                reference_o3_image=args.reference_o3_image, reference_model=args.reference_model)
+        except (ValueError, RuntimeError, OSError) as exc:
+            print(f"Could not construct the phosphate arm: {exc}", file=sys.stderr)
+            return 2
+        if args.json:
+            print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))
+        else:
+            print(f"Phosphate seed for a local fit: {args.output / 'seed.pdb'}")
+            print(f"Receiving C4′–C5′ bond: {result['after']['C5_C4_A']:.3f} Å. Original model and selection preserved.")
+        return 0
     if args.cif_action == "prepared-backbone":
         return _cif_prepared_backbone(args.run.expanduser(), registration=args.registration,
             discovery=args.discovery_input, continuations=args.backbone_continuations, as_json=args.json,

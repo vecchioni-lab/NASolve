@@ -471,6 +471,41 @@ requires review.
 
 <a id="carrying-one-registered-phosphate-through-a-numbered-refinement"></a>
 
+### Building a phosphate start beside a modified sugar
+
+When a modified sugar crowds the following phosphate, a measured junction
+with the same donating component can supply a second starting conformation.
+For example, the locked cytidine at A:69 of 2X2Q donates to A:70. Both
+identifiers are the authors’ residue numbers. This command requires the
+`topology` installation extra.
+
+```sh
+nasolve cif-doctor build-phosphate-arm host.pdb --phosphate A:5 --o3 A:4 \
+  --o3-image=x,y,z --reference 2X2Q.cif.gz A:70 A:69 \
+  --reference-o3-image=x,y,z --output arm-alternative
+```
+
+The donor O3′, both sugar rings and the bases keep their host positions.
+Five single-bond rotations fit the reference backbone toward three fixed
+receiving-sugar anchors. Only P, O5′, C5′, OP1 and OP2 at the receiving
+site can move. The two nonbridging P–O vectors follow the host's own
+O3′–P–O5′ frame, preserving their names and lengths to PDB precision.
+
+Supply an internal four-oxygen phosphate on ordinary DNA or RNA. Give the
+donor image explicitly in each model and `--reference-model N` for an ensemble.
+Both sugar frames and the named oxygen cage must be resolved. A third oxygen,
+sulfur substitution, ambiguous coordinates or an additional recorded bond on
+the moving atoms requires chemical review. Moving an arm with an explicitly
+recorded cross-image bond requires separate verification of that record.
+
+The new folder contains `seed.pdb` and a checksummed `construction.json`
+with the author sites, crystal images, input hashes, torsions, flank fit, and
+before/after bond lengths and angles. Inspect the receiving C4′–C5′ bond and
+sugar angles after a local restraint fit. On the locked-cytidine test, that
+bond was 1.739 Å in the seed and 1.513 Å after fitting. Compare the parent
+and fitted alternative for contacts, pairing and agreement with diffraction.
+Creating the seed leaves checkpoint selection to the operator.
+
 ### Carrying crystal phosphates through a numbered refinement
 
 Give AutoRefine the checkpoint to fit, the checkpoint where the construct was
