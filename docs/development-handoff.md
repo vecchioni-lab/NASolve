@@ -3,22 +3,20 @@
 **A01 metal update — 1 December:** ordinary mixed XYZ/DNA group-B return is
 qualified, but FT_Hg geometry remains under review and A02 quantitative f″ stays
 gated. Both numbered REVIEW children remain unselected; current stays `postmr`.
-Three new geometry controls preserve a source-consistent DF core, its 1.499 Å
-attachment, four original polymer joins and seven monitored sugar hands while
-allowing independent sugar/backbone motion. The compatible observed DT core
-is retained; its generic ideal template is not native-compatible here. Opening
-DT by 9° reaches 2.081 Å Hg···O4, but frozen work likelihood worsens by 0.004467
-and DF crowds the preceding sugar at 2.971 Å. Source consistency is not an
-independent calibration of Hg-bound chemistry.
-Next scope: one coupled base orientation/placement and attachment comparison
-under the same starting data/weights. The preceding held-orientation controls
-locate the boundary strain; do not repeat an unchanged whole-model fit or
-expand a sugar box as if that alone moved the crowded base. All native jobs
-are stopped; 590 poses and sampled derivatives are checked. All 1,167 runtime/
-test pins remain exact. Methods and prior controls are in the
-[receiving descriptor](metal-ordinary-receiving.md#source-consistent-cores-with-flexible-sugars--1-december).
-The 519 kB editable checkout is
-`ScienceCheckouts/Hazel/2026-12-01_ft-core-sugar/index.html`.
+The source-consistent base/sugar control is now extended to coupled base and
+flank motion. One bounded native geometry optimization plus its exact saved-state
+continuation closes eight strand joins and retains both base/C1′ shapes, all
+18 sugar stereocentres and five named-atom phosphate signs. Hg···O4 opens to
+2.093 Å; the preceding-sugar contact improves to 3.297 Å. Nine bounds and poor
+sugar/donor angles remain; frozen work ΔMLHL is +0.009773, so this is not a joint
+crystallographic solution. No model, new maps or f″ result is selected.
+Next scope: a small native work-reflection directional-derivative check through
+these allowed motions, with fixed Hg and original flags, before any new search.
+All processes stopped and 424 + 565 poses independently reconstruct. No product
+runtime/schema change; 1,167 source/test pins stay exact. Methods and limitations:
+[receiving descriptor](metal-ordinary-receiving.md#coupled-source-cores-and-neighbouring-backbone--1-december).
+The 548 kB editable appendix is
+`ScienceCheckouts/Hazel/2026-12-01_ft-core-sugar/coupled-placement.html`.
 
 Public AutoRefine dispatch now reproduces the same model, geometry and numerical
 map coefficients in a second unselected child. The 68-case installed dispatch

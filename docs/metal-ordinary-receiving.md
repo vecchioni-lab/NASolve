@@ -830,7 +830,7 @@ Work likelihood is observed, not optimized; no diffraction cycles run.
 
 Both source-DF controls retain C1′–N1 at **1.49928 Å** versus original 1.73070;
 DT stays 1.47132 Å. The +9° case opens Hg···O4 from **1.77956 to 2.08123 Å**.
-All four original polymer lengths survive within 10⁻⁷ Å, all seven sugar-hand
+All four original polymer lengths survive within 10⁻⁷ Å, all seven monitored signed-volume
 signs survive, and core terms retain their exact source widths. Nevertheless,
 DF C7···A:11 C2′ is **2.97069 Å** against the native ordinary nonbonded threshold
 3.860 Å; that threshold is not a metal coordination target. DF C1′–C2′ and
@@ -884,6 +884,114 @@ cannot move the held core or neighbour. Qualify work gradients separately if a
 later objective includes diffraction. Full open XYZ/B acceptance, environmental
 metal B and fixed-XYZ/B/f′ f″ trials remain downstream; A01 is partial and A02
 gated. No pose from this geometry-only comparison is exported or selected.
+
+### Coupled source cores and neighbouring backbone — 1 December
+
+**Question and prior work.** The preceding held-core control repairs DF shape
+but crowds A:11 C2′ and strains the sugar. The new comparison lets both intact
+base/C1′ cores rotate/translate while the pair and four neighbouring sugar/
+backbone fragments accommodate. It reuses the exact completed `source_df_0`
+control rather than repeating that optimization. Earlier November 22 split-base
+motion kept internally distorted bases and a different native context; November
+30 tapered rigid flanks lacked these independent Cartesian freedoms.
+
+The same W334 partition owner now has **80 moving / 779 held atoms**, sixty
+flexible sugar/backbone atoms and **192 parameters**. Hg stays fixed. Neighbour
+base/C1′ frames stay held. Native covalent graphs, bound to interpreted atom
+identities, define the flanks; no guessed C5M/C7 alias is used. Four original
+pair joins plus four outer flank joins retain their original lengths. Both
+physical crystal connections and all native geometry targets/weights remain
+active. Conservative boxes guarantee the original 1.5 Å displacement limit;
+DF already uses 0.876 Å of that allowance to restore its source shape.
+
+**Completed native comparison.** SLSQP minimizes the same full raw geometry
+objective as before (constant numerical divisor 100). The first owned process
+stops at 350 objective evaluations after 120 iterations; all 424 poses and full
+restoration are reviewed. The one declared continuation starts at exactly that
+accepted iterate, retaining its source hashes, bounds and weights. It converges
+in 183 further iterations / 486 calls. The 565 continuation poses independently
+reconstruct, including proper core rotations and exact native cell conversion.
+Phenix **2.2.1-6174** process times are **161.86 / 289.66 s**. Both groups stop,
+all image/parallelity/scattering owners restore, and all non-XYZ state is fixed.
+This is zero diffraction-refinement cycles; no candidate map or PDB is written.
+
+| Measurement | Held-base source-DF control | Coupled final |
+| --- | --- | --- |
+| DF / DT C1′–N1 (Å) | 1.49928 / 1.47132 | 1.49928 / 1.47132 |
+| Hg–N3, DF / DT (Å) | 2.09440 / 2.08229 | 2.11957 / 2.11328 |
+| Hg···DT O4 (Å) | 1.77956 | 2.09323 |
+| N3–Hg–N3 (°) | 149.353 | 155.587 |
+| DF C7···A:11 C2′ (Å) | 2.97069 | 3.29661 |
+| DF C4′–C5′–O5′ (°) | 125.917 | 122.192 |
+| Raw geometry change vs original endpoint | +2.65142 | −218.73098 |
+| Frozen work MLHL change vs original endpoint | +0.00413607 | +0.00977295 |
+
+The direct structure-factor work change is **+0.00973095**. Geometry improves,
+but diffraction does not. DT's C4–N3–Hg approach remains **85.115°**, and DF's
+sugar angle is still far from its 109.72° source target. A:11 C2′···DF OP1 remains
+**2.74459 Å** against native 3.440 Å, while the C7 contact threshold is 3.860 Å.
+These ordinary nonbonded thresholds are not coordination ideals. Nine bounds
+remain active: three DF rotation components, DF y/z translations, DT z
+translation, DF C5′ y, DT O5′ y and A:13 OP2 y. Therefore this is one bounded
+local geometry solution, not an unrestricted packing result or accepted model.
+
+All eight joins close within **5.27e-12 Å** numerically. That is a constraint-
+solver check, not experimental distance precision. **18 actual sugar centres**
+and five additional **named-atom phosphate signed volumes** retain their signs.
+The earlier seven-term control is six sugar centres plus one phosphate volume;
+its earlier sugar-only shorthand was imprecise, while all numerical checks
+remain valid. Source DF core terms remain within 0.018 widths; current DT stays
+within 0.99. Neither changes chemical state or establishes an independent metal-
+bound reference geometry. Source B/Q/f′/f″ and original observations, Free-R/HL,
+masks/scales and MLHL core are unchanged; f″=0 stays unmeasured.
+
+**Validation and reproducibility.** The pure closure Jacobian checks all 192
+columns; eighteen kinematic pullbacks are sampled separately. At each native
+start, **36** finite differences sample **18** directions at two step sizes.
+This does not qualify every native derivative or the work-score gradient. Cold
+readers independently reconstruct all 424 + 565 recorded poses, reject altered
+parameters and reconcile native bond/angle costs. Final packing is read from
+its own retained full native inventory; the budget-stop reader did not invent
+an absent final inventory. The continuation supplies that missing readback.
+
+Evidence is under `branch-artifacts/Alder/a01-base-shape-20261201-01/`:
+`coupled-01/partition.json`, `plan.json`, `process.json` and `partial-review.json`;
+`coupled-02/plan.json`, `process.json`, `cold-review.json` and retained probes.
+Methods A1142–A1160 preserve the import/identity/cell-conversion refusals and
+final caller corrections. Using the same `ALDER_RUNNERS` convention above, the
+completed commands were:
+
+```bash
+env PYTHONDONTWRITEBYTECODE=1 /Users/svecchio/Applications/phenix-2.2.1-6174/bin/phenix.python "$ALDER_RUNNERS/A1145_coupled_core_flank_contract.py"
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 "$ALDER_RUNNERS/A1147_plan_coupled_core_flanks.py"
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 "$ALDER_RUNNERS/A1149_run_coupled_core_flanks.py"
+env PYTHONDONTWRITEBYTECODE=1 /Users/svecchio/Applications/phenix-2.2.1-6174/bin/phenix.python "$ALDER_RUNNERS/A1151_review_coupled_partial.py"
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 "$ALDER_RUNNERS/A1152_plan_coupled_continuation.py"
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 "$ALDER_RUNNERS/A1154_run_coupled_continuation.py"
+env PYTHONDONTWRITEBYTECODE=1 /Users/svecchio/Applications/phenix-2.2.1-6174/bin/phenix.python "$ALDER_RUNNERS/A1155_review_coupled_continuation.py"
+```
+
+A1149's recorded nonzero exit is the declared objective-budget stop, with full
+restoration; the continuation completes. Reuse the exact evidence, not another
+unchanged run. No product/runtime/schema/compatibility/migration change occurs;
+all 1,167 pins match full-tested `cee8eb42`. The **548 kB** four-file appendix is
+`ScienceCheckouts/Hazel/2026-12-01_ft-core-sugar/coupled-placement.html`, with SVG,
+rendering metadata and **20** checked links. All four preceding report files
+remain exact. Original endpoint contours remain unchanged at 1σ/2σ and ±3σ;
+there are no newly refined candidate maps. About **22 MB** of local evidence,
+including controls and private figure drafts, is retained without model/map
+copies in the report or scientific data in Git.
+
+**Next boundary.** A small work-reflection directional-derivative check through
+these same allowed motions precedes any new search. Keep the fixed Hg control,
+original flags and both image owners. The current ordinary parameter guard
+expects Cartesian XYZ and group B, not arbitrary rigid moving cores. Static
+inspection of Phenix's rigid-body minimizer is recorded in
+`retention-boundary.json`; it does not establish participation of the coupled
+attachment/coordination restraint objective. Coordinate that retention interface
+with the existing owners rather than replacing the optimizer by default.
+A01 stays partial; A02 and environmental-B quantitation remain downstream of
+an accepted open XYZ/B endpoint. No scientific selection changes.
 
 ### Delivery qualification and reproducibility
 

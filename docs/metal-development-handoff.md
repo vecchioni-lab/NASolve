@@ -18,69 +18,72 @@ original `postmr` checkpoint stays selected.
 The scientific checks below change documentation and private evidence only.
 All **1,167** runtime/test pins remain identical to full-tested `cee8eb42`;
 reuse its recorded full gate and native supplement below. The current documentation-only delivery is recorded in
-`a01-base-shape-20261201-01/native-01/documentation-delivery.json`.
+`a01-base-shape-20261201-01/coupled-02/documentation-delivery.json`.
 Do not rerun scientific fits to test publication or these docs.
 
 ## Current scientific conclusion and next scope
 
-Three source-core controls complete the next construction boundary. DF's exact
-current source matches its native core bond/angle terms within **0.018 widths**;
-the original endpoint reaches **6.10 widths**. Preserve the compatible observed
-DT core: its generic CCD ideal template reaches **6.17 widths** and is not an
-appropriate matched replacement. This is source consistency, not independent
-calibration of Hg-bound DF chemistry; no target, protonation or charge changed.
+The source-core control and its coupled extension now separate chemical shape
+from placement. DF's current source matches its native core to 0.018 restraint
+widths and retains C1′–N1 at 1.499 Å; native-compatible observed DT is retained
+at 1.471 Å. This is source consistency, not independent Hg-bound calibration.
+The generic ideal DT is not substituted. Original DF and the returned ordinary
+XYZ models remain available as unaccepted comparisons.
 
-| Matched geometry-only control | DF C1′–N1 (Å) | Hg···O4 (Å) | Δ raw geometry | Δ frozen work MLHL |
+| Matched geometry comparison | Hg···O4 (Å) | DF C7···preceding C2′ (Å) | Δ raw geometry | Δ frozen work MLHL |
 | --- | --- | --- | --- | --- |
-| Original cores, flexible sugars | 1.731 | 1.780 | −82.41 | +0.003002 |
-| Source DF, observed DT, flexible sugars | 1.499 | 1.780 | +2.65 | +0.004136 |
-| Source DF, observed DT opened 9°, flexible sugars | 1.499 | 2.081 | +100.56 | +0.004467 |
+| Source DF, held base orientations, flexible pair sugars | 1.780 | 2.971 | +2.65 | +0.004136 |
+| Coupled intact bases and four flexible flanks | 2.093 | 3.297 | −218.73 | +0.009773 |
 
-Lower scores are better. Both ten-atom base/C1′ cores retain their shapes;
-twenty sugar/backbone atoms move independently. Four original polymer lengths
-and all seven monitored sugar hands survive. Hg and both N3 donors stay fixed.
-The corrected DF C7 still crowds preceding-sugar C2′ at **2.971 Å**, and its
-C4′–C5′–O5′ angle reaches **125.9°** against 109.72°, with one C5′ displacement
-bound active. All work scores worsen; none is an accepted quantitative parent.
+Scores are relative to the same original endpoint; lower is better. The coupled
+result closes **eight** original polymer joins, keeps **18** sugar stereocentres
+and five additional named-atom phosphate signed volumes. Nine bounds remain
+active. DF C4′–C5′–O5′ is **122.2°**, DT C4–N3–Hg **85.1°**, and packing still
+contains short contacts. Direct structure factors corroborate the worse frozen
+work score (+0.009731). Geometry convergence is not crystallographic acceptance.
+The earlier seven-term control means six sugar centres plus one phosphate
+signed volume, not seven sugar stereocentres; its numerical evidence is unchanged.
 
-**Next bounded scope:** one coupled base orientation/placement and attachment
-comparison under the same starting data and weights, reusing Cedar source
-chemistry and Willow motion/connection owners. The fixed core orientation and
-held neighbour are part of the remaining collision; expanding only the sugar
-box cannot address it. Keep the source-core distinction, explicit moving/held
-boundary, both crystal links, four original strand joins, sugar hands, donor
-geometry and contacts in the review. Native work gradients require their own
-qualification if a later objective includes diffraction. No unchanged whole-
-model fit, angle/weight grid, weaker dictionary or chemical-state change is
-queued. Apply environmental metal B only after accepting open XYZ/B geometry,
-then freeze XYZ/B/f′ for the existing fixed-Q f″ response machinery.
+**Next bounded scope:** qualify a small native work-reflection directional-
+derivative sample through this same allowed-motion partition before another
+search. Keep Hg fixed, original Free-R/HL/scattering state and both crystal links.
+Reuse the completed geometry gradients and pure closure checks with their actual
+scope; they do not qualify a work-gradient objective or every native parameter.
+No ordinary caller currently retains arbitrary internally rigid moving bases
+through open XYZ/B. Preserve the unconstrained return; do not bypass the existing
+parameter guard, introduce a second optimizer or assume a native rigid-body
+checkbox carries the attachment restraint objective. Source chemistry, weights
+and movement bounds stay explicit. A01 remains partial and A02 quantitative f″
+remains gated; environmental metal B follows accepted open XYZ/B geometry.
 
 ## Evidence and small checkout
 
-The [receiving descriptor](metal-ordinary-receiving.md#source-consistent-cores-with-flexible-sugars--1-december)
-records purpose, methods, exact commands and limitations. New local evidence is
-`branch-artifacts/Alder/a01-base-shape-20261201-01/`: source-core audit, explicit
-motion partition, prospective native plan, process closure, full-precision
-poses, cold reconstruction and packing review. Methods **A1128–A1139** retain
-the original pure NumPy-scalar refusal and its caller-only correction.
+The [receiving descriptor](metal-ordinary-receiving.md#coupled-source-cores-and-neighbouring-backbone--1-december)
+records the exact experiment and next boundary. New local evidence remains under
+`branch-artifacts/Alder/a01-base-shape-20261201-01/`. `native-01/` retains the
+three prescribed-core controls. `coupled-01/` preserves the first 350-objective
+budget stop and all 424 reconstructed poses; `coupled-02/` is its sole continuation
+from the exact accepted iteration, with unchanged data, bounds and weights.
+It converges after 183 more iterations / 486 objective calls; 565 poses
+independently reconstruct and all callbacks/scattering state restore.
 
-Phenix **2.2.1-6174** completes three geometry minimizations in **189.29 s**,
-with no diffraction refinement cycles. Thirty finite-difference comparisons
-across fifteen sampled directions pass; **590** recorded poses independently
-reconstruct, altered parameters refuse and both image/scoring owners restore.
-This is sampled derivative evidence, not an exhaustive derivative proof.
-All source B/Q/f′/f″ and original experiment/masks/scales are held. Starting
-Rwork/Rfree are **0.3280/0.3365**; f″=0 is unmeasured. No model, candidate map,
-selected checkpoint or quantitative f″ result is produced.
+Phenix **2.2.1-6174** runs the two coupled phases in **161.86 / 289.66 s**,
+with no diffraction cycles. All 192 pure closure columns are checked separately
+from 18 sampled kinematic pullbacks. Native geometry derivatives pass 36
+finite-difference comparisons across 18 directions/two step sizes at each start;
+this is not exhaustive native qualification of all 192 parameters. Both process
+groups are confirmed stopped. Initial source Rwork/Rfree stay **0.3280/0.3365**;
+B/Q/f′/f″ remain unchanged and f″=0 is unmeasured. No model file or candidate map
+is exported; no pose is adopted.
 
-The **519 kB**, four-file checkout is
-`ScienceCheckouts/Hazel/2026-12-01_ft-core-sugar/index.html`, with editable SVG
-and **19** checked links. Its original endpoint map contours are explicitly
-unchanged, not newly refined candidate maps. The native controls occupy about
-**6.03 MB** before the report; inputs/maps are referenced, not copied. All
-scientific artifacts stay local and outside Git. Prior controls and failures
-remain in the receiving descriptor, ignored evidence and history through
-`7f6f81b3`; they are evidence, not a parallel queue.
+The four-file **548 kB** appendix is
+`ScienceCheckouts/Hazel/2026-12-01_ft-core-sugar/coupled-placement.html`, with
+editable SVG and **20** checked links. The prior four report files remain exact;
+the appendix clarifies the sugar/phosphate signed-volume count. Map contours are
+unchanged original endpoint maps. The local evidence tree is about **22 MB**
+including controls and private figure drafts, with no data/model/map copies in
+the report or Git. Methods A1142–A1160 retain preparation refusals, continuation,
+exact source hashes and cold reviews; no unchanged full suite is repeated.
 
 ## Validation and evidence
 

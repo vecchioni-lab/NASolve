@@ -1,6 +1,6 @@
 # Post-merge metal-coordination roadmap
 
-Updated **1 December 2026** after source-core and flexible-sugar controls. Working
+Updated **1 December 2026** after coupled source-core and flank placement controls. Working
 branch **Alder**; the earlier forward-queue audit is retained at `60a1f084`. The feature milestones
 **A01–A09** below remain explicitly post-merge work; A09 follows the main build.
 Merge qualification, scientific acceptance and feature completion are separate.
@@ -94,53 +94,41 @@ The 0.88 MB matched-map checkout is `ScienceCheckouts/Hazel/2026-11-30_ft-starti
 
 ## Immediate bridge from A01 to quantitative trials
 
-1. **Preserve base chemistry during coupled pair/sugar/flank placement.**
-   A01 still lacks an accepted FT_Hg endpoint. Run one coupled orientation/
-   placement comparison using the existing Cedar chemistry and Willow motion/
-   connection owners. The current DF source core matches its exact native
-   terms; the observed DT core is retained because its generic ideal template
-   is incompatible with several native terms. This establishes a matched
-   source-consistency control, not independent Hg-bound chemical calibration.
-   Keep source shapes while the attached sugars and flanks accommodate. Record
-   the exact moving/held boundary and both crystal links. Assess base/sugar
-   geometry, attachment lengths, handedness, donor approach, neighbouring
-   contacts, maps and Rwork/Rfree together. Rwork below 0.30 remains the target;
-   low R alone does not accept distorted chemistry. Straight and bent metal
-   bridges remain hypotheses, and human endpoints are comparisons, not priors.
+1. **Connect preserved base shapes to diffraction-driven refinement.**
+   A01 still lacks an accepted FT_Hg endpoint. Source-consistent DF and compatible
+   observed DT cores can now move with sixty independent sugar/backbone atoms
+   across the pair and four flanks. One bounded geometry optimization and its
+   exact continuation retain eight original strand joins and all eighteen sugar
+   stereocentres. The DF attachment stays 1.499 Å, Hg···O4 opens to 2.093 Å and
+   the preceding-sugar contact improves to 3.297 Å, but nine active bounds, poor
+   donor/sugar angles and frozen work ΔMLHL +0.009773 prevent acceptance.
+   The [receiving descriptor](metal-ordinary-receiving.md#coupled-source-cores-and-neighbouring-backbone--1-december)
+   retains complete controls and the budget stop; do not rerun their optimizations.
 
-   Reuse the completed evidence in the
-   [receiving descriptor](metal-ordinary-receiving.md#source-consistent-cores-with-flexible-sugars--1-december):
-   open XYZ/B and final fixed-B XYZ controls; starting-B and historical
-   chemistry audits; frozen Hg rotation; fixed-donor base roll; tapered rigid
-   flanks; the two-link rigid bound; and matched flexible-sugar accommodation.
-   The latter opens Hg···O4 to 2.081 Å while retaining the backbone lengths but
-   worsens work likelihood and leaves phosphate/contact strain. The final
-   source-matched four-angle comparison now completes: 1.425 → 1.802 Å Hg···O4,
-   bridge 135.4° → 147.6°, but DF C1′–N1 1.789 Å and Rwork/Rfree 0.3164/0.3388.
-   Its two bounded fits share current DT/DF/Hg(II), all starting XYZ/B/Q/f′/f″
-   and original experiment. Exactly four native angles differ; the existing
-   automatic XYZ weight policy responds. Neither output is accepted. Repeating
-   the same donor-angle comparison is not the next step.
+   **Next bounded step:** a small native work-reflection directional-derivative
+   check through this same motion partition, with fixed Hg and original flags,
+   before another search. Existing pure closure and native geometry checks have
+   distinct scopes; neither proves work-gradient delivery or all 192 native
+   derivatives. Record source/held/moving identities, phases and both physical
+   crystal links. Only after that check define a reviewed joint objective and
+   retention interface; current ordinary mixed XYZ/B admits Cartesian coordinates,
+   not arbitrary moving rigid bases. A native rigid-body option alone does not
+   establish that attachment and coordination restraints participate.
 
-   Three completed source-core controls now retain four original polymer joins,
-   seven sugar hands and DF C1′–N1 at 1.499 Å. The +9° DT case keeps Hg···O4
-   at 2.081 Å but has frozen work ΔMLHL +0.004467, a DF C7···preceding-sugar
-   C2′ contact of 2.971 Å and a 125.9° sugar angle against 109.72°. Those
-   witnesses locate the remaining coupled placement problem. Do not substitute
-   a larger sugar displacement box for moving the crowded core or its neighbour.
-   The held-orientation comparison needs no rerun: all 590 recorded poses and
-   30 finite-difference comparisons over 15 sampled directions already pass.
-
-   Preserve current native DT, source-faithful DF including HOP2/OP2 and Hg(II).
-   Donor substitution intent and the 19 November neutral/anion comparison are
-   already recorded; routine state automation stays deferred. Keep partial-base
-   starting-B inheritance separate from post-refinement metal calibration; the
-   single nine-atom B control does not justify a changed construction default.
-   No unchanged whole-model fit, finer rigid grid, new angle/weight grid, weaker
-   dictionary or unapproved chemical-state transition is queued. Any private
-   full-precision construction needs its own rounded-coordinate readback before
-   use as a written seed. Coordinate shared ownership before implementation;
-   this proposed motion scope does not broaden ordinary mixed-group-B admission.
+   Preserve source chemistry, explicit bounds and weights, original unrestrained
+   returns and the distinction between construction and native refinement errors.
+   Current DF source agreement is not independent Hg-bound chemical calibration;
+   generic ideal DT is not native-compatible in this context. The earlier
+   four-donor-angle fits did not retain DF; repeating them without the new source-
+   shape boundary adds no evidence. No unchanged whole-model retry, finer grid,
+   weaker dictionary or routine donor-state change is queued. Keep source HOP2/OP2,
+   native DT and Hg(II); partial-base starting-B inheritance remains separate from
+   post-refinement metal calibration. A privately constructed full-precision pose
+   needs its own rounded-coordinate readback before any written seed is used.
+   Rwork below 0.30 remains the target, with chemistry, maps and Rfree reviewed
+   together. Straight and bent coordination remain hypotheses; human endpoints
+   are comparisons, not constructor priors. This private geometry work does not
+   broaden ordinary mixed-group-B admission.
 2. **Only then prepare quantitative trials.** Derive metal B from the accepted
    open-XYZ/B base-only or donor environment, excluding sugar/backbone and retaining
    between-base mismatch. Freeze XYZ/B/f′ and demonstrate a small fixed-Q f″

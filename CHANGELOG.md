@@ -8,11 +8,23 @@ repository history.
 
 ## [Unreleased]
 
+### Complete a bounded coupled base and backbone geometry comparison
+
+- Allow two intact source-consistent base cores and neighbouring sugar/backbone
+  atoms to accommodate together while retaining eight strand joins. Preserve
+  the budget stop, exact continuation and independent pose/gradient reviews;
+  clarify eighteen sugar centres versus five named-atom phosphate signs.
+- Record improved local geometry alongside remaining donor/sugar strain, nine
+  active bounds and worse frozen diffraction agreement. Keep the result as a
+  geometry-only comparator and queue a small work-gradient delivery check before
+  another search. Append a compact editable report; no accepted model, f″ result,
+  runtime, schema, default or migration change.
+
 ### Preserve source base shapes while accommodating the attached sugars
 
 - Record three matched FT_Hg geometry controls using the current native DF
   source core, the compatible observed DT core and independent sugar/backbone
-  motion. Four original strand joins and seven sugar hands survive; the
+  motion. Four original strand joins and seven monitored signed-volume terms survive; the
   source-consistent DF attachment remains 1.499 Å.
 - Retain the remaining neighbouring contact, boundary strain and worse frozen
   diffraction scores. Publish a compact editable figure, exact reconstruction
