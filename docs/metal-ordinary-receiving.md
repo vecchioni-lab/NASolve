@@ -1502,6 +1502,40 @@ Willow's consumer audit retains these as pending; its separate atom count and
 radius are not qualified by this FT_Hg test. Product runtime and schemas remain
 unchanged, and the existing full-tested revision is reused.
 
+
+### Sampled nonzero-pose native gradient delivery — 1 December
+
+A1262–A1266 extend the witness at the same small combined base-rotation/sugar
+pose. Every target call reads the actual site-gradient selection after native
+execution and requires the ordered 80 indices; its 240 Cartesian gradient values
+remain distinct from the baseline 48/144 comparison. Post-target fractional and
+Cartesian coordinates must match the same pre-target witness exactly.
+
+Six directions cover each core's rotation/translation and two flexible regions.
+Their Cartesian maximum atom speeds normalize a ±0.0001 Å central comparison;
+rotation parameters retain degree units. All six derivatives pass the fixed
+**1e-8** absolute limit, maximum **3.79413681028673e-9**. Fourteen target calls
+complete in **27.32 s** in Phenix **2.2.1-6174**, with no optimizer. Geometry keeps
+11,170 terms, actual native sites remain within 1.5 Å, every attempt restores,
+and both the repeated score/gradient and the earlier rotated-pose result agree
+exactly. Fifty-six cold checks reconstruct the finite differences, index/pose
+binding, source pins and replay without further native calls.
+
+Commands use the existing interpreter/environment and process owner:
+
+```bash
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src "$NASOLVE_ROOT/.venv/bin/python" "$ALDER_RUNNERS/A1265_run_native_gradient_witness.py"
+python3 "$ALDER_RUNNERS/A1266_review_native_gradient_witness.py"
+```
+
+Evidence is `a01-base-shape-20261201-01/native-gradient-witness-01/`, with an
+anchored/checksummed consumer manifest. `native-gradient.html` adds a compact
+six-row response table; earlier constellation figures are unchanged. This
+qualifies sampled delivery at one pose, not all parameters, future poses,
+iterative native admission or convergence. The shared consumer/source-package
+boundary and bounded motion remain next. Public runtime/schema and 1,167
+previously full-tested pins stay unchanged; no model, maps or f″ result is adopted.
+
 ### Delivery qualification and reproducibility
 
 The coordinated unfiltered gate passes on `cee8eb42`: **15200 passed, 215 skipped, 351 subtests passed in 4294.88s (1:11:34)**.

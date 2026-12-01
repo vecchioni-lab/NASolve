@@ -18,7 +18,7 @@ original `postmr` checkpoint stays selected.
 The scientific checks below change documentation and private evidence only.
 All **1,167** runtime/test pins remain identical to full-tested `cee8eb42`;
 reuse its recorded full gate and native supplement below. The current documentation-only delivery is recorded in
-`a01-base-shape-20261201-01/selected-motion-adapter-01/documentation-delivery.json`.
+`a01-base-shape-20261201-01/native-gradient-witness-01/documentation-delivery.json`.
 Do not rerun scientific fits to test publication or these docs.
 
 ## Current scientific conclusion and next scope
@@ -90,13 +90,21 @@ The first attempt bound the frame to the reflection cell and refused; the
 corrected source is the already captured native geometry cell, with no tolerance
 change. Evidence: `native-pose-witness-01/02/`, methods A1248–A1258.
 
-**Next bounded scope:** qualify conversion-aware gradient delivery at one
-nonzero pose, including actual post-target gradient index order and a post-target
-pose/witness match. Linden owns the W346 read-only consumer/refusal audit and
-W345 repeated-step controls. Then bind one pinned package and qualify the full
-optimizer before a matched Cartesian/intact-core comparison. Eight join lengths
-and signed volumes qualify returned candidates; trial physical bounds are a
-separate contract. Ordinary mixed XYZ/B still admits 3N, not this private adapter.
+The nonzero-pose delivery check now passes **6/6** sampled directions at a
+rotated pair, maximum absolute discrepancy **3.7941e-9** against the declared
+1e-8 limit. All fourteen native calls record the actual 80-atom gradient order
+and bind post-target sites to their exact storage witness. Fifty-six cold checks
+pass, including exact replay of the earlier rotated-pose score/gradient. This
+samples one pose; it is not all 192 columns or a complete optimizer.
+
+**Next bounded scope:** receive this expanded evidence through Linden's consumer
+and bind a single source-consistent package before a bounded native motion.
+Reuse W344/W345 feasible-step and failure-retention controls; no duplicate fake
+optimizer. Keep last accepted state, original physical cap and degree/Å units
+explicit. Eight join lengths, signed volumes and chemical/diffraction review
+qualify returned candidates separately from trial bounds. The full optimizer
+and matched Cartesian/intact-core comparison remain open; ordinary mixed XYZ/B
+still admits 3N, not this private adapter.
 No finer angle grid or repeated derivative panel; environmental B and A02 f″
 follow accepted open XYZ/B.
 

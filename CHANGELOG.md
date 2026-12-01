@@ -8,6 +8,14 @@ repository history.
 
 ## [Unreleased]
 
+### Verify force delivery through rotated native coordinates
+
+- Record six sampled nonzero-pose derivatives through the native storage
+  witness, with exact post-target atom-order/coordinate binding and restoration.
+  All six pass the unchanged 1e-8 limit; 56 independent cold checks pass.
+- Keep complete optimizer and iterative consumer admission pending. No new
+  accepted model, anomalous result, runtime, schema or default change.
+
 ### Bind actual native coordinate storage before coupled refinement
 
 - Record exact submitted/fractional/native-site identities and enforce the

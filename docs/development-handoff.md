@@ -40,9 +40,13 @@ representation difference is explicit; 29 cold checks pass. The first attempt
 used the reflection cell and refused; the corrected frame is the already saved
 native geometry cell, without tolerance changes.
 
-**Next:** qualify nonzero-pose gradient delivery, actual index order and post-
-target pose binding before combining the adapter with Willow's feasible-step
-helper in one pinned package. Its exact point/type contracts remain strict. The eight strand joins and signed volumes
+Six sampled directions at the rotated pose now pass (maximum discrepancy
+3.7941e-9; declared limit 1e-8). Fourteen native calls bind actual gradient order
+and post-target coordinates; 56 cold checks pass. The compact table is
+`ScienceCheckouts/Hazel/2026-12-01_ft-core-sugar/native-gradient.html`.
+
+**Next:** receive this evidence through the shared consumer and combine the
+adapter with Willow's feasible-step helper in one pinned package. Its exact point/type contracts remain strict. The eight strand joins and signed volumes
 qualify returned candidates; they are not asserted at every trial. The complete
 optimizer and matched Cartesian/intact-core refinement remain next.
 [Methods and limits](metal-ordinary-receiving.md#selected-pose-motion-and-restoring-native-evaluation--1-december).

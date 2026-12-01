@@ -154,8 +154,13 @@ The 0.88 MB matched-map checkout is `ScienceCheckouts/Hazel/2026-11-30_ft-starti
    The corrected binding uses the saved native geometry cell, not the reflection
    array's last-bit-different cell. The refused first attempt remains retained.
 
-   **Next bounded step:** qualify nonzero-pose gradient delivery and post-target
-   coordinate/index-order binding before iterative native use. Integrate
+   Six sampled nonzero-pose directions now pass at the declared 1e-8 limit
+   (maximum 3.7941e-9). Fourteen native calls bind actual gradient order and
+   post-target coordinates; 56 cold checks pass. This is sampled evidence,
+   not a full optimizer or all-pose guarantee.
+
+   **Next bounded step:** receive the expanded witness through the shared
+   consumer and bind its single source-consistent package. Integrate
    with Willow's W344 feasible-step helper in one pinned package, retaining its
    exact point/type checks and explicit degree/Å units. Linden owns its local
    feasible-step proof; avoid a duplicate optimizer. Join lengths and signed
