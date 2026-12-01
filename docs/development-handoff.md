@@ -61,120 +61,62 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W339 matched recovery complete:** both genuine three-cycle children retain all
-862 atoms, both active crystal connections and twelve local sugar signs. The
-unchanged-parent control finishes at Rwork/Rfree **0.1827/0.2605**, versus
-**0.1965/0.2749** for the locally turned model. D7 epsilon is **54.6° versus
-50.1°** (original 46.3°); the turned model has better local bond/sugar geometry.
-Thus the seed has no demonstrated advantage over equal ordinary recovery.
-Identical original intensities/uncertainties/Free flags and 1,902 filtered
-observations/124 Free survive. Written F/SIGF differ by one common scale;
-automatic numerical coordinate weights differ despite identical settings.
-Neither model is adopted; `postmr` stays selected.
-[Exact comparison and limitations](topostitch-periodic.md#w339--compare-the-local-return-with-equal-ordinary-recovery).
+**W348 joint native-motion closeout complete:** Hazel's bounded A01 assay takes
+10 accepted steps in 20 gradient-target evaluations plus two scalar replays.
+The saved endpoint moves at most **0.05081 Å** from its selected start; the
+producer's 216 checks retain the specified joins, signed centres, rigid cores,
+held atoms and original cap. Linden authenticated **110 unique source references**,
+bound all **11 accepted receipts**, and independently recovered endpoint movement
+and the DT–Hg contact measurements. No native call, derivative test or producer
+216-check rerun was made by Linden.
 
-**W340 fixed-map review complete:** all 862 atoms are sampled in both endpoint
-positions in each saved map, with five regions frozen beforehand. At 4.19 Å,
-D7 O3′ and C8 P have ordinary-map support around 2.85σ and 2.4σ, but the tiny
-endpoint changes are not convincingly distinguished. B1 P retains negative
-difference density; within either fixed map its movement changes the direct
-sample by less than 0.01σ. Changing maps is not evidence that this shift repaired
-it. All 528 direct Fourier comparisons preserve symmetry; 133 cold checks pass.
-Two offline inspectors and an editable slice figure are in the existing checkout.
-No independent validation, automatic red-density gate or adoption is claimed.
-[Exact map methods and limits](topostitch-periodic.md#w340--inspect-both-recovered-models-in-each-fixed-map).
+Frozen-scattering Rwork/Rfree change **0.3302/0.3405 → 0.3299/0.3397**. The DT
+Hg–O4 contact shortens **2.093 → 2.071 Å**, and C4–N3–Hg changes **85.11 →
+84.52°**. Shortening alone is not a new clash or failed chemistry; lower target
+alone is not scientific acceptance. The saved native O4 repulsion threshold is **2.016 Å**, below every accepted
+contact distance; both intended N3 bonds improve toward their existing **2.1 Å**
+targets. That threshold is not an ideal coordination distance. The run stops at its step limit,
+not convergence; no model is adopted or exported for ordinary refinement.
+[Exact evidence and next comparison](topostitch-periodic.md#w348--consume-bounded-native-motion-without-equating-score-and-chemistry).
 
-**W341 saved-bound audit complete:** twenty parameter limits were active while
-the paired cores moved at most **0.071/0.063 Å**, below the 0.1 Å atom cap.
-Only C8 OP1 reached the 0.099 Å reserve. Removing those artificial parameter
-faces exposes substantial downhill saved force even when the reserve is retained
-to first order. Forty-three cold checks reproduce the geometry and derivatives;
-no native force call, model file, fit or cap/window expansion. Some attachment
-bonds still worsen, and tangent feasibility is not finite chemical acceptance.
-[Exact bound audit](topostitch-periodic.md#w341--distinguish-parameter-limits-from-the-atom-motion-limit).
+**Next — matched scientific control:** Hazel and Rowan use the verified native
+O4/N3 context and review the earlier held-contact comparison, then freeze one
+matched Cartesian-versus-intact-core comparison on
+this same selected source, data, native weight and movement scope. No old short
+O4 distance becomes an ideal restraint merely because it was previously held.
+Linden owns the shared motion boundary and the eventual Willow transfer review;
+Hazel owns metal coordination/scattering policy. No next native run is queued
+from this handoff. Preserve maps/density review and equal restrained recovery as
+later scientific acceptance gates; small frozen-scattering R changes do not
+replace them.
 
-**W342 exact-radius controls complete:** the local driver arithmetic now measures
-every atom's actual squared displacement with analytical derivatives, retaining
-the **0.099 Å reserve and 0.1 Å owner guard**. Fourteen mathematical tests and
-228 saved-state checks pass; all 410 installed package files stay unchanged.
-The tiny W341 tangent-step reserve excursion is rejected before even a fake
-callback. Geometry and request/native-call budgets remain separate gates.
-This is an ignored local helper, not a public API or native recovery.
-[Controls and remaining feasible-step gate](topostitch-periodic.md#w342--check-exact-radius-constraints-before-native-recovery).
+**Keep the contexts separate:** A01 has **859 atoms, 80 mobile, 192 parameters**,
+an original **1.5 Å** cap and **1.499 Å** reserve; its local **3 Å** envelope is
+only an arithmetic consequence of re-anchoring. Willow's current paired model has
+**862 atoms, 73 mobile, 105 parameters**, **0.1 Å** original cap and **0.099 Å**
+reserve. The A01 adapter's dimensions, join geometry and chemistry are not a
+qualified Willow transfer. W347's private package supplies shared concrete motion
+types; W345's fake-objective loop supplies recovery evidence, not optimizer
+admission. The explicit native bridge keeps requested coordinates separate from
+the actual scored pose. Last-valid receipts and atomic checkpoint replacement do
+not establish crash-resume or end-to-end disk-failure handling.
 
-**W343 isolated integration assessment complete:** incoming Cedar
-`b6bcfdf29d855c124e79f021dfd43954f3198cef` merges with Willow runtime without
-conflict; only changelog and current handoff need editorial reconciliation.
-Pine's proposed tree is byte-identical to Cedar. The selected shared construction-
-order/relocation regression passes once on each exported tree. No branch was
-merged and no full suite or native refinement was repeated.
-
-**W344 local feasible-step proof complete:** W255 already supplies a Cartesian
-projected-gradient helper, but projecting individual atoms would deform paired
-rigid cores. W344 instead restores mixed parameters toward a declared strictly
-interior anchor and checks every resulting pose against the original physical
-reference. Ten synthetic controls and 17 cold checks pass; the W341 tangent trial
-now takes one downhill fake-objective step within the **0.099 Å reserve**, retaining
-both rigid cores and **789 held atoms**. The **0.1 Å owner guard** and all 410
-installed files remain unchanged. Stage re-anchoring cannot reset the physical cap.
-This is not a nearest-point projection, full optimizer or native repair.
-[Method and limitations](topostitch-periodic.md#w344--restore-a-mixed-coordinate-step-without-deforming-rigid-cores).
-
-Every native objective proposal must meet the hard radius and call budgets.
-Epsilon/sugar constraints may be evaluated during optimization and must meet
-predeclared bounds on a returned candidate. W342's stricter diagnostic wrapper
-is not the native optimizer policy. Join-equality retraction is separate;
-there is no claim that radius feasibility preserves joins.
-
-**W345 repeated-step control complete:** seven mathematical controls and 133 cold
-checks pass. Twenty fixed-direction steps using a saved-force linear stand-in
-retain the **0.099 Å original reserve**, both rigid cores and **789 held atoms**.
-Actual returned sugar **115.709°** and epsilon **51.2625°** meet the predeclared
-final tolerances. An injected later failure retains exactly the clean two-step
-pose and records the failed trial separately. Changed replay, budgets and final
-qualification failures do not silently accept a result. The cumulative movement
-is only **0.000200 Å**: numerical bookkeeping, not a new molecular repair.
-All 410 installed files remain unchanged. No native run or full suite.
-[Exact evidence and limits](topostitch-periodic.md#w345--retain-the-last-accepted-pose-through-repeated-steps-and-failure).
-
-**W346 native-witness consumer complete:** both pinned Alder manifests and
-source references verify. Storage evidence binds three scored poses and all five
-restorations; fourteen refusal controls pass. Updated gradient evidence binds all
-14 scored poses to their post-target coordinates and explicitly observed 80-atom
-force ordering. Six finite differences at one nonzero pose reproduce within
-3.8e-9 (declared tolerance 1e-8); ten additional refusal controls pass. No native
-calls were repeated. Baseline 48/811 selection and expanded 80/779 selection
-remain separate; the initial mistaken equality check is retained as a reader
-refusal. This is Alder's 859-atom, 192-parameter, 1.5 Å context, not Willow's
-862-atom, 105-parameter, 0.099 Å context.
-[Exact audit and limits](topostitch-periodic.md#w346--consume-native-coordinate-and-gradient-witnesses-without-widening-scope).
-
-**W347 private package seam complete:** 17 arithmetic/import checks pass in
-Phenix 2.2.1-6174 Python with zero target calls. The private namespace shares exact
-W334 motion types across relative-import helpers and the reconstructed Alder
-SelectedMotion. Ordinary Alder imports/source remain unchanged; mixed namespace
-masks refuse. The real A01 source and original **1.5 Å cap** survive re-anchoring;
-**3 Å** is only the derived local arithmetic envelope, and the explicit test
-reserve is **1.499 Å**. No movement was fitted.
-[Source pins and scope](topostitch-periodic.md#w347--share-one-private-motion-type-without-replacing-alder).
-
-**Next — joint bounded A01 diagnostic:** Hazel owns the explicit NativeObjective
-bridge and producer. Request-space poses serve step arithmetic; separate native
-receipts must own actual returned coordinates and final geometry. Linden reviews
-the frozen bridge/plan before execution. Proposed initial maximum atom step
-0.02 Å, at most eight halvings/ten target calls, no direction reselection, unchanged
-weights/cache/source, original 1.5 Å cap and explicit reserve. Keep the existing
-eight-join tolerance and 23 signs; reduce a failed trial rather than relax them.
-Retain the last accepted native receipt, not merely the latest evaluated pose.
-The bundled fake Objective is not itself a native coordinate adapter. No native
-motion has run under this joint proposal and no ordinary adoption is authorized.
+**Prior work to reuse:** [W339 equal ordinary recovery](topostitch-periodic.md#w339--compare-the-local-return-with-equal-ordinary-recovery)
+showed no seed advantage (control Rfree 0.2605; turned 0.2749), and
+[W340 fixed maps](topostitch-periodic.md#w340--inspect-both-recovered-models-in-each-fixed-map)
+could not distinguish its tiny endpoint movements. W341–W345 separate physical
+radius from conservative parameter boxes and retain exact accepted states through
+failure. [W346](topostitch-periodic.md#w346--consume-native-coordinate-and-gradient-witnesses-without-widening-scope)
+and [W347](topostitch-periodic.md#w347--share-one-private-motion-type-without-replacing-alder)
+qualify native witnesses and the private package seam. Do not rerun these controls
+unless source, force or boundary behavior changes. Public runtime/full-suite
+qualification remains `42a0d43`; no installed code changed in W348.
 
 The campaign pilot audit is delivered; the collaborator owns their campaign.
 No Pine/Willow merge prerequisite was found for a small pilot on main `bbe2cc60`.
 [Input limits and prior Ginkgo work](campaign-model-roadmap.md#pilot-readiness-audit--1-december-2026).
-Hazel owns the separate native representation witness: combine one qualified
-package namespace, submitted/stored coordinates, actual-native original-cap
-checks and gradient-frame evidence without weakening exact coordinate identity.
+Hazel owns the completed native producer; Linden owns its separate consumer
+review and shared type boundary. The next comparison remains a plan.
 Runtime remains full-tested `42a0d43`; no native job is active.
 Today's shared **5% weekly usage floor** remains in force.
 
@@ -228,8 +170,9 @@ W336 changed no runtime package; W337 now supplies the combined full-suite quali
 W333's angle lock and W335's failed downhill direction remain useful negative
 controls. [Installed arithmetic](topostitch-preview.md#compose-rigid-cores-with-flexible-backbone-coordinates-w331).
 
-**Recovery gate:** qualify a feasible-step path through the exact-radius
-callback boundary before any further construction. The local 5° result does not establish the older 35° useful-repair
+**Recovery gate:** W344/W347 qualify the local feasible-step arithmetic; W348
+consumes its separate A01 native use. A Willow native transfer still needs its own
+source and geometry binding. The local 5° result does not establish the older 35° useful-repair
 gate or a larger density-supported repair. Lower local strain and Rfree below
 0.3 are not sufficient for adoption when the matched control fits better.
 
@@ -265,7 +208,7 @@ preview as pristine source. [W151 sequence and source audit](topostitch-periodic
   become positive. Endpoint derivatives pass. Do not repeat this fit without
   discriminating chemistry-context or spatial-density evidence.
   [Movement and derivative evidence](topostitch-periodic.md#w315--coupled-sugars-move-but-the-torsion-does-not-recover).
-- **W304, latest ordinary refinement:** a three-cycle sibling retains both links,
+- **W304, reference ordinary refinement:** a three-cycle sibling retains both links,
   862 atoms and 124 Free reflections; Rwork/Rfree reach 0.1891/0.2660. Local angles
   improve but torsions/maps remain mixed; the child is unselected. The one-cycle
   W300 child and parent are the controls, not another queued run.

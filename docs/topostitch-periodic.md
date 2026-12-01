@@ -18841,3 +18841,91 @@ for arithmetic and explicit actual-native receipts for scoring/qualification.
 The joint next trial must bind the accepted parameters/target/gradient to that
 specific native receipt and check the returned native geometry. No ordinary
 runtime, schema, default, installed environment or full-suite qualification changes.
+
+
+## W348 — Consume bounded native motion without equating score and chemistry
+
+**Purpose and prior work, 1 December 2026.** Close the W347 joint handoff after
+Hazel's native producer advanced through exact join retraction, rank-aware physical
+descent and one bounded iterative assay. W345 already proves fixed-direction
+fake-objective last-valid bookkeeping; it is not a numerical-optimizer admission.
+W346 already checks native coordinate/force witnesses; W347 resolves concrete
+motion-type identity. None needs a duplicate native or derivative panel here.
+
+**Method.** A read-only consumer authenticates the exact Alder cold review,
+preexecution review, process methods, protected inputs and declared source state.
+It resolves each retained history entry to exactly one native evaluation and
+requires the last accepted receipt to match the saved checkpoint. It independently
+measures final displacement, fixed atoms and original-radius feasibility, and
+recalculates the named DT Hg–O4 distance and C4–N3–Hg angle from actual native
+coordinates. The baseline 48-atom flags and expanded 80-atom motion ownership
+remain distinct. This authenticates **110 unique references** and **11 accepted
+receipts**; it does not independently reexecute the producer's **216 checks**.
+No new fit, derivative test, native call or public code change occurs.
+
+| Saved observation | Start | Returned |
+| --- | ---: | ---: |
+| Frozen-scattering Rwork | 0.3302 | 0.3299 |
+| Frozen-scattering Rfree | 0.3405 | 0.3397 |
+| DT Hg–O4 distance (Å) | 2.093 | 2.071 |
+| DT C4–N3–Hg angle (°) | 85.11 | 84.52 |
+
+The maximum movement from the selected start is **0.05081 Å**. Hazel's producer
+reports ten accepted steps, **20 gradient-target calls plus two scalar replays**,
+and `STEP_LIMIT`, not convergence. All accepted states retain its specified eight
+joins, 23 signed centres, paired cores, 779 held atoms and original 1.5 Å cap
+(1.499 Å reserve). All evaluations retain the same 11,170 geometry-term count.
+The exact unchanged source/weight/scattering state matters: these R statistics
+are not a completed ordinary restrained-refinement comparison.
+
+**Interpretation.** The DT O4 distance shortens while the global target decreases;
+that alone establishes neither a new clash nor failed coordination. The separately pinned source inventory gives a **2.016 Å** O4 repulsion
+threshold, below all accepted distances, and **2.1 Å** targets for both intended
+Hg–N3 bonds. Independent measurement confirms both N3 bonds move closer to
+those targets. The repulsion threshold is not an ideal coordination length. No universal donor-angle or O4-distance threshold is inferred
+from this run. The next owner comparison is matched Cartesian versus intact-core
+motion on the same selected source, data, native weight and scope, after review
+of existing term context and the earlier held-contact control. Do not reinstate a
+historically short held distance as an ideal or extend the budget solely because
+the global score falls. Native chemistry and full-refinement/map acceptance remain
+separate gates; no structure is selected or exported by this checkpoint.
+
+**Ownership and transfer.** A01 is **859 atoms / 80 mobile / 192 parameters**,
+with a 1.5 Å original radius; Willow is **862 / 73 / 105**, with a 0.1 Å original
+radius. W347 supplies arithmetic types, not an automatically transferable native
+adapter or chemistry policy. Hazel owns local metal/native comparison; Linden
+owns shared motion and future Willow binding. The actual-coordinate receipt must
+remain separate from request-space arithmetic. The fresh-objective guard fixes
+an initial-call budget hole found in peer review. Helper exception handling
+preserves the primary failure, but outer final writes can still mask it on disk
+failure. Only the previous atomically committed checkpoint is claimed; there is
+no complete durable crash-resume capability.
+
+**Evidence and exact validation.** From the everyday NASolve anchor:
+`PYTHONDONTWRITEBYTECODE=1 /private/tmp/linden-w322/env/bin/python
+branch-artifacts/willow/runners/w348_consumer.py` completes successfully. The
+interpreter path is local execution provenance; the inputs are declared anchored
+references, never basename searches. The consumer report is
+`branch-artifacts/willow/w348-iterative-native-consumer/validation.json` and binds
+its own producer SHA plus every consumed source. Alder source records are under
+`branch-artifacts/Alder/a01-base-shape-20261201-01/retracted-iteration-02/`;
+The additional `contact-context.json` SHA is
+`371cdd8fcb226232e42a841d3da33211efb6e32f50686153a5e7e8f09c3a43e4`;
+the native geometry inventory SHA is
+`503a9833ce44c901ebf1fbe4e39db63c0fab825815a48b794d1bf1a3bb756e1c`.
+Its cold-review SHA is
+`c31e5252f6948d9adafc463ad69d984a3ed326631f61f935a2bdf5c6f01703fc`.
+The complete producer used **Phenix 2.2.1-6174**, stopped in 30.75 s under its
+180 s process owner, and left no child alive. These are local unpublished inputs,
+excluded from Git. No portability or ordinary-admission claim is added. Public
+runtime, artifact schemas and last full-tested revision remain unchanged.
+
+Documentation checks for W348: `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src
+/private/tmp/linden-w322/env/bin/python -m pytest -q -p no:cacheprovider
+tests/test_topostitch_roadmap.py --basetemp=/private/tmp/linden-w348-docs-tests`
+passes **8 tests in 0.08 s**. `scripts/audit_topostitch_roadmap.py --check` passes
+all 16 job records; `git diff --check` is clean. The existing local science
+checkout has **34 resolving links/images**; browser interaction was not repeated.
+No full suite or installation was repeated for this documentation-only closure;
+the last full-tested public-runtime revision remains
+`42a0d43f40ce24fef28c75f8625c34be8f08c5d4`.

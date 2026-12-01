@@ -251,7 +251,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "Review Hazel explicit native bridge and frozen one-step A01 plan: request-space arithmetic separate from actual-native receipt, fixed source/cache/weights, original1.5A cap and explicit reserve, <=0.02A initial step, <=8 halvings/10 target calls, unchanged8-join tolerance and23 signs. No direction reselection, automatic adoption or Willow cap transfer. Execute only after shared boundary review.",
+      "next_action": "Hazel/Rowan freeze one matched Cartesian-versus-intact-core control on the exact current A01 source/data/native weight/scopes using verified O4/N3 terms and reviewing earlier held-contact evidence. No ad hoc O4 restraint or score-only budget extension. Linden owns shared boundary and later separately qualified Willow862/73/105/0.099-reserve transfer; no new native run queued by W348.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -378,14 +378,15 @@
         "E_LOCAL_MIXED_FEASIBLE_STEP",
         "E_REPEATED_FEASIBLE_STEP_RETENTION",
         "E_NATIVE_WITNESS_CONSUMER",
-        "E_PRIVATE_MOTION_PACKAGE_SEAM"
+        "E_PRIVATE_MOTION_PACKAGE_SEAM",
+        "E_BOUNDED_ITERATIVE_NATIVE_CONSUMER"
       ],
       "last_audit": {
         "date": "2026-12-01",
-        "human_update": 347,
+        "human_update": 348,
         "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4",
         "reviewer": "Linden",
-        "scope": "Private type/domain seam qualified; explicit native bridge and bounded joint motion remain next."
+        "scope": "Bounded A01 native iteration consumed; geometry tradeoff retained for matched owner comparison. S04 remains partial."
       }
     },
     {
@@ -11658,6 +11659,23 @@
           "size": 3061
         }
       ]
+    },
+    "E_BOUNDED_ITERATIVE_NATIVE_CONSUMER": {
+      "kind": "Saved bounded-native iteration consumer and scientific comparison boundary",
+      "date": "2026-12-01",
+      "human_update": 348,
+      "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4",
+      "reference": "docs/topostitch-periodic.md#w348--consume-bounded-native-motion-without-equating-score-and-chemistry",
+      "result": "110 unique references and11 accepted receipts authenticated; exact last-valid checkpoint retained. Independent endpoint movement0.05081A and DT contact measurements match. Producer:10accepted/20gradient-target calls+2scalar replays,216coldchecks,STEP_LIMIT. Frozen Rwork/Rfree0.3302/0.3405 to0.3299/0.3397; DT Hg-O4 shortens2.093 to2.071A. Both intended N3 bonds approach native2.1A targets; all O4 distances remain above native2.016A repulsion threshold.",
+      "limitation": "No new native calls or derivative tests and no rerun of216 producer checks. Shorter O4 distance is not alone a new clash; native term and intended-contact context required. No convergence, ordinary adoption, Willow transfer or complete crash-resume claim.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w348-iterative-native-consumer/validation.json",
+          "sha256": "3e398b83aaf5f60d88de929cdd544e5f07f1542d3ed8cf7e8709f4b9dbce7ba3",
+          "size": 27523
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -11839,8 +11857,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 347,
-    "next": 348,
+    "current": 348,
+    "next": 349,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -13730,6 +13748,12 @@
       {
         "number": 347,
         "title": "Qualify private motion package identity and original physical cap",
+        "state": "RECORDED",
+        "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4"
+      },
+      {
+        "number": 348,
+        "title": "Consume bounded native motion and retain the scientific comparison gate",
         "state": "RECORDED",
         "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4"
       }
