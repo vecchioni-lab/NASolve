@@ -8,6 +8,16 @@ repository history.
 
 ## [Unreleased]
 
+### Reproduce the selected native geometry target
+
+- Record the geometry-cache dependency of exact selected-state replay. Fresh
+  nonbonded reconstruction changes the normalization count by one despite an
+  identical raw residual; using the recorded stage-start pose recovers the full
+  inventory, selected score and gradient without another minimization.
+- Preserve the reader refusal and normalization evidence. Queue new bounds
+  anchored at the selected pose while retaining the physical movement cap;
+  no changed chemistry, runtime/schema migration or accepted model.
+
 ### Capture a genuine selected native XYZ stage
 
 - Execute one three-iteration attachment-only Phenix stage with Hg, both base

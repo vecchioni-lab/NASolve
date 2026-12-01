@@ -18,7 +18,7 @@ original `postmr` checkpoint stays selected.
 The scientific checks below change documentation and private evidence only.
 All **1,167** runtime/test pins remain identical to full-tested `cee8eb42`;
 reuse its recorded full gate and native supplement below. The current documentation-only delivery is recorded in
-`a01-base-shape-20261201-01/selected-native-stage-01/documentation-delivery.json`.
+`a01-base-shape-20261201-01/selected-state-replay-03/documentation-delivery.json`.
 Do not rerun scientific fits to test publication or these docs.
 
 ## Current scientific conclusion and next scope
@@ -91,6 +91,13 @@ This does not test multiple-trial ambiguity. Rwork **0.330517→0.330206**, Rfre
 **Next bounded scope:** qualify the complete 192-parameter retained-core
 optimizer and its source, selected-state/cache, constraint and restoration
 contracts before a matched common-start Cartesian/preserved-core comparison.
+Exact selected-state replay now passes after native geometry preparation at its
+recorded starting pose. A cold list had the same raw residual but 11,169 rather
+than 11,170 terms; the recorded-start list restores the complete inventory,
+score and 144 gradients with no fit or manual count correction. Re-anchor the
+next motion bounds at the actual selected pose: two old box components are
+exceeded although the original 1.5 Å physical cap holds. Do not clip the pose
+or silently widen the earlier contract.
 Reuse the real single-trial receipt and completed assembly check. Native masks/
 core refresh in the genuine stage; a historical or newly borrowed scalar alone
 still cannot authenticate another target. Ordinary 3N admission stays unchanged.
@@ -181,6 +188,14 @@ not claimed restored. Original model/flags and callbacks restore; process stops.
 The two-file **10,417-byte** `selected-stage.html` table has **10** checked links
 and preserves all eighteen preceding files. The private experiment is about
 3.8 MB; no output model/maps, full macrocycle or automatic adoption.
+
+`selected-state-replay-01/02/03` preserve the tuple/list reader refusal, corrected
+cold inventory difference and exact recovered context. A1216–A1231 record the
+source-bound comparison: **18.98 / 8.53 / 8.57 s**, no new minimization. The last
+read makes one installed target call and matches every term, score and gradient;
+independent cold review makes no native calls. All processes/owners restore.
+The two-file **8,195-byte** `selected-replay.html` appendix has seven checked
+links and preserves twenty earlier files. No model/maps or f″ output.
 
 ## Validation and evidence
 

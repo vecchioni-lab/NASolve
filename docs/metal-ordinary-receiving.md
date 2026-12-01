@@ -1371,6 +1371,52 @@ the unchanged 1,167 source/test pins and prior full gate. The next scope is the
 complete retained-core optimizer contract before a matched diffraction
 comparison. A01 stays partial; environmental B and A02 f″ remain gated.
 
+### Exact selected-state replay and motion bounds — 1 December
+
+The actual selected MLHL arrays/core replay exactly, but fresh native geometry
+at that selected pose initially yields **11,169** restraints versus **11,170**
+in the completed stage. Static chemistry and the raw geometry residual
+**4877.503515432338** are identical. Four inactive nonbonded pairs leave the
+neighbour list and three enter; their net count changes the normalized target
+by **3.90958e-5** and the largest gradient component by **2.23420e-6**. This is
+a cache/normalization reproducibility distinction, not a chemical improvement.
+
+The completed native stage's starting and selected inventories are identical.
+One geometry evaluation at its already saved starting pose, followed by exact
+restoration of selected fractional coordinates before diffraction evaluation,
+reproduces all **11,170** terms. Selected target **−66.58790150592624** and all
+**144** gradients match exactly. No count, proxy, cutoff, coefficient or tolerance
+is changed; no optimization is repeated. The native pair-proxy build-site hash
+matches the recorded stage-start coordinates. This context belongs with the
+selected-state capture before a paired optimizer comparison.
+
+Methods A1216–A1229 retain three bounded readbacks. The first **18.98 s** attempt
+stopped because live tuple-valued registered indices were compared directly with
+JSON lists. Existing canonicalization corrects that reader; the **8.53 s** cold
+comparison then records the real count difference. The **8.57 s** prepared-cache
+readback recovers exact score/gradient with one installed target call. Source
+callbacks and processes restore in all attempts. Cold reviews independently
+check the saved inventories, normalization arithmetic, gradients and source
+references without native calls. Commands for the successful recovery:
+
+```bash
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src "$NASOLVE_ROOT/.venv/bin/python" "$ALDER_RUNNERS/A1228_run_selected_state_replay.py"
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src "$NASOLVE_ROOT/.venv/bin/python" "$ALDER_RUNNERS/A1229_review_exact_selected_replay.py"
+```
+
+The three immutable `selected-state-replay-01/02/03` directories preserve failed
+and successful evidence. The two-file **8,195-byte** `selected-replay.html` table
+has seven checked links and twenty preceding report files remain exact. Runtime/
+schemas and 1,167 full-tested pins are unchanged. No new fit, model or maps.
+
+The selected pose also maps to flexible components **0.84380675 / 0.85743090 Å**
+outside the old ±0.82272413 Å parameter box, although its original physical
+displacement is only 1.0724 Å, below the 1.5 Å cap. The next parameterization
+must explicitly anchor at this selected pose and retain the physical cap; neither
+clipping the pose nor silently widening the older box is authorized by replay.
+The complete retained-core optimizer and paired scientific comparison remain
+next. A01 is partial and A02 quantitative f″ remains gated.
+
 ### Delivery qualification and reproducibility
 
 The coordinated unfiltered gate passes on `cee8eb42`: **15200 passed, 215 skipped, 351 subtests passed in 4294.88s (1:11:34)**.

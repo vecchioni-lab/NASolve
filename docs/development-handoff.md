@@ -35,6 +35,12 @@ unchanged gap policy uses one trial; multiple-trial selection remains outside
 this execution. Rwork 0.330517→0.330206 and Rfree 0.340355→0.340504 do not establish
 a better structure. The complete retained-core optimizer remains next. All
 processes are stopped; no full macrocycle, runtime/schema change or adoption.
+Selected-state replay now recovers the complete native geometry inventory,
+score and gradient after preparing the neighbour list at the recorded stage-
+start pose. A fresh list otherwise gives the same raw penalty but one fewer
+term in normalization. No count or weight is edited and no fit is repeated.
+Two coordinates exceed the previous parameter box; new bounds must be anchored
+at the selected pose while retaining the original 1.5 Å physical cap.
 [Methods and limits](metal-ordinary-receiving.md#finite-base-rotation-and-matched-attachment-response--1-december).
 The 153 kB illustrated comparison is
 `ScienceCheckouts/Hazel/2026-12-01_ft-core-sugar/attachment-response.html`;
@@ -45,6 +51,8 @@ The 10 kB `native-target.html` table records the completed no-motion check and
 its limits; no earlier report file was changed.
 The 10 kB `selected-stage.html` table adds the genuine stage, exact numbers and
 scope. No original model, maps or f″ parent was selected.
+The 8.2 kB `selected-replay.html` appendix preserves the earlier refusal and
+normalization difference alongside the exact recovered readback.
 
 Public AutoRefine dispatch now reproduces the same model, geometry and numerical
 map coefficients in a second unselected child. The 68-case installed dispatch
