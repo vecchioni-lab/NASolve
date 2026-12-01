@@ -69,7 +69,9 @@ to check support for a particular modification. [Chemistry capability table](cif
   [Methods and limits](topostitch-periodic.md#w340--inspect-both-recovered-models-in-each-fixed-map).
 - **W341 movement limits:** saved forces reveal restrictive parameter boxes
   inside the actual atom-motion cap. W342 exact-radius arithmetic
-  and callback-refusal controls pass; a feasible-step path remains before any new fit.
+  and callback-refusal controls pass; W344 now proves one restored fake-objective
+  step preserving rigid cores and the original physical cap. Repeated constrained
+  stepping and native recovery remain open.
   [Audit and limits](topostitch-periodic.md#w341--distinguish-parameter-limits-from-the-atom-motion-limit).
 - **Connection-scheme inspection:** W321 detects cross-edge atom-image aliases
   in an explicitly chosen set. Physical molecular identity and selection remain

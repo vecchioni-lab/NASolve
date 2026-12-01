@@ -243,7 +243,7 @@
         "W339 compares the finite return with an unchanged-parent control after equal ordinary three-cycle recovery. Both retain chemistry inventory and crystal connections; local geometry/R-value tradeoffs remain, with no demonstrated seed advantage or adoption.",
         "W340 fixes comparison regions before reading saved maps, then inspects both endpoint positions in each map. Direct Fourier controls distinguish tiny coordinate effects from interpolation and changed model-assisted maps; no new physical repair or automatic acceptance follows.",
         "W341 saved-state audit identifies conservative axis-box restrictions inside the existing Cartesian cap; exact-radius local-driver controls are the next arithmetic gate, not larger movement or chemical acceptance.",
-        "W342 qualifies local exact-radius arithmetic and strict fake-callback refusal while preserving reserve/guard/partition; a feasible-step driver is still needed before native recovery. Runtime package unchanged."
+        "W342 qualifies exact-radius arithmetic; W344 demonstrates one radius-feasible restored step with a fake objective while preserving rigid cores and the original physical cap after stage re-anchoring. No native recovery or chemical acceptance follows. W343 separately assesses the pinned Cedar merge without changing branches."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -251,7 +251,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "After W342 handoff, assess stable Cedar b6bcfdf29d855c124e79f021dfd43954f3198cef against current Willow/Pine in isolation: report conflicts and run the most relevant shared test, no branch mutation or second full suite. Then qualify a local feasible-step recovery path under exact0.099A reserve and unchanged0.1A owner guard before considering a separately bounded native fit. No cap/window widening or public solver admission.",
+      "next_action": "Hazel reviewed W344 local interface. Before native integration, stage one source-consistent package and qualify submitted/stored coordinate evidence, original-cap checks on actual native sites and gradient/frame handling without relaxing exact pose identity. Then qualify repeated constrained stepping, final epsilon/sugar and closure/sign criteria, and failure/last-accepted evidence. Preserve0.099A reserve,0.1A guard and current partition; no native fit before these gates, no public solver or automatic adoption. New main integration is a separate task.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -373,14 +373,16 @@
         "E_MATCHED_ORDINARY_LOCAL_RETURN",
         "E_MATCHED_ENDPOINT_FIXED_MAPS",
         "E_SAVED_PARAMETER_BOUND_AUDIT",
-        "E_LOCAL_EXACT_RADIUS_CONTROLS"
+        "E_LOCAL_EXACT_RADIUS_CONTROLS",
+        "E_ISOLATED_CEDAR_MERGE_ASSESSMENT",
+        "E_LOCAL_MIXED_FEASIBLE_STEP"
       ],
       "last_audit": {
         "date": "2026-12-01",
-        "human_update": 342,
+        "human_update": 344,
         "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4",
         "reviewer": "Linden",
-        "scope": "Local exact-radius arithmetic and refusal controls only; no native recovery or runtime change."
+        "scope": "One fake-objective feasible step only; native constrained recovery and chemical acceptance remain open. S04 remains partial."
       }
     },
     {
@@ -11562,6 +11564,40 @@
           "size": 2197
         }
       ]
+    },
+    "E_ISOLATED_CEDAR_MERGE_ASSESSMENT": {
+      "kind": "Isolated compatibility assessment; no branch integration",
+      "date": "2026-12-01",
+      "human_update": 343,
+      "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4",
+      "reference": "docs/topostitch-periodic.md#w343--assess-stable-cedar-without-changing-branches",
+      "result": "Pinned Cedar b6bcfdf2 has no runtime conflict against Willow4e5caf68; only CHANGELOG and current handoff conflict. Pinef7d8bc44 proposed merge is byte-identical to Cedar. One construction-order/relocation regression passes on each exported tree,9.01s and8.98s.",
+      "limitation": "No actual merge, second full suite or native refinement. Scope is the pinned candidate; later published main bbe2cc60 includes final guide changes and was not reassessed here.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w343-cedar-merge-assessment/validation.json",
+          "sha256": "1ea1b933b30dfca8c41e83625afff9ac1a10754a8247c98de1100967e70d80e1",
+          "size": 229411
+        }
+      ]
+    },
+    "E_LOCAL_MIXED_FEASIBLE_STEP": {
+      "kind": "Local one-step restoration and fake-objective proof",
+      "date": "2026-12-01",
+      "human_update": 344,
+      "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4",
+      "reference": "docs/topostitch-periodic.md#w344--restore-a-mixed-coordinate-step-without-deforming-rigid-cores",
+      "result": "10 synthetic controls and17 cold checks pass. W341 tangent proposal receives a bounded inward parameter correction; both fake objective poses meet0.099A reserve, rigid cores remain rigid and789 held atoms exact. Independent coordinates agree within2.3e-15A; re-anchoring control retains original physical cap.410 installed files unchanged.",
+      "limitation": "One step using a linear stand-in built from saved forces; no new native objective, optimizer, convergence, equality retraction, model export or chemical acceptance. A declared strictly interior anchor is required; this is not a nearest-point projection. Epsilon/sugar are final candidate constraints, distinct from physical-domain gates at every objective call.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w344-feasible-step-proof/validation.json",
+          "sha256": "f55f97e5577231205f9f53b6c20463da489569332b5d187ef0132ac037fa3cb4",
+          "size": 4141
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -11743,8 +11779,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 342,
-    "next": 343,
+    "current": 344,
+    "next": 345,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -13604,6 +13640,18 @@
       {
         "number": 342,
         "title": "Check exact atom-radius constraints before any new native recovery",
+        "state": "RECORDED",
+        "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4"
+      },
+      {
+        "number": 343,
+        "title": "Assess stable Cedar against exported Willow and Pine trees",
+        "state": "RECORDED",
+        "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4"
+      },
+      {
+        "number": 344,
+        "title": "Restore one mixed-coordinate trial inside the original physical limit",
         "state": "RECORDED",
         "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4"
       }

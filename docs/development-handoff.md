@@ -102,11 +102,41 @@ callback. Geometry and request/native-call budgets remain separate gates.
 This is an ignored local helper, not a public API or native recovery.
 [Controls and remaining feasible-step gate](topostitch-periodic.md#w342--check-exact-radius-constraints-before-native-recovery).
 
-**Next:** at Rowan's request, assess stable Cedar `b6bcfdf29d855c124e79f021dfd43954f3198cef`
-against current Willow/Pine in isolation, reporting conflicts and one relevant
-shared test without branch mutation or a second full suite. Then demonstrate a
-feasible-step local driver before proposing a native recovery. Arbitrary SLSQP
-trials may be infeasible despite exact constraints; do not bypass the new guard.
+**W343 isolated integration assessment complete:** incoming Cedar
+`b6bcfdf29d855c124e79f021dfd43954f3198cef` merges with Willow runtime without
+conflict; only changelog and current handoff need editorial reconciliation.
+Pine's proposed tree is byte-identical to Cedar. The selected shared construction-
+order/relocation regression passes once on each exported tree. No branch was
+merged and no full suite or native refinement was repeated.
+
+**W344 local feasible-step proof complete:** W255 already supplies a Cartesian
+projected-gradient helper, but projecting individual atoms would deform paired
+rigid cores. W344 instead restores mixed parameters toward a declared strictly
+interior anchor and checks every resulting pose against the original physical
+reference. Ten synthetic controls and 17 cold checks pass; the W341 tangent trial
+now takes one downhill fake-objective step within the **0.099 Å reserve**, retaining
+both rigid cores and **789 held atoms**. The **0.1 Å owner guard** and all 410
+installed files remain unchanged. Stage re-anchoring cannot reset the physical cap.
+This is not a nearest-point projection, full optimizer or native repair.
+[Method and limitations](topostitch-periodic.md#w344--restore-a-mixed-coordinate-step-without-deforming-rigid-cores).
+
+Every native objective proposal must meet the hard radius and call budgets.
+Epsilon/sugar constraints may be evaluated during optimization and must meet
+predeclared bounds on a returned candidate. W342's stricter diagnostic wrapper
+is not the native optimizer policy. Join-equality retraction is separate;
+there is no claim that radius feasibility preserves joins.
+
+**Next:** Hazel reviewed the pinned local interface without rerunning it. Stage
+one source-consistent package namespace before combining helpers. A native adapter
+must separately witness submitted versus stored coordinates, verify the original
+cap on actual native sites and qualify the gradient frame; do not relax the exact
+coordinate contract. That native adapter is pending. Then qualify repeated
+constrained stepping with explicit final epsilon/sugar checks and retained
+failure/last-accepted evidence. The one-step Armijo proof cannot be silently
+substituted for a constrained optimizer. No new native fit until this gate.
+Rowan reports stable main `bbe2cc60b2ba37ff136a155fa3aa27879f85058d`; W343 assessed
+its earlier pinned candidate, not the final three-guide change. Actual integration
+remains a separate task. Runtime remains full-tested `42a0d43`; no native job is active.
 Today's shared **5% weekly usage floor** remains in force.
 
 **W338 receiving complete:** the existing manual import creates an unselected

@@ -18556,3 +18556,120 @@ Documentation closure: **8 roadmap tests pass (0.08 s)** under
 `git diff --check` pass. W341’s earlier timing transcription is corrected from
 0.07 to its actual 0.10 s; test counts/scope are unchanged and its local correction
 receipt preserves the original closure. No scientific job is active.
+
+
+## W343 — Assess stable Cedar without changing branches
+
+**Purpose, 1 December 2026.** Check whether Cedar's stable six-site work can
+coexist with Willow without repeating unchanged scientific experiments. Pinned
+incoming `b6bcfdf29d855c124e79f021dfd43954f3198cef` was assessed with `git merge-tree`
+against Willow `4e5caf685f8af22de838dbed4afba544dca80da0` and Pine
+`f7d8bc44b7c716402ab910a440be3adf3a592fcc`. No branch, index or working tree was merged.
+
+Willow has only two editorial conflicts: `CHANGELOG.md` and
+`docs/development-handoff.md`; runtime merges without conflict. The exported
+Willow tree is `0d87dbea418900c2173a5fc9641d99882da00d27`. Pine's tree
+`29e5c53f26a84908cf72ddeb50825a14a533266c` is byte-identical to the pinned Cedar tree.
+The existing shared test
+`tests/test_postmr_multi_furanose_lineage.py::test_checked_sugars_reopen_in_actual_construction_order_and_freeze_each_stage`
+passes on each export: **1 passed in 9.01 s**, then **1 passed in 8.98 s**.
+It checks actual construction order, retained intermediate states and relocated
+history. This selected regression is not a full-suite or native-refinement pass.
+
+Commands used `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src OMP_NUM_THREADS=1
+OPENBLAS_NUM_THREADS=1 /private/tmp/linden-w322/env/bin/python -m pytest -q
+-p no:cacheprovider <test-above> --basetemp=<owned-temporary-directory>` in each
+export. Source/test manifests, merge output and exact commands are bound in
+NASolve-anchored `branch-artifacts/willow/w343-cedar-merge-assessment/validation.json`.
+The recommended editorial resolution combines release entries and keeps a concise
+Willow handoff linking Cedar's queue. Later published main `bbe2cc60` includes
+final guide changes; this assessment does not claim those bytes were tested.
+No new schema, migration or scientific artifacts are committed.
+
+## W344 — Restore a mixed-coordinate step without deforming rigid cores
+
+**Purpose, 1 December 2026.** Permit a useful proposed movement inside the true
+atom-motion limit without imposing artificial axis boxes or clipping individual
+atoms of a paired base core. W255's bounded Cartesian helper supplies the
+actual-step Armijo principle, but its per-atom projection would distort rigid
+cores. W341 identifies the artificial restrictions and W342 qualifies radius
+arithmetic; neither alone makes a finite optimizer trial safe.
+
+**Method.** A local helper interpolates the complete mixed parameter vector
+toward an explicitly declared strictly interior anchor. Each candidate is expanded
+through the unchanged installed motion owner and checked against a separate
+original-coordinate mask and physical reserve. A bounded bisection retains only
+an actually checked feasible-side pose. It does not assume convexity of rotation
+parameters, certify the intervening path, find the outermost crossing, or compute
+a nearest-point projection. Original-coordinate bounds survive stage re-anchoring;
+the stage owner's own cap remains active as an additional bound. No individual
+atom is clipped, and no unitless gradient is treated as a direction across degrees
+and angstroms. The caller supplies a direction in the declared parameter order.
+
+Every objective call independently checks physical feasibility and the budget,
+then requires a finite complete gradient and the exact evaluated coordinates.
+Failed callbacks consume their call. The single-step Armijo comparison uses the
+actual restored parameter displacement. Non-descent steps are not evaluated.
+There is no optimizer iteration loop, stationarity criterion, native adapter or
+last-accepted-on-exception receipt yet. The caller owns authenticated native state,
+source identity, objective/cache consistency and any later model receiving.
+
+**Chemical constraints remain separate.** The hard radius and budgets protect
+every objective call. Epsilon/sugar bounds may be evaluated during optimization
+and must pass on a returned chemical candidate. W342's stricter geometry-at-every-
+callback diagnostic is not the intended native optimizer policy. Hazel's strand-
+closure equalities require a separate declared policy/retraction; physical radius
+feasibility does not prove those equalities.
+
+**Validation.** Ten synthetic controls cover the formerly rejected tangent step,
+valid rigid translation outside the old box, rigid distances, held coordinates,
+re-anchoring without resetting the physical cap, invalid controls, budgets,
+failed/inconsistent callback returns and no-descent termination. The actual W336
+endpoint then takes one **0.000010 Å** maximum step along the saved W341 direction.
+The originally over-reserve trial receives a tiny inward correction. Both fake
+objective poses remain within **0.099 Å**, under the unchanged **0.1 Å** owner cap;
+both paired cores remain rigid and **789 held atoms** are exact. Epsilon and donor
+sugar still pass the original final tolerances, but this tiny diagnostic step is
+not evidence of a useful repair. The linear stand-in target decreases by about
+0.00378; this is not a new Phenix energy measurement.
+
+Seventeen cold checks independently reconstruct rotation-vector coordinates
+with SciPy (maximum discrepancy **2.3e-15 Å**), re-evaluate the linear target,
+check bounds/rigidity and verify all **410 installed files** unchanged. There are
+**two fake objective calls and zero native calls**, no exported model, public API,
+schema, install change or scientific adoption. Existing full-tested runtime is
+`42a0d43f40ce24fef28c75f8625c34be8f08c5d4`; no full suite was repeated.
+
+Local evidence is under NASolve-anchored
+`branch-artifacts/willow/w344-feasible-step-proof/`. `criteria.json` binds
+`runners/w344_step.py` and `runners/w344_checks.py`; `validation.json` also binds
+`runners/w344_verify.py`, results and the original input chain. Commands were
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/linden-w337/relocated/installed
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /private/tmp/linden-w322/env/bin/python -B
+branch-artifacts/willow/runners/w344_checks.py` and the same command with
+`w344_verify.py`. The synthetic panel passes in **0.010 s**. These local artifacts
+are deliberately excluded from Git. Their host paths record execution provenance;
+artifact references in the ledger use the NASolve anchor.
+
+**Next gate:** interface review, followed by repeated constrained stepping with
+explicit final chemical qualification and retained failure/last-accepted state.
+Only then consider a separately bounded native recovery. No larger cap/window,
+new optimizer default or automatic selection is justified by this one-step proof.
+
+
+Hazel's read-only review of helper SHA
+`0347ffc1edb9f097d2be672156f3f7c217ba1344bfb92258c6b0464e637827e1`
+agrees with the radius/actual-step interface and identifies two integration
+prerequisites. The motion and helper must use one qualified package namespace;
+strict type ownership must not be bypassed to combine differently loaded packages.
+Native Cartesian/fractional conversion can change coordinate bits, so a native
+adapter needs an explicit submitted/stored representation witness, a physical-cap
+check on actual native sites and qualified gradient/frame handling. The local
+exact-points contract remains unchanged; native admission is still pending.
+Final strand-closure/sign checks remain distinct from per-call radius protection.
+
+Documentation closure: **8 roadmap tests pass in 0.06 s** with
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src /private/tmp/linden-w322/env/bin/python
+-m pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py
+--basetemp=/private/tmp/linden-w344-docs`; generated-roadmap synchronization and
+`git diff --check` pass. No native process is active.
