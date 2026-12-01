@@ -149,8 +149,13 @@ The 0.88 MB matched-map checkout is `ScienceCheckouts/Hazel/2026-11-30_ft-starti
    state. Native cache reset/start-pose preparation preserves the witnessed
    normalization. This is a private evaluator, not an optimizer.
 
-   **Next bounded step:** bind submitted Cartesian points to actual native
-   fractional-storage coordinates and check the physical cap there. Integrate
+   The exact native storage and actual-site cap witness now passes three native
+   calls and 29 cold checks; a 1.78e-15 Å representation difference is explicit.
+   The corrected binding uses the saved native geometry cell, not the reflection
+   array's last-bit-different cell. The refused first attempt remains retained.
+
+   **Next bounded step:** qualify nonzero-pose gradient delivery and post-target
+   coordinate/index-order binding before iterative native use. Integrate
    with Willow's W344 feasible-step helper in one pinned package, retaining its
    exact point/type checks and explicit degree/Å units. Linden owns its local
    feasible-step proof; avoid a duplicate optimizer. Join lengths and signed

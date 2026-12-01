@@ -8,6 +8,14 @@ repository history.
 
 ## [Unreleased]
 
+### Bind actual native coordinate storage before coupled refinement
+
+- Record exact submitted/fractional/native-site identities and enforce the
+  original movement cap on read-back atoms. Preserve the reflection/native-cell
+  binding refusal and corrected native-frame witness, with 29 cold checks.
+- Keep nonzero-pose gradient delivery and iterative consumer binding pending.
+  No optimizer, accepted solution, public runtime or schema change.
+
 ### Re-anchor intact-base motion at the selected native model
 
 - Qualify a private 192-parameter score adapter at the actual selected pose.

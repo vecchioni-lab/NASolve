@@ -81,14 +81,22 @@ recorded start-pose preparation gives deterministic geometry. Exception and
 KeyboardInterrupt injections restore scattering, flags, core and inventory.
 No optimizer or candidate is delivered.
 
-**Next bounded scope:** qualify the explicit submitted-Cartesian/actual-native
-fractional-storage witness, including actual-site cap and gradient frame, before
-combining this adapter with Willow's W344 feasible-step helper. Use one pinned
-package namespace; do not relax its exact point or type checks. Linden owns the
-mixed-coordinate feasible-step proof. Eight join equalities and signed volumes
-qualify the returned candidate, separately from the physical domain of trial
-calls. Then qualify the complete optimizer and one matched Cartesian/intact-core
-comparison. Ordinary mixed XYZ/B still admits 3N, not this private adapter.
+The native storage witness now passes: actual assigned fractional coordinates
+and read-back Cartesian positions are checked exactly, held atoms stay exact and
+the 1.5 Å cap is checked on actual native sites. A combined 0.01° base rotation
+and small sugar probe exposes a 1.78e-15 Å representation difference explicitly.
+Three native calls, error/interruption restoration and 29 cold checks pass.
+The first attempt bound the frame to the reflection cell and refused; the
+corrected source is the already captured native geometry cell, with no tolerance
+change. Evidence: `native-pose-witness-01/02/`, methods A1248–A1258.
+
+**Next bounded scope:** qualify conversion-aware gradient delivery at one
+nonzero pose, including actual post-target gradient index order and a post-target
+pose/witness match. Linden owns the W346 read-only consumer/refusal audit and
+W345 repeated-step controls. Then bind one pinned package and qualify the full
+optimizer before a matched Cartesian/intact-core comparison. Eight join lengths
+and signed volumes qualify returned candidates; trial physical bounds are a
+separate contract. Ordinary mixed XYZ/B still admits 3N, not this private adapter.
 No finer angle grid or repeated derivative panel; environmental B and A02 f″
 follow accepted open XYZ/B.
 

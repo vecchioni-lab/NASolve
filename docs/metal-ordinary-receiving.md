@@ -1473,6 +1473,35 @@ Candidate tree `f188c719ddaac5687a3b960d0138e32a817741e6` is not an integration
 approval. No branch ref or `run_context.py` changed; the temporary checkout was
 audited and retired. No full suite or scientific inputs were used.
 
+
+### Native coordinate representation witness — 1 December
+
+A1248–A1258 separately bind the requested Cartesian proposal, assigned fractional
+sites and actual read-back Cartesian sites. Native frame identity comes from the
+selected geometry inventory. The first 24.61 s attempt mistakenly used the
+reflection cell and refused before target evaluation: gamma is
+120.00000000000001° there versus native 119.99999999999999°. This is the previously
+recorded representation distinction; the correction changes no tolerance or cell.
+Its stopped process and restored callbacks remain recorded.
+
+The corrected 12.61 s Phenix 2.2.1-6174 diagnostic makes three native target calls
+with a combined 0.01° core rotation and 0.0001 Å sugar probe. Exact native storage,
+held sites and the actual-site 1.5 Å cap pass. Maximum submitted/native coordinate
+difference is **1.7763568394002505e-15 Å**, reported separately rather than hidden
+by relabelling points. Changed frame, stored-site and native-cap controls refuse;
+exception/interruption recovery and the repeated selected score/gradient remain
+exact. Twenty-nine cold checks reconstruct the retained poses, hashes and cap.
+No optimizer or scientific model is accepted.
+
+Local evidence `native-pose-witness-01/02/` includes the refused attempt, complete
+source pins and `consumer-manifest.json`. Methods A1257 (owned native execution)
+and A1258 (cold review) use the same commands/interpreters as A1242/A1243 above.
+The remaining gate is conversion-aware nonzero-pose gradient delivery, explicit
+post-call native index order and binding the post-target pose to its witness.
+Willow's consumer audit retains these as pending; its separate atom count and
+radius are not qualified by this FT_Hg test. Product runtime and schemas remain
+unchanged, and the existing full-tested revision is reused.
+
 ### Delivery qualification and reproducibility
 
 The coordinated unfiltered gate passes on `cee8eb42`: **15200 passed, 215 skipped, 351 subtests passed in 4294.88s (1:11:34)**.

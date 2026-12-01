@@ -34,10 +34,15 @@ the complete 11,170-term geometry context. The original **1.5 Å** cap remains;
 a derived 3 Å envelope around the new anchor is only an arithmetic outer bound.
 Twenty cold checks pass. No new optimizer, accepted model or f″ parent.
 
-**Next:** bind submitted Cartesian points to actual native fractional storage,
-including the physical-cap check on those native points, then combine the
-adapter with Willow's feasible-step helper in one pinned package. Its exact
-point/type contracts remain strict. The eight strand joins and signed volumes
+The native storage witness now checks assigned fractional and actual read-back
+coordinates exactly, including the original physical cap. A 1.78e-15 Å
+representation difference is explicit; 29 cold checks pass. The first attempt
+used the reflection cell and refused; the corrected frame is the already saved
+native geometry cell, without tolerance changes.
+
+**Next:** qualify nonzero-pose gradient delivery, actual index order and post-
+target pose binding before combining the adapter with Willow's feasible-step
+helper in one pinned package. Its exact point/type contracts remain strict. The eight strand joins and signed volumes
 qualify returned candidates; they are not asserted at every trial. The complete
 optimizer and matched Cartesian/intact-core refinement remain next.
 [Methods and limits](metal-ordinary-receiving.md#selected-pose-motion-and-restoring-native-evaluation--1-december).
