@@ -68,8 +68,8 @@ to check support for a particular modification. [Chemistry capability table](cif
   Direct Fourier checks separate tiny changes from interpolation artifacts.
   [Methods and limits](topostitch-periodic.md#w340--inspect-both-recovered-models-in-each-fixed-map).
 - **W341 movement limits:** saved forces reveal restrictive parameter boxes
-  inside the actual atom-motion cap. Exact-radius arithmetic is the next local
-  gate; no larger motion or new fit yet.
+  inside the actual atom-motion cap. W342 exact-radius arithmetic
+  and callback-refusal controls pass; a feasible-step path remains before any new fit.
   [Audit and limits](topostitch-periodic.md#w341--distinguish-parameter-limits-from-the-atom-motion-limit).
 - **Connection-scheme inspection:** W321 detects cross-edge atom-image aliases
   in an explicitly chosen set. Physical molecular identity and selection remain

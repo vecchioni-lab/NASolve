@@ -18488,9 +18488,71 @@ controls before a separately bounded native test. No general chemical admission,
 shared API change or larger movement follows from this diagnostic. The installed
 runtime and W337 full-suite evidence remain unchanged.
 
-Documentation validation: all **8 roadmap tests pass (0.07 s)** under
+Documentation validation: all **8 roadmap tests pass (0.10 s)** under
 `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src /private/tmp/linden-w322/env/bin/python
 -m pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py
 --basetemp=/private/tmp/linden-w341-docs`. Roadmap synchronization,
 `git diff --check` and all 31 checkout links pass. Local `closure.json` binds
 the report and commands; no native process remains active.
+
+
+## W342 — Check exact-radius constraints before native recovery
+
+**Purpose, 1 December 2026.** W341 identified restrictive parameter boxes inside
+the actual atom-motion budget. An ignored local helper now measures normalized
+squared-radius slack for every moving atom and obtains its derivative through
+the already-qualified installed mixed-coordinate pullback. The **0.099 Å reserve**,
+**0.1 Å owner guard**, original **73 moving / 789 held** partition and epsilon/sugar
+targets remain unchanged. No public API, product schema or installed file changes.
+
+The local callback boundary rejects any negative radius slack without a tolerance
+or silent projection, then independently checks the explicit geometry tolerances.
+Separate positive request/native-call budgets are checked before the callback.
+A refused proposal spends a request but no callback; a failed callback still spends
+its call. Returned points, finite target and complete gradient must match the
+requested state. These controls prepare a future driver; they do not run one.
+
+**Validation.** Fourteen mathematical tests include an explicit before/after
+control: the old safe parameter box refuses a **0.08 Å rigid translation** that
+is inside the unchanged radius reserve; the exact-radius arithmetic admits it.
+Coupled rotation/translation derivatives, radial rather than axis-wise limits,
+invalid parameters, geometry violations, incorrect callback state/gradient,
+exception accounting and both budgets are exercised. Every callback is fake.
+
+On the sealed W336 endpoint, **228 checks** verify all **73 × 105** radius
+Jacobian entries at two finite-difference steps (**15,330 comparisons**), with
+maximum discrepancy **2.97e-8**. The original endpoint is feasible. W341's tangent
+probe, whose true radius is 0.099000000505 Å, correctly refuses before callback:
+first-order tangency does not satisfy a nonlinear sphere at finite step length.
+The unturned source also refuses its unsatisfied epsilon target. All **410**
+qualified installed files remain byte-identical. No native force, optimizer,
+coordinate-file, diffraction or adoption action occurs.
+
+**Remaining gate.** Exact constraints do not ensure that arbitrary SLSQP trial
+points are feasible. A local feasible-step/restoration policy must be demonstrated
+before any native recovery; out-of-reserve objective trials cannot bypass the
+callback boundary. A native fit is a later separately bounded decision, not an
+implied consequence of these mathematical tests. No cap or window widening.
+
+Evidence remains local under the NASolve anchor at
+`branch-artifacts/willow/w342-exact-radius-controls/`: `criteria.json`,
+`mathematical-checks.json`, `saved-checks.json`, logs and `validation.json`.
+Producers `w342_radius.py`, `w342_checks.py` and `w342_saved_checks.py` are under
+ignored runners and are bound by SHA-256. Commands use
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/linden-w337/relocated/installed
+/private/tmp/linden-w322/env/bin/python branch-artifacts/willow/runners/<runner>`.
+The runtime remains the full-tested W337 merge; no new full suite/install is needed
+for these private mathematical controls and documentation.
+
+The next independent task is Rowan's isolated compatibility assessment of stable
+Cedar `b6bcfdf29d855c124e79f021dfd43954f3198cef` against current Willow/Pine:
+report conflicts and one relevant shared test without branch mutation or a second
+full suite. Recovery design resumes after that bounded handoff.
+
+Documentation closure: **8 roadmap tests pass (0.08 s)** under
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src /private/tmp/linden-w322/env/bin/python
+-m pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py
+--basetemp=/private/tmp/linden-w342-docs`; roadmap synchronization and
+`git diff --check` pass. W341’s earlier timing transcription is corrected from
+0.07 to its actual 0.10 s; test counts/scope are unchanged and its local correction
+receipt preserves the original closure. No scientific job is active.

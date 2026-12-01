@@ -93,9 +93,20 @@ no native force call, model file, fit or cap/window expansion. Some attachment
 bonds still worsen, and tangent feasibility is not finite chemical acceptance.
 [Exact bound audit](topostitch-periodic.md#w341--distinguish-parameter-limits-from-the-atom-motion-limit).
 
-**Next W342, proposed:** validate exact per-atom radius constraints in the local
-driver, retaining the reserve, owner guard and original partition. Mathematical
-controls and refusal/budget checks precede any separately reviewed native fit.
+**W342 exact-radius controls complete:** the local driver arithmetic now measures
+every atom's actual squared displacement with analytical derivatives, retaining
+the **0.099 Å reserve and 0.1 Å owner guard**. Fourteen mathematical tests and
+228 saved-state checks pass; all 410 installed package files stay unchanged.
+The tiny W341 tangent-step reserve excursion is rejected before even a fake
+callback. Geometry and request/native-call budgets remain separate gates.
+This is an ignored local helper, not a public API or native recovery.
+[Controls and remaining feasible-step gate](topostitch-periodic.md#w342--check-exact-radius-constraints-before-native-recovery).
+
+**Next:** at Rowan's request, assess stable Cedar `b6bcfdf29d855c124e79f021dfd43954f3198cef`
+against current Willow/Pine in isolation, reporting conflicts and one relevant
+shared test without branch mutation or a second full suite. Then demonstrate a
+feasible-step local driver before proposing a native recovery. Arbitrary SLSQP
+trials may be infeasible despite exact constraints; do not bypass the new guard.
 Today's shared **5% weekly usage floor** remains in force.
 
 **W338 receiving complete:** the existing manual import creates an unselected
@@ -148,8 +159,8 @@ W336 changed no runtime package; W337 now supplies the combined full-suite quali
 W333's angle lock and W335's failed downhill direction remain useful negative
 controls. [Installed arithmetic](topostitch-preview.md#compose-rigid-cores-with-flexible-backbone-coordinates-w331).
 
-**Next:** qualify exact-radius local-driver arithmetic before any further
-construction. The local 5° result does not establish the older 35° useful-repair
+**Recovery gate:** qualify a feasible-step path through the exact-radius
+callback boundary before any further construction. The local 5° result does not establish the older 35° useful-repair
 gate or a larger density-supported repair. Lower local strain and Rfree below
 0.3 are not sufficient for adoption when the matched control fits better.
 
@@ -241,6 +252,8 @@ Use **NASolve** as the local anchor for `branch-artifacts/willow/` and the share
 GitHub workspace as the anchor for **ScienceCheckouts**. These ignored artifacts
 remain local; this handoff is not permission to publish models or observations.
 
+- W342 exact-radius controls: `w342-exact-radius-controls/validation.json`;
+  local arithmetic/fake-callback checks, no native fit or runtime change.
 - W341 saved parameter-bound audit: `w341-saved-bound-audit/validation.json`;
   artificial box restrictions identified without widening motion or fitting.
 - W340 fixed-map spatial review: `w340-saved-endpoint-density/validation.json`;

@@ -242,7 +242,8 @@
         "W338 receives the exact finite return through existing manual REVIEW import; one fresh native interpretation retains all numerical proxy targets and both original image declarations. Original source/history and current selection stay unchanged; no recovery or adoption claim.",
         "W339 compares the finite return with an unchanged-parent control after equal ordinary three-cycle recovery. Both retain chemistry inventory and crystal connections; local geometry/R-value tradeoffs remain, with no demonstrated seed advantage or adoption.",
         "W340 fixes comparison regions before reading saved maps, then inspects both endpoint positions in each map. Direct Fourier controls distinguish tiny coordinate effects from interpolation and changed model-assisted maps; no new physical repair or automatic acceptance follows.",
-        "W341 saved-state audit identifies conservative axis-box restrictions inside the existing Cartesian cap; exact-radius local-driver controls are the next arithmetic gate, not larger movement or chemical acceptance."
+        "W341 saved-state audit identifies conservative axis-box restrictions inside the existing Cartesian cap; exact-radius local-driver controls are the next arithmetic gate, not larger movement or chemical acceptance.",
+        "W342 qualifies local exact-radius arithmetic and strict fake-callback refusal while preserving reserve/guard/partition; a feasible-step driver is still needed before native recovery. Runtime package unchanged."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -250,7 +251,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "W342 proposed: replace conservative axis-box restrictions in the ignored local driver with exact per-atom squared-radius constraints and derivatives, preserving the0.099A reserve, original0.1A owner guard,73/789 partition and epsilon/sugar constraints. Validate mathematical controls, refusal before native callbacks and budgets first. No shared runtime patch, cap/window widening, native fit or adoption without a separate bounded gate.",
+      "next_action": "After W342 handoff, assess stable Cedar b6bcfdf29d855c124e79f021dfd43954f3198cef against current Willow/Pine in isolation: report conflicts and run the most relevant shared test, no branch mutation or second full suite. Then qualify a local feasible-step recovery path under exact0.099A reserve and unchanged0.1A owner guard before considering a separately bounded native fit. No cap/window widening or public solver admission.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -371,14 +372,15 @@
         "E_MANUAL_RECOVERY_RECEIVING",
         "E_MATCHED_ORDINARY_LOCAL_RETURN",
         "E_MATCHED_ENDPOINT_FIXED_MAPS",
-        "E_SAVED_PARAMETER_BOUND_AUDIT"
+        "E_SAVED_PARAMETER_BOUND_AUDIT",
+        "E_LOCAL_EXACT_RADIUS_CONTROLS"
       ],
       "last_audit": {
         "date": "2026-12-01",
-        "human_update": 341,
+        "human_update": 342,
         "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4",
         "reviewer": "Linden",
-        "scope": "Saved derivative and cap audit qualified; nonlinear finite recovery and scientific acceptance remain open."
+        "scope": "Local exact-radius arithmetic and refusal controls only; no native recovery or runtime change."
       }
     },
     {
@@ -11543,6 +11545,23 @@
           "size": 69741
         }
       ]
+    },
+    "E_LOCAL_EXACT_RADIUS_CONTROLS": {
+      "kind": "Ignored local radius arithmetic and fake-callback boundary controls",
+      "date": "2026-12-01",
+      "human_update": 342,
+      "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4",
+      "reference": "docs/topostitch-periodic.md#w342--check-exact-radius-constraints-before-native-recovery",
+      "result": "14 mathematical tests and228 saved-state checks pass. All73 radius constraints/105 derivatives checked at two steps:15330 comparisons,maxerror2.97e-8. Safe0.08A rigid translation refused by old axis-box is admitted by radius arithmetic. Actual W341 tiny second-order reserve excursion refuses before callback; geometry targets and separate request/native-call budgets also refuse. Original410 installed files unchanged.",
+      "limitation": "Local private helper and fake callbacks only; zero native force or optimizer calls. Exact radius constraints alone do not make generic SLSQP trials feasible; feasible-step behavior remains required before native recovery. No public API, model export, cap/window change or scientific acceptance.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w342-exact-radius-controls/validation.json",
+          "sha256": "4bdabb3c465debeed0c87571d402f753ea6a4a39dd208ad995906f0f6d082c43",
+          "size": 2197
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -11724,8 +11743,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 341,
-    "next": 342,
+    "current": 342,
+    "next": 343,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -13579,6 +13598,12 @@
       {
         "number": 341,
         "title": "Distinguish conservative parameter limits from the true atom-motion limit",
+        "state": "RECORDED",
+        "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4"
+      },
+      {
+        "number": 342,
+        "title": "Check exact atom-radius constraints before any new native recovery",
         "state": "RECORDED",
         "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4"
       }
