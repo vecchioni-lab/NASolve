@@ -1417,6 +1417,62 @@ clipping the pose nor silently widening the older box is authorized by replay.
 The complete retained-core optimizer and paired scientific comparison remain
 next. A01 is partial and A02 quantitative f″ remains gated.
 
+### Selected-pose motion and restoring native evaluation — 1 December
+
+Methods A1238–A1243 anchor the existing W334 partition at the genuinely selected
+pose: two intact base/C1′ cores and sixty flexible atoms give 192 variables.
+All 779 other atoms remain fixed. The old conservative component box is not
+reused. An explicit original-frame 1.5 Å bound remains; the 3 Å envelope around
+the new reference follows the triangle inequality and only permits coordinate
+construction before that stricter check. A negative control passes this local
+envelope but is refused by the original-frame bound before a native target call.
+
+The private evaluator uses the already witnessed effective weight **9.322659**
+and direct MLHL arrays/core. Each query and restoration calls installed native
+`reset_internals`, prepares geometry at the recorded native stage start, then
+returns to the selected or proposed coordinates. It edits no proxy, count,
+cutoff, weight or chemical target. The selected score **−66.58790150592624**
+and the original 144-entry gradient subset match exactly. The complete native
+240-entry force maps to 192 mixed parameters; independent cold torque,
+translation and flexible-force arithmetic agrees within **2.04e-19**.
+
+Three real target calls test the reference, one 0.0001 Å internal sugar move
+and the reference again. Two additional attempts inject RuntimeError and
+KeyboardInterrupt after coordinate/Fcalc mutation. All five restore exact
+scattering, gradient flags, likelihood-core identity and the full 11,170-term
+geometry inventory. Four bad-domain/budget controls refuse before evaluation.
+The owned Phenix **2.2.1-6174** process completes in **20.01 s**; twenty cold
+checks use no native calls. The existing source guard, registered-image owners
+and process lifecycle remain unchanged. Commands:
+
+```bash
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src "$NASOLVE_ROOT/.venv/bin/python" "$ALDER_RUNNERS/A1242_run_selected_motion_adapter.py"
+python3 "$ALDER_RUNNERS/A1243_review_selected_motion_adapter.py"
+```
+
+This is not an optimizer, scientific improvement or ordinary 192-parameter
+admission. The submitted Cartesian pose undergoes native fractional storage;
+a separately verified representation witness and actual-native-site cap check
+are required before binding Willow W344's exact returned-point contract. Use
+one source-consistent package for its strict motion types. Join equalities and
+signed volumes qualify a returned candidate; they may vary in exploratory calls.
+The complete optimizer and matched diffraction comparison remain open.
+Local evidence is `a01-base-shape-20261201-01/selected-motion-adapter-01/`;
+`selected-motion.html` adds a compact table without copying models or maps.
+Runtime/test pins remain identical to the recorded full-tested `cee8eb42`.
+
+Separately, A1234–A1237 checked Cedar `b6bcfdf29d855c124e79f021dfd43954f3198cef`
+against Alder `b4f2c13b2755d9e7c63720ffefcfc1e32c556d18` in a detached copy.
+Three text overlaps were resolved additively. The shared ordinary registered-
+source forwarding test and its construction/request mutation refusals passed:
+**3 passed, 0 skipped, 11.69 s**, Python 3.11.15 / Gemmi 0.7.5 in Phenix 2.2.1-6174.
+This uses synthetic external-tool fixtures, not a native refinement. The first
+host attempt skipped all three for missing Gemmi and is not passing evidence.
+Exact command, XML, patch and closure are in `a01-cedar-integration-20261201-01/`.
+Candidate tree `f188c719ddaac5687a3b960d0138e32a817741e6` is not an integration
+approval. No branch ref or `run_context.py` changed; the temporary checkout was
+audited and retired. No full suite or scientific inputs were used.
+
 ### Delivery qualification and reproducibility
 
 The coordinated unfiltered gate passes on `cee8eb42`: **15200 passed, 215 skipped, 351 subtests passed in 4294.88s (1:11:34)**.

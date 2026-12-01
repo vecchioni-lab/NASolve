@@ -19,40 +19,32 @@ accommodation are now complete: two opposite 0.10 Å core motions initially add
 reduces these to 1.265/1.221. Direct work changes remain −0.0001344/+0.0001304.
 The sugar attachment recovers, but prescribed Hg contact/donor geometry remains
 unresolved. This closes the small-rotation series; no model or f″ parent is adopted.
-The target/weight audit finds that Phenix selected **5.0** in the original
-fixed-B XYZ run; the last recorded trial was **15.698**, not the selected weight.
-Native geometry is normalized, unlike the raw diagnostic component. A private
-read-only selected-stage reader passes fifteen fake-native checks. A subsequent
-13.46 s no-motion diagnostic now qualifies installed native score assembly:
-six weighted scalar/gradient comparisons agree exactly for all 859 versus the
-selected 80 atoms; sixty coupled-motion direction readbacks agree within
-4.13e-11. Explicit test coefficients are not a selected refinement weight.
-Actual selected-stage capture now follows in one genuine three-iteration native
-XYZ stage: 48 internal DNA atoms move at most 0.06586 Å, while 811 atoms including
-Hg, both cores and all eight join endpoints stay exact. Native effective weight
-**9.322659** and the score/gradient are read at the same selected state. Phenix's
-unchanged gap policy uses one trial; multiple-trial selection remains outside
-this execution. Rwork 0.330517→0.330206 and Rfree 0.340355→0.340504 do not establish
-a better structure. The complete retained-core optimizer remains next. All
-processes are stopped; no full macrocycle, runtime/schema change or adoption.
-Selected-state replay now recovers the complete native geometry inventory,
-score and gradient after preparing the neighbour list at the recorded stage-
-start pose. A fresh list otherwise gives the same raw penalty but one fewer
-term in normalization. No count or weight is edited and no fit is repeated.
-Two coordinates exceed the previous parameter box; new bounds must be anchored
-at the selected pose while retaining the original 1.5 Å physical cap.
-[Methods and limits](metal-ordinary-receiving.md#finite-base-rotation-and-matched-attachment-response--1-december).
-The 153 kB illustrated comparison is
+The completed native target audit, selected-stage capture and geometry-cache
+replay now provide a witnessed score for the next comparison. The genuine
+three-iteration attachment stage selected weight **9.322659** and gave Rwork
+0.330206 / Rfree 0.340504; these do not establish a better structure. Native
+single-trial selection was observed; multiple-trial ambiguity remains outside
+that execution.
+
+The new private motion starts exactly at this selected pose. Three native score
+calls map the 80-atom Cartesian force into 192 intact-core/backbone parameters;
+the selected score and its original 48-atom gradient subset agree exactly.
+Injected errors and interruptions restore coordinates, flags, diffraction and
+the complete 11,170-term geometry context. The original **1.5 Å** cap remains;
+a derived 3 Å envelope around the new anchor is only an arithmetic outer bound.
+Twenty cold checks pass. No new optimizer, accepted model or f″ parent.
+
+**Next:** bind submitted Cartesian points to actual native fractional storage,
+including the physical-cap check on those native points, then combine the
+adapter with Willow's feasible-step helper in one pinned package. Its exact
+point/type contracts remain strict. The eight strand joins and signed volumes
+qualify returned candidates; they are not asserted at every trial. The complete
+optimizer and matched Cartesian/intact-core refinement remain next.
+[Methods and limits](metal-ordinary-receiving.md#selected-pose-motion-and-restoring-native-evaluation--1-december).
+The existing constellation figure remains in
 `ScienceCheckouts/Hazel/2026-12-01_ft-core-sugar/attachment-response.html`;
-it links the earlier coupled geometry figure and derivative table unchanged.
-The 6.7 kB `selected-weight.html` appendix in the same folder records the audit
-and the private reader's qualification limits.
-The 10 kB `native-target.html` table records the completed no-motion check and
-its limits; no earlier report file was changed.
-The 10 kB `selected-stage.html` table adds the genuine stage, exact numbers and
-scope. No original model, maps or f″ parent was selected.
-The 8.2 kB `selected-replay.html` appendix preserves the earlier refusal and
-normalization difference alongside the exact recovered readback.
+`selected-stage.html` records R/B/Q and `selected-motion.html` the latest mechanics.
+Earlier figure and evidence files remain unchanged.
 
 Public AutoRefine dispatch now reproduces the same model, geometry and numerical
 map coefficients in a second unselected child. The 68-case installed dispatch

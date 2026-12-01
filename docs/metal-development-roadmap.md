@@ -143,14 +143,19 @@ The 0.88 MB matched-map checkout is `ScienceCheckouts/Hazel/2026-11-30_ft-starti
    gap policy uses one trial, so multiple-trial selection remains a separate
    scope. Rwork 0.330517→0.330206, Rfree 0.340355→0.340504; no accepted solution.
 
-   **Next bounded step:** qualify the complete retained-core optimizer's source,
-   parameter, constraint, selected-state/cache and exception/restoration contract.
-   Exact selected-state replay now passes after preparing native geometry from
-   the recorded stage-start pose; this preserves its complete neighbour inventory
-   and normalization without altering terms or weights. Reuse that certificate.
-   Re-anchor the new motion at the actual selected pose while retaining the
-   original 1.5 Å physical cap: two previous box components are exceeded. Do not
-   clip the pose or widen the old contract silently.
+   The selected-pose motion adapter now passes three native calls and twenty
+   cold checks. Zero parameters reproduce the selected model, the original
+   1.5 Å cap remains explicit and both injected failures restore the scientific
+   state. Native cache reset/start-pose preparation preserves the witnessed
+   normalization. This is a private evaluator, not an optimizer.
+
+   **Next bounded step:** bind submitted Cartesian points to actual native
+   fractional-storage coordinates and check the physical cap there. Integrate
+   with Willow's W344 feasible-step helper in one pinned package, retaining its
+   exact point/type checks and explicit degree/Å units. Linden owns its local
+   feasible-step proof; avoid a duplicate optimizer. Join lengths and signed
+   volumes qualify returned candidates, not every exploratory objective call.
+   Qualify the complete optimizer and exception/last-accepted-state handoff.
    Then run one common-start/common-witnessed-target comparison of Cartesian
    versus preserved-core motion with the same allowed sugar/flank response.
    Reuse the genuine single-trial receipt; do not rerun it merely for a weight.

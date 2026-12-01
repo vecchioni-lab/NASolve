@@ -18,7 +18,7 @@ original `postmr` checkpoint stays selected.
 The scientific checks below change documentation and private evidence only.
 All **1,167** runtime/test pins remain identical to full-tested `cee8eb42`;
 reuse its recorded full gate and native supplement below. The current documentation-only delivery is recorded in
-`a01-base-shape-20261201-01/selected-state-replay-03/documentation-delivery.json`.
+`a01-base-shape-20261201-01/selected-motion-adapter-01/documentation-delivery.json`.
 Do not rerun scientific fits to test publication or these docs.
 
 ## Current scientific conclusion and next scope
@@ -64,46 +64,33 @@ remain **2.043 Å / 83.63°**, the outward **2.143 Å / 86.60°**; relaxing the
 surroundings does not repair that prescribed metal geometry. The small inward
 gain recovers only about 1.4% of the earlier work-score deficit. Neither is accepted.
 
-The native target/weight audit now distinguishes selected **5.0** from the last
-evaluated **15.698** in the original fixed-B XYZ run. The native scorer restores
-the selected model and refreshes masks/core after the final optimizer callback.
-The retained returned-manager core is a separate state. Native geometry is
-normalized by its live count; raw diagnostic scores cannot be combined with a
-borrowed weight. A private read-only selected-state reader passes **15** fake-
-native checks, with no installed hooks or actual Phenix caller qualification.
+The selected-target boundary is complete: the actual protected native stage
+selected effective weight **9.32265943625** and returned Rwork/Rfree
+**0.330206/0.340504**. Its 48 internal atoms moved at most 0.06586 Å; Hg, both
+cores and strand endpoints stayed fixed. Native policy used one trial. Source
+chemistry and the complete 11,170-term neighbour inventory now replay exactly.
+The earlier selected-versus-last-tried audit and failed cold reconstruction
+remain recorded in the descriptor; do not rerun them.
 
-The next no-motion check now verifies installed native target assembly at the
-same coupled pose: six scalar/gradient comparisons agree exactly for all 859
-versus the selected 80 atoms; sixty readbacks through the 192-parameter motion
-agree within **4.13e-11**. This uses declared test coefficients, not the historical
-selected weight. The native optimizer constructor and selected stage are not
-executed. Reuse this completed boundary rather than repeating its arithmetic.
+A new private motion is anchored at that selected pose, with zero parameters
+reproducing it exactly. Three native calls and twenty cold checks qualify its
+192-parameter score/gradient adapter. The old physical **1.5 Å** bound is checked
+in the original frame; a 3 Å local arithmetic envelope is derived by the triangle
+inequality, not a new physical permission. Native cache reset followed by the
+recorded start-pose preparation gives deterministic geometry. Exception and
+KeyboardInterrupt injections restore scattering, flags, core and inventory.
+No optimizer or candidate is delivered.
 
-The genuine readback is now complete for one protected native XYZ stage. Forty-
-eight internal DNA atoms move at most **0.06586 Å**; Hg, both cores, the eight
-join endpoints and all other atoms (811 total) stay exact. The installed native
-constructor returns its actual selected weight **9.32265943625** and state;
-native scalar and 144-entry gradient agree exactly there. Phenix uses one trial
-because the starting Rfree−Rwork gap is below 0.01, with forced optimization off.
-This does not test multiple-trial ambiguity. Rwork **0.330517→0.330206**, Rfree
-**0.340355→0.340504**; there is no accepted improvement or new f″ parent.
-
-**Next bounded scope:** qualify the complete 192-parameter retained-core
-optimizer and its source, selected-state/cache, constraint and restoration
-contracts before a matched common-start Cartesian/preserved-core comparison.
-Exact selected-state replay now passes after native geometry preparation at its
-recorded starting pose. A cold list had the same raw residual but 11,169 rather
-than 11,170 terms; the recorded-start list restores the complete inventory,
-score and 144 gradients with no fit or manual count correction. Re-anchor the
-next motion bounds at the actual selected pose: two old box components are
-exceeded although the original 1.5 Å physical cap holds. Do not clip the pose
-or silently widen the earlier contract.
-Reuse the real single-trial receipt and completed assembly check. Native masks/
-core refresh in the genuine stage; a historical or newly borrowed scalar alone
-still cannot authenticate another target. Ordinary 3N admission stays unchanged.
-No finer rotation grid or repeated derivative panel. Preserve the unconstrained
-return and source/native error distinction. A01 stays partial; environmental B
-and A02 f″ follow accepted open XYZ/B.
+**Next bounded scope:** qualify the explicit submitted-Cartesian/actual-native
+fractional-storage witness, including actual-site cap and gradient frame, before
+combining this adapter with Willow's W344 feasible-step helper. Use one pinned
+package namespace; do not relax its exact point or type checks. Linden owns the
+mixed-coordinate feasible-step proof. Eight join equalities and signed volumes
+qualify the returned candidate, separately from the physical domain of trial
+calls. Then qualify the complete optimizer and one matched Cartesian/intact-core
+comparison. Ordinary mixed XYZ/B still admits 3N, not this private adapter.
+No finer angle grid or repeated derivative panel; environmental B and A02 f″
+follow accepted open XYZ/B.
 
 ## Evidence and small checkout
 

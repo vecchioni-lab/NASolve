@@ -8,6 +8,16 @@ repository history.
 
 ## [Unreleased]
 
+### Re-anchor intact-base motion at the selected native model
+
+- Qualify a private 192-parameter score adapter at the actual selected pose.
+  Preserve the original 1.5 Å physical cap, witnessed weight and native geometry
+  context. Three target calls and injected exception/interruption checks restore
+  the exact scattering and restraint state; twenty cold checks pass.
+- Record the remaining native-coordinate representation and feasible-step
+  integration gates. No optimizer, accepted model, f″ result, public runtime or
+  schema change. Retain the isolated Cedar compatibility check separately.
+
 ### Reproduce the selected native geometry target
 
 - Record the geometry-cache dependency of exact selected-state replay. Fresh
