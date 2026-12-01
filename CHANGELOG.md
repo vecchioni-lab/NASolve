@@ -8,6 +8,16 @@ repository history.
 
 ## [Unreleased]
 
+### Capture a genuine selected native XYZ stage
+
+- Execute one three-iteration attachment-only Phenix stage with Hg, both base
+  cores, all strand-join endpoints and non-XYZ scattering fixed. Read effective
+  weight 9.322659 from the actual finalized native object and verify its score
+  and gradient at that selected state.
+- Preserve the single-trial policy boundary, exact protection checks, small
+  Rwork/Rfree changes and compact science table. This is not a full macrocycle,
+  retained-core comparison or accepted solution. No runtime/schema migration.
+
 ### Verify native target assembly before retained-base refinement
 
 - Compare the installed Phenix weighted scalar and gradients at one fixed pose

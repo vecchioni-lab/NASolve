@@ -1283,13 +1283,93 @@ gradients, original source references and cold review remain local. A1203/A1204
 publish the **10,054-byte**, two-file `native-target.html` table with eight
 checked links, preserving all sixteen earlier checkout files. No model/map copy.
 
-**Limits and follow-up.** Actual native selected-stage capture, a complete
+**Limits of that no-motion check.** Actual native selected-stage capture, a complete
 192-parameter optimizer and its restoration/exception behavior are still
 unqualified. Reuse this completed assembly check before the next justified
 common-start Cartesian/preserved-core comparison; do not transplant an old
 weight or broaden the ordinary 3N guard. No runtime/test, schema, compatibility
 or migration change, new fit or accepted f″ parent. The 1,167 pins remain at the
 recorded full-tested revision; no full suite is repeated. A01 stays partial.
+
+### Genuine selected-stage receipt with protected cores — 1 December
+
+**Purpose.** Move beyond simulated selection objects and a no-motion target
+test by returning one real installed Phenix XYZ-stage object. This is a new
+attachment-only refinement from the retained coupled pose; it does not repeat
+the old fixed-B run to recover its printed weight.
+
+**Method.** A1207–A1211 reuse authenticated native preparation, both registered
+crystal-phosphate owners, the parallelity kernel and the exact full-precision
+coupled pose. Forty-eight internal sugar/backbone atoms receive ordinary
+Cartesian XYZ parameters. Excluding every endpoint of the eight retained strand
+joins holds those joins exactly. Hg, both base/C1′ cores and all other atoms are
+fixed, as are B/Q/f′/f″. No rounded PDB seed is written. The installed native
+weight generator and `xyz_reciprocal_space.run_all` constructor execute directly,
+without a new selection hook, subclass or replacement force. Native XYZ weight
+optimization remains enabled; forced optimization remains off. The diagnostic
+explicitly uses direct summation, one process, macrocycle index 1 and a bound of
+three XYZ iterations per weight trial; it does not execute a whole macrocycle.
+
+Unlike the preceding frozen-core diagnostics, native masks and target cores
+refresh during this genuine stage. The actual returned object's finalized
+scorer, live weight fields, selected coordinates, indexed observations/Free-R/
+AutoSol HL and selected target are captured together. The same installed
+`compute_target` method is then read at that selected state. Reading its packed
+gradient preserves the actual 48-site selection; the convenience
+`d_target_d_site_cart()` helper would reset all site-gradient flags and is not
+used for this selected-state readback.
+
+| Measure | Starting coupled pose | Selected native state |
+| --- | --- | --- |
+| Rwork | 0.330517255 | 0.330206265 |
+| Rfree | 0.340354584 | 0.340504279 |
+| Hg B (Å²), Q | 72.95, 1.00 | 72.95, 1.00 — fixed |
+| Hg f″ | 0 stored, unmeasured | 0 stored, unmeasured — fixed |
+| Largest change from this start | — | 0.0658593 Å |
+| Protected atoms | 811 | All fractional coordinates exact |
+
+**Selected weight and score.** Native `wx=18.645318872493043`, `wx_scale=0.5`
+and geometry coefficient `w=1` give effective weight **9.322659436246521**.
+The native policy uses a single trial because the starting Rfree−Rwork gap is
+**0.0098373 < 0.01**. No forced sweep or supplied weight is substituted. The
+actual selected-state target is **−66.5879015059**; scalar and 144-entry gradient
+agree exactly with separately evaluated contributions at that same state.
+The live geometry normalization count is **11,170**. Last-evaluated weight stays
+explicitly unobserved; it is not inferred from the selected value or log order.
+
+**Validation and limits.** One complete reciprocal-space stage takes **22.80 s**
+in Phenix **2.2.1-6174**, with **3 iterations / 5 function evaluations**.
+All 1,092 work and 59 free assignments and HL remain exact. Eight joins retain
+their original lengths within **5.27e-12 Å**; all eighteen sugar centres and
+five named-atom phosphate signed volumes survive. Endpoint review verifies the
+declared 0.25 Å new-movement and 1.5 Å original-movement limits; this does not
+claim box constraints on native LBFGS intermediate trials. The original model,
+scattering, refinement flags and callbacks restore, and the owned process stops.
+Diagnostic native masks/core are new evidence, not claimed restored.
+
+Cold review reconstructs the target scalar from captured state, coefficients and
+normalization and checks the retained gradient pair and source/coordinate
+protections without native calls. Raw component gradients were compared during
+execution but are not separately retained for cold recalculation. This qualifies
+the actual single-trial selection scope. Multiple-trial ambiguity and a complete
+192-parameter retained-core optimizer remain unqualified. The small Rwork gain
+with slightly worse Rfree is not scientific acceptance; Rwork remains above 0.30.
+
+Completed commands, with the declared anchors above:
+
+```bash
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src "$NASOLVE_ROOT/.venv/bin/python" "$ALDER_RUNNERS/A1210_run_selected_native_stage.py"
+env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src "$NASOLVE_ROOT/.venv/bin/python" "$ALDER_RUNNERS/A1211_review_selected_native_stage.py"
+```
+
+The private `selected-native-stage-01/` evidence occupies about **3.8 MB**,
+including compressed starting/selected states and geometry inventories. The
+two-file **10,417-byte** `selected-stage.html` checkout has ten checked links and
+preserves all eighteen earlier files. No output model/map, full macrocycle,
+registry change, runtime/schema migration or scientific payload commit. Reuse
+the unchanged 1,167 source/test pins and prior full gate. The next scope is the
+complete retained-core optimizer contract before a matched diffraction
+comparison. A01 stays partial; environmental B and A02 f″ remain gated.
 
 ### Delivery qualification and reproducibility
 

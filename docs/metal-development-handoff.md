@@ -18,7 +18,7 @@ original `postmr` checkpoint stays selected.
 The scientific checks below change documentation and private evidence only.
 All **1,167** runtime/test pins remain identical to full-tested `cee8eb42`;
 reuse its recorded full gate and native supplement below. The current documentation-only delivery is recorded in
-`a01-base-shape-20261201-01/native-target-readback-01/documentation-delivery.json`.
+`a01-base-shape-20261201-01/selected-native-stage-01/documentation-delivery.json`.
 Do not rerun scientific fits to test publication or these docs.
 
 ## Current scientific conclusion and next scope
@@ -79,13 +79,21 @@ agree within **4.13e-11**. This uses declared test coefficients, not the histori
 selected weight. The native optimizer constructor and selected stage are not
 executed. Reuse this completed boundary rather than repeating its arithmetic.
 
-**Next bounded scope:** bind that reader to the actual completed native XYZ
-selection stage, original indexed data/Free-R/HL, selected state and live target/
-weight/normalization context. Reuse the existing lifecycle/source owners. Capture
-a genuine receipt on the next justified common-start Cartesian versus preserved-
-core comparison, not an unchanged rerun just to recover printed weight 5.0.
-Ordinary XYZ/B still lacks a qualified 192-parameter retained-core optimizer;
-the completed target-assembly check does not qualify its complete lifecycle.
+The genuine readback is now complete for one protected native XYZ stage. Forty-
+eight internal DNA atoms move at most **0.06586 Å**; Hg, both cores, the eight
+join endpoints and all other atoms (811 total) stay exact. The installed native
+constructor returns its actual selected weight **9.32265943625** and state;
+native scalar and 144-entry gradient agree exactly there. Phenix uses one trial
+because the starting Rfree−Rwork gap is below 0.01, with forced optimization off.
+This does not test multiple-trial ambiguity. Rwork **0.330517→0.330206**, Rfree
+**0.340355→0.340504**; there is no accepted improvement or new f″ parent.
+
+**Next bounded scope:** qualify the complete 192-parameter retained-core
+optimizer and its source, selected-state/cache, constraint and restoration
+contracts before a matched common-start Cartesian/preserved-core comparison.
+Reuse the real single-trial receipt and completed assembly check. Native masks/
+core refresh in the genuine stage; a historical or newly borrowed scalar alone
+still cannot authenticate another target. Ordinary 3N admission stays unchanged.
 No finer rotation grid or repeated derivative panel. Preserve the unconstrained
 return and source/native error distinction. A01 stays partial; environmental B
 and A02 f″ follow accepted open XYZ/B.
@@ -163,6 +171,16 @@ pullback. Native geometry count is 11,170. No finite-difference grid or fit is
 repeated. The two-file **10,054-byte** `native-target.html` table has **8** checked
 links and preserves all sixteen earlier report files. No new models/maps,
 ordinary admission or genuine selected-stage receipt.
+
+`selected-native-stage-01/` retains A1207–A1213: one **22.80 s** Phenix stage,
+three iterations/five function evaluations, source-bound selected state and
+independent cold review. Both crystal owners, all eighteen sugar centres and
+five additional phosphate signs survive. B/Q/f′/f″ are fixed; original indexed
+data/Free-R/HL stay exact. Native masks/core refresh is retained as new evidence,
+not claimed restored. Original model/flags and callbacks restore; process stops.
+The two-file **10,417-byte** `selected-stage.html` table has **10** checked links
+and preserves all eighteen preceding files. The private experiment is about
+3.8 MB; no output model/maps, full macrocycle or automatic adoption.
 
 ## Validation and evidence
 

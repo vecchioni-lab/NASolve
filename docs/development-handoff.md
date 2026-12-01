@@ -27,8 +27,14 @@ read-only selected-stage reader passes fifteen fake-native checks. A subsequent
 six weighted scalar/gradient comparisons agree exactly for all 859 versus the
 selected 80 atoms; sixty coupled-motion direction readbacks agree within
 4.13e-11. Explicit test coefficients are not a selected refinement weight.
-Actual selected-stage capture and the complete retained-core optimizer remain
-next. All processes are stopped; no new fit, runtime/schema change or adoption.
+Actual selected-stage capture now follows in one genuine three-iteration native
+XYZ stage: 48 internal DNA atoms move at most 0.06586 Å, while 811 atoms including
+Hg, both cores and all eight join endpoints stay exact. Native effective weight
+**9.322659** and the score/gradient are read at the same selected state. Phenix's
+unchanged gap policy uses one trial; multiple-trial selection remains outside
+this execution. Rwork 0.330517→0.330206 and Rfree 0.340355→0.340504 do not establish
+a better structure. The complete retained-core optimizer remains next. All
+processes are stopped; no full macrocycle, runtime/schema change or adoption.
 [Methods and limits](metal-ordinary-receiving.md#finite-base-rotation-and-matched-attachment-response--1-december).
 The 153 kB illustrated comparison is
 `ScienceCheckouts/Hazel/2026-12-01_ft-core-sugar/attachment-response.html`;
@@ -37,6 +43,8 @@ The 6.7 kB `selected-weight.html` appendix in the same folder records the audit
 and the private reader's qualification limits.
 The 10 kB `native-target.html` table records the completed no-motion check and
 its limits; no earlier report file was changed.
+The 10 kB `selected-stage.html` table adds the genuine stage, exact numbers and
+scope. No original model, maps or f″ parent was selected.
 
 Public AutoRefine dispatch now reproduces the same model, geometry and numerical
 map coefficients in a second unselected child. The 68-case installed dispatch

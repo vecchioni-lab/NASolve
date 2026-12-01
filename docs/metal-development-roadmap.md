@@ -136,16 +136,21 @@ The 0.88 MB matched-map checkout is `ScienceCheckouts/Hazel/2026-11-30_ft-starti
    selected weights. The 13.46 s diagnostic calls the installed target method,
    not the optimizer constructor; it is not a selected-stage receipt or a fit.
 
-   **Next bounded step:** bind the reader to the actual completed native XYZ
-   selection stage, its original data/Free-R/HL, selected model, live weights,
-   masks/scales/core and geometry normalization. Reuse the existing source and
-   lifecycle owners. A genuine receipt belongs on the next justified native
-   comparison, not an unchanged rerun to recover the already printed 5.0.
-   Then qualify one common-start/common-witnessed-target comparison of Cartesian
+   A genuine native stage now supplies that missing selection receipt. Forty-
+   eight internal DNA atoms refine for three iterations; Hg, both base cores,
+   all eight join endpoints and other atoms remain fixed. Actual effective
+   weight **9.322659** and selected-state target/gradient agree exactly. Native
+   gap policy uses one trial, so multiple-trial selection remains a separate
+   scope. Rwork 0.330517→0.330206, Rfree 0.340355→0.340504; no accepted solution.
+
+   **Next bounded step:** qualify the complete retained-core optimizer's source,
+   parameter, constraint, selected-state/cache and exception/restoration contract.
+   Then run one common-start/common-witnessed-target comparison of Cartesian
    versus preserved-core motion with the same allowed sugar/flank response.
+   Reuse the genuine single-trial receipt; do not rerun it merely for a weight.
    Current ordinary mixed XYZ/B admits 3N Cartesian parameters, not the coupled
    192-parameter motion; its complete optimizer lifecycle still needs explicit
-   qualification beyond the now-completed target-assembly check.
+   qualification beyond the completed target assembly and selected-stage checks.
    Keep Hg, B/Q/f′/f″, original flags, bounds and component units explicit for
    that first comparison. No borrowed joint weight or relaxed source guard.
 
