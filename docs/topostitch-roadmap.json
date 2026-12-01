@@ -239,7 +239,8 @@
         "W229 prevents automatic expansion of the current interior window; W231 distinguishes crossover connectivity from ordinary stacking. W291 already exposes declared window scope. Do not invent chemical overhangs, relax protected/route guards or add another window inspector.",
         "W325\u2013W335 bind two paired duplex contexts and both crystal joins, then qualify a 73-mobile/789-fixed partition with rigid paired-base/C1 cores and 31 flexible backbone atoms. Exact native forces and local constraint analyses distinguish torsion progress from sugar strain; these are retained in the linked evidence, not repeated experiments. W334 constructs a +5-degree local epsilon seed but worsens donor sugar geometry. W336 supplies one feasible constrained return: epsilon gain survives and the donor angle recovers to 115.7 degrees, with lower total geometry target and all 12 sugar signs retained. It stops at 80 iterations, so no convergence, ordinary refinement or acceptance is claimed.",
         "The detailed earlier progression and numeric controls remain in the evidence entries below and the [preceding S04 ledger](https://github.com/vecchioni-lab/NASolve/blob/0c46c864a47f64eda785862060c3bddeeafa6753/docs/topostitch-roadmap.json). This summary changes navigation, not those scientific results or acceptance gates.",
-        "W338 receives the exact finite return through existing manual REVIEW import; one fresh native interpretation retains all numerical proxy targets and both original image declarations. Original source/history and current selection stay unchanged; no recovery or adoption claim."
+        "W338 receives the exact finite return through existing manual REVIEW import; one fresh native interpretation retains all numerical proxy targets and both original image declarations. Original source/history and current selection stay unchanged; no recovery or adoption claim.",
+        "W339 compares the finite return with an unchanged-parent control after equal ordinary three-cycle recovery. Both retain chemistry inventory and crystal connections; local geometry/R-value tradeoffs remain, with no demonstrated seed advantage or adoption."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -247,7 +248,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "W339: compare unchanged W304 refine-004 and W336 manual-002 in separate preserved run folders, each with three additional ordinary cycles, one CPU, the same original observations/Free assignments and choices, and no automatic selection. Freeze both parent contexts and local seam/pair/stack measurements before execution; compare returned identities, actual target sets, both connections, epsilon/angles/planes and whole-model R values. Stop rather than rerun if interpretation or native receiving reveals a blocker. Respect the shared 5% usage floor for 2026-12-01.",
+      "next_action": "W340: read the saved W339 maps and local geometry without another native fit. Freeze seam, donor-sugar and paired/stacking comparison regions before map inspection; compare both endpoints against each fixed map, retain original Free assignments and distinguish global amplitude scaling from observations. Use the existing inspector, preserve postmr selection and propose the next bounded milestone from spatial evidence, not an automatic weight or candidate sweep.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -365,14 +366,15 @@
         "E_FINITE_TORSION_CONTINUATION",
         "E_FIXED_EPSILON_RECOVERY_DIRECTION",
         "E_CONSTRAINED_LOCAL_RECOVERY",
-        "E_MANUAL_RECOVERY_RECEIVING"
+        "E_MANUAL_RECOVERY_RECEIVING",
+        "E_MATCHED_ORDINARY_LOCAL_RETURN"
       ],
       "last_audit": {
         "date": "2026-12-01",
-        "human_update": 338,
+        "human_update": 339,
         "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4",
-        "reviewer": "Linden; matched recovery design agreed with Rowan",
-        "scope": "Manual REVIEW receiving and actual native target equality; no ordinary refinement or scientific acceptance."
+        "reviewer": "Linden",
+        "scope": "Matched ordinary recovery recorded; general placement and scientific acceptance remain open."
       }
     },
     {
@@ -11486,6 +11488,23 @@
           "size": 43633
         }
       ]
+    },
+    "E_MATCHED_ORDINARY_LOCAL_RETURN": {
+      "kind": "Matched complete ordinary recoveries and cold endpoint comparison",
+      "date": "2026-12-01",
+      "human_update": 339,
+      "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4",
+      "reference": "docs/topostitch-periodic.md#w339--compare-the-local-return-with-equal-ordinary-recovery",
+      "result": "Two complete Phenix2.2.1-6174 three-cycle runs retain862 identities, both active connections,12 sugar signs,1902 filtered observations/124Free and postmr selection. Control Rwork/Rfree0.1827/0.2605 versus seed0.1965/0.2749; D7 epsilon54.6 versus50.1 degrees, original46.3. Seed has shorter image bond and better local sugar/pair geometry. Input I/SIGI/flags match exactly; output F/SIGF differ only by common0.96211683 scale. Same normalized settings and seam target definitions; no demonstrated seed advantage.",
+      "limitation": "Same automatic policy, different numerical XYZ weights; logged choices are not independent live coefficient receipts. No final full monomer-target recapture, map-based acceptance, general repair or adoption. Control caller serialization failure preserved after native success; cold owner readback avoids native repetition.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w339-matched-ordinary-recovery/validation.json",
+          "sha256": "28582b4ffeaeb5c5b84995bca1f71d4a23286baf2c0511a74787cdd13e7562de",
+          "size": 25117
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -13510,8 +13529,8 @@
       {
         "number": 339,
         "title": "Compare unchanged and locally turned models after equal ordinary recovery",
-        "state": "IN_PROGRESS",
-        "code_commit": null
+        "state": "RECORDED",
+        "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4"
       }
     ]
   },

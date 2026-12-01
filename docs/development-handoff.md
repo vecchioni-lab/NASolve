@@ -61,14 +61,23 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**Active W339 — matched ordinary recovery:** compare the unchanged W304
-`refine-004` and W336 `manual-002` in separate preserved run folders. Give each
-three additional ordinary cycles, one CPU, the same original observations/Free
-assignments and refinement choices; leave `postmr` selected. Freeze both parent
-contexts and local geometry before dispatch. Compare returned atom/chemical
-identity, both connections, epsilon and phosphate/sugar angles, pair/stack planes
-and whole-model R values. Do not attribute extra-cycle improvement to construction.
-Respect today's shared **5% weekly-usage floor**; no new native jobs at that floor.
+**W339 matched recovery complete:** both genuine three-cycle children retain all
+862 atoms, both active crystal connections and twelve local sugar signs. The
+unchanged-parent control finishes at Rwork/Rfree **0.1827/0.2605**, versus
+**0.1965/0.2749** for the locally turned model. D7 epsilon is **54.6° versus
+50.1°** (original 46.3°); the turned model has better local bond/sugar geometry.
+Thus the seed has no demonstrated advantage over equal ordinary recovery.
+Identical original intensities/uncertainties/Free flags and 1,902 filtered
+observations/124 Free survive. Written F/SIGF differ by one common scale;
+automatic numerical coordinate weights differ despite identical settings.
+Neither model is adopted; `postmr` stays selected.
+[Exact comparison and limitations](topostitch-periodic.md#w339--compare-the-local-return-with-equal-ordinary-recovery).
+
+**Next W340 — spatial evidence:** freeze seam, donor-sugar and paired/stacking
+regions before reading the saved maps. Compare both endpoints in each fixed map,
+with the same original Free assignments. Reuse the existing inspector; no new
+native fit, candidate sweep or automatic adoption. Today's shared **5% weekly
+usage floor** remains in force.
 
 **W338 receiving complete:** the existing manual import creates an unselected
 `REVIEW` child beneath genuine W304 `refine-004`. All 862 identities and every
@@ -120,12 +129,10 @@ W336 changed no runtime package; W337 now supplies the combined full-suite quali
 W333's angle lock and W335's failed downhill direction remain useful negative
 controls. [Installed arithmetic](topostitch-preview.md#compose-rigid-cores-with-flexible-backbone-coordinates-w331).
 
-**Next:** execute only the predeclared W339 matched recovery. Preserve the W336
-source/seed/return and its iteration-limit/contact costs. Retain each model's
-actual interpreted target set; stop at a more important receiving/chemistry
-blocker rather than launching or repeating refinement. The 5° local result does
-not establish the older 35° useful-repair gate or a larger density-supported repair.
-No new optimizer, window expansion or shared admission helper follows this intake.
+**Next:** complete the read-only W340 map/geometry comparison before any further
+construction. The local 5° result does not establish the older 35° useful-repair
+gate or a larger density-supported repair. Lower local strain and Rfree below
+0.3 are not sufficient for adoption when the matched control fits better.
 
 W315's stopping decision still applies before any new fit: seek discriminating
 spatial density or independent geometry support. Keep both held stacked neighbours,
@@ -215,6 +222,8 @@ Use **NASolve** as the local anchor for `branch-artifacts/willow/` and the share
 GitHub workspace as the anchor for **ScienceCheckouts**. These ignored artifacts
 remain local; this handoff is not permission to publish models or observations.
 
+- W339 matched ordinary recovery: `w339-matched-ordinary-recovery/validation.json`;
+  two complete three-cycle runs, mixed geometry/diffraction outcome, no adoption.
 - W338 manual receiving: `w338-manual-review-receiving/validation.json`;
   one fresh native interpretation, exact targets, unselected review child.
 - W337 software qualification: `w337-main-integration/validation.json`;

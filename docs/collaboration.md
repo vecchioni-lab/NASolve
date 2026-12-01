@@ -13,6 +13,10 @@ needed; put implementation names, schemas and exact commands in supporting detai
 Use the same language for the maintained roadmap. Keep precise scientific limits:
 "Phenix can read these restraints" does not mean "this model refined correctly."
 
+Round external scientific reports to useful precision: for example, 46.3° or
+46.26° rather than a calculator-length torsion. Preserve full precision in machine
+evidence and numerical constraints; decimal places alone do not establish accuracy.
+
 Keep one current queue and a short current handoff. Replace superseded status
 instead of adding another milestone diary. Link immutable Git history or the
 existing evidence ledger for older results; do not duplicate those records.

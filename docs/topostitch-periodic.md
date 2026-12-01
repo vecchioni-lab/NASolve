@@ -18236,3 +18236,91 @@ not a search across many candidates or new Free-R-based optimization.
 working dataset and the completed 8-test roadmap check (0.07 s); the original
 269-file dataset remains unchanged. Roadmap synchronization and `git diff --check`
 pass. No jobs remain active at W338 closure.
+
+
+## W339 — Compare the local return with equal ordinary recovery
+
+**Question and method, 1 December 2026.** Does the W336 locally turned model add
+benefit beyond another ordinary refinement of its unchanged W304 parent? Two
+separate copies of the preserved W338 run receive three additional complete
+Phenix **2.2.1-6174** cycles each, one CPU, from `refine-004` and `manual-002`.
+Original data, Free assignments, inherited restraints and normalized parameters
+are identical. The qualified W337 installed runtime is unchanged. Both outputs
+are distinct `refine-005` REVIEW children in their own runs; `postmr` remains
+selected. Criteria and local measurements were frozen before dispatch.
+
+| Measurement | Original W304 | Control after 3 cycles | Turned model after 3 cycles |
+| --- | ---: | ---: | ---: |
+| Rwork / Rfree | 0.1891 / 0.2660 | 0.1827 / 0.2605 | 0.1965 / 0.2749 |
+| D7 epsilon | 46.3° | 54.6° | 50.1° |
+| D7–C8 image O3′–P | 1.641 Å | 1.640 Å | 1.629 Å |
+| D7 O3′–C3′–C2′ angle | 115.7° | 116.8° | 115.8° |
+| B7–B1 image O3′–P | 1.656 Å | 1.678 Å | 1.653 Å |
+| A16/D7 pair-plane angle | 13.8° | 15.5° | 14.6° |
+| A8/C8 pair-plane angle | 12.0° | 14.1° | 12.8° |
+| Reported bond RMS | — | 0.071 Å | 0.068 Å |
+| Reported angle RMS | — | 4.274° | 3.931° |
+| Clashscore | — | 56.1 | 57.59 |
+
+The finite seed started at approximately 51.2° after PDB rounding. Its remaining
+local gain is not a demonstrated recovery advantage: the unchanged control moves
+farther and finishes with lower R values. The turned endpoint retains better
+local donor geometry, shorter image bonds and smaller pair-plane angles than the
+control. Both remain structurally imperfect; these modest statistical differences
+are an invitation to inspect density and geometry, not an automatic rejection or
+success claim. This is a **local epsilon**, not whole-helix twist.
+
+**Fair comparison and limits.** All 862 atom identities, twelve local signed sugar
+centres and both registered native image groups survive. Complete gradient calls
+per group are 1,460 control and 1,426 turned. Saved native seam target definitions
+match. W338 established identical starting monomer proxies; W339 does not claim a
+fresh complete final monomer-target recapture. Log-reported selected XYZ weights
+are 81.479/10/10 and 57/10/6, respectively; the identical automatic policy is not
+identical numerical weighting. These log entries are not an independent receipt
+of live selected coefficients. The common target sequence is LS then ML then ML.
+No numerical weight sweep follows this result.
+
+Both written outputs contain the same **1,902 finite filtered observations and
+124 Free reflections**, matching the preceding written W304 subset. Native
+receipts separately record 1,909 initial reflections and seven removed work
+reflections; none of the 124 Free reflections are removed. Raw input has 2,845
+HKLs/179 flag-zero rows; those counts must not be conflated. HKL-aligned written
+I-obs, SIGI-obs and Free assignments are exactly identical between arms, including
+missing-value masks. F-obs-filtered and SIGF-obs-filtered differ only by a common
+turned/control scale **0.96211683**, maximum relative ratio residual 1.15e-7.
+This is an output amplitude-scale difference, not different observations.
+
+**Evidence and failure preservation.** Under the NASolve anchor,
+`branch-artifacts/willow/w339-matched-ordinary-recovery/validation.json` binds
+criteria, both starting/final models, reports, registers, numerical observations,
+retained native seam evidence and the cold comparison producer. All original
+source files and earlier checkpoint records remain unchanged. The control native
+run succeeded, then the local caller failed serializing a `Path` to JSON. Its
+partial `control/refinement.json` and failure log remain untouched; authoritative
+owner output was cold-read into `control/completed-readback.json`, without another
+native execution. The local caller was corrected before the turned run, preserving
+the original driver and proving the native dispatch expression unchanged. The
+turned caller and both native executions complete successfully.
+
+Local runners are `branch-artifacts/willow/runners/w339_matched_recovery.py`,
+`w339_launch.py`, `w339_dispatch_check.py` and `w339_compare.py`. Process receipts
+bind exact commands, package/criteria hashes and pre-dispatch usage. The cold audit
+command is `PYTHONDONTWRITEBYTECODE=1 /private/tmp/linden-w322/env/bin/python
+branch-artifacts/willow/runners/w339_compare.py --nasolve-anchor <NASolve>`;
+it reads completed results only. Native jobs are finished; no repetition is needed.
+Scientific payloads and local producers remain excluded from Git. Runtime/schema
+and installation are unchanged; last full-tested runtime remains
+`42a0d43f40ce24fef28c75f8625c34be8f08c5d4` (15,083 tests, 18 skips, 330 subtests).
+
+**Next gate.** Freeze seam/sugar/pair/stack regions before opening the saved maps,
+then compare both endpoint models against each fixed map using the existing
+inspector. Retain the original Free set and distinguish density support from
+better restraint geometry. No new native fit or adopted child is authorized by
+this comparison alone; larger motion and the 35° useful-repair gate remain open.
+
+Documentation validation: all **8 roadmap tests pass (0.07 s)** with
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src /private/tmp/linden-w322/env/bin/python
+-m pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py
+--basetemp=/private/tmp/linden-w339-docs`. Roadmap synchronization and
+`git diff --check` pass. Local `closure.json` records this scope; no repeated
+full suite, install build or native job follows a documentation-only closure.

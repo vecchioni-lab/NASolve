@@ -56,8 +56,13 @@ to check support for a particular modification. [Chemistry capability table](cif
 - **W338 manual receiving:** the finite returned model is now an unselected
   review child of its genuine refined parent. Fresh Phenix interpretation retains
   all 3,649 numerical proxy parameters and both image declarations; original
-  coordinates/history remain intact. Matched ordinary recovery is next.
+  coordinates/history remain intact.
   [Method and limits](topostitch-periodic.md#w338--receive-the-return-with-unchanged-numerical-restraints).
+- **W339 matched recovery:** equal three-cycle refinement preserves both crystal
+  joins and all atoms. The local seed improves some geometry, while the unchanged
+  control has lower R values and greater epsilon advance. Saved-map comparison
+  is next; neither model is adopted.
+  [Comparison and limits](topostitch-periodic.md#w339--compare-the-local-return-with-equal-ordinary-recovery).
 - **Connection-scheme inspection:** W321 detects cross-edge atom-image aliases
   in an explicitly chosen set. Physical molecular identity and selection remain
   open. [Method and limits](topostitch-periodic.md#explicit-multi-edge-image-audit-w321).
