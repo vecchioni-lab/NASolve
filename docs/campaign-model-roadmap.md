@@ -760,6 +760,73 @@ A successful upstream artifact may be shared only when scientifically compatible
 
 ## NAPrep handoff and collection hierarchy
 
+### Pilot readiness audit — 1 December 2026
+
+**Recommendation:** start a small, varied pilot on published main
+`bbe2cc60b2ba37ff136a155fa3aa27879f85058d`. No Pine/Willow integration is a
+prerequisite. Pine has no commits ahead of that main. Willow's deformation and
+ASU-cut work remains experimental; its offline density inspector is a possible
+later inspection-only extraction, not an import or automated-repair requirement.
+This is a source/history audit, not a new campaign, native-capacity test or merge.
+
+Published main already freezes prepared nonstandard PDB models and explicit
+chain-labelled targets in schema-2 campaigns, runs one selected candidate per
+dataset sequentially, and resumes verified checkpoints while isolating blockers.
+Existing nonstandard/mixed-route tests exercise frozen inputs and relocation with
+simulated external tools. They do not establish 200-dataset native throughput.
+
+Before preparing the full collection, check one actual NAPrep export against
+these executable boundaries:
+
+- Use real direct-child dataset directories. Each currently needs a reflection
+  MTZ, matching `Data_1*.cif` and literal `summary.html`. A STARANISO PDF alone
+  is not accepted. Nested processing groups and parent-model inheritance are
+  planned; inputs escaping their dataset anchor through symlinks are refused.
+- Explicitly choose one dataset-contained PDB, set `mode = nonstandard` for a
+  non-W construct, and supply the independent design target through `[sequences]`
+  or a chain-labelled FASTA/text file. Coordinate mmCIF and sequence-free trust
+  mode remain planned. Preserve original AlphaFold output, conversion mapping,
+  provider/version and confidence provenance upstream; no automatic confidence/
+  B-field treatment was found in the reviewed runtime.
+- Review chain IDs, full target coverage, lengths, chemistry and termini. Current
+  preflight checks supplied chain targets against the model; `DISCOVERED` is not
+  proof of complete construct coverage or a solved structure. Chain splitting,
+  unusual cuts and multiplicity must not be silently inferred.
+- Nonstandard mode bypasses the W-specific H3/R3/P1 assessment. Phaser defaults
+  to **one copy of the supplied ensemble** and model RMSD 1 Å. This is not
+  general space-group/copy-count inference. Review the intended search unit and
+  symmetry for each unusual case before execution.
+- The published sticky-end inspector compares declared ends and crystal images
+  without moving atoms. Model-bound end/registration declarations are required;
+  neither automatic stitching nor operational Scout registration follows from
+  importing a design. Keep those difficult cases as explicit review outcomes.
+
+Sources at the audited main revision:
+[discovery/model/sequence input](https://github.com/vecchioni-lab/NASolve/blob/bbe2cc60b2ba37ff136a155fa3aa27879f85058d/src/nasolve/automr_input.py),
+[campaign freezing](https://github.com/vecchioni-lab/NASolve/blob/bbe2cc60b2ba37ff136a155fa3aa27879f85058d/src/nasolve/campaigns.py),
+[preflight](https://github.com/vecchioni-lab/NASolve/blob/bbe2cc60b2ba37ff136a155fa3aa27879f85058d/src/nasolve/automr.py),
+[Phaser copy policy](https://github.com/vecchioni-lab/NASolve/blob/bbe2cc60b2ba37ff136a155fa3aa27879f85058d/src/nasolve/phaser.py),
+[inspector](https://github.com/vecchioni-lab/NASolve/blob/bbe2cc60b2ba37ff136a155fa3aa27879f85058d/src/nasolve/topostitch_inspect.py),
+and [simulated campaign controls](https://github.com/vecchioni-lab/NASolve/blob/bbe2cc60b2ba37ff136a155fa3aa27879f85058d/tests/test_campaign_pipeline.py).
+
+**Prior work, not a ready merge:** Ginkgo commit
+[`f3cfa902`](https://github.com/vecchioni-lab/NASolve/commit/f3cfa902f51fff28b11a5c2274ed414a47c5cc17)
+already makes CIF/summary optional and reads symmetry/wavelength from MTZ headers.
+It is absent from main/Pine/Willow. Its recorded validation used simulated Phenix
+and reported 589 tests with four pre-existing failures. If companion metadata
+blocks the pilot, review/rebase this existing work against current frozen-input,
+report and AutoSol consumers; do not reimplement it or assume it is qualified now.
+
+No actual NAPrep repository/export was available in this audit. The stable optional
+handoff below remains planned. Request one representative export, preserve
+`design → sample → collection → processing` identities and original observations/
+Free-R, and translate explicitly to the supported dataset inputs. Do not treat
+arbitrary NAPrep JSON as a NASolve manifest. A few pilot members should cover a
+known W control, an AlphaFold/nonstandard model, unusual symmetry and an end/cut
+review case. Inventory the full collection separately; measure pilot storage,
+runtime and inspection burden before launching the remaining datasets.
+
+
 NAPrep is a separate upstream design/data-management package, analogous in
 separation to NARestraints. It may reconcile laboratory experiment-facing
 records into curated dataset folders/manifests without rewriting the raw

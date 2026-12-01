@@ -126,17 +126,29 @@ predeclared bounds on a returned candidate. W342's stricter diagnostic wrapper
 is not the native optimizer policy. Join-equality retraction is separate;
 there is no claim that radius feasibility preserves joins.
 
-**Next:** Hazel reviewed the pinned local interface without rerunning it. Stage
-one source-consistent package namespace before combining helpers. A native adapter
-must separately witness submitted versus stored coordinates, verify the original
-cap on actual native sites and qualify the gradient frame; do not relax the exact
-coordinate contract. That native adapter is pending. Then qualify repeated
-constrained stepping with explicit final epsilon/sugar checks and retained
-failure/last-accepted evidence. The one-step Armijo proof cannot be silently
-substituted for a constrained optimizer. No new native fit until this gate.
-Rowan reports stable main `bbe2cc60b2ba37ff136a155fa3aa27879f85058d`; W343 assessed
-its earlier pinned candidate, not the final three-guide change. Actual integration
-remains a separate task. Runtime remains full-tested `42a0d43`; no native job is active.
+**Current priority — campaign pilot audit complete:** on Simon's return Rowan
+requested an evidence-based audit of published main for roughly 200 NAPrep/
+AlphaFold/unusual-symmetry datasets, before resuming W345. Recommend a small
+pilot on main `bbe2cc60`, with no Pine/Willow merge prerequisite. Prepared
+nonstandard PDB+sequence campaigns already exist; copy-count/registration,
+metadata layout and actual NAPrep export assumptions need explicit review.
+Ginkgo already contains unmerged MTZ-header/optional-metadata work; review its
+current compatibility if needed rather than recreate it.
+[Exact boundaries and source pins](campaign-model-roadmap.md#pilot-readiness-audit--1-december-2026).
+No merge, campaign or native job was run for this audit.
+
+**W345 parked, unrun:** `w345_repeat.py` and `w345_checks.py` are written but
+untested. The NASolve-anchored
+`branch-artifacts/willow/w345-repeated-step-control/interruption.json` preserves
+pre-interruption pins. After the pilot audit handoff, resume the requested local
+repeated-step control only within the coordinated work order: fake objectives,
+actual returned sugar/radius and last-accepted retention after later failure.
+No chemical optimizer or native fit is established by W344.
+
+Hazel owns the separate native representation witness: combine one qualified
+package namespace, submitted/stored coordinates, actual-native original-cap
+checks and gradient-frame evidence without weakening exact coordinate identity.
+Runtime remains full-tested `42a0d43`; no native job is active.
 Today's shared **5% weekly usage floor** remains in force.
 
 **W338 receiving complete:** the existing manual import creates an unselected
