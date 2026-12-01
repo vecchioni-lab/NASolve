@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- `nasolve cif-doctor profile --carbon-bridges` identifies branched
+  2′,4′ carbon-bridged sugars from the source bonds. It reports the terminal
+  bond order and declared hand. A locked-sugar request for such a component
+  explains why its placement still needs qualification.
+
 - Reopening a whole-sugar preparation now reports both NumPy versions when
   the coordinates and all other recorded measurements reproduce exactly and
   only the library version differs.

@@ -164,6 +164,12 @@ def plan_sugar_sources(site, code, host_code, configured, phenix, store, data_ro
               'Pairing-edge construction requires a source-proven N-linked uracil-like host and C-linked target')
     else:
         profile = inspect_attachment_profile(target.path, code, workbook=workbook)
+        if placement_policy == MODEL_BASE_POLICY_ID and profile['topology_status'] == 'NO_MATCH':
+            diagnostic = inspect_attachment_profile(target.path, code, workbook=workbook, carbon_bridges=True)
+            if bridge := diagnostic.get('carbon_bridge'):
+                raise ValueError(f"{site} {code} has a 2′,4′ carbon bridge with a "
+                                 f"{bridge['branch_order'].lower()} bond to {bridge['branch_atom']}. "
+                                 "Its placement and both strand bonds still require a qualified construction method.")
         _need(placement_policy == MODEL_BASE_POLICY_ID and profile['topology_status'] == 'MATCH'
               and profile['matched_profile'] == _LOCKED,
               'Selected mutation lacks a source-declared 2′-O,4′-C bridged furanose')

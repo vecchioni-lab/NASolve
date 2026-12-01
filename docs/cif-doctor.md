@@ -6764,6 +6764,19 @@ means it needs review. Exit 1 means an input could not be used.
 
 ### Source attachment topology and ports (C106)
 
+`nasolve cif-doctor profile SOURCE.cif --code CODE --workbook Ligands.xlsx --carbon-bridges`
+examines a sugar whose ring C2′ and C4′ are connected through two additional
+carbon atoms. A terminal carbon branches from the bridge atom closest to C2′.
+Cedar reads the bonds, counts heavy neighbors and uses the workbook to locate
+the base. The output gives the four-atom bridge path, the terminal bond order,
+the declared stereochemistry at the branch, and its terminal hydrogens. The
+URX source declares a single bond, an R centre and three terminal hydrogens.
+The related UVX source declares a double bond and two terminal hydrogens.
+Renaming every atom preserves each result. The original profile policy still
+reopens earlier records. Checked PostMR explains when these bridges need a
+qualified placement. Their bond geometry, pairing and fit to the flanking
+strands must be tested on a particular scaffold. [Mixed-scaffold measurements](cif-doctor-completion-queue.md#q07--one-mixed-scaffold-ordinary-acceptance-run).
+
 Use `--check-at-pair` to inspect a proposed canonical pair to adenine. Cedar
 looks for a neutral six-membered dioxopyrimidine with one ring double bond,
 two terminal carbonyls and an explicit N–H donor. The carbonyl across the
