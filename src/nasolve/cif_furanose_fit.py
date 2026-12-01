@@ -73,8 +73,9 @@ def read_furanose_fit_inputs(run_directory, *, attempt_number):
 
 def fit_inputs_from_checked(checked, exact):
     """Read the inputs and parent geometry from one authenticated preparation."""
+    from .postmr_furanose import pending_sugar
     construction = exact.get('construction_inputs') or {}
-    sugar = construction.get('furanose_substitution') or {}
+    sugar = pending_sugar(construction)
     folders = {'readyset_checked_model':'endpoint', 'readyset_ordered_checked_model':'endpoint',
                'verified_parent_runtime':'baseline'}
     _need(sugar.get('unfitted_pairing_edge_seed') is True and exact.get('continuation') is not None

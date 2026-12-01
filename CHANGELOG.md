@@ -8,6 +8,44 @@ repository history.
 
 ## [Unreleased]
 
+- Reopening a whole-sugar preparation now reports both NumPy versions when
+  the coordinates and all other recorded measurements reproduce exactly and
+  only the library version differs.
+
+- Checked PostMR can construct several internal sugars in order on a single
+  mutation card. Repeat `--locked-sugar-site` for locked sites. Source-selected
+  preparation can also fit one C-linked sugar after those sites. Each build
+  records the whole model it received and passed on. A site-specific sulfur
+  declaration follows the sugar steps. Fresh PostMR commands accept a local
+  chemical resource directory through `--data-root`.
+
+- `cif-doctor build-phosphate-arm` can build a five-atom starting alternative
+  for a phosphate next to a modified sugar. The original model supplies OP1
+  and OP2. A measured junction supplies the starting backbone conformation.
+  The output records both inputs and the bonds and angles for local fitting.
+
+- Comparing two phosphate oxygen orders now reports how far OP1 and OP2
+  differ after aligning the local O3′–P–O5′ backbone directions.
+
+- `cif-doctor phosphate-image --all-phosphate-angles` measures all six
+  O–P–O angles at a named ordinary phosphate, including beside modified
+  residues. A supplied Phenix GEO or a checkpoint's final GEO gives the
+  printed targets, widths and weights for the rows that match the written
+  positions and crystal image. The same inspection reports C3′–O3′–P and
+  P–O5′–C5′ separately, so strain where the phosphate meets either sugar is
+  visible. Missing evidence is reported for each angle.
+
+- Checked PostMR now initializes a newly constructed locked sugar from the
+  original site's median isotropic B when exact base-atom transfer is
+  unavailable. The median requires a complete, fully occupied host and a
+  complete replacement. The seed records the decision and can be reopened
+  alongside earlier construction records.
+
+- `nasolve cif-doctor catalogue --oxygen-phosphates` reads the carbon-linked,
+  departing and retained oxygens of an isolated phosphate from the selected
+  source’s primary atom IDs, bonds, formal charges, hydrogens and leaving
+  flags. It reports colliding alternate names and unresolved chemistry.
+
 - Reopening a checked ReadySet continuation qualifies its starting model and
   restraints once per read. Each subsequent comparison verifies the same
   manifest, evidence archive and selected files against that qualification.
@@ -50,6 +88,10 @@ repository history.
 - The deposition-link and sulfur-link readers accept either spelling of the
   connection's alternate-conformer field. Conflicting identifiers now produce
   an explicit input error.
+- CIF Doctor can compare the written order of OP1 and OP2 at two explicitly
+  named phosphate junctions. Each model supplies its own O3′ crystal image.
+  The read-only report includes both signed determinants and their coordinate
+  rounding bounds, with ambiguous or unsupported junctions marked for review.
 
 ## [0.2.0] - 2026-11-28
 

@@ -387,18 +387,25 @@ def _configuration(inputs, controls, limits, maximum, *, qualify_no_repair=False
                   and [[_read(p) for p in pair] for pair in active['links']] ==
                       [[_read(p) for p in pair] for pair in recipe['links']],
                   'Construction and numerical preparation use different phosphorothioate chemistry')
-        if 'furanose_substitution' in bound:
-            substitution = bound['furanose_substitution']
-            code = substitution['code']
+        from .postmr_furanose import construction_sugars
+        sugars_by_code = {}
+        for substitution in construction_sugars(bound):
+            sugars_by_code.setdefault(substitution['code'], []).append(substitution)
+        for code, substitutions in sugars_by_code.items():
             site = controls['sites'].get(code, {})
             reaction = _furanose_inputs(inputs, site).get('furanose_reaction')
             retained_path = site.get('retained')
+            contexts = {s['context']['site']: s['context'] for s in substitutions}
             _need(retained_path == 'retained/'+code and reaction is not None
-                  and reaction['contexts'] == [substitution['context']]
-                  and _read(reaction['workbook']) == _read(substitution['workbook'])
-                  and substitution['snapshot']['manifest']['consumer'] == controls['consumer']
-                  and substitution['snapshot']['manifest']['request']['source_authority'] == selected['sources'][code]['source_authority']
-                  and resolve_dictionary_snapshot(inputs/retained_path)['manifest'] == substitution['snapshot']['manifest'],
+                  and len(contexts) == len(substitutions) == len(reaction['contexts'])
+                  and {c['site']: c for c in reaction['contexts']} == contexts,
+                  'Prepared furanose chemistry differs from its constructed component, ports or qualified dictionary')
+            snapshot = resolve_dictionary_snapshot(inputs/retained_path)['manifest']
+            workbook = _read(reaction['workbook'])
+            _need(snapshot['consumer'] == controls['consumer']
+                  and snapshot['request']['source_authority'] == selected['sources'][code]['source_authority']
+                  and all(s['snapshot']['manifest'] == snapshot and _read(s['workbook']) == workbook
+                          for s in substitutions),
                   'Prepared furanose chemistry differs from its constructed component, ports or qualified dictionary')
         reference = dict(anchor=ANCHOR,path='inputs/construction',policy_id=bound['report']['policy_id'])
         _need(construction_inputs == reference, 'Invalid construction lineage reference')

@@ -26,6 +26,7 @@ from .cif_base_displacement import (POLICY_ID as BASE_B_POLICY, SITE_MEDIAN_POLI
 POLICY_ID = 'cif-graph-furanose-bounded-bridge-seed-v1'
 BASE_B_SEED_POLICY = 'cif-graph-furanose-bounded-bridge-seed-v2'
 SITE_B_SEED_POLICY = 'cif-graph-furanose-bounded-bridge-seed-v3'
+BASE_OR_SITE_B_SEED_POLICY = 'cif-graph-furanose-bounded-bridge-seed-v4'
 _FILES = {'config.json', 'model.pdb', 'seed.json'}
 
 
@@ -55,8 +56,7 @@ def phosphate_arm_rotors(roles, graph, bonds, *, leaving_atom):
 def _seed(control, config):
     if (set(config)-{'base_b_policy', 'site_b_policy'} != {'endpoint_weight', 'max_base_displacement'}
             or ('base_b_policy' in config and config['base_b_policy'] != BASE_B_POLICY)
-            or ('site_b_policy' in config and
-                (config['site_b_policy'] != SITE_MEDIAN_POLICY or 'base_b_policy' in config))):
+            or ('site_b_policy' in config and config['site_b_policy'] != SITE_MEDIAN_POLICY)):
         raise ValueError('Require explicit endpoint weight and base displacement limit')
     for key, maximum in [('endpoint_weight', 1000), ('max_base_displacement', 5)]:
         value = config[key]
@@ -164,22 +164,25 @@ def _seed(control, config):
         model, report['base_displacement'] = inherit_base_displacement(host_profile,profile,
             _values(control/'host.cif',host_code),_values(control/'source.cif',code),
             (control/'frame.pdb').read_text(),model,selected)
-    elif 'site_b_policy' in config:
-        if placement['alignment'] != 'CANONICAL_URACIL_EDGE':
-            raise ValueError('Site-median B requires a verified change of glycosidic attachment')
-        report['policy_id'] = SITE_B_SEED_POLICY
-        model, report['site_displacement'] = initialize_replacement_displacement(
-            (control/'frame.pdb').read_text(), model, selected, host_code=host_code, target_code=code,
-            host_values=_values(control/'host.cif', host_code), host_roles=host,
-            target_elements={n: elements[n] for n in retained}, initial_b=placement['selected_b_factor'])
+    if 'site_b_policy' in config:
+        fallback = 'base_b_policy' in config
+        alignment = 'NAR_BASE_FRAME' if fallback else 'CANONICAL_URACIL_EDGE'
+        if placement['alignment'] != alignment:
+            raise ValueError('Site-median B requires the corresponding verified base alignment')
+        report['policy_id'] = BASE_OR_SITE_B_SEED_POLICY if fallback else SITE_B_SEED_POLICY
+        if not fallback or report['base_displacement']['status'] == 'RETAINED_SEED':
+            model, report['site_displacement'] = initialize_replacement_displacement(
+                (control/'frame.pdb').read_text(), model, selected, host_code=host_code, target_code=code,
+                host_values=_values(control/'host.cif', host_code), host_roles=host,
+                target_elements={n: elements[n] for n in retained}, initial_b=placement['selected_b_factor'])
     return report, model
 
 
 def prepare_furanose_bridge_seed(placement, output, *, endpoint_weight, max_base_displacement,
-                                 inherit_equivalent_base_b=False):
+                                 inherit_equivalent_base_b=False, fallback_to_host_median=False):
     """Freeze a bounded seed. A changed C/N pairing frame uses a full-occupancy host median B.
 
-    Explicit equivalent-base transfer retains its atom-by-atom correspondence policy.
+    A base-frame placement can try the full-site median when exact base correspondence fails.
     """
     control = _path(placement, directory=True); out = Path(output).expanduser().absolute()
     if out.exists() or out.is_symlink():raise FileExistsError(out)
@@ -188,8 +191,12 @@ def prepare_furanose_bridge_seed(placement, output, *, endpoint_weight, max_base
     config = {'endpoint_weight':endpoint_weight, 'max_base_displacement':max_base_displacement}
     if type(inherit_equivalent_base_b) is not bool:
         raise ValueError('Require a boolean choice for equivalent-base starting displacement')
+    if type(fallback_to_host_median) is not bool or (fallback_to_host_median and not inherit_equivalent_base_b):
+        raise ValueError('The host-median fallback requires equivalent-base transfer first')
     if inherit_equivalent_base_b:
         config['base_b_policy'] = BASE_B_POLICY
+        if fallback_to_host_median:
+            config['site_b_policy'] = SITE_MEDIAN_POLICY
     elif _load(control/'placement.json').get('alignment') == 'CANONICAL_URACIL_EDGE':
         config['site_b_policy'] = SITE_MEDIAN_POLICY
     before = {p:p.read_bytes() for p in control.rglob('*') if p.is_file()}
@@ -219,12 +226,20 @@ def read_furanose_bridge_seed(directory):
         raise ValueError('Unexpected or missing seed package file')
     r = _load(root/'receipt.json')
     if (set(r) != {'schema_version', 'policy_id', 'files'} or type(r['schema_version']) is not int
-            or r['schema_version']!=1 or r['policy_id'] not in (POLICY_ID,BASE_B_SEED_POLICY,SITE_B_SEED_POLICY) or set(r['files'])!=expected-{'receipt.json'}
+            or r['schema_version']!=1 or r['policy_id'] not in (POLICY_ID,BASE_B_SEED_POLICY,SITE_B_SEED_POLICY,BASE_OR_SITE_B_SEED_POLICY)
+            or set(r['files'])!=expected-{'receipt.json'}
             or any(_digest(root/name)!=value for name,value in r['files'].items())):
         raise ValueError('Invalid seed receipt or checksum')
     report, model = _seed(root/'placement', _load(root/'config.json'))
-    if (r['policy_id']!=report['policy_id'] or report!=_load(root/'seed.json')
-            or model.encode()!=(root/'model.pdb').read_bytes() or any(p.read_bytes()!=b for p,b in before.items())):
+    saved = _load(root/'seed.json')
+    if (r['policy_id'] != report['policy_id'] or model.encode() != before[root/'model.pdb']
+            or any(p.read_bytes() != b for p, b in before.items())):
+        raise ValueError('Stored seed differs from fresh derivation')
+    if saved != report:
+        if (isinstance(saved, dict) and isinstance(saved.get('numpy_version'), str)
+                and {**saved, 'numpy_version': report['numpy_version']} == report):
+            raise ValueError(f"Stored sugar coordinates match. The seed was recorded with NumPy {saved['numpy_version']}. "
+                             f"This read used NumPy {report['numpy_version']}. Reopen with the recorded version.")
         raise ValueError('Stored seed differs from fresh derivation')
     return report
 

@@ -118,9 +118,10 @@ def initialize_ordinary_postmr_request(run_directory, phenix: PhenixInstallation
     host dictionary and NARestraints workbook before the restraint builder runs.
     A C-linked uracil on a methyl-ether ribose requires source-selected generation
     and its two observed native pucker tables. Its unfitted seed is diagnostic.
-    Alternatively, locked_sugar_site reads that site's target from the frozen
-    run. After PostMR has reserved its directory, its usual isolated acquisition
-    owner reuses or qualifies the original component before Coot runs.
+    locked_sugar_site reads one or more targets in order from the frozen run.
+    After PostMR reserves its directory, each isolated acquisition reuses or
+    qualifies its original component before Coot runs. One C-linked sugar may
+    follow the locked sites when the source-selected policy requires a local fit.
     """
     from .postmr import _prepare_postmr
     bond_discovery_fields(automatic_bond_targets,bond_targets)
@@ -142,26 +143,32 @@ def initialize_ordinary_postmr_request(run_directory, phenix: PhenixInstallation
     configured = configure_dictionary_engine(phenix,expected_dialect=expected_dialect,**options)
     construction = (None if frozen_sources is None and construction_choices is None else
                     _read_construction_inputs(frozen_sources, construction_choices, configured.consumer))
-    furanose = None
+    sugars = []
+    locked_sites = ()
     def select_missing_parent(missing):
-        nonlocal furanose
         from .cif_dictionary_store import default_dictionary_store
         from .cif_whole_furanose import MODEL_EDGE_POLICY_ID
         from .postmr_furanose import plan_sugar_sources
         store = default_dictionary_store() if store_root is None else store_root
-        furanose = plan_sugar_sources(missing.site, missing.target, missing.current, configured, phenix,
+        sugar = plan_sugar_sources(missing.site, missing.target, missing.current, configured, phenix,
             store, data_root, execution_limits, placement_policy=MODEL_EDGE_POLICY_ID)
-        return furanose
+        sugars.append(sugar)
+        return sugar
 
     if _select_unresolved_sugar and (not select_representation or construction is not None
-                                    or furanose_substitution is not None or locked_sugar_site is not None):
+                                    or furanose_substitution is not None):
         raise ValueError('Automatic sugar selection requires a source-selected card without explicit construction choices')
     if locked_sugar_site is not None:
         from .cif_dictionary_store import default_dictionary_store
         from .postmr_furanose import plan_catalogue_substitution
         store = default_dictionary_store() if store_root is None else store_root
-        furanose = plan_catalogue_substitution(run_directory,locked_sugar_site,configured,phenix,store,data_root,
-                                               execution_limits)
+        locked_sites = (locked_sugar_site,) if isinstance(locked_sugar_site, str) else locked_sugar_site
+        if (not isinstance(locked_sites, tuple) or not locked_sites
+                or not all(isinstance(site, str) for site in locked_sites)
+                or len(set(locked_sites)) != len(locked_sites)):
+            raise ValueError("Require distinct locked-sugar sites in construction order")
+        sugars.extend(plan_catalogue_substitution(run_directory, site, configured, phenix, store, data_root,
+                                                  execution_limits) for site in locked_sites)
     if furanose_substitution is not None:
         from .postmr_furanose import capture_substitution
         furanose = capture_substitution(furanose_substitution, configured.consumer)
@@ -177,6 +184,7 @@ def initialize_ordinary_postmr_request(run_directory, phenix: PhenixInstallation
             if chosen is None:
                 raise ValueError('Furanose target is absent from the frozen acquisition sources')
             furanose.verify_source(chosen['source'], chosen['source_authority'])
+        sugars.append(furanose)
     def initialize(inputs):
         root = inputs.run_directory/'PostMR'/'DictionaryEngine'
         sources, literal, request = [root/name for name in ('sources','literal','request')]
@@ -188,7 +196,7 @@ def initialize_ordinary_postmr_request(run_directory, phenix: PhenixInstallation
             from .cif_dictionary_sites import _need
             _need(not root.is_symlink() and {p.name for p in root.iterdir()} == {'sources'},
                   'Unexpected preconstruction source owner members')
-        if construction is not None or select_representation or furanose is not None:
+        if construction is not None or select_representation or sugars:
             selected = read_acquisition_sources(sources)
         if construction is not None:
             from .cif_dictionary_store import _bytes
@@ -206,12 +214,13 @@ def initialize_ordinary_postmr_request(run_directory, phenix: PhenixInstallation
             frozen = selected["sources"]
             generation = {code:source_selected_generation(frozen[code]["source"], code, settings)
                           for code, settings in generation.items()}
-        if locked_sugar_site is not None:
-            generation[furanose.code] = dict(furanose.generation)
-        elif furanose is not None and 'bond_representation_policy' not in generation[furanose.code]:
-            from .cif_generation_input import source_selected_generation
-            generation[furanose.code] = source_selected_generation(
-                selected['sources'][furanose.code]['source'], furanose.code, generation[furanose.code])
+        for sugar in sugars:
+            if sugar.site in locked_sites:
+                generation[sugar.code] = dict(sugar.generation)
+            elif 'bond_representation_policy' not in generation[sugar.code]:
+                from .cif_generation_input import source_selected_generation
+                generation[sugar.code] = source_selected_generation(
+                    selected['sources'][sugar.code]['source'], sugar.code, generation[sugar.code])
         components = [dict(code=code,generation=generation[code]) for code in inputs.components]
         if construction is not None:
             from .cif_dictionary_sites import read_dictionary_sites
@@ -224,20 +233,26 @@ def initialize_ordinary_postmr_request(run_directory, phenix: PhenixInstallation
                     if saved['report']['terminal_resource'] is not None:
                         item['terminal_resource'] = projected/saved['report']['terminal_resource']
         local_fit_site = None
-        if furanose is not None:
-            from .postmr_furanose import DIRECTORY, read_substitution
-            stage = inputs.run_directory/DIRECTORY
+        from .postmr_furanose import read_substitution, substitution_paths
+        for sugar, relative in zip(sugars, substitution_paths(len(sugars)), strict=True):
+            stage = inputs.run_directory / relative
             built = read_substitution(stage)
             if built.get('unfitted_pairing_edge_seed') is True:
-                local_fit_site = built['context']['site']
-            source = selected['sources'][furanose.code]
-            furanose.verify_source(source['source'], source['source_authority'])
-            if built['snapshot']['entry_id'] != inputs.furanose_entry_id:
-                raise ValueError('Furanose construction retained a different dictionary entry')
-            item, = [c for c in components if c['code'] == furanose.code]
-            item['retained_snapshot'] = stage/'snapshot'
+                if local_fit_site is not None or sugar is not sugars[-1]:
+                    raise ValueError("The single sugar requiring a local fit must be the final step")
+                local_fit_site = sugar.site
+            source = selected['sources'][sugar.code]
+            sugar.verify_source(source['source'], source['source_authority'])
+            entry = inputs.furanose_entry_id if len(sugars) == 1 else (inputs.furanose_entries or {}).get(sugar.site)
+            if built['context']['site'] != sugar.site or built['snapshot']['entry_id'] != entry:
+                raise ValueError('Furanose construction retained a different site or dictionary entry')
+            item, = [c for c in components if c['code'] == sugar.code]
+            item.setdefault('retained_snapshot', stage/'snapshot')
             if not built.get('unfitted_pairing_edge_seed'):
-                item['furanose_reaction'] = dict(workbook=built['workbook'], contexts=[built['context']])
+                reaction = item.setdefault('furanose_reaction', dict(workbook=built['workbook'], contexts=[]))
+                if Path(reaction['workbook']).read_bytes() != Path(built['workbook']).read_bytes():
+                    raise ValueError("Sites of the same furanose require the same NARestraints workbook")
+                reaction['contexts'].append(built['context'])
             # For the C-linked ether the source selector below binds these same ports,
             # the installed workbook and both observed Phenix pucker tables.
         source_chemistry = {}
@@ -269,7 +284,7 @@ def initialize_ordinary_postmr_request(run_directory, phenix: PhenixInstallation
         allow_mr_review=allow_mr_review,modified_pairs_only=modified_pairs_only,restraint_scope=restraint_scope,
         allow_unreviewed_backbone=allow_unreviewed_backbone,narestraints_builder=narestraints_builder,
         modified_pair_builder=modified_pair_builder,_dictionary_handler=initialize,
-        **({'_furanose_input':furanose} if furanose is not None else {}),
+        **({'_furanose_input': sugars[0] if len(sugars) == 1 else tuple(sugars)} if sugars else {}),
         **({'_missing_parent_selector':select_missing_parent} if _select_unresolved_sugar else {}),
         **({"_construction_inputs":construction} if construction is not None else {}))
     if not isinstance(result,PreparedPostMRRequest):raise ValueError('Ordinary request boundary was not reached')
@@ -401,8 +416,9 @@ def local_sugar_seed_note(site, code):
 
 def _ordinary_result_from_exact(request, attempt_number, exact):
     from .cif_dictionary_sites import _need
+    from .postmr_furanose import pending_sugar
     _need(exact.get('construction_inputs') is not None, 'Require recorded ordinary construction evidence')
-    sugar = exact['construction_inputs'].get('furanose_substitution', {})
+    sugar = pending_sugar(exact['construction_inputs'])
     seed_notes = ()
     if sugar.get('unfitted_pairing_edge_seed'):
         seed_notes = (local_sugar_seed_note(sugar['context']['site'], sugar['code']),)
@@ -457,7 +473,7 @@ def _execute_ordinary_postmr(run_directory, phenix, *, store_root=None, **prepar
     from .cif_complete_request import execute_dictionary_request_attempt
     from .cif_dictionary_store import default_dictionary_store
     options = dict(preparation_options)
-    explicit = ('locked_sugar_site', 'furanose_substitution', 'frozen_sources', 'construction_choices')
+    explicit = ('furanose_substitution', 'frozen_sources', 'construction_choices')
     if ((options.get('generation_options') or {}).get('select_source_representation')
             and all(options.get(k) is None for k in explicit)):
         options.setdefault('_select_unresolved_sugar', True)

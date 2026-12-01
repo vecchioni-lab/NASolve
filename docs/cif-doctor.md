@@ -254,6 +254,77 @@ nasolve cif-doctor phosphate-image final.pdb --phosphate B:1 --o3 B:7 \
   --o3-image=-x+y,-x,z --geometry final.geo
 ```
 
+To inspect all six angles at P beside a standard or modified residue, use
+the literal OP1, OP2 and O5′ at the phosphorus site and the O3′ donor image.
+For example, the following reads an outgoing phosphate at A5.
+
+```sh
+nasolve cif-doctor phosphate-image RUN --checkpoint refine-001 \
+  --phosphate A:5 --o3 A:4 --o3-image=x,y,z --all-phosphate-angles
+```
+
+`--all-phosphate-angles` also works on a PDB with optional `--geometry`, or
+with a registered or saved continuation. Each angle shows its written value.
+A unique native row with matching coordinates gives the printed model angle,
+target, sigma, weight and signed deviation (PDB angle minus target, divided
+by sigma). A zero-weight row still supplies a geometric target and counts as
+a native match. The JSON counts these rows separately.
+A crossing row for a nonidentity donor must print the matching relative image.
+`--json` retains the row origins, operators and coordinate agreement.
+
+Read the two sugar linkage angles alongside the six angles centered on P.
+C3′–O3′–P follows the donor sugar in its selected crystal image.
+P–O5′–C5′ stays with the receiving sugar. The phosphate and its four oxygens
+can keep their shape while one of these outer angles bends. The
+`sugar_linkage_angles` record gives the same coordinate and Phenix evidence
+for these two angles, with its own coverage counts. The six-angle exit status
+continues to describe the phosphorus center. Missing sugar carbons leave
+their respective outer angles open.
+
+Missing or unoccupied oxygens leave the affected angles open. A tied donor
+image can still leave the three angles within the phosphate residue measurable.
+An occupied extra terminal oxygen or a conflicting local substituent requires
+review. Exit 2 flags incomplete coordinates or incomplete coverage in a
+supplied GEO. Without a GEO, six measured coordinates give exit 0. Linkage,
+substituent chemistry, forces and phosphorus stereochemistry each require
+independent evidence.
+
+To compare the written OP1 and OP2 positions in a candidate with a known
+junction, declare the reference PDB, its P and O3′ sites, and its donor image.
+
+```sh
+nasolve cif-doctor phosphate-image candidate.pdb --phosphate A:4 --o3 A:3 \
+  --o3-image=x,y,z --compare-oxygen-order host.pdb B:8 B:7 \
+  --reference-o3-image=x,y,z --json
+```
+
+Each model supplies its own crystal frame. The reader forms three vectors
+from the selected O3′ to O5′, OP1 and OP2, in that order. Their determinant
+in Å³ is six times the signed tetrahedral volume. The report gives both
+determinants, both model hashes and the four P–O distances in each model.
+Matching signs give `SAME` and opposing signs give `OPPOSITE`. Either result
+returns exit 0. Swapping the two written names reverses the sign.
+
+The four occupied oxygen positions must each lie 1.2–2.1 Å from P and
+enclose it. An occupied OP3/O3P or an extra same-residue heavy atom in that
+coordination sphere requires review. The numerical bound propagates the
+rounding of each coordinate field through its declared image, at the written
+unit-cell parameters. An unresolved sign or a P indistinguishable from an
+oxygen face gives `UNASSESSED` and exit 2. The candidate can also be a named
+checkpoint or a registered continuation. A nearest-image search alone leaves
+the comparison open. This coordinate reading uses literal OP1 and OP2.
+Absolute phosphorus stereochemistry, protonation and covalent linkage need
+separate chemical evidence.
+
+Two junctions can keep the same oxygen order while their positions differ.
+The comparison also carries the reference P–OP1 and P–OP2 vectors into the
+candidate's backbone frame. The first axis bisects the unit directions
+toward O3′ and O5′. Their difference fixes the second axis and its sign. Their
+cross product fixes the third axis. The report gives the resulting positions,
+the displacement of each named oxygen and their RMS displacement in Å. The
+fit uses only the two bridge directions and P. The reference retains its own
+P–O lengths and both files retain their original coordinates.
+
 Add `--na-val-2026` to compare the written coordinates with the outer limits
 from the NA Valence Geometry Working Group. The same option works with a saved
 checkpoint and a registered continuation. Assign the endpoints and the crystal
@@ -399,6 +470,41 @@ fields. A changed tensor, even one with the same equivalent B factor,
 requires review.
 
 <a id="carrying-one-registered-phosphate-through-a-numbered-refinement"></a>
+
+### Building a phosphate start beside a modified sugar
+
+When a modified sugar crowds the following phosphate, a measured junction
+with the same donating component can supply a second starting conformation.
+For example, the locked cytidine at A:69 of 2X2Q donates to A:70. Both
+identifiers are the authors’ residue numbers. This command requires the
+`topology` installation extra.
+
+```sh
+nasolve cif-doctor build-phosphate-arm host.pdb --phosphate A:5 --o3 A:4 \
+  --o3-image=x,y,z --reference 2X2Q.cif.gz A:70 A:69 \
+  --reference-o3-image=x,y,z --output arm-alternative
+```
+
+The donor O3′, both sugar rings and the bases keep their host positions.
+Five single-bond rotations fit the reference backbone toward three fixed
+receiving-sugar anchors. Only P, O5′, C5′, OP1 and OP2 at the receiving
+site can move. The two nonbridging P–O vectors follow the host's own
+O3′–P–O5′ frame, preserving their names and lengths to PDB precision.
+
+Supply an internal four-oxygen phosphate on ordinary DNA or RNA. Give the
+donor image explicitly in each model and `--reference-model N` for an ensemble.
+Both sugar frames and the named oxygen cage must be resolved. A third oxygen,
+sulfur substitution, ambiguous coordinates or an additional recorded bond on
+the moving atoms requires chemical review. Moving an arm with an explicitly
+recorded cross-image bond requires separate verification of that record.
+
+The new folder contains `seed.pdb` and a checksummed `construction.json`
+with the author sites, crystal images, input hashes, torsions, flank fit, and
+before/after bond lengths and angles. Inspect the receiving C4′–C5′ bond and
+sugar angles after a local restraint fit. On the locked-cytidine test, that
+bond was 1.739 Å in the seed and 1.513 Å after fitting. Compare the parent
+and fitted alternative for contacts, pairing and agreement with diffraction.
+Creating the seed leaves checkpoint selection to the operator.
 
 ### Carrying crystal phosphates through a numbered refinement
 
@@ -656,6 +762,13 @@ the assessment. The later revisions changed how two assessments are compared.
 NASolve 0.2.0 can verify these receipts again while preserving the original
 identifier. It checks every finding, target, verdict, input hash and recorded
 tool version under the existing numerical comparison rules.
+
+Whole-sugar starting models also record the NumPy version used to position
+the atoms. If every coordinate and calculated field reproduces and only that
+version differs, the reader identifies both versions. Reopen the saved
+preparation with the recorded NumPy and NARestraints versions. The C642 W
+scaffold reopened with NumPy 2.5.3. Version 2.5.5 reproduced the same
+coordinates but differed in the recorded environment field.
 
 A historical explicit NARestraints recipe also records its compiler modules
 and workbook. The DF:T scaffold used to test this reader came from a mercury
@@ -1869,7 +1982,7 @@ nasolve cif-doctor prepare-run RUN --dictionary-input-policy source-preserving-v
 
 On a fresh internal mutation that Coot cannot route through a canonical parent, `nasolve cif-doctor prepare-run RUN --dictionary-input-policy source-preserving-v2` can check for a C-linked uracil-like base on a 2′-O-methyl ribose. It reads the mutation, the original host, the source bonds and the installed NARestraints workbook. One such site can be constructed alongside ordinary substitutions. The diagnostic checks both Phenix sugar tables and keeps the raw seed available for a local fit before refinement. [Four-site test and current scope](cif-doctor-completion-queue.md#q07--one-mixed-scaffold-ordinary-acceptance-run).
 
-For ordinary refinement, `nasolve postmr RUN --checked-preparation --dictionary-input-policy source-preserving-v2` handles that local fit and the fixed-coordinate Phenix reading, then publishes the fitted model for review. This route has been exercised with one C-linked site alongside three ordinary mutations. A saved intermediate can also be examined independently.
+For ordinary refinement, `nasolve postmr RUN --checked-preparation --dictionary-input-policy source-preserving-v2` handles that local fit and the fixed-coordinate Phenix reading, then publishes the fitted model for review. The four-site and six-site W controls both reached a checked fitted checkpoint. On the six-site card five Phenix cycles retained all 23 monitored modified-sugar configurations, the specified sulfur side and all 38 strand bonds. A separate matched test of the following phosphate improved clearance around the locked cytidine. Both starts remain available for inspection. [Returned geometry and experimental limits](cif-doctor-completion-queue.md#q07--one-mixed-scaffold-ordinary-acceptance-run). A saved intermediate can also be examined independently.
 
 After a diagnostic preparation, use the printed `nasolve cif-doctor fit-sugar RUN --attempt N` command to minimize the selected sugar with the complete restraint set that Phenix read. It saves the candidate coordinates and the local contact measurements under the run. `--read-fit M` reopens an exact fit offline. If a fit failed and its process has stopped, `--after-fit M` preserves its outputs and starts a new numbered fit. To make the candidate available to ordinary refinement, use `nasolve cif-doctor publish-preparation RUN --attempt N --sugar-fit M`. On first use it asks Phenix to read the exact fitted coordinates with the original ordered dictionaries and restraint files. It checks the assigned residues, named forces, targets and weights and keeps a compact copy of the evidence under the run. An existing exact reading can be supplied with `--native-receipt PATH/native_receipt.json`. If a native reading fails, its files stay in its numbered directory. Once that process has stopped, repeat the publication command with `--after-native-read K` to start a fresh interpretation. The completed geometry fit is reused. Later calls with the same fit number reopen offline. `nasolve autorefine RUN --from postmr` can then refine the published candidate against the run’s own observations. `--as-alternative` on a later preparation leaves the current checkpoint selected.
 
@@ -1886,6 +1999,23 @@ For example, in the TLN control it reported O4 moving 4.739 Å at A:11
 against a 2.000 Å limit. End residues, ambiguous leaving atoms and a
 bridged sugar that cannot fit its neighbours still need review. Campaign
 cards do not yet expose this site option.
+
+To combine internal whole-sugar placements, repeat `--locked-sugar-site` for
+each locked site in the order to be built. With `source-preserving-v2`, one
+C-linked site that needs a local fit can follow those placements. A sulfur
+substitution in the card then uses the resulting model. Each sugar has its
+own checked dictionary and two recorded backbone partners. The whole model
+produced at each step must match the one read by the next. Older single-site
+records keep their original format and still use their recorded compiler.
+
+For example, a card that requests LCC at A:4 and UY1 at A:19 can use
+`nasolve postmr RUN --checked-preparation --locked-sugar-site A:4 --dictionary-input-policy source-preserving-v2 --data-root RESOURCES`.
+Here `RESOURCES/ligands/LCC.cif` supplies the reviewed source with OP3
+marked as the leaving oxygen. The installed Phenix 2.2.1-6174 copy used in
+this experiment marked OP2 instead. The run records the exact source used.
+The resource directory also supplies any frame-specific restraint templates
+required by the chosen preparation. The UY1 pairing assignment in this test
+uses the checked NARestraints 1.1.5 candidate from upstream PR 8.
 
 A schema-2 campaign can freeze it without adding commands or paths:
 
@@ -5855,6 +5985,18 @@ commands, counts, scope and hashes are recorded under
 
 ### Graph-bound connected furanose construction seed (C146)
 
+Checked PostMR chooses starting isotropic B values when it replaces an entire
+sugar and base on a verified base frame. If the workbook and chemical graphs
+identify every corresponding base atom, the replacement keeps those individual
+base B values. If correspondence fails, a v4 seed tries the median B of the
+entire original residue. Both the host and replacement must have their complete
+connected heavy-atom inventories and full occupancy. The host must have positive
+isotropic B values and unambiguous atom records. If these checks fail, the
+replacement keeps its original B values and the seed records the reason.
+Coordinates, occupancy and the other residues are preserved by this step.
+Earlier seeds replay under the policy recorded at construction. Use the
+refined model and its geometry table to assess the resulting bonds and pairs.
+
 `prepare_furanose_bridge_seed(placement, output, endpoint_weight=...,
 max_base_displacement=...)` consumes an exact base-anchored placement capsule and
 writes a fresh diagnostic seed. The graph binds three acyclic single-bond rotors:
@@ -6417,6 +6559,27 @@ nasolve cif-doctor catalogue --workbook /path/to/Ligands.xlsx \
 ```
 
 Add `--sulfur-phosphates` to inspect phosphorus atoms bonded to sulfur. The JSON lists their immediate neighbours, source bond orders, charges, attached hydrogens and leaving-atom flags. For a single terminal sulfur it identifies each role when the source declares one carbon-linked oxygen, one retained terminal oxygen and one leaving oxygen. Multiple sulfurs, a bridging sulfur or ambiguous roles carry their own findings. Internal product charge and phosphorus hand still require a linked structure and a chemical definition.
+
+Add `--oxygen-phosphates` to read the isolated source roles of a phosphate
+monoester. The audit requires one phosphorus with four oxygen neighbours, one
+neutral carbon–O–P bridge and one source-marked neutral terminal hydroxyl
+with an explicit H or D. It records the two retained oxygens, their bond orders, formal
+charges and attached hydrogens. A neutral P with one P=O or a charge-separated
+P⁺ with four single bonds can be read when the oxygen declarations agree.
+Multiple P atoms, P–S or P–O–P bonds, ambiguous leaving flags and incomplete
+or conflicting local states stay under review. The result describes the
+isolated component. A linked product needs separate chemical and site evidence.
+
+Each source record retains its CCD hash. The `oxygen_phosphates` finding uses
+primary atom IDs for every bond. It lists collisions where an alternate ID
+of one atom is the primary ID of another and either atom touches the inspected
+neighbourhood. In the tested SJO source, O1P is the flagged hydroxyl and its
+alternate ID O1 belongs to a different, retained oxygen. The installed LCC
+source (SHA-256 `b051934e…`) flags OP2. The September 2026 CCD revision
+(`d579ddb4…`) flags OP3 with the same local bonds. The explicit source
+directory determines which declaration is read. The construction
+guard protects OP1, OP2, O1P and O2P. Both catalogue options can be used
+together.
 
 Both paths are explicit. The command reads only the chosen workbook and exact
 `{first_character_lower}/data_{exact_code}.cif` resources. It performs no discovery,

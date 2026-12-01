@@ -104,10 +104,12 @@ def read_checkpoint_phosphate_image(run: Path, *, checkpoint: str, phosphate: st
                                    saved_continuation: bool = False, saved_continuation_id: int | None = None,
                                    restraint_deviations: bool = False, torsion_response: bool = False,
                                    flanking_geometry: bool = False,
-                                   duplex_partners=None, partner_images=None, na_val_2026: bool = False):
+                                   duplex_partners=None, partner_images=None, na_val_2026: bool = False,
+                                   oxygen_order_reference=None, all_phosphate_angles: bool = False):
     """Inspect only the named checkpoint's model and its own optional final GEO."""
     from .cif_numerical_replay import numerical_replay_scope
     from .cif_phosphate_image import inspect_phosphate_image, with_duplex_direction, with_population_reference
+    from .cif_phosphate_oxygen_order import with_oxygen_order_reference
 
     if not isinstance(checkpoint, str) or not checkpoint.strip():
         raise CheckpointError("Phosphate inspection needs an explicit checkpoint ID or bookmark")
@@ -141,7 +143,8 @@ def read_checkpoint_phosphate_image(run: Path, *, checkpoint: str, phosphate: st
     geo, geo_ref = final_geometry if final_geometry is not None else (None, None)
     if registration_checkpoint is None:
         result = inspect_phosphate_image(model, phosphate=phosphate, o3=o3, o3_image=o3_image, nearest_image=nearest_image,
-                                         geometry=geo, native_receipt=native_receipt, registered=registered)
+                                         geometry=geo, native_receipt=native_receipt, registered=registered,
+                                         all_phosphate_angles=all_phosphate_angles)
     else:
         from .checkpoint_candidate import _lineage
         from .cif_phosphate_continuation import inspect_inherited_continuation
@@ -156,7 +159,8 @@ def read_checkpoint_phosphate_image(run: Path, *, checkpoint: str, phosphate: st
         if construction_hash is not None:
             from .refinement_phosphate import construction_registration
             source, recorded, _ = construction_registration(run, ancestor["id"], expected=construction_hash)
-        result = inspect_inherited_continuation(source, model, registered, geometry=geo, native_receipt=native_receipt)
+        result = inspect_inherited_continuation(source, model, registered, geometry=geo, native_receipt=native_receipt,
+                                                all_phosphate_angles=all_phosphate_angles)
         transfer = result["registered_continuation"]["frame_transfer"]
         if not isinstance(recorded, str) or transfer["source_model_sha256"] != recorded.lower():
             raise CheckpointError("Registration model differs from its frozen ancestor")
@@ -165,6 +169,7 @@ def read_checkpoint_phosphate_image(run: Path, *, checkpoint: str, phosphate: st
             transfer["postmr_construction_sha256"] = construction_hash
     result = with_duplex_direction(model, result, duplex_partners, partner_images)
     result = with_population_reference(model, result, na_val_2026)
+    result = with_oxygen_order_reference(model, result, oxygen_order_reference)
     model_ref = _reference(model, run)
     geometry_ref = _reference(geo, run) if geo is not None else None
     if result["model_sha256"] != model_ref["sha256"] or (expected_model is not None and model_ref["sha256"] != expected_model.casefold()):

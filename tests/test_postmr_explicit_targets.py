@@ -151,6 +151,25 @@ def test_locked_sugar_planning_keeps_the_whole_residue_separate_from_coot(inputs
     assert not model.with_name('unbuilt.pdb').exists()
 
 
+def test_two_whole_sugars_and_a_sulfur_keep_their_declared_sites(inputs, monkeypatch):
+    _, model, report = inputs
+    model.write_text("".join(pdb_record("ATOM", i, "C1'", component, "A", i)
+                             for i, component in enumerate(("DC", "DT", "DA"), 1)) + "END\n")
+    report["post_mr_plan"]["mutations"] = {
+        "A:1": {"ligand_code": "LCC"}, "A:2": {"ligand_code": "UY1"}, "A:3": {"ligand_code": "AS"}}
+    monkeypatch.setattr(postmr, "ligand_definition", forbidden)
+    opts = dict(furanose_targets={"A:1": "LCC", "A:2": "UY1"}, sulfur_targets={"A:3": "AS"})
+    actions = postmr.build_mutation_plan(report, model, **opts)
+    assert [(a.site, a.after, a.method) for a in actions] == [
+        ("A:1", "LCC", postmr.FURANOSE_METHOD), ("A:2", "UY1", postmr.FURANOSE_METHOD),
+        ("A:3", "AS", postmr.SULFUR_METHOD)]
+    with pytest.raises(postmr.PostMRPreparationError):
+        postmr.build_mutation_plan(report, model, **opts, furanose_target=("A:1", "LCC"))
+    report["inputs"] = {"mirror": True}
+    with pytest.raises(postmr.PostMRPreparationError):
+        postmr.build_mutation_plan(report, model, **opts)
+
+
 @pytest.mark.parametrize("target,mirror", [(('A:2','Z99'),False),(('A:1','ZZZ'),False),(('A:1','Z99'),True)])
 def test_locked_sugar_plan_requires_exact_ordinary_target(inputs, target, mirror):
     _, model, report = inputs
@@ -167,3 +186,8 @@ def test_one_sugar_declaration_cannot_select_a_second_site_with_the_same_compone
     monkeypatch.setattr(postmr,'ligand_definition',forbidden)
     with pytest.raises(postmr.PostMRPreparationError,match='one exact'):
         postmr.build_mutation_plan(report, model, furanose_target=('A:1','Z99'))
+    model.write_text(pdb_record('ATOM', 1, "C1'", 'DA', 'A', 1)
+                     + pdb_record('ATOM', 2, "C1'", 'DT', 'A', 2) + 'END\n')
+    actions = postmr.build_mutation_plan(report, model, furanose_targets={'A:1': 'Z99', 'A:2': 'Z99'})
+    assert [(a.site, a.before, a.after, a.method) for a in actions] == [
+        ('A:1', 'DA', 'Z99', postmr.FURANOSE_METHOD), ('A:2', 'DT', 'Z99', postmr.FURANOSE_METHOD)]

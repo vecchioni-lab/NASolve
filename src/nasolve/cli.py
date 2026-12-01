@@ -180,8 +180,11 @@ def build_parser() -> argparse.ArgumentParser:
     postmr.add_argument("--coot", help="one-run Coot executable override")
     postmr.add_argument("--checked-preparation", action="store_true",
                         help="check/repair dictionaries and save the exact model/restraints as a review checkpoint; retain independently checked fallbacks")
-    sugar_help = "build one internal locked sugar from the mutation card, source chemistry and NARestraints workbook"
-    postmr.add_argument("--locked-sugar-site", metavar="CHAIN:RESIDUE", help=sugar_help+" (requires --checked-preparation)")
+    sugar_help = "build this internal locked sugar from its card, source chemistry and workbook; repeat in construction order"
+    resource_help = "NASolve resource root for this preparation, including ligands/CODE.cif and any required restraint templates"
+    postmr.add_argument("--locked-sugar-site", action="append", metavar="CHAIN:RESIDUE",
+                        help=sugar_help+" (requires --checked-preparation)")
+    postmr.add_argument("--data-root", type=Path, metavar="DIRECTORY", help=resource_help)
     postmr.add_argument("--dictionary-input-policy", choices=(ORDINARY_INPUT_POLICY, SOURCE_SELECTED_INPUT_POLICY),
                         help="choose the Phenix input recipe (v1 uses one fixed representation, v2 selects a representation for each source)")
     postmr.add_argument("--automatic-plane-support", action="store_true",
@@ -287,7 +290,8 @@ def build_parser() -> argparse.ArgumentParser:
     checked = cif_sub.add_parser("prepare-run", help="build and check modified-residue preparation; does not start refinement")
     checked.add_argument("run", type=Path, help="accepted AutoMR run; requires a fresh PostMR directory")
     checked.add_argument("--store", type=Path, help="optional dictionary-cache location; otherwise use the normal local cache")
-    checked.add_argument("--locked-sugar-site", metavar="CHAIN:RESIDUE", help=sugar_help)
+    checked.add_argument("--locked-sugar-site", action="append", metavar="CHAIN:RESIDUE", help=sugar_help)
+    checked.add_argument("--data-root", type=Path, metavar="DIRECTORY", help=resource_help)
     checked.add_argument("--coot", help="one-run Coot executable override")
     checked.add_argument("--allow-mr-review", action="store_true", help="explicitly allow a recorded MR_REVIEW result")
     checked.add_argument("--modified-pairs-only", action="store_true", help="restrain only pairs containing a modified nucleotide")
@@ -332,6 +336,8 @@ def build_parser() -> argparse.ArgumentParser:
                                help="explicit CCD directory containing a/data_CODE.cif etc.; no discovery")
     cif_catalogue.add_argument("--sulfur-phosphates", action="store_true",
                                help="read the source bond orders, leaving atoms and roles at phosphorus bonded to sulfur")
+    cif_catalogue.add_argument("--oxygen-phosphates", action="store_true",
+                               help="read source phosphate oxygen roles, explicit hydrogens and atom-name collisions")
     cif_catalogue.add_argument("--json", action="store_true", help="print the complete coverage census")
     sulfur_links = cif_sub.add_parser("sulfur-links", help="measure a declared phosphorothioate backbone link and its sulfur side")
     sulfur_links.add_argument("model", type=Path, help="coordinate mmCIF with an explicit covalent O3′–phosphorus connection")
@@ -387,6 +393,23 @@ def build_parser() -> argparse.ArgumentParser:
     phosphate_image.add_argument("model", type=Path, metavar="PDB_OR_RUN", help="exact written PDB with CRYST1, or a numbered run with --checkpoint")
     phosphate_image.add_argument("--na-val-2026", action="store_true",
                                 help="compare standard DNA or RNA junction bonds and angles with published outer limits")
+    phosphate_image.add_argument("--all-phosphate-angles", action="store_true",
+                                 help="measure six O–P–O angles and both neighboring sugar linkage angles against the supplied native GEO")
+    phosphate_image.add_argument("--compare-oxygen-order", nargs=3, metavar=("REFERENCE_PDB", "P_SITE", "O3_SITE"),
+                                 help="compare named OP1/OP2 order and displacement in the two O3'-P-O5' backbone frames")
+    phosphate_image.add_argument("--reference-o3-image", metavar="XYZ",
+                                 help="full donor image in the reference PDB for --compare-oxygen-order")
+    arm = cif_sub.add_parser("build-phosphate-arm", help="build a five-atom reference start for a local sugar and phosphate fit")
+    arm.add_argument("model", type=Path, help="starting PDB with an internal four-oxygen phosphate")
+    arm.add_argument("--phosphate", required=True, metavar="CHAIN:NUMBER", help="ordinary receiving nucleotide")
+    arm.add_argument("--o3", required=True, metavar="CHAIN:NUMBER", help="donating nucleotide")
+    arm.add_argument("--o3-image", required=True, metavar="XYZ", help="donor image in the receiver's coordinate frame")
+    arm.add_argument("--reference", required=True, nargs=3, metavar=("MODEL", "P_SITE", "O3_SITE"),
+                     help="measured PDB or mmCIF and the two author residue identifiers")
+    arm.add_argument("--reference-o3-image", required=True, metavar="XYZ", help="donor image in the reference frame")
+    arm.add_argument("--reference-model", type=int, help="model number for a multi-model reference")
+    arm.add_argument("--output", required=True, type=Path, help="new directory for the unselected seed and measurements")
+    arm.add_argument("--json", action="store_true", help="print construction geometry and input fingerprints")
     phosphate_image.add_argument("--checkpoint", help="read this checkpoint ID or bookmark and its recorded final geometry")
     phosphate_image.add_argument("--phosphate", metavar="CHAIN:NUMBER", help="coordinate site containing P for an explicit or nearest-image inspection")
     phosphate_image.add_argument("--o3", metavar="CHAIN:NUMBER", help="coordinate site containing O3' for an explicit or nearest-image inspection")
@@ -1050,6 +1073,20 @@ def _automr(args: argparse.Namespace) -> int:
     return 0
 
 
+def _postmr_source_options(args):
+    options = {}
+    sites = getattr(args, "locked_sugar_site", None)
+    if sites:
+        options["locked_sugar_site"] = sites[0] if len(sites) == 1 else tuple(sites)
+    root = getattr(args, "data_root", None)
+    if root is not None:
+        root = root.expanduser().resolve()
+        if not (root / "ligands").is_dir():
+            raise PostMRPreparationError(f"The requested NASolve data root must contain its ligands directory: {root}")
+        options["data_root"] = root
+    return options
+
+
 def _postmr(args: argparse.Namespace) -> int:
     try:
         if getattr(args,"locked_sugar_site",None) is not None and not getattr(args,"checked_preparation",False):
@@ -1058,6 +1095,7 @@ def _postmr(args: argparse.Namespace) -> int:
             raise PostMRPreparationError("--automatic-plane-support requires --checked-preparation")
         if getattr(args, "dictionary_input_policy", None) is not None and not getattr(args, "checked_preparation", False):
             raise PostMRPreparationError("--dictionary-input-policy requires --checked-preparation")
+        source_options = _postmr_source_options(args)
         config = load_config()
         run = _workspace_run(args.run, config)
         phenix = discover_phenix(config, explicit=args.phenix_root)
@@ -1083,7 +1121,7 @@ def _postmr(args: argparse.Namespace) -> int:
             restraint_scope=args.restraint_scope,
             allow_unreviewed_backbone=args.allow_unreviewed_backbone,
             checked_preparation=getattr(args, "checked_preparation", False),
-            **({"locked_sugar_site": args.locked_sugar_site} if getattr(args,"locked_sugar_site",None) is not None else {}),
+            **source_options,
             **({"automatic_plane_support": True} if getattr(args, "automatic_plane_support", False) else {}),
             **({"dictionary_input_policy": args.dictionary_input_policy}
                if getattr(args, "dictionary_input_policy", None) is not None else {}),
@@ -1770,7 +1808,8 @@ def _cif_catalogue(args: argparse.Namespace) -> int:
     from .cif_catalogue import audit_catalogue
 
     try:
-        report = audit_catalogue(args.workbook, args.ccd_root, sulfur_phosphates=args.sulfur_phosphates)
+        report = audit_catalogue(args.workbook, args.ccd_root, sulfur_phosphates=args.sulfur_phosphates,
+                                 oxygen_phosphates=args.oxygen_phosphates)
         if args.json:
             print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False))
         else:
@@ -1782,6 +1821,10 @@ def _cif_catalogue(args: argparse.Namespace) -> int:
             if args.sulfur_phosphates:
                 counts = summary["sulfur_phosphate_centers"]
                 print(f"Found {sum(counts.values())} source phosphorus centres bonded to sulfur.")
+            if args.oxygen_phosphates:
+                counts = summary["oxygen_phosphate_centers"]
+                print(f"Source oxygen roles identified at {counts.get('SOURCE_ROLES_IDENTIFIED', 0)} "
+                      f"of {sum(counts.values())} phosphorus centres.")
             print("Native qualification: not assessed; no linkage profile assigned or chemistry changed.")
             print("Use --json for exact worksheet rows, source hashes, findings and next actions.")
         return 2  # A completed census is review evidence, never a support certificate.
@@ -1880,6 +1923,12 @@ def _cif_phosphate_image(args: argparse.Namespace) -> int:
         options = dict(phosphate=args.phosphate, o3=args.o3, o3_image=args.o3_image,
                        nearest_image=args.nearest_image, native_receipt=args.native_receipt, registered=registered,
                        duplex_partners=args.duplex_partners, partner_images=args.partner_images, na_val_2026=args.na_val_2026)
+        if args.all_phosphate_angles:
+            options["all_phosphate_angles"] = True
+        if (args.compare_oxygen_order is None) != (args.reference_o3_image is None):
+            raise ValueError("--compare-oxygen-order and --reference-o3-image are required together")
+        if args.compare_oxygen_order is not None:
+            options["oxygen_order_reference"] = (*args.compare_oxygen_order, args.reference_o3_image)
         if args.registration_checkpoint is not None:
             if args.checkpoint is None or registered is None:
                 raise ValueError("--registration-checkpoint needs a numbered run, --checkpoint and --registered-continuation")
@@ -1908,10 +1957,31 @@ def _cif_phosphate_image(args: argparse.Namespace) -> int:
         print(f"CIF Doctor: {exc}", file=sys.stderr)
         return 1
     population = result.get("na_val_2026")
-    partial = population is not None and population["status"] != "MEASURED"
+    comparison = result.get("oxygen_order_comparison")
+    six_angles = result.get("all_phosphate_angles")
+    partial = any(row is not None and row["status"] != "MEASURED" for row in (population, comparison))
+    if six_angles is not None:
+        partial |= six_angles["coordinate_status"] != "COMPLETE" or six_angles["native_status"] not in {"COMPLETE", "NOT_SUPPLIED"}
     if args.json:
         print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))
     else:
+        if six_angles is not None:
+            from .cif_phosphate_six_angles import print_six_angles
+            print_six_angles(six_angles)
+        if comparison is not None:
+            for role in ("candidate", "reference"):
+                row = comparison[role]
+                if row["status"] == "MEASURED":
+                    print(f"{role.capitalize()} {row['phosphate_site']} P, {row['o3_site']} O3' in {row['o3_image']}. "
+                          f"Named oxygen determinant {row['ordered_volume_A3']:+.4f} Å³ "
+                          f"(rounding bound {row['rounding_bound_A3']:.4f} Å³).")
+                else:
+                    print(f"{role.capitalize()} oxygen order unassessed. {row['reason']}.")
+            if comparison["relation"]:
+                print(f"The two named oxygen orders are {comparison['relation'].lower()}.")
+                carried = comparison["reference_in_candidate_frame"]
+                if carried["status"] == "MEASURED":
+                    print(f"OP1/OP2 RMS displacement in the local backbone frame: {carried['named_rms_A']:.3f} Å.")
         if population is not None:
             print(f"Population reference {population['source']}")
             if population["status"] == "UNASSESSED":
@@ -1982,6 +2052,8 @@ def _cif_phosphate_image(args: argparse.Namespace) -> int:
             if result["o3_image"] is None:
                 print("The saved coordinate precision leaves the image ambiguous. Supply --o3-image to inspect a chosen copy.")
                 return 2 if partial else 0
+        if six_angles is not None and result["distance_A"] is None:
+            return 2
         print(f"{result['phosphate'][0]} P to {result['o3'][0]} O3' in image {result['o3_image']} measures {result['distance_A']:.3f} Å.")
         present = [name for name, atom in result["phosphate_atoms"].items() if atom is not None]
         print("Phosphate site contains " + ", ".join(present) + ".")
@@ -1993,8 +2065,10 @@ def _cif_phosphate_image(args: argparse.Namespace) -> int:
                       f"{direction['c1_midpoints']['midpoint_A']:+.3f} Å from sugar positions.")
             else:
                 print(f"Duplex direction unavailable. {direction['reason']}.")
-        print("Angles from the written coordinates")
+        print("Angle at the donor O3' from the written coordinates" if six_angles is not None else "Angles from the written coordinates")
         for name, angle in result["coordinate_angles_degrees"].items():
+            if six_angles is not None and name in six_angles["angles"]:
+                continue
             print(f"  {name}  {angle:.2f}°" if angle is not None else f"  {name}  unavailable")
         if result["printed_geometry"] is not None:
             for kind in ("bonds", "nonbonded"):
@@ -2012,11 +2086,16 @@ def _cif_phosphate_image(args: argparse.Namespace) -> int:
             if angles["matches"] is None:
                 print(f"Printed bond angles  {angles.get('reason') or angles['status']}")
             else:
-                print(f"Printed angles involving these atoms  {len(angles['matches'])}")
+                matches = angles["matches"]
+                if six_angles is None:
+                    print(f"Printed angles involving these atoms  {len(matches)}")
+                else:
+                    matches = [row for row in matches if row["angle"] not in six_angles["angles"]]
+                    print(f"Printed angles at the donor O3'  {len(matches)}")
                 descriptions = {"ASYMMETRIC_UNIT": "matches the asymmetric unit alone",
                                 "CRYSTAL_MATE": "matches the named crystal mate alone", "BOTH": "fits both coordinate readings",
                                 "NEITHER": "differs from both coordinate readings", "UNAVAILABLE": "coordinate comparison unavailable"}
-                for row in angles["matches"]:
+                for row in matches:
                     image_note = " (different image printed)" if row["image_relation"] == "OTHER_IMAGE" else ""
                     print(f"  {row['angle']}  GEO {row['model_degrees']:.2f}° {descriptions[row['coordinate_agreement']]}{image_note}")
         reference = result.get("native_reference_links")
@@ -2162,7 +2241,7 @@ def _cif_checked_preparation(args: argparse.Namespace) -> int:
                 from .cif_generation_input import ordinary_generation_options
                 generation_options = ordinary_generation_options(args.dictionary_input_policy)
                 result = prepare_checked_postmr(run, phenix, store_root=args.store,
-                    **({"locked_sugar_site":args.locked_sugar_site} if args.locked_sugar_site is not None else {}),
+                    **_postmr_source_options(args),
                     coot_executable=coot.executable if coot else None,
                     allow_mr_review=args.allow_mr_review, restraint_scope=args.restraint_scope,
                     modified_pairs_only=args.modified_pairs_only,
@@ -2388,6 +2467,23 @@ def _cif_doctor(args: argparse.Namespace) -> int:
         return 0 if result["status"] == "OBSERVED" and rings_ready else 2
     if args.cif_action == "phosphate-image":
         return _cif_phosphate_image(args)
+    if args.cif_action == "build-phosphate-arm":
+        from .cif_phosphate_arm import build_phosphate_arm
+
+        reference, p_site, o3_site = args.reference
+        try:
+            result = build_phosphate_arm(args.model, reference, args.output, phosphate=args.phosphate,
+                o3=args.o3, o3_image=args.o3_image, reference_phosphate=p_site, reference_o3=o3_site,
+                reference_o3_image=args.reference_o3_image, reference_model=args.reference_model)
+        except (ValueError, RuntimeError, OSError) as exc:
+            print(f"Could not construct the phosphate arm: {exc}", file=sys.stderr)
+            return 2
+        if args.json:
+            print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))
+        else:
+            print(f"Phosphate seed for a local fit: {args.output / 'seed.pdb'}")
+            print(f"Receiving C4′–C5′ bond: {result['after']['C5_C4_A']:.3f} Å. Original model and selection preserved.")
+        return 0
     if args.cif_action == "prepared-backbone":
         return _cif_prepared_backbone(args.run.expanduser(), registration=args.registration,
             discovery=args.discovery_input, continuations=args.backbone_continuations, as_json=args.json,

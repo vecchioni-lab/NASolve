@@ -112,20 +112,39 @@ def visit_printed_angles(text, labels, visit):
     return sections
 
 
-def printed_phosphate_angles(text, labels, samples, mate, gemmi, members):
-    """Read complete native bond-angle sections. Values describe the written PDB and cell."""
+def printed_phosphate_angles(text, labels, samples, mate, gemmi, members, groups):
+    """Read native angle sections once and qualify each requested group independently."""
     matches = []
+    invalid = {}
     identity = gemmi.Op("x,y,z")
 
     def collect(atoms, ops, origin, values):
         reverse = atoms not in samples
         sample = samples.get(atoms[::-1] if reverse else atoms)
         if sample is not None:
-            matches.append(_compare(atoms, ops, sample, reverse, origin, values, mate, identity, gemmi, members))
+            try:
+                row = _compare(atoms, ops, sample, reverse, origin, values, mate, identity, gemmi, members)
+            except ValueError as exc:
+                # A position/operator error is confined to this named angle.
+                invalid.setdefault(sample["name"], str(exc))
+            else:
+                row["weight"] = float(values[4])
+                matches.append(row)
 
     try:
         sections = visit_printed_angles(text, labels, collect)
     except ValueError as exc:
-        return dict(status="UNASSESSED", reason=str(exc), sections=None, matches=None)
-    return dict(status="OBSERVED" if sections else "NOT_RECORDED", sections=sections,
-                matches=matches if sections else None)
+        # A malformed native section cannot supply measurements for any group.
+        return {key: dict(status="UNASSESSED", reason=str(exc), sections=None, matches=None) for key in groups}
+    result = {}
+    for key, (names, include_weight) in groups.items():
+        reason = next((message for name, message in invalid.items() if name in names), None)
+        if reason:
+            result[key] = dict(status="UNASSESSED", reason=reason, sections=None, matches=None)
+        else:
+            rows = [row for row in matches if row["angle"] in names]
+            if not include_weight:
+                rows = [{k: v for k, v in row.items() if k != "weight"} for row in rows]
+            result[key] = dict(status="OBSERVED" if sections else "NOT_RECORDED", sections=sections,
+                               matches=rows if sections else None)
+    return result

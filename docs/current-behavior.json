@@ -32,13 +32,32 @@
       "mode": "opt_in",
       "argv": ["nasolve", "postmr", "RUN", "--checked-preparation"],
       "result": "Checks the effective dictionaries and matching model and restraints. A qualified preparation can become a review checkpoint. Scientific support depends on the component, backbone and site.",
+      "locked_sugar_starting_b": "For whole-residue construction on a mapped base frame, transfer exactly matched base B values first. If chemistry or mapping prevents transfer, try the median isotropic B of the complete, fully occupied original residue. Record the outcome in the seed. Historical v1–v3 seeds replay their original policies.",
       "guide": "docs/cif-doctor.md#current-capability-boundary"
+    },
+    "mixed_sugar_construction": {
+      "mode": "opt_in",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve", "postmr", "RUN", "--checked-preparation", "--locked-sugar-site", "A:4", "--dictionary-input-policy", "source-preserving-v2", "--data-root", "RESOURCES"],
+      "guide": "docs/cif-doctor.md#source-preserving-dictionary-input-in-ordinary-commands-c276",
+      "result": "Builds each named locked site in order. One qualified C-linked sugar may follow with a local fit. Each sugar takes the preceding whole model and records its own source and backbone partners. Any declared phosphorothioate is placed afterward.",
+      "source": "The resource root supplies ligands/CODE.cif and any required restraint templates. The mixed W test selected the reviewed LCC source and the NARestraints 1.1.5 candidate for UY1.",
+      "compatibility": "Single-sugar construction records retain their old format. Multiple sugar steps use schema 3 and require a reader that understands ordered substitutions."
     },
     "modified_residue_catalogue": {
       "mode": "inspection",
       "argv": ["nasolve", "cif-doctor", "catalogue", "--workbook", "WORKBOOK.xlsx", "--ccd-root", "CCD_DIRECTORY", "--json"],
       "result": "Surveys the supplied NARestraints workbook and component-source directory. Consult the chemistry capability table for evidence of construction or refinement.",
       "guide": "docs/cif-doctor.md#current-capability-boundary"
+    },
+    "oxygen_phosphate_source_roles": {
+      "mode": "inspection",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve", "cif-doctor", "catalogue", "--workbook", "WORKBOOK.xlsx", "--ccd-root", "CCD_DIRECTORY", "--oxygen-phosphates", "--json"],
+      "guide": "docs/cif-doctor.md#catalogue-coverage-census-c105",
+      "result": "Reads each source hash, local primary atoms, charges, bonds, leaving flags and conflicting alternate IDs. One carbon-linked phosphate with a single marked neutral O–H or O–D can identify the two retained oxygens. Multiple phosphorus atoms, sulfur substitution, P–O–P or unresolved declarations require review.",
+      "outputs": ["components[].source.declarations.oxygen_phosphates", "summary.oxygen_phosphate_centers"],
+      "effect": "Read-only isolated-source finding. Product charge, native atom names, linkage geometry and model construction require separate evidence."
     },
     "sulfur_link_measurement": {
       "mode": "inspection",
@@ -103,6 +122,24 @@
       "argv": ["nasolve-topostitch-inspect", "MODEL.pdb", "ENDS.json", "--radius", "20", "--periodic", "--contacts", "--pairings"],
       "result": "Compares declared overhangs and crystal images. Candidates, contacts and alternative pairings are observations for review. Coordinates and topology stay as supplied.",
       "guide": "README.md#inspect-a-sticky-end-or-a-phosphate-across-symmetry"
+    },
+    "all_phosphate_angles": {
+      "mode": "inspection",
+      "argv": ["nasolve", "cif-doctor", "phosphate-image", "RUN", "--checkpoint", "refine-001", "--phosphate", "A:5", "--o3", "A:4", "--o3-image=x,y,z", "--all-phosphate-angles", "--json"],
+      "result": "Measures the six O–P–O angles from donor O3′ in its selected crystal image and literal O5′, OP1 and OP2 at P. The optional all_phosphate_angles record reports coordinate and native coverage. Its sugar_linkage_angles record gives independent coverage for C3′–O3′–P and P–O5′–C5′. A unique matching printed Phenix row supplies the target, sigma, weight and signed PDB deviation in sigma units. Zero-weight target matches are counted separately. Exit 2 signals incomplete coordinate or supplied GEO coverage at the phosphorus center. Available on a written PDB, a named checkpoint, or a registered or saved continuation.",
+      "guide": "docs/cif-doctor.md#inspecting-a-phosphate-at-a-crystal-boundary"
+    },
+    "named_phosphate_oxygen_order": {
+      "mode": "inspection",
+      "argv": ["nasolve", "cif-doctor", "phosphate-image", "CANDIDATE.pdb", "--phosphate", "A:4", "--o3", "A:3", "--o3-image=x,y,z", "--compare-oxygen-order", "REFERENCE.pdb", "B:8", "B:7", "--reference-o3-image=x,y,z", "--json"],
+      "result": "Compares named OP1 and OP2 order at two declared crystal images with coordinate rounding bounds. For two measurable junctions, reference_in_candidate_frame gives both reference P–O vectors carried into the candidate’s O3′–P–O5′ frame, each named oxygen displacement and their RMS in Å. Exit 2 flags an unassessed order comparison. Absolute phosphorus stereochemistry and protonation require separate evidence.",
+      "guide": "docs/cif-doctor.md#inspecting-a-phosphate-at-a-crystal-boundary"
+    },
+    "reference_phosphate_arm": {
+      "mode": "opt_in",
+      "argv": ["nasolve", "cif-doctor", "build-phosphate-arm", "HOST.pdb", "--phosphate", "A:5", "--o3", "A:4", "--o3-image=x,y,z", "--reference", "2X2Q.cif.gz", "A:70", "A:69", "--reference-o3-image=x,y,z", "--output", "arm-alternative"],
+      "result": "Writes seed.pdb and construction.json in a new directory. The donor O3′ and both sugar rings stay fixed. Five atoms on an ordinary receiving nucleotide can move. OP1 and OP2 keep the host assignments. Local Phenix fitting and comparison with the parent are separate steps. The seed is unselected.",
+      "guide": "docs/cif-doctor.md#building-a-phosphate-start-beside-a-modified-sugar"
     },
     "crystal_phosphate_refinement": {
       "mode": "opt_in",

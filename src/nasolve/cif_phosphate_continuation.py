@@ -7,6 +7,7 @@ from pathlib import Path
 
 from .model_assessment import file_sha256
 from .cif_phosphate_image import PDB_IMAGE_SEPARATION_A, PhosphateEndpointUnavailable, _inspect_coordinates
+from .cif_phosphate_six_angles import read_six_angles
 from .refinement_link_geometry import _model_labels
 from .topostitch_graph import _inverse, build_registered_periodic_graph
 from .topostitch_images import closest_atom_images
@@ -45,7 +46,7 @@ def _registration(model, registration, discovery, continuations):
     return graph, sources
 
 
-def inspect_registered_continuation(model, request, *, geometry, native_receipt):
+def inspect_registered_continuation(model, request, *, geometry, native_receipt, all_phosphate_angles=False):
     if type(request.identifier) is not int or request.identifier < 1:
         raise ValueError("Require a positive registered continuation ID")
     model = Path(model)
@@ -54,7 +55,7 @@ def inspect_registered_continuation(model, request, *, geometry, native_receipt)
                  if row["continuation_id"] == request.identifier), None)
     if edge is None:
         raise ValueError(f"Continuation {request.identifier} is absent from the declared backbone connections")
-    return _inspect_registered_edge(model, request, graph, sources, edge, geometry, native_receipt)
+    return _inspect_registered_edge(model, request, graph, sources, edge, geometry, native_receipt, all_phosphate_angles)
 
 
 def inspect_registered_backbone(model, registration, discovery, continuations):
@@ -68,7 +69,7 @@ def inspect_registered_backbone(model, registration, discovery, continuations):
                 discovery, continuations), graph, sources, edge, None, None) for edge in edges]
 
 
-def _inspect_registered_edge(model, request, graph, sources, edge, geometry, native_receipt):
+def _inspect_registered_edge(model, request, graph, sources, edge, geometry, native_receipt, all_phosphate_angles=False):
     connection = next(row for row in graph["periodic_graph"]["edges"] if row["edge_id"] == edge["edge_id"])
     nodes = {node["node_id"]: node for node in graph["nodes"]}
     donor = _endpoint(nodes[connection["source"]], "O3'")
@@ -77,14 +78,22 @@ def _inspect_registered_edge(model, request, graph, sources, edge, geometry, nat
     gemmi, cell, space_group = crystal_from_pdb_bytes(raw)
     oxygen_op = _inverse(gemmi.Op(connection["target_operator_xyz"]), gemmi.Op("x,y,z")).triplet()
     reason = None
+    six_angles = None
     if donor["mapping_issues"] or acceptor["mapping_issues"]:
         reason = "The registered mapping leaves one or both endpoints unresolved"
     else:
         try:
             result = _inspect_coordinates(
                 model, phosphate=acceptor["coordinate_site"], o3=donor["coordinate_site"], o3_image=oxygen_op,
-                geometry=geometry, native_receipt=native_receipt,
+                geometry=geometry, native_receipt=native_receipt, all_phosphate_angles=all_phosphate_angles,
             )
+            if result["distance_A"] is None:
+                p = result["phosphate_atoms"]["P"]
+                if p is None or p["element"] != "P" or not p["occupancy"]:
+                    reason = f"Require an occupied P atom named P at {acceptor['coordinate_site']}"
+                else:
+                    reason = f"Require an occupied O atom named O3' at {donor['coordinate_site']}"
+                six_angles = result.get("all_phosphate_angles")
         except PhosphateEndpointUnavailable as exc:
             reason = str(exc)
     if reason:
@@ -95,6 +104,8 @@ def _inspect_registered_edge(model, request, graph, sources, edge, geometry, nat
                       phosphate=None, o3=None, o3_image=None, distance_A=None, phosphate_atoms=None,
                       coordinate_angles_degrees=None, printed_geometry=printed, scientific_approval="NOT_ASSESSED",
                       cell=list(cell.parameters), space_group=space_group)
+        if all_phosphate_angles:
+            result["all_phosphate_angles"] = six_angles or read_six_angles({}, printed, None, reason=reason)
         if native_receipt is not None:
             result["native_reference_links"] = dict(status="UNASSESSED", reason=reason, groups=[])
     if (result["model_sha256"] != graph["source_model_sha256"] or sha256(raw).hexdigest() != result["model_sha256"]
@@ -127,7 +138,8 @@ def _endpoint_atoms(model, sites):
     return raw, atoms
 
 
-def inspect_inherited_continuation(source_model, child_model, request, *, geometry=None, native_receipt=None):
+def inspect_inherited_continuation(source_model, child_model, request, *, geometry=None, native_receipt=None,
+                                   all_phosphate_angles=False):
     """Follow the two registered residues into a coordinate refinement in the same frame.
 
     Inspect every occupied atom in those residues against its own source position.
@@ -136,10 +148,12 @@ def inspect_inherited_continuation(source_model, child_model, request, *, geomet
     """
     source_model, child_model = Path(source_model), Path(child_model)
     source = inspect_registered_continuation(source_model, request, geometry=None, native_receipt=None)
-    return _inherit_measured(source_model, child_model, request, source, geometry=geometry, native_receipt=native_receipt)
+    return _inherit_measured(source_model, child_model, request, source, geometry=geometry, native_receipt=native_receipt,
+                             all_phosphate_angles=all_phosphate_angles)
 
 
-def _inherit_measured(source_model, child_model, request, source, *, geometry=None, native_receipt=None):
+def _inherit_measured(source_model, child_model, request, source, *, geometry=None, native_receipt=None,
+                      all_phosphate_angles=False):
     """Transfer a measured member of a verified source registration to the same named residues."""
     edge = source["registered_continuation"]
     if edge["measurement_status"] != "MEASURED":
@@ -168,7 +182,7 @@ def _inherit_measured(source_model, child_model, request, source, *, geometry=No
                 raise ValueError(f"Changed or ambiguous crystal representative at {key[0]} {key[2]}")
             distances.append(first["distance_A"])
     result = _inspect_coordinates(child_model, o3=sites[0], phosphate=sites[1], o3_image=source["o3_image"],
-                                  geometry=geometry, native_receipt=native_receipt)
+                                  geometry=geometry, native_receipt=native_receipt, all_phosphate_angles=all_phosphate_angles)
     if (source["model_sha256"] != sha256(original).hexdigest() or file_sha256(source_model) != source["model_sha256"]
             or result["model_sha256"] != sha256(current).hexdigest() or file_sha256(child_model) != result["model_sha256"]
             or not _sources_match(request, edge["sources"])):
