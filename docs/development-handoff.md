@@ -27,6 +27,12 @@ Before integration, qualify affected source/installed callers, relocated checked
 history and the required full suite. Pinned W324 remains available for Hazel.
 
 
+Published main also carries checked internal phosphorothioate construction,
+polymer inventory validation and relocated manual model/reflection imports.
+Cedar’s current chemistry status remains in its maintained completion queue and
+[the incoming handoff](https://github.com/vecchioni-lab/NASolve/blob/c438d8a0346e26e59e024d95f6a11a2f31ff601b/docs/development-handoff.md);
+Willow does not copy that separate work queue here.
+
 The incoming sulfur-link inspector measures explicitly declared phosphorothioate
 geometry. It does not construct/refine D:4 or close Cedar Q07. Use the
 [Cedar completion queue](cif-doctor-completion-queue.md#q07--one-mixed-scaffold-ordinary-acceptance-run)

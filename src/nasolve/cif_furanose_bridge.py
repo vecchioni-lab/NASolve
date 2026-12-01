@@ -255,7 +255,7 @@ def _fit_atom_key(line):
     return ((line[21:22].decode().strip() or '_') + ':' + str(int(line[22:26])), line[12:16].decode().strip())
 
 
-def read_fitted_furanose_model(seed_directory, returned_model):
+def read_fitted_furanose_model(seed_directory, returned_model, *, phosphorothioates=None):
     """Read a site-only geometry return, carrying only its selected XYZ into the original model.
 
     Full atom identity, crystal frame, B values, occupancies and every bystander
@@ -270,9 +270,19 @@ def read_fitted_furanose_model(seed_directory, returned_model):
     receipt = (root/'receipt.json').read_bytes()
     seed = read_furanose_bridge_seed(root)
     model = root/'model.pdb'
-    parent, native = model.read_bytes(), returned_model.read_bytes()
-    if sha256(parent).hexdigest() != _load(root/'receipt.json')['files']['model.pdb']['sha256']:
+    original, native = model.read_bytes(), returned_model.read_bytes()
+    if sha256(original).hexdigest() != _load(root/'receipt.json')['files']['model.pdb']['sha256']:
         raise ValueError('Furanose starting coordinates changed after seed validation')
+    parent = original
+    if phosphorothioates:
+        from tempfile import TemporaryDirectory
+        from .postmr_phosphorothioate import construct_substitutions
+        if any(seed['site'] in item['hands'] for item in phosphorothioates.values()):
+            raise ValueError('The fitted sugar and a phosphorothioate construction cannot own the same site')
+        with TemporaryDirectory(prefix='furanose-composed-parent-') as temporary:
+            product = Path(temporary).resolve(strict=True)/'model.pdb'
+            construct_substitutions(model, product, phosphorothioates)
+            parent = product.read_bytes()
     if _model(parent) != _model(native):
         raise ValueError('Native return changed the residue, atom or element inventory')
     if _fit_crystal_frame(parent) != _fit_crystal_frame(native):
@@ -304,7 +314,7 @@ def read_fitted_furanose_model(seed_directory, returned_model):
         if not _hand(hand['source_volume'], observed):
             raise ValueError('Native return changed or flattened a source stereocentre')
     candidate = b''.join(lines)
-    if model.read_bytes() != parent or returned_model.read_bytes() != native or (root/'receipt.json').read_bytes() != receipt:
+    if model.read_bytes() != original or returned_model.read_bytes() != native or (root/'receipt.json').read_bytes() != receipt:
         raise ValueError('A model or its seed receipt changed during the coordinate readback')
     return candidate, dict(site=seed['site'], component=seed['component'], selected_atoms=len(selected),
         fixed_atoms=len(target)-len(selected), source_stereocentres=len(seed['source_hands']),

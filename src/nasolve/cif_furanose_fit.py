@@ -27,6 +27,7 @@ class FuranoseFitInputs:
     native_parameter_count: int
     requested_restraints: tuple[tuple[str, int], ...]
     consumer: dict
+    phosphorothioates: dict | None = None
 
 
 def interpreted_geometry_phils(directory, receipt, native, snapshots):
@@ -72,7 +73,8 @@ def read_furanose_fit_inputs(run_directory, *, attempt_number):
 
 def fit_inputs_from_checked(checked, exact):
     """Read the inputs and parent geometry from one authenticated preparation."""
-    sugar = (exact.get('construction_inputs') or {}).get('furanose_substitution') or {}
+    construction = exact.get('construction_inputs') or {}
+    sugar = construction.get('furanose_substitution') or {}
     folders = {'readyset_checked_model':'endpoint', 'readyset_ordered_checked_model':'endpoint',
                'verified_parent_runtime':'baseline'}
     _need(sugar.get('unfitted_pairing_edge_seed') is True and exact.get('continuation') is not None
@@ -83,8 +85,10 @@ def fit_inputs_from_checked(checked, exact):
     name = f'evidence/{folder}/native_receipt.json'
     _need(manifest['source_selection'].get(folder+'_receipt') == name, 'Selected native receipt differs')
     seed = sugar['model'].parent
-    clean, comparison = read_fitted_furanose_model(seed, runtime['model'])
-    _need(comparison['max_selected_displacement_A'] == 0 and clean == _read(sugar['model']),
+    sulfur = construction.get('phosphorothioates')
+    clean, comparison = read_fitted_furanose_model(seed, runtime['model'], phosphorothioates=sulfur)
+    parent = construction['model'] if sulfur else sugar['model']
+    _need(comparison['max_selected_displacement_A'] == 0 and clean == _read(parent),
           'Selected preparation changed the local sugar starting coordinates')
     model = _read(runtime['model'])
     _need(sha256(model).hexdigest() == comparison['return_sha256'], 'Checked model changed during fit planning')
@@ -107,5 +111,5 @@ def fit_inputs_from_checked(checked, exact):
                 'output_file_name_prefix = relaxed\n').encode()
     plan = FuranoseFitInputs(seed, site, code, clean, dictionaries, interpreted, controls,
         exact['result']['record_sha256'], digest, count, tuple(sorted(restraints.items())),
-        sugar['snapshot']['manifest']['consumer'])
+        sugar['snapshot']['manifest']['consumer'], sulfur)
     return plan, native

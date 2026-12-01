@@ -75,6 +75,7 @@ class MutationAction:
 
 
 FURANOSE_METHOD = "base-anchored-furanose"
+SULFUR_METHOD = "source-placed-phosphorothioate"
 
 
 @dataclass(frozen=True)
@@ -407,6 +408,7 @@ def build_mutation_plan(
     report: Mapping[str, object], model: Path, *, run_directory: Path | None = None,
     construction_sources: Mapping[str, tuple[Path, str]] | None = None,
     furanose_target: tuple[str, str] | None = None,
+    sulfur_targets: Mapping[str, str] | None = None,
 ) -> tuple[MutationAction, ...]:
     """Plan ordinary mutations, optionally using exact explicit source/parent choices.
 
@@ -428,6 +430,14 @@ def build_mutation_plan(
     # for a NEW PostMR derivative. Existing completed reports are not re-read
     # through this policy during checkpoint inspection or refinement.
     inputs = report.get("inputs")
+    sulfur_targets = {} if sulfur_targets is None else sulfur_targets
+    if sulfur_targets:
+        if (not isinstance(sulfur_targets, Mapping)
+                or any(targets.get(site) != code for site, code in sulfur_targets.items())
+                or (isinstance(inputs, Mapping) and inputs.get("mirror") is True)
+                or (furanose_target is not None and furanose_target[1] in sulfur_targets.values())
+                or set(sulfur_targets.values()).intersection(construction_sources or ())):
+            raise PostMRPreparationError("Phosphorothioate placement requires its exact, unmirrored targets and exclusive chemistry")
     if furanose_target is not None:
         if (not isinstance(furanose_target, tuple) or len(furanose_target) != 2
                 or not all(isinstance(v, str) for v in furanose_target)
@@ -453,7 +463,9 @@ def build_mutation_plan(
         current = residue_name(model, site)
         parent_code: str | None = None
         deposition_code: str | None = None
-        if (site, target) == furanose_target:
+        if site in sulfur_targets:
+            method = SULFUR_METHOD
+        elif (site, target) == furanose_target:
             if current == target:
                 raise PostMRPreparationError("Requested furanose substitution is already present")
             method = FURANOSE_METHOD
@@ -2187,6 +2199,7 @@ class _PreparedDictionaryInputs:
     supplementary_phils: tuple[Path, ...]
     furanose_entry_id: str | None = None
     explicit_na_policy: Path | None = None
+    phosphorothioates: dict | None = None
 
 
 _PostMRReturn = TypeVar("_PostMRReturn")
@@ -2325,6 +2338,13 @@ def _prepare_postmr(
         raise PostMRPreparationError("Explicit projected construction requires the owned dictionary request")
     environment = _selected_postmr_environment(ready_set_executable, phenix_installation, environment)
     run, report = _read_report(run_directory)
+    from .phosphorothioate_recipe import frozen_phosphorothioate_inputs
+    try:
+        sulfur = frozen_phosphorothioate_inputs(run, report)
+    except (OSError, ValueError) as exc:
+        raise PostMRPreparationError(f"Phosphorothioate recipe cannot be reopened: {exc}") from exc
+    if sulfur and _dictionary_handler is None:
+        raise PostMRPreparationError("An explicit phosphorothioate recipe requires checked dictionary preparation")
     from .automr_input import validate_restraint_scope, AutoMRInputError
     plan = report.get("post_mr_plan", {})
     try:
@@ -2370,6 +2390,8 @@ def _prepare_postmr(
         raise PostMRPreparationError(str(exc)) from exc
     # Validate opt-in frozen targets and mutation routes before creating PostMR.
     explicit_planning = {}
+    if sulfur:
+        explicit_planning['sulfur_targets'] = {site: code for code, entry in sulfur.items() for site in entry['hands']}
     if _furanose_input is not None:
         if _furanose_input.site in set(allowed_op3) | set(passthrough_sites):
             raise PostMRPreparationError("Furanose substitution requires two ordinary internal backbone links")
@@ -2390,7 +2412,7 @@ def _prepare_postmr(
             # The constructor currently supports one internal site. Check the rest of
             # the frozen card before opening a dictionary or reserving an attempt.
             family_actions = build_mutation_plan(report, source_model, run_directory=run,
-                furanose_target=(missing.site, missing.target))
+                **{**explicit_planning, 'furanose_target': (missing.site, missing.target)})
             try:
                 _furanose_input = _missing_parent_selector(missing)
             except (OSError, KeyError, ValueError) as exc:
@@ -2424,7 +2446,7 @@ def _prepare_postmr(
     )
     target_ligand_codes = sorted({
         action.after for action in actions
-        if action.method in {"coot-parent-overlap", "component-normalization", FURANOSE_METHOD}
+        if action.method in {"coot-parent-overlap", "component-normalization", FURANOSE_METHOD, SULFUR_METHOD}
     })
     staged = None
     if _construction_inputs is not None:
@@ -2440,6 +2462,7 @@ def _prepare_postmr(
         from .cif_ordinary_postmr import _stage_construction_inputs
         staged = _stage_construction_inputs(_construction_inputs, run)
     explicit_codes = set(_construction_inputs['choices']) if _construction_inputs is not None else set()
+    explicit_codes.update(sulfur)
     if _furanose_input is not None:
         explicit_codes.add(_furanose_input.code)
     ligand_specs = {code: ligand_definition(code) for code in target_ligand_codes if code not in explicit_codes}
@@ -2447,7 +2470,9 @@ def _prepare_postmr(
     initial_dictionary_hashes: dict[str, str] = {}
     for code in target_ligand_codes:
         try:
-            if _furanose_input is not None and code == _furanose_input.code:
+            if code in sulfur:
+                dictionary = sulfur[code]['source']
+            elif _furanose_input is not None and code == _furanose_input.code:
                 dictionary = _furanose_input.snapshot/'entry/source.cif'
                 _furanose_input.verify()
             elif staged is not None:
@@ -2533,11 +2558,9 @@ def _prepare_postmr(
     except (OSError, ValueError, CampaignError) as exc:
         raise PostMRPreparationError(f"Construction dictionary/model lineage failed: {exc}") from exc
     after_coot = model_dir / "after_coot.pdb"
-    coot_plan = actions
-    coot_sources = construction_sources
-    if _furanose_input is not None:
-        coot_plan = tuple(action for action in actions if action.method != FURANOSE_METHOD)
-        coot_sources = {c:p for c,p in construction_sources.items() if c != _furanose_input.code}
+    coot_plan = tuple(action for action in actions if action.method not in {FURANOSE_METHOD, SULFUR_METHOD})
+    staged_codes = {action.after for action in actions if action.method in {FURANOSE_METHOD, SULFUR_METHOD}}
+    coot_sources = {code: source for code, source in construction_sources.items() if code not in staged_codes}
     from .postmr_canonical_input import ordinary_ribose_inputs
     ribose_choices, ribose_review = ordinary_ribose_inputs(coot_plan, coot_sources,
         data_root=data_root, ready_set_executable=ready_set_executable, passthrough_sites=passthrough_sites,
@@ -2568,7 +2591,8 @@ def _prepare_postmr(
     except BackboneError as exc:
         raise PostMRPreparationError(f"5'-terminal phosphate construction failed: {exc}") from exc
     prepared = model_dir / "prepared_model.pdb"
-    scaffold = prepared if _furanose_input is None else model_dir/'before_furanose.pdb'
+    sulfur_parent = model_dir / "before_phosphorothioate.pdb" if sulfur else prepared
+    scaffold = sulfur_parent if _furanose_input is None else model_dir/'before_furanose.pdb'
     try:
         phosphate_before = sanitize_phosphates(
             terminal_ready, scaffold, reference_model=original,
@@ -2579,9 +2603,23 @@ def _prepare_postmr(
     if _furanose_input is not None:
         from .postmr_furanose import build_substitution
         try:
-            build_substitution(_furanose_input, scaffold, prepared, run, report)
+            # The sugar constructor inspects the physical host before the sulfur substitution.
+            sugar_report = report
+            if sulfur:
+                sugar_report = {**report, 'post_mr_plan': {k: v for k, v in plan.items()
+                                                         if k != 'phosphorothioate_recipe'}}
+            build_substitution(_furanose_input, scaffold, sulfur_parent, run, sugar_report)
         except (OSError, ValueError) as exc:
             raise PostMRPreparationError(f"Internal sugar substitution failed at {_furanose_input.site}: {exc}") from exc
+    if sulfur:
+        from .postmr_phosphorothioate import construct_substitutions
+        try:
+            receipts = construct_substitutions(sulfur_parent, prepared, sulfur)
+            construction['phosphorothioate_substitution'] = {
+                'recipe': plan['phosphorothioate_recipe'], 'products': receipts,
+            }
+        except (OSError, ValueError) as exc:
+            raise PostMRPreparationError(f"Internal phosphorothioate placement failed: {exc}") from exc
     for action in actions:
         if residue_name(prepared, action.site) != action.after:
             raise PostMRPreparationError(
@@ -2804,7 +2842,7 @@ def _prepare_postmr(
         return _dictionary_handler(_PreparedDictionaryInputs(
             run, report, prepared, tuple(ligand_codes), tuple(restraint_paths),
             _furanose_input.entry_id if _furanose_input is not None else None,
-            explicit_na_policy=explicit_na_policy))
+            explicit_na_policy=explicit_na_policy, phosphorothioates=sulfur))
 
     copied_cifs: list[Path] = []
     dictionary_input_audit: list[dict] = []

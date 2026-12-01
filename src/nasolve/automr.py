@@ -16,6 +16,7 @@ from typing import Callable, Collection, Mapping
 from .automr_input import (
     AutoMRInputError,
     ResolvedAutoMRInput,
+    card_has_phosphorothioate_recipe,
     format_intent,
     read_intent,
     resolve_automr_input,
@@ -100,7 +101,22 @@ def _post_mr_plan(resolved: ResolvedAutoMRInput) -> dict[str, object]:
             "scope": "standard_pair",
             "changes_residue_identity": False,
         }
+    sulfur = {}
+    if resolved.phosphorothioate_recipe is not None:
+        from .phosphorothioate_recipe import ResolvedPhosphorothioateRecipe
+        recipe = resolved.phosphorothioate_recipe
+        if not isinstance(recipe, ResolvedPhosphorothioateRecipe):
+            raise AutoMRInputError("Invalid resolved phosphorothioate recipe")
+        try:
+            codes = {site: ligand.ligand_code for site, ligand in resolved.mutations.items()}
+            recipe.validate(resolved.dataset.root, codes, resolved.allow_op3_sites, resolved.backbone_sites)
+        except (ValueError, OSError) as exc:
+            raise AutoMRInputError(f"Invalid phosphorothioate plan: {exc}") from exc
+        sulfur["phosphorothioate_recipe"] = recipe.run_reference()
+    elif resolved.config_source is not None and card_has_phosphorothioate_recipe(resolved.config_source):
+        raise AutoMRInputError("The post-MR plan dropped the mutation card's phosphorothioate recipe")
     return {
+        **sulfur,
         **({"restraint_scope": resolved.restraint_scope} if resolved.restraint_scope is not None else {}),
         "allow_op3_sites": list(resolved.allow_op3_sites),
         **(
@@ -196,6 +212,35 @@ def _validate_edit_targets(
         chain, residue = site.split(":", 1)
         if residue not in assessment.polymer_residue_ids_by_chain.get(chain, []):
             raise AutoMRInputError(f"Backbone chemistry site {site} does not exist in the MR model")
+
+
+def _check_sulfur_selection(resolved, config, assessment, *, supplied_selection):
+    recipe = resolved.phosphorothioate_recipe
+    if recipe is None:
+        if supplied_selection and card_has_phosphorothioate_recipe(config):
+            raise AutoMRInputError("The frozen selection dropped the mutation card's phosphorothioate recipe")
+        return
+    from .phosphorothioate_recipe import ResolvedPhosphorothioateRecipe, resolve_phosphorothioate_recipe
+    if not isinstance(recipe, ResolvedPhosphorothioateRecipe):
+        raise AutoMRInputError("Invalid resolved phosphorothioate recipe")
+    codes = {site: ligand.ligand_code for site, ligand in resolved.mutations.items()}
+    try:
+        if resolved.config_source is not None or config.is_file():
+            card = read_intent(config)
+            if (card.phosphorothioate_recipe != recipe.selector
+                    or card.mutations != {site: ligand.token for site, ligand in resolved.mutations.items()}
+                    or card.backbone_sites != resolved.backbone_sites
+                    or card.allow_unreviewed_backbone != resolved.allow_unreviewed_backbone
+                    or (card.op3_sites_explicit and card.allow_op3_sites != resolved.allow_op3_sites)):
+                raise ValueError("The mutation card's phosphorothioate declaration changed or conflicts with its plan")
+        if supplied_selection and resolve_phosphorothioate_recipe(
+            resolved.dataset.root, recipe.selector, codes, resolved.allow_op3_sites, resolved.backbone_sites,
+        ) != recipe:
+            raise ValueError("The previously resolved phosphorothioate recipe or a chemical input changed")
+        recipe.validate(resolved.dataset.root, codes, resolved.allow_op3_sites, resolved.backbone_sites,
+                        assessment.polymer_residue_names_by_site)
+    except (ValueError, OSError) as exc:
+        raise AutoMRInputError(f"Invalid phosphorothioate selection: {exc}") from exc
 
 
 def _default_mirror_transformer(source: Path, destination: Path) -> Path:
@@ -393,6 +438,9 @@ def prepare_automr(
         resolved.model, polymer_ligand_codes=valid_ligand_codes
     )
     _validate_edit_targets(resolved, source_assessment)
+    if resolved.phosphorothioate_recipe is not None or resolved_input is not None:
+        _check_sulfur_selection(resolved, selected_config, source_assessment,
+                                supplied_selection=resolved_input is not None)
     post_mr_plan = _post_mr_plan(resolved)
     family_seed = None
     if resolved.sequence_reference is not None:
@@ -456,6 +504,10 @@ def prepare_automr(
             "sequence_family_reference", "thread_sequences", "sequences",
             "thread_site_chemistry", "standard_pair", "explicit_mutations",
         ]
+    if resolved.phosphorothioate_recipe is not None:
+        _check_sulfur_selection(resolved, selected_config, assessment, supplied_selection=False)
+        if resolved.phosphorothioate_recipe.freeze(run_dir) != post_mr_plan["phosphorothioate_recipe"]:
+            raise AutoMRInputError("Frozen phosphorothioate manifest differs from the validated plan")
     compatibility_facts = build_model_compatibility_facts(
         source_assessment=source_assessment,
         effective_assessment=assessment,

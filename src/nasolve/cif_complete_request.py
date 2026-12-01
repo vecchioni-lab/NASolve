@@ -20,6 +20,7 @@ from . import cif_repair_attempt as repair
 from .cif_prepared_repair_execution import _source_plane_support_snapshot, _source_bond_target_choices, BOND_TARGET_POLICY
 from .cif_acquisition_preparation import (
     _capture, _freeze, _freeze_furanose, _furanose_inputs, _terminal,
+    _freeze_phosphorothioate, _phosphorothioate_inputs,
     prepare_acquired_dictionary_bundle, read_acquired_dictionary_bundle,
 )
 from .cif_acquisition_sources import read_acquisition_sources
@@ -187,6 +188,8 @@ def _construction_input(directory, model, sources, model_context):
     _need(model_context is not None and _read(value['model']) == _read(model),
           'Construction lineage differs from the exact prepared model')
     controls = value['report']['controls']; plan = model_context['intent']['post_mr_plan']
+    _need(value['report'].get('phosphorothioate_substitution', {}).get('recipe') ==
+          plan.get('phosphorothioate_recipe'), 'Construction and preparation declared different phosphorothioate recipes')
     _need(controls['allow_op3_sites'] == sorted(plan['allow_op3_sites'])
           and controls['passthrough_sites'] == sorted(plan['backbone_policy']['experimental_passthrough_sites']),
           'Construction lineage differs from prepared phosphate/backbone intent')
@@ -293,9 +296,10 @@ def _configuration(inputs, controls, limits, maximum, *, qualify_no_repair=False
     _need(_same(expected_support,plane_support), 'Frozen complete plane support changed')
     allowed.update('plane-support/'+name for name in support_files)
     model_sites = _model_inventory(inputs/'model.pdb'); all_contexts = []; components = {}
+    sulfur_inputs = {}
     for code in codes:
         site = controls['sites'][code]
-        _need(isinstance(site,dict) and set(site)-{'furanose_reaction'} ==
+        _need(isinstance(site,dict) and set(site)-{'furanose_reaction', 'phosphorothioate_reaction'} ==
               {'contexts','generation','retained','terminal_resource','phosphate_atom_policy'},
               'Unexpected complete component declaration')
         contexts = site['contexts']
@@ -305,6 +309,11 @@ def _configuration(inputs, controls, limits, maximum, *, qualify_no_repair=False
               'Require each selected model site exactly once')
         all_contexts.extend(contexts)
         _furanose_inputs(inputs,site,allowed)
+        sulfur = _phosphorothioate_inputs(inputs,site,allowed)
+        if sulfur:
+            reaction = sulfur['phosphorothioate_reaction']
+            sulfur_inputs[code] = dict(source=selected['sources'][code]['source'], contexts=contexts,
+                                      reference=reaction['reference'], hands=reaction['hands'], links=reaction['links'])
         _need(site['retained'] in (None, f'retained/{code}'), 'Invalid retained reference')
         retained = inputs/site['retained'] if site['retained'] is not None else None
         if retained is not None: allowed.update(f'retained/{code}/'+n for n in _tree(retained))
@@ -330,7 +339,8 @@ def _configuration(inputs, controls, limits, maximum, *, qualify_no_repair=False
     _need(not retained or model_context is not None,
           'Retained terminal phosphates require frozen prepared-model intent')
     if model_context is not None:
-        derived = validate_prepared_model_context(inputs/'model.pdb', model_context)
+        derived = validate_prepared_model_context(inputs/'model.pdb', model_context,
+                                                 phosphorothioates=sulfur_inputs)
         if retained:
             _need(_same(controls['native_context'], prepared_native_context(inputs/'model.pdb',derived,
                 custom_restraints=controls['native_context']['custom_restraints'],
@@ -368,6 +378,15 @@ def _configuration(inputs, controls, limits, maximum, *, qualify_no_repair=False
     construction_ref = {}
     if construction_inputs is not None:
         bound = _construction_input(inputs/'construction',inputs/'model.pdb',selected['sources'],model_context)
+        declared = bound.get('phosphorothioates', {})
+        _need(set(declared) == set(sulfur_inputs), 'Phosphorothioate request is missing its construction chemistry')
+        for code, recipe in declared.items():
+            active = sulfur_inputs[code]
+            _need(active['hands'] == recipe['hands']
+                  and all(_read(active[k]) == _read(recipe[k]) for k in ('source', 'reference'))
+                  and [[_read(p) for p in pair] for pair in active['links']] ==
+                      [[_read(p) for p in pair] for pair in recipe['links']],
+                  'Construction and numerical preparation use different phosphorothioate chemistry')
         if 'furanose_substitution' in bound:
             substitution = bound['furanose_substitution']
             code = substitution['code']
@@ -423,9 +442,10 @@ def initialize_dictionary_request(source_selection, components, model, output, *
     """Freeze all declared inputs before children exist. Require a fresh destination.
 
     One to sixteen component types declare code, contexts and generation settings, with optional
-    retained_snapshot, terminal_resource, phosphate_atom_policy or a graph-bound
-    furanose_reaction. Its workbook and exact site ports follow the same attempt
-    through acquired and stored dictionary preparation. Runtime SDK
+    retained_snapshot, terminal_resource, phosphate_atom_policy or one explicit linked
+    reaction. A furanose reaction freezes its workbook and site ports. A
+    phosphorothioate_reaction freezes a numerical reference, exact site hands and
+    ordered (link CIF, application PHIL) pairs through acquired and stored preparation. Runtime SDK
     roots/environment are not saved as operational paths; execution supplies and
     revalidates them against the frozen recipe/pins/relative dispatchers. New
     requests independently qualify a no-repair original by default; historical
@@ -510,7 +530,7 @@ def initialize_dictionary_request(source_selection, components, model, output, *
     for item in components:
         _need(isinstance(item,dict) and {'code','contexts','generation'} <= item.keys()
             and item.keys() <= {'code','contexts','generation','retained_snapshot','terminal_resource',
-                                'phosphate_atom_policy','furanose_reaction'},
+                                'phosphate_atom_policy','furanose_reaction','phosphorothioate_reaction'},
             'Unexpected component declaration')
         code = item['code']; _need(code in codes and code not in sites, 'Duplicate or unselected component')
         generation = item['generation']; retained = item.get('retained_snapshot'); resource = item.get('terminal_resource')
@@ -523,7 +543,7 @@ def initialize_dictionary_request(source_selection, components, model, output, *
         sites[code] = dict(contexts=item['contexts'],generation=dict(options=generation_dictionary_options(generation),
             binding=acquisition._generation_binding(generation)),retained=None if retained is None else f'retained/{code}',
             terminal_resource=relative,phosphate_atom_policy=item.get('phosphate_atom_policy'),
-            **_freeze_furanose(item,files,originals))
+            **_freeze_furanose(item,files,originals), **_freeze_phosphorothioate(item,files,originals))
     controls = _json(_bytes(dict(sites=sites,consumer=consumer,expected_links=expected_links,native_context=native_context,
         supplementary_phils=[f'phils/{i:03}.phil' for i in range(len(supplementary_phils))])))
     controls.update(role)
@@ -787,7 +807,7 @@ def _result(root, attempt, intent, config, children, bindings):
     pc = read_record(attempt/'preparation/preparation_intent.json')['controls']
     sites = {code:dict(attempt_number=selection[code],contexts=site['contexts'],phosphate_atom_policy=site['phosphate_atom_policy'],
         terminal_resource=None if site['terminal_resource'] is None else 'inputs/'+site['terminal_resource'],
-        **({'furanose_reaction':site['furanose_reaction']} if 'furanose_reaction' in site else {}))
+        **{name:site[name] for name in ('furanose_reaction','phosphorothioate_reaction') if name in site})
         for code,site in controls['sites'].items()}
     expected = dict(components=sorted(selection),sites=sites,consumer=controls['consumer'],expected_links=controls['expected_links'],
         native_context=controls['native_context'],supplementary_phils=['inputs/'+n for n in controls['supplementary_phils']])
@@ -1048,7 +1068,7 @@ def execute_dictionary_request_attempt(directory, phenix, store_root, *, generat
                     child = acquisition.acquire_dictionary_attempt(choice['source'], code, store, directory, **options)
                 components.append(dict(code=code,request_directory=directory,attempt_number=child['attempt_number'],
                     contexts=site['contexts'],phosphate_atom_policy=site['phosphate_atom_policy'],
-                    **_furanose_inputs(root/'inputs',site),
+                    **_furanose_inputs(root/'inputs',site), **_phosphorothioate_inputs(root/'inputs',site),
                     **({'terminal_resource':root/'inputs'/site['terminal_resource']} if site['terminal_resource'] is not None else {})))
             remaining()
             prepare_acquired_dictionary_bundle(root/'inputs/sources',components,root/'inputs/model.pdb',attempt/'preparation',

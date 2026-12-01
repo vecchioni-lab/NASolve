@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 
 from .cif_dictionary_store import _bytes, _json, resolve_dictionary_snapshot
 from .cif_dictionary_sites import (
-    _bind_capture, _consumer, _diagnostic_continuation, _need, _read,
+    _bind_capture, _consumer, _diagnostic_continuation, _native_link_inputs, _need, _read,
     _site_native_checks, prepare_dictionary_sites, read_dictionary_sites,
 )
 from .cif_native_context import validate_native_context, native_context_options
@@ -19,6 +19,7 @@ from .cif_interpretation_controls import NCS, control_fields, control_inputs, re
 from .ligand_profiles import combine_dictionary_inputs, dictionary_component_codes, COMPONENT_LIST_POLICY
 
 POLICY_ID = 'cif-stored-dictionary-bundle-v1'
+LINKED_BUNDLE_POLICY_ID = 'cif-stored-dictionary-bundle-applied-links-v1'
 ANCHOR = 'dictionary_bundle_directory'
 
 
@@ -92,13 +93,21 @@ def _inputs(root, controls, children):
     policy = [] if NCS in values else [root/'prepared/native_interpretation.phil']
     # Empty modification placeholders are evidence, not effective definitions.
     active = [c for c in children if any(p.get('modification_id') for p in c['preparation']['sites'])]
+    definitions, applications, links = _native_link_inputs([pair for c in children for pair in c.get('link_inputs', ())])
+    if links:
+        from .refinement_cif_links import read_cif_link_requests
+        declarations = read_cif_link_requests(root/'inputs/model.pdb', links)
+        _need(declarations['status'] == 'BOUND',
+              'Conflicting or unresolved chemical link declarations in the composed bundle: '
+              + ' '.join(declarations['review_reasons']))
     return dict(model=root/'inputs/model.pdb',
         source=root/'prepared/sources.cif', dictionary=root/'prepared/dictionaries.cif',
-        before_dictionaries=[c['before_dictionaries'][0] for c in children],
-        after_dictionaries=[p for c in children for p in
-            (c['after_dictionaries'][:2] if c in active else c['after_dictionaries'][:1])],
-        before_phils=[*phils, *reader_phils, *policy],
-        after_phils=[*phils, *reader_phils, *(c['after_phils'][0] for c in active), *policy],
+        before_dictionaries=[*(c['before_dictionaries'][0] for c in children), *definitions],
+        after_dictionaries=[*(p for c in children for p in
+            (c['after_dictionaries'][:2] if c in active else c['after_dictionaries'][:1])), *definitions],
+        before_phils=[*phils, *reader_phils, *applications, *policy],
+        after_phils=[*phils, *reader_phils, *(c['after_phils'][0] for c in active), *applications, *policy],
+        **({'link_inputs': links} if links else {}),
         component_dictionaries={c['report']['component']:c['after_dictionaries'][0] for c in children},
         native_options=native_context_options(controls['native_context']),
         preparations=[c['preparation'] for c in children],
@@ -108,7 +117,8 @@ def _inputs(root, controls, children):
 
 
 def _report(root, controls, children, owners):
-    return dict(schema_version=1, policy_id=POLICY_ID, status='PREPARED_REVIEW',
+    policy = LINKED_BUNDLE_POLICY_ID if any(c.get('link_inputs') for c in children) else POLICY_ID
+    return dict(schema_version=1, policy_id=policy, status='PREPARED_REVIEW',
         **controls, site_owners=owners,
         contexts=[ctx for c in children for ctx in c['report']['contexts']],
         entries={c['report']['component']:c['report']['entry_id'] for c in children},
@@ -142,7 +152,7 @@ def prepare_dictionary_bundle(components, model, output, *, consumer, expected_l
     for item in components:
         _need(isinstance(item, dict) and {'snapshot', 'contexts'} <= item.keys()
             and item.keys() <= {'snapshot', 'contexts', 'terminal_resource', 'phosphate_atom_policy',
-                                'furanose_reaction'}, 'Unknown component request')
+                                'furanose_reaction', 'phosphorothioate_reaction'}, 'Unknown component request')
         snapshot = Path(item['snapshot']).absolute()
         _need(snapshot != output and snapshot not in output.parents, 'Cannot publish inside a snapshot')
         saved = resolve_dictionary_snapshot(snapshot); code = saved['manifest']['request']['component']
@@ -165,7 +175,8 @@ def prepare_dictionary_bundle(components, model, output, *, consumer, expected_l
             prepare_dictionary_sites(item['snapshot'], root/'inputs/model.pdb', item['contexts'],
                 root/'components'/code, consumer=consumer, expected_links=expected_links,
                 native_context=native_context, terminal_resource=item.get('terminal_resource'),
-                phosphate_atom_policy=item.get('phosphate_atom_policy'), furanose_reaction=item.get('furanose_reaction'))
+                phosphate_atom_policy=item.get('phosphate_atom_policy'), furanose_reaction=item.get('furanose_reaction'),
+                phosphorothioate_reaction=item.get('phosphorothioate_reaction'))
         children, owners = _children(root, controls)
         _derive(root, children, root/'prepared', component_list_policy=controls['component_list_policy'], controls=controls)
         report = _report(root, controls, children, owners)
@@ -180,7 +191,7 @@ def read_dictionary_bundle(output):
     """Reconstruct ownership and generated bytes offline without altering evidence."""
     root = Path(output).absolute(); report = _json(_read(root/'bundle_receipt.json'))
     _need(type(report.get('schema_version')) is int and report['schema_version'] == 1
-        and report.get('policy_id') == POLICY_ID, 'Unknown bundle schema/policy')
+        and report.get('policy_id') in {POLICY_ID, LINKED_BUNDLE_POLICY_ID}, 'Unknown bundle schema/policy')
     _need(report.get('files') == _files(root), 'Bundle artifact inventory or checksum differs')
     controls = {k:report[k] for k in ('components', 'consumer', 'expected_links',
         'native_context', 'supplementary_phils')}
@@ -229,7 +240,7 @@ def inspect_dictionary_bundle_native(output, baseline_receipt, candidate_receipt
     before, after = captures
     _need(before['restraint_policy'] == after['restraint_policy'], 'Native restraint policy changed')
     from .cif_rna_pucker import linked_pucker_expectations
-    aggregate = dict(report=report, projections=prepared['projections'],
+    aggregate = dict(report=report, projections=prepared['projections'], preparations=prepared['preparations'],
         four_atom_plane_sites=prepared['four_atom_plane_sites'],rna_pucker_tables=prepared['rna_pucker_tables'],
         preparation=dict(sites=[s for p in prepared['preparations'] for s in p['sites']]))
     pucker=linked_pucker_expectations(aggregate,after)
