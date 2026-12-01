@@ -763,6 +763,13 @@ NASolve 0.2.0 can verify these receipts again while preserving the original
 identifier. It checks every finding, target, verdict, input hash and recorded
 tool version under the existing numerical comparison rules.
 
+Whole-sugar starting models also record the NumPy version used to position
+the atoms. If every coordinate and calculated field reproduces and only that
+version differs, the reader identifies both versions. Reopen the saved
+preparation with the recorded NumPy and NARestraints versions. The C642 W
+scaffold reopened with NumPy 2.5.3. Version 2.5.5 reproduced the same
+coordinates but differed in the recorded environment field.
+
 A historical explicit NARestraints recipe also records its compiler modules
 and workbook. The DF:T scaffold used to test this reader came from a mercury
 experiment before metal placement. Its preparation used NARestraints 1.1.3.

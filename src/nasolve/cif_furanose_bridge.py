@@ -231,8 +231,15 @@ def read_furanose_bridge_seed(directory):
             or any(_digest(root/name)!=value for name,value in r['files'].items())):
         raise ValueError('Invalid seed receipt or checksum')
     report, model = _seed(root/'placement', _load(root/'config.json'))
-    if (r['policy_id']!=report['policy_id'] or report!=_load(root/'seed.json')
-            or model.encode()!=(root/'model.pdb').read_bytes() or any(p.read_bytes()!=b for p,b in before.items())):
+    saved = _load(root/'seed.json')
+    if (r['policy_id'] != report['policy_id'] or model.encode() != before[root/'model.pdb']
+            or any(p.read_bytes() != b for p, b in before.items())):
+        raise ValueError('Stored seed differs from fresh derivation')
+    if saved != report:
+        if (isinstance(saved, dict) and isinstance(saved.get('numpy_version'), str)
+                and {**saved, 'numpy_version': report['numpy_version']} == report):
+            raise ValueError(f"Stored sugar coordinates match. The seed was recorded with NumPy {saved['numpy_version']}. "
+                             f"This read used NumPy {report['numpy_version']}. Reopen with the recorded version.")
         raise ValueError('Stored seed differs from fresh derivation')
     return report
 

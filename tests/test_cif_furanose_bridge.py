@@ -30,6 +30,29 @@ def seed(placement,out,**kw):
     return prepare_furanose_bridge_seed(placement,out,endpoint_weight=1000.,max_base_displacement=2.,**kw)
 
 
+def test_seed_identifies_a_version_only_replay_difference(tmp_path, monkeypatch):
+    import numpy
+    from nasolve import cif_furanose_bridge as bridge
+
+    output = tmp_path / 'seed'
+    seed(control(tmp_path), output)
+    recorded = numpy.__version__
+    monkeypatch.setattr(numpy, '__version__', 'other-test-version')
+    with pytest.raises(ValueError) as err:
+        bridge.read_furanose_bridge_seed(output)
+    assert f'NumPy {recorded}' in str(err.value)
+    assert 'other-test-version' in str(err.value) and 'coordinates match' in str(err.value)
+
+    derive = bridge._seed
+    def other_result(*args, **kwargs):
+        report, model = derive(*args, **kwargs)
+        return {**report, 'changed_geometry': True}, model
+    monkeypatch.setattr(bridge, '_seed', other_result)
+    with pytest.raises(ValueError, match='Stored seed differs from fresh derivation') as err:
+        bridge.read_furanose_bridge_seed(output)
+    assert 'coordinates match' not in str(err.value)
+
+
 def test_source_phosphate_arm_roles_survive_renaming_but_refuse_a_ring_or_double_bond(tmp_path):
     from nasolve.cif_attachment_profiles import inspect_attachment_profile
     from nasolve.cif_furanose_bridge import phosphate_arm_rotors

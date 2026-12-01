@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- Reopening a whole-sugar preparation now reports both NumPy versions when
+  the coordinates and all other recorded measurements reproduce exactly and
+  only the library version differs.
+
 - Checked PostMR can construct several internal sugars in order on a single
   mutation card. Repeat `--locked-sugar-site` for locked sites. Source-selected
   preparation can also fit one C-linked sugar after those sites. Each build
