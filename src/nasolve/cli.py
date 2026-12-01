@@ -392,7 +392,7 @@ def build_parser() -> argparse.ArgumentParser:
     phosphate_image.add_argument("--all-phosphate-angles", action="store_true",
                                  help="measure six O–P–O angles and both neighboring sugar linkage angles against the supplied native GEO")
     phosphate_image.add_argument("--compare-oxygen-order", nargs=3, metavar=("REFERENCE_PDB", "P_SITE", "O3_SITE"),
-                                 help="compare the written order of O5', OP1 and OP2 about each declared donor O3'")
+                                 help="compare named OP1/OP2 order and displacement in the two O3'-P-O5' backbone frames")
     phosphate_image.add_argument("--reference-o3-image", metavar="XYZ",
                                  help="full donor image in the reference PDB for --compare-oxygen-order")
     phosphate_image.add_argument("--checkpoint", help="read this checkpoint ID or bookmark and its recorded final geometry")
@@ -1949,6 +1949,9 @@ def _cif_phosphate_image(args: argparse.Namespace) -> int:
                     print(f"{role.capitalize()} oxygen order unassessed. {row['reason']}.")
             if comparison["relation"]:
                 print(f"The two named oxygen orders are {comparison['relation'].lower()}.")
+                carried = comparison["reference_in_candidate_frame"]
+                if carried["status"] == "MEASURED":
+                    print(f"OP1/OP2 RMS displacement in the local backbone frame: {carried['named_rms_A']:.3f} Å.")
         if population is not None:
             print(f"Population reference {population['source']}")
             if population["status"] == "UNASSESSED":

@@ -123,7 +123,7 @@
     "named_phosphate_oxygen_order": {
       "mode": "inspection",
       "argv": ["nasolve", "cif-doctor", "phosphate-image", "CANDIDATE.pdb", "--phosphate", "A:4", "--o3", "A:3", "--o3-image=x,y,z", "--compare-oxygen-order", "REFERENCE.pdb", "B:8", "B:7", "--reference-o3-image=x,y,z", "--json"],
-      "result": "Compares the sign of det(O5′−O3′, OP1−O3′, OP2−O3′) at two declared crystal images. Both signs and their coordinate rounding bounds are reported. Exit 2 flags an unassessed comparison. Interpretation of absolute phosphorus stereochemistry and protonation requires separate evidence.",
+      "result": "Compares named OP1 and OP2 order at two declared crystal images with coordinate rounding bounds. For two measurable junctions, reference_in_candidate_frame gives both reference P–O vectors carried into the candidate’s O3′–P–O5′ frame, each named oxygen displacement and their RMS in Å. Exit 2 flags an unassessed order comparison. Absolute phosphorus stereochemistry and protonation require separate evidence.",
       "guide": "docs/cif-doctor.md#inspecting-a-phosphate-at-a-crystal-boundary"
     },
     "crystal_phosphate_refinement": {

@@ -63,6 +63,37 @@ def compare(capsys, args, status=0):
     return json.loads(capsys.readouterr().out)["oxygen_order_comparison"]
 
 
+def test_measures_named_oxygen_motion_across_independent_bridge_frames(tmp_path, capsys):
+    host, candidate = tmp_path / "host.pdb", tmp_path / "candidate.pdb"
+    write_model(host, site=7, donor_site=6, donor_image=True)
+    original = write_model(candidate)
+    lines, expected = [], {}
+    for line in candidate.read_text().splitlines(keepends=True):
+        if line.startswith("ATOM"):
+            name = line[12:16].strip()
+            x, y, z = original[name]
+            # A proper rotation and translation are invisible to the local comparison.
+            point = [12 - y, x - 2, z + 1.5]
+            if name in {"OP1", "OP2"}:
+                expected[name] = point.copy()
+            if name == "OP2":
+                point[0] += .15
+            line = line[:30] + "".join(f"{v:8.3f}" for v in point) + line[54:]
+        lines.append(line)
+    candidate.write_text("".join(lines))
+    before = candidate.read_bytes(), host.read_bytes()
+    args = [*candidate_command(candidate), *comparison_options(host)]
+    result = compare(capsys, args)
+    assert result["relation"] == "SAME"
+    carried = result["reference_in_candidate_frame"]
+    assert carried["status"] == "MEASURED"
+    for name, point in expected.items():
+        assert carried["positions_A"][name] == pytest.approx(point)
+    assert carried["named_displacements_A"] == pytest.approx({"OP1": 0, "OP2": .15}, abs=1e-9)
+    assert carried["named_rms_A"] == pytest.approx(.15 / 2**.5)
+    assert (candidate.read_bytes(), host.read_bytes()) == before
+
+
 def test_explicit_different_sites_and_screw_images_detect_a_label_reversal(tmp_path, capsys):
     host, candidate = tmp_path / "declared-host.pdb", tmp_path / "candidate.pdb"
     write_model(host, site=7, donor_site=6, donor_image=True)
@@ -90,6 +121,7 @@ def test_explicit_different_sites_and_screw_images_detect_a_label_reversal(tmp_p
     assert sorted(dist(swapped[a], swapped[b]) for a, b in oxygen_pairs) == original_edges
     opposite = compare(capsys, args)
     assert opposite["relation"] == "OPPOSITE"
+    assert opposite["reference_in_candidate_frame"]["named_rms_A"] == pytest.approx(dist(initial["OP1"], initial["OP2"]))
     assert opposite["candidate"]["ordered_volume_A3"] == pytest.approx(-measured["ordered_volume_A3"])
     assert opposite["candidate"]["P_O_lengths_A"] == pytest.approx(measured["P_O_lengths_A"])
     assert opposite["reference"] == reference
@@ -109,6 +141,7 @@ def test_an_unresolved_model_retains_its_independent_reference(tmp_path, capsys,
     args = [*candidate_command(candidate), *comparison_options(host)]
     result = compare(capsys, args, 2)
     assert result["status"] == "UNASSESSED" and result["relation"] is None
+    assert result["reference_in_candidate_frame"]["status"] == "UNASSESSED"
     assert result["reference"]["status"] == "MEASURED"
     assert reason.lower() in result["candidate"]["reason"].lower()
     if change == "rounding":

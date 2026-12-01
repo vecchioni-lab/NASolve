@@ -8,6 +8,9 @@ repository history.
 
 ## [Unreleased]
 
+- Comparing two phosphate oxygen orders now reports how far OP1 and OP2
+  differ after aligning the local O3′–P–O5′ backbone directions.
+
 - `cif-doctor phosphate-image --all-phosphate-angles` measures all six
   O–P–O angles at a named ordinary phosphate, including beside modified
   residues. A supplied Phenix GEO or a checkpoint's final GEO gives the

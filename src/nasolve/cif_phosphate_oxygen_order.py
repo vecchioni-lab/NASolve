@@ -3,11 +3,41 @@ from hashlib import sha256
 from math import dist, hypot, isfinite
 from pathlib import Path
 
+from .backbone import _add, _cross, _dot, _sub, _unit
 from .cif_captured_geometry import _observed
 from .phosphate import _MAX_PO, _MIN_PO
 
 
 OXYGENS = ("O3'", "O5'", "OP1", "OP2")
+
+
+def _bridge_frame(points):
+    """Right-handed axes made only from the two oriented backbone bonds at P."""
+    donor = _unit(_sub(points["O3'"], points["P"]), "donor–phosphate direction")
+    acceptor = _unit(_sub(points["O5'"], points["P"]), "acceptor–phosphate direction")
+    bisector = _unit(_add(donor, acceptor), "phosphate bridge bisector")
+    difference = _unit(_sub(donor, acceptor), "phosphate bridge difference")
+    return bisector, difference, _cross(bisector, difference)
+
+
+def carry_named_oxygens(source, target):
+    """Carry the two source P–O vectors into the supplied O3′–P–O5′ frame.
+
+    The source supplies OP1/OP2 identities and lengths. The target supplies
+    three bridge positions in one Cartesian image. Neither target oxygen is
+    used for alignment. Both frames must have two noncollinear directions.
+    """
+    for points, names in ((source, ("P", *OXYGENS)), (target, ("P", "O3'", "O5'"))):
+        if any(name not in points or len(points[name]) != 3 or not all(map(isfinite, points[name]))
+               for name in names):
+            raise ValueError("Require finite Cartesian phosphate and oxygen positions")
+    old, new = _bridge_frame(source), _bridge_frame(target)
+    positions = {}
+    for atom in ("OP1", "OP2"):
+        vector = _sub(source[atom], source["P"])
+        local = tuple(_dot(vector, axis) for axis in old)
+        positions[atom] = _add(target["P"], tuple(_dot(local, col) for col in zip(*new)))
+    return positions
 
 
 def additional_phosphate_atom(phosphate, atoms, p, *, sulfur_distance=_MAX_PO):
@@ -85,7 +115,8 @@ def measure_named_oxygens(phosphate, o3, atoms, halfwidths, point, op, cell):
             return dict(result, reason="Phosphorus is outside the four named oxygen positions")
     if unresolved_face:
         return dict(result, reason="The position of P against an oxygen face is unresolved at the written precision")
-    return dict(result, status="MEASURED", sign=1 if volume > 0 else -1)
+    return dict(result, status="MEASURED", sign=1 if volume > 0 else -1,
+                positions_A={"P": p, **dict(zip(OXYGENS, positions))})
 
 
 def with_oxygen_order_reference(model, inspection, reference):
@@ -126,11 +157,20 @@ def with_oxygen_order_reference(model, inspection, reference):
     if sha256(model.read_bytes()).hexdigest() != candidate_digest or sha256(ref_model.read_bytes()).hexdigest() != ref_digest:
         raise ValueError("Model changed during the named oxygen comparison")
     relation = None
+    transport = dict(status="UNASSESSED", reason="Both named oxygen orders must be measurable")
     if candidate["status"] == host["status"] == "MEASURED":
         relation = "SAME" if candidate["sign"] == host["sign"] else "OPPOSITE"
+        try:
+            carried = carry_named_oxygens(host["positions_A"], candidate["positions_A"])
+        except ValueError as exc:
+            transport = dict(status="UNASSESSED", reason=str(exc))
+        else:
+            displacements = {name: dist(xyz, candidate["positions_A"][name]) for name, xyz in carried.items()}
+            transport = dict(status="MEASURED", positions_A=carried, named_displacements_A=displacements,
+                             named_rms_A=hypot(*displacements.values()) / 2**.5)
     comparison = dict(method="named-phosphate-oxygen-order-v1", status="MEASURED" if relation else "UNASSESSED",
                       ordered_oxygens=list(OXYGENS),
                       volume_definition="det(O5' - donor O3', OP1 - donor O3', OP2 - donor O3'), equal to six times the signed tetrahedral volume",
                       rounding_basis="Cartesian coordinate fields at the written cell and declared crystal operation",
-                      relation=relation, candidate=candidate, reference=host)
+                      relation=relation, candidate=candidate, reference=host, reference_in_candidate_frame=transport)
     return dict(inspection, oxygen_order_comparison=comparison)

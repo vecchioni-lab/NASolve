@@ -316,6 +316,15 @@ the comparison open. This coordinate reading uses literal OP1 and OP2.
 Absolute phosphorus stereochemistry, protonation and covalent linkage need
 separate chemical evidence.
 
+Two junctions can keep the same oxygen order while their positions differ.
+The comparison also carries the reference P–OP1 and P–OP2 vectors into the
+candidate's backbone frame. The first axis bisects the unit directions
+toward O3′ and O5′. Their difference fixes the second axis and its sign. Their
+cross product fixes the third axis. The report gives the resulting positions,
+the displacement of each named oxygen and their RMS displacement in Å. The
+fit uses only the two bridge directions and P. The reference retains its own
+P–O lengths and both files retain their original coordinates.
+
 Add `--na-val-2026` to compare the written coordinates with the outer limits
 from the NA Valence Geometry Working Group. The same option works with a saved
 checkpoint and a registered continuation. Assign the endpoints and the crystal
