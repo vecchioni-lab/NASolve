@@ -19351,3 +19351,40 @@ explicit feasible starting pose and budget; ordinary matched refinement and
 map review stay later acceptance gates. No ordinary admission or product schema
 changes; runtime remains `6ed0e427c5732045b99ff3622ca67ddd64be5322`. Local scientific
 arrays/PDB and runners remain uncommitted; full regression remains at integration.
+
+
+## W355 — Recheck recovery feasibility after changing the attachment map
+
+The W336 returned pose was feasible for its own raw mixed-coordinate map. W355
+reconstructs it from the pinned returned-audit receipt and applies the new W353
+attachments before considering it as a recovery start. The largest correction
+is **0.008930 Å**. Its maximum original displacement stays **0.099 Å** and epsilon
+error stays **4.10e-6°**, but the donor sugar angle changes **115.70896° →
+116.00685°**. That exceeds the retained source goal **115.70897°** by **0.29787°**.
+The motion cap admits it; the declared geometric goal does not. No native score
+or old receipt transfers to these changed coordinates.
+
+At the independently native-qualified W354 seed, the complete Cartesian
+Jacobian has **rank91 / nullity14** at relative singular-value thresholds
+1e-10 and1e-8. Resolved condition number is **40.27**, native-gradient null leakage
+is below4.3e-14 and the whitened metric differs from identity by less than2.3e-14.
+The 14 retained lengths remove radial directions; the former invertible105-
+parameter metric and Alder's rank184 metric are inapplicable. The W354 seed itself
+still misses the sugar goal by2.4726°, so neither existing start is simply ready
+for the proposed constrained recovery.
+
+NASolve-anchored `branch-artifacts/willow/runners/w355_recovery_feasibility.py`
+reads exact W354 and W336 bindings and writes
+`branch-artifacts/willow/w355-recovery-feasibility/validation.json`. It uses the
+installed W353 runtime, NumPy2.5.5 and Gemmi0.7.5 with one BLAS thread. No native
+calls, optimizer, coordinate export or runtime changes. It checks the complete
+219-by105 Jacobian and the saved gradient's parameter binding; it does not repeat
+native derivatives or infer acceptance from a low rank residual.
+
+**Next:** one bounded geometric feasibility restoration from the projected W336
+pose, retaining epsilon, all14 attachment lengths, rigid cores/held atoms and the
+source sugar-angle goal. Use an inward0.09899 Å reserve margin within the unchanged
+0.099 Å reserve/0.1 Å owner cap. This is initialization, not minimizing the native
+score or fitting density. Bound calls/iterations before execution; if it fails,
+preserve that result without widening the window or relaxing constraints. A
+feasible returned pose would still need its own native geometry observation.

@@ -121,14 +121,19 @@ The donor sugar angle is still **118.18° / 3.51 sigma**. This preserves joins a
 qualifies forces; it does not improve the structural fit or recover the strain.
 [Methods and evidence](topostitch-periodic.md#w354--qualify-carried-anchor-forces-under-both-native-crystal-connections).
 
-**Next W355 — recovery feasibility before another fit:** use the saved W354
-force and explicit attachment map. Check the old W336 returned point under the
-new map before assuming it is a feasible warm start. Retain epsilon, source
-sugar-angle goal and original/reserve radii; account for 14 radial null modes
-rather than inverting the old 105-dimensional metric. Reuse W335/W341 findings
-and W344's feasible-step policy. Do not launch an unqualified direction simply
-because total geometry decreases. Periodic closure, chemical/diffraction recovery
-and ordinary adoption remain open; coordinate any next native budget with Rowan.
+**W355 changed-map feasibility audited:** W336's old returned point cannot be
+used unchanged: attachment correction preserves epsilon and its0.099 Å radius,
+but raises donor sugar angle115.70896→116.00685°, above the115.70897° goal.
+The new map has rank91/nullity14, not an invertible105-dimensional metric.
+[Exact audit](topostitch-periodic.md#w355--recheck-recovery-feasibility-after-changing-the-attachment-map).
+
+**Next W356 — bounded geometric feasibility restoration:** start from that
+projected point, retain epsilon/14 lengths/rigid cores/held sites and source
+sugar-angle goal, with0.09899 Å inward reserve inside unchanged0.099/0.1 Å limits.
+Find one nearby feasible initialization with a predeclared arithmetic budget;
+no native target or density fitting. Failure is a legitimate stop. Any feasible
+result needs fresh native observation before recovery/acceptance; ordinary
+admission and matched refinement remain separate.
 
 **W348 joint native-motion closeout complete:** Hazel's bounded A01 assay takes
 10 accepted steps in 20 gradient-target evaluations plus two scalar replays.
