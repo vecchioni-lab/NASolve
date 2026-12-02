@@ -12224,7 +12224,7 @@
     },
     {
       "id": "B08",
-      "case": "7U3O and three user-supplied asymmetric-triangle datasets",
+      "case": "7U3O, 9ZYW physical-nick control and user-supplied asymmetric-triangle datasets",
       "state": "READ_ONLY_INVENTORY_PLANNED",
       "jobs": [
         "S04",
@@ -12232,7 +12232,51 @@
         "S07",
         "S08"
       ],
-      "remaining": "Bind chosen examples, sequences, motif/copy mapping, molecular pivot/axis and common Free-R data. User confirms available three examples suffice; third local AlphaFold source is optional follow-up. Compare independently bent 0/120/240-degree placed siblings strictly after PostMR and first refinement, with no MR rerun, fixed data and per-model maps. Retain ambiguous/duplicate/failed states; blinded known-answer and degraded-resolution controls before unresolved benchmarks."
+      "remaining": "Bind chosen examples, sequences, motif/copy mapping, molecular pivot/axis and common Free-R data. User confirms available three examples suffice; third local AlphaFold source is optional follow-up. Compare independently bent 0/120/240-degree placed siblings strictly after PostMR and first refinement, with no MR rerun, fixed data and per-model maps. Retain ambiguous/duplicate/failed states; blinded known-answer and degraded-resolution controls before unresolved benchmarks. 2 December clarification: rotate the entire chemically defined molecule, including physical nicks and terminal phosphate chemistry, with an explicit proper rotation/pivot/translation in the measured cell. Baseline plus two immutable cyclic siblings receive matched native settings and relaxation; compare nick-local maps/geometry, contacts, packing and global fit, allowing indistinguishability. Separate-part reassignment and the lowest fixed-coordinate work CC/Rfree do not qualify this feature.",
+      "physical_nick_control": {
+        "status": "QUEUED_NOT_IMPLEMENTED",
+        "requested_date": "2026-12-02",
+        "requested_by": "Simon, relayed by Rowan",
+        "reference": "docs/campaign-model-roadmap.md#physical-nick-as-a-register-control-2-december-clarification-planned",
+        "control": "9ZYW",
+        "scope": "Whole chemically defined molecule in three cyclic positions after PostMR and first refinement",
+        "preserve": [
+          "Real strand identities and sequences",
+          "Physical nick and terminal phosphate chemistry",
+          "Exact observations, measured cell/setting and original Free-R membership",
+          "Same native settings/restraints and matched opportunities for relaxation",
+          "Immutable baseline and both alternative cyclic starts"
+        ],
+        "not_equivalent": [
+          "Atom relabelling",
+          "Independent helix swaps",
+          "Moving a physical nick by changing the ASU cut",
+          "Three unrestricted MR reruns"
+        ],
+        "compare": [
+          "Nick-local density and sugar-phosphate geometry",
+          "Sticky-end and crossover contacts",
+          "Packing and complete geometry",
+          "Global fit with uncertainty and indistinguishable outcomes"
+        ],
+        "upstream_owner_report": {
+          "owner": "Rowan / NAPrep",
+          "evidence_status": "Bind exact source receipts before qualification",
+          "wrong_register_lowest_rfree_in_prior_rigid_fit": true,
+          "plausible_join_wrong_assignment_sugar_rmsd_A": [
+            28,
+            29
+          ],
+          "reassigned_sugar_count": 112,
+          "reassigned_sugar_rmsd_A": [
+            2.1,
+            2.66
+          ],
+          "highest_fixed_coordinate_work_CC_preferred_wrong_assignment": true,
+          "limitation": "Starting-pose/assignment controls; exact whole-model three-orientation matched refinement not demonstrated"
+        },
+        "runtime_authority": false
+      }
     },
     {
       "id": "B09",

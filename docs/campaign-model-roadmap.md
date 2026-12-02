@@ -130,6 +130,51 @@ must preserve originals and checksums. Use 7U3O as a blinded known-answer contro
 including degraded-resolution and true symmetry-equivalent controls, before the
 unresolved data; deposited answers must not guide blind fitting.
 
+### Physical nick as a register control (2 December clarification; planned)
+
+This extends the existing W93 three-orientation feature, not a separate arm-swap
+workflow. Simon requests a test of whether the **physical nick** distinguishes
+nearly threefold cyclic registers. Rotate the whole chemically defined molecule:
+all real strands, sequences, nick locations, terminal phosphates and chemical
+identities travel with their atoms. Do not relabel atoms, reassign sequences,
+move a nick by recutting, or independently exchange helical parts to create these
+three starts. NAPrep remains upstream of the placed-model comparison.
+
+Use one proper rigid rotation about the registered motif axis, together with an
+explicit position/origin adjustment **within the measured unit cell**, for each
+cyclic start. Keep the observed data and crystal setting fixed. Record rotation,
+pivot, translation and source-to-candidate identities; reconstruct a chemically
+whole motif first if its ASU representation is split. Resolve the transformed
+model's crystal-image contacts in that fixed cell rather than blindly attaching
+old image operators to new contacts. This does not invent a covalent bond across
+a physical nick.
+
+Create the baseline and two other cyclic starts as three immutable siblings of
+the same post-first-refinement parent. Use identical observations, native
+settings/restraints and original Free-R membership, with matched opportunities
+for placement adjustment, bending and local relaxation. Assess nick-local density
+and sugar-phosphate geometry, sticky-end and crossover contacts, packing, complete
+geometry and global fit. Permit indistinguishable outcomes; a visually similar
+outline or the lowest Rfree alone cannot promote a candidate without supported
+chemical and map interpretation. Retain all attempted solutions and failures.
+
+**9ZYW is the nominated upstream-qualified control**, pending binding of the
+exact NAPrep source/search evidence before this test. Rowan reports that an
+earlier one-body rigid refinement gave the wrong register the lowest Rfree.
+In separate-parts trials, two outlines had plausible joins but labelled sugar
+RMSDs of 28–29 Å; systematic reassignment gave 112 sugars at 2.10/2.66 Å, while
+the highest fixed-coordinate work CC still preferred an incorrect assignment.
+These are owner-reported starting-pose/assignment controls. Neither independently
+swapped parts nor that earlier rigid fit demonstrates the required **whole-model,
+three-orientation matched refinement**. Treat them as controls for false confidence,
+not completed acceptance or a blind outcome. Bind their source receipts and
+reference-use policy before reusing the reported figures.
+
+No execution, CLI activation or ordinary-refinement change is authorized by this
+queue entry. It remains behind the geometric/native and matched-refinement gates
+above. The maintained machine queue is benchmark B08 in the TopoStitch roadmap;
+keep its status planned until the exact three-sibling experiment is qualified.
+
 ## NASolve publication demonstrations
 
 **Requested by Simon, 2026-11-16; downstream planning, not completed results.**

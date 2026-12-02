@@ -347,7 +347,10 @@ General straight↔bent and redistributed-curvature recovery, internal stacking,
 density calibration and campaign inference remain open. Geotest altered arms,
 including X11_18 in P4₃, remain a final end-to-end gate. Blunt contacts, three
 post-first-refinement triangle orientations and specified local helicity are
-separate plans. LNA fragmentation waits for chemistry/restart gates; metal
+separate plans. The existing cyclic-orientation plan now explicitly carries the
+physical nick/terminal chemistry with each whole molecule; 9ZYW is a queued
+false-confidence control, not a completed three-sibling refinement. See the
+[physical nick control](campaign-model-roadmap.md#physical-nick-as-a-register-control-2-december-clarification-planned). LNA fragmentation waits for chemistry/restart gates; metal
 B/Q/f″ recovery waits for Alder's qualified nonzero-f″ case. See the
 [publication shortlist](campaign-model-roadmap.md#nasolve-publication-demonstrations).
 
