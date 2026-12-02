@@ -19646,3 +19646,39 @@ force under the same SciPy/Python, with no additional native calls or relaxed
 budgets. Identify whether finite geometry was already feasible before numerical
 termination, or whether a genuine constraint problem prevented progress. Preserve
 the stopped run and last-valid receipt in either case.
+
+
+## W361 — Separate feasibility from nearest-point convergence
+
+**Arithmetic-only diagnosis, 2 December 2026.** The exact W360 accepted state and
+fresh gradient reproduce the second-restoration stop under the same Phenix Python
+3.11.15, NumPy2.4.6 and SciPy1.17.1. A passive wrapper records only objective,
+constraint and callback calls already made by the unmodified pinned helper. It
+adds no inspection evaluations or native calls. Two quadratic calls finish;
+the restoration completes200 objectives, refuses attempt201, and reports28 solver
+callbacks before stopping. Replay takes13.45 s; original evidence is untouched.
+A launcher import-path setup failure occurred before this replay and was corrected
+using the same explicit installed-package insertion as native execution.
+
+Reconstructing callback1 from its saved rank91 chart independently passes the
+**existing** finite return contract: radius0.098990000129 Å (inside strict0.099 Å
+reserve and the already declared0.09899+1e-8 Å inward numerical threshold),
+sugar115.70881°, epsilon51.26248°, all14 lengths/rigid cores/held sites/12 signs,
+and predicted native change−0.35681. This iterate is **not natively scored**.
+The nearest-proposal subproblem keeps polishing despite finite feasibility;
+its numerical convergence requirement is stronger than the stated restoration
+purpose. This does not prove arbitrary feasibility or permit relaxed geometry.
+
+NASolve-anchored `branch-artifacts/willow/w361-restoration-trace/trace.json` and
+`review.json` pin the inputs, unchanged helper, passive wrapper and independent
+coordinate reconstruction. Runners are `w361_trace_restoration.py` and
+`w361_review_trace.py`; they use the recorded Phenix Python with explicit
+`sys.path` insertion of the W353 installed package and one BLAS/OpenMP thread.
+No model, diffraction, native score, runtime API or ordinary selection changes.
+The stopped W360 result remains valid evidence of last-accepted retention.
+
+**Next:** explicitly qualify a checked-feasible-iterate return from the private
+helper, using this exact failed state as the regression. Preserve strict original
+movement, finite geometry, prediction and budget gates; label the return as
+feasible rather than optimizer-converged. Reject infeasible/nonfinite/budget-failed
+controls. A new native consumer requires fresh scores after that arithmetic gate.

@@ -247,7 +247,8 @@
         "W349\u2013W353 install explicit disjoint and carried-anchor attachment corrections with analytic pullbacks, stage/original movement caps and strict refusals. Source/installed289-test panels pass. W351/W352 distinguish numerically equivalent requests from fresh native scored receipts; no ordinary admission.",
         "W354\u2013W358 qualify the carried map under both crystal connections, expose and repair changed-map sugar infeasibility, and derive one rank91 native-gradient-informed feasible step. Exact evidence entries retain all native/geometry counts, failed prior assumptions and no-acceptance limits.",
         "W359 measures one finite constrained native step: geometry6175.5385 to6174.9988, actual change-0.53973 vs predicted-0.60086; actual-step sufficient decrease passes.13 full gradients,36 cold observation checks and41 step/witness checks. Original radius,epsilon,sugar goal,14 lengths and held/rigid sites remain; no iterative convergence or diffraction acceptance.",
-        "W360 bounded native consumer accepts one step6174.9988\u21926174.5984 then stops at the second geometric restoration200-objective budget before scoring it. Last accepted pose/target/gradient retained exactly;13 full gradients and68 cold checks. No wider cap, retry, convergence, ordinary admission or diffraction claim."
+        "W360 bounded native consumer accepts one step6174.9988\u21926174.5984 then stops at the second geometric restoration200-objective budget before scoring it. Last accepted pose/target/gradient retained exactly;13 full gradients and68 cold checks. No wider cap, retry, convergence, ordinary admission or diffraction claim.",
+        "W361 arithmetic-only native-environment replay reproduces200 completed objectives/201st refusal,28 callbacks. Independently reconstructed callback1 already passes existing finite geometry/physical gates and predicts descent. Nearest-point numerical convergence is stronger than feasibility restoration; no native score repeated."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -255,7 +256,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "W361: passively trace the failed second restoration from its exact saved accepted state/gradient in the same native Python/SciPy environment, without native scoring or relaxed budgets. Distinguish infeasibility from solver termination before changing the local helper.",
+      "next_action": "W362: qualify an explicit checked-feasible-iterate return from the private restoration helper, using the exact W360 failed state as regression. Preserve physical/sugar/epsilon/length/rigid/held/sign and budget gates; do not claim optimizer convergence or reuse a native score.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -395,14 +396,15 @@
         "E_CARRIED_RECOVERED_NATIVE_OBSERVATION",
         "E_CARRIED_FEASIBLE_NATIVE_DIRECTION",
         "E_CARRIED_ONE_NATIVE_DESCENT_STEP",
-        "E_CARRIED_NATIVE_LOOP_LAST_VALID"
+        "E_CARRIED_NATIVE_LOOP_LAST_VALID",
+        "E_NATIVE_RESTORATION_STOP_TRACE"
       ],
       "last_audit": {
         "date": "2026-12-02",
-        "human_update": 360,
+        "human_update": 361,
         "code_commit": "6ed0e427c5732045b99ff3622ca67ddd64be5322",
         "reviewer": "Linden",
-        "scope": "Actual native last-valid retention after bounded restoration failure; diagnose arithmetic next"
+        "scope": "Existing finite gates pass before numerical subproblem termination; early-return qualification next"
       }
     },
     {
@@ -11938,6 +11940,29 @@
           "size": 5977
         }
       ]
+    },
+    "E_NATIVE_RESTORATION_STOP_TRACE": {
+      "kind": "Passive arithmetic replay and feasible-iterate readback",
+      "date": "2026-12-02",
+      "human_update": 361,
+      "code_commit": "6ed0e427c5732045b99ff3622ca67ddd64be5322",
+      "reference": "docs/topostitch-periodic.md#w361--separate-feasibility-from-nearest-point-convergence",
+      "result": "W361 arithmetic-only native-environment replay reproduces200 completed objectives/201st refusal,28 callbacks. Independently reconstructed callback1 already passes existing finite geometry/physical gates and predicts descent. Nearest-point numerical convergence is stronger than feasibility restoration; no native score repeated.",
+      "limitation": "Saved feasible iterate has no native score. Early return must retain all original finite gates and distinguish feasibility from optimizer convergence.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w361-restoration-trace/trace.json",
+          "sha256": "2c6ec0d000d221a09cdc43875198f3f290c542be8be0499828493c67bb7a7c00",
+          "size": 673036
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w361-restoration-trace/review.json",
+          "sha256": "f0f1b4681c79e563d8278ddb844dd81f79e8c670ab6fc057af12965c73a4fb4a",
+          "size": 133880
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -12119,8 +12144,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 360,
-    "next": 361,
+    "current": 361,
+    "next": 362,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -14088,6 +14113,12 @@
       {
         "number": 360,
         "title": "Retain last native recovery step after bounded restoration stop",
+        "state": "RECORDED",
+        "code_commit": "6ed0e427c5732045b99ff3622ca67ddd64be5322"
+      },
+      {
+        "number": 361,
+        "title": "Separate finite feasibility from nearest-point solver convergence",
         "state": "RECORDED",
         "code_commit": "6ed0e427c5732045b99ff3622ca67ddd64be5322"
       }

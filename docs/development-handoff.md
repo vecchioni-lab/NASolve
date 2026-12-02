@@ -106,10 +106,17 @@ native gradients,68 cold checks; processes stopped and original state restored.
 This qualifies last-valid retention in a real consumer, not five-step completion.
 [Evidence](topostitch-periodic.md#w360--retain-the-last-native-step-after-restoration-stops).
 
-**Next W361 — arithmetic-only stop diagnosis:** trace the failed restoration from
-its saved accepted point and force, in the same native Python/SciPy environment.
-Do not repeat native scores or widen budgets. Distinguish a genuine geometric
-barrier from overstrict numerical termination before changing the local helper.
+**W361 stop diagnosed without native scoring:** passive replay reproduces the
+200-objective stop, but independent reconstruction shows the first solver iterate
+already passes the original finite gates and predicts downhill motion. The nearest-
+proposal solver continues for28 callbacks without declaring numerical convergence.
+This is stronger than the geometric feasibility task; it is not a demonstrated
+DNA-geometry barrier. [Evidence](topostitch-periodic.md#w361--separate-feasibility-from-nearest-point-convergence).
+
+**Next W362 — qualify checked feasibility return:** use the exact failed state
+as regression, return only an independently checked finite downhill iterate,
+and preserve every physical/chemical gate and budget. Distinguish feasible
+restoration from optimizer convergence; a changed pose still needs fresh scoring.
 
 **W348 joint native-motion closeout complete:** Hazel's bounded A01 assay takes
 10 accepted steps in 20 gradient-target evaluations plus two scalar replays.
