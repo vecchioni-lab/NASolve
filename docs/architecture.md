@@ -2191,10 +2191,7 @@ stage or policy. Likewise, interactive CLI transitions
 (inspection, yes/no confirmation, continuation from review, Doctor inspection
 and checkpoint selection) must map to equivalent backend actions in the GUI.
 
-Model generation is not part of NASolve's runtime contract. A separate optional
-NAPrep package may manage design/data records and externally generated model
-candidates (including AlphaFold outputs), but NASolve consumes only the frozen
-handoff and then owns the downstream crystallographic/campaign decision tree.
+NAPrep owns prediction-provider requests and verified returned structures. NASolve accepts frozen handoffs and also has an optional pre-MR setup for local crystallographic search-model construction. Its first constructor makes independent canonical duplexes from a reviewed strand register. The Phaser search uses the complete ASU composition. Whole-model standard-frame AutoMR and campaign selection retain their existing gates. [Pre-MR setup](pre-mr-models.md).
 
 ## Next development priorities
 

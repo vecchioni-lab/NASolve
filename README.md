@@ -1352,6 +1352,8 @@ for interruption handling, explicit retries and live-test commands, and
 
 ## Project presets and model providers
 
+For a returned AlphaFold model, an explicit search PDB or independent duplexes, use the optional [pre-MR setup](docs/pre-mr-models.md). It separates the physical target size from the size of the model you search for. The ordinary standard-frame command remains available.
+
 The versioned `5w6w` planning preset describes the standard W workflow.
 Prepared nonstandard members explicitly override the W AutoMR layer while using
 the selected preset's bounded shared stage policies. For a geometry-diverse real

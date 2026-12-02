@@ -8,6 +8,8 @@ repository history.
 
 ## [Unreleased]
 
+- On the pre-MR development branch, prepare a portable Phaser trial from a NAPrep AlphaFold handoff, supplied PDBs or independently constructed canonical DNA duplexes. The full ASU composition and the searched nucleotides are recorded separately. Reviewed crossings retain their physical strand and phosphate identities.
+
 - Reopening a whole-sugar preparation now reports both NumPy versions when
   the coordinates and all other recorded measurements reproduce exactly and
   only the library version differs.

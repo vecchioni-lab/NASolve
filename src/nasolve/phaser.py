@@ -156,42 +156,64 @@ def build_phaser_eff(report: Mapping[str, object], phaser_directory: Path) -> st
     if isinstance(symmetry, Mapping) and "mr_copies" in symmetry:
         copies = _integer_field(symmetry.get("mr_copies"), "MR copy count")
 
-    # Do not set ``phaser.model`` as well as ``phaser.ensemble``.  The shortcut
-    # can create an additional anonymous ensemble in some Phenix versions.
-    return "\n".join([
+    return phaser_search_parameters(
+        reflections, phaser_directory.resolve(), residue_count, copies,
+        [("nasolve_model", copied_model, copies)],
+    )
+
+
+def phaser_search_parameters(
+    reflections: Path,
+    output: Path,
+    composition_nres: int,
+    composition_copies: int,
+    bodies: list[tuple[str, Path, int]],
+    *,
+    single_cpu: bool = False,
+) -> str:
+    """Render one NA composition and the ordered search for explicitly named bodies."""
+    lines = [
         "phaser {",
         "  mode = MR_AUTO",
-        f"  hklin = {_phil_string(str(reflections))}",
+        f"  hklin = {_phil_string(reflections)}",
         "  chain_type = dna",
         "  composition {",
         "    chain {",
         "      chain_type = na",
         "      comp_type = nres",
-        f"      nres = {residue_count}",
-        f"      num = {copies}",
+        f"      nres = {composition_nres}",
+        f"      num = {composition_copies}",
         "    }",
         "  }",
-        "  ensemble {",
-        "    model_id = nasolve_model",
-        "    use_hetatm = True",
-        "    coordinates {",
-        f"      pdb = {_phil_string(str(copied_model))}",
-        "      rmsd = 1.0",
-        "    }",
-        "  }",
-        "  search {",
-        "    ensembles = nasolve_model",
-        f"    copies = {copies}",
-        "  }",
-        f"  output_dir = {_phil_string(phaser_directory.resolve())}",
+    ]
+    # The phaser.model shortcut would generate a second anonymous ensemble.
+    for name, coordinates, _ in bodies:
+        lines.extend([
+            "  ensemble {",
+            f"    model_id = {name}",
+            "    use_hetatm = True",
+            "    coordinates {",
+            f"      pdb = {_phil_string(coordinates)}",
+            "      rmsd = 1.0",
+            "    }",
+            "  }",
+        ])
+    for name, _, copies in bodies:
+        lines.extend([
+            "  search {",
+            f"    ensembles = {name}",
+            f"    copies = {copies}",
+            "  }",
+        ])
+    lines.extend([
+        f"  output_dir = {_phil_string(output)}",
         "  keywords {",
         "    general {",
-        '      root = "PHASER"',
-        "    }",
-        "  }",
-        "}",
-        "",
     ])
+    if single_cpu:
+        lines.append("      jobs = 1")
+    lines.extend(['      root = "PHASER"', "    }", "  }", "}", ""])
+    return "\n".join(lines)
 
 
 def parse_best_tfz(log_text: str) -> tuple[float | None, float | None]:

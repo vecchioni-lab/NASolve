@@ -336,9 +336,7 @@ Provider classes include:
 - model generated or transformed from a reviewed crystallographic template; and
 - model promoted from a solved sibling dataset by Campaign Doctor.
 
-NASolve does **not** invoke AlphaFold. Design/model-generation workflows belong
-upstream in NAPrep or another provider tool. NASolve consumes the resulting
-candidate coordinates plus their provenance.
+NAPrep prepares AlphaFold inputs and verifies returned predictions. NASolve consumes the handoff and owns local construction or selection for diffraction. The pre-MR branch implements reviewed duplex construction and preparation of ordered Phaser bodies. Measured-frame construction, matched alternative trials and placed-body acceptance are the next distinct gates. [Model preparation and ownership](pre-mr-models.md).
 
 Every provider must record the source model, any supplied sequence, provider
 version or identity, transformation, checksums, and the exact model submitted

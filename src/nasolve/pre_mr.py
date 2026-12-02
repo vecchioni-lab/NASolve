@@ -1,0 +1,387 @@
+"""Prepare portable, unplaced search bodies against a separately declared DNA target."""
+
+from __future__ import annotations
+
+import json
+import math
+import shutil
+import sys
+import subprocess
+from pathlib import Path
+
+from .automr_input import read_sequence_file
+from .model_assessment import file_sha256, inspect_pdb
+from .phaser import phaser_search_parameters
+from .run_context import artifact_reference
+
+
+def add_pre_mr_parser(subparsers):
+    parser = subparsers.add_parser(
+        "pre-mr", help="prepare DNA search models and diffraction trials before AutoMR"
+    )
+    actions = parser.add_subparsers(dest="pre_mr_action", required=True)
+    verify = actions.add_parser(
+        "verify", help="recheck frozen search inputs and the portable Phaser parameters"
+    )
+    verify.add_argument("packet", type=Path)
+    build = actions.add_parser(
+        "parts", help="build independent Coot B-DNA bodies from a reviewed physical pairing register"
+    )
+    build.add_argument("--target-sequences", type=Path, required=True)
+    build.add_argument(
+        "--layout",
+        type=Path,
+        required=True,
+        help="reviewed antiparallel pair runs and physical end chemistry",
+    )
+    build.add_argument("--coot", type=Path, help="explicit headless Coot executable")
+    build.add_argument("--out", type=Path, required=True, help="new reusable parts directory")
+    prepare = actions.add_parser(
+        "prepare", help="prepare an unplaced whole model or ordered search parts for Phaser"
+    )
+    prepare.add_argument(
+        "--target-sequences",
+        type=Path,
+        help="chain-labelled physical DNA strands in one complete target molecule",
+    )
+    prepare.add_argument(
+        "--target-copies",
+        type=int,
+        default=1,
+        help="complete target molecules in the asymmetric unit (default 1)",
+    )
+    source = prepare.add_mutually_exclusive_group(required=True)
+    source.add_argument(
+        "--naprep-handoff", type=Path, help="verified AlphaFold handoff from NAPrep import or stage"
+    )
+    source.add_argument("--parts", type=Path, help="a NASolve duplex-parts directory")
+    prepare.add_argument(
+        "--body", action="append", help="choose a built body by ID in search order (default all)"
+    )
+    source.add_argument(
+        "--model",
+        type=Path,
+        action="append",
+        help="PDB search body, once per placement in the desired search order",
+    )
+    prepare.add_argument(
+        "--work-mtz", type=Path, required=True, help="reviewed work-only amplitudes with one F/SIGF pair"
+    )
+    prepare.add_argument("--out", type=Path, required=True, help="new search packet directory")
+
+
+def _work_observations(path: Path) -> dict:
+    try:
+        import gemmi
+    except ImportError as exc:
+        raise ValueError("Install NASolve's topology extra to inspect the work MTZ.") from exc
+    mtz = gemmi.read_mtz_file(str(path))
+    if mtz.batches or [c.type for c in mtz.columns] != ["H", "H", "H", "F", "Q"]:
+        raise ValueError("Supply a merged, work-only MTZ with just H K L, one amplitude and its sigma.")
+    if mtz.columns[3].dataset_id != mtz.columns[4].dataset_id:
+        raise ValueError("The amplitudes and sigmas belong to different MTZ datasets.")
+    if not mtz.nreflections or not mtz.spacegroup or not mtz.cell.is_crystal():
+        raise ValueError("The work MTZ needs observations, a unit cell and a space group.")
+    return {
+        "labels": mtz.column_labels(),
+        "count": mtz.nreflections,
+        "space_group": mtz.spacegroup.xhm(),
+        "cell": list(mtz.cell.parameters),
+        "free_set_exclusion": "declared_by_operator",
+    }
+
+
+def _body_count(path: Path) -> int:
+    m = inspect_pdb(path, polymer_ligand_codes=())
+    if (
+        m.duplicate_atom_identities
+        or m.malformed_coordinate_records
+        or m.heteroatom_count
+        or m.zero_occupancies
+        or m.missing_occupancies
+        or any(
+            names not in (["DA"], ["DC"], ["DG"], ["DT"])
+            for names in m.polymer_residue_names_by_site.values()
+        )
+    ):
+        raise ValueError("This pre-MR route requires one unambiguous canonical DNA body per PDB.")
+    models = 0
+    for row in path.read_text().splitlines():
+        if row.startswith("MODEL "):
+            models += 1
+        if row.startswith("ATOM  "):
+            xyz = [float(row[i : i + 8]) for i in (30, 38, 46)]
+            if (
+                not all(math.isfinite(v) for v in xyz)
+                or not 0 < float(row[54:60]) <= 1
+                or row[16] != " "
+            ):
+                raise ValueError("Choose one occupied conformer with finite search-body coordinates.")
+    if models > 1:
+        raise ValueError("Supply one coordinate model per search body.")
+    return m.polymer_residue_count
+
+
+def _reference(path: Path, packet: Path) -> dict:
+    return {**artifact_reference(path, packet), "sha256": file_sha256(path)}
+
+
+def prepare_search(
+    target: Path,
+    copies: int,
+    models: list[Path],
+    work_mtz: Path,
+    out: Path,
+    *,
+    parts_record: dict | None = None,
+    prediction: dict | None = None,
+    source_files: dict[str, tuple[Path, str]] | None = None,
+) -> dict:
+    if copies < 1 or not models:
+        raise ValueError("Supply positive target copies and at least one search body.")
+    if out.exists() or out.is_symlink():
+        raise ValueError(f"Search packet already exists: {out}")
+    if not target.is_file() or not work_mtz.is_file() or any(not p.is_file() for p in models):
+        raise ValueError("Each explicitly named target, work MTZ and search PDB must exist.")
+    if any(p.suffix.lower() != ".pdb" for p in models):
+        raise ValueError("Supply each unplaced search body as a PDB.")
+    # Each invocation owns a fresh folder. setup.json appears only after reading
+    # the frozen copies. A power interruption leaves the incomplete folder intact.
+    out.mkdir(parents=False, exist_ok=False)
+    inputs = out / "inputs"
+    inputs.mkdir()
+    target_file = Path(shutil.copyfile(target, inputs / "target.txt"))
+    work_file = Path(shutil.copyfile(work_mtz, inputs / "work.mtz"))
+    strands = read_sequence_file(target_file)
+    if any(set(s) - set("ACGT") for s in strands.values()):
+        raise ValueError("This composition estimate supports canonical DNA strands.")
+    target_nt = sum(map(len, strands.values()))
+    observations = _work_observations(work_file)
+    bodies, search = [], []
+    for i, source in enumerate(models, 1):
+        name = f"body_{i:03d}"
+        pdb = Path(shutil.copyfile(source, inputs / f"{name}.pdb"))
+        bodies.append({"id": name, "nucleotides": _body_count(pdb), "model": _reference(pdb, out)})
+        search.append((name, pdb.relative_to(out), 1))
+    if sum(body["nucleotides"] for body in bodies) > target_nt * copies:
+        raise ValueError("The ordered search requests more nucleotides than the complete ASU target.")
+    eff = out / "phaser.eff"
+    eff.write_text(
+        phaser_search_parameters(
+            work_file.relative_to(out), Path("."), target_nt, copies, search, single_cpu=True
+        ),
+        encoding="utf-8",
+    )
+    record = {
+        "schema": "nasolve.pre-mr-search/1",
+        "status": "UNPLACED",
+        "target_nucleotides": target_nt,
+        "target_copies": copies,
+        "target": _reference(target_file, out),
+        "strand_lengths": {c: len(s) for c, s in strands.items()},
+        "bodies": bodies,
+        "work_mtz": _reference(work_file, out),
+        "observations": observations,
+        "parameters": _reference(eff, out),
+    }
+    if parts_record is not None:
+        if record["target"]["sha256"] != parts_record["target_sha256"] or [
+            b["model"]["sha256"] for b in bodies
+        ] != [b["model_sha256"] for b in parts_record["selected"]]:
+            raise ValueError(
+                "The selected parts or target changed while the search packet was being prepared."
+            )
+        record["parts_source"] = parts_record
+    if prediction is not None:
+        if (
+            record["target"]["sha256"] != prediction["target_sha256"]
+            or bodies[0]["model"]["sha256"] != prediction["model_sha256"]
+        ):
+            raise ValueError("The AlphaFold handoff changed while the search was being prepared.")
+        record["prediction_source"] = prediction
+    if source_files:
+        origin = out / "origin"
+        origin.mkdir()
+        record["sources"] = {}
+        for name, (source, expected) in source_files.items():
+            local = Path(shutil.copyfile(source, origin / name))
+            ref = _reference(local, out)
+            if ref["sha256"] != expected:
+                raise ValueError("A preparation source changed while freezing the packet.")
+            record["sources"][name] = ref
+    pending = out / ".setup.json.tmp"
+    pending.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+    pending.rename(out / "setup.json")
+    return record
+
+
+def verify_search(packet: Path) -> dict:
+    """Verify the completed packet from its current directory, including its executable recipe."""
+    root = packet.resolve(strict=True)
+    manifest = root / "setup.json"
+    if manifest.is_symlink():
+        raise ValueError("The search record must be local to the packet.")
+    record = json.loads(manifest.read_bytes())
+    if (
+        not isinstance(record, dict)
+        or record.get("schema") != "nasolve.pre-mr-search/1"
+        or record.get("status") != "UNPLACED"
+    ):
+        raise ValueError("Expected a completed unplaced NASolve search packet.")
+
+    def checked(ref, name):
+        path = root / name
+        if (
+            not path.is_file()
+            or not path.resolve().is_relative_to(root)
+            or path.is_symlink()
+            or not isinstance(ref, dict)
+            or ref != _reference(path, root)
+        ):
+            raise ValueError(f"Missing or changed search input: {name}")
+        return path
+
+    target = checked(record.get("target"), "inputs/target.txt")
+    mtz = checked(record.get("work_mtz"), "inputs/work.mtz")
+    eff = checked(record.get("parameters"), "phaser.eff")
+    sequences = read_sequence_file(target)
+    counts = {c: len(s) for c, s in sequences.items()}
+    target_nt = sum(counts.values())
+    copies = record.get("target_copies")
+    if (
+        any(set(s) - set("ACGT") for s in sequences.values())
+        or type(copies) is not int
+        or copies < 1
+        or record.get("strand_lengths") != counts
+        or record.get("target_nucleotides") != target_nt
+        or record.get("observations") != _work_observations(mtz)
+    ):
+        raise ValueError("The complete target or reflection inventory disagrees with the search record.")
+    bodies = record.get("bodies")
+    if not isinstance(bodies, list) or not bodies:
+        raise ValueError("The search record has no ordered body list.")
+    search = []
+    size = 0
+    for i, body in enumerate(bodies, 1):
+        name = f"body_{i:03d}"
+        if not isinstance(body, dict) or body.get("id") != name:
+            raise ValueError("Unexpected search body ID or search order.")
+        model = checked(body.get("model"), f"inputs/{name}.pdb")
+        count = _body_count(model)
+        if body.get("nucleotides") != count:
+            raise ValueError(f"The recorded size of {name} disagrees with its coordinates.")
+        size += count
+        search.append((name, model.relative_to(root), 1))
+    expected = phaser_search_parameters(
+        mtz.relative_to(root), Path("."), target_nt, copies, search, single_cpu=True
+    )
+    if size > target_nt * copies or eff.read_text(encoding="utf-8") != expected:
+        raise ValueError(
+            "The search parameters do not reproduce the complete target and ordered bodies."
+        )
+    expected_sources = {}
+    if "parts_source" in record:
+        proof = record["parts_source"]
+        if not isinstance(proof, dict) or not isinstance(proof.get("selected"), list):
+            raise ValueError("The parts provenance is malformed.")
+        selected = proof["selected"]
+        if (
+            proof.get("target_sha256") != record["target"]["sha256"]
+            or len(selected) != len(bodies)
+            or any(
+                not isinstance(row, dict) or row.get("model_sha256") != body["model"]["sha256"]
+                for row, body in zip(selected, bodies)
+            )
+        ):
+            raise ValueError("The parts provenance disagrees with the frozen search inputs.")
+        expected_sources = {
+            "parts.json": proof.get("manifest_sha256"),
+            "layout.json": proof.get("layout_sha256"),
+        }
+    if "prediction_source" in record:
+        proof = record["prediction_source"]
+        if (
+            expected_sources
+            or not isinstance(proof, dict)
+            or len(bodies) != 1
+            or proof.get("model_sha256") != bodies[0]["model"]["sha256"]
+            or proof.get("target_sha256") != record["target"]["sha256"]
+        ):
+            raise ValueError("The prediction provenance disagrees with the frozen search inputs.")
+        expected_sources = {"naprep-provenance.json": proof.get("receipt_sha256")}
+    sources = record.get("sources", {})
+    if not isinstance(sources, dict) or sources.keys() != expected_sources.keys():
+        raise ValueError("The source receipts are incomplete.")
+    for name, digest in expected_sources.items():
+        checked(sources[name], f"origin/{name}")
+        if sources[name]["sha256"] != digest:
+            raise ValueError(f"The source receipt for {name} differs from the prepared search.")
+    return record
+
+
+def pre_mr_command(args) -> int:
+    try:
+        if args.pre_mr_action == "verify":
+            result = verify_search(args.packet)
+            print(
+                f"Verified {args.packet}: {len(result['bodies'])} search bodies, {result['target_nucleotides']} nt per target."
+            )
+            return 0
+        if args.pre_mr_action == "parts":
+            from .pre_mr_parts import build_parts
+
+            parts = build_parts(args.target_sequences, args.layout, args.out, args.coot)
+            print(
+                f"Built {len(parts['bodies'])} independent duplexes. "
+                f"Reviewed strand crossings: {len(parts['strand_crossings'])}. "
+                f"Parts: {args.out / 'parts.json'}"
+            )
+            return 0
+        target, models, provenance, prediction = args.target_sequences, args.model, None, None
+        sources = {}
+        if args.parts is not None:
+            from .pre_mr_parts import select_parts
+
+            target, models, provenance = select_parts(args.parts, args.body, target)
+            sources = {
+                "parts.json": (args.parts / "parts.json", provenance["manifest_sha256"]),
+                "layout.json": (args.parts / "layout.json", provenance["layout_sha256"]),
+            }
+        elif args.naprep_handoff is not None:
+            from .pre_mr_prediction import prediction_inputs
+
+            if target is not None or args.body:
+                raise ValueError(
+                    "Use the complete model and physical strand list frozen in the AlphaFold handoff."
+                )
+            target, model, prediction = prediction_inputs(args.naprep_handoff)
+            models = [model]
+            sources = {
+                "naprep-provenance.json": (
+                    args.naprep_handoff / "naprep/naprep-provenance.json",
+                    prediction["receipt_sha256"],
+                )
+            }
+        elif target is None or args.body:
+            raise ValueError(
+                "Explicit PDB inputs need --target-sequences. Use --body only with --parts."
+            )
+        result = prepare_search(
+            target,
+            args.target_copies,
+            models,
+            args.work_mtz,
+            args.out,
+            parts_record=provenance,
+            prediction=prediction,
+            source_files=sources,
+        )
+    except (RuntimeError, OSError, ValueError, subprocess.SubprocessError) as exc:
+        print(f"Could not prepare the pre-MR search: {exc}", file=sys.stderr)
+        return 2
+    print(
+        f"Prepared {len(result['bodies'])} search bodies for "
+        f"{result['target_copies']} × {result['target_nucleotides']} target nucleotides. "
+        f"Phaser inputs: {args.out / 'phaser.eff'}"
+    )
+    return 0

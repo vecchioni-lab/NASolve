@@ -67,6 +67,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="nasolve", description="Guarded nucleic-acid structure solution")
     parser.add_argument("--phenix-root", help="one-run Phenix root, phenix_env.sh, or executable override")
     subparsers = parser.add_subparsers(dest="command", required=True)
+    from .pre_mr import add_pre_mr_parser
+    add_pre_mr_parser(subparsers)
     configure = subparsers.add_parser("configure", help="save external-tool configuration")
     configure_sub = configure.add_subparsers(dest="configure_target", required=True)
     phenix = configure_sub.add_parser("phenix", help="discover, validate, and remember Phenix")
@@ -2899,6 +2901,9 @@ def main(argv: list[str] | None = None) -> int:
         return _campaign(args)
     if args.command == "check":
         return _check(args.phenix_root, offline=args.offline)
+    if args.command == "pre-mr":
+        from .pre_mr import pre_mr_command
+        return pre_mr_command(args)
     if args.command == "automr":
         return _automr(args)
     if args.command == "postmr":
