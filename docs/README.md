@@ -32,6 +32,12 @@ to check support for a particular modification. [Chemistry capability table](cif
   admission. The next Willow gap is sugar attachments to moving paired cores.
   [Execution and scope](topostitch-periodic.md#w352--obtain-fresh-native-receipts-for-the-installed-join-composition).
 
+- **W353 carried sugar attachments:** independent sugar endpoints can follow a
+  moving rigid C1′ anchor while preserving their declared lengths; force
+  contributions accumulate into the core. Source/installed panels each pass 289
+  tests. Native qualification of this changed Willow map is next.
+  [Method and scope](topostitch-preview.md#carry-sugar-attachments-with-a-moving-rigid-core-w353).
+
 - **W337 installed compatibility:** published main `c438d8a` is integrated.
   The combined full suite passes 15,083 tests and 330 subtests, with 18 scoped
   skips. Affected source/relocated-installed panels each pass 1,076 tests;

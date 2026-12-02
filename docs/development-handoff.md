@@ -102,17 +102,25 @@ and 11,170 geometry terms remain. Phenix 2.2.1-6174 completes in 28.09 s; proces
 stopped. No new fit, ordinary admission or Willow scientific transfer.
 [Execution and cold review](topostitch-periodic.md#w352--obtain-fresh-native-receipts-for-the-installed-join-composition).
 
-**Next W353 — carried sugar attachments:** pinned W330 has eight C1′–C2′/O4′
-interfaces sharing four C1′ anchors that move with the paired rigid cores, plus
-six independent flexible-to-held phosphate attachments. The current disjoint
-fixed-anchor map correctly refuses that core motion. Qualify independent flexible
-endpoints at preserved distances from explicit carried/repeated anchors, with
-analytic force accumulation into the rigid core and unchanged stage/original
-caps. Preserve the old primitive and ordinary native refusal. This is not yet
-periodic both-flexible O3′–P closure, overlapping flexible constraints, sugar-angle
-recovery or chemical acceptance. Reuse the existing native scoring machinery;
-do not replace frozen packages or repeat qualified assays without a changed gate.
-The matched scientific comparison below remains with Hazel/Rowan.
+**W353 carried sugar attachments implemented:** independent flexible endpoints
+can retain reference distances to repeated anchors carried by rigid base cores.
+The analytic pullback accumulates their forces into the core. Source/relocated
+installed panels each pass **289 tests**; smoke **165 + 8 subtests**. The pinned
+Willow five-degree pose retains all 14 selected attachment lengths, 42 rigid and
+789 fixed atoms, its five-degree epsilon gain and the original 0.1 Å cap. The
+projection is only **0.00008418 Å**; this is not a new fit or native acceptance.
+[Method](topostitch-preview.md#carry-sugar-attachments-with-a-moving-rigid-core-w353) ·
+[Evidence](topostitch-periodic.md#w353--carry-independent-sugar-endpoints-with-rigid-base-anchors).
+
+**Next W354 — native carried-anchor derivative gate:** reuse W334's frozen
+observer and exact Willow source/partition to qualify the changed coordinate map
+and pullback at its finite pose with both registered image connections. First
+verify historical source and pure dependencies; preserve source/selection and
+older numbered runs. Bound the single-CPU diagnostic and retain complete native
+state/packing restoration. This is not a new optimization, periodic both-flexible
+O3′–P closure, coupled flexible constraint solve, or chemical/diffraction recovery.
+The matched scientific comparison remains with Hazel/Rowan. Do not redirect
+frozen Alder consumers or widen ordinary native admission.
 
 **W348 joint native-motion closeout complete:** Hazel's bounded A01 assay takes
 10 accepted steps in 20 gradient-target evaluations plus two scalar replays.
@@ -170,7 +178,7 @@ No Pine/Willow merge prerequisite was found for a small pilot on main `bbe2cc60`
 [Input limits and prior Ginkgo work](campaign-model-roadmap.md#pilot-readiness-audit--1-december-2026).
 Hazel owns the completed native producer; Linden owns its separate consumer
 review and shared type boundary. The next comparison remains a plan.
-Runtime now adds W349–W350 arithmetic after full-tested `42a0d43`; no native job is active.
+Runtime now adds W349–W350 and W353 arithmetic after full-tested `42a0d43`; no native job is active.
 Rowan coordinates the next native or integration window.
 
 **W338 receiving complete:** the existing manual import creates an unselected

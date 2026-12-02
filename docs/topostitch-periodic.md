@@ -19202,3 +19202,70 @@ that transfer; symmetry-bearing O3′–P closure remains separate. Runtime sour
 is unchanged at `da38b65934b17f4f07f65e7a7d1d5dbe4ff411c3`; no suite/install
 repeat is needed. Only documentation is committed; native inputs/results and
 private runners stay local. Full regression remains at branch integration.
+
+
+## W353 — Carry independent sugar endpoints with rigid base anchors
+
+**Before/after:** W330's checked Willow partition includes eight C1′–C2′/O4′
+attachments sharing four moving rigid-core anchors. W349's disjoint, fixed-anchor
+primitive correctly refuses those repeated/moving anchors. The additive
+`AnchoredJoinRetraction` now supports independent flexible endpoints around
+explicit nonflexible anchors; anchors may be carried by a rigid core or held.
+`JoinCorrectedMotion` composes either map under the same stage/original caps.
+The old disjoint behavior and ordinary native admission remain unchanged.
+[Human methods and API](topostitch-preview.md#carry-sugar-attachments-with-a-moving-rigid-core-w353).
+
+The map retains each selected-reference length. Its analytic derivative sends
+the transverse endpoint force back to that endpoint and accumulates the remaining
+force into its anchor, including contributions from several endpoints sharing
+one C1′. A flexible atom may not be another join's anchor or occur twice as an
+endpoint: coupled networks need a different solve. No periodic operator, chemical
+bond or movable scope is inferred. Anchor motion remains owned by the partition.
+
+**Evidence:** 14 new regressions fail with an absent API before the change, then
+pass alongside existing behavior. Finite differences test complete Cartesian
+coordinates and all 18 parameters of a two-core synthetic partition, including
+shared-anchor force contributions. Other cases preserve the exact zero pose,
+rigid/held coordinates, independent atoms, immutable inputs and reference lengths;
+invalid ownership, collapse and corrected-pose cap excess refuse. The source
+panel passes **289 tests in 1.70 s** and the relocated installed panel **289 tests
+in 1.96 s**. All **410 package files** match the source snapshot and five installed
+TopoStitch help commands pass. Smoke passes **165 tests and 8 subtests in 8.68 s**.
+Tested code: `6ed0e427c5732045b99ff3622ca67ddd64be5322`. Wheel SHA-256:
+`ef8bdfae45fdc67a32e0554354dce9569805b9cb7524753c47fd8c5af07caadc`.
+
+**Pinned Willow check:** reconstruct W334's existing finite five-degree pose
+from its exact source, partition and parameters, then correct the eight sugar-core
+and six flexible-to-held phosphate attachments. All **14 lengths** return to
+reference within floating precision; maximum correction is **0.00008418 Å**.
+The **42 rigid atoms**, **789 held atoms** and exact **5° epsilon gain** retain
+their prescribed positions/values. Maximum original movement is **0.03572 Å**,
+inside the **0.1 Å** cap. Maximum source-relative deviation among the other
+same-image covalent bonds remains **0.0009989 Å**. This is an arithmetic check of
+a tiny projection, not evidence for a new repair or refined geometry. No PDB is
+exported and no native target or earlier derivative assay is rerun.
+
+Exact source command:
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src /private/tmp/linden-w349/env/bin/python
+-m pytest -q -p no:cacheprovider tests/test_topostitch_partitioned_motion.py
+tests/test_topostitch_mask.py tests/test_topostitch_transport.py
+tests/test_topostitch_trial.py --basetemp=/private/tmp/linden-w353-source-tests
+--junitxml=/private/tmp/linden-w353-source.xml`.
+Smoke: `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src NASolve/.venv/bin/python
+scripts/run_tests.py smoke --junitxml=/private/tmp/linden-w353-smoke.xml`.
+The declared NASolve anchor contains `branch-artifacts/willow/runners/` producers
+`w353_package_check.py` and `w353_carried_source_check.py`, and the
+`branch-artifacts/willow/w353-carried-anchors/` receipts. Local interpreter paths
+record the execution environment; relocated package qualification does not claim
+portable native experiments. Scientific source/model arrays remain local.
+
+**Compatibility and next gate:** additive Python API and expanded explicit
+composition type, no CLI/schema/dependency/migration change. Changed files are
+the existing motion module/test module, API descriptor, changelog and maintained
+docs. Original/final displacement checks and old refusals remain. The corrected
+Willow map needs native derivative qualification with its actual two registered
+image connections before a repair claim. Ring angles, chirality, stacking,
+periodic two-flexible-end closure, diffraction and ordinary adoption remain open.
+Reuse the W334 frozen native observer for that changed map; do not rerun unrelated
+A01 assays. Full regression remains at integration, last full-tested revision
+`42a0d43f40ce24fef28c75f8625c34be8f08c5d4`.

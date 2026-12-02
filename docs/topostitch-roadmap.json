@@ -4,7 +4,7 @@
   "updated": "2026-12-02",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
-  "audited_code_commit": "da38b65934b17f4f07f65e7a7d1d5dbe4ff411c3",
+  "audited_code_commit": "6ed0e427c5732045b99ff3622ca67ddd64be5322",
   "runtime_authority": false,
   "finish_lines": {
     "explicit_stitch": "One explicitly chosen canonical connection can be placed, locally qualified, compared against a matched refinement control and inspected as an immutable unselected child (S01, S03-S07). Final altered-arm end-to-end demonstration: pass the frozen geotest panel (B09), including X11_18 in P4_3 and X11_22, after the general geometry/refinement gates.",
@@ -247,7 +247,8 @@
         "W349 installs an explicit disjoint finite-join correction and analytic pullback: two flexible ends retain proposed midpoint or one end remains exactly held. Original-length binding and refusal semantics are tested; corrected-pose physical-cap checks stay with the caller. This is arithmetic, not general closure or chemical acceptance.",
         "W350 composes the disjoint join correction with both the stage envelope and original physical mask. Corrected coordinates and zero-force pullbacks obey both limits; re-anchoring cannot reset the original allowance. This is bounded arithmetic, not native admission or chemical recovery.",
         "W351 traces the shared composition through 20 saved A01 native evaluations. Coordinates and pulled-back forces agree to floating precision; exact request, stored/scored pose and restoration receipts bind correctly. No substantive mismatch or runtime fix. Numerical equivalence does not transfer exact native receipts.",
-        "W352 obtains three fresh A01 native receipts for installed W350: selected, prior moved pose and exact replay. Native scores/Cartesian gradients match saved values, original/reserve and retained geometry checks pass, and native state restores. No new fit or ordinary admission."
+        "W352 obtains three fresh A01 native receipts for installed W350: selected, prior moved pose and exact replay. Native scores/Cartesian gradients match saved values, original/reserve and retained geometry checks pass, and native state restores. No new fit or ordinary admission.",
+        "W353 adds independent flexible endpoints around carried/repeated rigid-core anchors with accumulated analytic forces. Source/installed 289-test panels and pinned Willow 14-attachment check pass; original caps, rigid/fixed sites and five-degree epsilon gain retained. No native repair claim."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -255,7 +256,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "W353: qualify independent flexible sugar endpoints around explicitly carried/repeated rigid-core anchors, using pinned W330 interfaces and analytic force accumulation. Preserve original/stage caps and existing fixed-disjoint behavior. Native periodic both-flexible closure and chemical/diffraction recovery remain separate; reuse W352 native machinery when a changed consumer is ready.",
+      "next_action": "W354: verify historical source/dependencies and reuse W334 frozen two-image observer for the changed carried-anchor coordinate map and pullback at its finite pose. Keep old runs/source/selection and full native restoration, bound diagnostic resources, and do not widen ordinary admission. Periodic closure and chemical/diffraction recovery remain separate.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -387,14 +388,15 @@
         "E_INSTALLED_DISJOINT_JOIN_RETRACTION",
         "E_ORIGINAL_BOUND_JOIN_COMPOSITION",
         "E_SHARED_CALLER_SCORED_POSE_TRACE",
-        "E_SHARED_COMPOSITION_FRESH_NATIVE"
+        "E_SHARED_COMPOSITION_FRESH_NATIVE",
+        "E_CARRIED_SUGAR_ANCHOR_ARITHMETIC"
       ],
       "last_audit": {
         "date": "2026-12-02",
-        "human_update": 352,
-        "code_commit": "da38b65934b17f4f07f65e7a7d1d5dbe4ff411c3",
+        "human_update": 353,
+        "code_commit": "6ed0e427c5732045b99ff3622ca67ddd64be5322",
         "reviewer": "Linden",
-        "scope": "Fresh installed-composition native receipts qualify the A01 boundary only; carried-anchor Willow transfer remains open"
+        "scope": "Installed carried-anchor arithmetic and pinned Willow attachment preservation pass; native derivative gate remains open"
       }
     },
     {
@@ -11752,6 +11754,23 @@
           "size": 4692
         }
       ]
+    },
+    "E_CARRIED_SUGAR_ANCHOR_ARITHMETIC": {
+      "kind": "Installed carried-anchor sugar attachment correction and analytic pullback",
+      "date": "2026-12-02",
+      "human_update": 353,
+      "code_commit": "6ed0e427c5732045b99ff3622ca67ddd64be5322",
+      "reference": "docs/topostitch-periodic.md#w353--carry-independent-sugar-endpoints-with-rigid-base-anchors",
+      "result": "14 new cases; source/relocated-installed panels each 289 pass, smoke 165 plus 8 subtests. Pinned Willow pose retains 14 selected lengths, 42 rigid atoms, 789 held sites and five-degree epsilon change inside original 0.1 A cap; max correction 0.00008418 A.",
+      "limitation": "Arithmetic only. Each flexible endpoint has one anchor; no overlapping flexible constraints or periodic inference. Native changed-map derivative, ring geometry, closure, diffraction and ordinary adoption remain open.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w353-carried-anchors/validation.json",
+          "sha256": "22a905535902fb76d3876a385daca012f640023348fb1b3627f35cce3d584e1b",
+          "size": 1999
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -11933,8 +11952,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 352,
-    "next": 353,
+    "current": 353,
+    "next": 354,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -13856,6 +13875,12 @@
         "title": "Obtain fresh native receipts for installed join correction",
         "state": "RECORDED",
         "code_commit": "da38b65934b17f4f07f65e7a7d1d5dbe4ff411c3"
+      },
+      {
+        "number": 353,
+        "title": "Carry independent sugar attachments with rigid base anchors",
+        "state": "RECORDED",
+        "code_commit": "6ed0e427c5732045b99ff3622ca67ddd64be5322"
       }
     ]
   },
