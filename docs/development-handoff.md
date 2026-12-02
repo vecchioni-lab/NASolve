@@ -97,13 +97,19 @@ held checks remain exact. Rounded PDB radius0.09931 Å exceeds the internal0.099
 reserve (below0.1 Å owner cap), so it is only a preview. Native processes stopped,
 old runs/selection/runtime unchanged; raw scientific arrays stay local.
 
-**Next W360 — bounded repeated recovery consumer:** freeze a small native loop
-that recomputes the physical-metric direction at each accepted pose, keeps finite
-geometry/original movement checks, fresh actual-scored witnesses, sufficient-
-decrease and last-valid retention. Reuse W345/A1317 lifecycle evidence without
-copying their different coordinate-admission policies. Keep ordinary refinement
-protected; no full suite until integration. A repeated consumer still needs
-matched refinement/maps before scientific acceptance.
+**W360 bounded native loop stopped safely:** it accepts one further step,
+**6174.9988 → 6174.5984**, then the second geometric restoration hits its200-
+objective cap before any native score. The last accepted parameters, actual
+coordinates, target and gradient remain exact. Radius0.09899 Å, sugar115.70883°,
+epsilon51.26248°,14 lengths/rigid cores/held sites/signs remain. Thirteen complete
+native gradients,68 cold checks; processes stopped and original state restored.
+This qualifies last-valid retention in a real consumer, not five-step completion.
+[Evidence](topostitch-periodic.md#w360--retain-the-last-native-step-after-restoration-stops).
+
+**Next W361 — arithmetic-only stop diagnosis:** trace the failed restoration from
+its saved accepted point and force, in the same native Python/SciPy environment.
+Do not repeat native scores or widen budgets. Distinguish a genuine geometric
+barrier from overstrict numerical termination before changing the local helper.
 
 **W348 joint native-motion closeout complete:** Hazel's bounded A01 assay takes
 10 accepted steps in 20 gradient-target evaluations plus two scalar replays.

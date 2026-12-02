@@ -19597,3 +19597,52 @@ failure. W345/A1317 provide lifecycle evidence, not permission to copy their
 different admission policies. Do not add another fake-loop test as a substitute
 for the actual native consumer. Ordinary admission, wider motion and matched
 restrained refinement/map review remain separate gates.
+
+
+## W360 — Retain the last native step after restoration stops
+
+**Bounded consumer with a verified stop, 2 December 2026.** One private native
+consumer recomputes the physical rank91 direction and finite restoration from
+each fresh accepted force, with a five-step maximum and40-full-gradient cap.
+There is no backtracking, relaxed window, retry or ordinary model selection.
+Each accepted point requires exact native replay, original-radius/finite sugar
+and epsilon checks,14 attachment lengths, rigid/held sites and12 sugar signs.
+The new helper retains W358's algorithm and W345's actual-step/last-valid rule;
+it does not bypass the latter's raw-PartitionedMotion type boundary.
+
+One further step passes sufficient decrease: **6174.9988 → 6174.5984**. During
+proposal2, the geometric solver exhausts its **200 objective calls**; it is not
+sent to the native scorer. The consumer stops and returns the last accepted
+parameters, actual coordinates, target and complete gradient exactly. It does
+not report five accepted steps, convergence or chemical/diffraction acceptance.
+Maximum original radius remains0.09899 Å, sugar115.70883°, epsilon51.26248°;
+all retained lengths,42 rigid/789 held atoms and12 signs pass.
+
+Fresh unselected round021 runs Phenix2.2.1-6174 / Python3.11.15 with native
+NumPy2.4.6 and SciPy1.17.1. Preparation4.60 s and observation28.85 s finish inside
+300 s owned process deadlines, one CPU. **13 complete native gradients** are
+counted in both registered connections. Native source/scattering/policy/packing,
+reflections and selection restore; previous runs and installed files are unchanged,
+and processes stop. **68 cold checks** reconstruct the accepted pose, bind each
+new force/prediction, independently measure finite geometry, verify native counts
+and prove failed-attempt versus last-accepted separation. No failed second-trial
+native evaluation exists. Fresh native reference coordinates are now retained
+explicitly, so held-coordinate replay uses the correct frame.
+
+NASolve-anchored `branch-artifacts/willow/w360-native-recovery-loop/validation.json`
+pins the policy, initial construction, iterations, native result, process/restoration
+receipts, packing, cold checks and runners. `runners/w360_geometric_step.py` is a
+private bounded helper, not a new product API; `w360_observe_modes.py` composes it
+inside the unchanged frozen owner. Preparation/launch/constructor use hash-bound
+W357 adapters. The earlier constructor PDB is the **starting** preview; no final
+returned PDB or ordinary restart is exported. Launch commands are retained in
+`launch.json`; cold review uses the installed W353 package and task Python.
+Public code/dependencies remain6ed0e427; no full suite is repeated. Eight roadmap
+tests/16-job audit accompany the docs. The independent-leg queue separately gains
+Rowan's reconciled87-pair/41-centre inventory; no such assembly was attempted.
+
+**Next:** passively trace the failed geometric solve from exact saved state and
+force under the same SciPy/Python, with no additional native calls or relaxed
+budgets. Identify whether finite geometry was already feasible before numerical
+termination, or whether a genuine constraint problem prevented progress. Preserve
+the stopped run and last-valid receipt in either case.

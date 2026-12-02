@@ -246,7 +246,8 @@
         "W342 qualifies exact-radius arithmetic; W344 demonstrates one radius-feasible restored step with a fake objective while preserving rigid cores and the original physical cap after stage re-anchoring. No native recovery or chemical acceptance follows. W343 separately assesses the pinned Cedar merge without changing branches. W345 qualifies repeated fixed-direction fake steps and last-accepted retention after later failure, with actual final sugar/radius checks; it remains a numerical control, not a native optimizer.",
         "W349\u2013W353 install explicit disjoint and carried-anchor attachment corrections with analytic pullbacks, stage/original movement caps and strict refusals. Source/installed289-test panels pass. W351/W352 distinguish numerically equivalent requests from fresh native scored receipts; no ordinary admission.",
         "W354\u2013W358 qualify the carried map under both crystal connections, expose and repair changed-map sugar infeasibility, and derive one rank91 native-gradient-informed feasible step. Exact evidence entries retain all native/geometry counts, failed prior assumptions and no-acceptance limits.",
-        "W359 measures one finite constrained native step: geometry6175.5385 to6174.9988, actual change-0.53973 vs predicted-0.60086; actual-step sufficient decrease passes.13 full gradients,36 cold observation checks and41 step/witness checks. Original radius,epsilon,sugar goal,14 lengths and held/rigid sites remain; no iterative convergence or diffraction acceptance."
+        "W359 measures one finite constrained native step: geometry6175.5385 to6174.9988, actual change-0.53973 vs predicted-0.60086; actual-step sufficient decrease passes.13 full gradients,36 cold observation checks and41 step/witness checks. Original radius,epsilon,sugar goal,14 lengths and held/rigid sites remain; no iterative convergence or diffraction acceptance.",
+        "W360 bounded native consumer accepts one step6174.9988\u21926174.5984 then stops at the second geometric restoration200-objective budget before scoring it. Last accepted pose/target/gradient retained exactly;13 full gradients and68 cold checks. No wider cap, retry, convergence, ordinary admission or diffraction claim."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -254,7 +255,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "W360: freeze one bounded repeated native-recovery consumer for this qualified carried map. Recompute rank-aware direction from each fresh accepted gradient, preserve original radius/finite constraints, actual scored witnesses, sufficient-decrease and last-valid retention. Reuse W345/A1317 lifecycle evidence without importing their different admissibility policies. Ordinary admission and full pre-merge regression remain separate.",
+      "next_action": "W361: passively trace the failed second restoration from its exact saved accepted state/gradient in the same native Python/SciPy environment, without native scoring or relaxed budgets. Distinguish infeasibility from solver termination before changing the local helper.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -393,14 +394,15 @@
         "E_CARRIED_GEOMETRIC_RESTORATION",
         "E_CARRIED_RECOVERED_NATIVE_OBSERVATION",
         "E_CARRIED_FEASIBLE_NATIVE_DIRECTION",
-        "E_CARRIED_ONE_NATIVE_DESCENT_STEP"
+        "E_CARRIED_ONE_NATIVE_DESCENT_STEP",
+        "E_CARRIED_NATIVE_LOOP_LAST_VALID"
       ],
       "last_audit": {
         "date": "2026-12-02",
-        "human_update": 359,
+        "human_update": 360,
         "code_commit": "6ed0e427c5732045b99ff3622ca67ddd64be5322",
         "reviewer": "Linden",
-        "scope": "One native constrained descent measured; repeated consumer and ordinary recovery remain"
+        "scope": "Actual native last-valid retention after bounded restoration failure; diagnose arithmetic next"
       }
     },
     {
@@ -11919,6 +11921,23 @@
           "size": 5061
         }
       ]
+    },
+    "E_CARRIED_NATIVE_LOOP_LAST_VALID": {
+      "kind": "Bounded native repeated-consumer stop and last-valid retention",
+      "date": "2026-12-02",
+      "human_update": 360,
+      "code_commit": "6ed0e427c5732045b99ff3622ca67ddd64be5322",
+      "reference": "docs/topostitch-periodic.md#w360--retain-the-last-native-step-after-restoration-stops",
+      "result": "W360 bounded native consumer accepts one step6174.9988\u21926174.5984 then stops at the second geometric restoration200-objective budget before scoring it. Last accepted pose/target/gradient retained exactly;13 full gradients and68 cold checks. No wider cap, retry, convergence, ordinary admission or diffraction claim.",
+      "limitation": "Five-step cap not reached: second geometric restoration stops before native evaluation. Need arithmetic-only diagnosis before any new consumer; no accepted restart or scientific selection.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w360-native-recovery-loop/validation.json",
+          "sha256": "b7543ae52b1daab6580cbb93968d13d00166e89c1d80e553a80bee809192ef7f",
+          "size": 5977
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -12100,8 +12119,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 359,
-    "next": 360,
+    "current": 360,
+    "next": 361,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -14065,6 +14084,12 @@
         "title": "Measure one constrained native geometry step",
         "state": "RECORDED",
         "code_commit": "6ed0e427c5732045b99ff3622ca67ddd64be5322"
+      },
+      {
+        "number": 360,
+        "title": "Retain last native recovery step after bounded restoration stop",
+        "state": "RECORDED",
+        "code_commit": "6ed0e427c5732045b99ff3622ca67ddd64be5322"
       }
     ]
   },
@@ -14277,13 +14302,28 @@
       "reported_hand_reviewed_pair_records": 29,
       "reported_unassigned_5prime_overhangs": 6,
       "overhang_length_nt": 2,
-      "inventory_note": "41 nominal interval positions and29 reported pair assignments are not silently equated; bind the reviewed records and reconcile coverage before qualification.",
+      "inventory_note": "Rowan reports frozen slide replay reconciles87 pairs/174 of186 bases and all41 centre partners;29 manually reviewed restraints concern a separate31-nt helix. Bind the upstream replay receipt before qualification; no symmetry-overhang partners inferred.",
       "deposit_policy": "Withhold known deposited coordinates/topology until scoring; do not use to place or select legs",
       "alternatives": [
         "Correct strand-labelled topology",
         "Swapped equivalent-looking17-bp arms",
         "Explicitly unresolved placement/contact case"
-      ]
+      ],
+      "reviewed_pair_scope": "One31-nt helix being rebuilt; not centre-pair coverage",
+      "intramotif_pairs": 87,
+      "paired_bases": 174,
+      "total_bases": 186,
+      "centre_partner_positions": 41,
+      "centre_blocks_bp": [
+        7,
+        17,
+        17
+      ],
+      "source_pair_annotations": {
+        "annotated_at_corresponding_positions": 76,
+        "require_new_positions": 10,
+        "mapped_without_source_annotation": 1
+      }
     },
     "acceptance": [
       "Two or three independently placed legs retain exact source/search/pose/design bindings and full target composition.",

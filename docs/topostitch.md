@@ -842,12 +842,15 @@ files with their individual pose/search provenance.
 | MR Doctor | Each independent search, source model and crystal-frame pose/transform, including competing placements, cell/setting and search evidence. |
 | Pine/Willow | Ingest those placements without losing source identities; test whether their end/strand roles support one connected assembly, or retain separate/ambiguous parts. |
 
-The first nominated control is **17–17–7 10HF**. Rowan reports three intervals of
-17,17,7 bp,29 hand-reviewed pair records and six unassigned2-nt5′ overhangs.
-Bind those source records before implementation;41 nominal interval positions
-and29 reported pair assignments must not silently be treated as complete identical
-inventories. Unassigned overhangs remain unassigned until explicit connection
-reasoning supports a partner.
+The first nominated control is **17–17–7 10HF**. Rowan's frozen slide replay
+reconciles87 intramotif pairs (174 of186 bases), with all41 centre positions
+assigned partners in7+17+17 blocks. The29 manually reviewed restraints concern
+one31-nt helix being rebuilt, not centre-pair coverage. Of the87 intended pairs,
+76 have source annotations at corresponding positions,10 require new positions,
+and one mapped pair lacks a source annotation. Six strands each retain two
+unassigned5′ bases; no symmetry partners are inferred. Bind the upstream frozen
+replay and those source records before qualification; these are owner-reported
+planning inputs, not an independently scored Willow assembly.
 
 Keep the known deposit withheld until scoring. Compare the correct strand-labelled
 topology with a swapped17-bp-arm alternative, a deliberately wrong equivalent-
