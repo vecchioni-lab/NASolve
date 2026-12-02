@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "kind": "topostitch-development-roadmap",
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
-  "audited_code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4",
+  "audited_code_commit": "a4cb4f6467f36395cc02706d3779d5404ec086bb",
   "runtime_authority": false,
   "finish_lines": {
     "explicit_stitch": "One explicitly chosen canonical connection can be placed, locally qualified, compared against a matched refinement control and inspected as an immutable unselected child (S01, S03-S07). Final altered-arm end-to-end demonstration: pass the frozen geotest panel (B09), including X11_18 in P4_3 and X11_22, after the general geometry/refinement gates.",
@@ -243,7 +243,8 @@
         "W339 compares the finite return with an unchanged-parent control after equal ordinary three-cycle recovery. Both retain chemistry inventory and crystal connections; local geometry/R-value tradeoffs remain, with no demonstrated seed advantage or adoption.",
         "W340 fixes comparison regions before reading saved maps, then inspects both endpoint positions in each map. Direct Fourier controls distinguish tiny coordinate effects from interpolation and changed model-assisted maps; no new physical repair or automatic acceptance follows.",
         "W341 saved-state audit identifies conservative axis-box restrictions inside the existing Cartesian cap; exact-radius local-driver controls are the next arithmetic gate, not larger movement or chemical acceptance.",
-        "W342 qualifies exact-radius arithmetic; W344 demonstrates one radius-feasible restored step with a fake objective while preserving rigid cores and the original physical cap after stage re-anchoring. No native recovery or chemical acceptance follows. W343 separately assesses the pinned Cedar merge without changing branches. W345 qualifies repeated fixed-direction fake steps and last-accepted retention after later failure, with actual final sugar/radius checks; it remains a numerical control, not a native optimizer."
+        "W342 qualifies exact-radius arithmetic; W344 demonstrates one radius-feasible restored step with a fake objective while preserving rigid cores and the original physical cap after stage re-anchoring. No native recovery or chemical acceptance follows. W343 separately assesses the pinned Cedar merge without changing branches. W345 qualifies repeated fixed-direction fake steps and last-accepted retention after later failure, with actual final sugar/radius checks; it remains a numerical control, not a native optimizer.",
+        "W349 installs an explicit disjoint finite-join correction and analytic pullback: two flexible ends retain proposed midpoint or one end remains exactly held. Original-length binding and refusal semantics are tested; corrected-pose physical-cap checks stay with the caller. This is arithmetic, not general closure or chemical acceptance."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -251,7 +252,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "Hazel/Rowan freeze one matched Cartesian-versus-intact-core control on the exact current A01 source/data/native weight/scopes using verified O4/N3 terms and reviewing earlier held-contact evidence. No ad hoc O4 restraint or score-only budget extension. Linden owns shared boundary and later separately qualified Willow862/73/105/0.099-reserve transfer; no new native run queued by W348.",
+      "next_action": "Review source-bound composition of installed disjoint-join correction with original physical masks and actual-native receipts without replacing frozen packages. Overlapping joins and moving rigid anchors remain unsupported. Hazel/Rowan retain the matched Cartesian/intact-core scientific comparison; full regression is required before branch integration.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -379,14 +380,15 @@
         "E_REPEATED_FEASIBLE_STEP_RETENTION",
         "E_NATIVE_WITNESS_CONSUMER",
         "E_PRIVATE_MOTION_PACKAGE_SEAM",
-        "E_BOUNDED_ITERATIVE_NATIVE_CONSUMER"
+        "E_BOUNDED_ITERATIVE_NATIVE_CONSUMER",
+        "E_INSTALLED_DISJOINT_JOIN_RETRACTION"
       ],
       "last_audit": {
-        "date": "2026-12-01",
-        "human_update": 348,
-        "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4",
+        "date": "2026-12-02",
+        "human_update": 349,
+        "code_commit": "a4cb4f6467f36395cc02706d3779d5404ec086bb",
         "reviewer": "Linden",
-        "scope": "Bounded A01 native iteration consumed; geometry tradeoff retained for matched owner comparison. S04 remains partial."
+        "scope": "Installed pure finite-join primitive qualified; no native admission or scientific milestone closure."
       }
     },
     {
@@ -11676,6 +11678,23 @@
           "size": 27523
         }
       ]
+    },
+    "E_INSTALLED_DISJOINT_JOIN_RETRACTION": {
+      "kind": "Installed finite disjoint-join correction and analytic pullback",
+      "date": "2026-12-02",
+      "human_update": 349,
+      "code_commit": "a4cb4f6467f36395cc02706d3779d5404ec086bb",
+      "reference": "docs/topostitch-periodic.md#w349--install-finite-disjoint-join-correction-without-native-admission",
+      "result": "22 new cases; source and relocated-wheel affected panels each263pass; smoke165pass+8subtests.410 package files match and5CLI help paths pass.8saved A01 poses match pinned private construction to floating precision; no new native calls.",
+      "limitation": "Pure coordinate API; original physical cap must be rechecked after correction. No overlapping joins, moving rigid-held endpoints, angle/chemical acceptance, native admission, or full integration claim.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w349-disjoint-join-runtime/validation.json",
+          "sha256": "0d3930bbd9ad898f92c02b655a628478d55c68f958950ee372bf6768195a4202",
+          "size": 2687
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -11857,8 +11876,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 348,
-    "next": 349,
+    "current": 349,
+    "next": 350,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -13756,6 +13775,12 @@
         "title": "Consume bounded native motion and retain the scientific comparison gate",
         "state": "RECORDED",
         "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4"
+      },
+      {
+        "number": 349,
+        "title": "Install finite disjoint-join correction and analytic force transport",
+        "state": "RECORDED",
+        "code_commit": "a4cb4f6467f36395cc02706d3779d5404ec086bb"
       }
     ]
   },

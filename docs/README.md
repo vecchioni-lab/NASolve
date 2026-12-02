@@ -1,6 +1,6 @@
 # NASolve documentation map
 
-Updated **2026-12-01** for **`willow`**. Start with the
+Updated **2026-12-02** for **`willow`**. Start with the
 [current development handoff](development-handoff.md) for the proven edge,
 remaining gates and next bounded task. Historical handoffs are evidence, not
 current instructions; other branches retain their own status and validation pins.
@@ -11,6 +11,12 @@ their inputs and which operations change a model. Use the chemistry table
 to check support for a particular modification. [Chemistry capability table](cif-doctor.md#current-capability-boundary).
 
 ## What's current?
+
+- **W349 finite joins:** installed coordinate arithmetic can keep a disjoint
+  join length while both ends move or one end is held. Analytic gradients,
+  refusal rules and corrected-pose cap checks are documented; ordinary native
+  admission is unchanged. Source/installed panels each pass263 tests; smoke
+  passes165 plus8 subtests. [API and limits](topostitch-preview.md#retain-disjoint-join-lengths-during-finite-movement-w349).
 
 - **W337 installed compatibility:** published main `c438d8a` is integrated.
   The combined full suite passes 15,083 tests and 330 subtests, with 18 scoped
@@ -70,8 +76,8 @@ to check support for a particular modification. [Chemistry capability table](cif
 - **W341 movement limits:** saved forces reveal restrictive parameter boxes
   inside the actual atom-motion cap. W342 exact-radius arithmetic
   and callback-refusal controls pass; W344 now proves one restored fake-objective
-  step preserving rigid cores and the original physical cap. Repeated constrained
-  stepping and native recovery remain open.
+  step preserving rigid cores and the original physical cap. W348 consumes a separate bounded A01 native iteration; W349 installs its
+  disjoint-join arithmetic. General Willow recovery remains open.
   [Audit and limits](topostitch-periodic.md#w341--distinguish-parameter-limits-from-the-atom-motion-limit).
 - **Connection-scheme inspection:** W321 detects cross-edge atom-image aliases
   in an explicitly chosen set. Physical molecular identity and selection remain

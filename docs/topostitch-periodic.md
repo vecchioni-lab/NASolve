@@ -18929,3 +18929,80 @@ checkout has **34 resolving links/images**; browser interaction was not repeated
 No full suite or installation was repeated for this documentation-only closure;
 the last full-tested public-runtime revision remains
 `42a0d43f40ce24fef28c75f8625c34be8f08c5d4`.
+
+
+## W349 — Install finite disjoint-join correction without native admission
+
+**Purpose, 2 December 2026.** Give the shared motion library the finite join
+construction already qualified privately by Hazel. A proposed pair can move its
+midpoint and change orientation without changing its reference separation; one
+flexible endpoint can move around a held endpoint. Before this patch an installed
+caller would need to reproduce that private arithmetic. The existing
+`topostitch_partitioned_motion` module now owns `DisjointJoinRetraction` and its
+analytic pullback. It adds no optimizer, native hook, chemistry selection or
+scientific acceptance. [Human methods/API descriptor](topostitch-preview.md#retain-disjoint-join-lengths-during-finite-movement-w349).
+
+**Prior work and scope.** A1288/A1291 remain unchanged in Alder. Their historical
+26 pure,14 composition and native assay records are evidence, not tests to repeat.
+W348 already distinguishes selected geometry from chemical acceptance. No newer
+construction owner was found; Hazel confirmed the later work consumes this same
+construction. Cedar's commits after the shared merge base do not modify these
+motion modules. Public import/type boundaries remain unchanged. The promoted
+implementation uses standard-library immutable tuples and existing finite-vector
+checks; no NumPy dependency is introduced. Caller-supplied references do not
+independently authenticate molecular identity or an original physical cap.
+
+**Validation:** the new finite-join regression fails before the patch because the
+API is absent. Afterward **22 new cases** pass inside a **263-test** affected
+source panel (5.22 s). They cover midpoint/one-held-end behavior, either endpoint
+orientation, reference-length retention rather than idealization, analytic
+finite differences, mixed-motion/image-force composition, radial nulls,
+immutable inputs and explicit refusals. A counterexample proves that correcting
+a join can move a raw in-bound point outside its physical cap; callers must check
+the corrected pose. This is not a whole-backbone closure or moving-rigid-anchor
+construction.
+
+A clean wheel built from the source snapshot installs and passes the same
+**263 tests in 1.15 s** after relocation, with the original build/install paths
+absent. All **410 package files** match the source snapshot; the five installed
+TopoStitch commands open `--help`. The standard smoke profile passes **165 tests
+and8 subtests in10.12 s** in the existing project test environment. Eight pinned
+saved A01 poses reproduce the private construction within3.6e-15 Å and its
+pullback within8.9e-16; no native score or earlier native derivative panel is rerun.
+Those precision figures are arithmetic-equivalence tolerances, not structural
+accuracy claims. The saved A01 scope does not qualify a Willow native transfer.
+
+Exact source panel, from the Willow checkout:
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src /private/tmp/linden-w349/env/bin/python
+-m pytest -q -p no:cacheprovider tests/test_topostitch_partitioned_motion.py
+tests/test_topostitch_mask.py tests/test_topostitch_transport.py
+tests/test_topostitch_trial.py --basetemp=/private/tmp/linden-w349/affected-tests`.
+Smoke: `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src
+NASolve/.venv/bin/python scripts/run_tests.py smoke
+--junitxml=/private/tmp/linden-w349/smoke-qualified.xml`, where `NASolve` is the
+declared everyday checkout anchor. Installation and saved-source comparison are
+reproduced by NASolve-anchored `branch-artifacts/willow/runners/w349_package_check.py`
+and `w349_saved_equivalence.py`; local interpreter paths are execution provenance.
+The source test environment used Python3.12.14, NumPy2.5.5, SciPy1.18.1,
+Gemmi0.7.5 and pytest9.2.0. No Phenix invocation occurred.
+
+The original temporary W322 test environment and Hazel's temporary mixed checkout
+were absent after restart; neither is required to import the new API. Early test
+launches with missing environment dependencies or an invalid test/profile argument
+ran no scientific work. The existing project environment supplied the smoke
+profile without modifying it. `validation.json` records those launch corrections,
+precise commands and the retained source/installed receipts. Frozen scientific
+inputs and private prototypes stay local; only source, focused regression and
+documentation are committed.
+
+**Compatibility and remaining gates:** additive Python API only; no CLI, schema,
+worker, dependency or default changes and no migration. The last full-suite
+qualification remains `42a0d43f40ce24fef28c75f8625c34be8f08c5d4`; full regression
+and shared branch integration remain required before release. Native coordinate
+witnessing, original-cap composition, overlapping joins, moving rigid anchors,
+angles, chirality, stacking and diffraction acceptance remain separate gates.
+No frozen Alder consumer is silently redirected to the new implementation.
+
+The tested arithmetic revision is `a4cb4f6467f36395cc02706d3779d5404ec086bb`. The roadmap regression
+passes **8 tests in0.06 s**; its synchronized16-job audit and `git diff --check`
+pass. This focused qualification does not replace the stated full-suite gate.
