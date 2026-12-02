@@ -136,10 +136,21 @@ The largest additional recovery move is0.004106 Å. This closes compatibility of
 these geometric constraints, not native target or diffraction improvement.
 [Evidence](topostitch-periodic.md#w356--restore-sugar-feasibility-with-exact-attachments).
 
-**Next W357 — fresh native observation:** score this exact feasible initialization
-in the frozen two-connection context, with candidate replay, full chemical/packing
-readback and source restoration. Reuse W354 derivative qualification; no repeated
-105-parameter panel, new fit, ordinary admission or matched refinement yet.
+**W357 exact recovered pose natively observed:** geometry target **6175.54**
+versus source6243.86 and strained seed6254.29. Both registered connections remain;
+13 complete gradients, exact candidate/seed replay and36 cold checks pass. Earlier
+sources, native state, packing, selection and runtime restore; processes stopped.
+Three directed repulsions appear (one simple pair plus a reciprocal ASU pair),
+three clear,34 worsen and67 improve. Source sugar angle is recovered, not idealized.
+PDB rounding slightly misses the tight full-precision sugar goal; no refinement,
+diffraction score or ordinary adoption is claimed.
+[Evidence](topostitch-periodic.md#w357--observe-native-costs-of-the-feasible-recovery).
+
+**Next W358 — one locally feasible native-gradient direction:** examine the saved
+W357 forces in the rank91 chart while retaining epsilon, sugar goal,14 exact
+lengths, rigid/held sites and original radius. Reuse existing restoration and
+last-valid evidence where applicable. Changed coordinates need fresh scoring;
+no blind unconstrained minimization or repeated full derivative panel.
 
 **W348 joint native-motion closeout complete:** Hazel's bounded A01 assay takes
 10 accepted steps in 20 gradient-target evaluations plus two scalar replays.

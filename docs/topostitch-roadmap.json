@@ -251,7 +251,8 @@
         "W353 adds independent flexible endpoints around carried/repeated rigid-core anchors with accumulated analytic forces. Source/installed 289-test panels and pinned Willow 14-attachment check pass; original caps, rigid/fixed sites and five-degree epsilon gain retained. No native repair claim.",
         "W354 qualifies all 105 carried-anchor parameters at two native finite-difference scales with both registered crystal connections: 210 pass, 432 complete gradients, 550 cold checks. Fourteen lengths, held sites, rigid cores and native restoration pass; donor sugar angle remains118.18deg/3.51sigma, so no repair acceptance.",
         "W355 finds that correcting W336 attachments preserves original radius/epsilon but raises donor sugar angle to116.00685deg, above115.70897deg goal. New Cartesian metric rank91/nullity14 is stable. Old warm-start feasibility/native receipt does not transfer; no new native work.",
-        "W356 restores donor sugar angle to115.70887deg while retaining +5deg epsilon,14 lengths,42 rigid and789 held atoms. Max original move0.09899 A. One geometric SLSQP solve,3 iterations,551 coordinate evaluations,64 cold checks; zero native calls."
+        "W356 restores donor sugar angle to115.70887deg while retaining +5deg epsilon,14 lengths,42 rigid and789 held atoms. Max original move0.09899 A. One geometric SLSQP solve,3 iterations,551 coordinate evaluations,64 cold checks; zero native calls.",
+        "W357 scores the exact feasible W356 pose: geometry6175.54 vs source6243.86 and strained seed6254.29; source sugar angle and14 lengths retained.13 complete native gradients, exact candidate/seed replay,36 cold checks and source/state restoration. Packing tradeoffs remain; no refinement or diffraction acceptance."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -259,7 +260,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "W357: observe the exact W356 feasible initialization in the frozen two-connection native context. Reuse W354 force qualification; obtain fresh candidate target/gradient, exact replay and packing/chemical readback with bounded calls. No new fit or ordinary admission.",
+      "next_action": "W358: use the exact W357 returned forces to examine one rank-aware locally feasible downhill direction. Retain epsilon/sugar goal,14 exact lengths,rigid/held sites and original radius. Reuse W344/W345 restoration/last-valid evidence where applicable; no score is inherited by a changed pose.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -395,14 +396,15 @@
         "E_CARRIED_SUGAR_ANCHOR_ARITHMETIC",
         "E_CARRIED_ANCHOR_NATIVE_DERIVATIVES",
         "E_CARRIED_RECOVERY_FEASIBILITY",
-        "E_CARRIED_GEOMETRIC_RESTORATION"
+        "E_CARRIED_GEOMETRIC_RESTORATION",
+        "E_CARRIED_RECOVERED_NATIVE_OBSERVATION"
       ],
       "last_audit": {
         "date": "2026-12-02",
-        "human_update": 356,
+        "human_update": 357,
         "code_commit": "6ed0e427c5732045b99ff3622ca67ddd64be5322",
         "reviewer": "Linden",
-        "scope": "Feasible carried-attachment initialization recovered; no native or scientific acceptance"
+        "scope": "Exact restored pose natively observed; chemistry tradeoffs and next constrained step remain"
       }
     },
     {
@@ -11846,6 +11848,23 @@
           "size": 3022
         }
       ]
+    },
+    "E_CARRIED_RECOVERED_NATIVE_OBSERVATION": {
+      "kind": "Fresh native observation of recovered carried-anchor pose",
+      "date": "2026-12-02",
+      "human_update": 357,
+      "code_commit": "6ed0e427c5732045b99ff3622ca67ddd64be5322",
+      "reference": "docs/topostitch-periodic.md#w357--observe-native-costs-of-the-feasible-recovery",
+      "result": "W357 scores the exact feasible W356 pose: geometry6175.54 vs source6243.86 and strained seed6254.29; source sugar angle and14 lengths retained.13 complete native gradients, exact candidate/seed replay,36 cold checks and source/state restoration. Packing tradeoffs remain; no refinement or diffraction acceptance.",
+      "limitation": "Geometric initialization has lower total target but local packing/angle costs remain. Full precision and rounded PDB differ; no recovery convergence, diffraction score, ordinary selection or acceptance.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w357-recovered-native/validation.json",
+          "sha256": "450a27c41bb49b67b200cd8250cb257da82e939a6b49e7e0e571923eccaeacbf",
+          "size": 8211
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -12027,8 +12046,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 356,
-    "next": 357,
+    "current": 357,
+    "next": 358,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -13972,6 +13991,12 @@
       {
         "number": 356,
         "title": "Restore sugar feasibility with exact attachments",
+        "state": "RECORDED",
+        "code_commit": "6ed0e427c5732045b99ff3622ca67ddd64be5322"
+      },
+      {
+        "number": 357,
+        "title": "Observe native costs of the feasible carried-anchor recovery",
         "state": "RECORDED",
         "code_commit": "6ed0e427c5732045b99ff3622ca67ddd64be5322"
       }

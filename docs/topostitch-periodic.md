@@ -19436,3 +19436,63 @@ registered crystal connections, target/gradient replay, chemical/packing readbac
 and restoration. Reuse W354's derivative qualification; do not infer a native
 score from W336/W354 receipts or repeat the full derivative panel. Matched
 restrained refinement and maps remain later scientific acceptance gates.
+
+
+## W357 — Observe native costs of the feasible recovery
+
+**Complete native observation, 2 December 2026.** The exact W356 full-precision
+initialization now has its own Phenix **2.2.1-6174 / Python3.11.15** native target
+and forces under both original registered crystal connections. W354 already
+qualified this coordinate map's derivatives; W357 repeats no derivative sweep.
+One fresh, unselected **round019** completes13 full geometry gradients under a20
+call cap. Candidate replay is exact, the W354 seed reproduces its old full result
+exactly, and the source baseline, chemical/static/scattering state, packing,
+reflections and selection restore. Preparation4.60 s, observation11.73 s, each
+under300 s with one CPU; both processes stop. Earlier rounds, original W304 data
+and installed runtime retain their bytes. **36 cold checks** plus the existing
+chemical-cost reader pass.
+
+The total geometry penalty is **6175.54**, below source **6243.86** and the
+strained five-degree seed **6254.29**. This is not a new native optimization: W356
+made a nearby feasible initialization from W336's earlier recovered point. The
+old raw W336 return scored6172.44 under its different attachment map, so its
+score/receipt cannot be attributed to the present coordinates. Current donor
+sugar angle **115.70887° / 2.524 nominal sigma** returns to its source value;
+it is not ideal109.4°. Fourteen attachment lengths,42 rigid-core atoms,789 held
+atoms,12 sugar signs and the5° epsilon gain remain. Largest original move0.09899 Å.
+
+Packing is mixed: **3 directed repulsions appear**,3 clear,34 existing worsen and
+67 improve; nonbonded penalty1409.50→1392.96. The new entries are one simple pair
+and a reciprocal ASU pair, not three independent physical contacts. Their native
+kernel penalties are0.0001815 and0.006877 each; these are measured contributions,
+not a categorical clash verdict. The largest covalent length change is C8 P–OP2,
+1.5166→1.4751 Å toward its1.48 Å target. Some sugar/attachment angles worsen while
+the selected donor angle recovers. Pair/stack planes and all other registered
+junction measures are retained in the cost file for inspection.
+
+**Serialization matters:** the full-precision source-angle constraint passes,
+but three-decimal PDB output reads115.72666° (about0.018° higher), outside the
+intentionally tight initialization goal. The rounded file is an unrefined preview,
+not a claimed equivalent feasible restart. W357 has no diffraction score,
+ordinary refinement, density acceptance or selected model. All observations
+remain local and uncommitted.
+
+Evidence is NASolve-anchored `branch-artifacts/willow/w357-recovered-native/validation.json`,
+which pins criteria, constructed model/arrays, native result, launch, restoration,
+packing, costs, cold check and all methods. Runners are `w357_construct.py`,
+`w357_prepare_native.py`, `w357_observe_modes.py`, `w357_launch.py`, `w357_verify.py`
+and `w357_costs.py` under `branch-artifacts/willow/runners/`. The last is a narrow
+hash-bound adapter around unchanged `w334_costs.py`, replacing only the old
+all-derivatives gate with exact fresh-observation/replay admission; it does not
+claim a vacuous derivative pass. Full launch commands and dependency/runtime
+inventories are in `launch.json`; launch uses the W354 isolated pure dependencies
+and unchanged W353 installed runtime. Cold review uses Python3.12.14; the cost
+reader adds the project's Bio package as in W354. No public runtime/schema changes.
+Eight roadmap checks and the16-job audit accompany the documentation update;
+full regression remains at integration, last full-tested42a0d43.
+
+**Next:** inspect one native-gradient-informed feasible direction with the
+rank91 metric, fixed epsilon, retained sugar goal and original physical reserve.
+Preserve W335's failed blind direction and W344/W345's successful restoration /
+last-valid controls as prior evidence. A changed pose needs fresh native scoring;
+geometry improvement alone cannot replace packing, maps and matched refinement.
