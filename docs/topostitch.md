@@ -867,7 +867,15 @@ control: a plausible diffraction search score cannot override impossible intende
 contacts. These figures are the upstream owner's report, not a Willow replay;
 bind the MR search/contact receipts and verify withheld-reference policy before
 qualification. Rowan's retrospective four-contact repositioning is a separate
-experiment, not evidence that the importer or assembly gate has passed.
+experiment, not evidence that the importer or assembly gate has passed. In that
+follow-up, Rowan reports rigidly moving only the short arm using source distances
+at the four drawing-declared junctions: short-arm error falls 30.92 → 4.02 Å under
+alignment by the held long arms; fixed-coordinate work-amplitude CC rises
+0.8304 → 0.8714 on the same 2,248 work amplitudes. New O3′–P distances are
+1.77–2.12 Å, while the two long-arm joins remain 3.69/5.44 Å. Retain it as a
+retrospective topology-guided starting pose with unresolved backbone geometry,
+not blind recovery, a closed assembly or a refined diffraction result. Bind the
+forthcoming compact owner evidence before reuse.
 
 Keep the known deposit withheld until scoring. Compare the correct strand-labelled
 topology with a swapped17-bp-arm alternative, a deliberately wrong equivalent-

@@ -14579,7 +14579,28 @@
         "other_failed_closure_alternatives": 12,
         "acceptance_role": "Reject or retain ambiguity when design-required contacts fail despite plausible diffraction-search statistics; bind upstream search/contact receipts and verify withheld-reference policy before qualification",
         "separate_experiment": "Owner retrospective four-contact repositioning; no Willow assembly acceptance inferred",
-        "willow_replayed": false
+        "willow_replayed": false,
+        "retrospective_followup": {
+          "status": "OWNER_REPORTED_AWAITING_BOUND_RECEIPT",
+          "owner": "Rowan",
+          "method": "Hold both long arms; move only short arm rigidly using source distances at four drawing-declared crossover junctions",
+          "short_arm_error_A_before": 30.92,
+          "short_arm_error_A_after": 4.02,
+          "alignment": "Held long arms only",
+          "work_amplitudes": 2248,
+          "fixed_coordinate_work_CC_before": 0.8304,
+          "fixed_coordinate_work_CC_after": 0.8714,
+          "new_O3_P_distance_range_A": [
+            1.77,
+            2.12
+          ],
+          "remaining_long_arm_join_distances_A": [
+            3.69,
+            5.44
+          ],
+          "scope": "Retrospective topology-guided starting pose after independent-search readback; not blind, not closed backbone, not refined diffraction qualification",
+          "willow_replayed": false
+        }
       }
     },
     "acceptance": [
