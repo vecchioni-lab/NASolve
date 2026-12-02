@@ -114,21 +114,30 @@ are saved-score reads, not new native evaluations. No old receipt is relabelled.
 [Contract](topostitch-preview.md#retain-the-last-accepted-joined-model-w364) ·
 [Evidence](topostitch-periodic.md#w364--install-bounded-recovery-with-exact-last-state-retention).
 
-**Next W365 (remaining two-hour pass through16:06 London):** Rowan cleared one
-fresh observation through the installed driver in the unchanged native context.
-Reuse the W362 proposal and W363 start; compare one accepted step against the
-saved first step, then prove source/native/scattering/packing restoration. No
-five-step repetition, new bend hypothesis or matched refinement. Native staging
-is not launched yet. The ordinary six-parameter trial and NativeMaskedObjective
-remain unchanged. Proposal construction and full chemical/diffraction acceptance
-remain separate; full pre-merge regression stays with integration.
+**W365 fresh native interface — complete:** the installed driver reproduces
+W363's first accepted step exactly (parameters, actual scored points and full
+native evaluation), geometry 6174.5984 → 6174.2546. Four driver calls /14 full
+native gradients under20 cap,76 cold checks; both connection groups active.
+The original source/native/scattering/packing/reflections/selection restore;
+processes are stopped. This is interface qualification, not new structural fit.
+[Evidence](topostitch-periodic.md#w365--observe-one-installed-recovery-step-under-native-forces).
+
+**Active W366 (remaining pass through16:06 London):** proposal promotion stays
+limited to a concrete dependency. Hazel's existing A1317 driver separately caps
+actual displacement from its last accepted pose. Add that optional explicit
+Cartesian limit to the shared acceptance driver; preserve original/stage caps,
+exact scored frames and default behavior. Test saved W360/W363 and a tighter-cap
+refusal before scoring; no new native run or Alder edit. The rank91/epsilon/sugar
+proposal remains private pending a declared second constraint use. Full pre-merge
+regression stays with integration; no full-suite result is claimed here.
 
 Current main **bbe2cc60** was fetched/read only: its source/tests equal the stable
 Cedar runtime already assessed in W343, and incoming source/test paths have no
 intersection with Willow changes since the common base. This is compatibility
 inspection, not a merged-tree/full-suite claim. Since the last full-tested 42a0d43,
-public runtime/test edits are confined to the partitioned-motion module and its
-tests (plus changelog); the later native consumer methods remain private evidence.
+public runtime/test edits include the partitioned-motion and recovery-trial
+modules and their tests (plus changelog). Native adapters/proposal methods remain
+private evidence.
 
 The downstream independent-leg queue is at
 [topostitch.md](topostitch.md#independent-leg-assembly-handoff-planned): 17–17–7

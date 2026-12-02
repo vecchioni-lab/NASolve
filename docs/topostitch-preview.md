@@ -297,6 +297,11 @@ Python 3.11 runtime reproduces the exact coordinates; a Python 3.12 replay detec
 up to 3.55e-15 Å discrepancy and refuses before score reuse. That first mismatch
 is retained. No tolerance or reference re-anchoring was introduced.
 
+W365 additionally qualifies one fresh native step through the installed driver:
+14 full gradients, four score calls,76 cold checks and exact source/native-state
+restoration. It reproduces W363's first accepted move; this is interface evidence,
+not another improved structure. [Fresh execution](topostitch-periodic.md#w365--observe-one-installed-recovery-step-under-native-forces).
+
 **Limits.** The callback is trusted to report coordinates actually scored; the
 driver cannot inspect an opaque native manager. Source/identity authentication,
 crystal image forces, native restoration, chemistry, derivative qualification,

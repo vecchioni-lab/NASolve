@@ -248,7 +248,8 @@
         "W354\u2013W358 qualify the carried map under both crystal connections, expose and repair changed-map sugar infeasibility, and derive one rank91 native-gradient-informed feasible step. Exact evidence entries retain all native/geometry counts, failed prior assumptions and no-acceptance limits.",
         "W359\u2013W362 demonstrate one actual native descent step, preserve the last accepted native pose after the next restoration exhausts its budget, and diagnose/qualify checked-feasible return without relaxing physical gates. Exact native/requested representation and no-convergence limits remain in the evidence ledger.",
         "W363 completes5 bounded native recovery steps with fresh forces/replay:6174.5984\u21926173.0977, max extra movement0.004999 A. Original radius0.09899 A,epsilon/sugar,14 lengths,rigid/held sites and12 signs retained.21 gradients,162 cold checks,299 chemical-readback checks; no ordinary or diffraction acceptance.",
-        "31 new guards; source/relocated installed283 each; smoke165+8. W360 retains exact last state after recorded failure; W363 replays5 accepted steps in original Python3.11. Host-runtime mismatch remains explicit. No fresh native calls."
+        "31 new guards; source/relocated installed283 each; smoke165+8. W360 retains exact last state after recorded failure; W363 replays5 accepted steps in original Python3.11. Host-runtime mismatch remains explicit. No fresh native calls.",
+        "One fresh installed-driver step exactly reproduces W363 first accepted parameters/points/native evaluation:6174.5984 to6174.2546.14 full gradients under20 cap;4 driver calls;76 cold checks. Both registered connections and original state restored."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -256,7 +257,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "W365: one fresh native observation through the installed recovery driver in the pinned context, using the existing W362 proposal and W363 starting model. Compare against the saved first accepted step and prove state restoration; no five-step rerun or new bend hypothesis. General proposal/constraint interface, larger motion, whole-chemistry and diffraction remain later gates. Full suite remains with integration.",
+      "next_action": "W366: add an optional finite per-step Cartesian cap to the installed recovery driver using its exact last accepted state, matching the existing A1317 consumer requirement. Keep original/stage caps independent. Qualify source/installed and saved success/failure/tighter-cap controls; no new native run. Leave rank/epsilon/sugar-specific proposal private until a concrete second constraint consumer is declared.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -400,14 +401,15 @@
         "E_NATIVE_RESTORATION_STOP_TRACE",
         "E_CHECKED_FEASIBLE_RETURN",
         "E_CHECKED_FEASIBLE_NATIVE_LOOP",
-        "E_INSTALLED_JOINED_RECOVERY"
+        "E_INSTALLED_JOINED_RECOVERY",
+        "E_INSTALLED_RECOVERY_NATIVE_STEP"
       ],
       "last_audit": {
         "date": "2026-12-02",
-        "human_update": 364,
+        "human_update": 365,
         "code_commit": "43f1af19b3218961d7ae7b2c7f20290762b9f9a1",
         "reviewer": "Linden",
-        "scope": "Installed acceptance/last-state driver qualified against both saved native cases; fresh callback composition next"
+        "scope": "Fresh installed-driver native step and full original state restoration qualified"
       }
     },
     {
@@ -12023,6 +12025,23 @@
           "size": 3065
         }
       ]
+    },
+    "E_INSTALLED_RECOVERY_NATIVE_STEP": {
+      "kind": "Fresh installed-driver native score and restoration",
+      "date": "2026-12-02",
+      "human_update": 365,
+      "code_commit": "43f1af19b3218961d7ae7b2c7f20290762b9f9a1",
+      "reference": "docs/topostitch-periodic.md#w365--observe-one-installed-recovery-step-under-native-forces",
+      "result": "One fresh installed-driver step exactly reproduces W363 first accepted parameters/points/native evaluation:6174.5984 to6174.2546.14 full gradients under20 cap;4 driver calls;76 cold checks. Both registered connections and original state restored.",
+      "limitation": "One-step diagnostic limit, not convergence or new structural/diffraction improvement. Private proposal and ordinary admission remain separate.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w365-installed-native-step/validation.json",
+          "sha256": "927a8ba522933fa2d3622f009aa1a43c153cd4c4ba59e5773b05e26673a67de5",
+          "size": 6453
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -12204,8 +12223,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 364,
-    "next": 365,
+    "current": 365,
+    "next": 366,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -14197,6 +14216,12 @@
       {
         "number": 364,
         "title": "Install bounded joined-motion recovery with exact last-state retention",
+        "state": "RECORDED",
+        "code_commit": "43f1af19b3218961d7ae7b2c7f20290762b9f9a1"
+      },
+      {
+        "number": 365,
+        "title": "Observe one installed recovery step under fresh native forces",
         "state": "RECORDED",
         "code_commit": "43f1af19b3218961d7ae7b2c7f20290762b9f9a1"
       }

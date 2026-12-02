@@ -19835,3 +19835,53 @@ migration change; a new experimental in-memory Python API is additive.
 Last full-tested revision remains `42a0d43`; full regression belongs to integration.
 Next: one fresh native step through the installed driver, with the existing
 proposal and frozen source, before generalizing the proposal machinery.
+
+
+## W365 — observe one installed recovery step under native forces
+
+The installed W364 driver (`43f1af19`) now receives fresh Phenix scores in the
+same pinned 862-atom, two-connection context. Starting from the unchanged W363
+initial model, the existing W362 proposal gives one accepted step, geometry
+**6174.5984 → 6174.2546**. Parameters, actual native coordinates and the complete
+native evaluation exactly match W363's first step. This is a new interface
+qualification, not an additional structural improvement or a repeated five-step
+fit. The private proposal's measured finite move is 0.00099996 Å.
+
+The adapter observes the actual `geometry.energies_sites` Cartesian arguments
+on each score call, separately records submitted/scored points, and restores the
+original callable in `finally`. Four driver calls provide initial and candidate
+exact repeats. The full preflight/packing/restoration assay uses **14 complete
+gradients** under the 20-call cap, counting both registered image groups. Original
+movement remains 0.09899000013 Å within the 0.099 Å reserve / 0.1 Å owner limit;
+epsilon 51.26248°, donor sugar 115.70881°, all14 lengths,42 rigid/789 held atoms
+and12 sugar signs remain. The driver stops at its declared one-step limit;
+there is no numerical-convergence, chemical/density or adoption claim.
+
+**Execution:** Phenix2.2.1-6174 / Python3.11.15, NumPy2.4.6 / SciPy1.17.1,
+unselected round023. One CPU,300 s owned process deadlines,60 s driver deadline,
+four driver score calls. Preparation5.07 s, observation16.66 s; processes stopped.
+The native manager, scattering/ADPs/occupancy, packing policy/state, reflections,
+source and selected checkpoint restore exactly. Earlier runs, runtime and original
+W304 files remain byte-identical. No coordinate export or ordinary restart.
+
+**76 cold checks** independently recover geometry, lineages, source/method hashes,
+actual scored-coordinate witnesses, complete score replay and state restoration.
+The reader performs no native evaluations. Existing W363 geometry/counter checks
+are reused with the one-step bound plus explicit driver witnesses. Runtime and
+proposal code are unchanged since their respective qualifications, so the passing
+W364 focused/installed/smoke panels are reused; no redundant full suite.
+
+NASolve-anchored evidence: `branch-artifacts/willow/w365-installed-native-step/validation.json`,
+binding `installed-driver.json`, iterations/native results, cold review, process
+records, input/runner hashes and restoration. Launch uses the relocated W364
+package and pinned pure dependencies; the exact owned commands are in `launch.json`.
+The new runner `w365_stage.py` binds W363 and generates adapters using the preserved
+W357 preparation/process owner. `w365_cold_review.py` reuses the hash-bound W363
+reader. All scientific arrays and runners remain local, excluded from Git.
+
+The next review keeps the experiment-specific rank91/epsilon/sugar solver private.
+A concrete shared-driver dependency is the finite per-step cap used by Alder's
+A1317 consumer: original/stage limits and displacement from the last accepted
+pose are different obligations. Add that optional explicit check through the
+existing movement/state owners; do not create another optimizer or claim Alder
+adoption from compatible arithmetic.
