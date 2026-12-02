@@ -20715,3 +20715,61 @@ as a universal chemical requirement. The current private callable has one real
 live second-state consumer; a public interface needs an actual broader consumer
 and qualification. The queued independent-leg Pine intake can be audited using
 Rowan's durable receipts while native work is parked.
+
+
+## W381 — audit independent-leg evidence without repeating native work
+
+**2 December 2026; read-only owner evidence and queue clarification.** W380 remains
+parked. NAPrep owns design/preparation, MR Doctor search poses, and Pine the future
+identity-preserving assembly intake. Existing 17–17–7 planning is retained;
+no public runtime, schema, dependency or ordinary-refinement behavior changes.
+
+The private audit reads the declared `GitHub` anchor at
+`ScienceCheckouts/Rowan/2026-12-02_899-search-model/` and
+`NAPrep/projects/asym-handoff-audit/solved-controls/measured-scaffolds/drawing-built/independent-legs/`.
+It authenticates owner archive members, report consistency and the original saved
+PDBs. All 42 rigid transforms reconstruct their native coordinates to <0.00146 Å;
+all 84 O3′/P witnesses match their actual atom coordinates and recorded lattice
+translations. **566 checks pass.** No MR, fitting, diffraction recalculation or
+new coordinate construction ran. The archived replay source was inspected for
+reference-read ordering; its historical execution remains owner evidence.
+
+The first manifest-completeness assertion stopped because `native-summaries.json`
+is not listed in `own-diffraction-evidence.zip/sha256.json`. Every listed hash
+matches. The audit records that specific coverage gap and pins the outer archive;
+it does not silently claim complete member coverage or modify the owner's files.
+
+The 899 top independent placement retains six gaps of 27.74–44.62 Å despite
+TFZ 10.2 / LLG 156.8. The same-image-per-body positive has six stored contacts at
+1.607–1.612 Å; displacement breaks four. Its search is bounded to 162 candidate
+images per movable body. The earlier 17–17–7 reader instead chooses a nearest
+lattice translation independently for each edge. That remains valid negative
+contact evidence, but not a proof of globally consistent finite assembly.
+
+The 889 proper a/b swap plus c reversal changes saved labelled RMSD
+39.98 → 3.14 Å. Its **shell-normalised** work CC nearly ties, 0.36488/0.36431;
+raw amplitude CC is 0.66648/0.74307. Preserve statistic names and distinguish
+indexing alternatives from allowed polar origins and space-group copies. The
+existing [independent-leg queue](topostitch.md#independent-leg-assembly-handoff-planned)
+now carries those acceptance distinctions, with explicit periodic network edges
+kept separate from finite-motif closure. It remains unimplemented.
+
+Validation (saved evidence, not a native replay):
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w381_independent_leg_audit.py --github-root /Users/svecchio/Documents/Amsterdam/_Wind/GitHub --out branch-artifacts/willow/w381-independent-leg-audit
+```
+
+The command records this local execution; the reader accepts explicit root/output
+paths and its source references use anchor/relative-path/hash/size. Its report and
+method are pinned by `E_INDEPENDENT_LEG_RECEIPT_AUDIT` in the roadmap. These are
+local unpublished evidence and are excluded from Git. Focused documentation audit:
+8 roadmap tests and 16 audited jobs; full regression remains with integration,
+last full-tested revision `42a0d43f40ce24fef28c75f8625c34be8f08c5d4`.
+
+The evening science comparison uses existing saved W378/W380 observations only:
+`ScienceCheckouts:Linden/2026-12-02-bounded-recovery/native-guided-recovery.html`
+and its editable SVG/manifest. All source/file hashes and local links pass; the
+rendered figure was inspected. It shows geometry-target components, not diffraction
+or density. Earlier checkout files are preserved. The W380 roadmap entry pins the
+new manifest; no model/reflection payload was copied or committed.

@@ -163,12 +163,19 @@ and nonbonded cost falls. Three angle outliers remain. No ordinary/diffraction
 acceptance or selected model. All jobs stopped; Rowan requested parking before
 any longer trajectory. [Live second-state evidence](topostitch-periodic.md#w380--receive-the-second-proposal-through-the-live-native-caller).
 
-**Next boundary:** native recovery is parked at W380. A longer bounded trajectory
-needs a deliberate success/stop definition for sustained angle, stacking and
-contact recovery, not another arbitrary series of small steps. While parked,
-review the already queued independent-leg receipts against Pine's intake contract;
-no new native job or public API change is implied. Simon's window remains through
-23:00 London, coordinating with Rowan. Installed/runtime authority is unchanged.
+**W381 complete — independent-leg receipts audited without native reruns.**
+566 saved-evidence checks include 42 transforms and 84 endpoint distances across
+14 poses. The existing Pine queue now requires common whole-leg images for finite
+motif closure and distinguishes indexing, origin, symmetry and strand assignments.
+The 899 positive/negative controls and 889 indexing comparison remain upstream
+evidence, not a qualified Pine importer. One unlisted owner archive member remains
+explicitly recorded. [Audit and scope](topostitch-periodic.md#w381--audit-independent-leg-evidence-without-repeating-native-work).
+
+**Next boundary:** native recovery stays parked at W380. Before a longer bounded
+trajectory, define sustained angle, stacking and contact success/stop criteria,
+fixed original references and a native budget. The independent-leg intake remains
+queued; no new public API, native job or ordinary-refinement authority follows
+from the audit. Coordinate the next experiment with Rowan.
 
 The **30° bend over nine pairs** is now explicitly queued behind this chemical
 recovery gate, with eight inter-pair steps, defined bend direction/measurement,
@@ -176,9 +183,10 @@ one anchored end/free opposite end first, and retained-bend rather than
 straightening-back acceptance. No general bend constructor is claimed.
 [Benchmark scope](topostitch.md#retained-30-degree-bend-over-nine-pairs-planned).
 All owned jobs are stopped; scientific arrays remain local, rounds024–030 unselected,
-installed runtime unchanged at ed3d24b0. Simon deferred the checkout until tonight;
-no new report folder or duplicated model was made. Full regression stays with
-integration.
+installed runtime unchanged at ed3d24b0. The evening science page is
+`ScienceCheckouts:Linden/2026-12-02-bounded-recovery/native-guided-recovery.html`,
+with editable figure and source-bound manifest; no new folder or duplicated model.
+Full regression stays with integration.
 
 Last inspected main **bbe2cc60** was fetched/read only: its source/tests equal the stable
 Cedar runtime already assessed in W343, and incoming source/test paths have no

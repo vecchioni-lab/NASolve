@@ -12,6 +12,11 @@ to check support for a particular modification. [Chemistry capability table](cif
 
 ## What's current?
 
+- **W381 independent-leg evidence audit:** saved transforms and contacts are
+  checked; the existing Pine queue now separates common-body images from
+  per-contact nearest images and indexing alternatives from origin shifts.
+  No new assembly or native run. [Scope and receipts](topostitch-periodic.md#w381--audit-independent-leg-evidence-without-repeating-native-work).
+
 - **W379–W380 current-state recovery:** a private proposal callable reproduces
   its qualified first input and works from a second genuinely accepted model.
   The live native caller binds fresh coordinates/full gradient and accepts that

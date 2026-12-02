@@ -265,7 +265,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "Native recovery parked at W380. Before a repeated trajectory, explicitly declare sustained angle/stacking/contact success and stop criteria, fixed original bond/source references and native budgets. Audit queued independent-leg Pine intake against available owner receipts while parked; do not promote a public optimizer or rerun small steps without a discriminating question.",
+      "next_action": "Native recovery parked at W380; W381 independent-leg receipt audit complete. Before a repeated trajectory, declare sustained angle/stacking/contact success and stop criteria, fixed original bond/source references and native budgets. The independent-leg queue now requires consistent body images and explicit frame/indexing alternatives; no importer or public optimizer promoted.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -12409,6 +12409,35 @@
           "sha256": "28d01900528a43210f0b07a1be4ebe9b40c166399f322b5d3b064f29f4a54210",
           "size": 10499
         }
+      ],
+      "checkout": {
+        "anchor": "ScienceCheckouts",
+        "path": "Linden/2026-12-02-bounded-recovery/native-guided-recovery.html",
+        "manifest": "Linden/2026-12-02-bounded-recovery/native-guided-manifest.json",
+        "manifest_sha256": "df92f93934da905d3b4ed55c41d07490e84c7dd91ecbf5ba63fd2c2b2a90c3ef"
+      }
+    },
+    "E_INDEPENDENT_LEG_RECEIPT_AUDIT": {
+      "kind": "Read-only independent-leg evidence audit",
+      "date": "2026-12-02",
+      "human_update": 381,
+      "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4",
+      "reference": "docs/topostitch-periodic.md#w381--audit-independent-leg-evidence-without-repeating-native-work",
+      "result": "566 saved-evidence checks, including 42 transforms and 84 endpoint distances. Adds common-body-image and explicit frame/indexing acceptance scope to existing queue.",
+      "limitation": "No native replay, public importer or assembly qualification; one recorded owner manifest coverage gap.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w381-independent-leg-audit/audit.json",
+          "sha256": "0ad3f39e4108903c02efdf35ca9c615f97401ea3333772ce7a534e85024db7e8",
+          "size": 31114
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w381_independent_leg_audit.py",
+          "sha256": "703583afb4009ec9fd748c63dc9d0e3d4b6d12e5c0ead516029a4e6a2943115a",
+          "size": 7261
+        }
       ]
     }
   },
@@ -12635,8 +12664,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 380,
-    "next": 381,
+    "current": 381,
+    "next": 382,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -14726,6 +14755,12 @@
         "title": "Receive the second-state proposal through the live native caller",
         "state": "RECORDED",
         "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
+      },
+      {
+        "number": 381,
+        "title": "Audit independent-leg evidence and distinguish comparison frames",
+        "state": "RECORDED",
+        "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
       }
     ]
   },
@@ -14993,7 +15028,7 @@
         "scope": "Sequence/coordinate annotation check before independent placement; not an independent-leg MR or diffraction qualification"
       },
       "independent_search_negative": {
-        "status": "OWNER_REPORTED_AWAITING_BOUND_RECEIPT",
+        "status": "SAVED_RECEIPTS_AUDITED_NOT_NATIVE_REPLAYED",
         "owner": "Rowan / NAPrep and MR Doctor",
         "date": "2026-12-02",
         "source_chat": "01a0b525-9fb0-7461-8965-a007e51305d9",
@@ -15015,7 +15050,7 @@
         "separate_experiment": "Owner retrospective four-contact repositioning; no Willow assembly acceptance inferred",
         "willow_replayed": false,
         "retrospective_followup": {
-          "status": "OWNER_REPORTED_AWAITING_BOUND_RECEIPT",
+          "status": "SAVED_RECEIPTS_AUDITED_NOT_CONSTRUCTION_REPLAYED",
           "owner": "Rowan",
           "method": "Hold both long arms; move only short arm rigidly using source distances at four drawing-declared crossover junctions",
           "short_arm_error_A_before": 30.92,
@@ -15045,13 +15080,41 @@
       "Test a deliberately wrong equivalent-looking orientation and an unresolved case; keep separate parts when connection authority or geometry is inadequate.",
       "A model cut is not a physical nick; sticky association, stacking and covalent continuity remain distinct.",
       "Ordinary whole-model MR remains available and unchanged. Existing full-scaffold10HF runs do not qualify independent assembly.",
-      "Include the owner-reported disconnected-arm negative: reject or retain ambiguity for failed design-required crossover contacts despite high TFZ/LLG; qualify only after authenticating the upstream search/contact receipts."
+      "Include the owner-reported disconnected-arm negative: reject or retain ambiguity for failed design-required crossover contacts despite high TFZ/LLG; qualify only after authenticating the upstream search/contact receipts.",
+      "For declared finite intramotif closure, require one consistent crystal image per entire rigid leg across all its contacts; independently nearest images per edge are insufficient. Keep explicitly periodic network edges distinct, with declared image operators rather than incorrectly requiring every periodic cycle to close in one cell.",
+      "Retain the 899 connected-control positive (six stored O3prime-P distances 1.607\u20131.612 A after separate crystal-image placement), displaced control and high-scoring disconnected negative. Record the bounded image-search domain; failure within 162 images per movable body is not exhaustive impossibility.",
+      "Distinguish a space-group copy, lattice translation, permitted polar-origin shift, proper indexing/basis alternative, whole-molecule cyclic start and strand/part reassignment. Apply a basis alternative consistently to the whole comparison frame and record coordinate/reciprocal transformations, original observation identity and Free-R membership; never select a separate indexing convention per arm.",
+      "Global diffraction fit cannot certify every arm or its design labels. Preserve per-arm/contact evidence and ambiguity; identify the statistic exactly (the 889 near-tie is shell-normalised work CC, not raw amplitude CC)."
     ],
     "dependencies": [
       "Versioned NAPrep design/part inventory with reconciled pair coverage and explicit terminal chemistry",
       "MR Doctor independent-placement receipts with crystal frame/cell/setting and competing search solutions",
       "Pine assembly input/identity reconciliation contract; existing one-model registration is insufficient"
     ],
-    "runtime_authority": false
+    "runtime_authority": false,
+    "receipt_audit": {
+      "human_update": 381,
+      "status": "SAVED_EVIDENCE_CHECKED_NO_ASSEMBLY_QUALIFICATION",
+      "reference": "docs/topostitch-periodic.md#w381--audit-independent-leg-evidence-without-repeating-native-work",
+      "checks": 566,
+      "native_runs": 0,
+      "checked": "Archive hashes and report consistency; all 42 saved transforms and 84 actual endpoints/distances across 14 native poses checked against archived coordinates.",
+      "not_repeated": "MR, construction replay, diffraction calculations and historical withheld-reference execution.",
+      "manifest_limitation": "First completeness assertion found native-summaries.json absent from own-diffraction-evidence.zip/sha256.json. All listed members match; the outer archive is pinned. No owner artifact altered.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w381-independent-leg-audit/audit.json",
+          "sha256": "0ad3f39e4108903c02efdf35ca9c615f97401ea3333772ce7a534e85024db7e8",
+          "size": 31114
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w381_independent_leg_audit.py",
+          "sha256": "703583afb4009ec9fd748c63dc9d0e3d4b6d12e5c0ead516029a4e6a2943115a",
+          "size": 7261
+        }
+      ]
+    }
   }
 }

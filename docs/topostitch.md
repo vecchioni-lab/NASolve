@@ -865,8 +865,9 @@ and LLG 184. Its four design-required crossover contacts span 15–47 Å; twelve
 alternatives also fail closure. Retain this as a future Pine refusal/ambiguity
 control: a plausible diffraction search score cannot override impossible intended
 contacts. These figures are the upstream owner's report, not a Willow replay;
-bind the MR search/contact receipts and verify withheld-reference policy before
-qualification. Rowan's retrospective four-contact repositioning is a separate
+W381 has now checked the saved MR/contact receipts (without rerunning the search);
+verify the withheld-reference execution policy before full qualification.
+Rowan's retrospective four-contact repositioning is a separate
 experiment, not evidence that the importer or assembly gate has passed. In that
 follow-up, Rowan reports rigidly moving only the short arm using source distances
 at the four drawing-declared junctions: short-arm error falls 30.92 → 4.02 Å under
@@ -875,7 +876,8 @@ alignment by the held long arms; fixed-coordinate work-amplitude CC rises
 1.77–2.12 Å, while the two long-arm joins remain 3.69/5.44 Å. Retain it as a
 retrospective topology-guided starting pose with unresolved backbone geometry,
 not blind recovery, a closed assembly or a refined diffraction result. Bind the
-forthcoming compact owner evidence before reuse.
+compact owner evidence before reuse; W381 now pins and inspects those receipts,
+without repeating the construction or diffraction calculation.
 
 Keep the known deposit withheld until scoring. Compare the correct strand-labelled
 topology with a swapped17-bp-arm alternative, a deliberately wrong equivalent-
@@ -891,6 +893,29 @@ assembly. Suitable-looking ends alone do not prove the correct register or
 connected physical object; preserve a separate-parts outcome when warranted.
 A cut does not create a physical nick. Pairing/stacking association and covalent
 continuity remain different declarations, with explicit terminal chemistry.
+
+**W381 read-only audit** now binds the owner receipts: 566 saved-evidence checks,
+42 rigid transforms and 84 actual endpoint measurements. No MR, construction or
+diffraction replay ran. The new 899 connected-image control recovers six joins at
+1.607–1.612 Å, while the high-scoring disconnected placement leaves 27.74–44.62 Å
+gaps. The existing queue adds only these missing acceptance requirements:
+
+- For finite intramotif closure, use one consistent image per whole helix for all
+  required contacts. The older nearest-image-per-edge reader is not that proof.
+  Keep explicit periodic network edges distinct; they need not fit one cell.
+- Record the bounded image search. The 899 control tests 162 images per movable
+  body, not every possible arrangement.
+- Distinguish symmetry/lattice copies, permitted polar origins, proper indexing
+  alternatives, cyclic molecular starts and strand/part reassignment. Carry a
+  basis alternative consistently through coordinates, reciprocal indices and
+  original observation/Free-R identities; never choose separate indexing per arm.
+- Preserve local/contact evidence even when global fit looks plausible. The 889
+  comparison changes labelled RMSD 39.98 → 3.14 Å under a/b exchange plus c reversal,
+  while **shell-normalised** work CC nearly ties at 0.36488/0.36431. Raw amplitude
+  CC is different, 0.66648/0.74307; neither statistic certifies every arm.
+
+[Audit methods, archive-coverage limitation and exact scope](topostitch-periodic.md#w381--audit-independent-leg-evidence-without-repeating-native-work).
+NAPrep continues to own design/preparation; the Pine importer remains unimplemented.
 
 Before execution, freeze the NAPrep inventory and MR Doctor placement receipts,
 then define the Pine assembly/identity contract and bounded scoring comparison.
