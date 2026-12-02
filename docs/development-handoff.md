@@ -113,10 +113,16 @@ proposal solver continues for28 callbacks without declaring numerical convergenc
 This is stronger than the geometric feasibility task; it is not a demonstrated
 DNA-geometry barrier. [Evidence](topostitch-periodic.md#w361--separate-feasibility-from-nearest-point-convergence).
 
-**Next W362 — qualify checked feasibility return:** use the exact failed state
-as regression, return only an independently checked finite downhill iterate,
-and preserve every physical/chemical gate and budget. Distinguish feasible
-restoration from optimizer convergence; a changed pose still needs fresh scoring.
+**W362 checked feasibility return qualified:** the private helper now returns a
+solver iterate only after the unchanged finite gates pass, labelled feasible,
+not optimizer-converged. The exact W360 failure now returns callback1 in two
+objectives/368 coordinate queries; independent geometry plus four refusal controls
+pass. No native call or public API change.
+[Evidence](topostitch-periodic.md#w362--return-a-checked-feasible-restoration).
+
+**Next W363:** one fresh bounded native loop from the exact W360 last accepted
+state, with the qualified helper, unchanged five-step/40-gradient cap, actual
+score/replay, chemical checks and last-valid retention. No ordinary admission.
 
 **W348 joint native-motion closeout complete:** Hazel's bounded A01 assay takes
 10 accepted steps in 20 gradient-target evaluations plus two scalar replays.

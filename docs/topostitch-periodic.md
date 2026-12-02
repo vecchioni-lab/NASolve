@@ -19682,3 +19682,34 @@ helper, using this exact failed state as the regression. Preserve strict origina
 movement, finite geometry, prediction and budget gates; label the return as
 feasible rather than optimizer-converged. Reject infeasible/nonfinite/budget-failed
 controls. A new native consumer requires fresh scores after that arithmetic gate.
+
+
+## W362 — Return a checked feasible restoration
+
+**Private helper qualification, 2 December 2026.** W361 exposed a valid finite
+iterate that the nearest-proposal solver kept polishing. The new private helper
+uses the same tangent direction, objective, constraints, physical/geometry
+thresholds and budgets, but checks each solver callback against the **existing
+finite return contract**. It returns only checked downhill coordinates under
+both motion guards, original reserve, epsilon/sugar goals and chart bound.
+The caller retains explicit sign/length/rigid/held/source checks before native
+scoring. This is labelled `CHECKED_FEASIBLE_ITERATE`, with optimizer convergence
+false; no nearest-point optimum is claimed. Other exceptions/budgets still refuse.
+
+On the exact saved failed state, it returns the independently reconstructed first
+iterate in **2 objective calls / 368 coordinates / 1.94 s**, rather than200 calls
+and no return. Predicted change remains−0.35681; no native score is inferred.
+**Six focused checks** cover that before-failing regression, independent finite
+geometry/12 signs/14 lengths/rigid/held sites, coordinate-budget refusal,
+objective-budget refusal, nonfinite-gradient refusal and an unreachable sugar
+request under a short budget. The last refuses at the existing physical bound;
+no safety gate is loosened. Original accepted coordinates remain untouched.
+
+Evidence is NASolve-anchored `branch-artifacts/willow/w362-feasible-return/validation.json`,
+with the old/new helper hashes and exact W361 source bindings. Runners are
+`w362_geometric_step.py` and `w362_qualify.py`, executed with the recorded Phenix
+Python3.11.15, NumPy2.4.6/SciPy1.17.1, explicit W353 package path and one CPU.
+These are ignored local scientific methods, not a public API/dependency change.
+No full suite or native derivative/score panel is repeated. The next gate is one
+bounded fresh native consumer from W360's retained state, preserving its five-step
+and40-gradient limits, all finite gates, exact scored replay and last-valid stop.
