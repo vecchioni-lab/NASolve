@@ -12,6 +12,10 @@ to check support for a particular modification. [Chemistry capability table](cif
 
 ## What's current?
 
+- **W382 sustained-recovery plan:** distinguish each accepted step from cumulative
+  structural change; freeze geometry success/stop criteria before a longer trial.
+  Saved-state review only; native work is parked. [Next gate](topostitch.md#sustained-local-recovery-gate-planned).
+
 - **W381 independent-leg evidence audit:** saved transforms and contacts are
   checked; the existing Pine queue now separates common-body images from
   per-contact nearest images and indexing alternatives from origin shifts.

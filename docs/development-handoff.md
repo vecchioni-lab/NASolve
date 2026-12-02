@@ -171,11 +171,19 @@ The 899 positive/negative controls and 889 indexing comparison remain upstream
 evidence, not a qualified Pine importer. One unlisted owner archive member remains
 explicitly recorded. [Audit and scope](topostitch-periodic.md#w381--audit-independent-leg-evidence-without-repeating-native-work).
 
-**Next boundary:** native recovery stays parked at W380. Before a longer bounded
-trajectory, define sustained angle, stacking and contact success/stop criteria,
-fixed original references and a native budget. The independent-leg intake remains
-queued; no new public API, native job or ordinary-refinement authority follows
-from the audit. Coordinate the next experiment with Rowan.
+**W382 complete — sustained-recovery gate planned from saved states.**
+76 readback checks bind the consecutive accepted states. The per-step 0.05°
+plane-change rule permits a cumulative 0.06350° change; here the monitored planes
+become slightly more parallel, not demonstrably damaged. S04 now distinguishes
+original source, retained-deformation baseline and last accepted model, geometry
+success versus partial improvement, first-failure/budget stops and later diffraction
+support. [Planned gate](topostitch.md#sustained-local-recovery-gate-planned).
+
+**Park here.** Next session must qualify cumulative stacking/contact/packing
+criteria and explicit budgets, then assess remaining-angle feasibility before
+another trajectory. Three local angle outliers remain (maximum nominal 3.68086).
+No acceptance rule, original cap, public API or ordinary-refinement behavior changed.
+Rowan requested parking after this handoff; all native work remains stopped.
 
 The **30° bend over nine pairs** is now explicitly queued behind this chemical
 recovery gate, with eight inter-pair steps, defined bend direction/measurement,

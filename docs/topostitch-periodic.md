@@ -20773,3 +20773,49 @@ and its editable SVG/manifest. All source/file hashes and local links pass; the
 rendered figure was inspected. It shows geometry-target components, not diffraction
 or density. Earlier checkout files are preserved. The W380 roadmap entry pins the
 new manifest; no model/reflection payload was copied or committed.
+
+
+## W382 — separate step limits from sustained structural recovery
+
+**2 December 2026; saved-state review and planning only.** At Rowan's request,
+record sustained recovery criteria in S04, then park. No native calculation,
+new proposal, public runtime change or tolerance change was made.
+
+The reader authenticates the completed W378/W380 receipts, exact consecutive
+native points/parameters/full evaluations, selected atom/proxy identities and
+stored local geometry. **76 checks pass.** Stack record 56 changes from
+6.686341° through 6.654191° to 6.622842°: each step is below the existing 0.05°
+change bound, but the total is 0.063499°. The largest monitored centroid-separation
+change is 0.001733 Å. Those are saved measurements, not newly qualified cumulative
+bounds or evidence of bad stacking. Native parallelity cost also decreases; a
+smaller normal angle alone does not prove correct stacking in a curved helix.
+
+The three selected absolute nominal angle deviations change as follows:
+
+| Source angle | W368 baseline | After W378 | After W380 |
+| --- | ---: | ---: | ---: |
+| A:8 O3′–C3′–C2′ | 3.25204 | 3.21204 | 3.17203 |
+| A:8 C4′–C3′–O3′ | 3.51118 | 3.47115 | 3.43111 |
+| A:16 C4′–C3′–O3′ | 3.76088 | 3.72087 | 3.68086 |
+
+All remain above nominal 3. The retained-deformation reference owns cumulative
+comparisons and fixed local bonds; the original source still owns atom identities,
+masks and movement caps. The last accepted scored pose/full gradient owns the next
+step. These references must not be conflated. S04's maintained plan now records
+geometry success, partial improvement and first-failure/budget stopping; explicit
+cumulative stacking/contact/packing tolerances and numerical run budgets are still
+unqualified. No extra trajectory follows from this planning record.
+
+Validation command (no native work):
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3 branch-artifacts/willow/runners/w382_sustained_recovery_readback.py
+```
+
+The method and `branch-artifacts/willow/w382-sustained-recovery-plan/readback.json`
+are pinned in `E_SUSTAINED_RECOVERY_SAVED_STATE_PLAN`; the method resolves the
+repository from its retained runner location. All scientific evidence stays local.
+Documentation validation: 8 roadmap tests, 16 audited jobs and clean diff check.
+Full regression remains with integration; the last full-tested revision remains
+`42a0d43f40ce24fef28c75f8625c34be8f08c5d4`. No reinstall is needed for this docs-only
+checkpoint; installed runtime remains `ed3d24b0ffab9020e4e307fc422b82811bfac6e4`.

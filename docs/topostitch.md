@@ -827,6 +827,41 @@ while remaining chemically nicked. Neither proximity nor a completed stack
 licenses a new phosphodiester, missing phosphate, OP3 or changed strand routing.
 An ASU seam is not a chemical nick; a PDB chain end is not necessarily either.
 
+## Sustained local recovery gate (planned)
+
+W382 places the next recovery test inside **S04**, using W378/W380's saved accepted
+states. Success must mean that the three inherited angle outliers reach absolute
+nominal deviation ≤3 in this pinned restraint context, without losing the intended
++5° epsilon change, attachments, fixed local lengths, sugar handedness or chemical
+inventory. This is a local diagnostic threshold, not general structural validation.
+Both crystal joins, pairing/stacking and packing still need explicit acceptance.
+
+Keep three references distinct: **original source** for identity/masks and the
+0.1 Å physical cap; **retained-deformation baseline W368** for fixed local bonds
+and cumulative structural comparisons; **last accepted scored state** for the next
+step and its full gradient. An accepted move grants no new original allowance.
+
+The saved two steps each satisfy the 0.05° plane-change guard, but their cumulative
+maximum is 0.06350°; the monitored angle decreases from 6.68634° to 6.62284°.
+That is not a failed per-step rule or evidence of damage. A longer trial must first
+qualify separate cumulative limits for stacking/pairing, centroid separation and
+contacts. Do not silently reuse a step limit as a total limit, or flatten a
+physically curved helix merely to make plane normals parallel.
+
+Before another native trajectory, freeze the proposal/gradient/time budgets and
+explicit cumulative geometry/packing criteria, then assess remaining-angle
+feasibility under the unchanged cap. Stop on the first refused/invalid/restoration-
+failed proposal or budget exhaustion, retaining the exact last accepted model and
+failed attempt. Report partial improvement when the geometry target is not reached;
+no automatic retries, mask expansion or re-anchoring. The current maximum nominal
+angle is still 3.68086. **No cumulative tolerance or longer run is qualified here.**
+
+A geometry result becomes diffraction-supported only through a separate matched
+ordinary-refinement comparison using the same observations and original Free-R
+membership, complete chemical inventory and map inspection. A reduced native
+geometry penalty is neither Rwork nor Rfree; it cannot establish density support.
+[Saved-state evidence](topostitch-periodic.md#w382--separate-step-limits-from-sustained-structural-recovery).
+
 ## Independent-leg assembly handoff (planned)
 
 **Queued 2 December 2026 at Simon's request, relayed by Rowan.** This downstream

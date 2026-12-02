@@ -265,7 +265,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "Native recovery parked at W380; W381 independent-leg receipt audit complete. Before a repeated trajectory, declare sustained angle/stacking/contact success and stop criteria, fixed original bond/source references and native budgets. The independent-leg queue now requires consistent body images and explicit frame/indexing alternatives; no importer or public optimizer promoted.",
+      "next_action": "Parked at W380 with W381 receipt audit and W382 sustained-recovery plan complete. Next session: qualify explicit cumulative stacking/contact/packing tolerances and fixed budgets in the S04 plan, then test remaining-angle feasibility before proposing a trajectory. No further native run is authorized by the planning record; coordinate the bounded experiment with Rowan.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -433,6 +433,41 @@
         "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4",
         "reviewer": "Linden, coordinated with Rowan",
         "scope": "Saved residual angle diagnosis and future retained-bend benchmark queued; no native/optimizer/runtime change"
+      },
+      "sustained_recovery_plan": {
+        "status": "PLANNED_NATIVE_PARKED",
+        "human_update": 382,
+        "reference": "docs/topostitch.md#sustained-local-recovery-gate-planned",
+        "runtime_authority": false,
+        "references": {
+          "original_source": "Retain the original physical source, fixed mask, atom identities and 0.1 A movement cap; accepted states never reset it.",
+          "deformation_baseline": "W368 retained-deformation state owns fixed 99 local lengths and cumulative geometry comparisons. Retain the intended +5-degree epsilon change and protected donor sugar angle.",
+          "last_accepted": "The latest actually scored pose/full ordered gradient owns the next proposal and corrected per-step displacement; keep submitted and scored arrays separately."
+        },
+        "geometry_success": [
+          "All three selected inherited angle proxies reach absolute nominal deviation <=3 in the pinned context, with no new local bond/angle/chirality outlier, lost sugar sign or reduced atom/strand inventory. This is a diagnostic threshold, not a universal DNA-quality certificate.",
+          "Retain the intended deformation, all 14 attachments, fixed local lengths, held sites, original movement cap and source identity.",
+          "Observe both registered crystal connections, local stacking/pairing and packing under fresh native coordinates. Preserve intended curved geometry; smaller plane-normal angle alone is not success.",
+          "Accept individual trial scores only through the existing exact scored-coordinate/full-gradient and actual-corrected-step decrease rule. Lower target alone does not establish structural recovery."
+        ],
+        "before_execution": [
+          "Declare cumulative pairing/stacking/centroid-distance and contact/packing tolerances against W368 separately from the existing 0.05-degree per-step plane-change guard. Numeric cumulative tolerances are NOT qualified here.",
+          "Freeze maximum proposals, native gradient evaluations and wall time before execution; stop on the first guard/refusal/restoration failure or exhausted budget, preserving the exact last accepted state. No automatic retries, source resets, wider masks or cap expansion.",
+          "Test whether the remaining selected-angle progress is feasible under the fixed geometry/cap before committing to repeated native work; do not infer convergence from two accepted steps."
+        ],
+        "outcomes": [
+          "Recovered local diagnostic geometry only if every declared geometry gate passes.",
+          "Partial improvement with preserved last state if limits/budget stop before the target.",
+          "Refused/unchanged for a failed trial; preserve the rejected candidate and reason.",
+          "Diffraction-supported recovery is a separate matched ordinary-refinement comparison with original observations/Free-R membership, chemical completeness and maps; no Rwork/Rfree claim follows from this native geometry target."
+        ],
+        "saved_readback": {
+          "checks": 76,
+          "maximum_cumulative_normal_change_deg": 0.06349877158306771,
+          "maximum_cumulative_center_distance_change_A": 0.0017332803013703213,
+          "maximum_remaining_nominal_angle": 3.6808588412424115,
+          "scope": "Two existing accepted steps only; no changed gate or new native run."
+        }
       }
     },
     {
@@ -12439,6 +12474,29 @@
           "size": 7261
         }
       ]
+    },
+    "E_SUSTAINED_RECOVERY_SAVED_STATE_PLAN": {
+      "kind": "Saved-state cumulative geometry and sustained-recovery plan",
+      "date": "2026-12-02",
+      "human_update": 382,
+      "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4",
+      "reference": "docs/topostitch-periodic.md#w382--separate-step-limits-from-sustained-structural-recovery",
+      "result": "76 saved-state checks bind consecutive accepted native poses/evaluations and geometry. Each step changes monitored normal angles <0.05deg; cumulative maximum0.06350deg. Existing S04 queue now declares geometry success, references, stopping and separate diffraction support.",
+      "limitation": "Planning/readback only; cumulative tolerances and experiment budgets remain to qualify. No native run, policy change, geometry convergence or diffraction acceptance.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w382-sustained-recovery-plan/readback.json",
+          "sha256": "f14a51eeb00df5ab8ac57ef63aeaa51d5caae70f9db2c16938816c155cdf31fa",
+          "size": 15418
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w382_sustained_recovery_readback.py",
+          "sha256": "8cbd4a649fc5d719fd4db2376d548f10fd456efc84966c2577707ae9f1462dc6",
+          "size": 4587
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -12664,8 +12722,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 381,
-    "next": 382,
+    "current": 382,
+    "next": 383,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -14759,6 +14817,12 @@
       {
         "number": 381,
         "title": "Audit independent-leg evidence and distinguish comparison frames",
+        "state": "RECORDED",
+        "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
+      },
+      {
+        "number": 382,
+        "title": "Define cumulative geometry and sustained-recovery success before a longer trial",
         "state": "RECORDED",
         "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
       }
