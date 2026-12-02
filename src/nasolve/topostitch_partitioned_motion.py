@@ -236,8 +236,104 @@ class DisjointJoinRetraction:
 
 
 @dataclass(frozen=True)
+class AnchoredJoinRetraction:
+    """Retain independent flexible-to-anchor lengths while anchors may move.
+
+    Joins are directed ``(flexible_atom, anchor_atom, original_length_A)``.
+    Each flexible endpoint occurs once; an anchor may support several endpoints
+    but cannot belong to the flexible set. Anchors pass through unchanged, so a
+    partition can carry them in a rigid core or keep them fixed. This map does
+    not itself authorize anchor movement or enforce a physical displacement cap.
+    All coordinates must already occupy one explicit Cartesian frame.
+    """
+    reference: tuple
+    flexible_indices: tuple
+    joins: tuple
+    original_tolerance_A: float = field(default=1e-8, kw_only=True)
+    _rows: tuple = field(init=False, repr=False)
+
+    def __post_init__(self):
+        reference = DisjointJoinRetraction._coordinates(self.reference)
+        if not isinstance(self.flexible_indices, (tuple, list)):
+            raise ValueError('Require explicit flexible atom indices')
+        flexible = tuple(self.flexible_indices)
+        if (any(type(i) is not int or not 0 <= i < len(reference) for i in flexible)
+                or len(set(flexible)) != len(flexible)):
+            raise ValueError('Require distinct valid flexible atom indices')
+        tolerance = self.original_tolerance_A
+        if type(tolerance) not in (int, float) or not math.isfinite(tolerance) or tolerance <= 0:
+            raise ValueError('Require a finite positive original-length tolerance')
+        if not isinstance(self.joins, (tuple, list)) or not self.joins:
+            raise ValueError('Require explicit anchored joins')
+        rows = []; joins = []; seen = set()
+        for join in self.joins:
+            if not isinstance(join, (tuple, list)) or len(join) != 3:
+                raise ValueError('Require flexible index, anchor index and original length')
+            a, b, original = join
+            if (any(type(i) is not int or not 0 <= i < len(reference) for i in (a, b))
+                    or a not in flexible or b in flexible or a in seen):
+                raise ValueError('Require independent flexible endpoints and nonflexible anchors')
+            if type(original) not in (int, float) or not math.isfinite(original) or original <= 0:
+                raise ValueError('Require finite positive original join lengths')
+            vector = _vector(tuple(x-y for x, y in zip(reference[a], reference[b])))
+            length = math.hypot(*vector)
+            if not math.isfinite(length) or length <= 1e-12:
+                raise ValueError('Collapsed reference join direction')
+            if abs(length-original) > tolerance:
+                raise ValueError('Reference join is outside original length gate')
+            rows.append((a, b, length, tuple(v/length for v in vector)))
+            joins.append((a, b, float(original))); seen.add(a)
+        object.__setattr__(self, 'reference', reference)
+        object.__setattr__(self, 'flexible_indices', flexible)
+        object.__setattr__(self, 'joins', tuple(joins))
+        object.__setattr__(self, 'original_tolerance_A', float(tolerance))
+        object.__setattr__(self, '_rows', tuple(rows))
+
+    def _proposal(self, points):
+        p = DisjointJoinRetraction._coordinates(points)
+        if len(p) != len(self.reference):
+            raise ValueError('Complete Cartesian coordinate count changed')
+        directions = []
+        for a, b, length, _ in self._rows:
+            vector = _vector(tuple(x-y for x, y in zip(p[a], p[b])))
+            radius = math.hypot(*vector)
+            if not math.isfinite(radius) or radius <= 1e-12*length:
+                raise ValueError('Collapsed or nonfinite join direction')
+            directions.append((radius, tuple(v/radius for v in vector)))
+        return p, directions
+
+    def apply(self, points):
+        """Correct only independent flexible endpoints; carry every anchor exactly."""
+        p, directions = self._proposal(points); out = list(p)
+        for (a, b, length, u0), (_, u) in zip(self._rows, directions):
+            out[a] = _vector(tuple(r+(anchor-base)+length*(unit-old)
+                for r, anchor, base, unit, old in zip(self.reference[a], p[b], self.reference[b], u, u0)))
+        return tuple(out)
+
+    def pullback(self, points, gradients):
+        """Accumulate endpoint forces onto shared anchors before rigid transport.
+
+        With T=(l/r)(I-uu^T), endpoint force g contributes T g to its raw
+        endpoint and (I-T)g to its anchor, in addition to the anchor's own force.
+        Fixed-anchor forces are discarded only by the owning motion mask.
+        """
+        p, directions = self._proposal(points)
+        g = DisjointJoinRetraction._coordinates(gradients)
+        if len(g) != len(p):
+            raise ValueError('Require complete Cartesian gradients')
+        out = list(g)
+        for (a, b, length, _), (radius, u) in zip(self._rows, directions):
+            dot = _dot(u, g[a])
+            tangent = _vector(tuple((length/radius)*(x-dot*y) for x, y in zip(g[a], u)))
+            out[a] = tangent
+            out[b] = _vector(tuple(current+(force-transverse)
+                for current, force, transverse in zip(out[b], g[a], tangent)))
+        return tuple(out)
+
+
+@dataclass(frozen=True)
 class JoinCorrectedMotion:
-    """Compose a partition and disjoint correction under an original atom cap.
+    """Compose a partition and explicit join correction under an original atom cap.
 
     ``motion.mask`` bounds construction relative to the stage reference.
     ``original_mask`` separately bounds the corrected physical pose relative to
@@ -246,12 +342,12 @@ class JoinCorrectedMotion:
     here. The caller still authenticates source identity, chemistry and images.
     """
     motion: PartitionedMotion
-    retraction: DisjointJoinRetraction
+    retraction: DisjointJoinRetraction | AnchoredJoinRetraction
     original_mask: CoordinateMask
 
     def __post_init__(self):
         if (not isinstance(self.motion, PartitionedMotion)
-                or not isinstance(self.retraction, DisjointJoinRetraction)
+                or not isinstance(self.retraction, (DisjointJoinRetraction, AnchoredJoinRetraction))
                 or not isinstance(self.original_mask, CoordinateMask)):
             raise ValueError('Require explicit motion, join correction and original mask')
         stage = self.motion.mask; original = self.original_mask

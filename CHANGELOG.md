@@ -8,6 +8,12 @@ repository history.
 
 ## [Unreleased]
 
+- Explicit sugar attachments can retain their reference lengths while their
+  anchors move with a rigid base core. Independent flexible endpoints may share
+  an anchor; analytic force contributions accumulate back onto that core.
+  Stage/original movement checks remain active. This experimental Python API
+  does not alter ordinary refinement or infer periodic connections.
+
 - The experimental Python motion API can retain explicitly declared, disjoint
   join lengths during finite endpoint movement. It supports a moving midpoint
   or one held endpoint, with analytic force transport and explicit refusals.

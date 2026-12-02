@@ -144,8 +144,8 @@ arithmetic API, not transferring A01 chemistry to Willow or accepting a repair.
 
 ## Keep corrected joins inside the original movement allowance (W350)
 
-`JoinCorrectedMotion(motion, retraction, original_mask)` composes the W349 join
-correction with an explicit `PartitionedMotion`. Both the uncorrected construction
+`JoinCorrectedMotion(motion, retraction, original_mask)` composes either the W349 disjoint join
+correction or W353 anchored correction with an explicit `PartitionedMotion`. Both the uncorrected construction
 and corrected coordinates must fit the current stage's movement envelope. The
 returned coordinates must also fit the separately retained original mask. Thus
 choosing a new stage reference cannot reset the total movement allowance.
@@ -184,6 +184,53 @@ recover adjacent angles, chirality, stacking or density support. It inherits
 W349's disjoint-endpoint and fixed-held-end limitations. No optimizer, native
 admission, schema, CLI, dependency or migration changes are introduced.
 [Exact W350 validation](topostitch-periodic.md#w350--retain-the-original-physical-limit-after-join-correction).
+
+## Carry sugar attachments with a moving rigid core (W353)
+
+A rigid base/C1′ core can now carry its C2′ and O4′ attachments while their
+endpoints remain flexible. Previously the disjoint helper refused this case:
+two joins share C1′, and that anchor moves. The additive
+`AnchoredJoinRetraction(reference, flexible_indices, joins)` accepts directed
+`(flexible_atom, anchor_atom, original_length_A)` triples. Each flexible endpoint
+appears once. Several endpoints may share an anchor, but no anchor belongs to
+the flexible set. Thus anchors can move with a declared rigid partition or remain
+fixed; they are never repositioned by this correction. Unjoined atoms pass through.
+
+**Method:** for proposed endpoint *p* and anchor *a*, keep *a* and replace *p* by
+*a + l(p−a)/|p−a|*, where *l* is the selected-reference separation. The code
+expresses that displacement relative to the reference to retain an exact zero
+return. With *T = (l/r)(I−uuᵀ)*, endpoint force *g* contributes *Tg* to the raw
+endpoint and *(I−T)g* to its anchor. Contributions from every attached endpoint
+accumulate at a shared anchor in addition to the anchor's own force. Subsequent
+partition pullback carries that combined force into core rotation/translation.
+Discarding it would give the wrong rigid-core derivative.
+
+Use this map through `JoinCorrectedMotion(motion, retraction, original_mask)`;
+its existing stage/original post-correction checks and original-length binding
+also apply. The old `DisjointJoinRetraction` remains unchanged, including its
+strict refusals. The new map neither authorizes anchor movement nor supplies
+source identity: the partition/masks and caller retain those responsibilities.
+Collapsed directions, repeated flexible endpoints, flexible anchors, invalid
+lengths and incomplete/nonfinite inputs refuse. Multiple constraints on the same
+flexible atom, periodic-image inference, and a freely moving two-end midpoint are
+outside this anchored map; W349 retains the latter separate capability.
+
+**Evidence:** 14 new regressions cover shared-anchor force accumulation, full
+Cartesian and mixed-coordinate finite differences, unchanged rigid/held atoms,
+reference length rather than nearby ideal, input copying and explicit refusals.
+The affected source and relocated-installed panels each pass **289 tests**;
+smoke passes **165 tests and 8 subtests**. In the pinned Willow five-degree pose,
+14 selected attachment lengths (eight sugar-core and six outer phosphate joins)
+return to their reference values, with a largest correction of **0.00008418 Å**.
+All 42 rigid atoms and 789 fixed atoms retain their prescribed positions, total
+movement stays **0.03572 Å** within the original **0.1 Å** cap, and the five-degree
+epsilon change is unchanged. This small arithmetic correction is not a new fit.
+
+**Remaining scientific gates:** preserving these lengths does not preserve all
+ring bonds/angles, chirality, stacking, periodic O3′–P closure or density support.
+The corrected Willow pose has not yet been natively scored or chemically
+accepted. Existing native admission stays protected; no CLI, dependency, artifact
+schema or migration change. [Evidence and next gate](topostitch-periodic.md#w353--carry-independent-sugar-endpoints-with-rigid-base-anchors).
 
 ## Release the two endpoint bases (W297)
 

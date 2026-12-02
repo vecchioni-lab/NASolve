@@ -337,3 +337,95 @@ def test_corrected_motion_rechecks_a_cap_after_length_normalization(limiting_mas
     assert math.dist(r.apply(raw)[3],ref[3])>1.03
     with pytest.raises(ValueError,match='bound'):c.points(q)
     with pytest.raises(ValueError,match='bound'):c.pullback(q,[(0.,0.,0.)]*5)
+
+
+def anchored_example():
+    from nasolve.topostitch_partitioned_motion import AnchoredJoinRetraction,JoinCorrectedMotion
+    m=example();ref=m.mask.reference
+    joins=[(i,0,math.dist(ref[i],ref[0])) for i in m.flexible_indices]
+    r=AnchoredJoinRetraction(ref,m.flexible_indices,joins)
+    return JoinCorrectedMotion(m,r,m.mask)
+
+
+def test_anchored_joins_follow_repeated_carried_anchor_without_deforming_core():
+    c=anchored_example();m=c.motion;ref=m.mask.reference
+    assert c.points([0.]*18)==ref
+    q=[12.,-9.,5.,.2,-.1,.3]+[0.]*6+[.1,.2,-.1,-.2,.1,.05]
+    raw=m.mask.expand(m.displacements(q));out=c.points(q)
+    for i in range(9):
+        if i not in m.flexible_indices:assert out[i]==raw[i]
+    for i in m.flexible_indices:
+        assert math.dist(out[i],out[0])==pytest.approx(math.dist(ref[i],ref[0]),abs=1e-13)
+    assert out[0]!=ref[0] and out[8]==ref[8]
+
+
+def test_anchored_shared_anchor_collects_both_endpoint_forces():
+    c=anchored_example();q=[.07*i for i in range(18)]
+    force=[(0.,0.,0.)]*9;force[6]=(.3,-.7,1.1);force[7]=(-.2,.4,.9)
+    raw=c.motion.mask.expand(c.motion.displacements(q));full=c.retraction.pullback(raw,force)
+    assert math.hypot(*full[0])>0.1
+    for axis in range(3):
+        assert sum(row[axis] for row in full)==pytest.approx(sum(row[axis] for row in force),abs=1e-14)
+    gradient=c.pullback(q,force)
+    def energy(p):return sum(x*g for row,f in zip(c.points(p),force) for x,g in zip(row,f))
+    for i in range(18):
+        plus=list(q);minus=list(q);plus[i]+=1e-5;minus[i]-=1e-5
+        assert gradient[i]==pytest.approx((energy(plus)-energy(minus))/2e-5,abs=3e-8)
+
+
+def test_anchored_map_full_derivative_and_unjoined_atom_passthrough():
+    from nasolve.topostitch_partitioned_motion import AnchoredJoinRetraction
+    ref=((0.,0.,0.),(2.,0.,0.),(0.,3.,0.),(4.,5.,6.))
+    r=AnchoredJoinRetraction(ref,(1,2,3),[(1,0,2.),(2,0,3.)])
+    points=[[.2,.3,-.1],[2.3,.7,.2],[-.4,3.1,.1],[5.,6.,7.]]
+    force=[(.4,-.2,.5),(.3,.7,-.9),(-.5,.4,.1),(2.,3.,4.)];g=r.pullback(points,force)
+    assert r.apply(points)[3]==tuple(points[3]) and g[3]==force[3]
+    def energy(p):return sum(x*f for a,b in zip(r.apply(p),force) for x,f in zip(a,b))
+    for i in range(4):
+        for j in range(3):
+            plus=[p[:] for p in points];minus=[p[:] for p in points];plus[i][j]+=1e-5;minus[i][j]-=1e-5
+            assert g[i][j]==pytest.approx((energy(plus)-energy(minus))/2e-5,abs=3e-8)
+
+
+def test_anchored_map_keeps_reference_length_not_nearby_supplied_ideal_and_copies_inputs():
+    from nasolve.topostitch_partitioned_motion import AnchoredJoinRetraction
+    ref=[[1000.,-1000.,1000.],[1002.,-1000.,1000.]];free=[1];joins=[[1,0,2.+1e-9]]
+    r=AnchoredJoinRetraction(ref,free,joins)
+    ref[0][0]=0.;free.clear();joins[0][2]=99.
+    assert r.apply(r.reference)==r.reference
+    out=r.apply(((1000.2,-999.8,1000.1),(1002.1,-999.3,1000.3)))
+    assert math.dist(*out)==pytest.approx(2.,abs=2e-13)
+    assert pickle.loads(pickle.dumps(r))==r
+
+
+@pytest.mark.parametrize('fault',['repeat_flexible','anchor_is_flexible','same_atom','bad_length','bool_index','missing_flexible','empty_joins','invalid_tolerance'])
+def test_anchored_map_refuses_coupled_or_invalid_ownership(fault):
+    from nasolve.topostitch_partitioned_motion import AnchoredJoinRetraction
+    ref=((0.,0.,0.),(2.,0.,0.),(0.,3.,0.));free=(1,2);joins=[(1,0,2.),(2,0,3.)];tol=1e-8
+    if fault=='repeat_flexible':joins.append((1,0,2.))
+    elif fault=='anchor_is_flexible':joins[0]=(1,2,math.sqrt(13.))
+    elif fault=='same_atom':joins[0]=(1,1,2.)
+    elif fault=='bad_length':joins[0]=(1,0,2.1)
+    elif fault=='bool_index':joins[0]=(True,0,2.)
+    elif fault=='missing_flexible':free=(2,)
+    elif fault=='empty_joins':joins=[]
+    elif fault=='invalid_tolerance':tol=float('inf')
+    with pytest.raises(ValueError):AnchoredJoinRetraction(ref,free,joins,original_tolerance_A=tol)
+
+
+def test_anchored_map_refuses_collapsed_proposal_and_incomplete_gradient():
+    c=anchored_example();r=c.retraction;points=list(r.reference);points[6]=points[0]
+    with pytest.raises(ValueError,match='Collapsed'):r.apply(points)
+    with pytest.raises(ValueError,match='Collapsed'):r.pullback(points,[(0.,0.,0.)]*9)
+    with pytest.raises(ValueError):r.pullback(r.reference,[(0.,0.,0.)]*8)
+
+
+def test_anchored_composition_rechecks_final_original_cap_with_zero_forces():
+    from nasolve.topostitch_partitioned_motion import AnchoredJoinRetraction,JoinCorrectedMotion
+    ref=((0.,0.,0.),(0.,1.,0.),(0.,0.,1.),(2.,0.,0.));mask=CoordinateMask(ref,(0,1,2,3),3.)
+    part=TaperedMotion(CoordinateMask(ref,(0,1,2),3.),ref[0],(1.,1.,1.,0.),'a'*64)
+    m=PartitionedMotion(mask,(part,),(3,),'a'*64);r=AnchoredJoinRetraction(ref,(3,),[(3,0,2.)])
+    c=JoinCorrectedMotion(m,r,replace(mask,max_displacement_angstrom=1.))
+    q=[0.]*6+[-.5,math.sqrt(.75),0.]
+    with pytest.raises(ValueError,match='bound'):c.points(q)
+    with pytest.raises(ValueError,match='bound'):c.pullback(q,[(0.,0.,0.)]*4)
