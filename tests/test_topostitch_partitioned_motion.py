@@ -150,3 +150,109 @@ def test_ray_refuses_invalid_inputs_or_unrepeatable_measurement(fault):
         assert result['status']!='TARGET_REACHED' and result['parameters'] is None
     else:
         with pytest.raises(ValueError):continue_partitioned_ray(m,direction,measure,target_delta=target,max_scale=scale,max_evaluations=20,value_tolerance=1e-8)
+
+
+def join_example():
+    from nasolve.topostitch_partitioned_motion import DisjointJoinRetraction
+    ref=((0.,0.,0.),(2.,0.,0.),(0.,4.,0.),(0.,6.,0.),(4.,4.,0.),(6.,4.,0.),(8.,9.,10.))
+    return DisjointJoinRetraction(ref,(0,1,3,4,6),((0,1,2.),(2,3,2.),(4,5,2.)))
+
+
+def test_finite_join_correction_retains_midpoint_held_ends_and_unrelated_motion():
+    r=join_example();p=((.2,.3,0.),(2.4,.7,.1),(0.,4.,0.),(.3,6.4,.2),(3.5,4.4,-.2),(6.,4.,0.),(8.2,9.1,10.))
+    out=r.apply(p)
+    assert r.apply(r.reference)==r.reference
+    assert out[2]==p[2] and out[5]==p[5] and out[6]==p[6]
+    assert tuple((a+b)/2 for a,b in zip(out[0],out[1]))==pytest.approx(tuple((a+b)/2 for a,b in zip(p[0],p[1])),abs=1e-14)
+    for a,b,length in r.joins:
+        assert math.dist(p[a],p[b])!=pytest.approx(length,abs=1e-3) # raw step needs correction
+        assert math.dist(out[a],out[b])==pytest.approx(length,abs=1e-14)
+    for a,b in zip(r.apply(out),out):assert a==pytest.approx(b,abs=1e-14)
+
+
+@pytest.mark.parametrize('at_reference',[True,False])
+def test_join_pullback_matches_finite_difference_and_removes_radial_force(at_reference):
+    r=join_example();p=[list(x) for x in r.reference]
+    if not at_reference:
+        for i in r.flexible_indices:p[i]=[v+.1*(i+1)*(k+1) for k,v in enumerate(p[i])]
+    force=tuple((.2*i+1.,.3*i-.7,-.4*i+.2) for i in range(len(p)))
+    grad=r.pullback(p,force)
+    assert grad[2]==grad[5]==(0.,0.,0.)
+    for i in r.flexible_indices:
+        for k in range(3):
+            plus=[x[:] for x in p];minus=[x[:] for x in p];plus[i][k]+=1e-5;minus[i][k]-=1e-5
+            def energy(x):return sum(a*b for row,g in zip(r.apply(x),force) for a,b in zip(row,g))
+            assert grad[i][k]==pytest.approx((energy(plus)-energy(minus))/2e-5,abs=3e-9)
+    radial=[(0.,0.,0.)]*len(p);v=tuple(a-b for a,b in zip(p[0],p[1]));radial[0]=v;radial[1]=tuple(-x for x in v)
+    result=r.pullback(p,radial)
+    assert max(abs(x) for row in result for x in row)<1e-14
+
+
+@pytest.mark.parametrize('fault',['overlap','reversed_duplicate','no_flexible','bad_length','length_mismatch','bool_index','bool_length','bad_tolerance','empty','nonfinite_reference'])
+def test_join_definition_refuses_ambiguous_or_unbound_geometry(fault):
+    from nasolve.topostitch_partitioned_motion import DisjointJoinRetraction
+    r=join_example();ref=r.reference;ids=r.flexible_indices;joins=list(r.joins);tolerance=1e-8
+    if fault=='overlap':joins.append((1,6,1.))
+    elif fault=='reversed_duplicate':joins.append((1,0,2.))
+    elif fault=='no_flexible':ids=(6,)
+    elif fault=='bad_length':joins[0]=(0,1,float('nan'))
+    elif fault=='length_mismatch':joins[0]=(0,1,2.01)
+    elif fault=='bool_index':joins[0]=(False,1,2.)
+    elif fault=='bool_length':joins[0]=(0,1,True)
+    elif fault=='bad_tolerance':tolerance=True
+    elif fault=='empty':joins=[]
+    elif fault=='nonfinite_reference':ref=((float('inf'),0.,0.),)+ref[1:]
+    with pytest.raises(ValueError):DisjointJoinRetraction(ref,ids,joins,original_tolerance_A=tolerance)
+
+
+@pytest.mark.parametrize('fault',['held','collapsed','short','nan','force_shape','force_nan'])
+def test_join_correction_and_pullback_refuse_invalid_proposals(fault):
+    r=join_example();p=list(r.reference);force=[(0.,0.,0.)]*len(p)
+    if fault=='held':p[2]=(.1,4.,0.)
+    elif fault=='collapsed':p[0]=p[1]
+    elif fault=='short':p.pop()
+    elif fault=='nan':p[6]=(float('nan'),0.,0.)
+    elif fault=='force_shape':force.pop()
+    elif fault=='force_nan':force[6]=(float('nan'),0.,0.)
+    if not fault.startswith('force'):
+        with pytest.raises(ValueError):r.apply(p)
+    with pytest.raises(ValueError):r.pullback(p,force)
+
+
+def test_join_geometry_is_detached_and_does_not_claim_displacement_admission():
+    from nasolve.topostitch_partitioned_motion import DisjointJoinRetraction
+    r=join_example();ref=[list(p) for p in r.reference];ids=list(r.flexible_indices);joins=[list(j) for j in r.joins]
+    copy=DisjointJoinRetraction(ref,ids,joins);ref[0][0]=9.;ids.clear();joins.clear()
+    assert copy==r and pickle.loads(pickle.dumps(copy))==r
+    # Rechecking the physical mask after correction is mandatory: normalization
+    # about one held atom can push an otherwise in-bound trial out of the ball.
+    ref=((0.,0.,0.),(2.,0.,0.));mask=CoordinateMask(ref,(1,),1.)
+    r=DisjointJoinRetraction(ref,(1,),((0,1,2.),))
+    p=((0.,0.,0.),(1.5,math.sqrt(.75),0.));mask.displacements(p)
+    out=r.apply(p)
+    with pytest.raises(ValueError,match='bound'):mask.displacements(out)
+
+
+def test_join_correction_composes_with_partitioned_motion_and_image_forces():
+    from nasolve.topostitch_partitioned_motion import DisjointJoinRetraction
+    m=example();r=DisjointJoinRetraction(m.mask.reference,m.flexible_indices,((6,7,math.dist(m.mask.reference[6],m.mask.reference[7])),))
+    p=[.07*i for i in range(m.parameter_count)]
+    image=CartesianImage(((0.,-1.,0.),(1.,0.,0.),(0.,0.,1.)),(3.,-2.,1.))
+    refs=((6,image),(0,IDENTITY_IMAGE),(7,IDENTITY_IMAGE),(3,image))
+    def evaluate(q):
+        raw=m.mask.expand(m.displacements(q));xyz=r.apply(raw);m.mask.displacements(xyz)
+        sites=expand_sites(xyz,refs);energy=sum(x*x for row in sites for x in row)/2
+        full=accumulate_image_gradients(len(xyz),refs,sites)
+        return energy,m.pullback(q,m.mask.project(r.pullback(raw,full)))
+    _,g=evaluate(p)
+    for i in range(len(p)):
+        plus=list(p);minus=list(p);plus[i]+=1e-5;minus[i]-=1e-5
+        assert g[i]==pytest.approx((evaluate(plus)[0]-evaluate(minus)[0])/2e-5,abs=3e-8)
+
+
+def test_join_preserves_reference_length_not_tolerance_nearby_original_target():
+    from nasolve.topostitch_partitioned_motion import DisjointJoinRetraction
+    r=DisjointJoinRetraction(((0.,0.,0.),(2.,0.,0.)),(0,1),((0,1,2.+1e-9),))
+    result=r.apply(((.2,.1,0.),(2.4,.3,0.)))
+    assert math.dist(*result)==pytest.approx(2.,abs=1e-14)
+    assert abs(math.dist(*result)-(2.+1e-9))>5e-10

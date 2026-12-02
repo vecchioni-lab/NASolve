@@ -4,10 +4,10 @@ The caller owns atom identity, chemistry, crystal-image choices and the native
 objective. This module only composes existing bounded motion arithmetic. It
 neither infers pairs nor changes refinement or optimizer interfaces.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import math
 
-from .topostitch_transport import CoordinateMask, TaperedMotion, _vector
+from .topostitch_transport import CoordinateMask, TaperedMotion, _vector, _dot
 
 
 @dataclass(frozen=True)
@@ -106,6 +106,133 @@ class PartitionedMotion:
         if not all(math.isfinite(v) for v in result):
             raise ValueError('Accumulated partition gradient exceeds finite range')
         return tuple(result)
+
+
+@dataclass(frozen=True)
+class DisjointJoinRetraction:
+    """Retain selected-reference lengths for explicit disjoint Cartesian joins.
+
+    Each join is ``(atom_a, atom_b, original_length_A)``. Its reference length
+    must agree with that independently supplied length within the declared
+    tolerance. Correction retains the *reference* length, not an ideal length.
+    With two flexible ends it keeps the proposed midpoint; with one flexible
+    end it keeps the other exactly at its reference coordinate. Other atoms
+    pass through unchanged. Shared endpoints and collapsed directions refuse.
+
+    This is a coordinate map and analytic gradient pullback, not permission to
+    move atoms, a chemistry check or an optimizer. It does not preserve adjacent
+    angles, chirality or displacement caps. Recheck the corrected pose against
+    the original physical mask and native geometry before accepting it. Explicit
+    common-frame coordinates are required; symmetry images are not inferred.
+    """
+    reference: tuple
+    flexible_indices: tuple
+    joins: tuple
+    original_tolerance_A: float = field(default=1e-8, kw_only=True)
+    _rows: tuple = field(init=False, repr=False)
+
+    @staticmethod
+    def _coordinates(values):
+        if not isinstance(values, (tuple, list)) or not values:
+            raise ValueError('Require complete Cartesian coordinates')
+        return tuple(_vector(p) for p in values)
+
+    def __post_init__(self):
+        reference = self._coordinates(self.reference)
+        if not isinstance(self.flexible_indices, (tuple, list)):
+            raise ValueError('Require explicit flexible atom indices')
+        flexible = tuple(self.flexible_indices)
+        if (any(type(i) is not int or not 0 <= i < len(reference) for i in flexible)
+                or len(set(flexible)) != len(flexible)):
+            raise ValueError('Require distinct valid flexible atom indices')
+        tolerance = self.original_tolerance_A
+        if type(tolerance) not in (int, float) or not math.isfinite(tolerance) or tolerance <= 0:
+            raise ValueError('Require a finite positive original-length tolerance')
+        if not isinstance(self.joins, (tuple, list)) or not self.joins:
+            raise ValueError('Require explicit disjoint joins')
+        rows = []; joins = []; seen = set()
+        for join in self.joins:
+            if not isinstance(join, (tuple, list)) or len(join) != 3:
+                raise ValueError('Require two join indices and original length')
+            a, b, original = join
+            if (any(type(i) is not int or not 0 <= i < len(reference) for i in (a, b))
+                    or a == b or a in seen or b in seen):
+                raise ValueError('Require disjoint valid join endpoints')
+            ma, mb = a in flexible, b in flexible
+            if not (ma or mb):
+                raise ValueError('Each join needs a flexible endpoint')
+            if type(original) not in (int, float) or not math.isfinite(original) or original <= 0:
+                raise ValueError('Require finite positive original join lengths')
+            vector = _vector(tuple(x-y for x, y in zip(reference[a], reference[b])))
+            length = math.hypot(*vector)
+            if not math.isfinite(length) or length <= 1e-12:
+                raise ValueError('Collapsed reference join direction')
+            if abs(length-original) > tolerance:
+                raise ValueError('Reference join is outside original length gate')
+            rows.append((a, b, ma, mb, length, tuple(v/length for v in vector)))
+            joins.append((a, b, float(original))); seen.update((a, b))
+        object.__setattr__(self, 'reference', reference)
+        object.__setattr__(self, 'flexible_indices', flexible)
+        object.__setattr__(self, 'joins', tuple(joins))
+        object.__setattr__(self, 'original_tolerance_A', float(tolerance))
+        object.__setattr__(self, '_rows', tuple(rows))
+
+    def _proposal(self, points):
+        p = self._coordinates(points)
+        if len(p) != len(self.reference):
+            raise ValueError('Complete Cartesian coordinate count changed')
+        directions = []
+        for a, b, ma, mb, length, _ in self._rows:
+            if any(not mobile and p[i] != self.reference[i] for i, mobile in ((a, ma), (b, mb))):
+                raise ValueError('Held join endpoint moved')
+            vector = _vector(tuple(x-y for x, y in zip(p[a], p[b])))
+            radius = math.hypot(*vector)
+            if not math.isfinite(radius) or radius <= 1e-12*length:
+                raise ValueError('Collapsed or nonfinite join direction')
+            directions.append((radius, tuple(v/radius for v in vector)))
+        return p, directions
+
+    def apply(self, points):
+        """Return corrected coordinates; never mutate caller-owned values."""
+        p, directions = self._proposal(points); out = list(p)
+        for (a, b, ma, mb, length, u0), (_, unit) in zip(self._rows, directions):
+            change = tuple(length*(u-v) for u, v in zip(unit, u0))
+            if ma and mb:
+                centre = tuple(.5*(x-r)+.5*(y-s) for x, r, y, s in
+                               zip(p[a], self.reference[a], p[b], self.reference[b]))
+                out[a] = _vector(tuple(r+(c+.5*d) for r, c, d in zip(self.reference[a], centre, change)))
+                out[b] = _vector(tuple(r+(c-.5*d) for r, c, d in zip(self.reference[b], centre, change)))
+            elif ma:
+                out[a] = _vector(tuple(r+d for r, d in zip(self.reference[a], change)))
+            else:
+                out[b] = _vector(tuple(r-d for r, d in zip(self.reference[b], change)))
+        return tuple(out)
+
+    def pullback(self, points, gradients):
+        """Pull full corrected-coordinate gradients back to proposed coordinates.
+
+        Held join endpoint gradients are zero. Unrelated atoms pass through;
+        the owning motion mask subsequently projects into its movable order.
+        Radial join directions are null modes, not invertible degrees of freedom.
+        """
+        p, directions = self._proposal(points); g = self._coordinates(gradients)
+        if len(g) != len(p):
+            raise ValueError('Require complete Cartesian gradients')
+        out = list(g)
+        for (a, b, ma, mb, length, _), (radius, u) in zip(self._rows, directions):
+            def tangent(v):
+                dot = _dot(u, v)
+                return _vector(tuple((length/radius)*(x-dot*y) for x, y in zip(v, u)))
+            if ma and mb:
+                common = tuple(.5*x+.5*y for x, y in zip(g[a], g[b]))
+                relative = tangent(tuple(.5*x-.5*y for x, y in zip(g[a], g[b])))
+                out[a] = _vector(tuple(x+y for x, y in zip(common, relative)))
+                out[b] = _vector(tuple(x-y for x, y in zip(common, relative)))
+            elif ma:
+                out[a] = tangent(g[a]); out[b] = (0., 0., 0.)
+            else:
+                out[b] = tangent(g[b]); out[a] = (0., 0., 0.)
+        return tuple(out)
 
 
 def continue_partitioned_ray(motion, direction, measure, *, target_delta,

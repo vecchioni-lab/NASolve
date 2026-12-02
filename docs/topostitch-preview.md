@@ -81,6 +81,67 @@ The written PDB's +5.0103° includes coordinate rounding. The runtime panel pass
 241 tests in source and relocated installation; smoke passes 164 plus six subtests.
 [Scientific result and exact validation](topostitch-periodic.md#w334--measure-the-cost-of-a-finite-five-degree-turn).
 
+## Retain disjoint join lengths during finite movement (W349)
+
+Two flexible atoms can now move their midpoint and change their direction while
+keeping the separation measured in a selected reference. With one held atom,
+the other can move around it at that same separation. Previously this finite
+correction existed only in Alder's private diagnostic; Willow's installed
+`topostitch_partitioned_motion.DisjointJoinRetraction` supplies it as reusable
+coordinate arithmetic with an analytic gradient pullback.
+
+Construct it with complete Cartesian `reference`, explicit `flexible_indices`,
+and `joins=[(atom_a, atom_b, original_length_A), ...]`. The selected-reference
+length must agree with the separately supplied original length within
+`original_tolerance_A` (default 1e-8 Å). The correction retains the reference
+length, not a nearby ideal supplied through that tolerance. Inputs use the
+existing motion API's built-in lists/tuples and finite numeric scalars; convert
+NumPy arrays explicitly. Stored definitions are immutable and detached from
+caller-owned lists.
+
+**Method:** for each disjoint pair, let the proposed separation vector have
+length *r* and direction *u*, and the retained length be *l*. Replace its length
+by *l* while retaining the proposed midpoint when both ends are flexible. If
+only one end is flexible, the other stays exactly at its reference coordinate.
+The normalization derivative is *(l/r)(I − uuᵀ)*. `pullback(points, gradients)`
+uses that derivative and the midpoint terms to return complete gradients in the
+proposal frame. Held join endpoint gradients are zero; unrelated atoms pass
+through unchanged. Radial pair modes are null directions, not invertible
+parameters of a Cartesian metric.
+
+**Use with an existing partition:** build the raw pose through
+`motion.mask.expand(motion.displacements(parameters))`, call `retraction.apply`
+on those complete coordinates, then call `motion.mask.displacements(corrected)`
+to recheck the actual corrected pose. The correction can push a previously
+in-bound proposal outside the physical cap: checking only the raw pose is wrong.
+After native symmetry forces are accumulated into the common ASU frame, pull
+those full gradients through `retraction.pullback(raw_points, full_gradients)`,
+then project with the mask and call the existing `motion.pullback`. Native
+requested/stored coordinate witnessing remains a separate owner responsibility.
+
+**Limits:** endpoints cannot overlap between joins; both-held pairs, collapsed
+directions, nonfinite/incomplete inputs, moved held endpoints and reference-length
+mismatch refuse. A nonflexible endpoint that moves with a rigid core is not
+supported by this fixed-end construction. Coordinates must already share one
+explicit Cartesian representation; no periodic operator is inferred. The helper
+preserves pair length, not adjacent angles, sugar hand, base stacking or physical
+caps. It is not a whole-backbone closure solver, optimizer, chemistry permission,
+new native adapter or refinement option. Existing `TaperedMotion` admission
+rules, ordinary workers, CLIs, schemas, dependencies and saved artifacts are
+unchanged; no migration is required.
+
+**Evidence:** 22 new synthetic cases cover both flexible ends, either held end,
+exact reference return, midpoint preservation, idempotence, invalid geometry,
+null radial forces, immutable inputs and the over-cap correction counterexample.
+Finite differences cover both the standalone map and composition with mixed
+rigid/flexible motion and explicit crystal-image forces. The affected source and
+relocated-wheel panels each pass **263 tests**; the standard smoke profile passes
+**165 tests and 8 subtests**. Eight previously saved A01 poses reproduce the
+pinned private construction and pullback to floating-point precision, without
+repeating native calls or the earlier derivative experiment. This qualifies the
+arithmetic API, not transferring A01 chemistry to Willow or accepting a repair.
+[Exact W349 scope and validation](topostitch-periodic.md#w349--install-finite-disjoint-join-correction-without-native-admission).
+
 ## Release the two endpoint bases (W297)
 
 The schema-1 native phosphate request accepts

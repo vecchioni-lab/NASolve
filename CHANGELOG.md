@@ -8,6 +8,12 @@ repository history.
 
 ## [Unreleased]
 
+- The experimental Python motion API can retain explicitly declared, disjoint
+  join lengths during finite endpoint movement. It supports a moving midpoint
+  or one held endpoint, with analytic force transport and explicit refusals.
+  Physical displacement and chemical acceptance still require separate checks;
+  ordinary refinement and CLI behavior are unchanged.
+
 - Willow integrates published main `c438d8a`, including sulfur-aware checkpoint
   validation and portable manual imports, with affected source/installed and
   relocated checked-history qualification. Older W304/C642 contexts remain
