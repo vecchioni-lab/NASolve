@@ -827,6 +827,49 @@ while remaining chemically nicked. Neither proximity nor a completed stack
 licenses a new phosphodiester, missing phosphate, OP3 or changed strand routing.
 An ASU seam is not a chemical nick; a PDB chain end is not necessarily either.
 
+## Independent-leg assembly handoff (planned)
+
+**Queued 2 December 2026 at Simon's request, relayed by Rowan.** This downstream
+Pine/MR Doctor gate does not change the current carried-backbone experiment.
+The ordinary whole-model route stays available. Existing one-model registration,
+registered-end resolution and bounded rigid-group motion are useful building
+blocks, but no qualified importer yet assembles independently searched model
+files with their individual pose/search provenance.
+
+| Owner | Required handoff |
+| --- | --- |
+| NAPrep | Design strand ranges, reusable part identities, pair/terminal assignments and the complete target composition. |
+| MR Doctor | Each independent search, source model and crystal-frame pose/transform, including competing placements, cell/setting and search evidence. |
+| Pine/Willow | Ingest those placements without losing source identities; test whether their end/strand roles support one connected assembly, or retain separate/ambiguous parts. |
+
+The first nominated control is **17–17–7 10HF**. Rowan reports three intervals of
+17,17,7 bp,29 hand-reviewed pair records and six unassigned2-nt5′ overhangs.
+Bind those source records before implementation;41 nominal interval positions
+and29 reported pair assignments must not silently be treated as complete identical
+inventories. Unassigned overhangs remain unassigned until explicit connection
+reasoning supports a partner.
+
+Keep the known deposit withheld until scoring. Compare the correct strand-labelled
+topology with a swapped17-bp-arm alternative, a deliberately wrong equivalent-
+looking orientation, and an unresolved case. Begin with two or three separately
+placed legs. Preserve source atoms/residues, logical strand roles, polarity,
+register, each search/transform and competing solutions. Missing, duplicate or
+conflicting mappings must be reported rather than silently discarded or merged.
+
+Acceptance distinguishes **drawing compatibility**, **independently placed
+coordinate assembly**, and **actual post-assembly diffraction/refinement**.
+A full-scaffold search, including the present10HF run, cannot qualify independent
+assembly. Suitable-looking ends alone do not prove the correct register or
+connected physical object; preserve a separate-parts outcome when warranted.
+A cut does not create a physical nick. Pairing/stacking association and covalent
+continuity remain different declarations, with explicit terminal chemistry.
+
+Before execution, freeze the NAPrep inventory and MR Doctor placement receipts,
+then define the Pine assembly/identity contract and bounded scoring comparison.
+The machine-readable queue is `independent_leg_assembly_plan` in
+[topostitch-roadmap.json](topostitch-roadmap.json), linked to F02/S03/S04/P01/P06.
+This plan grants no runtime, connection, mutation or refinement authority.
+
 ## Designed blunt contacts and single-base stacking (W93; planned)
 
 A designed blunt interface is a noncovalent stacking contact, not a request to

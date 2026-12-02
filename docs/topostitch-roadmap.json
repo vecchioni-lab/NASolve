@@ -1062,7 +1062,7 @@
         "Retain covalent routes, pairing, stacking and symmetry correspondence as distinct edges, with true nicks, seams, junction passages and unknown coverage explicit.",
         "Handle complete/partial copies, tile versus ASU multiplicity and repeat-phase/winding without forcing the design stoichiometry or zero translation around every cycle."
       ],
-      "next_action": "3LNA V51 external annotation-retention observation is complete: NOT RETAINED, with coordinates/thermal state and physical geometry preserved. Keep source-bound declared intent distinct from absent processed-file annotations; curator action and independent 5LNA return remain open. Stage 2 carries chosen intent through the existing recut preview. Schedule and ownership: docs/topostitch.md#coordinated-phosphate-recut-follow-up. Planning only; no immediate native rerun. Use the saved explicit representative packet for P02 before/after graphical inspection and persistent reviewed choices; retain incomplete whole-object identity and chemistry scope.",
+      "next_action": "3LNA V51 external annotation-retention observation is complete: NOT RETAINED, with coordinates/thermal state and physical geometry preserved. Keep source-bound declared intent distinct from absent processed-file annotations; curator action and independent 5LNA return remain open. Stage 2 carries chosen intent through the existing recut preview. Schedule and ownership: docs/topostitch.md#coordinated-phosphate-recut-follow-up. Planning only; no immediate native rerun. Use the saved explicit representative packet for P02 before/after graphical inspection and persistent reviewed choices; retain incomplete whole-object identity and chemistry scope. Downstream independent-leg input/assembly gate is queued at docs/topostitch.md#independent-leg-assembly-handoff-planned; keep the current experiment unchanged.",
       "evidence": [
         "E_REGISTRATION",
         "E_SOFTWARE",
@@ -14248,5 +14248,57 @@
       }
     ],
     "chemistry_extension_reference": "docs/topostitch.md#chemistry-extensions-hg-and-lna-planned"
+  },
+  "independent_leg_assembly_plan": {
+    "status": "QUEUED_NOT_IMPLEMENTED",
+    "requested_date": "2026-12-02",
+    "requested_by": "Simon, relayed by Rowan",
+    "reference": "docs/topostitch.md#independent-leg-assembly-handoff-planned",
+    "related_milestones": [
+      "F02",
+      "S03",
+      "S04",
+      "P01",
+      "P06"
+    ],
+    "current_experiment_changed": false,
+    "owners": {
+      "NAPrep": "Design strand ranges, reusable part identities and complete target composition",
+      "MR Doctor": "Each independent search and crystal-frame pose/transform, including competing placements",
+      "Pine/Willow": "Ingest independent placements with source identities; assess end/strand-role compatibility with one connected assembly, or retain separate/unresolved parts"
+    },
+    "first_control": {
+      "name": "17-17-7 10HF investigator-nominated case",
+      "reported_intervals_bp": [
+        17,
+        17,
+        7
+      ],
+      "reported_hand_reviewed_pair_records": 29,
+      "reported_unassigned_5prime_overhangs": 6,
+      "overhang_length_nt": 2,
+      "inventory_note": "41 nominal interval positions and29 reported pair assignments are not silently equated; bind the reviewed records and reconcile coverage before qualification.",
+      "deposit_policy": "Withhold known deposited coordinates/topology until scoring; do not use to place or select legs",
+      "alternatives": [
+        "Correct strand-labelled topology",
+        "Swapped equivalent-looking17-bp arms",
+        "Explicitly unresolved placement/contact case"
+      ]
+    },
+    "acceptance": [
+      "Two or three independently placed legs retain exact source/search/pose/design bindings and full target composition.",
+      "Same-length legs remain distinguished by strand labels, polarity and register; competing transforms remain alternatives.",
+      "Retain all source atom/residue identities and expose missing/duplicate/conflicting assignments; no silent dropping/merging or invented overhang partners.",
+      "Distinguish drawing compatibility, independently placed coordinate assembly, and actual post-assembly diffraction/refinement evidence.",
+      "Test a deliberately wrong equivalent-looking orientation and an unresolved case; keep separate parts when connection authority or geometry is inadequate.",
+      "A model cut is not a physical nick; sticky association, stacking and covalent continuity remain distinct.",
+      "Ordinary whole-model MR remains available and unchanged. Existing full-scaffold10HF runs do not qualify independent assembly."
+    ],
+    "dependencies": [
+      "Versioned NAPrep design/part inventory with reconciled pair coverage and explicit terminal chemistry",
+      "MR Doctor independent-placement receipts with crystal frame/cell/setting and competing search solutions",
+      "Pine assembly input/identity reconciliation contract; existing one-model registration is insufficient"
+    ],
+    "runtime_authority": false
   }
 }
