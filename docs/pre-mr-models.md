@@ -12,7 +12,13 @@ NASolve's `pre-mr` command prepares an experiment for Phaser. It counts the phys
 
 ### Make a search packet
 
-Install the NASolve topology extra for Gemmi. NAPrep can run in its own Python environment. Its checked prediction folder contains `nasolve.txt`, the target sequences, the prepared PDB and the original prediction receipt.
+Install this branch's tested source revision in a fresh Python environment if you want the experimental commands. The topology extra supplies Gemmi.
+
+```sh
+python -m pip install 'NASolve[topology] @ git+https://github.com/vecchioni-lab/NASolve.git@15defebd6f6f319331463973b01c4fd14aac759c'
+```
+
+The [NAPrep release](https://github.com/kjw378/NAPrep/releases/tag/v0.2.1) can run in its own Python environment. Its checked prediction folder contains `nasolve.txt`, the target sequences, the prepared PDB and the original prediction receipt.
 
 ```sh
 nasolve pre-mr prepare --naprep-handoff PREDICTION_FOLDER --work-mtz work.mtz --out predicted-trial
@@ -30,6 +36,18 @@ nasolve pre-mr verify duplex-trial
 Choose a fresh directory for each trial. Both input paths inside the Phaser file and paths in the receipt resolve from that packet. A completed packet has `setup.json`. Interrupted preparations keep any files already written. A new attempt uses a fresh output name. Verification rereads the original construction or prediction record. It checks that the selected axes, strand crossings or AlphaFold design still name the same material, as well as checking coordinate fingerprints, nucleotide counts, reflection inventory and Phaser parameters. A Phaser run writes its output inside its working directory. An independent rerun should start from a fresh packet.
 
 The work MTZ must contain H, K, L and one merged amplitude/sigma pair. The preparer checks those columns, their dataset, the unit cell, the space group and the reflection count. The operator supplies the work-only selection and keeps the original Free-R flags. A table containing only amplitudes cannot establish which rows were withheld. Use `--target-copies` to declare the number of complete targets per asymmetric unit. The default is one. Supplying two search parts requests one placement of each. It does not double the target mass.
+
+### Keep alternative Phaser orientations
+
+For a near-symmetric model with distinguishable strand ends, a lower-ranked placement can put the nick on the correct arm. To inspect this possibility, prepare a second packet with the same inputs. In the fresh directory copy `phaser.eff` to `retain-orientations.eff`. Add the following three lines **inside the existing** `phaser.keywords` block of the copy.
+
+```text
+topfiles = 4
+purge_rnp.enable = False
+purge_translation.enable = False
+```
+
+Run `phenix.phaser retain-orientations.eff` from that fresh directory and keep the additional parameter file with the resulting models. Phaser can return fewer than four placements. The prepared packet's `verify` command checks the original search recipe. Compare every retained placement under the same reflection and composition choices. A nick-register decision for a new structure still needs evidence from the physical strands and matched refinement.
 
 ### Build separate duplexes
 
@@ -56,3 +74,20 @@ The alternatives here cover canonical DNA with an explicitly reviewed pairing la
 
 The previous scaffold, arm-trimming, pairing-register and independent-part prototypes remain pinned at [the NAPrep development checkpoint](https://github.com/kjw378/NAPrep/tree/b683682d518393b1a85de7cc3ed794e9396eb2b6). NASolve now owns their crystallographic successors. The next gates are direct intake of pairing runs from reviewed drawings, measured-frame construction with explicit physical ends, and matched whole-model versus independent-body trials. Pine/Willow receives placed bodies with their transforms for joint contact and register checks. Independent translations and apparently strong scores alone do not establish a connected molecule. A common comparison of both screw hands and all nick registers belongs with MR diagnosis. NAPrep continues to own the experimentally drawn strands, AlphaFold request and verified prediction return.
 
+
+### Validation and handoff
+
+The December 2026 controls used the tagged NAPrep 0.2.1 wheel, Coot 1.3.3, Phenix 2.2.1-6174 (Phaser 2.9.0) and Gemmi 0.7.5. These were complete molecular-replacement searches. NAPrep prepared both request formats and imported an existing AlphaFold Server return. A second search used a complete PDB previously constructed from a measured neighbour. Both searched the same work amplitudes with byte-identical target sequences and Phaser parameters. On retrospective comparison, a lower-ranked pose from each search matched the labelled sugars in the known crystal. In a different crystal a three-duplex placement scored strongly and failed all six designed backbone joins in the joint image search. Keep alternative placements available for inspection before choosing a register. Diffraction refinement remains a separate test.
+
+The new commands add the versioned layout, parts and search records shown above. Existing AutoMR inputs and checkpoints need no migration. Source code, tests and general operating instructions are in Git. The lab's drawings, fold archive, diffraction files and generated placements stay with the local dataset. An operator can use the experimental measured constructor's complete PDB through the supplied-model route today. Rebuilding one directly inside NASolve is a future step.
+
+On runtime revision `15defebd6f6f319331463973b01c4fd14aac759c`, the following focused checks exercised the public commands and the existing Phaser parameter writer.
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -m pytest -q -p no:cacheprovider tests/test_pre_mr*.py tests/test_phaser.py tests/test_release_guide.py
+python scripts/run_tests.py smoke
+```
+
+The first command passed 31 tests and 12 subtests. The smoke profile passed 165 tests and eight subtests. Separate wheel installation passed the 11 pre-MR tests and `pip check`. The installed reader verified one-body, three-body and returned-prediction packets after moving the source folders and all three packets off their original paths. All three duplex PDBs, the work MTZ and the search parameters in the relocated three-body packet matched the files supplied to native Phaser byte for byte.
+
+The full suite also exposed an existing environment difference. With the older installed NARestraints 1.1.3, the unfiltered branch run returned 13,534 passes, 321 passing subtests, two skips, 17 failures and 11 fixture errors. Those same 28 sugar-chemistry and pyrimidine checks reproduced on clean main `bbe2cc60`. With the released NARestraints 1.1.4 wheel, all 28 passed on the pre-MR branch. The previous unfiltered result on the Cedar runtime integrated into main was recorded at `199f49d8cf971c309cc0fd2051a3da418ff65ec4`.
