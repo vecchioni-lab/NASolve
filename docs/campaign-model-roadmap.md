@@ -191,6 +191,14 @@ Reinspect the spots before changing the group. **Space-group support, geometric
 recovery, loop closure and nick/register assignment are separate decisions.**
 These controls do not complete the three-sibling refinement benchmark.
 
+**Search prior, not an assignment:** Simon reports similar overall packing for
+sequence-symmetric P6₃ and asymmetric P6₁/P6₅ triangles, with both screw hands
+observed in the lab. A symmetric neighbour can seed MR; when a junction bends,
+a short duplex may be more useful than a complete motif. Preserve strand/nick
+identities and require data-supported symmetry plus a common-image contact test
+after search. This neither makes the arms equivalent nor establishes connectivity.
+The source is the same checkout's `packing-context.html`, pinned in B08.
+
 Local source: `ScienceCheckouts:Rowan/2026-12-02_899-search-model/own-diffraction.html`
 and its linked archives; B08 pins the source bytes. Willow checked all 32 payload
 hashes in `additional-collections.zip`, without repeating a native calculation.

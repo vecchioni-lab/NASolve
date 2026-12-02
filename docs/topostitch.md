@@ -856,6 +856,20 @@ failed attempt. Report partial improvement when the geometry target is not reach
 no automatic retries, mask expansion or re-anchoring. The current maximum nominal
 angle is still 3.68086. **No cumulative tolerance or longer run is qualified here.**
 
+**W383 stop-rule discrimination:** the saved refused trials still improve the
+score against the original source, so that comparison alone would admit them.
+Keep the existing last-accepted decrease test. Conversely, accepted recovery
+improves the nonbonded sum while some individual pair terms rise; smaller plane
+movement or uniform pairwise improvement is not an independently justified gate.
+Use chemically referenced local deviations, with explicit inherited/new defect
+classification. The held B7→B1 connection already has bond/angle outliers and
+cannot become clean under the unchanged mask. Report that scope limit rather than
+silently relaxing success or moving held atoms. Refused-trial per-pair kernels are
+absent: their saved endpoint packing belongs to the retained model, so it cannot
+certify the rejected pose. Candidate packing must be scored-pose-bound or remain
+unassessed. Numerical cumulative tolerances remain open.
+[Accepted/refused comparison](topostitch-periodic.md#w383--distinguish-local-deterioration-from-distance-to-the-original-model).
+
 A geometry result becomes diffraction-supported only through a separate matched
 ordinary-refinement comparison using the same observations and original Free-R
 membership, complete chemical inventory and map inspection. A reduced native
@@ -874,8 +888,12 @@ files with their individual pose/search provenance.
 | Owner | Required handoff |
 | --- | --- |
 | NAPrep | Design strand ranges, reusable part identities, pair/terminal assignments and the complete target composition. |
-| MR Doctor | Each independent search, source model and crystal-frame pose/transform, including competing placements, cell/setting and search evidence. |
+| NASolve / MR Doctor | Design-to-MR setup, whole-target composition for partial duplex searches, and each search/source/crystal-frame pose with competing placements and evidence. |
 | Pine/Willow | Ingest those placements without losing source identities; test whether their end/strand roles support one connected assembly, or retain separate/ambiguous parts. |
+
+NAPrep ships the AlphaFold pass. NASolve's design-to-MR setup develops on a
+separate branch from main; Pine retains downstream placement, register and physical-
+connection checks. This ownership clarification starts no work on Willow.
 
 The first nominated control is **17–17–7 10HF**. Rowan's frozen slide replay
 reconciles87 intramotif pairs (174 of186 bases), with all41 centre positions

@@ -179,11 +179,20 @@ original source, retained-deformation baseline and last accepted model, geometry
 success versus partial improvement, first-failure/budget stops and later diffraction
 support. [Planned gate](topostitch.md#sustained-local-recovery-gate-planned).
 
-**Park here.** Next session must qualify cumulative stacking/contact/packing
-criteria and explicit budgets, then assess remaining-angle feasibility before
-another trajectory. Three local angle outliers remain (maximum nominal 3.68086).
-No acceptance rule, original cap, public API or ordinary-refinement behavior changed.
-Rowan requested parking after this handoff; all native work remains stopped.
+**W383 complete — accepted/refused stop discrimination from saved evidence.**
+234 checks compare original source, retained W368, two refused trials and two
+accepted returns. Both refused trials still beat the original source target;
+only the last-accepted comparison distinguishes their regression. Accepted W380
+improves the nonbonded sum while 48 directed pair terms rise and 55 fall. Held
+B7→B1 bond/angle outliers cannot be repaired within this mask. Refused trial
+per-pair packing was not captured; retained-endpoint data must not stand in for it.
+[Measured distinctions and limits](topostitch-periodic.md#w383--distinguish-local-deterioration-from-distance-to-the-original-model).
+
+**Park here.** Next session needs independently justified cumulative geometry/
+packing criteria, inherited-defect scope, trial-bound packing evidence and fixed
+budgets before selected-angle feasibility and any longer trajectory. No native
+run, public API, threshold, mask, cap or ordinary-refinement behavior changed.
+All owned work is stopped. Simon requested no additional full checkout.
 
 The **30° bend over nine pairs** is now explicitly queued behind this chemical
 recovery gate, with eight inter-pair steps, defined bend direction/measurement,

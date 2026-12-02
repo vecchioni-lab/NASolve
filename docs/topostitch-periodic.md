@@ -20819,3 +20819,75 @@ Documentation validation: 8 roadmap tests, 16 audited jobs and clean diff check.
 Full regression remains with integration; the last full-tested revision remains
 `42a0d43f40ce24fef28c75f8625c34be8f08c5d4`. No reinstall is needed for this docs-only
 checkpoint; installed runtime remains `ed3d24b0ffab9020e4e307fc422b82811bfac6e4`.
+
+
+## W383 — distinguish local deterioration from distance to the original model
+
+**2 December 2026; one bounded saved-state review approved by Rowan.** W382 covered
+success/stop planning and consecutive accepted plane changes. The remaining gap
+was comparison with the original source and refused candidates, including packing
+and both registered contacts. No native work or earlier test panel was rerun.
+
+The readback authenticates saved artifacts, native frame/context identity, exact
+candidate score replays and unchanged directed packing membership. It reuses the
+stored local plane summaries and calculates the two registered contact distances/
+angles from actual saved scored coordinates in the recorded native cell. Their
+chemical targets/weights are verified against the existing native reference terms;
+the readback agrees with earlier recorded junction values within 1e-10.
+**234 checks pass**, with zero force evaluations or new candidate coordinates.
+
+| State | Target change from original | Change from retained W368 | Nonbonded change from W368 |
+| --- | ---: | ---: | ---: |
+| Refused W372 | −69.72492 | +0.98007 | +0.01588 |
+| Refused W375 | −70.69906 | +0.00592 | +0.01585 |
+| Accepted W378 | −72.25338 | −1.54839 | −0.19043 |
+| Accepted W380 | −73.49438 | −2.78939 | −0.26675 |
+
+A score gate against the original source would admit both refused trials. Retain
+last-accepted descent separately from original-source identity/movement limits.
+W380's accepted cumulative normal-angle movement is larger than either refused
+trial's. Nearer-to-source or smaller-angle movement does not establish better
+stacking; neither does more parallel geometry in a deliberately curved helix.
+
+The held B7→B1 contact stays at **1.65561 Å**, compared with the existing native
+ideal 1.607 Å (nominal deviation 4.05112). Its C3′–O3′–P and O3′–P–OP2 terms also
+exceed nominal 3, unchanged across all states. This mask cannot make every image
+connection clean. Keep inherited held defects explicit; local sugar recovery must
+not be reported as complete connection recovery or silently widen the mask.
+At moving D7→C8 the bond improves versus original (1.64136 → 1.61266 Å), but
+O3′–P–OP1 moves farther from its 108° target (107.50568 → 104.39876°).
+Local tradeoffs therefore need chemically referenced evidence, not aggregate
+improvement alone. These observations do not invent a new acceptance cutoff.
+
+Across the same 8,069 directed native nonbonded pairs, accepted W380 improves the
+sum from W368 while **48 kernels increase and 55 decrease**. None becomes newly
+positive relative to W368; four small positives already existed relative to the
+original source. The largest individual increase from W368 is 0.12945 native
+kernel units for the recorded ASU C:8 OP2 / D:7 C2′ pair. Counts include arbitrarily
+small changes and are not unique physical clashes or a clashscore. No calibrated
+packing threshold follows from them.
+
+**Missing witness matters:** both refused runs' endpoint-packing files contain
+the retained W368 pose, not the rejected candidate. Their trial aggregate
+nonbonded terms are available, but trial pair kernels are absent. Do not reuse
+retained-state packing as candidate evidence. A future trial-local packing gate
+must bind its observations to the actual scored candidate or remain unassessed.
+No retrospective acceptance, failed-pose attribution or native rerun is made.
+
+The existing S04 queue records these decisions and still requires independently
+justified cumulative/contact/packing tolerances and explicit budgets before a
+longer trial. Numerical soft limits remain uncalibrated; native execution is parked.
+Simon's P6₃-to-P6₁/P6₅ packing relationship and short-duplex MR suggestion are
+recorded as search priors in the existing B08 plan, not space-group assignments.
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w383_saved_stop_review.py
+```
+
+The method and compact comparison are pinned by `E_SAVED_ACCEPTED_REFUSED_STOP_REVIEW`.
+Only documentation is committed; private inputs/results remain in the ignored
+branch-artifact directory, with no copied models or additional science checkout.
+Documentation checks: 8 roadmap tests, 16-job audit and clean diff. Public runtime
+remains `ed3d24b0ffab9020e4e307fc422b82811bfac6e4`; no reinstall required. Full-suite
+qualification remains `42a0d43f40ce24fef28c75f8625c34be8f08c5d4`, for integration
+follow-up rather than this saved-data review.

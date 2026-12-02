@@ -265,7 +265,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "Parked at W380 with W381 receipt audit and W382 sustained-recovery plan complete. Next session: qualify explicit cumulative stacking/contact/packing tolerances and fixed budgets in the S04 plan, then test remaining-angle feasibility before proposing a trajectory. No further native run is authorized by the planning record; coordinate the bounded experiment with Rowan.",
+      "next_action": "Park after W383 saved-state review. Before a longer trial, specify independently justified cumulative stacking/contact/packing tolerances, classify inherited held defects, bind packing diagnostics to each scored trial and freeze budgets. Then assess remaining selected-angle feasibility. No new native trajectory or automatic mask/cap expansion.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -426,14 +426,15 @@
         "E_COMPLETE_NATIVE_GUIDED_ACCEPTANCE",
         "E_CURRENT_STATE_GEOMETRIC_CALLABLE",
         "E_LIVE_CURRENT_STATE_NATIVE_RECOVERY",
-        "E_SUSTAINED_RECOVERY_SAVED_STATE_PLAN"
+        "E_SUSTAINED_RECOVERY_SAVED_STATE_PLAN",
+        "E_SAVED_ACCEPTED_REFUSED_STOP_REVIEW"
       ],
       "last_audit": {
         "date": "2026-12-02",
-        "human_update": 382,
+        "human_update": 383,
         "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4",
         "reviewer": "Linden, coordinated with Rowan",
-        "scope": "W382 saved-state review defines sustained-recovery success/stop criteria; cumulative tolerances remain unqualified, native work parked, S04 remains partial."
+        "scope": "W383 compares original, retained, refused and accepted saved states; identifies source-only gate false acceptance, held-join defects and missing refused-trial packing witnesses. S04 remains partial; no native run."
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -454,7 +455,10 @@
         "before_execution": [
           "Declare cumulative pairing/stacking/centroid-distance and contact/packing tolerances against W368 separately from the existing 0.05-degree per-step plane-change guard. Numeric cumulative tolerances are NOT qualified here.",
           "Freeze maximum proposals, native gradient evaluations and wall time before execution; stop on the first guard/refusal/restoration failure or exhausted budget, preserving the exact last accepted state. No automatic retries, source resets, wider masks or cap expansion.",
-          "Test whether the remaining selected-angle progress is feasible under the fixed geometry/cap before committing to repeated native work; do not infer convergence from two accepted steps."
+          "Test whether the remaining selected-angle progress is feasible under the fixed geometry/cap before committing to repeated native work; do not infer convergence from two accepted steps.",
+          "Classify inherited defects by movable/held scope before setting success: held B7-B1 outliers cannot be repaired in this mask. Preserve and report them; local recovery is not whole-connection completion.",
+          "Bind trial-local packing diagnostics to actual scored trial coordinates. Retained-endpoint kernels cannot certify a refused trial. Require candidate-local evidence or leave packing acceptance unassessed.",
+          "Inspect individual chemically referenced contact deviations and changes as well as sums. Do not infer improvement solely from smaller displacement, more parallel planes, or lower original-source target; keep all numerical soft tolerances independently justified."
         ],
         "outcomes": [
           "Recovered local diagnostic geometry only if every declared geometry gate passes.",
@@ -468,6 +472,18 @@
           "maximum_cumulative_center_distance_change_A": 0.0017332803013703213,
           "maximum_remaining_nominal_angle": 3.6808588412424115,
           "scope": "Two existing accepted steps only; no changed gate or new native run."
+        },
+        "saved_state_stop_review": {
+          "human_update": 383,
+          "reference": "docs/topostitch-periodic.md#w383--distinguish-local-deterioration-from-distance-to-the-original-model",
+          "checks": 234,
+          "native_calls": 0,
+          "decision": "Use separate original-source invariants, retained-deformation geometry and last-accepted descent. A source-only score gate would admit both refused trials.",
+          "inherited_held_connection": "B7 to B1 remains fixed: 1.65561 A versus native ideal1.607 A, nominal4.051; two angle terms also exceed nominal3. Current scope cannot make every connection clean.",
+          "packing": "W380 nonbonded sum improves by0.26675 from W368 while48 directed kernels increase and55 decrease; none newly positive. Four small positives relative to original predate these steps. Counts are not clashscore.",
+          "missing_witness": "Refused trial pair kernels were not saved. Their endpoint-packing files describe retained W368, not the rejected candidate. Trial-local packing acceptance must have evidence from the actual scored trial or explicitly remain unassessed.",
+          "orientation": "Accepted W380 has a larger cumulative normal-angle change than the refused trials. Smaller normal-angle movement or closeness to original does not classify structural quality.",
+          "thresholds": "No new numerical contact/packing/stacking acceptance threshold; require independent chemical or control evidence before automatic acceptance."
         }
       }
     },
@@ -12498,6 +12514,29 @@
           "size": 4587
         }
       ]
+    },
+    "E_SAVED_ACCEPTED_REFUSED_STOP_REVIEW": {
+      "kind": "Saved accepted/refused structural stop discrimination",
+      "date": "2026-12-02",
+      "human_update": 383,
+      "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4",
+      "reference": "docs/topostitch-periodic.md#w383--distinguish-local-deterioration-from-distance-to-the-original-model",
+      "result": "234 saved-data checks compare original source, W368 baseline, two refused trials and two accepted returns. Independent local contact/packing evidence is needed beyond aggregate target or orientation change.",
+      "limitation": "No new native call, force evaluation, threshold qualification or chemistry acceptance. Refused trial per-pair packing was not captured; held connection outliers remain.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w383-saved-stop-review/comparison.json",
+          "sha256": "ef9b5dfb02f65897a1b79b478e76e40c7a5cd7bb3f7fb2538481fbd63c91bd21",
+          "size": 90503
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w383_saved_stop_review.py",
+          "sha256": "614fea8c1965d852e293cb1db9bb2df73d83fc032ffa5a9083378797ddb647ab",
+          "size": 9879
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -12661,7 +12700,18 @@
             "Overall placement/omit support, space-group evidence, geometry recovery, loop closure and physical nick assignment remain separate."
           ],
           "evidence_scope": "Read local report and linked measurements; all 32 additional-collections payload hashes pass. No native replay. Earlier archive manifest gap remains recorded in W381.",
-          "limits": "Near-tied shell-normalised work CC does not decide RJS_04-05 orientation. RJS_04-06 supports overall placement, not nick/screw hand. Sparse 004 observations require spot review before any group change."
+          "limits": "Near-tied shell-normalised work CC does not decide RJS_04-05 orientation. RJS_04-06 supports overall placement, not nick/screw hand. Sparse 004 observations require spot review before any group change.",
+          "search_prior": {
+            "owner": "Simon laboratory context, relayed by Rowan",
+            "scope": "Symmetric P63 packing can seed asymmetric P61/P65 designs; both screw hands observed in the lab. A short duplex may be a better MR seed when junction bending makes the whole motif uncertain. These are search priors, not assigned space groups, equal arm identities or solved connectivity.",
+            "after_search": "Retain labels; compare observed space-group support and common-image contacts for the whole proposed assembly.",
+            "source": {
+              "anchor": "ScienceCheckouts",
+              "path": "Rowan/2026-12-02_899-search-model/packing-context.html",
+              "sha256": "a2fb07730adb2ef4a4a735208277c43af81000bcab115a1368fb330382425deb",
+              "size": 3193
+            }
+          }
         }
       }
     },
@@ -12754,8 +12804,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 382,
-    "next": 383,
+    "current": 383,
+    "next": 384,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -14857,6 +14907,12 @@
         "title": "Define cumulative geometry and sustained-recovery success before a longer trial",
         "state": "RECORDED",
         "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
+      },
+      {
+        "number": 383,
+        "title": "Separate inherited defects and trial-local packing from recovery progress",
+        "state": "RECORDED",
+        "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
       }
     ]
   },
@@ -15080,8 +15136,8 @@
     ],
     "current_experiment_changed": false,
     "owners": {
-      "NAPrep": "Design strand ranges, reusable part identities and complete target composition",
-      "MR Doctor": "Each independent search and crystal-frame pose/transform, including competing placements",
+      "NAPrep": "Design strand ranges, reusable part identities and complete target composition definition; NAPrep ships the AlphaFold pass",
+      "MR Doctor": "NASolve design-to-MR setup and each independent search, whole-target composition for partial duplex searches, crystal-frame pose/transform and competing placements; separate development branch from main",
       "Pine/Willow": "Ingest independent placements with source identities; assess end/strand-role compatibility with one connected assembly, or retain separate/unresolved parts"
     },
     "first_control": {

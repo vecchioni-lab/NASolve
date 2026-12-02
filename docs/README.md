@@ -12,6 +12,11 @@ to check support for a particular modification. [Chemistry capability table](cif
 
 ## What's current?
 
+- **W383 saved-state stop review:** distinguish last-accepted regression from
+  original-source improvement; expose inherited held-join defects and absent
+  refused-trial packing witnesses. No new native run or threshold.
+  [What should stop a longer trial](topostitch-periodic.md#w383--distinguish-local-deterioration-from-distance-to-the-original-model).
+
 - **W382 sustained-recovery plan:** distinguish each accepted step from cumulative
   structural change; freeze geometry success/stop criteria before a longer trial.
   Saved-state review only; native work is parked. [Next gate](topostitch.md#sustained-local-recovery-gate-planned).
