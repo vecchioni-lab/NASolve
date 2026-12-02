@@ -146,11 +146,17 @@ PDB rounding slightly misses the tight full-precision sugar goal; no refinement,
 diffraction score or ordinary adoption is claimed.
 [Evidence](topostitch-periodic.md#w357--observe-native-costs-of-the-feasible-recovery).
 
-**Next W358 — one locally feasible native-gradient direction:** examine the saved
-W357 forces in the rank91 chart while retaining epsilon, sugar goal,14 exact
-lengths, rigid/held sites and original radius. Reuse existing restoration and
-last-valid evidence where applicable. Changed coordinates need fresh scoring;
-no blind unconstrained minimization or repeated full derivative panel.
+**W358 one feasible downhill prediction checked:** the fresh W357 gradient is
+projected in the physical rank91 chart, tangent to epsilon and inward at the
+near-active sugar/radius limits. A0.001 Å maximum proposal receives a0.00000505 Å
+geometric correction; actual extra move0.00099996 Å. Epsilon, sugar goal,14 lengths,
+rigid/held sites and0.09899 Å original radius remain. The predicted target change
+is−0.60086;85 cold checks, zero new native calls. No measured descent yet.
+[Evidence](topostitch-periodic.md#w358--choose-and-restore-one-native-gradient-direction).
+
+**Next W359 — score the exact finite trial:** one fresh native observation,
+previous-pose replay, actual-step Armijo comparison and chemical/packing readback.
+Stop on failure; no repeated derivative sweep, iterative optimizer or adoption.
 
 **W348 joint native-motion closeout complete:** Hazel's bounded A01 assay takes
 10 accepted steps in 20 gradient-target evaluations plus two scalar replays.

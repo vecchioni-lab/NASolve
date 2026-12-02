@@ -252,7 +252,8 @@
         "W354 qualifies all 105 carried-anchor parameters at two native finite-difference scales with both registered crystal connections: 210 pass, 432 complete gradients, 550 cold checks. Fourteen lengths, held sites, rigid cores and native restoration pass; donor sugar angle remains118.18deg/3.51sigma, so no repair acceptance.",
         "W355 finds that correcting W336 attachments preserves original radius/epsilon but raises donor sugar angle to116.00685deg, above115.70897deg goal. New Cartesian metric rank91/nullity14 is stable. Old warm-start feasibility/native receipt does not transfer; no new native work.",
         "W356 restores donor sugar angle to115.70887deg while retaining +5deg epsilon,14 lengths,42 rigid and789 held atoms. Max original move0.09899 A. One geometric SLSQP solve,3 iterations,551 coordinate evaluations,64 cold checks; zero native calls.",
-        "W357 scores the exact feasible W356 pose: geometry6175.54 vs source6243.86 and strained seed6254.29; source sugar angle and14 lengths retained.13 complete native gradients, exact candidate/seed replay,36 cold checks and source/state restoration. Packing tradeoffs remain; no refinement or diffraction acceptance."
+        "W357 scores the exact feasible W356 pose: geometry6175.54 vs source6243.86 and strained seed6254.29; source sugar angle and14 lengths retained.13 complete native gradients, exact candidate/seed replay,36 cold checks and source/state restoration. Packing tradeoffs remain; no refinement or diffraction acceptance.",
+        "W358 derives one rank91 native-gradient tangent direction and restores its finite proposal. Max extra movement0.001 A, predicted geometry change-0.60086, epsilon/sugar/14 lengths/rigid/held/original radius retained;85 cold checks. No new native score or acceptance."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -260,7 +261,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "W358: use the exact W357 returned forces to examine one rank-aware locally feasible downhill direction. Retain epsilon/sugar goal,14 exact lengths,rigid/held sites and original radius. Reuse W344/W345 restoration/last-valid evidence where applicable; no score is inherited by a changed pose.",
+      "next_action": "W359: one fresh native observation of the exact W358 finite trial, with exact previous-pose replay and actual-step Armijo comparison. Retain both crystal connections, chemical/packing review, radius, budgets and restoration. Stop on failure; no repeated derivative sweep or iterative optimizer claim.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -397,14 +398,15 @@
         "E_CARRIED_ANCHOR_NATIVE_DERIVATIVES",
         "E_CARRIED_RECOVERY_FEASIBILITY",
         "E_CARRIED_GEOMETRIC_RESTORATION",
-        "E_CARRIED_RECOVERED_NATIVE_OBSERVATION"
+        "E_CARRIED_RECOVERED_NATIVE_OBSERVATION",
+        "E_CARRIED_FEASIBLE_NATIVE_DIRECTION"
       ],
       "last_audit": {
         "date": "2026-12-02",
-        "human_update": 357,
+        "human_update": 358,
         "code_commit": "6ed0e427c5732045b99ff3622ca67ddd64be5322",
         "reviewer": "Linden",
-        "scope": "Exact restored pose natively observed; chemistry tradeoffs and next constrained step remain"
+        "scope": "One rank-aware feasible downhill prediction; native target comparison remains"
       }
     },
     {
@@ -11865,6 +11867,41 @@
           "size": 8211
         }
       ]
+    },
+    "E_CARRIED_FEASIBLE_NATIVE_DIRECTION": {
+      "kind": "Native-gradient-informed feasible geometric direction",
+      "date": "2026-12-02",
+      "human_update": 358,
+      "code_commit": "6ed0e427c5732045b99ff3622ca67ddd64be5322",
+      "reference": "docs/topostitch-periodic.md#w358--choose-and-restore-one-native-gradient-direction",
+      "result": "W358 derives one rank91 native-gradient tangent direction and restores its finite proposal. Max extra movement0.001 A, predicted geometry change-0.60086, epsilon/sugar/14 lengths/rigid/held/original radius retained;85 cold checks. No new native score or acceptance.",
+      "limitation": "One local direction and geometric restoration, not measured target descent or iterative optimizer; actual new coordinates need fresh native scoring.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w358-feasible-direction/criteria.json",
+          "sha256": "6bf5318f2834e6cb0e193240cf75148a43232623c893f504fc0da0cad7b828bc",
+          "size": 2265
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w358-feasible-direction/result.json",
+          "sha256": "a4b793b4e6e1f9b8532d40d4152b579622fb8e72bf7881d6da5d8b901d67f3c6",
+          "size": 10140
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w358-feasible-direction/candidate.json",
+          "sha256": "96cff07c32c2ba1c566d0764b7e7fa3c99ca822c0a428e3f7ab23a9dfef3b40b",
+          "size": 101878
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w358-feasible-direction/cold-check.json",
+          "sha256": "fd3256ded269aa72b204d894f4ee5d7a1c53a8d52fc4a5b667b05cab3804d985",
+          "size": 3992
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -12046,8 +12083,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 357,
-    "next": 358,
+    "current": 358,
+    "next": 359,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -13997,6 +14034,12 @@
       {
         "number": 357,
         "title": "Observe native costs of the feasible carried-anchor recovery",
+        "state": "RECORDED",
+        "code_commit": "6ed0e427c5732045b99ff3622ca67ddd64be5322"
+      },
+      {
+        "number": 358,
+        "title": "Choose and restore one native-gradient-informed direction",
         "state": "RECORDED",
         "code_commit": "6ed0e427c5732045b99ff3622ca67ddd64be5322"
       }

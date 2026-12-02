@@ -19496,3 +19496,46 @@ rank91 metric, fixed epsilon, retained sugar goal and original physical reserve.
 Preserve W335's failed blind direction and W344/W345's successful restoration /
 last-valid controls as prior evidence. A changed pose needs fresh native scoring;
 geometry improvement alone cannot replace packing, maps and matched refinement.
+
+
+## W358 — Choose and restore one native-gradient direction
+
+**Bounded direction calculation, 2 December 2026.** W345 proved repeated fixed-
+direction stepping with fake targets, but did not choose a constrained native
+direction. W358 uses W357's exact returned force at the independently feasible
+W356 point. The complete Cartesian Jacobian defines the resolved rank91 metric;
+rotations in degrees are not mixed with translations in a Euclidean parameter
+norm. A small quadratic problem projects the normalized physical gradient onto
+the epsilon tangent and inward sides of the near-active sugar/radius constraints.
+The active inequality rows are donor sugar and one original-motion radius.
+
+One proposal targets a maximum0.001 Å atom move. One separate geometric SLSQP
+restoration minimizes departure from that proposal under the retained finite
+constraints. Both solves take2 iterations. Total551 arithmetic coordinate
+queries,3 restoration objective calls and2.11 s remain within predeclared budgets;
+no native target is evaluated. The finite correction is at most **0.00000505 Å**,
+leaving **0.00099996 Å** maximum extra movement. Epsilon stays51.26248°, donor sugar
+115.70885°, original radius0.09899 Å,14 attachment lengths within2e-15 Å,42 rigid
+and789 held atoms preserved,12 sugar signs retained. The gradient dotted with the
+**actual restored parameter change** predicts−0.60086 geometry-target units.
+That is a prediction, not an observed score or scientific acceptance.
+
+**85 cold checks** bind the exact starting native receipt and full gradient,
+reconstruct the returned pose, independently measure sugar/epsilon/radius,
+recover the geometric objective and actual-step prediction, and check budgets.
+W344's radial interpolator intentionally accepts raw PartitionedMotion only;
+W358 does not weaken its type contract or silently treat it as compatible with
+the new attachment map. The retained evidence supplies the actual-step principle
+and last-valid semantics; the finite restoration here follows W356's explicitly
+bounded geometric construction. There is no generalized optimizer or stationarity
+claim, and no changed public API/default.
+
+NASolve-anchored `branch-artifacts/willow/w358-feasible-direction/` holds criteria,
+result, candidate and cold check. Runners `w358_direction.py` and
+`w358_cold_review.py` under `branch-artifacts/willow/runners/` use the same isolated
+installed runtime/dependency command as W356. Prior input hashes and fresh W357
+bindings are recorded. Runtime remains6ed0e427; scientific arrays stay ignored.
+Eight roadmap tests /16-job audit accompany the docs; full regression remains
+at integration. Next is one fresh native score/replay and actual-step sufficient-
+decrease comparison, then local chemical and packing readback. Failure is a stop,
+not permission to relax constraints, enlarge the window or infer a score.
