@@ -19941,3 +19941,80 @@ Only promote a common primitive if both callers genuinely consume the same
 contract. Do not turn fixture-specific epsilon/sugar rules into a nominally
 general optimizer. Wider deformation, complete chemistry, density and ordinary
 adoption remain separate open S04–S06 gates.
+
+
+## W367 — retain distinct proposal and native scoring contracts
+
+**Decision:** do not replace Alder's current A1273/A1317 consumer with Willow's
+W364/W366 driver, and do not merge their proposal/restoration solvers. The real
+consumers share a physical movement metric; their force, coordinate and finite
+geometry contracts differ. No runtime change is justified by this review.
+
+**Prior evidence reused.** W348 authenticates the frozen Alder A1320–A1323 assay;
+W351 traces requested, fractional and scored coordinates. A1310 already checks
+the physical metric at two saved poses, including independent Cartesian
+projection agreement within 6.7e-17 Å. Willow W362 records checked-feasible
+restoration, W363 supplies the five-step result, and W365 witnesses actual native
+score arguments through the installed driver. These records and their methods
+were checked against original anchors/hashes. No native, derivative, optimizer
+or molecular-metric panel was repeated. The clean named Alder worktree remains
+at `9cabca22`; the vanished temporary Alder checkout is not used.
+
+| Contract | Frozen Alder consumer | Willow consumer |
+| --- | --- | --- |
+| Coordinate scope | 859 atoms, 80 mobile, 192 parameters | 862 atoms, 73 mobile, 105 parameters |
+| Effective motion | Rank 184; eight radial nulls | Rank 91; fourteen radial nulls |
+| Native force receipt | 240 Cartesian components for explicitly ordered mobile atoms, plus 192 parameter gradients | 2,586 Cartesian components covering the full ASU, then 105-parameter pullback |
+| Actual scored coordinates | Fractional-storage round trip; 19 of 20 saved requests differ from scored coordinates | All four W365 requested/scored arrays match exactly |
+| Target | Witnessed weighted crystallographic target with selected scattering fixed | Full unnormalized native geometry target |
+| Rank policy | Declared rank at relative threshold 1e-10; explicit forbidden-null-gradient refusal | Declared rank must agree at 1e-10 and 1e-8; gradient derives from corrected-map pullback |
+| Finite restoration | Raw-original and corrected-original domain, ray restoration/backtracking, chemistry gates | Tangent-cone proposal plus checked-feasible SLSQP, explicit epsilon/sugar/radius constraints |
+| Failure ownership | Existing native receipt/pose owner and atomic checkpoint writer | Exact-pose callback driver and immutable in-memory last state; native/disk restoration remains with caller |
+
+The largest Alder request-to-score difference is only **3.66e-15 Å**, but that
+closeness cannot transfer an exact receipt. Willow's current driver deliberately
+requires the score's actual coordinates to equal its declared motion. Alder's
+existing native owner already binds the distinct requested/stored/scored frames;
+retain it. Likewise, zero-extending a mobile gradient can be a valid *declared
+restricted arithmetic representation* for a fixed mask, but is not an observation
+of the missing held-atom native forces. Do not present it as a full native gradient.
+
+The common mathematics is `J = U S Vᵀ`, with non-null physical chart
+`M = V_r diag(1/s_r)` and `J M = U_r`. Unconstrained physical descent is
+`−M(Mᵀ g_q)`. That algebra neither sets rank policy nor encodes the finite
+constraints. A simple policy illustration with singular-value ratios
+`[1, 5e-9, 0]` has rank two at1e-10 and rank one at1e-8: a shared routine must
+not silently choose one caller's cutoff. This is an illustrative matrix, not a
+new molecular case. Equal metric algebra also does not promise identical basis
+arrays across runtimes or grant reuse of exact native scores.
+
+**Movement masks remain unchanged.** Alder's explicit raw-original restriction
+stays in its domain owner. Willow's composition checks raw movement against the
+stage mask and corrected movement against both stage and original masks; its
+current strict assay uses the same 0.1 Å reference/cap, with a separately bounded
+unscored arithmetic workspace. The general composition's broader raw-original
+semantics are not silently assigned to Alder. W366's optional per-atom step cap
+is useful to both workflows, but does not establish their interchangeability.
+
+**Validation and delivery:** the read-only runner
+`branch-artifacts/willow/runners/w367_contract_review.py` completes **53 checks**
+on saved source/method bindings, scope, ranks, force ordering and pose witnesses.
+It writes only a compact review, with no coordinate/force arrays duplicated:
+NASolve-anchored `branch-artifacts/willow/w367-consumer-contract-review/validation.json`.
+Command: `PYTHONDONTWRITEBYTECODE=1 $TEST_PYTHON
+branch-artifacts/willow/runners/w367_contract_review.py`. Both private solvers,
+original masks, scientific inputs and ordinary refinement remain unchanged.
+This is a compatibility decision, not a new scientific result or API limitation fix.
+
+**Next W368, proposed science gate:** use the same W363 starting pose and its
+saved gradient for one predeclared **0.005 Å tangent proposal**, versus the saved
+five 0.001 Å steps. Keep original cap/reserve, epsilon, sugar, attachment, sign,
+rigid/held and trust limits unchanged; enforce an actual corrected per-atom step
+cap of0.005 Å through W366. First do bounded geometric preflight only. If it
+refuses, retain that result without widening limits or silently reducing the step.
+If it passes, coordinate one fresh native step and chemical readback, comparing
+actual movement, geometry and score-call cost with the saved small-step control.
+Do not rerun the control or claim a larger-scale/density-supported repair. A shared
+native adapter remains a separate future need, requiring exact frame lineage and
+explicit gradient scope through existing owners; no generic optimizer is queued
+merely to make the interfaces look alike.

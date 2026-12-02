@@ -100,15 +100,26 @@ and selection restore. Processes are stopped. This receipt remains bound to
 43f1af19; W366's added optional arithmetic limit has its own saved-score checks,
 not a relabelled native receipt. [Fresh execution](topostitch-periodic.md#w365--observe-one-installed-recovery-step-under-native-forces).
 
-**Next W367:** review the common physical tangent-chart contract against the
-actual frozen A1308/W362 consumers and available hash-bound contexts: A01
-rank 184 / nullity 8; Willow rank 91 / nullity 14. Check physical units, metric/
-gradient, explicit rank and distinct refusal semantics before promoting a
-shared primitive. Reuse saved forces; no native rerun or Alder development.
-Keep experiment-specific constraints/restoration private until a concrete second
-use warrants promotion. Larger motion, complete chemistry, density and ordinary
-adoption remain open. Full pre-merge regression stays with integration.
-No owned job is active; scientific arrays/private runners remain local.
+**W367 compatibility review — complete:** retain distinct proposal/restoration
+and native scoring owners. The shared physical metric does not make the callers
+interchangeable: 19 of 20 Alder requests differ from actual scored coordinates
+after fractional storage, and its native force receipt covers only mobile atoms.
+Willow's current geometry driver expects exact scored coordinates and a complete
+ASU gradient. Fifty-three read-only checks reuse pinned prior evidence; no native,
+optimizer or molecular derivative panel, runtime patch or Alder edit.
+[Decision and comparison](topostitch-periodic.md#w367--retain-distinct-proposal-and-native-scoring-contracts).
+
+**Next W368 — proposed bounded science gate:** first preflight one 0.005 Å tangent
+proposal from the unchanged W363 initial pose and saved gradient, with an actual
+corrected per-atom cap of 0.005 Å and all original/epsilon/sugar/join/sign/rigid-held
+limits retained. Compare with the saved five 0.001 Å steps; do not rerun that
+control. A refusal stops without widening bounds or silently reducing the step.
+Only after a geometric pass coordinate one fresh native step and chemical
+readback. This is a local step-efficiency experiment, not larger-scale or density
+repair. Shared native adaptation remains separately gated on exact frame lineage
+and explicit gradient scope; no generic-optimizer promotion is required now.
+Full pre-merge regression stays with integration. No owned job is active;
+scientific arrays/private runners remain local and original state is unchanged.
 
 Last inspected main **bbe2cc60** was fetched/read only: its source/tests equal the stable
 Cedar runtime already assessed in W343, and incoming source/test paths have no

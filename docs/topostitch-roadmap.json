@@ -250,7 +250,8 @@
         "W363 completes5 bounded native recovery steps with fresh forces/replay:6174.5984\u21926173.0977, max extra movement0.004999 A. Original radius0.09899 A,epsilon/sugar,14 lengths,rigid/held sites and12 signs retained.21 gradients,162 cold checks,299 chemical-readback checks; no ordinary or diffraction acceptance.",
         "31 new guards; source/relocated installed283 each; smoke165+8. W360 retains exact last state after recorded failure; W363 replays5 accepted steps in original Python3.11. Host-runtime mismatch remains explicit. No fresh native calls.",
         "One fresh installed-driver step exactly reproduces W363 first accepted parameters/points/native evaluation:6174.5984 to6174.2546.14 full gradients under20 cap;4 driver calls;76 cold checks. Both registered connections and original state restored.",
-        "10 new guards; source/installed293 each, smoke165+8,410 files match. W360/W363 saved moves fit0.001 A cap;0.0005 A refuses before trial score and retains exact prior state. No new native forces."
+        "10 new guards; source/installed293 each, smoke165+8,410 files match. W360/W363 saved moves fit0.001 A cap;0.0005 A refuses before trial score and retains exact prior state. No new native forces.",
+        "53 read-only checks reuse pinned A1310/A1320/W348/W351 and W362/W363/W365 evidence. Shared physical-metric algebra confirmed in existing records; 19/20 Alder request/scored arrays differ and its Cartesian gradient is mobile-only. Retain existing native/proposal owners; no runtime patch or new native/optimizer calls."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -258,7 +259,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "W367: review the shared rank-aware physical tangent chart against actual frozen A1308/W362 consumers (A01 rank184/null8; Willow rank91/null14). Require available hash-bound contexts, physical metric/gradient and distinct refusal semantics before promoting a genuinely common primitive. Reuse saved forces; no native rerun or Alder development. Keep experiment-specific constraints/restoration private; wider deformation, chemistry/density/ordinary gates remain open. Full suite at integration.",
+      "next_action": "W368 proposed science gate: bounded geometric preflight of one0.005 A tangent proposal from the unchanged W363 initial pose/gradient, actual corrected per-atom cap0.005 A, retaining original radius, epsilon/sugar/joins/signs/rigid-held/trust gates. Compare with saved five0.001 A steps; no control rerun. Refusal stops without silently widening limits. Only after a pass coordinate one fresh native step plus chemical readback. Keep Alder proposal/native contracts distinct; no generic-optimizer promotion without an actual common contract.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -404,14 +405,15 @@
         "E_CHECKED_FEASIBLE_NATIVE_LOOP",
         "E_INSTALLED_JOINED_RECOVERY",
         "E_INSTALLED_RECOVERY_NATIVE_STEP",
-        "E_RECOVERY_FINITE_STEP_LIMIT"
+        "E_RECOVERY_FINITE_STEP_LIMIT",
+        "E_TWO_CONSUMER_CONTRACT_DECISION"
       ],
       "last_audit": {
         "date": "2026-12-02",
-        "human_update": 366,
+        "human_update": 367,
         "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4",
         "reviewer": "Linden",
-        "scope": "Optional finite corrected-step cap qualified; next common-chart contract review, no solver promotion yet"
+        "scope": "Actual consumer compatibility decision: retain distinct force/frame/restoration contracts; next one larger bounded proposal, not infrastructure expansion"
       }
     },
     {
@@ -12061,6 +12063,23 @@
           "size": 2523
         }
       ]
+    },
+    "E_TWO_CONSUMER_CONTRACT_DECISION": {
+      "kind": "Two actual motion consumers retain distinct native and restoration contracts",
+      "date": "2026-12-02",
+      "human_update": 367,
+      "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4",
+      "reference": "docs/topostitch-periodic.md#w367--retain-distinct-proposal-and-native-scoring-contracts",
+      "result": "53 read-only checks reuse pinned A1310/A1320/W348/W351 and W362/W363/W365 evidence. Shared physical-metric algebra confirmed in existing records; 19/20 Alder request/scored arrays differ and its Cartesian gradient is mobile-only. Retain existing native/proposal owners; no runtime patch or new native/optimizer calls.",
+      "limitation": "No common optimizer/admission or new scientific result. A future adapter must explicitly bind actual frame lineage and gradient scope; rank and finite constraints stay caller-owned.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w367-consumer-contract-review/validation.json",
+          "sha256": "e2900024d2801ae04e66c7692ee57d0b561ad137d2187dcbce5d1ba3bcd861a5",
+          "size": 13093
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -12242,8 +12261,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 366,
-    "next": 367,
+    "current": 367,
+    "next": 368,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -14247,6 +14266,12 @@
       {
         "number": 366,
         "title": "Limit each corrected atom step from its last accepted coordinates",
+        "state": "RECORDED",
+        "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
+      },
+      {
+        "number": 367,
+        "title": "Retain distinct native and restoration contracts after two-consumer review",
         "state": "RECORDED",
         "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
       }

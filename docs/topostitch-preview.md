@@ -328,7 +328,10 @@ driver cannot inspect an opaque native manager. Source/identity authentication,
 crystal image forces, native restoration, chemistry, derivative qualification,
 optimizer convergence, persistence and ordinary adoption remain separate.
 The private W362 rank-91/epsilon/sugar proposal is not a general installed
-optimizer. This interface makes bounded recovery reusable without claiming a
+optimizer. W367's actual two-consumer review retains separate native and
+restoration owners: Alder's fractional storage and mobile-only gradient do not
+meet this exact-pose/full-ASU callback contract directly. Shared physical-metric
+algebra is not admission. [Compatibility decision](topostitch-periodic.md#w367--retain-distinct-proposal-and-native-scoring-contracts). This interface makes bounded recovery reusable without claiming a
 new structural fit, density improvement, larger-movement result or crash recovery.
 [Exact scope and validation](topostitch-periodic.md#w364--install-bounded-recovery-with-exact-last-state-retention).
 
