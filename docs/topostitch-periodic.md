@@ -19785,3 +19785,53 @@ Ordinary admission, larger motion and whole-chemistry/diffraction acceptance sta
 separate. Reuse W339 rather than rerun matched refinement for a near-identical tiny
 candidate without a new discriminating hypothesis. Full regression remains at
 branch integration, not another local science loop.
+
+
+## W364 — install bounded recovery with exact last-state retention
+
+Runtime `43f1af19b3218961d7ae7b2c7f20290762b9f9a1` adds a separate experimental
+callback driver in `topostitch_trial`; existing native admission/trial functions
+are unchanged. The original joined-motion owner still checks stage and original
+caps. The caller owns proposal construction, finite chemistry, actual-native
+frame/source/identity, gradients and state restoration. Submitted and scored
+points are distinct fields, both exact; complete target/gradient replay precedes
+acceptance. Sufficient decrease uses the starting pulled-back gradient and the
+returned parameter change. Immutable accepted states survive failure. Deadline
+checks do not preempt blocked callbacks or establish durable crash recovery.
+[Human methods and API](topostitch-preview.md#retain-the-last-accepted-joined-model-w364).
+
+Prior W360/W362/W363 method and score records were checked against their anchored
+hashes. First replay under Python3.12 refused a maximum3.55e-15 Å coordinate
+difference. This initial mismatch is retained in `source-frame-mismatch.json`;
+no tolerance, overwritten coordinates or shifted reference was used to pass.
+Under the original Phenix Python3.11.15, both source and installed code reproduce
+W360's one accepted move followed by geometric-budget failure, and W363's five
+accepted moves. Exact last parameters, native points, target and full gradient
+match their saved records. Reads consume4 and12 saved score calls respectively;
+**zero native evaluations** occur. This qualifies the interface against old
+records, not a fresh Phenix callback or a new scientific result.
+
+**Validation:**31 new regressions initially fail to import the absent API, then
+pass. With `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src`, task Python3.12 runs
+`-m pytest -q -p no:cacheprovider tests/test_topostitch_joined_recovery.py
+ tests/test_topostitch_trial.py tests/test_topostitch_partitioned_motion.py
+ tests/test_topostitch_transport.py`: **283 pass**. Build/install a wheel with
+`pip wheel --no-deps --no-build-isolation` and `pip install --no-deps --no-compile
+--target original/installed`; relocate it and remove the owned original build
+path. The same four test files from outside the checkout, with only the installed
+package on PYTHONPATH, pass **283**; all410 installed package files match source,
+and five CLI helps open. `scripts/run_tests.py smoke` with the existing project
+Python passes **165 +8 subtests**. The minimal task environment first lacked Bio
+for smoke; no project environment or dependency definition was modified.
+
+Local evidence: NASolve-anchored
+`branch-artifacts/willow/w364-recovery-interface/validation.json`, with exact
+source/installed replay records, first mismatch, method/source hashes, commands
+and limits. The installed native-runtime replay uses `phenix.python -B`, prepends
+the relocated package and calls `runners/w364_replay.py` with a new explicit
+output. It reads saved arrays only. Raw inputs/results and private runners remain
+excluded from Git. No persisted schema, dependency, CLI, ordinary behavior or
+migration change; a new experimental in-memory Python API is additive.
+Last full-tested revision remains `42a0d43`; full regression belongs to integration.
+Next: one fresh native step through the installed driver, with the existing
+proposal and frozen source, before generalizing the proposal machinery.

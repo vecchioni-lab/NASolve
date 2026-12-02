@@ -4,7 +4,7 @@
   "updated": "2026-12-02",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
-  "audited_code_commit": "6ed0e427c5732045b99ff3622ca67ddd64be5322",
+  "audited_code_commit": "43f1af19b3218961d7ae7b2c7f20290762b9f9a1",
   "runtime_authority": false,
   "finish_lines": {
     "explicit_stitch": "One explicitly chosen canonical connection can be placed, locally qualified, compared against a matched refinement control and inspected as an immutable unselected child (S01, S03-S07). Final altered-arm end-to-end demonstration: pass the frozen geotest panel (B09), including X11_18 in P4_3 and X11_22, after the general geometry/refinement gates.",
@@ -247,7 +247,8 @@
         "W349\u2013W353 install explicit disjoint and carried-anchor attachment corrections with analytic pullbacks, stage/original movement caps and strict refusals. Source/installed289-test panels pass. W351/W352 distinguish numerically equivalent requests from fresh native scored receipts; no ordinary admission.",
         "W354\u2013W358 qualify the carried map under both crystal connections, expose and repair changed-map sugar infeasibility, and derive one rank91 native-gradient-informed feasible step. Exact evidence entries retain all native/geometry counts, failed prior assumptions and no-acceptance limits.",
         "W359\u2013W362 demonstrate one actual native descent step, preserve the last accepted native pose after the next restoration exhausts its budget, and diagnose/qualify checked-feasible return without relaxing physical gates. Exact native/requested representation and no-convergence limits remain in the evidence ledger.",
-        "W363 completes5 bounded native recovery steps with fresh forces/replay:6174.5984\u21926173.0977, max extra movement0.004999 A. Original radius0.09899 A,epsilon/sugar,14 lengths,rigid/held sites and12 signs retained.21 gradients,162 cold checks,299 chemical-readback checks; no ordinary or diffraction acceptance."
+        "W363 completes5 bounded native recovery steps with fresh forces/replay:6174.5984\u21926173.0977, max extra movement0.004999 A. Original radius0.09899 A,epsilon/sugar,14 lengths,rigid/held sites and12 signs retained.21 gradients,162 cold checks,299 chemical-readback checks; no ordinary or diffraction acceptance.",
+        "31 new guards; source/relocated installed283 each; smoke165+8. W360 retains exact last state after recorded failure; W363 replays5 accepted steps in original Python3.11. Host-runtime mismatch remains explicit. No fresh native calls."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -255,7 +256,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "W364: review promotion of the qualified private consumer into existing installed motion/native owners. Freeze source/frame/gradient/constraint/budget/last-valid contracts and the SciPy execution boundary before code; avoid a duplicate optimizer. Preserve ordinary admission, larger-motion and chemistry gates. Do not repeat W339 matched refinement without a new discriminating candidate. Full suite belongs to integration.",
+      "next_action": "W365: one fresh native observation through the installed recovery driver in the pinned context, using the existing W362 proposal and W363 starting model. Compare against the saved first accepted step and prove state restoration; no five-step rerun or new bend hypothesis. General proposal/constraint interface, larger motion, whole-chemistry and diffraction remain later gates. Full suite remains with integration.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -398,14 +399,15 @@
         "E_CARRIED_NATIVE_LOOP_LAST_VALID",
         "E_NATIVE_RESTORATION_STOP_TRACE",
         "E_CHECKED_FEASIBLE_RETURN",
-        "E_CHECKED_FEASIBLE_NATIVE_LOOP"
+        "E_CHECKED_FEASIBLE_NATIVE_LOOP",
+        "E_INSTALLED_JOINED_RECOVERY"
       ],
       "last_audit": {
         "date": "2026-12-02",
-        "human_update": 363,
-        "code_commit": "6ed0e427c5732045b99ff3622ca67ddd64be5322",
+        "human_update": 364,
+        "code_commit": "43f1af19b3218961d7ae7b2c7f20290762b9f9a1",
         "reviewer": "Linden",
-        "scope": "Five bounded native steps qualified with local chemical readback; reusable installed consumer remains next"
+        "scope": "Installed acceptance/last-state driver qualified against both saved native cases; fresh callback composition next"
       }
     },
     {
@@ -12004,6 +12006,23 @@
           "size": 326479
         }
       ]
+    },
+    "E_INSTALLED_JOINED_RECOVERY": {
+      "kind": "Installed joined-motion recovery and saved native interface replay",
+      "date": "2026-12-02",
+      "human_update": 364,
+      "code_commit": "43f1af19b3218961d7ae7b2c7f20290762b9f9a1",
+      "reference": "docs/topostitch-periodic.md#w364--install-bounded-recovery-with-exact-last-state-retention",
+      "result": "31 new guards; source/relocated installed283 each; smoke165+8. W360 retains exact last state after recorded failure; W363 replays5 accepted steps in original Python3.11. Host-runtime mismatch remains explicit. No fresh native calls.",
+      "limitation": "Native caller and proposal construction remain separate; fresh installed-callback observation next. No ordinary, chemistry, density or larger-motion acceptance.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w364-recovery-interface/validation.json",
+          "sha256": "f981a1d85586ed682aad74e8da8b1a9ada3c6649e23f86e2a1e3a6e2a0c26cf1",
+          "size": 3065
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -12185,8 +12204,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 363,
-    "next": 364,
+    "current": 364,
+    "next": 365,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -14174,6 +14193,12 @@
         "title": "Complete five bounded native recovery steps with checked feasibility",
         "state": "RECORDED",
         "code_commit": "6ed0e427c5732045b99ff3622ca67ddd64be5322"
+      },
+      {
+        "number": 364,
+        "title": "Install bounded joined-motion recovery with exact last-state retention",
+        "state": "RECORDED",
+        "code_commit": "43f1af19b3218961d7ae7b2c7f20290762b9f9a1"
       }
     ]
   },

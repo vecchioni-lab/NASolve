@@ -103,13 +103,25 @@ ordinary restart or selected checkpoint is exported. Old runs/selection/runtime
 are unchanged and processes are stopped. Scientific arrays and private runners
 remain local. Runtime6ed0e427 stays separately source/installed-qualified.
 
-**Next W364 — reusable consumer boundary:** review promotion through existing
-installed motion/native owners, freezing source/frame/gradient, finite constraints,
-budgets, failure/last-valid contracts and the SciPy execution boundary. Avoid a
-second optimizer implementation. Keep ordinary admission protected. Larger motion,
-whole-chemistry acceptance and matched refinement/maps remain later gates; do not
-repeat W339 for a nearly identical tiny candidate without a discriminating reason.
-Full pre-merge regression remains with integration.
+**W364 installed recovery driver — complete:** runtime `43f1af19` adds a separate
+callback-driven acceptance loop beside the existing trial helpers. Thirty-one
+new guards pass; affected source and relocated-installed panels each pass283,
+smoke165+8, all410 package files match, and five CLI helps open. W360 reproduces
+its one accepted move then preserves the exact state on the recorded budget
+failure; W363 reproduces five accepted moves. Original Python3.11 reproduces
+exact poses; a Python3.12 mismatch (max3.55e-15 Å) is retained separately. These
+are saved-score reads, not new native evaluations. No old receipt is relabelled.
+[Contract](topostitch-preview.md#retain-the-last-accepted-joined-model-w364) ·
+[Evidence](topostitch-periodic.md#w364--install-bounded-recovery-with-exact-last-state-retention).
+
+**Next W365 (remaining two-hour pass through16:06 London):** Rowan cleared one
+fresh observation through the installed driver in the unchanged native context.
+Reuse the W362 proposal and W363 start; compare one accepted step against the
+saved first step, then prove source/native/scattering/packing restoration. No
+five-step repetition, new bend hypothesis or matched refinement. Native staging
+is not launched yet. The ordinary six-parameter trial and NativeMaskedObjective
+remain unchanged. Proposal construction and full chemical/diffraction acceptance
+remain separate; full pre-merge regression stays with integration.
 
 Current main **bbe2cc60** was fetched/read only: its source/tests equal the stable
 Cedar runtime already assessed in W343, and incoming source/test paths have no
