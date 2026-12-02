@@ -20222,3 +20222,170 @@ already-strained angle as an equality, or interpret an algebraic response as
 finite admissibility. A failed bounded test should be retained without automatic
 scope or cap expansion. The future nine-pair/30° retained-bend benchmark remains
 behind this qualification; no switch to a wider deformation has occurred.
+
+
+## W370 — Improve the inherited angles in a bounded geometric proposal
+
+**Purpose and prior evidence.** W369 found three independently responsive sugar
+angles; W362 already owns bounded direction/restoration, and W368 supplies the
+last accepted native pose. Reuse those owners once with an angle surrogate:
+the sum of squared nominal deviations of the three selected angles. This is
+not the native target. Keep the 0.005 Å per-atom step, 0.1 Å original cap,
+0.09899 Å inward reserve, epsilon, protected D7 sugar angle, fourteen attachments,
+rigid cores, held atoms and sugar signs. No wider region or cap is introduced.
+
+One finite proposal improves all three selected angles: nominal deviations
+3.252, −3.511, −3.761 become 3.127, −3.381, −3.622. Their squared sum falls
+37.0483 → 34.3305; all 160 local angles together fall 158.3557 → 158.0345.
+No new local bond/angle above nominal 3 appears, chirality signs remain, and the
+largest paired/stack plane-normal change is 0.00264°. Maximum actual step is
+0.005 Å. This does not prove packing or full native acceptance.
+
+Eight finite proposal checks, ten neighbouring-chemistry gates and 46 cold
+checks pass. One setup-name collision refused before proposal generation;
+original criteria/refusal and the corrected adapter are retained. Phenix
+2.2.1-6174 Python 3.11.15 runs only the existing geometric arithmetic; no native
+force or refinement call. Frozen local chemistry readback uses Python 3.12.14.
+NASolve-anchored `branch-artifacts/willow/w370-angle-directed-feasibility/`
+contains criteria, proposal, chemistry and validation. Runners are
+`w370_angle_proposal_v2.py`, `w370_chemistry_review.py`, `w370_cold_review.py`
+under `branch-artifacts/willow/runners/`. Source and original coordinate inputs
+remain unchanged. The saved native-gradient prediction, −0.07940, is recorded
+separately from the angle-surrogate prediction, −2.76588.
+
+## W371 — Keep the accepted model when the full native target refuses the move
+
+The exact W370 proposal was scored once through the installed driver, with
+both live crystal connections. Starting target 6173.1523 rises to 6174.1324,
+so `NO_SUFFICIENT_DECREASE` correctly retains W368's exact parameters, points,
+target and full ordered gradient. Four driver score/replay calls are witnessed
+in the saved returned state. The proposal is not a selected or accepted model.
+
+A private success-only observer then asserted on that refusal. Its final
+in-process restoration/packing audit did **not** complete; do not infer it from
+an unchanged source file. Thirty-three cold checks authenticate the actual
+refusal, last accepted state, unchanged disk sources/earlier rounds/selection
+and stopped owned processes. Two setup refusals before this observation
+(seed tag and archive-name binding) are retained separately. No smaller-step
+retry or changed scientific constraint occurred. Native Phenix 2.2.1-6174,
+round025; anchored `branch-artifacts/willow/w371-native-angle-step/` keeps
+`driver-return.json`, launch versions and refusal validation. The final
+restoration gap is addressed by W372, not retroactively relabelled here.
+
+## W372 — Finish native witnessing on a rejected candidate
+
+**Before/after.** The private observer previously assumed every completed trial
+was accepted. Its private outcome selector now distinguishes the scored candidate
+from the retained accepted state, authenticates both against actual score rows,
+and completes restoration on either qualified one-trial outcome. The installed
+recovery driver, ordinary refinement and public schemas are unchanged.
+
+Nineteen pure checks cover W368's actual accepted witnesses plus explicitly
+synthetic W371 refusal-row fixtures and fourteen mutation refusals. Those
+fixtures are not recovered W371 native evidence. A fresh observation of the same
+candidate in round026 then supplies the missing actual refusal witnesses:
+four score/replay rows, fourteen complete native gradients through each live
+connection, exact W371 rejected-state reproduction and exact W368 retention.
+Forty-seven cold checks verify the completed baseline, packing, callable/static
+state, source, reflections, prior runs and selection restoration. All owned
+processes stopped successfully. Phenix **2.2.1-6174** prepare/observe completed
+in 3.56/18.81 seconds; no ordinary refinement or diffraction comparison.
+
+| Native geometry component | Candidate minus retained model |
+| --- | ---: |
+| Bond strain | +1.252 |
+| Angle strain | −0.321 |
+| Nonbonded | +0.016 |
+| Dihedral | +0.021 |
+| Chirality | +0.013 |
+| Parallelity | −0.001 |
+| Total | **+0.980** |
+
+The complete bond increase is independently accounted for by the existing
+99-local-bond reader (agreement better than 1e-9). The largest terms are A8
+C3′–C2′ (+0.589), A16 C4′–C3′ (+0.314), A8 C4′–C3′ (+0.197) and A16 C3′–O3′
+(+0.177). The angles improved partly by changing internal sugar bond lengths;
+retaining fourteen attachments does not preserve every internal sugar bond.
+This explains this rejected step, not a general impossibility of recovery.
+
+Methods and evidence: anchored `branch-artifacts/willow/w372-refusal-consumer/`
+contains the pure qualification; `native/` contains actual witnesses, component
+costs, complete restoration and independent validation. Private methods are
+`runners/w372_outcome.py`, `w372_check_outcome.py`, `w372_stage.py`, generated
+prepare/observe/launch wrappers, and `w372_cold_native.py`. Staging source was
+preserved after execution and is labelled as such in the cold receipt.
+
+## W373 — Preserve internal bond lengths while testing sugar-angle freedom
+
+**Prior-work review and question.** W333's older uncorrected map found room
+with bond lengths held, but W355 changed the map to rank 91 with fourteen nulls.
+Neither result substitutes for measuring the current W368 endpoint. W372 now
+identifies internal bond strain as the failed angle step's dominant cost. Ask
+whether the three angles can still respond independently while all 99 captured
+local bond lengths, epsilon and protected donor angle stay fixed to first order.
+These are current measured lengths, not a requirement to freeze imperfect
+lengths forever. Live symmetry-angle forces and finite radius feasibility are
+not replaced by this diagnostic.
+
+| Local bond ownership | Count | Added independent constraints |
+| --- | ---: | ---: |
+| Same rigid paired core | 49 | 0 |
+| Both atoms held | 9 | 0 |
+| Existing exact attachment | 14 | 0 |
+| Flexible internal bonds | 27 | 27 |
+
+The corrected physical motion has 91 dimensions. These 27 bond conditions plus
+epsilon and donor angle have rank 29, leaving **62 local motion directions**.
+All three selected angle responses remain independent, with singular values
+68.89, 44.60 and 41.31 degrees per collective Cartesian Å. Ranks agree at
+relative thresholds 1e-10 and 1e-8. An algebraic direction improving each angle
+by 0.1° predicts maximum atom displacement 0.001632 Å and collective norm
+0.003827 Å, with saved native first-order target change −0.04068. These are
+**directional predictions**, not actual finite moves or a native score.
+
+**Method and checks.** Reuse the installed corrected motion/pullback and W369's
+independently checked angle derivative. Differentiate all 99 Euclidean bond
+lengths analytically, verify at two finite-difference scales across all 105
+parameters, whiten only the 91 resolved physical directions, and find the
+nullspace of normalized nonzero bond/geometric rows. Keep and classify zero
+rows; do not count a missing constraint as extra freedom. Forty-eight arithmetic
+checks pass; maximum bond-derivative error is 2.89e-9. A separate reader verifies
+the proposed *direction* with independent distance/acos measurements at two
+scales, explaining all 72 zero bond rows: **22 checks**. No optimizer, native
+force call, coordinate export or changed selection.
+
+Phenix 2.2.1-6174 Python 3.11.15 runs pure arithmetic to preserve the exact saved
+frame. Four private setup refusals are retained (array versus ordered-list API,
+wrapper method identity, nested source replacement, and angle-owner lookup);
+none weakened a guard or changed scientific scope. One stopped after bond
+arithmetic but before the angle-response analysis; the completed result is
+explicitly bound to the final adapter. Avoid expanding such wrappers into a
+public abstraction until a second real consumer requires it.
+
+Anchored `branch-artifacts/willow/w373-bond-angle-room/` holds criteria, analysis,
+setup refusals and validation. Runners: `w373_bond_angle_room_v5.py` and
+`w373_cold_review.py`. The next W374 gate is one finite bond-preserving
+restoration, retaining existing finite source/step limits, intended epsilon,
+protected donor angle, fourteen attachments, held/rigid sites and sugar signs.
+Require the selected angle improvement to survive correction; inspect adjacent
+chemistry/planes before any native observation. Stop on refusal without a cap
+or region expansion. Native acceptance and a general retained bend remain open.
+
+### W370–W373 validation commands and compatibility
+
+Commands were executed from the NASolve anchor. Each numbered runner writes
+exclusive outputs and must not be rerun into its completed directory.
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 /Users/svecchio/Applications/phenix-2.2.1-6174/bin/phenix.python -B -c 'import sys,runpy;sys.path.insert(0,"/private/tmp/linden-w366/relocated/installed");runpy.run_path("/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/branch-artifacts/willow/runners/w373_bond_angle_room_v5.py",run_name="__main__")'
+PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 /Users/svecchio/Applications/phenix-2.2.1-6174/bin/phenix.python -B -c 'import sys,runpy;sys.path.insert(0,"/private/tmp/linden-w366/relocated/installed");runpy.run_path("/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/branch-artifacts/willow/runners/w373_cold_review.py",run_name="__main__")'
+PYTHONDONTWRITEBYTECODE=1 /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w372_cold_native.py
+```
+
+W370–W372 native/geometric commands and exact environment are retained in their
+anchored launch receipts; no source/reference search by basename. Only docs and
+hash-bound local evidence references enter Git; private runners, coordinate/
+reflection arrays and native rounds are deliberately excluded. No migration,
+public API/schema/dependency change or ordinary-refinement change. Runtime
+remains ed3d24b0. Focused docs qualification: eight roadmap tests and 16-job audit;
+not a full pass. Last full-tested revision remains 42a0d43f40ce24fef28c75f8625c34be8f08c5d4.

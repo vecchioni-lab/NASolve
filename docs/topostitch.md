@@ -2387,3 +2387,24 @@ Do not infer a universal outward rule, relabel OP atoms merely to improve a scor
 or reject legitimate alternative rotamers/nicks. Missing or ambiguous duplex
 correspondence remains unresolved. For P03 pure recuts, this relative orientation
 must remain invariant; a pre-existing source defect is distinct from recut damage.
+
+
+### Internal sugar-angle recovery while preserving connections
+
+The experimental recovery driver retains the last accepted native model when a
+proposed move raises the complete geometry target. W370–W372 show why local
+angle improvement alone is insufficient: the three inherited sugar angles
+improve, but internal bond strain rises enough to reject the candidate. The
+private diagnostic now finishes restoration on that refusal and retains the
+candidate separately for inspection; ordinary refinement is unchanged.
+
+W373 finds room to improve those angles with all 99 local bond lengths held to
+first order. The current corrected motion has 91 physical directions; 27
+responsive bond lengths plus epsilon and the protected donor angle leave 62.
+All three selected angles remain independently responsive. These are local
+sensitivity measurements, not a finite repaired molecule or an R-factor result.
+Next comes a finite correction under unchanged limits, neighbouring chemistry
+and stacking review, then an actual native comparison if those pass. Preserving
+currently measured lengths is a diagnostic step, not a universal requirement to
+freeze strained geometry. This gate precedes the planned nine-pair/30° bend.
+[Methods, refusal and evidence](topostitch-periodic.md#w373--preserve-internal-bond-lengths-while-testing-sugar-angle-freedom).

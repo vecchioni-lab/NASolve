@@ -100,55 +100,44 @@ and selection restore. Processes are stopped. This receipt remains bound to
 43f1af19; W366's added optional arithmetic limit has its own saved-score checks,
 not a relabelled native receipt. [Fresh execution](topostitch-periodic.md#w365--observe-one-installed-recovery-step-under-native-forces).
 
-**W367 compatibility review — complete:** retain distinct proposal/restoration
-and native scoring owners. The shared physical metric does not make the callers
-interchangeable: 19 of 20 Alder requests differ from actual scored coordinates
-after fractional storage, and its native force receipt covers only mobile atoms.
-Willow's current geometry driver expects exact scored coordinates and a complete
-ASU gradient. Fifty-three read-only checks reuse pinned prior evidence; no native,
-optimizer or molecular derivative panel, runtime patch or Alder edit.
-[Decision and comparison](topostitch-periodic.md#w367--retain-distinct-proposal-and-native-scoring-contracts).
+**W367–W369 reference:** distinct native-scoring/restoration contracts remain;
+W368's one 0.005 Å step captured 96% of the saved five-step target gain, but three
+sugar-angle outliers remained. W369 showed local angle freedom. These are
+qualified historical results, not pending work; see the numbered periodic ledger.
 
-**W368 complete — one larger local move:** a predeclared 0.005 Å proposal
-passes the same finite geometry gates and the installed per-atom cap, then one
-fresh native step reaches **6173.15**, versus **6173.10** for the saved five small
-steps from **6174.60**. Maximum atom movement is **0.004995 Å**; this captures
-**96%** of the control's geometry-target gain with **2 versus 10 candidate
-score/replay calls**. That is not a wall-time speedup claim. Four score witnesses,
-14 full gradients, **81 cold checks** and **299 chemical readback checks** pass.
-The 14 attachments, 42 rigid / 789 held sites, 12 sugar signs, epsilon/sugar limits
-and original-source reserve remain. Three angle proxies still exceed nominal 3;
-the worst is 3.761 versus 3.755 in the small-step control. No Rwork/Rfree or density
-result follows. No correctness discrepancy appeared; the control was not rerun.
-[Comparison and methods](topostitch-periodic.md#w368--one-larger-local-step-against-the-saved-five-step-control).
+**W370–W372 complete — a useful refused step and a repaired private observer.**
+One angle-directed move improves all three sugar angles and passes local chemical
+checks, but the complete native target rises **6173.15 → 6174.13**. Bond strain
+increases **1.25** while angle strain decreases **0.32**. The installed driver
+retains W368 exactly. W371's private success-only wrapper failed after recording
+that refusal; its final restoration was not verified. W372 now separates the
+candidate from the retained state and freshly reproduces the refusal while
+completing restoration: **19 pure controls, 14 full native gradients, 47 cold
+checks**. Both native connections, source/reflections/packing/selection restore;
+all owned jobs stopped. No ordinary refinement or public runtime change.
+[Refusal and correction](topostitch-periodic.md#w372--finish-native-witnessing-on-a-rejected-candidate).
 
-**W369 complete — angle recovery has room, but is not yet qualified.** Saved
-W368 target reduction mostly comes from bonds and chirality; total native angle
-penalty increases by 0.0111. The three inherited outliers are A8 O3′–C3′–C2′,
-A8 C4′–C3′–O3′ and A16 C4′–C3′–O3′. All their atoms are flexible and individually
-retain original-radius slack. Their three angle responses remain independent
-when epsilon and the protected D7 sugar angle are held to first order. This is
-not a missing-motion proof or a finite repair: radius, packing, neighbouring
-chemistry and signs still need simultaneous checks. Fifty-three arithmetic and
-54 independent saved-coordinate checks pass; no native run or optimizer.
-[Diagnosis and method](topostitch-periodic.md#w369--identify-the-remaining-sugar-angle-tradeoff).
+**W373 complete — internal bond preservation still leaves angle freedom.**
+The 99 local bonds have 27 responsive internal lengths; the other 72 are fixed
+by held sites, rigid cores or the existing fourteen attachments. Holding those
+27 plus epsilon/donor angle leaves **62 local motion directions** and three
+independent selected angle responses. **48 arithmetic +22 directional checks**
+pass. This is first-order evidence only; no model was exported or scored.
+[Method and limitations](topostitch-periodic.md#w373--preserve-internal-bond-lengths-while-testing-sugar-angle-freedom).
 
-**Next W370, proposed geometry gate:** use the saved W368 endpoint and existing
-native/proposal owners to predeclare one small angle-directed feasibility test.
-Require improvement of the selected inherited angle strain while retaining the
-intended epsilon, protected donor angle, all attachments, original physical limits,
-held cores/sites and sugar signs; audit neighbouring bonds/angles and stacking
-before any new native score. Do not freeze every observed angle or assume that
-local sensitivity guarantees simultaneous finite repair. A refusal remains a
-useful result without larger caps, another loop or a new native job. The exact
-criteria must be frozen before execution. No experiment has yet run at this gate.
+**Next W374:** one finite bond-preserving restoration from the same W368 pose.
+Keep existing source/step caps, epsilon/donor angle, held/rigid sites, attachments
+and sugar signs; require selected angle improvement and neighbouring chemistry/
+plane review before any fresh native observation. Preserve refusal, without
+widening caps or region. Do not freeze every already-strained angle. Rowan has
+received the decision; Hazel remains on graphics and Alder is untouched.
 
 The **30° bend over nine pairs** is now explicitly queued behind this chemical
 recovery gate, with eight inter-pair steps, defined bend direction/measurement,
 one anchored end/free opposite end first, and retained-bend rather than
 straightening-back acceptance. No general bend constructor is claimed.
 [Benchmark scope](topostitch.md#retained-30-degree-bend-over-nine-pairs-planned).
-All owned jobs are stopped; scientific arrays remain local, round024 unselected,
+All owned jobs are stopped; scientific arrays remain local, diagnostic rounds024–026 unselected,
 installed runtime unchanged at ed3d24b0. Simon deferred the checkout until tonight;
 no new report folder or duplicated model was made. Full regression stays with
 integration.

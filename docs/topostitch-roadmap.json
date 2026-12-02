@@ -253,7 +253,8 @@
         "10 new guards; source/installed293 each, smoke165+8,410 files match. W360/W363 saved moves fit0.001 A cap;0.0005 A refuses before trial score and retains exact prior state. No new native forces.",
         "53 read-only checks reuse pinned A1310/A1320/W348/W351 and W362/W363/W365 evidence. Shared physical-metric algebra confirmed in existing records; 19/20 Alder request/scored arrays differ and its Cartesian gradient is mobile-only. Retain existing native/proposal owners; no runtime patch or new native/optimizer calls.",
         "One predeclared 0.005 A proposal passes unchanged geometry/source constraints and installed finite-step cap. Fresh native target 6174.5984 to 6173.1523 versus saved five-step 6173.0977; 96.4% of gain, 2 versus 10 candidate score/replay calls. 14 gradients, 81 cold and 299 chemical checks; original state restored, control not rerun.",
-        "Saved W368 target decrease is dominated by bonds/chirality while angle cost rises 0.01113. Three inherited flexible sugar angles retain rank-three local response after preserving epsilon and donor sugar angle to first order; original per-atom reserve slack remains. 53 arithmetic and 54 cold checks, zero native/optimizer calls; finite repair untested."
+        "Saved W368 target decrease is dominated by bonds/chirality while angle cost rises 0.01113. Three inherited flexible sugar angles retain rank-three local response after preserving epsilon and donor sugar angle to first order; original per-atom reserve slack remains. 53 arithmetic and 54 cold checks, zero native/optimizer calls; finite repair untested.",
+        "W370\u2013W373 distinguish improved sugar angles from increased internal bond strain, qualify native refusal/restoration, and measure remaining angle freedom with all local bond lengths fixed to first order. Exact numeric evidence and private setup refusals remain in the numbered ledger; no accepted repair or ordinary refinement change."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -261,7 +262,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "W370 proposed geometry gate: predeclare one bounded angle-directed feasibility test from saved W368. Require improvement of selected inherited angle strain while retaining intended epsilon, protected donor angle, joins, original caps, held cores/sites and sugar signs; audit neighbouring bonds/angles and stacking before any native observation. Preserve refusals without scope/cap expansion. Future 30-degree/nine-pair retained-bend benchmark remains behind this gate.",
+      "next_action": "W374: one finite bond-preserving angle correction from W368 under unchanged original/step caps, epsilon/donor-angle limits, attachments, rigid/held sites and sugar signs. Require selected-angle improvement and neighbouring chemistry/stacking review before any native observation; preserve refusal without cap/scope expansion. Nine-pair/30-degree retained bend remains downstream.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -410,7 +411,11 @@
         "E_RECOVERY_FINITE_STEP_LIMIT",
         "E_TWO_CONSUMER_CONTRACT_DECISION",
         "E_LARGER_LOCAL_RECOVERY_STEP",
-        "E_REMAINING_SUGAR_ANGLE_ROOM"
+        "E_REMAINING_SUGAR_ANGLE_ROOM",
+        "E_ANGLE_DIRECTED_LOCAL_PROPOSAL",
+        "E_ANGLE_NATIVE_REFUSAL",
+        "E_NATIVE_REFUSAL_CONSUMER",
+        "E_BOND_PRESERVING_ANGLE_ROOM"
       ],
       "last_audit": {
         "date": "2026-12-02",
@@ -12142,6 +12147,98 @@
           "size": 5991
         }
       ]
+    },
+    "E_ANGLE_DIRECTED_LOCAL_PROPOSAL": {
+      "kind": "Improve inherited sugar angles in a bounded geometric proposal",
+      "date": "2026-12-02",
+      "human_update": 370,
+      "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4",
+      "reference": "docs/topostitch-periodic.md#w370--improve-the-inherited-angles-in-a-bounded-geometric-proposal",
+      "result": "One bounded 0.005 A proposal improves all three sugar angles; 8 finite,10 chemistry,46 cold checks pass. No local new outlier; native acceptance remains separate.",
+      "limitation": "Surrogate improvement and local geometry do not establish packing, native decrease or acceptance.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w370-angle-directed-feasibility/proposal.json",
+          "sha256": "df1b7ee512dca26e9c4cd3391a964fb6e052ce5ce23e692ae237408ef7f32b51",
+          "size": 158334
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w370-angle-directed-feasibility/validation.json",
+          "sha256": "fa9669f8fe42afb5d727d4c2c22da5c59e3b6e1ab283fbb9e0a32f7913f302c8",
+          "size": 4274
+        }
+      ]
+    },
+    "E_ANGLE_NATIVE_REFUSAL": {
+      "kind": "Retain the accepted native model after angle-directed refusal",
+      "date": "2026-12-02",
+      "human_update": 371,
+      "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4",
+      "reference": "docs/topostitch-periodic.md#w371--keep-the-accepted-model-when-the-full-native-target-refuses-the-move",
+      "result": "Four driver score/replay calls reject target increase6173.1523\u21926174.1324 and retain W368 exactly.33 cold checks; success-only private observer then fails.",
+      "limitation": "W371 final in-process restoration was not completed; W372 supplies a separate fresh observation.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w371-native-angle-step/driver-return.json",
+          "sha256": "a7e4fb8381eb6c573b3d6c6463a36fbcaa43c556159e01249e4f7400d676dfb5",
+          "size": 556453
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w371-native-angle-step/validation.json",
+          "sha256": "ca5d0e073e56ef8958ee9e9c4a676be0a0c036b86aee2ea51455827313a71be6",
+          "size": 3879
+        }
+      ]
+    },
+    "E_NATIVE_REFUSAL_CONSUMER": {
+      "kind": "Finish private native witnessing for rejected candidates",
+      "date": "2026-12-02",
+      "human_update": 372,
+      "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4",
+      "reference": "docs/topostitch-periodic.md#w372--finish-native-witnessing-on-a-rejected-candidate",
+      "result": "19 pure controls; fresh same-candidate refusal,14 full gradients,47 cold checks; actual scored/retained states separate and baseline/source/packing/reflections/selection restored. Bond+1.252 versus angle\u22120.321 explains refusal.",
+      "limitation": "Private one-trial consumer only; no public runtime change, new accepted pose, ordinary refinement or diffraction result.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w372-refusal-consumer/validation.json",
+          "sha256": "4cdad75aa6d98c1170f2b5915dd9c03b128d5270da4a9e4d60423bc47c162366",
+          "size": 1982
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w372-refusal-consumer/native/validation.json",
+          "sha256": "dfacc555a83261ef9c376d2717323c1cb78884609350117712e36e3579fbe9cc",
+          "size": 9079
+        }
+      ]
+    },
+    "E_BOND_PRESERVING_ANGLE_ROOM": {
+      "kind": "Measure angle freedom with internal bond lengths preserved",
+      "date": "2026-12-02",
+      "human_update": 373,
+      "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4",
+      "reference": "docs/topostitch-periodic.md#w373--preserve-internal-bond-lengths-while-testing-sugar-angle-freedom",
+      "result": "99 bonds:49 rigid-core,9 held,14 existing attachments,27 active internal lengths. With epsilon/donor angle,rank29 leaves62 of91 physical directions and rank3 selected angle response.48 arithmetic+22 independent directional checks.",
+      "limitation": "First-order room only; finite restoration, original-radius feasibility, full chemistry and native decrease remain untested. Zero native/optimizer calls and no model export.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w373-bond-angle-room/analysis.json",
+          "sha256": "88aced61cda321644138515860e0a105827f22c1c2589ac1bd00a6404caca28c",
+          "size": 42370
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w373-bond-angle-room/validation.json",
+          "sha256": "6795d37f8a2c7d5fc5781d537882f74eac11a13c76da52d4368ae8ca901f9aa7",
+          "size": 4279
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -12367,8 +12464,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 369,
-    "next": 370,
+    "current": 373,
+    "next": 374,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -14390,6 +14487,30 @@
       {
         "number": 369,
         "title": "Identify the remaining sugar-angle tradeoff before wider recovery",
+        "state": "RECORDED",
+        "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
+      },
+      {
+        "number": 370,
+        "title": "Improve inherited sugar angles in a bounded geometric proposal",
+        "state": "RECORDED",
+        "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
+      },
+      {
+        "number": 371,
+        "title": "Retain the accepted native model after angle-directed refusal",
+        "state": "RECORDED",
+        "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
+      },
+      {
+        "number": 372,
+        "title": "Finish private native witnessing for rejected candidates",
+        "state": "RECORDED",
+        "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
+      },
+      {
+        "number": 373,
+        "title": "Measure angle freedom with internal bond lengths preserved",
         "state": "RECORDED",
         "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
       }
