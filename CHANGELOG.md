@@ -8,6 +8,12 @@ repository history.
 
 ## [Unreleased]
 
+- A separate experimental joined-motion recovery driver now preserves its exact
+  last accepted model when a proposal, score or budget fails. It checks complete
+  Cartesian gradients, submitted/scored coordinates, exact replay and sufficient
+  decrease after correction. Proposal construction and native interpretation stay
+  with their existing callers; ordinary refinement, dependencies and CLI are unchanged.
+
 - Explicit sugar attachments can retain their reference lengths while their
   anchors move with a rigid base core. Independent flexible endpoints may share
   an anchor; analytic force contributions accumulate back onto that core.

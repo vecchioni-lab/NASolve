@@ -1,9 +1,11 @@
 """Bounded diagnostic native trials; never a model/checkpoint adoption policy."""
+from dataclasses import dataclass
 from hashlib import sha256
 import importlib
 import io
 import json
 import math
+import time
 from pathlib import Path
 
 STEPS = (1e-4, 1e-5)
@@ -507,3 +509,159 @@ def observe_registered_zero(masks, *, evaluate_native, gradient_counts, continua
                      'Projections share one full gradient; they are not independent derivative tests.',
                      'Caller must verify restoration after leaving the native force lifetime.',
                      'No pair binding or optimizer admission is established.'])
+
+
+@dataclass(frozen=True)
+class MotionRecoveryState:
+    """One exactly replayed evaluation in the motion's actual scoring frame."""
+    parameters: tuple
+    submitted_points: tuple
+    points: tuple
+    target: float
+    gradient: tuple
+
+
+@dataclass(frozen=True)
+class MotionRecoveryAttempt:
+    """An attempted move; an evaluated candidate is not necessarily accepted."""
+    parameters: tuple | None
+    prediction: float | None
+    candidate: MotionRecoveryState | None
+    accepted: bool
+    error: str | None = None
+
+
+@dataclass(frozen=True)
+class MotionRecoveryResult:
+    """In-memory diagnostic result, not a restart or persisted receipt schema."""
+    status: str
+    accepted_states: tuple
+    attempts: tuple
+    evaluation_calls: int
+    error: str | None
+    converged: bool = False
+    scientific_acceptance: bool = False
+
+    @property
+    def last_accepted(self):
+        return self.accepted_states[-1] if self.accepted_states else None
+
+
+def recover_joined_motion(motion, propose, evaluate, qualify, *, initial_parameters,
+                          max_steps, max_evaluations, timeout_seconds,
+                          armijo_coefficient=1e-4):
+    """Advance explicit corrected poses while retaining the last accepted state.
+
+    This experimental callback driver neither constructs a native objective nor
+    chooses an optimizer. ``propose(state)`` returns complete new parameters;
+    ``qualify(points)`` must return True for the caller's finite chemical gates.
+    ``evaluate(points)`` returns target, full ordered Cartesian gradient (N by 3),
+    submitted_points and scored_points. Both coordinate arrays must equal the
+    corrected motion EXACTLY, and every evaluation is repeated before acceptance.
+    Configure the motion in the actual native scoring frame. A round-trip which
+    changes its coordinates refuses; closeness cannot authenticate a stale score.
+
+    The caller owns source/identity/frame authentication, force/image accumulation,
+    process deadlines, native state restoration and persistence. In particular a
+    native callback must report the coordinates it actually scored, not echo the
+    request as a substitute for observing them. This driver cannot inspect an
+    opaque native manager. NativeMaskedObjective admission is unchanged.
+
+    JoinCorrectedMotion owns stage/original limits. The sufficient-decrease test
+    uses its pullback at the last accepted pose dotted with the actual returned
+    parameter change; proposer-supplied slopes are never trusted. The caller's
+    qualifier must check the additional finite geometry, e.g. signs and angles.
+    Failed/budget-limited trials never replace the last accepted state. No step
+    limit or stopped proposal means convergence, chemical acceptance or adoption.
+
+    Callback attempts (including exceptions) consume the score budget. Two calls
+    are reserved per complete evaluation. The deadline is checked before/after
+    callbacks, not a preemptive timeout for a blocked external process. Interrupts
+    propagate; durable crash recovery is deliberately outside this in-memory API.
+    """
+    from .topostitch_partitioned_motion import JoinCorrectedMotion
+    from .topostitch_transport import _vector
+    if (not isinstance(motion, JoinCorrectedMotion)
+            or not all(callable(f) for f in (propose, evaluate, qualify))):
+        raise ValueError('Require corrected motion and explicit proposal, score and qualification callbacks')
+    for value, lower, upper in ((max_steps,1,100),(max_evaluations,2,100000)):
+        if type(value) is not int or not lower <= value <= upper:
+            raise ValueError('Invalid bounded recovery iteration/evaluation limit')
+    if (type(timeout_seconds) not in (int,float) or not math.isfinite(timeout_seconds)
+            or not 0 < timeout_seconds <= 86400):
+        raise ValueError('Require a finite recovery deadline within one day')
+    if (type(armijo_coefficient) not in (int,float) or not math.isfinite(armijo_coefficient)
+            or not 0 < armijo_coefficient < 1):
+        raise ValueError('Require a sufficient-decrease coefficient between zero and one')
+    initial=motion.motion.parameters(initial_parameters)
+    started=time.monotonic();calls=0;accepted=[];attempts=[];error=None
+    class Deadline(RuntimeError):pass
+    class EvaluationLimit(RuntimeError):pass
+    def deadline():
+        if time.monotonic()-started >= timeout_seconds:
+            raise Deadline('Recovery deadline exceeded')
+    def points_and_qualification(parameters):
+        deadline();points=motion.points(parameters)
+        valid=qualify(points);deadline()
+        if valid is not True:
+            raise ValueError('Finite geometry qualification must return True')
+        return points
+    def coordinates(value):
+        if not isinstance(value,(tuple,list)) or len(value)!=len(motion.original_mask.reference):
+            raise ValueError('Require complete ordered Cartesian coordinates/gradient')
+        return tuple(_vector(row) for row in value)
+    def checked(parameters,points):
+        nonlocal calls
+        if calls+2>max_evaluations:
+            raise EvaluationLimit('Two score calls required for exact replay')
+        records=[]
+        for _ in range(2):
+            deadline();calls+=1
+            row=evaluate(points);deadline()
+            if not isinstance(row,dict):raise ValueError('Require an explicit score record')
+            submitted=coordinates(row['submitted_points']);scored=coordinates(row['scored_points'])
+            gradient=coordinates(row['gradient']);target=row['target']
+            if (type(target) not in (int,float) or not math.isfinite(target)
+                    or submitted!=points or scored!=points):
+                raise ValueError('Require finite score on the exact submitted and actual scored pose')
+            records.append(MotionRecoveryState(parameters,submitted,scored,float(target),gradient))
+        if records[0]!=records[1]:raise ValueError('Score or full gradient changed on exact replay')
+        return records[0]
+    status='FAILED_INITIAL'
+    try:
+        points=points_and_qualification(initial)
+        accepted.append(checked(initial,points))
+        status='STEP_LIMIT'
+        for _ in range(max_steps):
+            parameters=None;prediction=None;candidate=None
+            try:
+                deadline()
+                if calls+2>max_evaluations:raise EvaluationLimit('No complete trial/replay budget remains')
+                last=accepted[-1]
+                parameters=motion.motion.parameters(propose(last));deadline()
+                points=points_and_qualification(parameters)
+                pulled=motion.pullback(last.parameters,last.gradient)
+                prediction=math.fsum(g*(b-a) for g,a,b in zip(pulled,last.parameters,parameters))
+                if not math.isfinite(prediction):raise ValueError('Nonfinite actual-step prediction')
+                if prediction>=0:
+                    attempts.append(MotionRecoveryAttempt(parameters,prediction,None,False))
+                    status='NO_DESCENT';break
+                candidate=checked(parameters,points)
+                threshold=last.target+armijo_coefficient*prediction
+                if not math.isfinite(threshold):raise ValueError('Nonfinite sufficient-decrease threshold')
+                good=candidate.target<last.target and candidate.target<=threshold
+                attempts.append(MotionRecoveryAttempt(parameters,prediction,candidate,good))
+                if not good:status='NO_SUFFICIENT_DECREASE';break
+                accepted.append(candidate)
+            except Exception as exc:
+                attempts.append(MotionRecoveryAttempt(parameters,prediction,candidate,False,
+                    type(exc).__name__+': '+str(exc)))
+                raise
+    except Deadline as exc:
+        status='TIME_LIMIT';error=str(exc)
+    except EvaluationLimit as exc:
+        status='EVALUATION_LIMIT';error=str(exc)
+    except Exception as exc:
+        status='FAILED_TRIAL_RETAINED_LAST_ACCEPTED' if accepted else 'FAILED_INITIAL'
+        error=type(exc).__name__+': '+str(exc)
+    return MotionRecoveryResult(status,tuple(accepted),tuple(attempts),calls,error)

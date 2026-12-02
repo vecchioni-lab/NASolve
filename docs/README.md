@@ -12,6 +12,13 @@ to check support for a particular modification. [Chemistry capability table](cif
 
 ## What's current?
 
+- **W364 reusable recovery driver:** joined-motion recovery now retains the last
+  accepted model across proposal/score/budget failure, with exact scored-pose and
+  complete-gradient checks. Source and installed affected panels pass 283 tests;
+  saved W360/W363 failure/success cases cross the interface in their original
+  scoring runtime. No new native evaluation or ordinary admission.
+  [Behavior, methods and limits](topostitch-preview.md#retain-the-last-accepted-joined-model-w364).
+
 - **W349–W350 bounded finite joins:** installed coordinate arithmetic retains a
   disjoint join while both ends move or one end stays held, with analytic force
   transport. The composition checks both stage and original movement caps after

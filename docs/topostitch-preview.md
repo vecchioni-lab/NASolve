@@ -240,14 +240,71 @@ accepted native pose, target and gradient.
 This is scoped geometry recovery, not a general repair or diffraction result.
 Three local angle proxies remain above nominal 3, and packing/stacking costs
 remain part of the review. Preserving selected lengths alone does not guarantee
-ring geometry, periodic closure or density support. The repeated consumer is
-still a private scientific method; the installed API remains the coordinate
-map/pullback described above. Existing native admission stays protected, with
-no CLI, dependency or artifact-schema change. Promotion must preserve source and
-actual-scored-frame witnesses, complete gradients, finite limits, call budgets
-and last-valid retention through the existing owners.
+ring geometry, periodic closure or density support. The direction/restoration method and native process adapter remain private
+scientific methods. W364 additionally installs the callback-driven acceptance
+loop described below, without changing ordinary native admission, dependencies,
+CLI or persisted artifact schemas. Its source/frame/chemistry authority remains
+with the existing caller.
 [Arithmetic evidence](topostitch-periodic.md#w353--carry-independent-sugar-endpoints-with-rigid-base-anchors) ·
 [Bounded native consumer](topostitch-periodic.md#w363--complete-five-bounded-native-recovery-steps).
+
+## Retain the last accepted joined model (W364)
+
+**Purpose and behavior.** During backbone accommodation, a failed next move must
+not lose the best *accepted* molecule or silently substitute an unscored proposal.
+`topostitch_trial.recover_joined_motion` provides that in-memory control for an
+explicit `JoinCorrectedMotion`. The caller chooses the movement and supplies its
+chemical checks and full geometry evaluation; the driver accepts only a bounded,
+qualified pose with an exactly replayed score/gradient and sufficient decrease.
+An evaluated but rejected trial remains distinct from the last accepted model.
+
+**Methods.** At the last accepted coordinates, pull the complete Cartesian
+native gradient through the join correction and partition map. Dot that gradient
+with the returned parameter change, after proposal restoration, to predict local
+change. Check the corrected model against both movement masks and the caller's
+finite chemical gates before scoring. Read the actual score twice, with complete
+ordered Cartesian gradients, and require exact agreement. The score must decrease
+strictly and meet the declared Armijo threshold (default coefficient 1e-4).
+These checks do not infer a direction or replace SciPy/Phenix optimization.
+
+The API takes `motion`, `propose(state)`, `evaluate(points)`, `qualify(points)`,
+`initial_parameters`, `max_steps`, `max_evaluations`, `timeout_seconds` and optional
+`armijo_coefficient`. Proposals return the complete parameter vector only.
+Qualification returns literal `True`. A score record supplies `target`,
+`gradient` (N-by-3), `submitted_points` and `scored_points`. Both coordinate arrays
+must exactly match the declared corrected motion, which must be bound in the
+actual native scoring frame. Record the outer source/host frame separately.
+A nearby or round-tripped pose cannot inherit an exact receipt: rebuild the
+proper frame binding and obtain the appropriate evaluation instead.
+
+The returned frozen `MotionRecoveryResult` contains frozen accepted states and
+attempts, callback count, explicit status/error and `last_accepted`. Parameters,
+submitted/scored arrays and gradients are copied to immutable tuples. Failed
+callbacks spend budget; two score calls must fit before a trial starts. A failure
+retains the same last accepted state. Deadline checks surround callbacks but do
+not interrupt a blocked external process. Interrupts propagate. The existing
+native owner must restore manager/scattering/packing state even on failure.
+These Python records are not a new persisted receipt or restart schema.
+
+**Evidence and pipeline role.** Thirty-one focused regressions cover valid
+advances, actual-step prediction, original-cap refusal, stale coordinates,
+complete-gradient replay, mutable callback results, chemistry refusal, budget/
+deadline failure and interrupts. Source and relocated-installed affected panels
+each pass 283 tests. Saved W360 reproduces one accepted move followed by its
+geometric-budget failure with the exact last state; W363 reproduces five accepted
+moves. These are saved-score reads, not fresh Phenix evaluations. Their original
+Python 3.11 runtime reproduces the exact coordinates; a Python 3.12 replay detects
+up to 3.55e-15 Å discrepancy and refuses before score reuse. That first mismatch
+is retained. No tolerance or reference re-anchoring was introduced.
+
+**Limits.** The callback is trusted to report coordinates actually scored; the
+driver cannot inspect an opaque native manager. Source/identity authentication,
+crystal image forces, native restoration, chemistry, derivative qualification,
+optimizer convergence, persistence and ordinary adoption remain separate.
+The private W362 rank-91/epsilon/sugar proposal is not a general installed
+optimizer. This interface makes bounded recovery reusable without claiming a
+new structural fit, density improvement, larger-movement result or crash recovery.
+[Exact scope and validation](topostitch-periodic.md#w364--install-bounded-recovery-with-exact-last-state-retention).
 
 ## Release the two endpoint bases (W297)
 
