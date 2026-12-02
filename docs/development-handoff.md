@@ -61,30 +61,38 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W349 reusable finite-join arithmetic complete:** the installed experimental
-Python API now retains an explicitly declared disjoint join while its two flexible
-ends move their midpoint, or while one end moves around the other held endpoint.
-It includes the analytic gradient pullback; shared endpoints, collapse and changed
-held endpoints refuse. This promotes Hazel's pinned private construction without
-altering that code, metal policy, the W347 package or ordinary native admission.
-Physical caps must be rechecked after correction; adjacent angles and chemical
-acceptance remain separate.
+**W349–W350 shared movement composition complete:** the installed experimental
+Python API retains explicitly declared disjoint joins while two flexible ends
+move their midpoint, or one end moves around a held endpoint. The composition
+now checks both the current stage allowance and the original physical movement
+limit after correction. Re-anchoring cannot grant more total movement. Analytic
+force transport and original-length binding are included. This promotes and
+composes the qualified arithmetic without replacing Alder's frozen consumers.
 
-The affected source and relocated-wheel panels each pass **263 tests**; smoke
+For example, restoring a 2 Å join can turn an allowed 1.000 Å proposal into a
+1.035 Å actual move; the corrected-pose check refuses a 1 Å cap. Raw construction
+may exceed the original cap only if it fits the stage envelope and corrects back
+inside the original cap; only corrected coordinates are returned for scoring.
+This differs from stricter private adapters and needs explicit consumer review.
+
+The affected source and relocated-wheel panels each pass **275 tests**; smoke
 passes **165 tests and 8 subtests**. All 410 package files match the snapshot and
-five installed TopoStitch entry points open their help. Eight saved A01 poses
-match the private construction to floating-point precision. No native run or full
-suite was repeated. The last full-tested revision remains `42a0d43`; full
-regression is still required before integration.
-[API and method](topostitch-preview.md#retain-disjoint-join-lengths-during-finite-movement-w349) ·
-[Evidence](topostitch-periodic.md#w349--install-finite-disjoint-join-correction-without-native-admission).
+five installed TopoStitch entry points open their help. W349's eight saved A01
+poses already matched the private construction to floating-point precision;
+that evidence was reused. No native run or full suite was repeated. Tested code:
+`da38b65934b17f4f07f65e7a7d1d5dbe4ff411c3`. The last full-tested revision remains
+`42a0d43`; full regression is still required before integration.
+[API and physical example](topostitch-preview.md#keep-corrected-joins-inside-the-original-movement-allowance-w350) ·
+[Evidence](topostitch-periodic.md#w350--retain-the-original-physical-limit-after-join-correction).
 
-**Next shared-code gate:** review a source-bound composition with original physical
-caps and explicit actual-native receipts; do not silently replace frozen Alder
-packages. Moving rigid-core attachments and overlapping joins remain unsupported
-by this disjoint fixed-end primitive. Keep the separate matched scientific control
-below with Hazel/Rowan. No fresh native comparison is authorized by arithmetic
-installation alone.
+**Next shared-code gate:** review the existing native adapter/requested-versus-
+scored-pose witnesses against this explicit corrected-coordinate composition,
+including its raw-versus-corrected cap semantics, before changing any consumer.
+Bind original/source identity and preserve native refusal and accepted-state
+recovery. Do not replace frozen packages or rerun old derivative assays merely
+because the arithmetic is now installed. Moving rigid-core attachments and
+shared-endpoint joins remain unsupported. The matched scientific comparison
+below stays with Hazel/Rowan; no fresh native run follows from installation alone.
 
 **W348 joint native-motion closeout complete:** Hazel's bounded A01 assay takes
 10 accepted steps in 20 gradient-target evaluations plus two scalar replays.
@@ -142,8 +150,8 @@ No Pine/Willow merge prerequisite was found for a small pilot on main `bbe2cc60`
 [Input limits and prior Ginkgo work](campaign-model-roadmap.md#pilot-readiness-audit--1-december-2026).
 Hazel owns the completed native producer; Linden owns its separate consumer
 review and shared type boundary. The next comparison remains a plan.
-Runtime now adds W349 arithmetic after full-tested `42a0d43`; no native job is active.
-Today's shared **5% weekly usage floor** remains in force.
+Runtime now adds W349–W350 arithmetic after full-tested `42a0d43`; no native job is active.
+Rowan coordinates the next native or integration window.
 
 **W338 receiving complete:** the existing manual import creates an unselected
 `REVIEW` child beneath genuine W304 `refine-004`. All 862 identities and every

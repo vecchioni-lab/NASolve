@@ -19006,3 +19006,69 @@ No frozen Alder consumer is silently redirected to the new implementation.
 The tested arithmetic revision is `a4cb4f6467f36395cc02706d3779d5404ec086bb`. The roadmap regression
 passes **8 tests in0.06 s**; its synchronized16-job audit and `git diff --check`
 pass. This focused qualification does not replace the stated full-suite gate.
+
+
+## W350 — Retain the original physical limit after join correction
+
+**Behavior before/after:** W349 supplied length correction and its derivative,
+but callers had to compose and recheck physical limits themselves. The installed
+`JoinCorrectedMotion` now combines an explicit partition, disjoint correction and
+original coordinate mask. Both raw and corrected poses obey the stage envelope;
+the corrected returned pose also obeys the original mask. Re-anchoring cannot
+reset that original limit. See the [physical example and methods](topostitch-preview.md#keep-corrected-joins-inside-the-original-movement-allowance-w350):
+a raw 1.000 Å move becomes 1.035 Å after length restoration and must be refused
+under a 1 Å limit. A separate two-step example prevents cumulative escape.
+
+**Prior work and scope:** reuse W349's saved A1288 equivalence, W341–W345's original
+physical-bound analysis, and W346–W348's native witnesses. No native experiment or
+producer derivative assay was repeated. This composition intentionally judges the
+original cap on corrected coordinates; a raw proposal can lie outside that cap
+if correction returns it inside. It must still fit the stage envelope. Older
+private adapters may refuse that raw proposal, so this is not a drop-in replacement
+or permission to redirect frozen Alder consumers. Source/model authentication,
+actual scored-coordinate witnessing and chemical acceptance stay separate.
+
+**Changed files:** `src/nasolve/topostitch_partitioned_motion.py`, its existing
+regression module, the API descriptor, changelog and maintained handoff/roadmap.
+No artifact schema, CLI, dependency, native worker or migration change. The tested
+code revision is `da38b65934b17f4f07f65e7a7d1d5dbe4ff411c3`.
+
+**Validation:** the new API regression failed with an absent-class import before
+the change. Twelve additional cases now pass, covering final stage/original caps,
+re-anchoring, context mismatches, analytic finite differences through 18 mixed
+parameters and unchanged ordinary native refusal. The affected source panel
+passes **275 tests in 1.23 s**; the relocated installed panel passes **275 tests
+in 1.08 s**. The clean wheel's 410 package files match the tested source snapshot,
+its original build/install paths are absent, and all five installed TopoStitch
+commands open `--help`. Wheel SHA-256:
+`ed5094db26e584e401434c23fb92a541ded87e0162d7c7e0ca3efd3c2747fbe0`.
+The existing smoke profile passes **165 tests and 8 subtests in 9.25 s**.
+
+Exact source command, from Willow:
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src /private/tmp/linden-w349/env/bin/python
+-m pytest -q -p no:cacheprovider tests/test_topostitch_partitioned_motion.py
+tests/test_topostitch_mask.py tests/test_topostitch_transport.py
+tests/test_topostitch_trial.py --basetemp=/private/tmp/linden-w350-source-tests
+--junitxml=/private/tmp/linden-w350/affected-tests-recheck.xml`.
+Smoke: `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src NASolve/.venv/bin/python
+scripts/run_tests.py smoke --junitxml=/private/tmp/linden-w350/smoke.xml`, using
+the declared everyday NASolve checkout anchor. Installation runner:
+NASolve-anchored `branch-artifacts/willow/runners/w350_package_check.py`.
+Interpreter paths are historical execution provenance; environments match W349.
+No Phenix execution occurred. The initial source run encountered 32 fixture setup
+errors because its explicit temporary parent did not exist; an independent
+existing-parent path resolved this, with no assertion failures or code changes.
+Both XML records are retained in the local evidence folder.
+
+**Remaining gates:** installed arithmetic does not establish native consumer
+admission, moving rigid anchors, overlapping joins, angle/chirality/stacking
+recovery, density support or general connection closure. Review the native
+request/scored-pose boundary and cap semantics before a consumer transition;
+Hazel/Rowan own the matched Cartesian/intact-core scientific comparison. The last
+full-tested revision remains `42a0d43f40ce24fef28c75f8625c34be8f08c5d4`; the
+unfiltered regression belongs to branch integration, not this focused checkpoint.
+Scientific inputs, local test receipts, runners and wheel stay outside Git;
+source, tests and documentation are committed. No new coordinates are delivered.
+
+The roadmap regression passes **8 tests in 0.10 s**; the synchronized 16-job
+audit and `git diff --check` pass. These are focused checks, not full integration.

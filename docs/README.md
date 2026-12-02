@@ -12,11 +12,13 @@ to check support for a particular modification. [Chemistry capability table](cif
 
 ## What's current?
 
-- **W349 finite joins:** installed coordinate arithmetic can keep a disjoint
-  join length while both ends move or one end is held. Analytic gradients,
-  refusal rules and corrected-pose cap checks are documented; ordinary native
-  admission is unchanged. Source/installed panels each pass263 tests; smoke
-  passes165 plus8 subtests. [API and limits](topostitch-preview.md#retain-disjoint-join-lengths-during-finite-movement-w349).
+- **W349–W350 bounded finite joins:** installed coordinate arithmetic retains a
+  disjoint join while both ends move or one end stays held, with analytic force
+  transport. The composition checks both stage and original movement caps after
+  correction; re-anchoring cannot reset the original allowance. Source and
+  installed panels each pass 275 tests; smoke passes 165 plus 8 subtests.
+  Ordinary native admission is unchanged.
+  [API and physical example](topostitch-preview.md#keep-corrected-joins-inside-the-original-movement-allowance-w350).
 
 - **W337 installed compatibility:** published main `c438d8a` is integrated.
   The combined full suite passes 15,083 tests and 330 subtests, with 18 scoped
@@ -76,8 +78,8 @@ to check support for a particular modification. [Chemistry capability table](cif
 - **W341 movement limits:** saved forces reveal restrictive parameter boxes
   inside the actual atom-motion cap. W342 exact-radius arithmetic
   and callback-refusal controls pass; W344 now proves one restored fake-objective
-  step preserving rigid cores and the original physical cap. W348 consumes a separate bounded A01 native iteration; W349 installs its
-  disjoint-join arithmetic. General Willow recovery remains open.
+  step preserving rigid cores and the original physical cap. W348 consumes a separate bounded A01 native iteration; W349–W350 install its
+  disjoint-join arithmetic and original-cap composition. General Willow recovery remains open.
   [Audit and limits](topostitch-periodic.md#w341--distinguish-parameter-limits-from-the-atom-motion-limit).
 - **Connection-scheme inspection:** W321 detects cross-edge atom-image aliases
   in an explicitly chosen set. Physical molecular identity and selection remain
