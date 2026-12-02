@@ -20,6 +20,12 @@ to check support for a particular modification. [Chemistry capability table](cif
   Ordinary native admission is unchanged.
   [API and physical example](topostitch-preview.md#keep-corrected-joins-inside-the-original-movement-allowance-w350).
 
+- **W351 scored-pose trace:** all 20 saved A01 evaluations bind their request,
+  actual scored pose and forces correctly. Shared arithmetic agrees to floating
+  precision; exact receipts cannot be transferred to numerically equivalent
+  coordinate arrays. No runtime fix or native admission change.
+  [Trace and remaining gate](topostitch-periodic.md#w351--trace-shared-motion-through-the-saved-native-scored-pose).
+
 - **W337 installed compatibility:** published main `c438d8a` is integrated.
   The combined full suite passes 15,083 tests and 330 subtests, with 18 scoped
   skips. Affected source/relocated-installed panels each pass 1,076 tests;

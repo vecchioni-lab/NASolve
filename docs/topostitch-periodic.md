@@ -19072,3 +19072,70 @@ source, tests and documentation are committed. No new coordinates are delivered.
 
 The roadmap regression passes **8 tests in 0.10 s**; the synchronized 16-job
 audit and `git diff --check` pass. These are focused checks, not full integration.
+
+
+## W351 — Trace shared motion through the saved native scored pose
+
+**Question and verified stop:** after W350, can the shared correction reconstruct
+the coordinates and forces used by the qualified saved caller, and does that
+caller score the pose it witnesses? All **20 saved A01 evaluations** pass the
+trace. No substantive coordinate, gradient, cap or receipt mismatch was found;
+no runtime fix or admission change is warranted by this example.
+
+**Actual call chain:** A1320 constructs the selected partition and A1291 disjoint
+correction; its domain checks the request and reserve. A1273 binds that request
+to one A1274 target attempt. A1274 places moving atoms into Phenix fractional
+storage, preserving held fractional sites. A1253 witnesses requested, fractional
+and actual Cartesian coordinates and checks the actual original cap; A1274 also
+checks the reserve before scoring. The native target then runs with the declared
+mobile gradient indices. A second witness must equal the first. A1273 binds the
+returned score/gradient and post-target coordinate hash, reconstructs actual
+coordinates and evaluates geometry on those coordinates. A1317 uses actual poses
+for accepted-step displacement and retains the last eligible accepted state.
+The trace reads the checksum-pinned implementations that produced this example.
+It does not infer a newer native runtime from their continued presence on disk.
+
+**Independent shared composition check:** construct W350 from the saved original
+and selected references, explicit cores/flexible indices and eight retained
+lengths. Feed each recorded 192-parameter request through `points`; expand its
+240 native Cartesian gradient values into the declared 859-atom frame and pass
+those through `pullback`. All 20 reconstructed requests agree with the private
+caller within **3.6e-15 Å per component**, and pulled-back gradients within
+**3.5e-18**. Recorded Cartesian-to-fractional storage changes requested versus
+actual coordinates by at most **3.7e-15 Å**. These are arithmetic comparisons,
+not experimental precision. The greatest actual displacement from the original
+is **1.0781 Å**, inside the **1.499 Å reserve / 1.5 Å cap**. Held sites, request,
+fractional and actual hashes, pre/post witnesses, gradient order and native state
+restoration all agree with their saved receipts. W348's 216 producer checks and
+native target evaluations were reused, not rerun.
+
+**The remaining boundary matters:** only **1 of 20** newly reconstructed coordinate
+arrays has the exact original request hash. Floating-point equivalence does not
+transfer a native receipt to another array. The saved witnesses remain evidence
+for the private caller only. A future shared native consumer must obtain fresh
+requested/stored/scored witnesses from its own actual calls, preserve original
+and reserve checks, and explicitly choose raw-versus-corrected cap semantics.
+Do not round coordinates or weaken hash checks to reuse the historical receipts.
+The ordinary `NativeMaskedObjective.evaluate_motion` still admits only its
+existing exact-mask `TaperedMotion`; no partitioned/corrected admission was added.
+
+**Evidence and reproducibility:** the local runner is NASolve-anchored
+`branch-artifacts/willow/runners/w351_scored_pose_trace.py`; it checks 13 anchored
+source references, rooted in the previously qualified W348 receipt, and writes
+`branch-artifacts/willow/w351-scored-pose-trace/validation.json`. Command:
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=NASolve-linden/src
+/private/tmp/linden-w349/env/bin/python
+NASolve/branch-artifacts/willow/runners/w351_scored_pose_trace.py`, with NASolve and
+NASolve-linden explicitly declared checkout anchors. Runtime is unchanged at
+`da38b65934b17f4f07f65e7a7d1d5dbe4ff411c3`. No native imports/calls, new models,
+refinement, source-test reruns, full regression or scientific acceptance.
+The 859/80/192 A01 example remains distinct from Willow's 862/73/105 model.
+
+This is a docs/evidence checkpoint: maintained handoff, roadmap and methods trace
+change; no schema, compatibility or migration impact. Saved scientific arrays,
+runner and receipt stay local. The next bounded decision is native consumer
+qualification with fresh receipts, coordinated with Rowan/Hazel; the existing
+scoring machinery should be reused. Full regression remains an integration gate.
+
+Documentation validation: **8 roadmap tests pass in 0.07 s**; the 16-job
+structure/reference/synchronization audit and `git diff --check` pass.

@@ -85,14 +85,24 @@ that evidence was reused. No native run or full suite was repeated. Tested code:
 [API and physical example](topostitch-preview.md#keep-corrected-joins-inside-the-original-movement-allowance-w350) ·
 [Evidence](topostitch-periodic.md#w350--retain-the-original-physical-limit-after-join-correction).
 
-**Next shared-code gate:** review the existing native adapter/requested-versus-
-scored-pose witnesses against this explicit corrected-coordinate composition,
-including its raw-versus-corrected cap semantics, before changing any consumer.
-Bind original/source identity and preserve native refusal and accepted-state
-recovery. Do not replace frozen packages or rerun old derivative assays merely
+**W351 caller-to-scored-pose trace complete — verified stop:** the shared W350
+composition reproduces all 20 saved A01 requests and pulled-back forces to
+floating-point precision. Exact saved request/fractional/actual hashes, pre/post
+native witnesses, gradient ordering and restoration bind correctly. Maximum
+actual movement is **1.0781 Å**, inside the **1.499 Å reserve / 1.5 Å cap**.
+No substantive discrepancy was found and no runtime fix was made.
+[Trace and evidence](topostitch-periodic.md#w351--trace-shared-motion-through-the-saved-native-scored-pose).
+
+**Next shared-code gate:** qualify a future consumer with fresh actual-native
+receipts from the shared composition, retaining the existing scoring machinery,
+source identity, gradient order, original/reserve checks and accepted-state
+recovery. Only 1/20 numerically equivalent reconstructed arrays has the old exact
+request hash: never inherit an old receipt or weaken hashing to hide roundoff.
+Choose raw-versus-corrected cap semantics explicitly before consumer transition.
+Do not replace frozen packages or repeat qualified derivative assays merely
 because the arithmetic is now installed. Moving rigid-core attachments and
 shared-endpoint joins remain unsupported. The matched scientific comparison
-below stays with Hazel/Rowan; no fresh native run follows from installation alone.
+below stays with Hazel/Rowan; no fresh native run follows from this trace alone.
 
 **W348 joint native-motion closeout complete:** Hazel's bounded A01 assay takes
 10 accepted steps in 20 gradient-target evaluations plus two scalar replays.
