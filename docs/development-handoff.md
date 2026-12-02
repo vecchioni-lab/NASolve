@@ -127,13 +127,19 @@ but raises donor sugar angle115.70896→116.00685°, above the115.70897° goal.
 The new map has rank91/nullity14, not an invertible105-dimensional metric.
 [Exact audit](topostitch-periodic.md#w355--recheck-recovery-feasibility-after-changing-the-attachment-map).
 
-**Next W356 — bounded geometric feasibility restoration:** start from that
-projected point, retain epsilon/14 lengths/rigid cores/held sites and source
-sugar-angle goal, with0.09899 Å inward reserve inside unchanged0.099/0.1 Å limits.
-Find one nearby feasible initialization with a predeclared arithmetic budget;
-no native target or density fitting. Failure is a legitimate stop. Any feasible
-result needs fresh native observation before recovery/acceptance; ordinary
-admission and matched refinement remain separate.
+**W356 feasible initialization recovered:** one bounded geometric solve restores
+the donor sugar angle to **115.70887°**, retains the **+5° epsilon** change and all
+14 attachment lengths, and stays within **0.09899 Å** original movement. All
+42 rigid-core/789 held atoms and12 sugar signs remain. Three iterations,551
+arithmetic coordinate evaluations and64 cold checks; zero native calls.
+The largest additional recovery move is0.004106 Å. This closes compatibility of
+these geometric constraints, not native target or diffraction improvement.
+[Evidence](topostitch-periodic.md#w356--restore-sugar-feasibility-with-exact-attachments).
+
+**Next W357 — fresh native observation:** score this exact feasible initialization
+in the frozen two-connection context, with candidate replay, full chemical/packing
+readback and source restoration. Reuse W354 derivative qualification; no repeated
+105-parameter panel, new fit, ordinary admission or matched refinement yet.
 
 **W348 joint native-motion closeout complete:** Hazel's bounded A01 assay takes
 10 accepted steps in 20 gradient-target evaluations plus two scalar replays.

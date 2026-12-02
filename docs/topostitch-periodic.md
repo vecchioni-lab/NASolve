@@ -19388,3 +19388,51 @@ source sugar-angle goal. Use an inward0.09899 Å reserve margin within the uncha
 score or fitting density. Bound calls/iterations before execution; if it fails,
 preserve that result without widening the window or relaxing constraints. A
 feasible returned pose would still need its own native geometry observation.
+
+
+## W356 — Restore sugar feasibility with exact attachments
+
+**Feasible initialization, 2 December 2026.** W355 proved that the old W336
+return loses its sugar-angle goal when the new attachment map is applied. One
+predeclared SLSQP solve now minimizes Cartesian departure from that projected
+point in its91-dimensional resolved tangent chart. The constraints retain the
+chosen epsilon, source sugar-angle goal, all14 attachment lengths, rigid cores,
+held atoms, and an inward0.09899 Å reserve within the unchanged0.099 Å reserve /
+0.1 Å physical cap. The chart radius is0.03 Å. Budgets were50 iterations,
+12,000 coordinate evaluations,200 objective calls and120 seconds, with no restart.
+
+It finishes in **3 iterations / 2.04 s**, using551 coordinate evaluations,
+4 objective calls and3 constraint Jacobians. Donor sugar angle recovers
+**116.00685° → 115.70887°** against the source goal115.70897°. Epsilon remains
+**51.26248°**, its5° gain retained. Maximum original displacement is **0.09899 Å**;
+the largest extra recovery move is **0.004106 Å**. All14 original attachment
+lengths agree within1.4e-15 Å,42 rigid-core atoms preserve distances,789 held sites
+are exact, and12 sugar signs remain. A separate saved-coordinate reader passes
+**64 checks**, including exact parameter replay, independent angle/dihedral
+calculation, source hashes, objective and budget readback. A NumPy scalar-type
+setup refusal in that reader was fixed before its completed readback; the solve
+was not repeated.
+
+This is **geometric initialization only**. No native geometry target, diffraction
+score or refinement is evaluated. Unscored arithmetic proposals may leave the
+reserve (observed maximum0.09900035 Å); the returned point separately passes the
+strict original physical mask and inward reserve. This does not permit native
+scoring of infeasible proposals. Sugar-angle recovery to the source value is
+not proof of ideal pucker, complete chemistry or improved structural fit.
+
+NASolve-anchored `branch-artifacts/willow/w356-geometric-restoration/` holds the
+criteria, result, full-precision candidate and cold check. Runners are
+`branch-artifacts/willow/runners/w356_restore_geometry.py` and
+`w356_cold_review.py`; each completed with
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/linden-w354-deps:/private/tmp/linden-w353/relocated/installed OPENBLAS_NUM_THREADS=1 /private/tmp/linden-w349/env/bin/python`
+followed by its explicit runner path. Installed runtime remains
+`6ed0e427c5732045b99ff3622ca67ddd64be5322`, NumPy2.5.5 / SciPy1.18.1.
+These paths record local execution, not portable scientific-run claims.
+Scientific arrays/runners remain ignored; no public runtime/schema changes.
+The full suite remains at integration, last full-tested42a0d43.
+
+**Next:** one fresh native observation of this exact candidate with both existing
+registered crystal connections, target/gradient replay, chemical/packing readback
+and restoration. Reuse W354's derivative qualification; do not infer a native
+score from W336/W354 receipts or repeat the full derivative panel. Matched
+restrained refinement and maps remain later scientific acceptance gates.

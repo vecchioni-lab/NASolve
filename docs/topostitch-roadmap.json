@@ -250,7 +250,8 @@
         "W352 obtains three fresh A01 native receipts for installed W350: selected, prior moved pose and exact replay. Native scores/Cartesian gradients match saved values, original/reserve and retained geometry checks pass, and native state restores. No new fit or ordinary admission.",
         "W353 adds independent flexible endpoints around carried/repeated rigid-core anchors with accumulated analytic forces. Source/installed 289-test panels and pinned Willow 14-attachment check pass; original caps, rigid/fixed sites and five-degree epsilon gain retained. No native repair claim.",
         "W354 qualifies all 105 carried-anchor parameters at two native finite-difference scales with both registered crystal connections: 210 pass, 432 complete gradients, 550 cold checks. Fourteen lengths, held sites, rigid cores and native restoration pass; donor sugar angle remains118.18deg/3.51sigma, so no repair acceptance.",
-        "W355 finds that correcting W336 attachments preserves original radius/epsilon but raises donor sugar angle to116.00685deg, above115.70897deg goal. New Cartesian metric rank91/nullity14 is stable. Old warm-start feasibility/native receipt does not transfer; no new native work."
+        "W355 finds that correcting W336 attachments preserves original radius/epsilon but raises donor sugar angle to116.00685deg, above115.70897deg goal. New Cartesian metric rank91/nullity14 is stable. Old warm-start feasibility/native receipt does not transfer; no new native work.",
+        "W356 restores donor sugar angle to115.70887deg while retaining +5deg epsilon,14 lengths,42 rigid and789 held atoms. Max original move0.09899 A. One geometric SLSQP solve,3 iterations,551 coordinate evaluations,64 cold checks; zero native calls."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -258,7 +259,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "W356: one bounded pure geometric feasibility restoration near the projected W336 point, retaining epsilon,14 lengths,rigid/held sites and source sugar-angle goal, with inward0.09899 A reserve. Predeclare arithmetic budgets; preserve failure without weakening constraints. A feasible result still needs fresh native observation.",
+      "next_action": "W357: observe the exact W356 feasible initialization in the frozen two-connection native context. Reuse W354 force qualification; obtain fresh candidate target/gradient, exact replay and packing/chemical readback with bounded calls. No new fit or ordinary admission.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -393,14 +394,15 @@
         "E_SHARED_COMPOSITION_FRESH_NATIVE",
         "E_CARRIED_SUGAR_ANCHOR_ARITHMETIC",
         "E_CARRIED_ANCHOR_NATIVE_DERIVATIVES",
-        "E_CARRIED_RECOVERY_FEASIBILITY"
+        "E_CARRIED_RECOVERY_FEASIBILITY",
+        "E_CARRIED_GEOMETRIC_RESTORATION"
       ],
       "last_audit": {
         "date": "2026-12-02",
-        "human_update": 355,
+        "human_update": 356,
         "code_commit": "6ed0e427c5732045b99ff3622ca67ddd64be5322",
         "reviewer": "Linden",
-        "scope": "Old warm start loses sugar-goal feasibility; rank91/nullity14 established without native calls"
+        "scope": "Feasible carried-attachment initialization recovered; no native or scientific acceptance"
       }
     },
     {
@@ -11809,6 +11811,41 @@
           "size": 3937
         }
       ]
+    },
+    "E_CARRIED_GEOMETRIC_RESTORATION": {
+      "kind": "Bounded geometric feasibility restoration",
+      "date": "2026-12-02",
+      "human_update": 356,
+      "code_commit": "6ed0e427c5732045b99ff3622ca67ddd64be5322",
+      "reference": "docs/topostitch-periodic.md#w356--restore-sugar-feasibility-with-exact-attachments",
+      "result": "W356 restores donor sugar angle to115.70887deg while retaining +5deg epsilon,14 lengths,42 rigid and789 held atoms. Max original move0.09899 A. One geometric SLSQP solve,3 iterations,551 coordinate evaluations,64 cold checks; zero native calls.",
+      "limitation": "Feasible initialization only; complete native geometry, packing, diffraction and restrained recovery remain unqualified for these new coordinates.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w356-geometric-restoration/criteria.json",
+          "sha256": "250dd95271b6856b1c183ddbe8095b3a08af2086c0f59563fc2520801ca79a6d",
+          "size": 1552
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w356-geometric-restoration/result.json",
+          "sha256": "5b23db787588010f5978cc58ed3742185dc767d07ae46c4207ed4e2f3a4864bb",
+          "size": 3202
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w356-geometric-restoration/candidate.json",
+          "sha256": "79936df53959384f1856832cd7d91daebd99416c39104e9f0f7377e356a16ccf",
+          "size": 100894
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w356-geometric-restoration/cold-check.json",
+          "sha256": "4bfa536258a518b64245a13854be4008f06b21477a2c073e4165865a8cae162e",
+          "size": 3022
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -11990,8 +12027,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 355,
-    "next": 356,
+    "current": 356,
+    "next": 357,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -13929,6 +13966,12 @@
       {
         "number": 355,
         "title": "Check recovery feasibility after attachment correction",
+        "state": "RECORDED",
+        "code_commit": "6ed0e427c5732045b99ff3622ca67ddd64be5322"
+      },
+      {
+        "number": 356,
+        "title": "Restore sugar feasibility with exact attachments",
         "state": "RECORDED",
         "code_commit": "6ed0e427c5732045b99ff3622ca67ddd64be5322"
       }
