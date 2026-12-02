@@ -93,16 +93,26 @@ actual movement is **1.0781 Å**, inside the **1.499 Å reserve / 1.5 Å cap**.
 No substantive discrepancy was found and no runtime fix was made.
 [Trace and evidence](topostitch-periodic.md#w351--trace-shared-motion-through-the-saved-native-scored-pose).
 
-**Next shared-code gate:** qualify a future consumer with fresh actual-native
-receipts from the shared composition, retaining the existing scoring machinery,
-source identity, gradient order, original/reserve checks and accepted-state
-recovery. Only 1/20 numerically equivalent reconstructed arrays has the old exact
-request hash: never inherit an old receipt or weaken hashing to hide roundoff.
-Choose raw-versus-corrected cap semantics explicitly before consumer transition.
-Do not replace frozen packages or repeat qualified derivative assays merely
-because the arithmetic is now installed. Moving rigid-core attachments and
-shared-endpoint joins remain unsupported. The matched scientific comparison
-below stays with Hazel/Rowan; no fresh native run follows from this trace alone.
+**W352 fresh native boundary qualified:** the installed W350 composition now has
+three new exact requested/stored/scored-pose receipts for the A01 selected start,
+previous moved pose and start replay. Native targets and Cartesian gradients
+match their saved controls exactly; state restores, and the moved pose's changed
+request hash has its own receipt. Eight joins, 23 signed centres, 779 held sites
+and 11,170 geometry terms remain. Phenix 2.2.1-6174 completes in 28.09 s; process
+stopped. No new fit, ordinary admission or Willow scientific transfer.
+[Execution and cold review](topostitch-periodic.md#w352--obtain-fresh-native-receipts-for-the-installed-join-composition).
+
+**Next W353 — carried sugar attachments:** pinned W330 has eight C1′–C2′/O4′
+interfaces sharing four C1′ anchors that move with the paired rigid cores, plus
+six independent flexible-to-held phosphate attachments. The current disjoint
+fixed-anchor map correctly refuses that core motion. Qualify independent flexible
+endpoints at preserved distances from explicit carried/repeated anchors, with
+analytic force accumulation into the rigid core and unchanged stage/original
+caps. Preserve the old primitive and ordinary native refusal. This is not yet
+periodic both-flexible O3′–P closure, overlapping flexible constraints, sugar-angle
+recovery or chemical acceptance. Reuse the existing native scoring machinery;
+do not replace frozen packages or repeat qualified assays without a changed gate.
+The matched scientific comparison below remains with Hazel/Rowan.
 
 **W348 joint native-motion closeout complete:** Hazel's bounded A01 assay takes
 10 accepted steps in 20 gradient-target evaluations plus two scalar replays.

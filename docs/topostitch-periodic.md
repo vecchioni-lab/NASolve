@@ -19139,3 +19139,66 @@ scoring machinery should be reused. Full regression remains an integration gate.
 
 Documentation validation: **8 roadmap tests pass in 0.07 s**; the 16-job
 structure/reference/synchronization audit and `git diff --check` pass.
+
+
+## W352 — Obtain fresh native receipts for the installed join composition
+
+**Complete bounded native scoring check, 2 December 2026.** W351's numerical
+agreement did not transfer exact native receipts to the shared arithmetic. W352
+now obtains fresh receipts from the installed W350 composition for the qualified
+A01 selected start, its previously accepted moved pose, and an exact start replay.
+This is three score/gradient evaluations, not a new optimization or repair.
+
+The existing A1274 target and A1253 requested/fractional/actual-coordinate witness
+are reused unchanged. A small private adapter converts their 240-value masked
+Cartesian gradient into the complete 859-atom frame required by W350, then returns
+192 mixed-parameter gradients. The installed motion modules load under a separate
+namespace; ordinary NASolve imports are unchanged. The named Alder worktree at
+`9cabca22d045cc328bbe40b9389cad029e51454e` matches all **1,167 recorded source pins**
+and 13 installed-method pins, replacing the vanished temporary checkout only as
+an explicitly verified source anchor. Frozen Alder methods and evidence remain
+untouched. Raw stage/corrected original semantics are explicit; the native owner
+also checks actual stored coordinates against the original cap and reserve.
+
+**Result:** all three fresh native targets and complete Cartesian gradients match
+the corresponding saved values exactly. Pulled-back parameter gradients differ
+by at most **3.5e-18**. Start replay is exact and all native state restores. The
+moved request has a different exact hash from its historical counterpart and now
+has its own fresh scored-pose witness. Every scored pose retains **8 selected
+joins, 23 signed centres, 779 held sites and 11,170 native geometry terms**.
+The moved pose lies **1.0771 Å** from the original, within the **1.499 Å reserve /
+1.5 Å cap**. These are the previously qualified poses, not a newly discovered
+fit; the earlier R statistics must not be counted as new scientific improvement.
+
+**Execution and readback:** Phenix **2.2.1-6174**, Python **3.11.15**, complete
+native scoring (no coordinate-refinement cycles), three gradient/target calls
+plus the existing two scalar initialization replays. The owned single-CPU process
+completes in **28.09 s**, under a 180 s timeout; its process group is confirmed
+stopped and all source/method bytes remain unchanged. Independent cold review
+checks exact request/fractional/actual hashes, pre/post witnesses, gradient order,
+original radius, retained lengths, rigid-core distances, signs and restoration.
+Recomputed scalar lengths under NumPy 2.5.5 differed from the native environment
+by 2.22e-16 Å; only that numerical scalar comparison uses a 1e-14 Å tolerance.
+Exact coordinate hashes and the existing 1e-8 Å physical join gate are unchanged.
+No native call was repeated for that review correction.
+
+NASolve-anchored local evidence: `branch-artifacts/willow/w352-fresh-native-receipts/`.
+`process.json`, `result.json`, `probe/evidence.json.gz` and `cold-review.json`
+retain the exact commands, source pins, new receipts and readback. Runners are
+`branch-artifacts/willow/runners/w352_run_native.py`, `w352_native_score.py`,
+`w352_native_probe.py` and `w352_cold_review.py`. Run/ review commands used
+`PYTHONDONTWRITEBYTECODE=1 /private/tmp/linden-w349/env/bin/python` followed by
+the NASolve-anchored corresponding runner. The process owner invokes the pinned
+Phenix interpreter and sets the recorded named Alder source explicitly. Local
+interpreter paths are provenance, not a claim of portable native installation.
+
+**Gate closed / still open:** the installed W350 composition has fresh native
+receipts for this same A01 context. Ordinary native admission, general iteration,
+Willow's separate paired model and chemical/diffraction acceptance remain open.
+The next Willow transfer gap is concrete: its eight C1′–C2′/O4′ attachments share
+four C1′ anchors carried by rigid paired cores, which the fixed/disjoint primitive
+correctly refuses. Add and qualify carried-anchor arithmetic before claiming
+that transfer; symmetry-bearing O3′–P closure remains separate. Runtime source
+is unchanged at `da38b65934b17f4f07f65e7a7d1d5dbe4ff411c3`; no suite/install
+repeat is needed. Only documentation is committed; native inputs/results and
+private runners stay local. Full regression remains at branch integration.

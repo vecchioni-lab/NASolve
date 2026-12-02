@@ -246,7 +246,8 @@
         "W342 qualifies exact-radius arithmetic; W344 demonstrates one radius-feasible restored step with a fake objective while preserving rigid cores and the original physical cap after stage re-anchoring. No native recovery or chemical acceptance follows. W343 separately assesses the pinned Cedar merge without changing branches. W345 qualifies repeated fixed-direction fake steps and last-accepted retention after later failure, with actual final sugar/radius checks; it remains a numerical control, not a native optimizer.",
         "W349 installs an explicit disjoint finite-join correction and analytic pullback: two flexible ends retain proposed midpoint or one end remains exactly held. Original-length binding and refusal semantics are tested; corrected-pose physical-cap checks stay with the caller. This is arithmetic, not general closure or chemical acceptance.",
         "W350 composes the disjoint join correction with both the stage envelope and original physical mask. Corrected coordinates and zero-force pullbacks obey both limits; re-anchoring cannot reset the original allowance. This is bounded arithmetic, not native admission or chemical recovery.",
-        "W351 traces the shared composition through 20 saved A01 native evaluations. Coordinates and pulled-back forces agree to floating precision; exact request, stored/scored pose and restoration receipts bind correctly. No substantive mismatch or runtime fix. Numerical equivalence does not transfer exact native receipts."
+        "W351 traces the shared composition through 20 saved A01 native evaluations. Coordinates and pulled-back forces agree to floating precision; exact request, stored/scored pose and restoration receipts bind correctly. No substantive mismatch or runtime fix. Numerical equivalence does not transfer exact native receipts.",
+        "W352 obtains three fresh A01 native receipts for installed W350: selected, prior moved pose and exact replay. Native scores/Cartesian gradients match saved values, original/reserve and retained geometry checks pass, and native state restores. No new fit or ordinary admission."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -254,7 +255,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "Coordinate fresh native-consumer receipt qualification for the shared composition, reusing existing scoring machinery and retaining source identity, actual-pose/original-reserve checks, gradient order and accepted-state recovery. Explicitly choose raw-versus-corrected cap semantics; never transfer historical receipts across merely numerically equivalent coordinates. Hazel/Rowan retain matched scientific comparison; full regression remains at integration.",
+      "next_action": "W353: qualify independent flexible sugar endpoints around explicitly carried/repeated rigid-core anchors, using pinned W330 interfaces and analytic force accumulation. Preserve original/stage caps and existing fixed-disjoint behavior. Native periodic both-flexible closure and chemical/diffraction recovery remain separate; reuse W352 native machinery when a changed consumer is ready.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -385,14 +386,15 @@
         "E_BOUNDED_ITERATIVE_NATIVE_CONSUMER",
         "E_INSTALLED_DISJOINT_JOIN_RETRACTION",
         "E_ORIGINAL_BOUND_JOIN_COMPOSITION",
-        "E_SHARED_CALLER_SCORED_POSE_TRACE"
+        "E_SHARED_CALLER_SCORED_POSE_TRACE",
+        "E_SHARED_COMPOSITION_FRESH_NATIVE"
       ],
       "last_audit": {
         "date": "2026-12-02",
-        "human_update": 351,
+        "human_update": 352,
         "code_commit": "da38b65934b17f4f07f65e7a7d1d5dbe4ff411c3",
         "reviewer": "Linden",
-        "scope": "Saved caller-to-scored-pose trace passes; verified stop with no runtime change or native admission"
+        "scope": "Fresh installed-composition native receipts qualify the A01 boundary only; carried-anchor Willow transfer remains open"
       }
     },
     {
@@ -11733,6 +11735,23 @@
           "size": 10327
         }
       ]
+    },
+    "E_SHARED_COMPOSITION_FRESH_NATIVE": {
+      "kind": "Fresh native scored-pose receipts for installed join composition",
+      "date": "2026-12-02",
+      "human_update": 352,
+      "code_commit": "da38b65934b17f4f07f65e7a7d1d5dbe4ff411c3",
+      "reference": "docs/topostitch-periodic.md#w352--obtain-fresh-native-receipts-for-the-installed-join-composition",
+      "result": "Three fresh native gradient/target calls plus two scalar initialization replays. Targets/Cartesian gradients match saved controls exactly; parameter gradients within 3.5e-18. Eight joins, 23 signs, 779 held sites and 11,170 native geometry terms retained. Exact start replay, ordinary namespace unchanged, state restored; owned process stopped after 28.09 s.",
+      "limitation": "Same A01 poses, not a new fit or Willow transfer. No ordinary native admission, optimizer adoption, or general chemical acceptance. Carried/repeated rigid anchors and periodic closure require separate qualification.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w352-fresh-native-receipts/cold-review.json",
+          "sha256": "dd3b146b5168d7ab5b8d2a31b41d69bfc764c7fb4a7933761d273f90211cb480",
+          "size": 4692
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -11914,8 +11933,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 351,
-    "next": 352,
+    "current": 352,
+    "next": 353,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -13829,6 +13848,12 @@
       {
         "number": 351,
         "title": "Trace shared movement to the saved native scored pose",
+        "state": "RECORDED",
+        "code_commit": "da38b65934b17f4f07f65e7a7d1d5dbe4ff411c3"
+      },
+      {
+        "number": 352,
+        "title": "Obtain fresh native receipts for installed join correction",
         "state": "RECORDED",
         "code_commit": "da38b65934b17f4f07f65e7a7d1d5dbe4ff411c3"
       }

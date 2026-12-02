@@ -26,6 +26,12 @@ to check support for a particular modification. [Chemistry capability table](cif
   coordinate arrays. No runtime fix or native admission change.
   [Trace and remaining gate](topostitch-periodic.md#w351--trace-shared-motion-through-the-saved-native-scored-pose).
 
+- **W352 fresh native receipts:** the installed composition scores the saved
+  A01 start/moved/start-replay cases with fresh exact pose witnesses, unchanged
+  native scores/Cartesian gradients and restored state. No new fit or ordinary
+  admission. The next Willow gap is sugar attachments to moving paired cores.
+  [Execution and scope](topostitch-periodic.md#w352--obtain-fresh-native-receipts-for-the-installed-join-composition).
+
 - **W337 installed compatibility:** published main `c438d8a` is integrated.
   The combined full suite passes 15,083 tests and 330 subtests, with 18 scoped
   skips. Affected source/relocated-installed panels each pass 1,076 tests;
