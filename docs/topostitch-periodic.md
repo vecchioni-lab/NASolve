@@ -20389,3 +20389,119 @@ reflection arrays and native rounds are deliberately excluded. No migration,
 public API/schema/dependency change or ordinary-refinement change. Runtime
 remains ed3d24b0. Focused docs qualification: eight roadmap tests and 16-job audit;
 not a full pass. Last full-tested revision remains 42a0d43f40ce24fef28c75f8625c34be8f08c5d4.
+
+
+## W374 — Restore internal bond lengths while retaining angle progress
+
+W373's local direction is now tested as one finite proposal. Start from the
+same W368 accepted pose; target a 0.1° improvement of each selected sugar angle.
+In the existing rank91 physical chart, restore the 27 responsive internal bond
+lengths, epsilon and current donor angle with one bounded nearest-proposal
+SLSQP correction. Retain the original 0.1 Å cap, 0.09899 Å reserve, 0.005 Å
+per-atom step ceiling, trust bound and original iteration/call/deadline budgets.
+A checked feasible iterate is sufficient; numerical convergence is not claimed.
+The previous angle-only W370 candidate explicitly fails the added bond gate.
+
+The first restoration callback passes. All three angle deviations improve by
+about **0.100°**; maximum atom movement is **0.001632 Å**. All 99 captured local
+bond lengths agree with the start within **1e-8 Å** (actual largest error
+5.35e-13 Å is numerical agreement, not experimental precision). Epsilon and
+protected donor angle remain, as do fourteen attachments, 42 rigid-core and
+789 held sites, twelve sugar signs and the original radius reserve. Six finite
+checks, ten neighbouring-chemistry gates and 52 cold checks pass. Across 160
+local angles, squared nominal strain falls **158.3557 → 158.3122**. Three inherited
+outliers remain; the maximum nominal deviation falls 3.761 → 3.721. No new
+local outlier appears. Largest paired/stack normal change is **0.00219°**.
+
+The method reuses installed motion/correction/pullback owners, W373's declared
+direction and W362's physical metric/budget/checked-feasible approach. It adds
+internal bond constraints only in this private experiment; no general solver
+API is introduced. One callback, 185 coordinate evaluations, two objective
+calls and one constraint Jacobian complete in 0.41 seconds of pure arithmetic.
+Frozen chemistry initially refused on a missing Bio import; the existing W368
+host dependency paths corrected the environment without installation or package
+changes. That setup refusal remains recorded.
+
+NASolve-anchored `branch-artifacts/willow/w374-bond-preserving-proposal/` retains
+criteria, proposal, chemistry, import refusal and validation; private methods
+are `runners/w374_bond_preserving_proposal.py`, `w374_chemistry_review.py` and
+`w374_cold_review.py`. Native-environment arithmetic uses Phenix 2.2.1-6174
+Python 3.11.15; the captured chemistry reader uses Python 3.12.14. Zero native
+force calls here; neither bond preservation nor local angle improvement implies
+packing, complete native decrease or scientific acceptance.
+
+## W375 — Measure the bond-preserving candidate with native forces
+
+Rowan cleared one CPU alongside the sequential 899 searches. One fresh fixed
+W374 candidate is observed through the installed recovery driver and W372's
+qualified private accepted/refused selector. Both original crystal connections
+remain live, with unchanged source, restraints, force policy and caps. This is
+round027, a diagnostic observation, not ordinary Phenix refinement.
+
+| Native geometry component change | Angle-led W370 (W372 score) | Bond-preserving W374 (W375 score) |
+| --- | ---: | ---: |
+| Bond | +1.252 | −0.00000182 |
+| Angle | −0.3213 | −0.04331 |
+| Nonbonded | +0.01588 | +0.01585 |
+| Dihedral | +0.02122 | +0.02196 |
+| Chirality | +0.01345 | +0.01123 |
+| Parallelity | −0.000858 | +0.000201 |
+| Total | **+0.9801** | **+0.005922** |
+
+All 99 local bond lengths remain fixed; the tiny residual in the complete native
+bond term includes context beyond that local set. It is not a claim that every
+crystal-image bond was fixed. Native angle strain improves, but dihedral,
+nonbonded and chirality costs leave a small net increase. Target **6173.152305 →
+6173.158227** therefore fails the declared sufficient-decrease policy and the
+exact W368 accepted state is retained. This is not an alarming R-factor change,
+a failed chemical identity or proof of physical impossibility. These are geometry
+target units, not Rwork/Rfree. No scientific selection follows.
+
+The actual corrected-step first-order prediction is **−0.04065**; finite target
+change is **+0.005922**. A prediction is not a score. This observation alone does
+not distinguish force curvature from other finite-motion effects, nor justify
+claiming a gradient defect. Do not silently shrink/retry the angle-led candidate
+or weaken acceptance. W371/W372 remain visible alongside this new result.
+
+Four driver score/replay calls and fourteen complete native gradients finish;
+**50 cold checks** verify actual submitted/scored coordinates, complete ordered
+gradients, candidate/retained distinction, all local bond lengths, baseline and
+packing restoration, unchanged source/reflections/selection/earlier rounds and
+stopped owned processes. Prepare/observe completed in 3.58/19.38 seconds under
+Phenix **2.2.1-6174**. The 20-gradient ceiling and post-limit refusal remain;
+no broad regression, diffraction run or ordinary refinement. The observer is a
+readable rendered consumer of the pinned W372 adapter, not another wrapper stack.
+
+Local anchor `branch-artifacts/willow/w375-native-bond-preserving/` holds criteria,
+exact launch commands, score witnesses, component comparison, restored state,
+stage source bindings and cold validation. Private runners: `w375_stage.py`,
+`w375_prepare_native.py`, `w375_observe_modes.py`, `w375_launch.py`,
+`w375_cold_native.py`. No scientific arrays or runners are committed/uploaded.
+Public runtime/API/schema and dependencies remain unchanged at ed3d24b0.
+
+**Next W376, proposed gate.** Use the existing native-gradient-led tangent owner,
+now with the qualified internal bond rows and explicit selected-angle progress
+conditions. First determine whether a bounded native-downhill direction can
+improve each selected angle without losing epsilon/donor intent or the existing
+radius constraints. If so, compose W374's finite restoration and recheck all
+chemistry/planes. Predeclare candidate/native-call budgets before execution;
+only consider another native observation after those gates pass. A lower global
+target that sacrifices the selected angle progress is not success. A clean
+refusal is valid; do not enlarge scope or repeat the current angle-only direction
+by hand. The general retained nine-pair/30° bend remains downstream.
+
+Commands (NASolve anchor; immutable outputs must not be overwritten):
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 /Users/svecchio/Applications/phenix-2.2.1-6174/bin/phenix.python -B -c 'import sys,runpy;sys.path.insert(0,"/private/tmp/linden-w366/relocated/installed");runpy.run_path("/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/branch-artifacts/willow/runners/w374_bond_preserving_proposal.py",run_name="__main__")'
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/linden-w366/relocated/installed:/private/tmp/linden-w354-deps:/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/lib/python3.12/site-packages /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w374_chemistry_review.py
+PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 /Users/svecchio/Applications/phenix-2.2.1-6174/bin/phenix.python -B -c 'import sys,runpy;sys.path.insert(0,"/private/tmp/linden-w366/relocated/installed");runpy.run_path("/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/branch-artifacts/willow/runners/w374_cold_review.py",run_name="__main__")'
+PYTHONDONTWRITEBYTECODE=1 /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w375_cold_native.py
+```
+
+Runtime tests are reused from W366, not rerun for private diagnostics. Eight
+roadmap tests and the 16-job generated-doc audit pass; full regression remains
+the integration gate at the previously recorded full-tested revision. The
+science comparison belongs in the existing 2 December bounded-recovery checkout,
+with relative figure links and NASolve-anchored source receipts; no new model
+folder or copied scientific payload is needed.

@@ -2403,8 +2403,11 @@ first order. The current corrected motion has 91 physical directions; 27
 responsive bond lengths plus epsilon and the protected donor angle leave 62.
 All three selected angles remain independently responsive. These are local
 sensitivity measurements, not a finite repaired molecule or an R-factor result.
-Next comes a finite correction under unchanged limits, neighbouring chemistry
-and stacking review, then an actual native comparison if those pass. Preserving
+W374 now qualifies that finite correction: each selected angle improves about
+0.100° while all 99 local bond lengths remain. W375's native comparison is nearly
+neutral but still rises by 0.005922 target units, so the previous model remains.
+Next is a native-gradient-led direction that preserves those bonds and requires
+angle progress, with the same finite chemistry and native acceptance gates. Preserving
 currently measured lengths is a diagnostic step, not a universal requirement to
 freeze strained geometry. This gate precedes the planned nine-pair/30° bend.
 [Methods, refusal and evidence](topostitch-periodic.md#w373--preserve-internal-bond-lengths-while-testing-sugar-angle-freedom).

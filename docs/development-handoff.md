@@ -125,19 +125,31 @@ independent selected angle responses. **48 arithmetic +22 directional checks**
 pass. This is first-order evidence only; no model was exported or scored.
 [Method and limitations](topostitch-periodic.md#w373--preserve-internal-bond-lengths-while-testing-sugar-angle-freedom).
 
-**Next W374:** one finite bond-preserving restoration from the same W368 pose.
-Keep existing source/step caps, epsilon/donor angle, held/rigid sites, attachments
-and sugar signs; require selected angle improvement and neighbouring chemistry/
-plane review before any fresh native observation. Preserve refusal, without
-widening caps or region. Do not freeze every already-strained angle. Rowan has
-received the decision; Hazel remains on graphics and Alder is untouched.
+**W374–W375 complete — angles improve without local bond stretching.**
+One finite correction improves each selected angle by about **0.100°** while
+retaining all 99 local bond lengths, original caps, epsilon/donor angle, fourteen
+attachments, rigid/held sites and sugar signs. **52 cold checks** and ten local
+chemical gates pass. Fresh native scoring then gives a small total increase
+**+0.005922**, versus **+0.9801** for the previous angle-only trial. Bond cost is
+near zero and angle strain improves; dihedral/chirality/packing costs offset it.
+The installed driver correctly keeps W368. **14 full gradients, 50 cold checks**;
+all original state restored and owned jobs stopped. No R-factor or accepted-model
+claim. Both rejected candidates remain available for comparison.
+[Native comparison](topostitch-periodic.md#w375--measure-the-bond-preserving-candidate-with-native-forces).
+
+**Next W376:** a native-gradient-led direction with the qualified bond constraints
+and explicit progress of all selected angles. Establish bounded local feasibility,
+then compose the existing finite restoration/chemical gates before another native
+observation. Predeclare budgets; no hand-tuned smaller-step retry or widened caps.
+Do not call a global decrease successful if it undoes the angle progress. Rowan
+has the result; the independent-leg and cyclic-register queues remain downstream.
 
 The **30° bend over nine pairs** is now explicitly queued behind this chemical
 recovery gate, with eight inter-pair steps, defined bend direction/measurement,
 one anchored end/free opposite end first, and retained-bend rather than
 straightening-back acceptance. No general bend constructor is claimed.
 [Benchmark scope](topostitch.md#retained-30-degree-bend-over-nine-pairs-planned).
-All owned jobs are stopped; scientific arrays remain local, diagnostic rounds024–026 unselected,
+All owned jobs are stopped; scientific arrays remain local, rounds024–027 unselected,
 installed runtime unchanged at ed3d24b0. Simon deferred the checkout until tonight;
 no new report folder or duplicated model was made. Full regression stays with
 integration.
@@ -299,6 +311,9 @@ Use **NASolve** as the local anchor for `branch-artifacts/willow/` and the share
 GitHub workspace as the anchor for **ScienceCheckouts**. These ignored artifacts
 remain local; this handoff is not permission to publish models or observations.
 
+- Current angle/bond comparison: `w374-bond-preserving-proposal/validation.json`
+  and `w375-native-bond-preserving/validation.json`; 52 geometric/local cold checks,
+  14 native gradients and 50 native cold checks. Retained W368 stays unchanged.
 - Larger-step comparison: `w368-larger-local-step/validation.json`,
   `chemistry-readback.json` and `scientific-comparison.json`; one fresh larger step
   versus the saved control, 14 native gradients, 81 cold and 299 chemical checks.
@@ -315,7 +330,8 @@ remain local; this handoff is not permission to publish models or observations.
 - Older numbered run paths and exact input/method bindings remain in the
   [roadmap evidence](topostitch-roadmap.json) and [periodic ledger](topostitch-periodic.md).
 - Current science checkout: ScienceCheckouts
-  `Linden/2026-12-02-bounded-recovery/larger-step.html`.
+  `Linden/2026-12-02-bounded-recovery/angle-bond-tradeoff.html`; editable SVG and
+  hash-bound manifest accompany it; the earlier `larger-step.html` remains.
 - Earlier paired-junction checkout: ScienceCheckouts
   `Linden/2026-11-30_paired-junction-context/index.html`.
 - Latest child/cut demonstration: ScienceCheckouts

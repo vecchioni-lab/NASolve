@@ -254,7 +254,8 @@
         "53 read-only checks reuse pinned A1310/A1320/W348/W351 and W362/W363/W365 evidence. Shared physical-metric algebra confirmed in existing records; 19/20 Alder request/scored arrays differ and its Cartesian gradient is mobile-only. Retain existing native/proposal owners; no runtime patch or new native/optimizer calls.",
         "One predeclared 0.005 A proposal passes unchanged geometry/source constraints and installed finite-step cap. Fresh native target 6174.5984 to 6173.1523 versus saved five-step 6173.0977; 96.4% of gain, 2 versus 10 candidate score/replay calls. 14 gradients, 81 cold and 299 chemical checks; original state restored, control not rerun.",
         "Saved W368 target decrease is dominated by bonds/chirality while angle cost rises 0.01113. Three inherited flexible sugar angles retain rank-three local response after preserving epsilon and donor sugar angle to first order; original per-atom reserve slack remains. 53 arithmetic and 54 cold checks, zero native/optimizer calls; finite repair untested.",
-        "W370\u2013W373 distinguish improved sugar angles from increased internal bond strain, qualify native refusal/restoration, and measure remaining angle freedom with all local bond lengths fixed to first order. Exact numeric evidence and private setup refusals remain in the numbered ledger; no accepted repair or ordinary refinement change."
+        "W370\u2013W373 distinguish improved sugar angles from increased internal bond strain, qualify native refusal/restoration, and measure remaining angle freedom with all local bond lengths fixed to first order. Exact numeric evidence and private setup refusals remain in the numbered ledger; no accepted repair or ordinary refinement change.",
+        "W374 retains about0.100-degree progress in each selected sugar angle with all99 local bond lengths fixed. W375 reduces the earlier cost tradeoff to+0.005922 native target units but still refuses; W368 remains exact. Native/chemical/restoration evidence is scoped, not ordinary acceptance."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -262,7 +263,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "W374: one finite bond-preserving angle correction from W368 under unchanged original/step caps, epsilon/donor-angle limits, attachments, rigid/held sites and sugar signs. Require selected-angle improvement and neighbouring chemistry/stacking review before any native observation; preserve refusal without cap/scope expansion. Nine-pair/30-degree retained bend remains downstream.",
+      "next_action": "W376: establish one bounded native-gradient-led direction under qualified internal bond constraints and explicit improvement of all selected angles, preserving epsilon/donor intent and original radius. Compose existing finite restoration/chemistry gates before any fresh native observation; predeclare candidate/force budgets and retain refusal without cap/scope expansion. No global decrease that undoes angle progress.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -415,7 +416,9 @@
         "E_ANGLE_DIRECTED_LOCAL_PROPOSAL",
         "E_ANGLE_NATIVE_REFUSAL",
         "E_NATIVE_REFUSAL_CONSUMER",
-        "E_BOND_PRESERVING_ANGLE_ROOM"
+        "E_BOND_PRESERVING_ANGLE_ROOM",
+        "E_FINITE_BOND_PRESERVING_ANGLES",
+        "E_NATIVE_BOND_PRESERVING_REFUSAL"
       ],
       "last_audit": {
         "date": "2026-12-02",
@@ -12239,6 +12242,58 @@
           "size": 4279
         }
       ]
+    },
+    "E_FINITE_BOND_PRESERVING_ANGLES": {
+      "kind": "Retain finite angle progress while restoring internal bond lengths",
+      "date": "2026-12-02",
+      "human_update": 374,
+      "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4",
+      "reference": "docs/topostitch-periodic.md#w374--restore-internal-bond-lengths-while-retaining-angle-progress",
+      "result": "One finite correction improves each angle about0.100deg while99 local bonds remain within1e-8A;max atom motion0.001632A.6 finite checks,10 chemistry gates,52 cold checks; original caps/epsilon/donor/attachments/signs remain.",
+      "limitation": "Private geometry only; three inherited angle outliers remain and native acceptance is separate.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w374-bond-preserving-proposal/proposal.json",
+          "sha256": "207c23fe879269ee8362691e9ca3dd2fa82f8df19987aadd6fda52fc5fd558f3",
+          "size": 157896
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w374-bond-preserving-proposal/validation.json",
+          "sha256": "912e2e8360154b21576b138f1335b3adec2778c8479bf215e4dac5676bc7a70d",
+          "size": 4265
+        }
+      ]
+    },
+    "E_NATIVE_BOND_PRESERVING_REFUSAL": {
+      "kind": "Measure complete native cost of the bond-preserving candidate",
+      "date": "2026-12-02",
+      "human_update": 375,
+      "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4",
+      "reference": "docs/topostitch-periodic.md#w375--measure-the-bond-preserving-candidate-with-native-forces",
+      "result": "Native bond change\u22120.00000182 and angle\u22120.04331; dihedral/chirality/packing offset gains,total+0.005922 versus previous+0.9801. Exact W368 retained,14 full gradients,50 cold checks, original state restored and jobs stopped.",
+      "limitation": "Geometry-target units, not R factors. No accepted new model, ordinary refinement, full bend or force-curvature diagnosis.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w375-native-bond-preserving/comparison.json",
+          "sha256": "858d7352ab374914b1abad577fb16a4bbd09ab5efa101344d6ab3eaa6e902ea7",
+          "size": 951
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w375-native-bond-preserving/validation.json",
+          "sha256": "0102a77c75187ccc22e6c9110f5114d8850d62fc730ab24fadabe4f0af2076a3",
+          "size": 9240
+        }
+      ],
+      "checkout": {
+        "anchor": "ScienceCheckouts",
+        "path": "Linden/2026-12-02-bounded-recovery/angle-bond-tradeoff.html",
+        "manifest": "Linden/2026-12-02-bounded-recovery/angle-bond-manifest.json",
+        "manifest_sha256": "4a3346aeab3936a2757e9117b9c5ad5a5d7082cc6af5e3717b2bac73189ceb97"
+      }
     }
   },
   "benchmarks": [
@@ -12464,8 +12519,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 373,
-    "next": 374,
+    "current": 375,
+    "next": 376,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -14511,6 +14566,18 @@
       {
         "number": 373,
         "title": "Measure angle freedom with internal bond lengths preserved",
+        "state": "RECORDED",
+        "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
+      },
+      {
+        "number": 374,
+        "title": "Retain finite angle progress while restoring internal bond lengths",
+        "state": "RECORDED",
+        "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
+      },
+      {
+        "number": 375,
+        "title": "Measure complete native cost of the bond-preserving candidate",
         "state": "RECORDED",
         "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
       }
