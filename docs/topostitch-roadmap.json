@@ -4,7 +4,7 @@
   "updated": "2026-12-02",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
-  "audited_code_commit": "43f1af19b3218961d7ae7b2c7f20290762b9f9a1",
+  "audited_code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4",
   "runtime_authority": false,
   "finish_lines": {
     "explicit_stitch": "One explicitly chosen canonical connection can be placed, locally qualified, compared against a matched refinement control and inspected as an immutable unselected child (S01, S03-S07). Final altered-arm end-to-end demonstration: pass the frozen geotest panel (B09), including X11_18 in P4_3 and X11_22, after the general geometry/refinement gates.",
@@ -249,7 +249,8 @@
         "W359\u2013W362 demonstrate one actual native descent step, preserve the last accepted native pose after the next restoration exhausts its budget, and diagnose/qualify checked-feasible return without relaxing physical gates. Exact native/requested representation and no-convergence limits remain in the evidence ledger.",
         "W363 completes5 bounded native recovery steps with fresh forces/replay:6174.5984\u21926173.0977, max extra movement0.004999 A. Original radius0.09899 A,epsilon/sugar,14 lengths,rigid/held sites and12 signs retained.21 gradients,162 cold checks,299 chemical-readback checks; no ordinary or diffraction acceptance.",
         "31 new guards; source/relocated installed283 each; smoke165+8. W360 retains exact last state after recorded failure; W363 replays5 accepted steps in original Python3.11. Host-runtime mismatch remains explicit. No fresh native calls.",
-        "One fresh installed-driver step exactly reproduces W363 first accepted parameters/points/native evaluation:6174.5984 to6174.2546.14 full gradients under20 cap;4 driver calls;76 cold checks. Both registered connections and original state restored."
+        "One fresh installed-driver step exactly reproduces W363 first accepted parameters/points/native evaluation:6174.5984 to6174.2546.14 full gradients under20 cap;4 driver calls;76 cold checks. Both registered connections and original state restored.",
+        "10 new guards; source/installed293 each, smoke165+8,410 files match. W360/W363 saved moves fit0.001 A cap;0.0005 A refuses before trial score and retains exact prior state. No new native forces."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -257,7 +258,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "W366: add an optional finite per-step Cartesian cap to the installed recovery driver using its exact last accepted state, matching the existing A1317 consumer requirement. Keep original/stage caps independent. Qualify source/installed and saved success/failure/tighter-cap controls; no new native run. Leave rank/epsilon/sugar-specific proposal private until a concrete second constraint consumer is declared.",
+      "next_action": "W367: review the shared rank-aware physical tangent chart against actual frozen A1308/W362 consumers (A01 rank184/null8; Willow rank91/null14). Require available hash-bound contexts, physical metric/gradient and distinct refusal semantics before promoting a genuinely common primitive. Reuse saved forces; no native rerun or Alder development. Keep experiment-specific constraints/restoration private; wider deformation, chemistry/density/ordinary gates remain open. Full suite at integration.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -402,14 +403,15 @@
         "E_CHECKED_FEASIBLE_RETURN",
         "E_CHECKED_FEASIBLE_NATIVE_LOOP",
         "E_INSTALLED_JOINED_RECOVERY",
-        "E_INSTALLED_RECOVERY_NATIVE_STEP"
+        "E_INSTALLED_RECOVERY_NATIVE_STEP",
+        "E_RECOVERY_FINITE_STEP_LIMIT"
       ],
       "last_audit": {
         "date": "2026-12-02",
-        "human_update": 365,
-        "code_commit": "43f1af19b3218961d7ae7b2c7f20290762b9f9a1",
+        "human_update": 366,
+        "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4",
         "reviewer": "Linden",
-        "scope": "Fresh installed-driver native step and full original state restoration qualified"
+        "scope": "Optional finite corrected-step cap qualified; next common-chart contract review, no solver promotion yet"
       }
     },
     {
@@ -12042,6 +12044,23 @@
           "size": 6453
         }
       ]
+    },
+    "E_RECOVERY_FINITE_STEP_LIMIT": {
+      "kind": "Finite per-atom step cap over the last accepted corrected pose",
+      "date": "2026-12-02",
+      "human_update": 366,
+      "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4",
+      "reference": "docs/topostitch-periodic.md#w366--cap-each-corrected-step-from-the-last-accepted-model",
+      "result": "10 new guards; source/installed293 each, smoke165+8,410 files match. W360/W363 saved moves fit0.001 A cap;0.0005 A refuses before trial score and retains exact prior state. No new native forces.",
+      "limitation": "Optional arithmetic boundary only; original/stage caps and ordinary admission unchanged. W365 native receipt stays pinned to43f1af19. No Alder adoption or generalized solver.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w366-finite-step/validation.json",
+          "sha256": "8e655bcdb3878e58fe641d2ee0e6f1f7d2bb9f37d393471b90f069a38620aa0e",
+          "size": 2523
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -12223,8 +12242,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 365,
-    "next": 366,
+    "current": 366,
+    "next": 367,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -14224,6 +14243,12 @@
         "title": "Observe one installed recovery step under fresh native forces",
         "state": "RECORDED",
         "code_commit": "43f1af19b3218961d7ae7b2c7f20290762b9f9a1"
+      },
+      {
+        "number": 366,
+        "title": "Limit each corrected atom step from its last accepted coordinates",
+        "state": "RECORDED",
+        "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
       }
     ]
   },

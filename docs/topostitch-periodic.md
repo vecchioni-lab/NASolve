@@ -19885,3 +19885,59 @@ A1317 consumer: original/stage limits and displacement from the last accepted
 pose are different obligations. Add that optional explicit check through the
 existing movement/state owners; do not create another optimizer or claim Alder
 adoption from compatible arithmetic.
+
+
+## W366 — cap each corrected step from the last accepted model
+
+Runtime `ed3d24b0ffab9020e4e307fc422b82811bfac6e4` adds optional
+`max_step_angstrom` to the separate recovery driver. It bounds the largest
+individual atom displacement from that atom's last accepted Cartesian position,
+after join correction and before qualification/scoring. This is distinct from
+RMS/centroid motion and from the original-source physical cap, which remains
+active. `None` preserves W364 behavior. A violation returns `STEP_MOTION_LIMIT`,
+retaining the exact prior state with no trial score spent.
+
+**Prior work and concrete use:** Hazel's retained A1317 iterative consumer checks
+finite per-atom motion independently of the original radius. W362's 0.001 Å
+setting controls its proposed tangent step, not a generic guarantee on every
+corrected finite return. The shared driver already owns immutable accepted
+coordinates, so the added limit belongs there. This does not adopt Alder, change
+its raw-original admission rule or promote its optimizer. The private rank-aware
+A1308 method and Willow W362 share a useful metric idea but have different
+constraint/restoration obligations; their full solvers remain private.
+
+Ten new tests fail before the optional keyword exists and pass afterward.
+They cover independent cumulative/step limits, correction-induced overshoot,
+later-step refusal, invalid caps and original-limit preservation. The physical
+example retains a 2 Å attachment: a raw 1.000 Å move becomes 1.035 Å after
+correction, so a 1 Å step cap refuses before the chemical/scoring callbacks.
+Together with W364 there are41 recovery tests; affected source and
+relocated-installed panels each pass **293**, smoke **165 +8 subtests**, and all
+410 installed files match source. Build/install/relocation follows the exact
+W364 procedure; the owned original build/install paths are absent. No dependency,
+CLI, ordinary-refinement or persisted-schema change; no migration required.
+
+The hash-bound W360/W363 saved-frame reader, reused through a new thin adapter,
+accepts their actual ~0.00099996 Å steps under an explicit 0.001 Å cap and retains
+the previous failure/success outcomes exactly. A 0.0005 Å cap refuses the first
+proposal in each case after only the two initial score reads, retaining initial
+parameters, points and target. Source/installed results agree in the original
+Python3.11 runtime. **No native forces were recomputed.** The W365 fresh native
+receipt remains tied to43f1af19; it is not silently relabelled to the new code.
+
+Evidence: NASolve-anchored `branch-artifacts/willow/w366-finite-step/validation.json`
+binds source/installed replays, A1317 requirement, W362 method, source/wheel hashes,
+counts and exact validation commands. Focused command remains the W364 four-file
+panel with `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src`; installed tests run outside
+the checkout with the relocated package. Scientific arrays/private runners stay
+local. Full regression remains at integration, last completed at42a0d43.
+
+**Next W367:** review a shared *rank-aware physical tangent chart* against the
+actual A1308 and W362 consumers before promoting more solver code. Require two
+explicit, available, hash-bound contexts (A01 rank184/null8 and Willow
+rank91/null14), physical-unit metric/gradient checks and their distinct refusal
+semantics. Reuse existing saved forces; no native rerun or Alder development.
+Only promote a common primitive if both callers genuinely consume the same
+contract. Do not turn fixture-specific epsilon/sugar rules into a nominally
+general optimizer. Wider deformation, complete chemistry, density and ordinary
+adoption remain separate open S04–S06 gates.

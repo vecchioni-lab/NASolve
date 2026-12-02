@@ -61,77 +61,56 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**Installed motion API (W349–W353):** explicit disjoint joins support two flexible
-ends moving their midpoint or one held endpoint. Carried/repeated rigid-core
-anchors now support independent sugar attachments with accumulated analytic
-forces. Every corrected pose obeys both its stage allowance and original physical
-cap; re-anchoring grants no extra movement. Restoring a2 Å join can turn a1.000 Å
-proposal into a1.035 Å actual move, which a1 Å cap refuses. These experimental
-Python APIs do not change ordinary refinement or infer chemistry.
-[Composition contract](topostitch-preview.md#keep-corrected-joins-inside-the-original-movement-allowance-w350) ·
-[Carried attachments](topostitch-preview.md#carry-sugar-attachments-with-a-moving-rigid-core-w353).
+**Current installed runtime: `ed3d24b0ffab9020e4e307fc422b82811bfac6e4`.**
+Explicit joins retain length as flexible endpoints and rigid-core anchors move.
+The separate recovery driver preserves the last accepted model on failure,
+requires exact scored coordinates/full gradients, and optionally limits each
+atom's corrected move from its last accepted position. Stage and original-source
+caps remain independent; no new allowance follows from accepting a step.
+Ordinary native admission, dependencies, CLI and persisted schemas are unchanged.
+[Motion contract](topostitch-preview.md#carry-sugar-attachments-with-a-moving-rigid-core-w353) ·
+[Recovery contract](topostitch-preview.md#retain-the-last-accepted-joined-model-w364).
 
-Tested runtime **6ed0e427c5732045b99ff3622ca67ddd64be5322**: affected source and
-relocated-installed panels each 289 tests; smoke 165 plus 8 subtests; 410 installed
-files match and five entry points open help. W351/W352 retain saved A01 trace and
-fresh native receipt evidence; numerically equivalent poses do not inherit exact
-receipts. Last full-tested revision remains 42a0d43; integration regression pending.
+**Latest focused qualification (W366):** 41 recovery regressions; affected source
+and relocated-installed panels each **293 tests**, smoke **165 +8 subtests**;
+all **410 installed files** match source. The preceding W364 installation also
+opens all five CLI helps. Saved W360 retains its exact accepted state on the
+recorded budget failure; W363 replays five successful advances. A 0.001 Å step cap
+admits their actual ~0.00099996 Å moves, while 0.0005 Å refuses before trial
+scoring. Original Python 3.11 reproduces the exact saved native frames; the first
+Python 3.12 mismatch (up to 3.55e-15 Å) remains recorded, never passed by tolerance.
+[Installed evidence](topostitch-periodic.md#w364--install-bounded-recovery-with-exact-last-state-retention) ·
+[Finite step evidence](topostitch-periodic.md#w366--cap-each-corrected-step-from-the-last-accepted-model).
 
-**Current science — W363:** the bound source is the 862-atom, 5W6W-derived
-PDU model with two registered crossover connections. After qualifying all 105
-carried-map derivatives,
-we recovered the source sugar angle while retaining14 attachment lengths and
-the 5° epsilon gain. One native step passed; a repeated consumer then retained
-its last accepted model when geometric restoration hit its budget. Passive
-tracing found a feasible iterate before numerical convergence, so a separately
-qualified helper now returns only explicitly checked feasible coordinates.
-The original stopped experiment and its failure receipt remain unchanged.
+**Scientific reference (W363):** the 862-atom, 5W6W-derived PDU model has two
+registered crossover connections. Five bounded recovery steps retain the 5°
+epsilon gain, source sugar angle, 14 attachments, 42 rigid / 789 held atoms and
+12 sugar signs. Geometry target **6174.60 → 6173.10**, additional motion at most
+**0.004999 Å**, total original displacement **0.09899 Å**. The 21-gradient assay,
+162 cold checks and 299 chemical checks pass; three local angle proxies remain
+above nominal 3. This is geometry recovery, not convergence, density improvement
+or ordinary adoption. No final PDB or selected checkpoint is exported.
+[Structural result](topostitch-periodic.md#w363--complete-five-bounded-native-recovery-steps).
 
-The new bounded run completes **5 accepted native steps**, geometry target
-**6174.5984 → 6173.0977**, with maximum additional movement **0.004999 Å**.
-Original movement stays **0.09899 Å**; sugar 115.70878°, epsilon 51.26248°,14 lengths,
-42 rigid / 789 held atoms and 12 sugar signs remain. Twenty-one full native gradients,
-162 cold checks and299 chemical-readback checks pass. All 99 local bond proxies
-remain below nominal3; three of 160 angle proxies remain above 3. Packing penalty
-slightly decreases; one threshold crossing contributes only~2e-13. This is
-bounded geometry recovery, not convergence, density improvement or adoption.
-[Latest evidence](topostitch-periodic.md#w363--complete-five-bounded-native-recovery-steps).
+**Fresh installed interface (W365, runtime `43f1af19`):** one Phenix step exactly
+reproduces W363's first accepted parameters, actual scored points and complete
+native evaluation (**6174.60 → 6174.25**). Four driver calls / 14 full gradients
+under 20 cap, 76 cold checks; original native/scattering/packing/reflections/source
+and selection restore. Processes are stopped. This receipt remains bound to
+43f1af19; W366's added optional arithmetic limit has its own saved-score checks,
+not a relabelled native receipt. [Fresh execution](topostitch-periodic.md#w365--observe-one-installed-recovery-step-under-native-forces).
 
-Native actual starting/returned frames are retained explicitly; exact native
-replay and held checks use those frames, not host-parsed last bits. No final PDB,
-ordinary restart or selected checkpoint is exported. Old runs/selection/runtime
-are unchanged and processes are stopped. Scientific arrays and private runners
-remain local. Runtime6ed0e427 stays separately source/installed-qualified.
+**Next W367:** review the common physical tangent-chart contract against the
+actual frozen A1308/W362 consumers and available hash-bound contexts: A01
+rank 184 / nullity 8; Willow rank 91 / nullity 14. Check physical units, metric/
+gradient, explicit rank and distinct refusal semantics before promoting a
+shared primitive. Reuse saved forces; no native rerun or Alder development.
+Keep experiment-specific constraints/restoration private until a concrete second
+use warrants promotion. Larger motion, complete chemistry, density and ordinary
+adoption remain open. Full pre-merge regression stays with integration.
+No owned job is active; scientific arrays/private runners remain local.
 
-**W364 installed recovery driver — complete:** runtime `43f1af19` adds a separate
-callback-driven acceptance loop beside the existing trial helpers. Thirty-one
-new guards pass; affected source and relocated-installed panels each pass283,
-smoke165+8, all410 package files match, and five CLI helps open. W360 reproduces
-its one accepted move then preserves the exact state on the recorded budget
-failure; W363 reproduces five accepted moves. Original Python3.11 reproduces
-exact poses; a Python3.12 mismatch (max3.55e-15 Å) is retained separately. These
-are saved-score reads, not new native evaluations. No old receipt is relabelled.
-[Contract](topostitch-preview.md#retain-the-last-accepted-joined-model-w364) ·
-[Evidence](topostitch-periodic.md#w364--install-bounded-recovery-with-exact-last-state-retention).
-
-**W365 fresh native interface — complete:** the installed driver reproduces
-W363's first accepted step exactly (parameters, actual scored points and full
-native evaluation), geometry 6174.5984 → 6174.2546. Four driver calls /14 full
-native gradients under20 cap,76 cold checks; both connection groups active.
-The original source/native/scattering/packing/reflections/selection restore;
-processes are stopped. This is interface qualification, not new structural fit.
-[Evidence](topostitch-periodic.md#w365--observe-one-installed-recovery-step-under-native-forces).
-
-**Active W366 (remaining pass through16:06 London):** proposal promotion stays
-limited to a concrete dependency. Hazel's existing A1317 driver separately caps
-actual displacement from its last accepted pose. Add that optional explicit
-Cartesian limit to the shared acceptance driver; preserve original/stage caps,
-exact scored frames and default behavior. Test saved W360/W363 and a tighter-cap
-refusal before scoring; no new native run or Alder edit. The rank91/epsilon/sugar
-proposal remains private pending a declared second constraint use. Full pre-merge
-regression stays with integration; no full-suite result is claimed here.
-
-Current main **bbe2cc60** was fetched/read only: its source/tests equal the stable
+Last inspected main **bbe2cc60** was fetched/read only: its source/tests equal the stable
 Cedar runtime already assessed in W343, and incoming source/test paths have no
 intersection with Willow changes since the common base. This is compatibility
 inspection, not a merged-tree/full-suite claim. Since the last full-tested 42a0d43,
@@ -162,15 +141,16 @@ radius from conservative parameter boxes and retain exact accepted states throug
 failure. [W346](topostitch-periodic.md#w346--consume-native-coordinate-and-gradient-witnesses-without-widening-scope)
 and [W347](topostitch-periodic.md#w347--share-one-private-motion-type-without-replacing-alder)
 qualify native witnesses and the private package seam. Do not rerun these controls
-unless source, force or boundary behavior changes. Public runtime/full-suite
-qualification remains `42a0d43`; no installed code changed in W348.
+unless source, force or boundary behavior changes. Last full-suite
+qualification remains `42a0d43`; W348 itself changed no installed code.
 
 The campaign pilot audit is delivered; the collaborator owns their campaign.
 No Pine/Willow merge prerequisite was found for a small pilot on main `bbe2cc60`.
 [Input limits and prior Ginkgo work](campaign-model-roadmap.md#pilot-readiness-audit--1-december-2026).
 Hazel owns the completed native producer; Linden owns its separate consumer
-review and shared type boundary. The next comparison remains a plan.
-Runtime now adds W349–W350 and W353 arithmetic after full-tested `42a0d43`; no native job is active.
+review and shared type boundary. The next Alder comparison remains a plan.
+Runtime now adds W349–W350/W353 arithmetic and W364/W366 recovery control after
+full-tested `42a0d43`; no native job is active.
 Rowan coordinates the next native or integration window.
 
 **W338 receiving remains qualified for its exact old candidate:** manual import
