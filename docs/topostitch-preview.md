@@ -142,6 +142,49 @@ repeating native calls or the earlier derivative experiment. This qualifies the
 arithmetic API, not transferring A01 chemistry to Willow or accepting a repair.
 [Exact W349 scope and validation](topostitch-periodic.md#w349--install-finite-disjoint-join-correction-without-native-admission).
 
+## Keep corrected joins inside the original movement allowance (W350)
+
+`JoinCorrectedMotion(motion, retraction, original_mask)` composes the W349 join
+correction with an explicit `PartitionedMotion`. Both the uncorrected construction
+and corrected coordinates must fit the current stage's movement envelope. The
+returned coordinates must also fit the separately retained original mask. Thus
+choosing a new stage reference cannot reset the total movement allowance.
+
+**Physical example:** hold one endpoint at (0, 0, 0) Å, with the other initially
+at (2, 0, 0) Å. A proposal at (1.5, √0.75, 0) Å is exactly 1.000 Å from its start.
+Restoring their 2 Å separation moves that endpoint to approximately
+(1.732, 1.000, 0) Å, now **1.035 Å** from its start. A 1 Å physical limit must
+reject that corrected pose even though the initial proposal fitted. A separate
+regression also rejects two individually allowed 0.1 Å steps when their combined
+0.2 Å movement exceeds an original 0.15 Å allowance.
+
+**Method and interface:** the constructor requires the same atom selection in
+stage and original masks, the exact stage reference/flexible assignment in the
+join correction, unchanged held atoms and original join lengths. `points(q)`
+constructs, corrects, then checks both masks before returning coordinates.
+`pullback(q, full_cartesian_gradient)` applies identical guards, followed by the
+join normalization derivative, mask projection and partition derivative. Crystal
+image forces must already be accumulated in this common ASU frame. Zero forces
+do not bypass coordinate checks. The original mask and source identity remain
+explicit caller-owned inputs, not independently authenticated experimental truth.
+
+Only corrected coordinates are returned for scoring. An uncorrected construction
+outside the original sphere may be allowed if it fits the stage envelope and
+corrects back inside the original sphere. This differs from older private
+adapters that check the raw pose against the original sphere too. They are not
+replaced or silently redirected. Native requested/scored-pose receipts and
+consumer qualification are still required before using this composition there.
+
+**Evidence and limits:** 12 additional regression cases cover both post-correction
+limits, re-anchoring, mismatched contexts, analytic finite differences through
+18 mixed parameters and unchanged native refusal. Source and relocated-wheel
+panels each pass **275 tests**; smoke passes **165 tests and 8 subtests**.
+The composition preserves declared lengths and bounded coordinates; it does not
+recover adjacent angles, chirality, stacking or density support. It inherits
+W349's disjoint-endpoint and fixed-held-end limitations. No optimizer, native
+admission, schema, CLI, dependency or migration changes are introduced.
+[Exact W350 validation](topostitch-periodic.md#w350--retain-the-original-physical-limit-after-join-correction).
+
 ## Release the two endpoint bases (W297)
 
 The schema-1 native phosphate request accepts

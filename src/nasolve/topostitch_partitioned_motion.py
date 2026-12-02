@@ -235,6 +235,64 @@ class DisjointJoinRetraction:
         return tuple(out)
 
 
+@dataclass(frozen=True)
+class JoinCorrectedMotion:
+    """Compose a partition and disjoint correction under an original atom cap.
+
+    ``motion.mask`` bounds construction relative to the stage reference.
+    ``original_mask`` separately bounds the corrected physical pose relative to
+    the original reference. Re-anchoring never resets that original allowance.
+    Only corrected points are returned for scoring; no native callback is owned
+    here. The caller still authenticates source identity, chemistry and images.
+    """
+    motion: PartitionedMotion
+    retraction: DisjointJoinRetraction
+    original_mask: CoordinateMask
+
+    def __post_init__(self):
+        if (not isinstance(self.motion, PartitionedMotion)
+                or not isinstance(self.retraction, DisjointJoinRetraction)
+                or not isinstance(self.original_mask, CoordinateMask)):
+            raise ValueError('Require explicit motion, join correction and original mask')
+        stage = self.motion.mask; original = self.original_mask
+        if (len(original.reference) != len(stage.reference)
+                or set(original.indices) != set(stage.indices)):
+            raise ValueError('Original and stage masks must cover the same atoms')
+        if (self.retraction.reference != stage.reference
+                or set(self.retraction.flexible_indices) != set(self.motion.flexible_indices)):
+            raise ValueError('Join correction must share the exact stage and flexible atoms')
+        original.displacements(stage.reference)  # Includes exact held anchors.
+        for a, b, length in self.retraction.joins:
+            if abs(math.dist(original.reference[a], original.reference[b])-length) > self.retraction.original_tolerance_A:
+                raise ValueError('Join length differs from the original physical reference')
+
+    def _poses(self, parameters):
+        raw = self.motion.mask.expand(self.motion.displacements(parameters))
+        corrected = self.retraction.apply(raw)
+        self.motion.mask.displacements(corrected)
+        self.original_mask.displacements(corrected)
+        return raw, corrected
+
+    def points(self, parameters):
+        """Return only the corrected pose, checked against both coordinate masks.
+
+        A raw construction outside the original ball may correct back inside;
+        it must remain inside the stage envelope and is never returned to score.
+        This is not the stricter raw-original check of older private adapters.
+        """
+        return self._poses(parameters)[1]
+
+    def pullback(self, parameters, full_cartesian_gradient):
+        """Pull full corrected-ASU forces to the partition's parameter order.
+
+        The same corrected-pose guards apply even for zero forces. Accumulate
+        symmetry-image forces into this ASU frame before calling this method.
+        """
+        raw, _ = self._poses(parameters)
+        full = self.retraction.pullback(raw, full_cartesian_gradient)
+        return self.motion.pullback(parameters, self.motion.mask.project(full))
+
+
 def continue_partitioned_ray(motion, direction, measure, *, target_delta,
                              max_scale, max_evaluations, value_tolerance):
     """Reach one scalar change along a fixed parameter ray, without relaxation.

@@ -256,3 +256,84 @@ def test_join_preserves_reference_length_not_tolerance_nearby_original_target():
     result=r.apply(((.2,.1,0.),(2.4,.3,0.)))
     assert math.dist(*result)==pytest.approx(2.,abs=1e-14)
     assert abs(math.dist(*result)-(2.+1e-9))>5e-10
+
+
+def corrected_example(original_bound=20.,stage_shift=0.):
+    from nasolve.topostitch_partitioned_motion import DisjointJoinRetraction, JoinCorrectedMotion
+    m=example();original=replace(m.mask,max_displacement_angstrom=original_bound)
+    if stage_shift:
+        points=tuple((p[0]+stage_shift,p[1],p[2]) if i in m.mask.indices else p for i,p in enumerate(m.mask.reference))
+        parts=tuple(replace(part,mask=replace(part.mask,reference=points)) for part in m.rigid_parts)
+        m=replace(m,mask=replace(m.mask,reference=points),rigid_parts=parts)
+    r=DisjointJoinRetraction(m.mask.reference,m.flexible_indices,((6,7,math.dist(original.reference[6],original.reference[7])),))
+    return JoinCorrectedMotion(m,r,original)
+
+
+def test_corrected_motion_owns_final_original_bound_after_reanchoring():
+    c=corrected_example(original_bound=.15,stage_shift=.1)
+    assert c.points([0.]*18)==c.motion.mask.reference
+    q=[0.]*18;q[12]=q[15]=.1
+    # Raw/stage motion is legal, but the physical endpoint would be0.2 A away.
+    c.motion.displacements(q)
+    with pytest.raises(ValueError,match='bound'):c.points(q)
+    with pytest.raises(ValueError,match='bound'):c.pullback(q,[(0.,0.,0.)]*9)
+
+
+def test_corrected_motion_checks_physical_return_not_raw_construction():
+    c=corrected_example(original_bound=.1)
+    a,b=6,7;ref=c.motion.mask.reference;length=math.dist(ref[a],ref[b]);u=tuple((x-y)/length for x,y in zip(ref[a],ref[b]))
+    q=[0.]*18
+    for j,i in enumerate(c.motion.flexible_indices):
+        q[12+3*j:15+3*j]=[.3*x*(1 if i==a else -1) for x in u]
+    raw=c.motion.mask.expand(c.motion.displacements(q))
+    with pytest.raises(ValueError,match='bound'):c.original_mask.displacements(raw)
+    corrected=c.points(q)
+    assert max(math.dist(x,y) for x,y in zip(corrected,ref))<1e-14
+    assert c.original_mask.displacements(corrected)==pytest.approx([0.]*24,abs=1e-14)
+
+
+def test_corrected_motion_pullback_matches_finite_differences_without_widening_native_admission():
+    from nasolve.topostitch_native_recipe import NativeMaskedObjective
+    c=corrected_example();p=[.07*i for i in range(18)];force=[(.2*i+1.,.4*i-.3,-.1*i+.7) for i in range(9)]
+    g=c.pullback(p,force)
+    def energy(q):return sum(x*f for row,v in zip(c.points(q),force) for x,f in zip(row,v))
+    for i in range(18):
+        plus=list(p);minus=list(p);plus[i]+=1e-5;minus[i]-=1e-5
+        assert g[i]==pytest.approx((energy(plus)-energy(minus))/2e-5,abs=3e-8)
+    objective=object.__new__(NativeMaskedObjective);objective._mask=c.motion.mask
+    with pytest.raises(ValueError,match='Motion must bind'):objective.evaluate_motion(c,p)
+
+
+@pytest.mark.parametrize('fault',['mask_indices','fixed_reference','stage_over_original_cap','join_reference','flexible_assignment','original_join_length','wrong_type'])
+def test_corrected_motion_refuses_mismatched_original_or_stage_context(fault):
+    from nasolve.topostitch_partitioned_motion import DisjointJoinRetraction,JoinCorrectedMotion
+    c=corrected_example();m=c.motion;r=c.retraction;o=c.original_mask
+    if fault=='mask_indices':o=replace(o,indices=o.indices[:-1])
+    elif fault=='fixed_reference':o=replace(o,reference=o.reference[:-1]+((8.,9.,10.1),))
+    elif fault=='stage_over_original_cap':
+        with pytest.raises(ValueError,match='bound'):corrected_example(original_bound=.05,stage_shift=.1)
+        return
+    elif fault=='join_reference':r=replace(r,reference=tuple((x+.1,y,z) for x,y,z in r.reference))
+    elif fault=='flexible_assignment':r=replace(r,flexible_indices=(7,6,8))
+    elif fault=='original_join_length':
+        points=list(o.reference);points[6]=(points[6][0]+.05,*points[6][1:]);o=replace(o,reference=tuple(points))
+    elif fault=='wrong_type':m=None
+    with pytest.raises(ValueError):JoinCorrectedMotion(m,r,o)
+
+
+@pytest.mark.parametrize('limiting_mask',['original','stage'])
+def test_corrected_motion_rechecks_a_cap_after_length_normalization(limiting_mask):
+    from nasolve.topostitch_partitioned_motion import DisjointJoinRetraction,JoinCorrectedMotion
+    ref=((5.,0.,0.),(5.,1.,0.),(5.,0.,1.),(2.,0.,0.),(0.,0.,0.))
+    stage_bound=1. if limiting_mask=='stage' else 3.
+    mask=CoordinateMask(ref,(0,1,2,3),stage_bound)
+    part=TaperedMotion(CoordinateMask(ref,(0,1,2),stage_bound),ref[0],(1.,1.,1.,0.,0.),'a'*64)
+    m=PartitionedMotion(mask,(part,),(3,),'a'*64)
+    r=DisjointJoinRetraction(ref,(3,),((3,4,2.),))
+    c=JoinCorrectedMotion(m,r,replace(mask,max_displacement_angstrom=1. if limiting_mask=='original' else 10.))
+    q=[0.]*6+[-.5,math.sqrt(.75),0.]
+    raw=m.mask.expand(m.displacements(q))
+    assert math.dist(raw[3],ref[3])==pytest.approx(1.)
+    assert math.dist(r.apply(raw)[3],ref[3])>1.03
+    with pytest.raises(ValueError,match='bound'):c.points(q)
+    with pytest.raises(ValueError,match='bound'):c.pullback(q,[(0.,0.,0.)]*5)
