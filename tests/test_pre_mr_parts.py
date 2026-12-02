@@ -133,6 +133,13 @@ def test_parts_library_survives_a_move_and_rechecks_end_chemistry(tmp_path, monk
         == 0
     )
     assert main(["pre-mr", "verify", str(packet)]) == 0
+    setup = packet / "setup.json"
+    original = setup.read_bytes()
+    altered = json.loads(original)
+    altered["parts_source"]["selected"][0]["axis"] = "mislabelled"
+    setup.write_text(json.dumps(altered))
+    assert main(["pre-mr", "verify", str(packet)]) == 2
+    setup.write_bytes(original)
     assert (packet / "origin/layout.json").read_bytes() == card.read_bytes()
     assert json.loads((packet / "setup.json").read_text())["parts_source"]["selected"][0]["axis"] == "B"
 

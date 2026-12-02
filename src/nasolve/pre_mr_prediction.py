@@ -52,14 +52,6 @@ def prediction_inputs(directory: Path):
         raise ValueError(
             "The AlphaFold handoff and NASolve intent must identify the same unmodified search inputs."
         )
-    provider, design = r.get("provider"), r.get("design")
-    if (
-        not isinstance(provider, dict)
-        or provider.get("engine") not in {"AlphaFold Server", "AlphaFold 3 (local)"}
-        or not isinstance(design, dict)
-        or not isinstance(design.get("id"), str)
-    ):
-        raise ValueError("Missing AlphaFold provider or design identity in the selected handoff.")
     strands = read_sequence_file(target)
     expected = {
         f"{chain}:{i}": "D" + base for chain, seq in strands.items() for i, base in enumerate(seq, 1)
@@ -69,10 +61,22 @@ def prediction_inputs(directory: Path):
         raise ValueError(
             "The AlphaFold model has a different sequence, register or physical chain count."
         )
-    return (
-        target,
-        model,
-        {
+    return target, model, prediction_source(r, raw)
+
+
+def prediction_source(r, raw):
+    if not isinstance(r, dict) or r.get("schema") != "naprep.handoff/1":
+        raise ValueError("Expected a NAPrep AlphaFold handoff.")
+    provider, design = r.get("provider"), r.get("design")
+    if (
+        not isinstance(provider, dict)
+        or provider.get("engine") not in {"AlphaFold Server", "AlphaFold 3 (local)"}
+        or not isinstance(design, dict)
+        or not isinstance(design.get("id"), str)
+    ):
+        raise ValueError("Missing AlphaFold provider or design identity in the selected handoff.")
+    try:
+        return {
             "role": "naprep_alphafold",
             "receipt_sha256": sha256(raw).hexdigest(),
             "design": design["id"],
@@ -81,5 +85,6 @@ def prediction_inputs(directory: Path):
             "prediction_sha256": r["source_model"]["sha256"],
             "target_sha256": r["sequence"]["sha256"],
             "model_sha256": r["model"]["sha256"],
-        },
-    )
+        }
+    except (KeyError, TypeError) as exc:
+        raise ValueError("Incomplete AlphaFold source record.") from exc

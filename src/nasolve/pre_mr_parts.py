@@ -442,19 +442,43 @@ def select_parts(root, chosen, target=None):
         if body.get("model") != {**artifact_reference(path, root), "sha256": file_sha256(path)}:
             raise ValueError(f"Coordinates for {name} differ from the checked construction.")
         _verify_written_body(path, plan, body["chain_ids"])
-        selected.append(
-            {k: v for k, v in body.items() if k != "model"} | {"model_sha256": body["model"]["sha256"]}
-        )
+        selected.append(body)
         paths.append(path)
     return (
         source_target,
         paths,
-        {
-            "schema": record["schema"],
-            "manifest_sha256": sha256(raw).hexdigest(),
-            "target_sha256": target_digest,
-            "layout_sha256": record["layout_sha256"],
-            "selected": selected,
-            "strand_crossings": crossings,
-        },
+        parts_source(record, raw, selected),
     )
+
+
+def parts_source(record, raw, bodies):
+    """Describe the selected physical axes in search order using the construction record."""
+    return {
+        "schema": record["schema"],
+        "manifest_sha256": sha256(raw).hexdigest(),
+        "target_sha256": record["target_sha256"],
+        "layout_sha256": record["layout_sha256"],
+        "selected": [
+            {k: v for k, v in body.items() if k != "model"} | {"model_sha256": body["model"]["sha256"]}
+            for body in bodies
+        ],
+        "strand_crossings": record["strand_crossings"],
+    }
+
+
+def verify_parts_source(proof, raw):
+    try:
+        manifest = json.loads(raw)
+        ids = [row["id"] for row in proof["selected"]]
+        by_id = {body["id"]: body for body in manifest["bodies"]}
+        if (
+            manifest["schema"] == "nasolve.duplex-parts/1"
+            and manifest["role"] == "independent_unplaced_duplexes"
+            and len(ids) == len(set(ids))
+            and len(by_id) == len(manifest["bodies"])
+            and proof == parts_source(manifest, raw, [by_id[i] for i in ids])
+        ):
+            return
+    except (KeyError, TypeError):
+        pass
+    raise ValueError("The selected physical strands or joins disagree with their construction record.")

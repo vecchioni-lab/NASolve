@@ -95,5 +95,12 @@ def test_prediction_to_search_packet_keeps_source_after_relocation(tmp_path):
     relocated = tmp_path / "moved"
     packet.rename(relocated)
     assert main(["pre-mr", "verify", str(relocated)]) == 0
+    setup = relocated / "setup.json"
+    original = setup.read_bytes()
+    altered = json.loads(original)
+    altered["prediction_source"]["design"] = "mislabelled"
+    setup.write_text(json.dumps(altered))
+    assert main(["pre-mr", "verify", str(relocated)]) == 2
+    setup.write_bytes(original)
     (relocated / "origin/naprep-provenance.json").write_bytes(b"{}")
     assert main(["pre-mr", "verify", str(relocated)]) == 2

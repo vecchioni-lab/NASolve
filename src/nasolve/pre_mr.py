@@ -316,6 +316,19 @@ def verify_search(packet: Path) -> dict:
         checked(sources[name], f"origin/{name}")
         if sources[name]["sha256"] != digest:
             raise ValueError(f"The source receipt for {name} differs from the prepared search.")
+    origin = root / "origin"
+    if origin.exists() and {p.name for p in origin.iterdir()} != set(expected_sources):
+        raise ValueError("The original source records disagree with the declared search route.")
+    if "parts_source" in record:
+        from .pre_mr_parts import verify_parts_source
+
+        verify_parts_source(record["parts_source"], (origin / "parts.json").read_bytes())
+    elif "prediction_source" in record:
+        from .pre_mr_prediction import prediction_source
+
+        raw = (origin / "naprep-provenance.json").read_bytes()
+        if record["prediction_source"] != prediction_source(json.loads(raw), raw):
+            raise ValueError("The selected prediction disagrees with its original NAPrep record.")
     return record
 
 
