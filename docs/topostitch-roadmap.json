@@ -255,7 +255,8 @@
         "One predeclared 0.005 A proposal passes unchanged geometry/source constraints and installed finite-step cap. Fresh native target 6174.5984 to 6173.1523 versus saved five-step 6173.0977; 96.4% of gain, 2 versus 10 candidate score/replay calls. 14 gradients, 81 cold and 299 chemical checks; original state restored, control not rerun.",
         "Saved W368 target decrease is dominated by bonds/chirality while angle cost rises 0.01113. Three inherited flexible sugar angles retain rank-three local response after preserving epsilon and donor sugar angle to first order; original per-atom reserve slack remains. 53 arithmetic and 54 cold checks, zero native/optimizer calls; finite repair untested.",
         "W370\u2013W373 distinguish improved sugar angles from increased internal bond strain, qualify native refusal/restoration, and measure remaining angle freedom with all local bond lengths fixed to first order. Exact numeric evidence and private setup refusals remain in the numbered ledger; no accepted repair or ordinary refinement change.",
-        "W374 retains about0.100-degree progress in each selected sugar angle with all99 local bond lengths fixed. W375 reduces the earlier cost tradeoff to+0.005922 native target units but still refuses; W368 remains exact. Native/chemical/restoration evidence is scoped, not ordinary acceptance."
+        "W374 retains about0.100-degree progress in each selected sugar angle with all99 local bond lengths fixed. W375 reduces the earlier cost tradeoff to+0.005922 native target units but still refuses; W368 remains exact. Native/chemical/restoration evidence is scoped, not ordinary acceptance.",
+        "W376\u2013W378 qualify one native-guided step that retains local bond lengths and selected-angle progress while lowering full native target1.54839. Actual accepted-state audit regression and complete restoration are separate from W377 partial evidence. No ordinary or diffraction acceptance."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -263,7 +264,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "W376: establish one bounded native-gradient-led direction under qualified internal bond constraints and explicit improvement of all selected angles, preserving epsilon/donor intent and original radius. Compose existing finite restoration/chemistry gates before any fresh native observation; predeclare candidate/force budgets and retain refusal without cap/scope expansion. No global decrease that undoes angle progress.",
+      "next_action": "W379: make the proven private proposal consume current accepted coordinates/parameters/full gradient and fixed explicit geometry; replay first input and qualify a second accepted state. Recompute physical chart/constraints without resetting original caps or bond references before any bounded multi-step native run. No public API promotion without concrete caller qualification.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -418,7 +419,10 @@
         "E_NATIVE_REFUSAL_CONSUMER",
         "E_BOND_PRESERVING_ANGLE_ROOM",
         "E_FINITE_BOND_PRESERVING_ANGLES",
-        "E_NATIVE_BOND_PRESERVING_REFUSAL"
+        "E_NATIVE_BOND_PRESERVING_REFUSAL",
+        "E_NATIVE_GUIDED_BOND_DIRECTION",
+        "E_ACCEPTED_SCORE_OBSERVER_FAILURE",
+        "E_COMPLETE_NATIVE_GUIDED_ACCEPTANCE"
       ],
       "last_audit": {
         "date": "2026-12-02",
@@ -12294,6 +12298,69 @@
         "manifest": "Linden/2026-12-02-bounded-recovery/angle-bond-manifest.json",
         "manifest_sha256": "4a3346aeab3936a2757e9117b9c5ad5a5d7082cc6af5e3717b2bac73189ceb97"
       }
+    },
+    "E_NATIVE_GUIDED_BOND_DIRECTION": {
+      "kind": "Guide bond-preserving angle progress with the native gradient",
+      "date": "2026-12-02",
+      "human_update": 376,
+      "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4",
+      "reference": "docs/topostitch-periodic.md#w376--let-native-forces-guide-bond-preserving-angle-progress",
+      "result": "One bounded native-led direction plus finite restoration improves each selected angle~0.100deg;99 local bonds fixed,max atom step0.004213A.56 cold checks and10 chemistry gates; native prediction\u22121.77524,not a score.",
+      "limitation": "Private fixed-scope geometry proposal; no native score, general bend or acceptance.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w376-native-guided-bonds/direction.json",
+          "sha256": "bfaea7d3058a0c06089958563c88e22bee66c8b3edd7d61e87386a5ffc1d4f73",
+          "size": 3672
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w376-native-guided-bonds/validation.json",
+          "sha256": "6bb4929164917ec9b17a7f34af6dcd3d99b68ff41b5c36d4eb03713818af03cb",
+          "size": 4604
+        }
+      ]
+    },
+    "E_ACCEPTED_SCORE_OBSERVER_FAILURE": {
+      "kind": "Preserve actual accepted scores after a private observer assertion",
+      "date": "2026-12-02",
+      "human_update": 377,
+      "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4",
+      "reference": "docs/topostitch-periodic.md#w377--preserve-the-first-accepted-scores-despite-an-observer-assertion",
+      "result": "Installed driver accepts6173.152305\u21926171.603916 with4actual witnesses; observer then fails tuple/list equality.21 cold checks authenticate saved accepted result and stopped jobs.",
+      "limitation": "Final restoration incomplete in W377; later W378 is a separate fresh observation.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w377-native-guided-recovery/validation.json",
+          "sha256": "40e08e1a24a445b1cd9010c14ef54e7d47440dd262f7127872c1551771125053",
+          "size": 3404
+        }
+      ]
+    },
+    "E_COMPLETE_NATIVE_GUIDED_ACCEPTANCE": {
+      "kind": "Complete accepted-state witnessing and native contact readback",
+      "date": "2026-12-02",
+      "human_update": 378,
+      "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4",
+      "reference": "docs/topostitch-periodic.md#w378--complete-accepted-state-witnessing-and-contact-readback",
+      "result": "16 actual assertion regressions; fresh same candidate reproduces all W377 scores/state exactly,14full gradients,56cold checks,original state restored. Native target\u22121.54839; image join1.61186\u21921.60915A;8069directed nonbonded pairs unchanged.",
+      "limitation": "One experimental accepted step, not scientific selection, ordinary refinement, diffraction gain or full angle recovery.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w378-native-accepted-consumer/state-binding-validation.json",
+          "sha256": "6bb0eba9afaa8100ac9d39f913f6f9432b5ea221580962e624259d5c5581ec81",
+          "size": 2458
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w378-native-accepted-consumer/validation.json",
+          "sha256": "57c0883498e1079ae9521f48b04926abc1985e4d5bad08472042351b5a021293",
+          "size": 10698
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -12519,8 +12586,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 375,
-    "next": 376,
+    "current": 378,
+    "next": 379,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -14578,6 +14645,24 @@
       {
         "number": 375,
         "title": "Measure complete native cost of the bond-preserving candidate",
+        "state": "RECORDED",
+        "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
+      },
+      {
+        "number": 376,
+        "title": "Guide bond-preserving angle progress with the native gradient",
+        "state": "RECORDED",
+        "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
+      },
+      {
+        "number": 377,
+        "title": "Preserve actual accepted scores after a private observer assertion",
+        "state": "RECORDED",
+        "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
+      },
+      {
+        "number": 378,
+        "title": "Complete accepted-state witnessing and native contact readback",
         "state": "RECORDED",
         "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
       }

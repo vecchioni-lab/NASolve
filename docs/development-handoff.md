@@ -137,19 +137,33 @@ all original state restored and owned jobs stopped. No R-factor or accepted-mode
 claim. Both rejected candidates remain available for comparison.
 [Native comparison](topostitch-periodic.md#w375--measure-the-bond-preserving-candidate-with-native-forces).
 
-**Next W376:** a native-gradient-led direction with the qualified bond constraints
-and explicit progress of all selected angles. Establish bounded local feasibility,
-then compose the existing finite restoration/chemical gates before another native
-observation. Predeclare budgets; no hand-tuned smaller-step retry or widened caps.
-Do not call a global decrease successful if it undoes the angle progress. Rowan
-has the result; the independent-leg and cyclic-register queues remain downstream.
+**W376–W378 complete — one accepted bond-preserving angle-recovery step.**
+Native-guided direction choice retains about 0.100° improvement of each selected
+sugar angle and all 99 local bond lengths, with max atom move **0.004213 Å**.
+Full native target improves **6173.1523 → 6171.6039**; angle, nonbonded, parallelity
+and chirality costs fall. Monitored image O3′–P moves **1.61186 → 1.60915 Å**,
+with unchanged directed nonbonded membership. Fifty-six geometric cold checks;
+W378's fresh score/restore has **14 full gradients and 56 cold checks**.
+W377's accepted scores were retained but its observer failed a tuple/list audit;
+16 exact assertion regressions qualify the correction. W378 reproduces W377
+exactly and completes restoration. All jobs stopped. No ordinary refinement,
+R-factor improvement or selected model; three inherited angle outliers remain.
+[Accepted step and limits](topostitch-periodic.md#w378--complete-accepted-state-witnessing-and-contact-readback).
+
+**Next W379:** receive current accepted parameters/coordinates/full gradient and
+fixed explicit geometry in a reusable private proposal. Replay the qualified
+first input and a second accepted pose; recompute the physical chart and preserve
+original caps before considering a bounded multi-step native run. Reuse W362,
+W374 and W376 owners; do not reset bond targets or infer chemistry. No public
+API or ordinary refinement change planned. Simon's window runs to 23:00 London;
+Rowan is informed and owns NAPrep/Cedar coordination.
 
 The **30° bend over nine pairs** is now explicitly queued behind this chemical
 recovery gate, with eight inter-pair steps, defined bend direction/measurement,
 one anchored end/free opposite end first, and retained-bend rather than
 straightening-back acceptance. No general bend constructor is claimed.
 [Benchmark scope](topostitch.md#retained-30-degree-bend-over-nine-pairs-planned).
-All owned jobs are stopped; scientific arrays remain local, rounds024–027 unselected,
+All owned jobs are stopped; scientific arrays remain local, rounds024–029 unselected,
 installed runtime unchanged at ed3d24b0. Simon deferred the checkout until tonight;
 no new report folder or duplicated model was made. Full regression stays with
 integration.

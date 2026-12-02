@@ -20505,3 +20505,111 @@ the integration gate at the previously recorded full-tested revision. The
 science comparison belongs in the existing 2 December bounded-recovery checkout,
 with relative figure links and NASolve-anchored source receipts; no new model
 folder or copied scientific payload is needed.
+
+
+## W376 — Let native forces guide bond-preserving angle progress
+
+Prior W374 proved finite angle improvement with 99 local lengths held; W375
+showed that its angle-led direction raised the complete native target slightly.
+Keep that refused result and the exact W368 start. Change only direction choice:
+project the saved complete native gradient into the rank62 space preserving
+27 responsive internal bonds, epsilon and donor angle. Find the closest direction
+to a native-downhill target with explicit 0.1° progress in each selected angle,
+linear original-radius constraints, per-atom 0.00499 Å proposal bound and the
+existing trust limit. A bounded SLSQP quadratic solve uses analytical constraint
+Jacobians; W374's finite restoration and actual 0.005 Å return limit remain.
+This is private diagnostic code, not an ordinary optimizer or public API.
+
+Two tangent iterations and two finite-restoration callbacks pass. The selected
+angles improve by about **0.100° each**; maximum corrected atom move is
+**0.004213 Å**. All 99 local bond lengths, original reserve, fourteen attachments,
+42 rigid/789 held sites, epsilon, donor angle and twelve sugar signs remain.
+Local angle squared strain falls **158.3557 → 157.2119**; no new local outlier.
+Largest pair/stack normal change **0.03215°** remains below the declared 0.05°
+gate. Saved-native corrected-step prediction is **−1.77524**, not an observed
+native target. Ten chemistry gates and **56 cold checks** pass. No native call.
+
+Methods: `runners/w376_stage.py` renders a readable proposal from pinned W374;
+`w376_native_guided_proposal.py`, `w376_chemistry_review.py` and
+`w376_cold_review.py` retain source/consumer bindings. Local evidence is anchored
+at `branch-artifacts/willow/w376-native-guided-bonds/`. Numerical arithmetic uses
+Phenix 2.2.1-6174 Python 3.11.15, and frozen chemistry uses the recorded Python
+3.12.14 host environment. This is one changed-direction trial, not a smaller-step
+retry of W375. General finite chemistry, density and adoption remain separate.
+
+## W377 — Preserve the first accepted scores despite an observer assertion
+
+One fixed W376 candidate is scored in fresh round028 under both registered
+connections. The installed driver accepts **6173.152305 → 6171.603916**, change
+**−1.548389**, with exact score/gradient replay. Four actual witness rows and the
+accepted driver state are saved. The private observer then compares a dataclass
+containing tuples with its normalized JSON candidate containing lists and asserts.
+Its **final restoration audit did not complete**. This is an observer comparison
+bug, not a rejected physical move or a changed native force. Twenty-one cold
+checks authenticate the actual accepted evidence, unchanged disk sources/earlier
+runs/selection and stopped processes. No final-restoration claim is attached to
+W377. Anchored `branch-artifacts/willow/w377-native-guided-recovery/` retains the
+failed observation; `runners/w377_cold_partial.py` reads it without native work.
+
+## W378 — Complete accepted-state witnessing and contact readback
+
+Normalize container representation before comparing the actual retained state
+with the already validated selected state. Coordinates, parameters, target and
+full ordered gradient still compare exactly; no tolerance is introduced.
+Sixteen regression checks execute the actual old/new observer assertion with
+live-shaped `MotionRecoveryState` dataclasses and real W375 refused/W377 accepted
+witnesses. The old assertion fails the accepted branch; the correction passes both
+and refuses altered target, parameters, coordinates and gradients.
+
+A fresh same-candidate observation in round029 reproduces **all W377 driver
+results and score rows exactly**, then completes restoration. Four driver calls,
+fourteen full native gradients and **56 cold checks** pass. No candidate, geometry
+policy or ordinary runtime changes. Phenix 2.2.1-6174 prepare/observe complete in
+13.06/35.64 seconds; all owned jobs stop. Source, reflections, registry/selection,
+packing baseline, native state and earlier diagnostic rounds remain intact.
+
+| Native geometry component | Accepted step minus W368 start |
+| --- | ---: |
+| Bond | −0.1321 |
+| Angle | −1.0155 |
+| Nonbonded | −0.1904 |
+| Dihedral | +0.0248 |
+| Parallelity | −0.1484 |
+| Chirality | −0.0867 |
+| Total | **−1.5484** |
+
+The 99 same-image local bond lengths remain fixed. The complete native bond term
+also includes crystal-image connections and is not constrained to remain fixed.
+The monitored D7–C8 image O3′–P distance changes **1.61186 → 1.60915 Å**;
+epsilon stays **51.26248°**. Its four neighbouring angles change modestly, and
+zeta/alpha remain explicit in the contact receipt. All **8,069 directed native
+nonbonded pairs** retain membership; native nonbonded penalty falls by 0.1904.
+This is contact readback, not a clashscore or general packing acceptance.
+
+The experimental driver has now accepted a local step that improves all three
+selected angles while preserving local bond lengths and the intended turn.
+Three inherited angle outliers remain. No ordinary refinement, R-factor/density
+improvement, general large-bend qualification or selected checkpoint follows.
+W371/W372 and W375 refusals remain visible; W377's missing audit is not repaired
+retroactively. `branch-artifacts/willow/w378-native-accepted-consumer/` contains
+actual witnesses, component/contact comparison, restoration and validation.
+Private methods are `runners/w378_stage.py`, generated native runners,
+`w378_check_state_binding.py` and `w378_cold_native.py`.
+
+**Next W379.** Make the proven proposal callable on the current accepted model
+and complete gradient with explicit fixed geometry declarations. Replay the
+qualified first input, then test a second genuinely accepted input before any
+multi-step native run. Recompute physical rank, bond/angle directions and original
+caps at each accepted state; do not reuse a stale gradient or reset the source
+allowance. Keep this experimental until its actual caller/second-use evidence
+supports a public interface. Ordinary refinement stays protected.
+
+Exact external launch commands, code/environment fingerprints and stopped-process
+records remain in each anchored `launch.json`. Pure checks were run from the
+NASolve anchor with `PYTHONDONTWRITEBYTECODE=1`, the recorded installed runtime
+and (for exact native-frame arithmetic) Phenix's Python. Cold commands are
+`w376_cold_review.py` under that interpreter, `w377_cold_partial.py` and
+`w378_cold_native.py` under the task Python, and `w378_check_state_binding.py`
+with `PYTHONPATH=/private/tmp/linden-w366/relocated/installed`. No unchanged
+full-suite/native controls were repeated. Public runtime remains ed3d24b0;
+scientific payloads and private runners remain local and excluded from Git.

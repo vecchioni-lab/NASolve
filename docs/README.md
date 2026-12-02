@@ -12,11 +12,12 @@ to check support for a particular modification. [Chemistry capability table](cif
 
 ## What's current?
 
-- **W368–W369 local recovery:** one larger bounded move retains 96% of the saved
-  five-small-step geometry gain. Saved readback identifies three inherited sugar
-  angles that can still respond locally; finite angle recovery remains open.
-  The prescribed 30°/nine-pair bend is queued behind that chemistry gate.
-  [Latest diagnosis](topostitch-periodic.md#w369--identify-the-remaining-sugar-angle-tradeoff) ·
+- **W376–W378 local recovery:** one native-guided step improves three inherited
+  sugar angles while preserving 99 local bond lengths and the intended turn.
+  Native target falls by 1.548; exact score witnessing/restoration passes. Three
+  angle outliers remain; repeatable current-state recovery is next, and the
+  30°/nine-pair bend remains downstream. No ordinary or diffraction acceptance.
+  [Accepted diagnostic](topostitch-periodic.md#w378--complete-accepted-state-witnessing-and-contact-readback) ·
   [Future retained bend](topostitch.md#retained-30-degree-bend-over-nine-pairs-planned).
 
 - **W364–W366 reusable recovery driver:** retain the last accepted model across
