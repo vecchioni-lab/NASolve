@@ -226,14 +226,28 @@ All 42 rigid atoms and 789 fixed atoms retain their prescribed positions, total
 movement stays **0.03572 Å** within the original **0.1 Å** cap, and the five-degree
 epsilon change is unchanged. This small arithmetic correction is not a new fit.
 
-**Remaining scientific gates:** preserving these lengths does not preserve all
-ring bonds/angles, chirality, stacking, periodic O3′–P closure or density support.
-W354 now qualifies all 105 derivatives of this changed map at two scales under
-both native crystal connections: 210 comparisons pass, with 14 attachments
-retained and full state/packing restoration. The donor sugar angle remains
-118.18° (3.51 nominal sigma), so this is force qualification, not chemical recovery
-or an improved structural fit. Existing native admission stays protected; no CLI,
-dependency, artifact schema or migration change. [Evidence and next gate](topostitch-periodic.md#w353--carry-independent-sugar-endpoints-with-rigid-base-anchors).
+**Native evidence and remaining gates:** W354 qualifies all 105 derivatives of
+this changed map at two scales under both native crystal connections (210
+comparisons). Subsequent private W356–W363 consumers recover the donor sugar
+angle to its source value and complete five bounded native geometry steps while
+retaining the 14 attachments, rigid cores, held sites and sugar handedness.
+The five-step segment moves atoms by at most 0.004999 Å and lowers the native
+geometry penalty from 6174.60 to 6173.10; the original 0.1 Å physical cap remains.
+The helper returns explicitly checked feasible iterates, without claiming a
+converged nearest-point solution. A preceding budget stop preserves the last
+accepted native pose, target and gradient.
+
+This is scoped geometry recovery, not a general repair or diffraction result.
+Three local angle proxies remain above nominal 3, and packing/stacking costs
+remain part of the review. Preserving selected lengths alone does not guarantee
+ring geometry, periodic closure or density support. The repeated consumer is
+still a private scientific method; the installed API remains the coordinate
+map/pullback described above. Existing native admission stays protected, with
+no CLI, dependency or artifact-schema change. Promotion must preserve source and
+actual-scored-frame witnesses, complete gradients, finite limits, call budgets
+and last-valid retention through the existing owners.
+[Arithmetic evidence](topostitch-periodic.md#w353--carry-independent-sugar-endpoints-with-rigid-base-anchors) ·
+[Bounded native consumer](topostitch-periodic.md#w363--complete-five-bounded-native-recovery-steps).
 
 ## Release the two endpoint bases (W297)
 
