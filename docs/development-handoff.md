@@ -109,17 +109,29 @@ ASU gradient. Fifty-three read-only checks reuse pinned prior evidence; no nativ
 optimizer or molecular derivative panel, runtime patch or Alder edit.
 [Decision and comparison](topostitch-periodic.md#w367--retain-distinct-proposal-and-native-scoring-contracts).
 
-**Next W368 — proposed bounded science gate:** first preflight one 0.005 Å tangent
-proposal from the unchanged W363 initial pose and saved gradient, with an actual
-corrected per-atom cap of 0.005 Å and all original/epsilon/sugar/join/sign/rigid-held
-limits retained. Compare with the saved five 0.001 Å steps; do not rerun that
-control. A refusal stops without widening bounds or silently reducing the step.
-Only after a geometric pass coordinate one fresh native step and chemical
-readback. This is a local step-efficiency experiment, not larger-scale or density
-repair. Shared native adaptation remains separately gated on exact frame lineage
-and explicit gradient scope; no generic-optimizer promotion is required now.
-Full pre-merge regression stays with integration. No owned job is active;
-scientific arrays/private runners remain local and original state is unchanged.
+**W368 complete — one larger local move:** a predeclared 0.005 Å proposal
+passes the same finite geometry gates and the installed per-atom cap, then one
+fresh native step reaches **6173.15**, versus **6173.10** for the saved five small
+steps from **6174.60**. Maximum atom movement is **0.004995 Å**; this captures
+**96%** of the control's geometry-target gain with **2 versus 10 candidate
+score/replay calls**. That is not a wall-time speedup claim. Four score witnesses,
+14 full gradients, **81 cold checks** and **299 chemical readback checks** pass.
+The 14 attachments, 42 rigid / 789 held sites, 12 sugar signs, epsilon/sugar limits
+and original-source reserve remain. Three angle proxies still exceed nominal 3;
+the worst is 3.761 versus 3.755 in the small-step control. No Rwork/Rfree or density
+result follows. No correctness discrepancy appeared; the control was not rerun.
+[Comparison and methods](topostitch-periodic.md#w368--one-larger-local-step-against-the-saved-five-step-control).
+
+**Parked after W368, as agreed with Rowan.** All owned native jobs are stopped;
+original native/scattering/packing/reflection/source and selected state restore.
+The new round024 remains unselected and local. The next W369 gate needs a specific
+local angle/stacking or density question and a discriminating saved comparison;
+aggregate target decrease alone does not justify another loop or a larger cap.
+No shared optimizer promotion or ordinary-refinement change is pending. Full
+pre-merge regression stays with integration. The short comparison is in
+ScienceCheckouts `Linden/2026-12-02-bounded-recovery/larger-step.html`, with an
+editable SVG and source-bound manifest. Scientific arrays/private runners remain
+local; the installed runtime is unchanged at ed3d24b0.
 
 Last inspected main **bbe2cc60** was fetched/read only: its source/tests equal the stable
 Cedar runtime already assessed in W343, and incoming source/test paths have no
@@ -278,7 +290,10 @@ Use **NASolve** as the local anchor for `branch-artifacts/willow/` and the share
 GitHub workspace as the anchor for **ScienceCheckouts**. These ignored artifacts
 remain local; this handoff is not permission to publish models or observations.
 
-- Current bounded consumer: `w363-native-feasible-loop/validation.json` and
+- Larger-step comparison: `w368-larger-local-step/validation.json`,
+  `chemistry-readback.json` and `scientific-comparison.json`; one fresh larger step
+  versus the saved control, 14 native gradients, 81 cold and 299 chemical checks.
+- Five-small-step control: `w363-native-feasible-loop/validation.json` and
   `chemistry-readback.json`; 21 native gradients, 162 cold checks and 299 chemical
   readback checks, with no scientific adoption.
 - Termination regression: `w360-native-recovery-loop/validation.json`,
@@ -291,6 +306,8 @@ remain local; this handoff is not permission to publish models or observations.
 - Older numbered run paths and exact input/method bindings remain in the
   [roadmap evidence](topostitch-roadmap.json) and [periodic ledger](topostitch-periodic.md).
 - Current science checkout: ScienceCheckouts
+  `Linden/2026-12-02-bounded-recovery/larger-step.html`.
+- Earlier paired-junction checkout: ScienceCheckouts
   `Linden/2026-11-30_paired-junction-context/index.html`.
 - Latest child/cut demonstration: ScienceCheckouts
   `Linden/2026-11-28_refined-child-cuts/report.html`.

@@ -857,6 +857,18 @@ the correct long arms; swapping the two17-bp assignments leaves19 matches and57
 conflicts. This is a sequence/coordinate annotation check **before placement**,
 not a new independent-leg search or post-assembly diffraction result.
 
+**Additional owner-reported negative (Rowan, 2 December):** a work-reflections-only
+joint Phaser search uses three disconnected, independently centred 10HC template
+arms against 10HF. Under one shared origin the two labelled long arms score
+1.94 and 2.21 Å sugar RMSD, but the short arm misses by 30.9 Å despite TFZ 9.2
+and LLG 184. Its four design-required crossover contacts span 15–47 Å; twelve
+alternatives also fail closure. Retain this as a future Pine refusal/ambiguity
+control: a plausible diffraction search score cannot override impossible intended
+contacts. These figures are the upstream owner's report, not a Willow replay;
+bind the MR search/contact receipts and verify withheld-reference policy before
+qualification. Rowan's retrospective four-contact repositioning is a separate
+experiment, not evidence that the importer or assembly gate has passed.
+
 Keep the known deposit withheld until scoring. Compare the correct strand-labelled
 topology with a swapped17-bp-arm alternative, a deliberately wrong equivalent-
 looking orientation, and an unresolved case. Begin with two or three separately

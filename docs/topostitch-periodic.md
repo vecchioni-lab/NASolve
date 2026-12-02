@@ -20018,3 +20018,114 @@ Do not rerun the control or claim a larger-scale/density-supported repair. A sha
 native adapter remains a separate future need, requiring exact frame lineage and
 explicit gradient scope through existing owners; no generic optimizer is queued
 merely to make the interfaces look alike.
+
+
+## W368 — one larger local step against the saved five-step control
+
+**Question and result.** Was W363's 0.001 Å recovery step a physical limit, or
+could a single 0.005 Å proposal retain the same chemistry constraints? One larger
+step passes preflight and a fresh native observation. It captures **96.4%** of the
+saved five-step target improvement, with slightly worse final target and worst
+local angle. This resolves that narrow question; it does not establish a general
+larger-deformation solver or justify more steps without a new scientific gate.
+
+Both consumers start at the exact W360 last accepted / W363 initial pose and
+full native gradient. The source is the **862-atom 5W6W-derived PDU model**, with
+both registered crystal connections. The prior five-step control and its native
+forces are reused unchanged; no repeated control or derivative panel.
+
+| Measurement | Saved W363: five small steps | Fresh W368: one larger step |
+| --- | --- | --- |
+| Starting geometry target | 6174.5984 | 6174.5984 |
+| Final geometry target | 6173.0977 | 6173.1523 |
+| Maximum atom movement from common start | 0.00499915 Å | 0.00499522 Å |
+| Candidate score calls, including exact replay | 10 | 2 |
+| Total native assay gradients, including baseline/audit | 21 | 14 |
+| Local angle proxies above nominal 3 | 3 of 160 | 3 of 160 |
+| Worst nominal angle deviation | 3.7551 | 3.7609 |
+| Packing target after recovery | 1392.8644 | 1392.8786 |
+| Largest paired/stack normal change | 0.01928° | 0.01880° |
+
+The final models differ by at most **0.00062084 Å**. Both retain 99 local bond
+proxies and 16 chirality proxies below nominal 3. The new positive packing term
+is only **4.28e-14**; it is recorded rather than described as a new physical clash.
+The remaining three angle outliers are not solved by this step. Fewer candidate
+score calls are not measured end-to-end acceleration: fresh preparation/observation
+took 4.56/21.66 s, and startup/audit costs differ from the saved control. No Rwork,
+Rfree, fixed-map improvement, convergence or ordinary adoption was measured.
+
+**Method and unchanged limits.** The pinned W362 geometric helper proposes one
+rank-91 physical tangent step and returns a checked feasible restoration. The
+only proposal-policy change is `trial_maximum_atom_motion_A: 0.001 -> 0.005`.
+The installed W366 driver additionally checks the actual corrected per-atom
+step against 0.005 Å before chemical qualification or scoring. The original
+0.1 Å source cap, 0.099 Å reserve and 0.09899 Å inward target remain; no accepted
+step resets the reference. Epsilon remains 51.26248° and the donor sugar angle
+115.70847°, below its original 115.70897° ceiling. Fourteen attachment lengths,
+42 rigid-core atoms, 789 held atoms and 12 sugar signs survive. Trust, rank,
+restoration budgets and refusal rules are unchanged.
+
+Preflight completes nine independent checks in 2.04 s. A refusal would stop the
+experiment without widening limits or silently reducing the step. After the
+pass, the native consumer uses that exact saved proposal, without another
+geometric search. The installed driver observes the initial and candidate pose
+twice each. All four submitted/actually-scored arrays match exactly; complete
+ordered gradients and target replay. Acceptance uses the pulled-back starting
+gradient dotted with the actual restored parameter change and the observed
+native target. The one-step stop is a budget boundary, not convergence.
+
+**Execution and evidence.** Complete Phenix **2.2.1-6174**, Python **3.11.15**,
+NumPy **2.4.6**, SciPy **1.17.1**, installed Willow runtime
+`ed3d24b0ffab9020e4e307fc422b82811bfac6e4`. The assay uses **14 full gradients
+under 20**, four driver calls and **81 cold checks**. Original native, scattering,
+packing, reflection, source and selected state restore; both owned processes
+exit successfully. Only fresh unselected round024 is added. The later frozen-proxy
+chemical readback performs **299 checks** without native calls; its Python/NumPy
+context (Python 3.12, NumPy 2.5.3) is separately recorded. No final coordinate
+export or checkpoint adoption.
+
+NASolve-anchored private evidence under
+`branch-artifacts/willow/w368-larger-local-step/`:
+`preflight.json`, `validation.json`, `chemistry-readback.json` and
+`scientific-comparison.json`. The roadmap binds their hashes separately;
+`validation.json` predates the chemical readback and is not rewritten to imply
+that it already covered it. Source/method/control hashes are checked at every
+stage. Scientific inputs, arrays, native workers and runners remain local.
+
+Exact local commands are recorded here for audit, **not to overwrite numbered
+runs**. `ROOT` is the declared NASolve anchor; `WT` is the Willow checkout;
+`INST` is the retained W366 relocated installation. These local installation
+paths are environment bindings, not a portability claim for the native run.
+Commands execute from `ROOT`.
+
+```sh
+ROOT=/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve
+WT=/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve-linden
+INST=/private/tmp/linden-w366/relocated/installed
+TEST_PYTHON=/private/tmp/linden-w349/env/bin/python
+PHENIX_PYTHON=/Users/svecchio/Applications/phenix-2.2.1-6174/bin/phenix.python
+# Preflight and cold readback were run individually, in the original native runtime:
+PYTHONDONTWRITEBYTECODE=1 "$PHENIX_PYTHON" -B -c 'import sys,runpy;sys.path.insert(0,"/private/tmp/linden-w366/relocated/installed");runpy.run_path("branch-artifacts/willow/runners/w368_preflight.py",run_name="__main__")'
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$INST:/private/tmp/linden-w354-deps" "$TEST_PYTHON" branch-artifacts/willow/runners/w368_launch.py "$ROOT" "$WT" "$INST" "$ROOT/branch-artifacts/willow/w368-larger-local-step"
+PYTHONDONTWRITEBYTECODE=1 "$PHENIX_PYTHON" -B -c 'import sys,runpy;sys.path.insert(0,"/private/tmp/linden-w366/relocated/installed");runpy.run_path("branch-artifacts/willow/runners/w368_cold_review.py",run_name="__main__")'
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$INST:/private/tmp/linden-w354-deps:$ROOT/.venv/lib/python3.12/site-packages" "$TEST_PYTHON" branch-artifacts/willow/runners/w368_chemistry_readback.py
+PYTHONDONTWRITEBYTECODE=1 "$TEST_PYTHON" branch-artifacts/willow/runners/w368_compare.py
+```
+
+The short science checkout is shared-workspace anchored at ScienceCheckouts
+`Linden/2026-12-02-bounded-recovery/larger-step.html`; editable `larger-step.svg`
+and a source/method/output-hashed manifest accompany it. The figure plots maximum
+atom displacement, not RMS or centroid motion. Lines connect observations and
+do not imply that intermediate poses in the larger move were scored.
+
+**Parked, no correctness issue.** Rowan's one-observation authorization is complete.
+The next W369 gate must choose a concrete local angle/stacking or density question
+from the saved evidence and predeclare a discriminating comparison. Increasing
+iteration budgets or movement caps merely because the aggregate geometry target
+falls is not the next milestone. S04 remains partial; ordinary refinement,
+complete chemistry, density and generalized deformation remain separately gated.
+Public source/tests, dependencies, schemas and ordinary behavior are unchanged;
+reuse W366's 293 source/293 installed and 165 smoke +8 subtest results. Only the
+eight roadmap tests and generated-doc audit are rerun for these documentation
+changes. The last unfiltered full suite remains revision
+`42a0d43f40ce24fef28c75f8625c34be8f08c5d4`; pre-merge regression stays with integration.

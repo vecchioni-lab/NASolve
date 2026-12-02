@@ -251,7 +251,8 @@
         "31 new guards; source/relocated installed283 each; smoke165+8. W360 retains exact last state after recorded failure; W363 replays5 accepted steps in original Python3.11. Host-runtime mismatch remains explicit. No fresh native calls.",
         "One fresh installed-driver step exactly reproduces W363 first accepted parameters/points/native evaluation:6174.5984 to6174.2546.14 full gradients under20 cap;4 driver calls;76 cold checks. Both registered connections and original state restored.",
         "10 new guards; source/installed293 each, smoke165+8,410 files match. W360/W363 saved moves fit0.001 A cap;0.0005 A refuses before trial score and retains exact prior state. No new native forces.",
-        "53 read-only checks reuse pinned A1310/A1320/W348/W351 and W362/W363/W365 evidence. Shared physical-metric algebra confirmed in existing records; 19/20 Alder request/scored arrays differ and its Cartesian gradient is mobile-only. Retain existing native/proposal owners; no runtime patch or new native/optimizer calls."
+        "53 read-only checks reuse pinned A1310/A1320/W348/W351 and W362/W363/W365 evidence. Shared physical-metric algebra confirmed in existing records; 19/20 Alder request/scored arrays differ and its Cartesian gradient is mobile-only. Retain existing native/proposal owners; no runtime patch or new native/optimizer calls.",
+        "One predeclared 0.005 A proposal passes unchanged geometry/source constraints and installed finite-step cap. Fresh native target 6174.5984 to 6173.1523 versus saved five-step 6173.0977; 96.4% of gain, 2 versus 10 candidate score/replay calls. 14 gradients, 81 cold and 299 chemical checks; original state restored, control not rerun."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -259,7 +260,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "W368 proposed science gate: bounded geometric preflight of one0.005 A tangent proposal from the unchanged W363 initial pose/gradient, actual corrected per-atom cap0.005 A, retaining original radius, epsilon/sugar/joins/signs/rigid-held/trust gates. Compare with saved five0.001 A steps; no control rerun. Refusal stops without silently widening limits. Only after a pass coordinate one fresh native step plus chemical readback. Keep Alder proposal/native contracts distinct; no generic-optimizer promotion without an actual common contract.",
+      "next_action": "Park after W368. Before another native run, identify a concrete local angle/stacking or density discrepancy and a discriminating comparison using saved W363/W368 evidence. Do not extend the loop or enlarge caps merely because the aggregate geometry target falls. Preserve original physical limits, distinct Alder native/proposal owners and ordinary-refinement admission; full regression remains the integration gate.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -406,14 +407,15 @@
         "E_INSTALLED_JOINED_RECOVERY",
         "E_INSTALLED_RECOVERY_NATIVE_STEP",
         "E_RECOVERY_FINITE_STEP_LIMIT",
-        "E_TWO_CONSUMER_CONTRACT_DECISION"
+        "E_TWO_CONSUMER_CONTRACT_DECISION",
+        "E_LARGER_LOCAL_RECOVERY_STEP"
       ],
       "last_audit": {
         "date": "2026-12-02",
-        "human_update": 367,
+        "human_update": 368,
         "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4",
-        "reviewer": "Linden",
-        "scope": "Actual consumer compatibility decision: retain distinct force/frame/restoration contracts; next one larger bounded proposal, not infrastructure expansion"
+        "reviewer": "Linden, bounded scope agreed with Rowan",
+        "scope": "One larger local native step resolves the step-size question; chemistry/density and general deformation remain open; parked after authorized observation"
       }
     },
     {
@@ -12080,6 +12082,41 @@
           "size": 13093
         }
       ]
+    },
+    "E_LARGER_LOCAL_RECOVERY_STEP": {
+      "kind": "Fresh larger local native step against saved matched-start control",
+      "date": "2026-12-02",
+      "human_update": 368,
+      "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4",
+      "reference": "docs/topostitch-periodic.md#w368--one-larger-local-step-against-the-saved-five-step-control",
+      "result": "One predeclared 0.005 A proposal passes unchanged geometry/source constraints and installed finite-step cap. Fresh native target 6174.5984 to 6173.1523 versus saved five-step 6173.0977; 96.4% of gain, 2 versus 10 candidate score/replay calls. 14 gradients, 81 cold and 299 chemical checks; original state restored, control not rerun.",
+      "limitation": "One small local step; three angle outliers remain and worst angle/target are slightly worse than the small-step control. No convergence, wall-time speedup, density/Rfree or ordinary adoption. Parked without a correctness discrepancy.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w368-larger-local-step/preflight.json",
+          "sha256": "8b5cac5bcc94c02e3fdaa4de47a3a32320e18afac6a239acb52138a58c036a7c",
+          "size": 80205
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w368-larger-local-step/validation.json",
+          "sha256": "de61bf34c833a8bfb0b7fe7c204d5e058171d3e3291e8299be86718a94367df7",
+          "size": 7577
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w368-larger-local-step/chemistry-readback.json",
+          "sha256": "ebb7307ef94f663b19ca51db2abb1fa62a14c0ee74755299da9c24c983587dcf",
+          "size": 326476
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w368-larger-local-step/scientific-comparison.json",
+          "sha256": "398512ceddcf6145a22bb3b8dbc734a953216c4d4fd659cb2d6c4cc58796ac43",
+          "size": 7583
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -12261,8 +12298,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 367,
-    "next": 368,
+    "current": 368,
+    "next": 369,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -14274,6 +14311,12 @@
         "title": "Retain distinct native and restoration contracts after two-consumer review",
         "state": "RECORDED",
         "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
+      },
+      {
+        "number": 368,
+        "title": "Compare one larger local recovery step with the saved five-step control",
+        "state": "RECORDED",
+        "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
       }
     ]
   },
@@ -14514,6 +14557,29 @@
         "swapped_long_arm_source_pair_matches": 19,
         "swapped_long_arm_conflicts": 57,
         "scope": "Sequence/coordinate annotation check before independent placement; not an independent-leg MR or diffraction qualification"
+      },
+      "independent_search_negative": {
+        "status": "OWNER_REPORTED_AWAITING_BOUND_RECEIPT",
+        "owner": "Rowan / NAPrep and MR Doctor",
+        "date": "2026-12-02",
+        "source_chat": "01a0b525-9fb0-7461-8965-a007e51305d9",
+        "method": "Joint work-reflections-only Phaser search using three disconnected independently centred 10HC template arms against 10HF",
+        "shared_origin_long_arm_sugar_rmsd_A": [
+          1.94,
+          2.21
+        ],
+        "short_arm_sugar_rmsd_A": 30.9,
+        "TFZ": 9.2,
+        "LLG": 184,
+        "required_crossover_contacts": 4,
+        "reported_contact_distance_range_A": [
+          15,
+          47
+        ],
+        "other_failed_closure_alternatives": 12,
+        "acceptance_role": "Reject or retain ambiguity when design-required contacts fail despite plausible diffraction-search statistics; bind upstream search/contact receipts and verify withheld-reference policy before qualification",
+        "separate_experiment": "Owner retrospective four-contact repositioning; no Willow assembly acceptance inferred",
+        "willow_replayed": false
       }
     },
     "acceptance": [
@@ -14523,7 +14589,8 @@
       "Distinguish drawing compatibility, independently placed coordinate assembly, and actual post-assembly diffraction/refinement evidence.",
       "Test a deliberately wrong equivalent-looking orientation and an unresolved case; keep separate parts when connection authority or geometry is inadequate.",
       "A model cut is not a physical nick; sticky association, stacking and covalent continuity remain distinct.",
-      "Ordinary whole-model MR remains available and unchanged. Existing full-scaffold10HF runs do not qualify independent assembly."
+      "Ordinary whole-model MR remains available and unchanged. Existing full-scaffold10HF runs do not qualify independent assembly.",
+      "Include the owner-reported disconnected-arm negative: reject or retain ambiguity for failed design-required crossover contacts despite high TFZ/LLG; qualify only after authenticating the upstream search/contact receipts."
     ],
     "dependencies": [
       "Versioned NAPrep design/part inventory with reconciled pair coverage and explicit terminal chemistry",

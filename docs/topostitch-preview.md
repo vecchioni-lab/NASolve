@@ -323,6 +323,15 @@ W365 additionally qualifies one fresh native step through the installed driver:
 restoration. It reproduces W363's first accepted move; this is interface evidence,
 not another improved structure. [Fresh execution](topostitch-periodic.md#w365--observe-one-installed-recovery-step-under-native-forces).
 
+W368 adds a fresh native observation on runtime `ed3d24b0` with the explicit
+0.005 Å corrected-step cap active. One preflighted larger proposal recovers 96%
+of the saved five-small-step geometry-target gain while retaining the original
+source cap, attachments, rigid/held sites and sugar signs. It uses two candidate
+score/replay calls instead of ten; this is not a wall-time speedup. Three local
+angle outliers remain, with a slightly worse maximum. The proposal/restoration
+method remains private and this does not qualify larger-scale or density-supported
+repair. [Matched comparison](topostitch-periodic.md#w368--one-larger-local-step-against-the-saved-five-step-control).
+
 **Limits.** The callback is trusted to report coordinates actually scored; the
 driver cannot inspect an opaque native manager. Source/identity authentication,
 crystal image forces, native restoration, chemistry, derivative qualification,
