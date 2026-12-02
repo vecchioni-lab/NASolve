@@ -425,14 +425,15 @@
         "E_ACCEPTED_SCORE_OBSERVER_FAILURE",
         "E_COMPLETE_NATIVE_GUIDED_ACCEPTANCE",
         "E_CURRENT_STATE_GEOMETRIC_CALLABLE",
-        "E_LIVE_CURRENT_STATE_NATIVE_RECOVERY"
+        "E_LIVE_CURRENT_STATE_NATIVE_RECOVERY",
+        "E_SUSTAINED_RECOVERY_SAVED_STATE_PLAN"
       ],
       "last_audit": {
         "date": "2026-12-02",
-        "human_update": 369,
+        "human_update": 382,
         "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4",
         "reviewer": "Linden, coordinated with Rowan",
-        "scope": "Saved residual angle diagnosis and future retained-bend benchmark queued; no native/optimizer/runtime change"
+        "scope": "W382 saved-state review defines sustained-recovery success/stop criteria; cumulative tolerances remain unqualified, native work parked, S04 remains partial."
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
