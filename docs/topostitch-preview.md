@@ -269,13 +269,34 @@ These checks do not infer a direction or replace SciPy/Phenix optimization.
 
 The API takes `motion`, `propose(state)`, `evaluate(points)`, `qualify(points)`,
 `initial_parameters`, `max_steps`, `max_evaluations`, `timeout_seconds` and optional
-`armijo_coefficient`. Proposals return the complete parameter vector only.
+`armijo_coefficient` and `max_step_angstrom`. Proposals return the complete
+parameter vector only.
 Qualification returns literal `True`. A score record supplies `target`,
 `gradient` (N-by-3), `submitted_points` and `scored_points`. Both coordinate arrays
 must exactly match the declared corrected motion, which must be bound in the
 actual native scoring frame. Record the outer source/host frame separately.
 A nearby or round-tripped pose cannot inherit an exact receipt: rebuild the
 proper frame binding and obtain the appropriate evaluation instead.
+
+**Optional finite step limit (W366).** `max_step_angstrom` limits each atom's
+Cartesian displacement from the same atom in the last accepted coordinates,
+after join correction and before chemical qualification or scoring. It is neither
+RMS nor centroid displacement. `None` retains the original stage/source-only
+behavior; a supplied cap must be finite and positive. `STEP_MOTION_LIMIT` retains
+the exact previous state and spends no trial score calls. The original physical
+cap still applies; repeated accepted steps never reset that source reference.
+For example, two successive 0.05 Å moves can each satisfy a 0.06 Å step limit
+while their cumulative 0.10 Å movement must still fit the original allowance.
+Restoring a 2 Å attachment can turn a 1.000 Å raw move into a 1.035 Å corrected
+move: the latter is what a 1 Å per-step limit checks.
+
+This follows a concrete receiving requirement in Alder's existing A1317 consumer,
+which checks finite per-atom displacement before and after native scoring.
+Here exact scored-pose equality means the pre-score cap also covers the accepted
+pose. It does not claim that Alder has adopted this driver, nor alter Alder's
+stricter raw-original policy. Ten additional regressions and saved native-frame
+controls pass: the 0.001 Å cap admits the known moves; 0.0005 Å refuses before
+trial scoring and retains the initial state. [Evidence](topostitch-periodic.md#w366--cap-each-corrected-step-from-the-last-accepted-model).
 
 The returned frozen `MotionRecoveryResult` contains frozen accepted states and
 attempts, callback count, explicit status/error and `last_accepted`. Parameters,

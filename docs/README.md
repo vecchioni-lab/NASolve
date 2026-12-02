@@ -12,11 +12,12 @@ to check support for a particular modification. [Chemistry capability table](cif
 
 ## What's current?
 
-- **W364 reusable recovery driver:** joined-motion recovery now retains the last
-  accepted model across proposal/score/budget failure, with exact scored-pose and
-  complete-gradient checks. Source and installed affected panels pass 283 tests;
-  saved W360/W363 failure/success cases cross the interface in their original
-  scoring runtime. No new native evaluation or ordinary admission.
+- **W364–W366 reusable recovery driver:** retain the last accepted model across
+  proposal/score/budget failure, with exact scored-pose/full-gradient checks and
+  an optional per-atom step limit separate from original movement. Source and
+  relocated-installed panels pass 293 tests. One fresh native step reproduces
+  the saved accepted result with 76 cold checks and restored native state.
+  No wider ordinary admission or new structural/diffraction improvement.
   [Behavior, methods and limits](topostitch-preview.md#retain-the-last-accepted-joined-model-w364).
 
 - **W349–W350 bounded finite joins:** installed coordinate arithmetic retains a

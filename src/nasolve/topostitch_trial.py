@@ -549,7 +549,7 @@ class MotionRecoveryResult:
 
 def recover_joined_motion(motion, propose, evaluate, qualify, *, initial_parameters,
                           max_steps, max_evaluations, timeout_seconds,
-                          armijo_coefficient=1e-4):
+                          armijo_coefficient=1e-4, max_step_angstrom=None):
     """Advance explicit corrected poses while retaining the last accepted state.
 
     This experimental callback driver neither constructs a native objective nor
@@ -567,7 +567,12 @@ def recover_joined_motion(motion, propose, evaluate, qualify, *, initial_paramet
     request as a substitute for observing them. This driver cannot inspect an
     opaque native manager. NativeMaskedObjective admission is unchanged.
 
-    JoinCorrectedMotion owns stage/original limits. The sufficient-decrease test
+    JoinCorrectedMotion owns stage/original limits. Optional max_step_angstrom
+    additionally caps EVERY atom's Cartesian displacement from its coordinates
+    in the last accepted state, after correction and before qualification/scoring.
+    It is not a centroid, RMS, raw-parameter or original-source displacement cap.
+    Omitting it preserves the stage/original-only behavior. No new allowance is
+    granted by a successful step. The sufficient-decrease test
     uses its pullback at the last accepted pose dotted with the actual returned
     parameter change; proposer-supplied slopes are never trusted. The caller's
     qualifier must check the additional finite geometry, e.g. signs and angles.
@@ -593,15 +598,24 @@ def recover_joined_motion(motion, propose, evaluate, qualify, *, initial_paramet
     if (type(armijo_coefficient) not in (int,float) or not math.isfinite(armijo_coefficient)
             or not 0 < armijo_coefficient < 1):
         raise ValueError('Require a sufficient-decrease coefficient between zero and one')
+    if max_step_angstrom is not None and (
+            type(max_step_angstrom) not in (int,float)
+            or not math.isfinite(max_step_angstrom) or max_step_angstrom<=0):
+        raise ValueError('Require a positive finite per-atom step cap or None')
     initial=motion.motion.parameters(initial_parameters)
     started=time.monotonic();calls=0;accepted=[];attempts=[];error=None
     class Deadline(RuntimeError):pass
     class EvaluationLimit(RuntimeError):pass
+    class StepMotionLimit(RuntimeError):pass
     def deadline():
         if time.monotonic()-started >= timeout_seconds:
             raise Deadline('Recovery deadline exceeded')
-    def points_and_qualification(parameters):
+    def points_and_qualification(parameters, previous=None):
         deadline();points=motion.points(parameters)
+        if previous is not None and max_step_angstrom is not None:
+            distance=max(math.dist(a,b) for a,b in zip(previous.points,points))
+            if not math.isfinite(distance) or distance>max_step_angstrom:
+                raise StepMotionLimit(f'Corrected per-atom step {distance:.17g} A exceeds {max_step_angstrom:.17g} A')
         valid=qualify(points);deadline()
         if valid is not True:
             raise ValueError('Finite geometry qualification must return True')
@@ -639,7 +653,7 @@ def recover_joined_motion(motion, propose, evaluate, qualify, *, initial_paramet
                 if calls+2>max_evaluations:raise EvaluationLimit('No complete trial/replay budget remains')
                 last=accepted[-1]
                 parameters=motion.motion.parameters(propose(last));deadline()
-                points=points_and_qualification(parameters)
+                points=points_and_qualification(parameters,last)
                 pulled=motion.pullback(last.parameters,last.gradient)
                 prediction=math.fsum(g*(b-a) for g,a,b in zip(pulled,last.parameters,parameters))
                 if not math.isfinite(prediction):raise ValueError('Nonfinite actual-step prediction')
@@ -661,6 +675,8 @@ def recover_joined_motion(motion, propose, evaluate, qualify, *, initial_paramet
         status='TIME_LIMIT';error=str(exc)
     except EvaluationLimit as exc:
         status='EVALUATION_LIMIT';error=str(exc)
+    except StepMotionLimit as exc:
+        status='STEP_MOTION_LIMIT';error=str(exc)
     except Exception as exc:
         status='FAILED_TRIAL_RETAINED_LAST_ACCEPTED' if accepted else 'FAILED_INITIAL'
         error=type(exc).__name__+': '+str(exc)

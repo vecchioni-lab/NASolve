@@ -12,7 +12,9 @@ new type. See [mixed motion](topostitch-preview.md#compose-rigid-cores-with-flex
 The separate experimental `topostitch_trial.recover_joined_motion` driver
 composes an explicit `JoinCorrectedMotion` with caller-owned proposal, finite
 qualification and full native scoring callbacks. It retains immutable accepted
-states, exact submitted/scored coordinate checks and bounded callback attempts;
+states, exact submitted/scored coordinate checks and bounded callback attempts.
+An optional finite per-atom step limit uses the last accepted coordinates after
+correction, while the motion owner retains stage/original caps;
 it neither admits a native manager nor implements an optimizer. Ordinary native
 interfaces remain unchanged. See the [recovery contract](topostitch-preview.md#retain-the-last-accepted-joined-model-w364).
 

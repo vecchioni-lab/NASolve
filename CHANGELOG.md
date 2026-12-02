@@ -11,7 +11,9 @@ repository history.
 - A separate experimental joined-motion recovery driver now preserves its exact
   last accepted model when a proposal, score or budget fails. It checks complete
   Cartesian gradients, submitted/scored coordinates, exact replay and sufficient
-  decrease after correction. Proposal construction and native interpretation stay
+  decrease after correction. An optional per-atom Cartesian step limit measures
+  the corrected pose from the last accepted coordinates before scoring, separately
+  from the original-source allowance. Proposal construction and native interpretation stay
   with their existing callers; ordinary refinement, dependencies and CLI are unchanged.
 
 - Explicit sugar attachments can retain their reference lengths while their

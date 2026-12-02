@@ -200,3 +200,47 @@ def test_callback_owned_lists_are_copied_before_replay():
     result=run(evaluate=reused)
     assert result.status=='FAILED_INITIAL' and 'replay' in result.error
     assert result.last_accepted is None
+
+
+def test_step_cap_is_measured_from_last_accepted_pose_not_original():
+    result=run(max_step_angstrom=.06)
+    assert result.status=='STEP_LIMIT' and len(result.accepted_states)==3
+    assert math.dist(result.last_accepted.points[0],example().original_mask.reference[0])>.06
+    assert all(max(math.dist(p,q) for p,q in zip(a.points,b.points))<=.06
+               for a,b in zip(result.accepted_states,result.accepted_states[1:]))
+
+
+def test_corrected_step_exceeding_cap_never_reaches_qualifier_or_score():
+    motion=example();motion=replace(motion,original_mask=replace(motion.original_mask,max_displacement_angstrom=2.))
+    q=[0.]*6+[-.5,math.sqrt(.75),0.];calls=[]
+    # Raw endpoint travels1 Å; restoring its2 Å attachment moves it farther.
+    assert math.hypot(*q[6:])<=1.
+    assert math.dist(motion.points(q)[3],motion.original_mask.reference[3])>1.
+    result=run(motion=motion,propose=lambda state:q,max_step_angstrom=1.,
+               qualify=lambda p:calls.append(p) is None)
+    assert result.status=='STEP_MOTION_LIMIT' and result.evaluation_calls==2
+    assert len(calls)==1 and len(result.accepted_states)==1
+    assert result.attempts[0].candidate is None
+
+
+def test_later_step_cap_refusal_keeps_exact_previous_accepted_state():
+    def larger(state):
+        q=advance(state)
+        if state.parameters[4]>0:q[4]+=.1;q[7]+=.1
+        return q
+    result=run(propose=larger,max_step_angstrom=.06)
+    assert result.status=='STEP_MOTION_LIMIT' and result.evaluation_calls==4
+    assert len(result.accepted_states)==2
+    assert result.last_accepted is result.attempts[0].candidate
+
+
+@pytest.mark.parametrize('cap',[0.,-1.,float('inf'),float('nan'),True,'0.1'])
+def test_invalid_step_cap_fails_before_callback(cap):
+    with pytest.raises(ValueError):run(max_step_angstrom=cap)
+
+
+def test_optional_step_cap_does_not_replace_original_physical_cap():
+    q=[0.]*6+[-.5,math.sqrt(.75),0.]
+    result=run(propose=lambda state:q,max_step_angstrom=2.)
+    assert result.status=='FAILED_TRIAL_RETAINED_LAST_ACCEPTED'
+    assert 'declared bound' in result.error and result.evaluation_calls==2
