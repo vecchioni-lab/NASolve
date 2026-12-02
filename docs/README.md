@@ -12,13 +12,12 @@ to check support for a particular modification. [Chemistry capability table](cif
 
 ## What's current?
 
-- **W376–W378 local recovery:** one native-guided step improves three inherited
-  sugar angles while preserving 99 local bond lengths and the intended turn.
-  Native target falls by 1.548; exact score witnessing/restoration passes. Three
-  angle outliers remain; repeatable current-state recovery is next, and the
-  30°/nine-pair bend remains downstream. No ordinary or diffraction acceptance.
-  [Accepted diagnostic](topostitch-periodic.md#w378--complete-accepted-state-witnessing-and-contact-readback) ·
-  [Future retained bend](topostitch.md#retained-30-degree-bend-over-nine-pairs-planned).
+- **W379–W380 current-state recovery:** a private proposal callable reproduces
+  its qualified first input and works from a second genuinely accepted model.
+  The live native caller binds fresh coordinates/full gradient and accepts that
+  step. Across two steps, selected angles improve ~0.20° with 99 local lengths
+  retained; three outliers remain. Longer trajectories and ordinary/diffraction
+  acceptance remain open. [Live caller and limits](topostitch-periodic.md#w380--receive-the-second-proposal-through-the-live-native-caller).
 
 - **W364–W366 reusable recovery driver:** retain the last accepted model across
   proposal/score/budget failure, with exact scored-pose/full-gradient checks and

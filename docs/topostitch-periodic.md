@@ -20613,3 +20613,105 @@ and (for exact native-frame arithmetic) Phenix's Python. Cold commands are
 with `PYTHONPATH=/private/tmp/linden-w366/relocated/installed`. No unchanged
 full-suite/native controls were repeated. Public runtime remains ed3d24b0;
 scientific payloads and private runners remain local and excluded from Git.
+
+
+## W379 — Reuse the proposal from the actual accepted state
+
+The prior proposal was a fixed-input experiment. Its private arithmetic is now
+callable with an actual `MotionRecoveryState`, explicit fixed local bonds and
+angle declarations, existing motion owners, measurements and bounded policy.
+It writes no files and performs no native evaluation. The caller owns source,
+chemical and native-force authority. Expected physical rank remains explicit;
+this is not general chemistry inference or a public optimizer interface.
+
+The callable exactly replays W376's parameters, coordinates and corrected native
+prediction at the first input. At the genuinely different W378 accepted input,
+it recomputes the physical chart and native direction, preserving the original
+bond references and source cap. The new finite move improves each selected angle
+by another **0.100°**, with maximum atom motion **0.004813 Å** and predicted
+native decrease **1.58818**. Forty-two source/callable/refusal checks pass;
+stale accepted/scored coordinates, incomplete/nonfinite gradients, changed source
+or changed bond references refuse. Input declarations and policy remain unchanged.
+The function cannot authenticate the origin of an otherwise plausible gradient;
+the native caller must bind that gradient to actual scored coordinates.
+
+Ten chemical gates and **58 cold checks** qualify the second proposal. Local
+angle strain falls **157.2119 → 156.6089**; no new local outlier. Three inherited
+angle outliers remain. Pair/stack normal change is at most **0.03135°**.
+The absolute source reserve and all original local bond references are rechecked;
+neither resets on advancing to a new accepted model. Two inherited, unused
+metadata fields initially named the old start. The original arithmetic receipts
+remain; a separate binding correction records the actual starting parameters
+and current native authority before consumer qualification. No arithmetic or
+scientific trial was repeated for that metadata correction.
+
+Anchored `branch-artifacts/willow/w379-current-state-proposal/` contains the
+fixed geometry, exact first replay and callable validation. Its `next/` contains
+the second proposal, corrected metadata binding, chemistry and validation.
+`proposal-bound.json` with `criteria-current.json` is the qualified second
+consumer input; the original files are retained as evidence, not the current
+binding. Private methods: `runners/w379_build_callable.py`,
+`w379_native_guided_step.py`, `w379_qualify_callable.py`,
+`w379_chemistry_review.py` and `w379_cold_review.py`. No native calls in W379.
+
+## W380 — Receive the second proposal through the live native caller
+
+One second-state observation was authorized; longer trajectories are parked.
+In fresh round030, the installed driver first measures/replays the W378 accepted
+state. Its proposal callback receives those actual coordinates and complete
+native gradient, invokes W379's private callable, and must reproduce the qualified
+second parameters, coordinates and prediction **exactly** before trial scoring.
+Input/output coordinate, parameter and gradient digests are retained alongside
+actual score rows. This qualifies the live caller, not merely a stored candidate.
+
+The new native target falls **6171.603916 → 6170.362916**, change **−1.241000**,
+so the driver accepts the second local step. Across the two native-guided steps,
+the selected angles improve about **0.20°**, total native target decreases
+**2.78939**, and the largest cumulative atom movement from W368 is **0.007275 Å**.
+That maximum is not the sum of per-step maxima or a whole-helix bend measurement.
+All 99 fixed same-image local bond references, original movement cap, epsilon,
+protected donor angle, attachments, rigid/held sites and sugar signs remain.
+
+| Native component change | Second step |
+| --- | ---: |
+| Bond | +0.1903 |
+| Angle | −1.0333 |
+| Nonbonded | −0.0763 |
+| Dihedral | +0.0205 |
+| Parallelity | −0.1415 |
+| Chirality | −0.2008 |
+| Total | **−1.2410** |
+
+The monitored crystal-image O3′–P distance changes **1.60915 → 1.61266 Å**;
+its angles/zeta/alpha are recorded, not silently fixed. This explains why the
+complete native bond term can change while the 99 local lengths remain fixed.
+All **8,069 directed nonbonded pairs** retain membership and native nonbonded
+penalty decreases. These are measured contacts, not a clashscore or general
+packing acceptance. Three inherited angle outliers remain, with maximum local
+nominal deviation **3.681**. No diffraction refinement, R-factor gain, selected
+checkpoint, larger-bend or automatic scientific adoption is claimed.
+
+Four driver score/replay calls, fourteen full gradients and **59 cold checks**
+verify the actual live proposal bindings, fixed original bond references,
+accepted state, complete native evaluation, both crystal connections and original
+source/reflections/packing/selection restoration. Phenix **2.2.1-6174** prepare/
+observe complete in 4.04/11.60 seconds; all owned processes stop. Native execution
+is now parked before any longer trajectory, per coordination with Rowan.
+
+Evidence is anchored at `branch-artifacts/willow/w380-current-state-native/`:
+criteria, actual launch commands, `live-proposal-binding.json`, driver/score rows,
+component and contact comparison, restored state and validation. Private methods
+are `runners/w380_stage.py`, generated native runners and `w380_cold_native.py`.
+Public runtime remains ed3d24b0; no public API/schema/dependency or ordinary-path
+change. No scientific payload or private runner enters Git. Focused docs checks
+remain eight roadmap tests and the 16-job audit; the unchanged runtime tests and
+last full-tested revision are reused.
+
+**Remaining gate.** Decide deliberately whether a bounded repeated trajectory
+would test sustained angle recovery or merely repeat small advances. Before that
+run, declare angle/stacking/contact success and stop criteria and preserve the
+original source/bond references throughout. Do not freeze imperfect local lengths
+as a universal chemical requirement. The current private callable has one real
+live second-state consumer; a public interface needs an actual broader consumer
+and qualification. The queued independent-leg Pine intake can be audited using
+Rowan's durable receipts while native work is parked.

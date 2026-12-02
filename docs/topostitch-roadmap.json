@@ -256,7 +256,8 @@
         "Saved W368 target decrease is dominated by bonds/chirality while angle cost rises 0.01113. Three inherited flexible sugar angles retain rank-three local response after preserving epsilon and donor sugar angle to first order; original per-atom reserve slack remains. 53 arithmetic and 54 cold checks, zero native/optimizer calls; finite repair untested.",
         "W370\u2013W373 distinguish improved sugar angles from increased internal bond strain, qualify native refusal/restoration, and measure remaining angle freedom with all local bond lengths fixed to first order. Exact numeric evidence and private setup refusals remain in the numbered ledger; no accepted repair or ordinary refinement change.",
         "W374 retains about0.100-degree progress in each selected sugar angle with all99 local bond lengths fixed. W375 reduces the earlier cost tradeoff to+0.005922 native target units but still refuses; W368 remains exact. Native/chemical/restoration evidence is scoped, not ordinary acceptance.",
-        "W376\u2013W378 qualify one native-guided step that retains local bond lengths and selected-angle progress while lowering full native target1.54839. Actual accepted-state audit regression and complete restoration are separate from W377 partial evidence. No ordinary or diffraction acceptance."
+        "W376\u2013W378 qualify one native-guided step that retains local bond lengths and selected-angle progress while lowering full native target1.54839. Actual accepted-state audit regression and complete restoration are separate from W377 partial evidence. No ordinary or diffraction acceptance.",
+        "W379\u2013W380 qualify a private current-state proposal and its live native caller on a second accepted input. Two accepted steps retain99 local lengths and~0.20-degree selected angle progress,total native target\u22122.78939. Longer trajectory parked; no ordinary or diffraction acceptance."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -264,7 +265,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "W379: make the proven private proposal consume current accepted coordinates/parameters/full gradient and fixed explicit geometry; replay first input and qualify a second accepted state. Recompute physical chart/constraints without resetting original caps or bond references before any bounded multi-step native run. No public API promotion without concrete caller qualification.",
+      "next_action": "Native recovery parked at W380. Before a repeated trajectory, explicitly declare sustained angle/stacking/contact success and stop criteria, fixed original bond/source references and native budgets. Audit queued independent-leg Pine intake against available owner receipts while parked; do not promote a public optimizer or rerun small steps without a discriminating question.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -422,7 +423,9 @@
         "E_NATIVE_BOND_PRESERVING_REFUSAL",
         "E_NATIVE_GUIDED_BOND_DIRECTION",
         "E_ACCEPTED_SCORE_OBSERVER_FAILURE",
-        "E_COMPLETE_NATIVE_GUIDED_ACCEPTANCE"
+        "E_COMPLETE_NATIVE_GUIDED_ACCEPTANCE",
+        "E_CURRENT_STATE_GEOMETRIC_CALLABLE",
+        "E_LIVE_CURRENT_STATE_NATIVE_RECOVERY"
       ],
       "last_audit": {
         "date": "2026-12-02",
@@ -12361,6 +12364,52 @@
           "size": 10698
         }
       ]
+    },
+    "E_CURRENT_STATE_GEOMETRIC_CALLABLE": {
+      "kind": "Reuse the private proposal from current accepted coordinates",
+      "date": "2026-12-02",
+      "human_update": 379,
+      "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4",
+      "reference": "docs/topostitch-periodic.md#w379--reuse-the-proposal-from-the-actual-accepted-state",
+      "result": "First input exactly replays qualified parameters/coordinates/prediction; a new accepted input produces a different bounded proposal.42 callable/source/refusal checks,58 second-pose cold checks,10 chemistry gates.",
+      "limitation": "Private scoped callable; fresh native-force provenance remains caller-owned. Unused inherited metadata corrected separately without repeating arithmetic.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w379-current-state-proposal/callable-validation.json",
+          "sha256": "b1f5ea8c9dad6a9272b0f2cac29f07e469d9ed6f71acc440714deeb9e843ef75",
+          "size": 5444
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w379-current-state-proposal/next/validation.json",
+          "sha256": "73d720c3e05a3bc017d0591ea05c3dcba8ffeedbd548e8e0f3ff2d55204c5dc4",
+          "size": 5596
+        }
+      ]
+    },
+    "E_LIVE_CURRENT_STATE_NATIVE_RECOVERY": {
+      "kind": "Receive the second-state proposal through the live native caller",
+      "date": "2026-12-02",
+      "human_update": 380,
+      "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4",
+      "reference": "docs/topostitch-periodic.md#w380--receive-the-second-proposal-through-the-live-native-caller",
+      "result": "Live current-state/full-gradient callback reproduces the second proposal exactly, accepts native6171.603916\u21926170.362916;14 gradients,59 cold checks,original state restored. Two accepted steps total\u22122.78939 and~0.20deg angle progress;99 original local lengths retained.",
+      "limitation": "Three inherited angle outliers remain. Image bond can vary; no general packing/diffraction/ordinary acceptance. Native work parked before longer trajectory.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w380-current-state-native/live-proposal-binding.json",
+          "sha256": "e333b47fb7813d1a52464f7d865881b87645542dbd2e7cf6ca2b11d174163f5c",
+          "size": 1373
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w380-current-state-native/validation.json",
+          "sha256": "28d01900528a43210f0b07a1be4ebe9b40c166399f322b5d3b064f29f4a54210",
+          "size": 10499
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -12586,8 +12635,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 378,
-    "next": 379,
+    "current": 380,
+    "next": 381,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -14663,6 +14712,18 @@
       {
         "number": 378,
         "title": "Complete accepted-state witnessing and native contact readback",
+        "state": "RECORDED",
+        "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
+      },
+      {
+        "number": 379,
+        "title": "Reuse the private proposal from current accepted coordinates",
+        "state": "RECORDED",
+        "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
+      },
+      {
+        "number": 380,
+        "title": "Receive the second-state proposal through the live native caller",
         "state": "RECORDED",
         "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
       }

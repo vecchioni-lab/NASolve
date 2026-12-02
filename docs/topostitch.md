@@ -2408,7 +2408,10 @@ tradeoff. W376–W378 then use the complete native gradient with explicit angle
 progress: each selected angle improves about 0.100°, the local lengths remain,
 and native target falls by 1.548. This is one accepted experimental step; three
 angle outliers remain and no selected checkpoint or R-factor gain follows.
-Next is repeatable recovery from current accepted states under the same limits.
+W379–W380 now qualify the private callable on a second actual accepted state;
+the live native caller reproduces its proposal exactly and accepts another
+1.241 target decrease. Across two steps the selected angles improve about 0.20°.
+Longer trajectories are parked pending explicit sustained-recovery criteria.
 Preserving
 currently measured lengths is a diagnostic step, not a universal requirement to
 freeze strained geometry. This gate precedes the planned nine-pair/30° bend.

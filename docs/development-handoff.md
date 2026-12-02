@@ -150,20 +150,32 @@ exactly and completes restoration. All jobs stopped. No ordinary refinement,
 R-factor improvement or selected model; three inherited angle outliers remain.
 [Accepted step and limits](topostitch-periodic.md#w378--complete-accepted-state-witnessing-and-contact-readback).
 
-**Next W379:** receive current accepted parameters/coordinates/full gradient and
-fixed explicit geometry in a reusable private proposal. Replay the qualified
-first input and a second accepted pose; recompute the physical chart and preserve
-original caps before considering a bounded multi-step native run. Reuse W362,
-W374 and W376 owners; do not reset bond targets or infer chemistry. No public
-API or ordinary refinement change planned. Simon's window runs to 23:00 London;
-Rowan is informed and owns NAPrep/Cedar coordination.
+**W379–W380 complete — current-state recovery works through the live caller.**
+The private callable exactly replays the first input, then uses a genuinely new
+accepted state and complete gradient. Forty-two callable/refusal checks and
+58 second-pose cold checks pass. W380 invokes that callable on freshly scored
+native state, reproduces the preflight exactly, then accepts **6171.6039 →
+6170.3629**. Fourteen full gradients and **59 cold checks** pass with complete
+restoration. Across two accepted steps: ~0.20° improvement of each selected angle,
+2.789 total native target decrease, max cumulative motion **0.007275 Å** from W368.
+All 99 original local lengths remain; the monitored image O3′–P moves to1.61266 Å
+and nonbonded cost falls. Three angle outliers remain. No ordinary/diffraction
+acceptance or selected model. All jobs stopped; Rowan requested parking before
+any longer trajectory. [Live second-state evidence](topostitch-periodic.md#w380--receive-the-second-proposal-through-the-live-native-caller).
+
+**Next boundary:** native recovery is parked at W380. A longer bounded trajectory
+needs a deliberate success/stop definition for sustained angle, stacking and
+contact recovery, not another arbitrary series of small steps. While parked,
+review the already queued independent-leg receipts against Pine's intake contract;
+no new native job or public API change is implied. Simon's window remains through
+23:00 London, coordinating with Rowan. Installed/runtime authority is unchanged.
 
 The **30° bend over nine pairs** is now explicitly queued behind this chemical
 recovery gate, with eight inter-pair steps, defined bend direction/measurement,
 one anchored end/free opposite end first, and retained-bend rather than
 straightening-back acceptance. No general bend constructor is claimed.
 [Benchmark scope](topostitch.md#retained-30-degree-bend-over-nine-pairs-planned).
-All owned jobs are stopped; scientific arrays remain local, rounds024–029 unselected,
+All owned jobs are stopped; scientific arrays remain local, rounds024–030 unselected,
 installed runtime unchanged at ed3d24b0. Simon deferred the checkout until tonight;
 no new report folder or duplicated model was made. Full regression stays with
 integration.
