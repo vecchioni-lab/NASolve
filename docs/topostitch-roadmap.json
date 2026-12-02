@@ -244,16 +244,9 @@
         "W340 fixes comparison regions before reading saved maps, then inspects both endpoint positions in each map. Direct Fourier controls distinguish tiny coordinate effects from interpolation and changed model-assisted maps; no new physical repair or automatic acceptance follows.",
         "W341 saved-state audit identifies conservative axis-box restrictions inside the existing Cartesian cap; exact-radius local-driver controls are the next arithmetic gate, not larger movement or chemical acceptance.",
         "W342 qualifies exact-radius arithmetic; W344 demonstrates one radius-feasible restored step with a fake objective while preserving rigid cores and the original physical cap after stage re-anchoring. No native recovery or chemical acceptance follows. W343 separately assesses the pinned Cedar merge without changing branches. W345 qualifies repeated fixed-direction fake steps and last-accepted retention after later failure, with actual final sugar/radius checks; it remains a numerical control, not a native optimizer.",
-        "W349 installs an explicit disjoint finite-join correction and analytic pullback: two flexible ends retain proposed midpoint or one end remains exactly held. Original-length binding and refusal semantics are tested; corrected-pose physical-cap checks stay with the caller. This is arithmetic, not general closure or chemical acceptance.",
-        "W350 composes the disjoint join correction with both the stage envelope and original physical mask. Corrected coordinates and zero-force pullbacks obey both limits; re-anchoring cannot reset the original allowance. This is bounded arithmetic, not native admission or chemical recovery.",
-        "W351 traces the shared composition through 20 saved A01 native evaluations. Coordinates and pulled-back forces agree to floating precision; exact request, stored/scored pose and restoration receipts bind correctly. No substantive mismatch or runtime fix. Numerical equivalence does not transfer exact native receipts.",
-        "W352 obtains three fresh A01 native receipts for installed W350: selected, prior moved pose and exact replay. Native scores/Cartesian gradients match saved values, original/reserve and retained geometry checks pass, and native state restores. No new fit or ordinary admission.",
-        "W353 adds independent flexible endpoints around carried/repeated rigid-core anchors with accumulated analytic forces. Source/installed 289-test panels and pinned Willow 14-attachment check pass; original caps, rigid/fixed sites and five-degree epsilon gain retained. No native repair claim.",
-        "W354 qualifies all 105 carried-anchor parameters at two native finite-difference scales with both registered crystal connections: 210 pass, 432 complete gradients, 550 cold checks. Fourteen lengths, held sites, rigid cores and native restoration pass; donor sugar angle remains118.18deg/3.51sigma, so no repair acceptance.",
-        "W355 finds that correcting W336 attachments preserves original radius/epsilon but raises donor sugar angle to116.00685deg, above115.70897deg goal. New Cartesian metric rank91/nullity14 is stable. Old warm-start feasibility/native receipt does not transfer; no new native work.",
-        "W356 restores donor sugar angle to115.70887deg while retaining +5deg epsilon,14 lengths,42 rigid and789 held atoms. Max original move0.09899 A. One geometric SLSQP solve,3 iterations,551 coordinate evaluations,64 cold checks; zero native calls.",
-        "W357 scores the exact feasible W356 pose: geometry6175.54 vs source6243.86 and strained seed6254.29; source sugar angle and14 lengths retained.13 complete native gradients, exact candidate/seed replay,36 cold checks and source/state restoration. Packing tradeoffs remain; no refinement or diffraction acceptance.",
-        "W358 derives one rank91 native-gradient tangent direction and restores its finite proposal. Max extra movement0.001 A, predicted geometry change-0.60086, epsilon/sugar/14 lengths/rigid/held/original radius retained;85 cold checks. No new native score or acceptance."
+        "W349\u2013W353 install explicit disjoint and carried-anchor attachment corrections with analytic pullbacks, stage/original movement caps and strict refusals. Source/installed289-test panels pass. W351/W352 distinguish numerically equivalent requests from fresh native scored receipts; no ordinary admission.",
+        "W354\u2013W358 qualify the carried map under both crystal connections, expose and repair changed-map sugar infeasibility, and derive one rank91 native-gradient-informed feasible step. Exact evidence entries retain all native/geometry counts, failed prior assumptions and no-acceptance limits.",
+        "W359 measures one finite constrained native step: geometry6175.5385 to6174.9988, actual change-0.53973 vs predicted-0.60086; actual-step sufficient decrease passes.13 full gradients,36 cold observation checks and41 step/witness checks. Original radius,epsilon,sugar goal,14 lengths and held/rigid sites remain; no iterative convergence or diffraction acceptance."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -261,7 +254,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "W359: one fresh native observation of the exact W358 finite trial, with exact previous-pose replay and actual-step Armijo comparison. Retain both crystal connections, chemical/packing review, radius, budgets and restoration. Stop on failure; no repeated derivative sweep or iterative optimizer claim.",
+      "next_action": "W360: freeze one bounded repeated native-recovery consumer for this qualified carried map. Recompute rank-aware direction from each fresh accepted gradient, preserve original radius/finite constraints, actual scored witnesses, sufficient-decrease and last-valid retention. Reuse W345/A1317 lifecycle evidence without importing their different admissibility policies. Ordinary admission and full pre-merge regression remain separate.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -399,14 +392,15 @@
         "E_CARRIED_RECOVERY_FEASIBILITY",
         "E_CARRIED_GEOMETRIC_RESTORATION",
         "E_CARRIED_RECOVERED_NATIVE_OBSERVATION",
-        "E_CARRIED_FEASIBLE_NATIVE_DIRECTION"
+        "E_CARRIED_FEASIBLE_NATIVE_DIRECTION",
+        "E_CARRIED_ONE_NATIVE_DESCENT_STEP"
       ],
       "last_audit": {
         "date": "2026-12-02",
-        "human_update": 358,
+        "human_update": 359,
         "code_commit": "6ed0e427c5732045b99ff3622ca67ddd64be5322",
         "reviewer": "Linden",
-        "scope": "One rank-aware feasible downhill prediction; native target comparison remains"
+        "scope": "One native constrained descent measured; repeated consumer and ordinary recovery remain"
       }
     },
     {
@@ -11902,6 +11896,29 @@
           "size": 3992
         }
       ]
+    },
+    "E_CARRIED_ONE_NATIVE_DESCENT_STEP": {
+      "kind": "One measured constrained native geometry step",
+      "date": "2026-12-02",
+      "human_update": 359,
+      "code_commit": "6ed0e427c5732045b99ff3622ca67ddd64be5322",
+      "reference": "docs/topostitch-periodic.md#w359--measure-one-constrained-native-descent-step",
+      "result": "W359 measures one finite constrained native step: geometry6175.5385 to6174.9988, actual change-0.53973 vs predicted-0.60086; actual-step sufficient decrease passes.13 full gradients,36 cold observation checks and41 step/witness checks. Original radius,epsilon,sugar goal,14 lengths and held/rigid sites remain; no iterative convergence or diffraction acceptance.",
+      "limitation": "One step only. Fresh native/requested coordinates retain different hashes; each scored replay is exact. Rounded PDB exceeds internal reserve, remains below owner cap, and is not an accepted restart. No ordinary adoption or diffraction claim.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w359-native-step/validation.json",
+          "sha256": "900371777b70d017ce8d8df26031fe0bd8672370861db5c7bb97a62a5eea6e66",
+          "size": 8137
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w359-native-step/step-check.json",
+          "sha256": "240a951a6b901416b6e05a2ce1e63596cb4dec6fe8935aa6dea39782a540b50d",
+          "size": 5061
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -12083,8 +12100,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 358,
-    "next": 359,
+    "current": 359,
+    "next": 360,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -14040,6 +14057,12 @@
       {
         "number": 358,
         "title": "Choose and restore one native-gradient-informed direction",
+        "state": "RECORDED",
+        "code_commit": "6ed0e427c5732045b99ff3622ca67ddd64be5322"
+      },
+      {
+        "number": 359,
+        "title": "Measure one constrained native geometry step",
         "state": "RECORDED",
         "code_commit": "6ed0e427c5732045b99ff3622ca67ddd64be5322"
       }

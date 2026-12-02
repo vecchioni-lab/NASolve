@@ -19440,8 +19440,8 @@ restrained refinement and maps remain later scientific acceptance gates.
 
 ## W357 — Observe native costs of the feasible recovery
 
-**Complete native observation, 2 December 2026.** The exact W356 full-precision
-initialization now has its own Phenix **2.2.1-6174 / Python3.11.15** native target
+**Complete native observation, 2 December 2026.** The exact W356 parameters and bound full-precision
+request now have their own Phenix **2.2.1-6174 / Python3.11.15** native target
 and forces under both original registered crystal connections. W354 already
 qualified this coordinate map's derivatives; W357 repeats no derivative sweep.
 One fresh, unselected **round019** completes13 full geometry gradients under a20
@@ -19539,3 +19539,61 @@ Eight roadmap tests /16-job audit accompany the docs; full regression remains
 at integration. Next is one fresh native score/replay and actual-step sufficient-
 decrease comparison, then local chemical and packing readback. Failure is a stop,
 not permission to relax constraints, enlarge the window or infer a score.
+
+
+## W359 — Measure one constrained native descent step
+
+**One successful native geometry step, 2 December 2026.** The W358 finite proposal
+is scored through the frozen two-connection owner in fresh, unselected round020.
+Phenix2.2.1-6174 / Python3.11.15 completes13 full gradients under20 cap; previous
+pose and new pose replay exactly, and baseline/source/scattering/packing/reflection
+state and selection restore. Preparation4.06 s, observation19.66 s, one CPU and
+300 s process deadlines; processes stopped. Earlier rounds and runtime are intact.
+
+Native geometry changes **6175.5385 → 6174.9988**: actual−0.53973 versus predicted
+−0.60086 (ratio0.8983). The predeclared Armijo coefficient1e-4 applies to the
+**actual restored parameter step**, and sufficient decrease passes. No line
+search/retry, repeated descent or convergence is claimed. Largest extra movement
+is0.00099996 Å; original radius0.09899 Å, sugar115.70885°, epsilon51.26248°,14 exact
+attachment lengths,42 rigid/789 held atoms and12 sugar signs remain. Nonbonded
+penalty1392.96359→1392.96316 is nearly unchanged; three new directed repulsions
+relative to the original source still remain. Geometry improvement is not
+packing, density or diffraction acceptance.
+
+**Representation witness:** requested host coordinates and native-reconstructed
+coordinates differ by up to1.81e-14 Å. They have separate hashes; no exact-receipt
+or equality gate is weakened. Each actual scored pose has its own fresh replay.
+The bound native observer asserts held endpoints exactly against its own starting
+sites; cold review confirms exact held-coordinate and source-state replay across
+W357/W359. Independently recomputed actual native radius, epsilon, sugar and14
+lengths pass. The historical capture's last coordinate bits also differ and are
+not substituted for the fresh native reference. This clarifies W357's 'exact
+candidate' wording: parameters/request are exact, while native arithmetic has
+its own witnessed representation. Two cold-reader attempts exposed incorrect
+cross-representation exact comparisons; they were corrected to the distinct
+frames without rerunning or altering either native observation.
+
+**Preview is separate:** rounded three-decimal PDB radius is0.0993076 Å, outside
+the0.099 Å internal reserve though below the0.1 Å physical owner cap. It is not
+an equivalent accepted restart. Full-precision feasibility and scored-target
+acceptance do not transfer to that serialized preview. No ordinary checkpoint
+selection, diffraction refinement or public motion-admission change occurs.
+
+NASolve-anchored `branch-artifacts/willow/w359-native-step/validation.json` binds
+native evidence and36 cold observation checks; `step-check.json` adds41 checks,
+separate pose hashes, actual geometry and the sufficient-decrease comparison.
+It pins its own `runners/w359_step_check.py`; the other `w359_*` runners are thin
+hash-bound adapters of the retained W357 methods, rather than copied native
+implementations. Launch commands/dependencies are recorded in `launch.json`.
+The cost reader is unchanged apart from the already qualified observation gate.
+Runtime remains6ed0e427; no full suite is repeated. Eight roadmap tests and the
+16-job synchronization audit accompany this update. Current handoff/S04 delivery
+notes are consolidated; immutable earlier evidence remains available.
+
+**Next W360:** freeze one small repeated recovery consumer using fresh accepted
+forces and the rank-aware physical metric. Preserve finite constraints, original
+radius, actual-pose receipts, bounded calls and last-valid retention; stop on
+failure. W345/A1317 provide lifecycle evidence, not permission to copy their
+different admission policies. Do not add another fake-loop test as a substitute
+for the actual native consumer. Ordinary admission, wider motion and matched
+restrained refinement/map review remain separate gates.

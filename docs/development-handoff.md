@@ -61,102 +61,49 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W349–W350 shared movement composition complete:** the installed experimental
-Python API retains explicitly declared disjoint joins while two flexible ends
-move their midpoint, or one end moves around a held endpoint. The composition
-now checks both the current stage allowance and the original physical movement
-limit after correction. Re-anchoring cannot grant more total movement. Analytic
-force transport and original-length binding are included. This promotes and
-composes the qualified arithmetic without replacing Alder's frozen consumers.
+**Installed motion API (W349–W353):** explicit disjoint joins support two flexible
+ends moving their midpoint or one held endpoint. Carried/repeated rigid-core
+anchors now support independent sugar attachments with accumulated analytic
+forces. Every corrected pose obeys both its stage allowance and original physical
+cap; re-anchoring grants no extra movement. Restoring a2 Å join can turn a1.000 Å
+proposal into a1.035 Å actual move, which a1 Å cap refuses. These experimental
+Python APIs do not change ordinary refinement or infer chemistry.
+[Composition contract](topostitch-preview.md#keep-corrected-joins-inside-the-original-movement-allowance-w350) ·
+[Carried attachments](topostitch-preview.md#carry-sugar-attachments-with-a-moving-rigid-core-w353).
 
-For example, restoring a 2 Å join can turn an allowed 1.000 Å proposal into a
-1.035 Å actual move; the corrected-pose check refuses a 1 Å cap. Raw construction
-may exceed the original cap only if it fits the stage envelope and corrects back
-inside the original cap; only corrected coordinates are returned for scoring.
-This differs from stricter private adapters and needs explicit consumer review.
+Tested runtime **6ed0e427c5732045b99ff3622ca67ddd64be5322**: affected source and
+relocated-installed panels each289 tests; smoke165 plus8 subtests;410 installed
+files match and five entry points open help. W351/W352 retain saved A01 trace and
+fresh native receipt evidence; numerically equivalent poses do not inherit exact
+receipts. Last full-tested revision remains42a0d43; integration regression pending.
 
-The affected source and relocated-wheel panels each pass **275 tests**; smoke
-passes **165 tests and 8 subtests**. All 410 package files match the snapshot and
-five installed TopoStitch entry points open their help. W349's eight saved A01
-poses already matched the private construction to floating-point precision;
-that evidence was reused. No native run or full suite was repeated. Tested code:
-`da38b65934b17f4f07f65e7a7d1d5dbe4ff411c3`. The last full-tested revision remains
-`42a0d43`; full regression is still required before integration.
-[API and physical example](topostitch-preview.md#keep-corrected-joins-inside-the-original-movement-allowance-w350) ·
-[Evidence](topostitch-periodic.md#w350--retain-the-original-physical-limit-after-join-correction).
+**Current science — W359:** after native derivative qualification of all105
+parameters (W354), the old recovered pose proved infeasible under the changed
+attachment map (W355). A bounded geometric correction restores source sugar angle
+while keeping14 lengths and the5° epsilon gain (W356). Fresh native observation
+measures geometry6175.54, below source6243.86 and strained seed6254.29 (W357).
+One rank91 constrained direction/restoration then makes a0.001 Å maximum step
+(W358); its fresh native target is **6175.5385 → 6174.9988**, passing actual-step
+sufficient decrease (W359). Original maximum movement remains **0.09899 Å**,
+sugar115.70885°, epsilon51.26248°,42 rigid/789 held atoms and12 signs retained.
+This is one measured geometry step, not convergence, diffraction improvement or
+ordinary adoption. Packing/local-angle tradeoffs remain.
+[Latest native evidence](topostitch-periodic.md#w359--measure-one-constrained-native-descent-step).
 
-**W351 caller-to-scored-pose trace complete — verified stop:** the shared W350
-composition reproduces all 20 saved A01 requests and pulled-back forces to
-floating-point precision. Exact saved request/fractional/actual hashes, pre/post
-native witnesses, gradient ordering and restoration bind correctly. Maximum
-actual movement is **1.0781 Å**, inside the **1.499 Å reserve / 1.5 Å cap**.
-No substantive discrepancy was found and no runtime fix was made.
-[Trace and evidence](topostitch-periodic.md#w351--trace-shared-motion-through-the-saved-native-scored-pose).
+W359 uses13 complete native gradients under20 cap;36 observation and41 step/witness
+checks pass. Requested and native-reconstructed coordinates differ only in last
+floating bits, but retain distinct hashes; native scored replay and native-frame
+held checks remain exact. Rounded PDB radius0.09931 Å exceeds the internal0.099 Å
+reserve (below0.1 Å owner cap), so it is only a preview. Native processes stopped,
+old runs/selection/runtime unchanged; raw scientific arrays stay local.
 
-**W352 fresh native boundary qualified:** the installed W350 composition now has
-three new exact requested/stored/scored-pose receipts for the A01 selected start,
-previous moved pose and start replay. Native targets and Cartesian gradients
-match their saved controls exactly; state restores, and the moved pose's changed
-request hash has its own receipt. Eight joins, 23 signed centres, 779 held sites
-and 11,170 geometry terms remain. Phenix 2.2.1-6174 completes in 28.09 s; process
-stopped. No new fit, ordinary admission or Willow scientific transfer.
-[Execution and cold review](topostitch-periodic.md#w352--obtain-fresh-native-receipts-for-the-installed-join-composition).
-
-**W353 carried sugar attachments implemented:** independent flexible endpoints
-can retain reference distances to repeated anchors carried by rigid base cores.
-The analytic pullback accumulates their forces into the core. Source/relocated
-installed panels each pass **289 tests**; smoke **165 + 8 subtests**. The pinned
-Willow five-degree pose retains all 14 selected attachment lengths, 42 rigid and
-789 fixed atoms, its five-degree epsilon gain and the original 0.1 Å cap. The
-projection is only **0.00008418 Å**; this is not a new fit or native acceptance.
-[Method](topostitch-preview.md#carry-sugar-attachments-with-a-moving-rigid-core-w353) ·
-[Evidence](topostitch-periodic.md#w353--carry-independent-sugar-endpoints-with-rigid-base-anchors).
-
-**W354 native carried-anchor forces qualified:** all 210 finite differences
-(105 parameters, two scales) pass with both registered crystal connections.
-Fourteen lengths, rigid cores and held atoms remain; native baseline, packing,
-source and selection restore. Phenix 2.2.1-6174 completes 432 corrected geometry
-gradients in 60.17 s; 550 cold checks pass and owned processes are stopped.
-The donor sugar angle is still **118.18° / 3.51 sigma**. This preserves joins and
-qualifies forces; it does not improve the structural fit or recover the strain.
-[Methods and evidence](topostitch-periodic.md#w354--qualify-carried-anchor-forces-under-both-native-crystal-connections).
-
-**W355 changed-map feasibility audited:** W336's old returned point cannot be
-used unchanged: attachment correction preserves epsilon and its0.099 Å radius,
-but raises donor sugar angle115.70896→116.00685°, above the115.70897° goal.
-The new map has rank91/nullity14, not an invertible105-dimensional metric.
-[Exact audit](topostitch-periodic.md#w355--recheck-recovery-feasibility-after-changing-the-attachment-map).
-
-**W356 feasible initialization recovered:** one bounded geometric solve restores
-the donor sugar angle to **115.70887°**, retains the **+5° epsilon** change and all
-14 attachment lengths, and stays within **0.09899 Å** original movement. All
-42 rigid-core/789 held atoms and12 sugar signs remain. Three iterations,551
-arithmetic coordinate evaluations and64 cold checks; zero native calls.
-The largest additional recovery move is0.004106 Å. This closes compatibility of
-these geometric constraints, not native target or diffraction improvement.
-[Evidence](topostitch-periodic.md#w356--restore-sugar-feasibility-with-exact-attachments).
-
-**W357 exact recovered pose natively observed:** geometry target **6175.54**
-versus source6243.86 and strained seed6254.29. Both registered connections remain;
-13 complete gradients, exact candidate/seed replay and36 cold checks pass. Earlier
-sources, native state, packing, selection and runtime restore; processes stopped.
-Three directed repulsions appear (one simple pair plus a reciprocal ASU pair),
-three clear,34 worsen and67 improve. Source sugar angle is recovered, not idealized.
-PDB rounding slightly misses the tight full-precision sugar goal; no refinement,
-diffraction score or ordinary adoption is claimed.
-[Evidence](topostitch-periodic.md#w357--observe-native-costs-of-the-feasible-recovery).
-
-**W358 one feasible downhill prediction checked:** the fresh W357 gradient is
-projected in the physical rank91 chart, tangent to epsilon and inward at the
-near-active sugar/radius limits. A0.001 Å maximum proposal receives a0.00000505 Å
-geometric correction; actual extra move0.00099996 Å. Epsilon, sugar goal,14 lengths,
-rigid/held sites and0.09899 Å original radius remain. The predicted target change
-is−0.60086;85 cold checks, zero new native calls. No measured descent yet.
-[Evidence](topostitch-periodic.md#w358--choose-and-restore-one-native-gradient-direction).
-
-**Next W359 — score the exact finite trial:** one fresh native observation,
-previous-pose replay, actual-step Armijo comparison and chemical/packing readback.
-Stop on failure; no repeated derivative sweep, iterative optimizer or adoption.
+**Next W360 — bounded repeated recovery consumer:** freeze a small native loop
+that recomputes the physical-metric direction at each accepted pose, keeps finite
+geometry/original movement checks, fresh actual-scored witnesses, sufficient-
+decrease and last-valid retention. Reuse W345/A1317 lifecycle evidence without
+copying their different coordinate-admission policies. Keep ordinary refinement
+protected; no full suite until integration. A repeated consumer still needs
+matched refinement/maps before scientific acceptance.
 
 **W348 joint native-motion closeout complete:** Hazel's bounded A01 assay takes
 10 accepted steps in 20 gradient-target evaluations plus two scalar replays.
