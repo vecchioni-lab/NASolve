@@ -898,6 +898,35 @@ The machine-readable queue is `independent_leg_assembly_plan` in
 [topostitch-roadmap.json](topostitch-roadmap.json), linked to F02/S03/S04/P01/P06.
 This plan grants no runtime, connection, mutation or refinement authority.
 
+## Retained 30-degree bend over nine pairs (planned)
+
+**Queued 2 December 2026, following Simon's scope discussion.** This is a future
+S04–S06 benchmark, not a new active experiment or a change to the current recovery
+limits. Begin with an explicitly mapped canonical duplex, one anchored end and
+one free end. Nine pairs contain eight inter-pair steps; 3.75° per step is an
+illustrative planar initialization, not a universal DNA allowance or eight
+identical local roll settings. Compose local frames and distinguish bend from
+helical twist. Define the measured entry/exit direction convention and bend
+plane before construction; do not equate base-plane normals, P–P spans or atom
+RMS with an already qualified helix axis.
+
+Prerequisites are the existing local angle/stacking recovery gates, source-bound
+pair identity, explicit boundary chemistry, and a qualified bend measurement.
+Reuse rigid paired-base cores, flexible sugar/backbone accommodation, join
+corrections and the guarded recovery driver. Permit coupled twist/rise and
+uneven curvature within declared limits. Protect junctions. Fixing both original
+end poses is a separate closure/length-feasibility problem, not the first test.
+
+Acceptance must retain the prescribed bend after recovery, preserve sequence,
+all atoms, connection intent and sugar hands, and assess both strands' bonds,
+angles, pairing, stacking and clashes. A return to the straight source does not
+pass. Record achieved bend, twist, displacement and local geometry separately;
+then add a matched diffraction comparison when an appropriate dataset/target is
+available. W207 and W223–W224 are reusable perturbation/recovery evidence, not
+qualification of a retained 30° shape. No automatic ordinary-refinement or
+campaign adoption follows. Exact input, budgets and numerical acceptance values
+must be frozen before execution; this plan grants no native run now.
+
 ## Designed blunt contacts and single-base stacking (W93; planned)
 
 A designed blunt interface is a noncovalent stacking contact, not a request to

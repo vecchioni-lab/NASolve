@@ -122,16 +122,36 @@ the worst is 3.761 versus 3.755 in the small-step control. No Rwork/Rfree or den
 result follows. No correctness discrepancy appeared; the control was not rerun.
 [Comparison and methods](topostitch-periodic.md#w368--one-larger-local-step-against-the-saved-five-step-control).
 
-**Parked after W368, as agreed with Rowan.** All owned native jobs are stopped;
-original native/scattering/packing/reflection/source and selected state restore.
-The new round024 remains unselected and local. The next W369 gate needs a specific
-local angle/stacking or density question and a discriminating saved comparison;
-aggregate target decrease alone does not justify another loop or a larger cap.
-No shared optimizer promotion or ordinary-refinement change is pending. Full
-pre-merge regression stays with integration. The short comparison is in
-ScienceCheckouts `Linden/2026-12-02-bounded-recovery/larger-step.html`, with an
-editable SVG and source-bound manifest. Scientific arrays/private runners remain
-local; the installed runtime is unchanged at ed3d24b0.
+**W369 complete — angle recovery has room, but is not yet qualified.** Saved
+W368 target reduction mostly comes from bonds and chirality; total native angle
+penalty increases by 0.0111. The three inherited outliers are A8 O3′–C3′–C2′,
+A8 C4′–C3′–O3′ and A16 C4′–C3′–O3′. All their atoms are flexible and individually
+retain original-radius slack. Their three angle responses remain independent
+when epsilon and the protected D7 sugar angle are held to first order. This is
+not a missing-motion proof or a finite repair: radius, packing, neighbouring
+chemistry and signs still need simultaneous checks. Fifty-three arithmetic and
+54 independent saved-coordinate checks pass; no native run or optimizer.
+[Diagnosis and method](topostitch-periodic.md#w369--identify-the-remaining-sugar-angle-tradeoff).
+
+**Next W370, proposed geometry gate:** use the saved W368 endpoint and existing
+native/proposal owners to predeclare one small angle-directed feasibility test.
+Require improvement of the selected inherited angle strain while retaining the
+intended epsilon, protected donor angle, all attachments, original physical limits,
+held cores/sites and sugar signs; audit neighbouring bonds/angles and stacking
+before any new native score. Do not freeze every observed angle or assume that
+local sensitivity guarantees simultaneous finite repair. A refusal remains a
+useful result without larger caps, another loop or a new native job. The exact
+criteria must be frozen before execution. No experiment has yet run at this gate.
+
+The **30° bend over nine pairs** is now explicitly queued behind this chemical
+recovery gate, with eight inter-pair steps, defined bend direction/measurement,
+one anchored end/free opposite end first, and retained-bend rather than
+straightening-back acceptance. No general bend constructor is claimed.
+[Benchmark scope](topostitch.md#retained-30-degree-bend-over-nine-pairs-planned).
+All owned jobs are stopped; scientific arrays remain local, round024 unselected,
+installed runtime unchanged at ed3d24b0. Simon deferred the checkout until tonight;
+no new report folder or duplicated model was made. Full regression stays with
+integration.
 
 Last inspected main **bbe2cc60** was fetched/read only: its source/tests equal the stable
 Cedar runtime already assessed in W343, and incoming source/test paths have no

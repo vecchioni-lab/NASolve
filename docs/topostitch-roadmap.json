@@ -252,7 +252,8 @@
         "One fresh installed-driver step exactly reproduces W363 first accepted parameters/points/native evaluation:6174.5984 to6174.2546.14 full gradients under20 cap;4 driver calls;76 cold checks. Both registered connections and original state restored.",
         "10 new guards; source/installed293 each, smoke165+8,410 files match. W360/W363 saved moves fit0.001 A cap;0.0005 A refuses before trial score and retains exact prior state. No new native forces.",
         "53 read-only checks reuse pinned A1310/A1320/W348/W351 and W362/W363/W365 evidence. Shared physical-metric algebra confirmed in existing records; 19/20 Alder request/scored arrays differ and its Cartesian gradient is mobile-only. Retain existing native/proposal owners; no runtime patch or new native/optimizer calls.",
-        "One predeclared 0.005 A proposal passes unchanged geometry/source constraints and installed finite-step cap. Fresh native target 6174.5984 to 6173.1523 versus saved five-step 6173.0977; 96.4% of gain, 2 versus 10 candidate score/replay calls. 14 gradients, 81 cold and 299 chemical checks; original state restored, control not rerun."
+        "One predeclared 0.005 A proposal passes unchanged geometry/source constraints and installed finite-step cap. Fresh native target 6174.5984 to 6173.1523 versus saved five-step 6173.0977; 96.4% of gain, 2 versus 10 candidate score/replay calls. 14 gradients, 81 cold and 299 chemical checks; original state restored, control not rerun.",
+        "Saved W368 target decrease is dominated by bonds/chirality while angle cost rises 0.01113. Three inherited flexible sugar angles retain rank-three local response after preserving epsilon and donor sugar angle to first order; original per-atom reserve slack remains. 53 arithmetic and 54 cold checks, zero native/optimizer calls; finite repair untested."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -260,7 +261,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "Park after W368. Before another native run, identify a concrete local angle/stacking or density discrepancy and a discriminating comparison using saved W363/W368 evidence. Do not extend the loop or enlarge caps merely because the aggregate geometry target falls. Preserve original physical limits, distinct Alder native/proposal owners and ordinary-refinement admission; full regression remains the integration gate.",
+      "next_action": "W370 proposed geometry gate: predeclare one bounded angle-directed feasibility test from saved W368. Require improvement of selected inherited angle strain while retaining intended epsilon, protected donor angle, joins, original caps, held cores/sites and sugar signs; audit neighbouring bonds/angles and stacking before any native observation. Preserve refusals without scope/cap expansion. Future 30-degree/nine-pair retained-bend benchmark remains behind this gate.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -408,14 +409,15 @@
         "E_INSTALLED_RECOVERY_NATIVE_STEP",
         "E_RECOVERY_FINITE_STEP_LIMIT",
         "E_TWO_CONSUMER_CONTRACT_DECISION",
-        "E_LARGER_LOCAL_RECOVERY_STEP"
+        "E_LARGER_LOCAL_RECOVERY_STEP",
+        "E_REMAINING_SUGAR_ANGLE_ROOM"
       ],
       "last_audit": {
         "date": "2026-12-02",
-        "human_update": 368,
+        "human_update": 369,
         "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4",
-        "reviewer": "Linden, bounded scope agreed with Rowan",
-        "scope": "One larger local native step resolves the step-size question; chemistry/density and general deformation remain open; parked after authorized observation"
+        "reviewer": "Linden, coordinated with Rowan",
+        "scope": "Saved residual angle diagnosis and future retained-bend benchmark queued; no native/optimizer/runtime change"
       }
     },
     {
@@ -12117,6 +12119,29 @@
           "size": 7583
         }
       ]
+    },
+    "E_REMAINING_SUGAR_ANGLE_ROOM": {
+      "kind": "Saved angle-strain ownership and corrected-map sensitivity",
+      "date": "2026-12-02",
+      "human_update": 369,
+      "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4",
+      "reference": "docs/topostitch-periodic.md#w369--identify-the-remaining-sugar-angle-tradeoff",
+      "result": "Saved W368 target decrease is dominated by bonds/chirality while angle cost rises 0.01113. Three inherited flexible sugar angles retain rank-three local response after preserving epsilon and donor sugar angle to first order; original per-atom reserve slack remains. 53 arithmetic and 54 cold checks, zero native/optimizer calls; finite repair untested.",
+      "limitation": "First-order response and individual radial slack do not prove simultaneous finite repair under all chemistry, packing and source limits. No model export, native score, density or adoption.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w369-angle-room/analysis.json",
+          "sha256": "bd57c43c663fa24a1ebc5d0562bd105650f851c3c1226f005eefa775cd7c69a7",
+          "size": 14188
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w369-angle-room/validation.json",
+          "sha256": "cc5c841b504d290081ba000715ffe3182e96814be423949612abea858fde72ed",
+          "size": 5991
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -12298,8 +12323,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 368,
-    "next": 369,
+    "current": 369,
+    "next": 370,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -14317,6 +14342,12 @@
         "title": "Compare one larger local recovery step with the saved five-step control",
         "state": "RECORDED",
         "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
+      },
+      {
+        "number": 369,
+        "title": "Identify the remaining sugar-angle tradeoff before wider recovery",
+        "state": "RECORDED",
+        "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
       }
     ]
   },
@@ -14355,6 +14386,31 @@
         "sha256": "b19a54600e52c992138f04b505ced3e30ad0fffa82b8026fec59a6674b71463d",
         "size": 6887
       }
+    },
+    "retained_bend_control": {
+      "status": "QUEUED_NOT_IMPLEMENTED",
+      "requested_date": "2026-12-02",
+      "reference": "docs/topostitch.md#retained-30-degree-bend-over-nine-pairs-planned",
+      "target_bend_degrees": 30,
+      "base_pairs": 9,
+      "inter_pair_steps": 8,
+      "initial_scope": "Canonical duplex, explicit pair/strand mapping, one anchored end and opposite end free",
+      "initialization_note": "Planar 3.75 degrees per step is illustrative only; compose changing local frames and separate bend from helical twist",
+      "dependencies": [
+        "Local angle and internal stacking recovery",
+        "Declared source/terminal chemistry and immutable boundaries",
+        "Qualified explicit bend direction and entry/exit measurement convention"
+      ],
+      "acceptance": [
+        "Retain intended bend after chemical recovery; returning to the straight source is not success",
+        "Preserve identity, sequence, atoms, connection intent and sugar hands",
+        "Audit both strands: bonds, angles, pairing, stacking and clashes",
+        "Allow coupled twist/rise and nonuniform curvature inside declared limits",
+        "Separate geometric construction/recovery from later matched diffraction qualification"
+      ],
+      "two_fixed_ends": "Separate closure/length-feasibility gate",
+      "exact_protocol": "Freeze inputs, budgets and numerical acceptance before execution",
+      "native_authority": false
     }
   },
   "scaffold_intent_defaults": [

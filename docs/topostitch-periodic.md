@@ -20129,3 +20129,96 @@ reuse W366's 293 source/293 installed and 165 smoke +8 subtest results. Only the
 eight roadmap tests and generated-doc audit are rerun for these documentation
 changes. The last unfiltered full suite remains revision
 `42a0d43f40ce24fef28c75f8625c34be8f08c5d4`; pre-merge regression stays with integration.
+
+
+## W369 — identify the remaining sugar-angle tradeoff
+
+**Purpose and prior work.** Before extending the recovery loop or attempting a
+prescribed larger bend, identify why W368 retains three local angle outliers.
+W333 already showed that freezing all measured angles locks the older raw map;
+W355 already established the corrected map's rank 91 and fourteen radial nulls.
+W363/W368 provide saved, independently scored small/large-step endpoints. This
+diagnostic reuses those records, not another native run or a replacement solver.
+
+| Inherited angle | Native reference | W368 start | W368 returned | Ideal |
+| --- | ---: | ---: | ---: | ---: |
+| A8 O3′–C3′–C2′ | 119.065° | 117.587° | 117.530° | 109.4° |
+| A8 C4′–C3′–O3′ | 100.845° | 100.967° | 100.922° | 109.7° |
+| A16 C4′–C3′–O3′ | 99.867° | 100.317° | 100.298° | 109.7° |
+
+All nine listed atom occurrences belong to flexible coordinates, not rigid base
+cores or held atoms. A8 C2′ retains its join to moving C1′; A8/A16 O3′ retain
+joins to held A9/A17 phosphates. Their atoms move at most 0.0574 Å (A8 first angle),
+0.0498 Å (A8 second angle) and 0.0320 Å (A16) from the original source, leaving
+at least 0.0416, 0.0492 and 0.0670 Å respectively below the unchanged 0.099 Å
+reserve. Those are individual radial margins, not a guarantee of a jointly
+admissible repair or permission to reset the source reference.
+
+The saved complete native target falls by **1.44605**, predominantly through
+bond penalty **−1.13883**, chirality **−0.14433**, parallelity **−0.09316** and
+packing **−0.07393**. The angle penalty instead changes **+0.01113**. The three
+selected angles' squared nominal-deviation sum is **37.0128** at the common start,
+**36.9904** after five small steps and **37.0483** after the larger step. This
+subset diagnostic is not substituted for the complete native target. It explains
+why lower aggregate geometry cost does not certify recovery of these angles;
+the differences are small and not evidence of a broken molecule.
+
+**Method.** Reconstruct the exact saved W368 pose through the unchanged installed
+W366 corrected map in its original native scoring frame. For each angle, derive
+the Cartesian gradient from its two bond vectors, then apply the installed
+analytic pullback. Check all 105 parameter derivatives at two central-difference
+steps, 1e-5 and 1e-6 in their declared degree/Å parameter units. The predeclared
+maximum discrepancy is 3e-6; observed maximum is **8.77e-8**. These are pure
+coordinate measurements; native forces and earlier native derivative panels
+are not recomputed.
+
+Use the corrected Cartesian Jacobian's non-null SVD chart to express responses
+in collective Cartesian Å. It retains rank **91** at relative thresholds 1e-10
+and 1e-8. Independently finite-difference the existing epsilon and protected
+D7 sugar-angle measurements, check scale agreement, and remove their two
+first-order response directions. The remaining tangent dimension is **89**.
+The three sugar-angle response rows retain rank **3** at both thresholds, with
+singular values **79.33, 74.11 and 73.37 degrees per collective Å**. Thus the
+specified first-order equalities do not lock these three angles. The singular
+values are local sensitivities, not allowable angular changes or step budgets.
+The finite original-radius/inward limits, all other chemistry, signs, packing
+and density have not been enforced on a proposed correction: no candidate is
+constructed or optimized, and no finite-repair claim follows.
+
+**Evidence and validation.** The private runner records **53 arithmetic checks**;
+a separate reader checks angles by dot-product/acos rather than atan2, verifies
+actual original-source distances, atom ownership, source/method hashes, target
+component sums and admission boundaries: **54 checks**. The arithmetic executes
+in Phenix **2.2.1-6174 Python 3.11.15**, NumPy **2.4.6**, but invokes no Phenix
+geometry/refinement call. Cold readback uses Python 3.12.14. Runtime stays
+`ed3d24b0ffab9020e4e307fc422b82811bfac6e4`; source and installed motion module
+hashes agree. Zero native calls, zero optimizer calls, no coordinate file or
+scientific selection. The first relative-script-path launch failed before
+criteria or arithmetic; its refusal is retained and a thin launch adapter fixes
+only path resolution. No scientific attempt was repeated.
+
+NASolve-anchored `branch-artifacts/willow/w369-angle-room/` retains criteria,
+analysis, independent validation and the launch refusal; methods remain in
+`branch-artifacts/willow/runners/`. Commands, executed from the NASolve anchor:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 /Users/svecchio/Applications/phenix-2.2.1-6174/bin/phenix.python -B -c 'import sys,runpy;sys.path.insert(0,"/private/tmp/linden-w366/relocated/installed");runpy.run_path("/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/branch-artifacts/willow/runners/w369_angle_room_v2.py",run_name="__main__")'
+PYTHONDONTWRITEBYTECODE=1 /private/tmp/linden-w349/env/bin/python -B branch-artifacts/willow/runners/w369_cold_review.py
+```
+
+These are retained local environment bindings, not a portability claim or
+instructions to overwrite an existing numbered result. Public runtime/API,
+schemas, ordinary refinement, dependencies and prior scientific evidence remain
+unchanged. Documentation validation uses the eight roadmap tests and the
+16-job generated-doc audit; W366 runtime tests are reused, not rerun. Full
+regression remains the integration gate, last completed at 42a0d43.
+
+**Next gate, not yet executed.** Predeclare one small angle-directed geometric
+feasibility test from W368, using the existing corrected map and constraint
+owners. Require selected angle improvement, retained intended torsion/donor
+angle and all original finite boundaries, and review neighbouring chemistry
+and stacking before considering a new native observation. Do not preserve every
+already-strained angle as an equality, or interpret an algebraic response as
+finite admissibility. A failed bounded test should be retained without automatic
+scope or cap expansion. The future nine-pair/30° retained-bend benchmark remains
+behind this qualification; no switch to a wider deformation has occurred.
