@@ -852,6 +852,11 @@ unassigned5′ bases; no symmetry partners are inferred. Bind the upstream froze
 replay and those source records before qualification; these are owner-reported
 planning inputs, not an independently scored Willow assembly.
 
+Rowan's source-labelled negative control gives76 matching annotated pairs for
+the correct long arms; swapping the two17-bp assignments leaves19 matches and57
+conflicts. This is a sequence/coordinate annotation check **before placement**,
+not a new independent-leg search or post-assembly diffraction result.
+
 Keep the known deposit withheld until scoring. Compare the correct strand-labelled
 topology with a swapped17-bp-arm alternative, a deliberately wrong equivalent-
 looking orientation, and an unresolved case. Begin with two or three separately

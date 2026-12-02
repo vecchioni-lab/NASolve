@@ -19713,3 +19713,75 @@ These are ignored local scientific methods, not a public API/dependency change.
 No full suite or native derivative/score panel is repeated. The next gate is one
 bounded fresh native consumer from W360's retained state, preserving its five-step
 and40-gradient limits, all finite gates, exact scored replay and last-valid stop.
+
+
+## W363 — Complete five bounded native recovery steps
+
+**Complete bounded consumer, 2 December 2026.** Starting from the exact W360
+last accepted native return, the unchanged frozen two-connection owner uses the
+W362 checked-feasible helper. Five accepted steps recompute the physical rank91
+direction from each fresh complete force, restore finite geometry, obtain a new
+native score/replay and require actual-step sufficient decrease. No budget,
+physical cap, sugar/epsilon tolerance or chemistry gate is relaxed. The run stops
+at its five-step limit, not convergence. The earlier stopped W360 run remains
+separate and immutable.
+
+Geometry penalty falls **6174.5984 → 6173.0977**. Maximum cumulative additional
+movement is **0.004999 Å**; original movement remains0.09899 Å, sugar115.70878°,
+epsilon51.26248°, all14 original attachment lengths,42 rigid/789 held atoms and12
+sugar signs retained. Each restoration takes one checked feasible callback,
+2 objectives and368 coordinate queries; it explicitly does not claim nearest-
+point optimizer convergence. Fresh unselected round022 completes **21 full
+native gradients** under40 cap in both registered groups. Phenix2.2.1-6174 /
+Python3.11.15, NumPy2.4.6/SciPy1.17.1; preparation3.59 s, observation16.35 s,
+one CPU,300 s owned deadlines. Processes stop and original sources, earlier
+runs, native/scattering/policy/packing/reflections, selection and runtime restore.
+
+**162 cold checks** recover every accepted prediction/score, actual geometry and
+lineage from retained native reference/start/returned frames. An additional
+**299 frozen-proxy/packing readback checks** cover99 local bond proxies,160 angles,
+16 chiral proxies including12 sugar centres, and8 pair/stack-plane relationships.
+All99 bonds stay below nominal3; three angles remain above3 (largest3.755 versus
+starting3.753). This is not fully idealized chemistry. Nonbonded penalty changes
+1392.9525→1392.8644;37 existing directed terms worsen and65 improve. One new
+positive term is~2e-13, a numerical threshold crossing rather than evidence of a
+meaningful new clash. Largest pair/stack normal-angle change is0.0193°.
+
+The native-frame reader uses the existing Cedar fixed-proxy kernel and exact
+identity mapping; it does not reinterpret a rounded PDB. This source's native
+and source atom order are identical, independently checked; future consumers
+must retain explicit mapping rather than assume that property. No final PDB,
+ordinary restart or selected model is exported. Input preparation now binds the
+explicit last native return instead of carrying the old ray-controller status
+or generating an unused starting PDB. Those are private assay records, not a
+public model-import policy change.
+
+Evidence is NASolve-anchored `branch-artifacts/willow/w363-native-feasible-loop/validation.json`
+and `chemistry-readback.json`, binding seed/criteria/iterations/native result,
+restoration, packing, process lifecycle, methods and cold readback. Runners are
+`w363_seed_builder.py`, `w363_prepare_native.py`, `w363_observe_modes.py`,
+`w363_launch.py`, `w363_cold_review.py`, `w363_chemistry_readback.py`, plus pinned
+`w362_geometric_step.py`. Full commands are in `launch.json`; cold readback uses
+the installed W353 runtime, with the existing project Bio/dependency setup for
+Cedar's proxy reader. Public code remains6ed0e427; no new API/dependency/schema,
+ordinary refinement, diffraction score or scientific acceptance is claimed.
+
+**Integration/readiness:** fetched mainbbe2cc60 has no source/test differences
+from stable Cedar b6bcfdf assessed in W343; incoming source/test paths do not
+intersect Willow changes since common basec438d8a. This does not replace a fresh
+combined full regression. Relative to last full-tested42a0d43, the public delta
+is the partitioned-motion module/tests and21 changelog lines; later consumers
+are local evidence. Eight roadmap tests,16-job synchronization and diff checks
+pass. The independent-leg queue also records Rowan's preplacement76 correct
+matches versus19 matches/57 conflicts after swapping17-bp arms, explicitly not
+an independent assembly result.
+
+**Next W364:** freeze a reusable installed-consumer boundary through existing
+owners: exact source/identity/frame and actual-scored witness, complete gradient,
+finite constraints and original movement, bounded solver/native calls, explicit
+feasible-versus-converged status, and last-valid failure retention. Review the
+SciPy execution boundary before promotion; do not build a duplicate optimizer.
+Ordinary admission, larger motion and whole-chemistry/diffraction acceptance stay
+separate. Reuse W339 rather than rerun matched refinement for a near-identical tiny
+candidate without a new discriminating hypothesis. Full regression remains at
+branch integration, not another local science loop.

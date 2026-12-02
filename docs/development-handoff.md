@@ -77,52 +77,50 @@ files match and five entry points open help. W351/W352 retain saved A01 trace an
 fresh native receipt evidence; numerically equivalent poses do not inherit exact
 receipts. Last full-tested revision remains42a0d43; integration regression pending.
 
-**Current science — W359:** after native derivative qualification of all105
-parameters (W354), the old recovered pose proved infeasible under the changed
-attachment map (W355). A bounded geometric correction restores source sugar angle
-while keeping14 lengths and the5° epsilon gain (W356). Fresh native observation
-measures geometry6175.54, below source6243.86 and strained seed6254.29 (W357).
-One rank91 constrained direction/restoration then makes a0.001 Å maximum step
-(W358); its fresh native target is **6175.5385 → 6174.9988**, passing actual-step
-sufficient decrease (W359). Original maximum movement remains **0.09899 Å**,
-sugar115.70885°, epsilon51.26248°,42 rigid/789 held atoms and12 signs retained.
-This is one measured geometry step, not convergence, diffraction improvement or
-ordinary adoption. Packing/local-angle tradeoffs remain.
-[Latest native evidence](topostitch-periodic.md#w359--measure-one-constrained-native-descent-step).
+**Current science — W363:** after qualifying all105 carried-map derivatives,
+we recovered the source sugar angle while retaining14 attachment lengths and
+the5° epsilon gain. One native step passed; a repeated consumer then retained
+its last accepted model when geometric restoration hit its budget. Passive
+tracing found a feasible iterate before numerical convergence, so a separately
+qualified helper now returns only explicitly checked feasible coordinates.
+The original stopped experiment and its failure receipt remain unchanged.
 
-W359 uses13 complete native gradients under20 cap;36 observation and41 step/witness
-checks pass. Requested and native-reconstructed coordinates differ only in last
-floating bits, but retain distinct hashes; native scored replay and native-frame
-held checks remain exact. Rounded PDB radius0.09931 Å exceeds the internal0.099 Å
-reserve (below0.1 Å owner cap), so it is only a preview. Native processes stopped,
-old runs/selection/runtime unchanged; raw scientific arrays stay local.
+The new bounded run completes **5 accepted native steps**, geometry target
+**6174.5984 → 6173.0977**, with maximum additional movement **0.004999 Å**.
+Original movement stays **0.09899 Å**; sugar115.70878°, epsilon51.26248°,14 lengths,
+42 rigid/789 held atoms and12 sugar signs remain. Twenty-one full native gradients,
+162 cold checks and299 chemical-readback checks pass. All99 local bond proxies
+remain below nominal3; three of160 angle proxies remain above3. Packing penalty
+slightly decreases; one threshold crossing contributes only~2e-13. This is
+bounded geometry recovery, not convergence, density improvement or adoption.
+[Latest evidence](topostitch-periodic.md#w363--complete-five-bounded-native-recovery-steps).
 
-**W360 bounded native loop stopped safely:** it accepts one further step,
-**6174.9988 → 6174.5984**, then the second geometric restoration hits its200-
-objective cap before any native score. The last accepted parameters, actual
-coordinates, target and gradient remain exact. Radius0.09899 Å, sugar115.70883°,
-epsilon51.26248°,14 lengths/rigid cores/held sites/signs remain. Thirteen complete
-native gradients,68 cold checks; processes stopped and original state restored.
-This qualifies last-valid retention in a real consumer, not five-step completion.
-[Evidence](topostitch-periodic.md#w360--retain-the-last-native-step-after-restoration-stops).
+Native actual starting/returned frames are retained explicitly; exact native
+replay and held checks use those frames, not host-parsed last bits. No final PDB,
+ordinary restart or selected checkpoint is exported. Old runs/selection/runtime
+are unchanged and processes are stopped. Scientific arrays and private runners
+remain local. Runtime6ed0e427 stays separately source/installed-qualified.
 
-**W361 stop diagnosed without native scoring:** passive replay reproduces the
-200-objective stop, but independent reconstruction shows the first solver iterate
-already passes the original finite gates and predicts downhill motion. The nearest-
-proposal solver continues for28 callbacks without declaring numerical convergence.
-This is stronger than the geometric feasibility task; it is not a demonstrated
-DNA-geometry barrier. [Evidence](topostitch-periodic.md#w361--separate-feasibility-from-nearest-point-convergence).
+**Next W364 — reusable consumer boundary:** review promotion through existing
+installed motion/native owners, freezing source/frame/gradient, finite constraints,
+budgets, failure/last-valid contracts and the SciPy execution boundary. Avoid a
+second optimizer implementation. Keep ordinary admission protected. Larger motion,
+whole-chemistry acceptance and matched refinement/maps remain later gates; do not
+repeat W339 for a nearly identical tiny candidate without a discriminating reason.
+Full pre-merge regression remains with integration.
 
-**W362 checked feasibility return qualified:** the private helper now returns a
-solver iterate only after the unchanged finite gates pass, labelled feasible,
-not optimizer-converged. The exact W360 failure now returns callback1 in two
-objectives/368 coordinate queries; independent geometry plus four refusal controls
-pass. No native call or public API change.
-[Evidence](topostitch-periodic.md#w362--return-a-checked-feasible-restoration).
+Current main **bbe2cc60** was fetched/read only: its source/tests equal the stable
+Cedar runtime already assessed in W343, and incoming source/test paths have no
+intersection with Willow changes since the common base. This is compatibility
+inspection, not a merged-tree/full-suite claim. Since the last full-tested42a0d43,
+public runtime/test edits are confined to the partitioned-motion module and its
+tests (plus changelog); the later native consumer methods remain private evidence.
 
-**Next W363:** one fresh bounded native loop from the exact W360 last accepted
-state, with the qualified helper, unchanged five-step/40-gradient cap, actual
-score/replay, chemical checks and last-valid retention. No ordinary admission.
+The downstream independent-leg queue is at
+[topostitch.md](topostitch.md#independent-leg-assembly-handoff-planned): 17–17–7
+10HF, deposit withheld, explicit part/search/pose provenance and swapped/unresolved
+controls. Rowan's reconciled87-pair/41-centre inventory and76-versus19-match
+preplacement negative are recorded as owner evidence, not an assembled result.
 
 **W348 joint native-motion closeout complete:** Hazel's bounded A01 assay takes
 10 accepted steps in 20 gradient-target evaluations plus two scalar replays.

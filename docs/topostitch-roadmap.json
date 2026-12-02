@@ -246,10 +246,8 @@
         "W342 qualifies exact-radius arithmetic; W344 demonstrates one radius-feasible restored step with a fake objective while preserving rigid cores and the original physical cap after stage re-anchoring. No native recovery or chemical acceptance follows. W343 separately assesses the pinned Cedar merge without changing branches. W345 qualifies repeated fixed-direction fake steps and last-accepted retention after later failure, with actual final sugar/radius checks; it remains a numerical control, not a native optimizer.",
         "W349\u2013W353 install explicit disjoint and carried-anchor attachment corrections with analytic pullbacks, stage/original movement caps and strict refusals. Source/installed289-test panels pass. W351/W352 distinguish numerically equivalent requests from fresh native scored receipts; no ordinary admission.",
         "W354\u2013W358 qualify the carried map under both crystal connections, expose and repair changed-map sugar infeasibility, and derive one rank91 native-gradient-informed feasible step. Exact evidence entries retain all native/geometry counts, failed prior assumptions and no-acceptance limits.",
-        "W359 measures one finite constrained native step: geometry6175.5385 to6174.9988, actual change-0.53973 vs predicted-0.60086; actual-step sufficient decrease passes.13 full gradients,36 cold observation checks and41 step/witness checks. Original radius,epsilon,sugar goal,14 lengths and held/rigid sites remain; no iterative convergence or diffraction acceptance.",
-        "W360 bounded native consumer accepts one step6174.9988\u21926174.5984 then stops at the second geometric restoration200-objective budget before scoring it. Last accepted pose/target/gradient retained exactly;13 full gradients and68 cold checks. No wider cap, retry, convergence, ordinary admission or diffraction claim.",
-        "W361 arithmetic-only native-environment replay reproduces200 completed objectives/201st refusal,28 callbacks. Independently reconstructed callback1 already passes existing finite geometry/physical gates and predicts descent. Nearest-point numerical convergence is stronger than feasibility restoration; no native score repeated.",
-        "W362 private helper returns only an iterate passing the existing finite gates, without claiming nearest-point convergence. Exact W360 failed-state regression now returns callback1 in2 objectives/368 coordinates; independent geometry and four refusal controls pass. No native scores or public API change."
+        "W359\u2013W362 demonstrate one actual native descent step, preserve the last accepted native pose after the next restoration exhausts its budget, and diagnose/qualify checked-feasible return without relaxing physical gates. Exact native/requested representation and no-convergence limits remain in the evidence ledger.",
+        "W363 completes5 bounded native recovery steps with fresh forces/replay:6174.5984\u21926173.0977, max extra movement0.004999 A. Original radius0.09899 A,epsilon/sugar,14 lengths,rigid/held sites and12 signs retained.21 gradients,162 cold checks,299 chemical-readback checks; no ordinary or diffraction acceptance."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -257,7 +255,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "W363: one fresh bounded native consumer using the qualified checked-feasible helper, starting from the exact W360 last accepted state. Preserve five-step/40-gradient cap, finite geometry, actual scored replay and last-valid stop; no ordinary admission or full derivative sweep.",
+      "next_action": "W364: review promotion of the qualified private consumer into existing installed motion/native owners. Freeze source/frame/gradient/constraint/budget/last-valid contracts and the SciPy execution boundary before code; avoid a duplicate optimizer. Preserve ordinary admission, larger-motion and chemistry gates. Do not repeat W339 matched refinement without a new discriminating candidate. Full suite belongs to integration.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -399,14 +397,15 @@
         "E_CARRIED_ONE_NATIVE_DESCENT_STEP",
         "E_CARRIED_NATIVE_LOOP_LAST_VALID",
         "E_NATIVE_RESTORATION_STOP_TRACE",
-        "E_CHECKED_FEASIBLE_RETURN"
+        "E_CHECKED_FEASIBLE_RETURN",
+        "E_CHECKED_FEASIBLE_NATIVE_LOOP"
       ],
       "last_audit": {
         "date": "2026-12-02",
-        "human_update": 362,
+        "human_update": 363,
         "code_commit": "6ed0e427c5732045b99ff3622ca67ddd64be5322",
         "reviewer": "Linden",
-        "scope": "Previously failed arithmetic now returns a checked feasible iterate; native use next"
+        "scope": "Five bounded native steps qualified with local chemical readback; reusable installed consumer remains next"
       }
     },
     {
@@ -11982,6 +11981,29 @@
           "size": 79753
         }
       ]
+    },
+    "E_CHECKED_FEASIBLE_NATIVE_LOOP": {
+      "kind": "Bounded native recovery with checked feasible returns",
+      "date": "2026-12-02",
+      "human_update": 363,
+      "code_commit": "6ed0e427c5732045b99ff3622ca67ddd64be5322",
+      "reference": "docs/topostitch-periodic.md#w363--complete-five-bounded-native-recovery-steps",
+      "result": "W363 completes5 bounded native recovery steps with fresh forces/replay:6174.5984\u21926173.0977, max extra movement0.004999 A. Original radius0.09899 A,epsilon/sugar,14 lengths,rigid/held sites and12 signs retained.21 gradients,162 cold checks,299 chemical-readback checks; no ordinary or diffraction acceptance.",
+      "limitation": "Stops at five-step limit, not convergence. Three of160 local angle proxies remain above nominal3; no density fit, matched refinement, ordinary admission or final serialized restart.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w363-native-feasible-loop/validation.json",
+          "sha256": "976167d4ab175a6779ba3ccd012e8f9561bad462064e5c21f7be124cd38b3d7c",
+          "size": 6182
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w363-native-feasible-loop/chemistry-readback.json",
+          "sha256": "fded3f463917022f1093f62995645a935857e326c3dcdd466c8f2b5d093bbeff",
+          "size": 326479
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -12163,8 +12185,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 362,
-    "next": 363,
+    "current": 363,
+    "next": 364,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -14146,6 +14168,12 @@
         "title": "Qualify checked feasible-iterate restoration return",
         "state": "RECORDED",
         "code_commit": "6ed0e427c5732045b99ff3622ca67ddd64be5322"
+      },
+      {
+        "number": 363,
+        "title": "Complete five bounded native recovery steps with checked feasibility",
+        "state": "RECORDED",
+        "code_commit": "6ed0e427c5732045b99ff3622ca67ddd64be5322"
       }
     ]
   },
@@ -14379,6 +14407,13 @@
         "annotated_at_corresponding_positions": 76,
         "require_new_positions": 10,
         "mapped_without_source_annotation": 1
+      },
+      "preplacement_negative_control": {
+        "owner": "Rowan / frozen drawing replay",
+        "correct_long_arm_source_pair_matches": 76,
+        "swapped_long_arm_source_pair_matches": 19,
+        "swapped_long_arm_conflicts": 57,
+        "scope": "Sequence/coordinate annotation check before independent placement; not an independent-leg MR or diffraction qualification"
       }
     },
     "acceptance": [
