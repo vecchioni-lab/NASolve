@@ -12631,7 +12631,38 @@
           "highest_fixed_coordinate_work_CC_preferred_wrong_assignment": true,
           "limitation": "Starting-pose/assignment controls; exact whole-model three-orientation matched refinement not demonstrated"
         },
-        "runtime_authority": false
+        "runtime_authority": false,
+        "crystal_frame_controls": {
+          "status": "SAVED_OWNER_EVIDENCE_NOT_B08_QUALIFICATION",
+          "reference": "docs/campaign-model-roadmap.md#physical-nick-as-a-register-control-2-december-clarification-planned",
+          "sources": [
+            {
+              "anchor": "ScienceCheckouts",
+              "path": "Rowan/2026-12-02_899-search-model/own-diffraction.html",
+              "sha256": "93a719dbaede5bf601f050d8b283b8cdc80eb7caec885f58dd03ba5afbada4b0",
+              "size": 7296
+            },
+            {
+              "anchor": "ScienceCheckouts",
+              "path": "Rowan/2026-12-02_899-search-model/own-diffraction-evidence.zip",
+              "sha256": "5a0d59e5379be8f204e22b515097e7b38a1b6c0d72972442e49a7a695c7aeb26",
+              "size": 46994
+            },
+            {
+              "anchor": "ScienceCheckouts",
+              "path": "Rowan/2026-12-02_899-search-model/additional-collections.zip",
+              "sha256": "4b6f19d732d5bcf75803f4a6f89c4322473bdf441d09e9a86c11de1e47c7b64c",
+              "size": 223055
+            }
+          ],
+          "distinctions": [
+            "Polar-origin shifts can preserve amplitudes without deciding nick/register.",
+            "A true setting change transforms coordinates, hkl and original Free-R identities together; coordinate rotation with fixed hkl is a placement hypothesis.",
+            "Overall placement/omit support, space-group evidence, geometry recovery, loop closure and physical nick assignment remain separate."
+          ],
+          "evidence_scope": "Read local report and linked measurements; all 32 additional-collections payload hashes pass. No native replay. Earlier archive manifest gap remains recorded in W381.",
+          "limits": "Near-tied shell-normalised work CC does not decide RJS_04-05 orientation. RJS_04-06 supports overall placement, not nick/screw hand. Sparse 004 observations require spot review before any group change."
+        }
       }
     },
     {
@@ -15149,7 +15180,8 @@
       "For declared finite intramotif closure, require one consistent crystal image per entire rigid leg across all its contacts; independently nearest images per edge are insufficient. Keep explicitly periodic network edges distinct, with declared image operators rather than incorrectly requiring every periodic cycle to close in one cell.",
       "Retain the 899 connected-control positive (six stored O3prime-P distances 1.607\u20131.612 A after separate crystal-image placement), displaced control and high-scoring disconnected negative. Record the bounded image-search domain; failure within 162 images per movable body is not exhaustive impossibility.",
       "Distinguish a space-group copy, lattice translation, permitted polar-origin shift, proper indexing/basis alternative, whole-molecule cyclic start and strand/part reassignment. Apply a basis alternative consistently to the whole comparison frame and record coordinate/reciprocal transformations, original observation identity and Free-R membership; never select a separate indexing convention per arm.",
-      "Global diffraction fit cannot certify every arm or its design labels. Preserve per-arm/contact evidence and ambiguity; identify the statistic exactly (the 889 near-tie is shell-normalised work CC, not raw amplitude CC)."
+      "Global diffraction fit cannot certify every arm or its design labels. Preserve per-arm/contact evidence and ambiguity; identify the statistic exactly (the 889 near-tie is shell-normalised work CC, not raw amplitude CC).",
+      "Keep space-group support independent of assembly closure and geometry recovery. For a true setting change re-express hkl and original Free-R assignments consistently; rotating coordinates against fixed hkl remains a placement hypothesis, with physical strand/nick labels preserved. Reuse the B08 crystal-frame controls without claiming their overall fit resolves every arm or screw hand."
     ],
     "dependencies": [
       "Versioned NAPrep design/part inventory with reconciled pair coverage and explicit terminal chemistry",
@@ -15180,6 +15212,7 @@
           "size": 7261
         }
       ]
-    }
+    },
+    "crystal_frame_cross_reference": "docs/campaign-model-roadmap.md#physical-nick-as-a-register-control-2-december-clarification-planned"
   }
 }

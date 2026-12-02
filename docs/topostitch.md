@@ -951,6 +951,12 @@ gaps. The existing queue adds only these missing acceptance requirements:
 
 [Audit methods, archive-coverage limitation and exact scope](topostitch-periodic.md#w381--audit-independent-leg-evidence-without-repeating-native-work).
 NAPrep continues to own design/preparation; the Pine importer remains unimplemented.
+The [W93/B08 crystal-frame controls](campaign-model-roadmap.md#physical-nick-as-a-register-control-2-december-clarification-planned)
+also distinguish a true setting change (coordinates, hkl and Free-R mapping
+together) from rotating coordinates against fixed data. Their second-collection
+omit evidence and sparse 004 observations must not be treated as proof of loop
+closure, a physical nick or the space group. Native work remains parked.
+
 
 Before execution, freeze the NAPrep inventory and MR Doctor placement receipts,
 then define the Pine assembly/identity contract and bounded scoring comparison.

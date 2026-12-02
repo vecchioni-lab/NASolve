@@ -170,6 +170,31 @@ three-orientation matched refinement**. Treat them as controls for false confide
 not completed acceptance or a blind outcome. Bind their source receipts and
 reference-use policy before reusing the reported figures.
 
+**Crystal-frame controls (Rowan, 2 December; saved upstream evidence).** Keep
+W93/B08 linked to the [W381 image plan](topostitch.md#independent-leg-assembly-handoff-planned).
+A global 0.271 c shift in P6₅ preserves calculated amplitudes to numerical precision;
+it cannot by itself identify a physical nick. In 8–8–9 RJS_04-05, the saved
+space-group/lattice/polar-origin comparison remains at 39.98 Å labelled RMSD.
+The separate proper transformation `(y, x, −z)`, with one common c adjustment,
+gives 3.14 Å over 126 C1′ sites. A **true setting change** must re-express hkl and
+Free-R assignments together; rotating only the coordinates against fixed hkl is
+a **different placement hypothesis**. Preserve strand/nick labels in either case.
+The shell-normalised work-CC near-tie (0.365/0.364) leaves that choice unresolved.
+
+The separate 8–8–9 RJS_04-06 collection gives the frozen search model TFZ 14.7,
+held-out shell-normalised CC 0.567 versus 0.018 after displacement, and positive
+tracks in all three single-helix omit maps. That supports an overall placement,
+not a unique nick or screw hand: its P6₁ alternative is within one LLG unit.
+For both 8–9–9 collections, 004 has mean I/σ 4.05 and 5.11 despite extinction in
+P6₅, but only one and two unmerged observations support those measurements.
+Reinspect the spots before changing the group. **Space-group support, geometric
+recovery, loop closure and nick/register assignment are separate decisions.**
+These controls do not complete the three-sibling refinement benchmark.
+
+Local source: `ScienceCheckouts:Rowan/2026-12-02_899-search-model/own-diffraction.html`
+and its linked archives; B08 pins the source bytes. Willow checked all 32 payload
+hashes in `additional-collections.zip`, without repeating a native calculation.
+
 No execution, CLI activation or ordinary-refinement change is authorized by this
 queue entry. It remains behind the geometric/native and matched-refinement gates
 above. The maintained machine queue is benchmark B08 in the TopoStitch roadmap;
