@@ -228,9 +228,12 @@ epsilon change is unchanged. This small arithmetic correction is not a new fit.
 
 **Remaining scientific gates:** preserving these lengths does not preserve all
 ring bonds/angles, chirality, stacking, periodic O3′–P closure or density support.
-The corrected Willow pose has not yet been natively scored or chemically
-accepted. Existing native admission stays protected; no CLI, dependency, artifact
-schema or migration change. [Evidence and next gate](topostitch-periodic.md#w353--carry-independent-sugar-endpoints-with-rigid-base-anchors).
+W354 now qualifies all 105 derivatives of this changed map at two scales under
+both native crystal connections: 210 comparisons pass, with 14 attachments
+retained and full state/packing restoration. The donor sugar angle remains
+118.18° (3.51 nominal sigma), so this is force qualification, not chemical recovery
+or an improved structural fit. Existing native admission stays protected; no CLI,
+dependency, artifact schema or migration change. [Evidence and next gate](topostitch-periodic.md#w353--carry-independent-sugar-endpoints-with-rigid-base-anchors).
 
 ## Release the two endpoint bases (W297)
 

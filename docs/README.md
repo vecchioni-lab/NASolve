@@ -35,7 +35,8 @@ to check support for a particular modification. [Chemistry capability table](cif
 - **W353 carried sugar attachments:** independent sugar endpoints can follow a
   moving rigid C1′ anchor while preserving their declared lengths; force
   contributions accumulate into the core. Source/installed panels each pass 289
-  tests. Native qualification of this changed Willow map is next.
+  tests. W354 now passes all 210 native derivative comparisons with both crystal
+  connections; sugar-angle strain remains, so recovery is still open.
   [Method and scope](topostitch-preview.md#carry-sugar-attachments-with-a-moving-rigid-core-w353).
 
 - **W337 installed compatibility:** published main `c438d8a` is integrated.

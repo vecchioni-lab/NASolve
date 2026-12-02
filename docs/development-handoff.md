@@ -112,15 +112,23 @@ projection is only **0.00008418 Å**; this is not a new fit or native acceptance
 [Method](topostitch-preview.md#carry-sugar-attachments-with-a-moving-rigid-core-w353) ·
 [Evidence](topostitch-periodic.md#w353--carry-independent-sugar-endpoints-with-rigid-base-anchors).
 
-**Next W354 — native carried-anchor derivative gate:** reuse W334's frozen
-observer and exact Willow source/partition to qualify the changed coordinate map
-and pullback at its finite pose with both registered image connections. First
-verify historical source and pure dependencies; preserve source/selection and
-older numbered runs. Bound the single-CPU diagnostic and retain complete native
-state/packing restoration. This is not a new optimization, periodic both-flexible
-O3′–P closure, coupled flexible constraint solve, or chemical/diffraction recovery.
-The matched scientific comparison remains with Hazel/Rowan. Do not redirect
-frozen Alder consumers or widen ordinary native admission.
+**W354 native carried-anchor forces qualified:** all 210 finite differences
+(105 parameters, two scales) pass with both registered crystal connections.
+Fourteen lengths, rigid cores and held atoms remain; native baseline, packing,
+source and selection restore. Phenix 2.2.1-6174 completes 432 corrected geometry
+gradients in 60.17 s; 550 cold checks pass and owned processes are stopped.
+The donor sugar angle is still **118.18° / 3.51 sigma**. This preserves joins and
+qualifies forces; it does not improve the structural fit or recover the strain.
+[Methods and evidence](topostitch-periodic.md#w354--qualify-carried-anchor-forces-under-both-native-crystal-connections).
+
+**Next W355 — recovery feasibility before another fit:** use the saved W354
+force and explicit attachment map. Check the old W336 returned point under the
+new map before assuming it is a feasible warm start. Retain epsilon, source
+sugar-angle goal and original/reserve radii; account for 14 radial null modes
+rather than inverting the old 105-dimensional metric. Reuse W335/W341 findings
+and W344's feasible-step policy. Do not launch an unqualified direction simply
+because total geometry decreases. Periodic closure, chemical/diffraction recovery
+and ordinary adoption remain open; coordinate any next native budget with Rowan.
 
 **W348 joint native-motion closeout complete:** Hazel's bounded A01 assay takes
 10 accepted steps in 20 gradient-target evaluations plus two scalar replays.

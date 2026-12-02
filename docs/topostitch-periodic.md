@@ -19269,3 +19269,85 @@ periodic two-flexible-end closure, diffraction and ordinary adoption remain open
 Reuse the W334 frozen native observer for that changed map; do not rerun unrelated
 A01 assays. Full regression remains at integration, last full-tested revision
 `42a0d43f40ce24fef28c75f8625c34be8f08c5d4`.
+
+
+## W354 — Qualify carried-anchor forces under both native crystal connections
+
+**Complete changed-map derivative diagnostic, 2 December 2026.** W353's pure
+pullback and attachment tests do not establish the actual native derivative.
+W354 reuses W334's frozen two-connection preflight observer, source, partition,
+finite five-degree parameters and unchanged native chemical definitions. Only
+coordinate construction and force pullback now pass through the carried-anchor
+map. The comparison is warranted by that changed map; no unrelated A01 assay or
+ordinary full suite is repeated.
+
+All **105 parameters at two predeclared scales** pass: rotations at
+0.001°/0.0005°, Cartesian/translation variables at 1e-4/1e-5 Å. Worst absolute
+error is **0.00011497** against the unchanged **0.001** native-target-unit-per-
+parameter-unit tolerance. The raw plane gradient still fails 18 comparisons,
+showing why the existing corrected native force remains necessary. All **14
+attachment lengths** remain within 1e-10 Å of their reference throughout the
+probes; 42 rigid-core atoms preserve internal geometry and all 789 held atoms
+stay exact. Both registered image contexts remain active.
+
+**Execution:** Phenix **2.2.1-6174**, Python **3.11.15**; a complete diagnostic
+preflight, not coordinate refinement. Fresh unselected **round018** uses the
+historical V12 owner from `d3d71cde66ca3fe953c182773672fd5d5dbd3a8a`, verified
+against W310's archived source inventory. The installed W353 runtime is unchanged.
+Preparation takes **4.09 s**, observation **60.17 s**, under separate 300 s,
+single-CPU owned deadlines. Each registered group counts **432 complete geometry
+gradients**, below the 450 cap. A tightened budget then refuses another call
+without changing counters. Source model/scattering state, exact baseline gradient,
+packing, reflection assignments and selection restore; earlier run files and the
+original W304 dataset retain their bytes. Both processes are confirmed stopped.
+
+The native result has **550 cold checks**, including independent recomputation
+of all 210 derivative differences and review of source, runner, request, counts,
+restoration, retained lengths and constructed-pose bindings. The existing W334
+chemical-cost reader is reused on the new evidence: 12 sugar signs remain, the
+other registered junction stays fixed, and epsilon retains its 5° gain. No new
+positive directed packing contacts appear, although existing contacts change.
+
+**Preserving joins is not improving the fit.** The unchanged source geometry
+target is **6243.86**; the carried-anchor five-degree pose scores **6254.29**,
+effectively the same as W334's raw five-degree pose. D7 O3′–C3′–C2′ remains
+**118.18°**, about **3.51 nominal sigma**, versus source **115.71° / 2.52 sigma**.
+This has not recovered the extra sugar-angle strain. The probe contains no new
+R statistics, restrained recovery, density judgment or accepted candidate.
+The small projection's force consistency is the newly closed gate.
+
+**Reproduction:** NASolve-anchored `branch-artifacts/willow/w354-carried-native/`
+holds criteria, dependency check, constructed binding, launch/completion,
+derivatives, chemical costs, cold check and validation. Its runners in
+`branch-artifacts/willow/runners/` are `w354_construct.py`, `w354_launch.py`,
+`w354_prepare_native.py`, `w354_observe_modes.py`, `w354_verify.py`; the existing
+`w334_costs.py` is reused unchanged. The launch command uses
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/linden-w354-deps
+/private/tmp/linden-w349/env/bin/python` followed by the launch runner and explicit
+NASolve, Willow-repository, installed-runtime and output anchors. `launch.json`
+records complete prepare/observe commands and process identities. Pure construction
+and cold review use the installed W353 package; the cost reader additionally uses
+the unchanged project environment for Bio and the qualified isolated Gemmi/NumPy
+packages. These local paths are execution provenance, not portable native-runtime
+claims.
+
+NARestraints 1.1.4 was recovered from recorded commit
+`fc25d05aecb948005b6107fc70ec6bf106b1efc9`; all 14 installed package files match
+the retained W322-declared wheel SHA
+`a3ba70ba417a3e1ac4a9e7d82543c53b2f97b61a46b9cf898a4271186cc00909`.
+The isolated pure dependency set also retains openpyxl3.1.5 and et_xmlfile2.0.0;
+native Gemmi is0.7.5. The user's dirty NARestraints checkout and everyday
+environment are untouched. Missing setup imports were resolved before the
+corresponding construction/cold-reader work; no native assay was repeated.
+
+**Next bounded gate:** use the newly qualified saved gradient to examine recovery
+while keeping the chosen epsilon, original displacement allowance and exact
+attachments. Account for radial null modes introduced by 14 constrained lengths;
+do not reuse the old invertible105-parameter metric or Alder's184-rank dimensions.
+Review W335's failed angle direction, W336's constrained return and W341's
+artificial-box diagnosis before any new fit. A previous feasible endpoint need
+not remain feasible after attachment correction. Native recovery needs an
+explicit feasible starting pose and budget; ordinary matched refinement and
+map review stay later acceptance gates. No ordinary admission or product schema
+changes; runtime remains `6ed0e427c5732045b99ff3622ca67ddd64be5322`. Local scientific
+arrays/PDB and runners remain uncommitted; full regression remains at integration.

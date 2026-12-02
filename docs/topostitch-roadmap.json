@@ -248,7 +248,8 @@
         "W350 composes the disjoint join correction with both the stage envelope and original physical mask. Corrected coordinates and zero-force pullbacks obey both limits; re-anchoring cannot reset the original allowance. This is bounded arithmetic, not native admission or chemical recovery.",
         "W351 traces the shared composition through 20 saved A01 native evaluations. Coordinates and pulled-back forces agree to floating precision; exact request, stored/scored pose and restoration receipts bind correctly. No substantive mismatch or runtime fix. Numerical equivalence does not transfer exact native receipts.",
         "W352 obtains three fresh A01 native receipts for installed W350: selected, prior moved pose and exact replay. Native scores/Cartesian gradients match saved values, original/reserve and retained geometry checks pass, and native state restores. No new fit or ordinary admission.",
-        "W353 adds independent flexible endpoints around carried/repeated rigid-core anchors with accumulated analytic forces. Source/installed 289-test panels and pinned Willow 14-attachment check pass; original caps, rigid/fixed sites and five-degree epsilon gain retained. No native repair claim."
+        "W353 adds independent flexible endpoints around carried/repeated rigid-core anchors with accumulated analytic forces. Source/installed 289-test panels and pinned Willow 14-attachment check pass; original caps, rigid/fixed sites and five-degree epsilon gain retained. No native repair claim.",
+        "W354 qualifies all 105 carried-anchor parameters at two native finite-difference scales with both registered crystal connections: 210 pass, 432 complete gradients, 550 cold checks. Fourteen lengths, held sites, rigid cores and native restoration pass; donor sugar angle remains118.18deg/3.51sigma, so no repair acceptance."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -256,7 +257,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "W354: verify historical source/dependencies and reuse W334 frozen two-image observer for the changed carried-anchor coordinate map and pullback at its finite pose. Keep old runs/source/selection and full native restoration, bound diagnostic resources, and do not widen ordinary admission. Periodic closure and chemical/diffraction recovery remain separate.",
+      "next_action": "W355: assess W336 warm-start feasibility under the new attachment map and saved W354 gradient. Respect original/reserve caps, retained epsilon and source sugar-angle goal; account for 14 radial nulls rather than reuse the old full-rank metric. Reuse prior failed direction/bound analyses; require feasible initialization and explicit budget before native recovery.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -389,14 +390,15 @@
         "E_ORIGINAL_BOUND_JOIN_COMPOSITION",
         "E_SHARED_CALLER_SCORED_POSE_TRACE",
         "E_SHARED_COMPOSITION_FRESH_NATIVE",
-        "E_CARRIED_SUGAR_ANCHOR_ARITHMETIC"
+        "E_CARRIED_SUGAR_ANCHOR_ARITHMETIC",
+        "E_CARRIED_ANCHOR_NATIVE_DERIVATIVES"
       ],
       "last_audit": {
         "date": "2026-12-02",
-        "human_update": 353,
+        "human_update": 354,
         "code_commit": "6ed0e427c5732045b99ff3622ca67ddd64be5322",
         "reviewer": "Linden",
-        "scope": "Installed carried-anchor arithmetic and pinned Willow attachment preservation pass; native derivative gate remains open"
+        "scope": "Changed-map native derivatives qualify with both image groups; sugar-angle recovery and scientific fit remain open"
       }
     },
     {
@@ -11771,6 +11773,23 @@
           "size": 1999
         }
       ]
+    },
+    "E_CARRIED_ANCHOR_NATIVE_DERIVATIVES": {
+      "kind": "Native carried-anchor derivatives with both registered crystal connections",
+      "date": "2026-12-02",
+      "human_update": 354,
+      "code_commit": "6ed0e427c5732045b99ff3622ca67ddd64be5322",
+      "reference": "docs/topostitch-periodic.md#w354--qualify-carried-anchor-forces-under-both-native-crystal-connections",
+      "result": "210 derivatives pass, worst0.00011497 versus0.001 tolerance;432 complete geometry gradients,14 retained lengths,550 cold checks. Observation60.17s, processes stopped; old source/runs/selection, exact baseline and packing restored.",
+      "limitation": "No new fit or refinement: donor sugar angle remains118.18deg/3.51sigma and geometry target6254.29 versus source6243.86. Recovery, density support, periodic closure and ordinary adoption remain open.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w354-carried-native/validation.json",
+          "sha256": "f50c96b3757706d64ecfae635b87765b9b749409c1ffbdd7dbda7f40213e3afe",
+          "size": 31217
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -11952,8 +11971,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 353,
-    "next": 354,
+    "current": 354,
+    "next": 355,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -13879,6 +13898,12 @@
       {
         "number": 353,
         "title": "Carry independent sugar attachments with rigid base anchors",
+        "state": "RECORDED",
+        "code_commit": "6ed0e427c5732045b99ff3622ca67ddd64be5322"
+      },
+      {
+        "number": 354,
+        "title": "Qualify carried-anchor forces with both native crystal connections",
         "state": "RECORDED",
         "code_commit": "6ed0e427c5732045b99ff3622ca67ddd64be5322"
       }
