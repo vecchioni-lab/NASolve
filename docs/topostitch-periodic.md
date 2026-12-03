@@ -21226,3 +21226,65 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src /private/tmp/linden-w349/env/bin/python
 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src /private/tmp/linden-w349/env/bin/python scripts/audit_topostitch_roadmap.py --check
 git diff --check
 ```
+
+
+## W388 — qualify retained frame turns before moving a complete duplex
+
+**3 December 2026; bounded pure-geometry step agreed with Rowan.** W207 and
+W223–W224 demonstrated perturbation and return toward source; W225 exposed the
+fixed-flank length constraint. None establishes retained 30° curvature. W193 owns
+canonical frames and simple-step twist. Reuse those measurements and the existing
+bounded `TaperedMotion`; do not introduce another chemistry, native-force or
+frame-fitting implementation. W387's connected-triangle diagnosis remains separate.
+
+The private caller takes explicit ordered origins, one Cartesian axis and a
+cumulative angle at every pair, with the first zero. It rotates each original
+origin-to-origin displacement by the mean adjacent angle, so its length survives,
+and moves each complete disjoint pair by the corresponding proper rotation and
+translation. The source mask owns the Cartesian cap. This preserves rigid pair
+geometry; it does **not** preserve bonds between pairs or solve two-end closure.
+No loop or general curvature inference is claimed. Fixed-plane profiles may be
+uneven or reverse, without declaring those distributions biologically acceptable.
+
+**57 analytic/read-only checks pass.** The nine-pair straight fixture has eight
+3.4 Å steps and 36° simple twist. Eight 3.75° turns produce **30°** endpoint normal
+turn and summed normal turn while all simple twists stay 36°. The first/last
+adjacent-origin chords turn **26.25°**, and the free-end origin moves **7.0673 Å**.
+A noncoplanar marker fixture retains internal distances, signed volume and the
+exact held first group. These markers are not atoms in a complete DNA molecule.
+Independent trigonometric matrices and a summed-chord endpoint check the arithmetic;
+zero motion, whole-frame covariance, negative and uneven bends pass. An S-shaped
+profile has zero endpoint turn but 30° summed turn, so net zero cannot mean straight.
+The original Cartesian cap, incomplete coverage/declared break, coincident origins,
+wrong first angle, duplicate group membership and half-turn ambiguity refuse.
+
+The first host attempt correctly refused NumPy scalar types at the existing
+strict motion interface; the private adapter now passes ordinary Python floats.
+The owner was not relaxed. No output or native job preceded that correction.
+The retained W193 source/model/region hashes are checked and its simple-step report
+replays exactly. Its **eight-pair** 1XVK biological assembly is observed only,
+with 13.36° net/49.57° summed normal turn and 21.87° adjacent-origin chord turn.
+Its alternates and near-zero-twist steps make it unsuitable as a clean nine-pair
+construction benchmark. No coordinate file is generated or modified in W388.
+
+Command from the NASolve artifact anchor:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve-linden/src /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w388_qualify_frame_bend.py
+```
+
+Python 3.12/NumPy 2.5.5/Gemmi 0.7.5; the ledger pins both private methods and
+`w388-retained-frame-bend/qualification.json`. Fifty-seven assertions are scoped
+controls, not a full suite. No native calls, diffraction, coordinate adoption,
+public code/schema/dependency change or install repeat. Runtime stays ed3d24b0;
+last full suite stays 42a0d43f (15,083 tests, 18 skips, 330 subtests).
+
+**Next:** one separate explicitly paired canonical nine-mer from Rowan's qualified
+installed PreMR `parts` constructor, with physical 5′ hydroxyls. Apply the qualified
+transport and measure actual inter-pair bonds, angles, sugar hands, twist and
+stacking before choosing a recovery experiment. The existing 8–9–9 bodies contain
+42 nucleotides but only 19 drawn pairs and physical crossings; do not relabel them
+intact 21-pair helices. W386 remains parked, with its own unchanged original cap.
+
+W388 documentation validation uses the exact W387 roadmap commands above:
+8 tests pass, 16 jobs audit successfully and `git diff --check` is clean.

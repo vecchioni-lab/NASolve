@@ -12746,6 +12746,35 @@
           "size": 10983
         }
       ]
+    },
+    "E_RETAINED_FRAME_BEND": {
+      "kind": "Private analytic frame transport qualification",
+      "date": "2026-12-03",
+      "human_update": 388,
+      "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4",
+      "reference": "docs/topostitch-periodic.md#w388--qualify-retained-frame-turns-before-moving-a-complete-duplex",
+      "result": "57 checks: nine ordered pairs/eight steps retain36deg twist while eight3.75deg changes yield30deg normal turn,26.25deg adjacent-origin chord turn and7.0673A free-end origin displacement. Rigid marker geometry/hand, zero motion, covariance, source caps, uneven/reversed profiles and incomplete-coverage refusals checked. Existing8-pair public source replayed read-only.",
+      "limitation": "Analytic frames/markers are not a complete molecule. No backbone bond/angle preservation, helix-axis inference, native recovery, diffraction support or public API. Existing1XVK source remains8 pairs, not a9-pair construction control.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w388-retained-frame-bend/qualification.json",
+          "sha256": "873d432d72ae32d53ae9a377d24c3150ffa5d7ab766668b58f5ec27925d24dd2",
+          "size": 10312
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w388_frame_bend.py",
+          "sha256": "fe551b839d778db665cef4db7cde8ed8391f812c53c26b5149c3ac2776862962",
+          "size": 5284
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w388_qualify_frame_bend.py",
+          "sha256": "bb20b231d30f8e932d81a5f4c3033bbddccd96700290452406cf54d12163f37f",
+          "size": 8817
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -13013,8 +13042,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 387,
-    "next": 388,
+    "current": 388,
+    "next": 389,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -15146,6 +15175,12 @@
         "title": "Separate arm placement from internal duplex deformation in the 8\u20139\u20139 control",
         "state": "RECORDED",
         "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
+      },
+      {
+        "number": 388,
+        "title": "Qualify retained frame turning separately from twist and chord direction",
+        "state": "RECORDED",
+        "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
       }
     ]
   },
@@ -15208,7 +15243,13 @@
       ],
       "two_fixed_ends": "Separate closure/length-feasibility gate",
       "exact_protocol": "Freeze inputs, budgets and numerical acceptance before execution",
-      "native_authority": false
+      "native_authority": false,
+      "analytic_prerequisite": {
+        "human_update": 388,
+        "evidence": "E_RETAINED_FRAME_BEND",
+        "status": "SCOPED_ANALYTIC_PASS_NOT_MOLECULAR_RECOVERY",
+        "next": "Use owner-qualified PreMR construction for one explicitly paired canonical9-mer with5prime hydroxyls, then measure actual retained frame turning and inter-pair strain before any recovery."
+      }
     }
   },
   "scaffold_intent_defaults": [

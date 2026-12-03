@@ -143,6 +143,15 @@ any diffraction trial. No model exported or native calculation run; the W386
 review stop remains in force.
 [Methods, nick distinction and evidence](topostitch-periodic.md#w387--separate-arm-placement-from-internal-duplex-deformation).
 
+**W388 — analytic larger-bend prerequisite passes.** Nine ordered frames retain
+36° twist per step while eight 3.75° turns yield 30° end-normal turning; adjacent
+origin chords turn 26.25° and the free-end origin moves 7.07 Å. Fifty-seven checks
+cover rigid geometry/hand, covariance, original caps and refusal semantics. This
+is not a molecule or recovered backbone. W389 will use the qualified PreMR
+constructor for a separate explicitly paired canonical nine-mer, preserving end
+chemistry; no W386 cap/mask expansion or new native recovery is authorized by this
+analytic result. [Methods](topostitch-periodic.md#w388--qualify-retained-frame-turns-before-moving-a-complete-duplex).
+
 The **30° bend over nine pairs** is now explicitly queued behind this chemical
 recovery gate, with eight inter-pair steps, defined bend direction/measurement,
 one anchored end/free opposite end first, and retained-bend rather than

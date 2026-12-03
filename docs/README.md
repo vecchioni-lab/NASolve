@@ -12,6 +12,10 @@ to check support for a particular modification. [Chemistry capability table](cif
 
 ## What's current?
 
+- **W388 retained frame turning:** 57 analytic/read-only checks separate bend,
+  twist and origin-chord turning before a complete nine-pair construction control.
+  No backbone recovery claimed. [Scope](topostitch-periodic.md#w388--qualify-retained-frame-turns-before-moving-a-complete-duplex).
+
 - **W386 live chemistry and packing:** the unchanged accepted native control
   now checks each pose’s local geometry and exact trial packing before an explicit
   review stop. 101 cold checks; no new structural improvement claimed.

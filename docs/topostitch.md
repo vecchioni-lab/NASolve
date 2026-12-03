@@ -1064,6 +1064,17 @@ qualification of a retained 30° shape. No automatic ordinary-refinement or
 campaign adoption follows. Exact input, budgets and numerical acceptance values
 must be frozen before execution; this plan grants no native run now.
 
+W388 now qualifies the analytic frame prerequisite: a fixed-plane nine-pair
+transport retains 36° step twist while introducing 30° total pair-normal turning.
+The first/last adjacent-origin chord angle is 26.25°, not 30°; the free-end origin
+moves 7.07 Å. These are explicitly different observables, not a fitted helix axis.
+Rigid marker geometry and handedness survive; inter-pair backbone geometry is not
+constrained by this operation. The existing eight-pair 1XVK reader replays without
+moving atoms and is not substituted for a nine-pair benchmark. Next use Rowan's
+qualified PreMR owner to construct a separate canonical nine-pair duplex with
+explicit ends, then measure the actual bonds and stacking before recovery.
+[Analytic evidence and refusals](topostitch-periodic.md#w388--qualify-retained-frame-turns-before-moving-a-complete-duplex).
+
 ## Designed blunt contacts and single-base stacking (W93; planned)
 
 A designed blunt interface is a noncovalent stacking contact, not a request to
