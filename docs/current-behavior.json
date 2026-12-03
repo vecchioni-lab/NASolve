@@ -4,6 +4,14 @@
   "nasolve_version": "0.2.0",
   "usage": "Commands are argument lists. Replace uppercase input names with your own paths or identifiers. Guide paths are relative to the repository root.",
   "planned_controls": {
+    "double_crossover_from_drawing": {
+      "state": "planned",
+      "plan": "docs/campaign-model-roadmap.md#a-double-crossover-search-model-from-a-drawing",
+      "motif_choices": ["DX", "DXL"],
+      "first_control": "Asymmetric DXL, Figure 1a,d on page 3, doi:10.1002/adom.71863",
+      "input": "Two physical 16-nt strands, two 6-bp segments, 2-nt sticky ends and declared D- or L-DNA",
+      "readouts": ["strand routing and physical ends", "crossover phosphodiesters and stacking", "sugar handedness", "placement and refinement on matching diffraction data"]
+    },
     "design_driven_triangle_slicing": {
       "state": "planned",
       "plan": "docs/campaign-model-roadmap.md#design-first-triangle-search-bodies-and-the-locked-3t17-control",

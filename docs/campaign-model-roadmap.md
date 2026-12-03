@@ -354,6 +354,12 @@ Different datasets in one campaign may use different providers.
 4. Carry the modification card by physical site to the chosen representation. Include separate Coot construction and Cedar/NARestraints/ReadySet checks for each locked cage, glycosidic attachment, base pair/stack and both flanking phosphodiesters. Compare a canonical-body-then-mutate control with the modified starting body when supported. Inspect both sides of each symmetry cut, including OP1/OP2 and the absence of OP3 on continuous phosphodiesters.
 5. Search work reflections from each original experiment, preserve every Free R assignment and compare viable orientations with matched refinement. Keep the deposited LNA coordinates out of construction, selection and restraint tuning. At the end, compare them in one consistent crystal frame and assess each locked site, phosphate junction and the held-out fit. Score construction, placement and survival after refinement separately. Design-based MR slicing and this full LNA recovery remain planned.
 
+### A double-crossover search model from a drawing
+
+Planned after the triangle checkpoint. Offer DX and double-crossover-like (DXL) as explicit motif choices at the NAPrep-to-PreMR handoff. The first control is the asymmetric DXL in Figure 1a,d of *Chiroptical Imaging of Enantiomeric DNA Crystals* (page 3). Each of its two 16-nt strands contributes to two six-base-pair duplex segments and has two-nucleotide sticky ends. The panels specify the strand directions and the L- and D-DNA forms. [Published drawing](https://doi.org/10.1002/adom.71863).
+
+Trace each continuous strand through the drawing. Build the paired segments with the specified sugar hand, place them together at the drawn crossovers and preserve the real termini and sticky ends. Check both crossover phosphodiesters, base pairs, stacking and handedness before searching. Test placement on the matching diffraction data with the original Free R set held out, then compare to the solved model. A conventional DX drawing needs its own routing control. The published DXL figure can serve as a reference by link.
+
 ### Planned coordinate mmCIF and trusted-model input
 
 The requested MR input contract is **PDB or coordinate mmCIF**, including
