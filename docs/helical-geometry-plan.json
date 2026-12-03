@@ -20,9 +20,9 @@
       "status": "partial",
       "name": "Qualify simple step twist and the two width measurements",
       "acceptance": [
-        "Measure signed simple base-pair-step twist (degrees) from consecutive oriented C1′–C1′ directions with the two base-pair normals brought into a common frame. Keep strand order, handedness, normal convention and ring-atom choice explicit.",
-        "For each declared pair report the distance between its two P atoms in Å (the mmDNA diameter). If useful also report half that distance as a derived half-span.",
-        "For each antiparallel step use conventional base-pair frames to obtain its local screw axis. Record the position, unit direction and exact phosphate on each strand. The radii are the two perpendicular point-to-axis distances in Å. For an ordinary uninterrupted step i→i+1 the crossing phosphate belongs to i+1 on strand I and i on strand II. Resolve both physical anchors explicitly at junctions.",
+        "Measure signed simple base-pair-step twist (degrees) from consecutive oriented C1\u2032\u2013C1\u2032 directions with the two base-pair normals brought into a common frame. Keep strand order, handedness, normal convention and ring-atom choice explicit.",
+        "For each declared pair report the distance between its two P atoms in \u00c5 (the mmDNA diameter). If useful also report half that distance as a derived half-span.",
+        "For each antiparallel step use conventional base-pair frames to obtain its local screw axis. Record the position, unit direction and exact phosphate on each strand. The radii are the two perpendicular point-to-axis distances in \u00c5. For an ordinary uninterrupted step i\u2192i+1 the crossing phosphate belongs to i+1 on strand I and i on strand II. Resolve both physical anchors explicitly at junctions.",
         "Report absent phosphates, poorly determined axes, unavailable sugar anchors and ambiguous mappings per quantity, including the reason. One missing radius does not invalidate an independently measured twist or opposite-strand radius. Leave genuinely phosphate-free backbones unmeasured for that quantity.",
         "Compare against public tables for canonical and modified sites, both signs and bent, off-center and degenerate controls. Verify invariance under a rigid movement of the whole model. Resolve or bound the 7SDG twist discrepancy with the exact pair list, images, input coordinates, mapping and Web 3DNA output before claiming equivalence for it."
       ]
@@ -122,16 +122,16 @@
     }
   },
   "implementation": {
-    "human_update": "W233",
+    "human_update": "W391",
     "owner": "Linden / Willow; shared with Cedar and Alder",
-    "code_commit": "9d6711767e61ca5a53ea837bd5768eb0b10ac933",
+    "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
     "module": "nasolve.helical_geometry + nasolve.helical_twist + nasolve.helical_comparison",
-    "guide": "docs/topostitch-preview.md#compare-internal-stacking-between-named-states-w233",
+    "guide": "docs/topostitch-preview.md#distinguish-frame-turning-from-helical-twist-w391",
     "report_schema": 1,
     "delivered": [
       "Exact single-model PDB and identity-image site/component/conformer binding",
       "Caller-ordered logical pairs with flanks/breaks; no inferred correspondence",
-      "Per-pair P–P span and optional half-span with explicit missing/ambiguity reasons",
+      "Per-pair P\u2013P span and optional half-span with explicit missing/ambiguity reasons",
       "67 focused source and67 relocated installed checks; exact7SDF/C444 span agreement",
       "Canonical DA/DC/DG/DT ring frames with exact atom provenance and explicit fit limit",
       "Signed simple-step twist using author normal convention; independent missing quantities",
@@ -142,7 +142,8 @@
       "Declared contiguous regional step weights, full raw coverage, signed mean and guarded signed bp/turn",
       "136 focused source and 136 relocated installed checks; twelve saved-state summaries and prior generator values reproduce",
       "Optional per-strand ring-plane angle, centroid separation, normal spacing and lateral offset from existing canonical frames; independent missing/break coverage,116source/116relocated installed tests and96saved-model checks each with exact parity",
-      "Opt-in stacking changes through existing named-state correspondence: directed adjacency and independent strand/metric availability;125source/125installed,254cold checks per context with exact saved-report parity"
+      "Opt-in stacking changes through existing named-state correspondence: directed adjacency and independent strand/metric availability;125source/125installed,254cold checks per context with exact saved-report parity",
+      "Opt-in continuous frame turns separate endpoint/summed pair-normal turning from origin-chord turning;143source/143relocated installed tests,33saved-model checks per context, default reports unchanged. No axis or chemical acceptance."
     ],
     "remaining": [
       "Other crystal images, mmCIF and registered cross-state correspondence",
@@ -158,7 +159,8 @@
       "declared-canonical-simple-step-twist-v1",
       "declared-helical-state-comparison-v1",
       "declared-weighted-simple-twist-v1",
-      "declared-ring-stacking-v1"
+      "declared-ring-stacking-v1",
+      "continuous-pair-frame-turns-v1"
     ],
     "next_solving_gate": "Use the explicit internal stacking descriptors at placement/recovery checkpoints. Declare a source-qualified coupled movement window without silently releasing junctions; do not duplicate the frame/force engine."
   },

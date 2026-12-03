@@ -12,6 +12,10 @@ to check support for a particular modification. [Chemistry capability table](cif
 
 ## What's current?
 
+- **W391 explicit bend measurements:** the existing helical reader now separates
+  endpoint/summed pair-normal turning from origin-chord turning, opt-in only.
+  [Usage and limits](topostitch-preview.md#distinguish-frame-turning-from-helical-twist-w391).
+
 - **W390 retained-bend recovery:** all sixteen backbone joins recover while the
   nine base pairs retain their 27.29° end-normal turn. Fixed bases and one inherited
   held bond outlier remain explicit; no diffraction claim.

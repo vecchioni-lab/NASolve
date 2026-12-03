@@ -4,7 +4,7 @@
   "updated": "2026-12-03",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
-  "audited_code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4",
+  "audited_code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
   "runtime_authority": false,
   "finish_lines": {
     "explicit_stitch": "One explicitly chosen canonical connection can be placed, locally qualified, compared against a matched refinement control and inspected as an immutable unselected child (S01, S03-S07). Final altered-arm end-to-end demonstration: pass the frozen geotest panel (B09), including X11_18 in P4_3 and X11_22, after the general geometry/refinement gates.",
@@ -261,7 +261,8 @@
         "W384 privately captures packing at the actual refused W375 trial: all8,069 directed kernels, exact full scored-gradient/coordinate binding,16 native gradients within cap20 and complete retained/original-state restoration. No runtime promotion or packing threshold.",
         "W385 private callable reproduces three saved local-chemistry reports exactly:99 bonds,160 angles,16 chiralities,eight planes;119 checks,including a deliberate local-bond refusal and cumulative/per-step distinction. No live composition or new native calls.",
         "W386 invokes W385 local chemistry before initial/trial scoring and W384 packing at the actual trial on the unchanged W380 control.16 full native gradients,101 cold checks,exact prior scores/coordinates and complete local replay;explicit REVIEW_REQUIRED stop,no automatic resume.",
-        "W390 separately recovers a complete canonical nine-pair backbone while holding all base cores and the first pair. All16 links,54 sugar signs and the27.29degree end-normal turn survive; an inherited held glycosidic outlier remains. No periodic/diffraction or mobile-base qualification."
+        "W390 separately recovers a complete canonical nine-pair backbone while holding all base cores and the first pair. All16 links,54 sugar signs and the27.29degree end-normal turn survive; an inherited held glycosidic outlier remains. No periodic/diffraction or mobile-base qualification.",
+        "W391 installs opt-in endpoint/summed pair-normal and origin-chord turn measurements in the existing helical reader. Continuous-step and orientation checks refuse unsupported summaries; default reports are unchanged. This measures retained bending rather than constructing or approving it."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -435,14 +436,15 @@
         "E_ACTUAL_REFUSED_TRIAL_PACKING",
         "E_CALLABLE_TRIAL_LOCAL_CHEMISTRY",
         "E_LIVE_LOCAL_CHEMISTRY_PACKING",
-        "E_NINE_PAIR_RETAINED_BEND_RECOVERY"
+        "E_NINE_PAIR_RETAINED_BEND_RECOVERY",
+        "E_CONTINUOUS_FRAME_TURN_READER"
       ],
       "last_audit": {
         "date": "2026-12-03",
-        "human_update": 390,
-        "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4",
+        "human_update": 391,
+        "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
         "reviewer": "Linden, coordinated with Rowan",
-        "scope": "One separate complete canonical nine-pair geometry-only recovery; S04 remains partial and W386 review stop unchanged."
+        "scope": "Additive read-only helical measurement and installed saved-model qualification; S04 stays partial."
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -12871,6 +12873,41 @@
           "size": 1157
         }
       ]
+    },
+    "E_CONTINUOUS_FRAME_TURN_READER": {
+      "kind": "Opt-in descriptive continuous pair-frame turn reader",
+      "date": "2026-12-03",
+      "human_update": 391,
+      "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
+      "reference": "docs/topostitch-preview.md#distinguish-frame-turning-from-helical-twist-w391",
+      "result": "143 source/143 relocated installed helical checks;165+8 smoke;410 package files equal.33 saved-model checks per context reproduce source/strained/recovered measurements with exact complete report parity. Separates endpoint/summed normal turning from origin-chord turning and refuses broken/inconsistent paths.",
+      "limitation": "Read-only additive opt-in API/CLI section; no new native run, axis inference, motion, force, density interpretation, mobile-base recovery or automatic acceptance. Full integration suite remains due.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w391-frame-turn-interface/source-readback.json",
+          "sha256": "e8a3a3f5af3271068d3e0d40a36ac311ae47a5309ec8bcac0b991237e150e708",
+          "size": 9481
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w391-frame-turn-interface/installed-readback.json",
+          "sha256": "e8a3a3f5af3271068d3e0d40a36ac311ae47a5309ec8bcac0b991237e150e708",
+          "size": 9481
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w391-frame-turn-interface/install.json",
+          "sha256": "71154376d5d6f3f64de815ba958a222b9d652606bea182bc0abf5c1a8da7b4c6",
+          "size": 41492
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w391_frame_turn_readback.py",
+          "sha256": "40f60d976ae24aa8036518ea0140c45787f8302128ac5997294aa6a87f7f0d3e",
+          "size": 3892
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -13138,8 +13175,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 390,
-    "next": 391,
+    "current": 391,
+    "next": 392,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -15289,6 +15326,12 @@
         "title": "Recover all sixteen backbone joins while retaining the bent base pairs",
         "state": "RECORDED",
         "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
+      },
+      {
+        "number": 391,
+        "title": "Install continuous frame-turn measurements with saved-model qualification",
+        "state": "RECORDED",
+        "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec"
       }
     ]
   },
@@ -15370,6 +15413,12 @@
         "evidence": "E_NINE_PAIR_RETAINED_BEND_RECOVERY",
         "status": "FIXED_BASE_CANONICAL_CONTROL_NOT_GENERAL_ACCEPTANCE",
         "next": "Qualify opt-in frame-turn measurement in the existing reader using saved source, strained and recovered models; then define a separate mobile-base/stacking gate before expanding construction scope."
+      },
+      "measurement_interface": {
+        "human_update": 391,
+        "evidence": "E_CONTINUOUS_FRAME_TURN_READER",
+        "status": "INSTALLED_OPT_IN_READ_ONLY",
+        "next": "Audit existing pairing/stacking and endpoint-constraint owners before a separately declared mobile-interior-base recovery; no new trajectory authorized by this record."
       }
     }
   },

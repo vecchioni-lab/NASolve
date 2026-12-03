@@ -21431,3 +21431,56 @@ S04 stays partial; density-supported bending and released-base stacking remain o
 
 W390 documentation validation: the exact W387 roadmap commands pass 8 tests,
 16-job synchronization and a clean `git diff --check`.
+
+
+## W391 — expose frame turns through the existing reader
+
+**3 December 2026; installed read-only runtime 6f910ed6.** The W388 prototype and
+W389/W390 three-model readback expose a concrete reporting need. Reuse the existing
+canonical frames and step orientation in `helical_twist`, with opt-in Python
+`include_frame_turns=True` and CLI `--frame-turns` alongside `--simple-twist`.
+Endpoint normal turn, summed local normal turns and first/last origin-chord turn
+have separate labels. Missing/broken steps, ambiguous existing twist branches and
+inconsistent shared-normal orientation refuse the whole-path summary; single-pair
+and two-pair chord limitations remain explicit. No new scientific threshold.
+[Full method and contract](topostitch-preview.md#distinguish-frame-turning-from-helical-twist-w391).
+
+The new regression failed before implementation with the missing opt-in argument.
+Analytic canonical-ring models cover a 30° nine-pair arc, straight twisting helices,
+uneven/reversed/S profiles, rigid-frame invariance, missing/broken/returning paths,
+short regions, strict booleans, CLI refusal and absence of a new NumPy dependency.
+All **143 source and 143 relocated installed** helical checks pass. All 410 package
+files match after installation into a separate target, relocation, and removal
+of the original build-input copy. Existing qualified Python 3.12/topology dependencies
+were reused; this was not a fresh dependency-resolution/network test. Wheel SHA256
+53bdd15919c83632c9c62642ce50fcb39caf21515ca183cc5bedb9bf72a11018.
+
+The source, strained and recovered nine-pair reports preserve all old fields
+exactly. **33 saved-model checks per context** pass and source/installed receipts
+are identical. Their endpoint/summed/chord values agree with the retained prototype
+within 1e-10 degrees, a numerical comparison tolerance, not a geometry criterion.
+No new native trajectory or output coordinates. Ordinary-refinement smoke passes
+**165 tests plus 8 subtests**. The first attempt used the minimal topology environment
+and could not collect smoke because Bio/openpyxl were absent; the unchanged profile
+passes in the repository's existing test environment. No dependency added.
+
+Exact validation commands (worktree for source tests; NASolve anchor for readback):
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src /private/tmp/linden-w349/env/bin/python -m pytest -q -p no:cacheprovider tests/test_helical_geometry.py tests/test_helical_twist.py tests/test_helical_summary.py tests/test_helical_comparison.py
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src /Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/bin/python scripts/run_tests.py smoke
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/linden-w391/relocated-installed /private/tmp/linden-w349/env/bin/python -m pytest -q -p no:cacheprovider /private/tmp/linden-w391/tests
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve-linden/src /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w391_frame_turn_readback.py branch-artifacts/willow/w391-frame-turn-interface/source-readback.json
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/linden-w391/relocated-installed /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w391_frame_turn_readback.py branch-artifacts/willow/w391-frame-turn-interface/installed-readback.json
+```
+
+Readback runners create immutable receipts and refuse overwriting those completed
+paths. Build used `pip wheel --no-deps --no-build-isolation` on the owned source
+copy; install used `pip install --no-deps --no-compile --target`, followed by file
+parity and relocation. The ledger pins the exact wheel/package manifest and local
+science readbacks; only code, tests, docs and hash pointers are committed.
+Additive opt-in report section, no schema-version migration, no default output or
+ordinary-refinement change. No full suite repeated for this bounded reporting
+change; last full-tested revision remains 42a0d43f and integration remains gated.
+Next: qualify the constraint owner and scientific scope for mobile interior bases,
+keeping a retained bend distinct from free-base stacking recovery.

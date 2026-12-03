@@ -149,14 +149,17 @@ With all base cores and the first pair held (190 atoms), Phenix moves 173 backbo
 atoms and recovers all 16 O3′–P links to 1.602–1.608 Å. All 54 sugar signs survive.
 One inherited held B9 C1′–N1 outlier remains explicit. This is geometry-only,
 not diffraction support or recovery of stacking with mobile bases. W386 stays
-separately parked. Next W391 promotes only descriptive frame-turn measurements
-through the existing helical reader, using the three saved models without a run.
+separately parked. W391 now installs opt-in frame-turn measurements through the
+existing reader: 143 source/143 relocated installed tests and exact saved-model
+readback pass. Next audit existing constraints for a mobile-interior-base control;
+no new trajectory until that scope is frozen.
 [Methods, limits and evidence](topostitch-periodic.md#w390--recover-the-backbone-without-straightening-the-base-pairs).
 Local comparison: `ScienceCheckouts:Linden/2026-12-03-retained-bend/open_bend.py`;
 its `report.html` separates the imposed rotation from the measured retained bend.
 
 All owned jobs are stopped; scientific arrays remain local, rounds024–032 unselected,
-installed runtime unchanged at ed3d24b0. The evening science page is
+installed Willow runtime is 6f910ed6 (additive read-only measurement). The earlier
+evening science page is
 `ScienceCheckouts:Linden/2026-12-02-bounded-recovery/native-guided-recovery.html`,
 with editable figure and source-bound manifest; no new folder or duplicated model.
 Full regression stays with integration.
@@ -166,7 +169,8 @@ Cedar runtime already assessed in W343, and incoming source/test paths have no
 intersection with Willow changes since the common base. This is compatibility
 inspection, not a merged-tree/full-suite claim. Since the last full-tested 42a0d43,
 public runtime/test edits include the partitioned-motion and recovery-trial
-modules and their tests (plus changelog). Native adapters/proposal methods remain
+modules and their tests, plus opt-in helical frame turning (and changelog).
+Native adapters/proposal methods remain
 private evidence.
 
 The downstream independent-leg queue is at
