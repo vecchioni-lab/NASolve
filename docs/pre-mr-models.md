@@ -29,26 +29,23 @@ nasolve premr verify predicted-trial
 For an explicit input model use the following form.
 
 ```sh
-nasolve premr prepare --target-sequences target.txt --model duplex.pdb --work-mtz work.mtz --out duplex-trial
+nasolve premr prepare --target-sequences target.txt --model duplex.pdb --work-mtz work.mtz --keep-placements 4 --out duplex-trial
 nasolve premr verify duplex-trial
-(cd duplex-trial && phenix.phaser phaser.eff)
+nasolve premr run duplex-trial
+nasolve premr verify duplex-trial --run 1
 ```
 
-Choose a fresh directory for each trial. Both input paths inside the Phaser file and paths in the receipt resolve from that packet. A completed packet has `setup.json`. Interrupted preparations keep any files already written. A new attempt uses a fresh output name. Verification rereads the original construction or prediction record. It checks that the selected axes, strand crossings or AlphaFold design still name the same material, as well as checking coordinate fingerprints, nucleotide counts, reflection inventory and Phaser parameters. A Phaser run writes its output inside its working directory. An independent rerun should start from a fresh packet.
+Choose a fresh packet for each model or change of search conditions. A completed preparation has `setup.json`. Verification rereads the original construction or prediction, its base register, coordinates, reflection inventory and Phaser parameters. Repeating `premr run` with the same packet creates the next numbered search under `searches/`. The runs share one copy of the input models and work reflections. The prepared `phaser.eff` also remains usable with an explicit `phenix.phaser` launch from the packet directory.
 
 The work MTZ must contain H, K, L and one merged amplitude/sigma pair. The preparer checks those columns, their dataset, the unit cell, the space group and the reflection count. The operator supplies the work-only selection and keeps the original Free-R flags. A table containing only amplitudes cannot establish which rows were withheld. Use `--target-copies` to declare the number of complete targets per asymmetric unit. The default is one. Supplying two search parts requests one placement of each. It does not double the target mass.
 
 ### Keep alternative Phaser orientations
 
-For a near-symmetric model with distinguishable strand ends, a lower-ranked placement can put the nick on the correct arm. To inspect this possibility, prepare a second packet with the same inputs. In the fresh directory copy `phaser.eff` to `retain-orientations.eff`. Add the following three lines **inside the existing** `phaser.keywords` block of the copy.
+In a nearly symmetric crystal a lower-ranked placement can put the physical nick on the expected arm. Supply `--keep-placements N` during preparation to request up to N coordinate/map pairs. Asking for more than one also retains alternative translation and rigid-body refinement solutions during the search. Omitting the option uses the established Phaser search parameters.
 
-```text
-topfiles = 4
-purge_rnp.enable = False
-purge_translation.enable = False
-```
+`premr run` records each returned rank's PDB, map coefficients, TFZ, LLG and ensemble rotations/translations. Phaser can score more orientations than it writes. Those additional ranks keep the scores and transforms printed by Phaser, with no coordinate or map file attributed to them. Model and map must refer to the same native rank and frame. In the submitted setting, the reader matches original work amplitudes and sigmas by Miller index, including equivalent indices. It reports any subset explicitly. A different crystal frame, missing output, unusable coefficients or inconsistent history goes to review. A completed record leaves scientific selection open.
 
-Run `phenix.phaser retain-orientations.eff` from that fresh directory and keep the additional parameter file with the resulting models. Phaser can return fewer than four placements. The prepared packet's `verify` command checks the original search recipe. Compare every retained placement under the same reflection and composition choices. A nick-register decision for a new structure still needs evidence from the physical strands and matched refinement.
+Use `--phenix-root PATH` to select an installation or `--timeout SECONDS` to bound the run. The native job uses one CPU. An interrupted, failed or time-limited attempt keeps its directory. `premr verify PACKET --run N` rechecks the returned evidence and reproduces its recorded outcome even after moving the packet. A physical nick assignment needs strand identity, packing and matched refinement as well as a search score.
 
 ### Build from a measured neighbour
 
@@ -108,7 +105,7 @@ Coot builds right-handed canonical B-DNA templates. NASolve assigns the requeste
 
 The alternatives here cover canonical DNA with an explicitly reviewed pairing layout. The native control builds three independent duplexes and the single-body control uses the complete target composition. Construction, independent placement, a physically connected crystal assembly and survival after refinement are four distinct measurements. A useful partial placement can give a starting point for a second search even at modest TFZ. Record the selected placement and inspect work-map support around the missing body. Whole-body crystal images, origin choices, alternative indexing and the physical nick all affect a comparison with a deposited reference.
 
-The original scaffold, arm-trimming, pairing-register and independent-part prototypes remain at the [NAPrep development checkpoint](https://github.com/kjw378/NAPrep/tree/b683682d518393b1a85de7cc3ed794e9396eb2b6). NASolve now owns measured trimming, base substitution and ideal duplex construction for diffraction. Extending a strand past its measured ends and keeping alternative placements in the ordinary solve history are open. Pine/Willow receives placed bodies with their transforms for joint contact and register checks. Comparing screw hands and nick registers belongs with MR diagnosis. NAPrep owns the drawing and the AlphaFold request and return.
+The original scaffold, arm-trimming, pairing-register and independent-part prototypes remain at the [NAPrep development checkpoint](https://github.com/kjw378/NAPrep/tree/b683682d518393b1a85de7cc3ed794e9396eb2b6). NASolve now owns measured trimming, base substitution and ideal duplex construction for diffraction. Numbered Birch searches preserve alternative placements. Extension past measured strand ends and promoting a reviewed placement into the ordinary solve history remain open. Pine/Willow receives placed bodies with their transforms for joint contact and register checks. Comparing screw hands and nick registers belongs with MR diagnosis. NAPrep owns the drawing and the AlphaFold request and return.
 
 #### Does an assembled search model survive refinement?
 
@@ -116,6 +113,10 @@ A seven-strand 8–9–9 model assembled from duplexes and the manually solved c
 
 
 ### Validation and handoff
+
+The installed ranked-search reader was exercised using Phenix 2.2.1-6174 and Phaser 2.9.0. A synthetic 14-base-pair P1 duplex supplied 3,353 calculated work observations, with 155 test observations withheld. Phaser scored eight orientations and wrote four model/map pairs. Each pair retained all 3,353 input amplitudes and sigmas. The top orientation gave TFZ 19.9 and LLG 3,270. Its 28 labelled sugars recovered the known coordinates to 0.0035 Å RMSD after a translation alone. This is a known-answer software control on calculated diffraction. The first development pass had mistaken the four summary-only orientations for missing files. A fresh installed-wheel run recorded both types accurately and reopened after its original input and packet locations had moved.
+
+In a separate readback of earlier native 9ZYW searches, both prediction ranks and all three measured-neighbour ranks carried their own coordinate transform, score, usable map coefficients and all 1,149 work observations. Their original input fingerprints were checked before the readback. No search or diffraction refinement was repeated on those crystals. For the ranked-search change, the focused PreMR/Phaser/release-guide command below passed 67 tests and 12 subtests. The smoke profile passed 165 tests and eight subtests.
 
 The measured-scaffold change passed 53 focused tests and 12 subtests using the PreMR/Phaser command below, and 165 tests and eight subtests in the smoke profile. An independently installed wheel with Gemmi 0.7.5 repeated the 166-nucleotide construction in Coot 1.3.3, retained the original physical strand paths and verified two identical search packets after moving the original files. Each packet keeps one compressed source mmCIF. Raw Coot intermediates stay in the construction folder.
 

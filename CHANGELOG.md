@@ -8,6 +8,8 @@ repository history.
 
 ## [Unreleased]
 
+- On Birch, `nasolve premr run` retains each placed Phaser model with its own map, score and crystal frame in a numbered search. `prepare --keep-placements N` requests alternatives. `verify PACKET --run N` rechecks them after relocation, including the distinction between written models and additional scored orientations.
+
 - On Birch, `nasolve premr scaffold` trims a measured canonical DNA neighbour and changes its bases to the physical target sequences. `premr prepare --scaffold` carries the source mmCIF into the search so the retained atoms, strand connections and substituted sugar–base bonds can be checked after relocation.
 
 - `nasolve premr layout` reads the pairing export from NAPrep and checks the physical 5′ origin of each strand. A duplex library and its Phaser trial can now carry the original drawing register through relocation. Hand-written layouts remain supported.

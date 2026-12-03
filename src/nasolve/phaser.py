@@ -170,6 +170,7 @@ def phaser_search_parameters(
     bodies: list[tuple[str, Path, int]],
     *,
     single_cpu: bool = False,
+    keep_placements: int | None = None,
 ) -> str:
     """Render one NA composition and the ordered search for explicitly named bodies."""
     lines = [
@@ -208,8 +209,14 @@ def phaser_search_parameters(
     lines.extend([
         f"  output_dir = {_phil_string(output)}",
         "  keywords {",
-        "    general {",
     ])
+    if keep_placements is not None:
+        if type(keep_placements) is not int or keep_placements < 1:
+            raise ValueError("The requested number of Phaser placements must be a positive integer.")
+        lines.append(f"    topfiles = {keep_placements}")
+        if keep_placements > 1:
+            lines.extend(["    purge_rnp.enable = False", "    purge_translation.enable = False"])
+    lines.append("    general {")
     if single_cpu:
         lines.append("      jobs = 1")
     lines.extend(['      root = "PHASER"', "    }", "  }", "}", ""])

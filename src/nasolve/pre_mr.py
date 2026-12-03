@@ -25,6 +25,11 @@ def add_pre_mr_parser(subparsers):
         "verify", help="recheck frozen search inputs and the portable Phaser parameters"
     )
     verify.add_argument("packet", type=Path)
+    verify.add_argument("--run", type=int, help="also verify this numbered PreMR search and its returned ranks")
+    run = actions.add_parser("run", help="run Phaser on a verified packet and retain each ranked model and map")
+    run.add_argument("packet", type=Path)
+    run.add_argument("--phenix-root", type=Path, help="use this Phenix installation")
+    run.add_argument("--timeout", type=float, metavar="SECONDS", help="optional wall-clock limit for this search")
     layout = actions.add_parser("layout", help="map a drawing's base pairs to the physical strands")
     layout.add_argument("--drawing", required=True, type=Path, help="pair register from naprep pairs")
     layout.add_argument("--target-sequences", required=True, type=Path, help="as-used 5′→3′ strands")
@@ -87,6 +92,8 @@ def add_pre_mr_parser(subparsers):
     prepare.add_argument(
         "--work-mtz", type=Path, required=True, help="reviewed work-only amplitudes with one F/SIGF pair"
     )
+    prepare.add_argument("--keep-placements", type=int, metavar="N",
+                         help="request up to N ranked Phaser outputs; retain alternative orientations when N exceeds one")
     prepare.add_argument("--out", type=Path, required=True, help="new search packet directory")
 
 
@@ -156,6 +163,7 @@ def prepare_search(
     parts_record: dict | None = None,
     prediction: dict | None = None,
     scaffold: dict | None = None,
+    keep_placements: int | None = None,
     source_files: dict[str, tuple[Path, str]] | None = None,
 ) -> dict:
     if copies < 1 or not models:
@@ -191,7 +199,8 @@ def prepare_search(
     eff = out / "phaser.eff"
     eff.write_text(
         phaser_search_parameters(
-            work_file.relative_to(out), Path("."), target_nt, copies, search, single_cpu=True
+            work_file.relative_to(out), Path("."), target_nt, copies, search,
+            single_cpu=True, keep_placements=keep_placements
         ),
         encoding="utf-8",
     )
@@ -215,6 +224,8 @@ def prepare_search(
                 "The selected parts or target changed while the search packet was being prepared."
             )
         record["parts_source"] = parts_record
+    if keep_placements is not None:
+        record["keep_placements"] = keep_placements
     if prediction is not None:
         if (
             len(bodies) != 1 or record["target"]["sha256"] != prediction["target_sha256"]
@@ -301,7 +312,8 @@ def verify_search(packet: Path) -> dict:
         size += count
         search.append((name, model.relative_to(root), 1))
     expected = phaser_search_parameters(
-        mtz.relative_to(root), Path("."), target_nt, copies, search, single_cpu=True
+        mtz.relative_to(root), Path("."), target_nt, copies, search,
+        single_cpu=True, keep_placements=record.get("keep_placements")
     )
     if size > target_nt * copies or eff.read_text(encoding="utf-8") != expected:
         raise ValueError(
@@ -379,6 +391,12 @@ def verify_search(packet: Path) -> dict:
 
 def pre_mr_command(args) -> int:
     try:
+        if args.pre_mr_action == "run":
+            from .pre_mr_placements import run_search, print_result
+
+            result = run_search(args.packet, args.phenix_root, args.timeout)
+            print_result(result, args.packet)
+            return 0 if result["status"] == "PLACEMENTS_RECORDED" else 3
         if args.pre_mr_action == "scaffold":
             from .pre_mr_scaffold import build_scaffold
 
@@ -398,6 +416,11 @@ def pre_mr_command(args) -> int:
             print(f"Mapped the drawn pairs to {len(result['axes'])} duplexes. Layout: {args.out / 'layout.json'}")
             return 0
         if args.pre_mr_action == "verify":
+            if args.run is not None:
+                from .pre_mr_placements import read_result, print_result
+
+                print_result(read_result(args.packet, args.run), args.packet)
+                return 0
             result = verify_search(args.packet)
             print(
                 f"Verified {args.packet}: {len(result['bodies'])} search bodies, {result['target_nucleotides']} nt per target."
@@ -464,6 +487,7 @@ def pre_mr_command(args) -> int:
             parts_record=provenance,
             prediction=prediction,
             scaffold=scaffold,
+            keep_placements=args.keep_placements,
             source_files=sources,
         )
     except (RuntimeError, OSError, ValueError, subprocess.SubprocessError) as exc:

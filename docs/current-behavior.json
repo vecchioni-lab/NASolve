@@ -16,6 +16,20 @@
     "entry_points": ["nasolve", "nasolve-topostitch-inspect"]
   },
   "workflows": {
+    "pre_mr_ranked_search": {
+      "mode": "experimental execution",
+      "availability": "Birch development branch",
+      "argv": ["nasolve", "premr", "run", "PREPARED_TRIAL"],
+      "result": "Runs Phaser in a fresh numbered directory. Keeps ranked coordinates and maps, scores, and any additional orientations for which Phaser wrote only a summary. No rank is selected automatically.",
+      "guide": "docs/pre-mr-models.md#keep-alternative-phaser-orientations"
+    },
+    "pre_mr_ranked_readback": {
+      "mode": "inspection",
+      "availability": "Birch development branch",
+      "argv": ["nasolve", "premr", "verify", "PREPARED_TRIAL", "--run", "1"],
+      "result": "Rechecks that each retained model, map, score and transformation belongs to its original search and rank. Returns the recorded scientific or review status.",
+      "guide": "docs/pre-mr-models.md#keep-alternative-phaser-orientations"
+    },
     "pre_mr_measured_scaffold": {
       "mode": "preparation",
       "availability": "Birch development branch",
