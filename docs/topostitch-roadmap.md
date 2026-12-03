@@ -9,7 +9,7 @@ owns the current code/validation edge, and cited evidence owns scientific claims
 A recut changes representation; a bend changes the physical structure. Neither
 operation authorizes a chemical nick or chemistry change.
 
-**Current update: W388 — Qualify retained frame turning separately from twist and chord direction.** Next: W389.
+**Current update: W389 — Construct and bend a complete nine-pair duplex with explicit physical ends.** Next: W390.
 
 Use these numbers in human updates. Exact commits remain in the machine ledger;
 earlier history is not renumbered. An update number does not close a scientific gate.
@@ -18,7 +18,6 @@ earlier history is not renumbered. An update number does not close a scientific 
 
 | Update | Work | Record |
 | --- | --- | --- |
-| W379 | Reuse the private proposal from current accepted coordinates | RECORDED |
 | W380 | Receive the second-state proposal through the live native caller | RECORDED |
 | W381 | Audit independent-leg evidence and distinguish comparison frames | RECORDED |
 | W382 | Define cumulative geometry and sustained-recovery success before a longer trial | RECORDED |
@@ -28,6 +27,7 @@ earlier history is not renumbered. An update number does not close a scientific 
 | W386 | Compose live per-pose chemistry and trial packing with an explicit review stop | RECORDED |
 | W387 | Separate arm placement from internal duplex deformation in the 8–9–9 control | RECORDED |
 | W388 | Qualify retained frame turning separately from twist and chord direction | RECORDED |
+| W389 | Construct and bend a complete nine-pair duplex with explicit physical ends | RECORDED |
 
 ## Finish lines
 
@@ -3030,6 +3030,13 @@ Original common crystal origin held fixed: 126-sugar mismatch 3.5604 to 3.4849 A
 [Evidence contract](topostitch-periodic.md#w388--qualify-retained-frame-turns-before-moving-a-complete-duplex) at [W388](https://github.com/vecchioni-lab/NASolve/commit/ed3d24b0ffab9020e4e307fc422b82811bfac6e4).
 57 checks: nine ordered pairs/eight steps retain36deg twist while eight3.75deg changes yield30deg normal turn,26.25deg adjacent-origin chord turn and7.0673A free-end origin displacement. Rigid marker geometry/hand, zero motion, covariance, source caps, uneven/reversed profiles and incomplete-coverage refusals checked. Existing8-pair public source replayed read-only.
 **Limit:** Analytic frames/markers are not a complete molecule. No backbone bond/angle preservation, helix-axis inference, native recovery, diffraction support or public API. Existing1XVK source remains8 pairs, not a9-pair construction control.
+
+<a id="e_nine_pair_bent_construction"></a>
+### E_NINE_PAIR_BENT_CONSTRUCTION — Complete canonical duplex construction and one prescribed deformation
+
+[Evidence contract](topostitch-periodic.md#w389--deform-one-complete-nine-pair-duplex-with-explicit-ends) at [W389](https://github.com/vecchioni-lab/NASolve/commit/ed3d24b0ffab9020e4e307fc422b82811bfac6e4).
+Qualified PreMR/Coot1.3.3 builds one complementary9-bp duplex with363 atoms and explicit5primeOH ends.22 readback checks pass; first38 atoms held, rigid pair distances and54 sugar signs retained. Added30deg frame profile moves free-end origin6.997A/max atom9.432A; measured endpoint pair-normal turn3.386 to27.289deg. Sixteen O3prime-P bonds span1.287–2.023A after deformation.
+**Limit:** Strained, unaccepted construction only; no geometry recovery or diffraction. Added terminal rotation is not absolute endpoint bend. No public runtime/API/schema change, no original local-mask widening and no automatic adoption.
 
 ## Deferred extensions, not hidden blockers
 

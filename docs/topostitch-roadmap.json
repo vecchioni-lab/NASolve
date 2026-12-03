@@ -12775,6 +12775,41 @@
           "size": 8817
         }
       ]
+    },
+    "E_NINE_PAIR_BENT_CONSTRUCTION": {
+      "kind": "Complete canonical duplex construction and one prescribed deformation",
+      "date": "2026-12-03",
+      "human_update": 389,
+      "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4",
+      "reference": "docs/topostitch-periodic.md#w389--deform-one-complete-nine-pair-duplex-with-explicit-ends",
+      "result": "Qualified PreMR/Coot1.3.3 builds one complementary9-bp duplex with363 atoms and explicit5primeOH ends.22 readback checks pass; first38 atoms held, rigid pair distances and54 sugar signs retained. Added30deg frame profile moves free-end origin6.997A/max atom9.432A; measured endpoint pair-normal turn3.386 to27.289deg. Sixteen O3prime-P bonds span1.287\u20132.023A after deformation.",
+      "limitation": "Strained, unaccepted construction only; no geometry recovery or diffraction. Added terminal rotation is not absolute endpoint bend. No public runtime/API/schema change, no original local-mask widening and no automatic adoption.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w389-nine-pair-construction/declaration.json",
+          "sha256": "d71c7e22ad467f9440b1aafa7490fde1622f8fde3b8ca32029e7bc0b0606e369",
+          "size": 1236
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w389-nine-pair-construction/library/parts.json",
+          "sha256": "5a12b3f41e1bd98f203f6d85e1976f0207c5e663d5e7abdc389e5ce384051a25",
+          "size": 771
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w389-nine-pair-construction/deformation/analysis.json",
+          "sha256": "6fa53c73deef3cbe28af350ab648b4e8e1287fc72c4cc9abc9855d7ae7baaeda",
+          "size": 27972
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w389_bend_duplex.py",
+          "sha256": "e4a3b434eaaba621e0817409d9cf44d54314d2150b7178122c71ebc9288e8699",
+          "size": 8554
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -13042,8 +13077,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 388,
-    "next": 389,
+    "current": 389,
+    "next": 390,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -15181,6 +15216,12 @@
         "title": "Qualify retained frame turning separately from twist and chord direction",
         "state": "RECORDED",
         "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
+      },
+      {
+        "number": 389,
+        "title": "Construct and bend a complete nine-pair duplex with explicit physical ends",
+        "state": "RECORDED",
+        "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
       }
     ]
   },
@@ -15249,6 +15290,13 @@
         "evidence": "E_RETAINED_FRAME_BEND",
         "status": "SCOPED_ANALYTIC_PASS_NOT_MOLECULAR_RECOVERY",
         "next": "Use owner-qualified PreMR construction for one explicitly paired canonical9-mer with5prime hydroxyls, then measure actual retained frame turning and inter-pair strain before any recovery."
+      },
+      "molecular_construction": {
+        "human_update": 389,
+        "evidence": "E_NINE_PAIR_BENT_CONSTRUCTION",
+        "status": "STRAINED_CONSTRUCTION_NOT_RECOVERED",
+        "native_constructor": "Owner-qualified installed Birch d4290469 PreMR parts with Coot1.3.3",
+        "next": "One separately declared single-CPU geometry-only receiving test with explicit fixed base cores, mobile backbone, full16-link and retained-bend audit; no diffraction trial."
       }
     }
   },

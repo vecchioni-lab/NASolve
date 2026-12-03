@@ -1075,6 +1075,15 @@ qualified PreMR owner to construct a separate canonical nine-pair duplex with
 explicit ends, then measure the actual bonds and stacking before recovery.
 [Analytic evidence and refusals](topostitch-periodic.md#w388--qualify-retained-frame-turns-before-moving-a-complete-duplex).
 
+W389 supplies that separate complete nine-pair duplex using the qualified PreMR
+constructor: 363 atoms, two physical 5′ hydroxyls, no crossover. Its one prescribed
+frame deformation preserves rigid pair geometry and all sugar hands while moving
+the free-end center 7.00 Å. It also strains the 16 inter-pair O3′–P links to
+1.287–2.023 Å; geometry recovery remains open. Actual endpoint normal turning is
+27.29° from a 3.39° source, not exactly the added 30° rotation. The next bounded
+native test must declare fixed base cores/mobile backbone and preserve the bent
+shape while reviewing every join. [Construction evidence](topostitch-periodic.md#w389--deform-one-complete-nine-pair-duplex-with-explicit-ends).
+
 ## Designed blunt contacts and single-base stacking (W93; planned)
 
 A designed blunt interface is a noncovalent stacking contact, not a request to

@@ -21288,3 +21288,70 @@ intact 21-pair helices. W386 remains parked, with its own unchanged original cap
 
 W388 documentation validation uses the exact W387 roadmap commands above:
 8 tests pass, 16 jobs audit successfully and `git diff --check` is clean.
+
+
+## W389 — deform one complete nine-pair duplex with explicit ends
+
+**3 December 2026; one constructor and one prescribed frame deformation.** Rowan
+identified the qualified installed Birch d4290469 PreMR owner. Use its existing
+`parts` command with Coot 1.3.3; no duplicate strand builder or changes to Birch.
+The isolated control is A=GCGATCGCA and B=TGCGATCGC, explicitly paired A1:B9 through
+A9:B1 with physical 5′ hydroxyls. Its nine pairs contain eight steps, 18 residues
+and **363 atoms**, with no inter-body crossing. Source layout, sequence, body and
+Coot hashes are retained in the original constructor receipt. The installed wheel
+has SHA256 ea4d52cc5f8f041a81985120db0b144c4bbc9c532de1c81ad6f40a84ac4b90c3.
+
+One W388 transport uses the first pair's transverse C1′ direction as the fixed
+rotation axis and angles 0–30° in eight equal increments. The full A1/B9 pair
+(38 atoms) stays fixed, opposite A9/B1 end is free. The predeclared 20 Å Cartesian
+allowance bounds construction; it is not a chemistry tolerance or an expansion of
+W386's separate source cap. Complete paired residues move together. All 54 ordered
+C1′/C3′/C4′ sugar volumes retain sign, all within-pair distances remain at full
+precision, and atoms, sequence, B/occupancy and terminal phosphates are unchanged.
+The first pair is byte-exact in the written PDB; rounding is separately checked.
+
+| Quantity | Straight-template source | Bent diagnostic |
+| --- | ---: | ---: |
+| Endpoint pair-normal turn | 3.386° | 27.289° |
+| Sum of pair-normal turns | 14.284° | 29.095° |
+| First/last adjacent-origin chord turn | 9.757° | 34.619° |
+| Simple step twist range | 35.953–35.966° | 35.976–36.324° |
+| Sixteen O3′–P link lengths | 1.598–1.600 Å | 1.287–2.023 Å |
+
+Free-end origin displacement is **6.997 Å**, whole-model atomic RMS displacement
+**3.690 Å**, and maximum atom displacement **9.432 Å**. None is a helix-axis radius.
+The source's intrinsic frame tilt means a 30° added rotation is not an absolute
+30° end-normal bend. Stacking is reread through the existing canonical frame owner.
+The largest changes in C3′–O3′–P, O3′–P–O5′, O3′–P–OP1 and O3′–P–OP2 angles are
+1.56°, 4.51°, 16.03° and 14.29°, respectively. Pair-rigid preservation therefore
+moves the strain into the inter-pair backbone as expected; no chemical acceptance
+or failed-structure cleanup is hidden. The full source and strained child remain.
+
+**22 readback checks pass**, covering constructor/source hashes, complete inventory,
+ends, rigid pair geometry, sugar signs, fixed atoms and serialization. Complete
+source/child twist/stacking reports, all sixteen full-precision and written link
+measurements and explicit transform matrices remain local. These are observations
+of one construction, not an optimizer or independent molecular validation.
+
+Exact commands from the NASolve artifact anchor:
+
+```sh
+/private/tmp/birch-dec03.HES21dn3/checked-measured/env/bin/nasolve premr parts --target-sequences branch-artifacts/willow/w389-nine-pair-construction/target.txt --layout branch-artifacts/willow/w389-nine-pair-construction/layout.json --coot /opt/homebrew/bin/coot --out branch-artifacts/willow/w389-nine-pair-construction/library
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve-linden/src /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w389_bend_duplex.py
+```
+
+Coot 1.3.3 ran to completion once; no Phenix, reflections or native geometry score
+was used. The ledger pins `declaration.json`, constructor `parts.json`, deformation
+`analysis.json` and the private runner, which reference the actual model hashes.
+Only documentation/hash pointers are committed. No runtime/schema/dependency or
+ordinary refinement change; no install repeat or full suite. Installed runtime
+remains ed3d24b0 and last full suite 42a0d43f (15,083 tests, 18 skips, 330 subtests).
+
+**Next:** one separately declared geometry-only receiving test. Hold the base cores
+and first complete pair, permit the explicitly identified sugars/phosphates to
+move, and audit all 16 joins, full local chemistry, fixed atoms and retained bend.
+This does not infer a crystal junction, solve the 8–9–9 dataset or qualify general
+30° recovery. The constrained base-core construction is a first canonical control.
+
+W389 documentation verification: the W387 roadmap commands pass 8 tests,
+16-job synchronization and a clean `git diff --check`.

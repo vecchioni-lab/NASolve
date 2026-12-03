@@ -143,14 +143,17 @@ any diffraction trial. No model exported or native calculation run; the W386
 review stop remains in force.
 [Methods, nick distinction and evidence](topostitch-periodic.md#w387--separate-arm-placement-from-internal-duplex-deformation).
 
-**W388 — analytic larger-bend prerequisite passes.** Nine ordered frames retain
-36° twist per step while eight 3.75° turns yield 30° end-normal turning; adjacent
-origin chords turn 26.25° and the free-end origin moves 7.07 Å. Fifty-seven checks
-cover rigid geometry/hand, covariance, original caps and refusal semantics. This
-is not a molecule or recovered backbone. W389 will use the qualified PreMR
-constructor for a separate explicitly paired canonical nine-mer, preserving end
-chemistry; no W386 cap/mask expansion or new native recovery is authorized by this
-analytic result. [Methods](topostitch-periodic.md#w388--qualify-retained-frame-turns-before-moving-a-complete-duplex).
+**W388–W389 — complete larger-bend starting molecule.** The analytic frame
+control passes 57 checks. Rowan's qualified PreMR/Coot 1.3.3 constructor supplies
+one complete canonical nine-pair duplex with explicit 5′ hydroxyls. One declared
+30° frame profile moves its free-end origin 7.00 Å (maximum atom 9.43 Å), preserving
+all 363 atoms, rigid pair geometry, 54 sugar signs and the first complete pair.
+Actual endpoint pair-normal turn is 27.29°, from 3.39° in the source; these differ
+from the added rotation. Sixteen inter-pair bonds now span 1.287–2.023 Å, so this
+is a strained starting molecule, not recovered DNA. Next qualify one geometry-only
+receiving test holding base cores and the first pair, with explicit mobile
+backbone and all-link/bend review. W386 remains separately parked.
+[Construction and exact evidence](topostitch-periodic.md#w389--deform-one-complete-nine-pair-duplex-with-explicit-ends).
 
 The **30° bend over nine pairs** is now explicitly queued behind this chemical
 recovery gate, with eight inter-pair steps, defined bend direction/measurement,
