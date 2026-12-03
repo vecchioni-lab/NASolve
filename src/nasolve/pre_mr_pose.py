@@ -181,12 +181,14 @@ def read_pose(packet, number, rank, *, observed_mtz=None):
     if result_ref != _reference(result_path, packet) or setup_ref != _reference(packet / "setup.json", packet):
         raise ValueError("The numbered search changed while measuring this pose.")
     return {
-        "schema": "nasolve.pre-mr-pose/1", "run": number, "rank": rank,
+        "schema": "nasolve.pre-mr-pose/2" if "asu_repeat" in search else "nasolve.pre-mr-pose/1",
+        "run": number, "rank": rank,
         "recorded_status": run.get("recorded_status", run["status"]),
         "recorded_schema": run.get("recorded_schema", run["schema"]),
         "result": result_ref, "setup": setup_ref, "target": search["target"],
         "sources": search.get("sources", {}),
         "strand_lengths": search["strand_lengths"], "target_copies": search["target_copies"],
+        **({"asu_repeat": search["asu_repeat"]} if "asu_repeat" in search else {}),
         "target_nucleotides": search["target_nucleotides"], "work_mtz": search["work_mtz"],
         "observations": search["observations"], "work_selection": search.get("work_selection"),
         "phenix_version": run["phenix_version"], "phaser_version": run["phaser_version"],
@@ -202,8 +204,13 @@ def write_pose(path, report, packet):
     packet, destination = packet.resolve(strict=True), path.resolve()
     if any(destination.is_relative_to(packet / folder) for folder in ("inputs", "origin", "searches")):
         raise ValueError("Save the pose report outside the frozen search inputs, sources and numbered runs.")
+    write_new_report(path, report)
+
+
+def write_new_report(path, report):
+    """Publish a complete JSON report at a new filename, preserving earlier reports."""
     with tempfile.TemporaryDirectory(dir=path.parent, prefix=".premr-") as directory:
-        pending = Path(directory) / "pose.json"
+        pending = Path(directory) / "report.json"
         pending.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
         try:
             os.link(pending, path)

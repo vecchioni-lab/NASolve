@@ -12,7 +12,7 @@ import subprocess
 from .config import load_config
 from .model_assessment import file_sha256
 from .phaser import parse_selected_solution_scores, phaser_search_parameters
-from .pre_mr import _body_count, _reference, verify_search
+from .pre_mr import _body_count, _reference, composition_nucleotides, verify_search
 from .pre_mr_reflections import indexed_amplitudes
 
 
@@ -62,7 +62,7 @@ def _allocate(packet):
 def _parameters(record):
     inputs = Path("../../inputs")
     bodies = [(body["id"], inputs / f"{body['id']}.pdb", 1) for body in record["bodies"]]
-    return phaser_search_parameters(inputs / "work.mtz", Path("."), record["target_nucleotides"],
+    return phaser_search_parameters(inputs / "work.mtz", Path("."), composition_nucleotides(record),
                                     record["target_copies"], bodies, single_cpu=True,
                                     keep_placements=record.get("keep_placements"))
 

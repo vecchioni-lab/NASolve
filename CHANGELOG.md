@@ -8,6 +8,9 @@ repository history.
 
 ## [Unreleased]
 
+- On Birch, `nasolve premr repeat` identifies a representative canonical duplex from a threefold design before reading any diffraction data. `prepare --asu-repeat` explicitly models one such repeat per asymmetric unit while preserving the complete physical strands, real centre ends, indexed work reflections and every corresponding site. Existing complete-target and partial-body searches keep their earlier composition.
+- `nasolve premr pose --repeat-orbits` follows all drawn crossovers through the same three crystal images of a placement. It measures their O3′–P distances and surrounding phosphate angles and identifies template neighbors crossing a physical strand boundary. Reopening a parts-based packet now rechecks the actual atom inventory at its physical sites.
+
 - PreMR reads an opt-in NAPrep triangle handoff and reports equivalent centre-strand nick registers when a threefold relabelling preserves the canonical strands and all drawn pairs. It records any conventional numbering origin separately from an explicit physical start.
 
 - On Birch, `nasolve premr handoff` carries a deliberately selected whole-model Phaser rank into a fresh ordinary run. It checks the physical strands, original observations and test indices. PostMR, AutoRefine and Refine Doctor retain the selected model and original Free R convention after relocation. Earlier work-only searches can be matched to the complete indexed work data without another Phaser search.

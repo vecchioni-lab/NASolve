@@ -121,7 +121,7 @@ def test_unmatched_request_never_allocates_an_ordinary_run(experiment, problem):
     assert not (dataset / "AutoMR").exists()
 
 
-@pytest.mark.parametrize("change", ["another-body", "partial", "multiple-copies", "crossing", "changed-setting"])
+@pytest.mark.parametrize("change", ["another-body", "partial", "multiple-copies", "one-repeat", "crossing", "changed-setting"])
 def test_a_high_score_cannot_admit_unassembled_or_reindexed_model(experiment, monkeypatch, change):
     from nasolve import pre_mr_handoff
     from nasolve.pre_mr_pose import read_pose
@@ -134,6 +134,8 @@ def test_a_high_score_cannot_admit_unassembled_or_reindexed_model(experiment, mo
         pose["bodies"][0]["nucleotides"] -= 1
     elif change == "multiple-copies":
         pose["target_copies"] = 2
+    elif change == "one-repeat":
+        pose["asu_repeat"] = {"nucleotides": pose["target_nucleotides"]}
     elif change == "crossing":
         pose["strand_crossings"] = [{"O3_prime_P_distance_A": 31.0}]
     else:

@@ -38,6 +38,8 @@ def add_pre_mr_parser(subparsers):
     pose.add_argument("--rank", type=int, required=True, help="written native model and map to inspect")
     pose.add_argument("--observed-mtz", type=Path, help="also replay the original work and Free R assignments")
     pose.add_argument("--out", type=Path, help="write the placement measurements to a new JSON file")
+    pose.add_argument("--repeat-orbits", action="store_true",
+                      help="measure every crossover in finite three-arm crystal images for a repeat search")
     handoff = actions.add_parser("handoff", help="take a chosen whole-model rank into a fresh ordinary AutoMR run")
     handoff.add_argument("packet", type=Path)
     handoff.add_argument("--run", type=int, required=True, help="numbered PreMR search")
@@ -68,6 +70,11 @@ def add_pre_mr_parser(subparsers):
     )
     build.add_argument("--coot", type=Path, help="explicit headless Coot executable")
     build.add_argument("--out", type=Path, required=True, help="new reusable parts directory")
+    repeat = actions.add_parser("repeat", help="map a threefold triangle design to one representative duplex arm")
+    repeat.add_argument("--parts", type=Path, required=True, help="checked physical duplex parts")
+    repeat.add_argument("--centre", required=True, help="the one physical strand spanning all three arms")
+    repeat.add_argument("--body", help="representative arm (default prefers an arm internal to the centre strand)")
+    repeat.add_argument("--out", type=Path, required=True, help="new design-repeat JSON, independent of crystal setting")
     scaffold = actions.add_parser("scaffold", help="trim and resequence one measured DNA span per physical strand")
     scaffold.add_argument("--target-sequences", type=Path, required=True)
     scaffold.add_argument("--template", type=Path, required=True, help="coordinate mmCIF, optionally gzip-compressed")
@@ -99,6 +106,8 @@ def add_pre_mr_parser(subparsers):
     prepare.add_argument(
         "--body", action="append", help="choose a built body by ID in search order (default all)"
     )
+    prepare.add_argument("--asu-repeat", type=Path,
+                         help="use one checked triangle repeat as the assumed contents of the asymmetric unit")
     source.add_argument(
         "--model",
         type=Path,
@@ -177,6 +186,13 @@ def _reference(path: Path, packet: Path) -> dict:
     return {**artifact_reference(path, packet), "sha256": file_sha256(path)}
 
 
+def composition_nucleotides(record):
+    """Phaser composition count per copy under the explicitly selected ASU hypothesis."""
+    if "asu_repeat" in record:
+        return record["asu_repeat"]["nucleotides"]
+    return record["target_nucleotides"]
+
+
 def prepare_search(
     target: Path,
     copies: int,
@@ -196,6 +212,9 @@ def prepare_search(
         raise ValueError("Supply positive target copies and at least one search body.")
     if sum(source is not None for source in (parts_record, prediction, scaffold)) > 1:
         raise ValueError("Choose one construction or prediction source for a search packet.")
+    one_repeat = bool(source_files and "repeat.json" in source_files)
+    if one_repeat and (copies != 1 or parts_record is None or len(models) != 1 or "layout.json" not in source_files):
+        raise ValueError("A one-repeat ASU needs one representative from the checked parts library.")
     if out.exists() or out.is_symlink():
         raise ValueError(f"Search packet already exists: {out}")
     if (work_mtz is None) == (observed_mtz is None) or (observed_mtz is None) != (free_flags is None):
@@ -217,29 +236,50 @@ def prepare_search(
         shutil.copyfile(work_mtz, work_file)
     else:
         selection = select_work(observed_mtz, free_flags, destination=work_file)
+    frozen_sources = {}
+    origin = out / "origin"
+    if source_files:
+        origin.mkdir()
+        for name, (source, expected) in source_files.items():
+            local = Path(shutil.copyfile(source, origin / name))
+            ref = _reference(local, out)
+            if ref["sha256"] != expected:
+                raise ValueError("A preparation source changed while freezing the packet.")
+            frozen_sources[name] = ref
     strands = read_sequence_file(target_file)
     if any(set(s) - set("ACGT") for s in strands.values()):
         raise ValueError("This composition estimate supports canonical DNA strands.")
     target_nt = sum(map(len, strands.values()))
+    composition = target_nt
     observations = _work_observations(work_file, selection)
+    if one_repeat:
+        from .pre_mr_repeat import checked_asu_repeat, read_repeat
+        from .pre_mr_repeat_images import require_finite_triangle_setting
+
+        repeat_summary = checked_asu_repeat(read_repeat(origin / "repeat.json"), target_file,
+                                            origin / "layout.json", parts_record)
+        composition = repeat_summary["nucleotides"]
+        require_finite_triangle_setting(observations["space_group"])
     bodies, search = [], []
     for i, source in enumerate(models, 1):
         name = f"body_{i:03d}"
         pdb = Path(shutil.copyfile(source, inputs / f"{name}.pdb"))
         bodies.append({"id": name, "nucleotides": _body_count(pdb), "model": _reference(pdb, out)})
         search.append((name, pdb.relative_to(out), 1))
-    if sum(body["nucleotides"] for body in bodies) > target_nt * copies:
+    if sum(body["nucleotides"] for body in bodies) > composition * copies:
         raise ValueError("The ordered search requests more nucleotides than the complete ASU target.")
+    if one_repeat and bodies[0]["nucleotides"] != composition:
+        raise ValueError("The frozen search model has the wrong number of sites for this design repeat.")
     eff = out / "phaser.eff"
     eff.write_text(
         phaser_search_parameters(
-            work_file.relative_to(out), Path("."), target_nt, copies, search,
+            work_file.relative_to(out), Path("."), composition, copies, search,
             single_cpu=True, keep_placements=keep_placements
         ),
         encoding="utf-8",
     )
     record = {
-        "schema": "nasolve.pre-mr-search/1",
+        "schema": "nasolve.pre-mr-search/2" if one_repeat else "nasolve.pre-mr-search/1",
         "status": "UNPLACED",
         "target_nucleotides": target_nt,
         "target_copies": copies,
@@ -252,6 +292,8 @@ def prepare_search(
     }
     if selection is not None:
         record["work_selection"] = selection
+    if one_repeat:
+        record["asu_repeat"] = repeat_summary
     if parts_record is not None:
         if record["target"]["sha256"] != parts_record["target_sha256"] or [
             b["model"]["sha256"] for b in bodies
@@ -274,16 +316,8 @@ def prepare_search(
                 or bodies[0]["model"]["sha256"] != scaffold["model_sha256"]):
             raise ValueError("The measured scaffold changed during search preparation.")
         record["scaffold_source"] = scaffold
-    if source_files:
-        origin = out / "origin"
-        origin.mkdir()
-        record["sources"] = {}
-        for name, (source, expected) in source_files.items():
-            local = Path(shutil.copyfile(source, origin / name))
-            ref = _reference(local, out)
-            if ref["sha256"] != expected:
-                raise ValueError("A preparation source changed while freezing the packet.")
-            record["sources"][name] = ref
+    if frozen_sources:
+        record["sources"] = frozen_sources
     pending = out / ".setup.json.tmp"
     pending.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     pending.rename(out / "setup.json")
@@ -299,7 +333,8 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
     record = json.loads(manifest.read_bytes())
     if (
         not isinstance(record, dict)
-        or record.get("schema") != "nasolve.pre-mr-search/1"
+        or record.get("schema") not in ("nasolve.pre-mr-search/1", "nasolve.pre-mr-search/2")
+        or ("asu_repeat" in record) != (record.get("schema") == "nasolve.pre-mr-search/2")
         or record.get("status") != "UNPLACED"
     ):
         raise ValueError("Expected a completed unplaced NASolve search packet.")
@@ -347,11 +382,21 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
             raise ValueError(f"The recorded size of {name} disagrees with its coordinates.")
         size += count
         search.append((name, model.relative_to(root), 1))
+    if "asu_repeat" in record:
+        from .pre_mr_repeat_images import require_finite_triangle_setting
+
+        repeat_summary = record["asu_repeat"]
+        if (not isinstance(repeat_summary, dict) or type(repeat_summary.get("nucleotides")) is not int
+                or repeat_summary["nucleotides"] * 3 != target_nt or copies != 1
+                or len(bodies) != 1 or size != repeat_summary["nucleotides"] or "parts_source" not in record):
+            raise ValueError("The one-repeat ASU disagrees with the complete target or chosen body.")
+        require_finite_triangle_setting(record["observations"]["space_group"])
+    composition = composition_nucleotides(record)
     expected = phaser_search_parameters(
-        mtz.relative_to(root), Path("."), target_nt, copies, search,
+        mtz.relative_to(root), Path("."), composition, copies, search,
         single_cpu=True, keep_placements=record.get("keep_placements")
     )
-    if size > target_nt * copies or eff.read_text(encoding="utf-8") != expected:
+    if size > composition * copies or eff.read_text(encoding="utf-8") != expected:
         raise ValueError(
             "The search parameters do not reproduce the complete target and ordered bodies."
         )
@@ -396,6 +441,11 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
         expected_sources = {"scaffold.json": proof.get("manifest_sha256"),
                             "template.cif.gz": proof.get("compressed_sha256")}
     sources = record.get("sources", {})
+    if "asu_repeat" in record:
+        repeat_ref = sources.get("repeat.json") if isinstance(sources, dict) else None
+        if not isinstance(repeat_ref, dict):
+            raise ValueError("The original triangle repeat report is missing.")
+        expected_sources["repeat.json"] = repeat_ref.get("sha256")
     if not isinstance(sources, dict) or sources.keys() != expected_sources.keys():
         raise ValueError("The source receipts are incomplete.")
     for name, digest in expected_sources.items():
@@ -409,7 +459,15 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
         from .pre_mr_parts import verify_parts_source
 
         verify_parts_source(record["parts_source"], (origin / "parts.json").read_bytes(),
-                            target=target, layout=origin / "layout.json")
+                            target=target, layout=origin / "layout.json",
+                            models=[root / path for _, path, _ in search])
+        if "asu_repeat" in record:
+            from .pre_mr_repeat import checked_asu_repeat, read_repeat
+
+            repeat = checked_asu_repeat(read_repeat(origin / "repeat.json"), target, origin / "layout.json",
+                                        record["parts_source"])
+            if repeat != record["asu_repeat"]:
+                raise ValueError("The recorded ASU content differs from the design repeat.")
     elif "prediction_source" in record:
         from .pre_mr_prediction import prediction_source
 
@@ -427,6 +485,15 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
 
 def pre_mr_command(args) -> int:
     try:
+        if args.pre_mr_action == "repeat":
+            from .pre_mr_repeat import library_repeat
+            from .pre_mr_pose import write_new_report
+
+            repeat = library_repeat(args.parts, args.centre, args.body)
+            write_new_report(args.out, repeat)
+            print(f"Selected {repeat['selected_body']} with {repeat['repeat_nucleotides']} of "
+                  f"{repeat['design_nucleotides']} physical design sites. Three-arm mapping: {args.out}")
+            return 0
         if args.pre_mr_action == "handoff":
             from .pre_mr_handoff import handoff_placement
             from .phaser import phaser_exit_code
@@ -442,6 +509,10 @@ def pre_mr_command(args) -> int:
             from .pre_mr_pose import read_pose, write_pose
 
             result = read_pose(args.packet, args.run, args.rank, observed_mtz=args.observed_mtz)
+            if args.repeat_orbits:
+                from .pre_mr_repeat_images import measure_repeat_orbits
+
+                result["repeat_orbits"] = measure_repeat_orbits(args.packet, result)
             if args.out is not None:
                 write_pose(args.out, result, args.packet)
             print(f"PreMR run {args.run}, rank {args.rank}, {result['map_frame']['space_group']}.")
@@ -450,6 +521,11 @@ def pre_mr_command(args) -> int:
                       f"maximum rigid-placement difference {body['max_error_A']:.4f} Å.")
             if result["unplaced_bodies"]:
                 print("Unplaced search bodies: " + ", ".join(result["unplaced_bodies"]))
+            if args.repeat_orbits:
+                orbit = result["repeat_orbits"]
+                distance = orbit["by_operation"][0]["maximum_A"]
+                print(f"  Closest finite triangle: longest of {len(orbit['edges'])} crossover distances "
+                      f"is {distance:.2f} Å.")
             if args.out is not None:
                 print(f"Placement measurements: {args.out}")
             return 0
@@ -508,16 +584,26 @@ def pre_mr_command(args) -> int:
             return 0
         target, models, provenance, prediction, scaffold = args.target_sequences, args.model, None, None, None
         sources = {}
+        asu_repeat = None
+        if args.asu_repeat is not None:
+            from .pre_mr_repeat import read_repeat
+
+            if args.parts is None or args.body or args.target_copies != 1:
+                raise ValueError("Use --asu-repeat with --parts, one ASU repeat, and the body already named in its report.")
+            asu_repeat = read_repeat(args.asu_repeat)
         if args.parts is not None:
             from .pre_mr_parts import select_parts
 
-            target, models, provenance = select_parts(args.parts, args.body, target)
+            choice = [asu_repeat["selected_body"]] if asu_repeat is not None else args.body
+            target, models, provenance = select_parts(args.parts, choice, target)
             sources = {
                 "parts.json": (args.parts / "parts.json", provenance["manifest_sha256"]),
                 "layout.json": (args.parts / "layout.json", provenance["layout_sha256"]),
             }
             if "drawing_sha256" in provenance:
                 sources["drawing.json"] = (args.parts / "drawing.json", provenance["drawing_sha256"])
+            if asu_repeat is not None:
+                sources["repeat.json"] = (args.asu_repeat, file_sha256(args.asu_repeat))
         elif args.scaffold is not None:
             from .pre_mr_scaffold import verify_scaffold
 
@@ -572,7 +658,7 @@ def pre_mr_command(args) -> int:
         return 2
     print(
         f"Prepared {len(result['bodies'])} search bodies for "
-        f"{result['target_copies']} × {result['target_nucleotides']} target nucleotides. "
+        f"{result['target_copies']} × {composition_nucleotides(result)} ASU composition nucleotides. "
         f"Phaser inputs: {args.out / 'phaser.eff'}"
     )
     if "work_selection" in result:

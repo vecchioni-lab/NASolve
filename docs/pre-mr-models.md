@@ -8,8 +8,35 @@ On the [Birch development branch](https://github.com/vecchioni-lab/NASolve/tree/
 | A drawing for AlphaFold | Use NAPrep to prepare the Server or local AF3 request and import the returned prediction. Supply the checked prediction folder to `premr prepare --naprep-handoff`. |
 | A sequence and an experimental pairing design | Read the drawing with `naprep pairs`, compare its strands with `premr layout`, and build a reusable library with `premr parts`. A manually reviewed layout also works. |
 | A measured neighbour with the same strand paths | Use `premr scaffold` to trim measured spans to the physical strands and resequence them, then `premr prepare --scaffold`. |
+| A triangle whose three arms have the same sequence and drawn pair register | Use `premr repeat` to choose one duplex from the parts library. When one repeat accounts for the asymmetric unit, pass its report to `prepare --asu-repeat`. |
 | An existing search PDB | Supply `--model MODEL.pdb` and `--target-sequences TARGET.txt`. Repeat `--model` only for bodies to place together. |
 | Several competing hypotheses | Make a separate packet for each using the same work reflections and complete target. This preserves each candidate and its search order. |
+
+### Choose a repeat from the drawing
+
+With the complete design and its duplex library in hand, name the physical centre strand. This choice takes no diffraction file. The report gives every corresponding site on each of the three arms and the one pair of real termini on the centre strand.
+
+```sh
+nasolve premr repeat --parts PARTS --centre G --out design-repeat.json
+nasolve premr prepare --parts PARTS --asu-repeat design-repeat.json --observed-mtz OBSERVED.mtz --free-label FreeR_flag --test-flag-value 0 --out repeat-trial
+```
+
+The first command rotates the three axis strands, the three crossover strands and the centre by a third of its length. It verifies the sequence, antiparallel pair assignments, duplex side and position of every physical site. It prefers a representative without a centre terminus when the declared numbering permits one. Use `--body body_002` on this first command to choose a specific eligible arm. The equivalence applies to the canonical base and pairing design. The physical centre has a single nick and modified sites require their own chemistry.
+
+The second command declares that one repeat supplies the scattering in this experiment's asymmetric unit. The reflection setting must permit a threefold rotation that returns the molecule to the same place after three applications. A screw that advances along the lattice does not meet this condition. If the asymmetric unit contains the whole design, choose the arm with `prepare --parts PARTS --body BODY_ID`. Phaser then searches for that same partial model with the scattering from all the physical strands. The crystal setting alone never chooses an arm. Complete-molecule searches retain their existing defaults. A successful repeat placement still needs chemical and crystal-image review before assembly.
+
+### Follow the strands across three crystal images
+
+```sh
+nasolve premr run repeat-trial
+nasolve premr pose repeat-trial --run 1 --rank 1 --repeat-orbits --out crossings-rank-1.json
+```
+
+For each threefold operation in the measured setting, PreMR tries the same rotation and lattice translation on the entire arm. It keeps the operator that gives the smallest **longest** O3′–P distance across all drawn crossovers. A feasible starting image bounds the lattice translations to examine. The three applications must return to the original physical position, including the lattice translation. The JSON names the generator, all three images, the distance at every crossover and any tied alternatives.
+
+The phosphate reader measures the six angles about phosphorus and two flanking sugar angles in that same image. It records which phosphate oxygens are present. Missing measurements carry reasons. These are coordinate observations. A separate native refinement is needed to establish which bonds and angles Phenix actually restrained. The report also lists apparent neighbors from the straight duplex template where an O3′ and a P belong to different strands or lie across the one real centre nick.
+
+In the 3T17 drawing control, Coot built three arms from the strand list and the 87 drawn pairs. Phaser searched one 62-nucleotide repeat against the experimental working reflections. All three ideal-arm placements left open crossovers. A separately frozen comparison with the historical measured structure recovered the six correct links in one common set of crystal images. A close O3′–P distance by itself was insufficient to validate a constructed junction. The next step is to construct the competing backbone paths and examine neighboring atoms before handing a joined model to refinement. [Drawing-to-locked-model benchmark](campaign-model-roadmap.md#design-first-triangle-search-bodies-and-the-locked-3t17-control).
 
 ### Make a search packet
 
@@ -160,7 +187,7 @@ Use `naprep pairs PROJECT DESIGN DECK --triangle --out pairs.json` with the upda
 
 For the canonical seven-strand case, PreMR tests whether rotating the three helical strands, relabelling their partners and shifting the centre through one third of its sequence preserves strand directions, complete sequences and every drawn base pair. The closed drawing must have exactly three sequence-compatible starts. When all three are equivalent, the layout records the three positions and uses the first for coordinate numbering. A specified `--strand-start` is retained. The molecule still has its physical 5′ and 3′ ends. The record makes no experimental assignment of the nick to one image.
 
-A repeated word alone cannot establish this symmetry. An unequal arm or a changed pair can distinguish the registers. A site-specific modification, end treatment or experimentally distinguished strand must be checked before treating copies as chemically exchangeable. The current test reads canonical strands and drawn pairs. Cutting a full model into a representative MR body and reconnecting its crystal images is the next Pine/PreMR comparison. [Design-first slicing benchmark](campaign-model-roadmap.md#design-first-triangle-search-bodies-and-the-locked-3t17-control).
+A repeated word alone cannot establish this symmetry. An unequal arm or a changed pair can distinguish the registers. A site-specific modification, end treatment or experimentally distinguished strand must be checked before treating copies as chemically exchangeable. Birch can now select a representative canonical arm, search it and measure the resulting crystal-image crossovers. Rebuilding chemically continuous junctions remains the next Pine/PreMR comparison. [Design-first slicing benchmark](campaign-model-roadmap.md#design-first-triangle-search-bodies-and-the-locked-3t17-control).
 
 The installed handoff also preserved the 57 assigned pairs and unique centre start of the asymmetric 8–9–9 drawing when triangle mode was selected. In a separate synthetic seven-strand positive control, Coot 1.3.3 built all three canonical duplexes. The layout retained equivalent starts 1, 3 and 5 on the centre strand. Across the exported model parts, only its real first residue had a 5′ hydroxyl. At the two internal cuts, residues 3 and 5 retained P, OP1 and OP2. No OP3 was introduced. This checked the chemistry of both cuts before MR.
 

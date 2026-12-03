@@ -495,7 +495,7 @@ def _registered_bodies(source_target, layout, record):
     return available
 
 
-def verify_parts_source(proof, raw, *, target=None, layout=None):
+def verify_parts_source(proof, raw, *, target=None, layout=None, models=None):
     try:
         manifest = json.loads(raw)
         ids = [row["id"] for row in proof["selected"]]
@@ -507,10 +507,14 @@ def verify_parts_source(proof, raw, *, target=None, layout=None):
             and len(by_id) == len(manifest["bodies"])
             and proof == parts_source(manifest, raw, [by_id[i] for i in ids])
         ):
-            if (target is None) != (layout is None):
+            if (target is None) != (layout is None) or (models is not None and layout is None):
                 raise ValueError("Supply both the frozen target and layout to recheck the drawing.")
             if layout is not None:
-                _registered_bodies(target, layout, manifest)
+                registered = _registered_bodies(target, layout, manifest)
+                if models is not None:
+                    for name, model in zip(ids, models, strict=True):
+                        body, plan = registered[name]
+                        _verify_written_body(model, plan, body["chain_ids"])
             return
     except (KeyError, TypeError):
         pass

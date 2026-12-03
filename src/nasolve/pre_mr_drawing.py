@@ -93,18 +93,19 @@ def _strands(record, target, requested):
     return drawn, starts, repeated
 
 
-def _has_threefold_pairing(strands, centre, axes, runs, step):
+def triangle_strand_rotation(strands, centre, axes, runs, step):
+    """One directed cyclic permutation preserving every drawn pair and open-strand sequence."""
     if (not isinstance(axes, list) or len(axes) != 3 or not all(isinstance(c, str) for c in axes)
             or len(set(axes)) != 3 or centre in axes or not set(axes) <= strands.keys()):
-        return False
+        return None
     outer = sorted(strands.keys() - {centre} - set(axes))
     if len(outer) != 3:
-        return False
+        return None
     pairs = {frozenset((a, b)) for left, right in runs
              for a, b in zip(_span(left, strands, 1), _span(right, strands, -1), strict=True)}
     partners = {c for pair in pairs if any(ch == centre for ch, _ in pair) for c, _ in pair if c != centre}
     if partners != set(axes):
-        return False
+        return None
     for shift in (1, 2):
         rotated_axes = axes[shift:] + axes[:shift]
         for other in permutations(outer):
@@ -114,8 +115,8 @@ def _has_threefold_pairing(strands, centre, axes, runs, step):
             rotated = {frozenset((centre, (i - 1 + step) % len(strands[centre]) + 1)
                                  if c == centre else (mapping[c], i) for c, i in pair) for pair in pairs}
             if rotated == pairs:
-                return True
-    return False
+                return mapping
+    return None
 
 
 def _triangle_nick(strands, axes, runs, starts, requested, repeated):
@@ -130,7 +131,7 @@ def _triangle_nick(strands, axes, runs, starts, requested, repeated):
         # Additional sequence-compatible starts outside this threefold orbit
         # require their own register assignment.
         if (not remainder and (seq + seq).find(seq, 1) == step
-                and _has_threefold_pairing(strands, centre, axes, runs, step)):
+                and triangle_strand_rotation(strands, centre, axes, runs, step)):
             first = repeated[centre]
             report["equivalent_starts"][centre] = sorted((first - 1 + j * step) % len(seq) + 1 for j in range(3))
             if centre not in requested:
