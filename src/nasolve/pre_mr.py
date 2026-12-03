@@ -40,6 +40,8 @@ def add_pre_mr_parser(subparsers):
     pose.add_argument("--out", type=Path, help="write the placement measurements to a new JSON file")
     pose.add_argument("--repeat-orbits", action="store_true",
                       help="measure every crossover in finite three-arm crystal images for a repeat search")
+    pose.add_argument("--project-arm", type=Path, metavar="NEW.pdb",
+                      help="write the complete source arm in the crystal frame of its scored duplex core")
     handoff = actions.add_parser("handoff", help="take a chosen whole-model rank into a fresh ordinary AutoMR run")
     handoff.add_argument("packet", type=Path)
     handoff.add_argument("--run", type=int, required=True, help="numbered PreMR search")
@@ -108,6 +110,8 @@ def add_pre_mr_parser(subparsers):
     )
     prepare.add_argument("--asu-repeat", type=Path,
                          help="use one checked triangle repeat as the assumed contents of the asymmetric unit")
+    prepare.add_argument("--paired-core", nargs=2, metavar=("FIRST", "LAST"), type=int,
+                         help="search just these paired positions on the selected physical axis and their partners")
     source.add_argument(
         "--model",
         type=Path,
@@ -193,6 +197,14 @@ def composition_nucleotides(record):
     return record["target_nucleotides"]
 
 
+def _search_schema(paired_core, asu_repeat):
+    if paired_core:
+        return "nasolve.pre-mr-search/3"
+    if asu_repeat:
+        return "nasolve.pre-mr-search/2"
+    return "nasolve.pre-mr-search/1"
+
+
 def prepare_search(
     target: Path,
     copies: int,
@@ -207,6 +219,7 @@ def prepare_search(
     observed_mtz: Path | None = None,
     free_flags: OriginalFlags | None = None,
     source_files: dict[str, tuple[Path, str]] | None = None,
+    paired_range: list[int] | None = None,
 ) -> dict:
     if copies < 1 or not models:
         raise ValueError("Supply positive target copies and at least one search body.")
@@ -215,6 +228,10 @@ def prepare_search(
     one_repeat = bool(source_files and "repeat.json" in source_files)
     if one_repeat and (copies != 1 or parts_record is None or len(models) != 1 or "layout.json" not in source_files):
         raise ValueError("A one-repeat ASU needs one representative from the checked parts library.")
+    if paired_range is not None:
+        if not parts_record or len(models) != 1 or not source_files or "layout.json" not in source_files:
+            raise ValueError("A paired core requires a single selected body from a duplex parts library.")
+        source_files = {**source_files, "complete-body.pdb": (models[0], parts_record["selected"][0]["model_sha256"])}
     if out.exists() or out.is_symlink():
         raise ValueError(f"Search packet already exists: {out}")
     if (work_mtz is None) == (observed_mtz is None) or (observed_mtz is None) != (free_flags is None):
@@ -261,14 +278,23 @@ def prepare_search(
         composition = repeat_summary["nucleotides"]
         require_finite_triangle_setting(observations["space_group"])
     bodies, search = [], []
+    core = None
     for i, source in enumerate(models, 1):
         name = f"body_{i:03d}"
-        pdb = Path(shutil.copyfile(source, inputs / f"{name}.pdb"))
+        pdb = inputs / f"{name}.pdb"
+        if paired_range is None:
+            shutil.copyfile(source, pdb)
+        else:
+            from .pre_mr_core import paired_core
+
+            coordinates, core = paired_core(origin / "complete-body.pdb", target_file, origin / "layout.json",
+                                            parts_record, paired_range)
+            pdb.write_bytes(coordinates)
         bodies.append({"id": name, "nucleotides": _body_count(pdb), "model": _reference(pdb, out)})
         search.append((name, pdb.relative_to(out), 1))
     if sum(body["nucleotides"] for body in bodies) > composition * copies:
         raise ValueError("The ordered search requests more nucleotides than the complete ASU target.")
-    if one_repeat and bodies[0]["nucleotides"] != composition:
+    if one_repeat and core is None and bodies[0]["nucleotides"] != composition:
         raise ValueError("The frozen search model has the wrong number of sites for this design repeat.")
     eff = out / "phaser.eff"
     eff.write_text(
@@ -279,7 +305,7 @@ def prepare_search(
         encoding="utf-8",
     )
     record = {
-        "schema": "nasolve.pre-mr-search/2" if one_repeat else "nasolve.pre-mr-search/1",
+        "schema": _search_schema(core is not None, one_repeat),
         "status": "UNPLACED",
         "target_nucleotides": target_nt,
         "target_copies": copies,
@@ -294,10 +320,12 @@ def prepare_search(
         record["work_selection"] = selection
     if one_repeat:
         record["asu_repeat"] = repeat_summary
+    if core is not None:
+        record["paired_core"] = core
     if parts_record is not None:
-        if record["target"]["sha256"] != parts_record["target_sha256"] or [
-            b["model"]["sha256"] for b in bodies
-        ] != [b["model_sha256"] for b in parts_record["selected"]]:
+        parent_hashes = [core["parent_sha256"]] if core is not None else [b["model"]["sha256"] for b in bodies]
+        if (record["target"]["sha256"] != parts_record["target_sha256"]
+                or parent_hashes != [b["model_sha256"] for b in parts_record["selected"]]):
             raise ValueError(
                 "The selected parts or target changed while the search packet was being prepared."
             )
@@ -333,8 +361,7 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
     record = json.loads(manifest.read_bytes())
     if (
         not isinstance(record, dict)
-        or record.get("schema") not in ("nasolve.pre-mr-search/1", "nasolve.pre-mr-search/2")
-        or ("asu_repeat" in record) != (record.get("schema") == "nasolve.pre-mr-search/2")
+        or record.get("schema") != _search_schema("paired_core" in record, "asu_repeat" in record)
         or record.get("status") != "UNPLACED"
     ):
         raise ValueError("Expected a completed unplaced NASolve search packet.")
@@ -370,6 +397,9 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
     bodies = record.get("bodies")
     if not isinstance(bodies, list) or not bodies:
         raise ValueError("The search record has no ordered body list.")
+    core = record.get("paired_core")
+    if "paired_core" in record and (not isinstance(core, dict) or "parts_source" not in record or len(bodies) != 1):
+        raise ValueError("A paired core needs one frozen body and its complete construction source.")
     search = []
     size = 0
     for i, body in enumerate(bodies, 1):
@@ -388,7 +418,8 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
         repeat_summary = record["asu_repeat"]
         if (not isinstance(repeat_summary, dict) or type(repeat_summary.get("nucleotides")) is not int
                 or repeat_summary["nucleotides"] * 3 != target_nt or copies != 1
-                or len(bodies) != 1 or size != repeat_summary["nucleotides"] or "parts_source" not in record):
+                or len(bodies) != 1 or (core is None and size != repeat_summary["nucleotides"])
+                or "parts_source" not in record):
             raise ValueError("The one-repeat ASU disagrees with the complete target or chosen body.")
         require_finite_triangle_setting(record["observations"]["space_group"])
     composition = composition_nucleotides(record)
@@ -410,7 +441,8 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
             proof.get("target_sha256") != record["target"]["sha256"]
             or len(selected) != len(bodies)
             or any(
-                not isinstance(row, dict) or row.get("model_sha256") != body["model"]["sha256"]
+                not isinstance(row, dict) or row.get("model_sha256") != (
+                    core.get("parent_sha256") if core is not None else body["model"]["sha256"])
                 for row, body in zip(selected, bodies)
             )
         ):
@@ -421,6 +453,8 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
         }
         if "drawing_sha256" in proof:
             expected_sources["drawing.json"] = proof["drawing_sha256"]
+        if core is not None:
+            expected_sources["complete-body.pdb"] = core.get("parent_sha256")
     if "prediction_source" in record:
         proof = record["prediction_source"]
         if (
@@ -458,9 +492,18 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
     if "parts_source" in record:
         from .pre_mr_parts import verify_parts_source
 
+        models = [root / path for _, path, _ in search]
+        parents = [origin / "complete-body.pdb"] if core is not None else models
         verify_parts_source(record["parts_source"], (origin / "parts.json").read_bytes(),
-                            target=target, layout=origin / "layout.json",
-                            models=[root / path for _, path, _ in search])
+                            target=target, layout=origin / "layout.json", models=parents)
+        if core is not None:
+            from .pre_mr_core import paired_core
+
+            coords, expected_core = paired_core(parents[0], target, origin / "layout.json",
+                                                record["parts_source"], core.get("axis_range"))
+            if (json.dumps(expected_core, sort_keys=True) != json.dumps(core, sort_keys=True)
+                    or models[0].read_bytes() != coords):
+                raise ValueError("The frozen paired core differs from the selected sites in its parent arm.")
         if "asu_repeat" in record:
             from .pre_mr_repeat import checked_asu_repeat, read_repeat
 
@@ -506,15 +549,31 @@ def pre_mr_command(args) -> int:
             print(f"{report['message']} {report['status']}. Ordinary run: {run}")
             return phaser_exit_code(report["status"])
         if args.pre_mr_action == "pose":
-            from .pre_mr_pose import read_pose, write_pose
+            from .pre_mr_pose import check_pose_destination, read_pose, report_bytes, write_new_outputs
 
+            destinations = [path for path in (args.out, args.project_arm) if path is not None]
+            if len({p.resolve() for p in destinations}) != len(destinations):
+                raise ValueError("Use different files for the pose report and the projected arm.")
+            for path in destinations:
+                check_pose_destination(path, args.packet)
+            outputs = []
             result = read_pose(args.packet, args.run, args.rank, observed_mtz=args.observed_mtz)
             if args.repeat_orbits:
                 from .pre_mr_repeat_images import measure_repeat_orbits
 
                 result["repeat_orbits"] = measure_repeat_orbits(args.packet, result)
+            if args.project_arm is not None:
+                from .pre_mr_core import project_complete_arm
+
+                if args.project_arm.suffix.lower() != ".pdb":
+                    raise ValueError("Give the new projected arm a .pdb filename.")
+                coordinates, result["projection"] = project_complete_arm(args.packet, result)
+                if args.repeat_orbits and result["projection"] != result["repeat_orbits"]["projection"]:
+                    raise ValueError("The projected coordinates changed while measuring the crossover geometry.")
+                outputs.append((args.project_arm, coordinates))
             if args.out is not None:
-                write_pose(args.out, result, args.packet)
+                outputs.append((args.out, report_bytes(result)))
+            write_new_outputs(outputs)
             print(f"PreMR run {args.run}, rank {args.rank}, {result['map_frame']['space_group']}.")
             for body in result["bodies"]:
                 print(f"  {body['id']}: matched {body['matched_heavy_atoms']} heavy atoms, "
@@ -526,6 +585,11 @@ def pre_mr_command(args) -> int:
                 distance = orbit["by_operation"][0]["maximum_A"]
                 print(f"  Closest finite triangle: longest of {len(orbit['edges'])} crossover distances "
                       f"is {distance:.2f} Å.")
+                if orbit["coordinate_basis"] == "rigid_projection_from_scored_core":
+                    print("  The crossover measurements use the complete parent arm projected from the scored core.")
+            if args.project_arm is not None:
+                print(f"  Projected {result['projection']['parent_nucleotides']} nucleotides from "
+                      f"{result['projection']['scored_core_nucleotides']} scored core sites: {args.project_arm}")
             if args.out is not None:
                 print(f"Placement measurements: {args.out}")
             return 0
@@ -652,6 +716,7 @@ def pre_mr_command(args) -> int:
             scaffold=scaffold,
             keep_placements=args.keep_placements,
             source_files=sources,
+            paired_range=args.paired_core,
         )
     except (RuntimeError, OSError, ValueError, subprocess.SubprocessError) as exc:
         print(f"Could not prepare the PreMR search: {exc}", file=sys.stderr)

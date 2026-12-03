@@ -27,7 +27,18 @@ def library(tmp_path, monkeypatch):
     card = root / "layout.json"
     card.write_text(json.dumps({"schema": "nasolve.duplex-layout/1", "target_sha256": sha256(seq.read_bytes()).hexdigest(),
                                 "physical_five_prime": "hydroxyl", "axes": list("BDF"), "pair_runs": runs}))
-    monkeypatch.setattr(parts, "_templates", coot_templates)
+    def noncollinear_templates(folder, plans, installation):
+        coot_templates(folder, plans, installation)
+        for index in range(1, len(plans) + 1):
+            path = folder / f"template-{index}.pdb"
+            rows = []
+            for line in path.read_text().splitlines(keepends=True):
+                if line.startswith("ATOM") and line[12:16].strip() == "C1'":
+                    line = line[:38] + f"{1.:8.3f}" + line[46:]
+                rows.append(line)
+            path.write_text("".join(rows))
+
+    monkeypatch.setattr(parts, "_templates", noncollinear_templates)
     monkeypatch.setattr(parts, "installation_from_candidate", lambda _: SimpleNamespace(version="test", executable=seq))
     folder = root / "parts"
     parts.build_parts(seq, card, folder, coot=seq)
@@ -251,6 +262,127 @@ def test_reopened_parts_verify_the_actual_atoms_even_when_file_hashes_agree(libr
     proof = parts_source(manifest, raw, [body])
     with pytest.raises(ValueError, match="atom inventory"):
         verify_parts_source(proof, raw, target=library / "target.txt", layout=library / "layout.json", models=[path])
+
+
+def test_paired_core_preserves_parent_end_chemistry_and_full_asu_scattering(library, tmp_path):
+    from nasolve.pre_mr import verify_search
+
+    folder = tmp_path / "core-search"
+    args = ["premr", "prepare", "--parts", str(library), "--body", "body_003",
+            "--work-mtz", str(work_mtz(tmp_path/"p1.mtz")), "--paired-core", "2", "4", "--out", str(folder)]
+    assert main(args) == 0
+    record = verify_search(folder)
+    assert record["schema"] == "nasolve.pre-mr-search/3"
+    assert record["paired_core"]["axis"] == "F"
+    assert record["paired_core"]["axis_range"] == [2, 4]
+    assert record["bodies"][0]["nucleotides"] == 6
+    assert record["target_nucleotides"] == 36 and "nres = 36" in (folder/"phaser.eff").read_text()
+    original = (library/"body_003.pdb").read_bytes()
+    assert (folder/"origin/complete-body.pdb").read_bytes() == original
+    lines = (folder/"inputs/body_001.pdb").read_bytes().splitlines()
+    selected = [line for line in lines if line.startswith(b"ATOM")]
+    assert all(line in original.splitlines() for line in selected)
+    axis = json.loads((library/"parts.json").read_bytes())["bodies"][2]["chain_ids"]["F"].encode()
+    first = [line[12:16].strip() for line in selected if line[21:22] == axis and int(line[22:26]) == 2]
+    assert {b"P", b"OP1", b"OP2"} <= set(first)
+    moved = folder.rename(tmp_path/"relocated")
+    library.parent.rename(tmp_path/"old-source-gone")
+    assert verify_search(moved)["paired_core"] == record["paired_core"]
+    saved = json.loads((moved/"setup.json").read_bytes())
+    saved["paired_core"]["axis_range"].reverse()
+    (moved/"setup.json").write_text(json.dumps(saved))
+    assert main(["premr", "verify", str(moved)]) == 2
+
+
+def test_paired_core_uses_only_an_explicitly_selected_physical_axis(library, tmp_path):
+    flags = str(work_mtz(tmp_path/"p1.mtz"))
+    base = ["premr", "prepare", "--parts", str(library), "--work-mtz", flags, "--paired-core"]
+    for i, (lo, hi, extra) in enumerate([(1, 2, []), (0, 2, ["--body", "body_003"]),
+                                         (3, 1, ["--body", "body_003"]), (5, 9, ["--body", "body_003"])]):
+        out = tmp_path/f"bad-core-{i}"
+        assert main([*base, str(lo), str(hi), *extra, "--out", str(out)]) == 2
+        assert not (out/"setup.json").exists()
+
+
+def test_paired_core_cannot_promote_a_drawn_overhang_to_a_base_pair(tmp_path, monkeypatch):
+    from nasolve import pre_mr_parts as parts
+    from .test_pre_mr_parts import layout
+
+    target = tmp_path / "target.txt"
+    target.write_text("A = GACT\nB = GT\n")
+    card = tmp_path / "layout.json"
+    card.write_text(json.dumps(layout(target.read_bytes(), ["A"], [[["A", 2, 3], ["B", 2, 1]]])))
+    monkeypatch.setattr(parts, "_templates", coot_templates)
+    monkeypatch.setattr(parts, "installation_from_candidate", lambda _: SimpleNamespace(version="test", executable=card))
+    source = tmp_path / "parts"
+    parts.build_parts(target, card, source, coot=card)
+    packet = tmp_path / "unpaired"
+    args = ["premr", "prepare", "--parts", str(source), "--body", "body_001",
+            "--work-mtz", str(work_mtz(tmp_path / "work.mtz")), "--paired-core"]
+    assert main([*args, "1", "3", "--out", str(packet)]) == 2
+    assert not (packet / "setup.json").exists()
+    assert main([*args, "2", "3", "--out", str(tmp_path / "paired")]) == 0
+
+
+def test_pose_outputs_keep_another_writers_file_and_undo_partial_publication(tmp_path, monkeypatch):
+    import os
+    from nasolve.pre_mr_pose import write_new_outputs
+
+    coordinates = tmp_path / "projected.pdb"
+    report = tmp_path / "pose.json"
+    real_link = os.link
+
+    def other_writer_finishes_first(source, destination):
+        if destination == report:
+            report.write_text("another completed report")
+        real_link(source, destination)
+
+    monkeypatch.setattr(os, "link", other_writer_finishes_first)
+    with pytest.raises(ValueError, match="already exists"):
+        write_new_outputs([(coordinates, b"one projection"), (report, b"one report")])
+    assert report.read_text() == "another completed report"
+    assert not coordinates.exists()
+
+
+def test_core_pose_separates_scored_atoms_and_projected_phosphate_geometry(library, tmp_path, monkeypatch):
+    import gemmi
+    from .test_pre_mr_placements import install_test_launcher
+
+    descriptor = tmp_path / "repeat.json"
+    assert make_repeat(library, descriptor) == 0
+    mtz = work_mtz(tmp_path/"p3.mtz")
+    table = gemmi.read_mtz_file(str(mtz))
+    table.spacegroup = gemmi.find_spacegroup_by_name("P 3")
+    table.set_cell_for_all(gemmi.UnitCell(60, 60, 90, 90, 90, 120))
+    table.write_to_file(str(mtz))
+    folder = tmp_path/"packet"
+    assert main(["premr", "prepare", "--parts", str(library), "--asu-repeat", str(descriptor),
+                 "--paired-core", "3", "4", "--work-mtz", str(mtz), "--out", str(folder)]) == 0
+    assert "nres = 12" in (folder/"phaser.eff").read_text()
+    install_test_launcher(tmp_path, monkeypatch, "rigid-triangle")
+    assert main(["premr", "run", str(folder)]) == 0
+    model = folder/"searches/run_001/PHASER.2.pdb"
+    native_hash = sha256(model.read_bytes()).hexdigest()
+    assert main(["premr", "verify", str(folder), "--run", "1"]) == 0
+    folder = folder.rename(tmp_path/"relocated")
+    library.parent.rename(tmp_path/"archived-inputs")
+    projected = tmp_path/"projected.pdb"
+    report = tmp_path/"pose.json"
+    cmd = ["premr", "pose", str(folder), "--run", "1", "--rank", "2", "--repeat-orbits"]
+    assert main([*cmd, "--project-arm", str(projected), "--out", str(report)]) == 0
+    pose = json.loads(report.read_bytes())
+    assert pose["schema"] == "nasolve.pre-mr-pose/3"
+    assert pose["model"]["sha256"] == native_hash and pose["bodies"][0]["nucleotides"] == 4
+    assert pose["projection"]["parent_nucleotides"] == 12
+    assert pose["projection"]["scored_core_nucleotides"] == 4
+    assert pose["projection"]["model_sha256"] == sha256(projected.read_bytes()).hexdigest()
+    assert pose["repeat_orbits"]["coordinate_basis"] == "rigid_projection_from_scored_core"
+    assert pose["repeat_orbits"]["measured_model_sha256"] == pose["projection"]["model_sha256"]
+    assert any(e.get("coverage") == "outside_scored_core" for row in pose["strand_crossings"]
+               for e in [row["donor"], row["acceptor"]])
+    assert sha256((folder/"searches/run_001/PHASER.2.pdb").read_bytes()).hexdigest() == native_hash
+    assert main([*cmd, "--project-arm", str(projected)]) == 2
+    assert main([*cmd, "--project-arm", str(folder/"origin/new-model.pdb")]) == 2
 
 
 def test_unequal_open_strand_cannot_be_used_as_a_repeat(library, tmp_path):

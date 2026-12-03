@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import math
 import os
+from contextlib import ExitStack
 from hashlib import sha256
 from itertools import product
 from pathlib import Path
@@ -15,8 +16,6 @@ from .run_context import RUN_ANCHOR, resolve_artifact_path
 
 
 def _heavy_atoms(packet, reference):
-    import gemmi
-
     if reference.get("anchor") != RUN_ANCHOR or not reference.get("sha256"):
         raise ValueError("A placed search body needs a packet-relative, checked PDB reference.")
     path = resolve_artifact_path(reference, packet, verify_checksum=False)
@@ -25,6 +24,12 @@ def _heavy_atoms(packet, reference):
     raw = path.read_bytes()
     if sha256(raw).hexdigest() != reference["sha256"]:
         raise ValueError("The recorded coordinate file has changed.")
+    return heavy_atoms_from_pdb(raw)
+
+
+def heavy_atoms_from_pdb(raw):
+    import gemmi
+
     structure = gemmi.read_pdb_string(raw)
     if len(structure) != 1:
         raise ValueError("A rigid placement must have exactly one coordinate model.")
@@ -92,18 +97,21 @@ def _rigid_placement(source, placed, pose, cell):
             "printed_max_error_A": residual, "printed_rounding_bound_A": rounding_bound}
 
 
-def _strand_crossings(parts, library, endpoints):
+def _strand_crossings(parts, library, endpoints, core_sites=None):
     """Report declared covalent partners in their written images, including unplaced ends."""
     def site(description):
         library_id, chain, number, atom = description
         search_id = library.get(library_id)
         xyz = None
-        if search_id in endpoints:
+        coverage = {}
+        if core_sites is not None and search_id in endpoints and (chain, number) not in core_sites:
+            coverage["coverage"] = "outside_scored_core"
+        elif search_id in endpoints:
             xyz = endpoints[search_id].get((chain, number, atom))
             if xyz is None:
                 raise ValueError("A placed body lacks the endpoint named in its original strand register.")
         return {"library_body": library_id, "body": search_id, "chain": chain, "residue": number,
-                "atom": atom, "xyz_A": xyz}
+                "atom": atom, "xyz_A": xyz, **coverage}
 
     rows = []
     for edge in parts["strand_crossings"]:
@@ -155,7 +163,11 @@ def measure_pose(packet, search, row):
         raise ValueError("The written rank contains heavy atoms unaccounted for by its named input bodies.")
     result = {"bodies": reports, "unplaced_bodies": [name for name in by_id if name not in endpoints]}
     if parts:
-        result["strand_crossings"] = _strand_crossings(parts, by_library, endpoints)
+        core_sites = None
+        if "paired_core" in search:
+            labels = parts["selected"][0]["chain_ids"]
+            core_sites = {(labels[c], n) for c, n in search["paired_core"]["physical_sites"]}
+        result["strand_crossings"] = _strand_crossings(parts, by_library, endpoints, core_sites)
     return result
 
 
@@ -181,7 +193,7 @@ def read_pose(packet, number, rank, *, observed_mtz=None):
     if result_ref != _reference(result_path, packet) or setup_ref != _reference(packet / "setup.json", packet):
         raise ValueError("The numbered search changed while measuring this pose.")
     return {
-        "schema": "nasolve.pre-mr-pose/2" if "asu_repeat" in search else "nasolve.pre-mr-pose/1",
+        "schema": search["schema"].replace("pre-mr-search/", "pre-mr-pose/"),
         "run": number, "rank": rank,
         "recorded_status": run.get("recorded_status", run["status"]),
         "recorded_schema": run.get("recorded_schema", run["schema"]),
@@ -189,6 +201,7 @@ def read_pose(packet, number, rank, *, observed_mtz=None):
         "sources": search.get("sources", {}),
         "strand_lengths": search["strand_lengths"], "target_copies": search["target_copies"],
         **({"asu_repeat": search["asu_repeat"]} if "asu_repeat" in search else {}),
+        **({"paired_core": search["paired_core"]} if "paired_core" in search else {}),
         "target_nucleotides": search["target_nucleotides"], "work_mtz": search["work_mtz"],
         "observations": search["observations"], "work_selection": search.get("work_selection"),
         "phenix_version": run["phenix_version"], "phaser_version": run["phaser_version"],
@@ -201,19 +214,52 @@ def read_pose(packet, number, rank, *, observed_mtz=None):
 
 def write_pose(path, report, packet):
     """Publish a complete small report without replacing an existing file."""
+    check_pose_destination(path, packet)
+    write_new_report(path, report)
+
+
+def check_pose_destination(path, packet):
     packet, destination = packet.resolve(strict=True), path.resolve()
     if any(destination.is_relative_to(packet / folder) for folder in ("inputs", "origin", "searches")):
-        raise ValueError("Save the pose report outside the frozen search inputs, sources and numbered runs.")
-    write_new_report(path, report)
+        raise ValueError("Save placement outputs outside the frozen inputs, sources and numbered runs.")
+    if path.exists() or path.is_symlink():
+        raise ValueError(f"Choose a new output filename. {path} already exists.")
+    if not path.parent.is_dir():
+        raise ValueError(f"Choose an existing output directory for {path}.")
 
 
 def write_new_report(path, report):
     """Publish a complete JSON report at a new filename, preserving earlier reports."""
-    with tempfile.TemporaryDirectory(dir=path.parent, prefix=".premr-") as directory:
-        pending = Path(directory) / "report.json"
-        pending.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    write_new_outputs([(path, report_bytes(report))])
+
+
+def report_bytes(report):
+    return (json.dumps(report, indent=2, allow_nan=False) + "\n").encode("utf-8")
+
+
+def write_new_outputs(outputs):
+    """Stage optional coordinate and report files before publishing either, preserving competing writers."""
+    with ExitStack() as temporary:
+        staged = []
+        for path, raw in outputs:
+            directory = temporary.enter_context(tempfile.TemporaryDirectory(dir=path.parent, prefix=".premr-"))
+            pending = Path(directory) / "output"
+            pending.write_bytes(raw)
+            staged.append((pending, path))
+        published = []
         try:
-            os.link(pending, path)
-        except FileExistsError as exc:
-            raise ValueError(f"Choose a new report filename. {path} already exists.") from exc
+            for pending, path in staged:
+                try:
+                    os.link(pending, path)
+                except FileExistsError as exc:
+                    raise ValueError(f"Choose a new output filename. {path} already exists.") from exc
+                published.append((pending, path))
+        except BaseException:
+            for pending, path in reversed(published):
+                try:
+                    if os.path.samestat(path.lstat(), pending.stat()):
+                        path.unlink()
+                except FileNotFoundError:
+                    pass
+            raise
 

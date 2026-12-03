@@ -17,7 +17,7 @@
       "plan": "docs/campaign-model-roadmap.md#design-first-triangle-search-bodies-and-the-locked-3t17-control",
       "source": "Design strands, pair register, physical ends and modification card before crystal setting",
       "checked": ["Seven-strand threefold design and physical-centre site map", "Explicit one-repeat ASU composition and work-only Phaser search", "One finite generator for every crossover and adjoining phosphate angles", "Template neighbors that cross physical strands or the single nick"],
-      "next": "Construct a junction consistent with both physical paths, the phosphate geometry and adjacent duplex packing, then test placement and locked-sugar survival.",
+      "next": "Test the crystal placement of a connected canonical triangle after geometry-only recovery. Inspect junction chemistry and base contacts before locked-site mutation and diffraction refinement.",
       "controls": ["2T7 / 8D93 equivalent centre-nick registers", "9Y3B distinct end interfaces", "3T17 paper drawing and mutation card through ideal duplex fragments to refined 3LNA, then 5LNA"],
       "design_to_solution": {"owner": "NAPrep and NASolve PreMR", "start": "paper drawing, verified target sequences, mutation card and ideal duplexes", "placement": "MR using the original working reflections, with Pine slicing or assembly as needed", "finish": "refined locked structure assessed against local maps, target geometry and original withheld reflections", "deposited_target_coordinates": "final retrospective comparison only"},
       "coordinate_start_control": {"owner": "Cedar Q11", "start": "unmodified 3T17 coordinates from 8SJR plus target sequence and mutation card", "finish": "locked-site construction and survival after refinement on the target data"},
@@ -37,6 +37,20 @@
     "entry_points": ["nasolve", "nasolve-topostitch-inspect"]
   },
   "workflows": {
+    "pre_mr_paired_core": {
+      "mode": "preparation",
+      "availability": "Birch development branch",
+      "argv": ["nasolve", "premr", "prepare", "--parts", "PARTS", "--body", "BODY_ID", "--paired-core", "FIRST", "LAST", "--work-mtz", "WORK.mtz", "--out", "core-trial"],
+      "result": "Scores only paired physical axis positions and their drawn partners. Preserves the whole parent, its chemical ends and the declared asymmetric-unit scattering mass. Use --asu-repeat in place of --body for a declared one-repeat ASU.",
+      "guide": "docs/pre-mr-models.md#search-just-the-paired-middle-of-a-duplex"
+    },
+    "pre_mr_projected_arm": {
+      "mode": "inspection",
+      "availability": "Birch development branch",
+      "argv": ["nasolve", "premr", "pose", "core-trial", "--run", "1", "--rank", "1", "--project-arm", "projected-arm.pdb", "--out", "core-placement.json"],
+      "result": "Applies the verified scored-core movement to the complete arm and remeasures the shared atoms. With --repeat-orbits the report traces the projected crossover phosphates in one common crystal frame.",
+      "guide": "docs/pre-mr-models.md#search-just-the-paired-middle-of-a-duplex"
+    },
     "pre_mr_design_repeat": {
       "mode": "preparation",
       "availability": "Birch development branch",

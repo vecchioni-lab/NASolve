@@ -54,7 +54,7 @@ def handoff_placement(packet: Path, number: int, rank: int, dataset: Path, *,
     if not observations.resolve().is_relative_to(dataset):
         raise ValueError("The authoritative observed MTZ must travel with the receiving dataset.")
     pose = read_pose(packet, number, rank)
-    if ("asu_repeat" in pose or len(pose["bodies"]) != 1 or pose["unplaced_bodies"]
+    if ("asu_repeat" in pose or "paired_core" in pose or len(pose["bodies"]) != 1 or pose["unplaced_bodies"]
             or pose["target_copies"] != 1 or pose.get("strand_crossings")):
         raise ValueError("The ordinary handoff needs original measured flags and one complete physical target model.")
     frame = pose["map_frame"]

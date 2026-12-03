@@ -9,6 +9,7 @@ On the [Birch development branch](https://github.com/vecchioni-lab/NASolve/tree/
 | A sequence and an experimental pairing design | Read the drawing with `naprep pairs`, compare its strands with `premr layout`, and build a reusable library with `premr parts`. A manually reviewed layout also works. |
 | A measured neighbour with the same strand paths | Use `premr scaffold` to trim measured spans to the physical strands and resequence them, then `premr prepare --scaffold`. |
 | A triangle whose three arms have the same sequence and drawn pair register | Use `premr repeat` to choose one duplex from the parts library. When one repeat accounts for the asymmetric unit, pass its report to `prepare --asu-repeat`. |
+| A duplex with a well-defined middle and uncertain junctions | Add `--paired-core FIRST LAST` to a single-arm search. Inspect where that placement would carry the rest of the original arm with `pose --project-arm`. |
 | An existing search PDB | Supply `--model MODEL.pdb` and `--target-sequences TARGET.txt`. Repeat `--model` only for bodies to place together. |
 | Several competing hypotheses | Make a separate packet for each using the same work reflections and complete target. This preserves each candidate and its search order. |
 
@@ -37,6 +38,20 @@ For each threefold operation in the measured setting, PreMR tries the same rotat
 The phosphate reader measures the six angles about phosphorus and two flanking sugar angles in that same image. It records which phosphate oxygens are present. Missing measurements carry reasons. These are coordinate observations. A separate native refinement is needed to establish which bonds and angles Phenix actually restrained. The report also lists apparent neighbors from the straight duplex template where an O3′ and a P belong to different strands or lie across the one real centre nick.
 
 In the 3T17 drawing control, Coot built three arms from the strand list and the 87 drawn pairs. Phaser searched one 62-nucleotide repeat against the experimental working reflections. All three ideal-arm placements left open crossovers. A separately frozen comparison with the historical measured structure recovered the six correct links in one common set of crystal images. A close O3′–P distance by itself was insufficient to validate a constructed junction. The next step is to construct the competing backbone paths and examine neighboring atoms before handing a joined model to refinement. [Drawing-to-locked-model benchmark](campaign-model-roadmap.md#design-first-triangle-search-bodies-and-the-locked-3t17-control).
+
+### Search just the paired middle of a duplex
+
+Choose the first and last **physical residue numbers on the axis strand** of one drawn arm. Both endpoints are included. Every position must have its drawn partner, even when those partners belong to different strands. The selected atoms retain their original coordinates, residue names and phosphate inventory. A cut made for the search does not create a chemical nick.
+
+```sh
+nasolve premr prepare --parts PARTS --asu-repeat design-repeat.json --paired-core 9 25 --observed-mtz OBSERVED.mtz --free-label FreeR_flag --test-flag-value 0 --keep-placements 3 --out core-trial
+nasolve premr run core-trial
+nasolve premr pose core-trial --run 1 --rank 1 --project-arm projected-arm.pdb --repeat-orbits --out core-placement.json
+```
+
+For an ordinary single arm use `--body BODY_ID` in place of `--asu-repeat` and omit `--repeat-orbits`. Phaser scores the core with the declared scattering mass of the complete asymmetric unit. The packet keeps its complete parent arm. The placement reader applies the core's verified rotation and translation to the parent and checks that its common heavy atoms reproduce the written Phaser rank within coordinate rounding. Only the core received a Phaser score. The optional PDB shows where its flanks would land, and the optional three-image readout tests those projected crossovers. A partial score or projected arm is insufficient for ordinary whole-target refinement.
+
+Core packets and their pose reports use schema 3. The existing complete-target and design-repeat packets retain their own schemas and verification paths. To reopen an experiment elsewhere, move the complete packet; to repeat the original flag selection, also supply the original observed MTZ to `premr verify`.
 
 ### Make a search packet
 

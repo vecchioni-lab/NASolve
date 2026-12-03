@@ -60,14 +60,17 @@ for rank in (1, 2):
     pdb.write_text(f"REMARK  {score}\\nREMARK ENSEMBLE {pose}\\n"
                    "CRYST1   30.000   31.000   32.000  90.00  90.00  90.00 P 1           1\\n"
                    +base.read_text())
-    if mode in ("rigid", "wrapped", "handoff"):
+    if mode in ("rigid", "wrapped", "handoff", "rigid-triangle"):
         import math
         z = math.radians(45 * rank)
         lines = []
         for line in pdb.read_text().splitlines(keepends=True):
+            if mode == "rigid-triangle" and line.startswith("CRYST1"):
+                line = "CRYST1   60.000   60.000   90.000  90.00  90.00 120.00 P 3           3\\n"
             if line.startswith("ATOM  "):
                 x, y = float(line[30:38]), float(line[38:46])
-                line = (line[:30] + f"{math.cos(z)*x - math.sin(z)*y + tx*30:8.3f}"
+                cell_a = 60 if mode == "rigid-triangle" else 30
+                line = (line[:30] + f"{math.cos(z)*x - math.sin(z)*y + tx*cell_a:8.3f}"
                         + f"{math.sin(z)*x + math.cos(z)*y:8.3f}" + line[46:])
             lines.append(line)
         pdb.write_text("".join(lines))
@@ -93,7 +96,7 @@ for rank in (1, 2):
         print("    PAK=2 " + score)
     else:
         print("   SOLU SET " + score)
-    print("   SOLU SPAC P 1")
+    print("   SOLU SPAC P 3" if mode == "rigid-triangle" else "   SOLU SPAC P 1")
     if mode == "wrapped":
         print("    LLG=999 TFZ==99")
     if mode == "swapped" and rank == 1:

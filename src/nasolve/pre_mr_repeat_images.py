@@ -177,7 +177,9 @@ def _phosphate_geometry(model, expected_hash, orbit, endpoints):
 
 def measure_repeat_orbits(packet, pose):
     """Read all declared inter-arm O3′–P contacts in the verified rank's written crystal frame."""
-    from .pre_mr_pose import _heavy_atoms
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+
     from .pre_mr_repeat import read_repeat
     from .run_context import resolve_artifact_path
 
@@ -189,10 +191,34 @@ def measure_repeat_orbits(packet, pose):
     repeat = read_repeat(packet / "origin" / "repeat.json", pose["sources"]["repeat.json"]["sha256"])
     if len(pose["bodies"]) != 1 or pose["bodies"][0]["library_body"] != repeat["selected_body"]:
         raise ValueError("The written search must contain the declared representative arm.")
+    if "paired_core" in pose:
+        from .pre_mr_core import project_complete_arm
+
+        raw, info = project_complete_arm(packet, pose)
+        with TemporaryDirectory(prefix="nasolve-projected-arm-") as directory:
+            model = Path(directory).resolve(strict=True) / "projection.pdb"
+            model.write_bytes(raw)
+            return {**_measure_coordinates(model, info["model_sha256"], repeat, pose),
+                    "coordinate_basis": info["coordinate_basis"], "projection": info}
+    model = resolve_artifact_path(pose["model"], packet)
+    if model is None:
+        raise ValueError("The original placed coordinates are unavailable.")
+    return {**_measure_coordinates(model, pose["model"]["sha256"], repeat, pose),
+            "coordinate_basis": "written_phaser_model"}
+
+
+def _measure_coordinates(model, expected_hash, repeat, pose):
+    from hashlib import sha256
+    from .pre_mr_pose import heavy_atoms_from_pdb
+
+    frame = pose["map_frame"]
     chains = pose["bodies"][0]["chain_ids"]
     sites = {tuple(site): (i, row["physical_sites"][0], row["base"])
              for row in repeat["sites"] for i, site in enumerate(row["physical_sites"])}
-    atoms = _heavy_atoms(packet, pose["model"])
+    raw = model.read_bytes()
+    if sha256(raw).hexdigest() != expected_hash:
+        raise ValueError("The coordinates changed before measuring their crossover geometry.")
+    atoms = heavy_atoms_from_pdb(raw)
     keys, pairs, endpoints = [], [], []
     for edge in pose["strand_crossings"]:
         strand, n = edge["strand"], edge["after"]
@@ -211,12 +237,10 @@ def measure_repeat_orbits(packet, pose):
         keys.append({"strand": strand, "after": n, "donor_image": i, "acceptor_image": j})
         endpoints.append((donor_site, acceptor_site, i, j))
     orbits = closest_closed_images(frame["cell"], frame["space_group"], pairs)
-    model = resolve_artifact_path(pose["model"], packet)
-    if model is None:
-        raise ValueError("The original placed coordinates are unavailable.")
     for orbit in orbits["by_operation"]:
-        orbit["phosphates"] = _phosphate_geometry(model, pose["model"]["sha256"], orbit, endpoints)
+        orbit["phosphates"] = _phosphate_geometry(model, expected_hash, orbit, endpoints)
     return {"schema": "nasolve.pre-mr-repeat-orbits/1", "source_model": pose["model"],
+            "measured_model_sha256": expected_hash,
             "body_cycle": repeat["bodies"], "edges": keys,
             "template_breaks": template_breaks(repeat, chains, atoms),
             **orbits}
