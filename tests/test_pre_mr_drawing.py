@@ -142,3 +142,61 @@ def test_relocated_search_retains_and_replays_the_original_drawing(tmp_path, mon
     setup["sources"]["layout.json"]["sha256"] = setup["parts_source"]["layout_sha256"] = layout_hash
     (delivered / "setup.json").write_text(json.dumps(setup))
     assert main(["premr", "verify", str(delivered)]) == 2
+
+def triangle_draw():
+    r = drawing()
+    r.update(schema="naprep.pair-register/2", motif="tensegrity_triangle")
+    sequences = dict(A="CT", B="AGAG", C="CT", D="AGAG", E="CT", F="AGAG", G="CTCTCT")
+    r["strands"] = [{"chain": c, "strand": i, "sequence": seq, "closed_loop_in_drawing": c == "G"}
+                    for i, (c, seq) in enumerate(sequences.items(), 1)]
+    r["groups"] = []
+    for offset, (axis, outer) in enumerate(zip("BDF", "ACE")):
+        r["groups"].append({"boxes": [axis, outer], "runs": [
+            [[axis, 1, 2], ["G", 2*offset+2, 2*offset+1]], [[axis, 3, 4], [outer, 2, 1]]]})
+    r["counts"] = {"pairs": 12, "unassigned_nt": 0}
+    return r, "".join(f"{c} = {seq}\n" for c, seq in sequences.items())
+
+
+def test_design_equivalent_centre_starts_need_no_arbitrary_physical_nick(tmp_path):
+    r, target = triangle_draw()
+    draw, seq = write_inputs(tmp_path, r, target)
+    dest = tmp_path / "review"
+    assert main(args(draw, seq, dest, "BDF")) == 0
+    card = json.loads((dest / "layout.json").read_bytes())
+    assert card["drawing"]["triangle_register"]["equivalent_starts"] == {"G": [1, 3, 5]}
+    assert card["drawing"]["triangle_register"]["numbering_only"] == ["G"]
+    assert card["drawing"]["declared_starts"] == {}
+    from nasolve.pre_mr_parts import _layout
+    _layout(dest / "target.txt", dest / "layout.json")
+    card["drawing"]["triangle_register"]["equivalent_starts"]["G"].pop()
+    (dest / "layout.json").write_text(json.dumps(card))
+    with pytest.raises(ValueError, match="drawing"):
+        _layout(dest / "target.txt", dest / "layout.json")
+
+
+@pytest.mark.parametrize("alter", ["sequence", "pair", "unknown motif"])
+def test_triangle_mode_respects_inequivalent_open_arms_and_drawn_pairs(tmp_path, alter):
+    r, target = triangle_draw()
+    if alter == "sequence":
+        r["strands"][0]["sequence"] = "GT"
+        target = target.replace("A = CT", "A = GT")
+    if alter == "pair":
+        r["groups"][0]["runs"].pop()
+        r["counts"] = {"pairs": 10, "unassigned_nt": 4}
+    if alter == "unknown motif":
+        r["motif"] = "unverified"
+    draw, seq = write_inputs(tmp_path, r, target)
+    dest = tmp_path / "held"
+    assert main(args(draw, seq, dest, "BDF")) == 2
+    assert not dest.exists()
+
+
+def test_triangle_explicit_origin_is_retained_and_shifted_target_is_valid(tmp_path):
+    r, target = triangle_draw()
+    draw, seq = write_inputs(tmp_path, r, target.replace("G = CTCTCT", "G = TCTCTC"))
+    dest = tmp_path / "review"
+    assert main([*args(draw, seq, dest, "BDF"), "--strand-start", "G=4"]) == 0
+    val = json.loads((dest / "layout.json").read_bytes())["drawing"]
+    assert val["triangle_register"] == {"equivalent_starts": {"G": [2, 4, 6]}, "numbering_only": []}
+    assert val["starts"] == {"G": 4} and val["declared_starts"] == {"G": 4}
+

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from hashlib import sha256
+from itertools import permutations
 import json
 from pathlib import Path
 import re
@@ -28,7 +29,8 @@ def parse_starts(values):
 def _source(record):
     if (
         not isinstance(record, dict)
-        or record.get("schema") != "naprep.pair-register/1"
+        or (record.get("schema"), record.get("motif")) not in (
+            ("naprep.pair-register/1", None), ("naprep.pair-register/2", "tensegrity_triangle"))
         or record.get("numbering") != "drawing"
         or type(record.get("slide")) is not int
         or record["slide"] < 1
@@ -49,7 +51,7 @@ def _source(record):
 
 
 def _strands(record, target, requested):
-    drawn, starts, numbers = {}, {}, set()
+    drawn, starts, numbers, repeated = {}, {}, set(), {}
     rows = record.get("strands")
     if not isinstance(rows, list) or not rows or not isinstance(requested, dict):
         raise ValueError("Expected the physical strands and their declared starts.")
@@ -71,22 +73,73 @@ def _strands(record, target, requested):
             continue
         if len(seq) != len(target[c]):
             raise ValueError(f"Length differs for physical strand {c}.")
+        cycle = (seq + seq)[:-1]
+        at = cycle.find(target[c])
+        if at < 0:
+            raise ValueError(f"The physical strand {c} does not match a rotation of the drawing.")
+        if cycle.find(target[c], at + 1) >= 0:
+            repeated[c] = at + 1
         if c in requested:
             first = requested[c]
             if type(first) is not int or not 1 <= first <= len(seq) or seq[first-1:] + seq[:first-1] != target[c]:
                 raise ValueError(f"The stated physical start on {c} disagrees with the target sequence.")
         else:
-            cycle = (seq + seq)[:-1]
-            at = cycle.find(target[c])
-            if at < 0:
-                raise ValueError(f"The physical strand {c} does not match a rotation of the drawing.")
-            if cycle.find(target[c], at + 1) >= 0:
+            if c in repeated and record.get("motif") != "tensegrity_triangle":
                 raise ValueError(f"Several drawing positions match the 5′ end of {c}; give --strand-start {c}=POSITION.")
             first = at + 1
         starts[c] = first
     if target.keys() != drawn.keys() or requested.keys() - starts.keys():
         raise ValueError("Target chains and declared starts must belong to the selected drawing.")
-    return drawn, starts
+    return drawn, starts, repeated
+
+
+def _has_threefold_pairing(strands, centre, axes, runs, step):
+    if (not isinstance(axes, list) or len(axes) != 3 or not all(isinstance(c, str) for c in axes)
+            or len(set(axes)) != 3 or centre in axes or not set(axes) <= strands.keys()):
+        return False
+    outer = sorted(strands.keys() - {centre} - set(axes))
+    if len(outer) != 3:
+        return False
+    pairs = {frozenset((a, b)) for left, right in runs
+             for a, b in zip(_span(left, strands, 1), _span(right, strands, -1), strict=True)}
+    partners = {c for pair in pairs if any(ch == centre for ch, _ in pair) for c, _ in pair if c != centre}
+    if partners != set(axes):
+        return False
+    for shift in (1, 2):
+        rotated_axes = axes[shift:] + axes[:shift]
+        for other in permutations(outer):
+            mapping = dict(zip([*axes, *outer], [*rotated_axes, *other], strict=True))
+            if any(strands[c] != strands[d] or mapping[mapping[d]] != c for c, d in mapping.items()):
+                continue
+            rotated = {frozenset((centre, (i - 1 + step) % len(strands[centre]) + 1)
+                                 if c == centre else (mapping[c], i) for c, i in pair) for pair in pairs}
+            if rotated == pairs:
+                return True
+    return False
+
+
+def _triangle_nick(strands, axes, runs, starts, requested, repeated):
+    """Report numbering choices equivalent in the canonical sequence and pairing design."""
+    report = {"equivalent_starts": {}, "numbering_only": []}
+    if not repeated:
+        return report
+    if len(starts) == 1:
+        centre = next(iter(starts))
+        seq = strands[centre]
+        step, remainder = divmod(len(seq), 3)
+        # Additional sequence-compatible starts outside this threefold orbit
+        # require their own register assignment.
+        if (not remainder and (seq + seq).find(seq, 1) == step
+                and _has_threefold_pairing(strands, centre, axes, runs, step)):
+            first = repeated[centre]
+            report["equivalent_starts"][centre] = sorted((first - 1 + j * step) % len(seq) + 1 for j in range(3))
+            if centre not in requested:
+                report["numbering_only"].append(centre)
+            return report
+    ambiguous = sorted(repeated.keys() - requested.keys())
+    if ambiguous:
+        raise ValueError(f"The triangle drawing does not establish equivalent nick registers on {', '.join(ambiguous)}; give --strand-start.")
+    return report
 
 
 def _physical_runs(record, drawn, starts):
@@ -130,15 +183,18 @@ def compile_layout(target, strands, raw, axes, five_prime, requested, accepted):
             or any(not isinstance(code, str) or not code for code in [*issues, *accepted])
             or sorted(accepted) != sorted(set(issues))):
         raise ValueError(f"Review the drawing and name its exact unresolved codes with --accept-issue: {issues}")
-    drawn, starts = _strands(record, strands, requested)
+    drawn, starts, repeated = _strands(record, strands, requested)
     runs = _physical_runs(record, drawn, starts)
     if five_prime != "hydroxyl":
         raise ValueError("The independent-duplex constructor requires a physical 5′ hydroxyl on every strand.")
+    evidence = {"file": "drawing.json", "sha256": sha256(raw).hexdigest(),
+                "starts": starts, "declared_starts": requested, "accepted_issues": sorted(accepted)}
+    if record.get("motif") == "tensegrity_triangle":
+        evidence["triangle_register"] = _triangle_nick(drawn, axes, runs, starts, requested, repeated)
     return {
         "schema": LAYOUT_SCHEMA, "target_sha256": file_sha256(target),
         "physical_five_prime": five_prime, "axes": axes, "pair_runs": runs,
-        "drawing": {"file": "drawing.json", "sha256": sha256(raw).hexdigest(),
-                    "starts": starts, "declared_starts": requested, "accepted_issues": sorted(accepted)},
+        "drawing": evidence,
     }
 
 

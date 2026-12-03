@@ -476,6 +476,10 @@ def pre_mr_command(args) -> int:
             result = write_layout(args.target_sequences, args.drawing, args.out, args.axis,
                                   args.five_prime, parse_starts(args.strand_start), args.accept_issue)
             print(f"Mapped the drawn pairs to {len(result['axes'])} duplexes. Layout: {args.out / 'layout.json'}")
+            triangle = result["drawing"].get("triangle_register", {})
+            for chain, positions in triangle.get("equivalent_starts", {}).items():
+                print(f"{chain}: equivalent starts in the canonical triangle drawing: {positions}. "
+                      f"Numbering starts at {result['drawing']['starts'][chain]}.")
             return 0
         if args.pre_mr_action == "verify":
             if args.run is not None:
