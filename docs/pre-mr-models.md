@@ -37,7 +37,20 @@ nasolve premr verify duplex-trial --run 1
 
 Choose a fresh packet for each model or change of search conditions. A completed preparation has `setup.json`. Verification rereads the original construction or prediction, its base register, coordinates, reflection inventory and Phaser parameters. Repeating `premr run` with the same packet creates the next numbered search under `searches/`. The runs share one copy of the input models and work reflections. The prepared `phaser.eff` also remains usable with an explicit `phenix.phaser` launch from the packet directory.
 
-The work MTZ must contain H, K, L and one merged amplitude/sigma pair. The preparer checks those columns, their dataset, the unit cell, the space group and the reflection count. The operator supplies the work-only selection and keeps the original Free-R flags. A table containing only amplitudes cannot establish which rows were withheld. Use `--target-copies` to declare the number of complete targets per asymmetric unit. The default is one. Supplying two search parts requests one placement of each. It does not double the target mass.
+Use `--target-copies` to declare the number of complete targets per asymmetric unit. The default is one. With two search parts, Phaser places each once using the same full target mass.
+
+#### Use the original Free R flags
+
+If the measured MTZ contains merged amplitudes and the original flag column, give PreMR the column name and the value used for the test set in that experiment. The example uses bin zero. For different amplitude labels, add `--amplitudes FP SIGFP`.
+
+```sh
+nasolve premr prepare --naprep-handoff PREDICTION_FOLDER --observed-mtz observed.mtz --free-label FreeR_flag --test-flag-value 0 --out flagged-trial
+nasolve premr verify flagged-trial --observed-mtz observed.mtz
+```
+
+PreMR writes the measured work amplitudes, sigmas and original Miller indices in the selected dataset’s cell and space group. It excludes the declared test bin and counts rows missing both amplitude and sigma separately. A measured reflection with a missing or invalid flag or uncertainty, repeated equivalent indices, or an empty work or test set requires review. The original experiment supplies the meaning of its flag values. Additional resolution masks, status exclusions and changes of crystal setting require their own reviewed selection.
+
+Only the five-column work MTZ travels with a trial. The optional `work_selection` field in `setup.json` records the observed-file fingerprint, crystal frame, original bin counts and fingerprints of the indexed flags and work values. Ordinary verification rechecks the portable work file. Supplying the source MTZ repeats the selection, including the withheld indices. The earlier `--work-mtz` route accepts an already reviewed five-column work file and records the operator’s declaration. Existing packets use that route and remain readable.
 
 ### Keep alternative Phaser orientations
 
@@ -113,6 +126,8 @@ A seven-strand 8–9–9 model assembled from duplexes and the manually solved c
 
 
 ### Validation and handoff
+
+For 9ZYW the installed selector read 1,201 measured amplitudes from the original 1,749-row STARANISO MTZ. It submitted 1,149, withheld 52 in the original test bin and counted 548 rows without a measured mean amplitude. All 1,201 measurements and flag assignments agreed with the processing CIF to its printed precision. Every submitted Miller index, amplitude and sigma exactly matched both earlier native searches, one with an AlphaFold model and one with a measured neighbour. The installed reader repeated this selection after moving both source and packet. This check uses saved Phaser runs. The matched 8–9–9 experiment also used a historical status mask and a setting change, which this direct flag selection does not reproduce.
 
 The installed ranked-search reader was exercised using Phenix 2.2.1-6174 and Phaser 2.9.0. A synthetic 14-base-pair P1 duplex supplied 3,353 calculated work observations, with 155 test observations withheld. Phaser scored eight orientations and wrote four model/map pairs. Each pair retained all 3,353 input amplitudes and sigmas. The top orientation gave TFZ 19.9 and LLG 3,270. Its 28 labelled sugars recovered the known coordinates to 0.0035 Å RMSD after a translation alone. This is a known-answer software control on calculated diffraction. The first development pass had mistaken the four summary-only orientations for missing files. A fresh installed-wheel run recorded both types accurately and reopened after its original input and packet locations had moved.
 

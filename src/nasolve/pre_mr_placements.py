@@ -322,9 +322,9 @@ def run_search(packet, phenix_root=None, timeout=None):
     return result
 
 
-def read_result(packet, number):
+def read_result(packet, number, *, observed_mtz=None):
     packet = Path(packet).resolve(strict=True)
-    search = verify_search(packet)
+    search = verify_search(packet, observed_mtz=observed_mtz)
     folder = _run_folder(packet, number)
     request = json.loads(_regular(folder / "request.json").read_bytes())
     if (not isinstance(request, dict) or request.get("schema") != "nasolve.pre-mr-run/1"

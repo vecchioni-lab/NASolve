@@ -16,6 +16,13 @@
     "entry_points": ["nasolve", "nasolve-topostitch-inspect"]
   },
   "workflows": {
+    "pre_mr_original_flags": {
+      "mode": "preparation",
+      "availability": "Birch development branch",
+      "argv": ["nasolve", "premr", "prepare", "--naprep-handoff", "PREDICTION_FOLDER", "--observed-mtz", "OBSERVED.mtz", "--free-label", "FreeR_flag", "--test-flag-value", "0", "--out", "NEW_TRIAL"],
+      "result": "Selects work observations from measured mean amplitudes using the original flag column and the test value supplied for this experiment. Retains the work data, selected crystal frame, source fingerprint and original bin counts. The example's test value is zero.",
+      "guide": "docs/pre-mr-models.md#use-the-original-free-r-flags"
+    },
     "pre_mr_ranked_search": {
       "mode": "experimental execution",
       "availability": "Birch development branch",
@@ -62,7 +69,7 @@
       "mode": "inspection",
       "availability": "Birch development branch",
       "argv": ["nasolve", "premr", "verify", "PREPARED_TRIAL"],
-      "result": "Rechecks the complete target, ordered coordinates, work reflections, Phaser parameters and original prediction or duplex assignments after relocation.",
+      "result": "Rechecks the complete target, coordinates, work reflections, Phaser parameters and preparation records after relocation. For a search prepared from flagged data, add --observed-mtz ORIGINAL.mtz to repeat the original work/free selection.",
       "guide": "docs/pre-mr-models.md#make-a-search-packet"
     },
     "molecular_replacement": {

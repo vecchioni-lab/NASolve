@@ -12,6 +12,7 @@ from pathlib import Path
 from .automr_input import read_sequence_file
 from .model_assessment import file_sha256, inspect_pdb
 from .phaser import phaser_search_parameters
+from .pre_mr_reflections import OriginalFlags, select_work, verify_work_selection
 from .run_context import artifact_reference
 
 
@@ -26,6 +27,7 @@ def add_pre_mr_parser(subparsers):
     )
     verify.add_argument("packet", type=Path)
     verify.add_argument("--run", type=int, help="also verify this numbered PreMR search and its returned ranks")
+    verify.add_argument("--observed-mtz", type=Path, help="replay selection against the original flagged observations")
     run = actions.add_parser("run", help="run Phaser on a verified packet and retain each ranked model and map")
     run.add_argument("packet", type=Path)
     run.add_argument("--phenix-root", type=Path, help="use this Phenix installation")
@@ -89,15 +91,19 @@ def add_pre_mr_parser(subparsers):
         action="append",
         help="PDB search body, once per placement in the desired search order",
     )
-    prepare.add_argument(
-        "--work-mtz", type=Path, required=True, help="reviewed work-only amplitudes with one F/SIGF pair"
-    )
+    reflections = prepare.add_mutually_exclusive_group(required=True)
+    reflections.add_argument("--work-mtz", type=Path, help="reviewed work-only amplitudes with one F/SIGF pair")
+    reflections.add_argument("--observed-mtz", type=Path, help="merged measured amplitudes with original Free R flags")
+    prepare.add_argument("--free-label", help="original integer Free R flag column in the observed MTZ")
+    prepare.add_argument("--test-flag-value", type=int, help="original flag value denoting a withheld reflection")
+    prepare.add_argument("--amplitudes", nargs=2, metavar=("F", "SIGF"),
+                         help="mean amplitude and sigma labels in the observed MTZ (default F SIGF)")
     prepare.add_argument("--keep-placements", type=int, metavar="N",
                          help="request up to N ranked Phaser outputs; retain alternative orientations when N exceeds one")
     prepare.add_argument("--out", type=Path, required=True, help="new search packet directory")
 
 
-def _work_observations(path: Path) -> dict:
+def _work_observations(path: Path, selection=None, original=None) -> dict:
     try:
         import gemmi
     except ImportError as exc:
@@ -109,12 +115,16 @@ def _work_observations(path: Path) -> dict:
         raise ValueError("The amplitudes and sigmas belong to different MTZ datasets.")
     if not mtz.nreflections or not mtz.spacegroup or not mtz.cell.is_crystal():
         raise ValueError("The work MTZ needs observations, a unit cell and a space group.")
+    if selection is not None:
+        verify_work_selection(selection, mtz, original)
+    elif original is not None:
+        raise ValueError("This search received a work-only MTZ without a recorded original Free R selection.")
     return {
         "labels": mtz.column_labels(),
         "count": mtz.nreflections,
         "space_group": mtz.spacegroup.xhm(),
         "cell": list(mtz.cell.parameters),
-        "free_set_exclusion": "declared_by_operator",
+        "free_set_exclusion": "original_flags" if selection is not None else "declared_by_operator",
     }
 
 
@@ -157,13 +167,15 @@ def prepare_search(
     target: Path,
     copies: int,
     models: list[Path],
-    work_mtz: Path,
+    work_mtz: Path | None,
     out: Path,
     *,
     parts_record: dict | None = None,
     prediction: dict | None = None,
     scaffold: dict | None = None,
     keep_placements: int | None = None,
+    observed_mtz: Path | None = None,
+    free_flags: OriginalFlags | None = None,
     source_files: dict[str, tuple[Path, str]] | None = None,
 ) -> dict:
     if copies < 1 or not models:
@@ -172,8 +184,11 @@ def prepare_search(
         raise ValueError("Choose one construction or prediction source for a search packet.")
     if out.exists() or out.is_symlink():
         raise ValueError(f"Search packet already exists: {out}")
-    if not target.is_file() or not work_mtz.is_file() or any(not p.is_file() for p in models):
-        raise ValueError("Each explicitly named target, work MTZ and search PDB must exist.")
+    if (work_mtz is None) == (observed_mtz is None) or (observed_mtz is None) != (free_flags is None):
+        raise ValueError("Supply either a reviewed work MTZ or a measured MTZ with its original Free R convention.")
+    reflections = work_mtz if work_mtz is not None else observed_mtz
+    if not target.is_file() or not reflections.is_file() or any(not p.is_file() for p in models):
+        raise ValueError("Each explicitly named target, reflection MTZ and search PDB must exist.")
     if any(p.suffix.lower() != ".pdb" for p in models):
         raise ValueError("Supply each unplaced search body as a PDB.")
     # Each invocation owns a fresh folder. setup.json appears only after reading
@@ -182,12 +197,17 @@ def prepare_search(
     inputs = out / "inputs"
     inputs.mkdir()
     target_file = Path(shutil.copyfile(target, inputs / "target.txt"))
-    work_file = Path(shutil.copyfile(work_mtz, inputs / "work.mtz"))
+    work_file = inputs / "work.mtz"
+    selection = None
+    if free_flags is None:
+        shutil.copyfile(work_mtz, work_file)
+    else:
+        selection = select_work(observed_mtz, free_flags, destination=work_file)
     strands = read_sequence_file(target_file)
     if any(set(s) - set("ACGT") for s in strands.values()):
         raise ValueError("This composition estimate supports canonical DNA strands.")
     target_nt = sum(map(len, strands.values()))
-    observations = _work_observations(work_file)
+    observations = _work_observations(work_file, selection)
     bodies, search = [], []
     for i, source in enumerate(models, 1):
         name = f"body_{i:03d}"
@@ -216,6 +236,8 @@ def prepare_search(
         "observations": observations,
         "parameters": _reference(eff, out),
     }
+    if selection is not None:
+        record["work_selection"] = selection
     if parts_record is not None:
         if record["target"]["sha256"] != parts_record["target_sha256"] or [
             b["model"]["sha256"] for b in bodies
@@ -254,7 +276,7 @@ def prepare_search(
     return record
 
 
-def verify_search(packet: Path) -> dict:
+def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
     """Verify the completed packet from its current directory, including its executable recipe."""
     root = packet.resolve(strict=True)
     manifest = root / "setup.json"
@@ -293,7 +315,7 @@ def verify_search(packet: Path) -> dict:
         or copies < 1
         or record.get("strand_lengths") != counts
         or record.get("target_nucleotides") != target_nt
-        or record.get("observations") != _work_observations(mtz)
+        or record.get("observations") != _work_observations(mtz, record.get("work_selection"), observed_mtz)
     ):
         raise ValueError("The complete target or reflection inventory disagrees with the search record.")
     bodies = record.get("bodies")
@@ -419,12 +441,16 @@ def pre_mr_command(args) -> int:
             if args.run is not None:
                 from .pre_mr_placements import read_result, print_result
 
-                print_result(read_result(args.packet, args.run), args.packet)
+                print_result(read_result(args.packet, args.run, observed_mtz=args.observed_mtz), args.packet)
+                if args.observed_mtz is not None:
+                    print("Verified the original measured amplitudes and Free R assignments.")
                 return 0
-            result = verify_search(args.packet)
+            result = verify_search(args.packet, observed_mtz=args.observed_mtz)
             print(
                 f"Verified {args.packet}: {len(result['bodies'])} search bodies, {result['target_nucleotides']} nt per target."
             )
+            if args.observed_mtz is not None:
+                print("Verified the original measured amplitudes and Free R assignments.")
             return 0
         if args.pre_mr_action == "parts":
             from .pre_mr_parts import build_parts
@@ -478,12 +504,19 @@ def pre_mr_command(args) -> int:
             raise ValueError(
                 "Explicit PDB inputs need --target-sequences. Use --body only with --parts."
             )
+        free_flags = None
+        if args.observed_mtz is not None:
+            free_flags = OriginalFlags(*(args.amplitudes or ("F", "SIGF")), args.free_label, args.test_flag_value)
+        elif any(value is not None for value in (args.amplitudes, args.free_label, args.test_flag_value)):
+            raise ValueError("Use amplitude labels and Free R selections with --observed-mtz.")
         result = prepare_search(
             target,
             args.target_copies,
             models,
             args.work_mtz,
             args.out,
+            observed_mtz=args.observed_mtz,
+            free_flags=free_flags,
             parts_record=provenance,
             prediction=prediction,
             scaffold=scaffold,
@@ -498,4 +531,7 @@ def pre_mr_command(args) -> int:
         f"{result['target_copies']} × {result['target_nucleotides']} target nucleotides. "
         f"Phaser inputs: {args.out / 'phaser.eff'}"
     )
+    if "work_selection" in result:
+        selection = result["work_selection"]
+        print(f"Selected {selection['work']} work reflections. Withheld {selection['withheld']} for Free R.")
     return 0
