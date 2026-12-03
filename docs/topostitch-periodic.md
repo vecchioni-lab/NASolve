@@ -21911,3 +21911,54 @@ Documentation validation uses the existing eight roadmap tests, 16-job audit and
 `git diff --check`; no full-suite/install rerun for unchanged runtime. W391 remains
 the installed runtime and the last full-suite revision remains
 42a0d43f40ce24fef28c75f8625c34be8f08c5d4.
+
+## W397 — preserving a join is not closing a gap
+
+**3 December 2026; structural-methods checkpoint, parked with Rowan.** Review of
+existing code/tests settles the next interface decision without repeating native
+runs or a refusal panel. Six source/test files are hash-bound in the local receipt;
+the four runtime files match the pinned W391 installation exactly.
+
+| Existing owner | Proven role | Boundary for a new bend consumer |
+| --- | --- | --- |
+| Registered continuations and W299 phosphate binding | Exact directed partner, source/display image and complete group correspondence | Cannot infer missing chemical intent or authorize a true/unknown nick |
+| Disjoint/anchored join correction | Retain selected original reference lengths with explicit endpoint ownership | Does not form a new bond, idealize a distorted one, or preserve adjacent angles |
+| JoinCorrectedMotion | Check corrected stage and original physical limits, including original lengths | Re-anchoring does not reset the original length or motion allowance |
+| Existing canonical end fitter | Fit one selected sticky pairing with local backbone terms | Different motion family; no general covalent junction closure |
+| W394/W395 private frame fit and recovery | Fit two supplied distal positions and recover one canonical duplex | No partner inference or adjoining physical-junction qualification |
+
+For W396's distant intended crossing, setting the reference length to the observed
+gap would preserve that gap. Supplying a short chemical length against those
+reference coordinates must refuse. The existing correction is therefore not the
+missing gap-closing solver. This is a source-level conclusion, not a new numerical
+trajectory. Current partition tests explicitly verify original rather than nearby
+ideal lengths and reject a mismatched original reference; continuation tests
+already reject wrong identities, source/display operator substitution and true or
+unknown boundaries. Do not duplicate them in another inspector.
+
+**Next discriminating control, not executed:** start with a completely declared
+intact junction and supported end chemistry, retain its original source, then
+introduce one bounded known geometric distortion. Test a closing proposal using
+named covalent geometry and actual adjoining pair/stack context. Compare to a
+healthy no-op; retain wrong-partner, physical-nick and unreachable refusals when
+the new consumer actually crosses those interfaces. Preserve original atom masks,
+movement limits, all relevant neighbouring geometry and the actual scored pose.
+A provisional closed pose needs explicit chemical qualification; it cannot silently
+become a new original reference that erases the deformation. Geometry success,
+work-set/density evidence and adoption remain separate. Rowan's later observed V21
+comparison is reference-guided and remains in Rowan's checkout, not retroactively
+blind evidence for W396.
+
+Receipt: `NASolve:branch-artifacts/willow/w397-junction-owner-review/review.json`;
+collector: `NASolve:branch-artifacts/willow/runners/w397_junction_owner_review.py`.
+Executed source inventory command from NASolve:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w397_junction_owner_review.py
+```
+
+No new coordinates, native execution, public API/schema/dependency changes or
+migration. Existing focused/native evidence is reused, not reported as rerun.
+Documentation validation: eight roadmap tests, 16-job audit and clean diff check.
+No full suite/install repeat; last full-suite revision remains
+42a0d43f40ce24fef28c75f8625c34be8f08c5d4. S04–S06 remain partial. No active jobs.

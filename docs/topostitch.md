@@ -1039,6 +1039,14 @@ central-nick phase remains unresolved; proximity cannot settle it. W395 can fit
 supplied positions but cannot supply these missing declarations.
 [Read-only evidence and acceptance scope](topostitch-periodic.md#w396--identify-the-physical-partners-before-fitting-the-ends).
 
+**W397 owner decision.** Existing join corrections retain the original reference
+length, not a desired ideal bond length. They cannot close a distant intended
+connection; declaring its current gap would preserve the gap, and substituting a
+short bond length must refuse. Keep those guards unchanged. Next qualify one
+closing proposal on a deliberately distorted intact declared junction, including
+adjoining atoms and pair/stack context, with the original source and movement caps
+retained. This is planned, not a new run. [Owner review](topostitch-periodic.md#w397--preserving-a-join-is-not-closing-a-gap).
+
 Before execution, freeze the NAPrep inventory and MR Doctor placement receipts,
 then define the Pine assembly/identity contract and bounded scoring comparison.
 The machine-readable queue is `independent_leg_assembly_plan` in

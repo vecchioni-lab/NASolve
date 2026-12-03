@@ -273,7 +273,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "Bind a real endpoint request to exact source atoms, directed physical strand edges, declared pairing and full crystal images before fitting. W396 records an unresolved central-nick phase and competing short contacts: do not infer chemical connections from distance or copy search-template chemistry. Use an already complete declared junction control to qualify partner/refusal handling, then junction geometry and matched work-set/density recovery. No repeat isolated bend direction; retain W386 limits and review stop.",
+      "next_action": "Parked after W397. Next qualify closing a deliberately distorted, explicitly declared intact junction, using existing covalent/pair/stack owners and complete adjoining atoms. Preserve original source, chemistry, masks and caps; never re-anchor a long gap into an original bond. Existing partner/nick refusal tests already cover identity, so do not repeat them without a new consumer. W396 unresolved chemistry remains unresolved; observed-reference diagnostics and work-set/density qualification are separate.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -444,7 +444,8 @@
         "E_MOBILE_BASE_RETAINED_BEND_COMPARISON",
         "E_INVERSE_ENDPOINT_FRAME_FIT",
         "E_SECOND_PLANE_BEND_RECOVERY",
-        "E_PHYSICAL_JUNCTION_AUTHORITY"
+        "E_PHYSICAL_JUNCTION_AUTHORITY",
+        "E_JUNCTION_PRESERVATION_BOUNDARY"
       ],
       "last_audit": {
         "date": "2026-12-03",
@@ -13324,6 +13325,29 @@
           "size": 10330
         }
       ]
+    },
+    "E_JUNCTION_PRESERVATION_BOUNDARY": {
+      "kind": "Existing join preservation versus missing gap closure",
+      "date": "2026-12-03",
+      "human_update": 397,
+      "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
+      "reference": "docs/topostitch-periodic.md#w397--preserving-a-join-is-not-closing-a-gap",
+      "result": "Source-level owner review binds six files; four runtime files match the pinned W391 installation. Existing tests already cover partner/true-nick refusals and preservation of original, not ideal, join lengths. Repeating those panels would not qualify new closure.",
+      "limitation": "No new geometry, native observation, regression run or scientific acceptance. Missing consumer is a physical-junction closing proposal with complete local context under original source limits; observed V21 reference remains separate and reference-guided.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w397-junction-owner-review/review.json",
+          "sha256": "a4f207c73c792021dff7e3a02cfe9723744d817318a012139b49c45d465ff2f1",
+          "size": 3277
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w397_junction_owner_review.py",
+          "sha256": "26ef85278ab7e52f8381777abada006913daaec0340de5272140acb0aee1b66e",
+          "size": 3111
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -13599,8 +13623,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 396,
-    "next": 397,
+    "current": 397,
+    "next": 398,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -15786,6 +15810,12 @@
         "title": "Identify physical partners before fitting junction endpoints",
         "state": "RECORDED",
         "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec"
+      },
+      {
+        "number": 397,
+        "title": "Separate join preservation from physical gap closure",
+        "state": "RECORDED",
+        "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec"
       }
     ]
   },
@@ -16221,7 +16251,16 @@
       ],
       "available": "Source-bound canonical sequences, pairs, repeated site maps, three written poses and six declared crossings; all read-only.",
       "missing": "Experimental central-nick phase/final modified chemistry, an admissible assembled pose and native full junction/proxy qualification.",
-      "next_control": "Use an existing complete declared junction to distinguish a correct partner from an equally close wrong partner and an unknown/true nick; retain separate/unresolved outcome. Then fit the authorized endpoints, not whichever sites are closest."
+      "next_control": "Use an existing complete declared junction to distinguish a correct partner from an equally close wrong partner and an unknown/true nick; retain separate/unresolved outcome. Then fit the authorized endpoints, not whichever sites are closest.",
+      "owner_review": {
+        "human_update": 397,
+        "reference": "docs/topostitch-periodic.md#w397--preserving-a-join-is-not-closing-a-gap",
+        "evidence": "E_JUNCTION_PRESERVATION_BOUNDARY",
+        "decision": "Existing length corrections retain original reference length, not a desired chemical length. They are not a gap-closing optimizer. Do not weaken their original-length check or reset original movement allowance.",
+        "existing_refusals": "W299 and current continuation/partition tests already cover wrong identities, native/display operators, true or unknown boundaries and mismatched original lengths; reviewed, not rerun.",
+        "next_control": "One deliberately distorted intact declared junction with complete adjoining chemistry and pair/stack roles; original source and bounds retained, healthy no-op and unreachable outcome explicit. New receiver must actually exercise prior refusal cases. No reference coordinates or Free-R used to choose a blind proposal.",
+        "state": "PLANNED_NOT_EXECUTED"
+      }
     }
   }
 }

@@ -61,16 +61,19 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W396 — physical-junction authority audited; no native job active.**
-The declared 3T17 search repeat maps 186 physical sites and six real crossings.
-All three retained ranks/both C3 senses leave a 31.49–31.74 Å common-translation
-RMS floor. Meanwhile six wrong partners and the declared central nick have short
-O3′–P contacts. Search repetition is not final chemical connectivity: experimental
-nick phase and modified chemistry remain unresolved. 478 read-only assertions;
-18 source files preserved in a hash-bound local archive. No coordinates changed.
-[Methods and exact scope](topostitch-periodic.md#w396--identify-the-physical-partners-before-fitting-the-ends).
-Next use an existing complete junction control to qualify partner identity and
-refusal before fitting; audit actual native proxies separately from proximity.
+**W396–W397 — junction boundary recorded; parked with Rowan.**
+W396 binds the physical crossing map and distinguishes six short wrong partners
+plus the central nick from six distant intended connections. Experimental nick
+phase/final modified chemistry remain unresolved. W397 confirms existing join
+keepers preserve original lengths: they cannot close a long gap by substituting
+an ideal bond length or resetting the reference. Existing identity/nick refusals
+are already tested; no redundant panel was run. Four reviewed runtime files match
+W391. [Authority audit](topostitch-periodic.md#w396--identify-the-physical-partners-before-fitting-the-ends)
+and [owner decision](topostitch-periodic.md#w397--preserving-a-join-is-not-closing-a-gap).
+Next: a deliberately distorted, fully declared intact junction with complete
+adjoining chemistry, under original movement limits. No new native job or runtime
+change. Rowan retains the later observed-reference comparison separately; it is
+not blind-selection evidence. Scientific files remain local and hash-bound.
 
 **W394–W395 — endpoint-driven bend control complete; native work parked.**
 Two supplied far-end sugar positions now determine a private bounded frame-bend
