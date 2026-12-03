@@ -9,7 +9,7 @@ owns the current code/validation edge, and cited evidence owns scientific claims
 A recut changes representation; a bend changes the physical structure. Neither
 operation authorizes a chemical nick or chemistry change.
 
-**Current update: W386 — Compose live per-pose chemistry and trial packing with an explicit review stop.** Next: W387.
+**Current update: W387 — Separate arm placement from internal duplex deformation in the 8–9–9 control.** Next: W388.
 
 Use these numbers in human updates. Exact commits remain in the machine ledger;
 earlier history is not renumbered. An update number does not close a scientific gate.
@@ -18,7 +18,6 @@ earlier history is not renumbered. An update number does not close a scientific 
 
 | Update | Work | Record |
 | --- | --- | --- |
-| W377 | Preserve actual accepted scores after a private observer assertion | RECORDED |
 | W378 | Complete accepted-state witnessing and native contact readback | RECORDED |
 | W379 | Reuse the private proposal from current accepted coordinates | RECORDED |
 | W380 | Receive the second-state proposal through the live native caller | RECORDED |
@@ -28,6 +27,7 @@ earlier history is not renumbered. An update number does not close a scientific 
 | W384 | Bind native packing to the actual refused trial and preserve retained state | RECORDED |
 | W385 | Read local chemistry at each trial pose with separate reference roles | RECORDED |
 | W386 | Compose live per-pose chemistry and trial packing with an explicit review stop | RECORDED |
+| W387 | Separate arm placement from internal duplex deformation in the 8–9–9 control | RECORDED |
 
 ## Finish lines
 
@@ -3016,6 +3016,13 @@ Live current-state/full-gradient callback reproduces the second proposal exactly
 [Evidence contract](topostitch-periodic.md#w386--compose-live-local-chemistry-and-trial-packing-before-review) at [W386](https://github.com/vecchioni-lab/NASolve/commit/ed3d24b0ffab9020e4e307fc422b82811bfac6e4).
 One complete Phenix2.2.1-6174 observation,16 full gradients,101 cold checks. All W380 score/gradient/coordinate witnesses reproduce exactly; initial/trial local measurements replay completely in the same environment; actual accepted-trial packing binds and original state restores. Explicit REVIEW_REQUIRED, no automatic resume.
 **Limit:** Unchanged fixed control only. No longer trajectory, new structural improvement, new numeric acceptance threshold, ordinary refinement or public runtime/API/schema/dependency change.
+
+<a id="e_899_arm_decomposition"></a>
+### E_899_ARM_DECOMPOSITION — Retrospective saved-coordinate arm decomposition
+
+[Evidence contract](topostitch-periodic.md#w387--separate-arm-placement-from-internal-duplex-deformation) at [W387](https://github.com/vecchioni-lab/NASolve/commit/ed3d24b0ffab9020e4e307fc422b82811bfac6e4).
+Original common crystal origin held fixed: 126-sugar mismatch 3.5604 to 3.4849 A after owner refinement. Independent proper arm fits leave 3.0185 A at the endpoint; about 25% of squared mismatch removable. Paired-only arm residuals 2.33–3.48 A. Counterfactual independent transforms stretch existing crossover bonds up to 3.55 A. Two analytic fit controls, source/identity assertions and durable owner delivery bindings pass; zero native runs or models exported.
+**Limit:** Retrospective sugar-site diagnostic, not a physical error-energy partition, diffraction-supported motion or qualified deformation constructor. Central nick differs between the two refined structures. No new scientific adoption, public API/schema/dependency change or milestone closure. Original observer is not claimed portable.
 
 ## Deferred extensions, not hidden blockers
 

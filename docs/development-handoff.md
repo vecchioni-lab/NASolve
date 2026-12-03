@@ -133,6 +133,16 @@ Rowan’s upstream stage is **PreMR**, command `nasolve premr`, on
 [Birch](https://github.com/vecchioni-lab/NASolve/tree/birch); this was read from
 `origin/birch:docs/pre-mr-models.md` during W386. No Birch runtime is merged here.
 
+**W387 — saved 8–9–9 diagnosis for Rowan.** With one original crystal origin,
+independent arm fits remove only ~25% of final squared sugar mismatch; 3.02 Å
+remains, including 2.33–3.48 Å within drawn-paired sites. Applying those diagnostic
+fits independently would stretch existing crossover bonds to 3.55 Å. Recommend
+one work-driven, coupled bend/twist control with shared junction windows and
+preserved real strands/nicks; this constructor remains unqualified. Rowan owns
+any diffraction trial. No model exported or native calculation run; the W386
+review stop remains in force.
+[Methods, nick distinction and evidence](topostitch-periodic.md#w387--separate-arm-placement-from-internal-duplex-deformation).
+
 The **30° bend over nine pairs** is now explicitly queued behind this chemical
 recovery gate, with eight inter-pair steps, defined bend direction/measurement,
 one anchored end/free opposite end first, and retained-bend rather than

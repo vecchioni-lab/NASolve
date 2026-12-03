@@ -21120,3 +21120,109 @@ Installed runtime remains ed3d24b0; last full suite remains 42a0d43f (15,083 tes
 
 W386 documentation verification: the explicit roadmap commands recorded under
 W384 again pass 8 tests and the 16-job audit; `git diff --check` is clean.
+
+
+## W387 — separate arm placement from internal duplex deformation
+
+**3 December 2026; saved-coordinate analysis requested by Rowan.** The question
+is whether the remaining 8–9–9 discrepancy can be addressed mainly by moving
+intact arms. The owner already refined rebuilt and manual controls for five
+cycles; Willow does not repeat that experiment. W153's proper rigid diagnostic
+and the owner's earlier `measured-geometry.json` were reviewed first. This new
+analysis addresses the matched final pair, keeping sequence and physical strands
+fixed. No native calculation, candidate coordinates or new refinement is produced.
+
+**Methods.** Bind input/final PDBs to each route's audit/refinement receipts;
+map all 126 C1′ sites through the declared design correspondence and verify the
+complete seven strand sequences. Each of three arms contains 42 sugar sites,
+38 in drawn pairs. Freeze the owner's original common c-origin shift
+0.029722522662976925 for both rebuilt states; retain the manual states as written.
+No independent strand/arm symmetry image or origin is allowed. Proper least-squares
+rotations (determinant +1) are diagnostic only. W153's residual arithmetic agrees;
+a known rigid move is removed and a reflection is refused by the fit control.
+Report common-frame RMSD, residual after one whole-model fit and residual after
+independent arm fits. The latter removes placement differences mathematically but
+is not a valid connected molecular proposal or additive physical energy partition.
+
+| Comparison over 126 sugars | Common frame, Å | After whole-model fit, Å | After independent arm fits, Å |
+| --- | ---: | ---: | ---: |
+| Rebuilt input versus manual input | 3.5604 | 3.4472 | 3.0581 |
+| Rebuilt final versus manual final | 3.4849 | 3.3731 | 3.0185 |
+| Rebuilt input versus rebuilt final | 0.5116 | 0.5070 | 0.4812 |
+
+The final independent-arm fits remove **25.0% of squared mismatch**. Most remains
+within arms; this does not establish whether it is local bending, twist/register,
+other internal deformation or a difference associated with the nick. The two
+refined structures are not identical chemical controls or independent truth.
+The default refinement's 0.512 Å sugar movement is mostly non-rigid at arm scale;
+its arm-fit residual is 0.481 Å. This is displacement, not improvement toward the
+manual model. Owner Rfree values are provenance, not recalculated here.
+
+| Drawing arm | Diagnostic rotation | Centroid shift, Å | Final RMSD before/after fit, Å | Paired-only residual, Å |
+| --- | ---: | ---: | ---: | ---: |
+| 2 | 6.73° | 0.52 | 3.80 / 3.59 | 3.48 |
+| 4 | 6.42° | 0.93 | 3.42 / 2.92 | 2.86 |
+| 6 | 10.64° | 0.74 | 3.21 / 2.45 | 2.33 |
+
+**Coherent motion crosses real strands.** Strand 1 crosses arms 6→2 at design 7→8;
+strand 3 crosses 2→4 at 7→8; strand 5 crosses 4→6 at 7→8. Central strand 7 traverses
+arms 4→2→6→4, with transitions 5→6, 13→14, 22→23. These six transitions are physically
+bonded in both models. Their final O3′–P distances are 1.603–1.613 Å in the rebuilt
+model. Applying the diagnostic arm fits independently would yield, in that order,
+**1.78, 1.99, 2.04, 3.55, 2.68, 1.47 Å**. Endpoint motions differ by 2.29–3.12 Å across
+those seams. None of these transformed coordinates is exported or adopted.
+The central nick is 26→1 in the rebuilt model (G26/G1) but 9→10 in the manual
+model (F126/F101); both first residues lack P and both last residues retain O3′.
+Sequence reindexing for comparison does not authorize changing either nick.
+
+**Decision and next control.** Rigid-arm repositioning alone is insufficient for
+this control and risks damaging crossovers. Propose one coupled low-order
+bend/twist trial, driven by work observations and current restraints, with shared
+movable junction windows rather than independent rigid-body seams. Preserve all
+real bonds, base identities and actual terminal chemistry. First qualify this
+mapped motion with source-owned limits and complete junction geometry; the current
+local attachment/recovery tools do not yet establish a whole-triangle constructor.
+Use a matched ordinary-refinement sibling, identical observations/restraints and
+recovery budget, original Free-R membership withheld from optimization/selection,
+and no manual-reference displacement as a proposal direction. Compare recovered
+work fit, held-out fit, per-arm density, local contacts, stacking and packing.
+Retain the baseline on failed construction/chemistry and require scientific review.
+Rowan owns any native trial. W386 remains parked; no S04–S06 completion is claimed.
+
+**Evidence and verification.** The one-shot command was:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w387_arm_decomposition.py /private/tmp/birch-dec03.HES21dn3/compare899 /private/tmp/naprep-evening.zWjcUyEh
+```
+
+The Python 3.12/NumPy 2.5.5/Gemmi 0.7.5 observer passes two analytic controls and
+10,403 math/identity/hash assertions (mostly per-atom uniqueness checks, **not**
+10,403 independent tests). Source bytes remain unchanged. The original shared-frame
+input RMSD reproduces exactly. `analysis.json` records anchored source paths/hashes,
+method hash, complete mappings, per-arm numbers, counterfactual distances and limits.
+A separate durable-delivery readback authenticates all 15 members of Rowan's
+`refinement-comparison/replay.zip`, nine corresponding model/drawing/audit/receipt
+bindings and all eight original chemistry fields in `measurements.json`.
+`delivery-bindings.json` pins the archive and relative member/file mappings beneath
+the GitHub anchor. Both final PDBs match the originally analysed bytes exactly.
+Prior-review `crystal-poses.json` and `measured-geometry.json` remain separately
+pinned at Drawing899; the one-shot observer is not claimed portable after those
+historical inputs disappear. No models/maps or unpublished scientific arrays are
+committed; only maintained docs and compact hashes are published.
+
+`E_899_ARM_DECOMPOSITION` owns the local receipts/method bindings. Public runtime,
+API, schema, dependencies and ordinary refinement remain unchanged; installation
+qualification remains ed3d24b0. Last full-tested revision remains 42a0d43f
+(15,083 tests, 18 skips, 330 subtests). No full suite or reinstall for this private
+coordinate observer/docs-only checkpoint. Full regression stays with integration.
+
+W387 documentation checks pass **8 tests**, the **16-job** structure/reference/
+synchronization audit and `git diff --check`. Exact commands from the Willow
+worktree:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src /private/tmp/linden-w349/env/bin/python scripts/audit_topostitch_roadmap.py --write
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src /private/tmp/linden-w349/env/bin/python -m pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src /private/tmp/linden-w349/env/bin/python scripts/audit_topostitch_roadmap.py --check
+git diff --check
+```

@@ -1012,6 +1012,23 @@ omit evidence and sparse 004 observations must not be treated as proof of loop
 closure, a physical nick or the space group. Native work remains parked.
 
 
+**W387 connected-model diagnostic (3 December).** The saved 8–9–9 whole-model
+comparison separates arm placement from internal shape without exporting a fitted
+model. Independent proper fits remove ~25% of final squared sugar mismatch;
+substantial mismatch remains inside the drawn-paired regions. Those fits also
+break the existing crossovers (up to 3.55 Å O3′–P). The central physical nick differs
+between the rebuilt and manual structures; do not silently recut or repair it.
+[Measurements and methods](topostitch-periodic.md#w387--separate-arm-placement-from-internal-duplex-deformation).
+
+The proposed discriminating control is one work-driven coupled bend/twist trial
+with shared junction windows, followed by matched restrained recovery against an
+ordinary-refinement sibling. Preserve six physical crossover bonds and terminal
+chemistry; use the rebuilt model and work observations to propose directions,
+never the retrospective manual-model fits. Qualifying that motion and full junction
+chemistry is a prerequisite, not a claimed current capability. Keep original
+Free-R membership withheld from optimization/selection, unchanged observations and
+matched recovery budgets. Rowan owns any new diffraction trial; W386 stays parked.
+
 Before execution, freeze the NAPrep inventory and MR Doctor placement receipts,
 then define the Pine assembly/identity contract and bounded scoring comparison.
 The machine-readable queue is `independent_leg_assembly_plan` in

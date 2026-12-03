@@ -12717,6 +12717,35 @@
           "size": 5530
         }
       ]
+    },
+    "E_899_ARM_DECOMPOSITION": {
+      "kind": "Retrospective saved-coordinate arm decomposition",
+      "date": "2026-12-03",
+      "human_update": 387,
+      "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4",
+      "reference": "docs/topostitch-periodic.md#w387--separate-arm-placement-from-internal-duplex-deformation",
+      "result": "Original common crystal origin held fixed: 126-sugar mismatch 3.5604 to 3.4849 A after owner refinement. Independent proper arm fits leave 3.0185 A at the endpoint; about 25% of squared mismatch removable. Paired-only arm residuals 2.33\u20133.48 A. Counterfactual independent transforms stretch existing crossover bonds up to 3.55 A. Two analytic fit controls, source/identity assertions and durable owner delivery bindings pass; zero native runs or models exported.",
+      "limitation": "Retrospective sugar-site diagnostic, not a physical error-energy partition, diffraction-supported motion or qualified deformation constructor. Central nick differs between the two refined structures. No new scientific adoption, public API/schema/dependency change or milestone closure. Original observer is not claimed portable.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w387-899-arm-decomposition/analysis.json",
+          "sha256": "d6c53d4e5026db9dcc515105a67cca05a34e2ad2bfd9763753d3afce65f39657",
+          "size": 308600
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w387-899-arm-decomposition/delivery-bindings.json",
+          "sha256": "2197f90b1cf48eeebbebcfa9510a27c09eb9be627f6f2bcd2e3081ff0c2635bd",
+          "size": 6453
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w387_arm_decomposition.py",
+          "sha256": "429fa29964d5579be9a154f80b148b41284acdbad14e76af79f47589aa61f777",
+          "size": 10983
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -12984,8 +13013,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 386,
-    "next": 387,
+    "current": 387,
+    "next": 388,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -15111,6 +15140,12 @@
         "title": "Compose live per-pose chemistry and trial packing with an explicit review stop",
         "state": "RECORDED",
         "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
+      },
+      {
+        "number": 387,
+        "title": "Separate arm placement from internal duplex deformation in the 8\u20139\u20139 control",
+        "state": "RECORDED",
+        "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
       }
     ]
   },
@@ -15467,6 +15502,16 @@
         }
       ]
     },
-    "crystal_frame_cross_reference": "docs/campaign-model-roadmap.md#physical-nick-as-a-register-control-2-december-clarification-planned"
+    "crystal_frame_cross_reference": "docs/campaign-model-roadmap.md#physical-nick-as-a-register-control-2-december-clarification-planned",
+    "connected_deformation_control": {
+      "status": "PROPOSED_NOT_RUN",
+      "human_update": 387,
+      "reference": "docs/topostitch-periodic.md#w387--separate-arm-placement-from-internal-duplex-deformation",
+      "evidence": "E_899_ARM_DECOMPOSITION",
+      "diagnosis": "Rigid arm placement alone leaves most labelled sugar mismatch; physical crossovers require coordinated motion.",
+      "control": "One predeclared coupled low-order bend/twist trial from the rebuilt model driven only by work observations and current chemistry, with overlapping shared junction windows, source-owned movement limits and all six real crossover bonds/terminal chemistry preserved. Compare one matched ordinary-refinement sibling; no manual-model direction or Rfree-based search.",
+      "preflight": "Qualify the actual mapped motion and full junction chemistry before native scoring; current local attachment/recovery machinery does not establish a whole-triangle constructor.",
+      "decision": "Retain unmodified baseline on failed construction/chemistry; report work target, held-out fit, per-arm density and local contacts/stacking after matched recovery. No automatic adoption; Rowan owns diffraction/refinement trial."
+    }
   }
 }
