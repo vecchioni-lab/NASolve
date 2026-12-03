@@ -198,12 +198,21 @@ last accepted state and complete restoration. All 8,069 directed pair kernels
 belong to that rejected pose. Ordinary refinement and installed code are unchanged.
 [Methods and limits](topostitch-periodic.md#w384--bind-packing-to-the-actual-refused-trial).
 
-**Next bounded decision:** qualify cumulative stacking/contact/packing criteria
-from independent chemistry/control evidence, separating inherited held defects
-from newly introduced damage. Trial-local capture is now available in this private
-observer; its presence does not define acceptable packing. Then freeze budgets and
-assess remaining selected-angle feasibility before any longer native trajectory.
-No threshold, mask or cap was widened; all owned work is stopped.
+**W385 complete — per-pose local chemistry reader, saved controls only.** The
+private callable reuses Cedar’s frozen-coordinate measurement owner and exactly
+reproduces W375/W378/W380’s 99 bonds, 160 angles, 16 chiralities and eight plane
+readouts. 119 checks pass, including a deliberately lengthened bond refusal and
+separate cumulative/step references. No new native call or proposed model.
+The live W380 caller still owns its single precomputed report; composition with
+the new reader is the next gate. [Reader scope and numerical-limit audit](topostitch-periodic.md#w385--read-local-chemistry-at-each-declared-trial-pose).
+
+**Next bounded gate:** one unchanged W380 accepted native control with the reader
+actually invoked at the trial coordinates and W384’s packing witness. Preserve
+all prior guard values, masks/caps and the exact accepted/refused evidence.
+No longer trajectory is qualified. Cumulative structural tolerances still need
+independent justification; an exploratory result must stop for explicit review
+before further work or adoption, even if its local diagnostic target is reached.
+All owned jobs are stopped; ordinary refinement and the installed API are unchanged.
 
 The **30° bend over nine pairs** is now explicitly queued behind this chemical
 recovery gate, with eight inter-pair steps, defined bend direction/measurement,

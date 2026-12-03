@@ -20970,3 +20970,79 @@ tests/test_topostitch_roadmap.py` passes 8 tests; the matching interpreter runs
 checkpoint. Installed runtime remains `ed3d24b0ffab9020e4e307fc422b82811bfac6e4`;
 last full-suite revision remains `42a0d43f40ce24fef28c75f8625c34be8f08c5d4`
 (15,083 tests, 18 skips, 330 subtests). Full regression stays with integration.
+
+
+## W385 — read local chemistry at each declared trial pose
+
+**3 December 2026; bounded private reader qualification.** Prior-work review found
+that W380 runs the current-state proposer but still requires one exact preflight
+candidate and a previously written local chemistry report. Its native qualifier
+checks motion/attachments and sugar signs; it does not itself remeasure every
+neighboring proxy/plane on an arbitrary subsequent pose. A longer loop must not
+inherit that single candidate’s chemistry approval. W379’s frozen-coordinate
+reader already supplies the needed arithmetic; no new geometry engine is needed.
+
+The private callable uses Cedar’s installed `review_fixed_coordinates` on complete
+supplied coordinate arrays with authenticated native/source order and declared
+local scope. It reports 99 bonds, 160 angles, 16 chiralities and eight paired/stack
+planes, binds coordinate/context/declaration digests, and separates the previous
+accepted pose, fixed retained-deformation baseline and original source. It neither
+reconstructs native coordinates on the host nor creates a score receipt. It checks
+finite full frames, complete bijections/counts and defined plane membership/rank.
+Existing nominal3, nonincreasing local angle sum, handedness and 0.05° per-step
+plane guards retain their values. Cumulative plane change is reported separately.
+
+**119 checks pass** against the complete saved W375, W378 and W380 local reports:
+every selected proxy scalar and plane measurement, summary and gate outcome
+reproduces exactly. An intentionally lengthened local bond refuses, as do incomplete
+or nonfinite coordinates, duplicate atom mapping, wrong local inventory, ambiguous
+or invalid plane definitions and a missing deformation reference. Inputs and watched
+source bytes stay unchanged. The refused W375 candidate still passes local
+chemistry, correctly leaving native descent as a separate requirement. W380’s
+cumulative 0.06350° change is retained while its individual step remains under
+0.05°; the reader does not silently turn the latter into a cumulative cutoff.
+No native call, optimization, new physical candidate or previously run panel is
+repeated. The deliberately distorted coordinates are an in-memory refusal control.
+
+**Independent-limit audit:** `cif_captured_geometry.review_captured_geometry`
+explicitly defines nominal deviation as a ranking aid, not a calibrated acceptance
+test. The 0.05° plane guard originates in the W370 experiment, not an independently
+validated DNA-curvature distribution. The 0.1 Å original-source cap and 0.005 Å
+per-atom step cap are experimental movement limits, not claims about tolerable
+DNA distortion; exact-attachment tolerances are numerical implementation checks.
+The existing guards remain unchanged.
+
+The [wwPDB X-ray report guide](https://west.wwpdb.org/validation/2016/XrayValidationReportHelp)
+uses |Z|>5 for inspection of standard bond/angle geometry against its reference
+values and distributions. [MolProbity’s current guide](https://molprobity.lbl.gov/help/)
+describes ≥0.4 Å all-atom overlap for clashes, with hydrogen placement/contact
+calculation and incomplete ligand coverage affecting results; it describes >4σ
+for its bond-geometry outliers. These are independent validation definitions,
+not interchangeable thresholds for captured restraint-weighted deviations or raw
+Phenix nonbonded kernels. Neither source qualifies a cumulative stacking-plane
+limit here. Sources consulted 3 December; no model was uploaded to any service.
+
+For a later exploratory trajectory, **review must be a real terminal decision**:
+stop on missing evidence or failed hard/score/restoration guard, preserving the
+previous accepted state. Stop at the declared finite budget or diagnostic target
+with an unselected review candidate. A scientist then decides whether to continue,
+change the motion under a separately declared scope, or abandon it; there is no
+automatic restart, adoption or claim of structural recovery from soft readouts.
+This planned boundary does not remove current guards. The concrete next test is
+live caller composition on one unchanged W380 control, not a longer trajectory.
+
+Validation (NASolve anchor, existing dependency environment; one-shot output):
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/linden-w366/relocated/installed:/private/tmp/linden-w354-deps:/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/lib/python3.12/site-packages /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w385_qualify_local_chemistry.py
+```
+
+`E_CALLABLE_TRIAL_LOCAL_CHEMISTRY` pins the method, reader and compact validation;
+no duplicate models or complete old chemistry arrays are saved. Public runtime,
+API/schema/dependencies and ordinary refinement remain unchanged. No reinstall
+or full-suite run is warranted for this private reader/docs checkpoint; installed
+revision remains ed3d24b0 and last full suite remains 42a0d43f (15,083 tests,
+18 skips, 330 subtests). Full regression remains with integration.
+
+W385 documentation verification: the same explicit W384 roadmap commands pass
+8 tests, audit16 jobs and a clean `git diff --check`. No public code changed.

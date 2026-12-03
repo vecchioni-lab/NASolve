@@ -875,6 +875,33 @@ acceptance rule. Numerical cumulative tolerances remain open.
 [Actual refused-trial packing](topostitch-periodic.md#w384--bind-packing-to-the-actual-refused-trial).
 [Accepted/refused comparison](topostitch-periodic.md#w383--distinguish-local-deterioration-from-distance-to-the-original-model).
 
+**W385 prerequisite:** the private frozen-context chemistry reader can now be
+called on complete supplied frames. Saved accepted and refused controls reproduce
+exactly. It measures the trial rather than copying a report from a prechecked
+candidate, and retains both per-step and cumulative plane changes. Live native
+caller composition remains unqualified. Motion caps/attachments, crystal contacts,
+native score and packing remain separate owners.
+
+The existing nominal3 and 0.05° per-step rules remain **experimental guards**.
+Nominal deviation here is the distance from a captured target times the square
+root of its restraint weight; it is not automatically a validation Z score.
+The [wwPDB X-ray validation guide](https://west.wwpdb.org/validation/2016/XrayValidationReportHelp)
+uses its own reference distributions for standard-geometry inspection.
+[MolProbity’s guide](https://molprobity.lbl.gov/help/) describes clashes using
+all-atom overlap and its hydrogen/contact machinery. Neither supplies a numerical
+limit for these native directed kernels or cumulative base-plane rotation.
+Do not import a cutoff while substituting a different measurement.
+
+A future exploratory chunk must have a **mandatory review stop**, separate from
+chemical acceptance: on a hard guard/score/restoration failure retain the previous
+accepted model; on a finite budget or diagnostic-target stop preserve the candidate
+as unselected and halt. A scientist must assess packing, contacts and intended
+curvature before explicitly continuing, redesigning the motion or abandoning it.
+Missing required observations also stop. No automatic resumption, widening of
+source limits, or promotion follows from a decreasing target. This is a planned
+caller boundary; W385 does not implement a trajectory or GUI review lifecycle.
+[Qualification and independent-limit scope](topostitch-periodic.md#w385--read-local-chemistry-at-each-declared-trial-pose).
+
 A geometry result becomes diffraction-supported only through a separate matched
 ordinary-refinement comparison using the same observations and original Free-R
 membership, complete chemical inventory and map inspection. A reduced native

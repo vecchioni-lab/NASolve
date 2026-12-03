@@ -258,7 +258,8 @@
         "W374 retains about0.100-degree progress in each selected sugar angle with all99 local bond lengths fixed. W375 reduces the earlier cost tradeoff to+0.005922 native target units but still refuses; W368 remains exact. Native/chemical/restoration evidence is scoped, not ordinary acceptance.",
         "W376\u2013W378 qualify one native-guided step that retains local bond lengths and selected-angle progress while lowering full native target1.54839. Actual accepted-state audit regression and complete restoration are separate from W377 partial evidence. No ordinary or diffraction acceptance.",
         "W379\u2013W380 qualify a private current-state proposal and its live native caller on a second accepted input. Two accepted steps retain99 local lengths and~0.20-degree selected angle progress,total native target\u22122.78939. Longer trajectory parked; no ordinary or diffraction acceptance.",
-        "W384 privately captures packing at the actual refused W375 trial: all8,069 directed kernels, exact full scored-gradient/coordinate binding,16 native gradients within cap20 and complete retained/original-state restoration. No runtime promotion or packing threshold."
+        "W384 privately captures packing at the actual refused W375 trial: all8,069 directed kernels, exact full scored-gradient/coordinate binding,16 native gradients within cap20 and complete retained/original-state restoration. No runtime promotion or packing threshold.",
+        "W385 private callable reproduces three saved local-chemistry reports exactly:99 bonds,160 angles,16 chiralities,eight planes;119 checks,including a deliberate local-bond refusal and cumulative/per-step distinction. No live composition or new native calls."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -266,7 +267,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "W384 closes actual refused-trial packing capture. Before a longer trial, justify cumulative stacking/contact/packing criteria from independent chemistry/control evidence, classify inherited held defects and freeze budgets; then assess remaining selected-angle feasibility. No automatic mask/cap expansion or new native trajectory.",
+      "next_action": "Compose W385 per-pose local chemistry and W384 trial-local packing with one unchanged W380 native accepted control. Keep existing guards and exact source/scored-state owners. No longer trajectory until budgets and explicit structural review/acceptance boundaries are frozen.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -429,14 +430,15 @@
         "E_LIVE_CURRENT_STATE_NATIVE_RECOVERY",
         "E_SUSTAINED_RECOVERY_SAVED_STATE_PLAN",
         "E_SAVED_ACCEPTED_REFUSED_STOP_REVIEW",
-        "E_ACTUAL_REFUSED_TRIAL_PACKING"
+        "E_ACTUAL_REFUSED_TRIAL_PACKING",
+        "E_CALLABLE_TRIAL_LOCAL_CHEMISTRY"
       ],
       "last_audit": {
         "date": "2026-12-03",
-        "human_update": 384,
+        "human_update": 385,
         "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4",
         "reviewer": "Linden, coordinated with Rowan",
-        "scope": "67 saved controls, one complete Phenix2.2.1-6174 observation and76 cold checks bind the refused trial packing to exact actual coordinates/full scored gradient and verify restoration. S04 remains partial; no new scientific acceptance threshold."
+        "scope": "119 saved checks qualify per-pose frozen chemistry readback and identify the remaining live caller boundary. Numerical experimental guards are not independently calibrated DNA validation thresholds; no new native calls."
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -497,6 +499,16 @@
           "directed_pairs": 8069,
           "decision": "Exact refused-trial capture is available in the private observation adapter; old retained-endpoint evidence remains inadmissible for that trial.",
           "limitation": "No calibrated packing/stacking/contact threshold, longer recovery trajectory or diffraction support. Original and retained models remain unchanged."
+        },
+        "per_trial_local_chemistry": {
+          "human_update": 385,
+          "reference": "docs/topostitch-periodic.md#w385--read-local-chemistry-at-each-declared-trial-pose",
+          "checks": 119,
+          "native_calls": 0,
+          "status": "SAVED_CONTROLS_PASS_LIVE_COMPOSITION_PENDING",
+          "scope": "Reuse fixed-coordinate owner; complete local proxy/plane measurements and previous/deformation-baseline/source roles.",
+          "stop_decision": "Future bounded exploration must end unselected for explicit scientific review, including at diagnostic target or budget. Missing observations, hard guard, score/replay or restoration failure stop without replacing prior accepted state.",
+          "numeric_limit_authority": "Original caps, finite arithmetic tolerances, nominal3 and per-step0.05deg are declared experiment/implementation guards; none is a new calibrated cumulative DNA-quality limit."
         }
       }
     },
@@ -12609,6 +12621,35 @@
           "size": 4993
         }
       ]
+    },
+    "E_CALLABLE_TRIAL_LOCAL_CHEMISTRY": {
+      "kind": "Private per-pose frozen local chemistry reader",
+      "date": "2026-12-03",
+      "human_update": 385,
+      "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4",
+      "reference": "docs/topostitch-periodic.md#w385--read-local-chemistry-at-each-declared-trial-pose",
+      "result": "119 checks exactly replay W375/W378/W380 local chemistry and planes; an intentionally lengthened local bond refuses. W375 local pass remains separate from native refusal. No new native scoring or proposal.",
+      "limitation": "Private callable only; live native composition remains pending. No independent cumulative packing/contact/stacking acceptance cutoff or diffraction support.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w385-callable-local-chemistry/validation.json",
+          "sha256": "532ab5e1b7971a1739cf4038111b2f20d143880588618de9a889ab2ed2116527",
+          "size": 37073
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w385_local_chemistry.py",
+          "sha256": "83c772531347d66f9cd2a3e201426c5d5c2b719e7b84f34c5f4ac196344a4cc5",
+          "size": 8356
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w385_qualify_local_chemistry.py",
+          "sha256": "e11bbada63e7d0bdf1a3510eba6afa24bd72cd084fb0fd48b926f68a07b92c61",
+          "size": 9038
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -12876,8 +12917,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 384,
-    "next": 385,
+    "current": 385,
+    "next": 386,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -14989,6 +15030,12 @@
       {
         "number": 384,
         "title": "Bind native packing to the actual refused trial and preserve retained state",
+        "state": "RECORDED",
+        "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
+      },
+      {
+        "number": 385,
+        "title": "Read local chemistry at each trial pose with separate reference roles",
         "state": "RECORDED",
         "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
       }

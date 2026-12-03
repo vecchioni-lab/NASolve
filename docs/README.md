@@ -12,6 +12,10 @@ to check support for a particular modification. [Chemistry capability table](cif
 
 ## What's current?
 
+- **W385 per-pose chemistry reader:** 119 saved-control checks reproduce local
+  bonds, angles, chirality and stacking without inheriting another pose’s report.
+  Live caller composition remains next. [Scope and stop decisions](topostitch-periodic.md#w385--read-local-chemistry-at-each-declared-trial-pose).
+
 - **W384 actual-trial packing:** a fresh refused move now has its own complete
   pair evidence, with exact coordinates/gradient binding and unchanged retained
   model. 67 saved controls and 76 cold checks; no new acceptance threshold.
