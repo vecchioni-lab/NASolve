@@ -17,8 +17,9 @@ from .run_context import artifact_reference
 
 def add_pre_mr_parser(subparsers):
     parser = subparsers.add_parser(
-        "pre-mr", help="prepare DNA search models and diffraction trials before AutoMR"
+        "premr", aliases=["pre-mr"], help="prepare DNA search models and diffraction trials before AutoMR"
     )
+    parser.set_defaults(command="premr")
     actions = parser.add_subparsers(dest="pre_mr_action", required=True)
     verify = actions.add_parser(
         "verify", help="recheck frozen search inputs and the portable Phaser parameters"
@@ -390,7 +391,7 @@ def pre_mr_command(args) -> int:
             source_files=sources,
         )
     except (RuntimeError, OSError, ValueError, subprocess.SubprocessError) as exc:
-        print(f"Could not prepare the pre-MR search: {exc}", file=sys.stderr)
+        print(f"Could not prepare the PreMR search: {exc}", file=sys.stderr)
         return 2
     print(
         f"Prepared {len(result['bodies'])} search bodies for "

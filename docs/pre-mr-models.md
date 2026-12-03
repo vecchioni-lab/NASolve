@@ -1,12 +1,12 @@
-# Prepare a model for molecular replacement
+# PreMR prepares a model for molecular replacement
 
-On the [Birch development branch](https://github.com/vecchioni-lab/NASolve/tree/birch), the `nasolve pre-mr` command prepares an experiment for Phaser. It counts the physical target strands to estimate the scattering in the asymmetric unit. The search can use a whole predicted molecule, one duplex or several independently moving bodies. Each body is searched once, in the specified order. A search packet starts unplaced.
+On the [Birch development branch](https://github.com/vecchioni-lab/NASolve/tree/birch), the `nasolve premr` command prepares an experiment for Phaser. It counts the physical target strands to estimate the scattering in the asymmetric unit. The search can use a whole predicted molecule, one duplex or several independently moving bodies. Each body is searched once, in the specified order. A search packet starts unplaced. The earlier command spelling `nasolve pre-mr` remains an alias.
 
 | What do you have? | What to run |
 | --- | --- |
 | A standard frame and an existing NASolve recipe | Use the ordinary `nasolve automr DATASET` workflow. |
-| A drawing for AlphaFold | Use NAPrep to prepare the Server or local AF3 request and import the returned prediction. Supply the checked prediction folder to `pre-mr prepare --naprep-handoff`. |
-| A sequence and an experimental pairing design | Use `pre-mr parts` to build a reusable library, then select the intended duplexes with `pre-mr prepare --parts`. |
+| A drawing for AlphaFold | Use NAPrep to prepare the Server or local AF3 request and import the returned prediction. Supply the checked prediction folder to `premr prepare --naprep-handoff`. |
+| A sequence and an experimental pairing design | Use `premr parts` to build a reusable library, then select the intended duplexes with `premr prepare --parts`. |
 | A search PDB from a collaborator or a measured scaffold | Supply `--model MODEL.pdb` and `--target-sequences TARGET.txt`. Repeat `--model` only for bodies to place together. |
 | Several competing hypotheses | Make a separate packet for each using the same work reflections and complete target. This preserves each candidate and its search order. |
 
@@ -15,21 +15,21 @@ On the [Birch development branch](https://github.com/vecchioni-lab/NASolve/tree/
 Install this branch's tested source revision in a fresh Python environment if you want the experimental commands. The topology extra supplies Gemmi.
 
 ```sh
-python -m pip install 'NASolve[topology] @ git+https://github.com/vecchioni-lab/NASolve.git@15defebd6f6f319331463973b01c4fd14aac759c'
+python -m pip install 'NASolve[topology] @ git+https://github.com/vecchioni-lab/NASolve.git@birch'
 ```
 
 The [NAPrep release](https://github.com/kjw378/NAPrep/releases/tag/v0.2.1) can run in its own Python environment. Its checked prediction folder contains `nasolve.txt`, the target sequences, the prepared PDB and the original prediction receipt.
 
 ```sh
-nasolve pre-mr prepare --naprep-handoff PREDICTION_FOLDER --work-mtz work.mtz --out predicted-trial
-nasolve pre-mr verify predicted-trial
+nasolve premr prepare --naprep-handoff PREDICTION_FOLDER --work-mtz work.mtz --out predicted-trial
+nasolve premr verify predicted-trial
 ```
 
 For an explicit input model use the following form.
 
 ```sh
-nasolve pre-mr prepare --target-sequences target.txt --model duplex.pdb --work-mtz work.mtz --out duplex-trial
-nasolve pre-mr verify duplex-trial
+nasolve premr prepare --target-sequences target.txt --model duplex.pdb --work-mtz work.mtz --out duplex-trial
+nasolve premr verify duplex-trial
 (cd duplex-trial && phenix.phaser phaser.eff)
 ```
 
@@ -62,8 +62,8 @@ For two complementary four-base strands A and B, write a JSON card of this form.
 ```
 
 ```sh
-nasolve pre-mr parts --target-sequences target.txt --layout layout.json --out parts-library
-nasolve pre-mr prepare --parts parts-library --body body_001 --work-mtz work.mtz --out one-body-trial
+nasolve premr parts --target-sequences target.txt --layout layout.json --out parts-library
+nasolve premr prepare --parts parts-library --body body_001 --work-mtz work.mtz --out one-body-trial
 ```
 
 Coot builds right-handed canonical B-DNA templates. NASolve assigns the requested heavy atoms to physical residues, keeps sequence positions, and gives every body distinct search-chain labels. Only the true hydroxyl 5′ ends lose their phosphate. At a strand crossing the receiving body retains P, OP1 and OP2. The library records the two bodies and the O3′ and P atoms that must join after placement. Distances between different unplaced bodies carry no structural meaning. Inside each continuous segment the constructor checks for a plausible O3′–P separation. Each source body is reusable across datasets. A prepared search copies only the chosen coordinates, its compact source records and the inputs needed to replay that search.
@@ -88,8 +88,8 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -m pytest -q -p no:cacheprovider
 python scripts/run_tests.py smoke
 ```
 
-The first command passed 31 tests and 12 subtests. The smoke profile passed 165 tests and eight subtests. Separate wheel installation passed the 11 pre-MR tests and `pip check`. The installed reader verified one-body, three-body and returned-prediction packets after moving the source folders and all three packets off their original paths. All three duplex PDBs, the work MTZ and the search parameters in the relocated three-body packet matched the files supplied to native Phaser byte for byte.
+The first command passed 31 tests and 12 subtests. The smoke profile passed 165 tests and eight subtests. Separate wheel installation passed the 11 PreMR tests and `pip check`. The installed reader verified one-body, three-body and returned-prediction packets after moving the source folders and all three packets off their original paths. All three duplex PDBs, the work MTZ and the search parameters in the relocated three-body packet matched the files supplied to native Phaser byte for byte.
 
-The full suite also exposed an existing environment difference. With the older installed NARestraints 1.1.3, the unfiltered branch run returned 13,534 passes, 321 passing subtests, two skips, 17 failures and 11 fixture errors. Those same 28 sugar-chemistry and pyrimidine checks reproduced on clean main `bbe2cc60`. With the released NARestraints 1.1.4 wheel, all 28 passed on the pre-MR branch. The previous unfiltered result on the Cedar runtime integrated into main was recorded at `199f49d8cf971c309cc0fd2051a3da418ff65ec4`.
+The full suite also exposed an existing environment difference. With the older installed NARestraints 1.1.3, the unfiltered branch run returned 13,534 passes, 321 passing subtests, two skips, 17 failures and 11 fixture errors. Those same 28 sugar-chemistry and pyrimidine checks reproduced on clean main `bbe2cc60`. With the released NARestraints 1.1.4 wheel, all 28 passed on the Birch branch. The previous unfiltered result on the Cedar runtime integrated into main was recorded at `199f49d8cf971c309cc0fd2051a3da418ff65ec4`.
 
 **Unfiltered run with NARestraints 1.1.4.** The branch runtime passed all 13,562 collected tests that ran and 321 subtests. Two opt-in native modules were skipped. The command was `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src PYTEST_ADDOPTS= OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m pytest -q -n 8 --dist=loadfile -p no:cacheprovider` in an isolated environment with Gemmi 0.7.5 and pytest-xdist 3.8.0. The scientific controls above separately ran real Coot and Phaser.

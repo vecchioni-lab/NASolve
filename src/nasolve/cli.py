@@ -2901,7 +2901,7 @@ def main(argv: list[str] | None = None) -> int:
         return _campaign(args)
     if args.command == "check":
         return _check(args.phenix_root, offline=args.offline)
-    if args.command == "pre-mr":
+    if args.command == "premr":
         from .pre_mr import pre_mr_command
         return pre_mr_command(args)
     if args.command == "automr":

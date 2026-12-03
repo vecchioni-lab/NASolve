@@ -6,6 +6,13 @@ import pytest
 from nasolve.cli import main
 
 
+@pytest.mark.parametrize("spelling", ["premr", "pre-mr"])
+def test_premr_spellings_dispatch_to_the_same_action(tmp_path, spelling, capsys):
+    packet = tmp_path / "missing"
+    assert main([spelling, "verify", str(packet)]) == 2
+    assert "missing" in capsys.readouterr().err
+
+
 def work_mtz(path, extra=False):
     gemmi = pytest.importorskip("gemmi")
     np = pytest.importorskip("numpy")
