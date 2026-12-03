@@ -1352,7 +1352,7 @@ for interruption handling, explicit retries and live-test commands, and
 
 ## Project presets and model providers
 
-PreMR can prepare and run numbered Phaser searches from a returned AlphaFold model, a measured neighbour trimmed and resequenced to the target, an explicit PDB, or independent duplexes. The composition comes from the physical target strands even when only one arm is searched. PreMR can use the original Free R flags to keep withheld reflections out of molecular replacement. [Choose a PreMR model](docs/pre-mr-models.md).
+PreMR can prepare and run numbered Phaser searches from a returned AlphaFold model, a measured neighbour trimmed and resequenced to the target, an explicit PDB, or independent duplexes. The composition comes from the physical target strands even when only one arm is searched. PreMR can exclude the original Free R set and report where each labelled input duplex sits in a chosen Phaser model. [Choose a PreMR model](docs/pre-mr-models.md).
 
 The versioned `5w6w` planning preset describes the standard W workflow.
 Prepared nonstandard members explicitly override the W AutoMR layer while using

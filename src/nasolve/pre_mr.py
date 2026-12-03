@@ -32,6 +32,12 @@ def add_pre_mr_parser(subparsers):
     run.add_argument("packet", type=Path)
     run.add_argument("--phenix-root", type=Path, help="use this Phenix installation")
     run.add_argument("--timeout", type=float, metavar="SECONDS", help="optional wall-clock limit for this search")
+    pose = actions.add_parser("pose", help="measure where each submitted body sits in a written Phaser placement")
+    pose.add_argument("packet", type=Path)
+    pose.add_argument("--run", type=int, required=True, help="numbered native search")
+    pose.add_argument("--rank", type=int, required=True, help="written native model and map to inspect")
+    pose.add_argument("--observed-mtz", type=Path, help="also replay the original work and Free R assignments")
+    pose.add_argument("--out", type=Path, help="write the placement measurements to a new JSON file")
     layout = actions.add_parser("layout", help="map a drawing's base pairs to the physical strands")
     layout.add_argument("--drawing", required=True, type=Path, help="pair register from naprep pairs")
     layout.add_argument("--target-sequences", required=True, type=Path, help="as-used 5′→3′ strands")
@@ -413,6 +419,21 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
 
 def pre_mr_command(args) -> int:
     try:
+        if args.pre_mr_action == "pose":
+            from .pre_mr_pose import read_pose, write_pose
+
+            result = read_pose(args.packet, args.run, args.rank, observed_mtz=args.observed_mtz)
+            if args.out is not None:
+                write_pose(args.out, result, args.packet)
+            print(f"PreMR run {args.run}, rank {args.rank}, {result['map_frame']['space_group']}.")
+            for body in result["bodies"]:
+                print(f"  {body['id']}: matched {body['matched_heavy_atoms']} heavy atoms, "
+                      f"maximum rigid-placement difference {body['max_error_A']:.4f} Å.")
+            if result["unplaced_bodies"]:
+                print("Unplaced search bodies: " + ", ".join(result["unplaced_bodies"]))
+            if args.out is not None:
+                print(f"Placement measurements: {args.out}")
+            return 0
         if args.pre_mr_action == "run":
             from .pre_mr_placements import run_search, print_result
 

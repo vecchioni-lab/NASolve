@@ -37,6 +37,13 @@
       "result": "Rechecks that each retained model, map, score and transformation belongs to its original search and rank. Returns the recorded scientific or review status.",
       "guide": "docs/pre-mr-models.md#keep-alternative-phaser-orientations"
     },
+    "pre_mr_placement_pose": {
+      "mode": "inspection",
+      "availability": "Birch development branch",
+      "argv": ["nasolve", "premr", "pose", "PREPARED_TRIAL", "--run", "1", "--rank", "1", "--out", "chosen-pose.json"],
+      "result": "Measures each named input body against the written model in its map frame. Retains original work-set evidence and as-written endpoint positions for declared inter-body strand crossings. Ordinary downstream refinement requires a separate solve checkpoint.",
+      "guide": "docs/pre-mr-models.md#measure-a-written-placement"
+    },
     "pre_mr_measured_scaffold": {
       "mode": "preparation",
       "availability": "Birch development branch",

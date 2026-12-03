@@ -60,6 +60,22 @@ In a nearly symmetric crystal a lower-ranked placement can put the physical nick
 
 Use `--phenix-root PATH` to select an installation or `--timeout SECONDS` to bound the run. The native job uses one CPU. An interrupted, failed or time-limited attempt keeps its directory. `premr verify PACKET --run N` rechecks the returned evidence and reproduces its recorded outcome even after moving the packet. A physical nick assignment needs strand identity, packing and matched refinement as well as a search score.
 
+#### Measure a written placement
+
+Choose a numbered run and a native rank. The following command writes a small measurement file beside the search packet. The PDB, map and original input bodies stay in the packet.
+
+```sh
+nasolve premr pose flagged-trial --run 1 --rank 2 --out chosen-pose.json
+```
+
+PreMR matches labelled heavy atoms across the source and placed PDBs. It fits a proper Cartesian rotation and translation for each reported body and checks every atom to 0.002 Å, an allowance for PDB rounding. It also applies Phaser’s printed Euler angles and fractional translation in the actual map cell. The precision of those printed numbers sets a separate error bound. A relabelled, deformed, ambiguously owned or missing body needs review. No crystal origin is adjusted during this check.
+
+For drawing-built parts the report carries the physical strand, library body and file chain for each declared O3′–P crossing. It measures the two positions as written. If a body was omitted or unplaced, its endpoint has no measured coordinate. A large distance can indicate a crystal-image choice or an incompatible arrangement. Pine/Willow tests whether one consistent set of images can satisfy the intended connections. A successful fit of the input bodies to their own Phaser coordinates establishes where they were placed.
+
+The pose record `nasolve.pre-mr-pose/1` uses paths relative to the search packet and checksums for the setup, numbered result, coordinates, map, work MTZ and source records. `--observed-mtz` also rechecks original Free R assignment when the packet was prepared from labelled observations. Ordinary PostMR and AutoRefine still require their own solve history. In particular, ordinary AutoRefine currently assumes test bin zero. Carrying a different original bin into that workflow needs an explicit handoff.
+
+Phaser 2.9 can wrap one solution’s score history onto another line, and can limit how many additional ranks it describes. The reader checks the final scores against the PDB and checks the announced numbers of written and printed ranks. It records any unprinted range without assigning it scores or coordinates. New numbered results use `nasolve.pre-mr-placements/2`. When a version-1 result changes interpretation, the reader first reproduces the old result from the preserved files, then reports both the historical status and the updated evidence. The original file stays immutable.
+
 ### Build from a measured neighbour
 
 Start with the experimental 5′→3′ sequence of each physical strand and a coordinate mmCIF. Give one forward source span per target strand. Use the mmCIF `label_asym_id` and `label_seq_id`. In this example the five bases of target A occupy measured positions 4–8 of strand X, and the five bases of B occupy positions 2–6 of Y.
@@ -126,6 +142,10 @@ A seven-strand 8–9–9 model assembled from duplexes and the manually solved c
 
 
 ### Validation and handoff
+
+The installed pose reader reopened ten previously written placements. Four were from the calculated 14-bp duplex, five from the two 9ZYW searches, and one from a real three-duplex 8–9–9 search. Across the twelve body placements, each input heavy atom agreed with the measured rigid transformation to within 0.00084 Å. The rounded native transformations differed by up to 0.102 Å. The three-duplex control placed all 2,562 heavy atoms, with all 2,196 original work reflections present. Its six O3′–P crossings measured 40.1–46.6 Å in the written image. Its TFZ of 10.3 and LLG of 157 describe the placement search. The log reports eighteen solutions, writes one model/map pair, and prints individual summaries for nine more. The first pass incorrectly read an intermediate TFZ of 8.7 and LLG of 121. The saved native model and log supplied the final values without a new search. The PreMR, Phaser and guide tests passed 104 tests and 12 subtests. The smoke profile passed 165 tests and eight subtests. The published prediction and measured-neighbour comparisons used the original archived search bodies and returned files.
+
+The original-flag runtime at `60764161dab5509990832b8216c9b82fbe374c33` passed the unfiltered suite with 13,619 tests and 321 subtests in 13 minutes 31 seconds. Two opt-in native modules were skipped. It used the command and released NARestraints 1.1.4 environment documented below.
 
 For 9ZYW the installed selector read 1,201 measured amplitudes from the original 1,749-row STARANISO MTZ. It submitted 1,149, withheld 52 in the original test bin and counted 548 rows without a measured mean amplitude. All 1,201 measurements and flag assignments agreed with the processing CIF to its printed precision. Every submitted Miller index, amplitude and sigma exactly matched both earlier native searches, one with an AlphaFold model and one with a measured neighbour. The installed reader repeated this selection after moving both source and packet. This check uses saved Phaser runs. The matched 8–9–9 experiment also used a historical status mask and a setting change, which this direct flag selection does not reproduce.
 

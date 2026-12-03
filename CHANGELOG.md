@@ -8,6 +8,8 @@ repository history.
 
 ## [Unreleased]
 
+- On Birch, `premr pose PACKET --run N --rank K` measures the rigid placement of each named input body in a written Phaser model. Duplex libraries retain the physical strand labels and O3′–P crossover positions. The ranked reader now follows continued score lines and records Phaser’s declared limit on individually printed alternatives. Existing numbered searches can be rechecked in place.
+
 - On Birch, `premr prepare --observed-mtz` selects molecular-replacement data using the experiment's original Free R flags. A relocated packet can be checked again against that file through `premr verify --observed-mtz`.
 
 - On Birch, `nasolve premr run` retains each placed Phaser model with its own map, score and crystal frame in a numbered search. `prepare --keep-placements N` requests alternatives. `verify PACKET --run N` rechecks them after relocation, including the distinction between written models and additional scored orientations.

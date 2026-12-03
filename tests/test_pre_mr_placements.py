@@ -40,6 +40,10 @@ if mode == "empty":
     print("EXIT STATUS: SUCCESS")
     sys.exit(0)
 print("Version: 2.9.0")
+cap_cases = ("cap", "cap-missing-rank", "cap-wrong", "cap-unannounced")
+if mode in cap_cases:
+    print("** There were 6 solutions")
+    print("** Pdb and/or Mtz files have been written with results for 2 of these solutions")
 if mode in ("limited", "wrong-count"):
     print("** There were 3 solutions")
     written = 2 if mode == "limited" else 3
@@ -54,6 +58,17 @@ for rank in (1, 2):
     pdb.write_text(f"REMARK  {score}\\nREMARK ENSEMBLE {pose}\\n"
                    "CRYST1   30.000   31.000   32.000  90.00  90.00  90.00 P 1           1\\n"
                    +base.read_text())
+    if mode in ("rigid", "wrapped"):
+        import math
+        z = math.radians(45 * rank)
+        lines = []
+        for line in pdb.read_text().splitlines(keepends=True):
+            if line.startswith("ATOM  "):
+                x, y = float(line[30:38]), float(line[38:46])
+                line = (line[:30] + f"{math.cos(z)*x - math.sin(z)*y + tx*30:8.3f}"
+                        + f"{math.sin(z)*x + math.cos(z)*y:8.3f}" + line[46:])
+            lines.append(line)
+        pdb.write_text("".join(lines))
     table = gemmi.read_mtz_file(str(root/"inputs/work.mtz"))
     if mode == "other-data" and rank == 1:
         table.column_with_label("F").array[0] += 0.1
@@ -71,12 +86,28 @@ for rank in (1, 2):
     print(f"** Solution #{rank} written to PDB file:  {pdb.name}")
     print(f"** Solution #{rank} written to MTZ file:  {mtz.name}")
     print(f"   Solution #{rank} annotation (history):")
-    print("   SOLU SET " + score)
+    if mode == "wrapped":
+        print("   SOLU SET RFZ=4 TFZ=4 LLG=12 TFZ==4.1")
+        print("    PAK=2 " + score)
+    else:
+        print("   SOLU SET " + score)
     print("   SOLU SPAC P 1")
+    if mode == "wrapped":
+        print("    LLG=999 TFZ==99")
     if mode == "swapped" and rank == 1:
         pose = pose.replace("45.00", "90.00")
     print("   SOLU 6DIM ENSE "+pose+" BFAC 0")
     print()
+if mode in cap_cases:
+    if mode != "cap-unannounced":
+        limit = 3 if mode == "cap-wrong" else 2
+        print(f"   Annotation shown below for a maximum of a further {limit} solutions")
+    for index in (3, 5 if mode == "cap-missing-rank" else 4):
+        print(f"   Solution #{index} annotation (history):")
+        print("   SOLU SET RFZ=4 TFZ=* LLG=23 TFZ==4.6")
+        print("   SOLU SPAC P 1")
+        print("   SOLU 6DIM ENSE body_001 EULER 30.0 0.0 0.0 FRAC 0.21 0.00 0.00 BFAC 0")
+        print()
 if mode in ("limited", "wrong-count"):
     print("   Solution #3 annotation (history):")
     print("   SOLU SET RFZ=4 TFZ=* LLG=23 TFZ==4.6")
@@ -171,6 +202,7 @@ def test_unwritten_alternative_has_only_the_native_summary(tmp_path, monkeypatch
     assert summary["poses"][0]["fractional_translation"] == [0.21, 0.0, 0.0]
     assert "model" not in summary and "map" not in summary
     assert main(["premr", "verify", str(packet), "--run", "1"]) == 0
+    assert main(["premr", "pose", str(packet), "--run", "1", "--rank", "3"]) == 2
 
 
 @pytest.mark.parametrize("mode", ["wrong-count", "empty-map", "damaged-model", "other-frame"])
@@ -202,3 +234,22 @@ def test_symmetry_equivalent_observations_are_held_before_native(tmp_path):
     prepare_search(target, 1, [model(tmp_path/"body.pdb")], source, packet)
     assert main(["premr", "run", str(packet)]) == 2
     assert not (packet/"searches").exists()
+
+
+@pytest.mark.parametrize("mode", ["cap", "cap-missing-rank", "cap-wrong", "cap-unannounced"])
+def test_native_history_print_cap_needs_the_announced_contiguous_prefix(tmp_path, monkeypatch, mode):
+    from nasolve.pre_mr_placements import read_result
+    from nasolve.pre_mr_pose import read_pose
+
+    packet = prepared(tmp_path, keep=2)
+    install_test_launcher(tmp_path, monkeypatch, mode)
+    assert main(["premr", "run", str(packet)]) == (0 if mode == "cap" else 3)
+    result = read_result(packet, 1)
+    if mode == "cap":
+        assert result["unprinted_ranks"] == {"first": 5, "last": 6, "count": 2}
+        assert [r["rank"] for r in result["summary_only"]] == [3, 4]
+        assert result["native_solution_count"] == 6
+        with pytest.raises(ValueError, match="no individual"):
+            read_pose(packet, 1, 5)
+    else:
+        assert result["status"] == "OUTPUT_REVIEW" and "unprinted_ranks" not in result

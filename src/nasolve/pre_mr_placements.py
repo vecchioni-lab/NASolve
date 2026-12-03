@@ -21,6 +21,10 @@ _HISTORY = re.compile(r"Solution #([1-9]\d*) annotation \(history\):")
 _RANK_FILE = re.compile(r"PHASER\.([1-9]\d*)\.(pdb|mtz)")
 _SOLUTION_COUNT = re.compile(r"\*\* There (?:was|were) (\d+) solutions?", re.I)
 _WRITTEN_COUNT = re.compile(r"\*\* Pdb and/or Mtz files have been written with results for (\d+) of these solutions?", re.I)
+_PRINT_LIMIT = re.compile(r"Annotation shown below for a maximum of a further (\d+) solutions?", re.I)
+_ANNOTATION_CONTINUATION = re.compile(r"^(?:RFZ|TFZ|PAK|LLG)={1,2}\S+(?:\s|$)")
+_ORIGINAL_RESULT = "nasolve.pre-mr-placements/1"
+_CURRENT_RESULT = "nasolve.pre-mr-placements/2"
 
 
 def _regular(path):
@@ -74,16 +78,24 @@ def _pose(text):
     return {"ensemble": tokens[0], "euler_deg": rotation, "fractional_translation": translation}
 
 
-def _summary(log):
+def _summary(log, *, join_wrapped=True):
     """Read only Phaser's final, explicitly rank-labelled output announcements."""
     files = defaultdict(dict)
     annotations = defaultdict(list)
     transforms = defaultdict(list)
-    total_counts, written_counts = set(), set()
+    total_counts, written_counts, print_limits = set(), set(), set()
     status = version = current = None
+    set_indent = None
     with _regular(log).open(encoding="utf-8", errors="replace") as stream:
-        for line in stream:
-            line = line.strip()
+        for raw in stream:
+            line = raw.strip()
+            indent = len(raw) - len(raw.lstrip())
+            if set_indent is not None:
+                if indent > set_indent and _ANNOTATION_CONTINUATION.match(line):
+                    if join_wrapped:
+                        annotations[current][-1] += " " + line
+                    continue
+                set_indent = None
             if line.startswith("Version:") and version is None:
                 version = line.partition(":")[2].strip()
             if line.startswith("EXIT STATUS:"):
@@ -92,6 +104,8 @@ def _summary(log):
                 total_counts.add(int(count[1]))
             if count := _WRITTEN_COUNT.fullmatch(line):
                 written_counts.add(int(count[1]))
+            if limit := _PRINT_LIMIT.fullmatch(line):
+                print_limits.add((len(files), int(limit[1])))
             written = _FILE.fullmatch(line)
             if written:
                 rank, kind, name = written.groups()
@@ -104,9 +118,10 @@ def _summary(log):
             elif current is not None:
                 if line.startswith("SOLU SET "):
                     annotations[current].append(line.removeprefix("SOLU SET ").strip())
+                    set_indent = indent
                 elif line.startswith("SOLU 6DIM ENSE "):
                     transforms[current].append(line.removeprefix("SOLU 6DIM ENSE "))
-    return files, annotations, transforms, status, version, total_counts, written_counts
+    return files, annotations, transforms, status, version, total_counts, written_counts, print_limits
 
 
 def _same_pose(a, b):
@@ -227,11 +242,25 @@ def _work_values(packet, search):
     return indexed_amplitudes(table, *search["observations"]["labels"][3:5])
 
 
-def _result(packet, folder, request, search, code, timed_out, work):
+def _unprinted(total, written, ranks, output_ranks, limits):
+    """Recognise only an explicitly limited, contiguous prefix of native ranks."""
+    if len(limits) != 1 or total is None or not written:
+        return None
+    after, limit = next(iter(limits))
+    prefix = written + limit
+    if (after == written == len(output_ranks) == max(output_ranks, default=0)
+            and len(ranks) == max(ranks, default=0) == prefix and prefix < total):
+        return {"first": prefix + 1, "last": total, "count": total - prefix}
+    return None
+
+
+def _result(packet, folder, request, search, code, timed_out, work, *, schema=_CURRENT_RESULT):
     if type(code) is not int or type(timed_out) is not bool:
         raise ValueError("Invalid native return status.")
     launcher_log = _regular(folder / "launcher.log")
-    files, annotations, transforms, exit_status, version, total_counts, written_counts = _summary(launcher_log)
+    files, annotations, transforms, exit_status, version, total_counts, written_counts, limits = _summary(
+        launcher_log, join_wrapped=schema == _CURRENT_RESULT
+    )
     output_ranks = set(files)
     for path in folder.iterdir():
         if match := _RANK_FILE.fullmatch(path.name):
@@ -246,7 +275,9 @@ def _result(packet, folder, request, search, code, timed_out, work):
             summary_only.append(history)
     total = next(iter(total_counts)) if len(total_counts) == 1 else None
     written = next(iter(written_counts)) if len(written_counts) == 1 else None
-    if len(total_counts) > 1 or (total is not None and (len(ranks) != total or max(ranks, default=0) != total)):
+    unprinted = _unprinted(total, written, ranks, output_ranks, limits) if schema == _CURRENT_RESULT else None
+    if len(total_counts) > 1 or (total is not None and not unprinted
+                                 and (len(ranks) != total or max(ranks, default=0) != total)):
         problems.append("The native solution count and the ranked histories disagree.")
     if len(written_counts) > 1 or (written is not None and written != len(output_ranks)):
         problems.append("The number of ranked outputs disagrees with the native file count.")
@@ -262,11 +293,12 @@ def _result(packet, folder, request, search, code, timed_out, work):
         status = "NO_PLACEMENT"
     else:
         status = "PLACEMENTS_RECORDED"
-    return {"schema": "nasolve.pre-mr-placements/1", "run": request["run"],
+    return {"schema": schema, "run": request["run"],
             "request": _reference(folder / "request.json", packet), "phenix_version": request["phenix_version"],
             "phaser_version": version, "parameters": _reference(folder / "phaser.eff", packet),
             "log": _reference(launcher_log, packet), "return_code": code, "timed_out": timed_out,
             "native_exit_status": exit_status, "native_solution_count": total, "native_written_count": written,
+            **({"unprinted_ranks": unprinted} if unprinted else {}),
             "status": status, "problems": problems, "placements": rows, "summary_only": summary_only, "selected_rank": None}
 
 
@@ -322,7 +354,8 @@ def run_search(packet, phenix_root=None, timeout=None):
     return result
 
 
-def read_result(packet, number, *, observed_mtz=None):
+def read_numbered_search(packet, number, *, observed_mtz=None):
+    """Reopen a native run with the exact verified inputs that produced its ranks."""
     packet = Path(packet).resolve(strict=True)
     search = verify_search(packet, observed_mtz=observed_mtz)
     folder = _run_folder(packet, number)
@@ -334,16 +367,35 @@ def read_result(packet, number, *, observed_mtz=None):
             or _regular(folder / "phaser.eff").read_text(encoding="utf-8") != _parameters(search)):
         raise ValueError("The numbered run disagrees with its verified parent search or parameters.")
     saved = json.loads(_regular(folder / "result.json").read_bytes())
-    if (not isinstance(saved, dict)
-            or saved != _result(packet, folder, request, search, saved.get("return_code"), saved.get("timed_out"),
-                                _work_values(packet, search))):
-        raise ValueError("The ranked native model, map, score or original search has changed.")
-    return saved
+    if not isinstance(saved, dict) or saved.get("schema") not in (_ORIGINAL_RESULT, _CURRENT_RESULT):
+        raise ValueError("Unrecognised numbered PreMR result.")
+    inputs = (packet, folder, request, search, saved.get("return_code"), saved.get("timed_out"),
+              _work_values(packet, search))
+    current = _result(*inputs)
+    if saved == current:
+        return search, saved
+    if saved["schema"] == _ORIGINAL_RESULT:
+        if "unprinted_ranks" not in current and saved == {**current, "schema": _ORIGINAL_RESULT}:
+            return search, saved
+        # The native files and the original interpretation must both reproduce
+        # before a continued score line can revise a historical readback.
+        if saved == _result(*inputs, schema=_ORIGINAL_RESULT):
+            return search, {**current, "recorded_status": saved["status"], "recorded_schema": _ORIGINAL_RESULT}
+    raise ValueError("The ranked native model, map, score or original search has changed.")
+
+
+def read_result(packet, number, *, observed_mtz=None):
+    return read_numbered_search(packet, number, observed_mtz=observed_mtz)[1]
 
 
 def print_result(result, packet):
     print(f"PreMR run {result['run']}: {result['status']} ({len(result['placements'])} file ranks, "
           f"{len(result['summary_only'])} additional native summaries).")
+    if "recorded_status" in result:
+        print(f"  Original record: {result['recorded_status']}. Rechecked the native score and print history.")
+    if "unprinted_ranks" in result:
+        missing = result["unprinted_ranks"]
+        print(f"  Phaser counted ranks {missing['first']}–{missing['last']} without printing an individual history.")
     for issue in result["problems"]:
         print(f"  {issue}")
     for row in result["placements"]:
