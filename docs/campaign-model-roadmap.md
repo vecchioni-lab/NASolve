@@ -208,6 +208,14 @@ queue entry. It remains behind the geometric/native and matched-refinement gates
 above. The maintained machine queue is benchmark B08 in the TopoStitch roadmap;
 keep its status planned until the exact three-sibling experiment is qualified.
 
+The existing B08 physical-nick/register queue now also has the
+[W393 saved refined-contact diagnostic](topostitch-periodic.md#w393--read-declared-sticky-contacts-on-three-refined-registers).
+It reuses historical two-base end declarations, ranks the three saved placements
+differently from Rfree, and leaves two sticky edges open even in the smallest
+aggregate-distance result. This does not select a register or establish nick
+causality. Authoritative overhang/interior-pair roles and local-map review remain
+prerequisites; no new MR or refinement run was made.
+
 ## NASolve publication demonstrations
 
 **Requested by Simon, 2026-11-16; downstream planning, not completed results.**

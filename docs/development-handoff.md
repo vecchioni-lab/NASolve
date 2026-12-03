@@ -61,7 +61,17 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**Current installed runtime: `ed3d24b0ffab9020e4e307fc422b82811bfac6e4`.**
+**W393 — refined-register contact audit, parked.** The existing two-base sticky
+reader on Rowan's three matched refined 9ZYW placements gives aggregate distance
+mismatch 4.51/8.40/3.61 Å for ranks 1/2/3; rank 3 retains two unclosed sticky edges,
+while rank 1 has the best Rfree. Conditional historical end declarations and finite
+image searches provide a diagnostic, not a selected register or B08 closure.
+35 source/readback and 310 cold checks pass; no native work or runtime change.
+Next needs authoritative end/interior-pair/nick roles and local-map/contact review.
+[W393 source authority, methods and limits](topostitch-periodic.md#w393--read-declared-sticky-contacts-on-three-refined-registers).
+W392's large-bend comparison remains separately parked.
+
+**Current installed runtime: `6f910ed6083dd71ba7b2f19c372822e9c1aa85ec` (W391).**
 Explicit joins retain length as flexible endpoints and rigid-core anchors move.
 The separate recovery driver preserves the last accepted model on failure,
 requires exact scored coordinates/full gradients, and optionally limits each

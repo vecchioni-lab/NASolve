@@ -21606,3 +21606,97 @@ only after byte equality with the delivered files; all numbered scientific runs
 and the W391 installed environment remain. Rowan's new placed-duplex receipt is
 linked in the existing independent-leg queue (scope/source bindings read only),
 without duplicating that experiment or changing this checkpoint.
+
+
+## W393 — read declared sticky contacts on three refined registers
+
+**3 December 2026; saved-coordinate audit, no new native calculation.** Rowan
+supplied three actual 9ZYW placements after matched ordinary diffraction cycles.
+Prior work already contained a two-base 5′ sticky-edge reader and A–F/B–C/D–E
+partnerships. Reuse that algorithm; do not invent a contact score from the known
+answer. These are three separately obtained placements, not the canonical B08
+three cyclic starts generated from one post-first-refinement parent.
+
+Before scoring, freeze the six outer overhangs (residues 1/2 of A–F), antiparallel
+pairing (1↔2), unaligned P1 crystal frame and one shared nonidentity lattice
+translation per edge. Fourteen canonical heavy donor/acceptor distances use the
+historical uniform 2.90 Å comparison value. It is descriptive, not a chemical
+restraint target or calibrated admission threshold. The retained drawing and
+physical-strand records agree on all seven sequences; TG↔CA, GA↔TC and AA↔TT give
+unique complementary outer-end assignments. **The compact drawing does not
+independently encode the two-base overhang width or edge partners.** This audit
+is conditional on the earlier explicit declaration. It does not newly establish
+those roles from slide geometry. The central drawing path is marked closed,
+whereas these models have actual G1/G21 ends: that drawing flag does not authorize
+closing the physical nick or choosing a nick-specific partner.
+
+| Native rank | A–F distance RMS | B–C distance RMS | D–E distance RMS | All 14 contacts | Owner Rfree |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | 3.12 Å | 4.91 Å | 5.36 Å | 4.51 Å | 0.2822 |
+| 2 | 12.63 Å | 5.38 Å | 3.34 Å | 8.40 Å | 0.3327 |
+| 3 | 0.92 Å | 4.45 Å | 4.46 Å | 3.61 Å | 0.3010 |
+
+RMS columns measure deviation from 2.90 Å, not separation itself. Rank 3 has the
+smallest aggregate mismatch and the closest A–F contacts, **3.414–4.327 Å**.
+Its B–C and D–E contacts remain **6.677–8.559** and **6.866–7.634 Å**. Rank 2 is
+closest on D–E alone. Thus the historical measure supplies a register diagnostic,
+not a uniformly superior contact network or a connected structure. Its preference
+for rank 3 agrees with Rowan's retrospective labelled-register observation while
+Rfree prefers rank 1. Neither result authorizes selection. No deposited coordinate
+is loaded here; earlier retrospective results were already known, so this is not
+a blinded validation.
+
+The unchanged reader searches 27 translations around the rounded mean fractional
+contact displacement and excludes identity. Preserve every tested nonidentity
+candidate and a separate identity-distance diagnostic. Identity distances are
+64.5–74.9 Å; within this finite search, runner-up score gaps are 46.1–61.0 Å.
+These are observations, not uncertainty thresholds or proof of exhaustive search.
+Each edge shares one image; independently selected edges do not prove one globally
+consistent network. No base-plane, contact-angle, density or nick-local causality
+claim follows from this distance reader. The public TopoStitch end inspector
+already owns fuller canonical contact recipes, but requires explicit terminal and
+inner base-pair assignments; this source does not supply those authoritatively.
+Do not invent them to bypass that contract.
+
+**Evidence and validation:** 35 source/sequence/model/image readback checks; 310
+cold checks using the frozen reader and a separate Gemmi cell/atom calculation
+for every candidate distance (1e-12 Å arithmetic comparison, not scientific
+admission). Exact PDB hashes bind all three models to Rowan's cold record. All
+126 nucleotides and seven physical 5′ hydroxyl/3′ O3′ ends are retained. The common
+cell is checked. Rowan's archived native record reports identical 1,138 work/51 free
+membership, 57 pairs/119 stacks and Phenix 2.2.1; those native observations were not
+rerun here and this audit does not independently revalidate reflection masks.
+No model, refinement input, chemistry, runtime API, dependency or persisted
+runtime schema changes. No install or full-suite run is needed for this evidence
+update; last full suite remains 42a0d43f40ce24fef28c75f8625c34be8f08c5d4.
+
+Local evidence is anchored at
+`NASolve:branch-artifacts/willow/w393-refined-sticky-contacts/`: the pre-scoring
+`protocol.json`, detailed `contacts.json`, `replay.json`, owner cold record,
+three immutable PDB snapshots and `manifest.json` binding the retained historical
+reader, dependency sources and design declarations. Scientific files remain
+ignored and are excluded from Git. The small replay needs NumPy and Gemmi but
+no original experiment directory or external prediction source; its exact command
+from the NASolve anchor is:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w393_replay_contacts.py branch-artifacts/willow/w393-refined-sticky-contacts
+```
+
+The initial collector is retained as
+`NASolve:branch-artifacts/willow/runners/w393_refined_sticky_contacts.py`; its
+absolute source locations are historical collection provenance, not the replay
+contract. No general relocation qualification is claimed.
+
+**Decision:** park. B08 remains open. Next, bind authoritative overhang/interior
+pair and physical-nick declarations, then compare appropriate local maps and
+canonical contact geometry under the intended matched three-start protocol.
+Preserve the current inconclusive network, all alternatives and the disagreement
+with global fit. W392's separate large-bend result remains parked and unchanged.
+
+Documentation checks: `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src
+/private/tmp/linden-w349/env/bin/python -m pytest -q -p no:cacheprovider
+tests/test_topostitch_roadmap.py` passes **8 tests**; the same interpreter runs
+`scripts/audit_topostitch_roadmap.py --check` successfully for **16 jobs**.
+`git diff --check` passes. This is focused documentation validation, not a full
+suite or new runtime installation qualification.

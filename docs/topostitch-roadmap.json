@@ -13059,6 +13059,53 @@
           "size": 1164
         }
       ]
+    },
+    "E_REFINED_REGISTER_STICKY_READBACK": {
+      "kind": "Conditional historical sticky-end readback on three matched refined 9ZYW placements",
+      "date": "2026-12-03",
+      "human_update": 393,
+      "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
+      "reference": "docs/topostitch-periodic.md#w393--read-declared-sticky-contacts-on-three-refined-registers",
+      "result": "35 source/readback and310 cold checks. Aggregate distance RMS from historical2.90A reference: ranks1/2/3=4.508/8.395/3.613A. Rank3 has closer A-F contacts but two edges remain6.677-8.559A. No native calls or selection.",
+      "limitation": "Conditional on historical two-base overhang declaration; compact drawing binds sequences but not overhang width/partners. Finite nonidentity P1 edge images; no global network, nick causality, density/angle/plane or B08 canonical-three-start qualification. Not blinded. Runtime unchanged.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w393-refined-sticky-contacts/protocol.json",
+          "sha256": "55db1f93faab0d4a70c27c6602c42284e0276f5e67c8bf26342030ccc4740663",
+          "size": 2433
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w393-refined-sticky-contacts/contacts.json",
+          "sha256": "bfc9f1bd74ac7b5fe07ccd49504d30f6fece541831f91301da2b565e43a0958e",
+          "size": 105458
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w393-refined-sticky-contacts/replay.json",
+          "sha256": "a1b38884c155e476c9fb20390f8b6a5132fd0dc6d42c0ad4b73eba22a41d4b44",
+          "size": 10154
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w393-refined-sticky-contacts/manifest.json",
+          "sha256": "18f8f2dd67f671f8cb2a8d301cf443d5dc1ff9184fa219443c160bd123146862",
+          "size": 2538
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w393_refined_sticky_contacts.py",
+          "sha256": "149a70a4441caea26199d3206826354ae19ad3088fc3b64c433724fffe15b2ca",
+          "size": 4295
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w393_replay_contacts.py",
+          "sha256": "12622043ae796cd890669ae981b5aef3e0123b0aa2885d44de93e8668e7009f1",
+          "size": 2420
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -13149,7 +13196,7 @@
         "S07",
         "S08"
       ],
-      "remaining": "Bind chosen examples, sequences, motif/copy mapping, molecular pivot/axis and common Free-R data. User confirms available three examples suffice; third local AlphaFold source is optional follow-up. Compare independently bent 0/120/240-degree placed siblings strictly after PostMR and first refinement, with no MR rerun, fixed data and per-model maps. Retain ambiguous/duplicate/failed states; blinded known-answer and degraded-resolution controls before unresolved benchmarks. 2 December clarification: rotate the entire chemically defined molecule, including physical nicks and terminal phosphate chemistry, with an explicit proper rotation/pivot/translation in the measured cell. Baseline plus two immutable cyclic siblings receive matched native settings and relaxation; compare nick-local maps/geometry, contacts, packing and global fit, allowing indistinguishability. Separate-part reassignment and the lowest fixed-coordinate work CC/Rfree do not qualify this feature.",
+      "remaining": "Bind chosen examples, sequences, motif/copy mapping, molecular pivot/axis and common Free-R data. User confirms available three examples suffice; third local AlphaFold source is optional follow-up. Compare independently bent 0/120/240-degree placed siblings strictly after PostMR and first refinement, with no MR rerun, fixed data and per-model maps. Retain ambiguous/duplicate/failed states; blinded known-answer and degraded-resolution controls before unresolved benchmarks. 2 December clarification: rotate the entire chemically defined molecule, including physical nicks and terminal phosphate chemistry, with an explicit proper rotation/pivot/translation in the measured cell. Baseline plus two immutable cyclic siblings receive matched native settings and relaxation; compare nick-local maps/geometry, contacts, packing and global fit, allowing indistinguishability. Separate-part reassignment and the lowest fixed-coordinate work CC/Rfree do not qualify this feature. W393 reuses historical sticky declarations on three matched refined placements: rank3 has smaller aggregate contact mismatch, but two edges remain open and Rfree prefers rank1. Bind authoritative end/interior-pair/nick roles before fuller local scoring; no selection or canonical B08 closure.",
       "physical_nick_control": {
         "status": "QUEUED_NOT_IMPLEMENTED",
         "requested_date": "2026-12-02",
@@ -13234,6 +13281,14 @@
               "size": 3193
             }
           }
+        },
+        "refined_sticky_readback": {
+          "human_update": 393,
+          "status": "CONDITIONAL_SAVED_CONTACT_DIAGNOSTIC_NO_PROMOTION",
+          "reference": "docs/topostitch-periodic.md#w393--read-declared-sticky-contacts-on-three-refined-registers",
+          "evidence": "E_REFINED_REGISTER_STICKY_READBACK",
+          "native_calls": 0,
+          "next": "Authoritative overhang/interior-pair and physical-nick declarations, local-map/contact review, then canonical matched three-start comparison."
         }
       }
     },
@@ -13326,8 +13381,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 392,
-    "next": 393,
+    "current": 393,
+    "next": 394,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -15487,6 +15542,12 @@
       {
         "number": 392,
         "title": "Recover mobile interior bases with a matched pair/stack restraint control",
+        "state": "RECORDED",
+        "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec"
+      },
+      {
+        "number": 393,
+        "title": "Read declared sticky contacts on three matched refined registers",
         "state": "RECORDED",
         "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec"
       }
