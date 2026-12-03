@@ -82,144 +82,63 @@ Python 3.12 mismatch (up to 3.55e-15 Å) remains recorded, never passed by toler
 [Installed evidence](topostitch-periodic.md#w364--install-bounded-recovery-with-exact-last-state-retention) ·
 [Finite step evidence](topostitch-periodic.md#w366--cap-each-corrected-step-from-the-last-accepted-model).
 
-**Scientific reference (W363):** the 862-atom, 5W6W-derived PDU model has two
-registered crossover connections. Five bounded recovery steps retain the 5°
-epsilon gain, source sugar angle, 14 attachments, 42 rigid / 789 held atoms and
-12 sugar signs. Geometry target **6174.60 → 6173.10**, additional motion at most
-**0.004999 Å**, total original displacement **0.09899 Å**. The 21-gradient assay,
-162 cold checks and 299 chemical checks pass; three local angle proxies remain
-above nominal 3. This is geometry recovery, not convergence, density improvement
-or ordinary adoption. No final PDB or selected checkpoint is exported.
-[Structural result](topostitch-periodic.md#w363--complete-five-bounded-native-recovery-steps).
+**Scientific state — W378/W380, freshly reproduced by W386.** The 862-atom,
+5W6W-derived PDU diagnostic has two registered crystal connections, 73 mobile /
+789 held atoms, 14 exact attachments, two 21-atom rigid cores and 12 sugar signs.
+Two accepted native-guided steps improve each selected sugar angle by ~0.20° and
+the native geometry target by 2.789; maximum cumulative motion from retained W368
+is 0.007275 Å. All 99 fixed local bond lengths remain. Three angle outliers remain,
+maximum nominal deviation 3.68086. This is local geometry evidence, not density
+support, convergence, ordinary refinement or a selected deposition model.
+[Accepted-state evidence](topostitch-periodic.md#w380--receive-the-second-proposal-through-the-live-native-caller).
 
-**Fresh installed interface (W365, runtime `43f1af19`):** one Phenix step exactly
-reproduces W363's first accepted parameters, actual scored points and complete
-native evaluation (**6174.60 → 6174.25**). Four driver calls / 14 full gradients
-under 20 cap, 76 cold checks; original native/scattering/packing/reflections/source
-and selection restore. Processes are stopped. This receipt remains bound to
-43f1af19; W366's added optional arithmetic limit has its own saved-score checks,
-not a relabelled native receipt. [Fresh execution](topostitch-periodic.md#w365--observe-one-installed-recovery-step-under-native-forces).
+**Why the controls matter:** W372’s angle-only trial and W375’s bond-preserving
+trial improve selected angles but worsen the last-accepted full native target;
+both correctly retain W368. Their old endpoint-packing reports describe that
+retained model. W384 freshly supplies actual refused-trial pair evidence:
+67 saved controls, 16 full gradients, 76 cold checks and complete restoration.
+Original-source improvement alone would wrongly admit both refused trials.
+[Refusal evidence](topostitch-periodic.md#w384--bind-packing-to-the-actual-refused-trial).
 
-**W367–W369 reference:** distinct native-scoring/restoration contracts remain;
-W368's one 0.005 Å step captured 96% of the saved five-step target gain, but three
-sugar-angle outliers remained. W369 showed local angle freedom. These are
-qualified historical results, not pending work; see the numbered periodic ledger.
+**W385–W386 complete — local chemistry and packing are now checked on the actual
+trial inside the private native observer.** The callable reader exactly replays
+three saved local reports (119 checks). One unchanged W380 control in round032
+then invokes it before initial/trial scoring, measuring 99 bonds, 160 angles,
+16 chiralities and eight planes without consuming native gradients. Trial packing
+is tied to all 8,069 directed pairs and the exact scored coordinates/full gradient.
+Phenix 2.2.1-6174 uses 16 full gradients within the 20-call cap; 101 same-environment cold
+checks reproduce every score, gradient, coordinate and complete local measurement.
+Native/source/reflection/selection state restores. The run explicitly ends
+**REVIEW_REQUIRED**, with no automatic resumption or scientific promotion.
+[Live composition and exact validation](topostitch-periodic.md#w386--compose-live-local-chemistry-and-trial-packing-before-review).
 
-**W370–W372 complete — a useful refused step and a repaired private observer.**
-One angle-directed move improves all three sugar angles and passes local chemical
-checks, but the complete native target rises **6173.15 → 6174.13**. Bond strain
-increases **1.25** while angle strain decreases **0.32**. The installed driver
-retains W368 exactly. W371's private success-only wrapper failed after recording
-that refusal; its final restoration was not verified. W372 now separates the
-candidate from the retained state and freshly reproduces the refusal while
-completing restoration: **19 pure controls, 14 full native gradients, 47 cold
-checks**. Both native connections, source/reflections/packing/selection restore;
-all owned jobs stopped. No ordinary refinement or public runtime change.
-[Refusal and correction](topostitch-periodic.md#w372--finish-native-witnessing-on-a-rejected-candidate).
+**Next gate: scientific review before another move.** Local original-source,
+retained-deformation and last-accepted references are distinct. The 0.05° per-step
+plane rule is not a cumulative tolerance; accepted cumulative change is 0.06350°.
+Inherited held B7→B1 bond/angle defects cannot be repaired with this mask. Numeric
+packing/contact/stacking tolerances remain uncalibrated. The current observer still
+qualifies one fixed control, not an unrestricted recovery loop. A next exploratory
+step needs explicit scope/budgets and a terminal review decision; do not turn a
+score decrease into automatic structural acceptance or widen masks/caps.
+[Stop and acceptance plan](topostitch.md#sustained-local-recovery-gate-planned).
+All owned jobs are stopped at the agreed review boundary; no further native run
+is queued.
 
-**W373 complete — internal bond preservation still leaves angle freedom.**
-The 99 local bonds have 27 responsive internal lengths; the other 72 are fixed
-by held sites, rigid cores or the existing fourteen attachments. Holding those
-27 plus epsilon/donor angle leaves **62 local motion directions** and three
-independent selected angle responses. **48 arithmetic +22 directional checks**
-pass. This is first-order evidence only; no model was exported or scored.
-[Method and limitations](topostitch-periodic.md#w373--preserve-internal-bond-lengths-while-testing-sugar-angle-freedom).
-
-**W374–W375 complete — angles improve without local bond stretching.**
-One finite correction improves each selected angle by about **0.100°** while
-retaining all 99 local bond lengths, original caps, epsilon/donor angle, fourteen
-attachments, rigid/held sites and sugar signs. **52 cold checks** and ten local
-chemical gates pass. Fresh native scoring then gives a small total increase
-**+0.005922**, versus **+0.9801** for the previous angle-only trial. Bond cost is
-near zero and angle strain improves; dihedral/chirality/packing costs offset it.
-The installed driver correctly keeps W368. **14 full gradients, 50 cold checks**;
-all original state restored and owned jobs stopped. No R-factor or accepted-model
-claim. Both rejected candidates remain available for comparison.
-[Native comparison](topostitch-periodic.md#w375--measure-the-bond-preserving-candidate-with-native-forces).
-
-**W376–W378 complete — one accepted bond-preserving angle-recovery step.**
-Native-guided direction choice retains about 0.100° improvement of each selected
-sugar angle and all 99 local bond lengths, with max atom move **0.004213 Å**.
-Full native target improves **6173.1523 → 6171.6039**; angle, nonbonded, parallelity
-and chirality costs fall. Monitored image O3′–P moves **1.61186 → 1.60915 Å**,
-with unchanged directed nonbonded membership. Fifty-six geometric cold checks;
-W378's fresh score/restore has **14 full gradients and 56 cold checks**.
-W377's accepted scores were retained but its observer failed a tuple/list audit;
-16 exact assertion regressions qualify the correction. W378 reproduces W377
-exactly and completes restoration. All jobs stopped. No ordinary refinement,
-R-factor improvement or selected model; three inherited angle outliers remain.
-[Accepted step and limits](topostitch-periodic.md#w378--complete-accepted-state-witnessing-and-contact-readback).
-
-**W379–W380 complete — current-state recovery works through the live caller.**
-The private callable exactly replays the first input, then uses a genuinely new
-accepted state and complete gradient. Forty-two callable/refusal checks and
-58 second-pose cold checks pass. W380 invokes that callable on freshly scored
-native state, reproduces the preflight exactly, then accepts **6171.6039 →
-6170.3629**. Fourteen full gradients and **59 cold checks** pass with complete
-restoration. Across two accepted steps: ~0.20° improvement of each selected angle,
-2.789 total native target decrease, max cumulative motion **0.007275 Å** from W368.
-All 99 original local lengths remain; the monitored image O3′–P moves to1.61266 Å
-and nonbonded cost falls. Three angle outliers remain. No ordinary/diffraction
-acceptance or selected model. All jobs stopped; Rowan requested parking before
-any longer trajectory. [Live second-state evidence](topostitch-periodic.md#w380--receive-the-second-proposal-through-the-live-native-caller).
-
-**W381 complete — independent-leg receipts audited without native reruns.**
-566 saved-evidence checks include 42 transforms and 84 endpoint distances across
-14 poses. The existing Pine queue now requires common whole-leg images for finite
-motif closure and distinguishes indexing, origin, symmetry and strand assignments.
-The 899 positive/negative controls and 889 indexing comparison remain upstream
-evidence, not a qualified Pine importer. One unlisted owner archive member remains
-explicitly recorded. [Audit and scope](topostitch-periodic.md#w381--audit-independent-leg-evidence-without-repeating-native-work).
-
-**W382 complete — sustained-recovery gate planned from saved states.**
-76 readback checks bind the consecutive accepted states. The per-step 0.05°
-plane-change rule permits a cumulative 0.06350° change; here the monitored planes
-become slightly more parallel, not demonstrably damaged. S04 now distinguishes
-original source, retained-deformation baseline and last accepted model, geometry
-success versus partial improvement, first-failure/budget stops and later diffraction
-support. [Planned gate](topostitch.md#sustained-local-recovery-gate-planned).
-
-**W383 complete — accepted/refused stop discrimination from saved evidence.**
-234 checks compare original source, retained W368, two refused trials and two
-accepted returns. Both refused trials still beat the original source target;
-only the last-accepted comparison distinguishes their regression. Accepted W380
-improves the nonbonded sum while 48 directed pair terms rise and 55 fall. Held
-B7→B1 bond/angle outliers cannot be repaired within this mask. Refused trial
-per-pair packing was not captured; retained-endpoint data must not stand in for it.
-[Measured distinctions and limits](topostitch-periodic.md#w383--distinguish-local-deterioration-from-distance-to-the-original-model).
-
-**W384 complete — packing at the actual refused trial.** Cedar’s existing pair
-capture now runs inside the private trial observer, with witnessed energy-call
-coordinates and exact full scored-gradient binding. The 67 saved controls reject
-retained-endpoint substitution and one-bit stale coordinates/gradients. One fresh
-Phenix 2.2.1-6174 observation (round031, 16 full gradients within the original
-20-call cap) reproduces W375’s refusal exactly; 76 cold checks verify trial packing,
-last accepted state and complete restoration. All 8,069 directed pair kernels
-belong to that rejected pose. Ordinary refinement and installed code are unchanged.
-[Methods and limits](topostitch-periodic.md#w384--bind-packing-to-the-actual-refused-trial).
-
-**W385 complete — per-pose local chemistry reader, saved controls only.** The
-private callable reuses Cedar’s frozen-coordinate measurement owner and exactly
-reproduces W375/W378/W380’s 99 bonds, 160 angles, 16 chiralities and eight plane
-readouts. 119 checks pass, including a deliberately lengthened bond refusal and
-separate cumulative/step references. No new native call or proposed model.
-The live W380 caller still owns its single precomputed report; composition with
-the new reader is the next gate. [Reader scope and numerical-limit audit](topostitch-periodic.md#w385--read-local-chemistry-at-each-declared-trial-pose).
-
-**Next bounded gate:** one unchanged W380 accepted native control with the reader
-actually invoked at the trial coordinates and W384’s packing witness. Preserve
-all prior guard values, masks/caps and the exact accepted/refused evidence.
-No longer trajectory is qualified. Cumulative structural tolerances still need
-independent justification; an exploratory result must stop for explicit review
-before further work or adoption, even if its local diagnostic target is reached.
-All owned jobs are stopped; ordinary refinement and the installed API are unchanged.
+**Pine independent-leg queue remains downstream.** W381 audited 42 transforms and
+84 endpoint distances across 14 saved poses (566 checks), including closure
+negatives despite high search scores. Require common whole-leg images for finite
+motifs and keep indexing/origin/symmetry/strand assignments distinct.
+[Scope](topostitch-periodic.md#w381--audit-independent-leg-evidence-without-repeating-native-work).
+Rowan’s upstream stage is **PreMR**, command `nasolve premr`, on
+[Birch](https://github.com/vecchioni-lab/NASolve/tree/birch); this was read from
+`origin/birch:docs/pre-mr-models.md` during W386. No Birch runtime is merged here.
 
 The **30° bend over nine pairs** is now explicitly queued behind this chemical
 recovery gate, with eight inter-pair steps, defined bend direction/measurement,
 one anchored end/free opposite end first, and retained-bend rather than
 straightening-back acceptance. No general bend constructor is claimed.
 [Benchmark scope](topostitch.md#retained-30-degree-bend-over-nine-pairs-planned).
-All owned jobs are stopped; scientific arrays remain local, rounds024–031 unselected,
+All owned jobs are stopped; scientific arrays remain local, rounds024–032 unselected,
 installed runtime unchanged at ed3d24b0. The evening science page is
 `ScienceCheckouts:Linden/2026-12-02-bounded-recovery/native-guided-recovery.html`,
 with editable figure and source-bound manifest; no new folder or duplicated model.

@@ -19488,7 +19488,7 @@ claim a vacuous derivative pass. Full launch commands and dependency/runtime
 inventories are in `launch.json`; launch uses the W354 isolated pure dependencies
 and unchanged W353 installed runtime. Cold review uses Python3.12.14; the cost
 reader adds the project's Bio package as in W354. No public runtime/schema changes.
-Eight roadmap checks and the16-job audit accompany the documentation update;
+Eight roadmap checks and the 16-job audit accompany the documentation update;
 full regression remains at integration, last full-tested42a0d43.
 
 **Next:** inspect one native-gradient-informed feasible direction with the
@@ -21046,3 +21046,77 @@ revision remains ed3d24b0 and last full suite remains 42a0d43f (15,083 tests,
 
 W385 documentation verification: the same explicit W384 roadmap commands pass
 8 tests, audit16 jobs and a clean `git diff --check`. No public code changed.
+
+
+## W386 — compose live local chemistry and trial packing before review
+
+**3 December 2026; one isolated single-CPU control approved by Rowan.** W385
+qualified a per-pose chemistry reader on saved frames; W384 qualified exact
+refused-trial packing. The remaining question was whether the native caller could
+actually use both, without inheriting the single preflight report or changing
+its scored pose. This repeats the unchanged W380 accepted control solely to test
+that new composition, not to claim another recovery increment.
+
+The private observer calls the W385 reader on the starting and trial coordinates
+before their native scores. Its authenticated local context retains the original
+source and atom mapping, retained-deformation W368 baseline and last-accepted W378
+state. All 99 bonds, 160 angles, 16 chiralities and eight paired/stack planes are
+remeasured. Local reads consume no native gradients and leave native state intact.
+The new receipts retain complete-measurement digests, coordinate/context/declaration
+fingerprints, summaries and guard decisions; existing captured input arrays are
+referenced rather than copied. W384’s unchanged wrapper captures packing at the
+actual scored trial. The older exact preflight equality remains a control witness,
+not a substitute for this live chemistry check.
+
+One complete **Phenix 2.2.1-6174** observation finishes in unselected **round032**:
+**16 full gradients within the original 20-call cap**, with both registered crystal
+connections active. The four submitted/scored coordinate arrays, targets and full
+ordered gradients exactly equal W380. Target change remains **−1.2410**, and the
+nonbonded component **−0.07632**. All 8,069 directed trial pair kernels equal the
+actual accepted endpoint’s capture. There is **no new structural improvement**
+beyond the previously measured control.
+
+**101 cold checks pass** in the same Phenix Python 3.11/NumPy 2.4.6 environment.
+The complete local measurement digests reproduce exactly, including all frame
+roles, scalar summaries and guard decisions. Initial/trial chemistry runs precede
+native scoring at joint-gradient counts 5 and 7 without advancing either connection
+counter. Current per-step plane change is 0.03135° while cumulative change from
+W368 is 0.06350°. Three inherited local angle proxies remain above nominal 3,
+maximum 3.68086; the 99 local bond lengths remain fixed. No whole-connection or
+packing acceptance is inferred from these facts.
+
+The private control writes an explicit **REVIEW_REQUIRED** stop, bound to the
+actual candidate and both local-chemistry receipts, with scientific acceptance
+and automatic resumption false. This is a real one-step execution stop, not a
+persistent GUI review/resume implementation. Original native/scattering/packing
+state, source files, reflection membership, registry and selected model restore;
+prior rounds retain all bytes, runtime files remain unchanged, temporary launch
+staging is removed and owned processes stop. The public driver/runtime is not
+modified or promoted.
+
+Exact validation commands (NASolve anchor; one-shot immutable outputs):
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/linden-w366/relocated/installed:/private/tmp/linden-w354-deps:/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/lib/python3.12/site-packages /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w386_stage.py
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/linden-w366/relocated/installed:/private/tmp/linden-w354-deps:/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/lib/python3.12/site-packages /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w386_launch.py /Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve /Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve-linden /private/tmp/linden-w366/relocated/installed /Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/branch-artifacts/willow/w386-live-chemistry-packing
+PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /Users/svecchio/Applications/phenix-2.2.1-6174/bin/phenix.python -B -c 'import sys,runpy;sys.path[:0]=["/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/branch-artifacts/willow/runners","/private/tmp/linden-w366/relocated/installed","/private/tmp/linden-w354-deps"];runpy.run_path("/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/branch-artifacts/willow/runners/w386_cold_native.py",run_name="__main__")'
+```
+
+The final command performs frozen readback only, with zero new native force
+calls. These historical environment paths are not a portability claim; operational
+inputs/results have anchored references and checksums. The ledger entry
+`E_LIVE_LOCAL_CHEMISTRY_PACKING` pins compact receipts and methods. Only descriptors,
+roadmap and handoff are committed; no models, maps, scientific arrays or new
+science-checkout folder are published. The maintained handoff is consolidated
+around the current edge; earlier detail remains in this immutable numbered ledger.
+
+**Stop here:** the single control still has preflight/starting-state assertions.
+A new current-state proposal or longer trajectory needs its own bounded scope,
+explicit review decision and unchanged source/movement owners. Cumulative
+stacking/contact/packing acceptance remains uncalibrated. No public API, persisted
+schema, dependency or ordinary-refinement behavior changed; no reinstall required.
+Installed runtime remains ed3d24b0; last full suite remains 42a0d43f (15,083 tests,
+18 skips, 330 subtests). Full regression remains with integration.
+
+W386 documentation verification: the explicit roadmap commands recorded under
+W384 again pass 8 tests and the 16-job audit; `git diff --check` is clean.

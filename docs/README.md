@@ -12,14 +12,10 @@ to check support for a particular modification. [Chemistry capability table](cif
 
 ## What's current?
 
-- **W385 per-pose chemistry reader:** 119 saved-control checks reproduce local
-  bonds, angles, chirality and stacking without inheriting another pose’s report.
-  Live caller composition remains next. [Scope and stop decisions](topostitch-periodic.md#w385--read-local-chemistry-at-each-declared-trial-pose).
-
-- **W384 actual-trial packing:** a fresh refused move now has its own complete
-  pair evidence, with exact coordinates/gradient binding and unchanged retained
-  model. 67 saved controls and 76 cold checks; no new acceptance threshold.
-  [Packing witness and remaining gate](topostitch-periodic.md#w384--bind-packing-to-the-actual-refused-trial).
+- **W386 live chemistry and packing:** the unchanged accepted native control
+  now checks each pose’s local geometry and exact trial packing before an explicit
+  review stop. 101 cold checks; no new structural improvement claimed.
+  [Live composition and remaining boundary](topostitch-periodic.md#w386--compose-live-local-chemistry-and-trial-packing-before-review).
 
 - **W382 sustained-recovery plan:** distinguish each accepted step from cumulative
   structural change; freeze geometry success/stop criteria before a longer trial.

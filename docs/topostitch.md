@@ -878,9 +878,13 @@ acceptance rule. Numerical cumulative tolerances remain open.
 **W385 prerequisite:** the private frozen-context chemistry reader can now be
 called on complete supplied frames. Saved accepted and refused controls reproduce
 exactly. It measures the trial rather than copying a report from a prechecked
-candidate, and retains both per-step and cumulative plane changes. Live native
-caller composition remains unqualified. Motion caps/attachments, crystal contacts,
-native score and packing remain separate owners.
+candidate, and retains both per-step and cumulative plane changes. W386 now
+qualifies live composition on one unchanged W380 control: local measurements are
+computed before scoring, and W384 packing is captured at the actual scored trial.
+The control ends in explicit REVIEW_REQUIRED with no automatic resumption.
+Motion caps/attachments, crystal contacts, native score and packing remain separate
+owners; this is not a general recovery loop or new packing-acceptance rule.
+[Live control](topostitch-periodic.md#w386--compose-live-local-chemistry-and-trial-packing-before-review).
 
 The existing nominal3 and 0.05° per-step rules remain **experimental guards**.
 Nominal deviation here is the distance from a captured target times the square
@@ -898,8 +902,8 @@ accepted model; on a finite budget or diagnostic-target stop preserve the candid
 as unselected and halt. A scientist must assess packing, contacts and intended
 curvature before explicitly continuing, redesigning the motion or abandoning it.
 Missing required observations also stop. No automatic resumption, widening of
-source limits, or promotion follows from a decreasing target. This is a planned
-caller boundary; W385 does not implement a trajectory or GUI review lifecycle.
+source limits, or promotion follows from a decreasing target. W386 exercises this stop on the one-step control. A longer trajectory and
+persistent GUI review/resumption lifecycle remain unimplemented.
 [Qualification and independent-limit scope](topostitch-periodic.md#w385--read-local-chemistry-at-each-declared-trial-pose).
 
 A geometry result becomes diffraction-supported only through a separate matched
