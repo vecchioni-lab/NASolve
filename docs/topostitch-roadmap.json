@@ -263,7 +263,8 @@
         "W386 invokes W385 local chemistry before initial/trial scoring and W384 packing at the actual trial on the unchanged W380 control.16 full native gradients,101 cold checks,exact prior scores/coordinates and complete local replay;explicit REVIEW_REQUIRED stop,no automatic resume.",
         "W390 separately recovers a complete canonical nine-pair backbone while holding all base cores and the first pair. All16 links,54 sugar signs and the27.29degree end-normal turn survive; an inherited held glycosidic outlier remains. No periodic/diffraction or mobile-base qualification.",
         "W391 installs opt-in endpoint/summed pair-normal and origin-chord turn measurements in the existing helical reader. Continuous-step and orientation checks refuse unsupported summaries; default reports are unchanged. This measures retained bending rather than constructing or approving it.",
-        "W392 releases interior bases in a matched complete canonical nine-pair control:40 held atoms fix the first pair and distal C1prime positions,323 move. Both arms recover all16 joins; the pair/stack bundle retains a28.42degree end-normal bend with31.49degree summed turning, against ordinary27.85/52.90degrees. Pair/stack and packing tradeoffs remain; no diffraction or general acceptance."
+        "W392 releases interior bases in a matched complete canonical nine-pair control:40 held atoms fix the first pair and distal C1prime positions,323 move. Both arms recover all16 joins; the pair/stack bundle retains a28.42degree end-normal bend with31.49degree summed turning, against ordinary27.85/52.90degrees. Pair/stack and packing tradeoffs remain; no diffraction or general acceptance.",
+        "W394 infers a private frame-bend proposal from explicit distal sugar targets; W395 recovers one second-plane canonical duplex with16joins and54sugar hands retained. This is a restricted, artificial-endpoint geometry control, not general junction closure or density-supported motion."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -271,7 +272,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "Park at W386 mandatory scientific review. Before a new current-state move, freeze exploratory scope/budgets and the real review decision, keeping independently justified hard limits distinct from soft cumulative observations. One fixed control is qualified; no unrestricted trajectory, cap/mask expansion or automatic scientific adoption.",
+      "next_action": "Large-bend next: bind a real caller endpoint request and adjoining physical-strand roles to an existing declared paired window; review source identity and terminal chemistry before extending the mask. Qualify the affected junction geometry, then a matched work-set/density-driven recovery. Do not rerun another equivalent isolated direction or use Free-R to optimize. W386 local-periodic recovery remains at mandatory review; retain its independent source caps, masks and stop criteria.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -439,14 +440,16 @@
         "E_LIVE_LOCAL_CHEMISTRY_PACKING",
         "E_NINE_PAIR_RETAINED_BEND_RECOVERY",
         "E_CONTINUOUS_FRAME_TURN_READER",
-        "E_MOBILE_BASE_RETAINED_BEND_COMPARISON"
+        "E_MOBILE_BASE_RETAINED_BEND_COMPARISON",
+        "E_INVERSE_ENDPOINT_FRAME_FIT",
+        "E_SECOND_PLANE_BEND_RECOVERY"
       ],
       "last_audit": {
         "date": "2026-12-03",
-        "human_update": 392,
+        "human_update": 395,
         "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
         "reviewer": "Linden, coordinated with Rowan",
-        "scope": "Two matched standalone geometry-only arms and cold comparison. S04 remains partial; stop at this result, no longer trajectory."
+        "scope": "One inverse-placement family and one second-plane native recovery; physical junction and density gates remain open. W386 stays separately parked."
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -13106,6 +13109,178 @@
           "size": 2420
         }
       ]
+    },
+    "E_INVERSE_ENDPOINT_FRAME_FIT": {
+      "kind": "Infer a bounded bend from explicit distal sugar positions",
+      "date": "2026-12-03",
+      "human_update": 394,
+      "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
+      "reference": "docs/topostitch-periodic.md#w394--infer-a-bend-from-explicit-sugar-endpoints",
+      "result": "26 private geometric checks: saved W389 sugar targets recover previous bend within0.00084A maximum coordinate difference; no-op exact, width/reach/budget/cap refusals retain no proposal, common-frame covariance passes. Distinct perpendicular-plane target produces a strained proposal; no native run.",
+      "limitation": "Restricted two-component linear frame family, not arbitrary endpoint feasibility or target inference. Artificial endpoints on one canonical nine-pair duplex; private prototype only.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w394-inverse-end-placement/scope.json",
+          "sha256": "65e506ea4034ed88c36d433e6250a4ef083a8c0d3f952a976daf1c1b10575745",
+          "size": 3450
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w394-inverse-end-placement/analysis.json",
+          "sha256": "6841d0245b9ea765f98359d3fb6e03f6ea9a7f0a1eeb0f315d28357867819e54",
+          "size": 529855
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w394_inverse_frame.py",
+          "sha256": "10f3eb0bf53b42daf80d7040e82ed808b347e3437dcef57c68422f7c18b66a57",
+          "size": 3188
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w394_qualify_inverse_frame.py",
+          "sha256": "9301abc651954f0fbdb0fa9869563bb54ebed0101180e9c95c8ac0685697a60d",
+          "size": 9326
+        }
+      ]
+    },
+    "E_SECOND_PLANE_BEND_RECOVERY": {
+      "kind": "Recover the automatically placed bend in a second plane",
+      "date": "2026-12-03",
+      "human_update": 395,
+      "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
+      "reference": "docs/topostitch-periodic.md#w395--recover-an-endpoint-fitted-bend-in-a-second-plane",
+      "result": "One complete second-plane Phenix2.2.1-6174 recovery:111 preflight/118 observer/110 cold checks.16links1.605-1.608A,54hands,40held sites,28.18deg end-normal and30.29deg summed turn. Four-model/six-action viewer passes. No repeated ordinary arm or new diffraction.",
+      "limitation": "End positions held but distal normal free; geometry only, no physical junction or density support. Held B9 C1prime-N1 remains1.555A; pair contact A3N2-B7O2 is2.576A. Existing bundle flattens mobile base planes; no automatic acceptance or convergence.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w395-inverse-bend-recovery/scope.json",
+          "sha256": "546928418ae0eaeb454c8e7e3ea058529c691303080499a5d83d892384aac3dd",
+          "size": 19774
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w395-inverse-bend-recovery/declaration.json",
+          "sha256": "3d443637de78a0c9592f41db17313e8be0e362ca4938450dee68e90b6700fcae",
+          "size": 6902
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w395-inverse-bend-recovery/execution-declaration.json",
+          "sha256": "208ea17e991a9a882671c7601d90cf205b59fadf1ba91d9c43cde47e37c7c4eb",
+          "size": 885
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w395-inverse-bend-recovery/accepted-preflights.json",
+          "sha256": "c5e4732d40e9d4e9d48a4f443c9d544ad3c575d457dd2b852c491a2e922e9b5e",
+          "size": 163
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w395-inverse-bend-recovery/pair-stack-policy/explicit_na_policy.json",
+          "sha256": "b3857dc6be3a5334b93020266d6fbd66d03a0ce88a588488674b867d9a87a1df",
+          "size": 219751
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w395-inverse-bend-recovery/pair-stack-policy/explicit_na_policy.phil",
+          "sha256": "3c4e0058f2780a7f49c5a9b12608a1202a9418c91a46c385e4c2431e0d6e51c3",
+          "size": 25326
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w395-inverse-bend-recovery/preflight-pair-stack-01/observation.json",
+          "sha256": "5eda8d848afc540230b4e85a958a824dcb6628f1b6bc4ccdb44e18a4038ac510",
+          "size": 406877
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w395-inverse-bend-recovery/recovery-pair-stack-01/observation.json",
+          "sha256": "bf0ebb9d84dad81a1e2d1747146b75aeedfdcacbabe2c9d462e1b17ccf40f3a7",
+          "size": 493162
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w395-inverse-bend-recovery/pair-stack-launch.json",
+          "sha256": "5f2180565de33300230385d47176ce7220bae9f4cd78ed6012f4fa8722ac470d",
+          "size": 455
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w395-inverse-bend-recovery/comparison.json",
+          "sha256": "425c198bc71a860ccc59a5397afc02466df0c48b8faa49113607c25fffa38825",
+          "size": 1572769
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w395-inverse-bend-recovery/summary.json",
+          "sha256": "000f3d9b648c9524b5b40a09ce08c8094e4a6eb4b15d2d5b7015b7c487389533",
+          "size": 2256
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w395-inverse-bend-recovery/viewer-delivery.json",
+          "sha256": "e4e591a4170854437648ada92cb5e6743c97e2eed7f339da0a26615300258369",
+          "size": 509
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w395-inverse-bend-recovery/viewer-check.json",
+          "sha256": "407f0d2e8013f3a2473fc7671c70104a1be2f5f5fd45815cf36f0ad32cacf0dc",
+          "size": 536
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w395-inverse-bend-recovery/endpoint-profiles.svg",
+          "sha256": "244528301551c5d27b621696c641474dd35f945fc7a102007a2125a3cad1afa2",
+          "size": 72754
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w395_prepare_recovery.py",
+          "sha256": "cf5263caf635d6a7e4c73a2042543d56d5746651cf32b09ad293909aca923f61",
+          "size": 3717
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w395_native_recovery.py",
+          "sha256": "42f168f2ef6ae511744079804c936c18c4b31dd333430327cacb75a80225d1fd",
+          "size": 1336
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w395_launch_recovery.py",
+          "sha256": "0e2d89cdab69426bc21c989302d823b4cc1de20d1ddece51872fa6180e4a9d64",
+          "size": 2120
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w395_review_recovery.py",
+          "sha256": "7ce3b7e20e63663eccf3e29371f268e6e503a2438f6df69e9b4a98328de8bb75",
+          "size": 1229
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w395_profiles.py",
+          "sha256": "640a57c11b23d92dea03fc01bbe1cc3ce62f8a41b6acbddabf7286e0e4d2e906",
+          "size": 3973
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w395_deliver_viewer.py",
+          "sha256": "ccfc017dadea373c2e0765a5daffa1a906f18bd925217f9d71b60d28170f8e66",
+          "size": 6313
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w395_check_viewer.py",
+          "sha256": "d4389282963bc82722f0c2841ec96a8a8fb4ca3850d4d582d1e673f1493c2acf",
+          "size": 999
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -13381,8 +13556,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 393,
-    "next": 394,
+    "current": 395,
+    "next": 396,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -15548,6 +15723,18 @@
       {
         "number": 393,
         "title": "Read declared sticky contacts on three matched refined registers",
+        "state": "RECORDED",
+        "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec"
+      },
+      {
+        "number": 394,
+        "title": "Infer a bounded bend from explicit distal sugar positions",
+        "state": "RECORDED",
+        "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec"
+      },
+      {
+        "number": 395,
+        "title": "Recover the automatically placed bend in a second plane",
         "state": "RECORDED",
         "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec"
       }

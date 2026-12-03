@@ -21700,3 +21700,135 @@ tests/test_topostitch_roadmap.py` passes **8 tests**; the same interpreter runs
 `scripts/audit_topostitch_roadmap.py --check` successfully for **16 jobs**.
 `git diff --check` passes. This is focused documentation validation, not a full
 suite or new runtime installation qualification.
+
+
+## W394 — infer a bend from explicit sugar endpoints
+
+**3 December 2026; private geometric proposal, no native run.** W388 already owns
+ordered-frame transport; W391 measures actual turning. W389/W392 manually supply
+the bend plane and angle. The installed six-parameter end fitter instead tapers
+a Cartesian rigid transform, so it is not a substitute for this frame family.
+The new private caller asks whether two explicitly supplied distal C1′ positions
+can determine a proposal without receiving the original bend parameters.
+
+Reuse W388 with two transverse rotation-vector components and a linear cumulative
+angle profile. SciPy least squares starts at zero, bounded to±35° per component
+(resultant≤49.50°), with128 actual residual calls. First pair, per-pair rigid
+geometry and original origin-step lengths are retained. The final complete-atom
+proposal must satisfy the existing20 Å original-source cap and both endpoint
+errors≤0.002 Å. These are declared experimental limits and an arithmetic/PDB
+rounding tolerance, not chemical acceptance. Only numerical endpoint trials occur
+inside the solver; the source cap is checked on the final full atomic proposal.
+No intermediate solver state becomes an accepted molecule. Exact original targets
+leave the coordinates unchanged. Endpoint mismatch, budget exhaustion and cap
+failure return no proposal. A contour-length bound can reject obvious unreachable
+requests before optimization, but is not sufficient to prove reachability.
+
+Using only the saved W389 distal sugar coordinates recovers transverse components
+29.99983°/−0.00053°; endpoint errors0.00027/0.00022 Å and maximum difference from
+the previously serialized molecule0.00084 Å. An independent Rodrigues construction
+supplies an artificial target in a perpendicular plane; the fitter recovers
+0°/30°. It retains all54 sugar hands and paired internal distances, but strains
+backbone joins to1.272–2.041 Å. **26 checks pass**, including exact source no-op,
+incompatible endpoint width, unreachable position, exhausted budget, original-cap
+refusal and covariance under a common whole-coordinate rotation/translation.
+No native minimization, density, inferred connection or coordinate adoption.
+
+Two sugar positions do not determine an arbitrary terminal base-plane pose.
+This is one restricted bend family and one local solve, not a global uniqueness
+or feasibility proof. Rise, twist and curvature distribution are not fitting
+variables. The source remains the complete canonical nine-pair duplex with two
+physical5′ hydroxyls. Other sequences, covalent flanks and periodic boundaries
+are unqualified. The result remains private until a concrete caller justifies a
+public interface; ordinary placement/refinement and schemas are unchanged.
+
+Evidence: `NASolve:branch-artifacts/willow/w394-inverse-end-placement/` contains
+the pre-fit scope, full analysis and two diagnostic PDBs. Runners are
+`branch-artifacts/willow/runners/w394_inverse_frame.py` and
+`w394_qualify_inverse_frame.py`; hashes and prior source owners are in the ledger.
+Executed with `PYTHONDONTWRITEBYTECODE=1`, the retained W391 installation and
+`/private/tmp/linden-w349/env/bin/python` (NumPy/SciPy environment); no new package
+installation or repeated native panel. The executable command is:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/linden-w391/relocated-installed:/private/tmp/linden-w349/env/lib/python3.12/site-packages:/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/lib/python3.12/site-packages /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w394_qualify_inverse_frame.py
+```
+
+## W395 — recover an endpoint-fitted bend in a second plane
+
+**3 December 2026; one completed geometry-only Phenix2.2.1-6174 observation.**
+W394's second-plane proposal now enters the same W392 recovery owner, with its
+native implementation and corrected Cedar plane kernel source-pinned. Recompile
+the explicit policy against the new source and verify all compiled requests
+identical:9 pairs/16 stacks,24 distances/42 angles/25 parallelities. Hold the same
+40 atom identities (first complete pair plus the two distal C1′ positions);323
+atoms move. The endpoint positions differ between directions; the allowed atom
+identities and restraint definitions do not. The requested artificial positions
+remain fixed while the distal base plane can turn.
+
+The native preflight checks111 conditions, including exact reproduction of new
+input storage by two fractional/Cartesian round trips. One recovery cycle with
+200-iteration and300-second caps completes in13.74 s on one CPU. It passes118
+observer checks and restores the plane kernel.110 cold checks reuse the existing
+W389/W390 physical readers and W391 helical reader; full native coordinates supply
+links/angles/hands, while serialized coordinates supply frames and stacks.
+
+| Measurement | Fitted start | Recovered |
+| --- | ---: | ---: |
+| End-normal turning | 32.05° | 28.18° |
+| Summed local turning | 33.45° | 30.29° |
+| First/last origin-chord turn | 22.41° | 25.68° |
+| Sixteen O3′–P links | 1.272–2.040 Å | 1.605–1.608 Å |
+| Simple-step twist | 35.78–36.13° | 33.85–37.63° |
+| Largest same-strand stack-plane angle | 8.63° | 8.87° |
+| Common monomer bond/angle outliers beyond4 weighted deviations | 25 /12 | 1 /0 |
+
+All363 atoms, occupancies/B values,40 held coordinates and54 sugar hands survive.
+The inherited held **B9 C1′–N1** bond stays1.555 Å. The shortest pair contact is
+**A3 N2–B7 O2,2.576 Å**, target2.800 Å, −1.12 native weighted deviations. Mobile
+within-pair normal angles fall to1.28–4.33° under the existing zero-angle bundle;
+flatter alone is not universally better DNA. The same observation's native target
+falls11164.12→739.02 and nonbonded residual84.29→58.41. This is not a convergence
+or complete clash-validation claim. Original-source maximum movement is7.727 Å;
+maximum recovery movement0.867 Å. Fixed endpoints prevent return to the original
+straight pose, but do not enforce a final30° base-plane angle.
+
+The earlier W392 direction is descriptive context, not a new matched causal
+comparison or justification to rank total energies between different inputs.
+No ordinary arm was rerun. There are no reflections, maps or R factors; no
+physical junction, periodic continuation or automatic scientific adoption.
+This closes the **second-direction endpoint-fit→geometry-recovery control**,
+not the general automatic-bend milestone. Next bind a real caller's endpoint
+roles and adjoining physical strands, verify retained junction geometry, and
+introduce work-set/density support without using Free-R to drive the motion.
+Do not substitute another synthetic direction for that missing boundary.
+
+Local evidence at `NASolve:branch-artifacts/willow/w395-inverse-bend-recovery/`
+contains the declaration, policy, preflight, execution/owned-process receipts,
+completed native observation and cold comparison. No process remains active.
+Runners reuse the source-pinned W392 receiver/readers through narrow adapters;
+no new force engine or public API was introduced. Executed commands (NASolve
+artifact anchor; preflight/recovery are one-shot immutable output directories):
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/linden-w391/relocated-installed /Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/bin/python branch-artifacts/willow/runners/w395_prepare_recovery.py
+PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /Users/svecchio/Applications/phenix-2.2.1-6174/bin/phenix.python -B branch-artifacts/willow/runners/w395_native_recovery.py /Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve preflight pair-stack 01
+PYTHONDONTWRITEBYTECODE=1 /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w395_launch_recovery.py
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/linden-w391/relocated-installed:/private/tmp/linden-w349/env/lib/python3.12/site-packages:/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/lib/python3.12/site-packages /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w395_review_recovery.py
+/Applications/ChimeraX-1.12.app/Contents/MacOS/ChimeraX --nogui --exit branch-artifacts/willow/runners/w395_check_viewer.py
+```
+
+The compact science viewer is
+`ScienceCheckouts:Linden/2026-12-03-retained-bend/endpoint-bend.html`, with
+`open_endpoint_bend.py`, hash-bound manifest and editable `endpoint-profiles.svg`.
+Four363-atom models and six actions pass in ChimeraX1.12; PNG was visually checked.
+Grey background, silhouettes, soft light, thin rings and orthographic GUI camera
+are retained. No coordinate fitting, visual exaggeration or model copies. The
+first headless launch stopped at a sandbox-denied application cache before
+opening models; a launch with normal cache access passed. Actual interactive
+appearance was not rendered. Scientific data remain local and excluded from Git.
+
+Documentation-only publication:8 roadmap tests,16-job audit and `git diff --check`;
+no full suite or install rerun because runtime and dependencies are unchanged.
+Last full suite remains42a0d43f40ce24fef28c75f8625c34be8f08c5d4. Public runtime
+remains6f910ed6083dd71ba7b2f19c372822e9c1aa85ec. No migration required.

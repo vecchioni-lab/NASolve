@@ -1102,6 +1102,19 @@ sequence/junction coverage and density-supported refinement are still open.
 [Matched methods and limits](topostitch-periodic.md#w392--compare-mobile-interior-bases-with-and-without-the-restraint-bundle).
 
 
+W394/W395 add a private endpoint-driven control. Two explicit distal C1′ targets
+can determine a bounded two-component, linear-profile bend using the existing
+frame transport. The previous endpoint request recovers its saved bend; source
+no-op, incompatible targets and budget/cap refusals are retained. A new bend plane
+then recovers all16 joins with54 sugar hands intact and28.18° end-normal turning.
+This is one source and artificial targets; two sugar positions do not fully define
+a terminal base-plane pose. No automatic connection inference or general public
+constructor follows. Next bind the caller's endpoint authority and adjoining
+physical strands, qualify junction geometry and then matched work-set/density
+support. Another equivalent isolated bend would not close that gap.
+[Endpoint fit and native recovery](topostitch-periodic.md#w394--infer-a-bend-from-explicit-sugar-endpoints).
+
+
 
 ## Designed blunt contacts and single-base stacking (W93; planned)
 

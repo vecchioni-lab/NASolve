@@ -12,6 +12,11 @@ to check support for a particular modification. [Chemistry capability table](cif
 
 ## What's current?
 
+- **W394–W395 endpoint-driven bending:** explicit far-end sugar positions determine
+  a bounded proposal; one second-plane geometry recovery retains about28° bend,
+  all16 joins and all sugar hands. Artificial endpoints, no density/adoption.
+  [Methods, viewer and remaining junction gate](topostitch-periodic.md#w395--recover-an-endpoint-fitted-bend-in-a-second-plane).
+
 - **W392 mobile-base bend control:** matched ordinary/bundle recovery preserves
   all sixteen joins; the bundle retains about28° end-normal bend with less uneven
   interior turning. Geometry-only, endpoint-constrained and unselected.

@@ -61,6 +61,21 @@ additional current queues.
 
 ## Next bounded checkpoint
 
+**W394–W395 — endpoint-driven bend control complete; native work parked.**
+Two supplied far-end sugar positions now determine a private bounded frame-bend
+proposal. Saved W389 targets recover the earlier molecule within0.00084 Å; no-op,
+incompatible targets, budget and source-cap refusals are retained. A different
+bend plane then passes one native recovery:16 joins1.605–1.608 Å,54 sugar hands,
+40 held sites,28.18° end-normal turn and30.29° summed turning.26 geometric,
+111 preflight,118 completed observer and110 cold checks pass. The shortest pair
+contact is A3 N2–B7 O2 at2.576 Å; inherited held B9 C1′–N1 remains1.555 Å.
+[Methods and limits](topostitch-periodic.md#w395--recover-an-endpoint-fitted-bend-in-a-second-plane).
+Next bind genuine caller endpoint/physical-strand roles and junction geometry,
+then matched work-set/density support. The restricted linear bend family does not
+infer connections or support arbitrary endpoint poses. No public API/runtime
+change, migration, general acceptance or active native job. The earlier W386
+periodic control and W393 register diagnosis remain separate.
+
 **W393 — refined-register contact audit, parked.** The existing two-base sticky
 reader on Rowan's three matched refined 9ZYW placements gives aggregate distance
 mismatch 4.51/8.40/3.61 Å for ranks 1/2/3; rank 3 retains two unclosed sticky edges,
