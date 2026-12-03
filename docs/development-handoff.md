@@ -1,6 +1,6 @@
 # NASolve development handoff — Willow
 
-Updated **2026-12-02**. Linden owns Willow/TopoStitch/Pine topology; Rowan
+Updated **2026-12-03**. Linden owns Willow/TopoStitch/Pine topology; Rowan
 coordinates Cedar/Pine/main, and Hazel owns Alder. The everyday Pine checkout,
 other owners' work and scientific runs remain separate.
 
@@ -188,18 +188,29 @@ B7→B1 bond/angle outliers cannot be repaired within this mask. Refused trial
 per-pair packing was not captured; retained-endpoint data must not stand in for it.
 [Measured distinctions and limits](topostitch-periodic.md#w383--distinguish-local-deterioration-from-distance-to-the-original-model).
 
-**Park here.** Next session needs independently justified cumulative geometry/
-packing criteria, inherited-defect scope, trial-bound packing evidence and fixed
-budgets before selected-angle feasibility and any longer trajectory. No native
-run, public API, threshold, mask, cap or ordinary-refinement behavior changed.
-All owned work is stopped. Simon requested no additional full checkout.
+**W384 complete — packing at the actual refused trial.** Cedar’s existing pair
+capture now runs inside the private trial observer, with witnessed energy-call
+coordinates and exact full scored-gradient binding. The 67 saved controls reject
+retained-endpoint substitution and one-bit stale coordinates/gradients. One fresh
+Phenix 2.2.1-6174 observation (round031, 16 full gradients within the original
+20-call cap) reproduces W375’s refusal exactly; 76 cold checks verify trial packing,
+last accepted state and complete restoration. All 8,069 directed pair kernels
+belong to that rejected pose. Ordinary refinement and installed code are unchanged.
+[Methods and limits](topostitch-periodic.md#w384--bind-packing-to-the-actual-refused-trial).
+
+**Next bounded decision:** qualify cumulative stacking/contact/packing criteria
+from independent chemistry/control evidence, separating inherited held defects
+from newly introduced damage. Trial-local capture is now available in this private
+observer; its presence does not define acceptable packing. Then freeze budgets and
+assess remaining selected-angle feasibility before any longer native trajectory.
+No threshold, mask or cap was widened; all owned work is stopped.
 
 The **30° bend over nine pairs** is now explicitly queued behind this chemical
 recovery gate, with eight inter-pair steps, defined bend direction/measurement,
 one anchored end/free opposite end first, and retained-bend rather than
 straightening-back acceptance. No general bend constructor is claimed.
 [Benchmark scope](topostitch.md#retained-30-degree-bend-over-nine-pairs-planned).
-All owned jobs are stopped; scientific arrays remain local, rounds024–030 unselected,
+All owned jobs are stopped; scientific arrays remain local, rounds024–031 unselected,
 installed runtime unchanged at ed3d24b0. The evening science page is
 `ScienceCheckouts:Linden/2026-12-02-bounded-recovery/native-guided-recovery.html`,
 with editable figure and source-bound manifest; no new folder or duplicated model.

@@ -20891,3 +20891,82 @@ Documentation checks: 8 roadmap tests, 16-job audit and clean diff. Public runti
 remains `ed3d24b0ffab9020e4e307fc422b82811bfac6e4`; no reinstall required. Full-suite
 qualification remains `42a0d43f40ce24fef28c75f8625c34be8f08c5d4`, for integration
 follow-up rather than this saved-data review.
+
+
+## W384 — bind packing to the actual refused trial
+
+**3 December 2026; bounded observation coordinated with Rowan.** W383 found that
+refused runs saved packing only at the retained endpoint. The full rejected score
+was real, but those pair kernels could not explain the rejected coordinates.
+Cedar already owns native ASU-pair capture and plane-gradient correction. W384
+reuses them in a private observation adapter; no public runtime is promoted.
+
+The adapter witnesses both energy-call coordinate arrays inside the existing
+pair capture. It requires exact agreement with the actual scored trial, total and
+nonbonded targets, restraint inventory and complete ordered scored gradient.
+The native raw gradient stays intact; the existing recorded plane correction is
+applied with its original arithmetic when comparing it with the recovery gradient.
+Both pair-capture repeats must agree. The temporary callable is restored on normal
+return or error. This adds two full native evaluations only at the first trial;
+the score repeat and retained endpoint keep their original meanings.
+
+**67 saved binding/restoration checks pass.** Accepted W378 supplies the positive
+saved control. W375’s retained endpoint fails when substituted for its refused
+trial, even if relabelled with that trial’s coordinates. One-bit coordinate or
+ordered-gradient changes, incomplete/nonfinite gradients, altered pair membership,
+proxy counts and unsupported correction policy fail. Callback exception checks
+restore both class-provided and instance-overridden callables. Saved coordinates
+are not presented as a fresh energy-call witness: the following run supplies it.
+
+One complete **Phenix 2.2.1-6174** observation repeats the identical W375 candidate
+in unselected **round031**, on one CPU. All four coordinate/score/full-gradient
+records match W375 exactly. The candidate remains refused: native target rises
+**0.005922**, including a **0.01585** nonbonded increase versus retained W368.
+All **8,069 directed pair kernels** now belong to the actual refused coordinates:
+45 increase, 55 decrease and none becomes newly positive versus W368. Counts
+include arbitrarily small changes and symmetry multiplicity; they are neither
+unique physical clashes nor a clashscore. Fewer rising pairs would not by itself
+make this trial better than the accepted alternatives. Relative to the original
+source the packing sum is still lower by16.60190, reinforcing that original-source
+improvement alone does not establish improvement from the last accepted state.
+
+**76 cold checks pass.** The fresh observer uses **16 full gradients**, including
+both registered crystal connections, within the unchanged original cap20. Trial
+packing matches the earlier aggregate term; substituting retained packing fails.
+The retained W368 coordinates/packing, source, atom/scatterer state, original
+packing, reflection membership, registry and selection are unchanged. Owned
+processes stop, temporary launch staging is removed and earlier rounds retain
+all bytes. No new candidate construction or longer trajectory was performed.
+
+Methods and commands (run from the NASolve anchor; one-shot writes intentionally
+refuse existing outputs):
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/linden-w366/relocated/installed:/private/tmp/linden-w354-deps:/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/lib/python3.12/site-packages /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w384_saved_controls.py
+PYTHONDONTWRITEBYTECODE=1 /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w384_stage.py
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/linden-w366/relocated/installed:/private/tmp/linden-w354-deps:/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/lib/python3.12/site-packages /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w384_launch.py /Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve /Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve-linden /private/tmp/linden-w366/relocated/installed /Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/branch-artifacts/willow/w384-trial-packing
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/linden-w366/relocated/installed:/private/tmp/linden-w354-deps:/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/lib/python3.12/site-packages /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w384_cold_native.py
+```
+
+These commands record the actual environment, not a portability claim. Operational
+inputs/results are NASolve-anchored and hashed by the retained stage/launch/validation
+receipts and `E_ACTUAL_REFUSED_TRIAL_PACKING`. The initial pure check needed the
+existing BioPython dependency path; the first cold-review invocation stopped on a
+private output-directory label before reading results. Both were corrected before
+successful verification; neither caused a native retry. Only the one planned
+native observation ran.
+
+**Next gate:** independently justify cumulative stacking/contact/packing criteria,
+with explicit inherited held defects, then freeze budgets and assess remaining
+selected-angle feasibility. Capturing a trial does not decide whether its packing
+is acceptable. S04 stays partial; no ordinary-refinement behavior, installed API,
+schema or dependency changed. All methods and scientific arrays stay in ignored
+branch artifacts; only descriptors/ledger/handoff are committed. No duplicate
+model or science-checkout folder is added. Documentation checks: `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src
+/private/tmp/linden-w349/env/bin/python -m pytest -q -p no:cacheprovider
+tests/test_topostitch_roadmap.py` passes 8 tests; the matching interpreter runs
+`scripts/audit_topostitch_roadmap.py --check` successfully for 16 jobs, and
+`git diff --check` is clean. No reinstall is needed for a private-observer/docs
+checkpoint. Installed runtime remains `ed3d24b0ffab9020e4e307fc422b82811bfac6e4`;
+last full-suite revision remains `42a0d43f40ce24fef28c75f8625c34be8f08c5d4`
+(15,083 tests, 18 skips, 330 subtests). Full regression stays with integration.

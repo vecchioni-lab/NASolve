@@ -864,10 +864,15 @@ movement or uniform pairwise improvement is not an independently justified gate.
 Use chemically referenced local deviations, with explicit inherited/new defect
 classification. The held B7→B1 connection already has bond/angle outliers and
 cannot become clean under the unchanged mask. Report that scope limit rather than
-silently relaxing success or moving held atoms. Refused-trial per-pair kernels are
-absent: their saved endpoint packing belongs to the retained model, so it cannot
-certify the rejected pose. Candidate packing must be scored-pose-bound or remain
-unassessed. Numerical cumulative tolerances remain open.
+silently relaxing success or moving held atoms. Historical W372/W375 endpoint
+packing belongs to the retained model and cannot certify the rejected pose.
+W384 closes this observation gap for the W375 candidate with a fresh, witnessed
+trial capture: exact target, full ordered gradient and actual energy-call
+coordinates agree; both native repeats and original-state restoration pass.
+The private observer preserves raw native gradients separately from the corrected
+plane-gradient policy used by recovery. This is evidence binding, not a packing
+acceptance rule. Numerical cumulative tolerances remain open.
+[Actual refused-trial packing](topostitch-periodic.md#w384--bind-packing-to-the-actual-refused-trial).
 [Accepted/refused comparison](topostitch-periodic.md#w383--distinguish-local-deterioration-from-distance-to-the-original-model).
 
 A geometry result becomes diffraction-supported only through a separate matched

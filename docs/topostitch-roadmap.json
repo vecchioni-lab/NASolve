@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "topostitch-development-roadmap",
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
   "audited_code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4",
@@ -257,7 +257,8 @@
         "W370\u2013W373 distinguish improved sugar angles from increased internal bond strain, qualify native refusal/restoration, and measure remaining angle freedom with all local bond lengths fixed to first order. Exact numeric evidence and private setup refusals remain in the numbered ledger; no accepted repair or ordinary refinement change.",
         "W374 retains about0.100-degree progress in each selected sugar angle with all99 local bond lengths fixed. W375 reduces the earlier cost tradeoff to+0.005922 native target units but still refuses; W368 remains exact. Native/chemical/restoration evidence is scoped, not ordinary acceptance.",
         "W376\u2013W378 qualify one native-guided step that retains local bond lengths and selected-angle progress while lowering full native target1.54839. Actual accepted-state audit regression and complete restoration are separate from W377 partial evidence. No ordinary or diffraction acceptance.",
-        "W379\u2013W380 qualify a private current-state proposal and its live native caller on a second accepted input. Two accepted steps retain99 local lengths and~0.20-degree selected angle progress,total native target\u22122.78939. Longer trajectory parked; no ordinary or diffraction acceptance."
+        "W379\u2013W380 qualify a private current-state proposal and its live native caller on a second accepted input. Two accepted steps retain99 local lengths and~0.20-degree selected angle progress,total native target\u22122.78939. Longer trajectory parked; no ordinary or diffraction acceptance.",
+        "W384 privately captures packing at the actual refused W375 trial: all8,069 directed kernels, exact full scored-gradient/coordinate binding,16 native gradients within cap20 and complete retained/original-state restoration. No runtime promotion or packing threshold."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -265,7 +266,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "Park after W383 saved-state review. Before a longer trial, specify independently justified cumulative stacking/contact/packing tolerances, classify inherited held defects, bind packing diagnostics to each scored trial and freeze budgets. Then assess remaining selected-angle feasibility. No new native trajectory or automatic mask/cap expansion.",
+      "next_action": "W384 closes actual refused-trial packing capture. Before a longer trial, justify cumulative stacking/contact/packing criteria from independent chemistry/control evidence, classify inherited held defects and freeze budgets; then assess remaining selected-angle feasibility. No automatic mask/cap expansion or new native trajectory.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -427,14 +428,15 @@
         "E_CURRENT_STATE_GEOMETRIC_CALLABLE",
         "E_LIVE_CURRENT_STATE_NATIVE_RECOVERY",
         "E_SUSTAINED_RECOVERY_SAVED_STATE_PLAN",
-        "E_SAVED_ACCEPTED_REFUSED_STOP_REVIEW"
+        "E_SAVED_ACCEPTED_REFUSED_STOP_REVIEW",
+        "E_ACTUAL_REFUSED_TRIAL_PACKING"
       ],
       "last_audit": {
-        "date": "2026-12-02",
-        "human_update": 383,
+        "date": "2026-12-03",
+        "human_update": 384,
         "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4",
         "reviewer": "Linden, coordinated with Rowan",
-        "scope": "W383 compares original, retained, refused and accepted saved states; identifies source-only gate false acceptance, held-join defects and missing refused-trial packing witnesses. S04 remains partial; no native run."
+        "scope": "67 saved controls, one complete Phenix2.2.1-6174 observation and76 cold checks bind the refused trial packing to exact actual coordinates/full scored gradient and verify restoration. S04 remains partial; no new scientific acceptance threshold."
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -484,6 +486,17 @@
           "missing_witness": "Refused trial pair kernels were not saved. Their endpoint-packing files describe retained W368, not the rejected candidate. Trial-local packing acceptance must have evidence from the actual scored trial or explicitly remain unassessed.",
           "orientation": "Accepted W380 has a larger cumulative normal-angle change than the refused trials. Smaller normal-angle movement or closeness to original does not classify structural quality.",
           "thresholds": "No new numerical contact/packing/stacking acceptance threshold; require independent chemical or control evidence before automatic acceptance."
+        },
+        "trial_packing_witness": {
+          "human_update": 384,
+          "reference": "docs/topostitch-periodic.md#w384--bind-packing-to-the-actual-refused-trial",
+          "saved_checks": 67,
+          "cold_checks": 76,
+          "native_full_gradients": 16,
+          "native_budget": 20,
+          "directed_pairs": 8069,
+          "decision": "Exact refused-trial capture is available in the private observation adapter; old retained-endpoint evidence remains inadmissible for that trial.",
+          "limitation": "No calibrated packing/stacking/contact threshold, longer recovery trajectory or diffraction support. Original and retained models remain unchanged."
         }
       }
     },
@@ -12537,6 +12550,65 @@
           "size": 9879
         }
       ]
+    },
+    "E_ACTUAL_REFUSED_TRIAL_PACKING": {
+      "kind": "Fresh refused-trial native packing witness",
+      "date": "2026-12-03",
+      "human_update": 384,
+      "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4",
+      "reference": "docs/topostitch-periodic.md#w384--bind-packing-to-the-actual-refused-trial",
+      "result": "67 saved controls; one complete Phenix2.2.1-6174 observation (16 full gradients);76 cold checks. All four scores and full gradients reproduce W375 exactly. Trial packing+0.0158454 versus retained W368; target+0.0059218, refused. Native state/source/selection restored.",
+      "limitation": "Private observer only; no public API/schema/dependency change, trajectory, threshold qualification or diffraction claim. Raw directed pairs are not unique physical clashes.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w384-trial-packing/saved-controls.json",
+          "sha256": "8be5770b57f969341dc1b23bfd00b63d870a454fef375c28ea48db4ae018d921",
+          "size": 7451
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w384-trial-packing/validation.json",
+          "sha256": "8cfaab20cbd017a576de5b72775e32c7de62d4a6ef3e5f53b710270fb3b8e335",
+          "size": 11090
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w384-trial-packing/trial-packing-summary.json",
+          "sha256": "b6f09b8e1fa4f6a017b235e5d44775bc1afe628d6e6e874c7f27d80269ac985c",
+          "size": 3238
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w384-trial-packing/trial-packing-witness.json",
+          "sha256": "efd7690c45abc3cfb23cb4eb3112326f2217adb8021d3092c5b9b01f328dec98",
+          "size": 149787
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w384_trial_packing.py",
+          "sha256": "3b522f5da97709105324f544de5b827fbe2ce99ba1588ec5eec85c7c24810e24",
+          "size": 4520
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w384_saved_controls.py",
+          "sha256": "7c9f13a372105697d9ba2614db4a47007fb30735a1a0b00b41eea3e9d3f9f103",
+          "size": 5079
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w384_stage.py",
+          "sha256": "b763ae31fbd8df8d82842f0e88ba1872132a2a8d0b8558de3082aa8ec0407869",
+          "size": 5388
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w384_cold_native.py",
+          "sha256": "101513ecbe3e78af3a33982aef026b898f85449027f2ce957cfc13fcd1f0cb2f",
+          "size": 4993
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -12804,8 +12876,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 383,
-    "next": 384,
+    "current": 384,
+    "next": 385,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -14911,6 +14983,12 @@
       {
         "number": 383,
         "title": "Separate inherited defects and trial-local packing from recovery progress",
+        "state": "RECORDED",
+        "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
+      },
+      {
+        "number": 384,
+        "title": "Bind native packing to the actual refused trial and preserve retained state",
         "state": "RECORDED",
         "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
       }

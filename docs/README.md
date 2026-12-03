@@ -1,6 +1,6 @@
 # NASolve documentation map
 
-Updated **2026-12-02** for **`willow`**. Start with the
+Updated **2026-12-03** for **`willow`**. Start with the
 [current development handoff](development-handoff.md) for the proven edge,
 remaining gates and next bounded task. Historical handoffs are evidence, not
 current instructions; other branches retain their own status and validation pins.
@@ -12,10 +12,10 @@ to check support for a particular modification. [Chemistry capability table](cif
 
 ## What's current?
 
-- **W383 saved-state stop review:** distinguish last-accepted regression from
-  original-source improvement; expose inherited held-join defects and absent
-  refused-trial packing witnesses. No new native run or threshold.
-  [What should stop a longer trial](topostitch-periodic.md#w383--distinguish-local-deterioration-from-distance-to-the-original-model).
+- **W384 actual-trial packing:** a fresh refused move now has its own complete
+  pair evidence, with exact coordinates/gradient binding and unchanged retained
+  model. 67 saved controls and 76 cold checks; no new acceptance threshold.
+  [Packing witness and remaining gate](topostitch-periodic.md#w384--bind-packing-to-the-actual-refused-trial).
 
 - **W382 sustained-recovery plan:** distinguish each accepted step from cumulative
   structural change; freeze geometry success/stop criteria before a longer trial.
