@@ -21832,3 +21832,82 @@ Documentation-only publication:8 roadmap tests,16-job audit and `git diff --chec
 no full suite or install rerun because runtime and dependencies are unchanged.
 Last full suite remains42a0d43f40ce24fef28c75f8625c34be8f08c5d4. Public runtime
 remains6f910ed6083dd71ba7b2f19c372822e9c1aa85ec. No migration required.
+
+## W396 — identify the physical partners before fitting the ends
+
+**3 December 2026; read-only geometry/authority audit.** W395 can fit explicit
+far-end sugar positions, but those positions are not evidence of the correct
+partner. Rowan's locked 3T17 canonical search repeat supplies a discriminating
+negative: apparently good local contacts coexist with six distant true crossings.
+Existing registration/graph owners bind source identities and explicit continuations;
+W299's two-join control binds correct native/source/display partner images. Neither
+infers missing physical chemistry from proximity. Those earlier checks were read,
+not rerun, and no second junction engine was introduced.
+
+The source-bound map assigns 186 physical sites to 62 representative sites in
+three images, with 87 disjoint declared pairs, 12 unpaired 5′ sites and 179 directed
+linear-strand edges. Six edges cross bodies: A8→A9, C8→C9, E8→E9, G10→G11,
+G27→G28 and G44→G45. Written search labels are a different namespace.
+For each of three saved ranks and both retained generator senses, apply complete
+I,g,g² bodies through the installed transport owner and check full g³ identity,
+including cell translations. Recompute all six gaps together. A stacked 18×3
+linear least-squares problem minimizes the six gap vectors under one common
+translation of the representative at fixed rotation. Its rank is two; common
+polar-origin displacement is null. The independent minima reproduce the supplied
+records without reading reflections or optimizing diffraction.
+
+| Saved rank | Best retained worst crossing | Common-translation RMS floor, two senses |
+| --- | ---: | ---: |
+| 1 | 64.70 Å | 31.49 / 31.51 Å |
+| 2 | 56.82 Å | 31.54 / 31.52 Å |
+| 3 | 51.64 Å | 31.74 / 31.73 Å |
+
+These floors are conditional on the fixed rotations/generators and common-body
+translation, not an impossibility proof for another orientation or flexible model.
+A descriptive 2 Å O3′/P screen covers all 33,480 ordered atom pairs within these
+three selected representatives only. In every case, 173 intended edges are short,
+six intended crossings are not, and seven unintended contacts are short. Six are
+wrong partners inherited from representative seams: written D27 O3′–A9 P and
+C8 O3′–D11 P, each about 1.60 Å, repeated over three copies. The seventh is
+physical G51 O3′→G1 P across the declared central nick. A near contact is not
+proof that Phenix has installed a bond; the actual native proxy graph is untested.
+This is not a whole-crystal clash search or a newly calibrated bonding threshold.
+
+Physical G1 maps to image 2 of written D18, an internal representative site with
+P/OP1/OP2. Thus sequence/pairing repeat does not establish chemically identical
+copies at the single real nick. The upstream source explicitly leaves experimental
+5′ phase unresolved. Retain that ambiguity and the final noncanonical chemistry;
+do not silently make the strand cyclic, create three nicks, or delete phosphates.
+A canonical MR template can be useful without being a final chemical assembly.
+
+**Decision and next gate.** The maintained independent-leg queue now requires
+physical strand order, real ends and terminal chemistry; exact source/physical/
+search-copy mapping; immutable placement and complete-body images; directed intended
+edges, pairing/stacking roles and competing contacts; and named target partners
+bound to the original fixed/mobile masks and movement caps. Before native recovery,
+qualify the actual bond/angle proxy graph against those declarations. W396 is not
+an admissible complete chemical junction request. Use an already complete declared
+junction for a positive/wrong-partner/nick refusal control before connecting W395
+endpoint fitting to new targets. Density support and S04–S06 acceptance remain open.
+
+Local evidence: `NASolve:branch-artifacts/willow/w396-junction-authority/audit.json`
+and `source-snapshot.zip` (18 exact source files with manifest). The runner is
+`NASolve:branch-artifacts/willow/runners/w396_junction_authority.py`. Source hashes,
+all six distances per case, generators, wrong contacts, least-squares singular
+values and declared scope are retained. 478 assertions include per-site inventory
+checks; this is an experiment audit, not 478 product regression tests. The first
+adapter passed a NumPy array to the strict CartesianImage interface and stopped;
+its source/attempt record remains. Converting to a list fixed the caller without
+weakening the installed interface. Successful command, at the NASolve anchor:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/linden-w391/relocated-installed /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w396_junction_authority.py
+```
+
+No native execution, coordinate mutation, target-coordinate comparison or reflection
+read. All scientific payloads stay local/ignored; only documentation and hash-bound
+references are committed. No API/schema/migration or ordinary-refinement change.
+Documentation validation uses the existing eight roadmap tests, 16-job audit and
+`git diff --check`; no full-suite/install rerun for unchanged runtime. W391 remains
+the installed runtime and the last full-suite revision remains
+42a0d43f40ce24fef28c75f8625c34be8f08c5d4.

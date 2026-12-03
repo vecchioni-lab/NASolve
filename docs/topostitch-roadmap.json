@@ -264,7 +264,8 @@
         "W390 separately recovers a complete canonical nine-pair backbone while holding all base cores and the first pair. All16 links,54 sugar signs and the27.29degree end-normal turn survive; an inherited held glycosidic outlier remains. No periodic/diffraction or mobile-base qualification.",
         "W391 installs opt-in endpoint/summed pair-normal and origin-chord turn measurements in the existing helical reader. Continuous-step and orientation checks refuse unsupported summaries; default reports are unchanged. This measures retained bending rather than constructing or approving it.",
         "W392 releases interior bases in a matched complete canonical nine-pair control:40 held atoms fix the first pair and distal C1prime positions,323 move. Both arms recover all16 joins; the pair/stack bundle retains a28.42degree end-normal bend with31.49degree summed turning, against ordinary27.85/52.90degrees. Pair/stack and packing tradeoffs remain; no diffraction or general acceptance.",
-        "W394 infers a private frame-bend proposal from explicit distal sugar targets; W395 recovers one second-plane canonical duplex with16joins and54sugar hands retained. This is a restricted, artificial-endpoint geometry control, not general junction closure or density-supported motion."
+        "W394 infers a private frame-bend proposal from explicit distal sugar targets; W395 recovers one second-plane canonical duplex with16joins and54sugar hands retained. This is a restricted, artificial-endpoint geometry control, not general junction closure or density-supported motion.",
+        "W396 independently binds physical strand edges to three complete crystal-image copies, distinguishing six missing intended crossings from six wrong short partners and the real central nick. This defines missing junction-request authority; it does not implement closure or qualify native bonds."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -272,7 +273,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "Large-bend next: bind a real caller endpoint request and adjoining physical-strand roles to an existing declared paired window; review source identity and terminal chemistry before extending the mask. Qualify the affected junction geometry, then a matched work-set/density-driven recovery. Do not rerun another equivalent isolated direction or use Free-R to optimize. W386 local-periodic recovery remains at mandatory review; retain its independent source caps, masks and stop criteria.",
+      "next_action": "Bind a real endpoint request to exact source atoms, directed physical strand edges, declared pairing and full crystal images before fitting. W396 records an unresolved central-nick phase and competing short contacts: do not infer chemical connections from distance or copy search-template chemistry. Use an already complete declared junction control to qualify partner/refusal handling, then junction geometry and matched work-set/density recovery. No repeat isolated bend direction; retain W386 limits and review stop.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -442,7 +443,8 @@
         "E_CONTINUOUS_FRAME_TURN_READER",
         "E_MOBILE_BASE_RETAINED_BEND_COMPARISON",
         "E_INVERSE_ENDPOINT_FRAME_FIT",
-        "E_SECOND_PLANE_BEND_RECOVERY"
+        "E_SECOND_PLANE_BEND_RECOVERY",
+        "E_PHYSICAL_JUNCTION_AUTHORITY"
       ],
       "last_audit": {
         "date": "2026-12-03",
@@ -13281,6 +13283,47 @@
           "size": 999
         }
       ]
+    },
+    "E_PHYSICAL_JUNCTION_AUTHORITY": {
+      "kind": "Distinguish physical junction authority from close template contacts",
+      "date": "2026-12-03",
+      "human_update": 396,
+      "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
+      "reference": "docs/topostitch-periodic.md#w396--identify-the-physical-partners-before-fitting-the-ends",
+      "result": "Read-only audit: 478 assertions bind 186 physical sites, 87 pairs, 179 directed edges and six crossings across three ranks and both retained C3 senses. Common-translation gap RMS floors remain 31.49\u201331.74 \u00c5. Each selected orbit contains six unintended short partner contacts plus one across the declared central nick.",
+      "limitation": "Canonical search repetition is not final chemical repetition. Experimental central-nick phase and modified chemistry remain unresolved. The 2 \u00c5 screen covers only three selected representatives; actual native proxies and all crystal contacts were not audited. No coordinate changes, reflections or native runs.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w396-junction-authority/audit.json",
+          "sha256": "0a5da5ddf0348122b608927bdc5ddcef3d052b78074713043ca59f1ffb3462f1",
+          "size": 43507
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w396-junction-authority/source-snapshot.zip",
+          "sha256": "7de3da8293fcdeb9269af03ff5c4ee5ff619d0e396f4fd197130851db6dce323",
+          "size": 111056
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w396-junction-authority/attempt-01.json",
+          "sha256": "d543c6336541d7f1b1bf2936f810d880e735c1b40db5d112163bcf6d91ee8a35",
+          "size": 260
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w396-junction-authority/collector-attempt-01.py",
+          "sha256": "49463d0fa5b5e95acf53c92efeae8ffaf89bfc4aca1821aae71ce42273631f8e",
+          "size": 10166
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w396_junction_authority.py",
+          "sha256": "680b780c4956a0e2ad86c2b5b3aa60be954cf964672f160b103fbdeb863cafca",
+          "size": 10330
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -13556,8 +13599,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 395,
-    "next": 396,
+    "current": 396,
+    "next": 397,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -15737,6 +15780,12 @@
         "title": "Recover the automatically placed bend in a second plane",
         "state": "RECORDED",
         "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec"
+      },
+      {
+        "number": 396,
+        "title": "Identify physical partners before fitting junction endpoints",
+        "state": "RECORDED",
+        "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec"
       }
     ]
   },
@@ -16156,6 +16205,23 @@
       "review_scope": "Linden read scope/source bindings only; no archive replay or native run. Rowan reports all six placed-model hashes verified.",
       "remaining": "Consume full physical-body transforms and declared endpoint identities in the queued independent-leg gate. As-written distances and a good TFZ do not establish one jointly compatible image assembly, a nick or covalent closure.",
       "current_experiment_changed": false
+    },
+    "junction_authority_audit": {
+      "status": "READ_ONLY_BOUNDARY_QUALIFIED",
+      "human_update": 396,
+      "reference": "docs/topostitch-periodic.md#w396--identify-the-physical-partners-before-fitting-the-ends",
+      "evidence": "E_PHYSICAL_JUNCTION_AUTHORITY",
+      "required_inputs": [
+        "Ordered physical 5prime-to-3prime strands, explicit real nicks and terminal chemistry, with unresolved phase retained as ambiguity rather than chosen silently.",
+        "Exact source hashes and reversible search/template/physical site and copy identities; canonical search equivalents distinguished from actual component chemistry.",
+        "One immutable pose and full crystal frame per candidate, consistent complete-body images for every crossing, and declared finite image-search scope.",
+        "Full directed intended covalent edge set, pair/stack roles, and competing observed contacts; proximity does not create a bond or override do-not-connect.",
+        "Named target partner atoms and fixed/mobile masks tied to the same source, original movement caps and supported junction chemistry; a successful endpoint fit supplies no missing authority.",
+        "Before native recovery, inspect the actual bond/angle proxy graph for unintended template neighbours and the physical nick. Preserve P/OP1/OP2 according to chemistry; do not remove atoms to conceal a clash."
+      ],
+      "available": "Source-bound canonical sequences, pairs, repeated site maps, three written poses and six declared crossings; all read-only.",
+      "missing": "Experimental central-nick phase/final modified chemistry, an admissible assembled pose and native full junction/proxy qualification.",
+      "next_control": "Use an existing complete declared junction to distinguish a correct partner from an equally close wrong partner and an unknown/true nick; retain separate/unresolved outcome. Then fit the authorized endpoints, not whichever sites are closest."
     }
   }
 }

@@ -1029,6 +1029,16 @@ chemistry is a prerequisite, not a claimed current capability. Keep original
 Free-R membership withheld from optimization/selection, unchanged observations and
 matched recovery budgets. Rowan owns any new diffraction trial; W386 stays parked.
 
+**W396 junction authority check.** The threefold canonical search repeat has six
+short wrong-partner contacts and a seventh across the declared central nick;
+the six intended crossings remain distant. Require directed physical strand
+edges, explicit nick/terminal chemistry, reversible site/copy identities and
+consistent complete-body images before endpoint fitting. Record competing close
+contacts and inspect the actual native proxy graph before recovery. The experimental
+central-nick phase remains unresolved; proximity cannot settle it. W395 can fit
+supplied positions but cannot supply these missing declarations.
+[Read-only evidence and acceptance scope](topostitch-periodic.md#w396--identify-the-physical-partners-before-fitting-the-ends).
+
 Before execution, freeze the NAPrep inventory and MR Doctor placement receipts,
 then define the Pine assembly/identity contract and bounded scoring comparison.
 The machine-readable queue is `independent_leg_assembly_plan` in

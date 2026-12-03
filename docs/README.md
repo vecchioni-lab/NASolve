@@ -12,6 +12,10 @@ to check support for a particular modification. [Chemistry capability table](cif
 
 ## What's current?
 
+- **W396 physical junctions:** source-bound readback separates intended crossings
+  from close wrong partners and the real nick. Final chemical authority remains
+  required before endpoint fitting. [Evidence and next gate](topostitch-periodic.md#w396--identify-the-physical-partners-before-fitting-the-ends).
+
 - **W394–W395 endpoint-driven bending:** explicit far-end sugar positions determine
   a bounded proposal; one second-plane geometry recovery retains about28° bend,
   all16 joins and all sugar hands. Artificial endpoints, no density/adoption.

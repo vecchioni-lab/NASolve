@@ -61,6 +61,17 @@ additional current queues.
 
 ## Next bounded checkpoint
 
+**W396 — physical-junction authority audited; no native job active.**
+The declared 3T17 search repeat maps 186 physical sites and six real crossings.
+All three retained ranks/both C3 senses leave a 31.49–31.74 Å common-translation
+RMS floor. Meanwhile six wrong partners and the declared central nick have short
+O3′–P contacts. Search repetition is not final chemical connectivity: experimental
+nick phase and modified chemistry remain unresolved. 478 read-only assertions;
+18 source files preserved in a hash-bound local archive. No coordinates changed.
+[Methods and exact scope](topostitch-periodic.md#w396--identify-the-physical-partners-before-fitting-the-ends).
+Next use an existing complete junction control to qualify partner identity and
+refusal before fitting; audit actual native proxies separately from proximity.
+
 **W394–W395 — endpoint-driven bend control complete; native work parked.**
 Two supplied far-end sugar positions now determine a private bounded frame-bend
 proposal. Saved W389 targets recover the earlier molecule within0.00084 Å; no-op,
