@@ -40,7 +40,7 @@
     "pre_mr_paired_core": {
       "mode": "preparation",
       "availability": "Birch development branch",
-      "argv": ["nasolve", "premr", "prepare", "--parts", "PARTS", "--body", "BODY_ID", "--paired-core", "FIRST", "LAST", "--work-mtz", "WORK.mtz", "--out", "core-trial"],
+      "argv": ["nasolve", "premr", "prepare", "--parts", "PARTS", "--body", "BODY_ID", "--paired-core", "9", "25", "--work-mtz", "WORK.mtz", "--out", "core-trial"],
       "result": "Scores only paired physical axis positions and their drawn partners. Preserves the whole parent, its chemical ends and the declared asymmetric-unit scattering mass. Use --asu-repeat in place of --body for a declared one-repeat ASU.",
       "guide": "docs/pre-mr-models.md#search-just-the-paired-middle-of-a-duplex"
     },
