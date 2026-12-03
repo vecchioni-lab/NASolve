@@ -1,6 +1,6 @@
 # Prepare a model for molecular replacement
 
-NASolve's `pre-mr` command prepares an experiment for Phaser. It counts the physical target strands to estimate the scattering in the asymmetric unit. The search can use a whole predicted molecule, one duplex or several independently moving bodies. Each body is searched once, in the specified order. A search packet starts unplaced.
+On the [Birch development branch](https://github.com/vecchioni-lab/NASolve/tree/birch), the `nasolve pre-mr` command prepares an experiment for Phaser. It counts the physical target strands to estimate the scattering in the asymmetric unit. The search can use a whole predicted molecule, one duplex or several independently moving bodies. Each body is searched once, in the specified order. A search packet starts unplaced.
 
 | What do you have? | What to run |
 | --- | --- |
