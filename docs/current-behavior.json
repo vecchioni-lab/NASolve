@@ -3,6 +3,15 @@
   "schema_version": 1,
   "nasolve_version": "0.2.0",
   "usage": "Commands are argument lists. Replace uppercase input names with your own paths or identifiers. Guide paths are relative to the repository root.",
+  "planned_controls": {
+    "design_driven_triangle_slicing": {
+      "state": "planned",
+      "plan": "docs/campaign-model-roadmap.md#design-first-triangle-search-bodies-and-the-locked-3t17-control",
+      "source": "Design strands, pair register, physical ends and modification card before crystal setting",
+      "controls": ["2T7 / 8D93 equivalent centre-nick registers", "9Y3B distinct end interfaces", "3T17 / 8SJR through 3LNA then 5LNA with target coordinates withheld"],
+      "readouts": ["Physical site and chemistry mapping after expansion", "Original work and Free R set after placement", "Modified-site geometry after refinement"]
+    }
+  },
   "install": {
     "python": ">=3.10",
     "check_argv": ["nasolve", "check", "--offline"],
@@ -63,7 +72,7 @@
       "mode": "preparation",
       "availability": "Birch development branch",
       "argv": ["nasolve", "premr", "layout", "--drawing", "PAIRS.json", "--target-sequences", "TARGET.txt", "--axis", "A", "--five-prime", "hydroxyl", "--out", "NEW_LAYOUT"],
-      "result": "Maps a NAPrep pair register to the physical 5′ ends, retaining the original drawing, target, selected axes and resolved pair ranges.",
+      "result": "Maps a NAPrep pair register to physical strands. An explicit triangle handoff also records three equivalent canonical centre starts when the sequences and complete drawn pair graph support the rotational mapping.",
       "guide": "docs/pre-mr-models.md#read-the-register-from-a-drawing"
     },
     "pre_mr_parts": {

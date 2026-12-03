@@ -8,6 +8,8 @@ repository history.
 
 ## [Unreleased]
 
+- PreMR reads an opt-in NAPrep triangle handoff and reports equivalent centre-strand nick registers when a threefold relabelling preserves the canonical strands and all drawn pairs. It records any conventional numbering origin separately from an explicit physical start.
+
 - On Birch, `nasolve premr handoff` carries a deliberately selected whole-model Phaser rank into a fresh ordinary run. It checks the physical strands, original observations and test indices. PostMR, AutoRefine and Refine Doctor retain the selected model and original Free R convention after relocation. Earlier work-only searches can be matched to the complete indexed work data without another Phaser search.
 
 - On Birch, `premr pose PACKET --run N --rank K` measures the rigid placement of each named input body in a written Phaser model. Duplex libraries retain the physical strand labels and O3′–P crossover positions. The ranked reader now follows continued score lines and records Phaser’s declared limit on individually printed alternatives. Existing numbered searches can be rechecked in place.

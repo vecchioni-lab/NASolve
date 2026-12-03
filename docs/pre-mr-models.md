@@ -105,6 +105,16 @@ Two written placements of the same AlphaFold model each received the same 57 bas
 
 The independent readback used all 126 sugars, one P1 origin and one lattice translation per intact strand, with each placement’s starting origin held fixed through refinement. The deposited model supplied the retrospective register comparison. Rank 2 agreed with both the labelled register and the held-out data in this case. Its clashscore was still 43.12 after one cycle. A numerical control re-encoded exactly the same withheld indices as one in a second flag column. It reproduced every refined DNA heavy-atom position and both reported R factors. Testing three controlled rotations and isolating the contribution of the physical nick remain Willow milestones.
 
+With the measured 7U3O-derived search model, Phaser wrote three orientations from another search of the same work reflections. The relative rotations measured 119.27°, 120.21° and 120.54°. All three entered the installed Birch handoff and were moved to new paths before PostMR. Their 57 pairs, 119 stacks and 1,138 work plus 51 test indices were identical in one ordinary Phenix cycle.
+
+| Native rank | TFZ | Final Rwork | Final Rfree | Labelled C1′ RMSD |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 10.9 | 0.2652 | 0.2822 | 37.72 Å |
+| 2 | 9.2 | 0.2895 | 0.3327 | 37.25 Å |
+| 3 | 8.9 | 0.2877 | 0.3010 | 2.71 Å |
+
+At 7.11 Å the best one-cycle Rfree selected a different arm from the deposited strand labels. Preserve the competing orientations. A comparison in which the nick, sequence and whole triangle rotate together cannot isolate the nick’s contribution.
+
 ### Build from a measured neighbour
 
 Start with the experimental 5′→3′ sequence of each physical strand and a coordinate mmCIF. Give one forward source span per target strand. Use the mmCIF `label_asym_id` and `label_seq_id`. In this example the five bases of target A occupy measured positions 4–8 of strand X, and the five bases of B occupy positions 2–6 of Y.
@@ -121,6 +131,10 @@ This route covers single-conformer canonical D-DNA with open physical strands an
 PostMR uses Coot for base changes. At unchanged residues PreMR checks every measured heavy atom. At substitutions it checks the sugar and phosphate, then measures the new C1′–N1 or C1′–N9 bond against the packaged NA-Val population interval. Lengths outside that interval appear in the console and in `scaffold.json` for refinement review. Retained coordinates must agree within 0.003 Å, and their occupancies and isotropic B factors must agree at PDB precision. The portable search contains the target, model, strand map and compressed input mmCIF. Verification repeats the measurements, including after the original folders move.
 
 In the 10HF-to-10HC control, seven registered strands shortened by 20 nucleotides in total and required 16 base substitutions. With Coot 1.3.3, the model retained all 3,228 measured atoms. All 159 backbone joins measured 1.601–1.617 Å. All 3,382 heavy-atom records matched the historical Phaser search model in identity, coordinates, occupancy and B factor. Five newly built sugar–base bonds fell outside the population intervals. The earlier Phaser 2.9.0 search on 3,156 work amplitudes gave TFZ 11.6 and LLG 180. The new installed control repeated construction and search preparation. A second neighbour supplied only 124 of 126 target positions and was held before running Coot.
+
+#### Rebuilding a withheld terminal pair in a measured duplex
+
+In a separate construction control, both members of one terminal G:C pair in the published 1BNA duplex were hidden before fitting. Coot 1.3.3 supplied an ideal duplex from the physical sequences. One rigid placement used the sugars of the three retained inner pairs. The graft initially put the two O3′–P joins at 2.217 and 1.235 Å. A single Phenix 2.2.1-6174 geometry-minimization cycle allowed 60 atoms to move and held 426 fixed. Both native phosphate restraints were present. The joins reached 1.606 and 1.607 Å. Across the 38 withheld heavy atoms the RMSD to their independently retained coordinates was 0.70 Å. Both physical 5′ hydroxyls and all 72 sugar handedness checks survived. The longest terminal G:C contact widened to 3.31 Å. This single-pair control used geometry alone. A general end-extension command and its diffraction benchmark remain open. [1BNA](https://www.rcsb.org/structure/1BNA).
 
 ### Build separate duplexes
 
@@ -139,6 +153,16 @@ Repeat `--axis` for additional duplexes. An open drawing strand must match the c
 Review an open drawing issue before acknowledging its exact code with `--accept-issue CODE`. An unresolved pair group still needs a corrected drawing or a separately reviewed manual layout. The output contains the original drawing-register bytes, the physical target and the translated pair ranges. After relocation, the library and the Phaser packet each recheck the drawing, the ranges and the strand crossings.
 
 In a seven-strand 8–9–9 control, the drawing reproduced all 57 reviewed pairs. Coot rebuilt the same three 42-nucleotide search bodies and six inter-body strand crossings. A neighboring 8–8–9 drawing also had 57 pairs; its sequence mismatch was caught before construction. In a 17–17–7 control, the target centre strand began at drawing position 41. All 87 physical pairs agreed with the earlier reviewed register. The Coot comparison checks model construction. Diffraction placement and refinement have separate evidence below.
+
+#### Triangle drawings and an averaged centre nick
+
+Use `naprep pairs PROJECT DESIGN DECK --triangle --out pairs.json` with the updated NAPrep and give that file to `nasolve premr layout`. Choose the three helical strands with repeated `--axis` arguments. The drawing supplies the mode. Coordinates, diffraction and space group are unnecessary for this check.
+
+For the canonical seven-strand case, PreMR tests whether rotating the three helical strands, relabelling their partners and shifting the centre through one third of its sequence preserves strand directions, complete sequences and every drawn base pair. The closed drawing must have exactly three sequence-compatible starts. When all three are equivalent, the layout records the three positions and uses the first for coordinate numbering. A specified `--strand-start` is retained. The molecule still has its physical 5′ and 3′ ends. The record makes no experimental assignment of the nick to one image.
+
+A repeated word alone cannot establish this symmetry. An unequal arm or a changed pair can distinguish the registers. A site-specific modification, end treatment or experimentally distinguished strand must be checked before treating copies as chemically exchangeable. The current test reads canonical strands and drawn pairs. Cutting a full model into a representative MR body and reconnecting its crystal images is the next Pine/PreMR comparison. [Design-first slicing benchmark](campaign-model-roadmap.md#design-first-triangle-search-bodies-and-the-locked-3t17-control).
+
+The installed handoff also preserved the 57 assigned pairs and unique centre start of the asymmetric 8–9–9 drawing when triangle mode was selected. In a separate synthetic seven-strand positive control, Coot 1.3.3 built all three canonical duplexes. The layout retained equivalent starts 1, 3 and 5 on the centre strand. Across the exported model parts, only its real first residue had a 5′ hydroxyl. At the two internal cuts, residues 3 and 5 retained P, OP1 and OP2. No OP3 was introduced. This checked the chemistry of both cuts before MR.
 
 #### Supply a manual register
 
@@ -171,6 +195,10 @@ A seven-strand 8–9–9 model assembled from duplexes and the manually solved c
 
 
 ### Validation and handoff
+
+The triangle-register runtime at `c34fe3b4835edc86a92d80cb2680048fa44c20d5` passed the same unfiltered command recorded below with 13,654 tests and 321 subtests in 12 minutes 50 seconds. Two optional native modules were skipped. The affected drawing, parts and handoff tests passed 33 checks. From the newly installed wheels, all 15 Birch drawing tests and the 176-test NAPrep suite passed. All 388 NASolve and 25 NAPrep package files matched their wheels. The installed comparison and native Coot control above cover an asymmetric drawing and the chemically distinct ends of a symmetric design.
+
+At `a6e8970a59823c4e1b0e03f55075947cc1721d24`, the selected-rank handoff passed the unfiltered suite with 13,649 tests and 321 subtests in 12 minutes 38 seconds. Two opt-in native modules were skipped. The focused handoff and receiving tests passed 252 tests and 75 subtests; the smoke profile passed 165 and eight. Fifty-three handoff, flag and placement tests passed against the relocated wheel. All 388 NASolve package files matched the wheel. The measured three-orientation experiment used that installed wheel and Phenix 2.2.1-6174 with Phaser 2.9.0.
 
 The installed pose reader reopened ten previously written placements. Four were from the calculated 14-bp duplex, five from the two 9ZYW searches, and one from a real three-duplex 8–9–9 search. Across the twelve body placements, each input heavy atom agreed with the measured rigid transformation to within 0.00084 Å. The rounded native transformations differed by up to 0.102 Å. The three-duplex control placed all 2,562 heavy atoms, with all 2,196 original work reflections present. Its six O3′–P crossings measured 40.1–46.6 Å in the written image. Its TFZ of 10.3 and LLG of 157 describe the placement search. The log reports eighteen solutions, writes one model/map pair, and prints individual summaries for nine more. The first pass incorrectly read an intermediate TFZ of 8.7 and LLG of 121. The saved native model and log supplied the final values without a new search. The PreMR, Phaser and guide tests passed 104 tests and 12 subtests. The smoke profile passed 165 tests and eight subtests. The published prediction and measured-neighbour comparisons used the original archived search bodies and returned files.
 
