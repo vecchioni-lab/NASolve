@@ -12,6 +12,11 @@ to check support for a particular modification. [Chemistry capability table](cif
 
 ## What's current?
 
+- **W392 mobile-base bend control:** matched ordinary/bundle recovery preserves
+  all sixteen joins; the bundle retains about28° end-normal bend with less uneven
+  interior turning. Geometry-only, endpoint-constrained and unselected.
+  [Comparison and limits](topostitch-periodic.md#w392--compare-mobile-interior-bases-with-and-without-the-restraint-bundle).
+
 - **W391 explicit bend measurements:** the existing helical reader now separates
   endpoint/summed pair-normal turning from origin-chord turning, opt-in only.
   [Usage and limits](topostitch-preview.md#distinguish-frame-turning-from-helical-twist-w391).

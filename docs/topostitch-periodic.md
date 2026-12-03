@@ -21484,3 +21484,125 @@ ordinary-refinement change. No full suite repeated for this bounded reporting
 change; last full-tested revision remains 42a0d43f and integration remains gated.
 Next: qualify the constraint owner and scientific scope for mobile interior bases,
 keeping a retained bend distinct from free-base stacking recovery.
+
+
+## W392 — compare mobile interior bases with and without the restraint bundle
+
+**3 December 2026; two matched complete Phenix2.2.1-6174 geometry observations.**
+Prior-work review distinguishes W390 (all base cores held), W235/W236 (six-atom
+seam recovery with rings held), W297 (two endpoint bases with held partners), and
+W230/W233 (read-only stacking measurements). None answers this complete nine-pair
+mobile-base comparison. Rowan approved the matched control and the stop at its
+result. W386 remains parked; no new crystal/reflection experiment was requested.
+
+Both arms use the identical W389 strained PDB, computational cell, native engine,
+200-iteration/one-macrocycle budget, one CPU and atom mask. Hold the whole first
+pair A1/B9 and the two far-end C1′ positions A9/B1: **40 held,323 mobile atoms**.
+The latter constrain end position and width without globally fixing base-plane
+orientation. All interior bases are free. The requested initial shape is the
+original added30° profile, whose measured starting end-normal turn is27.29°.
+No new external orientation or coordinate-restraint target is fitted afterward.
+The predeclared20 Å original-source allowance is checked at each final endpoint,
+not at every native trial. Each process has an enforced300 s deadline; observed
+wall times are5.62 s and22.88 s. A returned cycle is not proof of convergence.
+
+The treatment is the **complete intended pair/stack bundle**. Existing
+`compile_explicit_na_policy` and NARestraints1.1.3 map all nine canonical pairs and
+sixteen explicitly declared same-strand stacks, producing24 distance,42 angle
+and25 relative parallelity terms. Its bundled workbook/module hashes, compiler
+hash and all atom roles are frozen. Phenix's packaged CCD resolver supplies the
+four chemical graphs for identity checking; those files do not replace native
+monomer geometry. No base-pair guessing or automatic secondary structure is used.
+The existing Cedar `ParallelityKernel` supplies both-first-planes corrected forces
+under the unchanged native source/platform profile, in both arms; hooks restore.
+Namespace adaptation unwraps only the outer `refinement` scope for the geometry
+command. All definitions parse, and every emitted membership, target and weight
+is checked against the actual native model before minimization.
+
+The first ordinary preflight refused an incorrect source-order assumption:
+Phenix reorders225 atoms, also present in the saved W390 interpretation. That
+failed receipt and worker remain. Explicit source-label→native-index mapping now
+binds restraints without weakening identity checks. The passing preflights have
+bit-exact common stored coordinates, cell, mask, identities and B/occupancies;
+all16 physical links exist, with406/623 baseline bond/angle proxies and exactly
+the24/42 additions in the bundle. Counts and all25 parallelities are checked.
+The matched runs replay their own preflight score, gradient and definitions
+exactly. No source coordinate, chemical definition or boundary is altered to pass.
+
+| Measurement | Ordinary geometry | Pair + stack bundle |
+| --- | ---: | ---: |
+| Endpoint pair-normal turn | 27.85° | 28.42° |
+| Sum of local pair-normal turns | 52.90° | 31.49° |
+| First/last origin-chord turn | 32.37° | 34.77° |
+| Sixteen full-precision O3′–P links | 1.603–1.609 Å | 1.603–1.609 Å |
+| Simple-step twist range | 35.66–36.90° | 34.56–36.79° |
+| Largest same-strand stack-plane angle | 20.16° | 8.18° |
+| Declared base-pair contact range | 2.793–3.604 Å | 2.604–3.053 Å |
+| Common monomer bonds/angles beyond4 weighted deviations | 1 /0 | 1 /0 |
+| Native nonbonded residual | 38.93 | 54.68 |
+
+All363 atoms/B/Q,40 held coordinates and54 sugar hands survive. Independent
+NA-Val junction readback has zero outer-limit exceptions in either result. The
+remaining common bond is held **B9 C1′–N1**, inherited1.555 Å against native1.468 Å
+ideal. The shortest bundle pair contact is **B8 N2–A2 O2,2.604 Å** against2.800 Å
+ideal, −0.98 native weighted deviations; retain this actual contact for review.
+Maximum recovery shifts are0.777/0.672 Å, with original-source maxima9.289/9.268 Å.
+The bundle flattens mobile within-pair angles from the source's~14.5° to2.53–5.60°;
+that response reflects its zero-angle restraints and is not a universal DNA-quality
+criterion. Do not replace propeller/stacking evaluation with “flatter is better.”
+
+Ordinary raw target11011→564.64 and bundle11529→817.61 have different terms and
+nonbonded exclusions; their final totals cannot rank the two molecules. This is
+bundle attribution, not proof that one restraint family caused the difference.
+Geometry reports distinguish individual contacts, local turning and packing from
+net bend. The common end angle alone would have missed the ordinary arm's uneven
+interior orientation. No experimental density, R factors, full hydrogen-aware
+clashscore, automatic acceptance or longer trajectory is claimed.
+
+**Validation:**17/110 passing preflight checks,24/117 completed native observer
+checks,133 cold checks. Cold review reuses pinned W389/W390 bond/angle/sugar
+readers, the installed W391 frame reader and the existing NA-Val population reader.
+Full native coordinates supply links, angles and hands; serialized PDBs supply
+frames/twist/stacking with explicit rounding checks. Actual initial frames match
+the retained W390 scored frame exactly. No new force implementation or derivative
+qualification claim. Existing native source profile is verified before/after.
+
+The compact local comparison is
+`ScienceCheckouts:Linden/2026-12-03-retained-bend/mobile-bases.html`, with
+`open_mobile_bases.py`, hash-bound `mobile-manifest.json` and editable
+`mobile-profiles.svg`. Earlier W390 files remain immutable; no model copies.
+ChimeraX1.12 loads all four363-atom models and executes six controls headlessly.
+Grey background, silhouettes, soft lighting and thin rings remain defaults.
+The three-panel Matplotlib profile figure was visually inspected; interactive
+GUI appearance was not independently rendered. The figure records measured
+turn/twist/pair-normal profiles and the held first pair, without fitted alignment.
+
+Completed commands from the NASolve artifact anchor:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve-linden/src /Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/bin/python branch-artifacts/willow/runners/w392_mobile_base_scope.py
+PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /Users/svecchio/Applications/phenix-2.2.1-6174/bin/phenix.python -B branch-artifacts/willow/runners/w392_native_mobile_bases.py /Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve preflight ordinary 02
+PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /Users/svecchio/Applications/phenix-2.2.1-6174/bin/phenix.python -B branch-artifacts/willow/runners/w392_native_mobile_bases.py /Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve preflight pair-stack 01
+PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /Users/svecchio/Applications/phenix-2.2.1-6174/bin/phenix.python -B branch-artifacts/willow/runners/w392_native_mobile_bases.py /Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve recovery ordinary 01
+PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /Users/svecchio/Applications/phenix-2.2.1-6174/bin/phenix.python -B branch-artifacts/willow/runners/w392_native_mobile_bases.py /Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve recovery pair-stack 01
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/linden-w391/relocated-installed:/private/tmp/linden-w349/env/lib/python3.12/site-packages:/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/lib/python3.12/site-packages /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w392_review_mobile_bases.py
+PYTHONDONTWRITEBYTECODE=1 /Users/svecchio/Applications/phenix-2.2.1-6174/bin/phenix.python -B branch-artifacts/willow/runners/w392_profiles.py
+/Applications/ChimeraX-1.12.app/Contents/MacOS/ChimeraX --nogui --exit branch-artifacts/willow/runners/w392_check_viewer.py
+```
+
+The two recovery commands ran sequentially in a caller-owned timeout/process-group
+wrapper; execution declaration and per-arm launch receipts retain arguments,
+input hashes, process exit and observed duration. Existing output paths refuse
+overwrite. Only documentation/hash pointers enter Git; models, scientific arrays
+and local figures remain uncommitted. Runtime stays6f910ed6; W391's source/installed
+and smoke checks remain current. No repeat native panel or full suite; last full
+suite42a0d43f remains the integration boundary. **Stop at this matched result.**
+Next jointly review contacts, propeller/stack profiles and endpoint sensitivity
+before generalizing to different sequences/junctions or experimental density.
+
+W392 documentation verification:8 roadmap tests pass;16-job synchronization and
+`git diff --check` pass. Redundant owned W390/W392 checkout staging was removed
+only after byte equality with the delivered files; all numbered scientific runs
+and the W391 installed environment remain. Rowan's new placed-duplex receipt is
+linked in the existing independent-leg queue (scope/source bindings read only),
+without duplicating that experiment or changing this checkpoint.

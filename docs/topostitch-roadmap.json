@@ -262,7 +262,8 @@
         "W385 private callable reproduces three saved local-chemistry reports exactly:99 bonds,160 angles,16 chiralities,eight planes;119 checks,including a deliberate local-bond refusal and cumulative/per-step distinction. No live composition or new native calls.",
         "W386 invokes W385 local chemistry before initial/trial scoring and W384 packing at the actual trial on the unchanged W380 control.16 full native gradients,101 cold checks,exact prior scores/coordinates and complete local replay;explicit REVIEW_REQUIRED stop,no automatic resume.",
         "W390 separately recovers a complete canonical nine-pair backbone while holding all base cores and the first pair. All16 links,54 sugar signs and the27.29degree end-normal turn survive; an inherited held glycosidic outlier remains. No periodic/diffraction or mobile-base qualification.",
-        "W391 installs opt-in endpoint/summed pair-normal and origin-chord turn measurements in the existing helical reader. Continuous-step and orientation checks refuse unsupported summaries; default reports are unchanged. This measures retained bending rather than constructing or approving it."
+        "W391 installs opt-in endpoint/summed pair-normal and origin-chord turn measurements in the existing helical reader. Continuous-step and orientation checks refuse unsupported summaries; default reports are unchanged. This measures retained bending rather than constructing or approving it.",
+        "W392 releases interior bases in a matched complete canonical nine-pair control:40 held atoms fix the first pair and distal C1prime positions,323 move. Both arms recover all16 joins; the pair/stack bundle retains a28.42degree end-normal bend with31.49degree summed turning, against ordinary27.85/52.90degrees. Pair/stack and packing tradeoffs remain; no diffraction or general acceptance."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -437,14 +438,15 @@
         "E_CALLABLE_TRIAL_LOCAL_CHEMISTRY",
         "E_LIVE_LOCAL_CHEMISTRY_PACKING",
         "E_NINE_PAIR_RETAINED_BEND_RECOVERY",
-        "E_CONTINUOUS_FRAME_TURN_READER"
+        "E_CONTINUOUS_FRAME_TURN_READER",
+        "E_MOBILE_BASE_RETAINED_BEND_COMPARISON"
       ],
       "last_audit": {
         "date": "2026-12-03",
-        "human_update": 391,
+        "human_update": 392,
         "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
         "reviewer": "Linden, coordinated with Rowan",
-        "scope": "Additive read-only helical measurement and installed saved-model qualification; S04 stays partial."
+        "scope": "Two matched standalone geometry-only arms and cold comparison. S04 remains partial; stop at this result, no longer trajectory."
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -12908,6 +12910,155 @@
           "size": 3892
         }
       ]
+    },
+    "E_MOBILE_BASE_RETAINED_BEND_COMPARISON": {
+      "kind": "Matched canonical mobile-base recovery with and without explicit pair/stack bundle",
+      "date": "2026-12-03",
+      "human_update": 392,
+      "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
+      "reference": "docs/topostitch-periodic.md#w392--compare-mobile-interior-bases-with-and-without-the-restraint-bundle",
+      "result": "Two complete matched Phenix2.2.1-6174 geometry-only observations,323mobile/40held. Both retain16links~1.603-1.609A and54 sugar hands. Ordinary versus pair/stack: end-normal27.85/28.42deg, summed52.90/31.49deg, maxstack20.16/8.18deg.133 cold checks; native preflight17/110 and completed observer24/117 checks; corrected hooks restored. Four-model/six-action viewer passes.",
+      "limitation": "Endpoint-constrained canonical control, not free-end general construction or diffraction evidence. Bundle attribution only; extra terms/exclusions make raw totals incomparable. Held B9 C1prime-N1 remains1.555A. Bundle B8N2-A2O2 contact2.604A versus2.8A target (-0.98 native weighted deviations), and increased native nonbonded residual require review. No convergence or automatic adoption.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w392-mobile-base-scope/scope.json",
+          "sha256": "97f625ae1139c319dabecb549db6bdc1e63c1d7c745bc86b692d0137c70b10e1",
+          "size": 19740
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w392-mobile-base-scope/chemical-source-receipt.json",
+          "sha256": "34f793e40f93c7a33e7ff206678cacc85d492790691dda6b23d29f4fcb8e9516",
+          "size": 1181
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w392-mobile-base-scope/pair-stack-policy/explicit_na_policy.json",
+          "sha256": "a8b4c113d12e5c7a8bb389a50b78b613d37e174aebd30f27cbd0d3aa2107dd42",
+          "size": 219751
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w392-mobile-base-scope/execution-declaration.json",
+          "sha256": "e8dbbc57cd1a3bfa8a796526c9044454936e4a88a14da712ca93ea421872c7d7",
+          "size": 3771
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w392-mobile-base-scope/accepted-preflights.json",
+          "sha256": "d80448482978d4dec5951068403ce02fd891e8a0fd5156a6dc678078358d7d98",
+          "size": 319
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w392-mobile-base-scope/preflight-ordinary/observation.json",
+          "sha256": "1ba7d9040787f57362d35a7449ac2ed3e42406b202036b0bc97f351aa9cfa611",
+          "size": 4534
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w392-mobile-base-scope/preflight-ordinary-02/observation.json",
+          "sha256": "b8fb98080100697d0ec463e648800c430ed0e822ce2eaab670c9d727c6c435ed",
+          "size": 339668
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w392-mobile-base-scope/preflight-pair-stack-01/observation.json",
+          "sha256": "25fc2153aa40b05bdb2cebcdb1b8cc3c2c7281ffeda12b5bdc42a72851c0fa35",
+          "size": 406431
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w392-mobile-base-scope/recovery-ordinary-01/observation.json",
+          "sha256": "0663e7192367183709c75e164ca69e468aac257116da892294e02180dec9ccee",
+          "size": 425800
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w392-mobile-base-scope/recovery-pair-stack-01/observation.json",
+          "sha256": "3b0324cbee96e542092da0d0f5dcd541d4ae11bddcd93f32bcdc791c609d0aa2",
+          "size": 492645
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w392-mobile-base-scope/ordinary-launch.json",
+          "sha256": "0783e4ed92cbda7042524748849f2e516428173434794ab439767a059324190d",
+          "size": 455
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w392-mobile-base-scope/pair-stack-launch.json",
+          "sha256": "3e278fbbbe329116cf79123ac4ed0dd41e729ba86d5b7bc0c451cc0ee94f0fd8",
+          "size": 460
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w392-mobile-base-scope/comparison.json",
+          "sha256": "ab85b5b15a34a9795f81663651ae6bbe559bafc8ed0419c3307fa4bf72b2d2c3",
+          "size": 2089885
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w392-mobile-base-scope/summary.json",
+          "sha256": "c790dee8aca1901f608097dbb2eeed7ed0cd2e4c4f655b68ad686794b6b760f9",
+          "size": 3050
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w392-mobile-base-scope/viewer-delivery.json",
+          "sha256": "9c55e694beb2a64246ef9bbf3a71aaeee76d3d25c6f6145c977be60496339a34",
+          "size": 548
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w392-mobile-base-scope/viewer-check.json",
+          "sha256": "7c1ec5de6521d9824b5d196c4e7bb6ba140eb1aae304f4a200e6c97754252e9e",
+          "size": 503
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w392-mobile-base-scope/profiles.svg",
+          "sha256": "e9fe17e20e4d5b36b5b243b02074ac58e3992d541471da1960ce93c8d0ec61f3",
+          "size": 45386
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w392_mobile_base_scope.py",
+          "sha256": "0f177ecd2a3878d2fef848fbd335809bd7d9d2c44184d6998dc5dca9fae988b7",
+          "size": 4800
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w392_native_mobile_bases.py",
+          "sha256": "21e04eeddf7820876f48f9f9ec58dde4010932c6deeb4bf0a533578230a12d52",
+          "size": 10748
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w392_review_mobile_bases.py",
+          "sha256": "aca7ae24da261410a736049643223925a2f7188a85e754b3fea8cb2eb975739f",
+          "size": 8983
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w392_profiles.py",
+          "sha256": "aa13823d8f7910585a141eb94c22c5e07535a7d807035e1924d09162b9f5e212",
+          "size": 2630
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w392_check_viewer.py",
+          "sha256": "6de423b84d4f5a06960ca2800c771ca67b9663517e10a76f2221f6f5fe035c6b",
+          "size": 904
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w392-mobile-base-scope/staging-cleanup.json",
+          "sha256": "7f63a55d9f64d815408562d838564fb31eda52e252e6c3879a2deece5175c162",
+          "size": 1164
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -13175,8 +13326,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 391,
-    "next": 392,
+    "current": 392,
+    "next": 393,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -15332,6 +15483,12 @@
         "title": "Install continuous frame-turn measurements with saved-model qualification",
         "state": "RECORDED",
         "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec"
+      },
+      {
+        "number": 392,
+        "title": "Recover mobile interior bases with a matched pair/stack restraint control",
+        "state": "RECORDED",
+        "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec"
       }
     ]
   },
@@ -15372,7 +15529,7 @@
       }
     },
     "retained_bend_control": {
-      "status": "SCOPED_FIXED_BASE_BACKBONE_RECOVERY",
+      "status": "SCOPED_ENDPOINT_CONSTRAINED_MOBILE_BASE_RECOVERY",
       "requested_date": "2026-12-02",
       "reference": "docs/topostitch.md#retained-30-degree-bend-over-nine-pairs-planned",
       "target_bend_degrees": 30,
@@ -15419,6 +15576,14 @@
         "evidence": "E_CONTINUOUS_FRAME_TURN_READER",
         "status": "INSTALLED_OPT_IN_READ_ONLY",
         "next": "Audit existing pairing/stacking and endpoint-constraint owners before a separately declared mobile-interior-base recovery; no new trajectory authorized by this record."
+      },
+      "mobile_base_control": {
+        "human_update": 392,
+        "evidence": "E_MOBILE_BASE_RETAINED_BEND_COMPARISON",
+        "status": "MATCHED_GEOMETRY_RESULT_REVIEW_REQUIRED",
+        "fixed": "Whole first pair A1/B9 plus distal C1prime atoms A9/B1;40held,323mobile; no global base-plane orientation",
+        "remaining": "Review contact/propeller/packing tradeoffs and boundary sensitivity before generalizing. Independent sequence/window/protected-junction scope and matched experimental-density refinement remain unqualified.",
+        "stop": "Matched result retained; no extended trajectory. Coordinate next scientific gate with Rowan."
       }
     }
   },
@@ -15723,6 +15888,26 @@
       "control": "One predeclared coupled low-order bend/twist trial from the rebuilt model driven only by work observations and current chemistry, with overlapping shared junction windows, source-owned movement limits and all six real crossover bonds/terminal chemistry preserved. Compare one matched ordinary-refinement sibling; no manual-model direction or Rfree-based search.",
       "preflight": "Qualify the actual mapped motion and full junction chemistry before native scoring; current local attachment/recovery machinery does not establish a whole-triangle constructor.",
       "decision": "Retain unmodified baseline on failed construction/chemistry; report work target, held-out fit, per-arm density and local contacts/stacking after matched recovery. No automatic adoption; Rowan owns diffraction/refinement trial."
+    },
+    "upstream_placement_receipt": {
+      "received_date": "2026-12-03",
+      "owner": "Rowan / Birch",
+      "reference": {
+        "anchor": "ScienceCheckouts",
+        "path": "Rowan/2026-12-02_899-search-model/placed-duplex-readback.json",
+        "sha256": "88544acadefbd445562a44afc8477c6181f4df31438b68c13a531d3724046dfa",
+        "size": 15480
+      },
+      "software": {
+        "birch": "b9ef134cf006ff179bfc668720a6369ad3a39f44",
+        "phenix": "2.2.1-6174",
+        "phaser": "2.9.0",
+        "gemmi": "0.7.5"
+      },
+      "scope": "Readback of existing rankings. Transforms map the submitted Cartesian coordinates into the as-written model. Contacts with lattice images require a separate joint assessment.",
+      "review_scope": "Linden read scope/source bindings only; no archive replay or native run. Rowan reports all six placed-model hashes verified.",
+      "remaining": "Consume full physical-body transforms and declared endpoint identities in the queued independent-leg gate. As-written distances and a good TFZ do not establish one jointly compatible image assembly, a nick or covalent closure.",
+      "current_experiment_changed": false
     }
   }
 }

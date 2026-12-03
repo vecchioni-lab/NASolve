@@ -1091,6 +1091,17 @@ was an outlier in the source and remains visible. This qualifies a constrained
 canonical example, not free stacking recovery, a general 30° constructor or
 experimental density support. [Recovery evidence](topostitch-periodic.md#w390--recover-the-backbone-without-straightening-the-base-pairs).
 
+W392 then releases the interior bases in a matched endpoint-constrained control:
+40 held atoms fix the first complete pair and distal C1′ positions, while323 move.
+Both ordinary geometry and the intended pair/stack bundle recover all16 joins.
+The bundle retains28.42° endpoint normal turn with31.49° summed turning, compared
+with27.85°/52.90° without it. This supports backbone and interior-base accommodation
+in one canonical example. Bundle-induced flattening, a2.604 Å pair contact, the
+held inherited bond and nonbonded tradeoffs remain visible. General constraints,
+sequence/junction coverage and density-supported refinement are still open.
+[Matched methods and limits](topostitch-periodic.md#w392--compare-mobile-interior-bases-with-and-without-the-restraint-bundle).
+
+
 
 ## Designed blunt contacts and single-base stacking (W93; planned)
 

@@ -143,19 +143,26 @@ any diffraction trial. No model exported or native calculation run; the W386
 review stop remains in force.
 [Methods, nick distinction and evidence](topostitch-periodic.md#w387--separate-arm-placement-from-internal-duplex-deformation).
 
-**W390 — the backbone recovers while the bend stays.** One complete canonical
-nine-pair duplex retains a 27.29° endpoint pair-normal turn and all 363 atoms.
-With all base cores and the first pair held (190 atoms), Phenix moves 173 backbone
-atoms and recovers all 16 O3′–P links to 1.602–1.608 Å. All 54 sugar signs survive.
-One inherited held B9 C1′–N1 outlier remains explicit. This is geometry-only,
-not diffraction support or recovery of stacking with mobile bases. W386 stays
-separately parked. W391 now installs opt-in frame-turn measurements through the
-existing reader: 143 source/143 relocated installed tests and exact saved-model
-readback pass. Next audit existing constraints for a mobile-interior-base control;
-no new trajectory until that scope is frozen.
-[Methods, limits and evidence](topostitch-periodic.md#w390--recover-the-backbone-without-straightening-the-base-pairs).
-Local comparison: `ScienceCheckouts:Linden/2026-12-03-retained-bend/open_bend.py`;
-its `report.html` separates the imposed rotation from the measured retained bend.
+**W392 — mobile bases recover while the bend stays.** Same W389 bent nine-pair
+source, same 323 mobile/40 held atoms and one native cycle each. Ordinary geometry
+and the complete intended pair/stack bundle both recover all sixteen joins to
+~1.603–1.609 Å and preserve all54 sugar hands. End-normal turning is27.85°/28.42°;
+summed local turning52.90°/31.49°, respectively. The bundle improves interior
+organization, but does not establish general acceptance or diffraction support.
+The held B9 C1′–N1 source outlier remains1.555 Å. Its shortest new pair contact is
+B8 N2–A2 O2,2.604 Å versus2.800 Å target (−0.98 weighted deviations); keep it visible.
+Native nonbonded residual rises relative to the ordinary arm; flatter pair planes
+are partly imposed by the bundle and are not universally better DNA geometry.
+
+W391's installed reader supplies separate normal/chord turning:143source/
+143relocated installed checks, exact saved-model readback and165+8 smoke pass.
+W392 native preflights17/110, observations24/117,133cold checks and the four-model/
+six-action ChimeraX check pass. **Park at the matched result**; no longer trajectory.
+Next scientific decision is boundary/contact/stacking review before broader
+sequence/junction scope or a matched density-driven recovery. W386 stays separately
+parked. [Methods and retained limitations](topostitch-periodic.md#w392--compare-mobile-interior-bases-with-and-without-the-restraint-bundle).
+Local report: `ScienceCheckouts:Linden/2026-12-03-retained-bend/mobile-bases.html`;
+open `open_mobile_bases.py` for the comparison. Earlier fixed-base W390 files remain.
 
 All owned jobs are stopped; scientific arrays remain local, rounds024–032 unselected,
 installed Willow runtime is 6f910ed6 (additive read-only measurement). The earlier
