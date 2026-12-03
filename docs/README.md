@@ -12,6 +12,10 @@ to check support for a particular modification. [Chemistry capability table](cif
 
 ## What's current?
 
+- **W398 local junction recovery:** one deliberately opened connection in the bent
+  duplex recovers2.607→1.606 Å with both sugar attachments restored;357 atoms held.
+  [Three-model comparison and scope](topostitch-periodic.md#w398--recover-a-known-connection-within-the-retained-bend).
+
 - **W396 physical junctions:** source-bound readback separates intended crossings
   from close wrong partners and the real nick. Final chemical authority remains
   required before endpoint fitting. [Evidence and next gate](topostitch-periodic.md#w396--identify-the-physical-partners-before-fitting-the-ends).

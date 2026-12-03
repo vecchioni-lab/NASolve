@@ -1047,6 +1047,13 @@ closing proposal on a deliberately distorted intact declared junction, including
 adjoining atoms and pair/stack context, with the original source and movement caps
 retained. This is planned, not a new run. [Owner review](topostitch-periodic.md#w397--preserving-a-join-is-not-closing-a-gap).
 
+**W398 local control complete.** One known canonical junction inside the recovered
+bent duplex was deliberately opened by1 Å. Six connector atoms recovered the link
+and both held sugar attachments while357 atoms stayed fixed. This qualifies that
+local geometry control, not new-partner or symmetry closure. Next compose the
+physical request and adjoining context; another equivalent perturbation is not
+needed. [Evidence and viewer](topostitch-periodic.md#w398--recover-a-known-connection-within-the-retained-bend).
+
 Before execution, freeze the NAPrep inventory and MR Doctor placement receipts,
 then define the Pine assembly/identity contract and bounded scoring comparison.
 The machine-readable queue is `independent_leg_assembly_plan` in

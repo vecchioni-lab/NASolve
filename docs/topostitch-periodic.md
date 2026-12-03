@@ -21962,3 +21962,110 @@ migration. Existing focused/native evidence is reused, not reported as rerun.
 Documentation validation: eight roadmap tests, 16-job audit and clean diff check.
 No full suite/install repeat; last full-suite revision remains
 42a0d43f40ce24fef28c75f8625c34be8f08c5d4. S04–S06 remain partial. No active jobs.
+
+## W398 — recover a known connection within the retained bend
+
+**3 December 2026; one completed geometry-only Phenix2.2.1-6174 observation.**
+The question is whether one known connection can recover inside W395's bent
+molecule without moving its surrounding helix or merely preserving its distortion.
+Prior review reuses W163's warning about lost native links beyond the interpretation
+envelope and W234's distinction between a short seam and strained sugar boundaries.
+Neither old experiment was rerun. This is a scoped control tied to W395, not a new
+claim that six-atom junction repair or identity guards were absent before now.
+
+Start from W395's recovered363-atom canonical nine-pair duplex. Separate A8 O3′
+and the A9 P/OP1/OP2/O5′/C5′ connector by opposite0.5 Å translations along the
+original O3′–P direction, then serialize at PDB precision. This opens the known
+link from1.6069 to2.6071 Å. Only these six atoms may recover;357 remain fixed.
+Original W389 coordinates and20 Å final-pose cap remain bound separately. The
+narrower mask does not enlarge that allowance or reset the original source.
+Both chemical 5′ hydroxyls and every atom/component/B/occupancy remain unchanged.
+No new partner, nick, phosphate or symmetry image is inferred.
+
+Recompile the same9 pairs/16 stacks against the distorted bytes. The native writer
+has reordered atoms, so raw index equality is not chemical equality: the first
+preparation stopped at that comparison. The second exposed unordered plane-member
+order. The final adapter uses the existing canonical restraint-signature owner
+with actual atom labels, retaining all targets/weights, actions and selections.
+Both attempts remain in a verified22-file local archive; redundant loose copies
+were removed only after archive verification. No native job ran on either attempt.
+
+One preflight passes112 checks: all16 links, exact six-mobile/357-held selection,
+430 bonds/665 angles/25 parallelities, all compiled requests and the saved W395
+captured static definitions. Fresh scored coordinates reproduce the native storage
+round trip exactly. The source-pinned W392 receiver and corrected Cedar parallelity
+kernel are reused with an explicit mask adapter. One cycle/200 iterations on one
+CPU returns in25.37 s under a300-second owned deadline, passes119 observer checks
+and restores the kernel. No second recovery or trajectory is run.
+
+| Measurement | Retained bent reference | Deliberately opened | Recovered |
+| --- | ---: | ---: | ---: |
+| A8 O3′–A9 P | 1.607 Å | 2.607 Å | 1.606 Å |
+| A8 C3′–O3′ held-sugar attachment | 1.435 Å | 1.260 Å | 1.433 Å |
+| A9 C4′–C5′ held-sugar attachment | 1.512 Å | 1.698 Å | 1.512 Å |
+| Largest local bond nominal deviation | 0.08 | 83.35 | 0.16 |
+| Largest local angle nominal deviation | 0.59 | 16.37 | 0.69 |
+
+The cold review passes73 checks and reads all seven bonds/thirteen angles touching
+the six mobile atoms, including all four P-centred bonds and six phosphate angles.
+Its first draft counted every angle containing P as P-centred; the corrected
+central-atom filter leaves the additional flank angles in the full local readback.
+The failed reviewer source/reason remains; native results were not changed.
+All54 source-relative sugar hands survive. All357 held native coordinates are
+exact, and their written coordinates match the submitted PDB exactly. Maximum
+recovery movement is0.535 Å; final maximum difference from the retained bent
+reference is0.064 Å. No reference-coordinate tether was used. Maximum final motion
+from original W389 is7.727 Å, within its20 Å cap; native intermediate steps were
+not individually cap-audited. The held B9 C1′–N1 outlier remains1.555 Å.
+
+The existing extended-link reader reports final epsilon/zeta/alpha
+−137.38°/−157.91°/−38.33°, changes of−1.91°/+1.18°/−0.11° from the retained
+bent reference. Labelled phosphate volume retains its source sign; this is not a
+universal OP1/OP2 convention. The full native target falls9119.77→740.07 and
+nonbonded residual59.57→58.40. These are one-cycle observations, not convergence,
+complete clash validation or calibrated automatic acceptance. Captured definitions
+match; this does not newly audit every native policy field or exclusion shell.
+
+All base and sugar-ring frames are held, so28.18° endpoint/30.29° summed normal
+turn and the complete stacking readout remain exactly unchanged. **That retention
+is imposed, not a new flexible stacking-recovery result.** No reflections, maps,
+R factors, periodic bond or whole-assembly adoption. S04–S06 remain partial.
+The next gate is a caller-bound closing request with complete adjoining chemistry
+and geometric feasibility; do not replace it with another equivalent perturbation.
+Existing original-length join keepers remain unchanged and were not used to
+preserve the deliberately opened2.607 Å distance.
+
+Local evidence lives at `NASolve:branch-artifacts/willow/w398-intact-junction-recovery/`:
+scope/declaration, retained preparation attempts, fresh preflight and native result,
+comparison, extended readback, figure and viewer receipts. Entry commands at NASolve:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/linden-w391/relocated-installed /Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/bin/python branch-artifacts/willow/runners/w398_prepare_junction.py
+PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /Users/svecchio/Applications/phenix-2.2.1-6174/bin/phenix.python -B branch-artifacts/willow/runners/w398_native_junction.py /Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve preflight pair-stack 01
+PYTHONDONTWRITEBYTECODE=1 /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w398_launch_junction.py
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/linden-w391/relocated-installed:/private/tmp/linden-w349/env/lib/python3.12/site-packages:/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/lib/python3.12/site-packages /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w398_review_junction.py
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/linden-w391/relocated-installed /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w398_extended_readback.py
+/Applications/ChimeraX-1.12.app/Contents/MacOS/ChimeraX --nogui --exit branch-artifacts/willow/runners/w398_check_viewer.py
+```
+
+Viewer: `ScienceCheckouts:Linden/2026-12-03-retained-bend/junction-recovery.html`,
+with `open_junction_recovery.py`, a hash-bound three-model manifest and editable
+`junction-recovery.svg`. No models were copied or aligned; figures use identical
+coordinate projection/scale. PNG visually reviewed; three363-atom models and six
+ChimeraX1.12 actions pass headlessly. Grey background, silhouettes, soft lighting,
+thin rings and orthographic GUI camera are retained. Interactive rendering was not
+claimed. Scientific payloads remain local/ignored; only docs and hashes publish.
+
+Public runtime remains W391; no API/schema/dependency/migration change. Eight
+roadmap tests,16-job audit and diff check validate the documentation. No full-suite
+or installation repeat; last full-suite revision remains
+42a0d43f40ce24fef28c75f8625c34be8f08c5d4. No native process remains active.
+
+**Frozen-scope erratum.** Final audit found inherited W392 prose in `boundary`
+and one `audit` entry saying40 held/mobile interior bases. The explicit atom lists,
+W398 `requested_shape`, declaration, actual native selection and preflight all
+agree on **six mobile/357 held**; all357 held coordinates were checked exactly.
+`scope-clarification.json` binds the original scope/native hashes and corrects
+those descriptive fields. Frozen input bytes were not rewritten after execution.
+This changes no mask, coordinates or scientific result and warrants no repeat run.
+Construct future request prose explicitly rather than inheriting these old fields.

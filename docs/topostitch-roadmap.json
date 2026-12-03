@@ -265,7 +265,8 @@
         "W391 installs opt-in endpoint/summed pair-normal and origin-chord turn measurements in the existing helical reader. Continuous-step and orientation checks refuse unsupported summaries; default reports are unchanged. This measures retained bending rather than constructing or approving it.",
         "W392 releases interior bases in a matched complete canonical nine-pair control:40 held atoms fix the first pair and distal C1prime positions,323 move. Both arms recover all16 joins; the pair/stack bundle retains a28.42degree end-normal bend with31.49degree summed turning, against ordinary27.85/52.90degrees. Pair/stack and packing tradeoffs remain; no diffraction or general acceptance.",
         "W394 infers a private frame-bend proposal from explicit distal sugar targets; W395 recovers one second-plane canonical duplex with16joins and54sugar hands retained. This is a restricted, artificial-endpoint geometry control, not general junction closure or density-supported motion.",
-        "W396 independently binds physical strand edges to three complete crystal-image copies, distinguishing six missing intended crossings from six wrong short partners and the real central nick. This defines missing junction-request authority; it does not implement closure or qualify native bonds."
+        "W396 independently binds physical strand edges to three complete crystal-image copies, distinguishing six missing intended crossings from six wrong short partners and the real central nick. This defines missing junction-request authority; it does not implement closure or qualify native bonds.",
+        "W398 qualifies one local recovery inside the W395 retained bend: six connector atoms repair a deliberately opened known A8\u2192A9 link from2.607 to1.606A while all357 context atoms stay fixed. Both sugar attachments and local phosphate angles recover. This is not new partner inference or coupled-junction closure."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -273,7 +274,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "Parked after W397. Next qualify closing a deliberately distorted, explicitly declared intact junction, using existing covalent/pair/stack owners and complete adjoining atoms. Preserve original source, chemistry, masks and caps; never re-anchor a long gap into an original bond. Existing partner/nick refusal tests already cover identity, so do not repeat them without a new consumer. W396 unresolved chemistry remains unresolved; observed-reference diagnostics and work-set/density qualification are separate.",
+      "next_action": "W398 closes the deliberately damaged known local-junction control; do not repeat another equivalent perturbation. Next bind the endpoint-fit caller to a complete physical junction context and adjoining fixed/mobile atom scope using W396 authority requirements and W397 preserve-versus-close distinction. Decide geometric feasibility before a coupled closing trial; preserve source, terminal chemistry, original caps and existing mandatory review. Diffraction-supported positioning, symmetry/paired-junction recovery and adoption remain open.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -445,7 +446,8 @@
         "E_INVERSE_ENDPOINT_FRAME_FIT",
         "E_SECOND_PLANE_BEND_RECOVERY",
         "E_PHYSICAL_JUNCTION_AUTHORITY",
-        "E_JUNCTION_PRESERVATION_BOUNDARY"
+        "E_JUNCTION_PRESERVATION_BOUNDARY",
+        "E_BENT_DUPLEX_LOCAL_JUNCTION_RECOVERY"
       ],
       "last_audit": {
         "date": "2026-12-03",
@@ -13348,6 +13350,191 @@
           "size": 3111
         }
       ]
+    },
+    "E_BENT_DUPLEX_LOCAL_JUNCTION_RECOVERY": {
+      "kind": "Recover a deliberately opened known connection in the retained bent duplex",
+      "date": "2026-12-03",
+      "human_update": 398,
+      "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
+      "reference": "docs/topostitch-periodic.md#w398--recover-a-known-connection-within-the-retained-bend",
+      "result": "One Phenix2.2.1-6174 geometry cycle, six mobile and357 held atoms. A8 O3prime\u2013A9 P2.607\u21921.606A; both held sugar attachments recover. Seven local bonds/thirteen angles have max nominal deviations0.16/0.69.112 preflight,119 native,73 cold checks; all16 links and54 sugar hands retained. Three-model/six-action ChimeraX check passes.",
+      "limitation": "Deliberately distorted known canonical intra-chain connection, no new partner or symmetry seam. Bases/ring cores held:28.18degree bend and stack retention imposed. One cycle; no convergence, diffraction, full clash or new all-field policy/exclusion audit. Final original20A cap checked, not each native internal step. Held B9 source outlier remains. Frozen scope retains stale inherited40-held prose; hash-bound scope-clarification records that explicit lists/declaration/native checks all use6mobile/357held. No native-input rewrite.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w398-intact-junction-recovery/scope.json",
+          "sha256": "fa39ab53e56e2741435618548485099eca208236f8e4d722e7caa2cb4e4fefe1",
+          "size": 19835
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w398-intact-junction-recovery/declaration.json",
+          "sha256": "bdfe829818ab253665f7c36a2e864737830402cf794bba8364546a0bc293e5a0",
+          "size": 7633
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w398-intact-junction-recovery/distorted.pdb",
+          "sha256": "2c00cdc9ff0c95284cf047762cafc2db6994032e2c84b753f444e8c7b02779ad",
+          "size": 31473
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w398-intact-junction-recovery/pair-stack-policy/explicit_na_policy.json",
+          "sha256": "a218adfea781aee5dbc6220083b0b1d83b10330f27a7a7d23f84ef808bc5b88c",
+          "size": 219751
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w398-intact-junction-recovery/pair-stack-policy/explicit_na_policy.phil",
+          "sha256": "3c4e0058f2780a7f49c5a9b12608a1202a9418c91a46c385e4c2431e0d6e51c3",
+          "size": 25326
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w398-intact-junction-recovery/preflight-pair-stack-01/observation.json",
+          "sha256": "a8bd18fe70938e214fd0a99674cd4730d27543f43c8aec17385eeb5a89ea2898",
+          "size": 407727
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w398-intact-junction-recovery/execution-declaration.json",
+          "sha256": "1576fa10c58650617f41cd3e03b44dfd32e3d0afe806f3ab2fa0287ded78f0ae",
+          "size": 890
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w398-intact-junction-recovery/accepted-preflights.json",
+          "sha256": "11c78a3ac3f1a0707f7dd37f4758b0358ddb97205f8da732cffb92422f7deaf8",
+          "size": 163
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w398-intact-junction-recovery/pair-stack-launch.json",
+          "sha256": "7f6ed771a6cd844f4c5a8decdfd2a0acdfc090db29c3f45adb070c496b4c9080",
+          "size": 456
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w398-intact-junction-recovery/recovery-pair-stack-01/observation.json",
+          "sha256": "14e3c96a94977dc577bf5b106c6bdabc548359200b8c99b1a725cc087191b17e",
+          "size": 485958
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w398-intact-junction-recovery/recovery-pair-stack-01/native/recovered.pdb",
+          "sha256": "65c550eb94f6787923db835ef0a5e0dd5061d514416faa2205376fd4a50a3b5e",
+          "size": 31473
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w398-intact-junction-recovery/comparison.json",
+          "sha256": "eacc49ebc326d3e872aefef0ff5680674be11f8863412f4fbdb2931536feeee8",
+          "size": 82778
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w398-intact-junction-recovery/summary.json",
+          "sha256": "3125ac1b677a8f4b4497c7b0018b14f39c506349e9b3656295dc4dbdddf65187",
+          "size": 3094
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w398-intact-junction-recovery/extended-readback.json",
+          "sha256": "c744f5f7d49288fe707ca8d8ab363c245b6c800f3ef386e22863646187fdbfc5",
+          "size": 2013
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w398-intact-junction-recovery/preparation-history.zip",
+          "sha256": "10e57aed2cfc7f3cf9bf5c93e0910969eebcc338fe54e28aea41413ed70e7111",
+          "size": 95131
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w398-intact-junction-recovery/review-attempt-01.py",
+          "sha256": "8e0718d539568c8be426fc67b5dba6c6d0f41b06eedbee8eb2a46c4fc0898df3",
+          "size": 8114
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w398-intact-junction-recovery/review-attempt-01.json",
+          "sha256": "04de9a2bcc356715791220e9544ba84f5cfb57e89f28abce97f27e05406b16e4",
+          "size": 186
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w398-intact-junction-recovery/viewer-delivery.json",
+          "sha256": "16fd49c92d417c1ebdcccba8b02acc966bb27854f7f766633affc3b37f2482df",
+          "size": 664
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w398-intact-junction-recovery/viewer-check.json",
+          "sha256": "6df0bc2f5ebb3bb55ed57aed98d363f866e59b7b5cc839934d6ad6f584483ded",
+          "size": 523
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w398-intact-junction-recovery/junction-recovery.svg",
+          "sha256": "1be297081a5a8d73a42a899a40cc12e5397a48131567b530371e33b0d35451e9",
+          "size": 33688
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w398_prepare_junction.py",
+          "sha256": "f2b377cc9be8265fd2c41e371a25facfeb0284a2e218406c0be105c23ea32a20",
+          "size": 6840
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w398_native_junction.py",
+          "sha256": "f53954ade97c57d9d0963e59c2914253d04c5014c56d000a1a388dbf530795c1",
+          "size": 2212
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w398_launch_junction.py",
+          "sha256": "474d4b814dfb21147b89ef05ea507a8cb569371ddca6826211ac6863b9d0eae3",
+          "size": 2128
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w398_review_junction.py",
+          "sha256": "203455c9a7c2f2e0c2d652524c0ed430c01616efb8f6281516e1726182e9a339",
+          "size": 8163
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w398_extended_readback.py",
+          "sha256": "ec121470c0d72f8b192b97be12d62efc6b7bd5371da4a349d20b88140ebcd7d3",
+          "size": 2193
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w398_junction_figure.py",
+          "sha256": "1e35178c35e80cd3c6b4e592d12d7ff0500c16bbc0798d3989c105a2f2f82a38",
+          "size": 3852
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w398_deliver_viewer.py",
+          "sha256": "3f6a1b7ea817921fc126c15dd4dd301ea1cb897b76f85f2eb0583099e3a5cad7",
+          "size": 7168
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w398_check_viewer.py",
+          "sha256": "0dfea047d78a42a7e1b74722ce022ce597b774e14724b5ddc309932f9b140a18",
+          "size": 1006
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w398-intact-junction-recovery/scope-clarification.json",
+          "sha256": "a49c845c27214bf0d47deb6dc85247fd87a36e637fe90177e98a83798297d6d6",
+          "size": 1563
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -13623,8 +13810,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 397,
-    "next": 398,
+    "current": 398,
+    "next": 399,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -15816,6 +16003,12 @@
         "title": "Separate join preservation from physical gap closure",
         "state": "RECORDED",
         "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec"
+      },
+      {
+        "number": 398,
+        "title": "Recover a known connection within the retained bend",
+        "state": "RECORDED",
+        "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec"
       }
     ]
   },
@@ -16259,7 +16452,15 @@
         "decision": "Existing length corrections retain original reference length, not a desired chemical length. They are not a gap-closing optimizer. Do not weaken their original-length check or reset original movement allowance.",
         "existing_refusals": "W299 and current continuation/partition tests already cover wrong identities, native/display operators, true or unknown boundaries and mismatched original lengths; reviewed, not rerun.",
         "next_control": "One deliberately distorted intact declared junction with complete adjoining chemistry and pair/stack roles; original source and bounds retained, healthy no-op and unreachable outcome explicit. New receiver must actually exercise prior refusal cases. No reference coordinates or Free-R used to choose a blind proposal.",
-        "state": "PLANNED_NOT_EXECUTED"
+        "state": "LOCAL_KNOWN_JUNCTION_CONTROL_COMPLETE_IN_W398"
+      },
+      "local_junction_control": {
+        "human_update": 398,
+        "evidence": "E_BENT_DUPLEX_LOCAL_JUNCTION_RECOVERY",
+        "reference": "docs/topostitch-periodic.md#w398--recover-a-known-connection-within-the-retained-bend",
+        "status": "SCOPED_GEOMETRY_ONLY",
+        "scope": "Six existing connector atoms on one canonical intra-chain junction in an already bent nine-pair duplex;357 atoms fixed.",
+        "remaining": "Target inference, full adjoining-junction intake, coupled motion, symmetry and work-set/density qualification remain separate. No new join-preserving reference was substituted."
       }
     }
   }

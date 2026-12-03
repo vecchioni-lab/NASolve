@@ -61,19 +61,19 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W396–W397 — junction boundary recorded; parked with Rowan.**
-W396 binds the physical crossing map and distinguishes six short wrong partners
-plus the central nick from six distant intended connections. Experimental nick
-phase/final modified chemistry remain unresolved. W397 confirms existing join
-keepers preserve original lengths: they cannot close a long gap by substituting
-an ideal bond length or resetting the reference. Existing identity/nick refusals
-are already tested; no redundant panel was run. Four reviewed runtime files match
-W391. [Authority audit](topostitch-periodic.md#w396--identify-the-physical-partners-before-fitting-the-ends)
-and [owner decision](topostitch-periodic.md#w397--preserving-a-join-is-not-closing-a-gap).
-Next: a deliberately distorted, fully declared intact junction with complete
-adjoining chemistry, under original movement limits. No new native job or runtime
-change. Rowan retains the later observed-reference comparison separately; it is
-not blind-selection evidence. Scientific files remain local and hash-bound.
+**W398 — local junction recovery within the retained bend, complete.**
+One deliberately opened A8→A9 connection recovers2.607→1.606 Å using six connector
+atoms;357 context atoms stay exact. Both held sugar attachments recover, and all
+seven local bonds/thirteen angles have largest native weighted deviations0.16/0.69.
+112 preflight/119 native/73 cold checks; three-model/six-action viewer checked.
+[Methods, limits and viewer](topostitch-periodic.md#w398--recover-a-known-connection-within-the-retained-bend).
+The28.18° bend and stacking stay fixed by design. No new physical partner,
+symmetry seam, diffraction or automatic acceptance. Original W389 source/cap
+retained; inherited held B9 bond remains1.555 Å. No job remains active.
+Next bind an endpoint-fit request to complete adjoining physical-junction context;
+do not repeat equivalent local perturbations. W396's ambiguous real-nick chemistry
+and W397's original-length safeguards remain open/unchanged. Rowan's observed V21
+comparison remains separate reference-guided evidence in his checkout.
 
 **W394–W395 — endpoint-driven bend control complete; native work parked.**
 Two supplied far-end sugar positions now determine a private bounded frame-bend
