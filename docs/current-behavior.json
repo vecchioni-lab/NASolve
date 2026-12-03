@@ -8,7 +8,9 @@
       "state": "planned",
       "plan": "docs/campaign-model-roadmap.md#design-first-triangle-search-bodies-and-the-locked-3t17-control",
       "source": "Design strands, pair register, physical ends and modification card before crystal setting",
-      "controls": ["2T7 / 8D93 equivalent centre-nick registers", "9Y3B distinct end interfaces", "3T17 / 8SJR through 3LNA then 5LNA with target coordinates withheld"],
+      "controls": ["2T7 / 8D93 equivalent centre-nick registers", "9Y3B distinct end interfaces", "3T17 paper drawing and mutation card through ideal duplex fragments to refined 3LNA, then 5LNA"],
+      "design_to_solution": {"owner": "NAPrep and NASolve PreMR", "start": "paper drawing, verified target sequences, mutation card and ideal duplexes", "placement": "MR using the original working reflections, with Pine slicing or assembly as needed", "finish": "refined locked structure assessed against local maps, target geometry and original withheld reflections", "deposited_target_coordinates": "final retrospective comparison only"},
+      "coordinate_start_control": {"owner": "Cedar Q11", "start": "unmodified 3T17 coordinates from 8SJR plus target sequence and mutation card", "finish": "locked-site construction and survival after refinement on the target data"},
       "readouts": ["Physical site and chemistry mapping after expansion", "Original work and Free R set after placement", "Modified-site geometry after refinement"]
     }
   },
