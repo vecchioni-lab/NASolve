@@ -7,7 +7,8 @@ On the [Birch development branch](https://github.com/vecchioni-lab/NASolve/tree/
 | A standard frame and an existing NASolve recipe | Use the ordinary `nasolve automr DATASET` workflow. |
 | A drawing for AlphaFold | Use NAPrep to prepare the Server or local AF3 request and import the returned prediction. Supply the checked prediction folder to `premr prepare --naprep-handoff`. |
 | A sequence and an experimental pairing design | Read the drawing with `naprep pairs`, compare its strands with `premr layout`, and build a reusable library with `premr parts`. A manually reviewed layout also works. |
-| A search PDB from a collaborator or a measured scaffold | Supply `--model MODEL.pdb` and `--target-sequences TARGET.txt`. Repeat `--model` only for bodies to place together. |
+| A measured neighbour with the same strand paths | Use `premr scaffold` to trim measured spans to the physical strands and resequence them, then `premr prepare --scaffold`. |
+| An existing search PDB | Supply `--model MODEL.pdb` and `--target-sequences TARGET.txt`. Repeat `--model` only for bodies to place together. |
 | Several competing hypotheses | Make a separate packet for each using the same work reflections and complete target. This preserves each candidate and its search order. |
 
 ### Make a search packet
@@ -48,6 +49,23 @@ purge_translation.enable = False
 ```
 
 Run `phenix.phaser retain-orientations.eff` from that fresh directory and keep the additional parameter file with the resulting models. Phaser can return fewer than four placements. The prepared packet's `verify` command checks the original search recipe. Compare every retained placement under the same reflection and composition choices. A nick-register decision for a new structure still needs evidence from the physical strands and matched refinement.
+
+### Build from a measured neighbour
+
+Start with the experimental 5′→3′ sequence of each physical strand and a coordinate mmCIF. Give one forward source span per target strand. Use the mmCIF `label_asym_id` and `label_seq_id`. In this example the five bases of target A occupy measured positions 4–8 of strand X, and the five bases of B occupy positions 2–6 of Y.
+
+```sh
+nasolve premr scaffold --target-sequences target.txt --template neighbour.cif.gz \
+  --span A=X:4-8 --span B=Y:2-6 --five-prime hydroxyl --out measured-model
+nasolve premr prepare --scaffold measured-model --work-mtz work.mtz --out measured-trial
+nasolve premr verify measured-trial
+```
+
+This route covers single-conformer canonical D-DNA with open physical strands and declared 5′ hydroxyls. It removes the phosphate group at those 5′ ends and preserves P, OP1 and OP2 inside each strand. Every chosen nucleotide needs its heavy atoms and a continuous backbone in the supplied image. A missing arm, an internal nick, a modified sugar or a crossing into a different crystal image needs a separate construction.
+
+PostMR uses Coot for base changes. At unchanged residues PreMR checks every measured heavy atom. At substitutions it checks the sugar and phosphate, then measures the new C1′–N1 or C1′–N9 bond against the packaged NA-Val population interval. Lengths outside that interval appear in the console and in `scaffold.json` for refinement review. Retained coordinates must agree within 0.003 Å, and their occupancies and isotropic B factors must agree at PDB precision. The portable search contains the target, model, strand map and compressed input mmCIF. Verification repeats the measurements, including after the original folders move.
+
+In the 10HF-to-10HC control, seven registered strands shortened by 20 nucleotides in total and required 16 base substitutions. With Coot 1.3.3, the model retained all 3,228 measured atoms. All 159 backbone joins measured 1.601–1.617 Å. All 3,382 heavy-atom records matched the historical Phaser search model in identity, coordinates, occupancy and B factor. Five newly built sugar–base bonds fell outside the population intervals. The earlier Phaser 2.9.0 search on 3,156 work amplitudes gave TFZ 11.6 and LLG 180. The new installed control repeated construction and search preparation. A second neighbour supplied only 124 of 126 target positions and was held before running Coot.
 
 ### Build separate duplexes
 
@@ -90,16 +108,22 @@ Coot builds right-handed canonical B-DNA templates. NASolve assigns the requeste
 
 The alternatives here cover canonical DNA with an explicitly reviewed pairing layout. The native control builds three independent duplexes and the single-body control uses the complete target composition. Construction, independent placement, a physically connected crystal assembly and survival after refinement are four distinct measurements. A useful partial placement can give a starting point for a second search even at modest TFZ. Record the selected placement and inspect work-map support around the missing body. Whole-body crystal images, origin choices, alternative indexing and the physical nick all affect a comparison with a deposited reference.
 
-The previous scaffold, arm-trimming, pairing-register and independent-part prototypes remain pinned at [the NAPrep development checkpoint](https://github.com/kjw378/NAPrep/tree/b683682d518393b1a85de7cc3ed794e9396eb2b6). NASolve now owns their crystallographic successors. The remaining construction gates are building from a measured frame with explicit physical ends and comparing whole-model and independent-body searches on matched reflections. Pine/Willow receives placed bodies with their transforms for joint contact and register checks. Independent translations and apparently strong scores alone do not establish a connected molecule. A common comparison of both screw hands and all nick registers belongs with MR diagnosis. NAPrep continues to own the experimentally drawn strands, AlphaFold request and verified prediction return.
+The original scaffold, arm-trimming, pairing-register and independent-part prototypes remain at the [NAPrep development checkpoint](https://github.com/kjw378/NAPrep/tree/b683682d518393b1a85de7cc3ed794e9396eb2b6). NASolve now owns measured trimming, base substitution and ideal duplex construction for diffraction. Extending a strand past its measured ends and keeping alternative placements in the ordinary solve history are open. Pine/Willow receives placed bodies with their transforms for joint contact and register checks. Comparing screw hands and nick registers belongs with MR diagnosis. NAPrep owns the drawing and the AlphaFold request and return.
+
+#### Does an assembled search model survive refinement?
+
+A seven-strand 8–9–9 model assembled from duplexes and the manually solved crystal each underwent five Phenix 2.2.1-6174 macrocycles. Both used the ordinary NASolve full-model pairing and AutoRefine default settings, identical work observations and original Free-R flags, and matched DNA-only occupancy and starting B factors. The rebuilt input supplied all 57 drawn pairs to the restraint builder. The manual input supplied 56. The centre strand also had different physical 5′ starts. All six rebuilt strand crossings remained covalently joined, and both work and free residuals decreased. The manual structure retained a substantially better diffraction fit. Independent rigid fits of the three final duplexes accounted for about a quarter of the squared sugar-position discrepancy and would stretch one crossover to 3.55 Å. A test of coupled duplex deformation must keep the real strand connections. The laboratory checkout retains the models, per-site chemistry, reflections policy and measured R factors.
 
 
 ### Validation and handoff
+
+The measured-scaffold change passed 53 focused tests and 12 subtests using the PreMR/Phaser command below, and 165 tests and eight subtests in the smoke profile. An independently installed wheel with Gemmi 0.7.5 repeated the 166-nucleotide construction in Coot 1.3.3, retained the original physical strand paths and verified two identical search packets after moving the original files. Each packet keeps one compressed source mmCIF. Raw Coot intermediates stay in the construction folder.
 
 The drawing-register change passed 43 focused tests and 12 subtests with `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -m pytest -q -p no:cacheprovider tests/test_pre_mr*.py tests/test_phaser.py tests/test_release_guide.py`. The smoke profile passed 165 tests and eight subtests. An installed NAPrep 0.3.0 and an installed Birch wheel read the laboratory drawing and ran Coot 1.3.3 on all three duplexes. After the original input directory moved, the installed reader verified the complete search and prepared a new one-body search from the relocated library. The three PDBs, work amplitudes and Phaser control file matched the previous native search inputs byte for byte. The related 8–8–9 drawing with the 8–9–9 strand file was refused at the first mismatched strand.
 
 The December 2026 controls used the tagged NAPrep 0.2.1 wheel, Coot 1.3.3, Phenix 2.2.1-6174 (Phaser 2.9.0) and Gemmi 0.7.5. These were complete molecular-replacement searches. NAPrep prepared both request formats and imported an existing AlphaFold Server return. A second search used a complete PDB previously constructed from a measured neighbour. Both searched the same work amplitudes with byte-identical target sequences and Phaser parameters. On retrospective comparison, a lower-ranked pose from each search matched the labelled sugars in the known crystal. In a different crystal a three-duplex placement scored strongly and failed all six designed backbone joins in the joint image search. Keep alternative placements available for inspection before choosing a register. Diffraction refinement remains a separate test.
 
-The new commands add the versioned layout, parts and search records shown above. Existing AutoMR inputs and checkpoints need no migration. Source code, tests and general operating instructions are in Git. The lab's drawings, fold archive, diffraction files and generated placements stay with the local dataset. An operator can use the experimental measured constructor's complete PDB through the supplied-model route today. Rebuilding one directly inside NASolve is a future step.
+The experimental commands add versioned drawing, layout, parts, measured-scaffold and search records. Earlier search packets and ordinary AutoMR checkpoints remain readable. Source code, tests and general operating instructions are in Git. The lab's drawings, fold archive, diffraction files and generated placements stay with the local dataset.
 
 On runtime revision `15defebd6f6f319331463973b01c4fd14aac759c`, the following focused checks exercised the public commands and the existing Phaser parameter writer.
 

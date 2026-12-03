@@ -1352,7 +1352,7 @@ for interruption handling, explicit retries and live-test commands, and
 
 ## Project presets and model providers
 
-For a returned AlphaFold model, an explicit search PDB or independent duplexes, use the optional [PreMR setup](docs/pre-mr-models.md). It separates the physical target size from the size of the model you search for. The ordinary standard-frame command remains available.
+PreMR can prepare Phaser searches from a returned AlphaFold model, a measured neighbour trimmed and resequenced to the target, an explicit PDB, or independent duplexes. The composition comes from the physical target strands even when only one arm is searched. [Choose a PreMR model](docs/pre-mr-models.md).
 
 The versioned `5w6w` planning preset describes the standard W workflow.
 Prepared nonstandard members explicitly override the W AutoMR layer while using

@@ -16,6 +16,13 @@
     "entry_points": ["nasolve", "nasolve-topostitch-inspect"]
   },
   "workflows": {
+    "pre_mr_measured_scaffold": {
+      "mode": "preparation",
+      "availability": "Birch development branch",
+      "argv": ["nasolve", "premr", "scaffold", "--target-sequences", "TARGET.txt", "--template", "NEIGHBOUR.cif", "--span", "A=X:4-8", "--five-prime", "hydroxyl", "--out", "NEW_MODEL"],
+      "result": "Trim and resequence a measured span per physical D-DNA strand. Record hydroxyl ends, retained atoms, internal links and the geometry of each substituted base attachment.",
+      "guide": "docs/pre-mr-models.md#build-from-a-measured-neighbour"
+    },
     "pre_mr_layout": {
       "mode": "preparation",
       "availability": "Birch development branch",
@@ -34,7 +41,7 @@
       "mode": "preparation",
       "availability": "Birch development branch",
       "argv": ["nasolve", "premr", "prepare", "--naprep-handoff", "PREDICTION_FOLDER", "--work-mtz", "WORK.mtz", "--out", "NEW_TRIAL"],
-      "result": "Prepares an unplaced search against reviewed work amplitudes using the whole target composition. Alternative inputs are a parts library or explicit PDBs.",
+      "result": "Prepares an unplaced search against reviewed work amplitudes using the whole target composition. Other inputs include a measured-scaffold library, separate duplex search bodies or explicit PDBs.",
       "guide": "docs/pre-mr-models.md#make-a-search-packet"
     },
     "pre_mr_verify": {

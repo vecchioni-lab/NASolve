@@ -47,6 +47,14 @@ def add_pre_mr_parser(subparsers):
     )
     build.add_argument("--coot", type=Path, help="explicit headless Coot executable")
     build.add_argument("--out", type=Path, required=True, help="new reusable parts directory")
+    scaffold = actions.add_parser("scaffold", help="trim and resequence one measured DNA span per physical strand")
+    scaffold.add_argument("--target-sequences", type=Path, required=True)
+    scaffold.add_argument("--template", type=Path, required=True, help="coordinate mmCIF, optionally gzip-compressed")
+    scaffold.add_argument("--span", action="append", required=True, metavar="TARGET=LABEL:FIRST-LAST",
+                          help="one forward template span per target, in mmCIF label numbering")
+    scaffold.add_argument("--five-prime", choices=["hydroxyl"], required=True, help="physical target end chemistry")
+    scaffold.add_argument("--coot", type=Path, help="Coot executable for changed bases")
+    scaffold.add_argument("--out", type=Path, required=True, help="new measured-scaffold directory")
     prepare = actions.add_parser(
         "prepare", help="prepare an unplaced whole model or ordered search parts for Phaser"
     )
@@ -66,6 +74,7 @@ def add_pre_mr_parser(subparsers):
         "--naprep-handoff", type=Path, help="verified AlphaFold handoff from NAPrep import or stage"
     )
     source.add_argument("--parts", type=Path, help="a NASolve duplex-parts directory")
+    source.add_argument("--scaffold", type=Path, help="a verified measured-scaffold directory")
     prepare.add_argument(
         "--body", action="append", help="choose a built body by ID in search order (default all)"
     )
@@ -146,10 +155,13 @@ def prepare_search(
     *,
     parts_record: dict | None = None,
     prediction: dict | None = None,
+    scaffold: dict | None = None,
     source_files: dict[str, tuple[Path, str]] | None = None,
 ) -> dict:
     if copies < 1 or not models:
         raise ValueError("Supply positive target copies and at least one search body.")
+    if sum(source is not None for source in (parts_record, prediction, scaffold)) > 1:
+        raise ValueError("Choose one construction or prediction source for a search packet.")
     if out.exists() or out.is_symlink():
         raise ValueError(f"Search packet already exists: {out}")
     if not target.is_file() or not work_mtz.is_file() or any(not p.is_file() for p in models):
@@ -205,11 +217,16 @@ def prepare_search(
         record["parts_source"] = parts_record
     if prediction is not None:
         if (
-            record["target"]["sha256"] != prediction["target_sha256"]
+            len(bodies) != 1 or record["target"]["sha256"] != prediction["target_sha256"]
             or bodies[0]["model"]["sha256"] != prediction["model_sha256"]
         ):
             raise ValueError("The AlphaFold handoff changed while the search was being prepared.")
         record["prediction_source"] = prediction
+    if scaffold is not None:
+        if (len(bodies) != 1 or record["target"]["sha256"] != scaffold["target_sha256"]
+                or bodies[0]["model"]["sha256"] != scaffold["model_sha256"]):
+            raise ValueError("The measured scaffold changed during search preparation.")
+        record["scaffold_source"] = scaffold
     if source_files:
         origin = out / "origin"
         origin.mkdir()
@@ -322,6 +339,14 @@ def verify_search(packet: Path) -> dict:
         ):
             raise ValueError("The prediction provenance disagrees with the frozen search inputs.")
         expected_sources = {"naprep-provenance.json": proof.get("receipt_sha256")}
+    if "scaffold_source" in record:
+        proof = record["scaffold_source"]
+        if (expected_sources or not isinstance(proof, dict) or len(bodies) != 1
+                or proof.get("model_sha256") != bodies[0]["model"]["sha256"]
+                or proof.get("target_sha256") != record["target"]["sha256"]):
+            raise ValueError("The measured-scaffold source disagrees with the search model or target.")
+        expected_sources = {"scaffold.json": proof.get("manifest_sha256"),
+                            "template.cif.gz": proof.get("compressed_sha256")}
     sources = record.get("sources", {})
     if not isinstance(sources, dict) or sources.keys() != expected_sources.keys():
         raise ValueError("The source receipts are incomplete.")
@@ -343,11 +368,28 @@ def verify_search(packet: Path) -> dict:
         raw = (origin / "naprep-provenance.json").read_bytes()
         if record["prediction_source"] != prediction_source(json.loads(raw), raw):
             raise ValueError("The selected prediction disagrees with its original NAPrep record.")
+    elif "scaffold_source" in record:
+        from .pre_mr_scaffold import verify_scaffold
+
+        if record["scaffold_source"] != verify_scaffold(
+                origin / "scaffold.json", target, origin / "template.cif.gz", root / "inputs/body_001.pdb"):
+            raise ValueError("The measured scaffold disagrees with its original construction record.")
     return record
 
 
 def pre_mr_command(args) -> int:
     try:
+        if args.pre_mr_action == "scaffold":
+            from .pre_mr_scaffold import build_scaffold
+
+            result = build_scaffold(args.target_sequences, args.template, args.span, args.five_prime, args.out, args.coot)
+            flagged = sum(site["outside_reference"] for site in result["checks"]["substituted_base_attachments"])
+            print(f"Retained {result['checks']['retained_heavy_atoms']} measured atoms and changed "
+                  f"{len(result['substitutions'])} bases. Search model: {args.out / 'model.pdb'}")
+            if flagged:
+                print(f"{flagged} new sugar–base bond(s) fall outside the population reference. "
+                      f"See the measured lengths in {args.out / 'scaffold.json'}.")
+            return 0
         if args.pre_mr_action == "layout":
             from .pre_mr_drawing import parse_starts, write_layout
 
@@ -371,7 +413,7 @@ def pre_mr_command(args) -> int:
                 f"Parts: {args.out / 'parts.json'}"
             )
             return 0
-        target, models, provenance, prediction = args.target_sequences, args.model, None, None
+        target, models, provenance, prediction, scaffold = args.target_sequences, args.model, None, None, None
         sources = {}
         if args.parts is not None:
             from .pre_mr_parts import select_parts
@@ -383,6 +425,17 @@ def pre_mr_command(args) -> int:
             }
             if "drawing_sha256" in provenance:
                 sources["drawing.json"] = (args.parts / "drawing.json", provenance["drawing_sha256"])
+        elif args.scaffold is not None:
+            from .pre_mr_scaffold import verify_scaffold
+
+            if target is not None or args.body:
+                raise ValueError("Use the complete model and target frozen in the measured scaffold.")
+            folder = args.scaffold
+            target, models = folder / "target.txt", [folder / "model.pdb"]
+            manifest, template = folder / "scaffold.json", folder / "template.cif.gz"
+            scaffold = verify_scaffold(manifest, target, template, models[0])
+            sources = {"scaffold.json": (manifest, scaffold["manifest_sha256"]),
+                       "template.cif.gz": (template, scaffold["compressed_sha256"])}
         elif args.naprep_handoff is not None:
             from .pre_mr_prediction import prediction_inputs
 
@@ -410,6 +463,7 @@ def pre_mr_command(args) -> int:
             args.out,
             parts_record=provenance,
             prediction=prediction,
+            scaffold=scaffold,
             source_files=sources,
         )
     except (RuntimeError, OSError, ValueError, subprocess.SubprocessError) as exc:
