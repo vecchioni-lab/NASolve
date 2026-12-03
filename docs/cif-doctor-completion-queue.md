@@ -1660,6 +1660,12 @@ script branch. Route qualified results through Q05/Q06 before advertising ordina
 support. Preserve the known correct refusal to force incompatible sugar hands
 onto a canonical host.
 
+#### Mutate the measured 3T17 parent to locked DNA
+
+**Queued Cedar control.** Start from the unmodified 3T17 coordinates (8SJR), the verified target strands and the physical-site mutation card. Apply the ordinary base changes as well as the locked substitutions. On the 31-mer, 3LNA has ACL/A1C3T at 4 and ATL at 19 and 29. The 5LNA repeat adds ATL at 14 and 22. Keep the physical ends and the continuous phosphates at representation cuts. Inspect the constructed cages, sugar handedness, glycosidic bonds, both flanking phosphodiesters, pairing and stacking. Repeat those measurements after ordinary Phenix refinement against the corresponding locked-sample data in the correct crystal frame with its original Free R flags. Record local map support and Rwork/Rfree alongside geometry. Use the deposited locked coordinates only for the final comparison. [8SJR](https://www.rcsb.org/structure/8SJR).
+
+The earlier OneDep repairs began with placed, already-modified models. This control tests whether Cedar can construct the modifications from their canonical parent and keep them through refinement. The separate [design-to-solution test on Birch](https://github.com/vecchioni-lab/NASolve/blob/birch/docs/campaign-model-roadmap.md#design-first-triangle-search-bodies-and-the-locked-3t17-control) starts from the paper drawing, mutation card and ideal duplexes and includes molecular replacement.
+
 ### Q12 — Resolve catalogue mappings and maintain support coverage
 
 **Open; C105 census is complete, catalogue support is not.** The pinned workbook
