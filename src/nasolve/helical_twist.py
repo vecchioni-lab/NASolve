@@ -209,9 +209,62 @@ def _stacking_geometry(frames, pairs):
             'Acute unoriented planes cannot distinguish a flipped base from an unflipped plane'])
 
 
+def _frame_turns(frames, steps):
+    """Describe a continuous reader-owned frame path; never infer a helix axis.
+
+    Normals have already been oriented by _step. The shared normal at each
+    interior pair must be identical in both incident steps; a path that doubles
+    back must not silently flip the normal to manufacture a small turn.
+    """
+    result = dict(status='UNAVAILABLE', reason=None,
+        method='continuous-pair-frame-turns-v1',
+        pair_ids=[frame['pair_id'] for frame in frames],
+        declared_steps=len(steps), measured_steps=sum(s['status']=='MEASURED' for s in steps),
+        pair_normal_turning=dict(status='UNAVAILABLE', reason=None,
+            endpoint_turn_deg=None, summed_turn_deg=None, step_turns_deg=[]),
+        origin_chord_turning=dict(status='UNAVAILABLE', reason='INSUFFICIENT_CHORDS',
+            endpoint_turn_deg=None),
+        axis_inferred=False, geometry_accepted=False,
+        limitations=[
+            'Unsigned angles in degrees; endpoint normal turn is between 0 and 180',
+            'Summed local normal turning does not cancel opposite bends and can exceed 180',
+            'Origin chords join adjacent canonical pair origins; they are not a fitted helix axis',
+            'Chord turning needs at least three pairs and is not interchangeable with normal turning',
+            'Requires all reader-owned steps measured and consistently oriented; no bridging breaks',
+            'Descriptive only: no signed roll/tilt, bend direction, density support or acceptance threshold'])
+    def unavailable(reason):
+        result['reason'] = reason
+        result['pair_normal_turning']['reason'] = reason
+        if len(frames) >= 3:
+            result['origin_chord_turning']['reason'] = reason
+        return result
+    if not steps:
+        return unavailable('INSUFFICIENT_PAIRS')
+    if len(steps) != len(frames)-1 or any(s['status'] != 'MEASURED' for s in steps):
+        return unavailable('DISCONTINUOUS_STEPS')
+    if any(a['oriented_pair_normals'][1] != b['oriented_pair_normals'][0]
+           for a,b in zip(steps,steps[1:])):
+        return unavailable('INCONSISTENT_NORMAL_ORIENTATION')
+    normals = [steps[0]['oriented_pair_normals'][0]] + [s['oriented_pair_normals'][1] for s in steps]
+    def angle(a,b):
+        return math.degrees(math.atan2(math.hypot(*_cross(a,b)), _dot(a,b)))
+    turns = [angle(a,b) for a,b in zip(normals,normals[1:])]
+    result.update(status='MEASURED', reason=None)
+    result['pair_normal_turning'].update(status='MEASURED', reason=None,
+        endpoint_turn_deg=angle(normals[0],normals[-1]),
+        summed_turn_deg=math.fsum(turns), step_turns_deg=turns)
+    if len(frames) >= 3:
+        # Noncoincident origins were checked by every measured _step.
+        first = _sub(frames[1]['origin_angstrom'],frames[0]['origin_angstrom'])
+        last = _sub(frames[-1]['origin_angstrom'],frames[-2]['origin_angstrom'])
+        result['origin_chord_turning'].update(status='MEASURED', reason=None,
+            endpoint_turn_deg=angle(first,last))
+    return result
+
+
 def inspect_helical_region(model_path, region, *, expected_model_sha256,
                            max_ring_fit_rmsd_angstrom, include_half_span=False,
-                           include_stacking=False):
+                           include_stacking=False, include_frame_turns=False):
     """Compose independent phosphate spans and canonical simple-step twist.
 
     Caller declares pairing, strand order and a maximum ring-fit RMSD; the limit
@@ -219,7 +272,11 @@ def inspect_helical_region(model_path, region, *, expected_model_sha256,
     existing topology extra (Gemmi). Modified rings are deliberately unavailable.
     Explicit include_stacking adds same-strand ring placement descriptors from
     those exact frames; it grants no contact assignment or geometry acceptance.
+    Explicit include_frame_turns separates endpoint/summed pair-normal turning
+    from endpoint origin-chord turning; unavailable steps are never bridged.
     """
+    if type(include_frame_turns) is not bool:
+        raise ValueError('include_frame_turns must be boolean')
     if type(include_stacking) is not bool:
         raise ValueError('include_stacking must be boolean')
     maximum = max_ring_fit_rmsd_angstrom
@@ -251,6 +308,8 @@ def inspect_helical_region(model_path, region, *, expected_model_sha256,
         coverage={'declared_steps':len(steps),'measured_steps':measured,'unavailable_steps':len(steps)-measured})
     if include_stacking:
         result['stacking_geometry'] = _stacking_geometry(frames, region.pairs)
+    if include_frame_turns:
+        result['frame_turns'] = _frame_turns(frames, steps)
     return result
 
 

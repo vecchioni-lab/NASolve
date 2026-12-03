@@ -5395,6 +5395,12 @@ is inferred. These descriptors supplement signed twist and within-pair geometry.
 carries them through the existing explicit named-state comparison, retaining
 directed adjacency and independent strand/metric availability. It adds no
 coordinate alignment or inferred physical correspondence.
+W391 adds an opt-in frame-turn summary in that same reader. It reuses exact
+reader-owned oriented normals and continuous-step availability, separating
+endpoint/summed normal turning from first/last origin-chord turning. No axes,
+force targets or topology are inferred; missing steps and inconsistent interior
+orientation refuse the summary. Default reports and ordinary refinement are
+unchanged. [Measurement contract](topostitch-preview.md#distinguish-frame-turning-from-helical-twist-w391).
 See the [shared plan](helical-geometry-plan.json).
 
 The pairing owner supplies exact forward/reciprocal edge incidence to selected

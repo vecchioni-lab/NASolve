@@ -201,6 +201,7 @@ def main(argv=None):
     parser.add_argument('--sha256', required=True, help='Expected model SHA256')
     parser.add_argument('--half-span', action='store_true')
     parser.add_argument('--simple-twist', action='store_true', help='Opt into canonical simple-step twist; requires topology extra')
+    parser.add_argument('--frame-turns', action='store_true', help='Report pair-normal and origin-chord turns; requires --simple-twist')
     parser.add_argument('--max-ring-fit-rmsd', type=float, help='Explicit maximum canonical ring-fit RMSD in angstroms')
     args = parser.parse_args(argv)
     try:
@@ -208,8 +209,11 @@ def main(argv=None):
         if args.simple_twist:
             from .helical_twist import inspect_helical_region
             result = inspect_helical_region(args.model, region, expected_model_sha256=args.sha256,
-                include_half_span=args.half_span, max_ring_fit_rmsd_angstrom=args.max_ring_fit_rmsd)
+                include_half_span=args.half_span, max_ring_fit_rmsd_angstrom=args.max_ring_fit_rmsd,
+                include_frame_turns=args.frame_turns)
         else:
+            if args.frame_turns:
+                raise ValueError('--frame-turns requires --simple-twist')
             if args.max_ring_fit_rmsd is not None:
                 raise ValueError('--max-ring-fit-rmsd requires --simple-twist')
             result = inspect_phosphate_spans(args.model, region, expected_model_sha256=args.sha256,

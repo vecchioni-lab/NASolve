@@ -8,6 +8,13 @@ repository history.
 
 ## [Unreleased]
 
+- The canonical helical reader can now explicitly report endpoint and summed
+  base-pair-normal turning, separately from origin-chord turning. Python callers
+  opt in with `include_frame_turns=True`; the reader CLI adds `--frame-turns`
+  alongside `--simple-twist`. Missing/broken or inconsistently oriented steps
+  refuse the summary. Defaults, dependencies and ordinary refinement are unchanged;
+  these descriptive measurements do not infer a helix axis or accept geometry.
+
 - A separate experimental joined-motion recovery driver now preserves its exact
   last accepted model when a proposal, score or budget fails. It checks complete
   Cartesian gradients, submitted/scored coordinates, exact replay and sufficient

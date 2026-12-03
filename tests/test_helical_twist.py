@@ -254,3 +254,107 @@ def test_single_pair_has_no_invented_stacking_steps(tmp_path):
  r=inspect(tmp_path,declaration=replace(region(),pairs=region().pairs[:1]),include_stacking=True)
  assert r['stacking_geometry']['steps']==[]
  assert r['stacking_geometry']['coverage']['declared_strand_steps']==0
+
+
+# W391: independent canonical frames on an analytic circular arc. Twist rotates
+# the base cores around their own normals and must not masquerade as bending.
+def _arc_model(angles, twist=36, transform=lambda p:p):
+ lines=[];pairs=[];radius=52.0
+ for i,degrees in enumerate(angles):
+  bend=math.radians(degrees);turn=math.radians(i*twist)
+  origin=(radius*(1-math.cos(bend)),0,radius*math.sin(bend))
+  # A returning/straight profile still progresses along the duplex.
+  if len(set(angles))==1 or any(b<=a for a,b in zip(angles,angles[1:])):
+   origin=(0,0,3.4*i)
+  pairs.append(DeclaredPair(f'p{i+1}',HelicalSite('A',i+1,'DA'),HelicalSite('B',len(angles)-i,'DT')))
+  for chain,num,code,hand in [('A',i+1,'DA',1),('B',len(angles)-i,'DT',-1)]:
+   for name,(x,y,z) in RINGS[code].items():
+    x,z=hand*x-5*hand,hand*z
+    x,y=math.cos(turn)*x-math.sin(turn)*y,math.sin(turn)*x+math.cos(turn)*y
+    x,z=math.cos(bend)*x+math.sin(bend)*z,-math.sin(bend)*x+math.cos(bend)*z
+    point=transform(tuple(v+o for v,o in zip((x,y,z),origin)))
+    lines.append(pdb_record('ATOM',len(lines)+1,name,code,chain,num,x=point[0],y=point[1],z=point[2],element=name[0]))
+ return ''.join(lines),PairedRegion('arc',tuple(pairs))
+
+
+def test_frame_turns_distinguish_end_normals_sum_and_chords(tmp_path):
+ text,decl=_arc_model([3.75*i for i in range(9)])
+ plain=inspect(tmp_path,text,decl)
+ result=inspect(tmp_path,text,decl,include_frame_turns=True)
+ turn=result.pop('frame_turns');assert result==plain
+ assert turn['status']=='MEASURED'
+ assert turn['pair_normal_turning']['endpoint_turn_deg']==pytest.approx(30,abs=.02)
+ assert turn['pair_normal_turning']['summed_turn_deg']==pytest.approx(30,abs=.02)
+ assert turn['pair_normal_turning']['step_turns_deg']==pytest.approx([3.75]*8,abs=.02)
+ assert turn['origin_chord_turning']['endpoint_turn_deg']==pytest.approx(26.25,abs=.04)
+ assert turn['axis_inferred'] is False and turn['geometry_accepted'] is False
+ assert json.loads(json.dumps(turn,allow_nan=False))==turn
+
+
+@pytest.mark.parametrize('angles,end,total',[
+ ([0]*9,0,0),([0,2,6,10,15,20,24,27,30],30,30),
+ ([0,3.75,7.5,11.25,15,11.25,7.5,3.75,0],0,30),
+ ([0,-3.75,-7.5,-11.25,-15,-18.75,-22.5,-26.25,-30],30,30)])
+def test_frame_turns_profiles_are_not_twist_or_cancellation(tmp_path,angles,end,total):
+ text,decl=_arc_model(angles)
+ report=inspect(tmp_path,text,decl,include_frame_turns=True)['frame_turns']
+ assert report['pair_normal_turning']['endpoint_turn_deg']==pytest.approx(end,abs=.02)
+ assert report['pair_normal_turning']['summed_turn_deg']==pytest.approx(total,abs=.04)
+ moved,_=_arc_model(angles,transform=lambda p:(-p[1]+10,p[2]-3,-p[0]+4))
+ other=inspect(tmp_path,moved,decl,include_frame_turns=True)['frame_turns']
+ for key in ('endpoint_turn_deg','summed_turn_deg'):
+  assert other['pair_normal_turning'][key]==pytest.approx(report['pair_normal_turning'][key],abs=1e-6)
+ reverse=replace(decl,pairs=tuple(reversed(decl.pairs)))
+ other=inspect(tmp_path,text,reverse,include_frame_turns=True)['frame_turns']
+ assert other['pair_normal_turning']['endpoint_turn_deg']==pytest.approx(end,abs=.02)
+ assert other['pair_normal_turning']['summed_turn_deg']==pytest.approx(total,abs=.04)
+
+
+@pytest.mark.parametrize('fault,reason',[('break','DISCONTINUOUS_STEPS'),('missing','DISCONTINUOUS_STEPS'),('turnback','INCONSISTENT_NORMAL_ORIENTATION'),('wrap','DISCONTINUOUS_STEPS')])
+def test_frame_turns_never_bridge_unavailable_steps(tmp_path,fault,reason):
+ text=model(angle=180 if fault=='wrap' else 30);decl=region()
+ if fault=='break':decl=replace(decl,pairs=(decl.pairs[0],replace(decl.pairs[1],break_before=True),decl.pairs[2]))
+ if fault=='missing':text=''.join(l for l in text.splitlines(keepends=True)if not(l[21:26]=='A   2' and l[12:16].strip()=='N9'))
+ if fault=='turnback':text=_translate_pairs(text,{3:(0,0,-6.8)})
+ report=inspect(tmp_path,text,decl,include_frame_turns=True)['frame_turns']
+ assert report['status']=='UNAVAILABLE' and report['reason']==reason
+ assert report['pair_normal_turning']['endpoint_turn_deg'] is None
+ assert report['origin_chord_turning']['endpoint_turn_deg'] is None
+
+
+@pytest.mark.parametrize('count',[1,2])
+def test_short_regions_do_not_invent_a_chord_turn(tmp_path,count):
+ decl=replace(region(),pairs=region().pairs[:count])
+ report=inspect(tmp_path,declaration=decl,include_frame_turns=True)['frame_turns']
+ assert report['status']==('UNAVAILABLE' if count==1 else 'MEASURED')
+ assert report['origin_chord_turning']['status']=='UNAVAILABLE'
+ assert report['origin_chord_turning']['reason']=='INSUFFICIENT_CHORDS'
+ assert report['origin_chord_turning']['endpoint_turn_deg'] is None
+
+
+@pytest.mark.parametrize('value',[1,None,'yes',[],{}])
+def test_frame_turns_opt_in_is_strict_boolean(tmp_path,value):
+ with pytest.raises(ValueError,match='include_frame_turns'):
+  inspect(tmp_path,include_frame_turns=value)
+
+
+def test_frame_turns_cli_and_opt_in_requirement(tmp_path):
+ from dataclasses import asdict
+ text,decl=_arc_model([3.75*i for i in range(9)])
+ p=tmp_path/'model.pdb';p.write_text(text);pin=sha256(p.read_bytes()).hexdigest()
+ region_path=tmp_path/'region.json';region_path.write_text(json.dumps(asdict(decl)))
+ command=[sys.executable,'-B','-m','nasolve.helical_geometry','--model',str(p),'--region',str(region_path),'--sha256',pin,'--frame-turns']
+ refused=subprocess.run(command,capture_output=True,text=True)
+ assert refused.returncode!=0 and '--frame-turns requires --simple-twist' in refused.stderr
+ cp=subprocess.run(command+['--simple-twist','--max-ring-fit-rmsd','.15'],capture_output=True,text=True,check=True)
+ assert json.loads(cp.stdout)==inspect(tmp_path,text,decl,include_frame_turns=True)
+
+
+def test_frame_turns_add_no_numpy_dependency(tmp_path,monkeypatch):
+ import builtins
+ original=builtins.__import__
+ def without_numpy(name,*args,**kwargs):
+  if name.split('.')[0]=='numpy':raise ImportError('No new NumPy dependency')
+  return original(name,*args,**kwargs)
+ monkeypatch.setattr(builtins,'__import__',without_numpy)
+ assert inspect(tmp_path,include_frame_turns=True)['frame_turns']['status']=='MEASURED'

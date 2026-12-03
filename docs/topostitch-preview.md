@@ -6061,3 +6061,58 @@ including when its pair contribution is disabled. No existing admission guard
 is relaxed. A passing projection alone is neither optimizer readiness nor
 chemical/packing acceptance. Native preflight compatibility is qualified
 separately from the pure observer controls.
+
+
+## Distinguish frame turning from helical twist (W391)
+
+For explicitly assigned canonical pairs, opt into a read-only summary of the
+same fitted frames used by simple-step twist. It reports the unsigned angle
+between the first and last oriented pair normals, the sum of every adjacent
+normal turn, and separately the angle between the first and last origin chords.
+An S bend can have zero endpoint normal turn but substantial summed turning.
+A straight helix can twist without turning its normals. Origin chords join the
+canonical pair origins; they are not fitted helix axes or per-strand radii.
+
+```sh
+python -m nasolve.helical_geometry --model MODEL.pdb --region REGION.json \
+  --sha256 EXPECTED_MODEL_SHA256 --simple-twist --max-ring-fit-rmsd 0.15 \
+  --frame-turns
+```
+
+The Python entry is `inspect_helical_region(..., include_frame_turns=True)`.
+The positive ring-fit limit remains caller supplied; 0.15 Å above is an example,
+not a chemical acceptance threshold. The additive `frame_turns` section uses
+method `continuous-pair-frame-turns-v1`. `pair_normal_turning` contains
+`endpoint_turn_deg`, `summed_turn_deg` and `step_turns_deg`;
+`origin_chord_turning` contains its separately labelled `endpoint_turn_deg`.
+Each carries explicit availability and reasons. Two pairs can give a normal
+turn, but need a third pair for a meaningful first/last chord comparison. One
+pair cannot supply either. All values are degrees and are unsigned; summed
+turning can exceed 180°, whereas the endpoint normal angle cannot.
+
+The existing step owner orients normals toward successive pair origins. Every
+step must be measured, including its existing ambiguity checks. Missing frames,
+declared breaks and inconsistent orientations of a shared interior normal refuse
+the regional summary; no disconnected pieces are silently joined. Existing raw
+frames and individual step reasons remain available. This conservative contract
+also refuses a step whose twist wrap is ambiguous, even if its planes could be
+compared alone. Exact repeated normals come from the same reader-owned frame,
+not an approximate comparison of independently supplied reports.
+
+Defaults remain unchanged, including optional-dependency behavior. The summary
+adds no dependency, coordinate change, force, pairing inference, signed roll/tilt,
+local axis, density interpretation or automatic acceptance. It is not yet exposed
+through weighted-twist or named-state comparison wrappers; callers explicitly
+inspect each bound state. Saved W389/W390 source, strained and recovered duplexes
+provide the first actual-model readback. A preserved bend with bases held does
+not demonstrate recovery of stacking when bases can move.
+
+
+W391 qualification: **143 source / 143 relocated installed tests** in
+`test_helical_geometry.py`, `test_helical_twist.py`, `test_helical_summary.py` and
+`test_helical_comparison.py`; the new opt-in regression fails before implementation.
+The smoke profile passes 165 tests plus 8 subtests. All 410 package files match the
+source after a fresh wheel install, relocation and removal of the build-input
+copy. The existing qualified Python/topology dependencies were reused. Thirty-three
+saved-model checks pass in each context with exact report parity. No native job,
+full-suite repeat or ordinary-refinement change; integration still needs full regression.
