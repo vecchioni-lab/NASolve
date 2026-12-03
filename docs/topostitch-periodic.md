@@ -21355,3 +21355,79 @@ This does not infer a crystal junction, solve the 8–9–9 dataset or qualify g
 
 W389 documentation verification: the W387 roadmap commands pass 8 tests,
 16-job synchronization and a clean `git diff --check`.
+
+
+## W390 — recover the backbone without straightening the base pairs
+
+**3 December 2026; completed geometry-only Phenix 2.2.1-6174 execution.**
+The W389 source and strained child remain immutable. One explicitly declared
+selection permits 173 sugar/phosphate atoms to move and holds 190 atoms: every
+base heavy atom and the entire A1/B9 pair. The existing native geometry-minimization
+command owns the calculation; a private observer records its actual coordinates,
+restraints, target and gradients. No public optimizer or Cedar behavior changes.
+One macrocycle permits at most 200 iterations on one CPU, with no riding H,
+rotamer correction, NCS or secondary-structure additions. No convergence claim.
+All 16 native phosphodiester proxies must exist before minimization. Their targets
+and all other static geometry proxies remain unchanged afterward.
+
+| Measurement | Strained | Recovered |
+| --- | ---: | ---: |
+| Sixteen O3′–P links, full precision | 1.286–2.023 Å | 1.602–1.608 Å |
+| Endpoint pair-normal turn | 27.29° | 27.29° |
+| Sum of pair-normal turns | 29.09° | 29.09° |
+| First/last origin-chord turn | 34.62° | 34.62° |
+| Native geometry target | 11011 | 1042 |
+| Bonds beyond four native weighted deviations | 22 | 1 |
+| Angles beyond four native weighted deviations | 19 | 0 |
+
+All 363 identities, B values and occupancies are retained; all 190 held atoms are
+bit-exact in the native before/after frames. All 54 ordered sugar volumes keep
+their source hand. Maximum mobile recovery is 1.23 Å. Final maximum displacement
+from the original source is 9.60 Å, inside the declared 20 Å construction allowance;
+that final check does **not** constrain every intermediate native proposal.
+Simple-step twist spans 35.48–37.03° as sugars adjust. Complete fixed-ring stacking
+readouts stay unchanged, which demonstrates preservation, not mobile-base recovery.
+
+The remaining bond is **held B9 C1′–N1**, 1.555 Å against native ideal 1.468 Å
+(6.24 weighted deviations). It already existed in the undeformed Coot source.
+It is not hidden by widening the mobile mask. Existing NA-Val reference readers
+separately find zero source, 33 strained and zero recovered outer-limit exceptions
+across 848 overlapping junction terms. These repeated views are not 848 independent
+observations, and the broader population limits are not native restraint sigmas.
+No full hydrogen-aware clashscore, experimental cell, reflections or R factors.
+
+The first cold coordinate comparison correctly refused last-bit differences
+between submitted PDB and native boxed coordinates (maximum 3.58e-15 Å). Two
+fractional/orthogonal round trips in the recorded synthetic cell reproduce every
+native initial coordinate exactly. The first mismatch and exact replay stay in
+`input-frame-replay.json`; score/gradient binding was not relaxed. Source cap and
+held endpoints are still checked in their original physical reference.
+
+**32 native observer checks and 1,165 cold assertions pass** (many are per-atom
+inventory checks, not independent experiments). The three-model, six-action
+ChimeraX 1.12 headless check passes. GUI appearance was not independently rendered.
+The local comparison is `ScienceCheckouts:Linden/2026-12-03-retained-bend/`:
+`open_bend.py`, `manifest.json`, `report.html`, with hash-bound model references.
+Grey background, silhouettes, soft lighting and thin nucleic rings are preserved.
+An initial sandbox cache-permission failure was resolved by the same headless
+check with application-cache access; no model or test expectation was changed.
+
+Exact completed commands from the NASolve artifact anchor:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /Users/svecchio/Applications/phenix-2.2.1-6174/bin/phenix.python -B branch-artifacts/willow/runners/w390_native_geometry.py /Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve-linden/src:/private/tmp/linden-w349/env/lib/python3.12/site-packages:/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/lib/python3.12/site-packages /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w390_review_geometry.py
+/Applications/ChimeraX-1.12.app/Contents/MacOS/ChimeraX --nogui --exit branch-artifacts/willow/runners/w390_check_viewer.py
+```
+
+The ledger pins declaration, native observation, coordinate replay, cold review,
+viewer check and private scripts. Only documentation/hash pointers enter Git;
+models and scientific arrays remain local. No public API, ordinary refinement,
+schema or dependency change; installed runtime remains ed3d24b0. No full suite or
+install repeat for this evidence-only checkpoint; last full suite stays 42a0d43f.
+**Next W391:** expose these descriptive frame-turn measurements opt-in through the
+existing helical reader, with continuous-step refusals and saved-model qualification.
+S04 stays partial; density-supported bending and released-base stacking remain open.
+
+W390 documentation validation: the exact W387 roadmap commands pass 8 tests,
+16-job synchronization and a clean `git diff --check`.

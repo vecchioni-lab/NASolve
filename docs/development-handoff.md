@@ -143,23 +143,18 @@ any diffraction trial. No model exported or native calculation run; the W386
 review stop remains in force.
 [Methods, nick distinction and evidence](topostitch-periodic.md#w387--separate-arm-placement-from-internal-duplex-deformation).
 
-**W388–W389 — complete larger-bend starting molecule.** The analytic frame
-control passes 57 checks. Rowan's qualified PreMR/Coot 1.3.3 constructor supplies
-one complete canonical nine-pair duplex with explicit 5′ hydroxyls. One declared
-30° frame profile moves its free-end origin 7.00 Å (maximum atom 9.43 Å), preserving
-all 363 atoms, rigid pair geometry, 54 sugar signs and the first complete pair.
-Actual endpoint pair-normal turn is 27.29°, from 3.39° in the source; these differ
-from the added rotation. Sixteen inter-pair bonds now span 1.287–2.023 Å, so this
-is a strained starting molecule, not recovered DNA. Next qualify one geometry-only
-receiving test holding base cores and the first pair, with explicit mobile
-backbone and all-link/bend review. W386 remains separately parked.
-[Construction and exact evidence](topostitch-periodic.md#w389--deform-one-complete-nine-pair-duplex-with-explicit-ends).
+**W390 — the backbone recovers while the bend stays.** One complete canonical
+nine-pair duplex retains a 27.29° endpoint pair-normal turn and all 363 atoms.
+With all base cores and the first pair held (190 atoms), Phenix moves 173 backbone
+atoms and recovers all 16 O3′–P links to 1.602–1.608 Å. All 54 sugar signs survive.
+One inherited held B9 C1′–N1 outlier remains explicit. This is geometry-only,
+not diffraction support or recovery of stacking with mobile bases. W386 stays
+separately parked. Next W391 promotes only descriptive frame-turn measurements
+through the existing helical reader, using the three saved models without a run.
+[Methods, limits and evidence](topostitch-periodic.md#w390--recover-the-backbone-without-straightening-the-base-pairs).
+Local comparison: `ScienceCheckouts:Linden/2026-12-03-retained-bend/open_bend.py`;
+its `report.html` separates the imposed rotation from the measured retained bend.
 
-The **30° bend over nine pairs** is now explicitly queued behind this chemical
-recovery gate, with eight inter-pair steps, defined bend direction/measurement,
-one anchored end/free opposite end first, and retained-bend rather than
-straightening-back acceptance. No general bend constructor is claimed.
-[Benchmark scope](topostitch.md#retained-30-degree-bend-over-nine-pairs-planned).
 All owned jobs are stopped; scientific arrays remain local, rounds024–032 unselected,
 installed runtime unchanged at ed3d24b0. The evening science page is
 `ScienceCheckouts:Linden/2026-12-02-bounded-recovery/native-guided-recovery.html`,

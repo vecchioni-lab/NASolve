@@ -1084,6 +1084,14 @@ the free-end center 7.00 Å. It also strains the 16 inter-pair O3′–P links t
 native test must declare fixed base cores/mobile backbone and preserve the bent
 shape while reviewing every join. [Construction evidence](topostitch-periodic.md#w389--deform-one-complete-nine-pair-duplex-with-explicit-ends).
 
+W390 completes the first fixed-base backbone recovery: all sixteen links return
+to 1.602–1.608 Å while the measured 27.29° endpoint pair-normal turn remains.
+All 190 held atoms and 54 sugar signs survive. The held B9 glycosidic bond already
+was an outlier in the source and remains visible. This qualifies a constrained
+canonical example, not free stacking recovery, a general 30° constructor or
+experimental density support. [Recovery evidence](topostitch-periodic.md#w390--recover-the-backbone-without-straightening-the-base-pairs).
+
+
 ## Designed blunt contacts and single-base stacking (W93; planned)
 
 A designed blunt interface is a noncovalent stacking contact, not a request to

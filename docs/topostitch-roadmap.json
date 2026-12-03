@@ -260,7 +260,8 @@
         "W379\u2013W380 qualify a private current-state proposal and its live native caller on a second accepted input. Two accepted steps retain99 local lengths and~0.20-degree selected angle progress,total native target\u22122.78939. Longer trajectory parked; no ordinary or diffraction acceptance.",
         "W384 privately captures packing at the actual refused W375 trial: all8,069 directed kernels, exact full scored-gradient/coordinate binding,16 native gradients within cap20 and complete retained/original-state restoration. No runtime promotion or packing threshold.",
         "W385 private callable reproduces three saved local-chemistry reports exactly:99 bonds,160 angles,16 chiralities,eight planes;119 checks,including a deliberate local-bond refusal and cumulative/per-step distinction. No live composition or new native calls.",
-        "W386 invokes W385 local chemistry before initial/trial scoring and W384 packing at the actual trial on the unchanged W380 control.16 full native gradients,101 cold checks,exact prior scores/coordinates and complete local replay;explicit REVIEW_REQUIRED stop,no automatic resume."
+        "W386 invokes W385 local chemistry before initial/trial scoring and W384 packing at the actual trial on the unchanged W380 control.16 full native gradients,101 cold checks,exact prior scores/coordinates and complete local replay;explicit REVIEW_REQUIRED stop,no automatic resume.",
+        "W390 separately recovers a complete canonical nine-pair backbone while holding all base cores and the first pair. All16 links,54 sugar signs and the27.29degree end-normal turn survive; an inherited held glycosidic outlier remains. No periodic/diffraction or mobile-base qualification."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -433,14 +434,15 @@
         "E_SAVED_ACCEPTED_REFUSED_STOP_REVIEW",
         "E_ACTUAL_REFUSED_TRIAL_PACKING",
         "E_CALLABLE_TRIAL_LOCAL_CHEMISTRY",
-        "E_LIVE_LOCAL_CHEMISTRY_PACKING"
+        "E_LIVE_LOCAL_CHEMISTRY_PACKING",
+        "E_NINE_PAIR_RETAINED_BEND_RECOVERY"
       ],
       "last_audit": {
         "date": "2026-12-03",
-        "human_update": 386,
+        "human_update": 390,
         "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4",
         "reviewer": "Linden, coordinated with Rowan",
-        "scope": "One isolated Phenix2.2.1-6174 W380 control with live local chemistry and actual trial packing;16 full gradients,101 same-environment cold checks,exact score/state restoration and mandatory review stop. S04 remains partial."
+        "scope": "One separate complete canonical nine-pair geometry-only recovery; S04 remains partial and W386 review stop unchanged."
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -12810,6 +12812,65 @@
           "size": 8554
         }
       ]
+    },
+    "E_NINE_PAIR_RETAINED_BEND_RECOVERY": {
+      "kind": "Retained canonical nine-pair bend with fixed base cores",
+      "date": "2026-12-03",
+      "human_update": 390,
+      "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4",
+      "reference": "docs/topostitch-periodic.md#w390--recover-the-backbone-without-straightening-the-base-pairs",
+      "result": "One complete Phenix2.2.1-6174 geometry-only cycle:173 mobile/190 exactly held atoms; all16 links recover to1.602-1.608A, all54 sugar hands retained, endpoint normal turn27.289deg unchanged.32 observer and1165 cold assertions; three-model/six-action ChimeraX headless check passes.",
+      "limitation": "Fixed bases establish retained shape, not recovery of free stacking. Held B9 C1prime-N1 inherited source outlier remains1.555A against native1.468A ideal. No diffraction, convergence, full clashscore, general bend acceptance or automatic adoption; final source cap only, not all intermediate proposals.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w390-nine-pair-geometry-recovery/declaration.json",
+          "sha256": "8fbbf71456e9f6252c72905b35ef8eba034d2377f0a01366f32ebf3a5a99a1b4",
+          "size": 19657
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w390-nine-pair-geometry-recovery/native-observation.json",
+          "sha256": "a8b72e96da54f15af2bc7aff554eef6bfa2d18187ad96bfe27e1b55065d34960",
+          "size": 416200
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w390-nine-pair-geometry-recovery/input-frame-replay.json",
+          "sha256": "1b62bbceb54cb232c226b81e3839a82a318129c3f42d45a1812209fca9559401",
+          "size": 937
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w390-nine-pair-geometry-recovery/cold-review.json",
+          "sha256": "fa96f0d2cdd02ef43a9394ac1ce297b65c09b658837f32f3a7691bea4e159023",
+          "size": 928425
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w390-nine-pair-geometry-recovery/viewer-check.json",
+          "sha256": "651e4e2afad02a6cbe10b3945164a4c1deb59d9128805d8c0a95d4c7a8637e16",
+          "size": 795
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w390_native_geometry.py",
+          "sha256": "6e6c5995218f5fa7fc17c13638021c0152891eacea3bf870a2fb6e292f7352f4",
+          "size": 6910
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w390_review_geometry.py",
+          "sha256": "02e48a120d184fb73c01594532c85c51f3069dff0f69eea0baa9cbc4d94f8e42",
+          "size": 9242
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w390_check_viewer.py",
+          "sha256": "2c28d40410818a4db552f7369263a92d211681424abc82ad13c3c98df4e04648",
+          "size": 1157
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -13077,8 +13138,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 389,
-    "next": 390,
+    "current": 390,
+    "next": 391,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -15222,6 +15283,12 @@
         "title": "Construct and bend a complete nine-pair duplex with explicit physical ends",
         "state": "RECORDED",
         "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
+      },
+      {
+        "number": 390,
+        "title": "Recover all sixteen backbone joins while retaining the bent base pairs",
+        "state": "RECORDED",
+        "code_commit": "ed3d24b0ffab9020e4e307fc422b82811bfac6e4"
       }
     ]
   },
@@ -15262,7 +15329,7 @@
       }
     },
     "retained_bend_control": {
-      "status": "QUEUED_NOT_IMPLEMENTED",
+      "status": "SCOPED_FIXED_BASE_BACKBONE_RECOVERY",
       "requested_date": "2026-12-02",
       "reference": "docs/topostitch.md#retained-30-degree-bend-over-nine-pairs-planned",
       "target_bend_degrees": 30,
@@ -15297,6 +15364,12 @@
         "status": "STRAINED_CONSTRUCTION_NOT_RECOVERED",
         "native_constructor": "Owner-qualified installed Birch d4290469 PreMR parts with Coot1.3.3",
         "next": "One separately declared single-CPU geometry-only receiving test with explicit fixed base cores, mobile backbone, full16-link and retained-bend audit; no diffraction trial."
+      },
+      "geometry_recovery": {
+        "human_update": 390,
+        "evidence": "E_NINE_PAIR_RETAINED_BEND_RECOVERY",
+        "status": "FIXED_BASE_CANONICAL_CONTROL_NOT_GENERAL_ACCEPTANCE",
+        "next": "Qualify opt-in frame-turn measurement in the existing reader using saved source, strained and recovered models; then define a separate mobile-base/stacking gate before expanding construction scope."
       }
     }
   },
