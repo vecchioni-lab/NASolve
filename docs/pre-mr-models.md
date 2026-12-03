@@ -72,9 +72,38 @@ PreMR matches labelled heavy atoms across the source and placed PDBs. It fits a 
 
 For drawing-built parts the report carries the physical strand, library body and file chain for each declared O3′–P crossing. It measures the two positions as written. If a body was omitted or unplaced, its endpoint has no measured coordinate. A large distance can indicate a crystal-image choice or an incompatible arrangement. Pine/Willow tests whether one consistent set of images can satisfy the intended connections. A successful fit of the input bodies to their own Phaser coordinates establishes where they were placed.
 
-The pose record `nasolve.pre-mr-pose/1` uses paths relative to the search packet and checksums for the setup, numbered result, coordinates, map, work MTZ and source records. `--observed-mtz` also rechecks original Free R assignment when the packet was prepared from labelled observations. Ordinary PostMR and AutoRefine still require their own solve history. In particular, ordinary AutoRefine currently assumes test bin zero. Carrying a different original bin into that workflow needs an explicit handoff.
+The pose record `nasolve.pre-mr-pose/1` holds packet-relative references and checksums for the setup, numbered result, coordinates, map, work MTZ and source records. `--observed-mtz` also rechecks original Free R assignments when the packet was prepared from labelled observations. The following handoff carries a deliberately chosen whole-model rank into ordinary PostMR and refinement.
 
 Phaser 2.9 can wrap one solution’s score history onto another line, and can limit how many additional ranks it describes. The reader checks the final scores against the PDB and checks the announced numbers of written and printed ranks. It records any unprinted range without assigning it scores or coordinates. New numbered results use `nasolve.pre-mr-placements/2`. When a version-1 result changes interpretation, the reader first reproduces the old result from the preserved files, then reports both the historical status and the updated evidence. The original file stays immutable.
+
+### Refine a chosen whole-model rank
+
+Use this route when a numbered search has placed a complete canonical D-DNA model and the receiving NASolve dataset contains the same unplaced PDB, chain-labelled target sequences and original merged observations. A nonstandard `nasolve.txt` identifies the receiving model and sequences. Each strand must have its physical 5′ hydroxyl and a continuous O3′–P backbone in the written image.
+
+```sh
+nasolve premr handoff TRIAL --run 1 --rank 2 --dataset DATASET
+nasolve postmr DATASET/AutoMR/run_NNN --restraint-scope all
+nasolve autorefine DATASET/AutoMR/run_NNN --cycles 1
+```
+
+Use the new run directory printed by the first command. To recover a placement from an earlier work-only packet, also supply `--free-label FreeR_flag --test-flag-value 0` using the experiment's actual column and test value. Give `--amplitudes FP SIGFP` if the original amplitudes have those labels. Birch requires the complete set of indexed work amplitudes and sigmas to match in the original crystal cell and setting. The saved search stays available, including every other rank.
+
+The receiving run checks the complete strand inventory, sugar handedness and internal covalent links. It copies the selected PDB and map into its own Phaser directory and keeps a small `nasolve.pre-mr-handoff/1` record with the rank, scores, original frame and observation evidence. References inside the historical pose refer to its source packet. The receiving model and map are run-relative, and the original measured MTZ is dataset-relative. Those three files support downstream work after relocation. AutoRefine and Refine Doctor recover the original amplitude labels, flag column and test bin from the matched dataset. Ordinary TFZ rules still govern whether PostMR may proceed. An explicit operator choice creates one new numbered run and preserves earlier runs.
+
+Unjoined bodies, different crystal settings, phosphorylated 5′ ends, modified residues and changes to anomalous observation selection require separate qualification here. Independent duplex placements and their endpoints remain available through `premr pose` for Pine/Willow to assess.
+
+A transfer interrupted during copying leaves a `PREMR_HANDOFF_PENDING` record. Repeating the command takes a new run number. The earlier run and the selected native search retain their original files.
+
+#### Two orientations on the same 9ZYW diffraction data
+
+Two written placements of the same AlphaFold model each received the same 57 base pairs and 119 stacks through ordinary PostMR, ReadySet and one Phenix 2.2.1-6174 diffraction cycle. Phaser 2.9.0 searched 1,149 work reflections. Of 1,201 measured amplitudes, 52 carried the original free flag. Phenix filtered the same 11 work and one free observation in both refinements. We checked the original flags and both returned reflection files by Miller index.
+
+| Native rank | Phaser TFZ | Final Rwork | Final Rfree | Labelled C1′ RMSD to the deposit |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 9.8 | 0.2683 | 0.3215 | 37.78 Å |
+| 2 | 9.6 | 0.2648 | 0.2830 | 2.39 Å |
+
+The independent readback used all 126 sugars, one P1 origin and one lattice translation per intact strand, with each placement’s starting origin held fixed through refinement. The deposited model supplied the retrospective register comparison. Rank 2 agreed with both the labelled register and the held-out data in this case. Its clashscore was still 43.12 after one cycle. A numerical control re-encoded exactly the same withheld indices as one in a second flag column. It reproduced every refined DNA heavy-atom position and both reported R factors. Testing three controlled rotations and isolating the contribution of the physical nick remain Willow milestones.
 
 ### Build from a measured neighbour
 
@@ -134,7 +163,7 @@ Coot builds right-handed canonical B-DNA templates. NASolve assigns the requeste
 
 The alternatives here cover canonical DNA with an explicitly reviewed pairing layout. The native control builds three independent duplexes and the single-body control uses the complete target composition. Construction, independent placement, a physically connected crystal assembly and survival after refinement are four distinct measurements. A useful partial placement can give a starting point for a second search even at modest TFZ. Record the selected placement and inspect work-map support around the missing body. Whole-body crystal images, origin choices, alternative indexing and the physical nick all affect a comparison with a deposited reference.
 
-The original scaffold, arm-trimming, pairing-register and independent-part prototypes remain at the [NAPrep development checkpoint](https://github.com/kjw378/NAPrep/tree/b683682d518393b1a85de7cc3ed794e9396eb2b6). NASolve now owns measured trimming, base substitution and ideal duplex construction for diffraction. Numbered Birch searches preserve alternative placements. Extension past measured strand ends and promoting a reviewed placement into the ordinary solve history remain open. Pine/Willow receives placed bodies with their transforms for joint contact and register checks. Comparing screw hands and nick registers belongs with MR diagnosis. NAPrep owns the drawing and the AlphaFold request and return.
+The original scaffold, arm-trimming, pairing-register and independent-part prototypes remain at the [NAPrep development checkpoint](https://github.com/kjw378/NAPrep/tree/b683682d518393b1a85de7cc3ed794e9396eb2b6). NASolve now owns measured trimming, base substitution and ideal duplex construction for diffraction. Numbered Birch searches preserve alternative placements. Extension past measured strand ends remains open. A complete, explicitly chosen canonical placement can enter ordinary PostMR and AutoRefine with its original flags. Pine/Willow receives placed bodies with their transforms for joint contact and register checks. Comparing screw hands and nick registers belongs with MR diagnosis. NAPrep owns the drawing and the AlphaFold request and return.
 
 #### Does an assembled search model survive refinement?
 

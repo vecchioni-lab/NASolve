@@ -29,6 +29,7 @@ from .checkpoints import (
     resolve_checkpoint,
 )
 from .model_assessment import file_sha256
+from .phaser import has_imported_placement
 from .run_context import artifact_reference, resolve_artifact_path
 
 if TYPE_CHECKING:
@@ -243,13 +244,27 @@ def build_reflection_plan(
     mtz_dump_executable: Path,
     environment: Mapping[str, str] | None = None,
     phase_file: Path | None = None,
+    *,
+    run_directory: Path | None = None,
 ) -> ReflectionPlan:
     """Select observations without ever regenerating Free-R flags."""
     dump = _run_mtz_dump(observations, mtz_dump_executable, environment)
-    free_r = _free_r_label(dump)
+    imported = None
+    if has_imported_placement(report):
+        from .pre_mr_handoff import received_selection
+
+        try:
+            imported = received_selection(report, run_directory, observations)
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            raise AutoRefineError(f"Could not verify the PreMR observation and Free R selection: {exc}") from exc
+    free_r = imported.flag_label if imported else _free_r_label(dump)
     candidates = _anomalous_candidates(report)
     anomalous_labels = _first_label_set(dump, (ANOMALOUS_F_LABELS,))
-    mean_labels = _first_label_set(dump, MEAN_LABEL_SETS)
+    mean_labels = _first_label_set(dump, ((imported.amplitude, imported.sigma),) if imported else MEAN_LABEL_SETS)
+    if imported and (not _has_label(dump, free_r) or mean_labels is None):
+        raise AutoRefineError("Phenix did not identify the original PreMR amplitude, sigma and Free R columns.")
+    if imported and candidates and anomalous_labels is not None:
+        raise AutoRefineError("The PreMR transfer verified mean amplitudes. Anomalous refinement requires a separately verified reflection selection.")
     if not candidates:
         if mean_labels is None:
             raise AutoRefineError("No supported mean observation labels were found")
@@ -286,7 +301,7 @@ def build_reflection_plan(
     return ReflectionPlan(
         observation_labels=selected,
         free_r_label=free_r,
-        free_r_test_value=0,
+        free_r_test_value=imported.test_value if imported else 0,
         anomalous=anomalous,
         phase_labels=phases,
         phase_file=phase_file,
@@ -1937,6 +1952,7 @@ def execute_autorefine(
         mtz_dump_executable,
         environment,
         phase_file,
+        run_directory=run,
     )
     selections = anomalous_selections(report) if plan.anomalous else ()
 

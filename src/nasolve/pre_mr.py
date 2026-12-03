@@ -38,6 +38,14 @@ def add_pre_mr_parser(subparsers):
     pose.add_argument("--rank", type=int, required=True, help="written native model and map to inspect")
     pose.add_argument("--observed-mtz", type=Path, help="also replay the original work and Free R assignments")
     pose.add_argument("--out", type=Path, help="write the placement measurements to a new JSON file")
+    handoff = actions.add_parser("handoff", help="take a chosen whole-model rank into a fresh ordinary AutoMR run")
+    handoff.add_argument("packet", type=Path)
+    handoff.add_argument("--run", type=int, required=True, help="numbered PreMR search")
+    handoff.add_argument("--rank", type=int, required=True, help="written native placement to use")
+    handoff.add_argument("--dataset", type=Path, required=True, help="matching NASolve dataset with its original measured MTZ")
+    handoff.add_argument("--free-label", help="original integer flag column, required for a work-only packet")
+    handoff.add_argument("--test-flag-value", type=int, help="original withheld value for that flag column")
+    handoff.add_argument("--amplitudes", nargs=2, metavar=("F", "SIGF"), help="mean amplitudes and sigmas in the original data")
     layout = actions.add_parser("layout", help="map a drawing's base pairs to the physical strands")
     layout.add_argument("--drawing", required=True, type=Path, help="pair register from naprep pairs")
     layout.add_argument("--target-sequences", required=True, type=Path, help="as-used 5′→3′ strands")
@@ -419,6 +427,17 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
 
 def pre_mr_command(args) -> int:
     try:
+        if args.pre_mr_action == "handoff":
+            from .pre_mr_handoff import handoff_placement
+            from .phaser import phaser_exit_code
+
+            flags = None
+            if args.free_label is not None or args.test_flag_value is not None or args.amplitudes is not None:
+                flags = OriginalFlags(*(args.amplitudes or ("F", "SIGF")), args.free_label, args.test_flag_value)
+            run = handoff_placement(args.packet, args.run, args.rank, args.dataset, original_flags=flags)
+            report = json.loads((run / "report.json").read_bytes())
+            print(f"{report['message']} {report['status']}. Ordinary run: {run}")
+            return phaser_exit_code(report["status"])
         if args.pre_mr_action == "pose":
             from .pre_mr_pose import read_pose, write_pose
 

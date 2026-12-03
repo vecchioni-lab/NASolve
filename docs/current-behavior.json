@@ -44,6 +44,14 @@
       "result": "Measures each named input body against the written model in its map frame. Retains original work-set evidence and as-written endpoint positions for declared inter-body strand crossings. Ordinary downstream refinement requires a separate solve checkpoint.",
       "guide": "docs/pre-mr-models.md#measure-a-written-placement"
     },
+    "pre_mr_chosen_rank_handoff": {
+      "mode": "explicit selection",
+      "availability": "Birch development branch",
+      "argv": ["nasolve", "premr", "handoff", "PREPARED_TRIAL", "--run", "1", "--rank", "2", "--dataset", "DATASET"],
+      "result": "Creates a fresh ordinary AutoMR run for the chosen complete canonical DNA placement. Local model and map checksums, original merged amplitudes, test column, test value and indexed work membership travel into PostMR and AutoRefine. A separate complete assembly is required for independent duplexes.",
+      "receipt_schema": "nasolve.pre-mr-handoff/1",
+      "guide": "docs/pre-mr-models.md#refine-a-chosen-whole-model-rank"
+    },
     "pre_mr_measured_scaffold": {
       "mode": "preparation",
       "availability": "Birch development branch",

@@ -51,6 +51,8 @@ if mode in ("limited", "wrong-count"):
 for rank in (1, 2):
     base = root/"inputs/body_001.pdb"
     score = f"RFZ=4 TFZ=* LLG={40-rank} TFZ=={7.4-rank:.1f}"
+    if mode == "handoff":
+        score = f"RFZ=4 TFZ=* LLG={40-rank} TFZ=={11.4-rank:.1f}"
     tx = 0.333 * rank
     pdb = Path(f"PHASER.{rank}.pdb")
     mtz = pdb.with_suffix(".mtz")
@@ -58,7 +60,7 @@ for rank in (1, 2):
     pdb.write_text(f"REMARK  {score}\\nREMARK ENSEMBLE {pose}\\n"
                    "CRYST1   30.000   31.000   32.000  90.00  90.00  90.00 P 1           1\\n"
                    +base.read_text())
-    if mode in ("rigid", "wrapped"):
+    if mode in ("rigid", "wrapped", "handoff"):
         import math
         z = math.radians(45 * rank)
         lines = []

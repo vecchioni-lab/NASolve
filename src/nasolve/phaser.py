@@ -36,11 +36,11 @@ class PhaserExecutionResult:
 
     @property
     def exit_code(self) -> int:
-        if self.status == "MR_SUCCESS":
-            return 0
-        if self.status == "MR_REVIEW":
-            return 3
-        return 4
+        return phaser_exit_code(self.status)
+
+
+def phaser_exit_code(status: str) -> int:
+    return {"MR_SUCCESS": 0, "MR_REVIEW": 3}.get(status, 4)
 
 
 _NUMBER = r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[Ee][+-]?\d+)?"
@@ -302,20 +302,60 @@ def _write_report(path: Path, payload: Mapping[str, object]) -> None:
     path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
-def _append_run_log(path: Path, lines: list[str]) -> None:
+def complete_phaser_log(path: Path, lines: list[str], *, imported: bool = False) -> None:
     try:
         existing = path.read_text(encoding="utf-8")
     except OSError:
         existing = ""
-    existing = existing.replace("Phaser executed: no", "Phaser executed: yes", 1)
+    action = "Phaser executed here: no (received a PreMR placement)" if imported else "Phaser executed: yes"
+    existing = existing.replace("Phaser executed: no", action, 1)
     existing = existing.replace(
         "Next layer: use this frozen run input to prepare and execute Phenix Phaser.",
-        "Phaser execution completed; details follow.",
+        "The chosen PreMR placement was received." if imported else "Phaser execution completed; details follow.",
         1,
     )
     if existing and not existing.endswith("\n"):
         existing += "\n"
     path.write_text(existing + "\n".join(lines) + "\n", encoding="utf-8")
+
+
+def has_imported_placement(report):
+    execution = report.get("execution")
+    if not isinstance(execution, Mapping):
+        return False
+    phaser = execution.get("phaser")
+    return (execution.get("placement_source") == "premr"
+            or isinstance(phaser, Mapping) and "imported_placement" in phaser)
+
+
+def recorded_phaser_model(run: Path, report: Mapping[str, object]) -> Path | None:
+    """Resolve the selected model for PostMR and AutoSol, including relocated historical runs."""
+    execution = report.get("execution")
+    phaser = execution.get("phaser") if isinstance(execution, Mapping) else None
+    value = phaser.get("solution_pdb") if isinstance(phaser, Mapping) else None
+    if has_imported_placement(report):
+        from .pre_mr_handoff import _received_record
+
+        try:
+            _received_record(report, run)
+        except (OSError, KeyError, TypeError, ValueError):
+            return None
+        return resolve_artifact_path(value, run)
+    if isinstance(value, Mapping):
+        return resolve_artifact_path(value, run)
+    if isinstance(value, str):
+        candidate = resolve_artifact_path(value, run)
+        if candidate is not None:
+            return candidate
+    fallback = run / "Phaser" / "mr_solution.pdb"
+    return fallback.resolve() if fallback.is_file() else None
+
+
+def tfz_status(tfz: float) -> str:
+    """Apply the ordinary score thresholds to a verified, written Phaser model and map."""
+    if tfz < 7.0:
+        return "MR_FAILED"
+    return "MR_REVIEW" if tfz < 8.0 else "MR_SUCCESS"
 
 
 def execute_phaser(
@@ -384,13 +424,13 @@ def execute_phaser(
     elif tfz is None:
         status = "MR_FAILED"
         message = "Phaser did not report a TFZ associated unambiguously with the selected output; inspect score_evidence and phaser.log"
-    elif tfz < 7.0:
+    elif tfz_status(tfz) == "MR_FAILED":
         status = "MR_FAILED"
         message = f"Best TFZ {tfz:.2f} is below the 7.0 acceptance floor"
     elif not outputs_complete:
         status = "MR_FAILED"
         message = "Phaser reported a candidate solution but did not produce both PDB and MTZ outputs"
-    elif tfz < 8.0:
+    elif tfz_status(tfz) == "MR_REVIEW":
         status = "MR_REVIEW"
         message = f"Best TFZ {tfz:.2f} is a red flag and requires user review"
     else:
@@ -434,7 +474,7 @@ def execute_phaser(
         },
     }
     _write_report(frozen_report_path, report)
-    _append_run_log(
+    complete_phaser_log(
         run_directory / "automr.log",
         [
             "Phaser execution",

@@ -172,3 +172,32 @@ def verify_work_selection(proof, work_table, original=None):
         raise ValueError("The search MTZ differs from the work observations selected by the original flags.")
     if original is not None and select_work(original, selection) != proof:
         raise ValueError("The supplied observed MTZ and original flags do not reproduce this search.")
+
+
+def handoff_selection(pose, work_file, original, requested):
+    """Prove that this placed rank used the original experiment's indexed work amplitudes."""
+    recorded = pose["work_selection"]
+    if recorded is not None:
+        declared = OriginalFlags(*(recorded[k] for k in ("amplitude", "sigma", "flag_label", "test_value")))
+        if requested is not None and requested != declared:
+            raise ValueError("The requested columns or test value differ from the original PreMR selection.")
+        if select_work(original, declared) != recorded:
+            raise ValueError("The receiving observations and original flags differ from the selected search.")
+        return recorded, "recorded_at_preparation"
+    if requested is None:
+        raise ValueError("This work-only search needs the original Free R column and test value to match it to measured data.")
+
+    import gemmi
+
+    measured = select_work(original, requested)
+    work = gemmi.read_mtz_file(str(work_file))
+    amplitude, sigma = pose["observations"]["labels"][3:5]
+    frame = _measurement_frame(work, work.column_with_label(amplitude))
+    source_frame = measured["measurement_frame"]
+    if (frame["space_group"] != source_frame["space_group"] or frame["cell"] != source_frame["cell"]
+            or list(work.cell.parameters) != source_frame["cell"]):
+        raise ValueError("The saved work amplitudes and original data use different crystal settings or cells.")
+    values = indexed_amplitudes(work, amplitude, sigma)
+    if len(values) != measured["work"] or _indexed_digest(values, ">3i2f") != measured["work_sha256"]:
+        raise ValueError("The original flag selection does not reproduce the saved work indices, amplitudes and sigmas.")
+    return measured, "matched_at_handoff"

@@ -8,6 +8,8 @@ repository history.
 
 ## [Unreleased]
 
+- On Birch, `nasolve premr handoff` carries a deliberately selected whole-model Phaser rank into a fresh ordinary run. It checks the physical strands, original observations and test indices. PostMR, AutoRefine and Refine Doctor retain the selected model and original Free R convention after relocation. Earlier work-only searches can be matched to the complete indexed work data without another Phaser search.
+
 - On Birch, `premr pose PACKET --run N --rank K` measures the rigid placement of each named input body in a written Phaser model. Duplex libraries retain the physical strand labels and O3′–P crossover positions. The ranked reader now follows continued score lines and records Phaser’s declared limit on individually printed alternatives. Existing numbered searches can be rechecked in place.
 
 - On Birch, `premr prepare --observed-mtz` selects molecular-replacement data using the experiment's original Free R flags. A relocated packet can be checked again against that file through `premr verify --observed-mtz`.

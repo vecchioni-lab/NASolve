@@ -43,6 +43,7 @@ from .ligand_profiles import (
     _parameterized_codes,
     frozen_reference, validate_model_phosphate_policy, write_linked_profile,
 )
+from .phaser import recorded_phaser_model
 from .run_context import artifact_reference, resolve_artifact_path
 from .phenix_runtime import PhenixInstallation
 from .sequence_reference import SequenceReferenceError
@@ -148,17 +149,10 @@ def _read_report(run_directory: Path) -> tuple[Path, dict[str, object]]:
 
 
 def _solution_model(run: Path, report: Mapping[str, object]) -> Path:
-    execution = report.get("execution")
-    if isinstance(execution, Mapping):
-        phaser = execution.get("phaser")
-        if isinstance(phaser, Mapping) and isinstance(phaser.get("solution_pdb"), str):
-            candidate = resolve_artifact_path(phaser["solution_pdb"], run)
-            if candidate is not None:
-                return candidate
-    fallback = run / "Phaser" / "mr_solution.pdb"
-    if fallback.is_file():
-        return fallback.resolve()
-    raise PostMRPreparationError("The Phaser solution PDB is missing")
+    model = recorded_phaser_model(run, report)
+    if model is None:
+        raise PostMRPreparationError("The Phaser solution PDB is missing or differs from its recorded placement")
+    return model
 
 
 def _site_parts(site: str) -> tuple[str, str]:
