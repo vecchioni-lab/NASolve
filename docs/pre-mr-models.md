@@ -6,19 +6,19 @@ On the [Birch development branch](https://github.com/vecchioni-lab/NASolve/tree/
 | --- | --- |
 | A standard frame and an existing NASolve recipe | Use the ordinary `nasolve automr DATASET` workflow. |
 | A drawing for AlphaFold | Use NAPrep to prepare the Server or local AF3 request and import the returned prediction. Supply the checked prediction folder to `premr prepare --naprep-handoff`. |
-| A sequence and an experimental pairing design | Use `premr parts` to build a reusable library, then select the intended duplexes with `premr prepare --parts`. |
+| A sequence and an experimental pairing design | Read the drawing with `naprep pairs`, compare its strands with `premr layout`, and build a reusable library with `premr parts`. A manually reviewed layout also works. |
 | A search PDB from a collaborator or a measured scaffold | Supply `--model MODEL.pdb` and `--target-sequences TARGET.txt`. Repeat `--model` only for bodies to place together. |
 | Several competing hypotheses | Make a separate packet for each using the same work reflections and complete target. This preserves each candidate and its search order. |
 
 ### Make a search packet
 
-Install this branch's tested source revision in a fresh Python environment if you want the experimental commands. The topology extra supplies Gemmi.
+Install Birch in a fresh Python environment for the experimental commands. The topology extra supplies Gemmi.
 
 ```sh
 python -m pip install 'NASolve[topology] @ git+https://github.com/vecchioni-lab/NASolve.git@birch'
 ```
 
-The [NAPrep release](https://github.com/kjw378/NAPrep/releases/tag/v0.2.1) can run in its own Python environment. Its checked prediction folder contains `nasolve.txt`, the target sequences, the prepared PDB and the original prediction receipt.
+NAPrep can run in its own Python environment. Its checked prediction folder contains `nasolve.txt`, the target sequences, the prepared PDB and the original prediction receipt. The drawing-register command ships in [NAPrep 0.3.0](https://github.com/kjw378/NAPrep/releases/tag/v0.3.0).
 
 ```sh
 nasolve premr prepare --naprep-handoff PREDICTION_FOLDER --work-mtz work.mtz --out predicted-trial
@@ -51,6 +51,24 @@ Run `phenix.phaser retain-orientations.eff` from that fresh directory and keep t
 
 ### Build separate duplexes
 
+#### Read the register from a drawing
+
+NAPrep 0.3.0 can export one drawing's base pairs, including the strand and position of each letter. Supply a separate sequence file in physical 5′→3′ order for the material used in the experiment. Chain IDs follow the NAPrep strand list. Each duplex needs one declared axis strand.
+
+```sh
+naprep pairs PROJECT DESIGN DRAWING.pptx --out pairs.json
+nasolve premr layout --drawing pairs.json --target-sequences target.txt --axis A --five-prime hydroxyl --out reviewed
+nasolve premr parts --target-sequences reviewed/target.txt --layout reviewed/layout.json --out parts-library
+```
+
+Repeat `--axis` for additional duplexes. An open drawing strand must match the corresponding physical sequence from its 5′ end. For a closed drawing path, PreMR compares rotations of that strand in its original direction. A unique sequence match sets the position of the physical 5′ end. Repeats can leave multiple positions possible. Supply the one-based drawing position from the experimental design with `--strand-start G=POSITION`. The layout records both the resolved starts and the starts you supplied.
+
+Review an open drawing issue before acknowledging its exact code with `--accept-issue CODE`. An unresolved pair group still needs a corrected drawing or a separately reviewed manual layout. The output contains the original drawing-register bytes, the physical target and the translated pair ranges. After relocation, the library and the Phaser packet each recheck the drawing, the ranges and the strand crossings.
+
+In a seven-strand 8–9–9 control, the drawing reproduced all 57 reviewed pairs. Coot rebuilt the same three 42-nucleotide search bodies and six inter-body strand crossings. A neighboring 8–8–9 drawing also had 57 pairs; its sequence mismatch was caught before construction. In a 17–17–7 control, the target centre strand began at drawing position 41. All 87 physical pairs agreed with the earlier reviewed register. The Coot comparison checks model construction. Diffraction placement and refinement have separate evidence below.
+
+#### Supply a manual register
+
 A reviewed layout uses the physical 5′→3′ sequence of each strand, including its nick register. Prepare a chain-labelled NASolve sequence file first. A layout can describe a duplex or a group of arms. Each paired position belongs to one axis strand. Each run lists an ascending interval on one strand and a descending interval on its antiparallel partner. Each unpaired end can extend only its own connected duplex. A gap or mismatch needing new chemical intent is reported.
 
 For two complementary four-base strands A and B, write a JSON card of this form. Replace the hash with the SHA-256 of the exact sequence file and supply the intervals for your design.
@@ -72,10 +90,12 @@ Coot builds right-handed canonical B-DNA templates. NASolve assigns the requeste
 
 The alternatives here cover canonical DNA with an explicitly reviewed pairing layout. The native control builds three independent duplexes and the single-body control uses the complete target composition. Construction, independent placement, a physically connected crystal assembly and survival after refinement are four distinct measurements. A useful partial placement can give a starting point for a second search even at modest TFZ. Record the selected placement and inspect work-map support around the missing body. Whole-body crystal images, origin choices, alternative indexing and the physical nick all affect a comparison with a deposited reference.
 
-The previous scaffold, arm-trimming, pairing-register and independent-part prototypes remain pinned at [the NAPrep development checkpoint](https://github.com/kjw378/NAPrep/tree/b683682d518393b1a85de7cc3ed794e9396eb2b6). NASolve now owns their crystallographic successors. The next gates are direct intake of pairing runs from reviewed drawings, measured-frame construction with explicit physical ends, and matched whole-model versus independent-body trials. Pine/Willow receives placed bodies with their transforms for joint contact and register checks. Independent translations and apparently strong scores alone do not establish a connected molecule. A common comparison of both screw hands and all nick registers belongs with MR diagnosis. NAPrep continues to own the experimentally drawn strands, AlphaFold request and verified prediction return.
+The previous scaffold, arm-trimming, pairing-register and independent-part prototypes remain pinned at [the NAPrep development checkpoint](https://github.com/kjw378/NAPrep/tree/b683682d518393b1a85de7cc3ed794e9396eb2b6). NASolve now owns their crystallographic successors. The remaining construction gates are building from a measured frame with explicit physical ends and comparing whole-model and independent-body searches on matched reflections. Pine/Willow receives placed bodies with their transforms for joint contact and register checks. Independent translations and apparently strong scores alone do not establish a connected molecule. A common comparison of both screw hands and all nick registers belongs with MR diagnosis. NAPrep continues to own the experimentally drawn strands, AlphaFold request and verified prediction return.
 
 
 ### Validation and handoff
+
+The drawing-register change passed 43 focused tests and 12 subtests with `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -m pytest -q -p no:cacheprovider tests/test_pre_mr*.py tests/test_phaser.py tests/test_release_guide.py`. The smoke profile passed 165 tests and eight subtests. An installed NAPrep 0.3.0 and an installed Birch wheel read the laboratory drawing and ran Coot 1.3.3 on all three duplexes. After the original input directory moved, the installed reader verified the complete search and prepared a new one-body search from the relocated library. The three PDBs, work amplitudes and Phaser control file matched the previous native search inputs byte for byte. The related 8–8–9 drawing with the 8–9–9 strand file was refused at the first mismatched strand.
 
 The December 2026 controls used the tagged NAPrep 0.2.1 wheel, Coot 1.3.3, Phenix 2.2.1-6174 (Phaser 2.9.0) and Gemmi 0.7.5. These were complete molecular-replacement searches. NAPrep prepared both request formats and imported an existing AlphaFold Server return. A second search used a complete PDB previously constructed from a measured neighbour. Both searched the same work amplitudes with byte-identical target sequences and Phaser parameters. On retrospective comparison, a lower-ranked pose from each search matched the labelled sugars in the known crystal. In a different crystal a three-duplex placement scored strongly and failed all six designed backbone joins in the joint image search. Keep alternative placements available for inspection before choosing a register. Diffraction refinement remains a separate test.
 

@@ -12,7 +12,7 @@ to check support for a particular modification. [Chemistry capability table](cif
 
 ## What's current?
 
-- **PreMR setup on Birch.** Make a portable Phaser search from a checked AlphaFold return or a reviewed canonical DNA layout. [Choosing the model and search parts](pre-mr-models.md).
+- **PreMR setup on Birch.** Make a portable Phaser search from a checked AlphaFold return or a physical pairing layout from the drawing or a manual register. [Choosing the model and search parts](pre-mr-models.md).
 
 - **CIF Doctor.** The checked PostMR route constructs the model through Coot and
   NARestraints, checks ReadySet's effective dictionaries and gives ordinary

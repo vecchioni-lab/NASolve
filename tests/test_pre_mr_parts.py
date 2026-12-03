@@ -69,6 +69,24 @@ def test_layout_is_bound_to_the_exact_linear_target_before_running_coot(tmp_path
     assert not (tmp_path / "parts/parts.json").exists()
 
 
+def coot_templates(work, plans, installation):
+    from nasolve import pre_mr_parts as parts
+
+    for index, plan in enumerate(plans, 1):
+        seq = plan["template"]
+        negative = "".join(parts._COMPLEMENT[b] for b in reversed(seq))
+        rows = []
+        for chain, strand in [("A", seq), ("B", negative)]:
+            for pos, base in enumerate(strand, 1):
+                for atom in sorted(parts._BACKBONE.union(parts._BASE_ATOMS[base].split())):
+                    x = 3.0 * pos + (1.4 if atom == "O3'" else 0)
+                    rows.append(
+                        f"ATOM  {len(rows) + 1:5d} {atom:>4}  D{base} {chain}{pos:4d}    "
+                        f"{x:8.3f}{0:8.3f}{0:8.3f}{1:6.2f}{20:6.2f}          {atom[0]:>2}"
+                    )
+        (work / f"template-{index}.pdb").write_text("\n".join(rows) + "\n")
+
+
 def test_parts_library_survives_a_move_and_rechecks_end_chemistry(tmp_path, monkeypatch):
     from types import SimpleNamespace
     from nasolve import pre_mr_parts as parts
@@ -79,22 +97,7 @@ def test_parts_library_survives_a_move_and_rechecks_end_chemistry(tmp_path, monk
     runs = [[["A", 1, 2], ["C", 2, 1]], [["B", 1, 2], ["C", 4, 3]]]
     card.write_text(json.dumps(layout(target.read_bytes(), ["A", "B"], runs)))
 
-    def templates(work, plans, installation):
-        for index, plan in enumerate(plans, 1):
-            seq = plan["template"]
-            negative = "".join(parts._COMPLEMENT[b] for b in reversed(seq))
-            rows = []
-            for chain, strand in [("A", seq), ("B", negative)]:
-                for pos, base in enumerate(strand, 1):
-                    for atom in sorted(parts._BACKBONE.union(parts._BASE_ATOMS[base].split())):
-                        x = 3.0 * pos + (1.4 if atom == "O3'" else 0)
-                        rows.append(
-                            f"ATOM  {len(rows) + 1:5d} {atom:>4}  D{base} {chain}{pos:4d}    "
-                            f"{x:8.3f}{0:8.3f}{0:8.3f}{1:6.2f}{20:6.2f}          {atom[0]:>2}"
-                        )
-            (work / f"template-{index}.pdb").write_text("\n".join(rows) + "\n")
-
-    monkeypatch.setattr(parts, "_templates", templates)
+    monkeypatch.setattr(parts, "_templates", coot_templates)
     monkeypatch.setattr(
         parts,
         "installation_from_candidate",

@@ -25,6 +25,16 @@ def add_pre_mr_parser(subparsers):
         "verify", help="recheck frozen search inputs and the portable Phaser parameters"
     )
     verify.add_argument("packet", type=Path)
+    layout = actions.add_parser("layout", help="map a drawing's base pairs to the physical strands")
+    layout.add_argument("--drawing", required=True, type=Path, help="pair register from naprep pairs")
+    layout.add_argument("--target-sequences", required=True, type=Path, help="as-used 5′→3′ strands")
+    layout.add_argument("--axis", required=True, action="append", help="physical axis strand, once per duplex")
+    layout.add_argument("--five-prime", required=True, choices=["hydroxyl"], help="physical end chemistry")
+    layout.add_argument("--strand-start", action="append", default=[], metavar="CHAIN=POSITION",
+                        help="which one-based position on a closed drawing is the physical 5′ end")
+    layout.add_argument("--accept-issue", action="append", default=[], metavar="CODE",
+                        help="acknowledge a specific drawing issue after review")
+    layout.add_argument("--out", required=True, type=Path, help="new reviewed layout folder")
     build = actions.add_parser(
         "parts", help="build independent Coot B-DNA bodies from a reviewed physical pairing register"
     )
@@ -299,6 +309,8 @@ def verify_search(packet: Path) -> dict:
             "parts.json": proof.get("manifest_sha256"),
             "layout.json": proof.get("layout_sha256"),
         }
+        if "drawing_sha256" in proof:
+            expected_sources["drawing.json"] = proof["drawing_sha256"]
     if "prediction_source" in record:
         proof = record["prediction_source"]
         if (
@@ -323,7 +335,8 @@ def verify_search(packet: Path) -> dict:
     if "parts_source" in record:
         from .pre_mr_parts import verify_parts_source
 
-        verify_parts_source(record["parts_source"], (origin / "parts.json").read_bytes())
+        verify_parts_source(record["parts_source"], (origin / "parts.json").read_bytes(),
+                            target=target, layout=origin / "layout.json")
     elif "prediction_source" in record:
         from .pre_mr_prediction import prediction_source
 
@@ -335,6 +348,13 @@ def verify_search(packet: Path) -> dict:
 
 def pre_mr_command(args) -> int:
     try:
+        if args.pre_mr_action == "layout":
+            from .pre_mr_drawing import parse_starts, write_layout
+
+            result = write_layout(args.target_sequences, args.drawing, args.out, args.axis,
+                                  args.five_prime, parse_starts(args.strand_start), args.accept_issue)
+            print(f"Mapped the drawn pairs to {len(result['axes'])} duplexes. Layout: {args.out / 'layout.json'}")
+            return 0
         if args.pre_mr_action == "verify":
             result = verify_search(args.packet)
             print(
@@ -361,6 +381,8 @@ def pre_mr_command(args) -> int:
                 "parts.json": (args.parts / "parts.json", provenance["manifest_sha256"]),
                 "layout.json": (args.parts / "layout.json", provenance["layout_sha256"]),
             }
+            if "drawing_sha256" in provenance:
+                sources["drawing.json"] = (args.parts / "drawing.json", provenance["drawing_sha256"])
         elif args.naprep_handoff is not None:
             from .pre_mr_prediction import prediction_inputs
 

@@ -8,6 +8,8 @@ repository history.
 
 ## [Unreleased]
 
+- `nasolve premr layout` reads the pairing export from NAPrep and checks the physical 5′ origin of each strand. A duplex library and its Phaser trial can now carry the original drawing register through relocation. Hand-written layouts remain supported.
+
 - On Birch, the PreMR command is `nasolve premr`. The original `nasolve pre-mr` spelling also works.
 - On the Birch development branch, prepare a portable Phaser trial from a NAPrep AlphaFold handoff, supplied PDBs or independently constructed canonical DNA duplexes. The full ASU composition and the searched nucleotides are recorded separately. Reviewed crossings retain their physical strand and phosphate identities. Reopening a packet also checks its design and axis labels against the original records.
 

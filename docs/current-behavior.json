@@ -16,6 +16,13 @@
     "entry_points": ["nasolve", "nasolve-topostitch-inspect"]
   },
   "workflows": {
+    "pre_mr_layout": {
+      "mode": "preparation",
+      "availability": "Birch development branch",
+      "argv": ["nasolve", "premr", "layout", "--drawing", "PAIRS.json", "--target-sequences", "TARGET.txt", "--axis", "A", "--five-prime", "hydroxyl", "--out", "NEW_LAYOUT"],
+      "result": "Maps a NAPrep pair register to the physical 5′ ends, retaining the original drawing, target, selected axes and resolved pair ranges.",
+      "guide": "docs/pre-mr-models.md#read-the-register-from-a-drawing"
+    },
     "pre_mr_parts": {
       "mode": "construction",
       "availability": "Birch development branch",

@@ -130,17 +130,27 @@ def plan_duplexes(strands, axes, runs):
     return plans
 
 
-def _layout(target, layout_file):
+def _layout(target, layout_file, card=None):
+    from .pre_mr_drawing import LAYOUT_SCHEMA, attached_drawing, compile_layout
+
     strands = read_sequence_file(target)
-    card = json.loads(layout_file.read_bytes())
+    if card is None:
+        card = json.loads(layout_file.read_bytes())
     if (
         not isinstance(card, dict)
-        or card.get("schema") != "nasolve.duplex-layout/1"
+        or card.get("schema") not in ("nasolve.duplex-layout/1", LAYOUT_SCHEMA)
         or card.get("target_sha256") != file_sha256(target)
     ):
         raise ValueError("The duplex layout must identify this exact target sequence file.")
     fields = {"schema", "target_sha256", "physical_five_prime", "axes", "pair_runs"}
-    if set(card) != fields:
+    if card["schema"] == LAYOUT_SCHEMA:
+        evidence = card.get("drawing")
+        raw = attached_drawing(layout_file, card)
+        rebuilt = compile_layout(target, strands, raw, card.get("axes"), card.get("physical_five_prime"),
+                                 evidence.get("declared_starts"), evidence.get("accepted_issues"))
+        if card != rebuilt:
+            raise ValueError("The reviewed layout differs from the original drawing and physical starts.")
+    elif set(card) != fields:
         raise ValueError("Expected layout fields: " + ", ".join(sorted(fields)))
     if card.get("physical_five_prime") != "hydroxyl":
         raise ValueError("This constructor requires an explicit 5′ hydroxyl on every physical strand.")
@@ -357,7 +367,13 @@ def build_parts(target, layout_file, out, coot=None):
         raise ValueError("Supply the reviewed sequence file and duplex layout.")
     out.mkdir()
     target = Path(shutil.copyfile(target, out / "target.txt"))
+    from .pre_mr_drawing import attached_drawing
+
+    source_layout = layout_file
     layout_file = Path(shutil.copyfile(layout_file, out / "layout.json"))
+    drawing = attached_drawing(source_layout, json.loads(layout_file.read_bytes()))
+    if drawing is not None:
+        (out / "drawing.json").write_bytes(drawing)
     strands, plans = _layout(target, layout_file)
     installation = installation_from_candidate(coot) if coot else discover_coot(load_config())
     bodies, crossings = _body_layout(strands, plans)
@@ -383,6 +399,8 @@ def build_parts(target, layout_file, out, coot=None):
         "bodies": bodies,
         "strand_crossings": crossings,
     }
+    if drawing is not None:
+        record["drawing_sha256"] = sha256(drawing).hexdigest()
     tmp = out / ".parts.json.tmp"
     tmp.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     tmp.rename(out / "parts.json")
@@ -417,20 +435,7 @@ def select_parts(root, chosen, target=None):
         or (target is not None and file_sha256(target) != target_digest)
     ):
         raise ValueError("The target strands or reviewed layout differ from the construction.")
-    strands, plans = _layout(source_target, layout)
-    expected, crossings = _body_layout(strands, plans)
-    rows = record.get("bodies")
-    if (
-        not isinstance(rows, list)
-        or len(rows) != len(expected)
-        or crossings != record.get("strand_crossings")
-    ):
-        raise ValueError("The number of bodies or physical crossings has changed.")
-    available = {}
-    for body, spec, plan in zip(rows, expected, plans, strict=True):
-        if not isinstance(body, dict) or {k: v for k, v in body.items() if k != "model"} != spec:
-            raise ValueError("A recorded search body disagrees with its physical strand assignment.")
-        available[spec["id"]] = (body, plan)
+    available = _registered_bodies(source_target, layout, record)
     ids = list(available) if chosen is None else chosen
     if not ids or len(ids) != len(set(ids)) or any(i not in available for i in ids):
         raise ValueError("Select distinct existing body IDs from the parts record.")
@@ -458,6 +463,7 @@ def parts_source(record, raw, bodies):
         "manifest_sha256": sha256(raw).hexdigest(),
         "target_sha256": record["target_sha256"],
         "layout_sha256": record["layout_sha256"],
+        **({"drawing_sha256": record["drawing_sha256"]} if "drawing_sha256" in record else {}),
         "selected": [
             {k: v for k, v in body.items() if k != "model"} | {"model_sha256": body["model"]["sha256"]}
             for body in bodies
@@ -466,7 +472,30 @@ def parts_source(record, raw, bodies):
     }
 
 
-def verify_parts_source(proof, raw):
+def _registered_bodies(source_target, layout, record):
+    """Reconstruct the same assignments before selecting or reopening a search."""
+    card = json.loads(layout.read_bytes())
+    strands, plans = _layout(source_target, layout, card)
+    if (("drawing" in card) != ("drawing_sha256" in record)
+            or ("drawing" in card and card["drawing"]["sha256"] != record["drawing_sha256"])):
+        raise ValueError("The parts record differs from the reviewed drawing source.")
+    expected, crossings = _body_layout(strands, plans)
+    rows = record.get("bodies")
+    if (
+        not isinstance(rows, list)
+        or len(rows) != len(expected)
+        or crossings != record.get("strand_crossings")
+    ):
+        raise ValueError("The number of bodies or physical crossings has changed.")
+    available = {}
+    for body, spec, plan in zip(rows, expected, plans, strict=True):
+        if not isinstance(body, dict) or {k: v for k, v in body.items() if k != "model"} != spec:
+            raise ValueError("A recorded search body disagrees with its physical strand assignment.")
+        available[spec["id"]] = (body, plan)
+    return available
+
+
+def verify_parts_source(proof, raw, *, target=None, layout=None):
     try:
         manifest = json.loads(raw)
         ids = [row["id"] for row in proof["selected"]]
@@ -478,6 +507,10 @@ def verify_parts_source(proof, raw):
             and len(by_id) == len(manifest["bodies"])
             and proof == parts_source(manifest, raw, [by_id[i] for i in ids])
         ):
+            if (target is None) != (layout is None):
+                raise ValueError("Supply both the frozen target and layout to recheck the drawing.")
+            if layout is not None:
+                _registered_bodies(target, layout, manifest)
             return
     except (KeyError, TypeError):
         pass
