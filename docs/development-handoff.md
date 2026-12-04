@@ -1,6 +1,6 @@
 # NASolve development handoff — Willow
 
-Updated **2026-12-03**. Linden owns Willow/TopoStitch/Pine topology; Rowan
+Updated **2026-12-04**. Linden owns Willow/TopoStitch/Pine topology; Rowan
 coordinates Cedar/Pine/main, and Hazel owns Alder. The everyday Pine checkout,
 other owners' work and scientific runs remain separate.
 
@@ -61,19 +61,29 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W398 — local junction recovery within the retained bend, complete.**
-One deliberately opened A8→A9 connection recovers2.607→1.606 Å using six connector
-atoms;357 context atoms stay exact. Both held sugar attachments recover, and all
-seven local bonds/thirteen angles have largest native weighted deviations0.16/0.69.
-112 preflight/119 native/73 cold checks; three-model/six-action viewer checked.
-[Methods, limits and viewer](topostitch-periodic.md#w398--recover-a-known-connection-within-the-retained-bend).
-The28.18° bend and stacking stay fixed by design. No new physical partner,
-symmetry seam, diffraction or automatic acceptance. Original W389 source/cap
-retained; inherited held B9 bond remains1.555 Å. No job remains active.
-Next bind an endpoint-fit request to complete adjoining physical-junction context;
-do not repeat equivalent local perturbations. W396's ambiguous real-nick chemistry
-and W397's original-length safeguards remain open/unchanged. Rowan's observed V21
-comparison remains separate reference-guided evidence in his checkout.
+**W399 — complete fixed-end context recovery, complete.**
+The W394 fitter now has a qualified private receiver that retains the complete
+supplied distal pair. W389 is the original source; only W395 A9/B1 supplies target
+coordinates. Both full end pairs stay fixed (76 atoms), while 287 interior atoms
+recover. Both distal links finish 1.607 Å; all 16 links1.605–1.611 Å and 54 sugar hands
+survive. Summed normal turning 37.92→30.40°; endpoint 28.18° is imposed by held bases.
+120 construction, 112 preflight, 119 native, 120 cold and 13 boundary checks;
+three-model/seven-action ChimeraX check passes.
+[Methods, limitations and viewer](topostitch-periodic.md#w399--recover-the-interior-between-complete-fixed-end-pairs).
+Original 20 Å cap retained; held B9 bond 1.555 Å and short A3N2–B7O2 contact 2.580 Å
+remain visible. No diffraction, general closing authority or automatic acceptance.
+No native job remains active. W391 remains the installed runtime.
+Eight roadmap tests and the 16-job audit pass; 27 local evidence artifacts and
+three viewer files rechecked. Scientific payloads remain local, with no public
+API/schema/migration or ordinary-refinement change.
+
+**Next:** genuine caller-bound physical-junction context and feasibility, using
+existing partner/nick authority and original-reference guards. W398 already
+qualifies six-atom local repair and W399 full-end canonical receiving; do not repeat
+equivalent perturbations. A correct fit cannot settle W396's unknown experimental
+central nick or physical partner. Retain competing-contact checks and an unresolved
+outcome before wider/periodic motion; density/work-set qualification remains later.
+Rowan's observed V21 comparison stays separate reference-guided evidence.
 
 **W394–W395 — endpoint-driven bend control complete; native work parked.**
 Two supplied far-end sugar positions now determine a private bounded frame-bend

@@ -22069,3 +22069,118 @@ agree on **six mobile/357 held**; all357 held coordinates were checked exactly.
 those descriptive fields. Frozen input bytes were not rewritten after execution.
 This changes no mask, coordinates or scientific result and warrants no repeat run.
 Construct future request prose explicitly rather than inheriting these old fields.
+
+## W399 — recover the interior between complete fixed end pairs
+
+**4 December 2026; scoped geometry control, no public runtime change.** W394
+positions two distal C1′ atoms. A close two-point fit does not specify the entire
+end pair or its two adjoining phosphate connections. The new private receiver
+retains all atoms of an explicitly supplied distal pair, then permits the interior
+to accommodate both actual boundary connections. This is a step toward physical
+junction receiving, not a newly inferred connection or a general loop closer.
+
+Prior-work review retained W398's six-atom repair, W163's dropped-link warning,
+W234's fixed-sugar graft strain and W397's original-length preservation contract.
+Those controls were not rerun. Source W389 is the complete canonical nine-pair
+molecule, with its original 20 Å displacement allowance and explicit sixteen
+physical strand links. W395's recovered A9/B1 pair alone supplies the new endpoint.
+The target is reference-guided; changing its unrelated A5 coordinates by 100 Å
+leaves the constructed candidate byte-for-byte unchanged. No interior reference
+coordinates or reference-coordinate tether guide recovery.
+
+The existing bounded W394 frame family fits both C1′ targets within 0.00035 Å.
+Replacing its distal approximation with the complete actual target changes some
+end atoms by as much as 0.656 Å. The original first pair A1/B9 and actual distal
+A9/B1 pair are fixed during recovery: 76 held atoms, 287 mobile interior atoms.
+The native selection is checked against the explicit lists. Native storage of
+submitted coordinates is replayed exactly, separately from their PDB rounding.
+Both physical distal joins and all adjoining monomer terms remain present.
+
+**Qualification and one recovery.**120 construction/refusal assertions include
+wrong/missing physical partners, changed hashes/components, missing OP2, budget,
+original cap, unchanged-target no-op and a distal OP1 displaced 40 Å while both C1′
+targets stay unchanged. That last request refuses at the full-context source cap.
+The first no-op byte check caught only a signed-zero serialization change; exact
+zero-angle proposals now retain the original coordinates/unchanged records.
+The failed method hash and reason remain in `preparation-failure.json`.
+
+The existing source-pinned W392 native receiver, W391 installed package and Cedar
+parallelity kernel are reused. Fresh explicit scope prose replaces the old mask
+rather than inheriting W398's known descriptive erratum. The same nine-pair/
+sixteen-stack bundle compiles to 24 bond, 42 angle and 25 parallelity requests;
+stable atom-labelled signatures match the prior control despite PDB ordering.
+112 preflight checks retain 430 native bonds, 665 angles, 25 parallelities and all 16
+physical links. One Phenix 2.2.1-6174 geometry cycle, 200-iteration cap, 1 CPU,
+300-second owned deadline finishes in 17.23 seconds and passes 119 observer checks.
+The kernel binding is restored. 120 cold and 13 additional boundary checks pass.
+An initial cold-review invocation lacked Biopython on its Python path; adding the
+existing dependency environment completed the readback without a native rerun.
+
+| Measurement | Full-context proposal | Recovered interior |
+| --- | ---: | ---: |
+| A8 O3′–A9 P | 1.661 Å | 1.607 Å |
+| B1 O3′–B2 P | 1.569 Å | 1.607 Å |
+| All 16 physical O3′–P links | 1.273–2.040 Å | 1.605–1.611 Å |
+| A-side largest mobile local bond / angle nominal deviation | 4.47 / 0.57 | 0.014 / 0.77 |
+| B-side largest mobile local bond / angle nominal deviation | 3.18 / 6.43 | 0.26 / 1.64 |
+| Summed pair-normal turning | 37.92° | 30.40° |
+| Endpoint pair-normal turn | 28.18° | 28.18° — imposed |
+| 5′→3′ step-twist range | 35.78–36.10° | 33.77–37.71° |
+
+The local readback retains exact donor/acceptor labels, native ideals/weights,
+fixed/mobile classification and epsilon/zeta/alpha. Recovered C3′–O3′–P angles
+are 120.19°/120.02°; O3′–P–O5′ are 103.15°/100.88° for A/B. Bond length alone is not
+the acceptance criterion. All 363 identities and B/occupancies, 54 sugar signs and
+76 held coordinates survive. Written distal coordinates exactly equal the supplied
+target. Largest recovery movement is 0.862 Å; final maximum displacement from the
+original W389 source is 7.727 Å, within 20 Å. This is a final-pose cap audit, not a
+new bound on each internal native iteration.
+
+The native total falls 10767.90→735.06 and nonbonded residual 65.10→53.33.
+Common monomer outliers above four nominal deviations fall 23 bonds / 11 angles to
+one bond/zero angles: the inherited held B9 C1′–N1 bond remains 1.555 Å.
+The shortest requested pair contact is A3 N2–B7 O2 at 2.580 Å (compiled ideal 2.8 Å).
+These remain review observations. The held end pairs impose the net bend;
+interior frames can move, so their twist/stack profile is measured rather than
+fixed. Captured static definitions match the prior control, without a new
+all-field native policy/exclusion audit. There is no crystal packing, diffraction,
+R factor, convergence claim, new partner, symmetry closure or automatic adoption.
+S04–S06 remain partial.
+
+**Evidence and replay boundary.** Local payloads are at
+`NASolve:branch-artifacts/willow/w399-fixed-end-context/`; hashes and sizes are
+in `E_FULL_END_CONTEXT_BEND_RECOVERY`. The one-shot methods and failed preparation
+receipt stay local. The exact executed entry points were:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/linden-w391/relocated-installed:/private/tmp/linden-w349/env/lib/python3.12/site-packages:/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/lib/python3.12/site-packages /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w399_qualify_context.py
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/linden-w391/relocated-installed:/private/tmp/linden-w349/env/lib/python3.12/site-packages:/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/lib/python3.12/site-packages /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w399_prepare_recovery.py
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 /Users/svecchio/Applications/phenix-2.2.1-6174/bin/phenix.python -B branch-artifacts/willow/runners/w399_native_context.py /Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve preflight pair-stack 01
+PYTHONDONTWRITEBYTECODE=1 python3 branch-artifacts/willow/runners/w399_launch_context.py
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/linden-w391/relocated-installed:/private/tmp/linden-w349/env/lib/python3.12/site-packages:/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/lib/python3.12/site-packages /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w399_review_context.py
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/linden-w391/relocated-installed:/private/tmp/linden-w349/env/lib/python3.12/site-packages:/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/lib/python3.12/site-packages /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w399_boundary_readback.py
+/Applications/ChimeraX-1.12.app/Contents/MacOS/ChimeraX --nogui --exit branch-artifacts/willow/runners/w399_check_viewer.py
+```
+
+These are historical local execution paths, not a portable installed workflow;
+artifact identities use the NASolve anchor. Do not overwrite numbered outputs or
+rerun merely to recreate these receipts. Viewer:
+`ScienceCheckouts:Linden/2026-12-03-retained-bend/fixed-end-recovery.html`, with
+`open_fixed_end_recovery.py` and its source-bound three-model manifest. Seven
+comparison actions pass in ChimeraX 1.12 headlessly; interactive rendering is not
+claimed. Grey background, silhouettes, soft lighting and thin rings remain.
+Coordinates are neither copied nor aligned for display.
+
+Only six maintained documentation files and hashes publish. Scientific models,
+native logs and private methods stay ignored/local. Public runtime remains W391;
+no API/schema/dependency/migration change or installation repeat. Focused checks pass: `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src
+/private/tmp/linden-w349/env/bin/python -m pytest -q -p no:cacheprovider
+tests/test_topostitch_roadmap.py` gives 8 passed; the same environment running
+`scripts/audit_topostitch_roadmap.py --check` passes all 16 jobs;
+`git diff --check` is clean. All 27 evidence hashes/sizes and three viewer hashes
+were rechecked. Last full-suite revision remains
+42a0d43f40ce24fef28c75f8625c34be8f08c5d4. No native job remains active.
+Next resolve a genuine caller-bound physical-junction request and feasibility
+policy, retaining unknown nick/partner outcomes and competing-contact checks.
+Independent target selection and density/work-set-supported positioning remain
+separate gates; another equivalent local perturbation is unnecessary.

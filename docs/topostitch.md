@@ -1039,20 +1039,19 @@ central-nick phase remains unresolved; proximity cannot settle it. W395 can fit
 supplied positions but cannot supply these missing declarations.
 [Read-only evidence and acceptance scope](topostitch-periodic.md#w396--identify-the-physical-partners-before-fitting-the-ends).
 
-**W397 owner decision.** Existing join corrections retain the original reference
-length, not a desired ideal bond length. They cannot close a distant intended
-connection; declaring its current gap would preserve the gap, and substituting a
-short bond length must refuse. Keep those guards unchanged. Next qualify one
-closing proposal on a deliberately distorted intact declared junction, including
-adjoining atoms and pair/stack context, with the original source and movement caps
-retained. This is planned, not a new run. [Owner review](topostitch-periodic.md#w397--preserving-a-join-is-not-closing-a-gap).
-
-**W398 local control complete.** One known canonical junction inside the recovered
-bent duplex was deliberately opened by1 Å. Six connector atoms recovered the link
-and both held sugar attachments while357 atoms stayed fixed. This qualifies that
-local geometry control, not new-partner or symmetry closure. Next compose the
-physical request and adjoining context; another equivalent perturbation is not
-needed. [Evidence and viewer](topostitch-periodic.md#w398--recover-a-known-connection-within-the-retained-bend).
+**W397–W399 physical recovery boundary.** Existing join corrections retain
+original reference lengths; they cannot turn a declared gap into an ideal bond.
+W398 qualifies six-atom repair of one deliberately opened known connection.
+W399 goes further: the two-C1 fitter retains the whole supplied distal pair,
+then 287 interior atoms recover around 76 fixed end atoms. Both actual distal joins
+reach 1.607 Å, with adjoining sugar/phosphate angles explicitly measured.
+The endpoint 28.18° turn is imposed; interior summed turning improves37.92→30.40°.
+The target is an earlier recovered reference, not a design-derived or blind pose.
+No new partner, symmetry closure, diffraction or general adoption is qualified.
+[Full-context methods and viewer](topostitch-periodic.md#w399--recover-the-interior-between-complete-fixed-end-pairs).
+Next bind a genuine physical-junction caller and its feasibility/refusal policy;
+unknown nick/partner chemistry must remain unresolved. Do not repeat equivalent
+local perturbations or replace the original movement reference.
 
 Before execution, freeze the NAPrep inventory and MR Doctor placement receipts,
 then define the Pine assembly/identity contract and bounded scoring comparison.

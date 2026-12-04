@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "topostitch-development-roadmap",
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
   "audited_code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
@@ -266,7 +266,8 @@
         "W392 releases interior bases in a matched complete canonical nine-pair control:40 held atoms fix the first pair and distal C1prime positions,323 move. Both arms recover all16 joins; the pair/stack bundle retains a28.42degree end-normal bend with31.49degree summed turning, against ordinary27.85/52.90degrees. Pair/stack and packing tradeoffs remain; no diffraction or general acceptance.",
         "W394 infers a private frame-bend proposal from explicit distal sugar targets; W395 recovers one second-plane canonical duplex with16joins and54sugar hands retained. This is a restricted, artificial-endpoint geometry control, not general junction closure or density-supported motion.",
         "W396 independently binds physical strand edges to three complete crystal-image copies, distinguishing six missing intended crossings from six wrong short partners and the real central nick. This defines missing junction-request authority; it does not implement closure or qualify native bonds.",
-        "W398 qualifies one local recovery inside the W395 retained bend: six connector atoms repair a deliberately opened known A8\u2192A9 link from2.607 to1.606A while all357 context atoms stay fixed. Both sugar attachments and local phosphate angles recover. This is not new partner inference or coupled-junction closure."
+        "W398 qualifies one local recovery inside the W395 retained bend: six connector atoms repair a deliberately opened known A8\u2192A9 link from2.607 to1.606A while all357 context atoms stay fixed. Both sugar attachments and local phosphate angles recover. This is not new partner inference or coupled-junction closure.",
+        "W399 binds a complete reference-supplied distal pair, not only two C1prime targets, and recovers the287-atom interior while76end atoms stay fixed. Both distal joins reach1.607A with adjoining native-angle readback; full source, partner, chemistry and movement-cap checks remain explicit. This is an isolated canonical geometry control, not design-derived or periodic assembly."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -274,7 +275,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "W398 closes the deliberately damaged known local-junction control; do not repeat another equivalent perturbation. Next bind the endpoint-fit caller to a complete physical junction context and adjoining fixed/mobile atom scope using W396 authority requirements and W397 preserve-versus-close distinction. Decide geometric feasibility before a coupled closing trial; preserve source, terminal chemistry, original caps and existing mandatory review. Diffraction-supported positioning, symmetry/paired-junction recovery and adoption remain open.",
+      "next_action": "W399 closes the complete fixed-end canonical-context control. Do not repeat equivalent perturbations. Next define the genuine caller-bound physical-junction request and feasibility/refusal boundary using existing W396 authority and W397 original-reference guards; retain explicit unresolved outcome for unknown nick/partner chemistry. Review both adjoining joins and competing contacts before wider or periodic recovery. Independent target selection, supported density/work-set positioning and campaign adoption remain open.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -447,7 +448,8 @@
         "E_SECOND_PLANE_BEND_RECOVERY",
         "E_PHYSICAL_JUNCTION_AUTHORITY",
         "E_JUNCTION_PRESERVATION_BOUNDARY",
-        "E_BENT_DUPLEX_LOCAL_JUNCTION_RECOVERY"
+        "E_BENT_DUPLEX_LOCAL_JUNCTION_RECOVERY",
+        "E_FULL_END_CONTEXT_BEND_RECOVERY"
       ],
       "last_audit": {
         "date": "2026-12-03",
@@ -13535,6 +13537,179 @@
           "size": 1563
         }
       ]
+    },
+    "E_FULL_END_CONTEXT_BEND_RECOVERY": {
+      "kind": "Reference-guided complete distal-pair constraint and interior recovery",
+      "date": "2026-12-04",
+      "human_update": 399,
+      "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
+      "reference": "docs/topostitch-periodic.md#w399--recover-the-interior-between-complete-fixed-end-pairs",
+      "result": "120 construction/refusal checks;112 preflight,119 native,120 cold,13 boundary checks. One Phenix2.2.1-6174 cycle with76held/287mobile atoms recovers both actual distal joins1.661/1.569 to1.607/1.607A. All16 links1.605\u20131.611A,54sugar signs retained; summed turning37.92 to30.40degrees. Three-model/seven-action ChimeraX check passes.",
+      "limitation": "Reference-guided W395 distal pair only, no target interior used. Net28.18degree turn imposed by held complete ends. OriginalW38920A final-pose cap retained, not an internal-iteration cap. Short A3N2\u2013B7O2 contact2.580A and inherited heldB9 bond1.555A remain. No new partner, symmetry closure, diffraction, convergence or automatic acceptance; captured native fields are not a new all-field/exclusion audit.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w399-fixed-end-context/analysis.json",
+          "sha256": "03f246d15358892ceb69116f2086faa76215b3aabbebdbe46cccd45041776448",
+          "size": 91268
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w399-fixed-end-context/preparation-failure.json",
+          "sha256": "fd8cbb5a20067de57a4307d2b32b2f14426554e2cd62b797eac451c9b886aab8",
+          "size": 344
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w399-fixed-end-context/candidate.pdb",
+          "sha256": "154b7ee5f41dd0ae4dec78bb54ad5ead198cec7494da31142d176d11c16ba786",
+          "size": 29415
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w399-fixed-end-context/scope.json",
+          "sha256": "4d5c536186dc870b015fa1f40dde16fda140b84ef4eb2365913755a195fc0c88",
+          "size": 18851
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w399-fixed-end-context/declaration.json",
+          "sha256": "b06aeb82ca534ddadb0fab5c16cc2c813543c1b5a581601b66718d05267dd94f",
+          "size": 3046
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w399-fixed-end-context/pair-stack-policy/explicit_na_policy.json",
+          "sha256": "2a506302f4783a6d01c7a155ba8c6910895137f3516fdb029c2492caae7518da",
+          "size": 219751
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w399-fixed-end-context/pair-stack-policy/explicit_na_policy.phil",
+          "sha256": "3c4e0058f2780a7f49c5a9b12608a1202a9418c91a46c385e4c2431e0d6e51c3",
+          "size": 25326
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w399-fixed-end-context/preflight-pair-stack-01/observation.json",
+          "sha256": "384153be3cb6b4ef314a92b87b5fd77120fd8eda0e239a84852f589daef9a4ba",
+          "size": 407406
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w399-fixed-end-context/accepted-preflights.json",
+          "sha256": "c697959172442b69d91cd4a3d9f8fd360caed6cb4e95e19248e62be164f2d02e",
+          "size": 163
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w399-fixed-end-context/execution-declaration.json",
+          "sha256": "d3e3e65a580900e25f869373551b0c23fb5603dff6dbab5dcc82b1bc9356c897",
+          "size": 889
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w399-fixed-end-context/pair-stack-launch.json",
+          "sha256": "488686f1e5aa9cfdd1b0a2a4363d4d079e767af2a8c23d7ae5ca1d47e7386d1a",
+          "size": 454
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w399-fixed-end-context/recovery-pair-stack-01/observation.json",
+          "sha256": "2c3bf4f91afc0e697db747cc5420d3b7532900fb512fcc9e4a03eca13d574c4b",
+          "size": 492688
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w399-fixed-end-context/recovery-pair-stack-01/native/recovered.pdb",
+          "sha256": "d5b905b0e13176c78150111b3db8d893688e893f76477276d67bfebb036125f4",
+          "size": 31473
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w399-fixed-end-context/comparison.json",
+          "sha256": "a5fa35e9f3e7d6067fa8962be58825c165da67c76c1b9b1d0efdf9799e98c93a",
+          "size": 1571801
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w399-fixed-end-context/summary.json",
+          "sha256": "c7d6ce54557a212078827b11d006a1d2e6270f2c80f2fb9a819eca2e5034ddd1",
+          "size": 2254
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w399-fixed-end-context/boundary-readback.json",
+          "sha256": "ac43bfe1425e11c014786740dfd259f04eb180e006dda460bdf7a1dfbb868e2c",
+          "size": 49169
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w399-fixed-end-context/viewer-delivery.json",
+          "sha256": "b6aacdc3ca0eb4d08c911c92674c1bf1f771d3abe2e0041089755ba46d9632e1",
+          "size": 423
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w399-fixed-end-context/viewer-check.json",
+          "sha256": "421d7bd1fa1f1d5d39261f133393a3abe876a8afd3c3dde84883cb8720f97260",
+          "size": 491
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w399_fixed_context.py",
+          "sha256": "d20c1169baf7d458a81e13eccd0ba1d556e8858b11f71ff301480ff8dd0e0824",
+          "size": 8354
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w399_qualify_context.py",
+          "sha256": "3afcb681a13d4a4cf57a09ac093109e3bcc0cac2e9891fc997ed8c3c274f06ae",
+          "size": 7240
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w399_prepare_recovery.py",
+          "sha256": "45e2fa0bb42928d0c3866b2c5e9c0aa825ed113cde490945dd763890ea5289a8",
+          "size": 4790
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w399_native_context.py",
+          "sha256": "cf55c707040abc8ecbd71005fcc5c497e6e3f9838321464e78355a9d0ca1ae18",
+          "size": 2117
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w399_launch_context.py",
+          "sha256": "354699dd1f16d00dca93a57e3cc8a8f23653f7281172a516392a8505718811ef",
+          "size": 2119
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w399_review_context.py",
+          "sha256": "85c06ccdafe955b8f80708dae6d3841f8744e0dd01fe3f2a0340acf0af9e6844",
+          "size": 1877
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w399_boundary_readback.py",
+          "sha256": "e3db6c83fc10711d605840536b7432a91f10442947ae214e9a2c086eaea1c06b",
+          "size": 4455
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w399_deliver_viewer.py",
+          "sha256": "238753c5ed79782aab15ed7ad74291edbd81a79fae996b91a63f0e7cd33c8fec",
+          "size": 6778
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w399_check_viewer.py",
+          "sha256": "d0261b75314ff0f2a7b766fca875f99471a5142e5706ff0a100ebbe641bbadbf",
+          "size": 965
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -13810,8 +13985,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 398,
-    "next": 399,
+    "current": 399,
+    "next": 400,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -16009,6 +16184,12 @@
         "title": "Recover a known connection within the retained bend",
         "state": "RECORDED",
         "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec"
+      },
+      {
+        "number": 399,
+        "title": "Recover the interior between complete fixed end pairs",
+        "state": "RECORDED",
+        "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec"
       }
     ]
   },
@@ -16049,7 +16230,7 @@
       }
     },
     "retained_bend_control": {
-      "status": "SCOPED_ENDPOINT_CONSTRAINED_MOBILE_BASE_RECOVERY",
+      "status": "SCOPED_COMPLETE_FIXED_END_CONTEXT_RECOVERY",
       "requested_date": "2026-12-02",
       "reference": "docs/topostitch.md#retained-30-degree-bend-over-nine-pairs-planned",
       "target_bend_degrees": 30,
@@ -16069,7 +16250,7 @@
         "Allow coupled twist/rise and nonuniform curvature inside declared limits",
         "Separate geometric construction/recovery from later matched diffraction qualification"
       ],
-      "two_fixed_ends": "Separate closure/length-feasibility gate",
+      "two_fixed_ends": "W399 qualifies one reference-guided canonical full-end context; arbitrary closing/length feasibility remains open.",
       "exact_protocol": "Freeze inputs, budgets and numerical acceptance before execution",
       "native_authority": false,
       "analytic_prerequisite": {
@@ -16104,6 +16285,13 @@
         "fixed": "Whole first pair A1/B9 plus distal C1prime atoms A9/B1;40held,323mobile; no global base-plane orientation",
         "remaining": "Review contact/propeller/packing tradeoffs and boundary sensitivity before generalizing. Independent sequence/window/protected-junction scope and matched experimental-density refinement remain unqualified.",
         "stop": "Matched result retained; no extended trajectory. Coordinate next scientific gate with Rowan."
+      },
+      "full_end_context": {
+        "human_update": 399,
+        "evidence": "E_FULL_END_CONTEXT_BEND_RECOVERY",
+        "status": "REFERENCE_GUIDED_GEOMETRY_ONLY",
+        "fixed": "Complete A1/B9 source pair and A9/B1 supplied pair;76held/287mobile.",
+        "remaining": "General caller authority, independently selected target context, physical-junction feasibility, symmetry and matched work-set/density support."
       }
     }
   },
@@ -16461,6 +16649,13 @@
         "status": "SCOPED_GEOMETRY_ONLY",
         "scope": "Six existing connector atoms on one canonical intra-chain junction in an already bent nine-pair duplex;357 atoms fixed.",
         "remaining": "Target inference, full adjoining-junction intake, coupled motion, symmetry and work-set/density qualification remain separate. No new join-preserving reference was substituted."
+      },
+      "full_end_context_control": {
+        "human_update": 399,
+        "evidence": "E_FULL_END_CONTEXT_BEND_RECOVERY",
+        "reference": "docs/topostitch-periodic.md#w399--recover-the-interior-between-complete-fixed-end-pairs",
+        "status": "SCOPED_REFERENCE_GUIDED_CANONICAL_CONTROL",
+        "remaining": "Does not resolve experimental central nick or infer physical partners; reference target only."
       }
     }
   }

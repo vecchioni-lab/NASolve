@@ -1,6 +1,6 @@
 # NASolve documentation map
 
-Updated **2026-12-03** for **`willow`**. Start with the
+Updated **2026-12-04** for **`willow`**. Start with the
 [current development handoff](development-handoff.md) for the proven edge,
 remaining gates and next bounded task. Historical handoffs are evidence, not
 current instructions; other branches retain their own status and validation pins.
@@ -12,9 +12,9 @@ to check support for a particular modification. [Chemistry capability table](cif
 
 ## What's current?
 
-- **W398 local junction recovery:** one deliberately opened connection in the bent
-  duplex recovers2.607→1.606 Å with both sugar attachments restored;357 atoms held.
-  [Three-model comparison and scope](topostitch-periodic.md#w398--recover-a-known-connection-within-the-retained-bend).
+- **W399 complete fixed ends:** 287 interior atoms recover around 76 held end atoms;
+  both distal joins finish 1.607 Å. Reference-guided canonical geometry only.
+  [Three-model viewer and limitations](topostitch-periodic.md#w399--recover-the-interior-between-complete-fixed-end-pairs).
 
 - **W396 physical junctions:** source-bound readback separates intended crossings
   from close wrong partners and the real nick. Final chemical authority remains
