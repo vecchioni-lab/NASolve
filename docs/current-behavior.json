@@ -84,7 +84,7 @@
       "mode": "inspection",
       "availability": "Birch development branch",
       "argv": ["nasolve", "premr", "junctions", "--slice", "duplex", "--parts", "PARTS", "--mutation-card", "physical.txt", "--automr-run", "DATASET/AutoMR/run_001", "--work-mtz", "work.mtz", "--out", "images"],
-      "result": "Verifies the actual ordinary Phaser placement, work amplitudes and drawn strand register. A chosen finite operator can produce Pine registrations for fully repeated measurable continuations. Native bond forces require separate qualification.",
+      "result": "Verifies the actual ordinary Phaser placement, work amplitudes and drawn strand register. mixed_template_adjacencies lists within-chain model steps that cross physical ends or other nonconsecutive positions in a copy. A chosen finite operator can produce Pine registrations for fully repeated measurable continuations. Native bond forces require separate qualification.",
       "guide": "docs/pre-mr-models.md#use-a-duplex-or-a-protected-crossover-slice-in-ordinary-automr"
     },
 

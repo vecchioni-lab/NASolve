@@ -8,6 +8,8 @@ repository history.
 
 ## [Unreleased]
 
+- The PreMR junction report traces ordinary within-chain steps across their three physical copies. It identifies a model bond that crosses the declared ends of a linear strand in one copy and preserves the original crystal placement.
+
 - Birch can write a drawing-derived search duplex or a crossover slice that clears protected nucleotides on both strands. After ordinary one-body Phaser placement, `nasolve premr junctions` verifies the working amplitudes and measures the designed crossings in a common crystal image. A chosen finite operator produces Pine inputs for complete three-copy connections.
 
 - Registered crystal-phosphate refinement recognises both CCTBX representations of a complete symmetry bond. A single full contribution or two reciprocal half-contributions must provide the expected energy, both endpoint forces and the same four neighbour exclusions. New single-link and grouped rounds use versioned workers. Earlier rounds retain their original verification code.

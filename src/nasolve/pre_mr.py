@@ -569,6 +569,9 @@ def pre_mr_command(args) -> int:
             result = inspect_junctions(args.slice, args.parts, args.automr_run, args.work_mtz, args.out,
                                        mutation_card=args.mutation_card, generator=args.generator)
             print(f"Measured {len(result['images']['by_operation'])} finite crystal-image alternatives. {args.out / 'junctions.json'}")
+            for adjacency in result["mixed_template_adjacencies"]:
+                print(f"Template step {adjacency['model_from']} to {adjacency['model_to']} represents "
+                      "different physical strand connections across the three copies.")
             if args.generator:
                 print(f"Registered {len(result['complete_continuations'])} repeating phosphodiesters for review.")
                 distances = [edge["distance_A"] for edge in result["physical_seams"] if edge["distance_A"] is not None]

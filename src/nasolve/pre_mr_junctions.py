@@ -95,16 +95,48 @@ def _end_kind(sites, physical_ends):
     return "unknown" if ends else "representation"
 
 
-def _discovery(slice_record, registration, model_hash):
-    reps = slice_record["representatives"]
+def _ordered_chains(representatives):
     chains = defaultdict(list)
-    for row in reps:
+    for row in representatives:
         chain, number = row["model_site"].split(":")
         chains[chain].append((int(number), row))
+    return {chain: [row for _, row in sorted(positions)] for chain, positions in sorted(chains.items())}
+
+
+def _mixed_template_adjacencies(slice_record, points):
+    """Report local model steps whose physical-strand interpretation depends on the copy."""
+    ends = slice_record["ends"]
+    mixed = []
+    for chain in _ordered_chains(slice_record["representatives"]).values():
+        for left, right in zip(chain, chain[1:]):
+            copies = []
+            pairs = zip(left["physical_sites_by_image"], right["physical_sites_by_image"], strict=True)
+            for image, (donor, acceptor) in enumerate(pairs):
+                strand, number = donor.split(":")
+                other, next_number = acceptor.split(":")
+                if strand != other:
+                    relation = "different_strands"
+                elif [acceptor, donor] == ends[strand]:
+                    relation = "across_declared_ends"
+                elif int(next_number) == int(number) + 1:
+                    relation = "consecutive"
+                else:
+                    relation = "nonconsecutive"
+                copies.append({"image": image, "from": donor, "to": acceptor, "relation": relation})
+            if all(edge["relation"] == "consecutive" for edge in copies):
+                continue
+            source, target = left["model_site"], right["model_site"]
+            oxygen, phosphorus = points.get((source, "O3'")), points.get((target, "P"))
+            distance = None if oxygen is None or phosphorus is None else math.dist(oxygen, phosphorus)
+            mixed.append({"model_from": source, "model_to": target, "physical_copies": copies, "distance_A": distance})
+    return mixed
+
+
+def _discovery(slice_record, registration, model_hash):
+    reps = slice_record["representatives"]
     starts, ends = map(set, zip(*slice_record["ends"].values()))
     routes, free = [], []
-    for chain, positions in sorted(chains.items()):
-        ordered = [row for number, row in sorted(positions)]
+    for chain, ordered in _ordered_chains(reps).items():
         sites = [row["model_site"] for row in ordered]
         first = _end_kind(ordered[0]["physical_sites_by_image"], starts)
         last = _end_kind(ordered[-1]["physical_sites_by_image"], ends)
@@ -187,6 +219,7 @@ def inspect_junctions(folder: Path, parts: Path, run: Path, work: Path, out: Pat
               "cut_protection": {"mode": slice_record["mode"], "declared_sites": slice_record["protected_sites"],
                                  "held_duplexes": slice_record["protected_duplexes"],
                                  "boundary_conflicts": slice_record["cut_conflicts"]},
+              "mixed_template_adjacencies": _mixed_template_adjacencies(slice_record, points),
               "physical_ends": slice_record["ends"], "unmeasurable_seams": unmeasurable, "images": orbits}
     data = {}
     if generator is not None:

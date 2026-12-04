@@ -64,6 +64,7 @@ def test_whole_image_junctions_bind_model_physical_ends_and_search_even_after_re
     assert route(cut, shared, run, work, review) == 0
     poses = json.loads((review / "junctions.json").read_bytes())
     assert poses["observations"]["matching"] == 1
+    assert isinstance(poses["mixed_template_adjacencies"], list)
     assert not (review/"continuations.json").exists()
     g = poses["images"]["by_operation"][0]["generator"]
     out = tmp_path / "declared"
@@ -149,3 +150,22 @@ def test_rejects_incompatible_native_content_even_with_fresh_file_hashes(shared,
     out = tmp_path / "incompatible"
     assert route(cut, shared, run, work, out) == 2
     assert not out.exists()
+
+
+def test_close_template_bond_can_represent_a_real_nick_in_one_physical_copy():
+    from nasolve.pre_mr_junctions import _mixed_template_adjacencies
+
+    source = {"ends": {"G": ["G:1", "G:51"]}, "representatives": [
+        {"model_site": "X:35", "physical_sites_by_image": ["G:35", "G:1", "G:18"]},
+        {"model_site": "X:34", "physical_sites_by_image": ["G:34", "G:51", "G:17"]},
+        {"model_site": "X:33", "physical_sites_by_image": ["G:33", "G:50", "G:16"]},
+    ]}
+    coords = {("X:34", "O3'"): (0, 0, 0), ("X:35", "P"): (1.60, 0, 0)}
+    row, = _mixed_template_adjacencies(source, coords)
+    assert (row["model_from"], row["model_to"], row["distance_A"]) == ("X:34", "X:35", 1.60)
+    assert [(e["image"], e["from"], e["to"], e["relation"]) for e in row["physical_copies"]] == [
+        (0, "G:34", "G:35", "consecutive"),
+        (1, "G:51", "G:1", "across_declared_ends"),
+        (2, "G:17", "G:18", "consecutive"),
+    ]
+    assert _mixed_template_adjacencies(source, {})[0]["distance_A"] is None
