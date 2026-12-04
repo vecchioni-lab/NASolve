@@ -6,6 +6,8 @@ residue, NARestraints supplies the intended pairs and stacks, and Cedar checks w
 ReadySet and Phenix actually use. The [completion queue](cif-doctor-completion-queue.md#pipeline-position) owns the work order. The [capability table](cif-doctor.md#current-capability-boundary) owns the support
 claims.
 
+Queued 4 December for the FANA paper. Start the mixed FANA/DNA repairs from the existing placements and true experimental flags, with the known DNA metal-pair context protected. The drawing benchmark and unsolved all-FANA search can proceed independently on Birch. [Experimental FANA/DNA crystals](cif-doctor-completion-queue.md#experimental-fanadna-crystals)
+
 ## Where to resume
 
 The six-site W model contains LCC–2MG, UY1–AS, 5MC and 6MZ. The returned coordinates retained all 23 monitored modified-sugar configurations, all 108 checks on the ordinary sugars, the requested sulfur side, 38 strand bonds and the 125 original free reflections. One LCC–2MG contact still measured 3.60 Å. Preserving the original checkpoint, we tested two starts through the same 27-atom local fit and five cycles apiece on the host data. Rebuilding five atoms of the following phosphate opened its contact with LCC C6′ from 2.85 to 4.82 Å. All three pair contacts finished between 2.80 and 2.99 Å in the rebuilt arm. Rfree was 0.2360 for the usual start and 0.2376 for the rebuilt start. Keep both for inspection. The crystal used for diffraction contains unmodified DNA. [Six-site measurements and scope](cif-doctor-completion-queue.md#q07--one-mixed-scaffold-ordinary-acceptance-run).
