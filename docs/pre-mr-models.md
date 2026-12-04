@@ -2,6 +2,8 @@
 
 On the [Birch development branch](https://github.com/vecchioni-lab/NASolve/tree/birch), the `nasolve premr` command prepares an experiment for Phaser. It counts the physical target strands to estimate the scattering in the asymmetric unit. The search can use a whole predicted molecule, one duplex or several independently moving bodies. Each body is searched once, in the specified order. A search packet starts unplaced. The earlier command spelling `nasolve pre-mr` remains an alias.
 
+A successful drawing-built seed gives AutoMR enough correctly arranged DNA to find a placement on the working diffraction data. A single useful duplex can be sufficient to start. Cedar then prepares the specified chemical modifications, and ordinary refinement tests how much of the final structure the diffraction data can recover. For a solved benchmark, compare the recovered density, crossovers, chemistry and original Free R after refinement. Initial agreement with the deposited coordinates or an AlphaFold prediction is a descriptive comparison.
+
 | What do you have? | What to run |
 | --- | --- |
 | A standard frame and an existing NASolve recipe | Use the ordinary `nasolve automr DATASET` workflow. |
