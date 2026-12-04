@@ -23173,6 +23173,14 @@ left-only/right-only modification conflicts, a protected metal helix and an
 unknown case. The UI can shade protected spans and state why a cut is unavailable;
 no new styling or general design decision is required from Simon.
 
+Keep the named controls separate. The 5W6W metal-bearing duplex is a protected
+whole-helix case, not a precedent for cutting through its coordination context.
+Rowan's 5LNA junction-centred slice instead distinguishes the built-in A8→A9 and
+G27→G28 junctions from outward B16/F17 and G36/G20 ASU-seam endpoints. Those
+source-specific labels and the two cleared junction classes belong to Birch's
+drawing/chemistry evidence; this read-only Willow audit does not independently
+certify their modification clearance or transfer that clearance to 5W6W.
+
 ### Existing grouped native entry and distance interpretation
 
 The ordinary entry is `nasolve autorefine` with `--registered-continuations ID ID`
