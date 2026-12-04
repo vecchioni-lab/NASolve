@@ -24,6 +24,7 @@
 <section class="section"><h2 id="proposal-heading">Proposed connection</h2><p id="connection"></p><p class="footnote" id="comparison-summary" hidden></p><p class="statusline" id="workflow-label">Candidate built · Refinement not run<br>Human review not recorded</p><div id="warnings"></div><p class="footnote" id="view-scope">This view shows the actual saved candidate. Viewing it does not select or approve a model.</p></section>
 <section class="section" id="preference-section" hidden><h2>Save a preference</h2><p class="footnote" id="saved-preference"></p><label for="preference-choice">Your choice</label><select id="preference-choice"><option value="">Choose after inspecting</option><option value="prefer_cut">Prefer the displayed cut</option><option value="keep_original">Keep the original representation</option><option value="needs_revision">Needs revision</option></select><p><label for="preference-comment">Note (optional)</label><textarea id="preference-comment" maxlength="2000" rows="3" style="width:100%;font:inherit"></textarea></p><button id="save-preference" disabled>Download preference</button><p class="footnote" id="preference-status" role="status">This saves a note for later review. It does not change the model or approve chemistry.</p></section>
 <section class="section"><h2>What changed</h2><div class="metrics"><div class="metric"><strong id="moved-count"></strong><span id="moved-label">moved atoms in view</span></div><div class="metric"><strong id="max-move"></strong><span id="shift-label">largest move / Å</span></div><div class="metric"><strong id="bond-change"></strong><span id="third-metric-label">largest link change / Å</span></div><div class="metric"><strong id="angle-change"></strong><span id="fourth-metric-label">largest angle change / °</span></div></div><p id="torsion" class="tiny muted"></p><p class="footnote" id="metric-note">Changes are relative to the original. They are not an ideal-geometry verdict.</p></section>
+<section class="section" id="protected-section" hidden><h2>Declared protection</h2><p class="footnote">Amber outlines mark protected sites. Existing bend windows cannot include these sites.</p><div id="protected-spans"></div><p class="footnote"><strong>Cut clearance: not assessed.</strong> Site flags do not certify modification clearance on both cut sides or protection of a whole metal-bearing helix.</p></section>
 <section class="section" id="periodic-section" hidden><h2>Declared graph edges</h2><label for="edge-picker">Inspect an edge</label><select id="edge-picker"><option value="">Choose an edge</option></select><p><button id="focus-edge" disabled>Focus edge</button></p><div class="selection" id="edge-detail">Choose an edge to see its exact partner image.</div><p class="footnote">Solid: declared backbone. Dashed: pairing. Dotted: stacking. Purple dashed: symmetry correspondence. Endpoints are O3′ anchors; lines do not create bonds.</p></section>
 <section class="section"><h2>Inspect a point</h2><div class="selection" id="selection"><p class="muted tiny">Click a backbone point, or turn on All atoms for atomic detail.</p></div></section>
 <section class="section" id="contacts-section"><h2>Proposed contact distances</h2><table><thead><tr><th>Atom pair</th><th>Original</th><th>Candidate</th></tr></thead><tbody id="contact-rows"></tbody></table><p class="footnote">Distances in Å. Dashed contacts are hypotheses, not new covalent bonds.</p></section>
@@ -58,7 +59,35 @@ const showAtoms=document.getElementById('show-atoms'),showContacts=document.getE
 const text=(id,value)=>{document.getElementById(id).textContent=value;};
 const backbone=a=>a.atom_name.replaceAll('*',"'")=="O3'";
 const siteName=a=>a.label+' '+a.atom_name.replaceAll("'",'′');
+// protected-display:start
+function protectedDisplay(source){
+const nodes=new Map(source.nodes.map(n=>[n.logical_site,n]));
+const spans=[],seen=new Set();
+function append(strand,sites){
+if(!sites.length)return;
+const ids=new Set(sites.map(site=>nodes.get(site).node_id));
+spans.push({strand,sites:sites.slice(),points:source.atoms.filter(a=>ids.has(a.node_id)).flatMap(a=>[a.before,a.after])});
+for(const site of sites)seen.add(site);
+}
+for(const route of source.declared_routes){let sites=[];
+for(const site of route.sites){if(nodes.get(site)?.protected===true)sites.push(site);else{append(route.strand_id,sites);sites=[];}}
+append(route.strand_id,sites);}
+for(const node of source.nodes)if(node.protected===true&&!seen.has(node.logical_site))append(null,[node.logical_site]);
+return spans;
+}
+function populateProtected(){
+const section=document.getElementById('protected-section'),list=document.getElementById('protected-spans');
+section.hidden=!representative;list.replaceChildren();if(!representative)return;
+const spans=protectedDisplay(scene);
+if(!spans.length){list.textContent='No protected sites declared. This does not establish that a cut is safe.';return;}
+for(const span of spans){const row=document.createElement('div'),label=document.createElement('p');
+label.textContent=(span.strand??'Not assigned to a declared route')+' · '+span.sites.join(' → ');row.append(label);
+const button=document.createElement('button');button.type='button';button.textContent=span.points.length?'Focus protected span':'No coordinates for this span';button.disabled=!span.points.length;
+button.addEventListener('click',()=>fit(span.points));row.append(button);list.append(row);}
+}
+// protected-display:end
 function populate(){
+populateProtected();
 document.getElementById('warnings').replaceChildren();document.getElementById('contact-rows').replaceChildren();
 document.getElementById('backbone-intent-section').hidden=true;text('backbone-intent-summary','');text('backbone-intent-detail','');
 document.getElementById('native-links-section').hidden=true;text('native-links-summary','');text('native-links-detail','');
@@ -153,7 +182,7 @@ for(const trace of scene.traces)line(trace,coords,ghost?'#87968e':palette[atoms[
 if(showContacts.checked)for(const contact of scene.contacts)line(contact.atoms,coords,'#b17b25',[4,4],ghost ? 0.2 : 0.85,1.2);
 if(showContacts.checked)for(const edge of edges){const vertices=edge[coords+'_points'];if(!vertices)continue;const [color,dash]=edgeStyles[edge.kind];pointLine(vertices,activeEdge===edge?'#172b22':color,dash,ghost ? .20 : activeEdge&&activeEdge!==edge ? .25 : .85,activeEdge===edge?3:1.4);const tip=project(vertices[1]);ctx.beginPath();ctx.arc(tip[0],tip[1],3,0,Math.PI*2);ctx.strokeStyle=color;ctx.globalAlpha=ghost ? .2 : .7;ctx.stroke();ctx.globalAlpha=1;}
 const visible=atoms.map((a,i)=>({a,i,p:project(a[coords])})).filter(o=>showAtoms.checked||backbone(o.a)).sort((a,b)=>a.p[2]-b.p[2]);
-for(const {a,i,p} of visible){const size=backbone(a)?4:2.3;ctx.beginPath();ctx.arc(p[0],p[1],size,0,Math.PI*2);ctx.globalAlpha=alpha;ctx.fillStyle=ghost?'#a5b0a8':palette[a.instance];if(!ghost)ctx.fill();ctx.strokeStyle=ghost?'#7e8c84':'#fff';ctx.lineWidth=ghost?1:1.1;ctx.stroke();ctx.globalAlpha=1;if(!ghost)points.push({i,x:p[0],y:p[1],depth:p[2]});if(i===selected&&!ghost){ctx.beginPath();ctx.arc(p[0],p[1],size+4,0,Math.PI*2);ctx.strokeStyle='#253b32';ctx.lineWidth=1.7;ctx.stroke();}}
+for(const {a,i,p} of visible){const size=backbone(a)?4:2.3;ctx.beginPath();ctx.arc(p[0],p[1],size,0,Math.PI*2);ctx.globalAlpha=alpha;ctx.fillStyle=ghost?'#a5b0a8':palette[a.instance];if(!ghost)ctx.fill();ctx.strokeStyle=ghost?'#7e8c84':'#fff';ctx.lineWidth=ghost?1:1.1;ctx.stroke();ctx.globalAlpha=1;if(!ghost&&a.protected){ctx.beginPath();ctx.arc(p[0],p[1],size+3,0,Math.PI*2);ctx.strokeStyle='#a66b17';ctx.lineWidth=2;ctx.stroke();}if(!ghost)points.push({i,x:p[0],y:p[1],depth:p[2]});if(i===selected&&!ghost){ctx.beginPath();ctx.arc(p[0],p[1],size+4,0,Math.PI*2);ctx.strokeStyle='#253b32';ctx.lineWidth=1.7;ctx.stroke();}}
 }
 function draw(){ctx.clearRect(0,0,width,height);ctx.fillStyle='#f4f7f3';ctx.fillRect(0,0,width,height);points=[];if(representative&&document.getElementById('show-cell').checked)for(const ids of scene.cell_edges)pointLine(ids.map(i=>scene.cell_corners[i]),'#9aa69f',[2,3],.55,1);if(mode==='overlay')layer('before',true);layer(mode==='before'?'before':'after',false);}
 function resize(){const rect=stage.getBoundingClientRect(),dpr=window.devicePixelRatio||1;width=rect.width;height=rect.height;canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);canvas.style.width=width+'px';canvas.style.height=height+'px';ctx.setTransform(dpr,0,0,dpr,0,0);draw();}

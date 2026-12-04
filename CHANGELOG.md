@@ -8,6 +8,12 @@ repository history.
 
 ## [Unreleased]
 
+- The offline Pine cut inspector now lists declared protected spans in physical
+  strand order, outlines their atoms and offers a focus control. Missing-coordinate
+  spans remain visible. The view distinguishes bend-window exclusion from the
+  still-unassessed physical cut clearance; no planner, model, preference schema,
+  checkpoint selection or refinement behavior changes.
+
 - Willow/Pine documentation now includes an editable milestone timeline and
   corrects the GUI handoff to reflect the delivered child inspector and checked-
   history reader. Persistent GUI interaction and scientific adoption remain open;

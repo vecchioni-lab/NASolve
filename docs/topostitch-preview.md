@@ -6116,3 +6116,25 @@ source after a fresh wheel install, relocation and removal of the build-input
 copy. The existing qualified Python/topology dependencies were reused. Thirty-three
 saved-model checks pass in each context with exact report parity. No native job,
 full-suite repeat or ordinary-refinement change; integration still needs full regression.
+
+
+## Declared protected-span inspection (W411)
+
+`nasolve-topostitch-view` uses the existing protected node flags and physical
+route order to display focusable protected spans in representative and child-cut
+views. Sites outside routes or without coordinates remain visible. Amber outlines
+add a spatial cue without recoloring the original/proposed representatives.
+
+This is display-only grouping: contiguous means adjacent in a declared route,
+not adjacent residue numbers or Cartesian proximity. It does not infer why a site
+is protected, compute nearest modifications, or turn a representation seam into
+a physical nick. The panel explicitly leaves physical cut clearance unassessed.
+Bend-window exclusion comes from the existing protected-site policy; no physical
+cut-planner rule is added here. Scene, packet, comparison and preference bytes
+retain their existing contracts. Missing protected flags are not proof of safety.
+
+The implementation is confined to the existing packaged HTML asset. Tests cover
+route gaps, nonnumeric ordering, unassigned/missing-coordinate spans, focus and
+switch/reset behavior, and unchanged source packets/scene authority. Node executes
+the small display/controller regression when available; the application itself
+requires no Node installation. No real-browser usability qualification is claimed.

@@ -125,3 +125,82 @@ def test_unknown_receipt_shape_refuses_without_output(tmp_path):
     out=tmp_path/'view.html'
     with pytest.raises(ValueError,match='receipt'):write_preview_view(packet,out)
     assert not out.exists()
+
+
+def _protected_display_script():
+    from importlib.resources import files
+    template=files('nasolve').joinpath('data/topostitch-view.html').read_text()
+    match=re.search(r'// protected-display:start\n(.*?)// protected-display:end',template,re.S)
+    assert match, 'Installed viewer must explain declared protected spans'
+    return match.group(1)
+
+
+def test_protected_span_display_uses_route_order_without_granting_cut_permission():
+    """Route order, breaks and missing coordinates must survive display grouping."""
+    import subprocess
+    node=shutil.which('node')
+    if node is None:pytest.skip('JavaScript display check needs a Node interpreter')
+    script=_protected_display_script()+r'''
+const assert=require('node:assert/strict');
+const source={nodes:[
+ {node_id:1,copy_id:'copy',logical_site:'A:10',protected:true},
+ {node_id:2,copy_id:'copy',logical_site:'A:2',protected:true},
+ {node_id:3,copy_id:'copy',logical_site:'A:9',protected:false},
+ {node_id:4,copy_id:'copy',logical_site:'A:4',protected:true},
+ {node_id:5,copy_id:'copy',logical_site:'B:7',protected:true}],
+ declared_routes:[{strand_id:'physical-A',sites:['A:10','A:2','A:9','A:4']}],
+ atoms:[{node_id:1,before:[0,0,0],after:[0,2,0]},
+ {node_id:2,before:[0,0,1],after:[0,2,1]}]};
+const before=JSON.stringify(source);
+const result=protectedDisplay(source);
+assert.deepEqual(result.map(r=>r.sites),[['A:10','A:2'],['A:4'],['B:7']]);
+assert.deepEqual(result.map(r=>r.strand),['physical-A','physical-A',null]);
+assert.equal(result[0].points.length,4);
+assert.equal(result[1].points.length,0);
+assert.equal(result[2].points.length,0);
+assert.equal(JSON.stringify(source),before);
+const other={nodes:source.nodes.map(n=>({...n,protected:false})),declared_routes:source.declared_routes,atoms:source.atoms};
+assert.deepEqual(protectedDisplay(other),[]);
+assert.deepEqual(protectedDisplay(source),result); // switching back has no stale state
+
+class Element {
+ constructor(){this.children=[];this.events={};this.textContent='';}
+ replaceChildren(){this.children=[];this.textContent='';}
+ append(...items){this.children.push(...items);}
+ addEventListener(name,fn){this.events[name]=fn;}
+}
+const section=new Element(),list=new Element();
+const document={getElementById:id=>id==='protected-section'?section:list,createElement:()=>new Element()};
+let representative=true,scene=source,focused=null;
+function fit(points){focused=points;}
+populateProtected();
+assert.equal(section.hidden,false);assert.equal(list.children.length,3);
+assert.equal(list.children[0].children[0].textContent,'physical-A · A:10 → A:2');
+list.children[0].children[1].events.click();assert.deepEqual(focused,result[0].points);
+assert.equal(list.children[1].children[1].disabled,true);
+scene=other;populateProtected();assert.equal(list.children.length,0);
+assert.match(list.textContent,/does not establish that a cut is safe/);
+scene=source;populateProtected();assert.equal(list.children.length,3);
+representative=false;populateProtected();assert.equal(section.hidden,true);assert.equal(list.children.length,0);
+assert.equal(JSON.stringify(source),before);
+'''
+    completed=subprocess.run([node,'-e',script],capture_output=True,text=True,timeout=20)
+    assert completed.returncode==0,completed.stderr
+
+
+def test_installed_protected_display_preserves_packet_and_scene_authority(tmp_path):
+    packet,_=bundle(tmp_path)
+    before={p.name:p.read_bytes() for p in packet.iterdir()}
+    expected=representative_scene(packet)
+    page=tmp_path/'protected.html';actual=write_preview_view(packet,page)
+    assert actual==expected
+    assert {p.name:p.read_bytes() for p in packet.iterdir()}==before
+    template=page.read_text()
+    assert 'id="protected-section"' in template
+    assert 'Cut clearance: not assessed.' in template
+    assert 'No protected sites declared' in template
+    assert 'Not assigned to a declared route' in template
+    assert 'No coordinates for this span' in template
+    assert 'populateProtected();' in template
+    assert 'a.protected' in template and "'#a66b17'" in template
+    assert not actual['runtime_authority'] and not actual['coordinates_materialized']

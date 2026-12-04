@@ -62,6 +62,25 @@ checker. Keep the current simpler protected-site flags visibly distinct. Junctio
 repair precedes optional recutting; the view must not imply that changing an ASU
 seam closes a physical gap. [W410 owner/gap audit](topostitch-periodic.md#w410--read-a-genuine-parent-and-separate-cut-protection-from-link-admission).
 
+### Declared protected spans in the installed inspector — W411
+
+The existing offline representative view now exposes **Declared protection**
+without requiring an atom click or opening the provenance drawer. Protected
+logical sites are grouped only when consecutive in a declared physical route;
+route gaps and unassigned sites remain distinct. Amber outlines mark protected
+atoms. “Focus protected span” frames their existing before/after coordinates;
+missing-coordinate spans remain listed with a disabled focus control.
+
+The panel explains the actual existing restriction: these sites cannot be part
+of a bend window. **Cut clearance: not assessed** remains explicit. A protection
+flag does not identify the chemical reason, certify both cut flanks or authorize
+cutting a metal-bearing helix. The view does not prohibit an ASU relabel merely
+because it displays protected sites; Rowan's physical cut planner remains separate.
+Changing the inspected cut rebuilds the panel from that cut's verified scene.
+No new scene or preference schema, authority field, model mutation or selection
+is introduced. JavaScript grouping/focus/reset behavior and installed rendering
+are tested; real browser interaction and human usability remain unqualified.
+
 ## Why a GUI now
 
 The GUI is not justified by wanting buttons. It is justified by information
