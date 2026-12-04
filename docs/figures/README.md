@@ -508,3 +508,7 @@ edited in a vector editor; retain the generator as the reproducible master.
 
 W411 adds the installed protected-span display to the current card. It does not
 close physical cut-clearance or human interaction acceptance.
+
+W413 shows both the installed reader's v14 refusal and successful read-only
+composition with the pinned newer Birch owner. This does not qualify an upstream
+merge, chemical admission or another native run; the inspector remains W411.

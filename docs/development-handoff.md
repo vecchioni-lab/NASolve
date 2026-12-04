@@ -61,6 +61,16 @@ additional current queues.
 
 ## Next bounded checkpoint
 
+**W413 — real ordinary return readable with its exact newer owner.** Installed
+Willow correctly refuses the new v14 history. The existing observer composed with
+pinned Birch `01748954` authenticates manual-001/005/007 without changing selection
+or any of440 restored files. Both declared symmetry connections,1,265 identities
+and five protected labels survive independent graph descent. Wrong model/context/
+implicit-current requests refuse. [Both outcomes and scope](topostitch-periodic.md#w413--read-the-real-return-with-its-versioned-history-owner).
+This is read-only composition, not installed v14 support, chemistry admission or
+a native restart. Rowan owns upstream integration; real cut/review context remains
+a separate gate. No new native jobs or shared writes.
+
 **W412 — campaign reuse boundary checked, no transfer engine added.** The installed
 readers distinguish changed routing and real-nick phase despite identical arm
 sizes/registered identity. Protection changes the bound context, not the raw edge

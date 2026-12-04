@@ -23358,3 +23358,100 @@ then compose routing/nick/register/protection checks with the true chemistry
 owner. Keep unknown coordination or incomplete scope unresolved and preserve
 both successful and refused alternatives. P01 remains partial; Rowan owns the
 independent Birch placement adapter and native grouped-bond observations.
+
+
+## W413 — Read the real return with its versioned history owner
+
+**Read-only integration observation, 4 December 2026.** W410 qualified an earlier
+ordinary canonical parent; W319/W324 own child inspection and delegated history
+validation. The new question is whether the actual later refinement remains
+readable while keeping its declared crystal connections and protected identities.
+Rowan owns the native experiment, versioned force worker and upstream compatibility.
+No new refinement, capture, deformation or recut is run here.
+
+The exact owner archive is
+`NASolve:branch-artifacts/birch/2026-12-04-ordinary-junction/ordinary-run.zip`,
+SHA-256 `890fcb95100eab40d0dd21420deea7f7496bdfd9cfd81d230f47c14f54337b16`.
+All **440 named files / 235 distinct payloads** verify before restoration through
+the archive's explicit path manifest. This preserves all seven rounds, including
+failed/alternative controls; no basename search or borrowed checkpoint ancestry.
+
+### Retain the first refusal
+
+The unchanged W411 installation refuses the complete saved registry with
+`Invalid explicit parallelity execution evidence`. The saved v12 rounds002/004
+and v3 round003 validate independently; rounds005/006/007 use the **v14** policy,
+which that installed reader does not know. This is an intentional version boundary,
+not evidence that the returned molecule is invalid. No source table is extended,
+receipt edited or failed round removed to make the history appear acceptable.
+
+### Compose the actual owner, without changing installed policy
+
+Rowan supplied exact Birch commit
+`01748954b5d769b897f53bed09a1289fe83cde95`. Its394 source files are copied with
+`git archive <full-SHA> src`, excluding unrelated working changes. A trusted local
+callable invokes that real `read_registry` in a separate Python process, keeping
+its module namespace separate from the installed Willow observer. This uses the
+existing explicit dependency, not an artifact-supplied callback or a substitute
+JSON reader. Every call performs actual history authentication.
+
+`inspect_checkpoint_inputs` then reads **manual-001, refine-005 and refine-007**,
+repeats their exact contexts, and refuses wrong model, wrong context and implicit
+current selection. Current stays `postmr`;005 and007 keep the same observations
+and ordered restraint references. A filesystem audit hook forbids reads through
+the original live root while the restored copy is used. All440 restored files and
+394 reader source files remain unchanged. Nine anchored input references and the
+matching graph/history model hashes are independently checked from saved receipts.
+This is read-only composition, **not a new installed Willow v14 capability or an
+upstream merge qualification**.
+
+### Physical identities remain attached to the returned coordinates
+
+Separately, the existing source-bound graph-descent owner compares the original
+manual model with each actual return using the trusted nearest-crystal-image
+reader. All **1,265 atom identities**, the two exact declared continuation images,
+five protected logical sites and four do-not-connect sites survive without atom
+reordering. Maximum shifts from the original manual model are **2.76 Å** for005
+and **3.23 Å** for007; minimum competing-image separations are18.69 and18.16 Å,
+respectively. The admission margin is the existing0.004 Å PDB-rounding bound,
+not a new physical movement limit. The original graph remains unchanged.
+
+The continuations are B16→F17 with target image `-y,x-y,z` and G36→G20 with
+`-x+y,-x,z`. Graph direction must not be confused with the native oxygen-image
+convention. The five protected labels mark future modification sites in this
+**canonical** model; they do not establish present LNA chemistry. The owner still
+records unresolved physical centre-nick phase. Geometric correspondence alone
+also does not prove history, force correctness, chemical suitability or scattering
+invariance; the independent history observation above supplies only its own scope.
+
+Birch's retained native receipt reports the three-cycle005→007 result at
+Rwork/Rfree **0.3731/0.3412**, with symmetry bonds **1.619/1.651 Å**. These are
+owner measurements from Phenix2.2.1-6174, not a second Willow native qualification
+or a closed chemical/geometry gate. Both old-reader refusal and composed success
+remain visible in the [editable timeline](figures/willow-pine-timeline.svg).
+
+### Evidence, validation and next step
+
+Private runners are `NASolve:branch-artifacts/willow/runners/w413_restore_ordinary.py`,
+`w413_read_ordinary.py`, `w413_graph_readback.py` and `w413_composed_intake.py`.
+The first intake intentionally exits2 and retains its refusal. Later checks use
+separate result files. All receipts and source hashes are in
+`NASolve:branch-artifacts/willow/w413-ordinary-return/manifest.json`; the roadmap
+pins that manifest and the owner archive. Generated runs/models/readers remain
+local and excluded from Git.
+
+Execution used Python3.12.14 with the W411 installed package followed by the retained
+Biopython/NARestraints dependency directory in `PYTHONPATH`, and
+`PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1`.
+The restore runner uses the pinned archive; the first reader takes explicit restored
+root and output directory arguments. The graph and composed readers operate on
+that declared restored anchor. No native force replay, new runtime/schema/API,
+selection, migration or full-suite claim. W411 installation and W337 full-suite
+qualification stay unchanged. Next: Rowan's versioned-owner integration and a
+real source/child inspection task, preserving the separate chemical, recut and
+human-review gates; no invented preview packet or repeated native trial.
+
+W413 documentation validation: eight roadmap tests pass (0.12 s), all16 jobs
+synchronize with `scripts/audit_topostitch_roadmap.py --write` / `--check`, and
+`git diff --check` passes. The updated SVG/PNG was rendered with the existing
+matplotlib generator and visually inspected; all ten evidence links resolve.

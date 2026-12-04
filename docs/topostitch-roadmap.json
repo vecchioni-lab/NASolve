@@ -985,7 +985,8 @@
         "W295 receives the exact Alder shared source reader from2a25f57c72ba5038688ec42812066551e2a968a0 and removes the maintained phased guard inline duplicate. Source policies, native pins and actual-target/scattering checks unchanged. Installed guard exactly reproduces pinned W252 source reading on1151FTobservations/59Free/allHL/crystal. 3041 tests+238subtests(no skips),203 installed focused+4subtests; no child execution/refinement in the data comparison.",
         "W296 adds explicit unphased 19-atom coupled-sugar admission while retaining the six-atom default. One installed five-cycle/100-iteration-cap Phenix 2.2.1-6174 fit closes the 5W6W-derived canonical endpoint gap from 2.82429 to 1.61293 \u00c5; common-subset local angle maximum improves 1.82973 to 0.57094\u03c3. All 862 atoms, six sugar hands, original proxies, 843 held coordinates/BQ and 1909 observations/124 Free-R survive. Rwork/Rfree 0.312951/0.366145, unselected. C1-to-held-base plane distances improve; four own-map FFTs/62 meshes retain weak sugar density. 3073 tests +238 subtests, no skips; 220 relocated-installed checks; installed preflight/fit, three-model ChimeraX1.12 headless and35 cold checks pass.",
         "W297: explicit canonical endpoint-base release through the existing installed receiver;37/825 local scope, preserved BQ/proxies/sugar hands, raw post-exit packing and matched own-map/plane review. Geometry gain does not close density or packing gates.",
-        "W298 audits all42 nucleotides on unchanged saved maps and reconstructs FMODEL from saved atomic/mask/scale components. Base weakness is model-wide and already present in the forward model. Ten completed-report FFTs, anchored hashes, exact common1909/124 data/Free tuples and figure readback pass; no fit or scientific acceptance."
+        "W298 audits all42 nucleotides on unchanged saved maps and reconstructs FMODEL from saved atomic/mask/scale components. Base weakness is model-wide and already present in the forward model. Ten completed-report FFTs, anchored hashes, exact common1909/124 data/Free tuples and figure readback pass; no fit or scientific acceptance.",
+        "W413 reads the real canonical refine-005/refine-007 return through the existing observer with an explicitly pinned newer Birch history reader. The unchanged installed Willow v14 refusal is retained; no restart, recut or chemical admission is added."
       ],
       "acceptance": [
         "Use identical observations, Free-R flags, phase policy, refinement budget and unrelated restraints for candidate and no-repair siblings; report contacts, geometry, maps, Rwork/Rfree and tradeoffs.",
@@ -1142,7 +1143,8 @@
         "E_ENDPOINT_BASE_INSTALLED_RECOVERY",
         "E_WHOLE_MODEL_DENSITY_CONTEXT",
         "E_REFERENCE_GUIDED_REFINEMENT_READINESS",
-        "E_ANCHORED_PAIR_REFINEMENT_HANDOFF"
+        "E_ANCHORED_PAIR_REFINEMENT_HANDOFF",
+        "E_ORDINARY_RETURN_READER_COMPOSITION"
       ],
       "last_audit": {
         "date": "2026-11-27",
@@ -1601,14 +1603,15 @@
         "W324 lets the read-only checkpoint observer receive authenticated checked histories in schemas 3\u20135 without widening motion/restart. Real C642 source/relocated readback preserves exact context and 413 files under its recorded compiler. Schema 7 and scientific adoption remain separately gated.",
         "W337 qualifies the current published-main composition and its installed/relocated consumers. Old W304/C642 contexts remain unchanged; no additional motion or selection authority.",
         "W409 binds the frozen locked assembly and installed motion owners; no finite motion authority. Corrected GUI boundary retains delivered child/history inspection and the open human interaction gate.",
-        "W411 exposes declared protected spans, amber outlines and focus controls in the installed inspector, using existing scene fields. Cut clearance remains explicitly unassessed; no planner or browser-review qualification."
+        "W411 exposes declared protected spans, amber outlines and focus controls in the installed inspector, using existing scene fields. Cut clearance remains explicitly unassessed; no planner or browser-review qualification.",
+        "W413 reads the real canonical refine-005/refine-007 return through the existing observer with an explicitly pinned newer Birch history reader. The unchanged installed Willow v14 refusal is retained; no restart, recut or chemical admission is added."
       ],
       "acceptance": [
         "Use the shared model tree and exact selection/Coot APIs; keep inspect, select and approve distinct, preserve current choice and return refinement diagnostics to the same session.",
         "Graphical actions bind source hashes and show actual nicks/seams/mates. Test stale views, competing choices, interrupted actions, manual imports and relocation without duplicating campaign/checkpoint machinery.",
         "Expose editable Pine periodic connectivity beyond the ASU, preserving prior user choices and exact logical/image mappings across reslicing or explicitly marking unresolved mappings. Keep intent, proximity and enforcement support separate."
       ],
-      "next_action": "Receive Alder/ordinary-owned admission of the actual metal-containing parent and first genuine same-inventory child, then bind one fresh parent cut and use existing read-only refresh/view owners. Preserve DNA-only parent; no hypothesis-as-checkpoint, guessed metal bond/image ownership or neutral-to-anomalous claim. Browser interaction and integrated reviewed action/adoption remain separate gates.",
+      "next_action": "For the canonical ordinary return, integrate the qualified versioned history owner before treating W413 composed readback as installed end-to-end support; then bind an actual source/child cut packet and review task through existing owners. Keep the separate Alder gate: actual metal-parent admission and genuine same-inventory child, with no hypothesis-as-checkpoint or guessed metal/image ownership. Preserve the DNA-only parent. Browser interaction and integrated reviewed action/adoption remain separate gates.",
       "evidence": [
         "E_WILLOW_PINE_DOC_AUDIT",
         "E_ORDINARY_CHILD_RECUT",
@@ -1624,7 +1627,8 @@
         "E_CHECKED_HISTORY_OBSERVER",
         "E_PUBLISHED_MAIN_COMPATIBILITY_W337",
         "E_LOCKED_ASSEMBLY_MOTION_INTAKE",
-        "E_PROTECTED_SPAN_INSPECTOR"
+        "E_PROTECTED_SPAN_INSPECTOR",
+        "E_ORDINARY_RETURN_READER_COMPOSITION"
       ],
       "last_audit": {
         "date": "2026-12-04",
@@ -14840,6 +14844,66 @@
           "size": 1245
         }
       ]
+    },
+    "E_ORDINARY_RETURN_READER_COMPOSITION": {
+      "kind": "Restored ordinary return with explicit versioned history reader",
+      "date": "2026-12-04",
+      "human_update": 413,
+      "code_commit": "fb4dc9814a480748c98b50ad75232962e374db24",
+      "owner_commit": "01748954b5d769b897f53bed09a1289fe83cde95",
+      "reference": "docs/topostitch-periodic.md#w413--read-the-real-return-with-its-versioned-history-owner",
+      "result": "Willow v12 reader correctly refuses v14 history. Exact Birch reader composed through the installed observation interface reads manual-001, refine-005 and refine-007; exact contexts replay, wrong model/context/implicit current refuse. Original root access forbidden; 440 restored files and 394 reader files unchanged. Independent graph descent retains 1265 atom identities, two continuation images, five protected sites and four do-not-connect sites.",
+      "limitation": "No installed Willow policy expansion or upstream compatibility qualification. Read-only history and geometric correspondence do not admit chemistry, force replay, native restart or recut. Canonical model; future-lock protection flags are not locked chemistry. Physical centre nick phase remains unresolved.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/birch/2026-12-04-ordinary-junction/ordinary-run.zip",
+          "sha256": "890fcb95100eab40d0dd21420deea7f7496bdfd9cfd81d230f47c14f54337b16",
+          "size": 9961519
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w413-ordinary-return/restoration.json",
+          "sha256": "b2d95835270c69427ed85531ec0116724b315ad9542c66da878cb8476529d90a",
+          "size": 391
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w413-ordinary-return/intake.json",
+          "sha256": "269d139ddbf92be015db1b3644e3bda6a02927c3caa870c90d2dde409b9c1bcc",
+          "size": 1286
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w413-ordinary-return/policy-boundary.json",
+          "sha256": "92081e51981859252c31f56291aac049aaf488e1f62f0f5970fad66bad0f3488",
+          "size": 1978
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w413-ordinary-return/geometric-readback.json",
+          "sha256": "2c86ee26977e2edcc5057b9b3e72abc744288b36d7ba8d2c0c93f8607f86dc32",
+          "size": 1982
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w413-ordinary-return/composed-intake.json",
+          "sha256": "e2ff829783cc0e699700c4e5e5457825588b2b4dca1e990c461e9ab90b93a62d",
+          "size": 7123
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w413-ordinary-return/cold-check.json",
+          "sha256": "14bce0d703a494173234ca4804fec71c94f6e7645e9d07c52c760dacc4eea4ad",
+          "size": 231
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w413-ordinary-return/manifest.json",
+          "sha256": "1f2cf87d2a085f48b5498b81a6e39774a89c24eaaba843c1ff2dbd20d967db75",
+          "size": 1312
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -15115,8 +15179,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 412,
-    "next": 413,
+    "current": 413,
+    "next": 414,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -17396,6 +17460,12 @@
       {
         "number": 412,
         "title": "Distinguish similar arms from the same physical scheme",
+        "state": "RECORDED",
+        "code_commit": "fb4dc9814a480748c98b50ad75232962e374db24"
+      },
+      {
+        "number": 413,
+        "title": "Read the real return with its versioned history owner",
         "state": "RECORDED",
         "code_commit": "fb4dc9814a480748c98b50ad75232962e374db24"
       }
