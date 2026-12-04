@@ -87,6 +87,19 @@ A short bond *inside* a search chain can also need interpretation. The report li
 
 In the locked-triangle control, the balanced drawing cut produced TFZ 8.2 and LLG 110 in its first search. A rigidly equivalent file in a different input frame gave TFZ 7.3 and the same LLG. The maximum-clearance cut kept all cuts four strand steps from the nearest lock, but gave TFZ 5.2. The matched input geometry and the two working-data searches are retained separately. Cut clearance measures what chemistry is protected. Diffraction determines whether that cut is a useful search body. On the original placement, three further ordinary cycles with two explicit symmetry phosphodiesters reached Rwork/Rfree 0.3731/0.3412. Both repeat-link classes remained present at 1.619 and 1.651 Å. This is evidence for a canonical search start and a receiving refinement path. The physical centre nick and its averaged model adjacency remain distinct throughout this comparison.
 
+For the ordinary handoff, use the original observed amplitudes and test flags on the receiving checkpoint. If molecular replacement used a work-only MTZ, keep the full experimentally flagged observations for this step. The example assumes that the measured and PostMR-prepared models are byte-identical, as they were in the balanced canonical control.
+
+```sh
+nasolve checkpoints add RUN --from postmr --name "Measured placement with experimental flags" --model MR_SOLUTION.pdb --mtz ORIGINAL.mtz
+nasolve checkpoints capture-native RUN --from manual-001 --out native-reading
+nasolve autorefine RUN --from manual-001 --cycles 1 --checked-plane-forces \
+  --registered-continuations 1 2 --registration pine-inputs/registration.json \
+  --discovery-input pine-inputs/discovery.json --backbone-continuations pine-inputs/continuations.json \
+  --native-receipt NATIVE_RECEIPT.json
+```
+
+Use the actual checkpoint ID, continuation IDs and receipt path printed for your run. If preparation changes the coordinate file, retain the measured model as the registration ancestor and use the prepared model as its child with `--registration-checkpoint`. The capture reads the inherited checkpoint restraints in Phenix, records the original and executed input hashes and writes a portable pointer in `native-reading/capture.json`. A REVIEW reading makes the native interpretation available to AutoRefine. Its grouped-link checks still decide whether both requested forces can run. Any supplemental restraint introduced for a later trial must also belong to that trial’s native reading. Restarting from a later checkpoint requires its own coordinate-specific reading.
+
 #### What reaches ordinary refinement, and how well do the locks fit?
 
 An installed Birch wheel reproduced the balanced search at TFZ 7.3, LLG 110. The resulting canonical coordinates went through ordinary PostMR with the low-TFZ review explicitly enabled. The prepared coordinates matched the measured Phaser model byte for byte. We paired that checkpoint with the original 2,255 working and 120 Free R observations. The installed junction reader supplied both crystal connections. A Phenix interpretation of that exact model and its ordered pairing restraints supplied the native receipt. One ordinary cycle shortened the two gaps from 6.65/5.11 Å to 1.66/1.78 Å, with Rwork/Rfree 0.4241/0.3874. The output was a review checkpoint. The different input-frame search and the first search above are separate placements.

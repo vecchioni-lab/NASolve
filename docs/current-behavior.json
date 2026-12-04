@@ -86,6 +86,13 @@
       "result": "Writes one canonical AutoMR body and its complete correspondence to the three physical repeats. An optional crossover cut needs shared source coordinates and clear flanks and partners. A declared whole duplex can stay intact.",
       "guide": "docs/pre-mr-models.md#use-a-duplex-or-a-protected-crossover-slice-in-ordinary-automr"
     },
+    "capture_checkpoint_native": {
+      "mode": "inspection",
+      "availability": "Birch development branch",
+      "argv": ["nasolve", "checkpoints", "capture-native", "RUN", "--from", "CHECKPOINT", "--out", "native-reading", "--json"],
+      "result": "Reads the explicitly named checkpoint's inherited model and restraints with Phenix. capture.json binds the native receipt in its output directory. The run, selection and coordinates are preserved. Actual link-force validation belongs to the subsequent refinement.",
+      "guide": "docs/pre-mr-models.md#use-a-duplex-or-a-protected-crossover-slice-in-ordinary-automr"
+    },
     "pre_mr_placed_junctions": {
       "mode": "inspection",
       "availability": "Birch development branch",

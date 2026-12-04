@@ -539,6 +539,11 @@ def build_parser() -> argparse.ArgumentParser:
     checkpoint_sub = checkpoints.add_subparsers(dest="checkpoint_action", required=True)
     checkpoint_list = checkpoint_sub.add_parser("list", help="list the checkpoint tree")
     checkpoint_list.add_argument("run", nargs="?", type=Path)
+    capture = checkpoint_sub.add_parser("capture-native", help="read a checkpoint's linked geometry with the configured Phenix")
+    capture.add_argument("run", nargs="?", type=Path)
+    capture.add_argument("--from", dest="from_checkpoint", required=True, help="explicit checkpoint ID or bookmark")
+    capture.add_argument("--out", type=Path, required=True, help="new evidence directory outside the numbered run")
+    capture.add_argument("--json", action="store_true", help="print the portable receipt path and input hashes")
     checkpoint_add = checkpoint_sub.add_parser(
         "add", help="bookmark the current checkpoint or import a manual model"
     )
@@ -1654,6 +1659,20 @@ def _checkpoints(args: argparse.Namespace) -> int:
             explicit_run = args.run
             checkpoint = None
         run = _workspace_run(explicit_run, config)
+        if args.checkpoint_action == "capture-native":
+            from .campaigns import CampaignError
+            from .checkpoint_native import capture_checkpoint_native
+            try:
+                installation = discover_phenix(config, explicit=args.phenix_root)
+                result = capture_checkpoint_native(run, args.from_checkpoint, args.out, installation)
+            except (OSError, ValueError, PhenixDiscoveryError, CampaignError) as exc:
+                raise CheckpointError(str(exc)) from exc
+            if args.json:
+                print(json.dumps(result, indent=2, allow_nan=False))
+            else:
+                print(f"Phenix interpretation of {result['checkpoint']}: {result['native_status']}")
+                print(f"Native receipt: {args.out / result['receipt']['relative_path']}")
+            return 0 if result["native_status"] == "REVIEW" else 2
         if args.checkpoint_action == "list":
             records, current, bookmarks = list_checkpoints(run)
             names_by_id: dict[str, list[str]] = {}

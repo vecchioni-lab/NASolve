@@ -8,6 +8,8 @@ repository history.
 
 ## [Unreleased]
 
+- `nasolve checkpoints capture-native` reads a named checkpoint with Phenix and records the exact model, ordered dictionaries and restraint inputs behind its native receipt. This supplies the starting chemistry for registered crystal-bond refinement.
+
 - The PreMR junction report traces ordinary within-chain steps across their three physical copies. It identifies a model bond that crosses the declared ends of a linear strand in one copy and preserves the original crystal placement.
 
 - Birch can write a drawing-derived search duplex or a crossover slice that clears protected nucleotides on both strands. After ordinary one-body Phaser placement, `nasolve premr junctions` verifies the working amplitudes and measures the designed crossings in a common crystal image. A chosen finite operator produces Pine inputs for complete three-copy connections.
