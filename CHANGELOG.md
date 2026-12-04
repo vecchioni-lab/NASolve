@@ -8,6 +8,8 @@ repository history.
 
 ## [Unreleased]
 
+- PreMR recognises the explicit single-solution footer from Phaser 2.9.0. A search with one unnumbered native model and map can be verified as rank 1. Reopening an older run can recover its placement directly from the original evidence and reports the earlier verdict.
+
 - On Birch, `nasolve premr parts --naprep-handoff` and `--parent-pdb` extract duplex search models from a complete canonical DNA parent. The drawing distinguishes identical sequence copies, reports ambiguous assignments and permits explicit `--strand-copy` choices. Parent-derived libraries retain their input coordinates and can be verified after relocation. Earlier Coot-built libraries remain usable.
 
 - On Birch, `nasolve premr prepare --paired-core FIRST LAST` searches the explicitly paired middle of one drawn duplex using the complete declared asymmetric-unit scattering mass. `premr pose --project-arm` carries the full arm into the scored core's position, checks its common atoms, and can measure the projected crossover phosphates. The search packet preserves both models and the physical ends.

@@ -28,6 +28,8 @@ PreMR compares one-to-one assignments among strands of identical sequence. It co
 
 In a seven-strand 3T17 prediction, the drawing-compatible assignment supported 220 of 225 contacts. The next assignment supported 158 and the literal chain labels supported 42. In a matched work-only Phaser comparison, the literal labels gave TFZ 10.2 and put three intended strand crossings 55.8 Å apart. The drawing-compatible body gave TFZ 6.5 and all six O3′–P distances were 1.34–1.73 Å in one set of crystal images. An independent search through the command above gave TFZ 6.3 and reproduced the short crossings. No experimental target coordinates were used to assign the copies.
 
+The same unchanged arm produced one native placement on the separate 5LNA crystal (TFZ 12.4, LLG 260, 2,255 working amplitudes, 120 original test reflections excluded). The six prescribed crossover partners fell into three O3′–P separations of 1.81 Å and three of 0.84 Å under the same finite rotation. The shorter contacts require chemical recovery. The two earlier straight or sugar-adjusted controls each left at least one crossing more than 25 Å apart in every written placement. The search used canonical DNA. The five-lock mutation schedule and refinement are separate tests.
+
 Libraries extracted from a parent use `nasolve.duplex-parts/2`. They retain the parent PDB and, for NAPrep input, the sequence file and provider record. Verification reconstructs each arm from these inputs. Coot-built libraries continue to use `nasolve.duplex-parts/1`.
 
 ### Choose a repeat from the drawing
@@ -112,6 +114,8 @@ PreMR writes the measured work amplitudes, sigmas and original Miller indices in
 Only the five-column work MTZ travels with a trial. The optional `work_selection` field in `setup.json` records the observed-file fingerprint, crystal frame, original bin counts and fingerprints of the indexed flags and work values. Ordinary verification rechecks the portable work file. Supplying the source MTZ repeats the selection, including the withheld indices. The earlier `--work-mtz` route accepts an already reviewed five-column work file and records the operator’s declaration. Existing packets use that route and remain readable.
 
 ### Keep alternative Phaser orientations
+
+Phaser 2.9.0 uses a different footer when it finds exactly one solution. After an explicit `SINGLE solution` declaration it prints the model, map and history without a rank number. PreMR identifies that one placement as rank 1 and checks its transform, score, cell and work amplitudes against the files. For a previously saved search, `nasolve premr verify PACKET --run 1` can recover this interpretation directly from the original log. It reports the original review status and preserves the numbered run.
 
 In a nearly symmetric crystal a lower-ranked placement can put the physical nick on the expected arm. Supply `--keep-placements N` during preparation to request up to N coordinate/map pairs. Asking for more than one also retains alternative translation and rigid-body refinement solutions during the search. Omitting the option uses the established Phaser search parameters.
 

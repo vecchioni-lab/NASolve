@@ -48,7 +48,10 @@ if mode in ("limited", "wrong-count"):
     print("** There were 3 solutions")
     written = 2 if mode == "limited" else 3
     print(f"** Pdb and/or Mtz files have been written with results for {written} of these solutions")
-for rank in (1, 2):
+single = mode.startswith("single")
+if single and mode != "single-no-declaration":
+    print("** SINGLE solution")
+for rank in ((1,) if single else (1, 2)):
     base = root/"inputs/body_001.pdb"
     score = f"RFZ=4 TFZ=* LLG={40-rank} TFZ=={7.4-rank:.1f}"
     if mode == "handoff":
@@ -88,9 +91,13 @@ for rank in (1, 2):
         pdb.write_text(pdb.read_text().replace("30.000", "33.000", 1))
     if mode != "missing" or rank != 1:
         table.write_to_file(str(mtz))
-    print(f"** Solution #{rank} written to PDB file:  {pdb.name}")
-    print(f"** Solution #{rank} written to MTZ file:  {mtz.name}")
-    print(f"   Solution #{rank} annotation (history):")
+    report_label = "Solution" if single else f"Solution #{rank}"
+    print(f"** {report_label} written to PDB file:  {pdb.name}")
+    filename = "PHASER.2.mtz" if mode == "single-wrong-file" else mtz.name
+    print(f"** {report_label} written to MTZ file:  {filename}")
+    if mode == "single-outside-section":
+        print("CPU Time: 0 days")
+    print(f"   {report_label} annotation (history):")
     if mode == "wrapped":
         print("   SOLU SET RFZ=4 TFZ=4 LLG=12 TFZ==4.1")
         print("    PAK=2 " + score)
@@ -258,3 +265,47 @@ def test_native_history_print_cap_needs_the_announced_contiguous_prefix(tmp_path
             read_pose(packet, 1, 5)
     else:
         assert result["status"] == "OUTPUT_REVIEW" and "unprinted_ranks" not in result
+
+@pytest.mark.parametrize("mode", ["single", "single-no-declaration", "single-wrong-file", "single-outside-section"])
+def test_single_solution_needs_its_announced_files_history_and_pose(tmp_path, monkeypatch, mode):
+    from nasolve.pre_mr_placements import read_result
+
+    packet = prepared(tmp_path)
+    install_test_launcher(tmp_path, monkeypatch, mode)
+    good = mode == "single"
+    assert main(["premr", "run", str(packet)]) == (0 if good else 3)
+    result = read_result(packet, 1)
+    assert result["status"] == ("PLACEMENTS_RECORDED" if good else "OUTPUT_REVIEW")
+    if good:
+        assert result["native_solution_count"] == result["native_written_count"] == 1
+        row, = result["placements"]
+        assert (row["rank"], row["tfz"], row["llg"], row["problems"]) == (1, 6.4, 39.0, [])
+        assert row["map_frame"]["work_observations"]["status"] == "EXACT"
+
+
+def test_saved_single_solution_review_reopens_without_rewriting_history(tmp_path, monkeypatch):
+    from nasolve.model_assessment import file_sha256
+    from nasolve.pre_mr_placements import _result, _work_values, read_result
+    from nasolve.pre_mr import verify_search
+
+    packet = prepared(tmp_path)
+    install_test_launcher(tmp_path, monkeypatch, "single")
+    main(["premr", "run", str(packet)])
+    folder = packet / "searches/run_001"
+    result_file = folder / "result.json"
+    request = json.loads((folder / "request.json").read_bytes())
+    search = verify_search(packet)
+    for schema in ("nasolve.pre-mr-placements/1", "nasolve.pre-mr-placements/2"):
+        old = _result(packet, folder, request, search, 0, False, _work_values(packet, search), schema=schema)
+        assert old["status"] == "OUTPUT_REVIEW"
+        result_file.write_text(json.dumps(old))
+        original_hash = file_sha256(result_file)
+        new = read_result(packet, 1)
+        assert new["status"] == "PLACEMENTS_RECORDED"
+        assert new["recorded_status"] == "OUTPUT_REVIEW" and new["recorded_schema"] == schema
+        assert file_sha256(result_file) == original_hash
+
+    old["placements"][0]["model"]["sha256"] = "0" * 64
+    result_file.write_text(json.dumps(old))
+    with pytest.raises(ValueError, match="has changed"):
+        read_result(packet, 1)

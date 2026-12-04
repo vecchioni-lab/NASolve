@@ -16,15 +16,16 @@ from .pre_mr import _body_count, _reference, composition_nucleotides, verify_sea
 from .pre_mr_reflections import indexed_amplitudes
 
 
-_FILE = re.compile(r"\*\* Solution #([1-9]\d*) written to (PDB|MTZ) file:\s+(\S+)")
-_HISTORY = re.compile(r"Solution #([1-9]\d*) annotation \(history\):")
+_FILE = re.compile(r"\*\* Solution(?: #([1-9]\d*))? written to (PDB|MTZ) file:\s+(\S+)")
+_HISTORY = re.compile(r"Solution(?: #([1-9]\d*))? annotation \(history\):")
 _RANK_FILE = re.compile(r"PHASER\.([1-9]\d*)\.(pdb|mtz)")
 _SOLUTION_COUNT = re.compile(r"\*\* There (?:was|were) (\d+) solutions?", re.I)
 _WRITTEN_COUNT = re.compile(r"\*\* Pdb and/or Mtz files have been written with results for (\d+) of these solutions?", re.I)
 _PRINT_LIMIT = re.compile(r"Annotation shown below for a maximum of a further (\d+) solutions?", re.I)
 _ANNOTATION_CONTINUATION = re.compile(r"^(?:RFZ|TFZ|PAK|LLG)={1,2}\S+(?:\s|$)")
 _ORIGINAL_RESULT = "nasolve.pre-mr-placements/1"
-_CURRENT_RESULT = "nasolve.pre-mr-placements/2"
+_NUMBERED_RESULT = "nasolve.pre-mr-placements/2"
+_SINGLE_RESULT = "nasolve.pre-mr-placements/3"
 
 
 def _regular(path):
@@ -78,14 +79,15 @@ def _pose(text):
     return {"ensemble": tokens[0], "euler_deg": rotation, "fractional_translation": translation}
 
 
-def _summary(log, *, join_wrapped=True):
-    """Read only Phaser's final, explicitly rank-labelled output announcements."""
+def _summary(log, *, join_wrapped=True, allow_single=True):
+    """Bind output to numbered ranks or the explicit single-solution footer."""
     files = defaultdict(dict)
     annotations = defaultdict(list)
     transforms = defaultdict(list)
     total_counts, written_counts, print_limits = set(), set(), set()
     status = version = current = None
     set_indent = None
+    in_single = saw_single = False
     with _regular(log).open(encoding="utf-8", errors="replace") as stream:
         for raw in stream:
             line = raw.strip()
@@ -96,6 +98,13 @@ def _summary(log, *, join_wrapped=True):
                         annotations[current][-1] += " " + line
                     continue
                 set_indent = None
+            if allow_single and line == "** SINGLE solution":
+                in_single = saw_single = True
+                total_counts.add(1)
+                written_counts.add(1)
+            elif in_single and line.startswith(("CPU Time:", "*** Phaser Module:", "EXIT STATUS:")):
+                in_single = False
+                current = None
             if line.startswith("Version:") and version is None:
                 version = line.partition(":")[2].strip()
             if line.startswith("EXIT STATUS:"):
@@ -107,12 +116,12 @@ def _summary(log, *, join_wrapped=True):
             if limit := _PRINT_LIMIT.fullmatch(line):
                 print_limits.add((len(files), int(limit[1])))
             written = _FILE.fullmatch(line)
-            if written:
+            if written and (written[1] is not None or in_single):
                 rank, kind, name = written.groups()
-                files[int(rank)].setdefault(kind, []).append(name)
+                files[int(rank or 1)].setdefault(kind, []).append(name)
                 current = None
-            elif header := _HISTORY.fullmatch(line):
-                current = int(header[1])
+            elif (header := _HISTORY.fullmatch(line)) and (header[1] is not None or in_single):
+                current = int(header[1] or 1)
             elif not line:
                 current = None
             elif current is not None:
@@ -121,7 +130,7 @@ def _summary(log, *, join_wrapped=True):
                     set_indent = indent
                 elif line.startswith("SOLU 6DIM ENSE "):
                     transforms[current].append(line.removeprefix("SOLU 6DIM ENSE "))
-    return files, annotations, transforms, status, version, total_counts, written_counts, print_limits
+    return files, annotations, transforms, status, version, total_counts, written_counts, print_limits, saw_single
 
 
 def _same_pose(a, b):
@@ -254,13 +263,15 @@ def _unprinted(total, written, ranks, output_ranks, limits):
     return None
 
 
-def _result(packet, folder, request, search, code, timed_out, work, *, schema=_CURRENT_RESULT):
+def _result(packet, folder, request, search, code, timed_out, work, *, schema=None):
     if type(code) is not int or type(timed_out) is not bool:
         raise ValueError("Invalid native return status.")
     launcher_log = _regular(folder / "launcher.log")
-    files, annotations, transforms, exit_status, version, total_counts, written_counts, limits = _summary(
-        launcher_log, join_wrapped=schema == _CURRENT_RESULT
+    files, annotations, transforms, exit_status, version, total_counts, written_counts, limits, single = _summary(
+        launcher_log, join_wrapped=schema != _ORIGINAL_RESULT, allow_single=schema in (None, _SINGLE_RESULT)
     )
+    if schema is None:
+        schema = _SINGLE_RESULT if single else _NUMBERED_RESULT
     output_ranks = set(files)
     for path in folder.iterdir():
         if match := _RANK_FILE.fullmatch(path.name):
@@ -275,7 +286,7 @@ def _result(packet, folder, request, search, code, timed_out, work, *, schema=_C
             summary_only.append(history)
     total = next(iter(total_counts)) if len(total_counts) == 1 else None
     written = next(iter(written_counts)) if len(written_counts) == 1 else None
-    unprinted = _unprinted(total, written, ranks, output_ranks, limits) if schema == _CURRENT_RESULT else None
+    unprinted = _unprinted(total, written, ranks, output_ranks, limits) if schema != _ORIGINAL_RESULT else None
     if len(total_counts) > 1 or (total is not None and not unprinted
                                  and (len(ranks) != total or max(ranks, default=0) != total)):
         problems.append("The native solution count and the ranked histories disagree.")
@@ -367,20 +378,20 @@ def read_numbered_search(packet, number, *, observed_mtz=None):
             or _regular(folder / "phaser.eff").read_text(encoding="utf-8") != _parameters(search)):
         raise ValueError("The numbered run disagrees with its verified parent search or parameters.")
     saved = json.loads(_regular(folder / "result.json").read_bytes())
-    if not isinstance(saved, dict) or saved.get("schema") not in (_ORIGINAL_RESULT, _CURRENT_RESULT):
+    if not isinstance(saved, dict) or saved.get("schema") not in (_ORIGINAL_RESULT, _NUMBERED_RESULT, _SINGLE_RESULT):
         raise ValueError("Unrecognised numbered PreMR result.")
     inputs = (packet, folder, request, search, saved.get("return_code"), saved.get("timed_out"),
               _work_values(packet, search))
     current = _result(*inputs)
     if saved == current:
         return search, saved
-    if saved["schema"] == _ORIGINAL_RESULT:
-        if "unprinted_ranks" not in current and saved == {**current, "schema": _ORIGINAL_RESULT}:
+    if saved["schema"] in (_ORIGINAL_RESULT, _NUMBERED_RESULT):
+        if (saved["schema"] == _ORIGINAL_RESULT and current["schema"] == _NUMBERED_RESULT
+                and "unprinted_ranks" not in current and saved == {**current, "schema": _ORIGINAL_RESULT}):
             return search, saved
-        # The native files and the original interpretation must both reproduce
-        # before a continued score line can revise a historical readback.
-        if saved == _result(*inputs, schema=_ORIGINAL_RESULT):
-            return search, {**current, "recorded_status": saved["status"], "recorded_schema": _ORIGINAL_RESULT}
+        # Reproduce both the frozen files and the historical interpretation before revising a readback.
+        if saved == _result(*inputs, schema=saved["schema"]):
+            return search, {**current, "recorded_status": saved["status"], "recorded_schema": saved["schema"]}
     raise ValueError("The ranked native model, map, score or original search has changed.")
 
 

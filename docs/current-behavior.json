@@ -91,7 +91,7 @@
       "mode": "experimental execution",
       "availability": "Birch development branch",
       "argv": ["nasolve", "premr", "run", "PREPARED_TRIAL"],
-      "result": "Runs Phaser in a fresh numbered directory. Keeps ranked coordinates and maps, scores, and any additional orientations for which Phaser wrote only a summary. No rank is selected automatically.",
+      "result": "Runs Phaser in a fresh numbered directory. Keeps ranked coordinates, maps, scores and any additional printed orientations. An explicit SINGLE solution footer binds its unnumbered model, map and transform to rank 1. Earlier numbered runs can be rechecked in place.",
       "guide": "docs/pre-mr-models.md#keep-alternative-phaser-orientations"
     },
     "pre_mr_ranked_readback": {
