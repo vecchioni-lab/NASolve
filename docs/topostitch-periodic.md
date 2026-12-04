@@ -23229,3 +23229,65 @@ and observations remain local. The illustrated timeline now includes this
 canonical parent reading while retaining the separate mixed-chemistry gate. Its
 PNG was visually inspected and all ten SVG evidence links resolve to existing
 files/anchors. SVG text remains editable and rendering uses stable element IDs.
+
+## W411 — Show declared protected spans without certifying a cut
+
+**Installed display change, 4 December 2026.** Before this change, representative
+views exposed protection mainly through an atom click or a collapsed boundary
+list. The existing installed inspector now presents a **Declared protection**
+section, amber atom outlines and a focus control for each declared span. This
+addresses visibility and explanation while leaving Rowan's physical cut planner
+and chemical admission unchanged.
+
+The HTML groups protected nodes by adjacency in the existing physical route,
+never by residue-number sorting or Cartesian distance. Gaps and route boundaries
+split spans; protected nodes outside routes stay explicit. Missing-coordinate
+spans remain visible with focus disabled. Choosing another cut rebuilds the panel;
+no scene state, preference or current checkpoint is changed. All labels use text
+content. The existing isolated-page policy and no-network behavior remain intact.
+
+The visible explanation is deliberately scoped: existing bend windows cannot
+include declared protected sites; **physical cut clearance is not assessed**.
+Neither a protected flag nor its absence proves modification clearance, defines
+a metal coordination unit, or authorizes a cut. A whole-representative image
+change is not treated as physical bond surgery. The feature uses existing scene
+fields only; no packet, scene, preference, checkpoint or other artifact schema
+change, migration or new runtime dependency. Node is an optional developer-test
+interpreter, not an application requirement.
+
+**Validation.** The two incoming regressions fail against the old asset. The
+six-module viewer/lineage panel passes **133 tests** in44.57 s; the extended
+JavaScript focus/reset checks pass **2 tests** after adding a minimal DOM stand-in.
+A clean wheel installs after the staging source is moved away; the same relocated
+panel passes **133 tests** in40.74 s. All410 installed package files equal source;
+wheel SHA-256 is `e58be0f65c74a6d08a4eee52b6d1e581d4a2f9c8a84d8e9f1ba7d685f5a7dcf7`.
+The focused smoke profile passes **165 tests and8 subtests** in9.14 s.
+`node --check` accepts the complete rendered script (Node24.22.3).
+The first source collection lacked BioPython; rerunning with the existing declared
+dependency environment resolved that environment issue, without a product fix.
+
+Source panel (existing Python3.12.14 environment, with the repository's retained
+Biopython/NARestraints dependency directory included in `PYTHONPATH` after `src`):
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:$DEPENDENCY_SITE "$TEST_PYTHON" -m pytest -q -p no:cacheprovider tests/test_topostitch_recut_view.py tests/test_topostitch_view.py tests/test_topostitch_cut_comparison.py tests/test_topostitch_cut_preference.py tests/test_topostitch_export_view.py tests/test_topostitch_checkpoint.py
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src "$PROJECT_PYTHON" scripts/run_tests.py smoke
+```
+
+Installation uses `pip wheel --no-deps --no-build-isolation`, then
+`pip install --no-deps --no-compile --target "$INSTALLED" "$WHEEL"`; the relocated
+panel imports that installed package, not a source checkout. Its synthetic fixture
+page is `NASolve:branch-artifacts/willow/w411-protected-inspection/synthetic-protected-span.html`.
+Installation and verification receipts in the same directory retain exact hashes
+and scope. This is a **synthetic display demonstration**, not a new scientific
+model, native run or certified cut. JavaScript controller checks are not real
+browser interaction; W317's refusal/human usability gate is not closed or bypassed.
+No full suite was rerun; W337 remains the integration pin. Public source is
+`fb4dc9814a480748c98b50ad75232962e374db24`.
+
+The [GUI contract](gui.md#declared-protected-spans-in-the-installed-inspector--w411)
+and [viewer contract](topostitch-preview.md#declared-protected-span-inspection-w411)
+explain the feature. P02/P05 remain partial. Next: receive a source-bound physical
+cut decision from the real planner before displaying a disallowed-cut verdict;
+continue the supported human comparison task without conflating inspection,
+preference, adoption and refinement.

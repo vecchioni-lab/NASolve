@@ -61,6 +61,19 @@ additional current queues.
 
 ## Next bounded checkpoint
 
+**W411 — protected spans are visible in the installed inspector.** The existing
+representative/child-cut view now lists protected spans in physical route order,
+marks their atoms in amber and offers focus controls. Missing coordinates and
+unassigned sites stay visible. Cut clearance remains explicitly unassessed: this
+is not Rowan's physical cut planner or a new permission to move/cut a model.
+[Implementation and validation](topostitch-periodic.md#w411--show-declared-protected-spans-without-certifying-a-cut).
+
+Two regressions failed before the change. Source/relocated-installed viewer panels
+each pass133 tests; controller checks2; focused smoke165+8 subtests. All410 package
+files match source. No native job/full suite. Public runtime is now W411
+`fb4dc9814a480748c98b50ad75232962e374db24`; the W337 full-suite pin remains unchanged.
+Real browser/human review remains open. Scene and preference contracts are unchanged.
+
 **W410 — ordinary-parent reading works; protected-cut policy gaps explicit.**
 The installed observer reads Rowan's canonical 5LNA `refine-001` under
 `manual-001 → postmr`, repeats the exact input context and refuses wrong model
@@ -87,8 +100,8 @@ long pair improves but sugar strain remains. All native jobs here stay parked.
 The [editable timeline](figures/willow-pine-timeline.svg) separates installed
 inspection, scoped science and shared integration. Simon is not blocking UI design;
 the next human step is a concrete two-cut usability check when its context is ready.
-No API/schema or ordinary behavior changes; public runtime W391 and full-suite
-W337 pins remain unchanged. Eight focused roadmap checks/16 jobs pass.
+The earlier W409/W410 audits changed no runtime behavior. The W411 display-only
+change above leaves scientific APIs/schemas and ordinary refinement unchanged.
 
 **W394–W395 — endpoint-driven bend control complete; native work parked.**
 Two supplied far-end sugar positions now determine a private bounded frame-bend

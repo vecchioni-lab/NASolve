@@ -41,9 +41,9 @@ EVENTS = [
  ('4 Dec', 'Let refinement accommodate the construction',
   ['Anchors retain intent while bases/backbone relax.', 'Pairing improves partly; residual sugar strain stays visible.'],
   'E_C1_ANCHOR_RELEASE_COMPARISON', 'Matched recovery · W405–W408',
-  'Connect the evidence to ordinary runs',
-  ['Locked assembly audited; canonical parent reopens.', 'Distinct models, chemistry and selection authority.'],
-  'E_ORDINARY_PARENT_AND_PROTECTED_CUT_INTAKE', 'Read-only intake · W409 / W410'),
+  'Reach the ordinary inspector',
+  ['Locked assembly audited; ordinary parent reads.', 'Inspector highlights and focuses protected spans.'],
+  'E_PROTECTED_SPAN_INSPECTOR', 'W409–W411 · Physical cut clearance remains open'),
 ]
 
 
@@ -66,7 +66,7 @@ def main():
   ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle='round,pad=0,rounding_size=11',linewidth=.9,facecolor=fill,edgecolor=edge))
  text(45,30,'Willow / Pine',29,weight='bold')
  text(45,77,'From a connected model to a useful, inspectable refinement trial',17)
- text(45,111,'Established scope and next gates • 4 December 2026 • W410',11,color=muted)
+ text(45,111,'Established scope and next gates • 4 December 2026 • W411',11,color=muted)
  text(180,153,'TOPOSTITCH · CONSTRUCT & RECOVER',12,color=teal,weight='bold')
  text(880,153,'PINE · REPRESENT, INSPECT & HAND OFF',12,color=blue,weight='bold')
  ax.plot([104,104],[210,886],color='#bdc8c9',lw=2,zorder=0)

@@ -18,6 +18,9 @@ refinement child; protected-cut defaults and missing clearance policy are explic
 
 ## What's current?
 
+- **W411 protected-span inspection:** declared spans are now visible, highlighted and
+  focusable. Physical cut clearance stays unassessed. [Installed feature and limits](topostitch-periodic.md#w411--show-declared-protected-spans-without-certifying-a-cut).
+
 - **W408 staged recovery:** releasing base orientations around fixed C1′ sites
   improves the stretched pair while retaining every strand connection; sugar
   strain remains. Native comparisons are parked. [Latest viewer and evidence](topostitch-periodic.md#w408--let-bases-turn-around-held-sugar-positions);

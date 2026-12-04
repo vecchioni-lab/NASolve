@@ -4,7 +4,7 @@
   "updated": "2026-12-04",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
-  "audited_code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
+  "audited_code_commit": "fb4dc9814a480748c98b50ad75232962e374db24",
   "runtime_authority": false,
   "finish_lines": {
     "explicit_stitch": "One explicitly chosen canonical connection can be placed, locally qualified, compared against a matched refinement control and inspected as an immutable unselected child (S01, S03-S07). Final altered-arm end-to-end demonstration: pass the frozen geotest panel (B09), including X11_18 in P4_3 and X11_22, after the general geometry/refinement gates.",
@@ -1331,7 +1331,8 @@
         "W67 resolves explicitly declared directed representation-boundary partners through existing graph and schema-2 proposal owners. Strict endpoint/capacity/intent checks, exact images and winding survive replay; no partner inference, atom editing or native enforcement.",
         "W70 exposes verified graph node/link IDs and checksum through existing cut-preview --describe-graph, with optional request MATCH/MISMATCH and explicit cut_selection_validated=false. No output directory or stale-hash rewrite; default preview semantics remain.",
         "W183 rechecked the existing preview rather than generating another copy; local file access was blocked by browser-tool URL policy. No rendered/browser-download or human-review closure.",
-        "W317 attempts the existing W316 two-cut page in the real in-app browser. Local file URL is rejected by browser protocol policy before rendering; no rotation, cut switch or download is claimed. Existing installed preference replay remains separate evidence. No workaround or new viewer."
+        "W317 attempts the existing W316 two-cut page in the real in-app browser. Local file URL is rejected by browser protocol policy before rendering; no rotation, cut switch or download is claimed. Existing installed preference replay remains separate evidence. No workaround or new viewer.",
+        "W411 exposes declared protected spans, amber outlines and focus controls in the installed inspector, using existing scene fields. Cut clearance remains explicitly unassessed; no planner or browser-review qualification."
       ],
       "acceptance": [
         "Enumerate bounded, intent-compatible cut alternatives; show central ASU plus connected mates, ownership, real nicks, seams, exposed ends and affected logical sites.",
@@ -1353,14 +1354,15 @@
         "E_RENDERED_CUT_BROWSER_ACCESS",
         "E_WILLOW_PINE_DOC_AUDIT",
         "E_BROWSER_REVIEW_POLICY_LIMIT",
-        "E_ORDINARY_PARENT_AND_PROTECTED_CUT_INTAKE"
+        "E_ORDINARY_PARENT_AND_PROTECTED_CUT_INTAKE",
+        "E_PROTECTED_SPAN_INSPECTOR"
       ],
       "last_audit": {
         "date": "2026-12-04",
-        "human_update": 410,
-        "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
+        "human_update": 411,
+        "code_commit": "fb4dc9814a480748c98b50ad75232962e374db24",
         "reviewer": "Linden",
-        "scope": "Genuine canonical parent observed; protected-cut policy gaps explicit; no native or graphical qualification"
+        "scope": "Installed display qualified by focused source/relocated panels and controller checks; actual human interaction remains open"
       }
     },
     {
@@ -1594,7 +1596,8 @@
         "W320 audits the actual Alder858\u2192859 added-Hg hypothesis and unchanged original parent. Placement is not checkpoint/refinement descent; explicit admitted metal parent must precede a fresh cut and same-inventory child. No new run or capability claimed.",
         "W324 lets the read-only checkpoint observer receive authenticated checked histories in schemas 3\u20135 without widening motion/restart. Real C642 source/relocated readback preserves exact context and 413 files under its recorded compiler. Schema 7 and scientific adoption remain separately gated.",
         "W337 qualifies the current published-main composition and its installed/relocated consumers. Old W304/C642 contexts remain unchanged; no additional motion or selection authority.",
-        "W409 binds the frozen locked assembly and installed motion owners; no finite motion authority. Corrected GUI boundary retains delivered child/history inspection and the open human interaction gate."
+        "W409 binds the frozen locked assembly and installed motion owners; no finite motion authority. Corrected GUI boundary retains delivered child/history inspection and the open human interaction gate.",
+        "W411 exposes declared protected spans, amber outlines and focus controls in the installed inspector, using existing scene fields. Cut clearance remains explicitly unassessed; no planner or browser-review qualification."
       ],
       "acceptance": [
         "Use the shared model tree and exact selection/Coot APIs; keep inspect, select and approve distinct, preserve current choice and return refinement diagnostics to the same session.",
@@ -1616,14 +1619,15 @@
         "E_METAL_RECUT_PARENT_BOUNDARY",
         "E_CHECKED_HISTORY_OBSERVER",
         "E_PUBLISHED_MAIN_COMPATIBILITY_W337",
-        "E_LOCKED_ASSEMBLY_MOTION_INTAKE"
+        "E_LOCKED_ASSEMBLY_MOTION_INTAKE",
+        "E_PROTECTED_SPAN_INSPECTOR"
       ],
       "last_audit": {
         "date": "2026-12-04",
-        "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
+        "human_update": 411,
+        "code_commit": "fb4dc9814a480748c98b50ad75232962e374db24",
         "reviewer": "Linden",
-        "human_update": 409,
-        "scope": "Read-only source/consumer audit and corrected installed-inspection boundary; status remains partial"
+        "scope": "Installed display qualified by focused source/relocated panels and controller checks; actual human interaction remains open"
       }
     },
     {
@@ -14768,6 +14772,35 @@
           "size": 2034
         }
       ]
+    },
+    "E_PROTECTED_SPAN_INSPECTOR": {
+      "kind": "Installed representative-view protected-span display",
+      "date": "2026-12-04",
+      "human_update": 411,
+      "code_commit": "fb4dc9814a480748c98b50ad75232962e374db24",
+      "reference": "docs/topostitch-periodic.md#w411--show-declared-protected-spans-without-certifying-a-cut",
+      "result": "Existing protected node flags and physical routes now produce visible spans, amber atom outlines and focus controls. Route gaps, unassigned sites, missing coordinates and comparison resets retained. Two before-change regression failures; source and relocated-installed viewer panels each133 passes, expanded controller2 passes, smoke165+8 subtests;410 installed files exact.",
+      "limitation": "Display-only. No protected-interval planner, nearest-modification inference, physical cut clearance, schema change, model edit, selection or native run. JavaScript/DOM stand-in is not actual browser usability; P02/P05 remain partial.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w411-protected-inspection/installation.json",
+          "sha256": "6baea15ee1fe7f49648d2a5757ae11618ef184c431493d8c81fa66af07a091af",
+          "size": 641
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w411-protected-inspection/verification.json",
+          "sha256": "c1ccb5ca2a5b306c8d835b1b9b611eed82a2dbf6d83885fe7fcbec14f66e870a",
+          "size": 812
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w411-protected-inspection/synthetic-protected-span.html",
+          "sha256": "abd966c62675e2b27ba5ee567f8e4b2360765ce345c6302b061cbbe7438e2f29",
+          "size": 88722
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -15043,8 +15076,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 410,
-    "next": 411,
+    "current": 411,
+    "next": 412,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -17314,6 +17347,12 @@
         "title": "Read a genuine parent and locate protected-cut owners",
         "state": "RECORDED",
         "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec"
+      },
+      {
+        "number": 411,
+        "title": "Show declared protected spans without certifying a cut",
+        "state": "RECORDED",
+        "code_commit": "fb4dc9814a480748c98b50ad75232962e374db24"
       }
     ]
   },

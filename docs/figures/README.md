@@ -479,7 +479,7 @@ owner, automatic-adoption arrow, refinement or chemistry-family claim is implied
 the editable overview's stage structure remains unchanged.
 
 
-## Willow/Pine milestone timeline — W410
+## Willow/Pine milestone timeline — W411
 
 [`willow-pine-timeline.svg`](willow-pine-timeline.svg) is an editable, text-based
 vector overview of established capabilities and the next integration gates.
@@ -505,3 +505,6 @@ Keep the caption and figure synchronized with the roadmap. The roadmap JSON is
 the status authority; dates are recorded history, not a release schedule. Raster
 previews belong in the local science checkout. SVG text and card groups can be
 edited in a vector editor; retain the generator as the reproducible master.
+
+W411 adds the installed protected-span display to the current card. It does not
+close physical cut-clearance or human interaction acceptance.

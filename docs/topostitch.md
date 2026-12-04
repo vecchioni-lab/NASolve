@@ -99,6 +99,10 @@ modification-clear recutting are the declared order; whole protected metal helic
 remain intact. Existing logical-site protection does not yet enforce that complete
 cut policy. [Owners, limits and queued acceptance](topostitch-periodic.md#w410--read-a-genuine-parent-and-separate-cut-protection-from-link-admission).
 
+**W411 protected-span display:** the installed inspector makes existing protected
+sites visible and focusable without inventing a cut decision. The physical planner,
+modified-site clearance and actual browser review remain separate. [Evidence](topostitch-periodic.md#w411--show-declared-protected-spans-without-certifying-a-cut).
+
 ## Purpose and ownership
 
 TopoStitch should help NASolve represent and repair designed periodic DNA:
