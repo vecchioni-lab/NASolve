@@ -22880,7 +22880,7 @@ claimed to satisfy a radius constraint.
 | --- | ---: | ---: |
 | G10 O5′–C5′ | 1.782 Å | 1.690 Å |
 | G10 P–O5′–C5′ | 146.1° | 141.7° |
-| C8 O5′–C5′ | 1.568 Å | 1.716 Å |
+| C8 O5′–C5′ | 1.572 Å | 1.716 Å |
 | C8 O5′–G10 O5′ | 1.855 Å | 1.948 Å |
 | C8 OP2–G10 O4′ | 1.875 Å | 2.243 Å |
 | Fixed C8 P–G10 O4′ | 2.150 Å | 2.120 Å |
@@ -22937,3 +22937,105 @@ pass using the W405 documentation commands; artifact hashes are bound. No full
 suite or installation rerun: public runtime remains W391, the full-suite pin is
 unchanged, and this introduces no API/schema/migration or ordinary behavior change.
 Scientific models and private consumers remain local, not committed.
+
+
+## W408 — Let bases turn around held sugar positions
+
+**4 December 2026; matched observation complete, native jobs parked with Rowan.**
+W392 already qualifies mobile interior bases with distal C1 holds on a bent
+nine-pair duplex; W399 qualifies complete endpoint-pair holds. Neither isolates
+anchor policy in the crowded six-residue W407 junction. This one comparison
+changes only which base atoms are held, using the identical proposed input,
+actual initial native score/full gradient, captured definitions,851 requests,
+248 parallelities, physical context, original2 Å cap and recovery budget.
+
+Release57 base atoms, retaining **six C1′ positions and the same10 boundary
+atoms**:107 movers,3,685 held atoms. The same two internal/eight exterior physical
+edges and40 adjoining angle definitions remain. One Phenix2.2.1-6174 geometry
+cycle,200 iterations, one CPU,300-second deadline; completed in88.07 s with
+parallelity hooks restored. No new endpoint, altered weights, wider region,
+source-cap reset, diffraction term or restart from the W407 returned model.
+
+| Contact or measurement | Held-base control | C1-only anchors |
+| --- | ---: | ---: |
+| D9 N3–G10 N1 | 5.263 Å | 4.877 Å |
+| D9 O4–G10 N6 | 3.629 Å | 3.108 Å |
+| B25 N2–G11 O2 | 2.488 Å | 2.482 Å |
+| B25 N1–G11 N3 | 2.473 Å | 2.441 Å |
+| B25 O6–G11 N4 | 2.340 Å | 2.280 Å |
+| G10 O5′–C5′ | 1.690 Å | 1.697 Å |
+| G10 P–O5′–C5′ | 141.7° | 141.0° |
+| Three acute within-pair plane angles | 3.18/2.62/7.91° | 4.65/2.30/7.99° |
+| Common-region outer exceptions | 26 | 26 |
+| Total native target | 32881 | 32766 |
+
+Four of the original five construction gains remain relative to W400. The fifth
+contact is2.280 Å versus the original2.283 Å: record the tiny reversal without
+inflating its importance. The two T:A contacts improve substantially from the
+submitted model, but the longer one remains4.88 Å. The C8/B26 contacts become
+3.288/2.023 Å; not all pairs recover. The larger pair-plane tilt is reported,
+without assuming all DNA bases should become perfectly parallel.
+
+All179 physical links,558 source sugar signs, six C1 holds and ten boundary
+holds survive. Maximum original displacement0.646 Å; largest newly released
+base-atom movement0.618 Å. G10 bond strain remains essentially unchanged versus
+W407. Population-reference exceptions remain26 (nine new/four resolved versus
+the same21-exception parent region). A lower target is not completed chemistry;
+the decision is partial recovery with intact construction anchors, no adoption.
+
+### Stacking intent is not every physical adjacency
+
+The generic W407/W408 cold-reader field `external_stacks` contains geometric
+neighbour-frame measurements for all exterior physical edges. A role audit
+against the frozen assembly identifies **C8→C9 as a crossover**, not an ordinary
+stack. Its76° frame turn is not a stacking failure. `boundary-roles.json` is the
+typed interpretation of those retained numerical arrays. It includes the
+internal declared stack B25→B26 as well as exterior stacks: eight actual local
+stack relations and two crossovers (C8→9 and G10→11). The existing helical reader
+receives `declared_break=True` for crossovers; they do not receive an ordinary
+stack assessment. Native forces and source observations were never changed.
+
+Actual declared local stack turns span1.11–10.80° before recovery and0.74–12.19°
+after C1 release. Crossover acute frame turns are76.14° and58.85°, descriptive
+geometry rather than parallel-plane targets. No chemical nick or stacking
+relationship is inferred from a large angle. The separate native writer-label
+question remains with Birch; physical topology here is the actual checked graph.
+
+### Next integration boundary and evidence
+
+Stop at this matched result. Do not start another local mask/cap/weight sweep.
+The remaining question is collective placement and data-supported recovery,
+not whether this engine can ingest a strained intermediate. W338 already owns
+receiving an exact candidate as an **unselected REVIEW child** with immutable
+observations/restraints and fresh native interpretation. Reuse that route.
+Rowan confirms today's complete3T17 constructs are private, separately observed
+Phenix trials; no ordinary AutoRefine parent exists yet for this transfer. Do
+not fabricate checkpoint ancestry or attach historical R values as measurements
+of an unrefined child. Qualify that real parent/capture before a later matched
+diffraction comparison. The new source/anchor/force receipts are integration
+inputs, not a newly public AutoRefine feature.
+
+Local evidence: `NASolve:branch-artifacts/willow/w408-c1-anchor-release/`.
+`open_c1_release.py` opens the submitted model (blue), complete-base control
+(grey) and mobile-base result (salmon), initially focused on the stretched pair.
+It retains standard grey background, silhouettes, soft lighting and thin rings;
+no alignment or exaggerated movement. ChimeraX1.12 verifies three3,792-atom/
+186-residue models and nine actions headlessly, not interactive rendering.
+W407's editable `backbone-accommodation.svg` remains the neighbour-mask figure.
+Its table's C8 control bond was corrected from a transcription1.568 to measured
+1.572 Å; the underlying coordinates/receipts were unchanged.
+
+Validation:59 preparation,67 preflight,75 complete observer,557 cold readback,
+82 source-bound role checks and the nine-action viewer check. Many are repeated
+term/inventory checks, not new product tests. Private commands are W405's same
+analysis/native environments with `w408_prepare_release.py`,
+`w408_native_release.py` (separate `preflight` and `01` arguments),
+`w408_launch_release.py`, `w408_review_release.py` and `w408_boundary_roles.py`.
+The native launch receipt preserves the exact executable/command and input hashes.
+Eight roadmap tests/all16 jobs and `git diff --check` pass with the recorded
+W405 documentation commands. W405/W407/W408 owned processes returned0 without
+timeout and restored their native hooks; no owned native job remains.
+
+Public runtime stays W391; no API/schema/dependency/migration or ordinary behavior
+change. Scientific outputs/private consumers remain local. No full suite or
+installation rerun; the last full-tested revision is unchanged.

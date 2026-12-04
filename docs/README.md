@@ -12,9 +12,10 @@ to check support for a particular modification. [Chemistry capability table](cif
 
 ## What's current?
 
-- **W407 shared accommodation:** a matched recovery lets a neighbouring backbone
-  move too. G10 strain decreases but some shifts into C8; physical connections and
-  placed bases remain. [Models, editable figure and limits](topostitch-periodic.md#w407--share-accommodation-with-the-colliding-paired-context).
+- **W408 staged recovery:** releasing base orientations around fixed C1′ sites
+  improves the stretched pair while retaining every strand connection; sugar
+  strain remains. Native comparisons are parked. [Latest viewer and evidence](topostitch-periodic.md#w408--let-bases-turn-around-held-sugar-positions);
+  [editable backbone comparison](topostitch-periodic.md#w407--share-accommodation-with-the-colliding-paired-context).
 
 - **W404 staged recovery:** construct a consistent bend/connection, check technical
   entry, preserve it with explicit anchors during existing Phenix recovery, then

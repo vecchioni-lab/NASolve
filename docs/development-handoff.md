@@ -61,35 +61,36 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W407 — sharing backbone accommodation helps locally, but does not finish repair.**
-W405 demonstrated a source-bound handoff into existing Phenix recovery with bases
-held. W406 traced the strongest close contacts to fixed C8, paired with B26.
-W407 starts from the identical proposal and lets16 additional C8/B26 backbone
-atoms move:50 movers,63 fixed base+C1 atoms and10 fixed boundary atoms. Native
-initial coordinates, full gradient, target, chemistry and budget match W405.
+**W408 — staged receiving works; partial pair recovery, native jobs parked.**
+W405 sends a source-derived placement through existing Phenix with bases held.
+W406 identifies the colliding held C8/B26 context. W407 lets its backbone share
+accommodation, reducing G10 strain but shifting some to C8. W408 changes only
+the anchor policy: six C1′ positions instead of complete base cores, with the
+same10 boundary atoms, original2 Å reference, restraints and one-cycle budget.
 
-G10 O5′–C5′ improves from1.782 Å in the four-residue control to1.690 Å; its
-P–O5′–C5′ angle improves146.1→141.7°. The C8 OP2/G10 O4′ contact separates
-1.875→2.243 Å. Some strain shifts into C8, whose O5′–C5′ reaches1.716 Å.
-In the same expanded region, outer exceptions rise21→26. All179 physical links,
-558 source sugar signs, eight exterior joins and imposed base positions remain.
-Maximum original displacement0.594 Å stays within the original2 Å allowance.
-This is partial accommodation, not clean repair or diffraction adoption.
-[Methods, matched models and editable figure](topostitch-periodic.md#w407--share-accommodation-with-the-colliding-paired-context).
+The stretched T:A contacts improve5.263→4.877 Å and3.629→3.108 Å. Four of five
+construction gains remain relative to the parent; the fifth ends2.280 Å versus
+2.283 Å originally, a tiny reversal. G10 O5′–C5′ remains1.697 Å and26 local
+outer-reference exceptions remain. All179 physical links,558 sugar signs and
+fixed C1/boundary coordinates survive; maximum original displacement0.646 Å.
+This is useful partial recovery, not complete chemistry or diffraction adoption.
+[Methods, matched viewer and typed boundary readback](topostitch-periodic.md#w408--let-bases-turn-around-held-sugar-positions).
 
-**Next:** review W392/W399 before a matched C1-only anchor release. This would
-allow base orientations to respond without enlarging the six-residue context,
-source cap or native budget. Measure what construction survives and what is lost;
-C1 positions do not specify a complete pair. No automatic broader search follows.
-Rowan owns whole-crystal refinement and the separate native writer-label issue.
+**Next:** no further local mask/cap sweep. A future data-recovery handoff must
+use W338's existing unselected REVIEW-child route and a genuine ordinary
+AutoRefine parent/capture. Rowan confirms the current3T17 constructs are private
+Phenix trials; that parent is not yet available. Retain construction intent,
+original source, physical connections and measured losses/gains. Eight local
+stacks are distinct from the two inter-arm crossovers: a76° crossover frame
+turn is not an ordinary stacking defect. Rowan owns the whole-crystal trials.
 
-Phenix2.2.1-6174 completed one200-iteration cycle in92 s on one CPU.48 preparation,
-67 preflight,75 completed observer and558 cold readback checks pass (many are
-per-term observations, not product tests). ChimeraX1.12 opens three models and
-nine actions headlessly; the editable common-frame figure was visually inspected.
-Public runtime remains W391. No API/schema/migration or ordinary-refinement
-change; models/private consumers stay local. Eight focused roadmap tests and all
-16 jobs pass; no full-suite rerun, and the last full-suite pin above is unchanged.
+Phenix2.2.1-6174 completes the matched107-mover cycle in88 s on one CPU.59
+preparation,67 preflight,75 complete observer,557 cold and82 boundary-role checks
+pass (per-term checks, not hundreds of product tests). ChimeraX1.12 opens all
+three models/nine actions headlessly. Eight focused roadmap tests/all16 jobs
+pass. All owned native jobs finished with hooks restored; no full-suite repeat.
+Public runtime remains W391; no API/schema/migration or ordinary behavior change.
+Models/private consumers stay local; the full-suite pin above remains unchanged.
 
 **W394–W395 — endpoint-driven bend control complete; native work parked.**
 Two supplied far-end sugar positions now determine a private bounded frame-bend

@@ -274,7 +274,8 @@
         "W403 binds four separate rigid base/C1 cores and34 flexible atoms through existing owners. First-order pair improvement remains available with angle/plane controls. Finite probes reveal two-sided interval overshoot at near-ideal angles; small deviations are not alarming chemistry. Native finite acceptance is not yet qualified.",
         "W404 maps existing canonical outer references onto saved finite probes and records separate technical-entry, anchored geometry-recovery and post-diffraction acceptance stages. Temporary strain is not itself failed construction; no new refinement gate or runtime integration is implemented.",
         "W405 moves a finite constructed pair placement into one existing-native geometry cycle with42 temporary base+C1 anchors and34 flexible atoms. Physical links, source sugar signs and original cap survive; local strain increases as nonbonded contacts improve. Technical handoff is observed, not clean recovery or an end-to-end AutoRefine feature.",
-        "W407 releases16 neighbouring C8/B26 sugar/phosphate atoms under the same starting state, native forces, cap and budget. Some G10 strain decreases but C8 strain rises. This isolates a receiving-mask effect with bases held; no clean chemical or diffraction adoption."
+        "W407 releases16 neighbouring C8/B26 sugar/phosphate atoms under the same starting state, native forces, cap and budget. Some G10 strain decreases but C8 strain rises. This isolates a receiving-mask effect with bases held; no clean chemical or diffraction adoption.",
+        "W408 isolates C1-only anchoring under matched recovery: the stretched pair responds, but sugar strain persists. Eight declared local stacks are typed separately from two crossovers, whose large frame turns are not stacking failures. Native work parks without an automatic mask/cap/recovery sweep."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -283,7 +284,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "Review existing W392/W399 anchor controls before a matched C1-only release on this crowded junction. Keep the same six sites, source/proposal, physical boundaries, original2A cap, native definitions and fixed budget. If tested, measure which constructed pair/stack orientations are lost versus recovered chemistry; C1 holds do not impose full base orientation. No automatic mask/cap expansion or longer trajectory follows from W407.",
+      "next_action": "Native jobs parked after the matched anchor comparison. Keep W405/W407/W408 as source-bound construction/receiving controls. Next integration requires an actual ordinary AutoRefine dataset parent/capture and existing W338 unselected REVIEW-child path; Rowan confirms current3T17 trials are not that parent. Qualify collective placement or data-supported recovery under a separately declared experiment, retaining sequence/nick/physical edges, construction gains/losses and original reference. Do not repeat local mask/cap sweeps or treat crossover angles as stack failures.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -465,14 +466,15 @@
         "E_REFERENCE_GUIDED_REFINEMENT_READINESS",
         "E_ANCHORED_PAIR_REFINEMENT_HANDOFF",
         "E_FIXED_CONTEXT_PACKING_READBACK",
-        "E_NEIGHBOUR_BACKBONE_ACCOMMODATION"
+        "E_NEIGHBOUR_BACKBONE_ACCOMMODATION",
+        "E_C1_ANCHOR_RELEASE_COMPARISON"
       ],
       "last_audit": {
         "date": "2026-12-04",
-        "human_update": 407,
+        "human_update": 408,
         "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
         "reviewer": "Linden, coordinated with Rowan",
-        "scope": "One matched50-atom neighbour-accommodation observation. Partial G10 improvement with redistributed C8 strain; all links/source hands/cap retained, no adoption."
+        "scope": "Matched C1-anchor release gives partial pair response with persistent sugar strain. Typed stack/crossover audit and viewer complete; native jobs parked, no data adoption."
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -587,11 +589,17 @@
         "guards_unchanged": true,
         "runtime_authority": false,
         "latest_bounded_observation": {
-          "human_update": 407,
-          "evidence": "E_NEIGHBOUR_BACKBONE_ACCOMMODATION",
-          "reference": "docs/topostitch-periodic.md#w407--share-accommodation-with-the-colliding-paired-context",
-          "status": "MATCHED_MASK_EFFECT_WITH_RESIDUAL_STRAIN",
-          "remaining": "Review existing W392/W399 anchor controls before a matched C1-only release on this crowded junction. Keep the same six sites, source/proposal, physical boundaries, original2A cap, native definitions and fixed budget. If tested, measure which constructed pair/stack orientations are lost versus recovered chemistry; C1 holds do not impose full base orientation. No automatic mask/cap expansion or longer trajectory follows from W407."
+          "human_update": 408,
+          "evidence": "E_C1_ANCHOR_RELEASE_COMPARISON",
+          "reference": "docs/topostitch-periodic.md#w408--let-bases-turn-around-held-sugar-positions",
+          "status": "MATCHED_ANCHOR_COMPARISON_COMPLETE_NATIVE_PARKED",
+          "remaining": "Native jobs parked after the matched anchor comparison. Keep W405/W407/W408 as source-bound construction/receiving controls. Next integration requires an actual ordinary AutoRefine dataset parent/capture and existing W338 unselected REVIEW-child path; Rowan confirms current3T17 trials are not that parent. Qualify collective placement or data-supported recovery under a separately declared experiment, retaining sequence/nick/physical edges, construction gains/losses and original reference. Do not repeat local mask/cap sweeps or treat crossover angles as stack failures."
+        },
+        "ordinary_transfer_prerequisite": {
+          "owner": "Existing checkpoints.add_checkpoint and ordinary AutoRefine lineage",
+          "precedent": "W338 unselected REVIEW child with fresh native interpretation",
+          "current_status": "Rowan confirms4December current complete3T17 constructs are private separately observed Phenix trials; no ordinary AutoRefine parent is available yet.",
+          "requirements": "Bind an authentic parent, observations/Free-R, original restraints/chemical intent and fresh coordinate identity. Do not manufacture ancestry, inherit unmeasured R values or auto-select a trial."
         }
       }
     },
@@ -14511,6 +14519,173 @@
           "size": 11500
         }
       ]
+    },
+    "E_C1_ANCHOR_RELEASE_COMPARISON": {
+      "kind": "Matched C1-only versus complete-base anchor comparison",
+      "date": "2026-12-04",
+      "human_update": 408,
+      "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
+      "reference": "docs/topostitch-periodic.md#w408--let-bases-turn-around-held-sugar-positions",
+      "result": "Same proposed input, actual initial native evaluation/definitions, six-residue context, ten boundary anchors, original2A reference and200-iteration budget. Releasing57 base atoms leaves six C1 anchors,107 movers/3685 held. T:A contacts5.263\u21924.877A and3.629\u21923.108A; four of five construction gains remain versus original, one compressed contact ends2.280A versus2.283A original. G10 O5\u2013C5 remains1.697A; common outer exceptions26. All179 physical links,558 source sugar signs, fixedC1/boundaries and cap survive; max original0.646A. Typed readback separates eight declared stacks from two inter-arm crossovers; stack angles0.74\u201312.19deg.",
+      "limitation": "Partial pair response, not complete repair, data-supported adoption or proof that C1 anchors preserve complete base orientation. The tiny0.003A reversal of one contact is recorded without treating it as a major deterioration. Native jobs are parked. Current3T17 sources are private Phenix trials, not a genuine ordinary AutoRefine checkpoint parent; future transfer must reuse W338 unselected REVIEW-child ownership.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w408-c1-anchor-release/accepted-preflight.json",
+          "sha256": "7baf2280f21f616f7e797515d995c5a7c9083c236000bb56cbc421783e70766d",
+          "size": 126
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w408-c1-anchor-release/adapter.json",
+          "sha256": "e1de5b00bcb9ead6ab995fca9015b555ab295608925fb688b05801309805ad26",
+          "size": 619
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w408-c1-anchor-release/boundary-roles.json",
+          "sha256": "171c5fc5ab8289b0da9fa69a24f14fdcad64212b61903e6763e1da9d0144b810",
+          "size": 60507
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w408-c1-anchor-release/comparison.json",
+          "sha256": "eefcd501598d422ff33035a8a8d753c50678d46c39611eb8896573fb4a57e354",
+          "size": 2167916
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w408-c1-anchor-release/execution-declaration.json",
+          "sha256": "4bb8a3f199ffae4f68afb4688ce9c9f62ccd933865ceaec8a98216286d7ded1d",
+          "size": 698
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w408-c1-anchor-release/launch.json",
+          "sha256": "11adf89679059a22bde09a9dd1af2463482430996cdcd9cf5a17016803b9a4ea",
+          "size": 406
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w408-c1-anchor-release/owned-process.json",
+          "sha256": "2aafecc632d9294b4686ca0216686548664042350ecba690286840ad54c8e979",
+          "size": 356
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w408-c1-anchor-release/preparation.json",
+          "sha256": "6c4e46a467bbc418f4425b83e9aab4d804df82c858c202aba42bbe30bc46ccc9",
+          "size": 21847
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w408-c1-anchor-release/scope.json",
+          "sha256": "03cf8f3e41c264e77a1b233cd76dd980271d0177b81a1838ac5960e2673142aa",
+          "size": 876854
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w408-c1-anchor-release/summary.json",
+          "sha256": "e4757820667f283bc021f690ab3e968ffce98efd949bcf6a2e1347282dd81f34",
+          "size": 11800
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w408-c1-anchor-release/viewer-check.json",
+          "sha256": "7ca0324cdc962fc76eb37744956adfc3723a164b4129bc4617efafedf7b166e4",
+          "size": 591
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w408-c1-anchor-release/viewer-manifest.json",
+          "sha256": "108c910c347c6208233a4f2a68e80819745fb1d4c77eda99d223a8850882d2de",
+          "size": 1081
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w408-c1-anchor-release/input.cif",
+          "sha256": "d86b011a01baf072fff1096d3d520b8b0f0d633cbf98260a4ff86110e390e881",
+          "size": 302044
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w408-c1-anchor-release/policies.zip",
+          "sha256": "80f9732e3cc296055234896b36889383ac82cff6468f6f8d4e80a9e458f2063d",
+          "size": 207876
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w408-c1-anchor-release/open_c1_release.py",
+          "sha256": "b71bdafba222734f4e6464544ec1b4deb4f157ad715db93cdce34d981042c898",
+          "size": 4301
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w408-c1-anchor-release/preflight-01/observation.json",
+          "sha256": "43e4c9601f180dba33dfbfa194006ea721f61c3a7e0157bfff03c5becc1a3af6",
+          "size": 4005125
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w408-c1-anchor-release/recovery-01/observation.json",
+          "sha256": "668b203ea1b2c6d65a27a90fd8955223945b45560bf3003a3c13c4c87aefd12c",
+          "size": 4856128
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w408-c1-anchor-release/recovery-01/native/recovered.cif",
+          "sha256": "8978a5993af9a13f3ef2aaf89758ee04b584e53a7bd7f5bb87ed65b4327cf998",
+          "size": 367570
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w408-c1-anchor-release/recovery-01/native/recovered.geo",
+          "sha256": "55723de24dee08c206ab1dd7aa6e19be12e7427885087f6a570ee5b384a4b7c3",
+          "size": 6352922
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w408-c1-anchor-release/recovery-01/native/recovered.pdb",
+          "sha256": "a31eba29f28e91786c11d5392e3d49cdbfe5327041fe1b0cccc94e7eef29c8c9",
+          "size": 325927
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w408_boundary_roles.py",
+          "sha256": "e0b25dfb1c43d41c81f1775c939e96e2589951302f7cf176c633ef55fe670dce",
+          "size": 4794
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w408_check_viewer.py",
+          "sha256": "770b4b38f4d891c172f901e86189d3c8bdc7e614832682a4069ec55cc7b202d7",
+          "size": 881
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w408_launch_release.py",
+          "sha256": "478657316d4a34c7076dd98dd9a9bf9430544c0d0b04314fd0f7e74db87564ef",
+          "size": 1904
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w408_native_release.py",
+          "sha256": "eb72116cdb53344e0427f85765961c72a16bba11c94faafc89657c603b1e6b74",
+          "size": 11936
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w408_prepare_release.py",
+          "sha256": "5cfc304c541c4912a445314677ebef373e43b43582aea80f168541d02e22f41c",
+          "size": 5286
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w408_review_release.py",
+          "sha256": "87222ab64b75b621d3550051709f9f1b9b2de1a944c3dece80d120c2ff5ab514",
+          "size": 12123
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -14786,8 +14961,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 407,
-    "next": 408,
+    "current": 408,
+    "next": 409,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -17039,6 +17214,12 @@
         "title": "Share accommodation with the colliding paired context",
         "state": "RECORDED",
         "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec"
+      },
+      {
+        "number": 408,
+        "title": "Let bases turn around held sugar positions",
+        "state": "RECORDED",
+        "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec"
       }
     ]
   },
@@ -17562,6 +17743,12 @@
         "evidence": "E_NEIGHBOUR_BACKBONE_ACCOMMODATION",
         "reference": "docs/topostitch-periodic.md#w407--share-accommodation-with-the-colliding-paired-context",
         "remaining": "Review existing W392/W399 anchor controls before a matched C1-only release on this crowded junction. Keep the same six sites, source/proposal, physical boundaries, original2A cap, native definitions and fixed budget. If tested, measure which constructed pair/stack orientations are lost versus recovered chemistry; C1 holds do not impose full base orientation. No automatic mask/cap expansion or longer trajectory follows from W407."
+      },
+      "anchor_policy_comparison": {
+        "human_update": 408,
+        "evidence": "E_C1_ANCHOR_RELEASE_COMPARISON",
+        "reference": "docs/topostitch-periodic.md#w408--let-bases-turn-around-held-sugar-positions",
+        "remaining": "Native jobs parked after the matched anchor comparison. Keep W405/W407/W408 as source-bound construction/receiving controls. Next integration requires an actual ordinary AutoRefine dataset parent/capture and existing W338 unselected REVIEW-child path; Rowan confirms current3T17 trials are not that parent. Qualify collective placement or data-supported recovery under a separately declared experiment, retaining sequence/nick/physical edges, construction gains/losses and original reference. Do not repeat local mask/cap sweeps or treat crossover angles as stack failures."
       }
     }
   }

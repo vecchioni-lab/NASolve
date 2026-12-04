@@ -82,6 +82,14 @@ establishes a receiving-mask effect, not completed chemistry. The next anchor
 choice must distinguish retaining sugar positions from retaining entire base
 planes. [Matched comparison and figure](topostitch-periodic.md#w407--share-accommodation-with-the-colliding-paired-context).
 
+W408 releases base orientations around six fixed C1′ sites under the same
+receiving conditions. The stretched pair responds, while residual sugar strain
+remains. This completes the bounded anchor comparison, with no automatic adoption.
+Typed readback keeps eight declared stacks separate from two crossovers. Future
+ordinary integration uses W338's unselected REVIEW-child route and requires an
+authentic AutoRefine parent, currently absent for this private3T17 control.
+[Anchor comparison and pipeline boundary](topostitch-periodic.md#w408--let-bases-turn-around-held-sugar-positions).
+
 ## Purpose and ownership
 
 TopoStitch should help NASolve represent and repair designed periodic DNA:
