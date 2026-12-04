@@ -231,7 +231,7 @@
       "depends_on": [
         "S03"
       ],
-      "goal": "Move a usable duplex toward the chosen connection while preserving local residue geometry and fixed boundaries.",
+      "goal": "Construct a chemically consistent usable duplex placement toward the chosen connection, retaining source identity and fixed boundaries, then hand strained geometry to existing anchored recovery tools.",
       "delivered": [
         "Source-bound six-parameter bend previews and explicit canonical paired windows exist. They preserve declared fixed atoms, identity/order and bounded output. Motion metrics distinguish centroid displacement, moving-region RMS and maximum atom motion; these are different measurements.",
         "Native controls demonstrate recovery in scoped canonical models, with separate noiseless and experimental-data evidence. Geometry, packing and diffraction outcomes remain mixed. Larger-displacement and collective warm-start diagnostics do not establish a general accepted end repair.",
@@ -271,15 +271,17 @@
         "W400 binds the real drawing-declared G10\u2192G11 crossover in the current P1 model without reapplying historical C3 images. Both paired contexts and all six exterior physical/stack obligations are retained; correct backbone length coexists with separated/compressed base-pair contacts. This is read-only identity/geometry intake, not an ordinary duplex step or movement permission.",
         "W401 tests the actual four-residue crossover context under all compiled pair/stack forces. The bounded native trial retains the backbone and all sugar signs but worsens both pairs and an adjoining sugar bond. The lower total target cannot qualify recovery; the original and refused coordinates remain immutable.",
         "W402 finds first-order directions that improve all five intended contacts under the unchanged W401 mask and bond-length tangent, including a predicted downhill direction. A minimum-motion distance correction alone incurs opposing angle costs. This is a saved-force diagnostic, not finite chemical recovery or proof that the original scope is sufficient.",
-        "W403 binds four separate rigid base/C1 cores and34 flexible atoms through existing owners. First-order pair improvement remains available with angle/plane controls. Finite probes reveal two-sided interval overshoot at near-ideal angles; small deviations are not alarming chemistry. Native finite acceptance is not yet qualified."
+        "W403 binds four separate rigid base/C1 cores and34 flexible atoms through existing owners. First-order pair improvement remains available with angle/plane controls. Finite probes reveal two-sided interval overshoot at near-ideal angles; small deviations are not alarming chemistry. Native finite acceptance is not yet qualified.",
+        "W404 maps existing canonical outer references onto saved finite probes and records separate technical-entry, anchored geometry-recovery and post-diffraction acceptance stages. Temporary strain is not itself failed construction; no new refinement gate or runtime integration is implemented."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
         "Qualify whole-pair window expansion, nonuniform curvature and finite failure without crossing protected junctions. A fixed taper is initialization, not measured conformation.",
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
-        "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
+        "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
+        "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "Define finite two-sided angle/plane handling and a source-supported distinction between existing-outlier repair and acceptable healthy-angle variation, using native ideals/uncertainties and existing chemical-reference owners. Do not freeze every healthy angle to submitted precision or turn W403 strict diagnostic bounds into production limits. Reuse the four-core/34-flexible partition, original2A cap, six anchored boundaries and both saved W401 states. Qualify a finite candidate before any new native trajectory; no cap/weight expansion follows from this diagnostic.",
+      "next_action": "Prepare one source-bound finite handoff using the existing physical motion owners and existing NASolve/Cedar/NARestraints preparation/refinement interfaces. Choose explicit anchors that preserve the intended bend/connection and record inherited/new strain. Check technical native entry separately from final geometry; do not impose W403 strict no-worsening or NA-Val outer limits as a hard universal entry gate. Keep four cores, original2A cap, six boundaries and immutable source. A bounded anchored geometry recovery precedes matched data-supported assessment; no duplicate geometry engine or automatic adoption.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -457,14 +459,15 @@
         "E_DRAWING_CROSSOVER_CONTEXT_INTAKE",
         "E_PAIRED_CROSSOVER_RECOVERY_REFUSAL",
         "E_PAIRED_CROSSOVER_SAVED_FORCE_DIAGNOSTIC",
-        "E_RIGID_BASE_CROSSOVER_SCOPE"
+        "E_RIGID_BASE_CROSSOVER_SCOPE",
+        "E_REFERENCE_GUIDED_REFINEMENT_READINESS"
       ],
       "last_audit": {
         "date": "2026-12-04",
-        "human_update": 403,
+        "human_update": 404,
         "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
         "reviewer": "Linden, coordinated with Rowan",
-        "scope": "Existing four-core physical basis and finite arithmetic boundary checks, with no native calls or model export. Specific remaining gap is finite geometry admission, not missing rigid-base motion."
+        "scope": "Existing reference applicability and investigator-directed staged handoff. Scientific acceptance remains after recovery; no runtime guard changes."
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -548,6 +551,36 @@
           "scope": "One unchanged W380 control; fresh local measurements before score, actual trial packing, exact scored-state replay and complete restoration.",
           "limitation": "No new structural improvement, general loop, calibrated cumulative acceptance or diffraction support."
         }
+      },
+      "refinement_handoff_plan": {
+        "human_update": 404,
+        "status": "PLANNED_INTEGRATION_WITH_EXISTING_OWNERS",
+        "reference": "docs/topostitch-periodic.md#w404--separate-a-refinable-proposal-from-recovered-geometry",
+        "investigator_direction": "A chemically consistent deformed/connected model may be useful despite strained pairs. Preserve intended construction with explicit anchors and use existing NASolve/NARestraints/Phenix recovery, followed by data-driven refinement.",
+        "stages": [
+          {
+            "name": "Construct the intended motion",
+            "owner": "Willow/Pine",
+            "requirements": "Preserve source identity, sequence, components, inventory, physical strand/nick intent and original motion limits. Report bend/connection achieved and inherited/new strain separately. No promise of final geometry."
+          },
+          {
+            "name": "Check technical refinement entry",
+            "owner": "Existing NASolve/Cedar/NARestraints preparation and native interpretation",
+            "requirements": "Bind actual finite coordinates, identities, valid dictionary/force graph and intended pair/stack declarations; retain fixed/mobile anchors and guard against malformed, collapsed or unsupported chemistry. Parsing alone is not readiness. Strained pairing or a temporary score increase alone is not an entry refusal."
+          },
+          {
+            "name": "Recover geometry while retaining construction",
+            "owner": "Existing Phenix geometry/refinement machinery",
+            "requirements": "Choose explicit anchor points or full endpoint contexts sufficient to retain the intended bend/connection; distinguish what those anchors impose from what refinement recovers. Keep original and trial immutable and bound the recovery budget. W399 is an existing reference-guided example, not a general pipeline integration."
+          },
+          {
+            "name": "Assess after matched diffraction recovery",
+            "owner": "Existing AutoRefine and S06 comparison",
+            "requirements": "Use the same observations/Free-R and matched recovery opportunity. Compare achieved connectivity, sequence/content, geometry, stacking, maps and R statistics after recovery. Preserve unsuccessful or inconclusive outcomes. No automatic promotion from technical completion."
+          }
+        ],
+        "guards_unchanged": true,
+        "runtime_authority": false
       }
     },
     {
@@ -658,7 +691,8 @@
       "acceptance": [
         "Audit and, where qualified, relax all affected backbone/sugar geometry, chirality, stacking, planes and periodic clashes; retain unchanged/protected regions and intended contacts.",
         "Prove native enforcement for the supported symmetry case. Bond-only constraints, source-relative change limits and successful interpretation cannot substitute for full local qualification.",
-        "For advertised explicit sticky-end enforcement modes, qualify exact-image contact geometry and native/additive coverage; independently validate any plane-only mismatch recipe without inventing canonical H-bonds, stacking or covalent closure."
+        "For advertised explicit sticky-end enforcement modes, qualify exact-image contact geometry and native/additive coverage; independently validate any plane-only mismatch recipe without inventing canonical H-bonds, stacking or covalent closure.",
+        "Follow the S04 refinement_handoff_plan: temporary strained pairing/backbone geometry can be a usable construction result. Check technical entry and preserve the imposed bend with explicit anchors, then assess geometry and diffraction after a bounded existing NASolve/Phenix recovery. No guaranteed rescue, silent scientific promotion or weakening of hard source/chemistry guards."
       ],
       "next_action": "Pause D7/C8 fits. Distinguish starting conformer versus torsion-target suitability with spatial density and independently justified same-chemistry/pucker context; saved point samples do not select a direction. W318 qualifies the installed Cedar/Willow composition and W319 exposes the verified-child caller; W316 lifecycle evidence remains retained. W304 already includes fixed-map spatial contours, so another equivalent rendering is not new discriminating evidence. W317 actual-browser review remains unqualified after its protocol-policy refusal. W320 metal-parent admission is a separate handoff, not a substitute for this conformer/target gate.",
       "evidence": [
@@ -820,7 +854,8 @@
         "E_HELD_FREE_NATIVE_MOVEMENT",
         "E_D7_C8_COUPLED_SCOPE",
         "E_D7_C8_COUPLED_DERIVATIVES",
-        "E_D7_C8_COUPLED_MOVEMENT"
+        "E_D7_C8_COUPLED_MOVEMENT",
+        "E_REFERENCE_GUIDED_REFINEMENT_READINESS"
       ],
       "last_audit": {
         "date": "2026-11-27",
@@ -936,7 +971,8 @@
         "Run compatible forward and reverse shape benchmarks plus healthy/wrong-connection controls. Freeze trial policies before Rfree; density interpretation must distinguish displacement from occupancy/ADP/model errors.",
         "Blunt and asymmetric-orientation trials retain matched observations/Free-R and independent bends/maps; calibrate inconclusive outcomes rather than force alignment or a statistical winner.",
         "Final B09 geotest gate: intended altered-arm symmetry contacts survive matched refinement with defensible geometry/density and reported Rwork/Rfree; preserve junctions and healthy 21-bp arms. No visual-only closure or repeated Rfree-driven tuning.",
-        "Before advertising the sticky-end option, pass matched enabled/disabled controls, off-path compatibility, fresh-parent/manual/Doctor intent retention and honest refusal/review outcomes for each supported mode. Plane-only and unsupported cases remain visibly distinct; restraint satisfaction alone does not prove partner assignment."
+        "Before advertising the sticky-end option, pass matched enabled/disabled controls, off-path compatibility, fresh-parent/manual/Doctor intent retention and honest refusal/review outcomes for each supported mode. Plane-only and unsupported cases remain visibly distinct; restraint satisfaction alone does not prove partner assignment.",
+        "Follow the S04 refinement_handoff_plan: temporary strained pairing/backbone geometry can be a usable construction result. Check technical entry and preserve the imposed bend with explicit anchors, then assess geometry and diffraction after a bounded existing NASolve/Phenix recovery. No guaranteed rescue, silent scientific promotion or weakening of hard source/chemistry guards."
       ],
       "next_action": "Retain W297 as an unselected geometry comparison. W298 identifies whole-model solvent/thermal context before more motion. A matched fixed-XYZ grouped-B sensitivity remains parked until a genuine registered parent and equivalent group/restraint/scaling protocol exist; current Refine Doctor has no independent receiver-output entry point. Advance an independent documented Willow/Pine gate meanwhile; no B reset, fabricated ancestry or Free-R-driven search.",
       "evidence": [
@@ -1081,7 +1117,8 @@
         "E_SHARED_DIFFRACTION_SOURCE",
         "E_COUPLED_SUGAR_INSTALLED_RECOVERY",
         "E_ENDPOINT_BASE_INSTALLED_RECOVERY",
-        "E_WHOLE_MODEL_DENSITY_CONTEXT"
+        "E_WHOLE_MODEL_DENSITY_CONTEXT",
+        "E_REFERENCE_GUIDED_REFINEMENT_READINESS"
       ],
       "last_audit": {
         "date": "2026-11-27",
@@ -14056,6 +14093,35 @@
           "size": 7788
         }
       ]
+    },
+    "E_REFERENCE_GUIDED_REFINEMENT_READINESS": {
+      "kind": "Existing canonical reference readback and investigator-directed refinement staging",
+      "date": "2026-12-04",
+      "human_update": 404,
+      "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
+      "reference": "docs/topostitch-periodic.md#w404--separate-a-refinable-proposal-from-recovered-geometry",
+      "result": "Existing W391 standard-sugar/NA-Val owners cover299 unique local terms from371 overlapping junction observations on each of six saved/reconstructed poses. All three W403 near-ideal angle examples remain within the independent outer intervals. Initial14 exceptions; W401 returned15 with5 resolved and6 new; no additional exceptions in each corresponding W403 probe. Native ideals/uncertainties and population outer limits are kept distinct. Simon clarifies that consistent strained proposals should enter anchored existing NASolve/Phenix recovery rather than needing final geometry first.",
+      "limitation": "Reference readback is not a calibrated Phenix-entry threshold, pair/stack-plane limit, native readiness receipt or refinement rescue guarantee. W401 remains an unsuccessful local pair-recovery result but is not blanket-disqualified as a refinement seed. No new native calls, models, public behavior or guard relaxation.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w404-reference-readiness/analysis.json",
+          "sha256": "94202b1f387d1f8afd0f77dc4d3f113e3ef65bf5029b4cac6e6d3d9b72513b8f",
+          "size": 1424252
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w404-reference-readiness/summary.json",
+          "sha256": "1e105fcb49b411590b449db035d329cda36b63aa1a8fc0bbad0d3f2a88e77759",
+          "size": 3064
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w404_reference_readback.py",
+          "sha256": "858cbfaaea1f429d01a858681a5366d81cde733c47d3e3b8cd7f4c127876c028",
+          "size": 9682
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -14331,8 +14397,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 403,
-    "next": 404,
+    "current": 404,
+    "next": 405,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -16560,6 +16626,12 @@
         "title": "Keep bases intact and check finite angle intervals",
         "state": "RECORDED",
         "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec"
+      },
+      {
+        "number": 404,
+        "title": "Separate a refinable proposal from recovered geometry",
+        "state": "RECORDED",
+        "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec"
       }
     ]
   },
@@ -17056,7 +17128,14 @@
         "evidence": "E_RIGID_BASE_CROSSOVER_SCOPE",
         "reference": "docs/topostitch-periodic.md#w403--keep-bases-intact-and-check-finite-angle-intervals",
         "status": "GEOMETRIC_DIAGNOSTIC_ONLY",
-        "remaining": "Define finite two-sided angle/plane handling and a source-supported distinction between existing-outlier repair and acceptable healthy-angle variation, using native ideals/uncertainties and existing chemical-reference owners. Do not freeze every healthy angle to submitted precision or turn W403 strict diagnostic bounds into production limits. Reuse the four-core/34-flexible partition, original2A cap, six anchored boundaries and both saved W401 states. Qualify a finite candidate before any new native trajectory; no cap/weight expansion follows from this diagnostic."
+        "remaining": "Prepare one source-bound finite handoff using the existing physical motion owners and existing NASolve/Cedar/NARestraints preparation/refinement interfaces. Choose explicit anchors that preserve the intended bend/connection and record inherited/new strain. Check technical native entry separately from final geometry; do not impose W403 strict no-worsening or NA-Val outer limits as a hard universal entry gate. Keep four cores, original2A cap, six boundaries and immutable source. A bounded anchored geometry recovery precedes matched data-supported assessment; no duplicate geometry engine or automatic adoption."
+      },
+      "refinement_staging": {
+        "human_update": 404,
+        "evidence": "E_REFERENCE_GUIDED_REFINEMENT_READINESS",
+        "reference": "docs/topostitch-periodic.md#w404--separate-a-refinable-proposal-from-recovered-geometry",
+        "status": "PLANNED_EXISTING_TOOL_HANDOFF",
+        "remaining": "Prepare one source-bound finite handoff using the existing physical motion owners and existing NASolve/Cedar/NARestraints preparation/refinement interfaces. Choose explicit anchors that preserve the intended bend/connection and record inherited/new strain. Check technical native entry separately from final geometry; do not impose W403 strict no-worsening or NA-Val outer limits as a hard universal entry gate. Keep four cores, original2A cap, six boundaries and immutable source. A bounded anchored geometry recovery precedes matched data-supported assessment; no duplicate geometry engine or automatic adoption."
       }
     }
   }

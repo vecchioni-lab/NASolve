@@ -42,6 +42,28 @@ Saved preferences do not select a checkpoint or constitute scientific approval.
 [Machine-readable intent](topostitch-intent.json) is development metadata, not
 runtime authorization. Existing NASolve `full-auto` does not enable this work.
 
+## Construction, refinement entry and scientific acceptance
+
+**Investigator clarification, 4 December 2026 (W404).** TopoStitch should deliver
+the bend or intended connection that ordinary refinement does not construct by
+itself. A chemically consistent proposal with strained base pairs can still be a
+useful starting model. It need not have publication-quality geometry before the
+rest of NASolve can work on it.
+
+The planned handoff is: construct the motion; verify identities, intended chemistry
+and actual native interpretation; choose anchors that retain the bend/connection;
+use existing NARestraints and Phenix geometry recovery; then use AutoRefine and
+the diffraction data to assess recovery. Full endpoint contexts can preserve more
+than two sugar points, as the qualified W399 example shows. State what the anchors
+impose and what refinement achieves. Preserve the source and every trial.
+
+Temporary pair strain, a worse initial score or a small healthy-angle change does
+not alone reject a proposal. Successful parsing alone also does not qualify it:
+the correct chemical/force graph and source bindings still matter. Recovery may
+fail, and final scientific acceptance remains a separate data/geometry decision.
+W404 records this integration plan; it does not silently change existing guards
+or advertise a new end-to-end runtime. [Methods and references](topostitch-periodic.md#w404--separate-a-refinable-proposal-from-recovered-geometry).
+
 ## Purpose and ownership
 
 TopoStitch should help NASolve represent and repair designed periodic DNA:

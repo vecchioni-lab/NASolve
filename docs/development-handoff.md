@@ -61,33 +61,34 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W403 — base-preserving motion exists; finite geometry admission is next.**
-The existing motion owners compose four separately rigid base+C1′ cores (42 atoms)
-with 34 flexible backbone atoms under the unchanged W401 mask. Both saved states
-permit simultaneous improvement of all five pair distances with nonworsening
-linearized angles/planes. The target-nonincrease constraint returns a neutral
-direction, not demonstrated descent.
+**W404 — a useful bent proposal need not already have recovered geometry.**
+Simon clarified the intended division of labour: Willow/Pine constructs the bend
+and intended connection; existing NASolve/NARestraints/Phenix tools recover strained
+geometry, with anchors preserving the construction, then refine against data.
+Technical entry and post-recovery scientific acceptance are separate gates.
+Temporary pair strain or a worse local score alone must not veto the handoff.
 
-Four small arithmetic probes (0.01/0.005 Å maximum atom movement) preserve the
-bases, all six exterior links and 558 sugar signs, while all five contacts improve.
-They overshoot narrow angle intervals around nearly ideal starting values. The
-largest extra errors, 0.25°/0.39°, are only 0.32/0.45 native nominal deviations:
-this is not alarming chemistry, and freezing every healthy angle to its submitted
-precision would be an inappropriate production rule.
-[Methods and exact boundary](topostitch-periodic.md#w403--keep-bases-intact-and-check-finite-angle-intervals).
+The reference audit supports that distinction. Existing standard-DNA outer limits
+cover 299 unique local sugar/phosphate terms across each of six saved poses. All
+three near-ideal W403 angle examples stay inside those intervals. The W401 source
+already has 14 exceptions; its returned state has 15 (five resolved, six new).
+The four W403 probes add none relative to their corresponding saved baseline.
+These are validation readouts, not calibrated hard Phenix-entry thresholds.
+[Reference evidence and staged handoff](topostitch-periodic.md#w404--separate-a-refinable-proposal-from-recovered-geometry).
 
-**Next:** finite two-sided angle/plane handling, distinguishing existing-outlier
-repair from acceptable healthy-angle variation using native uncertainties and
-existing chemical-reference owners. Keep the original 2 Å cap, four-core partition,
-six exterior boundaries and actual scored frame. No new weights, wider window or
-native trajectory follows automatically. Rowan owns the separate locked/AlphaFold
-and crystal comparisons; experimental central-nick phase remains unresolved.
+**Next:** one finite source-bound handoff through existing preparation/native
+interpretation, with explicit anchors retaining the intended bend or connection,
+then bounded geometry recovery. W399 already demonstrates the principle with
+complete fixed end pairs. Keep identity, physical chemistry, four-core scope,
+six boundaries, original 2 Å cap and immutable evidence; do not add a parallel
+geometry engine or demand improvement of every contact before refinement.
+Matched observations/Free-R, maps and final geometry/R statistics own acceptance.
 
-W401 stays refused; W402 is a saved-force diagnostic. The [original/trial viewer](topostitch-periodic.md#w401--refuse-a-lower-target-that-worsens-both-pairs)
-remains the finite-model comparison. W403 produces no molecular file or native
-score. 63 primary and 66 independent checks pass; both installed owners match
-pinned W391 source. Eight roadmap tests, all 16 jobs and six artifact bindings
-pass. No job is active. W399 remains the separate fixed-end canonical bend control.
+W401 remains an unsuccessful **local pair-recovery** observation, not a blanket
+rejection of the model as a refinement seed. W403's strict angle test was diagnostic,
+not a production tolerance. No runtime guard was changed or new native job run.
+Reference coverage/identity checks, eight roadmap tests, all 16 jobs and three
+artifact bindings pass. Rowan owns the separate locked/AlphaFold and crystal work.
 
 Public runtime remains W391. Scientific coordinates and private methods remain
 local; no API/schema/migration or ordinary-refinement change. Focused roadmap

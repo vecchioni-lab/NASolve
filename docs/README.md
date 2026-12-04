@@ -12,6 +12,11 @@ to check support for a particular modification. [Chemistry capability table](cif
 
 ## What's current?
 
+- **W404 staged recovery:** construct a consistent bend/connection, check technical
+  entry, preserve it with explicit anchors during existing Phenix recovery, then
+  assess against diffraction. Temporary pair strain is not itself failed construction.
+  [Reference audit and integration plan](topostitch-periodic.md#w404--separate-a-refinable-proposal-from-recovered-geometry).
+
 - **W403 intact bases, flexible backbone:** existing motion tools preserve four
   base cores while improving the five pair distances in small arithmetic probes.
   Finite angle/plane admission remains open; strict submitted-angle preservation

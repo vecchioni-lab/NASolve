@@ -22593,3 +22593,98 @@ Eight roadmap tests, the 16-job audit, all six artifact bindings and
 API/schema, migration or ordinary-refinement change. Scientific payloads and
 private runners stay local. No install/full-suite repeat; the last full-tested
 revision remains `42a0d43f40ce24fef28c75f8625c34be8f08c5d4`.
+
+
+<a id="w404--separate-a-refinable-proposal-from-recovered-geometry"></a>
+## W404 — separate a refinable proposal from recovered geometry
+
+**4 December 2026; investigator clarification and saved-reference audit.** Simon
+emphasizes that constructing a consistent bend/connection is useful even while
+base-pair geometry remains strained. Existing NASolve/NARestraints/Phenix tools
+should perform recovery, with explicit anchors preserving the constructed shape,
+and diffraction should guide subsequent smoothing. W399 already demonstrates the
+principle with full fixed endpoint pairs. We should not require final geometry
+before those tools can be used, nor construct a duplicate recovery engine.
+
+The pipeline now explicitly separates **construction**, **technical native entry**,
+**anchored geometry recovery** and **post-recovery scientific acceptance**. This
+is a maintained integration plan, not a new runtime or a silent guard relaxation.
+Identity, sequence/content, physical strand/nick chemistry, original motion caps,
+valid force interpretation and exact scored-coordinate binding remain required.
+Temporary contact strain or an initial score increase alone does not reject a
+proposal. Parsing alone does not establish that the intended chemistry is active.
+Use a bounded recovery, retain unsuccessful/inconclusive results and compare final
+geometry, stacking, maps and R statistics under matched observations/Free-R.
+
+W401's refusal remains correct for its stated goal of **local pair recovery**:
+the pairs worsened in that cycle. It must not be read as a blanket assertion that
+the model cannot enter a different, anchored/data-supported recovery. Likewise,
+W403's “no angle may worsen at all” condition was a conservative derivative test,
+not a suitable production constraint on nearly ideal starting angles.
+
+**Prior references and applicability.** W385 already distinguished captured
+native weighted deviations from independent geometry-validation thresholds;
+W390 already used the standard-sugar/NA-Val reader. The installed
+`junction_population_reference` and bundled reference bytes are verified against
+pinned W391 Git and current source. No reference table is invented or widened.
+The bundle retains published `OfConcernLower`/`OfConcernUpper` values, attribution,
+source/archive/member hashes and licence from its [source dataset](https://doi.org/10.5281/zenodo.17286401).
+These outer population limits are not restraint sigmas or a calibrated threshold
+for Phenix readiness. The bundled subset supplies no pair/stack-plane admission
+interval. It must not be extrapolated to locked sugars, metals or new symmetry
+contexts without their own applicable chemistry qualification.
+
+All seven named crossover/exterior junctions pass the existing canonical inventory
+and standard-sugar-hand checks. Across the original, W401 return and four W403
+finite arithmetic probes, 371 overlapping junction observations deduplicate to
+299 unique local bond/angle terms per pose. Every term matches a captured native
+bond/angle definition. Direct atom-coordinate calculations agree with the existing
+reference reader. The actual P1 frame and directed donor/acceptor mapping are
+retained; no source image is applied again or target structure used.
+
+| Exact feature | Independent outer interval | Relevant W403 0.01 Å probe |
+| --- | --- | --- |
+| G11 O5′–C5′–C4′ | 101.67–114.60° | Original-state probe 109.66°, inside |
+| G10 C4′–C3′–C2′ | 95.67–108.66° | Returned-state probe 102.69°, inside |
+| B25 O4′–C1′–C2′ | 99.48–112.91° | Original-state probe 105.88°, inside |
+| G10 O5′–C5′ | 1.341–1.495 Å | Source 1.559 Å; W401 return 1.702 Å, both outside |
+| G10 P–O5′–C5′ | 113.13–127.32° | Source 133.22°; W401 return 140.68°, both outside |
+
+The three near-ideal examples remain inside the references in **all six poses**.
+The source has 14 unique local outer-limit exceptions. W401's returned state has
+15: five source exceptions resolve and six new exceptions appear, leaving nine
+inherited. Each W403 probe retains its corresponding baseline's exception set;
+none adds a population-limit exception. This separates small healthy-angle
+variation from inherited/worsened outliers without claiming the model has globally
+good geometry or proven refinability. No automatic rejection follows from an
+outer exception, and no automatic approval follows from being inside all intervals.
+
+**Next bounded integration gate.** Prepare one finite, source-bound proposal using
+the existing motion owners and pass it through existing NASolve/Cedar/NARestraints
+preparation and actual native interpretation. Explicitly choose anchors sufficient
+to retain the intended bend/connection and distinguish imposed from recovered
+geometry. Use existing Phenix geometry recovery, then matched data-supported
+refinement. Keep four rigid cores, the original 2 Å cap and six exterior boundaries
+for this current control unless a separately justified scope change is made.
+The roadmap's `S04.refinement_handoff_plan` owns the stages, with S05/S06 acceptance
+cross-references. No candidate is silently adopted or guaranteed to be rescued.
+
+Local evidence: `NASolve:branch-artifacts/willow/w404-reference-readiness/analysis.json`
+and `summary.json`, plus `runners/w404_reference_readback.py` under the Willow
+artifact anchor. `E_REFERENCE_GUIDED_REFINEMENT_READINESS` binds all three.
+The reader reconstructs only the already saved W403 arithmetic probes; it creates
+no molecular coordinate file and makes no native call. Exact command:
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/linden-w391/relocated-installed:/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/lib/python3.12/site-packages /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w404_reference_readback.py
+```
+
+The first launch lacked the already available BioPython dependency path and stopped
+at import before creating output; the corrected environment completed. There are
+5,046 data-level assertions, predominantly repeated availability/mapping/readback
+checks over the six poses, **not** a new 5,046-test product suite. Eight focused
+roadmap tests, all 16 audit jobs, three artifact bindings and `git diff --check`
+pass. No installed behavior/schema, dependency, migration or ordinary-refinement
+change; public runtime remains W391. Scientific payloads/private runners remain
+local. No full-suite/install repeat; last full-tested revision remains
+`42a0d43f40ce24fef28c75f8625c34be8f08c5d4`.
