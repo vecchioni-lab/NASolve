@@ -23206,6 +23206,15 @@ geometry/native admission and one bounded recovery must decide usability. This
 source review is not a dry-run or a completed native attempt on those seams; no
 limit was raised and no claim of recovered chemistry is made.
 
+**Same-evening owner-reported refusal (Rowan; not re-executed by Willow).** The
+ordinary joint request from `manual-001` reached native preflight but stopped
+before minimization in `verify_phosphate_bond`: “Require exactly one native bond
+across the registered crystal image”. Both edges were requested together. Rowan
+owns the PHIL/native neighbour-shell trace and preservation of that failed trial.
+This confirms why the 3/10 Å source-default comparison above is not an admission
+or recovery result. No successful joint recovery is recorded here; bind Rowan's
+final archived receipt before interpreting which edge or native condition failed.
+
 **Evidence and verification.** The private runner
 `NASolve:branch-artifacts/willow/runners/w410_parent_intake.py` records
 `NASolve:branch-artifacts/willow/w410-ordinary-parent/observation.json`.
