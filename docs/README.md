@@ -10,6 +10,8 @@ Start with the [user guide](../README.md) for a first solve or the
 their inputs and which operations change a model. Use the chemistry table
 to check support for a particular modification. [Chemistry capability table](cif-doctor.md#current-capability-boundary).
 
+**W409 coupled-motion intake and integration:** the frozen locked assembly retains all six physical crossings; native mixed-chemistry motion and ordinary-parent transfer remain separate gates. The UI design is already specified. [Audit](topostitch-periodic.md#w409--bind-a-locked-duplex-assembly-to-existing-motion-owners) · [Editable milestone timeline](figures/willow-pine-timeline.svg).
+
 ## What's current?
 
 - **W408 staged recovery:** releasing base orientations around fixed C1′ sites

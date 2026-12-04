@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- Willow/Pine documentation now includes an editable milestone timeline and
+  corrects the GUI handoff to reflect the delivered child inspector and checked-
+  history reader. Persistent GUI interaction and scientific adoption remain open;
+  this documentation audit changes no runtime behavior.
+
 - The canonical helical reader can now explicitly report endpoint and summed
   base-pair-normal turning, separately from origin-chord turning. Python callers
   opt in with `include_frame_turns=True`; the reader CLI adds `--frame-turns`

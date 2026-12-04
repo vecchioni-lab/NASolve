@@ -275,7 +275,8 @@
         "W404 maps existing canonical outer references onto saved finite probes and records separate technical-entry, anchored geometry-recovery and post-diffraction acceptance stages. Temporary strain is not itself failed construction; no new refinement gate or runtime integration is implemented.",
         "W405 moves a finite constructed pair placement into one existing-native geometry cycle with42 temporary base+C1 anchors and34 flexible atoms. Physical links, source sugar signs and original cap survive; local strain increases as nonbonded contacts improve. Technical handoff is observed, not clean recovery or an end-to-end AutoRefine feature.",
         "W407 releases16 neighbouring C8/B26 sugar/phosphate atoms under the same starting state, native forces, cap and budget. Some G10 strain decreases but C8 strain rises. This isolates a receiving-mask effect with bases held; no clean chemical or diffraction adoption.",
-        "W408 isolates C1-only anchoring under matched recovery: the stretched pair responds, but sugar strain persists. Eight declared local stacks are typed separately from two crossovers, whose large frame turns are not stacking failures. Native work parks without an automatic mask/cap/recovery sweep."
+        "W408 isolates C1-only anchoring under matched recovery: the stretched pair responds, but sugar strain persists. Eight declared local stacks are typed separately from two crossovers, whose large frame turns are not stacking failures. Native work parks without an automatic mask/cap/recovery sweep.",
+        "W409 binds the frozen locked assembly and installed motion owners; no finite motion authority. Corrected GUI boundary retains delivered child/history inspection and the open human interaction gate."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -284,7 +285,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "Native jobs parked after the matched anchor comparison. Keep W405/W407/W408 as source-bound construction/receiving controls. Next integration requires an actual ordinary AutoRefine dataset parent/capture and existing W338 unselected REVIEW-child path; Rowan confirms current3T17 trials are not that parent. Qualify collective placement or data-supported recovery under a separately declared experiment, retaining sequence/nick/physical edges, construction gains/losses and original reference. Do not repeat local mask/cap sweeps or treat crossover angles as stack failures.",
+      "next_action": "Use existing motion owners with explicit original mask/cap and native mixed-chemistry context for a coupled-arm candidate. Keep all six physical crossings, locked cages, adjacent geometry and actual scored coordinates. Internal bending needs internal degrees of freedom. Ordinary transfer requires a genuine AutoRefine parent and W338 unselected REVIEW-child path; no repeat local mask/cap sweep or target-fit proposal.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -467,14 +468,15 @@
         "E_ANCHORED_PAIR_REFINEMENT_HANDOFF",
         "E_FIXED_CONTEXT_PACKING_READBACK",
         "E_NEIGHBOUR_BACKBONE_ACCOMMODATION",
-        "E_C1_ANCHOR_RELEASE_COMPARISON"
+        "E_C1_ANCHOR_RELEASE_COMPARISON",
+        "E_LOCKED_ASSEMBLY_MOTION_INTAKE"
       ],
       "last_audit": {
         "date": "2026-12-04",
-        "human_update": 408,
         "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
-        "reviewer": "Linden, coordinated with Rowan",
-        "scope": "Matched C1-anchor release gives partial pair response with persistent sugar strain. Typed stack/crossover audit and viewer complete; native jobs parked, no data adoption."
+        "reviewer": "Linden",
+        "human_update": 409,
+        "scope": "Read-only source/consumer audit and corrected installed-inspection boundary; status remains partial"
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -1571,7 +1573,8 @@
         "W319 exposes the existing verified-child/cut/preference API through nasolve-topostitch-view with installed authenticated owners. Explicit viewed/current labels and fresh-review state survive relocation.123 source/123 installed checks and13 declared real-case checks pass. No model selection or native refinement.",
         "W320 audits the actual Alder858\u2192859 added-Hg hypothesis and unchanged original parent. Placement is not checkpoint/refinement descent; explicit admitted metal parent must precede a fresh cut and same-inventory child. No new run or capability claimed.",
         "W324 lets the read-only checkpoint observer receive authenticated checked histories in schemas 3\u20135 without widening motion/restart. Real C642 source/relocated readback preserves exact context and 413 files under its recorded compiler. Schema 7 and scientific adoption remain separately gated.",
-        "W337 qualifies the current published-main composition and its installed/relocated consumers. Old W304/C642 contexts remain unchanged; no additional motion or selection authority."
+        "W337 qualifies the current published-main composition and its installed/relocated consumers. Old W304/C642 contexts remain unchanged; no additional motion or selection authority.",
+        "W409 binds the frozen locked assembly and installed motion owners; no finite motion authority. Corrected GUI boundary retains delivered child/history inspection and the open human interaction gate."
       ],
       "acceptance": [
         "Use the shared model tree and exact selection/Coot APIs; keep inspect, select and approve distinct, preserve current choice and return refinement diagnostics to the same session.",
@@ -1592,14 +1595,15 @@
         "E_INSTALLED_CHILD_VIEW_CLI",
         "E_METAL_RECUT_PARENT_BOUNDARY",
         "E_CHECKED_HISTORY_OBSERVER",
-        "E_PUBLISHED_MAIN_COMPATIBILITY_W337"
+        "E_PUBLISHED_MAIN_COMPATIBILITY_W337",
+        "E_LOCKED_ASSEMBLY_MOTION_INTAKE"
       ],
       "last_audit": {
-        "date": "2026-12-01",
-        "code_commit": "42a0d43f40ce24fef28c75f8625c34be8f08c5d4",
-        "reviewer": "Linden, integration coordinated with Rowan",
-        "human_update": 337,
-        "scope": "Published-main composition, installed readers and exact old-history relocation; no native scientific run or milestone closure."
+        "date": "2026-12-04",
+        "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
+        "reviewer": "Linden",
+        "human_update": 409,
+        "scope": "Read-only source/consumer audit and corrected installed-inspection boundary; status remains partial"
       }
     },
     {
@@ -14686,6 +14690,35 @@
           "size": 12123
         }
       ]
+    },
+    "E_LOCKED_ASSEMBLY_MOTION_INTAKE": {
+      "kind": "Read-only locked assembly and installed owner intake",
+      "date": "2026-12-04",
+      "human_update": 409,
+      "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
+      "reference": "docs/topostitch-periodic.md#w409--bind-a-locked-duplex-assembly-to-existing-motion-owners",
+      "result": "Frozen 5LNA model retains 3822 atoms, 186 sites, 179 physical links, 15 declared locks and six cross-arm links at 1.606\u20131.610 A. Three 62-site arms have 1275/1275/1272 atoms. Explicit archived-member hashes and current/installed owner bytes agree. GUI boundary corrected against delivered W319/W324; illustrated timeline distinguishes established scope from open integration.",
+      "limitation": "No finite motion, native job, locked-cage deformation qualification, target fit or ordinary adoption. Need original mask/cap, native mixed chemistry and genuine refinement parent. Whole-arm rigid motion cannot supply internal curvature; join lengths alone cannot preserve adjoining geometry. Actual browser interaction remains unqualified.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w409_coupled_intake.py",
+          "sha256": "35708e2b3a40b70d2b719abfa505ae9b5fc439f1578e99e4f2909705b3f9767d",
+          "size": 6322
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w409-coupled-intake/intake.json",
+          "sha256": "20f2ead8a9a6617c307e6e036ff31e4bc2280defabc9faec61520fce72f8c07c",
+          "size": 10121
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w409-coupled-intake/cold-check.json",
+          "sha256": "d3988ff000aa80e92ae543fa15781628d0e70b5d41e87443a1f6daf6a21ddeb2",
+          "size": 124
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -14961,8 +14994,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 408,
-    "next": 409,
+    "current": 409,
+    "next": 410,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -17218,6 +17251,12 @@
       {
         "number": 408,
         "title": "Let bases turn around held sugar positions",
+        "state": "RECORDED",
+        "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec"
+      },
+      {
+        "number": 409,
+        "title": "Bind a locked duplex assembly to existing motion owners",
         "state": "RECORDED",
         "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec"
       }

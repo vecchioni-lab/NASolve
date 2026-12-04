@@ -61,36 +61,32 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W408 — staged receiving works; partial pair recovery, native jobs parked.**
-W405 sends a source-derived placement through existing Phenix with bases held.
-W406 identifies the colliding held C8/B26 context. W407 lets its backbone share
-accommodation, reducing G10 strain but shifting some to C8. W408 changes only
-the anchor policy: six C1′ positions instead of complete base cores, with the
-same10 boundary atoms, original2 Å reference, restraints and one-cycle budget.
+**W409 — coupled-motion intake and UI boundary audited.** The frozen 5LNA
+working-data model retains 3,822 atoms, 179 physical links, 15 locks and six true
+crossovers at 1.606–1.610 Å. Three 62-site arms have distinct atom inventories;
+retain physical labels and end chemistry. Existing rigid-core/flexible-connector
+arithmetic is reusable, but distance correction alone does not preserve adjacent
+angles or qualify locked-sugar motion. No finite candidate or native job was run.
+[Source bindings, limits and next gate](topostitch-periodic.md#w409--bind-a-locked-duplex-assembly-to-existing-motion-owners).
 
-The stretched T:A contacts improve5.263→4.877 Å and3.629→3.108 Å. Four of five
-construction gains remain relative to the parent; the fifth ends2.280 Å versus
-2.283 Å originally, a tiny reversal. G10 O5′–C5′ remains1.697 Å and26 local
-outer-reference exceptions remain. All179 physical links,558 sugar signs and
-fixed C1/boundary coordinates survive; maximum original displacement0.646 Å.
-This is useful partial recovery, not complete chemistry or diffraction adoption.
-[Methods, matched viewer and typed boundary readback](topostitch-periodic.md#w408--let-bases-turn-around-held-sugar-positions).
+**Next:** a coupled-motion caller needs an explicit original mask/cap and native
+mixed-chemistry context; internal curvature needs internal arm degrees of freedom.
+Ordinary transfer still requires an authentic AutoRefine parent and W338's
+unselected REVIEW-child route. Rowan owns obtaining that parent; the archived
+private 3T17/5LNA trials do not provide one. Do not repeat local mask/cap sweeps.
 
-**Next:** no further local mask/cap sweep. A future data-recovery handoff must
-use W338's existing unselected REVIEW-child route and a genuine ordinary
-AutoRefine parent/capture. Rowan confirms the current3T17 constructs are private
-Phenix trials; that parent is not yet available. Retain construction intent,
-original source, physical connections and measured losses/gains. Eight local
-stacks are distinct from the two inter-arm crossovers: a76° crossover frame
-turn is not an ordinary stacking defect. Rowan owns the whole-crystal trials.
+W405/W407/W408 remain the staged local receiving controls: releasing base planes
+around six C1′ anchors improves the long T:A contacts to 4.877/3.108 Å while G10
+O5′–C5′ remains 1.697 Å and 26 outer-reference exceptions remain. All 179 links,
+558 sugar signs and original 2 Å allowance survive. Useful partial recovery, not
+complete chemistry or diffraction adoption. Native jobs remain parked.
 
-Phenix2.2.1-6174 completes the matched107-mover cycle in88 s on one CPU.59
-preparation,67 preflight,75 complete observer,557 cold and82 boundary-role checks
-pass (per-term checks, not hundreds of product tests). ChimeraX1.12 opens all
-three models/nine actions headlessly. Eight focused roadmap tests/all16 jobs
-pass. All owned native jobs finished with hooks restored; no full-suite repeat.
-Public runtime remains W391; no API/schema/migration or ordinary behavior change.
-Models/private consumers stay local; the full-suite pin above remains unchanged.
+The [editable timeline](figures/willow-pine-timeline.svg) separates installed
+capabilities, bounded scientific results and open integration. `gui.md` now reflects
+landed W319/W324 inspection. Simon is not holding up UI design: the next human
+step is a concrete two-cut usability check, not a new application design choice.
+No browser review, new public API/schema or ordinary behavior is claimed here.
+Public runtime remains W391; the W337 full-suite pin above remains unchanged.
 
 **W394–W395 — endpoint-driven bend control complete; native work parked.**
 Two supplied far-end sugar positions now determine a private bounded frame-bend

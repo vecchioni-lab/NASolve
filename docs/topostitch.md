@@ -90,6 +90,8 @@ ordinary integration uses W338's unselected REVIEW-child route and requires an
 authentic AutoRefine parent, currently absent for this private3T17 control.
 [Anchor comparison and pipeline boundary](topostitch-periodic.md#w408--let-bases-turn-around-held-sugar-positions).
 
+**W409 coupled-motion intake and integration:** the frozen locked assembly retains all six physical crossings; native mixed-chemistry motion and ordinary-parent transfer remain separate gates. The UI design is already specified. [Audit](topostitch-periodic.md#w409--bind-a-locked-duplex-assembly-to-existing-motion-owners) · [Editable milestone timeline](figures/willow-pine-timeline.svg).
+
 ## Purpose and ownership
 
 TopoStitch should help NASolve represent and repair designed periodic DNA:

@@ -23039,3 +23039,77 @@ timeout and restored their native hooks; no owned native job remains.
 Public runtime stays W391; no API/schema/dependency/migration or ordinary behavior
 change. Scientific outputs/private consumers remain local. No full suite or
 installation rerun; the last full-tested revision is unchanged.
+
+## W409 — Bind a locked duplex assembly to existing motion owners
+
+**Read-only intake, 4 December 2026.** W408 already establishes partial local
+recovery under two anchor choices. Repeating that sweep would not qualify a
+larger coupled bend. This audit instead binds Rowan's frozen, working-data-selected
+5LNA assembly to the existing motion owners, without fitting, moving or refining
+it. The source is a private native trial, not an ordinary AutoRefine parent.
+
+The two archived packages retain the actual model, drawing-to-physical-site
+assignment and lock plan. Their SHA-256 values are
+`10c938a3b2ee373d428d0e5f6a1729bdeb090c7865949b3cb99c55a01e487106`
+and `77c33d5da29a47e9c6253cf6a326d8575530f19e757dc5eca84df413263019eb`.
+Each read member is independently size/hash checked. The coordinate CIF has one
+model block and two component-definition blocks; the reader selects the explicit
+`cycle` block and retains `comp_A1C3T`/`comp_ATL` in the unchanged source. The
+initial single-block assumption refused before writing an audit and was corrected.
+
+**Observed input.** All 3,822 atoms belong to 186 sites on seven physical strands.
+The drawing supplies 87 within-arm pairs, 179 physical links and exactly six
+cross-arm links: A8→9, C8→9, E8→9, G10→11, G27→28 and G44→45. Their actual O3′–P
+distances are 1.606–1.610 Å. Each arm owns 62 sites, but atom inventories are
+1,275/1,275/1,272; they are not interchangeable unlabeled copies. All 15 declared
+locks match their full components (three A1C3T and twelve ATL). All six crossover
+endpoint residues are canonical. Seven physical 5′ hydroxyls and the construction's
+G51/G1 centre cut remain explicit; the experimental centre nick phase is unresolved.
+
+**Reusable machinery and boundary.** The current source and installed W391
+`PartitionedMotion`, phosphate scope, checkpoint reader and viewer files are
+byte-identical. Disjoint rigid cores with flexible connectors and analytic force
+pullback are available. Reference-length corrections preserve selected distances,
+not adjacent angles, cage stereochemistry or an original movement allowance.
+Whole-arm rigid motion cannot produce internal curvature. Canonical endpoint
+receiving does not qualify flexible locked-sugar interiors; conversely, distant
+locks do not make these six canonical endpoints chemically noncanonical.
+
+**Decision.** This is a useful future coupled-motion input, not an admitted
+motion request. Before a finite trial, the caller must specify the original
+physical movement mask/cap, preserve locked cages and adjoining geometry in the
+native chemical context, and select internal arm degrees of freedom if curvature
+is required. Ordinary adoption additionally needs the genuine refinement parent
+and existing W338 unselected REVIEW-child route. Do not borrow a cap from the
+canonical nine-pair or W400 experiments. Rowan's retrospective 69% transverse
+pair-midpoint discrepancy motivates a question; it does not prescribe a motion.
+The 421 comparison observations are previously inspected working reflections,
+not a Free-R set. No target coordinates or diffraction execution entered this audit.
+
+**UI audit.** The old W316 text in `gui.md` wrongly described the installed W319
+caller and W324 checked-history observation as missing. Current source and their
+retained installed/relocation evidence establish those capabilities; this update
+corrects the boundary without rerunning their panels or claiming browser review.
+The Campaign desk, lineage/selection distinction and preference states are already
+decided. Simon is not blocking implementation. The next human interaction check
+is concrete: compare two cuts of one child, identify the physical nick versus a
+representation seam, save/reopen a preference, and verify that current selection
+has not changed. W317's file-protocol refusal remains open evidence, not a reason
+to bypass browser controls. No new decision or action is required from Simon now.
+
+**Validation and delivery.** The private runner reads only explicit anchored
+archive members, verifies full identity/arm/lock/link coverage and installed owner
+bytes, and writes `NASolve:branch-artifacts/willow/w409-coupled-intake/intake.json`.
+The runner is `NASolve:branch-artifacts/willow/runners/w409_coupled_intake.py`.
+No native job, new model, production API/schema or ordinary behavior changes.
+The editable [branch timeline](figures/willow-pine-timeline.svg) is a narrative
+view of the maintained roadmap, not another status authority. Its source generator
+reads current milestone states and retains evidence links. The independent CIF atom-table read agrees on all 3,822 identities, six
+link distances and 15 component assignments. The rendered PNG was visually
+inspected; SVG retains 67 editable text labels. Validation commands were
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python scripts/audit_topostitch_roadmap.py --write`,
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -m pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py`
+(**8 passed**) and the same roadmap command with `--check` (**16 jobs**), using
+the existing Python 3.12.14 task environment. `git diff --check` passes.
+The last full-tested revision remains
+W337 `42a0d43f40ce24fef28c75f8625c34be8f08c5d4`.

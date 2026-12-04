@@ -16,29 +16,44 @@ the same backend operations that remain available from the CLI.
 
 ## Verified-child inspection integration boundary
 
-W316's installed compatibility audit exercises the existing verified-child
-comparison/review APIs against a genuine saved refinement child. The generic
-`nasolve-topostitch-view` command exposes ordinary cut comparison and preference
-reopening, but does not yet bind a run, parent preview and child-refresh digest.
-There is no deployed persistent-workbench caller of that verified composition.
+W319 delivers the installed `nasolve-topostitch-view` caller for a verified
+refined child: `--run`, `--parent-preview` and `--refresh-sha256` bind the saved
+lineage; optional `--compare` and `--preference` reopen exact alternatives and a
+saved note. The view distinguishes **Viewed**, **Current at creation** and
+**Parent**. It does not select a checkpoint or confer approval. Source and relocated
+installation were qualified on the same saved child; see [W319](topostitch-periodic.md#w319--reopen-cuts-of-the-refined-child-through-the-installed-command).
 
-The next proposed caller serves a scientist inspecting alternative cuts of one
-refined child. It should reuse `write_checkpoint_recut_view`, require explicit
-context and receipt bindings, show **viewed checkpoint** separately from **current
-checkpoint**, and reopen the exact saved review without selecting a model. Exit:
-one installed command reproduces that view after relocation and refuses stale
-context before writing. Keep actual adoption a separate existing checkpoint
-operation. No new registry or shell is required for this bounded step. The production
-caller is currently gated: Willow lacks Cedar's authenticated history reader and
-qualified image-policy owner. W316 qualifies their explicit installed interface;
-it does not authorize a weaker local reader, a user-local checkout dependency or
-an early branch merge.
+W324 adds authenticated read-only observation of supported checked histories
+(schemas 2–5). Motion/restart callers still require schema 2; inspection does not
+grant chemistry or execution authority. W337 subsequently qualified the shared
+main integration. These owners exist; do not build a second history reader.
+See [W324](topostitch-periodic.md#w324--observe-checked-history-without-admitting-motion)
+and [W337](topostitch-periodic.md#w337--qualify-published-main-and-older-refinement-readers).
 
-Shared-owner integration must preserve Willow's `ViewProfile.map_origin` and
-Cedar's `ViewProfile.preparation_attempt` as distinct concepts. The W316 smoke
-checks common model/map/dictionary fields only; it is not a merged-release test,
-Coot editing test or authenticated human review. See the
-[exact evidence](topostitch-periodic.md#w316--reopen-a-reviewed-cut-without-selecting-a-scientific-result).
+The persistent workbench and its complete edit/adopt/refine operation lifecycle
+remain unimplemented. Actual browser rotate/switch/download/reopen evidence also
+remains open: W317 stopped at the browser's local-file policy refusal. Installed
+replay checks are not human interaction evidence. Preserve `ViewProfile.map_origin`
+and `ViewProfile.preparation_attempt` as distinct concepts when composing owners.
+
+### Human input versus independent engineering
+
+The Campaign desk, scientific hierarchy, model lineage, progressive disclosure
+and separate viewed/current checkpoint are already agreed. No additional shell
+or styling decision is needed from Simon before engineering can proceed.
+Developers can connect the installed inspector to the shared workbench, expose
+receipt-backed states, and implement failure/re-entry behavior independently.
+
+The next useful human check is a specific task: open two cuts of the same refined
+child, distinguish its **physical nick** from an **ASU representation seam**, choose
+“prefer cut”, “keep original” or “needs revision”, save/reopen that exact preference,
+and confirm that the current model did not change. This is a future usability
+qualification, not a pending authorization or a request to perform it now.
+Ambiguous physical connectivity still needs construct intent from the scientist;
+a saved viewing preference cannot supply that chemistry. Automatic sticky-end
+repair and data-recovery adoption remain separate scientific gates.
+
+[W409 audit and illustrated integration timeline](topostitch-periodic.md#w409--bind-a-locked-duplex-assembly-to-existing-motion-owners).
 
 ## Why a GUI now
 
