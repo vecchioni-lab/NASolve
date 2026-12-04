@@ -22408,3 +22408,99 @@ No diffraction support, exhaustive packing/exclusion audit, hydrogen-aware
 clashscore or universal bend acceptance is claimed. Focused documentation checks
 are eight roadmap tests and the 16-job audit; no full-suite or installation repeat.
 The last full-suite pin remains `42a0d43f40ce24fef28c75f8625c34be8f08c5d4`.
+
+
+<a id="w402--distinguish-an-opposed-direction-from-a-motion-limit"></a>
+## W402 — distinguish an opposed direction from a motion limit
+
+**4 December 2026; saved-coordinate diagnostic, no native run.** W401's ordinary
+geometry trial preserves the real crossover but worsens both intended pairs.
+Before changing weights or allowing a larger window, ask whether the permitted
+coordinates even contain a locally improving direction and what opposes a simple
+pair correction. The original and refused states are both examined, with their
+own exact ordered native gradients. No nearby or stale force evaluation is used.
+
+**Prior work and method.** W335 already showed a projected native descent that
+worsened a specific sugar angle; W341 separated parameter-box restrictions from
+the physical atom limit. Those receipts are reviewed, not rerun. W402 binds the
+original W335 bond/angle derivative code; only its hardcoded 73-atom local array
+is generalized to the present 76 and its mixed-motion pullback is omitted for
+direct Cartesian coordinates. The installed `CoordinateMask` still owns the
+native held-site order and stage limit. Every arithmetic probe separately checks
+the original CIF's 2 Å displacement cap; fractional roundoff never resets it.
+
+All 89 captured origin-0 covalent bonds touching the mobile mask supply independent
+length constraints at both states. Normalized SVD rank is stable at relative
+thresholds 10⁻¹⁰ and 10⁻⁸, leaving 139 directions out of 228 Cartesian coordinates.
+Their measured lengths are retained only to first order as a diagnostic subset,
+not declared ideal chemistry or new native restraints. Five intended pair-distance
+derivatives remain independent in that subset. A minimum-norm direction decreases
+each pair's absolute distance error at equal rate; directions are normalized by
+collective Cartesian norm, not maximum atom motion or centroid displacement.
+
+Captured harmonic bond and angle residuals reproduce the saved native sums.
+Their analytic derivatives agree with independent scalar residual differences at
+10⁻⁵ and 5×10⁻⁶ Å to within 4.2×10⁻⁷ target units per collective displacement.
+The rest of the saved gradient remains a separately labelled residual: it includes
+nonbonded, torsion, chirality, planes and parallelities. It must not be described
+as a measured nonbonded-only force.
+
+| Local direction / contribution | Original state | Refused state |
+| --- | ---: | ---: |
+| Minimum-motion pair correction: five pair-bond target slope | −120.87 | −151.19 |
+| Same direction: all angle target slope | +143.11 | +146.74 |
+| Same direction: remaining native terms | −9.66 | +6.90 |
+| Same direction: total predicted target slope | +12.57 | +2.45 |
+| Alternative pair-improving direction: total predicted slope | −2508.17 | −31.69 |
+
+These are local geometry-target derivatives per unit collective Cartesian
+displacement, **not measured finite energy changes or diffraction statistics**.
+The largest opposing captured angle in the minimum-motion correction is
+D9 N3–G10 N1–G10 C2: initially 148.82°, against its 116.2° declared ideal.
+At the refused state it is 146.30°. Correct distance and correct donor/acceptor
+orientation need coordinated movement; distance-only arithmetic also incurs
+intra-ring and sugar-angle costs. It is not a usable repair on its own.
+
+**Independent discriminating control.** After observing the positive slopes,
+freeze a separate follow-up before calling that opposition unavoidable. Rebuild
+all 228 derivative columns by coordinate differences and form the bond projector
+through a direct Gram-system solve, independently of the analytic SVD construction.
+The minimum-norm direction and target contraction agree. Then combine it with
+unit native descent in the common nullspace of both the covalent lengths and all
+five pair distances, using predeclared equal weights and renormalizing. At both
+states the combined direction improves all five pair errors and predicts a lower
+native target. The five error slopes are approximately −0.370 Å per collective Å.
+Two tiny arithmetic probes preserve all held sites and the original cap; their
+maximum covalent-length drift is 3.2×10⁻¹² Å. They are numerical derivative probes,
+not exported molecular models or evidence of useful finite bond preservation.
+
+**Decision.** The current mask is not proven locally incapable, and the first
+ordinary failure does not justify enlarging it or strengthening pair weights.
+The least-motion distance correction is opposed, but another local route exists.
+Neither route proves all angles, base rings, sugar stereochemistry, packing or
+finite closure can be preserved. Next check an explicit physical base/backbone
+motion basis using existing partition owners, then any finite step must pass
+the original bounds and the complete chemical checks. No new native trajectory
+is launched from this derivative result.
+
+Local evidence is `NASolve:branch-artifacts/willow/w402-paired-force-readback/`:
+`criteria.json`, `analysis.json`, `summary.json`, `follow-up-control.json` and
+`cold-check.json`. The two private runners preserve the declared comparison and
+independent follow-up. `E_PAIRED_CROSSOVER_SAVED_FORCE_DIAGNOSTIC` binds all seven
+artifacts; W401 and W335 retain their own original receipts. Exact commands:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/linden-w391/relocated-installed /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w402_saved_forces.py prepare
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/linden-w391/relocated-installed /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w402_saved_forces.py audit
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/linden-w391/relocated-installed /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w402_cold_forces.py prepare
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/linden-w391/relocated-installed /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w402_cold_forces.py audit
+```
+
+Write-once receipts: 97 primary and 38 independent assertions pass, with zero
+new native calls, model files, weight/cap changes or automatic adoption. Eight
+roadmap tests, the 16-job audit and `git diff --check` pass; all seven artifact
+hashes/sizes verify. Only maintained documentation and hashes publish. Public
+runtime remains W391; no API/schema/migration or ordinary-refinement change.
+No installation/full-suite repeat; the last full-tested revision remains
+`42a0d43f40ce24fef28c75f8625c34be8f08c5d4`. W401's original/refused viewer remains
+the finite-model comparison; a second viewer would imply a model that was not made.

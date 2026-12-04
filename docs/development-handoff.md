@@ -61,33 +61,33 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W401 — a lower target, but a refused repair.** One geometry-only trial on
-W400's real crossover moves 76 atoms while 3,716 and six exterior anchors stay
-fixed. All 851 compiled pair/stack requests are active. The true G10→G11 link
-stays 1.633→1.628 Å, all 179 physical links and 558 sugar signs survive, and the
-largest movement is 0.979 Å within the original 2 Å allowance.
+**W402 — pair recovery has an available local direction, not yet a finite repair.**
+Saved W401 coordinates and full native gradients show that all five intended
+pair distances can improve while retaining mobile covalent lengths to first
+order. The simplest such direction raises the predicted target because angle
+costs oppose it. Another independently checked direction improves all five and
+predicts a lower target under the same mask. Neither enlarging the window nor
+changing pair weights is justified by the first failure alone.
+[Methods and limitations](topostitch-periodic.md#w402--distinguish-an-opposed-direction-from-a-motion-limit).
 
-Both intended pairs nevertheless worsen: D9 T N3···G10 A N1 grows 5.304→5.728 Å;
-the shortest B25 G/G11 C contact compresses 2.283→2.070 Å. G10 O5′–C5′ stretches
-1.559→1.702 Å. The native target falls 35,239→32,545 mainly through nonbonded
-relief. The original remains selected; returned coordinates are refused evidence.
-[Methods and two-model viewer](topostitch-periodic.md#w401--refuse-a-lower-target-that-worsens-both-pairs).
+W401 remains refused: its 76-mobile-atom native trial preserved the crossover and
+six anchored external links but worsened both pairs and G10 O5′–C5′. Original and
+returned coordinates remain immutable. [Two-model viewer and measurements](topostitch-periodic.md#w401--refuse-a-lower-target-that-worsens-both-pairs).
 
-**Next:** use these saved coordinates and gradients to determine which local
-forces and available motions oppose the requested pair-distance changes. Review
-the existing sugar-angle projection work first. Do not repeat the same trajectory,
-increase the envelope without cause, or strengthen restraints blindly. A short
-cross-arm link is not an ordinary duplex step. Rowan owns the separate nine-lock,
-AlphaFold and whole-crystal comparison. Experimental central-nick phase remains
-unresolved. No native job is active.
+**Next:** check a physically structured local motion using existing base/ring and
+backbone partition owners before another native trajectory. W402's infinitesimal
+bond-length constraints do not protect all angles/rings or prove finite recovery.
+Keep the original 2 Å cap, six exterior boundaries, actual scored frame and both
+saved states. No stronger weights, invented endpoint or extra native run follows
+automatically. Rowan owns separate locked/AlphaFold and whole-crystal work;
+experimental central-nick phase remains unresolved.
 
-W399 remains the complete-fixed-end canonical bend control: both distal joins
-1.607 Å and all 54 sugar signs retained; net 28.18° turn imposed by held ends.
-W401 is a different, real cross-arm context and does not invalidate that control.
-54 preparation, 52 native preflight, 60 observation and 32 cold assertions pass.
-ChimeraX 1.12 opens both 3,792-atom models and all seven actions headlessly;
-interactive rendering is not claimed. Eight roadmap tests and the 16-job audit
-pass; all 24 retained artifacts verify. Scientific payloads remain local.
+W402 passes 97 analytic/readback and 38 independent assertions without new native
+calls or coordinate files. Both states have 89 independent bond constraints and
+139 remaining Cartesian tangent directions. Eight roadmap tests and all 16 jobs
+pass; seven retained W402 artifacts verify. No native job is active.
+W399 remains the complete-fixed-end canonical bend control, with net 28.18° turn
+imposed by held ends. It addresses a different context from this real crossover.
 
 Public runtime remains W391. Scientific coordinates and private methods remain
 local; no API/schema/migration or ordinary-refinement change. Focused roadmap

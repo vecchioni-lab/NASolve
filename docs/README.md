@@ -12,6 +12,11 @@ to check support for a particular modification. [Chemistry capability table](cif
 
 ## What's current?
 
+- **W402 saved-force diagnosis:** pair distances have a locally improving direction
+  under the same movement mask; angle costs explain why the simplest correction
+  is opposed. Finite chemically sound recovery remains open.
+  [Projection controls](topostitch-periodic.md#w402--distinguish-an-opposed-direction-from-a-motion-limit).
+
 - **W401 paired-context refusal:** the backbone survives, but both intended pairs
   and an adjoining sugar bond worsen despite a lower total geometry target.
   Original/trial coordinates and a two-model viewer remain inspectable.

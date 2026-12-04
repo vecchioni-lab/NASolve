@@ -269,7 +269,8 @@
         "W398 qualifies one local recovery inside the W395 retained bend: six connector atoms repair a deliberately opened known A8\u2192A9 link from2.607 to1.606A while all357 context atoms stay fixed. Both sugar attachments and local phosphate angles recover. This is not new partner inference or coupled-junction closure.",
         "W399 binds a complete reference-supplied distal pair, not only two C1prime targets, and recovers the287-atom interior while76end atoms stay fixed. Both distal joins reach1.607A with adjoining native-angle readback; full source, partner, chemistry and movement-cap checks remain explicit. This is an isolated canonical geometry control, not design-derived or periodic assembly.",
         "W400 binds the real drawing-declared G10\u2192G11 crossover in the current P1 model without reapplying historical C3 images. Both paired contexts and all six exterior physical/stack obligations are retained; correct backbone length coexists with separated/compressed base-pair contacts. This is read-only identity/geometry intake, not an ordinary duplex step or movement permission.",
-        "W401 tests the actual four-residue crossover context under all compiled pair/stack forces. The bounded native trial retains the backbone and all sugar signs but worsens both pairs and an adjoining sugar bond. The lower total target cannot qualify recovery; the original and refused coordinates remain immutable."
+        "W401 tests the actual four-residue crossover context under all compiled pair/stack forces. The bounded native trial retains the backbone and all sugar signs but worsens both pairs and an adjoining sugar bond. The lower total target cannot qualify recovery; the original and refused coordinates remain immutable.",
+        "W402 finds first-order directions that improve all five intended contacts under the unchanged W401 mask and bond-length tangent, including a predicted downhill direction. A minimum-motion distance correction alone incurs opposing angle costs. This is a saved-force diagnostic, not finite chemical recovery or proof that the original scope is sufficient."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -277,7 +278,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "Use saved W401 source/trial and original masks to identify the local forces and allowed movements opposing the intended pair-distance changes. Reuse previous sugar-angle/gradient projection owners before proposing broader scope or changed weights. Do not repeat this trajectory, reset its original cap or accept on total target alone. Density/work-set support and coupled automatic adoption remain later gates.",
+      "next_action": "Before another native trajectory, test whether pair-improving directions remain available with explicit base/ring rigidity and complete adjoining sugar/phosphate geometry using existing partition owners. W402 proves only first-order bond tangency, not finite chemical feasibility. Retain W401 original and refused states, all six physical boundaries, actual scored coordinates and the original2A allowance. Do not infer a need to expand the window or change weights from one direction. Density/work-set qualification remains later.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -453,14 +454,15 @@
         "E_BENT_DUPLEX_LOCAL_JUNCTION_RECOVERY",
         "E_FULL_END_CONTEXT_BEND_RECOVERY",
         "E_DRAWING_CROSSOVER_CONTEXT_INTAKE",
-        "E_PAIRED_CROSSOVER_RECOVERY_REFUSAL"
+        "E_PAIRED_CROSSOVER_RECOVERY_REFUSAL",
+        "E_PAIRED_CROSSOVER_SAVED_FORCE_DIAGNOSTIC"
       ],
       "last_audit": {
         "date": "2026-12-04",
-        "human_update": 401,
+        "human_update": 402,
         "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
         "reviewer": "Linden, coordinated with Rowan",
-        "scope": "Real crossover context and one bounded native refusal; canonical bend controls remain valid within their original scope. No automatic recovery or diffraction admission."
+        "scope": "W401 refusal and W402 saved-gradient/tangent controls; next physical basis check before another native trajectory. No product or ordinary-refinement changes."
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -13952,6 +13954,59 @@
           "size": 891
         }
       ]
+    },
+    "E_PAIRED_CROSSOVER_SAVED_FORCE_DIAGNOSTIC": {
+      "kind": "Saved-gradient decomposition and independent local-direction control",
+      "date": "2026-12-04",
+      "human_update": 402,
+      "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
+      "reference": "docs/topostitch-periodic.md#w402--distinguish-an-opposed-direction-from-a-motion-limit",
+      "result": "Saved W401 coordinates/full gradients only. W335 bond/angle derivatives and existing CoordinateMask preserve the same 76 mobile / 3716 fixed scope. 89 independent mobile covalent-length differential constraints leave139 Cartesian tangent directions. Five pair distances can improve simultaneously. Minimum-norm correction raises predicted native target (+12.57/+2.45 initially/finally), with angle costs opposing distance improvement. A separately declared equal mixture with pair-neutral descent instead improves all five pair errors and predicts native descent (\u22122508/\u221231.69). 97 readback/analytic and38 independent checks; no fresh native forces or molecular candidate.",
+      "limitation": "First-order bond preservation and tiny arithmetic probes only; angles, base rings, full finite chemistry and convergence remain unqualified. Captured harmonic bond/angle sums replay, but remaining native gradient cannot be identified as nonbonded alone. No new repair policy, cap/weight change, diffraction, model or adoption.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w402-paired-force-readback/criteria.json",
+          "sha256": "b0d50dad5a6334b94847bbccdbd944fa21a4d0e4016e9523297ccd55b053dba3",
+          "size": 2195
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w402-paired-force-readback/analysis.json",
+          "sha256": "a403e0db23e03d5e980403bb36c9699a0ecfdf7c40be99d0d427c692fa313cd5",
+          "size": 118495
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w402-paired-force-readback/summary.json",
+          "sha256": "f8a958a5719e5d63e0ba13692af2b2028269d47f9173919bd0b6dba420680560",
+          "size": 3727
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w402-paired-force-readback/follow-up-control.json",
+          "sha256": "5f341bee69b87ff0193a4788882825bfad52152d02b02a6328edb6cbcdf32965",
+          "size": 1541
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w402-paired-force-readback/cold-check.json",
+          "sha256": "dc22651b670625aa9da4ca9e2cfc3b296e299b6d2322e711c9c56794e2084105",
+          "size": 19078
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w402_saved_forces.py",
+          "sha256": "db9a9615737b9471d4ba847beabb50c17ef2bf5a508c8a647a5964c499fb864a",
+          "size": 10635
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w402_cold_forces.py",
+          "sha256": "bc0cac3b97e204f41aee94acdf0b362dc80f26b36dd7107eb6787f4ed9bc2a8f",
+          "size": 6223
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -14227,8 +14282,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 401,
-    "next": 402,
+    "current": 402,
+    "next": 403,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -16444,6 +16499,12 @@
         "title": "Refuse a lower target that worsens both pairs",
         "state": "RECORDED",
         "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec"
+      },
+      {
+        "number": 402,
+        "title": "Distinguish an opposed direction from a motion limit",
+        "state": "RECORDED",
+        "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec"
       }
     ]
   },
@@ -16925,7 +16986,15 @@
         "status": "REFUSED_LOCAL_RECOVERY",
         "scope": "Frozen W400 canonical parent; all three original pair/stack policies, 76 mobile atoms and six fixed exterior anchors in original P1.",
         "decision": "All five pair contacts worsen despite lower native target; retain original.",
-        "remaining": "Use saved W401 source/trial and original masks to identify the local forces and allowed movements opposing the intended pair-distance changes. Reuse previous sugar-angle/gradient projection owners before proposing broader scope or changed weights. Do not repeat this trajectory, reset its original cap or accept on total target alone. Density/work-set support and coupled automatic adoption remain later gates."
+        "remaining": "Before another native trajectory, test whether pair-improving directions remain available with explicit base/ring rigidity and complete adjoining sugar/phosphate geometry using existing partition owners. W402 proves only first-order bond tangency, not finite chemical feasibility. Retain W401 original and refused states, all six physical boundaries, actual scored coordinates and the original2A allowance. Do not infer a need to expand the window or change weights from one direction. Density/work-set qualification remains later."
+      },
+      "paired_context_force_readback": {
+        "human_update": 402,
+        "evidence": "E_PAIRED_CROSSOVER_SAVED_FORCE_DIAGNOSTIC",
+        "reference": "docs/topostitch-periodic.md#w402--distinguish-an-opposed-direction-from-a-motion-limit",
+        "status": "LOCAL_DERIVATIVE_ONLY",
+        "decision": "Neither the first refused native attempt nor one opposed pair-correction direction proves a mask/cap obstruction. Geometry-aware direction and finite admission remain separate.",
+        "remaining": "Before another native trajectory, test whether pair-improving directions remain available with explicit base/ring rigidity and complete adjoining sugar/phosphate geometry using existing partition owners. W402 proves only first-order bond tangency, not finite chemical feasibility. Retain W401 original and refused states, all six physical boundaries, actual scored coordinates and the original2A allowance. Do not infer a need to expand the window or change weights from one direction. Density/work-set qualification remains later."
       }
     }
   }

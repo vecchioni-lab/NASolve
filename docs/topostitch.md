@@ -1063,9 +1063,17 @@ stay fixed. The true crossover stays near 1.63 Å, but all five intended pair
 contacts worsen, along with G10 sugar/phosphate geometry. The native target falls
 because nonbonded relief outweighs those costs. The trial is retained as refused
 evidence, not an accepted repair. This supplies a real control against selecting
-on aggregate target or backbone length alone. Next inspect the saved forces and
-admissible directions before changing scope or weights.
+on aggregate target or backbone length alone. W402 now diagnoses those saved forces before any change to scope or weights.
 [Methods and original/trial viewer](topostitch-periodic.md#w401--refuse-a-lower-target-that-worsens-both-pairs).
+**W402 separates local direction from finite repair.** Both saved states permit
+first-order shortening/lengthening toward all five declared pair targets while
+preserving covalent lengths to first order. A minimum-motion correction incurs
+angle costs; a different direction also predicts a lower native target. This
+does not preserve every angle or base ring, nor prove finite reachability. Next
+qualify the physical motion basis, rather than treating either a lower score or
+one failed direction as a reason to change restraints.
+[Saved-force evidence](topostitch-periodic.md#w402--distinguish-an-opposed-direction-from-a-motion-limit).
+
 
 Before execution, freeze the NAPrep inventory and MR Doctor placement receipts,
 then define the Pine assembly/identity contract and bounded scoring comparison.
