@@ -76,11 +76,19 @@ and P–O5′–C5′ reaches 146.1°. Four outer-reference exceptions resolve a
 appear (14 remain). Pair placement is held, not repaired by Phenix; the long T:A
 contact is still 5.26 Å. [Source, masks, methods and comparison](topostitch-periodic.md#w405--place-the-bases-and-hand-the-backbone-to-phenix).
 
-**Next:** inspect saved local contacts and holds to identify the competing force
-context before changing the motion or recovery mask. Retain the source and this
-trial; no repeated trajectory or weight changes merely to lower the total score.
-The W404 staged workflow remains: construction, technical entry, anchored recovery,
-then matched diffraction assessment. Rowan owns the separate whole-crystal work.
+**W406 — held neighbouring context explains the next test.** The actual saved
+nonbonded list reproduces all 35,678 final distances, including crystal images.
+The two shortest contacts touching mobile atoms are G10 against held C8; C8's
+declared partner B26 is also held. These collisions already existed in the parent.
+Their relief accompanies G10 strain, without proving exclusive force causality.
+[Contact audit](topostitch-periodic.md#w406--identify-the-held-neighbour-opposing-local-recovery).
+
+**Next:** a matched receiving-mask control from the identical W405 proposal,
+allowing the C8/B26 sugars/phosphates to accommodate while their base+C1 cores
+stay fixed. Qualify exact masks, original anchors/cap, native forces and new
+exterior obligations first. This tests bilateral accommodation, without changing
+weights or borrowing replacement coordinates. No new job has run for W406.
+Rowan owns the separate whole-crystal work.
 
 Public runtime remains W391. No API/schema/migration or ordinary-refinement
 change; scientific models and private consumers remain local. Native Phenix

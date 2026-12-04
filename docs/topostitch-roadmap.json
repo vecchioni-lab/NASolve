@@ -282,7 +282,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "Use the saved W405 coordinates, native contact output and existing force readers to determine which local contacts/holds trade backbone chemistry for packing. Keep the original source,34/42 split,six exterior endpoints and2A allowance explicit. Do not repeat the trajectory or change weights merely because the total score fell. A later anchor-release or context-expansion control needs a specific physical reason and matched recovery; diffraction adoption remains S06.",
+      "next_action": "Qualify a matched receiving-mask control from the same W405 proposed coordinates: allow C8/B26 sugar/phosphate accommodation with their base+C1 cores held, preserving the original anchors/cap, exact native definitions and new physical boundary obligations. One fixed-budget observation only if the mask and chemistry pass. Compare G10 bond/angles, close contacts, all joins, source sugar hands and held pair placement; no weaker weights or automatic adoption.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -462,14 +462,15 @@
         "E_PAIRED_CROSSOVER_SAVED_FORCE_DIAGNOSTIC",
         "E_RIGID_BASE_CROSSOVER_SCOPE",
         "E_REFERENCE_GUIDED_REFINEMENT_READINESS",
-        "E_ANCHORED_PAIR_REFINEMENT_HANDOFF"
+        "E_ANCHORED_PAIR_REFINEMENT_HANDOFF",
+        "E_FIXED_CONTEXT_PACKING_READBACK"
       ],
       "last_audit": {
         "date": "2026-12-04",
-        "human_update": 405,
+        "human_update": 406,
         "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
         "reviewer": "Linden, coordinated with Rowan",
-        "scope": "Source-bound anchored native handoff completes; local bond/angle strain remains despite preserved construction and lower total target. No scientific adoption or public runtime change."
+        "scope": "Saved native contact list identifies an inherited collision against held C8/B26 context. No new native trajectory; next mask comparison is distinct from widening the original cap."
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -14294,6 +14295,41 @@
           "size": 10492
         }
       ]
+    },
+    "E_FIXED_CONTEXT_PACKING_READBACK": {
+      "kind": "Read-only native contact/context audit",
+      "date": "2026-12-04",
+      "human_update": 406,
+      "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
+      "reference": "docs/topostitch-periodic.md#w406--identify-the-held-neighbour-opposing-local-recovery",
+      "result": "All35678 saved final native nonbonded distances, including2655 translated-image records, match direct coordinate reconstruction at printed precision.491 touch the34 native movers. The two shortest involve held C8 O5/OP2 against G10 O5/O4. Their original1.494/1.578A distances become1.855/1.875A after recovery. C8 is declared paired to held B26. The largest mobile native-vdw deficit is C8 P/G10 O4 at2.150A versus3.400A. Six-residue candidate context has two internal/eight exterior physical edges.",
+      "limitation": "Final neighbour list only, not an exact initial nonbonded replay. Geometric overlap rankings are not native force/energy decomposition or exclusive causality. No new native calls/models or movement permission from proximity. Original source and W405 trial unchanged.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w406-fixed-context-contacts/analysis.json",
+          "sha256": "1d9e65ea4a9bf13626fe92c7b445376f86d025793198b8783327c81bd854e8dd",
+          "size": 331479
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w406-fixed-context-contacts/cold-check.json",
+          "sha256": "ee6dd77dc91026b32273f56a9792ac1296edbdf115d193e02ccc748f7df6425d",
+          "size": 1139
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w406-fixed-context-contacts/summary.json",
+          "sha256": "222415a6176421a77469806b747d65f7bc4ef7b79db11339a31b86f245c7ac4f",
+          "size": 6824
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w406_saved_contacts.py",
+          "sha256": "ecbe73ecb28cd109d44df095b6ce097ff181df20b57719ca34d4d7c2c359a882",
+          "size": 8151
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -14569,8 +14605,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 405,
-    "next": 406,
+    "current": 406,
+    "next": 407,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -16810,6 +16846,12 @@
         "title": "Place the bases and hand the backbone to Phenix",
         "state": "RECORDED",
         "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec"
+      },
+      {
+        "number": 406,
+        "title": "Identify the held neighbour opposing local recovery",
+        "state": "RECORDED",
+        "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec"
       }
     ]
   },
@@ -17321,6 +17363,12 @@
         "reference": "docs/topostitch-periodic.md#w405--place-the-bases-and-hand-the-backbone-to-phenix",
         "status": "TECHNICAL_HANDOFF_WITH_GEOMETRY_TRADEOFF",
         "remaining": "Use the saved W405 coordinates, native contact output and existing force readers to determine which local contacts/holds trade backbone chemistry for packing. Keep the original source,34/42 split,six exterior endpoints and2A allowance explicit. Do not repeat the trajectory or change weights merely because the total score fell. A later anchor-release or context-expansion control needs a specific physical reason and matched recovery; diffraction adoption remains S06."
+      },
+      "fixed_context_contacts": {
+        "human_update": 406,
+        "evidence": "E_FIXED_CONTEXT_PACKING_READBACK",
+        "reference": "docs/topostitch-periodic.md#w406--identify-the-held-neighbour-opposing-local-recovery",
+        "remaining": "Qualify a matched receiving-mask control from the same W405 proposed coordinates: allow C8/B26 sugar/phosphate accommodation with their base+C1 cores held, preserving the original anchors/cap, exact native definitions and new physical boundary obligations. One fixed-budget observation only if the mask and chemistry pass. Compare G10 bond/angles, close contacts, all joins, source sugar hands and held pair placement; no weaker weights or automatic adoption."
       }
     }
   }

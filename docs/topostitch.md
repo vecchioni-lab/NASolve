@@ -72,6 +72,10 @@ This qualifies the technical handoff and its measurements, not clean chemical
 recovery or a public AutoRefine integration. The long T:A contact remains 5.26 Å.
 [Methods, original reference and actual mask](topostitch-periodic.md#w405--place-the-bases-and-hand-the-backbone-to-phenix).
 
+W406 traces the inherited collision to held C8, paired with B26. This supports a
+matched neighbouring-context accommodation test; proximity itself creates no
+new bond or movement authority. [Contact evidence](topostitch-periodic.md#w406--identify-the-held-neighbour-opposing-local-recovery).
+
 ## Purpose and ownership
 
 TopoStitch should help NASolve represent and repair designed periodic DNA:

@@ -12,6 +12,10 @@ to check support for a particular modification. [Chemistry capability table](cif
 
 ## What's current?
 
+- **W406 contact context:** the saved native contacts identify a held neighbouring
+  pair as a specific accommodation test; no trajectory was repeated.
+  [Readback and next scope](topostitch-periodic.md#w406--identify-the-held-neighbour-opposing-local-recovery).
+
 - **W405 anchored handoff:** a constructed pair placement enters existing Phenix
   recovery with its bases held. Strand connections survive; local packing improves
   at the expense of one sugar/phosphate region, so recovery remains incomplete.

@@ -22801,3 +22801,51 @@ Public runtime remains W391 (`6f910ed6083dd71ba7b2f19c372822e9c1aa85ec`).
 No public behavior, schema, dependency, portability or migration change.
 The last full-suite revision remains `42a0d43f40ce24fef28c75f8625c34be8f08c5d4`;
 this private consumer/documentation checkpoint does not repeat that suite.
+
+
+## W406 — Identify the held neighbour opposing local recovery
+
+**4 December 2026; read-only.** W396/W400 already own physical partner and
+competing endpoint identities; W402 owns the saved force projection. This step
+adds the actual W405 final nonbonded contacts and fixed-neighbour context.
+All 35,678 printed native contacts, including 2,655 translated images, reproduce
+from the stored scored coordinates and actual P1 cell within 0.000500 Å print
+rounding. Of these, 491 involve the 34 mobile atoms. No new force evaluation,
+model, reflection read or native trajectory was performed.
+
+The shortest mobile contacts are C8 O5′–G10 O5′ (original 1.494, proposed 1.517,
+returned 1.855 Å) and C8 OP2–G10 O4′ (1.578, 1.579, 1.875 Å). Native vdW distance
+is 3.040 Å for both. G10 moves mostly away from the held C8 atom during recovery,
+while its O5′–C5′ bond stretches. This is correlated accommodation, not proof of
+an exclusive causal force. The largest remaining geometric vdW deficit is the
+distinct C8 P–G10 O4′ contact: 2.150 Å against native 3.400 Å. The cold receipt
+clarifies the producer's loose word “worst”: the two highlighted contacts are
+the shortest, not the largest deficit or an energy ranking.
+
+The frozen drawing assembly and compiled restraints independently identify
+**C8:T paired with B26:A**. Both residues are wholly held in W405; their contacts
+remain 3.307 and 2.053 Å. Adding this paired context yields two internal physical
+edges (B25→26 and G10→11) and eight exterior obligations. An initial count of
+seven was rejected before producing output and corrected from the physical
+edge list. A close contact does not itself authorize motion, infer a nick or
+create a bond.
+
+**Next decision:** compare the same W405 starting coordinates under a narrowly
+expanded receiving mask, letting the neighbouring sugar/phosphate context
+accommodate while preserving the constructed base placement, original anchors
+and source cap. Exact additional atoms/holds and native chemistry must pass
+before one matched geometry observation. Do not weaken weights or start from
+the returned W405 trial. This is separate from Rowan's whole-crystal refinement.
+
+Source distances are evaluated on the **final** neighbour list; they are not an
+exact initial nonbonded-target reconstruction. Summed squared positive vdW
+overlaps rank contacts geometrically and are not native energies. No calibrated
+hard acceptance threshold is added. The current source/trial remain immutable.
+
+Local evidence: `NASolve:branch-artifacts/willow/w406-fixed-context-contacts/`,
+`analysis.json`, `summary.json`, `cold-check.json`; private producer
+`NASolve:branch-artifacts/willow/runners/w406_saved_contacts.py`. Primary53 and
+independent11 checks pass. Four artifact bindings are retained. Run with the
+same W405 pinned installed analysis environment; focused roadmap tests/audit
+are the W405 commands (8 tests/16 jobs), no full-suite repeat. Public runtime
+stays W391; no API, schema, ordinary behavior or migration change.
