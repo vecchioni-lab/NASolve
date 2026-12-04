@@ -9,7 +9,7 @@ owns the current code/validation edge, and cited evidence owns scientific claims
 A recut changes representation; a bend changes the physical structure. Neither
 operation authorizes a chemical nick or chemistry change.
 
-**Current update: W411 — Show declared protected spans without certifying a cut.** Next: W412.
+**Current update: W412 — Distinguish similar arms from the same physical scheme.** Next: W413.
 
 Use these numbers in human updates. Exact commits remain in the machine ledger;
 earlier history is not renumbered. An update number does not close a scientific gate.
@@ -18,7 +18,6 @@ earlier history is not renumbered. An update number does not close a scientific 
 
 | Update | Work | Record |
 | --- | --- | --- |
-| W402 | Distinguish an opposed direction from a motion limit | RECORDED |
 | W403 | Keep bases intact and check finite angle intervals | RECORDED |
 | W404 | Separate a refinable proposal from recovered geometry | RECORDED |
 | W405 | Place the bases and hand the backbone to Phenix | RECORDED |
@@ -28,6 +27,7 @@ earlier history is not renumbered. An update number does not close a scientific 
 | W409 | Bind a locked duplex assembly to existing motion owners | RECORDED |
 | W410 | Read a genuine parent and locate protected-cut owners | RECORDED |
 | W411 | Show declared protected spans without certifying a cut | RECORDED |
+| W412 | Distinguish similar arms from the same physical scheme | RECORDED |
 
 ## Finish lines
 
@@ -274,16 +274,17 @@ Avoid repetitive prompts while keeping inferred/borrowed connections tentative a
 
 Represent the observed periodic object independently of a tile hypothesis or PDB chain cut.
 
-**Delivered:** Logical registration and typed end/image observations exist; a complete recut-ready periodic molecular graph does not. W48 binds one declared discovery copy to a typed periodic graph, retaining missing/unknown/excluded scope and exact fundamental loop operators, including noncommuting screw/translation winding. W49 checks explicit representative-image relabeling with complete source replay, exact noncommuting edge transformation, root-loop conjugacy and inverse graph recovery. W52 composes the fresh registered graph, all-present atom observations and exact image transport into a source-bound in-memory whole-residue preview, preserving fixed context and checking graph-edge geometry. W56 freezes explicit image proposals with unchanged source/discovery/registration and anchored artifacts; full replay verifies derived observations after relocation. This is a durable review input, not editable chemical intent, a new ASU or graphical approval. W67 resolves explicitly declared directed representation-boundary partners through existing graph and schema-2 proposal owners. Strict endpoint/capacity/intent checks, exact images and winding survive replay; no partner inference, atom editing or native enforcement. W228independently reviews CedarC539 consuming the shared registered graph for a named source-frame phosphate continuation:36cold checks, exact mapped labels/operators and checkpoint evidence. Intended topology remains distinct from actually printed restraints; no force or recut qualification.
+**Delivered:** Logical registration and typed end/image observations exist; a complete recut-ready periodic molecular graph does not. W48 binds one declared discovery copy to a typed periodic graph, retaining missing/unknown/excluded scope and exact fundamental loop operators, including noncommuting screw/translation winding. W49 checks explicit representative-image relabeling with complete source replay, exact noncommuting edge transformation, root-loop conjugacy and inverse graph recovery. W52 composes the fresh registered graph, all-present atom observations and exact image transport into a source-bound in-memory whole-residue preview, preserving fixed context and checking graph-edge geometry. W56 freezes explicit image proposals with unchanged source/discovery/registration and anchored artifacts; full replay verifies derived observations after relocation. This is a durable review input, not editable chemical intent, a new ASU or graphical approval. W67 resolves explicitly declared directed representation-boundary partners through existing graph and schema-2 proposal owners. Strict endpoint/capacity/intent checks, exact images and winding survive replay; no partner inference, atom editing or native enforcement. W228independently reviews CedarC539 consuming the shared registered graph for a named source-frame phosphate continuation:36cold checks, exact mapped labels/operators and checkpoint evidence. Intended topology remains distinct from actually printed restraints; no force or recut qualification. W412 qualifies the existing identity/topology boundary on synthetic near-neighbours: routing, real-nick phase, protected span and label-only change remain distinguishable at their owning layers. This does not implement campaign reuse.
 
 **Closure audit:**
 
 - Retain covalent routes, pairing, stacking and symmetry correspondence as distinct edges, with true nicks, seams, junction passages and unknown coverage explicit.
 - Handle complete/partial copies, tile versus ASU multiplicity and repeat-phase/winding without forcing the design stoichiometry or zero translation around every cycle.
 - Future controls (P03–P05 and B08; planning only): mixed FANA/DNA crystals, including DNA metal pairs, and a design-only campaign from the 2026 asymmetric deck. Compare intact and protected-recut siblings from the same model; declare covalent crossovers and real nicks, and preserve the entire declared metal-bearing helix and its coordination context. PreMR may start canonical or retain a declared modification when it changes shape. Keep failed variants as siblings, with original observations and Free-R membership fixed. Depend on Cedar/Alder chemistry and Birch/PreMR preparation; no new native work, UI decision or W411 status change.
+- Before campaign reuse, compare explicit logical directed routes, pairing/register, physical ends and protected context after a declared site mapping; matching arm lengths or registration identity alone is insufficient. Do not use a raw periodic-edge hash as a protection check or full provenance-hash inequality as proof of physical incompatibility. W412 retains label-only, routing, nick and protected-span controls. Metal partner/coordination context needs its actual chemistry owner; absent context remains unresolved.
 
 **Next action:** 3LNA V51 external annotation-retention observation is complete: NOT RETAINED, with coordinates/thermal state and physical geometry preserved. Keep source-bound declared intent distinct from absent processed-file annotations; curator action and independent 5LNA return remain open. Stage 2 carries chosen intent through the existing recut preview. Schedule and ownership: docs/topostitch.md#coordinated-phosphate-recut-follow-up. Planning only; no immediate native rerun. Use the saved explicit representative packet for P02 before/after graphical inspection and persistent reviewed choices; retain incomplete whole-object identity and chemistry scope. Downstream independent-leg input/assembly gate is queued at docs/topostitch.md#independent-leg-assembly-handoff-planned; keep the current experiment unchanged.
-**Evidence:** [E_REGISTRATION](#e_registration), [E_SOFTWARE](#e_software), [E_DECLARED_GRAPH](#e_declared_graph), [E_GRAPH_RELABEL](#e_graph_relabel), [E_REGISTERED_RELABEL_PREVIEW](#e_registered_relabel_preview), [E_REPRESENTATIVE_BUNDLE](#e_representative_bundle), [E_EXPLICIT_CONTINUATIONS](#e_explicit_continuations), [E_REGISTERED_PHOSPHATE_READER](#e_registered_phosphate_reader), [E_PROCESSED_3LNA_V51_OBSERVATION](#e_processed_3lna_v51_observation), [E_ORDINARY_PARENT_AND_PROTECTED_CUT_INTAKE](#e_ordinary_parent_and_protected_cut_intake).
+**Evidence:** [E_REGISTRATION](#e_registration), [E_SOFTWARE](#e_software), [E_DECLARED_GRAPH](#e_declared_graph), [E_GRAPH_RELABEL](#e_graph_relabel), [E_REGISTERED_RELABEL_PREVIEW](#e_registered_relabel_preview), [E_REPRESENTATIVE_BUNDLE](#e_representative_bundle), [E_EXPLICIT_CONTINUATIONS](#e_explicit_continuations), [E_REGISTERED_PHOSPHATE_READER](#e_registered_phosphate_reader), [E_PROCESSED_3LNA_V51_OBSERVATION](#e_processed_3lna_v51_observation), [E_ORDINARY_PARENT_AND_PROTECTED_CUT_INTAKE](#e_ordinary_parent_and_protected_cut_intake), [E_CAMPAIGN_NEAR_NEIGHBOUR_BOUNDARIES](#e_campaign_near_neighbour_boundaries).
 **Last audit:** 2026-12-04, Linden, [W410](https://github.com/vecchioni-lab/NASolve/commit/6f910ed6083dd71ba7b2f19c372822e9c1aa85ec); Genuine canonical parent observed; protected-cut policy gaps explicit; no native or graphical qualification.
 
 <a id="p02"></a>
@@ -3195,6 +3196,13 @@ Actual canonical 5LNA refine-001 under manual-001/postmr reads through installed
 [Evidence contract](topostitch-periodic.md#w411--show-declared-protected-spans-without-certifying-a-cut) at [W411](https://github.com/vecchioni-lab/NASolve/commit/fb4dc9814a480748c98b50ad75232962e374db24).
 Existing protected node flags and physical routes now produce visible spans, amber atom outlines and focus controls. Route gaps, unassigned sites, missing coordinates and comparison resets retained. Two before-change regression failures; source and relocated-installed viewer panels each133 passes, expanded controller2 passes, smoke165+8 subtests;410 installed files exact.
 **Limit:** Display-only. No protected-interval planner, nearest-modification inference, physical cut clearance, schema change, model edit, selection or native run. JavaScript/DOM stand-in is not actual browser usability; P02/P05 remain partial.
+
+<a id="e_campaign_near_neighbour_boundaries"></a>
+### E_CAMPAIGN_NEAR_NEIGHBOUR_BOUNDARIES — Installed synthetic near-neighbour identity/topology audit
+
+[Evidence contract](topostitch-periodic.md#w412--distinguish-similar-arms-from-the-same-physical-scheme) at [W412](https://github.com/vecchioni-lab/NASolve/commit/fb4dc9814a480748c98b50ad75232962e374db24).
+Five cases retain 24 sites, three four-pair arms, 20 covalent edges and 12 pairs. Routing changes two edges; nick phase changes one. Protected eight-site surrogate keeps the edge graph but changes declared flags; coordinate rename preserves the logical graph. Exact replay and independent saved-file edge reconstruction pass; 28 files and four installed/current owners checked. Unknown coordination fields refused.
+**Limit:** Identity-only synthetic single-atom residues, not a physical molecule or metal chemistry. Existing registration and graph reports are descriptive, not cross-design reuse authority. Campaign applicability and typed coordination-context comparison remain planned. No runtime/schema/native changes.
 
 ## Deferred extensions, not hidden blockers
 

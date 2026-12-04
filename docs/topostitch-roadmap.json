@@ -1266,12 +1266,14 @@
         "W52 composes the fresh registered graph, all-present atom observations and exact image transport into a source-bound in-memory whole-residue preview, preserving fixed context and checking graph-edge geometry.",
         "W56 freezes explicit image proposals with unchanged source/discovery/registration and anchored artifacts; full replay verifies derived observations after relocation. This is a durable review input, not editable chemical intent, a new ASU or graphical approval.",
         "W67 resolves explicitly declared directed representation-boundary partners through existing graph and schema-2 proposal owners. Strict endpoint/capacity/intent checks, exact images and winding survive replay; no partner inference, atom editing or native enforcement.",
-        "W228independently reviews CedarC539 consuming the shared registered graph for a named source-frame phosphate continuation:36cold checks, exact mapped labels/operators and checkpoint evidence. Intended topology remains distinct from actually printed restraints; no force or recut qualification."
+        "W228independently reviews CedarC539 consuming the shared registered graph for a named source-frame phosphate continuation:36cold checks, exact mapped labels/operators and checkpoint evidence. Intended topology remains distinct from actually printed restraints; no force or recut qualification.",
+        "W412 qualifies the existing identity/topology boundary on synthetic near-neighbours: routing, real-nick phase, protected span and label-only change remain distinguishable at their owning layers. This does not implement campaign reuse."
       ],
       "acceptance": [
         "Retain covalent routes, pairing, stacking and symmetry correspondence as distinct edges, with true nicks, seams, junction passages and unknown coverage explicit.",
         "Handle complete/partial copies, tile versus ASU multiplicity and repeat-phase/winding without forcing the design stoichiometry or zero translation around every cycle.",
-        "Future controls (P03\u2013P05 and B08; planning only): mixed FANA/DNA crystals, including DNA metal pairs, and a design-only campaign from the 2026 asymmetric deck. Compare intact and protected-recut siblings from the same model; declare covalent crossovers and real nicks, and preserve the entire declared metal-bearing helix and its coordination context. PreMR may start canonical or retain a declared modification when it changes shape. Keep failed variants as siblings, with original observations and Free-R membership fixed. Depend on Cedar/Alder chemistry and Birch/PreMR preparation; no new native work, UI decision or W411 status change."
+        "Future controls (P03\u2013P05 and B08; planning only): mixed FANA/DNA crystals, including DNA metal pairs, and a design-only campaign from the 2026 asymmetric deck. Compare intact and protected-recut siblings from the same model; declare covalent crossovers and real nicks, and preserve the entire declared metal-bearing helix and its coordination context. PreMR may start canonical or retain a declared modification when it changes shape. Keep failed variants as siblings, with original observations and Free-R membership fixed. Depend on Cedar/Alder chemistry and Birch/PreMR preparation; no new native work, UI decision or W411 status change.",
+        "Before campaign reuse, compare explicit logical directed routes, pairing/register, physical ends and protected context after a declared site mapping; matching arm lengths or registration identity alone is insufficient. Do not use a raw periodic-edge hash as a protection check or full provenance-hash inequality as proof of physical incompatibility. W412 retains label-only, routing, nick and protected-span controls. Metal partner/coordination context needs its actual chemistry owner; absent context remains unresolved."
       ],
       "next_action": "3LNA V51 external annotation-retention observation is complete: NOT RETAINED, with coordinates/thermal state and physical geometry preserved. Keep source-bound declared intent distinct from absent processed-file annotations; curator action and independent 5LNA return remain open. Stage 2 carries chosen intent through the existing recut preview. Schedule and ownership: docs/topostitch.md#coordinated-phosphate-recut-follow-up. Planning only; no immediate native rerun. Use the saved explicit representative packet for P02 before/after graphical inspection and persistent reviewed choices; retain incomplete whole-object identity and chemistry scope. Downstream independent-leg input/assembly gate is queued at docs/topostitch.md#independent-leg-assembly-handoff-planned; keep the current experiment unchanged.",
       "evidence": [
@@ -1284,7 +1286,8 @@
         "E_EXPLICIT_CONTINUATIONS",
         "E_REGISTERED_PHOSPHATE_READER",
         "E_PROCESSED_3LNA_V51_OBSERVATION",
-        "E_ORDINARY_PARENT_AND_PROTECTED_CUT_INTAKE"
+        "E_ORDINARY_PARENT_AND_PROTECTED_CUT_INTAKE",
+        "E_CAMPAIGN_NEAR_NEIGHBOUR_BOUNDARIES"
       ],
       "last_audit": {
         "date": "2026-12-04",
@@ -14802,6 +14805,41 @@
           "size": 88722
         }
       ]
+    },
+    "E_CAMPAIGN_NEAR_NEIGHBOUR_BOUNDARIES": {
+      "kind": "Installed synthetic near-neighbour identity/topology audit",
+      "date": "2026-12-04",
+      "human_update": 412,
+      "code_commit": "fb4dc9814a480748c98b50ad75232962e374db24",
+      "reference": "docs/topostitch-periodic.md#w412--distinguish-similar-arms-from-the-same-physical-scheme",
+      "result": "Five cases retain 24 sites, three four-pair arms, 20 covalent edges and 12 pairs. Routing changes two edges; nick phase changes one. Protected eight-site surrogate keeps the edge graph but changes declared flags; coordinate rename preserves the logical graph. Exact replay and independent saved-file edge reconstruction pass; 28 files and four installed/current owners checked. Unknown coordination fields refused.",
+      "limitation": "Identity-only synthetic single-atom residues, not a physical molecule or metal chemistry. Existing registration and graph reports are descriptive, not cross-design reuse authority. Campaign applicability and typed coordination-context comparison remain planned. No runtime/schema/native changes.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w412_reuse_boundaries.py",
+          "sha256": "999814069df4941a842994f7b76445024f58146031709e9e0cfd44a7713a394e",
+          "size": 7458
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w412-reuse-boundaries/result.json",
+          "sha256": "1ed594387080b22b0c391591c5632f5ee9b97e9445777ce8711edfacf49ec4ce",
+          "size": 7041
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w412-reuse-boundaries/manifest.json",
+          "sha256": "9d0e66848d77d029af65af8cd2ab1cb7420d3395389bf2824a1029db6371203c",
+          "size": 2884
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w412-reuse-boundaries/cold-check.json",
+          "sha256": "94abe1361d0a607c20f5b388303c33f3cebb53a9dbbbd8a59c51fd1f5644ae50",
+          "size": 1245
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -15077,8 +15115,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 411,
-    "next": 412,
+    "current": 412,
+    "next": 413,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -17352,6 +17390,12 @@
       {
         "number": 411,
         "title": "Show declared protected spans without certifying a cut",
+        "state": "RECORDED",
+        "code_commit": "fb4dc9814a480748c98b50ad75232962e374db24"
+      },
+      {
+        "number": 412,
+        "title": "Distinguish similar arms from the same physical scheme",
         "state": "RECORDED",
         "code_commit": "fb4dc9814a480748c98b50ad75232962e374db24"
       }

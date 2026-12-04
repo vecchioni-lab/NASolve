@@ -23291,3 +23291,70 @@ explain the feature. P02/P05 remain partial. Next: receive a source-bound physic
 cut decision from the real planner before displaying a disallowed-cut verdict;
 continue the supported human comparison task without conflating inspection,
 preference, adoption and refinement.
+
+
+## W412 — Distinguish similar arms from the same physical scheme
+
+**Read-only campaign boundary, 4 December 2026.** Three arms of the same size
+are not enough to reuse a connection scheme. This control exercises the existing
+installed registration, end-discovery and periodic-graph readers, without adding
+a transfer engine. Prior work is the [campaign contract](topostitch.md#campaign-local-memory-and-transfer),
+W48's typed graph, W67's explicit physical continuations and W411's protected-span
+display. The gap is a recipient applicability decision that composes these facts
+and the relevant chemistry authority.
+
+All five synthetic cases have the same 24 canonical logical sites, three ordered
+four-pair arms, 20 directed covalent edges and 12 pairs. They use arbitrary
+single-atom residues: **no chemically valid molecule, geometry result or metal
+qualification is claimed**. The identical baseline is the positive control.
+
+| Change from baseline | Existing observation | Reuse implication |
+| --- | --- | --- |
+| Centre route A→C→E becomes A→E→C | Two old covalent edges replaced by two different edges; registration identity still matches | Arm lengths and sequence inventory do not specify routing |
+| Centre route begins at C instead of A | A4→C1 removed; E4→A1 added; physical ends move | A real nick is part of the scheme, even with unchanged arm sizes |
+| Declare all eight sites of arm A/B protected | Raw edge graph unchanged; protected node flags and full bound report change | Compare protected context separately from connection topology |
+| Rename all coordinate chains and residue numbers | Same logical graph and coordinates; registration reports a different coordinate realization | Coordinate labels alone do not define a different molecule |
+
+The protected case is a **flag surrogate**, with no metal atoms. The discovery
+schema refuses an undeclared `coordination_edges` field; the typed graph has
+covalent backbone, pairing, stacking and symmetry-correspondence edges, but no
+metal coordination type. The experiment does not supply a chemical adapter or
+certify a protected metal helix. Neither identical registration nor graph hashes
+authorize transfer. Full report hashes bind exact inputs and provenance; a changed
+hash can arise solely from representation and is not a physical incompatibility
+verdict. Existing reports correctly retain `runtime_authority: false` and no
+scientific acceptance decision.
+
+**Methods and evidence.** Private runner
+`NASolve:branch-artifacts/willow/runners/w412_reuse_boundaries.py` creates the
+five cases from a hashed synthetic logical target, calls the installed owners,
+checks each expected distinction, and retains the unsupported-field refusal.
+It repeats the exact baseline and checks source models remain unchanged. A
+separate standard-library readback reconstructs all covalent edges from the
+saved strand routes and pairing edges from the declarations, checks all 28
+manifested files, and confirms all four installed owner files equal current
+Willow source. Coordinate fields are identical after the label-only change;
+the other variants retain byte-identical models. The compact result, manifest
+and cold readback are under
+`NASolve:branch-artifacts/willow/w412-reuse-boundaries/`; exact anchored hashes
+are in the roadmap evidence record. Generated files remain private and ignored.
+
+Execution used Python 3.12.14 and the previously qualified W411 installation:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH="$W411_INSTALLED:$DEPENDENCY_SITE" "$TEST_PYTHON" "$NASOLVE/branch-artifacts/willow/runners/w412_reuse_boundaries.py" --out "$NEW_AUDIT_DIRECTORY"
+```
+
+`NEW_AUDIT_DIRECTORY` must not exist. No Phenix/Coot run, native comparison,
+geometry optimization, new package API/schema, migration or model selection.
+Documentation validation: `scripts/audit_topostitch_roadmap.py --write` and
+`--check` pass all 16 jobs; `tests/test_topostitch_roadmap.py` passes all 8 tests;
+`git diff --check` passes. All Python checks used
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src`. The W411 package qualification and
+W337 full-suite pin are unchanged.
+
+**Next gate.** Bind an actual donor and recipient to explicit logical mappings,
+then compose routing/nick/register/protection checks with the true chemistry
+owner. Keep unknown coordination or incomplete scope unresolved and preserve
+both successful and refused alternatives. P01 remains partial; Rowan owns the
+independent Birch placement adapter and native grouped-bond observations.

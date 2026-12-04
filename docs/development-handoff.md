@@ -61,6 +61,14 @@ additional current queues.
 
 ## Next bounded checkpoint
 
+**W412 — campaign reuse boundary checked, no transfer engine added.** The installed
+readers distinguish changed routing and real-nick phase despite identical arm
+sizes/registered identity. Protection changes the bound context, not the raw edge
+graph; coordinate renaming preserves logical topology. Five synthetic cases,
+exact replay and independent reconstruction of saved edges pass. Metal context
+remains an explicit missing owner input. [Evidence and next gate](topostitch-periodic.md#w412--distinguish-similar-arms-from-the-same-physical-scheme).
+No runtime, schema or native change; P01 stays partial.
+
 **W411 — protected spans are visible in the installed inspector.** The existing
 representative/child-cut view now lists protected spans in physical route order,
 marks their atoms in amber and offers focus controls. Missing coordinates and

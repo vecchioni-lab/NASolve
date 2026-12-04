@@ -2189,6 +2189,13 @@ B09 geotest, B10 sticky enforcement and symmetry-phosphate chemistry remain open
 
 ## Campaign-local memory and transfer
 
+**W412 owner audit:** existing readers preserve distinctions between directed
+strand routes, real-nick positions, protected spans and coordinate-label changes.
+The [synthetic near-neighbour control](topostitch-periodic.md#w412--distinguish-similar-arms-from-the-same-physical-scheme)
+shows why equal arm sizes, registration identity or raw graph hashes cannot alone
+approve reuse. Full provenance hashes are not physical-equivalence tests either.
+Campaign applicability and metal coordination-context comparison remain planned.
+
 Campaign memory is useful even with an excellent finder: it retains design
 intent, expensive search outcomes, ambiguity, negative results and provenance.
 It is a cache of hypotheses and evidence, not a new source of experimental truth.
