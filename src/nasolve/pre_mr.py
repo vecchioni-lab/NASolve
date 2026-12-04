@@ -42,6 +42,13 @@ def add_pre_mr_parser(subparsers):
                       help="measure every crossover in finite three-arm crystal images for a repeat search")
     pose.add_argument("--project-arm", type=Path, metavar="NEW.pdb",
                       help="write the complete source arm in the crystal frame of its scored duplex core")
+    expand = actions.add_parser("expand-repeat", help="write the physical strands in one measured three-arm orbit")
+    expand.add_argument("packet", type=Path)
+    expand.add_argument("--run", type=int, required=True, help="numbered native search")
+    expand.add_argument("--rank", type=int, required=True, help="written placement to expand")
+    expand.add_argument("--generator", required=True, help="full crystal operator from pose --repeat-orbits")
+    expand.add_argument("--observed-mtz", type=Path, help="also verify the original work and Free R assignments")
+    expand.add_argument("--out", type=Path, required=True, help="new directory for the inspection mmCIF and report")
     handoff = actions.add_parser("handoff", help="take a chosen whole-model rank into a fresh ordinary AutoMR run")
     handoff.add_argument("packet", type=Path)
     handoff.add_argument("--run", type=int, required=True, help="numbered PreMR search")
@@ -556,6 +563,16 @@ def pre_mr_command(args) -> int:
             report = json.loads((run / "report.json").read_bytes())
             print(f"{report['message']} {report['status']}. Ordinary run: {run}")
             return phaser_exit_code(report["status"])
+        if args.pre_mr_action == "expand-repeat":
+            from .pre_mr_assembly import expand_repeat
+
+            assembly = expand_repeat(args.packet, args.run, args.rank, args.generator, args.out,
+                                     observed_mtz=args.observed_mtz)
+            gaps = [link["distance_A"] for link in assembly["crossovers"]]
+            print(f"Expanded {len(assembly['strands'])} physical strands for inspection. "
+                  f"{len(gaps)} crossover O3′–P distances span {min(gaps):.2f}–{max(gaps):.2f} Å. "
+                  f"Coordinates and report: {args.out}")
+            return 0
         if args.pre_mr_action == "pose":
             from .pre_mr_pose import check_pose_destination, read_pose, report_bytes, write_new_outputs
 
@@ -590,9 +607,13 @@ def pre_mr_command(args) -> int:
                 print("Unplaced search bodies: " + ", ".join(result["unplaced_bodies"]))
             if args.repeat_orbits:
                 orbit = result["repeat_orbits"]
-                distance = orbit["by_operation"][0]["maximum_A"]
-                print(f"  Closest finite triangle: longest of {len(orbit['edges'])} crossover distances "
-                      f"is {distance:.2f} Å.")
+                for option in orbit["by_operation"]:
+                    gaps = option["distances_A"]
+                    print(f"  Generator {option['generator']}: {len(gaps)} crossover O3′–P distances "
+                          f"span {min(gaps):.2f}–{max(gaps):.2f} Å.")
+                    if option["tied_generators"]:
+                        print("  Other generators with the same longest distance: "
+                              + ", ".join(option["tied_generators"]))
                 if orbit["coordinate_basis"] == "rigid_projection_from_scored_core":
                     print("  The crossover measurements use the complete parent arm projected from the scored core.")
             if args.project_arm is not None:

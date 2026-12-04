@@ -1,6 +1,7 @@
 """Exact finite threefold crystal images for a repeat chosen from a molecular design."""
 from __future__ import annotations
 
+from contextlib import contextmanager
 from itertools import product
 import math
 
@@ -177,6 +178,13 @@ def _phosphate_geometry(model, expected_hash, orbit, endpoints):
 
 def measure_repeat_orbits(packet, pose):
     """Read all declared inter-arm O3′–P contacts in the verified rank's written crystal frame."""
+    with measured_repeat_arm(packet, pose) as (_, _, orbits):
+        return orbits
+
+
+@contextmanager
+def measured_repeat_arm(packet, pose):
+    """Expose the exact full-arm coordinates for as long as their orbit measurements are in use."""
     from pathlib import Path
     from tempfile import TemporaryDirectory
 
@@ -198,13 +206,14 @@ def measure_repeat_orbits(packet, pose):
         with TemporaryDirectory(prefix="nasolve-projected-arm-") as directory:
             model = Path(directory).resolve(strict=True) / "projection.pdb"
             model.write_bytes(raw)
-            return {**_measure_coordinates(model, info["model_sha256"], repeat, pose),
-                    "coordinate_basis": info["coordinate_basis"], "projection": info}
+            yield model, repeat, {**_measure_coordinates(model, info["model_sha256"], repeat, pose),
+                                  "coordinate_basis": info["coordinate_basis"], "projection": info}
+        return
     model = resolve_artifact_path(pose["model"], packet)
     if model is None:
         raise ValueError("The original placed coordinates are unavailable.")
-    return {**_measure_coordinates(model, pose["model"]["sha256"], repeat, pose),
-            "coordinate_basis": "written_phaser_model"}
+    yield model, repeat, {**_measure_coordinates(model, pose["model"]["sha256"], repeat, pose),
+                          "coordinate_basis": "written_phaser_model"}
 
 
 def _measure_coordinates(model, expected_hash, repeat, pose):

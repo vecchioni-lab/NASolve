@@ -13,12 +13,12 @@
       "readouts": ["strand routing and physical ends", "crossover phosphodiesters and stacking", "sugar handedness", "placement and refinement on matching diffraction data"]
     },
     "design_driven_triangle_slicing": {
-      "state": "representative_and_paired_core_search_implemented_canonical_working_data_control_observed_locked_recovery_open",
+      "state": "repeat_and_finite_molecule_export_implemented_locked_refinements_observed",
       "plan": "docs/campaign-model-roadmap.md#design-first-triangle-search-bodies-and-the-locked-3t17-control",
       "source": "Design strands, pair register, physical ends and modification card before crystal setting",
       "checked": ["Seven-strand threefold design and physical-centre site map", "Explicit one-repeat ASU composition and work-only Phaser search", "One finite generator for every crossover and adjoining phosphate angles", "Template neighbors that cross physical strands or the single nick"],
-      "experimental_observation": "An explicitly connected canonical triangle retained six strand crossings in a Phenix working-data refinement. A primitive computational cell preserved the full physical strands and the single conventional centre nick. Equivalent observations stayed in the same original R3 working group. Returned structures were measured in R3. The representative refined arm could be relocated in an unrestricted search on the same working observations. A phosphate-held geometry repair retains that working-data placement. Geometry-only recovery closed its six crossover phosphates after the actual Phaser arm was re-expanded on all seven strands. Transfer of the frozen canonical arm to independent 5LNA data left all three written ranks disconnected. Free R sets were excluded.",
-      "next": "Assess remaining sticky-end contacts, internal clashes and lattice placement before locked-site mutation. Compare the ordinary Cedar coordinate-start control and eventually evaluate the locked model on the untouched original Free R set.",
+      "experimental_observation": "Nine locks in the drawing-built 3LNA model survived one matched working-data refinement. The frozen drawing-assigned AlphaFold arm transferred to separate 5LNA work data. All fifteen locks and six crossover phosphates survived refinement. The 5LNA candidate is 1.20 Å from the submitted structure over 186 sugars; its original Free R is 0.2822 and the matched canonical model scores 0.2706. Earlier straight-arm controls left open crossovers at every written rank.",
+      "next": "Improve off-site pairing in the drawing-built 3LNA seed and test a duplex-only 5LNA search. Cedar owns the separate unmodified-coordinate-start control. Ordinary whole-target refinement requires an explicit qualified handoff.",
       "controls": ["2T7 / 8D93 equivalent centre-nick registers", "9Y3B distinct end interfaces", "3T17 paper drawing and mutation card through ideal duplex fragments to refined 3LNA, then 5LNA"],
       "design_to_solution": {"owner": "NAPrep and NASolve PreMR", "start": "paper drawing, verified target sequences, mutation card and ideal duplexes", "placement": "MR using the original working reflections, with Pine slicing or assembly as needed", "finish": "refined locked structure assessed against local maps, target geometry and original withheld reflections", "deposited_target_coordinates": "final retrospective comparison only"},
       "coordinate_start_control": {"owner": "Cedar Q11", "start": "unmodified 3T17 coordinates from 8SJR plus target sequence and mutation card", "finish": "locked-site construction and survival after refinement on the target data"},
@@ -79,6 +79,13 @@
       "argv": ["nasolve", "premr", "pose", "repeat-trial", "--run", "1", "--rank", "1", "--repeat-orbits", "--out", "crossings-rank-1.json"],
       "result": "Measures every drawn O3′–P crossover and its phosphate geometry in one finite set of three crystal images. Records close template neighbors from different strands or across the centre nick.",
       "guide": "docs/pre-mr-models.md#follow-the-strands-across-three-crystal-images"
+    },
+    "pre_mr_expand_repeat": {
+      "mode": "inspection",
+      "availability": "Birch development branch",
+      "argv": ["nasolve", "premr", "expand-repeat", "repeat-trial", "--run", "1", "--rank", "1", "--generator=-y,x-y,z", "--out", "inspected-triangle"],
+      "result": "Writes molecule.cif and assembly.json for one measured finite generator. Preserves the declared canonical strand sequences, 5′ hydroxyls and measured crossover distances; the inspection model has no assigned crystal lattice.",
+      "guide": "docs/pre-mr-models.md#inspect-one-placed-repeat-as-a-physical-molecule"
     },
     "pre_mr_original_flags": {
       "mode": "preparation",

@@ -9,6 +9,7 @@ On the [Birch development branch](https://github.com/vecchioni-lab/NASolve/tree/
 | A sequence and an experimental pairing design | Read the drawing with `naprep pairs`, compare its strands with `premr layout`, and build a reusable library with `premr parts`. A manually reviewed layout also works. |
 | A measured neighbour with the same strand paths | Use `premr scaffold` to trim measured spans to the physical strands and resequence them, then `premr prepare --scaffold`. |
 | A triangle whose three arms have the same sequence and drawn pair register | Use `premr repeat` to choose one duplex from the parts library. When one repeat accounts for the asymmetric unit, pass its report to `prepare --asu-repeat`. |
+| A placed repeat to inspect as a whole molecule | Run `premr pose --repeat-orbits`, choose a listed generator, and use `premr expand-repeat` to write the physical strands. |
 | A duplex with a well-defined middle and uncertain junctions | Add `--paired-core FIRST LAST` to a single-arm search. Inspect where that placement would carry the rest of the original arm with `pose --project-arm`. |
 | An existing search PDB | Supply `--model MODEL.pdb` and `--target-sequences TARGET.txt`. Repeat `--model` only for bodies to place together. |
 | Several competing hypotheses | Make a separate packet for each using the same work reflections and complete target. This preserves each candidate and its search order. |
@@ -57,6 +58,20 @@ For each threefold operation in the measured setting, PreMR tries the same rotat
 The phosphate reader measures the six angles about phosphorus and two flanking sugar angles in that same image. It records which phosphate oxygens are present. Missing measurements carry reasons. These are coordinate observations. A separate native refinement is needed to establish which bonds and angles Phenix actually restrained. The report also lists apparent neighbors from the straight duplex template where an O3′ and a P belong to different strands or lie across the one real centre nick.
 
 In the 3T17 drawing control, Coot built three arms from the strand list and the 87 drawn pairs. Phaser searched one 62-nucleotide repeat against the experimental working reflections. All three ideal-arm placements left open crossovers. A separately frozen comparison with the historical measured structure recovered the six correct links in one common set of crystal images. A close O3′–P distance by itself was insufficient to validate a constructed junction. The next step is to construct the competing backbone paths and examine neighboring atoms before handing a joined model to refinement. [Drawing-to-locked-model benchmark](campaign-model-roadmap.md#design-first-triangle-search-bodies-and-the-locked-3t17-control).
+
+### Inspect one placed repeat as a physical molecule
+
+Use the run, rank and full generator printed by `pose --repeat-orbits`. Different generators for the same rank can put the intended partners tens of ångströms apart. The following operator is an example.
+
+```sh
+nasolve premr expand-repeat repeat-trial --run 1 --rank 1 --generator='-y,x-y,z' --out inspected-triangle
+```
+
+Open `inspected-triangle/molecule.cif` in ChimeraX. It contains one complete canonical molecule in the Cartesian axes of the placement. Each strand follows its 5′→3′ design sequence. Applying a single crystal operation twice creates the second and third arms, including the specified lattice translations. The sequence map assigns each resulting atom to its physical chain and residue. At a declared 5′ hydroxyl, the exporter drops a copied internal P/OP1/OP2 group and records the removal. If an internal residue needs phosphate atoms missing from the source, choose another representative or build that chemistry separately.
+
+`assembly.json` records every adjacent O3′–P distance measured from the exported coordinates, the inter-arm crossings, the declared centre ends and the three images. Coordinates keep the occupancies and displacement parameters of the source arm. For a core-only search, the report names the scored core and the projected parent. The crystallographic cell and setting describe the representative and are recorded in the JSON. The whole-molecule mmCIF is for structural inspection. It has no assigned crystal lattice. Use the original packet to assess diffraction.
+
+The model reference is relative to the output directory. Source references are relative to the supplied search packet, with checksums for replay after relocation. A second export requires a new directory. The operation preserves short contacts and large gaps at their measured distances. Covalent repair, lattice completion, modified-residue construction and diffraction refinement each require their own evidence.
 
 ### Search just the paired middle of a duplex
 

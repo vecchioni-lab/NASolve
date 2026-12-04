@@ -8,6 +8,8 @@ repository history.
 
 ## [Unreleased]
 
+- On Birch, `nasolve premr expand-repeat` writes one chosen finite triangle placement as an inspection mmCIF with the design's physical strands and 5′ ends. Its companion report traces the source rank and measures every intended backbone link in the written coordinates. `pose --repeat-orbits` prints the generator and the full range of crossover distances for each choice.
+
 - PreMR recognises the explicit single-solution footer from Phaser 2.9.0. A search with one unnumbered native model and map can be verified as rank 1. Reopening an older run can recover its placement directly from the original evidence and reports the earlier verdict.
 
 - On Birch, `nasolve premr parts --naprep-handoff` and `--parent-pdb` extract duplex search models from a complete canonical DNA parent. The drawing distinguishes identical sequence copies, reports ambiguous assignments and permits explicit `--strand-copy` choices. Parent-derived libraries retain their input coordinates and can be verified after relocation. Earlier Coot-built libraries remain usable.
