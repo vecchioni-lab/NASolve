@@ -73,6 +73,21 @@
       "result": "Supplies one verified arm as the ASU scattering hypothesis in a setting compatible with a finite threefold molecule. The test flag shown is an example.",
       "guide": "docs/pre-mr-models.md#choose-a-repeat-from-the-drawing"
     },
+    "pre_mr_protected_slice": {
+      "mode": "construction",
+      "availability": "Birch development branch",
+      "argv": ["nasolve", "premr", "slice", "--parts", "PARTS", "--centre", "G", "--mutation-card", "physical.txt", "--out", "duplex"],
+      "result": "Writes one canonical AutoMR body and its complete correspondence to the three physical repeats. An optional crossover cut needs shared source coordinates and clear flanks and partners. A declared whole duplex can stay intact.",
+      "guide": "docs/pre-mr-models.md#use-a-duplex-or-a-protected-crossover-slice-in-ordinary-automr"
+    },
+    "pre_mr_placed_junctions": {
+      "mode": "inspection",
+      "availability": "Birch development branch",
+      "argv": ["nasolve", "premr", "junctions", "--slice", "duplex", "--parts", "PARTS", "--mutation-card", "physical.txt", "--automr-run", "DATASET/AutoMR/run_001", "--work-mtz", "work.mtz", "--out", "images"],
+      "result": "Verifies the actual ordinary Phaser placement, work amplitudes and drawn strand register. A chosen finite operator can produce Pine registrations for fully repeated measurable continuations. Native bond forces require separate qualification.",
+      "guide": "docs/pre-mr-models.md#use-a-duplex-or-a-protected-crossover-slice-in-ordinary-automr"
+    },
+
     "pre_mr_repeat_crossings": {
       "mode": "inspection",
       "availability": "Birch development branch",

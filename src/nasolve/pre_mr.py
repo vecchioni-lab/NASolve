@@ -89,6 +89,26 @@ def add_pre_mr_parser(subparsers):
     repeat.add_argument("--centre", required=True, help="the one physical strand spanning all three arms")
     repeat.add_argument("--body", help="representative arm (default prefers an arm internal to the centre strand)")
     repeat.add_argument("--out", type=Path, required=True, help="new design-repeat JSON, independent of crystal setting")
+    cut = actions.add_parser("slice", help="write one intact duplex or a protected crossover slice for AutoMR")
+    cut.add_argument("--parts", type=Path, required=True, help="checked drawing-defined parts library")
+    cut.add_argument("--centre", required=True, help="physical strand spanning the three arms")
+    cut.add_argument("--body", help="representative duplex for the default search")
+    cut.add_argument("--junction", metavar="AUTO_OR_CHAIN:POSITION",
+                     help="try auto or retain the physical crossover after the named site")
+    cut.add_argument("--after-slot", type=int, help="explicit cut after this one-based duplex template slot")
+    cut.add_argument("--mutation-card", type=Path, help="NASolve input card in physical drawing numbering")
+    cut.add_argument("--protect-site", action="append", default=[], metavar="CHAIN:POSITION")
+    cut.add_argument("--keep-duplex", action="append", default=[], metavar="AXIS",
+                     help="keep this whole physical duplex together, for example a metal-bearing helix")
+    cut.add_argument("--out", type=Path, required=True, help="new folder for the model, AutoMR card and physical site map")
+    joints = actions.add_parser("junctions", help="trace drawn strand connections through a single ordinary Phaser placement")
+    joints.add_argument("--slice", type=Path, required=True, help="original premr slice folder")
+    joints.add_argument("--parts", type=Path, required=True, help="reviewed source parts used for that slice")
+    joints.add_argument("--mutation-card", type=Path, help="original physical card if supplied to slice")
+    joints.add_argument("--automr-run", type=Path, required=True, help="numbered ordinary AutoMR run for this slice")
+    joints.add_argument("--work-mtz", type=Path, required=True, help="original merged working amplitude/sigma MTZ used in that search")
+    joints.add_argument("--generator", help="one full operator from the measured finite images, including its lattice shift")
+    joints.add_argument("--out", type=Path, required=True, help="new directory for measurements and any declared Pine continuations")
     scaffold = actions.add_parser("scaffold", help="trim and resequence one measured DNA span per physical strand")
     scaffold.add_argument("--target-sequences", type=Path, required=True)
     scaffold.add_argument("--template", type=Path, required=True, help="coordinate mmCIF, optionally gzip-compressed")
@@ -543,6 +563,28 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
 
 def pre_mr_command(args) -> int:
     try:
+        if args.pre_mr_action == "junctions":
+            from .pre_mr_junctions import inspect_junctions
+
+            result = inspect_junctions(args.slice, args.parts, args.automr_run, args.work_mtz, args.out,
+                                       mutation_card=args.mutation_card, generator=args.generator)
+            print(f"Measured {len(result['images']['by_operation'])} finite crystal-image alternatives. {args.out / 'junctions.json'}")
+            if args.generator:
+                print(f"Registered {len(result['complete_continuations'])} repeating phosphodiesters for review.")
+                distances = [edge["distance_A"] for edge in result["physical_seams"] if edge["distance_A"] is not None]
+                if distances:
+                    print(f"Measured O3′–P distances across the chosen seams span {min(distances):.2f}–{max(distances):.2f} Å.")
+            return 0
+        if args.pre_mr_action == "slice":
+            from .pre_mr_slice import build_slice
+
+            result = build_slice(args.parts, args.centre, args.out, body=args.body,
+                                 junction=args.junction, after_slot=args.after_slot, mutation_card=args.mutation_card,
+                                 protect_sites=args.protect_site, keep_duplexes=args.keep_duplex)
+            print(f"{result['decision']} AutoMR model: {args.out / 'model.pdb'}")
+            if result["cut_conflicts"]:
+                print("Protected sites at the existing search boundary: " + ", ".join(result["cut_conflicts"]))
+            return 0
         if args.pre_mr_action == "repeat":
             from .pre_mr_repeat import library_repeat
             from .pre_mr_pose import write_new_report

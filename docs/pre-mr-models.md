@@ -16,6 +16,21 @@ A successful drawing-built seed gives AutoMR enough correctly arranged DNA to fi
 | An existing search PDB | Supply `--model MODEL.pdb` and `--target-sequences TARGET.txt`. Repeat `--model` only for bodies to place together. |
 | Several competing hypotheses | Make a separate packet for each using the same work reflections and complete target. This preserves each candidate and its search order. |
 
+### Choose the search model and the chemistry stage
+
+The practical question is whether a change will help Phaser recognize the scattering body. A resolved placement changes the job. The job then becomes building and testing the actual sample chemistry in its density.
+
+| Starting material | First route | Reason to try a sibling |
+| --- | --- | --- |
+| Usable placement, partial solve or refined checkpoint | Enter PostMR or checked Cedar refinement at that placement. Preserve the coordinates, original observations and Free R flags as the parent. | Revisit placement only if maps, register or propagation through the crystal contradict it. This is the first route for the mixed FANA/DNA paper structures. |
+| A drawing and an unplaced model of similar shape | Use PreMR to select a geometry-matched canonical duplex, measured neighbour or whole body. Try the intact duplex first when the junction bend is uncertain. Place against working amplitudes, then apply the target card in PostMR/Cedar. | If multiple arm arrangements plausibly fit, retain a partial body or a different declared slice. Pine can re-express a placed molecule after the actual connections and protected spans have been established. |
+| Chemistry likely to change the duplex or junction shape appreciably | Prepare a chemistry-aware search sibling when the component stereochemistry, linked polymer geometry and model construction have independent support. An all-FANA target is a candidate for this trial. Keep a canonical control with the same physical register. | If the modified search stalls, reopen the original canonical parent, place that body, and reapply the target card downstream. A sugar relaxation can shift ordinary neighbours, so deleting the fluorines from an already relaxed model does not reconstruct the original parent. |
+| Repeated triangle or a metal-bearing helix | Use the drawing to decide which intact body and which safe cut are plausible. Keep the coordinating duplex together. The proposed metal, donors and neighbouring bases remain explicit in the target record. | Compare an uncut sibling to a physically labelled slice only where both flanks and their partners clear protection. Keep crystal copy placement, real 5′/3′ ends and ASU boundaries distinct. |
+
+Both search siblings keep the same target sequence, chemical declarations, reflection membership, search budget and ASU hypothesis. Record any intentional difference in scattering content or body size. Compare work-set placement, maps and physical connections before checking the held-out refinement result. A weak partial placement can still seed the next duplex. A high TFZ that leaves disconnected strands needs review. With a drawing alone, the strongest result is a traceable geometrically qualified model that is ready for a future search.
+
+**Available now.** NAPrep exports a reviewed drawing register or an AlphaFold handoff. Birch stages canonical search models and measures written Phaser placements. PostMR, Cedar and Pine have qualified operations for particular received models, components and crystal connections. Automatic family-wide template ranking, a general chemistry-aware PreMR constructor and retry across these two search routes are planned. [Campaign experiments and acceptance criteria](campaign-model-roadmap.md#asymmetric-drawing-campaign-and-fana-controls)
+
 ### Assign predicted strand copies from the drawing
 
 A sequence can occur several times in a crystal design. AlphaFold's chain letters identify copies in its output. The drawing identifies which physical strands pair. Use the whole prediction and the reviewed duplex layout to assign the copies before cutting out an arm for Phaser.
@@ -47,6 +62,28 @@ nasolve premr prepare --parts PARTS --asu-repeat design-repeat.json --observed-m
 The first command rotates the three axis strands, the three crossover strands and the centre by a third of its length. It verifies the sequence, antiparallel pair assignments, duplex side and position of every physical site. It prefers a representative without a centre terminus when the declared numbering permits one. Use `--body body_002` on this first command to choose a specific eligible arm. The equivalence applies to the canonical base and pairing design. The physical centre has a single nick and modified sites require their own chemistry.
 
 The second command declares that one repeat supplies the scattering in this experiment's asymmetric unit. The reflection setting must permit a threefold rotation that returns the molecule to the same place after three applications. A screw that advances along the lattice does not meet this condition. If the asymmetric unit contains the whole design, choose the arm with `prepare --parts PARTS --body BODY_ID`. Phaser then searches for that same partial model with the scattering from all the physical strands. The crystal setting alone never chooses an arm. Complete-molecule searches retain their existing defaults. A successful repeat placement still needs chemical and crystal-image review before assembly.
+
+### Use a duplex or a protected crossover slice in ordinary AutoMR
+
+Start with one intact duplex from a threefold drawing. A physical mutation card marks the protected sites even if the search body itself contains canonical DNA. With a common-coordinate parts library, `--junction auto` can retain a real crossover inside the body. It checks the two flanking nucleotides and their paired partners on every physical copy. The ranking favours keeping crossovers intact, fewer representation seams, then greater strand distance from the nearest declared protection. To preserve a whole helix such as one bearing a bound metal, specify its physical axis with `--keep-duplex`. An explicit sulfur recipe protects both named neighbours of each phosphorothioate, and the report binds the original chemical inputs. The current slice constructor uses the canonical D-DNA frame. An automatic request keeps the intact duplex when no permissible cut exists. A specific unavailable cut produces an explanation.
+
+```sh
+nasolve premr slice --parts PARTS --centre G --mutation-card physical.txt --out duplex
+nasolve premr slice --parts PARTS --centre G --mutation-card physical.txt --junction auto --out alternative
+```
+
+For a specific cut, use a drawn strand and residue such as `--junction A:8 --after-slot 16`. The output contains an ordinary `model.pdb` and `nasolve.txt` plus `slice.json`, which maps each model site back to the three physical strands or strand segments it represents. The search card contains the actual canonical search fragments. Keep the physical target card for chemical construction after placement. The search body gets no extra terminal phosphate at a representation seam. A cut through a sugar protected by the card, or through its paired flank, is excluded.
+
+After ordinary AutoMR has returned a one-body PDB and map, inspect the actual molecular connections. This readout currently requires the work-only amplitude/sigma MTZ used for that run. It binds the complete rigid-body transform and the full indexed working amplitudes in the original setting. The chosen finite operator applies to the entire assembly, including all three powers and their lattice translations.
+
+```sh
+nasolve premr junctions --slice alternative --parts PARTS --mutation-card physical.txt --automr-run DATASET/AutoMR/run_001 --work-mtz work.mtz --out images
+nasolve premr junctions --slice alternative --parts PARTS --mutation-card physical.txt --automr-run DATASET/AutoMR/run_001 --work-mtz work.mtz --generator=-x+y,-x,z --out pine-inputs
+```
+
+Choose an operator reported for that placement. The second command measures each seam and true crossover and writes Pine’s registration, discovery and continuation files. An orbit intersecting a real strand end or lacking an endpoint atom remains visible. Only a complete orbit of three declared, measurable edges can become a continuation request. A graph declaration gives the chemical intent. Before enabling forces in refinement, use the native interpretation of the receiving coordinate model and the original observed data and flags. [Joint crystal-phosphate refinement](backbone-chemistry.md#two-crossovers-in-the-pdupdu-test-scaffold)
+
+In the locked-triangle control, the balanced drawing cut produced TFZ 8.2 and LLG 110 in its first search. A rigidly equivalent file in a different input frame gave TFZ 7.3 and the same LLG. The maximum-clearance cut kept all cuts four strand steps from the nearest lock, but gave TFZ 5.2. The matched input geometry and the two working-data searches are retained separately. Cut clearance measures what chemistry is protected. Diffraction determines whether that cut is a useful search body. On the original placement, three further ordinary cycles with two explicit symmetry phosphodiesters reached Rwork/Rfree 0.3731/0.3412. Both repeat-link classes remained present at 1.619 and 1.651 Å. This is evidence for a canonical search start and a receiving refinement path. The five locked sugars require their own native chemistry review.
 
 ### Follow the strands across three crystal images
 

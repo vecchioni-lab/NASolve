@@ -1577,6 +1577,14 @@ transfer regressions, not live L-FDNA support. Resolve the recorded DG native
 hydrogen-name mismatch through verified mappings. Do not make “L-FANA” or an atom
 spelling the permission to flip a centre, remove OP3 or change phosphate charge.
 
+#### Experimental FANA/DNA crystals
+
+Queue each nearly solved mixed crystal on its own placed coordinates and reflections. Record its physical DNA/FANA strand map, base and sugar stereochemistry, fluorine position, termini, original Free R assignments and available dictionaries. Start with one mixed crystal and extend to the whole supplied set. For each FANA site, check the atom inventory, sugar hand, covalent links on both sides, pucker, pair contacts and stack geometry before and after ordinary refinement. Inspect local maps and the global held-out fit against the same starting model. Keep unresolved or unsupported chemistry visible. Existing single-site FANA and L-FANA controls cover their stated source and chirality.
+
+Some constructs also have a metal-mediated pair on the DNA. Bind the element, metal and donor atom identities, symmetry mates and coordination geometry to the current model. Preserve that helix and its coordination context when selecting the working span. Compare maps, distances and angles with the original site and enter any uncertain alternative separately. Alder owns the metal interpretation. Pine/Willow owns explicit symmetry partners and protected cuts. Deliver a per-crystal before/after record and a summary covering all received structures.
+
+This coordinate repair serves the FANA paper directly. A future Birch experiment starts instead from the drawing, a physical mutation card and a declared metal site, withholding the solved coordinates. A separate unsolved all-FANA diffraction dataset tests a chemically qualified FANA search body against an intact canonical-DNA fallback. Keep those outcomes independent of the paper repairs and of the L-FANA transfer above.
+
 ### Q10 — Finish connected PNA parameterization
 
 **Open. Source network work is complete; native linked state is not.**

@@ -8,6 +8,8 @@ repository history.
 
 ## [Unreleased]
 
+- Birch can write a drawing-derived search duplex or a crossover slice that clears protected nucleotides on both strands. After ordinary one-body Phaser placement, `nasolve premr junctions` verifies the working amplitudes and measures the designed crossings in a common crystal image. A chosen finite operator produces Pine inputs for complete three-copy connections.
+
 - Registered crystal-phosphate refinement recognises both CCTBX representations of a complete symmetry bond. A single full contribution or two reciprocal half-contributions must provide the expected energy, both endpoint forces and the same four neighbour exclusions. New single-link and grouped rounds use versioned workers. Earlier rounds retain their original verification code.
 
 - On Birch, `nasolve premr expand-repeat` writes one chosen finite triangle placement as an inspection mmCIF with the design's physical strands and 5′ ends. Its companion report traces the source rank and measures every intended backbone link in the written coordinates. `pose --repeat-orbits` prints the generator and the full range of crossover distances for each choice.
