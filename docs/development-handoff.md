@@ -61,6 +61,13 @@ additional current queues.
 
 ## Next bounded checkpoint
 
+**W415 — joint reader conflict has a checked minimal resolution.** Retain both
+frozen-source blocks, each applying its own update. Exact parent worker bytes
+survive,20 focused tests pass, and the isolated joint reader reproduces W413's
+saved return exactly. [Resolution and two-policy regression extension](topostitch-periodic.md#w415--retain-both-worker-snapshots-in-the-joint-reader).
+No runtime change on either branch. Three documentation conflicts and final
+installed/full integration remain with Rowan; no native rerun is needed here.
+
 **W414 — two cuts of one real placement are inspectable.** The installed viewer
 compares slot16/slot9 of the exact mounted model: seven paired steps change only
 symmetry representative. All1,265 identities,11,385 orbit positions and60 O3′/P

@@ -23557,3 +23557,85 @@ and `git diff --check` passes. Python checks use
 `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src`. The updated SVG/PNG was visually
 inspected and its ten evidence links resolve. No broader suite was needed for
 this private installed-owner observation and documentation-only change.
+
+
+## W415 — Retain both worker snapshots in the joint reader
+
+**Isolated integration review, 4 December 2026.** Rowan's exact Birch
+`22119053cd05aa7f1614709acacd23d7a90f3165` and Willow
+`585bff06` produce one runtime conflict in `refinement_parallelity._code`, plus
+three documentation conflicts. The review uses a separate detached clone;
+neither branch's runtime files change. Prior owners are Willow's `85bb0c2d`
+transport freeze, Birch's versioned phosphate snapshots, and W413's genuine
+ordinary history. No worker or native scientific test needs to be reconstructed.
+
+### Smallest correct resolution
+
+Keep **both adjacent blocks**, each with its own `frozen.update(original)`:
+
+1. Birch loads the old `cif_phosphate_restraints.py` snapshot for V11/V12.
+2. Willow loads the frozen `topostitch_transport.py` for counted/phosphate policies.
+
+The blocks affect different modules. Choosing either side alone loses the other
+safeguard. Do not join the conditions or retain only one shared update after
+loading both dictionaries. No policy digest, qualified worker byte or ordinary
+V3 default needs to change. The exact suggested hunk versus Birch is retained at
+`NASolve:branch-artifacts/willow/w415-joint-reader/reader-resolution-vs-birch.patch`.
+
+All **12 admitted joint worker policies** reproduce the exact corresponding Birch
+files; the10 shared admitted policies also match Willow byte for byte. The two
+legacy read-only expected-source tables remain identical. All emitted files also
+match their own policy digest tables. The first private audit mistakenly attempted
+to emit read-only V1/V2 policies and was refused; it produced no worker output.
+The corrected audit compares their historical tables without widening emission.
+Two in-memory omission controls are discriminating: omitting the transport block
+refuses V14; omitting the old phosphate block refuses V12, each with
+`Helper differs from the qualified runtime policy`.
+
+### Smallest focused joint regression
+
+Extend the existing
+`test_qualified_workers_preserve_transport_bytes_with_willow_api` parameter list
+with **V13 and V14**. No extra test module is needed. Alongside it, retain the
+existing frozen-source independence, historical relocation, direct-freezer guard,
+unknown-policy refusal and changed-helper publication tests. Exact command:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:$DEPENDENCY_SITE "$TEST_PYTHON" -m pytest -q -p no:cacheprovider tests/test_refinement_parallelity.py::test_qualified_workers_preserve_transport_bytes_with_willow_api tests/test_refinement_parallelity.py::test_frozen_historical_and_current_sources_are_independently_pinned tests/test_refinement_parallelity.py::test_frozen_reader_survives_current_helper_upgrade_and_relocation tests/test_refinement_parallelity.py::test_direct_freezer_checks_source_before_creating_runtime_directory tests/test_refinement_parallelity.py::test_unknown_new_runtime_policy_refuses_before_allocating tests/test_refinement_parallelity.py::test_changed_frozen_helper_preserves_outputs_but_cannot_publish
+```
+
+All **20 tests pass in72.81 s** under Python3.12.14. The two-line extension is in
+`two-policy-test-extension.patch` beside the runtime hunk. These are focused source
+checks, not a full or installed test result.
+
+### Actual saved-history consumer
+
+The temporary joint source directly calls its own `read_registry` through its
+own Willow `inspect_checkpoint_inputs`. This is a new joint-code observation of
+the existing W413 archive, not a repeat native trial. Its refine-007 observation
+matches W413's earlier composed observation **exactly**, including the expected
+context hash. All440 restored files stay unchanged. Access to the original live
+root and Birch's original source root is forbidden; no bridge to a different
+reader or old operational path is used. W413's earlier installed refusal remains
+true and unchanged.
+
+Local evidence is under `NASolve:branch-artifacts/willow/w415-joint-reader/`:
+parent worker manifests, omission controls, review, joint intake and patches are
+bound by `manifest.json`. Producers are the private
+`runners/w415_worker_bytes.py` and `runners/w415_joint_intake.py` beneath
+`NASolve:branch-artifacts/willow/`. The temporary resolved runtime SHA-256 is
+`f69a54fc8f109a667ee56a400d2b512c2825aedffba3a07d6f47a4e12067c357`.
+
+**Remaining integration work:** resolve `CHANGELOG.md`, `docs/README.md` and
+`docs/development-handoff.md`; build/install the actual final combined revision
+and run the required full integration suite. Rowan owns that upstream process.
+No installed-package, complete merge, force replay, new chemistry, native execution
+or release claim follows from this source-only check. Willow's public runtime,
+W411 installation and W337 full-suite pins are unchanged. W414 remains the current
+scientific inspection figure; this review changes no claimed model capability.
+
+W415 documentation validation: the first provenance check refused an abbreviated
+commit identifier; it was corrected to the exact parent SHA. All8 roadmap tests
+then pass (0.06 s), all16 jobs synchronize with the usual `--write` / `--check`
+audit, and `git diff --check` passes. No scientific input or worker was changed
+by that documentation correction.

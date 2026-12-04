@@ -1609,7 +1609,8 @@
         "W337 qualifies the current published-main composition and its installed/relocated consumers. Old W304/C642 contexts remain unchanged; no additional motion or selection authority.",
         "W409 binds the frozen locked assembly and installed motion owners; no finite motion authority. Corrected GUI boundary retains delivered child/history inspection and the open human interaction gate.",
         "W411 exposes declared protected spans, amber outlines and focus controls in the installed inspector, using existing scene fields. Cut clearance remains explicitly unassessed; no planner or browser-review qualification.",
-        "W413 reads the real canonical refine-005/refine-007 return through the existing observer with an explicitly pinned newer Birch history reader. The unchanged installed Willow v14 refusal is retained; no restart, recut or chemical admission is added."
+        "W413 reads the real canonical refine-005/refine-007 return through the existing observer with an explicitly pinned newer Birch history reader. The unchanged installed Willow v14 refusal is retained; no restart, recut or chemical admission is added.",
+        "W415 resolves the sole runtime conflict in an isolated exact-parent source union while preserving both frozen worker snapshots. Twenty focused policy tests and the existing ordinary archive read pass; no installed/full-merge qualification or public runtime change."
       ],
       "acceptance": [
         "Use the shared model tree and exact selection/Coot APIs; keep inspect, select and approve distinct, preserve current choice and return refinement diagnostics to the same session.",
@@ -1633,7 +1634,8 @@
         "E_PUBLISHED_MAIN_COMPATIBILITY_W337",
         "E_LOCKED_ASSEMBLY_MOTION_INTAKE",
         "E_PROTECTED_SPAN_INSPECTOR",
-        "E_ORDINARY_RETURN_READER_COMPOSITION"
+        "E_ORDINARY_RETURN_READER_COMPOSITION",
+        "E_JOINT_VERSIONED_READER_CONFLICT"
       ],
       "last_audit": {
         "date": "2026-12-04",
@@ -14968,6 +14970,54 @@
           "size": 1395141
         }
       ]
+    },
+    "E_JOINT_VERSIONED_READER_CONFLICT": {
+      "kind": "Isolated joint source reader conflict review",
+      "date": "2026-12-04",
+      "human_update": 415,
+      "code_commit": "585bff060190ab2e8ae6c6d70f3fae0cf43a7246",
+      "owner_commit": "22119053cd05aa7f1614709acacd23d7a90f3165",
+      "reference": "docs/topostitch-periodic.md#w415--retain-both-worker-snapshots-in-the-joint-reader",
+      "result": "Retaining both adjacent frozen-source blocks with separate updates preserves all12 admitted Birch worker policies, shared10 Willow policies and both legacy expected-source tables exactly. Dropping either safeguard refuses the affected V14/V12 policy. Existing regression extended only for V13/V14;20 focused tests pass. Direct joint source read exactly reproduces W413 refine-007 context;440 files unchanged.",
+      "limitation": "Temporary source-only union, not installed integration or native qualification. Three documentation conflicts remain. Both branches retain their original runtime sources; full joint integration/release qualification still required.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w415-joint-reader/review.json",
+          "sha256": "cfc7f5e9a828d48c0247b3132b01426dbfd2271020728d002a10904d9a34c804",
+          "size": 1672
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w415-joint-reader/joint-workers.json",
+          "sha256": "38ac2ecb60c758c69643e4bf8da1a52eca70d9e441be4654ed56d3927704a971",
+          "size": 30733
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w415-joint-reader/joint-intake.json",
+          "sha256": "f3db7977a8a4ecc44e4f552ee3c13d4c506c245c52564e68c9de39e1ac37ea7d",
+          "size": 2593
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w415-joint-reader/reader-resolution-vs-birch.patch",
+          "sha256": "4938a33e46696ecbfab9fdf60a137058fb939e1ab1000265bfd9cf65ebc2570b",
+          "size": 1131
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w415-joint-reader/two-policy-test-extension.patch",
+          "sha256": "35348e0229dae9ef49522787237142722a06d005e8dbc26d03a5ffe18b179f09",
+          "size": 693
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w415-joint-reader/manifest.json",
+          "sha256": "bda542374a2c4fd1081f41e31a945a203fe2c29262d03e9ef0cd948dc0e55a76",
+          "size": 1013
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -15243,8 +15293,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 414,
-    "next": 415,
+    "current": 415,
+    "next": 416,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -17538,6 +17588,12 @@
         "title": "Inspect two cuts of one measured placement",
         "state": "RECORDED",
         "code_commit": "fb4dc9814a480748c98b50ad75232962e374db24"
+      },
+      {
+        "number": 415,
+        "title": "Retain both worker snapshots in the joint reader",
+        "state": "RECORDED",
+        "code_commit": "585bff060190ab2e8ae6c6d70f3fae0cf43a7246"
       }
     ]
   },
