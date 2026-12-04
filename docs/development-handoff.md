@@ -61,33 +61,33 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W402 — pair recovery has an available local direction, not yet a finite repair.**
-Saved W401 coordinates and full native gradients show that all five intended
-pair distances can improve while retaining mobile covalent lengths to first
-order. The simplest such direction raises the predicted target because angle
-costs oppose it. Another independently checked direction improves all five and
-predicts a lower target under the same mask. Neither enlarging the window nor
-changing pair weights is justified by the first failure alone.
-[Methods and limitations](topostitch-periodic.md#w402--distinguish-an-opposed-direction-from-a-motion-limit).
+**W403 — base-preserving motion exists; finite geometry admission is next.**
+The existing motion owners compose four separately rigid base+C1′ cores (42 atoms)
+with 34 flexible backbone atoms under the unchanged W401 mask. Both saved states
+permit simultaneous improvement of all five pair distances with nonworsening
+linearized angles/planes. The target-nonincrease constraint returns a neutral
+direction, not demonstrated descent.
 
-W401 remains refused: its 76-mobile-atom native trial preserved the crossover and
-six anchored external links but worsened both pairs and G10 O5′–C5′. Original and
-returned coordinates remain immutable. [Two-model viewer and measurements](topostitch-periodic.md#w401--refuse-a-lower-target-that-worsens-both-pairs).
+Four small arithmetic probes (0.01/0.005 Å maximum atom movement) preserve the
+bases, all six exterior links and 558 sugar signs, while all five contacts improve.
+They overshoot narrow angle intervals around nearly ideal starting values. The
+largest extra errors, 0.25°/0.39°, are only 0.32/0.45 native nominal deviations:
+this is not alarming chemistry, and freezing every healthy angle to its submitted
+precision would be an inappropriate production rule.
+[Methods and exact boundary](topostitch-periodic.md#w403--keep-bases-intact-and-check-finite-angle-intervals).
 
-**Next:** check a physically structured local motion using existing base/ring and
-backbone partition owners before another native trajectory. W402's infinitesimal
-bond-length constraints do not protect all angles/rings or prove finite recovery.
-Keep the original 2 Å cap, six exterior boundaries, actual scored frame and both
-saved states. No stronger weights, invented endpoint or extra native run follows
-automatically. Rowan owns separate locked/AlphaFold and whole-crystal work;
-experimental central-nick phase remains unresolved.
+**Next:** finite two-sided angle/plane handling, distinguishing existing-outlier
+repair from acceptable healthy-angle variation using native uncertainties and
+existing chemical-reference owners. Keep the original 2 Å cap, four-core partition,
+six exterior boundaries and actual scored frame. No new weights, wider window or
+native trajectory follows automatically. Rowan owns the separate locked/AlphaFold
+and crystal comparisons; experimental central-nick phase remains unresolved.
 
-W402 passes 97 analytic/readback and 38 independent assertions without new native
-calls or coordinate files. Both states have 89 independent bond constraints and
-139 remaining Cartesian tangent directions. Eight roadmap tests and all 16 jobs
-pass; seven retained W402 artifacts verify. No native job is active.
-W399 remains the complete-fixed-end canonical bend control, with net 28.18° turn
-imposed by held ends. It addresses a different context from this real crossover.
+W401 stays refused; W402 is a saved-force diagnostic. The [original/trial viewer](topostitch-periodic.md#w401--refuse-a-lower-target-that-worsens-both-pairs)
+remains the finite-model comparison. W403 produces no molecular file or native
+score. 63 primary and 66 independent checks pass; both installed owners match
+pinned W391 source. Eight roadmap tests, all 16 jobs and six artifact bindings
+pass. No job is active. W399 remains the separate fixed-end canonical bend control.
 
 Public runtime remains W391. Scientific coordinates and private methods remain
 local; no API/schema/migration or ordinary-refinement change. Focused roadmap

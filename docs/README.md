@@ -12,6 +12,12 @@ to check support for a particular modification. [Chemistry capability table](cif
 
 ## What's current?
 
+- **W403 intact bases, flexible backbone:** existing motion tools preserve four
+  base cores while improving the five pair distances in small arithmetic probes.
+  Finite angle/plane admission remains open; strict submitted-angle preservation
+  is deliberately not a production tolerance.
+  [Physical scope and boundary](topostitch-periodic.md#w403--keep-bases-intact-and-check-finite-angle-intervals).
+
 - **W402 saved-force diagnosis:** pair distances have a locally improving direction
   under the same movement mask; angle costs explain why the simplest correction
   is opposed. Finite chemically sound recovery remains open.

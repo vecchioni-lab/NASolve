@@ -270,7 +270,8 @@
         "W399 binds a complete reference-supplied distal pair, not only two C1prime targets, and recovers the287-atom interior while76end atoms stay fixed. Both distal joins reach1.607A with adjoining native-angle readback; full source, partner, chemistry and movement-cap checks remain explicit. This is an isolated canonical geometry control, not design-derived or periodic assembly.",
         "W400 binds the real drawing-declared G10\u2192G11 crossover in the current P1 model without reapplying historical C3 images. Both paired contexts and all six exterior physical/stack obligations are retained; correct backbone length coexists with separated/compressed base-pair contacts. This is read-only identity/geometry intake, not an ordinary duplex step or movement permission.",
         "W401 tests the actual four-residue crossover context under all compiled pair/stack forces. The bounded native trial retains the backbone and all sugar signs but worsens both pairs and an adjoining sugar bond. The lower total target cannot qualify recovery; the original and refused coordinates remain immutable.",
-        "W402 finds first-order directions that improve all five intended contacts under the unchanged W401 mask and bond-length tangent, including a predicted downhill direction. A minimum-motion distance correction alone incurs opposing angle costs. This is a saved-force diagnostic, not finite chemical recovery or proof that the original scope is sufficient."
+        "W402 finds first-order directions that improve all five intended contacts under the unchanged W401 mask and bond-length tangent, including a predicted downhill direction. A minimum-motion distance correction alone incurs opposing angle costs. This is a saved-force diagnostic, not finite chemical recovery or proof that the original scope is sufficient.",
+        "W403 binds four separate rigid base/C1 cores and34 flexible atoms through existing owners. First-order pair improvement remains available with angle/plane controls. Finite probes reveal two-sided interval overshoot at near-ideal angles; small deviations are not alarming chemistry. Native finite acceptance is not yet qualified."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -278,7 +279,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "Before another native trajectory, test whether pair-improving directions remain available with explicit base/ring rigidity and complete adjoining sugar/phosphate geometry using existing partition owners. W402 proves only first-order bond tangency, not finite chemical feasibility. Retain W401 original and refused states, all six physical boundaries, actual scored coordinates and the original2A allowance. Do not infer a need to expand the window or change weights from one direction. Density/work-set qualification remains later.",
+      "next_action": "Define finite two-sided angle/plane handling and a source-supported distinction between existing-outlier repair and acceptable healthy-angle variation, using native ideals/uncertainties and existing chemical-reference owners. Do not freeze every healthy angle to submitted precision or turn W403 strict diagnostic bounds into production limits. Reuse the four-core/34-flexible partition, original2A cap, six anchored boundaries and both saved W401 states. Qualify a finite candidate before any new native trajectory; no cap/weight expansion follows from this diagnostic.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -455,14 +456,15 @@
         "E_FULL_END_CONTEXT_BEND_RECOVERY",
         "E_DRAWING_CROSSOVER_CONTEXT_INTAKE",
         "E_PAIRED_CROSSOVER_RECOVERY_REFUSAL",
-        "E_PAIRED_CROSSOVER_SAVED_FORCE_DIAGNOSTIC"
+        "E_PAIRED_CROSSOVER_SAVED_FORCE_DIAGNOSTIC",
+        "E_RIGID_BASE_CROSSOVER_SCOPE"
       ],
       "last_audit": {
         "date": "2026-12-04",
-        "human_update": 402,
+        "human_update": 403,
         "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
         "reviewer": "Linden, coordinated with Rowan",
-        "scope": "W401 refusal and W402 saved-gradient/tangent controls; next physical basis check before another native trajectory. No product or ordinary-refinement changes."
+        "scope": "Existing four-core physical basis and finite arithmetic boundary checks, with no native calls or model export. Specific remaining gap is finite geometry admission, not missing rigid-base motion."
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -14007,6 +14009,53 @@
           "size": 6223
         }
       ]
+    },
+    "E_RIGID_BASE_CROSSOVER_SCOPE": {
+      "kind": "Existing rigid-base machinery and finite boundary diagnostic",
+      "date": "2026-12-04",
+      "human_update": 403,
+      "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
+      "reference": "docs/topostitch-periodic.md#w403--keep-bases-intact-and-check-finite-angle-intervals",
+      "result": "Four separately rigid base+C1prime cores (42 atoms),34 flexible atoms and unchanged3716 held sites compose through existing W391 owners.126 parameters;45 independent covalent-length differential constraints leave81 directions. Both saved states permit all five pair errors to improve with linearized monomer/pair-angle and eight plane nonworsening. The extra target-nonincrease condition returns neutral, not demonstrated downhill. Four0.01/0.005A arithmetic probes preserve cores, six external links and558 sugar signs, but overshoot narrow near-ideal angle intervals. Largest additional errors0.25/0.39degrees correspond to only0.32/0.45 native nominal deviations.63 primary and66 independent checks; no native job or exported molecular candidate.",
+      "limitation": "Strict no-worsening of every submitted angle is a conservative diagnostic, not an acceptable production freeze or scientific tolerance. Bond tangency does not preserve exact finite lengths. Need finite two-sided geometry handling and independently grounded healthy-angle allowances versus existing-outlier repair. Rigid cores preserve source defects. No native score, diffraction, changed weights/cap or adoption.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w403-rigid-base-context/criteria.json",
+          "sha256": "80a9d494a6c8a73e9d3849d4c49d06d5dd015d99792c6f3d2c13f0bda37d0a0d",
+          "size": 3458
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w403-rigid-base-context/analysis.json",
+          "sha256": "6c0471a4ad6a58f925f33eb781a5d555f4db87dae30eb105cb56acc1a0ee1238",
+          "size": 115109
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w403-rigid-base-context/cold-check.json",
+          "sha256": "b100e8982a5afa25771f847696bdf24a34bc71947e475aca5aeb39411ff861e3",
+          "size": 13437
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w403-rigid-base-context/owner-bindings.json",
+          "sha256": "206c7960d8a6cecf80e86c7f15329e176ac90b991cc11af8c979731a9dac3758",
+          "size": 1250
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w403_rigid_base_scope.py",
+          "sha256": "5c3cc31730a75efee4495f06aa52be9ddd38e17e504a452ee2578a7e006eb3d4",
+          "size": 12436
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w403_cold_scope.py",
+          "sha256": "ccf8e82f76befdf244c8214ffd159e8d353673235e7a5a7b6be9aeb56685e0b2",
+          "size": 7788
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -14282,8 +14331,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 402,
-    "next": 403,
+    "current": 403,
+    "next": 404,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -16505,6 +16554,12 @@
         "title": "Distinguish an opposed direction from a motion limit",
         "state": "RECORDED",
         "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec"
+      },
+      {
+        "number": 403,
+        "title": "Keep bases intact and check finite angle intervals",
+        "state": "RECORDED",
+        "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec"
       }
     ]
   },
@@ -16986,7 +17041,7 @@
         "status": "REFUSED_LOCAL_RECOVERY",
         "scope": "Frozen W400 canonical parent; all three original pair/stack policies, 76 mobile atoms and six fixed exterior anchors in original P1.",
         "decision": "All five pair contacts worsen despite lower native target; retain original.",
-        "remaining": "Before another native trajectory, test whether pair-improving directions remain available with explicit base/ring rigidity and complete adjoining sugar/phosphate geometry using existing partition owners. W402 proves only first-order bond tangency, not finite chemical feasibility. Retain W401 original and refused states, all six physical boundaries, actual scored coordinates and the original2A allowance. Do not infer a need to expand the window or change weights from one direction. Density/work-set qualification remains later."
+        "remaining": "Define finite two-sided angle/plane handling and a source-supported distinction between existing-outlier repair and acceptable healthy-angle variation, using native ideals/uncertainties and existing chemical-reference owners. Do not freeze every healthy angle to submitted precision or turn W403 strict diagnostic bounds into production limits. Reuse the four-core/34-flexible partition, original2A cap, six anchored boundaries and both saved W401 states. Qualify a finite candidate before any new native trajectory; no cap/weight expansion follows from this diagnostic."
       },
       "paired_context_force_readback": {
         "human_update": 402,
@@ -16994,7 +17049,14 @@
         "reference": "docs/topostitch-periodic.md#w402--distinguish-an-opposed-direction-from-a-motion-limit",
         "status": "LOCAL_DERIVATIVE_ONLY",
         "decision": "Neither the first refused native attempt nor one opposed pair-correction direction proves a mask/cap obstruction. Geometry-aware direction and finite admission remain separate.",
-        "remaining": "Before another native trajectory, test whether pair-improving directions remain available with explicit base/ring rigidity and complete adjoining sugar/phosphate geometry using existing partition owners. W402 proves only first-order bond tangency, not finite chemical feasibility. Retain W401 original and refused states, all six physical boundaries, actual scored coordinates and the original2A allowance. Do not infer a need to expand the window or change weights from one direction. Density/work-set qualification remains later."
+        "remaining": "Define finite two-sided angle/plane handling and a source-supported distinction between existing-outlier repair and acceptable healthy-angle variation, using native ideals/uncertainties and existing chemical-reference owners. Do not freeze every healthy angle to submitted precision or turn W403 strict diagnostic bounds into production limits. Reuse the four-core/34-flexible partition, original2A cap, six anchored boundaries and both saved W401 states. Qualify a finite candidate before any new native trajectory; no cap/weight expansion follows from this diagnostic."
+      },
+      "rigid_base_context": {
+        "human_update": 403,
+        "evidence": "E_RIGID_BASE_CROSSOVER_SCOPE",
+        "reference": "docs/topostitch-periodic.md#w403--keep-bases-intact-and-check-finite-angle-intervals",
+        "status": "GEOMETRIC_DIAGNOSTIC_ONLY",
+        "remaining": "Define finite two-sided angle/plane handling and a source-supported distinction between existing-outlier repair and acceptable healthy-angle variation, using native ideals/uncertainties and existing chemical-reference owners. Do not freeze every healthy angle to submitted precision or turn W403 strict diagnostic bounds into production limits. Reuse the four-core/34-flexible partition, original2A cap, six anchored boundaries and both saved W401 states. Qualify a finite candidate before any new native trajectory; no cap/weight expansion follows from this diagnostic."
       }
     }
   }

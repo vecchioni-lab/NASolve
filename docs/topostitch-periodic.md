@@ -22504,3 +22504,92 @@ runtime remains W391; no API/schema/migration or ordinary-refinement change.
 No installation/full-suite repeat; the last full-tested revision remains
 `42a0d43f40ce24fef28c75f8625c34be8f08c5d4`. W401's original/refused viewer remains
 the finite-model comparison; a second viewer would imply a model that was not made.
+
+
+<a id="w403--keep-bases-intact-and-check-finite-angle-intervals"></a>
+## W403 — keep bases intact and check finite angle intervals
+
+**4 December 2026; no native run.** W402 found local pair-improving directions
+but did not protect base geometry. W330 already defined complete mapped bases
+plus C1′ as rigid cores, and W331's installed `PartitionedMotion` composes them
+with flexible atoms. Those owners are reused. This crossover needs four separate
+base cores rather than two rigid paired cores: freezing whole pairs would preserve
+the very stretched/compressed contacts being repaired.
+
+Frozen NARestraints policies supply the actual base atom identities, including
+thymine C7. Each core exactly matches one positive-weight native monomer plane.
+B25, D9, G10 and G11 contain 12, 10, 11 and 9 core atoms respectively: 42 rigid
+atoms and 34 flexible atoms retain W401's same 76-mobile/3,716-held scope. The
+six exterior anchors, original P1 frame, chemistry and 2 Å source allowance stay
+unchanged. Source base defects also remain rigid; this is not ideal-base rebuilding.
+Post-observation readback confirms both installed motion owners exactly match
+their pinned W391 Git sources and the current worktree.
+
+**Local calculation.** The four rigid motions and 34 flexible atoms give 126
+parameters. The installed analytical Cartesian pullback agrees with independent
+finite differences to 3.2×10⁻¹⁰. Physical Cartesian normalization removes the mix
+of angular and translational parameter units. Forty-five independent non-rigid
+covalent-length constraints leave 81 tangent directions. Existing W335 bond/angle
+calculus is reused as in W402. Successive diagnostic constraints add 80 canonical
+angle rows, eight declared pair-angle rows and eight affected pair/stack planes.
+Each angle's absolute native-ideal deviation may not increase to first order;
+each plane's acute angle may not increase. This is a deliberately conservative
+diagnostic subset, not a new native policy or calibrated chemical tolerance.
+
+Both original and refused W401 states still have a direction improving all five
+pair errors under all those linearized controls. A final condition limits the
+predicted native target slope to nonpositive. It returns a **neutral** slope in
+both states. The frozen producer labels that comparison “plus predicted native
+descent”, but its actual inequality permits nonincrease; `cold-check.json`
+explicitly corrects the wording. No strictly downhill result is claimed here.
+The finite box in the linear program bounds homogeneous diagnostic directions;
+its numerical margin is not a physical movement allowance or comparable fit score.
+
+**Finite arithmetic check.** Apply the selected direction using the existing
+finite rotation owner, at predeclared maximum atom movements 0.01 and 0.005 Å.
+An independent SciPy rotation reconstruction agrees within 10⁻¹² Å. Base-core
+internal distances agree within 3.6×10⁻¹⁵ Å; all six exterior link lengths and
+3,716 held coordinates remain exact, and all 558 source-relative sugar signs
+survive. All five contact errors decrease in every probe. The selected crossover
+drifts by less than 9×10⁻⁷ Å; the largest mobile covalent-length drift is
+4.4×10⁻⁵ Å. Tangency is not exact finite bond preservation.
+
+The probes fail the **strict diagnostic** angle/plane nonworsening test. The
+largest added angle error at 0.01 Å is 0.25° at original G11 O5′–C5′–C4′, and
+0.39° at refused-state G10 C4′–C3′–C2′. Their resulting deviations are only
+0.32 and 0.45 in native nominal uncertainty units. These are small changes,
+not evidence of alarming chemistry. Both angles initially move toward their
+ideal, then cross it and leave the equally narrow interval on the other side.
+For this original-state direction, B25 O4′–C1′–C2′ begins at 105.90022° versus
+105.9° ideal; its linearized complete interval is spent by about 0.00026 Å of
+maximum atom motion. This makes the limitation of freezing input precision clear.
+
+**Decision and next gate.** Rigid base motion is present; the missing ingredient
+is finite simultaneous geometry admission, including both sides of angle intervals
+and curved plane constraints. The existing correction owns disjoint reference
+joins, not all overlapping bonds and angles. Strict nonworsening of every healthy
+angle is useful for this derivative test but is inappropriate as a production
+freeze. Use existing native ideals/uncertainties and chemical-reference owners to
+distinguish repair of real outliers from acceptable healthy-angle variation.
+No broadening of the mask, resetting the original cap or changing weights follows.
+No probe is exported as a model and no fresh native force/trajectory is run.
+
+Local evidence is `NASolve:branch-artifacts/willow/w403-rigid-base-context/`:
+criteria, analysis, independent cold check and installed-owner bindings, with two
+private runners. `E_RIGID_BASE_CROSSOVER_SCOPE` binds all six artifacts. Commands:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/linden-w391/relocated-installed /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w403_rigid_base_scope.py prepare
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/linden-w391/relocated-installed /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w403_rigid_base_scope.py audit
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/linden-w391/relocated-installed /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w403_cold_scope.py
+```
+
+63 primary and 66 independent assertions pass. The first independent rotation
+check exposed roundoff from subtracting/readding the centroid at zero rotation;
+writing it as a displacement from the unchanged source restored exact no-op
+without changing the installed owner or rerunning the primary experiment.
+Eight roadmap tests, the 16-job audit, all six artifact bindings and
+`git diff --check` pass. Public runtime remains W391; no installed behavior,
+API/schema, migration or ordinary-refinement change. Scientific payloads and
+private runners stay local. No install/full-suite repeat; the last full-tested
+revision remains `42a0d43f40ce24fef28c75f8625c34be8f08c5d4`.

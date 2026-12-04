@@ -1069,11 +1069,18 @@ on aggregate target or backbone length alone. W402 now diagnoses those saved for
 first-order shortening/lengthening toward all five declared pair targets while
 preserving covalent lengths to first order. A minimum-motion correction incurs
 angle costs; a different direction also predicts a lower native target. This
-does not preserve every angle or base ring, nor prove finite reachability. Next
-qualify the physical motion basis, rather than treating either a lower score or
-one failed direction as a reason to change restraints.
-[Saved-force evidence](topostitch-periodic.md#w402--distinguish-an-opposed-direction-from-a-motion-limit).
+does not preserve every angle or base ring, nor prove finite reachability.
 
+**W403 checks that motion basis through the existing owners.** Four separate
+base+C1′ cores remain rigid, with 34 flexible backbone atoms and six held exterior
+anchors. Finite arithmetic probes improve all five contacts and preserve the
+cores and sugar hands. They expose two-sided angle-interval overshoot at nearly
+ideal sites. Those small deviations are not evidence of serious damage; a strict
+no-worsening diagnostic must not become a production freeze at input precision.
+Next use independently grounded finite angle/plane bounds and existing-outlier
+repair criteria before admitting a native candidate.
+[Saved-force evidence](topostitch-periodic.md#w402--distinguish-an-opposed-direction-from-a-motion-limit) ·
+[Intact-base scope](topostitch-periodic.md#w403--keep-bases-intact-and-check-finite-angle-intervals).
 
 Before execution, freeze the NAPrep inventory and MR Doctor placement receipts,
 then define the Pine assembly/identity contract and bounded scoring comparison.
