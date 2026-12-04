@@ -18,6 +18,9 @@ refinement child; protected-cut defaults and missing clearance policy are explic
 
 ## What's current?
 
+- **W416 prospective integration:** Birch preparation and Willow cut inspection
+  coexist in one relocated installation; real cut scenes and input packets are
+  unchanged. Final shared-merge regression remains open. [Evidence](topostitch-periodic.md#w416--install-birch-preparation-and-willow-inspection-together).
 - **W411 protected-span inspection:** declared spans are now visible, highlighted and
   focusable. Physical cut clearance stays unassessed. [Installed feature and limits](topostitch-periodic.md#w411--show-declared-protected-spans-without-certifying-a-cut).
 

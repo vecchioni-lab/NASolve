@@ -23639,3 +23639,79 @@ commit identifier; it was corrected to the exact parent SHA. All8 roadmap tests
 then pass (0.06 s), all16 jobs synchronize with the usual `--write` / `--check`
 audit, and `git diff --check` passes. No scientific input or worker was changed
 by that documentation correction.
+
+## W416 — Install Birch preparation and Willow inspection together
+
+**Prospective integration rehearsal, 4 December 2026.** W415 already qualified
+source-level worker preservation and the genuine historical reader. This step
+addresses the remaining package boundary without repeating that assay. Exact
+parents are Willow `585bff060190ab2e8ae6c6d70f3fae0cf43a7246` and Birch
+`22119053cd05aa7f1614709acacd23d7a90f3165`. Neither development branch is merged
+or changed. The scratch union keeps W415's two runtime snapshot blocks and its
+small two-policy regression extension. Five conflicting documentation sections
+retain both sides; final editorial consolidation is still needed.
+
+The wheel builds with `pip wheel --no-deps --no-build-isolation`, then installs
+with `pip install --no-deps --no-compile --target`. The build tree and installation
+are moved before qualification; their original paths no longer exist. Installed
+files are checked against source. Original branch/source directories and W414's
+original input-packet directory are blocked by an audited file-open hook; three
+intentional access attempts confirm that guard. All loaded NASolve modules in a
+separate origin check come from the moved installation.
+
+The installed commands `nasolve premr`, `premr slice`, `premr junctions` and
+`nasolve-topostitch-view` expose their expected help. The existing small PreMR
+panel exercises real packet preparation, both CLI spellings, target composition,
+relocation, source mutation refusal and refusal to mix unseparated reflections.
+The existing W414 slot16/slot9 packets provide the real 1,265-atom inspection.
+They are copied byte-for-byte to a new directory and opened through the installed
+viewer CLI. No external source-reader bridge is supplied.
+
+**Recommendation:** use both W415 snapshot blocks in the real integration, retain
+the V13/V14 extension to the existing policy test, and preserve both branches'
+user guidance. Run the unfiltered suite on the final combined revision and record
+its own installation qualification before release. Birch's owner-reported full
+13,722-test pass and relocated installation concern Birch alone. Willow's prior
+full-suite pin remains W337; this rehearsal does not supersede it. No new native
+refinement, force replay, nick resolution, chemical acceptance or browser
+interaction is claimed. The scientific cut/geometry conclusions are unchanged.
+
+The reproducible runner is `NASolve:branch-artifacts/willow/runners/w416_installed_check.py`.
+Local wheel, source-resolution record, package inventory, command logs and input
+hashes are under `NASolve:branch-artifacts/willow/w416-joint-install/`; they remain
+ignored. Source reconstruction uses the two exact Git parents and W415's retained
+patches. No model, reflection data, installation tree or generated HTML enters Git.
+
+**Measured result:** all 431 installed package files match the resolved source.
+Four installed help commands succeed. The existing five PreMR tests pass in
+242.06 seconds under Python 3.12.14; they construct synthetic packets and launch
+no Phaser. Both real cut scenes match W414 exactly, including all coordinates,
+protected labels and review state. All 10 copied packet files stay unchanged.
+The extra `--backbone-intent` option adds only the two intended report overlays
+and changes the complete comparison digest. Both comparison digests and both
+source-bound overlay report digests validate independently. The initial private
+harness incorrectly required byte-identical HTML despite that option; its
+refusal is retained. The corrected readback uses the saved pages, without
+repeating preparation or view reconstruction. A private follow-up import was
+corrected to use the existing registration fingerprint owner.
+
+Wheel SHA-256:
+`1e8dff78ceaddd7b03db21bebab14a4d09c9d49abeac52c818d361c4d8acd1a6`.
+Exact CLI/test arguments are in the retained runner; its environment uses
+`PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1`, with the
+relocated installed package before the retained dependency site in `PYTHONPATH`.
+The focused command is `python -m pytest -q -p no:cacheprovider checks/test_pre_mr.py`
+from the isolated rehearsal root. The runner calls the installed entry points,
+including `nasolve-topostitch-view inspection/slot16 --compare inspection/slot9
+--out NEW_HTML --backbone-intent`. Original-source file access is blocked during
+these executions; the separate saved-page comparison intentionally reads the
+old HTML as an expected result. It does not read old packets to create the view.
+
+There is no public runtime/schema or migration change in this Willow commit.
+The two exact parent revisions and retained resolution describe a prospective
+package, not a new release. The larger combined regression is deliberately
+left for actual integration; W415's worker/history panel is not repeated.
+
+W416 documentation validation: all8 roadmap tests pass (0.12 seconds), all16
+jobs synchronize under the existing `--write` / `--check` audit, and
+`git diff --check` passes. No runtime files are changed on Willow.

@@ -1610,14 +1610,15 @@
         "W409 binds the frozen locked assembly and installed motion owners; no finite motion authority. Corrected GUI boundary retains delivered child/history inspection and the open human interaction gate.",
         "W411 exposes declared protected spans, amber outlines and focus controls in the installed inspector, using existing scene fields. Cut clearance remains explicitly unassessed; no planner or browser-review qualification.",
         "W413 reads the real canonical refine-005/refine-007 return through the existing observer with an explicitly pinned newer Birch history reader. The unchanged installed Willow v14 refusal is retained; no restart, recut or chemical admission is added.",
-        "W415 resolves the sole runtime conflict in an isolated exact-parent source union while preserving both frozen worker snapshots. Twenty focused policy tests and the existing ordinary archive read pass; no installed/full-merge qualification or public runtime change."
+        "W415 resolves the sole runtime conflict in an isolated exact-parent source union while preserving both frozen worker snapshots. Twenty focused policy tests and the existing ordinary archive read pass; no installed/full-merge qualification or public runtime change.",
+        "W416 qualifies the prospective combined installation:431 source-identical files, installed Birch preparation and Willow view commands, five focused tests and unchanged real relocated cut scenes. Final integration/full regression and human review remain open."
       ],
       "acceptance": [
         "Use the shared model tree and exact selection/Coot APIs; keep inspect, select and approve distinct, preserve current choice and return refinement diagnostics to the same session.",
         "Graphical actions bind source hashes and show actual nicks/seams/mates. Test stale views, competing choices, interrupted actions, manual imports and relocation without duplicating campaign/checkpoint machinery.",
         "Expose editable Pine periodic connectivity beyond the ASU, preserving prior user choices and exact logical/image mappings across reslicing or explicitly marking unresolved mappings. Keep intent, proximity and enforcement support separate."
       ],
-      "next_action": "For the canonical ordinary return, integrate the qualified versioned history owner before treating W413 composed readback as installed end-to-end support; then bind an actual source/child cut packet and review task through existing owners. Keep the separate Alder gate: actual metal-parent admission and genuine same-inventory child, with no hypothesis-as-checkpoint or guessed metal/image ownership. Preserve the DNA-only parent. Browser interaction and integrated reviewed action/adoption remain separate gates.",
+      "next_action": "Complete final shared integration, editorial consolidation and unfiltered combined regression using W415/W416 evidence; do not repeat completed source/install panels without a changed target. Then bind a genuine source/child cut and review task through existing owners. Preserve the separate Alder parent-admission and actual-browser/selection gates.",
       "evidence": [
         "E_WILLOW_PINE_DOC_AUDIT",
         "E_ORDINARY_CHILD_RECUT",
@@ -1635,7 +1636,8 @@
         "E_LOCKED_ASSEMBLY_MOTION_INTAKE",
         "E_PROTECTED_SPAN_INSPECTOR",
         "E_ORDINARY_RETURN_READER_COMPOSITION",
-        "E_JOINT_VERSIONED_READER_CONFLICT"
+        "E_JOINT_VERSIONED_READER_CONFLICT",
+        "E_JOINT_INSTALLED_PREPARATION_INSPECTION"
       ],
       "last_audit": {
         "date": "2026-12-04",
@@ -15018,6 +15020,48 @@
           "size": 1013
         }
       ]
+    },
+    "E_JOINT_INSTALLED_PREPARATION_INSPECTION": {
+      "kind": "Prospective combined installed package qualification",
+      "date": "2026-12-04",
+      "human_update": 416,
+      "code_commit": "585bff060190ab2e8ae6c6d70f3fae0cf43a7246",
+      "owner_commit": "22119053cd05aa7f1614709acacd23d7a90f3165",
+      "reference": "docs/topostitch-periodic.md#w416--install-birch-preparation-and-willow-inspection-together",
+      "result": "W415 resolution builds and installs431 source-identical package files. Four installed help commands and five PreMR packet preparation/relocation/refusal tests pass. Relocated W414 packets reopen with original source/packet paths blocked; both core scenes and10 input files unchanged. Requested backbone-intent overlays and complete comparison hashes independently validate.",
+      "limitation": "Scratch union, not a shared merge/release or full joint regression. Documentation sides preserved, editorial consolidation pending. No browser interaction, native execution, chemical nick approval or checkpoint selection.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w416-joint-install/source.json",
+          "sha256": "c8944cc6410ea121c8b5d6aab9d6787ccbc96fd656f55952485f7de7f7d556d6",
+          "size": 918
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w416-joint-install/installation.json",
+          "sha256": "6b555a2a4f717a3fdfb314af10456b35c1710519a35d8ec669b20e54b4b9048c",
+          "size": 44485
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w416-joint-install/module-origins.json",
+          "sha256": "b85378efcad3a4d659b4cb689db755ed20636ec57e33aab7458b7edb1ec126b8",
+          "size": 3761
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w416-joint-install/initial-harness-refusal.json",
+          "sha256": "f31120ee44641257c256346fac69449921ab933e2faba63780ec6ecc1809338b",
+          "size": 433
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w416-joint-install/manifest.json",
+          "sha256": "b0d65238c91242f72be65af8c9e3dd604f49513a751a25881474a4d730673e4c",
+          "size": 1568
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -15293,8 +15337,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 415,
-    "next": 416,
+    "current": 416,
+    "next": 417,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -17592,6 +17636,12 @@
       {
         "number": 415,
         "title": "Retain both worker snapshots in the joint reader",
+        "state": "RECORDED",
+        "code_commit": "585bff060190ab2e8ae6c6d70f3fae0cf43a7246"
+      },
+      {
+        "number": 416,
+        "title": "Install Birch preparation and Willow inspection together",
         "state": "RECORDED",
         "code_commit": "585bff060190ab2e8ae6c6d70f3fae0cf43a7246"
       }

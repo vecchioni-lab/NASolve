@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- Willow records an isolated combined Birch/Willow installation check, including
+  installed preparation commands and a relocated real cut inspection. This is
+  integration evidence; neither branch's runtime or release status changes.
+
 - The offline Pine cut inspector now lists declared protected spans in physical
   strand order, outlines their atoms and offers a focus control. Missing-coordinate
   spans remain visible. The view distinguishes bend-window exclusion from the

@@ -61,12 +61,20 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W415 — joint reader conflict has a checked minimal resolution.** Retain both
-frozen-source blocks, each applying its own update. Exact parent worker bytes
-survive,20 focused tests pass, and the isolated joint reader reproduces W413's
-saved return exactly. [Resolution and two-policy regression extension](topostitch-periodic.md#w415--retain-both-worker-snapshots-in-the-joint-reader).
-No runtime change on either branch. Three documentation conflicts and final
-installed/full integration remain with Rowan; no native rerun is needed here.
+**W416 — combined package installation checked; ready for final integration.**
+The isolated W415 resolution installs 431 exact package files. Birch preparation
+and Willow inspection coexist: four help commands, five existing preparation/
+relocation/refusal tests and the real relocated W414 cut view pass. Its core
+scenes and 10 input files remain unchanged; explicitly requested backbone-intent
+overlays are separately verified. [Installation evidence and limits](topostitch-periodic.md#w416--install-birch-preparation-and-willow-inspection-together).
+No shared branch merge, native job or full joint suite. Both owners' documentation
+is preserved in the scratch tree; final editing and the full combined regression
+remain with integration. Rowan has the recommendation. Park this boundary until
+a final integration target or a new scientific dependency exists.
+
+W415's minimal runtime resolution retains both snapshot blocks and the V13/V14
+extension to the existing regression. Its 20 focused worker tests and exact
+saved-history read remain evidence; they were not repeated for W416.
 
 **W414 — two cuts of one real placement are inspectable.** The installed viewer
 compares slot16/slot9 of the exact mounted model: seven paired steps change only
@@ -149,7 +157,7 @@ Next needs authoritative end/interior-pair/nick roles and local-map/contact revi
 [W393 source authority, methods and limits](topostitch-periodic.md#w393--read-declared-sticky-contacts-on-three-refined-registers).
 W392's large-bend comparison remains separately parked.
 
-**Current installed runtime: `6f910ed6083dd71ba7b2f19c372822e9c1aa85ec` (W391).**
+**Installed motion qualification: `6f910ed6083dd71ba7b2f19c372822e9c1aa85ec` (W391).**
 Explicit joins retain length as flexible endpoints and rigid-core anchors move.
 The separate recovery driver preserves the last accepted model on failure,
 requires exact scored coordinates/full gradients, and optionally limits each
