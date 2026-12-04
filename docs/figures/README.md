@@ -512,3 +512,8 @@ close physical cut-clearance or human interaction acceptance.
 W413 shows both the installed reader's v14 refusal and successful read-only
 composition with the pinned newer Birch owner. This does not qualify an upstream
 merge, chemical admission or another native run; the inspector remains W411.
+
+W414 advances the current Pine card to same-placement cut inspection. Its
+central-nick phase remains unresolved; recutting preserves the original gaps
+and does not demonstrate a new placement or chemical repair. W413's two reader
+outcomes remain in the linked evidence and local science checkout.

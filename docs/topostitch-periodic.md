@@ -23455,3 +23455,105 @@ W413 documentation validation: eight roadmap tests pass (0.12 s), all16 jobs
 synchronize with `scripts/audit_topostitch_roadmap.py --write` / `--check`, and
 `git diff --check` passes. The updated SVG/PNG was rendered with the existing
 matplotlib generator and visually inspected; all ten evidence links resolve.
+
+
+## W414 — Inspect two cuts of one measured placement
+
+**4 December 2026; installed read-only inspection, no native run.** W413 already
+covers the newer history reader; repeating that assay is unnecessary. Rowan
+provided a real placement/cut task. W49/W52 own image relabeling, W56 immutable
+preview packets and W319/W411 inspection. These existing owners now compare
+**slot16 and slot9 of the same mounted 5LNA model**, not two independent Phaser
+solutions. No product code or schema changes were needed.
+
+Source archive:
+`NASolve:branch-artifacts/birch/2026-12-04-ordinary-junction/placement-and-cuts.zip`,
+SHA-256 `3cfee76fd8df23909f3e469baa29099112e0df220a950788cb449ebf27562802`.
+All162 named files verify through its explicit manifest. The one source is
+`slice-native-001/matched-junction/AutoMR/run_001/Phaser/mr_solution.pdb`,
+SHA-256 `a38a232485c65dcf61f10c5a298174471e65a30b899ec9674f3fd46a71795d51`.
+Its exact registration/discovery/continuations and placement observation are in
+`wheel-qualification-001/real-search-readback/matched-junction-registered/`.
+The source slice receipt is the hash-bound `matched-junction-slice/slice.json`
+in that same readback directory; the requested alternate physical mapping comes
+from `slice-validation-001/automatic/slice.json`. All paths resolve within the
+declared restored archive anchor; no basename fallback or Cartesian fit.
+
+### What the alternate cut does
+
+For each of the62 target representatives, match its declared physical site to
+one of the original three physical images. Check that its complete ordered orbit
+is the corresponding cyclic permutation. Fourteen residues—**seven paired steps,
+287 atoms**—receive the same crystallographic image `-x+y,-x,z`. The other978
+atoms stay exactly fixed. All29 declared pairs retain the same image for both
+partners. The source registration, physical-end declarations and protected-site
+inventory are not rewritten. The alternate flanks and their drawn mates contain
+no declared protected sites under the supplied cut authority. This is a canonical
+model with protected future modification sites, not newly installed LNA chemistry.
+
+The installed comparison is
+`NASolve:branch-artifacts/willow/w414-placement-cuts/compare-cuts.html`.
+**Cut1 = slot16; Cut2 = slot9.** It retains W411's protected-span highlights.
+The preview is UNREVIEWED, not materialized, not a checkpoint and not selected.
+Moving a protected site to its crystallographic image is not chemical surgery.
+
+An independent saved-coordinate check matches all **11,385 positions** from the
+1,265 atoms and nine R3 operations modulo lattice translations, one-to-one for
+each atom. Maximum numerical discrepancy is about5×10⁻¹⁴ Å. It independently
+measures all60 declared covalent edges at actual O3′/P atoms before and after;
+lengths are unchanged within1e-7 Å. The original **6.649/5.109 Å gaps remain**:
+recutting has not repaired them. A separately searched automatic placement
+explicitly refuses with `Source model checksum mismatch`, before creating an
+output. Its coordinates contribute to neither displayed cut.
+
+### The central nick is not yet chemically resolved
+
+The supplied physical strands declare G1/G51 as ends. Original source G34 maps
+to `[G34,G51,G17]`; G35 maps to `[G35,G1,G18]`. Therefore the ordinary quotient
+edge G34→G35 also represents **G51→G1** in one image, while that particular
+physical connection is absent from the declared open strand. Rowan confirms
+this is the existing R3 convention with unresolved central-nick phase. Neither
+of these two source sites changes representative in the slot9 preview.
+
+Retain that ambiguity rather than deleting a graph edge or certifying a physical
+nick from appearance. The next chemistry input is an explicit per-image
+nick/terminal policy or an appropriate expanded representation. The existing
+geometric comparison is useful now, but cannot establish nick-resolved chemical
+equivalence, restart suitability or a safe physical cut. Birch owns identifying
+template edges that span a design nick; Willow has not modified that graph.
+
+### Retained refusals and validation
+
+The first attempted input was the earlier slice-validation manifest, whose hash
+differs from the later bound slice receipt. It refused before preview; common
+mapping values agree but the newer file adds annotations. The exact manifest
+member above replaced the mismatched input, without weakening the checksum.
+The first normal two-million-test image budget then refused before preview:
+1,265 atoms with nine operations require7,206,705 pair/operator screens alone.
+The explicit work allowance became10million, with the same0.01 Å coincidence
+tolerance and unchanged mapping/chemistry. Both original refusals and request
+hashes are retained. This is a computational budget, not a movement limit.
+
+All162 source files remain byte-identical. Preview construction and installed
+comparison perform normal packet replay; no repeated historical test panel.
+Independent orbit/covalent checks pass and Node24.22.3 accepts the complete
+rendered JavaScript. Actual browser interaction remains unqualified; W317 is
+not bypassed. No force replay, Phenix/Coot run, new model, tensor/scattering proof,
+upstream merge or full-suite claim. The W411 installation/W337 full-suite pins
+remain unchanged.
+
+Private producers are `NASolve:branch-artifacts/willow/runners/w414_cut_preview.py`
+and `w414_cold_readback.py`; result, refusals, hashes and inspection packets are
+under `NASolve:branch-artifacts/willow/w414-placement-cuts/`. They use the installed
+W411 package in Python3.12.14 with the retained dependency directory,
+`PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1`.
+The runner and output hashes are pinned in `manifest.json` and the roadmap.
+No unpublished models or generated packets are committed. P01/P02 remain partial;
+the genuine two-cut human task and missing nick authority are now concrete.
+
+W414 documentation validation: all8 roadmap tests pass (0.11 s), all16 jobs
+synchronize under `scripts/audit_topostitch_roadmap.py --write` / `--check`,
+and `git diff --check` passes. Python checks use
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src`. The updated SVG/PNG was visually
+inspected and its ten evidence links resolve. No broader suite was needed for
+this private installed-owner observation and documentation-only change.

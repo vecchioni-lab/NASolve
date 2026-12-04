@@ -41,9 +41,9 @@ EVENTS = [
  ('4 Dec', 'Let refinement accommodate the construction',
   ['Anchors retain intent while bases/backbone relax.', 'Pairing improves partly; residual sugar strain stays visible.'],
   'E_C1_ANCHOR_RELEASE_COMPARISON', 'Matched recovery · W405–W408',
-  'Carry connection intent through a return',
-  ['Two symmetry joins and five protected sites retained.', 'Willow refuses v14; pinned Birch reader accepts.'],
-  'E_ORDINARY_RETURN_READER_COMPOSITION', 'W413 read-only composition · W411 installed inspector'),
+  'Compare cuts of one measured placement',
+  ['Seven paired steps move only to symmetry images.', 'Protected sites stay marked; centre nick phase is open.'],
+  'E_SINGLE_PLACEMENT_ALTERNATE_CUT', 'W414 inspection · W413 versioned-history boundary'),
 ]
 
 
@@ -66,7 +66,7 @@ def main():
   ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle='round,pad=0,rounding_size=11',linewidth=.9,facecolor=fill,edgecolor=edge))
  text(45,30,'Willow / Pine',29,weight='bold')
  text(45,77,'From a connected model to a useful, inspectable refinement trial',17)
- text(45,111,'Established scope and next gates • 4 December 2026 • W413',11,color=muted)
+ text(45,111,'Established scope and next gates • 4 December 2026 • W414',11,color=muted)
  text(180,153,'TOPOSTITCH · CONSTRUCT & RECOVER',12,color=teal,weight='bold')
  text(880,153,'PINE · REPRESENT, INSPECT & HAND OFF',12,color=blue,weight='bold')
  ax.plot([104,104],[210,886],color='#bdc8c9',lw=2,zorder=0)

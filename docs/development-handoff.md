@@ -61,23 +61,19 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W413 — real ordinary return readable with its exact newer owner.** Installed
-Willow correctly refuses the new v14 history. The existing observer composed with
-pinned Birch `01748954` authenticates manual-001/005/007 without changing selection
-or any of440 restored files. Both declared symmetry connections,1,265 identities
-and five protected labels survive independent graph descent. Wrong model/context/
-implicit-current requests refuse. [Both outcomes and scope](topostitch-periodic.md#w413--read-the-real-return-with-its-versioned-history-owner).
-This is read-only composition, not installed v14 support, chemistry admission or
-a native restart. Rowan owns upstream integration; real cut/review context remains
-a separate gate. No new native jobs or shared writes.
+**W414 — two cuts of one real placement are inspectable.** The installed viewer
+compares slot16/slot9 of the exact mounted model: seven paired steps change only
+symmetry representative. All1,265 identities,11,385 orbit positions and60 O3′/P
+edge lengths are retained; the original gaps remain. An independent Phaser model
+refuses as the wrong source. Protected labels remain visible. [Evidence/viewer](topostitch-periodic.md#w414--inspect-two-cuts-of-one-measured-placement).
+The central nick still needs a per-image chemical policy: G34→G35 includes
+G51→G1 in one image. No chemical cut approval, native run, model serialization
+or browser usability claim. Next is the actual two-cut review and missing nick
+authority, not another placement/refinement replay.
 
-**W412 — campaign reuse boundary checked, no transfer engine added.** The installed
-readers distinguish changed routing and real-nick phase despite identical arm
-sizes/registered identity. Protection changes the bound context, not the raw edge
-graph; coordinate renaming preserves logical topology. Five synthetic cases,
-exact replay and independent reconstruction of saved edges pass. Metal context
-remains an explicit missing owner input. [Evidence and next gate](topostitch-periodic.md#w412--distinguish-similar-arms-from-the-same-physical-scheme).
-No runtime, schema or native change; P01 stays partial.
+W413 retains the installed v14 refusal alongside successful read-only composition
+with the pinned Birch owner. W412 retains same-sized routing/nick/protection
+counterexamples; campaign reuse remains a hypothesis requiring applicability.
 
 **W411 — protected spans are visible in the installed inspector.** The existing
 representative/child-cut view now lists protected spans in physical route order,
