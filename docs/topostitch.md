@@ -64,6 +64,14 @@ fail, and final scientific acceptance remains a separate data/geometry decision.
 W404 records this integration plan; it does not silently change existing guards
 or advertise a new end-to-end runtime. [Methods and references](topostitch-periodic.md#w404--separate-a-refinable-proposal-from-recovered-geometry).
 
+**Bounded handoff observed (W405).** A 0.10 Å source-derived construction improves
+five pair-distance errors, then the existing Phenix owner recovers 34 flexible
+backbone atoms with 42 base+C1 anchors held. All physical links and source sugar
+hands remain, but the lower total target hides increased strain at G10 O5′–C5′.
+This qualifies the technical handoff and its measurements, not clean chemical
+recovery or a public AutoRefine integration. The long T:A contact remains 5.26 Å.
+[Methods, original reference and actual mask](topostitch-periodic.md#w405--place-the-bases-and-hand-the-backbone-to-phenix).
+
 ## Purpose and ownership
 
 TopoStitch should help NASolve represent and repair designed periodic DNA:

@@ -12,6 +12,11 @@ to check support for a particular modification. [Chemistry capability table](cif
 
 ## What's current?
 
+- **W405 anchored handoff:** a constructed pair placement enters existing Phenix
+  recovery with its bases held. Strand connections survive; local packing improves
+  at the expense of one sugar/phosphate region, so recovery remains incomplete.
+  [Three-model evidence and next decision](topostitch-periodic.md#w405--place-the-bases-and-hand-the-backbone-to-phenix).
+
 - **W404 staged recovery:** construct a consistent bend/connection, check technical
   entry, preserve it with explicit anchors during existing Phenix recovery, then
   assess against diffraction. Temporary pair strain is not itself failed construction.

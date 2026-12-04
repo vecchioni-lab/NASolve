@@ -22688,3 +22688,116 @@ pass. No installed behavior/schema, dependency, migration or ordinary-refinement
 change; public runtime remains W391. Scientific payloads/private runners remain
 local. No full-suite/install repeat; last full-tested revision remains
 `42a0d43f40ce24fef28c75f8625c34be8f08c5d4`.
+
+
+## W405 — Place the bases and hand the backbone to Phenix
+
+**4 December 2026; completed geometry-only observation.** The W404 staged plan
+now has a source-bound handoff on the real canonical crossover context. We use
+the W403 original-state direction, re-expressed on the W400 original coordinates
+(the stored frame differs only by approximately 3.5e-14 Å). Four individually
+rigid base+C1 cores and 34 flexible sugar/phosphate atoms construct one finite
+step, limited to 0.10 Å maximum atom movement. All five intended pair-distance
+errors improve. This is an incremental construction, not complete pair closure
+or a newly generated large bend. Its direction is first-order target-neutral;
+the finite submitted target rises slightly and is not refused for that reason.
+
+### Native entry and physical reference
+
+The 3,792-atom, 186-residue, seven-strand P1 parent retains identity, occupancy,
+B factors, terminal chemistry, 179 physical phosphodiesters and the constructed
+central nick. All atom-site fields except selected Cartesian positions are
+unchanged. The original W400 reference and 2 Å final per-atom allowance remain
+separate from the submitted proposal and the last stored native coordinates.
+There is no claimed bound on every internal Phenix iteration.
+
+During native recovery all **42 base+C1 atoms are temporarily fixed**, together
+with six exterior endpoints (B25 P/O3′, D9 P/O3′, G10 P and G11 O3′). Only **34
+sugar/phosphate atoms** move; 3,758 atoms are held. This preserves construction,
+but also limits what can be repaired. The inherited W401 scope contains one
+incorrect descriptive sentence saying the bases are flexible. The immutable
+`scope-clarification.json` explicitly corrects that sentence against the declared
+lists, actual native selection and exact held-coordinate checks; neither the
+scope nor the observation was rewritten.
+
+The private consumer reuses Phenix 2.2.1-6174 ordinary geometry minimization,
+Cedar's existing native runtime/parallelity kernel and the same three frozen
+NARestraints policies. All **851 requests, 248 parallelities and captured native
+bond/angle/dihedral/chirality/plane definitions** match W401. Actual stored input,
+score and full ordered gradient are bound together; the submitted coordinates
+reproduce the stored frame after two fractional/Cartesian round trips. The
+fresh recovery matches preflight exactly. One CPU, one cycle, 200-iteration
+budget, 300-second deadline; complete execution in 92.57 s. No mutation,
+ReadySet reacquisition, data term or alternative geometry engine is added.
+
+### What was imposed and what recovered
+
+| Measurement | Original | Constructed/native entry | After anchored recovery |
+|---|---:|---:|---:|
+| D9 N3–G10 N1, Å | 5.304 | 5.263 | 5.263 |
+| D9 O4–G10 N6, Å | 3.675 | 3.629 | 3.629 |
+| B25 N2–G11 O2, Å | 2.450 | 2.488 | 2.488 |
+| B25 N1–G11 N3, Å | 2.426 | 2.473 | 2.473 |
+| B25 O6–G11 N4, Å | 2.283 | 2.340 | 2.340 |
+| G10 O3′–G11 P, Å | 1.633 | 1.633 | 1.622 |
+| G10 O5′–C5′, Å | 1.559 | 1.560 | 1.782 |
+| G10 P–O5′–C5′, ° | 133.22 | 132.48 | 146.06 |
+| Total native target, arbitrary units | 35239 | 35294 | 33532 |
+
+The five pair targets are 2.8 Å. Their retained improvements and pair/stack
+planes are **imposed by fixed bases**, not native pair repair. All six exterior
+link lengths remain exactly fixed during recovery. All 179 physical links and
+558 source-relative sugar signs remain; maximum original-frame displacement is
+0.756 Å, maximum recovery-stage displacement 0.756 Å. All native writer atom
+identities survive; the PDB is rounded display output, not score authority.
+
+The aggregate target reduction is largely nonbonded (17813→15512), while bond
+(4386→4596) and angle (7359→7689) residuals increase. Four of the original 14
+NA-Val outer exceptions resolve and four new ones appear. Newly outside:
+G10 N9–C1′–O4′ (116.06°), G10 O5′–P (1.648 Å), G9 O3′–G10 P–O5′ (117.72°),
+and G11 C4′–C3′–O3′ (118.43°). Resolved: G11 C5′–C4′–O4′ and the three
+G10 phosphate angles involving OP1 with G9 O3′, O5′ and OP2. These outer
+intervals are validation context, not a calibrated entry threshold.
+
+**Decision:** the technical staged handoff works; local chemical recovery is
+incomplete. Preserve original, proposal and returned trial without automatic
+adoption. The next discriminating step is a saved-coordinate/contact readback
+of the competing local packing and fixed context before proposing a different
+mask or release schedule. No duplicate native trajectory is justified by the
+lower aggregate target. No diffraction, convergence, end-to-end AutoRefine or
+full stereochemical qualification is claimed. Native output connection labels
+are not the physical-topology authority; Birch independently owns that writer
+question. The actual interpreted 179 O3′–P edges were checked here.
+
+### Evidence, viewer and validation
+
+Local anchor: `NASolve:branch-artifacts/willow/w405-anchored-pair-handoff/`.
+`open_anchored_handoff.py` opens original (grey), construction (blue) and returned
+trial (salmon) in the same crystal frame. Nine controls expose the two pairs,
+crossover and whole triangle without alignment or motion exaggeration. Standard
+grey background, silhouettes, soft lighting and thin nucleic rings apply.
+ChimeraX 1.12 checked all three 3,792-atom/186-residue models and nine actions
+headlessly; no interactive rendering claim. The original model is reused by
+bound relative reference, not copied again. Coordinates and private runners
+remain ignored/local; committed records contain anchors and checksums only.
+
+Validation: 59 preparation checks, 53 native preflight checks, completed native
+observer checks and 299 cold readback checks; the latter includes repeated
+per-term reference consistency and is not 299 new product tests. Run the private
+`w405_prepare_handoff.py`, `w405_native_handoff.py` (`preflight 01`),
+`w405_launch_handoff.py` and `w405_review_handoff.py` with their recorded bound
+owners and environment. Execution declaration preserves the exact Phenix command,
+versions, input hashes and budget. Viewer command uses ChimeraX 1.12 `--nogui
+--exit` with `w405_check_viewer.py`. Focused documentation validation (8 tests and all16 roadmap jobs pass;25 artifact hashes are bound):
+
+```text
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src /private/tmp/linden-w349/env/bin/python scripts/audit_topostitch_roadmap.py --write
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src /private/tmp/linden-w349/env/bin/python -m pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src /private/tmp/linden-w349/env/bin/python scripts/audit_topostitch_roadmap.py --check
+git diff --check
+```
+
+Public runtime remains W391 (`6f910ed6083dd71ba7b2f19c372822e9c1aa85ec`).
+No public behavior, schema, dependency, portability or migration change.
+The last full-suite revision remains `42a0d43f40ce24fef28c75f8625c34be8f08c5d4`;
+this private consumer/documentation checkpoint does not repeat that suite.

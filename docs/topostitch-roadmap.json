@@ -272,7 +272,8 @@
         "W401 tests the actual four-residue crossover context under all compiled pair/stack forces. The bounded native trial retains the backbone and all sugar signs but worsens both pairs and an adjoining sugar bond. The lower total target cannot qualify recovery; the original and refused coordinates remain immutable.",
         "W402 finds first-order directions that improve all five intended contacts under the unchanged W401 mask and bond-length tangent, including a predicted downhill direction. A minimum-motion distance correction alone incurs opposing angle costs. This is a saved-force diagnostic, not finite chemical recovery or proof that the original scope is sufficient.",
         "W403 binds four separate rigid base/C1 cores and34 flexible atoms through existing owners. First-order pair improvement remains available with angle/plane controls. Finite probes reveal two-sided interval overshoot at near-ideal angles; small deviations are not alarming chemistry. Native finite acceptance is not yet qualified.",
-        "W404 maps existing canonical outer references onto saved finite probes and records separate technical-entry, anchored geometry-recovery and post-diffraction acceptance stages. Temporary strain is not itself failed construction; no new refinement gate or runtime integration is implemented."
+        "W404 maps existing canonical outer references onto saved finite probes and records separate technical-entry, anchored geometry-recovery and post-diffraction acceptance stages. Temporary strain is not itself failed construction; no new refinement gate or runtime integration is implemented.",
+        "W405 moves a finite constructed pair placement into one existing-native geometry cycle with42 temporary base+C1 anchors and34 flexible atoms. Physical links, source sugar signs and original cap survive; local strain increases as nonbonded contacts improve. Technical handoff is observed, not clean recovery or an end-to-end AutoRefine feature."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -281,7 +282,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "Prepare one source-bound finite handoff using the existing physical motion owners and existing NASolve/Cedar/NARestraints preparation/refinement interfaces. Choose explicit anchors that preserve the intended bend/connection and record inherited/new strain. Check technical native entry separately from final geometry; do not impose W403 strict no-worsening or NA-Val outer limits as a hard universal entry gate. Keep four cores, original2A cap, six boundaries and immutable source. A bounded anchored geometry recovery precedes matched data-supported assessment; no duplicate geometry engine or automatic adoption.",
+      "next_action": "Use the saved W405 coordinates, native contact output and existing force readers to determine which local contacts/holds trade backbone chemistry for packing. Keep the original source,34/42 split,six exterior endpoints and2A allowance explicit. Do not repeat the trajectory or change weights merely because the total score fell. A later anchor-release or context-expansion control needs a specific physical reason and matched recovery; diffraction adoption remains S06.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -460,14 +461,15 @@
         "E_PAIRED_CROSSOVER_RECOVERY_REFUSAL",
         "E_PAIRED_CROSSOVER_SAVED_FORCE_DIAGNOSTIC",
         "E_RIGID_BASE_CROSSOVER_SCOPE",
-        "E_REFERENCE_GUIDED_REFINEMENT_READINESS"
+        "E_REFERENCE_GUIDED_REFINEMENT_READINESS",
+        "E_ANCHORED_PAIR_REFINEMENT_HANDOFF"
       ],
       "last_audit": {
         "date": "2026-12-04",
-        "human_update": 404,
+        "human_update": 405,
         "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
         "reviewer": "Linden, coordinated with Rowan",
-        "scope": "Existing reference applicability and investigator-directed staged handoff. Scientific acceptance remains after recovery; no runtime guard changes."
+        "scope": "Source-bound anchored native handoff completes; local bond/angle strain remains despite preserved construction and lower total target. No scientific adoption or public runtime change."
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -580,7 +582,14 @@
           }
         ],
         "guards_unchanged": true,
-        "runtime_authority": false
+        "runtime_authority": false,
+        "latest_bounded_observation": {
+          "human_update": 405,
+          "evidence": "E_ANCHORED_PAIR_REFINEMENT_HANDOFF",
+          "reference": "docs/topostitch-periodic.md#w405--place-the-bases-and-hand-the-backbone-to-phenix",
+          "status": "TECHNICAL_HANDOFF_OBSERVED_LOCAL_CHEMISTRY_UNRESOLVED",
+          "remaining": "Use the saved W405 coordinates, native contact output and existing force readers to determine which local contacts/holds trade backbone chemistry for packing. Keep the original source,34/42 split,six exterior endpoints and2A allowance explicit. Do not repeat the trajectory or change weights merely because the total score fell. A later anchor-release or context-expansion control needs a specific physical reason and matched recovery; diffraction adoption remains S06."
+        }
       }
     },
     {
@@ -855,7 +864,8 @@
         "E_D7_C8_COUPLED_SCOPE",
         "E_D7_C8_COUPLED_DERIVATIVES",
         "E_D7_C8_COUPLED_MOVEMENT",
-        "E_REFERENCE_GUIDED_REFINEMENT_READINESS"
+        "E_REFERENCE_GUIDED_REFINEMENT_READINESS",
+        "E_ANCHORED_PAIR_REFINEMENT_HANDOFF"
       ],
       "last_audit": {
         "date": "2026-11-27",
@@ -1118,7 +1128,8 @@
         "E_COUPLED_SUGAR_INSTALLED_RECOVERY",
         "E_ENDPOINT_BASE_INSTALLED_RECOVERY",
         "E_WHOLE_MODEL_DENSITY_CONTEXT",
-        "E_REFERENCE_GUIDED_REFINEMENT_READINESS"
+        "E_REFERENCE_GUIDED_REFINEMENT_READINESS",
+        "E_ANCHORED_PAIR_REFINEMENT_HANDOFF"
       ],
       "last_audit": {
         "date": "2026-11-27",
@@ -14122,6 +14133,167 @@
           "size": 9682
         }
       ]
+    },
+    "E_ANCHORED_PAIR_REFINEMENT_HANDOFF": {
+      "kind": "Source-bound finite construction and anchored existing-native recovery",
+      "date": "2026-12-04",
+      "human_update": 405,
+      "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
+      "reference": "docs/topostitch-periodic.md#w405--place-the-bases-and-hand-the-backbone-to-phenix",
+      "result": "One0.10A source-derived placement improves all five intended pair-distance errors. The same851 requests/248 parallelities and full captured native definitions pass actual interpretation. A34-atom sugar/phosphate recovery holds42 base+C1 core atoms and six exterior endpoints;179 physical links,558 source sugar signs and the original2A allowance remain. All five imposed pair gains survive exactly; crossover1.633\u21921.622A, max original displacement0.756A. Total target35294\u219233532, but G10 O5\u2013C5 stretches1.560\u21921.782A and P\u2013O5\u2013C5 reaches146.1deg;14 outer exceptions include four resolved/four new. Technical handoff works; local chemical recovery remains incomplete.",
+      "limitation": "One isolated geometry cycle, not diffraction, complete pair closure, convergence or an end-to-end AutoRefine feature. Held pairs are imposed construction. Native nonbonded reduction is not a clean-geometry certificate. A frozen inherited scope sentence incorrectly describes flexible bases; scope-clarification.json corrects it against the explicit34-atom selection and exact42-core holds without rewriting evidence. Native serialization is not physical-topology authority.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w405-anchored-pair-handoff/accepted-preflight.json",
+          "sha256": "dcc48d5ead46b7416127e077803dc7a2832f3dbc9bfcc3abd93de2ca019f469f",
+          "size": 126
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w405-anchored-pair-handoff/adapter.json",
+          "sha256": "bbb316eb85ee800a0143d23236e82fbacf0ce745431ed6e1d9187543aa751fea",
+          "size": 823
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w405-anchored-pair-handoff/comparison.json",
+          "sha256": "e7efbd809b257129f2072d6665a306836d12377377db810d7ac810a5be94ce2a",
+          "size": 1028962
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w405-anchored-pair-handoff/execution-declaration.json",
+          "sha256": "68ab10adec9c2496b98b53041093b10e19a744212108067c7cda7097c23605d2",
+          "size": 698
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w405-anchored-pair-handoff/launch.json",
+          "sha256": "b3cb4ac1ed1b37f98801357a3bfdc73e3cda3769dd7e13a8fe6f4d09e9f672e2",
+          "size": 407
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w405-anchored-pair-handoff/owned-process.json",
+          "sha256": "6b9f5be83eef4f826b9eac91de9a4459e694e7a2002144fb072b2cee18beb7df",
+          "size": 356
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w405-anchored-pair-handoff/preparation.json",
+          "sha256": "ec7f08d99f0dd3f458d20e1f0a9586f6d941904da6ac1ab4f0d44bba7579d506",
+          "size": 17028
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w405-anchored-pair-handoff/scope-clarification.json",
+          "sha256": "5c597952fd0e08545fea3773885064690ad25f7837080c6a58ba2a0f1398b022",
+          "size": 936
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w405-anchored-pair-handoff/scope.json",
+          "sha256": "9d15a1134aa43d952e72f1daf973aada1383401c8b600385d1f2909e4e9f07d7",
+          "size": 872350
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w405-anchored-pair-handoff/summary.json",
+          "sha256": "75a15115b953e26a9e9b42825c86641e60d6c697ad10afbb7e28777e989616db",
+          "size": 5082
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w405-anchored-pair-handoff/viewer-check.json",
+          "sha256": "a74295eae27b8dfd84b057a75ba84a98097b72314535b0d5cd5bd575b983a9c4",
+          "size": 587
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w405-anchored-pair-handoff/viewer-manifest.json",
+          "sha256": "fd8ab05bc0a3dcd3b7f7de7d489ce1891818832059b9ea8dcaff3b1433ecf348",
+          "size": 1043
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w405-anchored-pair-handoff/input.cif",
+          "sha256": "d86b011a01baf072fff1096d3d520b8b0f0d633cbf98260a4ff86110e390e881",
+          "size": 302044
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w405-anchored-pair-handoff/policies.zip",
+          "sha256": "80f9732e3cc296055234896b36889383ac82cff6468f6f8d4e80a9e458f2063d",
+          "size": 207876
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w405-anchored-pair-handoff/open_anchored_handoff.py",
+          "sha256": "3b6d5ebc9016e42cb4f0ff5b50fb5a24c9d95bcff941be156d5791b4575136b0",
+          "size": 4155
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w405-anchored-pair-handoff/preflight-01/observation.json",
+          "sha256": "7eafeae330167ece58756cda78e8fcd92962b5528146f755bdabbdbc99a15618",
+          "size": 4000633
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w405-anchored-pair-handoff/recovery-01/observation.json",
+          "sha256": "8d5a5775f41c03b4f3de3df2ab8c460e48f5d5c3e3c36d23e08246c546f17784",
+          "size": 4851178
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w405-anchored-pair-handoff/recovery-01/native/recovered.cif",
+          "sha256": "210a7087886f77ddd6cf100e66ea8962bf3e23fec287d69bb623a75e3f7ff548",
+          "size": 367571
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w405-anchored-pair-handoff/recovery-01/native/recovered.geo",
+          "sha256": "61d1d4bb84c9d90e621d9a4e2b066683808cdfa217c73caf6a4e3cf8df41d26d",
+          "size": 6352922
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w405-anchored-pair-handoff/recovery-01/native/recovered.pdb",
+          "sha256": "50d37d3736956288b6fa2f47e29c4e521aaa469dbc59de1907af90480fa6adc8",
+          "size": 325927
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w405_check_viewer.py",
+          "sha256": "a0cbc542a6f678649de994c602eb2e8fa5bc2247bcbbd55385ca1581f43284f7",
+          "size": 891
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w405_launch_handoff.py",
+          "sha256": "5cc0e6f1ecdd96fa3dea2b4001d2461db1c77d6838a792766244ebbb06db632a",
+          "size": 1908
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w405_native_handoff.py",
+          "sha256": "aad227fa0ecf0c4955396d5693fa56d7ea850d606598486b8642ef0a7122ca25",
+          "size": 11695
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w405_prepare_handoff.py",
+          "sha256": "762f717ace1fe384548c97b8837a435bbc27b71245d7549e244b0f33e120ae1c",
+          "size": 8590
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w405_review_handoff.py",
+          "sha256": "5a049d6f7499d81eb9f80d7c2537927966d1fba13ffab82653f643221c495e87",
+          "size": 10492
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -14397,8 +14569,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 404,
-    "next": 405,
+    "current": 405,
+    "next": 406,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -16632,6 +16804,12 @@
         "title": "Separate a refinable proposal from recovered geometry",
         "state": "RECORDED",
         "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec"
+      },
+      {
+        "number": 405,
+        "title": "Place the bases and hand the backbone to Phenix",
+        "state": "RECORDED",
+        "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec"
       }
     ]
   },
@@ -17136,6 +17314,13 @@
         "reference": "docs/topostitch-periodic.md#w404--separate-a-refinable-proposal-from-recovered-geometry",
         "status": "PLANNED_EXISTING_TOOL_HANDOFF",
         "remaining": "Prepare one source-bound finite handoff using the existing physical motion owners and existing NASolve/Cedar/NARestraints preparation/refinement interfaces. Choose explicit anchors that preserve the intended bend/connection and record inherited/new strain. Check technical native entry separately from final geometry; do not impose W403 strict no-worsening or NA-Val outer limits as a hard universal entry gate. Keep four cores, original2A cap, six boundaries and immutable source. A bounded anchored geometry recovery precedes matched data-supported assessment; no duplicate geometry engine or automatic adoption."
+      },
+      "anchored_recovery": {
+        "human_update": 405,
+        "evidence": "E_ANCHORED_PAIR_REFINEMENT_HANDOFF",
+        "reference": "docs/topostitch-periodic.md#w405--place-the-bases-and-hand-the-backbone-to-phenix",
+        "status": "TECHNICAL_HANDOFF_WITH_GEOMETRY_TRADEOFF",
+        "remaining": "Use the saved W405 coordinates, native contact output and existing force readers to determine which local contacts/holds trade backbone chemistry for packing. Keep the original source,34/42 split,six exterior endpoints and2A allowance explicit. Do not repeat the trajectory or change weights merely because the total score fell. A later anchor-release or context-expansion control needs a specific physical reason and matched recovery; diffraction adoption remains S06."
       }
     }
   }
