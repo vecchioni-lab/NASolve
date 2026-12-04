@@ -12,7 +12,7 @@ to check support for a particular modification. [Chemistry capability table](cif
 
 ## What's current?
 
-- **PreMR setup on Birch.** Prepare and inspect Phaser placements from a checked AlphaFold return, a resequenced neighbour, or individual duplexes. Carry a chosen whole-model rank into ordinary refinement with the original test set. [Choosing the model and search parts](pre-mr-models.md).
+- **PreMR setup on Birch.** Prepare and inspect Phaser placements from a whole AlphaFold return, a drawing-assigned arm from that return, a resequenced neighbour, or individual duplexes. Carry a chosen whole-model rank into ordinary refinement with the original test set. [Choosing the model and search parts](pre-mr-models.md).
 
 - **CIF Doctor.** The checked PostMR route constructs the model through Coot and
   NARestraints, checks ReadySet's effective dictionaries and gives ordinary

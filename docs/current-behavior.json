@@ -38,6 +38,13 @@
     "entry_points": ["nasolve", "nasolve-topostitch-inspect"]
   },
   "workflows": {
+    "pre_mr_predicted_parts": {
+      "mode": "preparation",
+      "availability": "Birch development branch",
+      "argv": ["nasolve", "premr", "parts", "--target-sequences", "TARGET.txt", "--layout", "LAYOUT.json", "--naprep-handoff", "PREDICTION_FOLDER", "--out", "predicted-parts"],
+      "result": "Assigns identical canonical DNA copies by the drawn pairing at fixed physical ends. Accepts a checked NAPrep handoff or --parent-pdb. Tied assignments require --strand-copy. Retains the coordinate parent and its source for verification after relocation.",
+      "guide": "docs/pre-mr-models.md#assign-predicted-strand-copies-from-the-drawing"
+    },
     "pre_mr_paired_core": {
       "mode": "preparation",
       "availability": "Birch development branch",

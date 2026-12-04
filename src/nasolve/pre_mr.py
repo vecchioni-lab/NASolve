@@ -70,7 +70,12 @@ def add_pre_mr_parser(subparsers):
         required=True,
         help="reviewed antiparallel pair runs and physical end chemistry",
     )
-    build.add_argument("--coot", type=Path, help="explicit headless Coot executable")
+    coordinates = build.add_mutually_exclusive_group()
+    coordinates.add_argument("--coot", type=Path, help="explicit headless Coot executable")
+    coordinates.add_argument("--naprep-handoff", type=Path, help="extract drawn arms from a checked NAPrep prediction")
+    coordinates.add_argument("--parent-pdb", type=Path, help="extract the arms from a complete canonical DNA model with 5′ OH ends")
+    build.add_argument("--strand-copy", action="append", default=[], metavar="PHYSICAL=PARENT",
+                       help="assign an identical sequence copy explicitly when the drawing leaves a tie")
     build.add_argument("--out", type=Path, required=True, help="new reusable parts directory")
     repeat = actions.add_parser("repeat", help="map a threefold triangle design to one representative duplex arm")
     repeat.add_argument("--parts", type=Path, required=True, help="checked physical duplex parts")
@@ -453,6 +458,9 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
         }
         if "drawing_sha256" in proof:
             expected_sources["drawing.json"] = proof["drawing_sha256"]
+        if "coordinate_inputs" in proof:
+            from .pre_mr_parent import checked_source_files
+            expected_sources.update(checked_source_files(proof["coordinate_inputs"]))
         if core is not None:
             expected_sources["complete-body.pdb"] = core.get("parent_sha256")
     if "prediction_source" in record:
@@ -639,9 +647,16 @@ def pre_mr_command(args) -> int:
         if args.pre_mr_action == "parts":
             from .pre_mr_parts import build_parts
 
-            parts = build_parts(args.target_sequences, args.layout, args.out, args.coot)
+            parts = build_parts(args.target_sequences, args.layout, args.out, args.coot,
+                                parent=args.parent_pdb, handoff=args.naprep_handoff, strand_copies=args.strand_copy)
+            verb = "Built"
+            if "coordinate_source" in parts:
+                assignment = parts["coordinate_source"]["assignment"]
+                verb = "Extracted"
+                print(f"Physical to parent strand assignment: {assignment['mapping']}. "
+                      f"{assignment['supported_contacts']}/{assignment['contacts']} drawn contacts within 2.2–4 Å.")
             print(
-                f"Built {len(parts['bodies'])} independent duplexes. "
+                f"{verb} {len(parts['bodies'])} independent duplexes. "
                 f"Reviewed strand crossings: {len(parts['strand_crossings'])}. "
                 f"Parts: {args.out / 'parts.json'}"
             )
@@ -666,6 +681,8 @@ def pre_mr_command(args) -> int:
             }
             if "drawing_sha256" in provenance:
                 sources["drawing.json"] = (args.parts / "drawing.json", provenance["drawing_sha256"])
+            for name, digest in provenance.get("coordinate_inputs", {}).items():
+                sources[name] = (args.parts / name, digest)
             if asu_repeat is not None:
                 sources["repeat.json"] = (args.asu_repeat, file_sha256(args.asu_repeat))
         elif args.scaffold is not None:

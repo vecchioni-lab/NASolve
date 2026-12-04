@@ -234,18 +234,27 @@ def _xyz(row):
 
 def _write_body(template, plan, chain_ids, path):
     atoms = _atoms(template, plan["template"])
+
+    def source_rows(site):
+        pos = site["slot"] if site["side"] == "A" else len(plan["template"]) + 1 - site["slot"]
+        allowed = _BACKBONE.union(_BASE_ATOMS[site["base"]].split())
+        if pos == 1:
+            allowed.add("OP3")
+        return atoms[site["side"], pos], allowed
+
+    path.write_text(_body_text(plan, chain_ids, source_rows), encoding="ascii")
+
+
+def _body_text(plan, chain_ids, source_rows):
+    """Retain the physical register, chemical ends and within-body links for either coordinate source."""
     lines = []
     previous = None
     previous_o3 = None
     serial = 0
     for s in plan["sites"]:
-        chain, pos, side, slot = s["strand"], s["position"], s["side"], s["slot"]
-        template_pos = slot if side == "A" else len(plan["template"]) + 1 - slot
-        rows = atoms[side, template_pos]
+        chain, pos = s["strand"], s["position"]
+        rows, allowed = source_rows(s)
         required = _required_atoms(s["base"], pos)
-        allowed = _BACKBONE.union(_BASE_ATOMS[s["base"]].split())
-        if template_pos == 1:
-            allowed.add("OP3")
         if not required <= rows.keys() <= allowed:
             raise ValueError(f"Unexpected heavy-atom inventory at {chain}:{pos}.")
         if previous == (chain, pos - 1):
@@ -263,7 +272,7 @@ def _write_body(template, plan, chain_ids, path):
                     f"ATOM  {serial:5d}" + row[11:21] + chain_ids[chain] + f"{pos:4d}" + row[26:]
                 )
         previous, previous_o3 = (chain, pos), _xyz(rows["O3'"])
-    path.write_text("\n".join([*lines, "TER", "END", ""]), encoding="ascii")
+    return "\n".join([*lines, "TER", "END", ""])
 
 
 def _templates(work, plans, installation):
@@ -359,8 +368,14 @@ def _body_layout(strands, plans):
     return bodies, crossings
 
 
-def build_parts(target, layout_file, out, coot=None):
+def build_parts(target, layout_file, out, coot=None, *, parent=None, handoff=None, strand_copies=()):
     """One reusable local library. Keep physical ends at declared strand positions."""
+    from . import pre_mr_parent
+
+    if sum(x is not None for x in (coot, parent, handoff)) > 1:
+        raise ValueError("Choose one source of coordinates for the duplex library.")
+    if strand_copies and parent is None and handoff is None:
+        raise ValueError("Use --strand-copy with a coordinate parent.")
     if out.exists() or out.is_symlink():
         raise ValueError(f"Parts directory already exists: {out}")
     if not target.is_file() or not layout_file.is_file():
@@ -375,27 +390,41 @@ def build_parts(target, layout_file, out, coot=None):
     if drawing is not None:
         (out / "drawing.json").write_bytes(drawing)
     strands, plans = _layout(target, layout_file)
-    installation = installation_from_candidate(coot) if coot else discover_coot(load_config())
     bodies, crossings = _body_layout(strands, plans)
-    with tempfile.TemporaryDirectory(prefix="nasolve-coot-") as temporary:
-        work = Path(temporary)
-        try:
-            _templates(work, plans, installation)
-        except (OSError, ValueError, subprocess.SubprocessError):
-            if (work / "coot.log").is_file():
-                shutil.copyfile(work / "coot.log", out / "coot.log")
-            raise
-        for i, (plan, body) in enumerate(zip(plans, bodies, strict=True), 1):
-            pdb = out / (body["id"] + ".pdb")
-            _write_body(work / f"template-{i}.pdb", plan, body["chain_ids"], pdb)
-            _verify_written_body(pdb, plan, body["chain_ids"])
-            body["model"] = {**artifact_reference(pdb, out), "sha256": file_sha256(pdb)}
+    if parent is not None or handoff is not None:
+        evidence = pre_mr_parent.freeze_parent(out, parent, handoff, strands)
+        catalog = pre_mr_parent.contact_catalog()
+        assignment, contents = pre_mr_parent.projected_bodies(
+            out, strands, plans, bodies, evidence, catalog, pre_mr_parent.parse_pins(strand_copies),
+            report_path=out / "copy-assignment.json")
+        for name, data in contents.items():
+            (out / f"{name}.pdb").write_bytes(data)
+        schema, role = pre_mr_parent.SCHEMA, pre_mr_parent.ROLE
+        source = {"coordinate_source": {**evidence, "catalog": catalog, "assignment": assignment}}
+    else:
+        installation = installation_from_candidate(coot) if coot else discover_coot(load_config())
+        with tempfile.TemporaryDirectory(prefix="nasolve-coot-") as temporary:
+            work = Path(temporary)
+            try:
+                _templates(work, plans, installation)
+            except (OSError, ValueError, subprocess.SubprocessError):
+                if (work / "coot.log").is_file():
+                    shutil.copyfile(work / "coot.log", out / "coot.log")
+                raise
+            for i, (plan, body) in enumerate(zip(plans, bodies, strict=True), 1):
+                _write_body(work / f"template-{i}.pdb", plan, body["chain_ids"], out / (body["id"] + ".pdb"))
+        schema, role = "nasolve.duplex-parts/1", "independent_unplaced_duplexes"
+        source = {"coot": {"version": installation.version, "sha256": file_sha256(installation.executable)}}
+    for plan, body in zip(plans, bodies, strict=True):
+        pdb = out / (body["id"] + ".pdb")
+        _verify_written_body(pdb, plan, body["chain_ids"])
+        body["model"] = {**artifact_reference(pdb, out), "sha256": file_sha256(pdb)}
     record = {
-        "schema": "nasolve.duplex-parts/1",
-        "role": "independent_unplaced_duplexes",
+        "schema": schema,
+        "role": role,
         "target_sha256": file_sha256(target),
         "layout_sha256": file_sha256(layout_file),
-        "coot": {"version": installation.version, "sha256": file_sha256(installation.executable)},
+        **source,
         "bodies": bodies,
         "strand_crossings": crossings,
     }
@@ -405,6 +434,15 @@ def build_parts(target, layout_file, out, coot=None):
     tmp.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     tmp.rename(out / "parts.json")
     return record
+
+
+def _known_source(record):
+    from .pre_mr_parent import ROLE, SCHEMA
+
+    return isinstance(record, dict) and (
+        (record.get("schema"), record.get("role")) in (
+            ("nasolve.duplex-parts/1", "independent_unplaced_duplexes"), (SCHEMA, ROLE))
+        and ("coordinate_source" in record) == (record.get("schema") == SCHEMA))
 
 
 def select_parts(root, chosen, target=None):
@@ -420,11 +458,7 @@ def select_parts(root, chosen, target=None):
     manifest = member("parts.json")
     raw = manifest.read_bytes()
     record = json.loads(raw)
-    if (
-        not isinstance(record, dict)
-        or record.get("schema") != "nasolve.duplex-parts/1"
-        or record.get("role") != "independent_unplaced_duplexes"
-    ):
+    if not _known_source(record):
         raise ValueError("Expected a completed NASolve duplex-parts record.")
     layout = member("layout.json")
     source_target = member("target.txt")
@@ -458,12 +492,15 @@ def select_parts(root, chosen, target=None):
 
 def parts_source(record, raw, bodies):
     """Describe the selected physical axes in search order using the construction record."""
+    from .pre_mr_parent import source_files
+
     return {
         "schema": record["schema"],
         "manifest_sha256": sha256(raw).hexdigest(),
         "target_sha256": record["target_sha256"],
         "layout_sha256": record["layout_sha256"],
         **({"drawing_sha256": record["drawing_sha256"]} if "drawing_sha256" in record else {}),
+        **({"coordinate_inputs": source_files(record["coordinate_source"])} if "coordinate_source" in record else {}),
         "selected": [
             {k: v for k, v in body.items() if k != "model"} | {"model_sha256": body["model"]["sha256"]}
             for body in bodies
@@ -492,6 +529,19 @@ def _registered_bodies(source_target, layout, record):
         if not isinstance(body, dict) or {k: v for k, v in body.items() if k != "model"} != spec:
             raise ValueError("A recorded search body disagrees with its physical strand assignment.")
         available[spec["id"]] = (body, plan)
+    if "coordinate_source" in record:
+        from .pre_mr_parent import projected_bodies
+
+        evidence = record["coordinate_source"]
+        if (not isinstance(evidence, dict) or not isinstance(evidence.get("assignment"), dict)
+                or "pins" not in evidence["assignment"] or "catalog" not in evidence):
+            raise ValueError("The whole-model parts record is missing its source assignment or contact definitions.")
+        assignment, contents = projected_bodies(
+            layout.parent, strands, plans, rows, evidence, evidence["catalog"], evidence["assignment"]["pins"]
+        )
+        if (assignment != evidence["assignment"]
+                or any(sha256(contents[b["id"]]).hexdigest() != b["model"]["sha256"] for b in rows)):
+            raise ValueError("The recorded assignment or coordinates differ from the frozen whole model.")
     return available
 
 
@@ -501,8 +551,7 @@ def verify_parts_source(proof, raw, *, target=None, layout=None, models=None):
         ids = [row["id"] for row in proof["selected"]]
         by_id = {body["id"]: body for body in manifest["bodies"]}
         if (
-            manifest["schema"] == "nasolve.duplex-parts/1"
-            and manifest["role"] == "independent_unplaced_duplexes"
+            _known_source(manifest)
             and len(ids) == len(set(ids))
             and len(by_id) == len(manifest["bodies"])
             and proof == parts_source(manifest, raw, [by_id[i] for i in ids])

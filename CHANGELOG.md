@@ -8,6 +8,8 @@ repository history.
 
 ## [Unreleased]
 
+- On Birch, `nasolve premr parts --naprep-handoff` and `--parent-pdb` extract duplex search models from a complete canonical DNA parent. The drawing distinguishes identical sequence copies, reports ambiguous assignments and permits explicit `--strand-copy` choices. Parent-derived libraries retain their input coordinates and can be verified after relocation. Earlier Coot-built libraries remain usable.
+
 - On Birch, `nasolve premr prepare --paired-core FIRST LAST` searches the explicitly paired middle of one drawn duplex using the complete declared asymmetric-unit scattering mass. `premr pose --project-arm` carries the full arm into the scored core's position, checks its common atoms, and can measure the projected crossover phosphates. The search packet preserves both models and the physical ends.
 - On Birch, `nasolve premr repeat` identifies a representative canonical duplex from a threefold design before reading any diffraction data. `prepare --asu-repeat` explicitly models one such repeat per asymmetric unit while preserving the complete physical strands, real centre ends, indexed work reflections and every corresponding site. Existing complete-target and partial-body searches keep their earlier composition.
 - `nasolve premr pose --repeat-orbits` follows all drawn crossovers through the same three crystal images of a placement. It measures their O3′–P distances and surrounding phosphate angles and identifies template neighbors crossing a physical strand boundary. Reopening a parts-based packet now rechecks the actual atom inventory at its physical sites.
