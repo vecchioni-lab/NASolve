@@ -227,6 +227,78 @@ post-development. Mixed Au/Ag, clusters and anomalous-background cases follow th
 first qualified endpoint; cluster rotation and coupled DNA accommodation retain
 their [explicit contract](metal-restraint-builder.md#cluster-placement-and-coupled-dna-accommodation-20-november-intent).
 
+## Mixed FANA/DNA crystals with declared metal sites — queued 4 December
+
+**A01 transfer audit; optional A07 reconstruction benchmark.** The near-term
+paper task belongs to [Cedar Q09](https://github.com/vecchioni-lab/NASolve/blob/cedar/docs/cif-doctor-completion-queue.md#q09--complete-l-dna-and-fluorinated-sugar-workflow-transfer):
+repair each nearly solved model against **that crystal's own marked diffraction**,
+with its known metal site explicitly protected and audited. Alder supplies the
+site/parameter audit; Willow supplies declared strand and symmetry continuity.
+The later drawing-to-placement benchmark belongs to
+[Birch's design-first search owner](https://github.com/vecchioni-lab/NASolve/blob/birch/docs/campaign-model-roadmap.md#design-first-triangle-search-bodies-and-the-locked-3t17-control).
+It starts from the drawing, explicit FANA card and declared metal/donor information;
+it must not quietly use the nearly solved coordinates as a search template.
+This is queued scope, not a native run or a new supported-chemistry claim.
+
+Minimum inputs are (1) a checksummed crystal-specific model/reflection pair with
+cell, space group/setting, observation labels and original Free-R assignments;
+(2) physical strand/site mapping and a FANA/DNA card declaring sugar hand,
+fluorine stereochemistry, base identity, linked/terminal state and qualified
+source dictionaries/atom maps; (3) metal element, proposed count, oxidation and
+coordination state (unknowns explicit), metal/donor atom IDs including alternate
+conformers, donor protonation/tautomer assumptions, intended pair/duplex and
+relevant symmetry operators plus lattice translations; and (4) an explicit
+protected/mobile XYZ, B, Q, f′ and f″ scope, intended bonds/angles with target,
+width and source, and known experimental constraints. Wavelength/anomalous labels
+and phase source/hash are required when anomalous evidence or phases are used;
+absence is recorded, never filled by analogy with another crystal.
+
+Keep a **declared coordination hypothesis** separate from **density evidence**.
+The first specifies proposed donors/count/state and restraint targets. The second
+records map coefficients and their exact model/data provenance, map levels,
+local support/residuals, work fit and held-out evaluation; anomalous evidence is
+reported only when present and qualified. A restrained bond agreeing with its
+target is not independent evidence for that bond. A known site can constrain the
+repair without proving count, occupancy or oxidation state. Do not optimize or
+select alternatives against Free-R; reserve it for the declared evaluation.
+
+Canonical versus chemistry-aware search siblings must retain the same physical
+metal-bearing duplex, donor/base identities and intended pairing, chemical card,
+site inventory, symmetry mates and strand connections, observation selection,
+original Free-R membership, phase policy and scoring/refinement budget. Carry
+stable physical IDs through any renumbering or crystal-image change. Any canonical
+surrogate substitution must be explicitly mapped and declared; it cannot silently
+replace a metal donor or change metal count. Restore the same target chemistry
+before matched downstream refinement. Differences in initialization/representation
+are the tested variable; additional chemical alternatives need separate labelled
+hypotheses. A nearest-image choice cannot independently tear a coordinated site
+or cluster across symmetry.
+
+**Audit available now:** a bounded read-only comparison using Alder's existing
+[protected-site and source/return owners](metal-ordinary-receiving.md#numbered-mixed-return-and-ordinary-review--30-november)
+and Cedar's source/chemistry checks: input hashes, physical atom/donor mapping,
+coordination distances/angles, base/sugar/link retention, symmetry context,
+protected XYZ/B/Q/scattering changes, original reflection/Free-R membership and
+matching model/map provenance. It can list preserved, changed, missing or
+unqualified evidence before and after Cedar repair; it does not qualify a new
+native consumer or accept a model. Capture-only evidence cannot establish protection
+between checkpoints. No new FANA/metal dataset has been audited in this note.
+
+Acceptance: one crystal-specific before/after report retains the declared metal
+site and chemical/link identities, explains every permitted parameter change,
+and exposes unresolved map/geometry disagreements. Broader reconstruction follows
+only after A01 readiness and a predeclared A07 input/held-out-reference boundary.
+Environmental B comes from the accepted open XYZ/B result; A02 quantitation remains
+separately gated. Store models/maps and input manifests locally under their existing
+owners; commit only generic planning text. Reuse compact records and shared pristine
+parents before trial fan-out (A04).
+
+Prior-work check: the existing A01 protection boundary, shared-owner table, A07
+mechanics milestone and ordinary receiving descriptor already cover the reusable
+pieces. Git history through `9cabca22` contains no FANA-specific entry in this
+roadmap/handoff. The remaining gap is a case-bound transfer audit, not another
+metal executor or a rerun of the FT qualification panels.
+
 ## Shared interfaces: reuse rather than parallel implementations
 
 | Owner | Reuse boundary | Not conferred by that boundary |

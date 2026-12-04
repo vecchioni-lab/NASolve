@@ -5,6 +5,20 @@ gated. The [A01–A09 roadmap](metal-development-roadmap.md) is the single forwa
 queue. The [ordinary receiving descriptor](metal-ordinary-receiving.md) owns the
 interface, methods, schemas, compatibility and scientific limitations.
 
+## Queued transfer note — 4 December 2026
+
+Mixed FANA/DNA metal-site repair is queued under A01, with an optional later A07
+Birch drawing-to-placement benchmark. [Scope, required inputs, matched siblings and
+available audit](metal-development-roadmap.md#mixed-fanadna-crystals-with-declared-metal-sites--queued-4-december)
+keep Cedar's crystal-specific repair separate from declared coordination and
+independent diffraction evidence. Prior A01 owners are reused; no new dataset
+qualification, native run, runtime/schema/default change or A02 admission.
+The grant-graphics checkpoint remains complete; this is a planning-only update.
+Validation: reviewed added local links/anchors and `git diff --check`; no scientific
+tests rerun, and the last full-tested revision remains `cee8eb42` below. Unpublished
+inputs/results remain local and were not inspected or added. Resume A01 only at
+its existing scientific gate after coordination, not from this queued note.
+
 ## Current bounded work
 
 **A01 is partial; A02 quantitative f″ remains gated. All native jobs are stopped.**

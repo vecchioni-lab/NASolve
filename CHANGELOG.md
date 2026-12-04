@@ -8,6 +8,15 @@ repository history.
 
 ## [Unreleased]
 
+### Plan mixed FANA/DNA metal-site transfer checks
+
+- Queue a crystal-specific A01 protection/chemistry audit and optional A07
+  drawing-to-placement benchmark with the existing Cedar and Birch owners.
+  Distinguish declared coordination from map evidence and bind physical sites,
+  donor identity, symmetry and original Free-R assignments across alternatives.
+  Planning documentation only; no runtime/schema/default or acceptance change,
+  native execution, new dataset evidence or migration.
+
 ### Record bounded intact-core refinement and its scientific limits
 
 - Qualify rank-aware private descent and a ten-step native assay with explicit
