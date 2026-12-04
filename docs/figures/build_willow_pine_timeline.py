@@ -41,9 +41,9 @@ EVENTS = [
  ('4 Dec', 'Let refinement accommodate the construction',
   ['Anchors retain intent while bases/backbone relax.', 'Pairing improves partly; residual sugar strain stays visible.'],
   'E_C1_ANCHOR_RELEASE_COMPARISON', 'Matched recovery · W405–W408',
-  'Prepare the coupled-arm handoff',
-  ['5LNA: 15 locks and six real crossings preserved.', 'Motion arithmetic exists; chemical admission is next.'],
-  'E_LOCKED_ASSEMBLY_MOTION_INTAKE', 'Read-only intake · W409'),
+  'Connect the evidence to ordinary runs',
+  ['Locked assembly audited; canonical parent reopens.', 'Distinct models, chemistry and selection authority.'],
+  'E_ORDINARY_PARENT_AND_PROTECTED_CUT_INTAKE', 'Read-only intake · W409 / W410'),
 ]
 
 
@@ -66,7 +66,7 @@ def main():
   ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle='round,pad=0,rounding_size=11',linewidth=.9,facecolor=fill,edgecolor=edge))
  text(45,30,'Willow / Pine',29,weight='bold')
  text(45,77,'From a connected model to a useful, inspectable refinement trial',17)
- text(45,111,'Established scope and next gates • 4 December 2026 • W409',11,color=muted)
+ text(45,111,'Established scope and next gates • 4 December 2026 • W410',11,color=muted)
  text(180,153,'TOPOSTITCH · CONSTRUCT & RECOVER',12,color=teal,weight='bold')
  text(880,153,'PINE · REPRESENT, INSPECT & HAND OFF',12,color=blue,weight='bold')
  ax.plot([104,104],[210,886],color='#bdc8c9',lw=2,zorder=0)
@@ -99,8 +99,10 @@ def main():
  text(45,1211,'Later human check: compare two cuts, identify nick versus seam, save/reopen a preference without selecting a model.',12)
  text(45,1255,'Scope: no general automatic closure, density-supported large-bend claim or persistent GUI claimed. Roadmap remains the status authority.',10,color=muted)
  plt.rcParams['svg.fonttype']='none'
+ plt.rcParams['svg.hashsalt']='nasolve-willow-pine-timeline'
  args.svg.parent.mkdir(parents=True,exist_ok=True)
  fig.savefig(args.svg,format='svg',metadata={'Date':None,'Title':'Willow and Pine established milestones and integration gates'})
+ args.svg.write_text('\n'.join(line.rstrip() for line in args.svg.read_text().splitlines())+'\n')
  if args.png:
   args.png.parent.mkdir(parents=True,exist_ok=True);fig.savefig(args.png,dpi=150)
  plt.close(fig)

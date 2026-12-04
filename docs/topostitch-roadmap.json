@@ -1178,7 +1178,8 @@
         "W208 maintains SourceBoundParentBuilder beside W200: explicit C512 service and trusted native observers/writer, original source MATCH before transfer, unchanged protected state/topology/proxies/candidate diffraction, first-error invalidation.217 source/217 relocated installed tests and54 actual-native cold checks pass. Actual dry-run exactly reproduces W207; intentional post-parent failure performs zero transfer and exposes no builder result. Earlier last-bit cell-representation refusal is preserved; raw metric changes are bounded below1e-10 with10-decimal canonical cell representation only. No ordinary dispatch or new refinement.",
         "Cedar C516 owns validation/finalization/one pending process ordering. Owner-qualified actual success and post-parent failure match W208 model/restraints/source chemistry/mappings and all three diffraction snapshots;3 early hooks+2 observers restore, processes stop. Zero refinement; ordinary dispatcher remains false.",
         "W214 binds a genuine canonical PostMR root but finds no independently declared motion. W215 explicitly binds dictionary-only native source with225/225focused tests and19real-source checks; no dummy restraint or ordinary execution authority.",
-        "W237 reuses the installed density inspector on the real saved source map and W235 coordinates:14coldchecks,18atoms/31meshes, no candidate map or refinement. Mixed map support stays descriptive; Free-R-containing maps never become a search score."
+        "W237 reuses the installed density inspector on the real saved source map and W235 coordinates:14coldchecks,18atoms/31meshes, no candidate map or refinement. Mixed map support stays descriptive; Free-R-containing maps never become a search score.",
+        "W410 reads a genuine ordinary canonical 5LNA REVIEW child through installed owners without selecting it. This is parent/input qualification only, not a locked-model handoff or native restart."
       ],
       "acceptance": [
         "Create immutable children with exact model/CIF/PHIL inputs, preserve current selection, and reuse existing Coot/model-tree paths; viewing never selects or approves.",
@@ -1206,14 +1207,15 @@
         "E_REAL_CANONICAL_PARENT",
         "E_DICTIONARY_PARENT_BINDING",
         "E_LOCAL_CLOSURE_FIXED_MAP",
-        "E_WILLOW_PINE_DOC_AUDIT"
+        "E_WILLOW_PINE_DOC_AUDIT",
+        "E_ORDINARY_PARENT_AND_PROTECTED_CUT_INTAKE"
       ],
       "last_audit": {
-        "date": "2026-11-23",
-        "code_commit": "9d6711767e61ca5a53ea837bd5768eb0b10ac933",
+        "date": "2026-12-04",
+        "human_update": 410,
+        "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
         "reviewer": "Linden",
-        "human_update": 237,
-        "scope": "Fixed original-map readback and local visualization; no density-guided optimization or scientific acceptance"
+        "scope": "Genuine canonical parent observed; protected-cut policy gaps explicit; no native or graphical qualification"
       }
     },
     {
@@ -1280,15 +1282,28 @@
         "E_REPRESENTATIVE_BUNDLE",
         "E_EXPLICIT_CONTINUATIONS",
         "E_REGISTERED_PHOSPHATE_READER",
-        "E_PROCESSED_3LNA_V51_OBSERVATION"
+        "E_PROCESSED_3LNA_V51_OBSERVATION",
+        "E_ORDINARY_PARENT_AND_PROTECTED_CUT_INTAKE"
       ],
       "last_audit": {
-        "date": "2026-11-22",
-        "human_update": 228,
-        "code_commit": "761f43982fe1bec85e119c64277abccaeda6dda2",
+        "date": "2026-12-04",
+        "human_update": 410,
+        "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
         "reviewer": "Linden",
-        "scope": "Read-only cross-owner source-frame observation; milestone remains partial",
-        "basis": "20canonical and16exact-checkpoint checks against Cedar7bc491ac; no new native execution or merged source."
+        "scope": "Genuine canonical parent observed; protected-cut policy gaps explicit; no native or graphical qualification"
+      },
+      "duplex_first_cut_policy": {
+        "status": "PLANNED_NOT_ENFORCED",
+        "human_update": 410,
+        "default": "Start with a duplex; identify and refine real junction connections together before optional recutting.",
+        "acceptance": [
+          "Bind protected chemical sites/intervals and entire metal-bearing helix membership to source identities.",
+          "Require both sides of every cut clear of modifications under explicit or chemically justified clearance; report nearest physical-route modification and ambiguity.",
+          "Keep protected metal-bearing helices intact, including 5W6W; no arbitrary site-count clearance.",
+          "Test clear duplex, each one-sided modification conflict, protected metal helix and unresolved authority."
+        ],
+        "existing_owner": "Protected logical sites stop discovery and interior bend windows; recut flags are descriptive, not this cut policy.",
+        "ui": "Shade protected spans, show both cut flanks and explain refusal. No new shell-design decision."
       }
     },
     {
@@ -1333,14 +1348,15 @@
         "E_GRAPH_DESCRIPTION",
         "E_RENDERED_CUT_BROWSER_ACCESS",
         "E_WILLOW_PINE_DOC_AUDIT",
-        "E_BROWSER_REVIEW_POLICY_LIMIT"
+        "E_BROWSER_REVIEW_POLICY_LIMIT",
+        "E_ORDINARY_PARENT_AND_PROTECTED_CUT_INTAKE"
       ],
       "last_audit": {
-        "date": "2026-11-27",
-        "human_update": 317,
-        "code_commit": "29fded465e95878677670be15d3c8f4999224854",
+        "date": "2026-12-04",
+        "human_update": 410,
+        "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
         "reviewer": "Linden",
-        "scope": "Browser attempt refused before page load; P02 remains partial"
+        "scope": "Genuine canonical parent observed; protected-cut policy gaps explicit; no native or graphical qualification"
       }
     },
     {
@@ -14719,6 +14735,35 @@
           "size": 124
         }
       ]
+    },
+    "E_ORDINARY_PARENT_AND_PROTECTED_CUT_INTAKE": {
+      "kind": "Installed ordinary parent observation and source-owner audit",
+      "date": "2026-12-04",
+      "human_update": 410,
+      "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
+      "reference": "docs/topostitch-periodic.md#w410--read-a-genuine-parent-and-separate-cut-protection-from-link-admission",
+      "result": "Actual canonical 5LNA refine-001 under manual-001/postmr reads through installed authenticated owners; exact context replay and wrong-model/context refusals, all five input/metadata files unchanged, current remains postmr. Existing protected-site and grouped native-link owners located; absent two-sided modification-clearance and protected-metal-helix policy explicitly queued.",
+      "limitation": "Canonical 1265-atom parent is not the locked W409 model. No chemical/motion/native restart admission, cut view, model edit or diffraction check. Native source limits are defaults, not proof of long-gap recovery. UI interaction and policy implementation remain open.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w410_parent_intake.py",
+          "sha256": "a351db4d08c929bd0be5899169eef375dbfda34ee6e7ef39a1338ec9b1031072",
+          "size": 2942
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w410-ordinary-parent/observation.json",
+          "sha256": "26a49e8ad25840394eaf308819bba8fbd9f8d7106ebc0a255a7100ce7d2d652e",
+          "size": 4082
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w410-ordinary-parent/owner-review.json",
+          "sha256": "9777b22bb98b8f8d8c6c806bca76a195a2b061dece856ff6a95dfd4b9c6ced6d",
+          "size": 2034
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -14994,8 +15039,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 409,
-    "next": 410,
+    "current": 410,
+    "next": 411,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -17257,6 +17302,12 @@
       {
         "number": 409,
         "title": "Bind a locked duplex assembly to existing motion owners",
+        "state": "RECORDED",
+        "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec"
+      },
+      {
+        "number": 410,
+        "title": "Read a genuine parent and locate protected-cut owners",
         "state": "RECORDED",
         "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec"
       }

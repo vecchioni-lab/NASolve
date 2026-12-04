@@ -12,6 +12,10 @@ to check support for a particular modification. [Chemistry capability table](cif
 
 **W409 coupled-motion intake and integration:** the frozen locked assembly retains all six physical crossings; native mixed-chemistry motion and ordinary-parent transfer remain separate gates. The UI design is already specified. [Audit](topostitch-periodic.md#w409--bind-a-locked-duplex-assembly-to-existing-motion-owners) · [Editable milestone timeline](figures/willow-pine-timeline.svg).
 
+**W410 ordinary parent:** the installed observer reads the real canonical 5LNA
+refinement child; protected-cut defaults and missing clearance policy are explicit.
+[Evidence and next gate](topostitch-periodic.md#w410--read-a-genuine-parent-and-separate-cut-protection-from-link-admission).
+
 ## What's current?
 
 - **W408 staged recovery:** releasing base orientations around fixed C1′ sites

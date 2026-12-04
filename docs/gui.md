@@ -55,6 +55,13 @@ repair and data-recovery adoption remain separate scientific gates.
 
 [W409 audit and illustrated integration timeline](topostitch-periodic.md#w409--bind-a-locked-duplex-assembly-to-existing-motion-owners).
 
+For the duplex-first route, show protected modified spans and whole protected
+metal-bearing helices, both cut flanks, and the reason a proposed cut is unavailable.
+These are planned views of the source-bound policy, not an implemented clearance
+checker. Keep the current simpler protected-site flags visibly distinct. Junction
+repair precedes optional recutting; the view must not imply that changing an ASU
+seam closes a physical gap. [W410 owner/gap audit](topostitch-periodic.md#w410--read-a-genuine-parent-and-separate-cut-protection-from-link-admission).
+
 ## Why a GUI now
 
 The GUI is not justified by wanting buttons. It is justified by information

@@ -92,6 +92,13 @@ authentic AutoRefine parent, currently absent for this private3T17 control.
 
 **W409 coupled-motion intake and integration:** the frozen locked assembly retains all six physical crossings; native mixed-chemistry motion and ordinary-parent transfer remain separate gates. The UI design is already specified. [Audit](topostitch-periodic.md#w409--bind-a-locked-duplex-assembly-to-existing-motion-owners) · [Editable milestone timeline](figures/willow-pine-timeline.svg).
 
+**W410 ordinary intake and protected cuts.** A genuine canonical refinement child
+now reads through the installed history owner, without selection. It is not the
+locked W409 model. Duplex-first assembly, joint physical-link recovery and later
+modification-clear recutting are the declared order; whole protected metal helices
+remain intact. Existing logical-site protection does not yet enforce that complete
+cut policy. [Owners, limits and queued acceptance](topostitch-periodic.md#w410--read-a-genuine-parent-and-separate-cut-protection-from-link-admission).
+
 ## Purpose and ownership
 
 TopoStitch should help NASolve represent and repair designed periodic DNA:

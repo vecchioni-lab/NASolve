@@ -23113,3 +23113,102 @@ inspected; SVG retains 67 editable text labels. Validation commands were
 the existing Python 3.12.14 task environment. `git diff --check` passes.
 The last full-tested revision remains
 W337 `42a0d43f40ce24fef28c75f8625c34be8f08c5d4`.
+
+## W410 — Read a genuine parent and separate cut protection from link admission
+
+**Read-only receiving, 4 December 2026.** W409's locked seven-strand model is
+still a private trial. Rowan subsequently supplied a different, canonical 5LNA
+ordinary run: `postmr → manual-001 → refine-001`. Willow's installed W391
+`inspect_checkpoint_inputs`, using the existing `checkpoints.read_registry`,
+successfully observes the explicit `refine-001` REVIEW child. The current model
+remains `postmr`. No child was selected, imported, modified or refined here.
+
+Exact model SHA-256 is
+`2c94da00f78b1bfcf29d034c84fb6e3390e9dc6a8ffad58b3f47bb8c44c1a0eb`;
+observation MTZ is `77fc93bac91bdc5291601c640d30641f72191908ed27138535ce9b02900abe61`;
+input context is `209b4a6b222a73bbd6575fb395431896f778cbb37d73434d18a817ee1f1f7757`.
+The source has 1,265 canonical atoms, unlike W409's 3,822-atom locked assembly.
+The preserved observation uses an explicit `BirchOrdinaryJunctionRun` anchor;
+its absolute source path is historical provenance only. Replay requires that
+anchor and verifies the saved context; it never locates inputs by basename.
+Rowan owns the working/Free-R restoration, subsequent native runs and chemistry.
+This readback authenticates saved input lineage, not a new independent diffraction
+or chemical audit.
+
+**Observed boundary.** Exact-context replay passes; wrong-model and wrong-context
+requests refuse. All five read metadata/input files retain their bytes. This
+closes the ordinary-parent *reading* gap for this canonical run. A verified child
+cut view additionally requires the existing exact parent/child cut packets and
+refresh receipt. We do not fabricate those packets from a raw model or confuse
+reading a parent with permission to bend, add a link or restart it.
+
+### Duplex-first protection: existing owners and missing policy
+
+Simon specifies: begin with a duplex; assemble junctions and consider a recut only
+when both sides of every cut are clear of modified sites. A protected metal-bearing
+helix, including the 5W6W case, stays intact. Identify real junctions and refine
+their connections together before optional recutting. This is intended behavior;
+the following distinction prevents existing flags from overstating implementation.
+
+| Owner | Present behavior | Not supplied by that owner |
+| --- | --- | --- |
+| `topostitch_discovery.discover_logical_end_assignments` and end-window expansion | Explicit logical `protected_sites` stop discovery/expansion | Modification recognition, nearest-modification clearance or whole metal-duplex inference |
+| `topostitch_preview._interior_window` | Refuses protected-site overlap and route breaks | Authorization to choose an ASU seam |
+| `topostitch_graph` / `preview_registered_relabel` | Retains protected/do-not-connect flags and explicit whole-residue images | An enforced two-sided protected-interval cut policy; image relabeling does not by itself refuse a protected-site cut |
+| `refinement_phosphate` / `RegisteredPhosphateRuntime` | One source-bound grouped native owner for declared crystal phosphodiesters | Selection of the intended physical partners or proof that a distant starting gap will recover |
+
+No current Willow owner computes nearest-modification distance along a physical
+strand, protects an entire metal-bearing duplex as one indivisible unit, or
+certifies both cut flanks. Reuse the existing physical routes, pairing and chemical
+identities when implementing that missing policy; do not overload `do_not_connect`
+(which expresses free-end intent). Keep physical nicks distinct from display seams.
+
+Acceptance belongs to the existing P01/P02 plan: bind protected site/interval and
+whole-helix membership to reviewed chemical/coordination intent; test both flanks
+of each proposed cut in physical sequence order, with explicitly declared or
+chemically justified clearance rather than an invented residue count; retain
+nearest-modification identities and ambiguity; keep every protected metal helix
+whole; refuse absent/ambiguous authority. Include positive clear duplex cuts,
+left-only/right-only modification conflicts, a protected metal helix and an
+unknown case. The UI can shade protected spans and state why a cut is unavailable;
+no new styling or general design decision is required from Simon.
+
+### Existing grouped native entry and distance interpretation
+
+The ordinary entry is `nasolve autorefine` with `--registered-continuations ID ID`
+and the exact registration, discovery, continuation and native-receipt inputs.
+`refinement_phosphate.PhosphateRequest` carries the request;
+`prepare_intent` freezes its inputs and checks their ancestor and complete set,
+and uses `RegisteredPhosphateRuntime.check_group` / `active(*additional)` for one
+native process. Same-ASU built-in crossovers stay ordinary chemistry; they must
+not be duplicated as nonidentity crystal-image links. The registered owner
+requires two agreeing chemically matched intact reference links, full bond/four
+angle/three torsion terms, distinct endpoints, no competing bond and exact images.
+It also checks native bonded-neighbour exclusions. A recut is not required merely
+to invoke this owner.
+
+In the installed Phenix **2.2.1-6174** source, automatic `link_distance_cutoff` is
+3 Å; explicit geometry-edit `excessive_bond_distance_limit` defaults to 10 Å, with
+the shorter lattice-vector bound also applying. `max_reasonable_bond_distance`
+defaults to 50 Å in that interpretation scope. The NASolve grouped input reader
+adds no general successful-closure distance threshold. Therefore the reported
+5.09/6.62 Å placed seams are not automatic links, but neither distance alone
+exceeds the default explicit-edit limit. Actual saved run parameters, complete
+geometry/native admission and one bounded recovery must decide usability. This
+source review is not a dry-run or a completed native attempt on those seams; no
+limit was raised and no claim of recovered chemistry is made.
+
+**Evidence and verification.** The private runner
+`NASolve:branch-artifacts/willow/runners/w410_parent_intake.py` records
+`NASolve:branch-artifacts/willow/w410-ordinary-parent/observation.json`.
+It uses the existing installed W391 package, Python 3.12.14, explicit run anchor
+and exact pins. Current source/protection/native owner definitions were inspected;
+retained protected-anchor/window regression evidence was reused, not rerun as
+new science. The installed Phenix source defaults and relevant file hashes are
+retained in `owner-review.json`. Eight focused roadmap tests and the 16-job
+synchronization check pass; no full suite, native job, API/schema change or
+migration. W337 remains the last full-tested revision. Source models, receipts
+and observations remain local. The illustrated timeline now includes this
+canonical parent reading while retaining the separate mixed-chemistry gate. Its
+PNG was visually inspected and all ten SVG evidence links resolve to existing
+files/anchors. SVG text remains editable and rendering uses stable element IDs.

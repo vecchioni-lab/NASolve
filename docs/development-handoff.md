@@ -61,32 +61,34 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W409 — coupled-motion intake and UI boundary audited.** The frozen 5LNA
-working-data model retains 3,822 atoms, 179 physical links, 15 locks and six true
-crossovers at 1.606–1.610 Å. Three 62-site arms have distinct atom inventories;
-retain physical labels and end chemistry. Existing rigid-core/flexible-connector
-arithmetic is reusable, but distance correction alone does not preserve adjacent
-angles or qualify locked-sugar motion. No finite candidate or native job was run.
-[Source bindings, limits and next gate](topostitch-periodic.md#w409--bind-a-locked-duplex-assembly-to-existing-motion-owners).
+**W410 — ordinary-parent reading works; protected-cut policy gaps explicit.**
+The installed observer reads Rowan's canonical 5LNA `refine-001` under
+`manual-001 → postmr`, repeats the exact input context and refuses wrong model
+or context. Five input/metadata files remain unchanged; current stays `postmr`.
+This 1,265-atom canonical parent is distinct from W409's 3,822-atom locked assembly.
+[Input bindings and scope](topostitch-periodic.md#w410--read-a-genuine-parent-and-separate-cut-protection-from-link-admission).
 
-**Next:** a coupled-motion caller needs an explicit original mask/cap and native
-mixed-chemistry context; internal curvature needs internal arm degrees of freedom.
-Ordinary transfer still requires an authentic AutoRefine parent and W338's
-unselected REVIEW-child route. Rowan owns obtaining that parent; the archived
-private 3T17/5LNA trials do not provide one. Do not repeat local mask/cap sweeps.
+**Next:** Rowan owns native grouped junction refinement on the actual parent.
+Reuse `refinement_phosphate` and the single registered multi-connection force
+owner; do not duplicate ordinary local bonds or infer partners from proximity.
+Willow's later coupled-motion candidate still needs explicit original mask/cap,
+native mixed-chemistry context and preserved physical connections. Whole-arm rigid
+motion alone cannot create internal curvature. No local mask/cap sweep is queued.
 
-W405/W407/W408 remain the staged local receiving controls: releasing base planes
-around six C1′ anchors improves the long T:A contacts to 4.877/3.108 Å while G10
-O5′–C5′ remains 1.697 Å and 26 outer-reference exceptions remain. All 179 links,
-558 sugar signs and original 2 Å allowance survive. Useful partial recovery, not
-complete chemistry or diffraction adoption. Native jobs remain parked.
+The duplex-first default now lives in P01: identify/refine real junctions before
+optional recutting; both cut flanks must be clear of modified sites; a protected
+metal-bearing helix stays intact. Existing protected-site flags stop end discovery
+and bend windows, but do not implement nearest-modification clearance or whole-
+helix cut protection. That missing policy is explicitly planned, not claimed done.
 
+W409 verifies 15 locks, 179 links and six crossovers at 1.606–1.610 Å in the separate
+frozen locked model. W405/W407/W408 remain partial local recovery controls: the
+long pair improves but sugar strain remains. All native jobs here stay parked.
 The [editable timeline](figures/willow-pine-timeline.svg) separates installed
-capabilities, bounded scientific results and open integration. `gui.md` now reflects
-landed W319/W324 inspection. Simon is not holding up UI design: the next human
-step is a concrete two-cut usability check, not a new application design choice.
-No browser review, new public API/schema or ordinary behavior is claimed here.
-Public runtime remains W391; the W337 full-suite pin above remains unchanged.
+inspection, scoped science and shared integration. Simon is not blocking UI design;
+the next human step is a concrete two-cut usability check when its context is ready.
+No API/schema or ordinary behavior changes; public runtime W391 and full-suite
+W337 pins remain unchanged. Eight focused roadmap checks/16 jobs pass.
 
 **W394–W395 — endpoint-driven bend control complete; native work parked.**
 Two supplied far-end sugar positions now determine a private bounded frame-bend

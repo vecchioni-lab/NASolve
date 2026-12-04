@@ -479,7 +479,7 @@ owner, automatic-adoption arrow, refinement or chemistry-family claim is implied
 the editable overview's stage structure remains unchanged.
 
 
-## Willow/Pine milestone timeline — W409
+## Willow/Pine milestone timeline — W410
 
 [`willow-pine-timeline.svg`](willow-pine-timeline.svg) is an editable, text-based
 vector overview of established capabilities and the next integration gates.
@@ -497,7 +497,9 @@ not a claim that the contract originated on 18 November. The figure summarizes
 installed inspection, bounded native observations and experimental motion tools;
 it does not declare the whole repair/GUI pipeline complete. The large-bend example
 uses explicit artificial endpoints and geometry recovery, without diffraction.
-The 5LNA intake is an unchanged source model, not a new successful motion.
+The locked 5LNA intake is an unchanged source model, not a new successful motion.
+W410 adds an independently supplied canonical ordinary-parent read; it is not a
+lineage conversion of that locked assembly.
 
 Keep the caption and figure synchronized with the roadmap. The roadmap JSON is
 the status authority; dates are recorded history, not a release schedule. Raster
