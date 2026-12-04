@@ -61,29 +61,33 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W399 — complete fixed-end context recovery, complete.**
-The W394 fitter now has a qualified private receiver that retains the complete
-supplied distal pair. W389 is the original source; only W395 A9/B1 supplies target
-coordinates. Both full end pairs stay fixed (76 atoms), while 287 interior atoms
-recover. Both distal links finish 1.607 Å; all 16 links1.605–1.611 Å and 54 sugar hands
-survive. Summed normal turning 37.92→30.40°; endpoint 28.18° is imposed by held bases.
-120 construction, 112 preflight, 119 native, 120 cold and 13 boundary checks;
-three-model/seven-action ChimeraX check passes.
-[Methods, limitations and viewer](topostitch-periodic.md#w399--recover-the-interior-between-complete-fixed-end-pairs).
-Original 20 Å cap retained; held B9 bond 1.555 Å and short A3N2–B7O2 contact 2.580 Å
-remain visible. No diffraction, general closing authority or automatic acceptance.
-No native job remains active. W391 remains the installed runtime.
-Eight roadmap tests and the 16-job audit pass; 27 local evidence artifacts and
-three viewer files rechecked. Scientific payloads remain local, with no public
-API/schema/migration or ordinary-refinement change.
+**W400 — real crossover intake, complete; no native run.**
+The exact 3T17 seven-strand parent and drawing declaration bind G10→G11 to two
+paired contexts (G10/D9 and G11/B25), 82 atoms and six external backbone/stack
+connections. Its 1.633 Å link is already present, yet D9 DT N3···G10 DA N1 is
+5.304 Å, while the other pair has contacts 2.283–2.450 Å. Source-bound compiled
+pair targets are 2.8 Å; this is not a receipt of active native forces.
+36 intake checks, 45 cold checks plus 3,792 identity assertions, and 10 pair-policy
+checks pass. P1 coordinates stay unchanged; historical C3 images are not reapplied.
+[Methods, source authority and editable schematic](topostitch-periodic.md#w400--bind-a-real-crossover-with-both-paired-contexts).
 
-**Next:** genuine caller-bound physical-junction context and feasibility, using
-existing partner/nick authority and original-reference guards. W398 already
-qualifies six-atom local repair and W399 full-end canonical receiving; do not repeat
-equivalent perturbations. A correct fit cannot settle W396's unknown experimental
-central nick or physical partner. Retain competing-contact checks and an unresolved
-outcome before wider/periodic motion; density/work-set qualification remains later.
-Rowan's observed V21 comparison stays separate reference-guided evidence.
+**Next:** choose a recovery objective and complete movable/fixed scope that retains
+both pairs and all six exterior connections, with an explicit original allowance.
+An end-placement route needs target coordinates; a restraint-driven route may use
+explicit geometry intent instead. This crossover is not a continuous ordinary
+duplex step. Do not duplicate Rowan's local connector/nine-lock construction or AF
+comparison. Constructed G51/G1 nick is explicit; experimental nick phase remains
+separate. No native process or motion request is active.
+
+W399 remains the qualified complete-fixed-end canonical control: 76 held atoms,
+287 mobile interior atoms, both distal links 1.607 Å, all 16 links and 54 sugar hands
+retained. Net 28.18° turn is imposed by held ends; interior turning recovers.
+[W399 evidence and viewer](topostitch-periodic.md#w399--recover-the-interior-between-complete-fixed-end-pairs).
+Eight roadmap tests and the 16-job audit pass; all 12 evidence artifacts and five
+archived inputs verify.
+Public runtime remains W391. Scientific coordinates and private methods remain
+local; no API/schema/migration or ordinary-refinement change. Focused roadmap
+checks validate this documentation; the full-suite pin above is unchanged.
 
 **W394–W395 — endpoint-driven bend control complete; native work parked.**
 Two supplied far-end sugar positions now determine a private bounded frame-bend

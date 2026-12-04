@@ -12,6 +12,11 @@ to check support for a particular modification. [Chemistry capability table](cif
 
 ## What's current?
 
+- **W400 real crossover context:** a short G10→G11 backbone link coexists with
+  distorted paired contacts. Both pairs and six neighbouring connections are now
+  bound to the actual CIF and drawing declaration, without moving atoms.
+  [Intake evidence and schematic](topostitch-periodic.md#w400--bind-a-real-crossover-with-both-paired-contexts).
+
 - **W399 complete fixed ends:** 287 interior atoms recover around 76 held end atoms;
   both distal joins finish 1.607 Å. Reference-guided canonical geometry only.
   [Three-model viewer and limitations](topostitch-periodic.md#w399--recover-the-interior-between-complete-fixed-end-pairs).

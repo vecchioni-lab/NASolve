@@ -1049,9 +1049,18 @@ The endpoint 28.18° turn is imposed; interior summed turning improves37.92→30
 The target is an earlier recovered reference, not a design-derived or blind pose.
 No new partner, symmetry closure, diffraction or general adoption is qualified.
 [Full-context methods and viewer](topostitch-periodic.md#w399--recover-the-interior-between-complete-fixed-end-pairs).
-Next bind a genuine physical-junction caller and its feasibility/refusal policy;
-unknown nick/partner chemistry must remain unresolved. Do not repeat equivalent
-local perturbations or replace the original movement reference.
+**W400 binds a real caller's context.** In the actual seven-strand 3T17 P1 parent,
+G10→G11 crosses between two different duplex arms. Its two paired contexts contain
+82 atoms and have six exterior backbone/stack connections. The existing 1.633 Å
+link does not establish good pairing: D9 DT N3···G10 DA N1 is 5.304 Å and the other
+G:C pair has contacts 2.283–2.450 Å. A nearest-atom decoy cannot replace the declared
+partner; the constructed central nick remains unjoined. This read-only consumer
+uses both CIF identity namespaces, without converting coordinates or reapplying
+historical C3 images. [Methods and schematic](topostitch-periodic.md#w400--bind-a-real-crossover-with-both-paired-contexts).
+Next define an actual movement objective, mask and original-source allowance that
+account for all these neighbours. A coordinate-target fit and a restraint-driven
+recovery are distinct routes; the latter need not invent Cartesian targets.
+No coupled motion, experimental nick-phase confirmation or native admission follows.
 
 Before execution, freeze the NAPrep inventory and MR Doctor placement receipts,
 then define the Pine assembly/identity contract and bounded scoring comparison.

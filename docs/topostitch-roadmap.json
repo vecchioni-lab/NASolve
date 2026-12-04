@@ -267,7 +267,8 @@
         "W394 infers a private frame-bend proposal from explicit distal sugar targets; W395 recovers one second-plane canonical duplex with16joins and54sugar hands retained. This is a restricted, artificial-endpoint geometry control, not general junction closure or density-supported motion.",
         "W396 independently binds physical strand edges to three complete crystal-image copies, distinguishing six missing intended crossings from six wrong short partners and the real central nick. This defines missing junction-request authority; it does not implement closure or qualify native bonds.",
         "W398 qualifies one local recovery inside the W395 retained bend: six connector atoms repair a deliberately opened known A8\u2192A9 link from2.607 to1.606A while all357 context atoms stay fixed. Both sugar attachments and local phosphate angles recover. This is not new partner inference or coupled-junction closure.",
-        "W399 binds a complete reference-supplied distal pair, not only two C1prime targets, and recovers the287-atom interior while76end atoms stay fixed. Both distal joins reach1.607A with adjoining native-angle readback; full source, partner, chemistry and movement-cap checks remain explicit. This is an isolated canonical geometry control, not design-derived or periodic assembly."
+        "W399 binds a complete reference-supplied distal pair, not only two C1prime targets, and recovers the287-atom interior while76end atoms stay fixed. Both distal joins reach1.607A with adjoining native-angle readback; full source, partner, chemistry and movement-cap checks remain explicit. This is an isolated canonical geometry control, not design-derived or periodic assembly.",
+        "W400 binds the real drawing-declared G10\u2192G11 crossover in the current P1 model without reapplying historical C3 images. Both paired contexts and all six exterior physical/stack obligations are retained; correct backbone length coexists with separated/compressed base-pair contacts. This is read-only identity/geometry intake, not an ordinary duplex step or movement permission."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -275,7 +276,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "W399 closes the complete fixed-end canonical-context control. Do not repeat equivalent perturbations. Next define the genuine caller-bound physical-junction request and feasibility/refusal boundary using existing W396 authority and W397 original-reference guards; retain explicit unresolved outcome for unknown nick/partner chemistry. Review both adjoining joins and competing contacts before wider or periodic recovery. Independent target selection, supported density/work-set positioning and campaign adoption remain open.",
+      "next_action": "W400 supplies the real identity/context control. Next choose an explicit recovery objective and complete movable/fixed scope accounting for both pairs and six exterior backbone/stack connections; set an original-source allowance before execution. A W399-style placement needs caller-supplied endpoint coordinates; native restraint-driven recovery instead needs explicit geometry intent and qualified forces. Keep canonical constructed nick distinct from unresolved experimental phase. Do not repeat Rowan\u2019s six-connector/nine-lock native work; density/work-set support and automatic adoption remain later gates.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -449,7 +450,8 @@
         "E_PHYSICAL_JUNCTION_AUTHORITY",
         "E_JUNCTION_PRESERVATION_BOUNDARY",
         "E_BENT_DUPLEX_LOCAL_JUNCTION_RECOVERY",
-        "E_FULL_END_CONTEXT_BEND_RECOVERY"
+        "E_FULL_END_CONTEXT_BEND_RECOVERY",
+        "E_DRAWING_CROSSOVER_CONTEXT_INTAKE"
       ],
       "last_audit": {
         "date": "2026-12-03",
@@ -13710,6 +13712,89 @@
           "size": 965
         }
       ]
+    },
+    "E_DRAWING_CROSSOVER_CONTEXT_INTAKE": {
+      "kind": "Source-bound read-only intake of the real seven-strand 3T17 crossover",
+      "date": "2026-12-04",
+      "human_update": 400,
+      "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
+      "reference": "docs/topostitch-periodic.md#w400--bind-a-real-crossover-with-both-paired-contexts",
+      "result": "G10\u2192G11 resolves in the actual P1 CIF through physical G and label Gxp. Its82-atom context contains G10/D9 and G11/B25, plus six outgoing physical and six stack obligations.36 intake/refusal checks,45 cold checks plus3792 unique-identity assertions,10 pair-policy checks. The existing1.633A crossover coexists with T:A contacts5.304/3.675A and G:C contacts2.283\u20132.450A against declared2.8A targets. No movement or native job.",
+      "limitation": "Current canonical construction and supplied strand/nick declarations, not experimental nick-phase confirmation. Historical C3 body images are provenance and are not reapplied in written P1. Neighbour screen covers only the supplied complete molecule. Compiled pair targets are not a current native-force receipt. No movement scope/budget, endpoint target or coupled recovery admitted. Restraint-driven recovery may instead specify an explicit geometry objective; it need not invent Cartesian target coordinates.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w400-drawing-junction-intake/sources.zip",
+          "sha256": "b053b64d2be893bcc1462c13b98107de5277e6f1e13f62b573f1d55eb47968fa",
+          "size": 95813
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w400-drawing-junction-intake/audit.json",
+          "sha256": "f3c2ef02e31e651da51f403384f6c9f7b455a226db1fe0f69a8866ef0488faa7",
+          "size": 833190
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w400-drawing-junction-intake/cold-readback.json",
+          "sha256": "5ba19fea982b8dad942f3843ced94d4aaae0b993593d4b0682f40f738a458928",
+          "size": 187403
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w400-drawing-junction-intake/pair-policies.zip",
+          "sha256": "8000fdb525c726720388d835b5b446262a9456ac4f1ba10c7119c4d432914756",
+          "size": 132214
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w400-drawing-junction-intake/pair-readback.json",
+          "sha256": "95586c99a5db7092855ba904bfbfa3fd3ca62c896c5bef63dbfae2c703ded178",
+          "size": 4000
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w400-drawing-junction-intake/junction-context.svg",
+          "sha256": "5941bb7367b1ed89ae85b5db3b3e74f613b400d79996fdd4799937de5298a0a9",
+          "size": 13209
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w400-drawing-junction-intake/junction-context.png",
+          "sha256": "f8f88ff1c2c6c174dab12c227a953bffb1c65bf16b33fc2308c87ce1f0ab027a",
+          "size": 97070
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w400_junction_intake.py",
+          "sha256": "a40482b57464c5b331e82063167b8669ce0c80eba97592bb28418c6242ecb852",
+          "size": 9768
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w400_qualify_intake.py",
+          "sha256": "99c947bb7c0f795c87bb8f4ceabbb1f241d6a6e0b56ae9c0f4159feac07928de",
+          "size": 8301
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w400_cold_readback.py",
+          "sha256": "cd505ef800b09e9c4feaab0090d30c0b0524e55081cd76cddbcbcf65764aa67d",
+          "size": 4265
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w400_pair_readback.py",
+          "sha256": "9fca75623187db99b6d1f5145dead8a071bec1753eeab072f23ff69fc13cb19e",
+          "size": 3717
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w400_context_figure.py",
+          "sha256": "fef32be47a8f8891fe093a4bbdd881820140a0158e994e7e2d4ca6a25256210d",
+          "size": 2766
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -13985,8 +14070,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 399,
-    "next": 400,
+    "current": 400,
+    "next": 401,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -16190,6 +16275,12 @@
         "title": "Recover the interior between complete fixed end pairs",
         "state": "RECORDED",
         "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec"
+      },
+      {
+        "number": 400,
+        "title": "Bind a real crossover with both paired contexts",
+        "state": "RECORDED",
+        "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec"
       }
     ]
   },
@@ -16656,6 +16747,13 @@
         "reference": "docs/topostitch-periodic.md#w399--recover-the-interior-between-complete-fixed-end-pairs",
         "status": "SCOPED_REFERENCE_GUIDED_CANONICAL_CONTROL",
         "remaining": "Does not resolve experimental central nick or infer physical partners; reference target only."
+      },
+      "real_crossover_context": {
+        "human_update": 400,
+        "evidence": "E_DRAWING_CROSSOVER_CONTEXT_INTAKE",
+        "reference": "docs/topostitch-periodic.md#w400--bind-a-real-crossover-with-both-paired-contexts",
+        "status": "READ_ONLY_REAL_INPUT",
+        "remaining": "Define movement scope/objective/budget and retain every affected physical and stacking boundary; no automatic promotion from a short backbone distance."
       }
     }
   }

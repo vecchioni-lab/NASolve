@@ -22184,3 +22184,108 @@ Next resolve a genuine caller-bound physical-junction request and feasibility
 policy, retaining unknown nick/partner outcomes and competing-contact checks.
 Independent target selection and density/work-set-supported positioning remain
 separate gates; another equivalent local perturbation is unnecessary.
+
+## W400 — bind a real crossover with both paired contexts
+
+**4 December 2026; read-only real-input control.** Rowan supplied the actual
+seven-strand canonical 3T17 parent `replaced-triangle.cif` (92f5af34…) and its
+`assembly.json` (79500bc5…). Both full hashes match; the retained owner readback
+independently names the same preview hash. W396's original evidence was checked
+against its own sources, and the drawing-layout hash matches this assembly.
+Those earlier distant Phaser representatives were not replaced by this later model.
+Rowan owns the preceding local recovery, nine-lock chemistry and AF comparison;
+none was repeated here.
+
+The private receiver uses existing CIF row/endpoint and periodic-graph owners.
+It binds all 186 physical sites, 3,792 canonical atoms, 179 directed backbone edges,
+87 complementary pairs and 161 declared stacks. Physical chain `G` maps to CIF
+label `Gxp`; the absent label-sequence values do not cause guessing or relabelling.
+Author and available label fields must resolve each endpoint together. Coordinates
+are already the complete molecule in the written P1 frame. Earlier C3 body-image
+operators are retained as provenance and **not applied again**. The mixed graph is
+a declaration, not chemical validation or a periodic closure proof.
+
+G10→G11 has the following context:
+
+| Role | Declared sites | Observed geometry |
+| --- | --- | --- |
+| Selected backbone connection | G10 O3′ → G11 P | 1.633 Å |
+| Donor-side pair, arm 2 | D9 DT / G10 DA | N3···N1 5.304 Å; O4···N6 3.675 Å |
+| Acceptor-side pair, arm 0 | B25 DG / G11 DC | Three requested contacts 2.283–2.450 Å |
+| External physical connections | B24→25, B25→26, D8→9, D9→10, G9→10, G11→12 | Six links, 1.603–1.621 Å |
+
+These two complete pairs contain 82 atoms. The six exterior connections also
+carry six declared stacking relationships. **G10→G11 itself has no declared
+stacking step:** it is a crossover between duplex arms, not an ordinary
+antiparallel two-strand continuation. The same context readback succeeds for
+G27→28 and G44→45. A broader motion must account for all neighbours rather than
+stretching one selected O3′–P bond in isolation.
+
+The paired-contact values are measured on this exact canonical CIF, not on the
+separate nine-lock output. Both original compiled policy files match the hashes
+in `assembly.json`; all 3,792 policy atom identities/components map to the current
+model. Their five selected bond targets are 2.8 Å. This binds intended chemistry
+and observed geometry; it does **not** establish that these forces are active in
+a current native model. Correct-looking backbone length coexists with separated
+T:A contacts on one side and compressed G:C contacts on the other. The chain name
+G must not be mistaken for the base identity: residue G10 is adenine.
+
+**Qualification.**36 intake assertions include stale source/declaration hashes,
+author/label namespace confusion, missing physical edges, reversed direction,
+wrong template neighbour, duplicate pair context, conflicting arm role and missing
+adjoining OP2. In a controlled in-memory decoy, C9 P is placed exactly at G10 O3′;
+the intended acceptor remains G11, the competing contact is exposed, and a request
+to join C9 still refuses. The constructed G51→G1 nick is not overridden. This
+qualifies that explicitly constructed seven-5′-hydroxyl model, not an experimental
+central-nick phase. Screening covers all 179 P and 186 O3′ atoms in the written
+molecule, not additional lattice images or a global clashscore.
+
+An independent Gemmi structure readback of the retained archive passes 45 checks
+plus 3,792 unique-identity assertions. It reproduces all three crossover contexts,
+all exterior distances and the source native distances within the written
+coordinate precision. Ten additional checks bind both archived pair policies and
+their current-coordinate contact readback. These are scoped diagnostic checks,
+not thousands of new product tests. No reflections, coordinate changes, native
+forces or geometry minimization were used.
+
+The result is **declared context only**. No movable/fixed atom mask, original
+movement allowance or executable motion request was supplied. W399-style
+end-placement additionally needs explicit target coordinates in the current frame.
+A future restraint-driven recovery could instead specify a qualified geometry
+objective; it need not invent Cartesian targets. That distinction qualifies the
+`missing_for_motion` list in the private end-placement-oriented receipt. Either
+route still needs a complete boundary scope and native chemistry/packing audit.
+Proximity and drawing connectivity alone supply neither target coordinates nor
+chemical acceptance. W399's intact canonical duplex fitter must not silently
+reinterpret this cross-arm context as one continuous duplex.
+
+Local evidence: `NASolve:branch-artifacts/willow/w400-drawing-junction-intake/`.
+`sources.zip` retains the exact parent, declaration and owner readback;
+`pair-policies.zip` retains both bound policies. Original paths are historical
+provenance only. `audit.json`, `cold-readback.json` and `pair-readback.json` preserve
+the request, refusals, identities and measured contacts. Editable
+`junction-context.svg` and its visually inspected PNG show the logical topology,
+not an atomic projection. No additional molecular viewer or coordinate copy was
+created; Rowan's existing comparison opens the unchanged model. Exact entry points:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/linden-w391/relocated-installed:/private/tmp/linden-w349/env/lib/python3.12/site-packages:/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/lib/python3.12/site-packages /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w400_qualify_intake.py
+PYTHONDONTWRITEBYTECODE=1 /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w400_cold_readback.py
+PYTHONDONTWRITEBYTECODE=1 /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w400_pair_readback.py
+MPLCONFIGDIR=/private/tmp/w400-mpl PYTHONDONTWRITEBYTECODE=1 /Users/svecchio/Applications/phenix-2.2.1-6174/bin/phenix.python -B branch-artifacts/willow/runners/w400_context_figure.py
+```
+
+`E_DRAWING_CROSSOVER_CONTEXT_INTAKE` owns hashes/sizes. Local diagnostic methods
+are not an installed intake API. Only maintained documentation and evidence hashes
+publish; coordinate payloads stay ignored. Public runtime, schemas, ordinary
+refinement and migration remain unchanged. No full-suite or installation repeat;
+the last full-suite pin remains 42a0d43f40ce24fef28c75f8625c34be8f08c5d4.
+Focused documentation checks: `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src
+/private/tmp/linden-w349/env/bin/python -m pytest -q -p no:cacheprovider
+tests/test_topostitch_roadmap.py` passes 8 tests; the same environment running
+`scripts/audit_topostitch_roadmap.py --check` passes all 16 jobs. `git diff --check`
+is clean. All 12 evidence hashes/sizes and five archived input payloads verify.
+Next choose an explicit paired-context recovery objective and movement scope that
+protects the six neighbouring physical/stack connections, then qualify it before
+coupled or density-supported motion. The existing canonical W399 recovery and
+Rowan's local connector work need no equivalent rerun.
