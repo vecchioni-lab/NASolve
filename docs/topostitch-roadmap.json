@@ -268,7 +268,8 @@
         "W396 independently binds physical strand edges to three complete crystal-image copies, distinguishing six missing intended crossings from six wrong short partners and the real central nick. This defines missing junction-request authority; it does not implement closure or qualify native bonds.",
         "W398 qualifies one local recovery inside the W395 retained bend: six connector atoms repair a deliberately opened known A8\u2192A9 link from2.607 to1.606A while all357 context atoms stay fixed. Both sugar attachments and local phosphate angles recover. This is not new partner inference or coupled-junction closure.",
         "W399 binds a complete reference-supplied distal pair, not only two C1prime targets, and recovers the287-atom interior while76end atoms stay fixed. Both distal joins reach1.607A with adjoining native-angle readback; full source, partner, chemistry and movement-cap checks remain explicit. This is an isolated canonical geometry control, not design-derived or periodic assembly.",
-        "W400 binds the real drawing-declared G10\u2192G11 crossover in the current P1 model without reapplying historical C3 images. Both paired contexts and all six exterior physical/stack obligations are retained; correct backbone length coexists with separated/compressed base-pair contacts. This is read-only identity/geometry intake, not an ordinary duplex step or movement permission."
+        "W400 binds the real drawing-declared G10\u2192G11 crossover in the current P1 model without reapplying historical C3 images. Both paired contexts and all six exterior physical/stack obligations are retained; correct backbone length coexists with separated/compressed base-pair contacts. This is read-only identity/geometry intake, not an ordinary duplex step or movement permission.",
+        "W401 tests the actual four-residue crossover context under all compiled pair/stack forces. The bounded native trial retains the backbone and all sugar signs but worsens both pairs and an adjoining sugar bond. The lower total target cannot qualify recovery; the original and refused coordinates remain immutable."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -276,7 +277,7 @@
         "Qualify coupled bending/elongation, step twist/rise and strand-specific sugar-phosphate relaxation, including fixed-window boundaries; rigid-base preview motion alone is insufficient.",
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners."
       ],
-      "next_action": "W400 supplies the real identity/context control. Next choose an explicit recovery objective and complete movable/fixed scope accounting for both pairs and six exterior backbone/stack connections; set an original-source allowance before execution. A W399-style placement needs caller-supplied endpoint coordinates; native restraint-driven recovery instead needs explicit geometry intent and qualified forces. Keep canonical constructed nick distinct from unresolved experimental phase. Do not repeat Rowan\u2019s six-connector/nine-lock native work; density/work-set support and automatic adoption remain later gates.",
+      "next_action": "Use saved W401 source/trial and original masks to identify the local forces and allowed movements opposing the intended pair-distance changes. Reuse previous sugar-angle/gradient projection owners before proposing broader scope or changed weights. Do not repeat this trajectory, reset its original cap or accept on total target alone. Density/work-set support and coupled automatic adoption remain later gates.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -451,14 +452,15 @@
         "E_JUNCTION_PRESERVATION_BOUNDARY",
         "E_BENT_DUPLEX_LOCAL_JUNCTION_RECOVERY",
         "E_FULL_END_CONTEXT_BEND_RECOVERY",
-        "E_DRAWING_CROSSOVER_CONTEXT_INTAKE"
+        "E_DRAWING_CROSSOVER_CONTEXT_INTAKE",
+        "E_PAIRED_CROSSOVER_RECOVERY_REFUSAL"
       ],
       "last_audit": {
-        "date": "2026-12-03",
-        "human_update": 395,
+        "date": "2026-12-04",
+        "human_update": 401,
         "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
         "reviewer": "Linden, coordinated with Rowan",
-        "scope": "One inverse-placement family and one second-plane native recovery; physical junction and density gates remain open. W386 stays separately parked."
+        "scope": "Real crossover context and one bounded native refusal; canonical bend controls remain valid within their original scope. No automatic recovery or diffraction admission."
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -13795,6 +13797,161 @@
           "size": 2766
         }
       ]
+    },
+    "E_PAIRED_CROSSOVER_RECOVERY_REFUSAL": {
+      "kind": "Bounded native paired-context recovery refusal on the real crossover",
+      "date": "2026-12-04",
+      "human_update": 401,
+      "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
+      "reference": "docs/topostitch-periodic.md#w401--refuse-a-lower-target-that-worsens-both-pairs",
+      "result": "One Phenix 2.2.1-6174 geometry cycle with 76 mobile / 3716 fixed atoms and six fixed exterior anchors retains the crossover (1.633\u21921.628 A), all 179 links and 558 sugar signs within a 2 A original cap (observed 0.979 A). All 851 compiled requests are present. Nevertheless all five intended pair contacts worsen: T:A N3\u2013N1 5.304\u21925.728 A, shortest G:C 2.283\u21922.070 A; G10 O5prime\u2013C5prime stretches 1.559\u21921.702 A. Native target 35239\u219232545 is dominated by nonbonded relief. Refused as pair recovery; original retained. 54 preparation, 52 preflight, 60 observation and 32 cold assertions; two-model/seven-action ChimeraX 1.12 headless check.",
+      "limitation": "One bounded geometry cycle, no convergence claim, diffraction or replacement Cartesian target. Six exterior bond lengths are anchored, not independently recovered; adjoining angles and six stacks measured. Constructed canonical nick retained, experimental phase unresolved. Native target decrease and source-relative handedness do not establish good chemistry. No product/API/schema or ordinary refinement change; no automatic adoption.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w401-paired-context-recovery/input.cif",
+          "sha256": "92f5af340cd99c46c5500a11a277ba0eb8baa1b97302a3399a2fb94d8f77fda1",
+          "size": 300679
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w401-paired-context-recovery/scope.json",
+          "sha256": "88d13f13601320ced381ed88fb23e154ed7d74d9243002fc14c0c66c5cd753f6",
+          "size": 612030
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w401-paired-context-recovery/policies.zip",
+          "sha256": "80f9732e3cc296055234896b36889383ac82cff6468f6f8d4e80a9e458f2063d",
+          "size": 207876
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w401-paired-context-recovery/preparation.json",
+          "sha256": "1b536a7c1ca630b920dc758dc75d6af6a3e22940defef24c9bc9c48fd4275581",
+          "size": 4290
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w401-paired-context-recovery/preflight-01/observation.json",
+          "sha256": "36c16516cb4d28a5fe4cf1e3f0fe511ce95bf95c70cd5f1f1f4ecf79f32a3629",
+          "size": 3998731
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w401-paired-context-recovery/accepted-preflight.json",
+          "sha256": "5bc7433b4dd7c7c3870d0e9b91dad005dabd460ce7216edd95efa279f606bda1",
+          "size": 126
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w401-paired-context-recovery/execution-declaration.json",
+          "sha256": "22df65cd7788dfeb9048d7750d39fbb3795168a566e13f52195de8b44bbc2d82",
+          "size": 698
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w401-paired-context-recovery/launch.json",
+          "sha256": "007b6fd185529133faf9fbc649bcc4e20a309ef121a29d8c8229d1cda335027c",
+          "size": 406
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w401-paired-context-recovery/recovery-01/observation.json",
+          "sha256": "e48c96c0f1e8fcb0e33832df8503076deb7f1c2ea209b6daca8eb48a6e15fe41",
+          "size": 4849128
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w401-paired-context-recovery/recovery-01/native/recovered.pdb",
+          "sha256": "c6198db8cf92300508de7eecefee5b0b97c2c6d4d3c37011808624430655cb28",
+          "size": 325927
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w401-paired-context-recovery/recovery-01/native/recovered.cif",
+          "sha256": "59123993cf97edeccc25f0a4308d05f536de58b6b07cbf4ad51b900a7324aeea",
+          "size": 367571
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w401-paired-context-recovery/recovery-01/native/recovered.geo",
+          "sha256": "cd8fc49cae4252083f1bca2c1ec236d13b94f9e4b249ba8941067030c37c3413",
+          "size": 6353016
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w401-paired-context-recovery/comparison.json",
+          "sha256": "b33502ce0e6912261dac7bb36a80946428f0322261eba3c4ca42bbd2d15a313f",
+          "size": 523187
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w401-paired-context-recovery/summary.json",
+          "sha256": "d1aa65574686707314aece72a5bba24c6e45b06712323d3e13c2b1114da0f732",
+          "size": 3567
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w401-paired-context-recovery/viewer-manifest.json",
+          "sha256": "dab206417041f52a234cce3c447c2d49891ec251f31359bed06ad6e4e5d4eea6",
+          "size": 679
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w401-paired-context-recovery/open_paired_context.py",
+          "sha256": "d5f49b469e3122979f12746f5cb52238c3bb4b934b53def9eb5bcebac3f860ad",
+          "size": 3808
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w401-paired-context-recovery/viewer-delivery.json",
+          "sha256": "50bf3d91e7455641db05582abc49f624c0348bbc30e17283090d188e195fc793",
+          "size": 366
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w401-paired-context-recovery/viewer-check.json",
+          "sha256": "375f8e477d7bb9967e31388c020ac031cdbc895df3e662841d66d19477db139b",
+          "size": 518
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w401_prepare_context.py",
+          "sha256": "40e6fb82dc4d19fa688f6f379cd86dc0d9302c3aec1bad586fd4ca9ba788ab28",
+          "size": 6384
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w401_native_context.py",
+          "sha256": "5eb4d54618eaea664cc037373bfc16a61fdedb8e48f5c64e7f10e33e9407f859",
+          "size": 11584
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w401_launch_context.py",
+          "sha256": "940ddece638c48ad11c64414fec5e32ef706589c20a040cb723bd3fb9a62e3b5",
+          "size": 1910
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w401_review_context.py",
+          "sha256": "8d769b6dd3f73037064ec71f329129be8b06204e2aa5ceb363fc025525c4b19c",
+          "size": 10969
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w401_deliver_viewer.py",
+          "sha256": "88de10f3840b43060c75a228b47606d14f8e618090be937415e2046124b6954d",
+          "size": 4892
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w401_check_viewer.py",
+          "sha256": "3026c7fa5f291c0bdf81be03c62640e8dec61f646ebb96930afc99b21f640ed9",
+          "size": 891
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -14070,8 +14227,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 400,
-    "next": 401,
+    "current": 401,
+    "next": 402,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -16281,6 +16438,12 @@
         "title": "Bind a real crossover with both paired contexts",
         "state": "RECORDED",
         "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec"
+      },
+      {
+        "number": 401,
+        "title": "Refuse a lower target that worsens both pairs",
+        "state": "RECORDED",
+        "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec"
       }
     ]
   },
@@ -16754,6 +16917,15 @@
         "reference": "docs/topostitch-periodic.md#w400--bind-a-real-crossover-with-both-paired-contexts",
         "status": "READ_ONLY_REAL_INPUT",
         "remaining": "Define movement scope/objective/budget and retain every affected physical and stacking boundary; no automatic promotion from a short backbone distance."
+      },
+      "paired_context_recovery": {
+        "human_update": 401,
+        "evidence": "E_PAIRED_CROSSOVER_RECOVERY_REFUSAL",
+        "reference": "docs/topostitch-periodic.md#w401--refuse-a-lower-target-that-worsens-both-pairs",
+        "status": "REFUSED_LOCAL_RECOVERY",
+        "scope": "Frozen W400 canonical parent; all three original pair/stack policies, 76 mobile atoms and six fixed exterior anchors in original P1.",
+        "decision": "All five pair contacts worsen despite lower native target; retain original.",
+        "remaining": "Use saved W401 source/trial and original masks to identify the local forces and allowed movements opposing the intended pair-distance changes. Reuse previous sugar-angle/gradient projection owners before proposing broader scope or changed weights. Do not repeat this trajectory, reset its original cap or accept on total target alone. Density/work-set support and coupled automatic adoption remain later gates."
       }
     }
   }

@@ -1057,10 +1057,15 @@ G:C pair has contacts 2.283–2.450 Å. A nearest-atom decoy cannot replace the 
 partner; the constructed central nick remains unjoined. This read-only consumer
 uses both CIF identity namespaces, without converting coordinates or reapplying
 historical C3 images. [Methods and schematic](topostitch-periodic.md#w400--bind-a-real-crossover-with-both-paired-contexts).
-Next define an actual movement objective, mask and original-source allowance that
-account for all these neighbours. A coordinate-target fit and a restraint-driven
-recovery are distinct routes; the latter need not invent Cartesian targets.
-No coupled motion, experimental nick-phase confirmation or native admission follows.
+**W401 qualifies a useful refusal.** With all compiled pair/stack forces present,
+76 atoms can move within 2 Å of the original parent while six external anchors
+stay fixed. The true crossover stays near 1.63 Å, but all five intended pair
+contacts worsen, along with G10 sugar/phosphate geometry. The native target falls
+because nonbonded relief outweighs those costs. The trial is retained as refused
+evidence, not an accepted repair. This supplies a real control against selecting
+on aggregate target or backbone length alone. Next inspect the saved forces and
+admissible directions before changing scope or weights.
+[Methods and original/trial viewer](topostitch-periodic.md#w401--refuse-a-lower-target-that-worsens-both-pairs).
 
 Before execution, freeze the NAPrep inventory and MR Doctor placement receipts,
 then define the Pine assembly/identity contract and bounded scoring comparison.

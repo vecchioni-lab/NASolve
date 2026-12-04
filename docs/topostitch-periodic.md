@@ -22289,3 +22289,122 @@ Next choose an explicit paired-context recovery objective and movement scope tha
 protects the six neighbouring physical/stack connections, then qualify it before
 coupled or density-supported motion. The existing canonical W399 recovery and
 Rowan's local connector work need no equivalent rerun.
+
+
+<a id="w401--refuse-a-lower-target-that-worsens-both-pairs"></a>
+## W401 — refuse a lower target that worsens both pairs
+
+**4 December 2026; S04 remains partial.** W400 identified the actual G10→G11
+crossover and both paired contexts. W401 asks whether ordinary geometric recovery
+can improve the stretched D9 T/G10 A and compressed B25 G/G11 C pairs while
+preserving their physical neighbourhood. There is no replacement Cartesian
+endpoint, experimental target model or diffraction input. Rowan's separate
+nine-lock/AlphaFold and whole-crystal work is not repeated.
+
+**Prior controls and scope.** W297 previously admitted a 2 Å endpoint-base
+envelope in a different, native-qualified context. W325's wider paired scope was
+a pure construction/refusal check, not native permission. W398's six-atom repair
+held every base; W399 held complete endpoint pairs. None answers this real
+cross-arm question. The four residues contain 82 atoms; six are fixed exterior
+anchors (B25 P/O3′, D9 P/O3′, G10 P, G11 O3′), leaving 76 mobile and 3,716 held.
+G10 O3′ and G11 P can move. All six outgoing O3′–P lengths are therefore preserved
+by their endpoints; their adjoining angles and stacking still require measurement.
+No ordinary stacking relation is invented across G10→G11.
+
+The 2 Å cap limits each returned atom's Cartesian displacement from the original
+W400 parent, not each internal iteration. It is an experimental allowance, not a
+universal DNA tolerance. The longest pair needs at least 1.252 Å on one endpoint
+if the two share its required shortening equally; a 1 Å envelope on each cannot
+reach 2.8 Å. A 2 Å envelope is not excluded by that necessary bound, but it does
+not establish a feasible coupled movement. Held-atom and 2.001 Å cap refusals were
+checked before execution. No original reference or cap was reset.
+
+**Native method.** The exact canonical CIF, all three original compiled policies,
+source mask and Phenix 2.2.1-6174 geometry owners are bound before one isolated
+single-CPU cycle, capped at 200 iterations and 300 seconds. The original P1 cell
+and its ordinary native nonbonded context are retained. Historical C3 images are
+not reapplied. All 179 physical O3′–P links and only those links are present;
+the selected and six neighbouring links retain their 28 adjoining phosphate
+angle terms. All 851 compiled pair/stack requests are present with exact captured
+membership, ideals and weights, including 248 parallelities. Auto secondary
+structure, riding hydrogen and Cartesian-reference restraints are not introduced.
+The stored starting coordinates are exactly reproduced by two fractional/Cartesian
+round trips from the submitted source (maximum difference 3.5×10⁻¹⁴ Å).
+The full ordered gradient and score are tied to those stored coordinates.
+The worker restores its temporary kernel binding after completion.
+
+The run completes in 87.6 seconds; this does not prove convergence. Maximum final
+movement is 0.979 Å. All 3,792 identities and B/occupancies survive, all 3,716 held
+coordinates remain exact in the native frame, and all 558 source-relative sugar
+handedness signs survive. All six anchored exterior lengths remain exact.
+
+| Measurement | Original | Returned trial |
+| --- | ---: | ---: |
+| D9 T N3···G10 A N1 / Å | 5.304 | 5.728 |
+| D9 T O4···G10 A N6 / Å | 3.675 | 4.007 |
+| B25 G N2···G11 C O2 / Å | 2.450 | 2.404 |
+| B25 G N1···G11 C N3 / Å | 2.426 | 2.288 |
+| B25 G O6···G11 C N4 / Å | 2.283 | 2.070 |
+| G10 O3′–G11 P / Å | 1.633 | 1.628 |
+| G10 O5′–C5′ / Å (native ideal 1.418) | 1.559 | 1.702 |
+| G10 P–O5′–C5′ / degrees (native ideal 120.9) | 133.22 | 140.68 |
+| Acute fitted T:A / G:C plane angles / degrees | 3.13 / 2.28 | 5.84 / 3.69 |
+
+All five pair contacts move further from their declared 2.8 Å ideals. The total
+native geometry target nonetheless drops 35,239→32,545. Nonbonded residual drops
+17,724→14,626 while bond residual rises 4,392→4,611 and angle residual rises
+7,386→7,566. This decomposition shows the aggregate trade-off, not which individual
+repulsions caused it. Six external stack profiles are retained: some improve,
+some worsen. For example, G9/G10 fitted normal spacing increases 1.53→2.00 Å but
+remains compressed; acute plane angle changes 10.81→10.31°. Acute plane angles
+are descriptive, not signed twist, partner inference or a stacking acceptance rule.
+
+**Decision: refuse pair recovery and retain the original.** No new numerical
+threshold is needed: both requested pairs and the worst adjoining mobile sugar
+bond/angle worsen. A lower aggregate target, a short crossover or preserved
+handedness cannot substitute for the requested chemistry. The final geometry
+within the cap is a recorded rejected candidate, not automatic admission.
+Next inspect the saved full gradient, local restraint forces and allowed motion
+directions using earlier sugar-angle/projection owners. Diagnose the opposing
+forces before enlarging scope or changing weights. No second trajectory is run.
+
+**Evidence and viewer.** Local anchor
+`NASolve:branch-artifacts/willow/w401-paired-context-recovery/` contains immutable
+source/policies, scope, preflight, launch/observation, original and returned
+coordinates, `comparison.json` and compact `summary.json`. The exact final score
+uses native snapshot coordinates; the PDB writer is checked within 0.0005 Å per
+Cartesian component. `open_paired_context.py` opens source and refused CIFs in
+one unaltered P1 frame, with seven actions for the whole triangle, both pairs and
+the junction. It verifies model and evidence hashes and makes no bond edits.
+ChimeraX 1.12 opens both 3,792-atom/186-residue models and exercises every action
+headlessly. The source CIF elicits its missing/incorrect-sequence warning and
+inferred polymer display connectivity; that display is not the native proxy
+authority. Interactive rendering was not tested. Grey background, silhouettes,
+soft lighting and thin nucleic rings are retained; GUI uses orthographic view.
+
+Exact entry points (write-once output directories; do not repeat in place):
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/linden-w391/relocated-installed:/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/lib/python3.12/site-packages /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w401_prepare_context.py
+/Users/svecchio/Applications/phenix-2.2.1-6174/bin/phenix.python -B branch-artifacts/willow/runners/w401_native_context.py /Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve preflight 01
+PYTHONDONTWRITEBYTECODE=1 python3 branch-artifacts/willow/runners/w401_launch_context.py
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/private/tmp/linden-w391/relocated-installed:/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/lib/python3.12/site-packages /private/tmp/linden-w349/env/bin/python branch-artifacts/willow/runners/w401_review_context.py
+/Applications/ChimeraX-1.12.app/Contents/MacOS/ChimeraX --nogui --exit branch-artifacts/willow/runners/w401_check_viewer.py
+```
+
+54 preparation, 52 preflight, 60 native observation and 32 cold assertions pass.
+These are diagnostic checks, not a public feature suite. One cold-reader setup
+initially used the wrong declaration key (`bound_inputs` versus `inputs`); it was
+corrected before any cold output was written, without rerunning native recovery.
+The first ChimeraX attempt could not write its ordinary cache in the sandbox;
+the permitted cache-access retry completed. All 24 ledger artifacts verify.
+`E_PAIRED_CROSSOVER_RECOVERY_REFUSAL` retains hashes and source/method roles.
+
+Only maintained documentation and evidence hashes publish. Scientific models,
+policies and private methods stay ignored. No installed behavior, API, schema,
+migration or ordinary-refinement change. This is canonical constructed chemistry;
+experimental central-nick phase and modified-residue recovery remain separate.
+No diffraction support, exhaustive packing/exclusion audit, hydrogen-aware
+clashscore or universal bend acceptance is claimed. Focused documentation checks
+are eight roadmap tests and the 16-job audit; no full-suite or installation repeat.
+The last full-suite pin remains `42a0d43f40ce24fef28c75f8625c34be8f08c5d4`.

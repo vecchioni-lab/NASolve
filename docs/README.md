@@ -12,6 +12,11 @@ to check support for a particular modification. [Chemistry capability table](cif
 
 ## What's current?
 
+- **W401 paired-context refusal:** the backbone survives, but both intended pairs
+  and an adjoining sugar bond worsen despite a lower total geometry target.
+  Original/trial coordinates and a two-model viewer remain inspectable.
+  [Decision and evidence](topostitch-periodic.md#w401--refuse-a-lower-target-that-worsens-both-pairs).
+
 - **W400 real crossover context:** a short G10→G11 backbone link coexists with
   distorted paired contacts. Both pairs and six neighbouring connections are now
   bound to the actual CIF and drawing declaration, without moving atoms.

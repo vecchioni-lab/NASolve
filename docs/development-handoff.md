@@ -61,30 +61,34 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W400 — real crossover intake, complete; no native run.**
-The exact 3T17 seven-strand parent and drawing declaration bind G10→G11 to two
-paired contexts (G10/D9 and G11/B25), 82 atoms and six external backbone/stack
-connections. Its 1.633 Å link is already present, yet D9 DT N3···G10 DA N1 is
-5.304 Å, while the other pair has contacts 2.283–2.450 Å. Source-bound compiled
-pair targets are 2.8 Å; this is not a receipt of active native forces.
-36 intake checks, 45 cold checks plus 3,792 identity assertions, and 10 pair-policy
-checks pass. P1 coordinates stay unchanged; historical C3 images are not reapplied.
-[Methods, source authority and editable schematic](topostitch-periodic.md#w400--bind-a-real-crossover-with-both-paired-contexts).
+**W401 — a lower target, but a refused repair.** One geometry-only trial on
+W400's real crossover moves 76 atoms while 3,716 and six exterior anchors stay
+fixed. All 851 compiled pair/stack requests are active. The true G10→G11 link
+stays 1.633→1.628 Å, all 179 physical links and 558 sugar signs survive, and the
+largest movement is 0.979 Å within the original 2 Å allowance.
 
-**Next:** choose a recovery objective and complete movable/fixed scope that retains
-both pairs and all six exterior connections, with an explicit original allowance.
-An end-placement route needs target coordinates; a restraint-driven route may use
-explicit geometry intent instead. This crossover is not a continuous ordinary
-duplex step. Do not duplicate Rowan's local connector/nine-lock construction or AF
-comparison. Constructed G51/G1 nick is explicit; experimental nick phase remains
-separate. No native process or motion request is active.
+Both intended pairs nevertheless worsen: D9 T N3···G10 A N1 grows 5.304→5.728 Å;
+the shortest B25 G/G11 C contact compresses 2.283→2.070 Å. G10 O5′–C5′ stretches
+1.559→1.702 Å. The native target falls 35,239→32,545 mainly through nonbonded
+relief. The original remains selected; returned coordinates are refused evidence.
+[Methods and two-model viewer](topostitch-periodic.md#w401--refuse-a-lower-target-that-worsens-both-pairs).
 
-W399 remains the qualified complete-fixed-end canonical control: 76 held atoms,
-287 mobile interior atoms, both distal links 1.607 Å, all 16 links and 54 sugar hands
-retained. Net 28.18° turn is imposed by held ends; interior turning recovers.
-[W399 evidence and viewer](topostitch-periodic.md#w399--recover-the-interior-between-complete-fixed-end-pairs).
-Eight roadmap tests and the 16-job audit pass; all 12 evidence artifacts and five
-archived inputs verify.
+**Next:** use these saved coordinates and gradients to determine which local
+forces and available motions oppose the requested pair-distance changes. Review
+the existing sugar-angle projection work first. Do not repeat the same trajectory,
+increase the envelope without cause, or strengthen restraints blindly. A short
+cross-arm link is not an ordinary duplex step. Rowan owns the separate nine-lock,
+AlphaFold and whole-crystal comparison. Experimental central-nick phase remains
+unresolved. No native job is active.
+
+W399 remains the complete-fixed-end canonical bend control: both distal joins
+1.607 Å and all 54 sugar signs retained; net 28.18° turn imposed by held ends.
+W401 is a different, real cross-arm context and does not invalidate that control.
+54 preparation, 52 native preflight, 60 observation and 32 cold assertions pass.
+ChimeraX 1.12 opens both 3,792-atom models and all seven actions headlessly;
+interactive rendering is not claimed. Eight roadmap tests and the 16-job audit
+pass; all 24 retained artifacts verify. Scientific payloads remain local.
+
 Public runtime remains W391. Scientific coordinates and private methods remain
 local; no API/schema/migration or ordinary-refinement change. Focused roadmap
 checks validate this documentation; the full-suite pin above is unchanged.
