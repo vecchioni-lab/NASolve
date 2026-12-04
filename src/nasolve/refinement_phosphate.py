@@ -243,14 +243,15 @@ def read_intent(run, root, request):
 
 
 def _read_intent(run, root, request):
-    from .refinement_parallelity import V11_POLICY_ID, V12_POLICY_ID
+    from .refinement_parallelity import GROUPED_PHOSPHATE_POLICIES, PHOSPHATE_POLICIES, V10_POLICY_ID
     intent = request.get("phosphate")
-    grouped = request.get("policy_id") == V12_POLICY_ID
+    grouped = request.get("policy_id") in GROUPED_PHOSPHATE_POLICIES
     scope = "inspections" if grouped else "inspection"
     fields = {"ancestor", scope, "sources", "bond", "capture_inputs"}
     if not isinstance(intent, dict) or set(intent) not in (fields, fields | {"postmr_construction_sha256"}):
         raise ValueError("Missing registered phosphate intent")
-    if "postmr_construction_sha256" in intent and (intent["ancestor"] != "postmr" or request.get("policy_id") not in (V11_POLICY_ID, V12_POLICY_ID)
+    if "postmr_construction_sha256" in intent and (intent["ancestor"] != "postmr" or request.get("policy_id") not in PHOSPHATE_POLICIES
+            or request["policy_id"] == V10_POLICY_ID
             or not isinstance(intent["postmr_construction_sha256"], str)
             or not re.fullmatch("[0-9a-f]{64}", intent["postmr_construction_sha256"])):
         raise ValueError("Invalid registered phosphate construction")

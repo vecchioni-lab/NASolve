@@ -539,6 +539,16 @@ together. Preflight and refinement independently verify the applied terms,
 the four bonded-neighbour exclusions per link, and the work/free identities.
 Read the new checkpoint's coordinates and maps before selecting it.
 
+Phenix 2.2.1-6174 can store one O3′–P bond as a single full contribution or as two
+reciprocal contributions across the same crystal image. In the second form each
+record supplies half the energy and the force at its first atom. NASolve checks
+both directions, operators, source weights, ideal lengths and exclusions. An
+incomplete pair, a duplicate direction or an additional image fails the check.
+On a canonical 62-nucleotide triangle slice, both forms occurred in the same
+refinement. Isolating each bond reproduced its energy and the six Cartesian
+derivatives at the two endpoints. New single and grouped rounds use workers
+V13 and V14. Saved V10–V12 rounds are read against their original worker bytes.
+
 For a later child on the same branch, `--native-receipt` by itself carries
 the complete stored set forward. To change which bonds are present, start
 from a checkpoint before that set was introduced. The new receipt must describe the newly

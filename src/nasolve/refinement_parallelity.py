@@ -25,7 +25,10 @@ V9_POLICY_ID = 'round-local-declared-sites-execution-v9'
 V10_POLICY_ID = 'round-local-registered-phosphate-execution-v10'
 V11_POLICY_ID = 'round-local-registered-phosphate-execution-v11'
 V12_POLICY_ID = 'round-local-registered-phosphate-set-execution-v12'
-PHOSPHATE_POLICIES = (V10_POLICY_ID, V11_POLICY_ID, V12_POLICY_ID)
+V13_POLICY_ID = 'round-local-registered-phosphate-execution-v13'
+V14_POLICY_ID = 'round-local-registered-phosphate-set-execution-v14'
+GROUPED_PHOSPHATE_POLICIES = (V12_POLICY_ID, V14_POLICY_ID)
+PHOSPHATE_POLICIES = (V10_POLICY_ID, V11_POLICY_ID, V12_POLICY_ID, V13_POLICY_ID, V14_POLICY_ID)
 DECLARED_SITE_POLICIES = (V9_POLICY_ID, *PHOSPHATE_POLICIES)
 _COUNTED_POLICIES = (V5_POLICY_ID, V6_POLICY_ID, V7_POLICY_ID, V8_POLICY_ID)
 _WRITTEN_POLICIES = (V6_POLICY_ID, V7_POLICY_ID, V8_POLICY_ID, *PHOSPHATE_POLICIES)
@@ -81,6 +84,11 @@ _SOURCES[V11_POLICY_ID] = {**_SOURCES[V10_POLICY_ID],
 _SOURCES[V12_POLICY_ID] = {**_SOURCES[V11_POLICY_ID],
     'cif_phosphate_runtime.py': 'a9e32506e7f26d9433dfc682363f74f68d7fac3a95b9ee47c320c1e6f8092b6c',
     'cif_phosphate_phase.py': 'b5b92734fb56a29f9a25b36226bfd1ce4d921f91a9f6b63d0e7de688fc23ed14'}
+# Only the proof of the native O3′–P distance contribution changes.
+_SOURCES[V13_POLICY_ID] = {**_SOURCES[V11_POLICY_ID],
+    'cif_phosphate_restraints.py': '099b5c411ba9803696eb085b80e2a34fbc066b1e7386fcfe09ba858f319db347'}
+_SOURCES[V14_POLICY_ID] = {**_SOURCES[V12_POLICY_ID],
+    'cif_phosphate_restraints.py': _SOURCES[V13_POLICY_ID]['cif_phosphate_restraints.py']}
 _RUNTIME_POLICIES = {LEGACY_POLICY_ID:'explicit-native-parallelity-refinement-v1',
                      V2_POLICY_ID:'explicit-native-parallelity-refinement-v2',
                      V3_POLICY_ID:'explicit-native-parallelity-refinement-v3',
@@ -90,7 +98,8 @@ _RUNTIME_POLICIES = {LEGACY_POLICY_ID:'explicit-native-parallelity-refinement-v1
 _RUNTIME_POLICIES[V9_POLICY_ID] = _RUNTIME_POLICIES[V3_POLICY_ID]
 _RUNTIME_POLICIES[V10_POLICY_ID] = _RUNTIME_POLICIES[V8_POLICY_ID]
 _RUNTIME_POLICIES[V11_POLICY_ID] = _RUNTIME_POLICIES[V10_POLICY_ID]
-_RUNTIME_POLICIES[V12_POLICY_ID] = _RUNTIME_POLICIES[V11_POLICY_ID]
+for policy in (V12_POLICY_ID, V13_POLICY_ID, V14_POLICY_ID):
+    _RUNTIME_POLICIES[policy] = _RUNTIME_POLICIES[V11_POLICY_ID]
 _V2_ENTRY = b'''from pathlib import Path
 import sys
 root=Path(__file__).resolve().parent
@@ -180,7 +189,8 @@ from _nasolve_refinement.cif_phosphate_phase import run_phase
 run_phase(root, phase, expected, arguments)
 '''
 _ENTRIES[V11_POLICY_ID] = _ENTRIES[V10_POLICY_ID]
-_ENTRIES[V12_POLICY_ID] = _ENTRIES[V11_POLICY_ID]
+for policy in (V12_POLICY_ID, V13_POLICY_ID, V14_POLICY_ID):
+    _ENTRIES[policy] = _ENTRIES[V11_POLICY_ID]
 _CHEMISTRY_POLICIES = (V3_POLICY_ID, V4_POLICY_ID, *DECLARED_SITE_POLICIES, *_COUNTED_POLICIES)
 
 
@@ -226,19 +236,19 @@ def _code(policy=None):
         _need(isinstance(legacy,dict) and set(legacy)=={'cif_counted_phase.py','cif_counted_refinement.py'}
               and all(isinstance(value,str) for value in legacy.values()), 'Invalid frozen v7 helper source set')
         frozen.update(legacy)
-    if policy in (V10_POLICY_ID, V11_POLICY_ID, V12_POLICY_ID):
+    if policy in PHOSPHATE_POLICIES:
         # These workers predate workbook selection in ordinary preparation.
         name = "cif_explicit_na_policy.py"
         original = json.loads((package / "data/refinement-runtime-phosphate-na-reader.json").read_text())
         _need(isinstance(original, dict) and set(original) == {name} and isinstance(original[name], str),
               "Invalid frozen phosphate worker base-restraint reader")
         frozen.update(original)
-    if policy in (V10_POLICY_ID, V11_POLICY_ID):
+    if policy in (V10_POLICY_ID, V11_POLICY_ID, V13_POLICY_ID):
         single = json.loads((package / 'data/refinement-runtime-single-phosphate-sources.json').read_text())
         _need(isinstance(single, dict) and set(single) == {'cif_phosphate_runtime.py', 'cif_phosphate_phase.py'}
               and all(isinstance(text, str) for text in single.values()), 'Invalid frozen single-phosphate runtime')
         frozen.update(single)
-    if policy == V12_POLICY_ID:
+    if policy in GROUPED_PHOSPHATE_POLICIES:
         name = 'cif_phosphate_phase.py'
         grouped = json.loads((package/'data/refinement-runtime-grouped-phosphate-phase.json').read_text())
         _need(isinstance(grouped, dict) and set(grouped) == {name} and isinstance(grouped[name], str),
@@ -249,6 +259,12 @@ def _code(policy=None):
         _need(isinstance(legacy, dict) and set(legacy) == {'cif_phosphate_restraints.py'}
               and isinstance(legacy['cif_phosphate_restraints.py'], str), 'Invalid frozen v10 phosphate source')
         frozen.update(legacy)
+    if policy in (V11_POLICY_ID, V12_POLICY_ID):
+        name = 'cif_phosphate_restraints.py'
+        original = json.loads((package/'data/refinement-runtime-v11-phosphate-restraints.json').read_text())
+        _need(isinstance(original, dict) and set(original) == {name} and isinstance(original[name], str),
+              'Invalid frozen single-proxy phosphate reader')
+        frozen.update(original)
     expected=_SOURCES[policy]
     values={name:frozen[name].encode('utf-8') if name in frozen else (package/name).read_bytes()
             for name in expected}
@@ -321,7 +337,7 @@ def prepare_execution(run, *, checkpoint, parent, inputs, command, python_execut
           'Unsupported new native execution policy')
     _need((phosphate is not None) == (policy in PHOSPHATE_POLICIES), 'Registered phosphate requires its explicit native policy')
     if phosphate is not None:
-        _need(('inspections' in phosphate) == (policy == V12_POLICY_ID), 'Phosphate scope differs from the native policy')
+        _need(('inspections' in phosphate) == (policy in GROUPED_PHOSPHATE_POLICIES), 'Phosphate scope differs from the native policy')
     _need(isinstance(command,list) and len(command)>1)
     inputs=[Path(p).expanduser().resolve() for p in inputs]
     _need(command[1:1+len(inputs)]==[str(p) for p in inputs],

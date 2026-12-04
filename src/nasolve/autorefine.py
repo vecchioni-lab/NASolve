@@ -1728,7 +1728,7 @@ def execute_autorefine(
     existing initialization behavior. Later saves still use the registry guard.
     """
     from .refinement_parallelity import (
-        V6_POLICY_ID, V7_POLICY_ID, V8_POLICY_ID, V9_POLICY_ID, V11_POLICY_ID, V12_POLICY_ID, require_runtime_continuation,
+        V6_POLICY_ID, V7_POLICY_ID, V8_POLICY_ID, V9_POLICY_ID, V13_POLICY_ID, V14_POLICY_ID, require_runtime_continuation,
         validate_declared_site_choice, validate_runtime_choice,
     )
     from .refinement_counted import LONG_CONTROL_PROTOCOL, control_iteration_cap
@@ -1890,7 +1890,7 @@ def execute_autorefine(
         try:
             phosphate_intent = prepare_intent(run, registry, parent, phosphate_request, phenix_version=phenix_version,
                                              python_executable=phenix_python_executable)
-            runtime_options = {"runtime_policy": V12_POLICY_ID if "inspections" in phosphate_intent else V11_POLICY_ID}
+            runtime_options = {"runtime_policy": V14_POLICY_ID if "inspections" in phosphate_intent else V13_POLICY_ID}
             validate_runtime_choice(correct_native_parallelity, phenix_python_executable, **runtime_options)
             if phosphate_request.prepared_backbone_source is not None:
                 from .refinement_prepared_backbone import prepare_trial

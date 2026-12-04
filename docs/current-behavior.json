@@ -285,6 +285,7 @@
     },
     "crystal_phosphate_refinement": {
       "mode": "opt_in",
+      "native_bond": "New V13 single-link and V14 grouped workers verify one full crystal bond or an exact reciprocal half-energy pair with both endpoint gradients and four bonded-neighbour exclusions. Historical workers remain pinned.",
       "argv": ["nasolve", "autorefine", "RUN", "--from", "PARENT", "--registration-checkpoint", "REGISTERED_ID", "--registered-continuations", "1", "2", "--registration", "REGISTRATION.json", "--discovery-input", "DISCOVERY.json", "--backbone-continuations", "LINKS.json", "--native-receipt", "RECEIPT.json"],
       "result": "Fits the declared O3′–P bonds and their crossing angles and torsions using chemically matching intact links. A later round requires a fresh native chemistry receipt for the written parent.",
       "guide": "docs/cif-doctor.md#carrying-crystal-phosphates-through-a-numbered-refinement"
