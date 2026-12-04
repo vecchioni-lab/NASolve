@@ -76,6 +76,12 @@ W406 traces the inherited collision to held C8, paired with B26. This supports a
 matched neighbouring-context accommodation test; proximity itself creates no
 new bond or movement authority. [Contact evidence](topostitch-periodic.md#w406--identify-the-held-neighbour-opposing-local-recovery).
 
+W407 tests that neighbouring context with an otherwise matched native recovery.
+Allowing16 more backbone atoms reduces G10 strain, but shifts some into C8. It
+establishes a receiving-mask effect, not completed chemistry. The next anchor
+choice must distinguish retaining sugar positions from retaining entire base
+planes. [Matched comparison and figure](topostitch-periodic.md#w407--share-accommodation-with-the-colliding-paired-context).
+
 ## Purpose and ownership
 
 TopoStitch should help NASolve represent and repair designed periodic DNA:

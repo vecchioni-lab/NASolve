@@ -22849,3 +22849,91 @@ independent11 checks pass. Four artifact bindings are retained. Run with the
 same W405 pinned installed analysis environment; focused roadmap tests/audit
 are the W405 commands (8 tests/16 jobs), no full-suite repeat. Public runtime
 stays W391; no API, schema, ordinary behavior or migration change.
+
+
+## W407 — Share accommodation with the colliding paired context
+
+**4 December 2026; one matched geometry observation, stopped at its result.**
+W406 identifies held C8 as a severe colliding neighbour and confirms its physical
+pair with B26. This warrants a specific receiving-mask comparison rather than
+repeating W405 or weakening chemistry. The W405 **proposed input bytes**, frozen
+851 requests/248 parallelities, full captured native definitions, actual initial
+coordinates/target/gradient/B/Q, original W400 reference,2 Å allowance and native
+budget are identical. The returned W405 coordinates are a control, not the start.
+
+The additional16 mobile atoms are OP1,OP2,O5′,C5′,C4′,O4′,C3′,C2′ on each of
+C8 and B26. Total50 movers/3,742 held atoms. All six source-policy-mapped base+C1
+cores (63 atoms) and10 boundary atoms remain held; all W405 exterior endpoint
+positions stay fixed. The added held atoms are C8 P/O3′ and B26 P/O3′. There are
+two internal physical edges (B25→26 and G10→11) and eight exterior edges; all40
+adjoining boundary angle proxies are present. All179 O3′–P edges are interpreted
+and there are no extra native O3′–P edges. No nick, partner, weight or cap changes.
+
+The existing Phenix2.2.1-6174 geometry owner and Cedar parallelity kernel run one
+200-iteration cycle on one CPU (91.62 s;300-second deadline). The same-input
+preflight checks exact native evaluation and definitions against W405. Hooks
+restore and immutable source bytes remain. Original-cap measurement stays against
+W400, not the proposed or returned model; internal optimizer iterates are not
+claimed to satisfy a radius constraint.
+
+| Readout | W405:34 movers | W407:50 movers |
+| --- | ---: | ---: |
+| G10 O5′–C5′ | 1.782 Å | 1.690 Å |
+| G10 P–O5′–C5′ | 146.1° | 141.7° |
+| C8 O5′–C5′ | 1.568 Å | 1.716 Å |
+| C8 O5′–G10 O5′ | 1.855 Å | 1.948 Å |
+| C8 OP2–G10 O4′ | 1.875 Å | 2.243 Å |
+| Fixed C8 P–G10 O4′ | 2.150 Å | 2.120 Å |
+| Selected G10 O3′–G11 P | 1.622 Å | 1.621 Å |
+| Common-region outer exceptions | 21 | 26 |
+| Total native target | 33532 | 32881 |
+
+G10 strain decreases relative to the matched smaller mask, while C8 shares the
+strain. All179 physical links,558 source sugar signs, the eight exterior joins
+and all63 base+C1 coordinates survive. Maximum original displacement0.594 Å,
+versus0.756 Å in W405. The original five pair-distance gains and the C8/B26 pair
+geometry remain exactly **imposed by the holds**, not repaired by Phenix.
+The common expanded region contains21 original exceptions: W407 resolves four
+and adds nine, whereas W405 resolves four and adds four. Comparisons use this
+same region, not W405's narrower14-term-exception total. Per-atom intervals and
+native terms are retained in `comparison.json`.
+
+**Interpretation:** the native receiver accommodates a specifically declared
+neighbour without losing physical connectivity or construction. It remains a
+strained intermediate; neither the lower target nor improved G10 alone qualifies
+clean chemistry. Do not automatically enlarge the mask, relax weights or run a
+longer trajectory. No density, R-factor, convergence or whole-pipeline claim.
+
+**Next gate:** W392 already demonstrates mobile interior bases with two distal
+C1 anchors; W399 demonstrates complete endpoint-pair holds. Neither isolates the
+anchor policy on this crowded junction. A matched six-C1-only control would keep
+the present source, six sites, physical boundaries, original cap and budget while
+allowing base orientation to respond. It must measure which pair/stack placement
+is lost or recovered, rather than claiming that C1 positions fix the full bend.
+Record the specific question before any new native observation. Rowan continues
+whole-crystal refinement and the independent native output-label investigation.
+
+Local anchor `NASolve:branch-artifacts/willow/w407-neighbour-accommodation/`.
+`open_shared_accommodation.py` opens the same starting model (blue), W405 control
+(grey) and W407 return (salmon); all share one unaligned P1 frame. Standard grey
+background, silhouettes, soft lighting and thin rings apply. ChimeraX1.12 checks
+three models/nine actions headlessly. Displayed CIF connectivity is not a new
+physical-topology claim; the actual native force graph is the authority here.
+
+`backbone-accommodation.svg` is an editable three-panel common-frame projection,
+with PNG preview. Lines come from actual native origin0 covalent restraints;
+dashed red is the nonbonded O5′ contact. Displayed distances are measured in3D,
+not from the projection; motion is not exaggerated. Layout was visually checked.
+The analysis environment lacked matplotlib; rendering used the existing Phenix
+Python/matplotlib with a temporary font cache, without installing dependencies.
+
+Validation:48 preparation,67 preflight,75 complete native observer and558 cold
+checks (mostly repeated per-term coverage); three-model/nine-action viewer check.
+Private commands follow W405's environment and method with `w407_prepare_context.py`,
+`w407_native_context.py preflight01`, `w407_launch_context.py` and
+`w407_review_context.py`. The actual native command and input hashes are in the
+execution declaration/launch receipt. Eight focused roadmap tests and all16 jobs
+pass using the W405 documentation commands; artifact hashes are bound. No full
+suite or installation rerun: public runtime remains W391, the full-suite pin is
+unchanged, and this introduces no API/schema/migration or ordinary behavior change.
+Scientific models and private consumers remain local, not committed.

@@ -61,42 +61,35 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W405 — construction can enter anchored recovery, but local strain remains.**
-A source-derived step of at most 0.10 Å improves all five intended pair-distance
-errors in the four-residue crossover context. Existing Phenix interpretation
-retains all 851 compiled requests, 248 parallelities and the captured native
-chemistry. One geometry cycle moves 34 sugar/phosphate atoms while 42 base+C1
-atoms and six exterior endpoints are held. All 179 physical links and 558 source
-sugar signs remain; maximum original displacement is 0.76 Å within the original
-2 Å allowance. The five imposed pair gains survive; the crossover is 1.622 Å.
+**W407 — sharing backbone accommodation helps locally, but does not finish repair.**
+W405 demonstrated a source-bound handoff into existing Phenix recovery with bases
+held. W406 traced the strongest close contacts to fixed C8, paired with B26.
+W407 starts from the identical proposal and lets16 additional C8/B26 backbone
+atoms move:50 movers,63 fixed base+C1 atoms and10 fixed boundary atoms. Native
+initial coordinates, full gradient, target, chemistry and budget match W405.
 
-This is a working technical handoff, not complete recovery. The total target
-improves, driven by fewer close contacts, while G10 O5′–C5′ stretches to 1.782 Å
-and P–O5′–C5′ reaches 146.1°. Four outer-reference exceptions resolve and four
-appear (14 remain). Pair placement is held, not repaired by Phenix; the long T:A
-contact is still 5.26 Å. [Source, masks, methods and comparison](topostitch-periodic.md#w405--place-the-bases-and-hand-the-backbone-to-phenix).
+G10 O5′–C5′ improves from1.782 Å in the four-residue control to1.690 Å; its
+P–O5′–C5′ angle improves146.1→141.7°. The C8 OP2/G10 O4′ contact separates
+1.875→2.243 Å. Some strain shifts into C8, whose O5′–C5′ reaches1.716 Å.
+In the same expanded region, outer exceptions rise21→26. All179 physical links,
+558 source sugar signs, eight exterior joins and imposed base positions remain.
+Maximum original displacement0.594 Å stays within the original2 Å allowance.
+This is partial accommodation, not clean repair or diffraction adoption.
+[Methods, matched models and editable figure](topostitch-periodic.md#w407--share-accommodation-with-the-colliding-paired-context).
 
-**W406 — held neighbouring context explains the next test.** The actual saved
-nonbonded list reproduces all 35,678 final distances, including crystal images.
-The two shortest contacts touching mobile atoms are G10 against held C8; C8's
-declared partner B26 is also held. These collisions already existed in the parent.
-Their relief accompanies G10 strain, without proving exclusive force causality.
-[Contact audit](topostitch-periodic.md#w406--identify-the-held-neighbour-opposing-local-recovery).
+**Next:** review W392/W399 before a matched C1-only anchor release. This would
+allow base orientations to respond without enlarging the six-residue context,
+source cap or native budget. Measure what construction survives and what is lost;
+C1 positions do not specify a complete pair. No automatic broader search follows.
+Rowan owns whole-crystal refinement and the separate native writer-label issue.
 
-**Next:** a matched receiving-mask control from the identical W405 proposal,
-allowing the C8/B26 sugars/phosphates to accommodate while their base+C1 cores
-stay fixed. Qualify exact masks, original anchors/cap, native forces and new
-exterior obligations first. This tests bilateral accommodation, without changing
-weights or borrowing replacement coordinates. No new job has run for W406.
-Rowan owns the separate whole-crystal work.
-
+Phenix2.2.1-6174 completed one200-iteration cycle in92 s on one CPU.48 preparation,
+67 preflight,75 completed observer and558 cold readback checks pass (many are
+per-term observations, not product tests). ChimeraX1.12 opens three models and
+nine actions headlessly; the editable common-frame figure was visually inspected.
 Public runtime remains W391. No API/schema/migration or ordinary-refinement
-change; scientific models and private consumers remain local. Native Phenix
-2.2.1-6174 completed one 200-iteration cycle in 93 s on one CPU. Preparation,
-preflight, completed observation and cold readback pass; ChimeraX 1.12 opens three
-models and all nine actions headlessly. Focused roadmap checks validate this
-record; the full-suite pin above is unchanged. A descriptive sentence inherited
-from W401 is corrected by a bound sidecar; actual native selection is unambiguous.
+change; models/private consumers stay local. Eight focused roadmap tests and all
+16 jobs pass; no full-suite rerun, and the last full-suite pin above is unchanged.
 
 **W394–W395 — endpoint-driven bend control complete; native work parked.**
 Two supplied far-end sugar positions now determine a private bounded frame-bend

@@ -12,14 +12,9 @@ to check support for a particular modification. [Chemistry capability table](cif
 
 ## What's current?
 
-- **W406 contact context:** the saved native contacts identify a held neighbouring
-  pair as a specific accommodation test; no trajectory was repeated.
-  [Readback and next scope](topostitch-periodic.md#w406--identify-the-held-neighbour-opposing-local-recovery).
-
-- **W405 anchored handoff:** a constructed pair placement enters existing Phenix
-  recovery with its bases held. Strand connections survive; local packing improves
-  at the expense of one sugar/phosphate region, so recovery remains incomplete.
-  [Three-model evidence and next decision](topostitch-periodic.md#w405--place-the-bases-and-hand-the-backbone-to-phenix).
+- **W407 shared accommodation:** a matched recovery lets a neighbouring backbone
+  move too. G10 strain decreases but some shifts into C8; physical connections and
+  placed bases remain. [Models, editable figure and limits](topostitch-periodic.md#w407--share-accommodation-with-the-colliding-paired-context).
 
 - **W404 staged recovery:** construct a consistent bend/connection, check technical
   entry, preserve it with explicit anchors during existing Phenix recovery, then
