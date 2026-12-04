@@ -89,6 +89,7 @@
     "capture_checkpoint_native": {
       "mode": "inspection",
       "availability": "Birch development branch",
+      "manual_model_input": "Ordinary manual checkpoint import, selection and reuse verify fixed-column PDB coordinates. Keep coordinate mmCIF with long component IDs and numerical dictionaries as separate inputs for a chemistry-aware path.",
       "argv": ["nasolve", "checkpoints", "capture-native", "RUN", "--from", "CHECKPOINT", "--out", "native-reading", "--json"],
       "result": "Reads the explicitly named checkpoint's inherited model and restraints with Phenix. capture.json binds the native receipt in its output directory. The run, selection and coordinates are preserved. Actual link-force validation belongs to the subsequent refinement.",
       "guide": "docs/pre-mr-models.md#use-a-duplex-or-a-protected-crossover-slice-in-ordinary-automr"

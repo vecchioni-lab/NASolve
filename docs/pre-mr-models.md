@@ -89,6 +89,8 @@ In the locked-triangle control, the balanced drawing cut produced TFZ 8.2 and LL
 
 For the ordinary handoff, use the original observed amplitudes and test flags on the receiving checkpoint. If molecular replacement used a work-only MTZ, keep the full experimentally flagged observations for this step. The example assumes that the measured and PostMR-prepared models are byte-identical, as they were in the balanced canonical control.
 
+The manual checkpoint takes a fixed-column PDB coordinate file. It checks atom records and finite positions before assigning a checkpoint number. A component CIF carries a chemical definition. A coordinate mmCIF can carry longer residue identifiers, including A1C3T. Preserve those complete files for the mixed-chemistry route below. Previous manual entries remain listable. Selecting one or starting a new ordinary round verifies the saved model and its original checksum.
+
 ```sh
 nasolve checkpoints add RUN --from postmr --name "Measured placement with experimental flags" --model MR_SOLUTION.pdb --mtz ORIGINAL.mtz
 nasolve checkpoints capture-native RUN --from manual-001 --out native-reading

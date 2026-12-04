@@ -8,6 +8,8 @@ repository history.
 
 ## [Unreleased]
 
+- Manual checkpoint import and reuse now verify fixed-column PDB atom records and finite coordinates. This catches a restraint dictionary, a coordinate mmCIF or an empty model before ordinary refinement. Historical entries remain accessible for review.
+
 - `nasolve checkpoints capture-native` reads a named checkpoint with Phenix and records the exact model, ordered dictionaries and restraint inputs behind its native receipt. This supplies the starting chemistry for registered crystal-bond refinement.
 
 - The PreMR junction report traces ordinary within-chain steps across their three physical copies. It identifies a model bond that crosses the declared ends of a linear strand in one copy and preserves the original crystal placement.

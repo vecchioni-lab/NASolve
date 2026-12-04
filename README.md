@@ -1138,7 +1138,10 @@ phase, dictionary, and restraint references. Successful compatible results
 become current automatically. `nasolve checkpoints add` can assign a bookmark
 to the current node or import a manual Coot model as a review child;
 `checkpoints use` selects a reusable branch deliberately. The model advances
-between rounds, but map-coefficient/refinement MTZ outputs can never replace
+between rounds. The manual-model slot reads fixed-column PDB coordinates and
+checks every atom position. Keep a coordinate mmCIF with a long component ID
+and its separate numerical dictionaries for the mixed-chemistry workflow.
+Map-coefficient/refinement MTZ outputs can never replace
 the authoritative STARANISO observations or regenerate the Free-R set.
 
 For deposition, take both CIFs from the reviewed round. The [OneDep preparation guide](docs/pdb-deposition.md)
