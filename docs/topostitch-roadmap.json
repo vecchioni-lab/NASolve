@@ -1349,7 +1349,7 @@
         "Enumerate bounded, intent-compatible cut alternatives; show central ASU plus connected mates, ownership, real nicks, seams, exposed ends and affected logical sites.",
         "Provide an actual selectable graphical before/after preview with explicit ambiguity and unchanged-source identity. No fake Apply action before materialization is supported."
       ],
-      "next_action": "Review end/seam/unknown labels with the crystallographer; obtain a source-bound physical-site/image mapping before requesting unique nick identification or chemical recut approval. Preserve current graph, original coordinates and preference/adoption separation. Do not rerun the checked W414 browser panel merely for activity.",
+      "next_action": "Plan a trusted read-only adapter to Birch inspect_junctions mixed_template_adjacencies/physical_ends, checking exact model/slice/frame/operator order/registered graph and recut. Existing detection and1.60A false-nick test already apply; do not duplicate them. Retain conventional design versus unresolved experimental phase. Review end/seam/unknown labels with the crystallographer; no chemical cut approval or selection follows.",
       "evidence": [
         "E_VIEW",
         "E_REPRESENTATIVE_VIEW",
@@ -15071,7 +15071,7 @@
       "human_update": 417,
       "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
       "reference": "docs/topostitch-periodic.md#w417--distinguish-supplied-strand-ends-from-display-seams",
-      "result": "Two before-change failures;63 source and63 relocated-installed checks pass, smoke165+8subtests. Installed410 files match; real W414 scenes and10 input files unchanged. Four chemical endpoints and four representation boundaries remain distinct; missing/unknown inputs visible. Prior combined15487 full tests and W414 browser evidence verified from original archives without rerun. Focused new Chrome158 check passes endpoint focus, cut reset, seam labels and mobile width390 with no page errors or changed input.",
+      "result": "Two before-change failures;63 source and63 relocated-installed checks pass, smoke165+8subtests. Installed410 files match; real W414 scenes and10 input files unchanged. Four chemical endpoints and four representation boundaries remain distinct; missing/unknown inputs visible. Prior combined15487 full tests and W414 browser evidence verified from original archives without rerun. Focused new Chrome158 check passes endpoint focus, cut reset, seam labels and mobile width390 with no page errors or changed input. Read-only follow-through atBirch ebb82f82 identifies the existing mixed-template-adjacency owner and its1.60A false-nick regression; no new detector/replay needed.",
       "limitation": "UI explanation only; no new endpoint authority, physical-copy nick assignment, terminal chemistry, graph/schema/model change or refinement. Human interpretation remains open; combined full regression predates this asset change.",
       "artifacts": [
         {
@@ -15100,9 +15100,15 @@
         },
         {
           "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w417-end-seam-display/owner-boundary.json",
+          "sha256": "4dbd3fdb32f540e5d37bfcd32a592978f4a6cbab412887f95602ddfc00004905",
+          "size": 951
+        },
+        {
+          "anchor": "NASolve",
           "path": "branch-artifacts/willow/w417-end-seam-display/manifest.json",
-          "sha256": "077955a418381676952ef785ad3a261fa37b545c52259e6c1ca405f7a25b615b",
-          "size": 986
+          "sha256": "522875ebaaf167cbb94df7b292d1920583b0d058e69525d098d95f673c251257",
+          "size": 1081
         }
       ]
     }

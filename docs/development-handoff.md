@@ -71,8 +71,9 @@ Source/relocated panels each pass63 tests; smoke165+8 subtests. All410 installed
 files match, and both real cut scenes and10 input files remain unchanged.
 The new offline Chrome controls and390-px layout pass; screenshots are retained.
 New runtime: `267a246d8a96b6157aabf76fae1775f5dfc1e060`. No native job or
-scientific model change. Next: source-bound physical-end/image intake and
-supported human review, retaining per-image nick ambiguity.
+scientific model change. Next: a source-bound display adapter to Birch’s existing junction report
+(`_mixed_template_adjacencies`), plus human review. Do not duplicate its detector
+or interpret a conventional design phase as an experimentally assigned nick.
 
 **Overnight integration evidence checked, not repeated:** Rowan's combined
 `8c3aff885cec8d6c19aa4102a75369dada59552f` passes15,487 full tests/18 skips/330

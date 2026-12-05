@@ -23806,3 +23806,27 @@ readable layout, not the investigator's interpretation or a uniquely located nic
 W417 documentation checks: all8 roadmap tests pass (0.06 seconds), all16 jobs
 synchronize, and `git diff --check` passes. The retained full-suite owner revision
 predates this display-only change; no full or native suite was repeated.
+
+
+### Follow-through: retain the existing physical-end owner
+
+A read-only check of Birch `ebb82f8299b7acc9cca33034d42615470905d7d3`
+identifies the already implemented owner: `pre_mr_junctions.inspect_junctions`
+includes `_mixed_template_adjacencies`, `physical_ends`, exact source/slice/model
+bindings and, when selected, the complete generator operators and registered
+graph hash. The mixed-adjacency reader classifies every physical copy as
+consecutive, across declared ends, on different strands or nonconsecutive. Its
+existing regression explicitly distinguishes the G51→G1 phase even when the
+written O3′–P distance is1.60 Å. There is no need to repeat that test or introduce
+a second detector. The inspected three source/test hashes are in
+`owner-boundary.json` beside the retained W417 evidence.
+
+The narrower `_discovery` projection classifies only each route's endpoint
+orbits; an internal mixed adjacency is therefore absent from today's Willow
+scene. The next useful shared-interface step is a read-only adapter to the
+existing junction report, checking the same model, slice, crystal frame,
+operator/image order, registered graph and recut before display. Preserve the
+conventional design phase versus unresolved experimental nick phase. This is a
+planned consumer, not chemical approval, automatic graph repair or a new public
+API. W414 already supplies the scientific control. W417 stops here with no
+owned native job or extra assay; P02 stays partial.
