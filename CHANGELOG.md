@@ -10,8 +10,10 @@ repository history.
 
 - Willow records a reference-guided 3GBI-to-7R96 construction control, including
   strand correspondence, the refused exact endpoint request, an inspectable
-  approximate bend and its periodic recovery boundary. No runtime, scientific
-  adoption or refinement default changes.
+  approximate bend and its periodic recovery boundary. A matched fixed-pose
+  working-amplitude comparison retains the rigid controls, original Free-R mask
+  and resolution-dependent limitations. No runtime, scientific adoption or
+  refinement default changes.
 
 - The offline cut inspector distinguishes declared 5′/3′ strand ends, representation
   boundaries and unresolved ends, with endpoint focus and explicit display-seam

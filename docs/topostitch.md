@@ -1274,6 +1274,14 @@ useful shape construction, not diffraction support or chemically closed junction
 The next recovery must include the real cross-image context rather than reuse
 the isolated continuous-duplex assumption. [Methods, controls and viewer](topostitch-periodic.md#w418--bend-a-mapped-3gbi-duplex-toward-7r96).
 
+**W419 working-data follow-through:** with identical 855-atom inventories and
+1,412 primary-mask working amplitudes, the bend improves band-normalised
+correlation 0.486→0.508 over the global rigid overlay; the four-scale amplitude
+residual falls 0.423→0.411. The highest-resolution band does not improve.
+All 87 original test indices remain withheld. This is reference-guided fixed-pose
+signal, not refined Rwork/Rfree, blind solution or completed junction recovery.
+[Matched comparison and editable figure](topostitch-periodic.md#w419--compare-the-bent-seed-with-rigid-controls-on-working-amplitudes).
+
 The existing reverse-direction B03 cases (7R96/8CS1 into straight-frame data)
 remain useful; they are not replaced by this forward control. General inference
 of endpoint frames and density-guided bend redistribution remain open.

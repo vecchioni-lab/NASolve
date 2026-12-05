@@ -988,7 +988,8 @@
         "W296 adds explicit unphased 19-atom coupled-sugar admission while retaining the six-atom default. One installed five-cycle/100-iteration-cap Phenix 2.2.1-6174 fit closes the 5W6W-derived canonical endpoint gap from 2.82429 to 1.61293 \u00c5; common-subset local angle maximum improves 1.82973 to 0.57094\u03c3. All 862 atoms, six sugar hands, original proxies, 843 held coordinates/BQ and 1909 observations/124 Free-R survive. Rwork/Rfree 0.312951/0.366145, unselected. C1-to-held-base plane distances improve; four own-map FFTs/62 meshes retain weak sugar density. 3073 tests +238 subtests, no skips; 220 relocated-installed checks; installed preflight/fit, three-model ChimeraX1.12 headless and35 cold checks pass.",
         "W297: explicit canonical endpoint-base release through the existing installed receiver;37/825 local scope, preserved BQ/proxies/sugar hands, raw post-exit packing and matched own-map/plane review. Geometry gain does not close density or packing gates.",
         "W298 audits all42 nucleotides on unchanged saved maps and reconstructs FMODEL from saved atomic/mask/scale components. Base weakness is model-wide and already present in the forward model. Ten completed-report FFTs, anchored hashes, exact common1909/124 data/Free tuples and figure readback pass; no fit or scientific acceptance.",
-        "W413 reads the real canonical refine-005/refine-007 return through the existing observer with an explicitly pinned newer Birch history reader. The unchanged installed Willow v14 refusal is retained; no restart, recut or chemical admission is added."
+        "W413 reads the real canonical refine-005/refine-007 return through the existing observer with an explicitly pinned newer Birch history reader. The unchanged installed Willow v14 refusal is retained; no restart, recut or chemical admission is added.",
+        "W419 compares the saved reference-guided 3GBI bend against two rigid controls with identical atoms and working observations. Modest overall signal gain, highest-band non-improvement and all original withheld indices remain explicit; no native refinement or closure claim."
       ],
       "acceptance": [
         "Use identical observations, Free-R flags, phase policy, refinement budget and unrelated restraints for candidate and no-repair siblings; report contacts, geometry, maps, Rwork/Rfree and tradeoffs.",
@@ -1000,7 +1001,7 @@
         "Before advertising the sticky-end option, pass matched enabled/disabled controls, off-path compatibility, fresh-parent/manual/Doctor intent retention and honest refusal/review outcomes for each supported mode. Plane-only and unsupported cases remain visibly distinct; restraint satisfaction alone does not prove partner assignment.",
         "Follow the S04 refinement_handoff_plan: temporary strained pairing/backbone geometry can be a usable construction result. Check technical entry and preserve the imposed bend with explicit anchors, then assess geometry and diffraction after a bounded existing NASolve/Phenix recovery. No guaranteed rescue, silent scientific promotion or weakening of hard source/chemistry guards."
       ],
-      "next_action": "Retain W297 as an unselected geometry comparison. W298 identifies whole-model solvent/thermal context before more motion. A matched fixed-XYZ grouped-B sensitivity remains parked until a genuine registered parent and equivalent group/restraint/scaling protocol exist; current Refine Doctor has no independent receiver-output entry point. Advance an independent documented Willow/Pine gate meanwhile; no B reset, fabricated ancestry or Free-R-driven search.",
+      "next_action": "Retain W297 as an unselected geometry comparison. W298 identifies whole-model solvent/thermal context before more motion. A matched fixed-XYZ grouped-B sensitivity remains parked until a genuine registered parent and equivalent group/restraint/scaling protocol exist; current Refine Doctor has no independent receiver-output entry point. Advance an independent documented Willow/Pine gate meanwhile; no B reset, fabricated ancestry or Free-R-driven search. For W419, bind periodic neighbours, anchors and physical ends before recovery; the fixed-pose work gain does not settle the nick or qualify density-guided bend inference.",
       "evidence": [
         "E_MR_LOCAL",
         "E_PUBLIC_REFERENCE",
@@ -1146,14 +1147,15 @@
         "E_WHOLE_MODEL_DENSITY_CONTEXT",
         "E_REFERENCE_GUIDED_REFINEMENT_READINESS",
         "E_ANCHORED_PAIR_REFINEMENT_HANDOFF",
-        "E_ORDINARY_RETURN_READER_COMPOSITION"
+        "E_ORDINARY_RETURN_READER_COMPOSITION",
+        "E_7R96_MATCHED_WORK_SIGNAL"
       ],
       "last_audit": {
-        "date": "2026-11-27",
-        "human_update": 298,
-        "code_commit": "3b6920954a4736b4cf27dffb08cb93c5a0b92403",
-        "reviewer": "Linden; next-experiment admission reviewed with Rowan",
-        "scope": "Read-only saved-map decomposition and source-wide context; no new native fit, product change or scientific closure."
+        "date": "2026-12-05",
+        "human_update": 419,
+        "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
+        "reviewer": "Linden; bounded fixed-work comparison coordinated with Rowan",
+        "scope": "Completed fixed-pose factors and independent saved-factor review; prior W298 context remains separate. No new refinement or acceptance policy."
       }
     },
     {
@@ -15196,6 +15198,65 @@
           "size": 1299
         }
       ]
+    },
+    "E_7R96_MATCHED_WORK_SIGNAL": {
+      "kind": "Reference-guided fixed-pose working-amplitude comparison",
+      "date": "2026-12-05",
+      "human_update": 419,
+      "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
+      "reference": "docs/topostitch-periodic.md#w419--compare-the-bent-seed-with-rigid-controls-on-working-amplitudes",
+      "result": "Same 855 atoms, original B/occupancy and 1,412 primary-mask working observations. Band-normalised CC: proximal rigid 0.272, bent 0.508, global rigid 0.486; four-scale amplitude residual: 0.558, 0.411, 0.423. All 87 original test indices excluded. Phenix 2.2.1-6174 Python/CCTBX completed direct factors with 51 scoped checks; 47 independent Gemmi checks reproduce factors and scores within 3.2e-8 of the largest amplitude. Offline Chrome report/SVG/mobile checks pass.",
+      "limitation": "Reference coordinates informed all placements; no blind solution, map-driven proposal, native refinement, Rfree score, statistical significance or automatic adoption. Highest-resolution band does not improve. Original exact-fit refusal, source sequence and terminal-partner/nick ambiguity remain. No runtime change; periodic context recovery and ordinary parent are still required.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w419-7r96-work-data/source.json",
+          "sha256": "cb1fc738d07174c6b857d3b464f0e92c44d5efe6bcf5463eb6d4ac78b4226e3a",
+          "size": 305
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w419-7r96-work-data/scope.json",
+          "sha256": "97060bd54a683310d575ad37ac7c977cd1af0899c777b87815806ce791858f2b",
+          "size": 4719
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w419-7r96-work-data/original-membership.json",
+          "sha256": "f6541cf3306fffbe419d13df115525a464283c15224b858aeefd209cfb676262",
+          "size": 169206
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w419-7r96-work-data/work-observations.json",
+          "sha256": "80ea116642ef846938ca32f327995a0a748fad51b48608a466d12cc84931d652",
+          "size": 262955
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w419-7r96-work-data/scores.json",
+          "sha256": "43b973e7abadb14e676a9a0f665877bb48b880d6368c1cd36acd0a6b8e164aa3",
+          "size": 19621
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w419-7r96-work-data/independent-review.json",
+          "sha256": "a426e5f91f3ad2289eb4aba4c0c6b13ebea360c57e058188c568cd3589a44904",
+          "size": 3429
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w419-7r96-work-data/viewer-delivery.json",
+          "sha256": "3fac43e09314eb2639f7b4300d45c0ba621ee406900e18be1f10c3d79d7e7b9f",
+          "size": 701
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w419-7r96-work-data/report-check.json",
+          "sha256": "5dd18d5a74bf2d38be929d6e7e9be81db27e2dc5764499ec4db82acc3bc2c2bd",
+          "size": 437
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -15222,12 +15283,12 @@
     {
       "id": "B03",
       "case": "Straight/bent architectural controls: 3GBI\u21927R96 and bent 8CS1/7R96\u2192DOHU/DT",
-      "state": "REFERENCE_GUIDED_BEND_DIAGNOSTIC",
+      "state": "REFERENCE_GUIDED_WORK_SIGNAL",
       "jobs": [
         "S04",
         "S06"
       ],
-      "remaining": "Earlier reverse-direction basic-dataset placements retained. W418 binds forward 3GBI\u21927R96 correspondence and an approximate reference-guided 31.6 degree finite construction; exact request refuses, no native recovery or density claim. Next bind periodic adjoining context and nick/terminal authority, recover under original cap, then compare ordinary work-data-guided trials with matched unbent control and fixed original Free R."
+      "remaining": "W418 retains the approximate reference-guided bend and exact-endpoint refusal. W419 adds matched fixed-pose working-data support over rigid controls, with no held-out scoring and no highest-band improvement. Bind periodic adjoining context and nick/terminal authority, recover under the original cap, then compare ordinary data-guided trials with matched recovery and original Free R. Earlier reverse-direction basic-dataset controls remain separate."
     },
     {
       "id": "B04",
@@ -15484,8 +15545,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 418,
-    "next": 419,
+    "current": 419,
+    "next": 420,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -17801,6 +17862,12 @@
       {
         "number": 418,
         "title": "Bend a mapped 3GBI duplex toward 7R96 with its refusal retained",
+        "state": "RECORDED",
+        "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
+      },
+      {
+        "number": 419,
+        "title": "Compare the bent seed with rigid controls on working amplitudes",
         "state": "RECORDED",
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
       }

@@ -61,19 +61,17 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W418 — a real reference-guided bend is inspectable.** The mapped 3GBI duplex
-approaches 7R96 with an added 31.6° frame turn: 38 paired-sugar RMSD 7.48→1.64 Å in
-the fixed proximal frame; the best same-site rigid fit is 2.06 Å. All 855 source
-atoms and 126 sugar signs survive, within the original 20 Å cap. Written links
-span 1.355–1.833 Å; two fixed target-image gaps improve to 1.39/1.96 Å.
-The exact-endpoint request remains refused, and the displayed finite pose is
-unrefined and reference-guided. No native job or diffraction claim.
-[Evidence and checked three-model viewer](topostitch-periodic.md#w418--bend-a-mapped-3gbi-duplex-toward-7r96).
-Next: bind actual periodic neighbouring context, recovery anchors and physical
-nick/terminal intent to the existing grouped receiver; the isolated two-strand
-recovery contract does not describe this ASU. Do not repeat the numerical fit
-or hide the refused exact request. W417's display adapter remains a separate
-shared-interface task; runtime stays 267a246d.
+**W419 — a matched fixed-pose comparison now supports the bent seed.**
+Using identical 855-atom inventories and 1,412 working amplitudes, the W418 bend
+improves band-normalised CC 0.486→0.508 and the four-scale amplitude residual
+0.423→0.411 against the stronger global rigid overlay. The highest-resolution
+band does not improve. All 87 original test indices remain excluded; these are
+fixed-pose scores, not refined Rwork/Rfree or blind structure solution.
+[W419 methods, evidence and illustrated report](topostitch-periodic.md#w419--compare-the-bent-seed-with-rigid-controls-on-working-amplitudes).
+The original exact-fit refusal, 31.6° finite construction and unresolved physical
+ends remain visible. Next bind actual periodic neighbours, anchors and terminal
+intent to the existing grouped recovery owner; do not substitute the isolated
+continuous-duplex contract. Runtime stays 267a246d. No native refinement launched.
 
 **W417 — declared ends and display seams are distinct in the inspector.**
 The installed display lists chemical/representation/unknown endpoints, focuses
@@ -94,8 +92,8 @@ or interpret a conventional design phase as an experimentally assigned nick.
 subtests, and its W414 Chrome control check passes. This is the separate combined
 rehearsal, not Willow ancestry or a full test of the new W417 display asset.
 Physical adoption and human recognition remain open. The 3GBI→7R96/8DAG/candidate
-13DG controls are recorded in the staged bend queue; W418 advances only the
-reference-guided 3GBI→7R96 geometry control.
+13DG controls are recorded in the staged bend queue; W418/W419 advance the
+reference-guided 3GBI→7R96 construction and its fixed-pose working-data control.
 
 **W416 — combined package installation checked; ready for final integration.**
 The isolated W415 resolution installs 431 exact package files. Birch preparation

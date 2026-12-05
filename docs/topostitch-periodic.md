@@ -23944,3 +23944,90 @@ tests/test_topostitch_roadmap.py` passes **8 tests** (0.08 seconds);
 `git diff --check` passes. No runtime changed, so no full suite or installation
 was repeated. The local evidence inventory is approximately2.4 MB; all artifact
 and producer hashes pass. No owned native job remains.
+
+## W419 — compare the bent seed with rigid controls on working amplitudes
+
+**5 December 2026; fixed-pose, reference-guided diffraction comparison.**
+W418 established a finite construction and its exact-fit refusal, not experimental
+support. Reuse those three saved poses and Birch's hash-bound `fixed_work.py`
+score functions; do not repeat the fit, launch MR or change a refinement policy.
+All candidates retain the same 855 source atoms, sequence, occupancy and isotropic
+B values in the 7R96 P6₃ cell. The stronger rigid control is W418's previously
+saved proper overlay on 40 unchanged-base sugar sites. None is selected blindly:
+the deposited reference informed both the placement and the bend.
+
+**Observation authority.** The public [7R96 reflection CIF](https://files.rcsb.org/download/7r96-sf.cif)
+is retained with SHA-256
+`4d30a47bafadc20e66308d739a3976ec9d7b1886f5caca62c91a9c5e8222c1c3`.
+The primary `r7r96sf` block supplies the refinement mask: 1,412 working rows,
+66 included test rows and 322 excluded rows. Its 1,800 indices, original flags,
+intensities and intensity sigmas match `r7r96Asf` numerically. Read deposited
+`F_meas_au`/`F_meas_sigma_au` from that second block only at the primary working
+indices. Its eight additional status-o entries are not added. Exclude all 87
+original test indices (including 21 excluded by the primary mask); no Rfree is
+computed. The third block, map coefficients and calculated amplitudes are not
+observations. Retain the deposited amplitudes for 138 negative-intensity working
+rows, without clipping or a new intensity-to-amplitude conversion.
+
+**Method.** Complete one direct structure-factor calculation per fixed candidate
+with Phenix 2.2.1-6174 Python/CCTBX, neutral IT1992 scattering and no solvent or
+anomalous addends. This is not `phenix.refine`. Verify stored Cartesian coordinates
+against the submitted coordinates, and preserve all source atom identities,
+occupancies and B values. Four common resolution bands, each with 353 working
+observations, are fixed by the working-set reciprocal-resolution quartiles.
+The existing owner computes raw amplitude correlation, correlation after centring
+and normalising each band, and an absolute amplitude residual after one positive
+least-squares amplitude scale per band. The latter is **not refined Rwork**.
+Unlike the earlier uniform-B20 Birch control, these candidates retain source B.
+
+| Fixed candidate | Raw work CC | Band-normalised work CC | Four-scale amplitude residual |
+| --- | ---: | ---: | ---: |
+| Three-pair proximal rigid overlay | 0.658 | 0.272 | 0.558 |
+| W418 approximate bend | 0.879 | 0.508 | 0.411 |
+| Global rigid overlay | 0.862 | 0.486 | 0.423 |
+
+The bend gains modest overall signal over the stronger global rigid control.
+The highest-resolution band (6.69–5.68 Å) does not improve: correlation is 0.128
+versus 0.142 and the residual is 0.463 versus 0.459. All four band measurements
+remain visible. This result supports usefulness of the seed, not uniform
+improvement, statistical significance, density-inferred curvature or a solved
+structure. The original exact endpoint refusal, source GA overhang, strained
+links and unresolved terminal partners remain unchanged. No atoms were deleted,
+no held-out score was inspected and no pose, B, occupancy or solvent was refined.
+
+**Validation and retained evidence.** There are 51 scoped CCTBX checks and 47
+independent Gemmi 0.7.5 checks. Gemmi recomputes every working structure factor
+and each score; the largest absolute factor difference divided by the largest
+amplitude is below 3.2×10⁻⁸. A common 0.271c origin shift preserves all amplitudes.
+The original data, flags, models and scoring-owner hashes remain unchanged.
+`NASolve:branch-artifacts/willow/w419-7r96-work-data/` retains `scope.json`, the
+original membership, selected observations, scores, calculated factors,
+independent review, browser receipt and complete local manifest. Scientific
+payloads stay local and are excluded from Git; this is a documentation change,
+without schema, dependency, runtime, installation or migration changes.
+
+Reproduction uses the existing `branch-artifacts/willow/runners/` scripts:
+`w419_prepare_work.py` and `w419_independent_review.py` with the retained W349
+Python environment, and `w419_native_work.py` with Phenix 2.2.1-6174 Python.
+All use `PYTHONDONTWRITEBYTECODE=1`; native calculations also use
+`OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1`. Exact commands and producer/native
+module hashes are retained in `validation.json` and the receipts. These are
+completed calculations, not dry runs. No native refinement job was launched.
+
+The illustrated report is
+`ScienceCheckouts:Linden/2026-12-05-reference-bend/working-data.html`, with editable
+`working-data.svg` and the unchanged W418 molecular viewer. Chrome 158 resolves
+all local links, loads the SVG and fits 390-px width without errors, with network
+requests blocked. The figure was visually inspected. Next bind the actual
+periodic neighbours, anchors and nick/terminal intent before anchored recovery;
+subsequent ordinary data-guided comparison still requires a genuine parent,
+matched recovery opportunities and original Free-R membership. S04–S06 remain
+partial. Earlier installation and full-suite results are retained, not rerun.
+
+W419 documentation checks pass: `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src
+/private/tmp/linden-w349/env/bin/python -m pytest -q -p no:cacheprovider
+tests/test_topostitch_roadmap.py` gives **8 passed** (0.09 seconds);
+`scripts/audit_topostitch_roadmap.py --check` validates **16 jobs**, and
+`git diff --check` passes. The retained full Willow revision is
+`42a0d43f40ce24fef28c75f8625c34be8f08c5d4` (15,083 passed, 18 skipped, 330 passing
+subtests); Rowan's later combined rehearsal is separately recorded above.
