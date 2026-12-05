@@ -276,7 +276,8 @@
         "W405 moves a finite constructed pair placement into one existing-native geometry cycle with42 temporary base+C1 anchors and34 flexible atoms. Physical links, source sugar signs and original cap survive; local strain increases as nonbonded contacts improve. Technical handoff is observed, not clean recovery or an end-to-end AutoRefine feature.",
         "W407 releases16 neighbouring C8/B26 sugar/phosphate atoms under the same starting state, native forces, cap and budget. Some G10 strain decreases but C8 strain rises. This isolates a receiving-mask effect with bases held; no clean chemical or diffraction adoption.",
         "W408 isolates C1-only anchoring under matched recovery: the stretched pair responds, but sugar strain persists. Eight declared local stacks are typed separately from two crossovers, whose large frame turns are not stacking failures. Native work parks without an automatic mask/cap/recovery sweep.",
-        "W409 binds the frozen locked assembly and installed motion owners; no finite motion authority. Corrected GUI boundary retains delivered child/history inspection and the open human interaction gate."
+        "W409 binds the frozen locked assembly and installed motion owners; no finite motion authority. Corrected GUI boundary retains delivered child/history inspection and the open human interaction gate.",
+        "W418 maps 3GBI\u21927R96 and retains an approximate 31.6 degree reference-guided full-ASU bend, its original exact-endpoint refusal, all 855 atoms/126 sugar hands, fixed image-contact measurements and a checked viewer. Chemistry/diffraction and central-nick phase remain open."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -285,7 +286,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "Use existing motion owners with explicit original mask/cap and native mixed-chemistry context for a coupled-arm candidate. Keep all six physical crossings, locked cages, adjacent geometry and actual scored coordinates. Internal bending needs internal degrees of freedom. Ordinary transfer requires a genuine AutoRefine parent and W338 unselected REVIEW-child path; no repeat local mask/cap sweep or target-fit proposal.",
+      "next_action": "Bind W418 physical cross-image neighbours, explicit recovery anchors, original 20 \u00c5 cap and nick/terminal intent to the existing grouped receiver before recovering the approximate seed. Do not replace periodic context with W399 continuous-two-strand assumptions or repeat exact-endpoint fitting. Keep the mixed-chemistry coupled-arm queue and its six physical crossings/cages separate. Ordinary transfer still requires a genuine AutoRefine parent and W338 unselected REVIEW child. Reference-guided controls do not qualify work-data/density inference.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -469,14 +470,15 @@
         "E_FIXED_CONTEXT_PACKING_READBACK",
         "E_NEIGHBOUR_BACKBONE_ACCOMMODATION",
         "E_C1_ANCHOR_RELEASE_COMPARISON",
-        "E_LOCKED_ASSEMBLY_MOTION_INTAKE"
+        "E_LOCKED_ASSEMBLY_MOTION_INTAKE",
+        "E_3GBI_7R96_REFERENCE_BEND"
       ],
       "last_audit": {
-        "date": "2026-12-04",
-        "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
+        "date": "2026-12-05",
+        "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
         "reviewer": "Linden",
-        "human_update": 409,
-        "scope": "Read-only source/consumer audit and corrected installed-inspection boundary; status remains partial"
+        "human_update": 418,
+        "scope": "Reference-guided correspondence and finite construction; scoped refusal and periodic receiver boundary retained, S04 remains partial"
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -15111,6 +15113,89 @@
           "size": 1081
         }
       ]
+    },
+    "E_3GBI_7R96_REFERENCE_BEND": {
+      "kind": "Mapped public-model reference-guided bend and exact-fit refusal",
+      "date": "2026-12-05",
+      "human_update": 418,
+      "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
+      "reference": "docs/topostitch-periodic.md#w418--bend-a-mapped-3gbi-duplex-toward-7r96",
+      "result": "Unique ordered ASU correspondence: 40/42 bases match, GA\u2192AG overhang and D numbering +100 explicit. The existing frame family gives an unaccepted 31.62\u00b0 finite diagnostic with 855 atoms and 126 sugar signs retained; maximum motion 19.14 \u00c5 under the 20 \u00c5 cap. Same 38 sugar RMSD in the fixed frame: 7.48\u21921.64 \u00c5; independently checked best rigid fit: 2.06 \u00c5. The 38 written links span 1.355\u20131.833 \u00c5. Two fixed reference-image gaps improve 8.52/10.49\u21921.39/1.96 \u00c5 in one finite C3 orbit. 105 correspondence, 14 endpoint, 11 finite-pose and 64 cold checks pass. ChimeraX 1.12 loads three models and executes six controls; offline Chrome 158 SVG/mobile checks pass.",
+      "limitation": "Reference-guided construction only. The exact 0.002 \u00c5 endpoint request remains ENDPOINT_REQUEST_UNMET at 1.61/1.77 \u00c5, without tolerance relaxation. Source sequence and physical-nick ambiguity retained; no native recovery, diffraction, ordinary-parent adoption or full periodic chemistry claim. The target itself has 3.22/3.27 \u00c5 named image gaps. The isolated-duplex recovery scope does not cover these partner switches.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w418-3gbi-7r96-correspondence/sources.json",
+          "sha256": "645ac572eda78fb98415d333998f1cdafa36f8ee16971f8be94055bc959d2a50",
+          "size": 1304
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w418-3gbi-7r96-correspondence/correspondence.json",
+          "sha256": "879dcea623d8b7f119367241eae399f90c646d71605812a833a1f490f2945a8b",
+          "size": 117573
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w418-3gbi-7r96-correspondence/endpoint-probe.json",
+          "sha256": "2d93786943be06420e40f7cbb355580c1099bcb596cdf927f5d4d2641d080fcf",
+          "size": 9542
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w418-3gbi-7r96-correspondence/finite-diagnostic.json",
+          "sha256": "e8f5ea183dff649eae79d38e51e8c9759c2c190ea1a1f93a71584afb4d1153f8",
+          "size": 408727
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w418-3gbi-7r96-correspondence/deposited-image-readback.json",
+          "sha256": "051130a0ec3680211aea1857d989a5c4466815ae3302057a8ff414710e488a85",
+          "size": 12031
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w418-3gbi-7r96-correspondence/cold-review.json",
+          "sha256": "593b5a4a229ff2bb4e5503e9a10451f04f485ebba96f216ffb16a4d211ed14dd",
+          "size": 4307
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w418-3gbi-7r96-correspondence/recovery-boundary.json",
+          "sha256": "6398eae76d7f662b0460407ecd8f7229ecd9416221307bdd895869a2c2d03047",
+          "size": 2322
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w418-3gbi-7r96-correspondence/viewer-delivery.json",
+          "sha256": "0582c3253bb7a3ec6367405f58395e644bc0225f26b00b3ea46e83edf712ca57",
+          "size": 681
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w418-3gbi-7r96-correspondence/viewer-check.json",
+          "sha256": "810de21dc0f3ed2c8ff5ed9052edf60647afad62e941c95eb6012acc86ffa391",
+          "size": 559
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w418-3gbi-7r96-correspondence/report-check.json",
+          "sha256": "8ad99ec58b4a458c638ac57abb7350cfe9b1c7da5a7b0a75fbd21d26bfa97bb8",
+          "size": 409
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w418-3gbi-7r96-correspondence/manifest.json",
+          "sha256": "01b1c735565364af090dcdc9a982c34aabe715ad263a2119443a007b0a519ddf",
+          "size": 7559
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w418-3gbi-7r96-correspondence/validation.json",
+          "sha256": "d0bc449ff55ae341f07b995ca1608149eb0de5acd6be24d996269fb756f5ab55",
+          "size": 1299
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -15137,12 +15222,12 @@
     {
       "id": "B03",
       "case": "Straight/bent architectural controls: 3GBI\u21927R96 and bent 8CS1/7R96\u2192DOHU/DT",
-      "state": "BASIC_DATASET_MR_CONTROLS_COMPLETE",
+      "state": "REFERENCE_GUIDED_BEND_DIAGNOSTIC",
       "jobs": [
         "S04",
         "S06"
       ],
-      "remaining": "Straight reference and both bent public models placed into one basic dataset. Resolve sequence/ASU-cut comparability, then qualify unbending or changed-direction trials and matched refinement. Forward3GBI\u21927R96 added5December: independently map sequence/ends/junctions; reference-guided endpoint geometry control stays separate from ordinary-parent work-data-guided proposal/recovery, original Free R fixed and deposit held for retrospective readback. See staged architectural controls in topostitch.md."
+      "remaining": "Earlier reverse-direction basic-dataset placements retained. W418 binds forward 3GBI\u21927R96 correspondence and an approximate reference-guided 31.6 degree finite construction; exact request refuses, no native recovery or density claim. Next bind periodic adjoining context and nick/terminal authority, recover under original cap, then compare ordinary work-data-guided trials with matched unbent control and fixed original Free R."
     },
     {
       "id": "B04",
@@ -15399,8 +15484,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 417,
-    "next": 418,
+    "current": 418,
+    "next": 419,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -17710,6 +17795,12 @@
       {
         "number": 417,
         "title": "Distinguish supplied strand ends from display seams",
+        "state": "RECORDED",
+        "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
+      },
+      {
+        "number": 418,
+        "title": "Bend a mapped 3GBI duplex toward 7R96 with its refusal retained",
         "state": "RECORDED",
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
       }

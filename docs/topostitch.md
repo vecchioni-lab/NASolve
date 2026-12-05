@@ -1230,7 +1230,8 @@ support. Another equivalent isolated bend would not close that gap.
 
 
 
-## Straight-to-bent architectural controls (planned, 5 December 2026)
+<a id="straight-to-bent-architectural-controls-planned-5-december-2026"></a>
+## Straight-to-bent architectural controls (staged, 5 December 2026)
 
 Keep these on the existing staged bend path after explicit endpoint/strand intake;
 they do not interrupt the current Pine inspection checkpoint. The near-term
@@ -1262,6 +1263,17 @@ labels imply equal physical sites or impose canonical H-bonds at a mismatch.
    or differently composed model cannot win merely through better global scores.
    Keep the deposited shape for retrospective readback in the data-guided branch.
 
+**W418 reference-guided result:** the source/target ASU correspondence is now
+bound, and an approximate 31.6° frame bend brings 38 paired sugars from 7.48 to 1.64 Å
+RMSD in a fixed proximal anchor frame (best rigid fit on the same sites: 2.06 Å).
+All 855 source atoms and 126 sugar signs survive. The exact endpoint request still
+refuses; the finite sketch is separately inspectable and unrefined. Its written
+links span 1.355–1.833 Å, and two reference-image gaps approach 1.39/1.96 Å.
+The deposit itself has 3.22/3.27 Å at those named image contacts. This establishes
+useful shape construction, not diffraction support or chemically closed junctions.
+The next recovery must include the real cross-image context rather than reuse
+the isolated continuous-duplex assumption. [Methods, controls and viewer](topostitch-periodic.md#w418--bend-a-mapped-3gbi-duplex-toward-7r96).
+
 The existing reverse-direction B03 cases (7R96/8CS1 into straight-frame data)
 remain useful; they are not replaced by this forward control. General inference
 of endpoint frames and density-guided bend redistribution remain open.
@@ -1275,8 +1287,9 @@ than silently renaming the requested dataset. Check sequence/length/terminal
 chemistry, actual junctions and a consistent joint assignment of crystal images
 before proposing a bend in either case. Cubic partner choices must be tested
 jointly; independently nearest endpoints do not establish one coherent molecule.
-No new model, structure-factor download, MR, native trial or claimed recovery
-follows from this planning note. Public entry metadata checked 5 December 2026.
+No model, structure-factor download, MR, native trial or claimed recovery
+for these hexagonal/cubic follow-ups follows from this planning note. Public entry
+metadata checked 5 December 2026.
 
 ## Designed blunt contacts and single-base stacking (W93; planned)
 

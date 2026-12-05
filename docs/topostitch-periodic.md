@@ -23830,3 +23830,117 @@ conventional design phase versus unresolved experimental nick phase. This is a
 planned consumer, not chemical approval, automatic graph repair or a new public
 API. W414 already supplies the scientific control. W417 stops here with no
 owned native job or extra assay; P02 stays partial.
+
+
+## W418 — bend a mapped 3GBI duplex toward 7R96
+
+**5 December 2026; reference-guided construction and read-only qualification.**
+W388/W394 already provide frame transport and bounded endpoint fitting;
+W391 measures actual pair-frame turning. W395/W399 qualify isolated canonical
+duplex recovery, not this periodic topology. Earlier B03 native placements and
+7R96 force probes did not establish a forward source-to-target correspondence.
+No previous forward 3GBI→7R96 correspondence receipt was found in the maintained
+Willow ledger. This gate reuses those owners and does not repeat their panels.
+
+Fresh public RCSB PDB/mmCIF files are URL/hash-bound in `sources.json`. Both
+deposits contain 855 atoms and 42 canonical nucleotides, in distinct-length
+21/7/6/8-site ASU segments. The complete length-preserving ordered correspondence
+is unique; 40 bases match, A101/A102 change GA→AG, and D numbering shifts by 100.
+All 19 declared spatial canonical pairs have the lowest contact residual among
+complementary candidates in each written ASU. This uses the existing canonical
+catalogue (NARestraints 1.1.3, effective digest in the receipt), not a periodic
+partner search or proof of the physical central nick. Four covalent image records
+exist in 3GBI's CIF; none exist in 7R96's. Coordinates agree between formats at
+PDB's 0.0005 Å per-component rounding precision; 7R96 CIF retains extra decimals.
+
+Proper rigid alignment is sensitive to the anchor. The complete first pair's
+ten sugar atoms fit at 0.76 Å RMSD, yet its far-end sugars miss by 24.89/31.49 Å.
+Three proximal pairs give 1.10 Å local sugar fit and a more stable starting frame.
+The same 38 paired C1′ sites have a best global rigid fit of 2.06 Å, independently
+checked by NumPy SVD. The 40 unchanged-base sugar sites instead give 2.24 Å;
+these different site selections must not be conflated.
+
+The unchanged W394 family uses two transverse components, a linear frame-angle
+profile, ±35° component bounds, 128-call budget, 20 Å original-source allowance
+and 0.002 Å exact-endpoint arithmetic tolerance. In 30 calls it converges to a
+31.62° added terminal-frame rotation, but misses the two distal targets by
+1.61/1.77 Å. **`ENDPOINT_REQUEST_UNMET` remains the result; no proposal is returned.**
+The distal C1′ span differs by 0.016 Å between deposits, which alone makes exact
+matching impossible at this tolerance when the end pair is rigid. This is not a
+calibrated chemical rejection. No tolerance or native admission was widened.
+
+Separately reconstruct that finite numerical state through the existing W388
+forward owner for inspection. Carry each complete pair rigidly, and the four
+unpaired terminal bases with their adjoining end pair. Keep all 855 source atoms,
+126 ordered sugar-volume signs, source sequence, occupancy and isotropic B;
+the first pair and adjoining A overhang stay fixed. Maximum motion is 19.14 Å
+against the aligned original source, within the unchanged 20 Å allowance.
+
+| Measurement | Three-pair-aligned source | Unaccepted finite diagnostic |
+| --- | ---: | ---: |
+| Same 38 paired C1′ sites to target, fixed frame / Å RMSD | 7.48 | 1.64 |
+| 38 written-chain O3′–P lengths / Å | 1.589–1.612 | 1.355–1.833 |
+| B125 O3′ image to B119 P / Å | 8.52 | 1.39 |
+| D108 O3′ image to C209 P / Å | 10.49 | 1.96 |
+
+The last two measurements use the exact target-cell images
+`-x+y-1,-x,z` and `-y,x-y+1,z`, respectively. They are mutual inverses in one
+finite C3 orbit, with g³ equal to full identity. Existing named-phosphate image
+inspection separates the nearest copies; an independent Cartesian-matrix
+calculation reproduces all original and trial distances. These are reference-
+guided image observations, not newly assigned physical bonds. The 7R96 deposit
+itself leaves those two distances at 3.22/3.27 Å, so matching the deposit does not
+establish correct junction chemistry. Source-to-target correspondence also does
+not substitute the source's H 3 cell for the target P6₃ cell.
+
+The 31.62° value is an **added frame rotation**, not a measured helix-axis bend.
+The existing frame reader reports individual endpoint-normal turns 15.03° versus
+76.65° in the two deposits, with substantial local plane variation. Retrospective
+proper fits of the 6/7/6-pair blocks differ by 11.28° and 11.06°. These descriptors
+are retained separately; none is relabelled as a single universally defined bend.
+
+**Recovery boundary:** W399's explicit complete, continuous two-strand contract
+would misrepresent this ASU if applied unchanged: the partner switches from
+C209 to B125 and B119 to D108, while the actual continuations enter other images.
+W392's native receipt additionally pins 363 atoms and its specific 9-pair mask.
+No cell-free cleanup or changed-identity native replay was launched. Next bind
+an explicitly anchored periodic recovery request to the actual neighbouring
+sugar/phosphate/base context, terminal chemistry and nick convention. Retain the
+approximate seed and exact-fit refusal independently. Ordinary adoption still
+requires a real parent and W338's unselected REVIEW-child route. Work-data/map
+support and original Free-R membership remain future diffraction gates.
+
+**Evidence and validation.** `NASolve:branch-artifacts/willow/w418-3gbi-7r96-correspondence/`
+contains the four original public files, 105 correspondence checks, 14 endpoint-
+probe checks, 11 finite-pose checks, 64 independent saved-coordinate checks, full
+frames/contacts/links and original refusal. `manifest.json` hashes every local
+artifact and runner; generated coordinates and raw evidence are excluded from
+Git. No new production code, schema, dependency, installation or native job.
+Earlier W417/runtime and combined-suite evidence is unchanged, not rerun here.
+
+Private runners use `PYTHONDONTWRITEBYTECODE=1`, the W417 relocated installation,
+`/private/tmp/linden-w349/env/bin/python` and the explicitly supplied existing
+dependency site. The four commands are `w418_correspondence.py`,
+`w418_endpoint_probe.py`, `w418_render_refused_pose.py` and `w418_cold_review.py`
+under the existing `branch-artifacts/willow/runners/` anchor. Native calls: 0.
+
+The small report is
+`ScienceCheckouts:Linden/2026-12-05-reference-bend/index.html`, with editable
+`reference-bend.svg` and `open_reference_bend.py`. ChimeraX 1.12 loads all three
+855-atom/42-residue models, verifies 38 explicit same-chain display links each,
+and executes all six controls. Grey background, silhouettes, soft light, thin
+rings and GUI orthographic camera follow the shared convention. The viewing PDBs
+omit cell, ANISOU and connectivity records and are not refinement/deposition
+deliverables. Chrome 158 loads the offline SVG/report, resolves local links and
+fits 390-px width without errors; the coordinate figure was visually inspected.
+The report's later text-only correction adds the independently checked same 38-
+site rigid baseline; its original browser receipt and updated delivery hash are
+both retained. The figure and molecular controls did not change.
+
+W418 documentation validation: `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src
+/private/tmp/linden-w349/env/bin/python -m pytest -q -p no:cacheprovider
+tests/test_topostitch_roadmap.py` passes **8 tests** (0.08 seconds);
+`scripts/audit_topostitch_roadmap.py --check` passes all **16 jobs** and
+`git diff --check` passes. No runtime changed, so no full suite or installation
+was repeated. The local evidence inventory is approximately2.4 MB; all artifact
+and producer hashes pass. No owned native job remains.

@@ -18,6 +18,10 @@ refinement child; protected-cut defaults and missing clearance policy are explic
 
 ## What's current?
 
+- **W418 reference-guided bend:** a mapped 3GBI duplex approaches 7R96 while
+  retaining all atoms and sugar signs. Exact-fit refusal and strained links remain
+  visible; periodic recovery is next. [Models, evidence and limits](topostitch-periodic.md#w418--bend-a-mapped-3gbi-duplex-toward-7r96).
+
 - **W417 end/seam inspection:** endpoint declarations and display seams are now
   distinct and focusable; per-image physical nick assignment remains unresolved.
   [Feature](topostitch-preview.md#distinguish-declared-ends-from-display-seams-w417) ·
