@@ -1230,6 +1230,54 @@ support. Another equivalent isolated bend would not close that gap.
 
 
 
+## Straight-to-bent architectural controls (planned, 5 December 2026)
+
+Keep these on the existing staged bend path after explicit endpoint/strand intake;
+they do not interrupt the current Pine inspection checkpoint. The near-term
+qualification is an interpretable experiment, not a claim that arbitrary bends
+are already solved. W394/W395 establish a bounded canonical endpoint-driven
+proposal and geometry recovery. W399 shows why two sugar positions alone do not
+specify the full terminal pair and adjoining chemical geometry.
+
+**3GBI → 7R96:** the [7R96 experimental record](https://www.rcsb.org/experimental/7R96)
+explicitly identifies 3GBI as its starting model. The deposited structure is P6₃,
+5.68 Å, with bending at crossovers and noncanonical sticky-end pairing. First
+freeze sequence correspondence, actual strand ends, pairing/mismatches, junctions,
+crystal images and original model/data/Free-R inputs. Do not assume equal chain
+labels imply equal physical sites or impose canonical H-bonds at a mismatch.
+
+1. Use a separately labelled **reference-guided geometry control** to determine
+   whether existing motion and anchored Phenix recovery can reach supplied end
+   frames while preserving chemistry and the intended junctions. The target's
+   coordinates may define those endpoints in this control only.
+2. In the **data-guided experiment**, begin with a genuine ordinary MR/first-refine
+   parent. Declare end partners from sequence/topology; obtain placement and bend
+   support from working observations, not the deposited target coordinates.
+   Compare a bounded set of curvature locations/profiles under the same movement
+   allowance and restraint/recovery opportunities, retaining the unbent control.
+3. Evaluate after recovery: joins, sugar hand, pairing and internal stacking,
+   neighbouring packing, local maps and diffraction. Preserve original Free-R
+   membership and limit selection on that held-out set. Initial strained geometry
+   or worsened fit does not itself reject a recoverable seed. A chemically broken
+   or differently composed model cannot win merely through better global scores.
+   Keep the deposited shape for retrospective readback in the data-guided branch.
+
+The existing reverse-direction B03 cases (7R96/8CS1 into straight-frame data)
+remain useful; they are not replaced by this forward control. General inference
+of endpoint frames and density-guided bend redistribution remain open.
+
+**Hexagonal and cubic follow-ups:** public [8DAG](https://www.rcsb.org/structure/8DAG)
+is the eight-base-pair-centre P6₃ structure (6.16 Å), not P4₁32.
+[13DG](https://www.rcsb.org/structure/13DG) is a 22-bp tensegrity triangle in
+P4₁32 (5.65 Å) and is a candidate for Simon's intended cubic challenge; the intended
+accession remains to be confirmed before a run. Retain that distinction rather
+than silently renaming the requested dataset. Check sequence/length/terminal
+chemistry, actual junctions and a consistent joint assignment of crystal images
+before proposing a bend in either case. Cubic partner choices must be tested
+jointly; independently nearest endpoints do not establish one coherent molecule.
+No new model, structure-factor download, MR, native trial or claimed recovery
+follows from this planning note. Public entry metadata checked 5 December 2026.
+
 ## Designed blunt contacts and single-base stacking (W93; planned)
 
 A designed blunt interface is a noncovalent stacking contact, not a request to

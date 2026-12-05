@@ -23715,3 +23715,94 @@ left for actual integration; W415's worker/history panel is not repeated.
 W416 documentation validation: all8 roadmap tests pass (0.12 seconds), all16
 jobs synchronize under the existing `--write` / `--check` audit, and
 `git diff --check` passes. No runtime files are changed on Willow.
+
+
+## W417 — Distinguish supplied strand ends from display seams
+
+**5 December 2026.** Prior work: W411 lists protected spans; W414 supplies two
+cuts of one measured placement; W415/W416 qualify worker compatibility and a
+prospective installation. Rowan's subsequent combined revision
+`8c3aff885cec8d6c19aa4102a75369dada59552f` passed15,487 tests,18 skips and330
+subtests with topology-fit. Its archived Chrome158.0.8127.89 check exercised
+cut switching, protected-site focus and disposable preference download/reopen.
+The exact release and viewer archives were checksum-verified and their original
+records read, not rerun. The first combined environment's missing-dependency
+failures remain in that owner's archive. Neither that full-suite result nor the
+prior browser check qualifies a later asset change automatically.
+
+**New display:** installed endpoint selection distinguishes supplied chemical
+ends, representation boundaries and unknown ends; missing coordinates remain
+visible. Focus uses original/proposed atom positions, and cut switching clears
+endpoint selection. Existing backbone edge options identify display seams from
+their exact target-image operators, with pairing/stacking excluded. The view
+states that it cannot assign a unique physical-copy nick or terminal phosphate
+chemistry. No graph, scene/preference schema, coordinate, native force, restart,
+model-selection or scientific acceptance rule changes.
+
+The actual W414 scene has four chemical ends and four representation boundaries.
+Both displayed G endpoints are representation boundaries. Each cut has two
+cross-image backbone edges, though the edge identities can change. The scene
+contains no unique physical G51/G1 nick assignment. A crystallographer cannot
+recover that missing authority merely by recognizing the picture; it must arrive
+in a source-bound physical-site/image handoff. Do not infer a chemical nick from
+an ASU seam or claim the user's judgment is blocking an otherwise complete input.
+The next human task is to distinguish the supplied end, seam and unresolved
+labels. Physical per-image nick assignment remains an input/chemistry gate.
+
+### Validation and installation
+
+Two new regressions fail on the former asset. The source affected panel passes
+63 tests (46 representative/ordinary-view,12 comparison,5 export-view); the
+relocated installation passes the same63. The existing development smoke profile
+passes165 tests and8 subtests. Exact commands use `-m pytest -q -p no:cacheprovider`
+and `PYTHONDONTWRITEBYTECODE=1`; source `PYTHONPATH=src` is supplemented with the
+existing dependency site, installed checks substitute the relocated installation.
+The first profile attempt lost that inherited dependency path because the profile
+runner intentionally resets it; rerunning through the existing complete NASolve
+interpreter succeeds. A nonexistent test filename was corrected before any
+panel ran. Neither setup issue required a product/dependency change.
+
+The package builds via `pip wheel --no-deps --no-build-isolation`, installs with
+`--no-deps --no-compile --target`, and moves before checks. Both former build and
+installation paths are absent. All410 installed package files match source.
+The real W414 packets are copied to a new location and read by the installed
+owner while old source/packet roots are forbidden. Their10 files and complete
+embedded scene remain byte-/value-identical. The two G route endpoints remain
+representation boundaries. No scientific replay panel or native job is launched.
+
+The public runtime commit is `267a246d8a96b6157aabf76fae1775f5dfc1e060`.
+The installed wheel SHA-256 is
+`dc1c4428a72882cdd10e536a854d279d19efbc02ade2574fc80a0cc29c5aae95`.
+Private installation/controller evidence, original-owner archive pointers and
+view are under `NASolve:branch-artifacts/willow/w417-end-seam-display/`; producer
+`runners/w417_installed_view.py` remains under that branch artifact anchor.
+The [feature descriptor](topostitch-preview.md#distinguish-declared-ends-from-display-seams-w417)
+owns usage and limitations. The staged 3GBI→7R96 and separate hexagonal/cubic
+controls are queued in [the existing bend plan](topostitch.md#straight-to-bent-architectural-controls-planned-5-december-2026),
+without launching a new scientific trial.
+
+
+### Focused browser and human-readability boundary
+
+The same supported isolated offline Chrome setup used by Rowan was reused for
+the new controls, with HTTP requests blocked and a fresh temporary profile.
+The default sandbox aborted Chrome before page load; the explicit approved
+execution of the identical test succeeds. Chrome158.0.8127.89 reports no page
+errors. Endpoint focus changes the canvas; a G representation-boundary label
+remains distinct from a chemical end. Switching cuts clears the endpoint choice
+and disables stale focus. Two backbone-edge options are marked as display seams.
+At390 px the document stays390 px wide. All10 packet hashes remain unchanged.
+Desktop and mobile screenshots were visually inspected. No review preference,
+model selection, download, chemical decision or new native job was created.
+
+The exact new HTML digest is
+`d33121b2a4ff5839900feef51f2672c5acc26f3b31fb2ca3e655a874fb81a75e`.
+`browser.json`, `ends-desktop.png` and `ends-mobile.png` are retained with the
+other W417 artifacts. `runners/w417_browser_check.cjs` is the reproducible local
+producer; the browser runtime/profile belongs to the existing qualified test
+setup, not an NASolve dependency. This establishes functional controls and
+readable layout, not the investigator's interpretation or a uniquely located nick.
+
+W417 documentation checks: all8 roadmap tests pass (0.06 seconds), all16 jobs
+synchronize, and `git diff --check` passes. The retained full-suite owner revision
+predates this display-only change; no full or native suite was repeated.

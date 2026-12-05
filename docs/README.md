@@ -1,6 +1,6 @@
 # NASolve documentation map
 
-Updated **2026-12-04** for **`willow`**. Start with the
+Updated **2026-12-05** for **`willow`**. Start with the
 [current development handoff](development-handoff.md) for the proven edge,
 remaining gates and next bounded task. Historical handoffs are evidence, not
 current instructions; other branches retain their own status and validation pins.
@@ -17,6 +17,11 @@ refinement child; protected-cut defaults and missing clearance policy are explic
 [Evidence and next gate](topostitch-periodic.md#w410--read-a-genuine-parent-and-separate-cut-protection-from-link-admission).
 
 ## What's current?
+
+- **W417 end/seam inspection:** endpoint declarations and display seams are now
+  distinct and focusable; per-image physical nick assignment remains unresolved.
+  [Feature](topostitch-preview.md#distinguish-declared-ends-from-display-seams-w417) ·
+  [Evidence](topostitch-periodic.md#w417--distinguish-supplied-strand-ends-from-display-seams).
 
 - **W416 prospective integration:** Birch preparation and Willow cut inspection
   coexist in one relocated installation; real cut scenes and input packets are

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "topostitch-development-roadmap",
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
   "audited_code_commit": "fb4dc9814a480748c98b50ad75232962e374db24",
@@ -1342,13 +1342,14 @@
         "W183 rechecked the existing preview rather than generating another copy; local file access was blocked by browser-tool URL policy. No rendered/browser-download or human-review closure.",
         "W317 attempts the existing W316 two-cut page in the real in-app browser. Local file URL is rejected by browser protocol policy before rendering; no rotation, cut switch or download is claimed. Existing installed preference replay remains separate evidence. No workaround or new viewer.",
         "W411 exposes declared protected spans, amber outlines and focus controls in the installed inspector, using existing scene fields. Cut clearance remains explicitly unassessed; no planner or browser-review qualification.",
-        "W414 uses the installed inspector to compare two cuts of the exact same measured 5LNA placement, preserving positional crystal orbits, covalent distances and protected labels. The unresolved physical central-nick phase stays explicit; independent Phaser placements cannot substitute for alternate representatives."
+        "W414 uses the installed inspector to compare two cuts of the exact same measured 5LNA placement, preserving positional crystal orbits, covalent distances and protected labels. The unresolved physical central-nick phase stays explicit; independent Phaser placements cannot substitute for alternate representatives.",
+        "W417 shows supplied chemical/representation/unknown endpoints and image seams, with focus and unchanged scene identity. Real G endpoints remain representation boundaries; a unique physical nick assignment is not present. Overnight W414 owner browser controls passed; human interpretation is still separate."
       ],
       "acceptance": [
         "Enumerate bounded, intent-compatible cut alternatives; show central ASU plus connected mates, ownership, real nicks, seams, exposed ends and affected logical sites.",
         "Provide an actual selectable graphical before/after preview with explicit ambiguity and unchanged-source identity. No fake Apply action before materialization is supported."
       ],
-      "next_action": "Use the W414 same-placement comparison for the supported human review task: Cut1 is slot16, Cut2 slot9, with unchanged crystal positions and explicit unresolved centre nick. Keep browser usability unqualified until actually checked. Physical cut approval requires the missing per-image nick/chemical policy; inspection/preference must not imply adoption, repair or new native admission.",
+      "next_action": "Review end/seam/unknown labels with the crystallographer; obtain a source-bound physical-site/image mapping before requesting unique nick identification or chemical recut approval. Preserve current graph, original coordinates and preference/adoption separation. Do not rerun the checked W414 browser panel merely for activity.",
       "evidence": [
         "E_VIEW",
         "E_REPRESENTATIVE_VIEW",
@@ -1366,14 +1367,15 @@
         "E_BROWSER_REVIEW_POLICY_LIMIT",
         "E_ORDINARY_PARENT_AND_PROTECTED_CUT_INTAKE",
         "E_PROTECTED_SPAN_INSPECTOR",
-        "E_SINGLE_PLACEMENT_ALTERNATE_CUT"
+        "E_SINGLE_PLACEMENT_ALTERNATE_CUT",
+        "E_DECLARED_END_SEAM_INSPECTOR"
       ],
       "last_audit": {
-        "date": "2026-12-04",
-        "human_update": 411,
-        "code_commit": "fb4dc9814a480748c98b50ad75232962e374db24",
+        "date": "2026-12-05",
+        "human_update": 417,
+        "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
         "reviewer": "Linden",
-        "scope": "Installed display qualified by focused source/relocated panels and controller checks; actual human interaction remains open"
+        "scope": "Installed end/seam display and original integration/browser evidence; physical nick authority and human interpretation remain open"
       }
     },
     {
@@ -15062,6 +15064,47 @@
           "size": 1568
         }
       ]
+    },
+    "E_DECLARED_END_SEAM_INSPECTOR": {
+      "kind": "Installed declared-end versus display-seam inspection",
+      "date": "2026-12-05",
+      "human_update": 417,
+      "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
+      "reference": "docs/topostitch-periodic.md#w417--distinguish-supplied-strand-ends-from-display-seams",
+      "result": "Two before-change failures;63 source and63 relocated-installed checks pass, smoke165+8subtests. Installed410 files match; real W414 scenes and10 input files unchanged. Four chemical endpoints and four representation boundaries remain distinct; missing/unknown inputs visible. Prior combined15487 full tests and W414 browser evidence verified from original archives without rerun. Focused new Chrome158 check passes endpoint focus, cut reset, seam labels and mobile width390 with no page errors or changed input.",
+      "limitation": "UI explanation only; no new endpoint authority, physical-copy nick assignment, terminal chemistry, graph/schema/model change or refinement. Human interpretation remains open; combined full regression predates this asset change.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w417-end-seam-display/prior-evidence.json",
+          "sha256": "add5d1e0c5fc86b301546f4e1ce87327b248a151852cd8ad1733ee8fa1c757f2",
+          "size": 1881
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w417-end-seam-display/validation.json",
+          "sha256": "9626d324ddfc4ca4774fb62be42a6f3db375235c613bc9c8dfa4713ecdda3eab",
+          "size": 2549
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w417-end-seam-display/installed-view.json",
+          "sha256": "a5ed1752b4a59ca9ac17d9861fc44526389ada81f96365ae13dbcce622b8d80c",
+          "size": 4308
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w417-end-seam-display/browser.json",
+          "sha256": "ab13b3bc489902bf105870680eeda52c6de0ee6253a97039d3dff64b161e4ae2",
+          "size": 1749
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w417-end-seam-display/manifest.json",
+          "sha256": "077955a418381676952ef785ad3a261fa37b545c52259e6c1ca405f7a25b615b",
+          "size": 986
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -15087,13 +15130,13 @@
     },
     {
       "id": "B03",
-      "case": "Bent 8CS1 / 7R96 into suitable DOHU / DT straight-frame data",
+      "case": "Straight/bent architectural controls: 3GBI\u21927R96 and bent 8CS1/7R96\u2192DOHU/DT",
       "state": "BASIC_DATASET_MR_CONTROLS_COMPLETE",
       "jobs": [
         "S04",
         "S06"
       ],
-      "remaining": "Straight reference and both bent public models placed into one basic dataset. Resolve sequence/ASU-cut comparability, then qualify unbending or changed-direction trials and matched refinement."
+      "remaining": "Straight reference and both bent public models placed into one basic dataset. Resolve sequence/ASU-cut comparability, then qualify unbending or changed-direction trials and matched refinement. Forward3GBI\u21927R96 added5December: independently map sequence/ends/junctions; reference-guided endpoint geometry control stays separate from ordinary-parent work-data-guided proposal/recovery, original Free R fixed and deposit held for retrospective readback. See staged architectural controls in topostitch.md."
     },
     {
       "id": "B04",
@@ -15281,6 +15324,19 @@
         "P06"
       ],
       "remaining": "PUB05, planning only. After scoped mixed-image export, complete chemistry and restart gates, compare original, predeclared 2-or-3-nt blocks and individual-nucleotide images on one frozen source/data/Free-R panel. Prefer a preserved computational-frame workflow first; direct all-seam native refinement is a separate claim requiring term/exclusion/gradient qualification. Preserve deposited ADPs, original shared TLS meaning, atom inventory and unresolved true nicks. Preflight scattering equivalence before matched refinement; record mapped geometry, maps, R statistics and failures. Reuse W246/W249 and W256-W275, not another benchmark bank. Protocol and figure: docs/topostitch.md#maximally-fragmented-asu-refinement-stress-test-planned. Revisit at relevant P03/P04/P05 scoped audits; current P03/P04/P05 and release priorities unchanged. Later extensions: LNA chemistry remains planned; metal B/occupancy/fdp recovery is DEFERRED until Hazel/Alder has a qualified nonzero-fdp case and scoped recovery/identifiability tools. Query Hazel at that later milestone, not now. The fixed-zero-fdp FT_Hg original is historical only, not a selected substitute. No case selected or recovery claimed. See docs/topostitch.md#chemistry-extensions-hg-and-lna-planned."
+    },
+    {
+      "id": "B12",
+      "case": "Eight-bp-centre 8DAG/P63 and candidate cubic13DG/P4132",
+      "state": "PLANNED_NOT_RUN",
+      "jobs": [
+        "F01",
+        "F02",
+        "S04",
+        "S05",
+        "S06"
+      ],
+      "remaining": "Keep accessions distinct:8DAG is P63,13DG is a22-bp P4132 triangle and only a candidate for the investigator intended cubic case. Confirm accession before execution. Independently bind sequences, lengths, physical ends/junctions, original work/free and joint crystal images; use the existing staged reference-guided then data-guided bend/recovery protocol, not independently nearest partners or copied target geometry. No current run or parameter sweep."
     }
   ],
   "deferred": [
@@ -15337,8 +15393,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 416,
-    "next": 417,
+    "current": 417,
+    "next": 418,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -17644,6 +17700,12 @@
         "title": "Install Birch preparation and Willow inspection together",
         "state": "RECORDED",
         "code_commit": "585bff060190ab2e8ae6c6d70f3fae0cf43a7246"
+      },
+      {
+        "number": 417,
+        "title": "Distinguish supplied strand ends from display seams",
+        "state": "RECORDED",
+        "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
       }
     ]
   },

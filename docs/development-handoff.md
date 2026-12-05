@@ -1,6 +1,6 @@
 # NASolve development handoff — Willow
 
-Updated **2026-12-04**. Linden owns Willow/TopoStitch/Pine topology; Rowan
+Updated **2026-12-05**. Linden owns Willow/TopoStitch/Pine topology; Rowan
 coordinates Cedar/Pine/main, and Hazel owns Alder. The everyday Pine checkout,
 other owners' work and scientific runs remain separate.
 
@@ -61,6 +61,26 @@ additional current queues.
 
 ## Next bounded checkpoint
 
+**W417 — declared ends and display seams are distinct in the inspector.**
+The installed display lists chemical/representation/unknown endpoints, focuses
+available coordinates and labels cross-image backbone edges. Both G endpoints
+in the real W414 view remain representation boundaries; its unique physical nick
+is not represented. That missing mapping is an input gate, not a human UI failure.
+[Behavior and qualification](topostitch-periodic.md#w417--distinguish-supplied-strand-ends-from-display-seams).
+Source/relocated panels each pass63 tests; smoke165+8 subtests. All410 installed
+files match, and both real cut scenes and10 input files remain unchanged.
+The new offline Chrome controls and390-px layout pass; screenshots are retained.
+New runtime: `267a246d8a96b6157aabf76fae1775f5dfc1e060`. No native job or
+scientific model change. Next: source-bound physical-end/image intake and
+supported human review, retaining per-image nick ambiguity.
+
+**Overnight integration evidence checked, not repeated:** Rowan's combined
+`8c3aff885cec8d6c19aa4102a75369dada59552f` passes15,487 full tests/18 skips/330
+subtests, and its W414 Chrome control check passes. This is the separate combined
+rehearsal, not Willow ancestry or a full test of the new W417 display asset.
+Physical adoption and human recognition remain open. The 3GBI→7R96/8DAG/candidate
+13DG controls are recorded in the staged bend queue; no new benchmark run.
+
 **W416 — combined package installation checked; ready for final integration.**
 The isolated W415 resolution installs 431 exact package files. Birch preparation
 and Willow inspection coexist: four help commands, five existing preparation/
@@ -82,9 +102,9 @@ symmetry representative. All1,265 identities,11,385 orbit positions and60 O3′/
 edge lengths are retained; the original gaps remain. An independent Phaser model
 refuses as the wrong source. Protected labels remain visible. [Evidence/viewer](topostitch-periodic.md#w414--inspect-two-cuts-of-one-measured-placement).
 The central nick still needs a per-image chemical policy: G34→G35 includes
-G51→G1 in one image. No chemical cut approval, native run, model serialization
-or browser usability claim. Next is the actual two-cut review and missing nick
-authority, not another placement/refinement replay.
+G51→G1 in one image. No chemical cut approval, native run or model serialization claim. The later
+owner browser check proves the controls function; human review and physical nick
+authority remain open, not another placement/refinement replay.
 
 W413 retains the installed v14 refusal alongside successful read-only composition
 with the pinned Birch owner. W412 retains same-sized routing/nick/protection
@@ -395,11 +415,14 @@ and fresh unreviewed proposal stay distinct. W316/W319 backend relocation eviden
 is complete for that scope; it does not establish human review or selection.
 [Installed contract](topostitch-preview.md#installed-refined-child-cut-inspection-w319).
 
-P02 remains partial: W317's actual-browser check stopped before page load on a
-local-file policy refusal. No rotation, cut switching, download or browser reopen
-was exercised. Do not bypass that refusal or create another viewer to hide it;
-a later user-driven interaction or independently authorized supported environment
-can close this specific gap. Reuse the shared density and saved-export inspectors.
+P02 remains partial. W317's historical local-file refusal is retained; the later
+supported offline Chrome check on W414 exercises cut switching, protected focus
+and a disposable preference download/reopen. W417 separately qualifies endpoint
+focus, cut-reset behavior, seam labels and mobile layout. These checks do not
+supply the missing physical-copy nick mapping or establish human interpretation,
+rotation usability, adoption or the persistent GUI operation lifecycle. Reuse
+that evidence instead of repeating controls without a changed target.
+
 
 W320's 858→859-atom Hg hypothesis is `BUILT_REVIEW`, not refinement descent.
 Alder/ordinary owners must explicitly admit the metal-containing parent and its

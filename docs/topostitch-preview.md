@@ -6146,7 +6146,7 @@ The offline representative-cut inspector now puts supplied 5′ and 3′ endpoin
 intent beside the graph. Its selector distinguishes a declared strand end,
 a representation boundary and an unresolved end. Focus shows the endpoint's
 original and proposed representatives; missing coordinates remain listed with
-focus disabled. Switching cuts clears that endpoint focus and refreshes the
+focus disabled. Switching cuts clears that endpoint selection and refreshes the
 seam counts. Backbone edges using a nonidentity target image are marked
 `[display seam]` in the existing edge selector.
 
@@ -6168,5 +6168,6 @@ pipeline role is human inspection before a chemical recut decision, not cut
 approval or refinement. Source and relocated-installed viewer checks each pass
 63 cases; the development smoke profile passes165 cases and8 subtests. Two new
 regressions fail on the previous asset. The real two-cut scenes and all10 input
-files remain exact. Browser control evidence from W414 predates this addition;
-new human recognition of the nick versus display seam remains a separate gate.
+files remain exact. The focused offline Chrome 158.0.8127.89 check also passes endpoint focus, cut
+switching, seam labels and mobile layout, with all inputs unchanged. Human
+recognition and the missing physical-copy nick assignment remain separate gates.
