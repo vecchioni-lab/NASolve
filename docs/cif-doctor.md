@@ -51,6 +51,17 @@ every row, printed sigma, weight, bond slack, site coverage and file hashes.
 The ranking uses the unadjusted difference from the target. A zero weight or
 positive slack can reduce the force a discrepancy actually produces.
 
+When two refinements fit the diffraction comparably, read their local geometry
+beside Rwork and Rfree. Compare covalent angles, modified-sugar stereochemistry,
+base-pair contacts and the intended crystal links. Keep the atom labels, target,
+reference width and number of terms examined with each count. A base-pair angle
+and a covalent sugar angle have different chemical meanings even at the same
+number of restraint widths. The all-site residue command covers within-residue
+terms. For a registered crystal junction use its declared partner and image.
+The printed proxy can describe a distant asymmetric-unit copy of the same atom.
+The [locked-DNA control](cif-doctor-completion-queue.md#mutate-the-measured-3t17-parent-to-locked-dna)
+used these measurements alongside the existing independent standard-DNA ranges.
+
 To see which dimensions moved toward or away from their targets, supply the
 starting PDB and its own matching GEO, or two explicit checkpoints from one run.
 

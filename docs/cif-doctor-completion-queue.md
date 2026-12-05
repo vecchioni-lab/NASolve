@@ -633,6 +633,14 @@ inherited outlier can be distinguished from one introduced by the move.
 The first control is the saved 5LNA OneDep return. Recover its three long sugar
 bonds and three angles (two thymine N3–C4–O4 angles and one O5′–C5′–C4′ angle)
 across four ordinary residues. The corrected A112 sugar angle should clear.
+The installed deposition reader reproduced all six historical 5LNA findings.
+The revised file cleared all six against the reported ideals and widths.
+A limited local scan using published base, sugar and phosphate references
+found the same six candidates. Three sugar-bond classifications depended on
+which pucker reference applied. The published-reference screen covered 1,524
+terms in revised 5LNA and 1,572 in the accepted 3LNA coordinate control,
+with zero flags in either. This qualifies the named control and leaves the
+general prospective assignment of all deposition targets open.
 Use the existing [deposition checks](pdb-deposition.md) for the two genuine
 symmetry phosphodiesters. This item is a read-only audit before submission.
 
@@ -1681,6 +1689,16 @@ The constructor places the ATL O3′–C3′–C4′ angle near its dictionary t
 The same correctly assigned, unmodified T:A pair becomes overcompressed in both crystals during canonical and locked refinement. The starting contacts are close to their requested distances. All 75 ASU pairing distances were checked against the drawing and their printed native terms on every return. The corresponding accepted experimental contacts remain within the descriptive short/long screen. Inspect this adjoining base-pair geometry as well as the locked sugar when evaluating refinement success. The local `pair` ChimeraX view and site-labelled tables retain the comparison.
 
 The ordinary mixed-residue checkpoint handoff still needs to carry the source-verified five-character component alias and the changed cut through the same preparation. The generic alpha-L-LNA and 10C jobs above remain open.
+
+With diffraction treated as tied for this comparison, local geometry gives a
+reason to inspect the stronger-weight 5LNA return first. Among 2,346 native
+angles, covalent terms beyond five printed widths fall from two to zero, while
+two pair angles remain outside. In 3LNA the total stays seven of 2,332 as one
+covalent flag clears and a pair angle crosses the screen. Both registered
+phosphate groups were measured in their declared crystal images. The six old
+5LNA deposition flags clear in every return. A short A6–F28 pair contact still
+requires attention in both crystals. These are local review metrics alongside
+Rwork/Rfree. No checkpoint was promoted by an aggregate score.
 
 The prior OneDep repairs started from placed, already modified coordinates. Birch separately tested a 5LNA search from the drawing, mutation card and ideal duplexes, including ordinary MR. [Design-first benchmark](https://github.com/vecchioni-lab/NASolve/blob/birch/docs/campaign-model-roadmap.md#design-first-triangle-search-bodies-and-the-locked-3t17-control).
 
