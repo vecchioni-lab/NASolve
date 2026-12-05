@@ -24,6 +24,7 @@
 <section class="section"><h2 id="proposal-heading">Proposed connection</h2><p id="connection"></p><p class="footnote" id="comparison-summary" hidden></p><p class="statusline" id="workflow-label">Candidate built · Refinement not run<br>Human review not recorded</p><div id="warnings"></div><p class="footnote" id="view-scope">This view shows the actual saved candidate. Viewing it does not select or approve a model.</p></section>
 <section class="section" id="preference-section" hidden><h2>Save a preference</h2><p class="footnote" id="saved-preference"></p><label for="preference-choice">Your choice</label><select id="preference-choice"><option value="">Choose after inspecting</option><option value="prefer_cut">Prefer the displayed cut</option><option value="keep_original">Keep the original representation</option><option value="needs_revision">Needs revision</option></select><p><label for="preference-comment">Note (optional)</label><textarea id="preference-comment" maxlength="2000" rows="3" style="width:100%;font:inherit"></textarea></p><button id="save-preference" disabled>Download preference</button><p class="footnote" id="preference-status" role="status">This saves a note for later review. It does not change the model or approve chemistry.</p></section>
 <section class="section"><h2>What changed</h2><div class="metrics"><div class="metric"><strong id="moved-count"></strong><span id="moved-label">moved atoms in view</span></div><div class="metric"><strong id="max-move"></strong><span id="shift-label">largest move / Å</span></div><div class="metric"><strong id="bond-change"></strong><span id="third-metric-label">largest link change / Å</span></div><div class="metric"><strong id="angle-change"></strong><span id="fourth-metric-label">largest angle change / °</span></div></div><p id="torsion" class="tiny muted"></p><p class="footnote" id="metric-note">Changes are relative to the original. They are not an ideal-geometry verdict.</p></section>
+<section class="section" id="ends-section" hidden><h2>Strand ends and display seams</h2><p class="footnote" id="ends-summary"></p><label for="end-picker">Inspect a declared endpoint</label><select id="end-picker"></select><p id="end-detail" class="footnote"></p><button id="focus-end" disabled>Focus endpoint</button><p class="footnote">A strand end is supplied chemical intent. A display seam connects a declared backbone edge to another crystal image. A representation boundary is not a declared nick.</p><p class="footnote"><strong>Nick identity and physical-copy assignment are not determined here.</strong> End declarations and image positions do not establish chemical closure or terminal phosphate chemistry.</p></section>
 <section class="section" id="protected-section" hidden><h2>Declared protection</h2><p class="footnote">Amber outlines mark protected sites. Existing bend windows cannot include these sites.</p><div id="protected-spans"></div><p class="footnote"><strong>Cut clearance: not assessed.</strong> Site flags do not certify modification clearance on both cut sides or protection of a whole metal-bearing helix.</p></section>
 <section class="section" id="periodic-section" hidden><h2>Declared graph edges</h2><label for="edge-picker">Inspect an edge</label><select id="edge-picker"><option value="">Choose an edge</option></select><p><button id="focus-edge" disabled>Focus edge</button></p><div class="selection" id="edge-detail">Choose an edge to see its exact partner image.</div><p class="footnote">Solid: declared backbone. Dashed: pairing. Dotted: stacking. Purple dashed: symmetry correspondence. Endpoints are O3′ anchors; lines do not create bonds.</p></section>
 <section class="section"><h2>Inspect a point</h2><div class="selection" id="selection"><p class="muted tiny">Click a backbone point, or turn on All atoms for atomic detail.</p></div></section>
@@ -59,6 +60,36 @@ const showAtoms=document.getElementById('show-atoms'),showContacts=document.getE
 const text=(id,value)=>{document.getElementById(id).textContent=value;};
 const backbone=a=>a.atom_name.replaceAll('*',"'")=="O3'";
 const siteName=a=>a.label+' '+a.atom_name.replaceAll("'",'′');
+// boundary-display:start
+function boundaryDisplay(source){
+const nodes=new Map(source.nodes.map(n=>[n.logical_site,n]));
+const ends=[];
+for(const route of source.declared_routes){
+for(const [polarity,site,kind] of [['5′',route.sites[0],route.five_prime_boundary],['3′',route.sites[route.sites.length-1],route.three_prime_boundary]]){
+const node=nodes.get(site),points=node?source.atoms.filter(a=>a.node_id===node.node_id).flatMap(a=>[a.before,a.after]):[];
+ends.push({strand:route.strand_id,site,polarity,kind,points});}}
+const backbone=source.periodic_edges.filter(e=>e.kind==='covalent_backbone');
+return {ends,beforeSeams:backbone.filter(e=>e.before_operator_xyz!=='x,y,z').length,afterSeams:backbone.filter(e=>e.after_operator_xyz!=='x,y,z').length};
+}
+function populateBoundaries(){
+const section=document.getElementById('ends-section'),picker=document.getElementById('end-picker'),detail=document.getElementById('end-detail'),focus=document.getElementById('focus-end'),summary=document.getElementById('ends-summary');
+section.hidden=!representative;picker.replaceChildren();picker.value='';detail.textContent='Choose an endpoint to inspect its declaration.';summary.textContent='';focus.disabled=true;focus.onclick=null;picker.onchange=null;if(!representative)return;
+const report=boundaryDisplay(scene),counts={chemical:0,representation:0,unknown:0};
+for(const end of report.ends)counts[Object.hasOwn(counts,end.kind)?end.kind:'unknown']++;
+summary.textContent=counts.chemical+' declared strand ends · '+counts.representation+' representation boundaries · '+counts.unknown+' unknown. Proposed display: '+report.afterSeams+' backbone edges use another image (original: '+report.beforeSeams+').';
+const blank=document.createElement('option');blank.value='';blank.textContent='Choose an endpoint';picker.append(blank);
+for(const [i,end] of report.ends.entries()){
+const option=document.createElement('option');option.value=String(i);
+const label=end.kind==='chemical'?'Declared '+end.polarity+' strand end':end.kind==='representation'?end.polarity+' representation boundary':end.polarity+' end unresolved';
+option.textContent=end.strand+' · '+end.site+' · '+label;picker.append(option);}
+picker.onchange=()=>{
+const end=picker.value===''?null:report.ends[Number(picker.value)];focus.disabled=!end?.points.length;focus.onclick=end?.points.length?()=>fit(end.points):null;
+if(!end){detail.textContent='Choose an endpoint to inspect its declaration.';return;}
+const intent=end.kind==='chemical'?'Declared strand end; its terminal chemistry is not assigned by this view.':end.kind==='representation'?'Representation boundary; no physical strand end is declared here.':'End identity is unresolved.';
+detail.textContent=end.site+' · '+end.polarity+' · '+intent+(end.points.length?' Focus shows its original and proposed representatives.':' No coordinates for this endpoint.');
+};
+}
+// boundary-display:end
 // protected-display:start
 function protectedDisplay(source){
 const nodes=new Map(source.nodes.map(n=>[n.logical_site,n]));
@@ -88,6 +119,7 @@ button.addEventListener('click',()=>fit(span.points));row.append(button);list.ap
 // protected-display:end
 function populate(){
 populateProtected();
+populateBoundaries();
 document.getElementById('warnings').replaceChildren();document.getElementById('contact-rows').replaceChildren();
 document.getElementById('backbone-intent-section').hidden=true;text('backbone-intent-summary','');text('backbone-intent-detail','');
 document.getElementById('native-links-section').hidden=true;text('native-links-summary','');text('native-links-detail','');
@@ -197,9 +229,9 @@ function zoomBy(amount){zoom=Math.min(8,Math.max(.25,zoom*amount));draw();}
 canvas.addEventListener('wheel',e=>{e.preventDefault();zoomBy(Math.exp(-e.deltaY*.001));},{passive:false});
 function fit(vertices){center=[0,1,2].map(k=>(Math.min(...vertices.map(p=>p[k]))+Math.max(...vertices.map(p=>p[k])))/2);radius=Math.max(1,...vertices.map(p=>Math.hypot(...p.map((v,k)=>v-center[k]))));zoom=1;pan=[0,0];draw();}
 function reset(){yaw=-.55;pitch=.25;fit(representative&&document.getElementById('show-cell').checked?all.concat(scene.cell_corners):all);}
-function populateEdges(){const picker=document.getElementById('edge-picker');picker.replaceChildren();const blank=document.createElement('option');blank.value='';blank.textContent='Choose an edge';picker.append(blank);picker.value='';for(const edge of edges){const option=document.createElement('option');option.value=String(edge.edge_id);option.textContent=edge.edge_id+' · '+edge.kind.replaceAll('_',' ')+' · '+edge.source_label+' → '+edge.target_label;picker.append(option);}}
+function populateEdges(){const picker=document.getElementById('edge-picker');picker.replaceChildren();const blank=document.createElement('option');blank.value='';blank.textContent='Choose an edge';picker.append(blank);picker.value='';for(const edge of edges){const option=document.createElement('option');option.value=String(edge.edge_id);option.textContent=edge.edge_id+' · '+edge.kind.replaceAll('_',' ')+' · '+edge.source_label+' → '+edge.target_label+(edge.kind==='covalent_backbone'&&edge.after_operator_xyz!=='x,y,z'?' [display seam]':'');picker.append(option);}}
 if(representative){const picker=document.getElementById('edge-picker');populateEdges();
-picker.addEventListener('change',()=>{activeEdge=edges.find(e=>String(e.edge_id)===picker.value)??null;const box=document.getElementById('edge-detail');box.replaceChildren();document.getElementById('focus-edge').disabled=!activeEdge?.before_points;if(activeEdge){const edge=activeEdge,dl=document.createElement('dl');const fields=[['Relation',edge.kind.replaceAll('_',' ')],['From',edge.source_label],['To',edge.target_label],['Original image',edge.before_operator_xyz],['Proposed image',edge.after_operator_xyz],['Original O3′ spacing',edge.before_points?edge.before_anchor_distance_angstrom.toFixed(3)+' Å':'Anchor unavailable'],['Proposed O3′ spacing',edge.after_points?edge.after_anchor_distance_angstrom.toFixed(3)+' Å':'Anchor unavailable'],['Display',edge.before_points?'Exact partner-image endpoints':'Missing anchors at nodes '+edge.missing_node_ids.join(', ')]];for(const [label,value] of fields){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;dl.append(dt,dd);}box.append(dl);}else box.textContent='Choose an edge to see its exact partner image.';draw();});
+picker.addEventListener('change',()=>{activeEdge=edges.find(e=>String(e.edge_id)===picker.value)??null;const box=document.getElementById('edge-detail');box.replaceChildren();document.getElementById('focus-edge').disabled=!activeEdge?.before_points;if(activeEdge){const edge=activeEdge,dl=document.createElement('dl');const fields=[['Relation',edge.kind.replaceAll('_',' ')],['Representation',edge.kind==='covalent_backbone'?(edge.after_operator_xyz!=='x,y,z'?'Display seam; not a new nick':'Within displayed image; not proof of closure'):'Non-backbone relation'],['From',edge.source_label],['To',edge.target_label],['Original image',edge.before_operator_xyz],['Proposed image',edge.after_operator_xyz],['Original O3′ spacing',edge.before_points?edge.before_anchor_distance_angstrom.toFixed(3)+' Å':'Anchor unavailable'],['Proposed O3′ spacing',edge.after_points?edge.after_anchor_distance_angstrom.toFixed(3)+' Å':'Anchor unavailable'],['Display',edge.before_points?'Exact partner-image endpoints':'Missing anchors at nodes '+edge.missing_node_ids.join(', ')]];for(const [label,value] of fields){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;dl.append(dt,dd);}box.append(dl);}else box.textContent='Choose an edge to see its exact partner image.';draw();});
 document.getElementById('focus-edge').addEventListener('click',()=>{if(activeEdge?.before_points)fit([...activeEdge.before_points,...activeEdge.after_points]);});document.getElementById('show-cell').addEventListener('change',reset);}
 
 if(comparison){const picker=document.getElementById('cut-picker');document.getElementById('cut-control').hidden=false;document.getElementById('comparison-summary').hidden=false;

@@ -6138,3 +6138,35 @@ route gaps, nonnumeric ordering, unassigned/missing-coordinate spans, focus and
 switch/reset behavior, and unchanged source packets/scene authority. Node executes
 the small display/controller regression when available; the application itself
 requires no Node installation. No real-browser usability qualification is claimed.
+
+
+## Distinguish declared ends from display seams (W417)
+
+The offline representative-cut inspector now puts supplied 5′ and 3′ endpoint
+intent beside the graph. Its selector distinguishes a declared strand end,
+a representation boundary and an unresolved end. Focus shows the endpoint's
+original and proposed representatives; missing coordinates remain listed with
+focus disabled. Switching cuts clears that endpoint focus and refreshes the
+seam counts. Backbone edges using a nonidentity target image are marked
+`[display seam]` in the existing edge selector.
+
+**Method and authority:** this is a presentation of existing verified
+`declared_routes`, graph nodes, atom positions and before/after edge operators.
+It does not infer ends from distance, chain labels or a broken line. Supplied
+route-boundary types remain unchanged when representatives change. The separate
+seam count uses only declared backbone edges, excluding pairing/stacking.
+A strand end does not identify a unique nick partner, assign a physical image
+or specify terminal phosphate chemistry. These unresolved questions are stated
+in the view. In the W414 repeated-centre example, both displayed G endpoints
+remain representation boundaries; the source G34→G35 orbit still contains the
+unresolved physical G51→G1 step. No new chemical declaration is invented.
+
+The saved scene and preference schemas, model coordinates, graph and checkpoint
+selection are unchanged. Earlier previews reopen with the same content and
+comparison identity; the newly installed HTML supplies the explanation. The
+pipeline role is human inspection before a chemical recut decision, not cut
+approval or refinement. Source and relocated-installed viewer checks each pass
+63 cases; the development smoke profile passes165 cases and8 subtests. Two new
+regressions fail on the previous asset. The real two-cut scenes and all10 input
+files remain exact. Browser control evidence from W414 predates this addition;
+new human recognition of the nick versus display seam remains a separate gate.

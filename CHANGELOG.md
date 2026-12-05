@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- The offline cut inspector distinguishes declared 5′/3′ strand ends, representation
+  boundaries and unresolved ends, with endpoint focus and explicit display-seam
+  labels. It preserves physical-copy nick ambiguity, coordinates, saved scenes,
+  review preferences and refinement behavior.
+
 - Willow records an isolated combined Birch/Willow installation check, including
   installed preparation commands and a relocated real cut inspection. This is
   integration evidence; neither branch's runtime or release status changes.

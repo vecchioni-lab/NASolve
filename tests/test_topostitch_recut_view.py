@@ -204,3 +204,76 @@ def test_installed_protected_display_preserves_packet_and_scene_authority(tmp_pa
     assert 'populateProtected();' in template
     assert 'a.protected' in template and "'#a66b17'" in template
     assert not actual['runtime_authority'] and not actual['coordinates_materialized']
+
+
+def test_boundary_display_distinguishes_end_intent_from_changing_image_seams():
+    """A recut must not invent a nick or lose unresolved/missing endpoints."""
+    import subprocess
+    from importlib.resources import files
+    template=files('nasolve').joinpath('data/topostitch-view.html').read_text()
+    match=re.search(r'// boundary-display:start\n(.*?)// boundary-display:end',template,re.S)
+    assert match, 'Viewer must distinguish declared ends from display seams'
+    node=shutil.which('node')
+    if node is None:pytest.skip('JavaScript display check needs a Node interpreter')
+    script=match.group(1)+r'''
+const assert=require('node:assert/strict');
+const source={declared_routes:[
+ {strand_id:'one',sites:['A:9','A:2'],five_prime_boundary:'chemical',three_prime_boundary:'representation'},
+ {strand_id:'missing',sites:['B:1'],five_prime_boundary:'unknown',three_prime_boundary:'chemical'}],
+ nodes:[{node_id:1,logical_site:'A:9'},{node_id:2,logical_site:'A:2'},{node_id:3,logical_site:'B:1'}],
+ atoms:[{node_id:1,before:[1,2,3],after:[4,5,6]}],periodic_edges:[
+ {kind:'covalent_backbone',before_operator_xyz:'x,y,z',after_operator_xyz:'x+1,y,z'},
+ {kind:'covalent_backbone',before_operator_xyz:'x+1,y,z',after_operator_xyz:'x,y,z'},
+ {kind:'pairing',before_operator_xyz:'x,y,z',after_operator_xyz:'-x,-y,z'}]};
+const original=JSON.stringify(source),report=boundaryDisplay(source);
+assert.deepEqual(report.ends.map(r=>[r.site,r.polarity,r.kind]),[
+ ['A:9','5′','chemical'],['A:2','3′','representation'],['B:1','5′','unknown'],['B:1','3′','chemical']]);
+assert.deepEqual([report.beforeSeams,report.afterSeams],[1,1]);
+assert.deepEqual(report.ends[0].points,[[1,2,3],[4,5,6]]);
+assert.deepEqual(report.ends[2].points,[]);
+class Element {
+ constructor(){this.children=[];this.events={};this.textContent='';this.value='';}
+ replaceChildren(){this.children=[];this.textContent='';}
+ append(...items){this.children.push(...items);}
+ addEventListener(name,fn){this.events[name]=fn;}
+}
+const names=['ends-section','end-picker','end-detail','ends-summary','focus-end'];
+const elements=Object.fromEntries(names.map(n=>[n,new Element()]));
+const document={getElementById:id=>elements[id],createElement:()=>new Element()};
+let representative=true,scene=source,focused=null;
+function fit(points){focused=points;}
+populateBoundaries();
+assert.equal(elements['ends-section'].hidden,false);
+assert.match(elements['ends-summary'].textContent,/2 declared strand ends/);
+assert.match(elements['ends-summary'].textContent,/1 unknown/);
+assert.match(elements['end-picker'].children[1].textContent,/Declared 5′ strand end/);
+elements['end-picker'].value='0';elements['end-picker'].onchange();elements['focus-end'].onclick();
+assert.deepEqual(focused,report.ends[0].points);
+elements['end-picker'].value='2';elements['end-picker'].onchange();
+assert.equal(elements['focus-end'].disabled,true);
+assert.match(elements['end-detail'].textContent,/No coordinates/);
+scene={...source,periodic_edges:[]};populateBoundaries();
+assert.equal(elements['end-picker'].value,'');assert.equal(elements['focus-end'].disabled,true);
+assert.match(elements['ends-summary'].textContent,/0 backbone edges/);
+scene=source;populateBoundaries();assert.equal(elements['end-picker'].children.length,5);
+representative=false;populateBoundaries();assert.equal(elements['ends-section'].hidden,true);
+assert.equal(JSON.stringify(source),original);
+'''
+    completed=subprocess.run([node,'-e',script],capture_output=True,text=True,timeout=20)
+    assert completed.returncode==0,completed.stderr
+
+
+def test_end_seam_explanation_retains_existing_scene_and_packet(tmp_path):
+    packet,_=bundle(tmp_path)
+    before={p.name:p.read_bytes() for p in packet.iterdir()}
+    expected=representative_scene(packet)
+    out=tmp_path/'ends.html';actual=write_preview_view(packet,out)
+    assert actual==expected
+    assert {p.name:p.read_bytes() for p in packet.iterdir()}==before
+    html=out.read_text()
+    assert 'Strand ends and display seams' in html
+    assert 'A representation boundary is not a declared nick.' in html
+    assert 'Nick identity and physical-copy assignment are not determined here.' in html
+    assert 'populateBoundaries();' in html
+    assert '[display seam]' in html
+    assert not actual['chemical_connectivity_changed']
