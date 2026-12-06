@@ -61,17 +61,17 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W427 — there is room for a small alternative, but no atomic step adapter yet.**
-The exact W426 rejected L-BFGS vector is unavailable: its receipt stores a hash and
-first violation only. A separately declared negative-gradient 0.01 Å probe stays
-inside both original caps and preserves all held sites/hands; geometry trades off
-and the predicted decrease is unscored. The existing mixed rigid/flexible helper
-refuses this pure Cartesian mask as designed.
-[Saved arithmetic and precise next dependency](topostitch-periodic.md#w427--distinguish-a-feasible-alternative-from-a-replay-of-the-refused-step).
-Next qualify an atomic feasible-step/native adapter with actual scored coordinates,
-full gradients, both cap origins and last-state retention. No fabricated rigid
-parts, implicit clipping or automatic cap expansion. W426 stays FAILED; W425
-remains unchanged. No new native job or coordinate export; S04–S06 stay partial.
+**W428 — the explicit atomic step is feasible but fails measured decrease.**
+Fresh native start parity and all 66 derivative checks pass. The W427 0.01 Å
+probe predicts −9.06 target units but actually changes the target by +2.15;
+exact candidate score/gradient replay agrees. A private Cartesian receiving helper
+refuses the step and preserves the prior state. No candidate PDB is exported.
+[Actual score, chemical readback and illustration](topostitch-periodic.md#w428--measure-one-explicit-atomic-step-before-accepting-it).
+Next, only a predeclared smaller-step/backtracking test can establish useful finite
+descent; no such test has run. Keep original caps, actual score/gradient identity,
+both donor angles/attachments and all six boundaries. W426 stays FAILED, W425
+remains unchanged, and all native jobs are stopped. No public runtime change;
+S04–S06 remain partial.
 
 **W419 — a matched fixed-pose comparison now supports the bent seed.**
 Using identical 855-atom inventories and 1,412 working amplitudes, the W418 bend

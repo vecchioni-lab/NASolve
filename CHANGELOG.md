@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- Willow records one actually scored Cartesian recovery probe and its decrease
+  refusal, preserving the previous state and original limits. The private observation
+  helper does not change public refinement or enable automatic recovery.
+
 - Willow records an unscored feasible-direction check and the missing pure-atomic
   step adapter, distinguishing it from replay of an unavailable rejected vector.
   Original movement limits and the retained failed-trial history stay unchanged.

@@ -24563,3 +24563,86 @@ checkout remains the latest molecular context. Eight focused roadmap tests,
 16-job synchronization and `git diff --check` cover the documentation update.
 No full-suite or installation repeat; runtime and last full-tested revisions are
 unchanged. S04–S06 remain partial; density, central nick and adoption remain open.
+
+
+## W428 — measure one explicit atomic step before accepting it
+
+**6 December 2026; one actual native geometry observation, no trajectory.**
+W427 establishes a feasible negative-gradient probe but does not measure its
+finite target change. The next predeclared test scores that exact intended
+0.01 Å maximum-atom step in a fresh Phenix 2.2.1-6174 context. It starts from
+W426's retained full-precision accepted state; the missing failed L-BFGS direction
+is not reconstructed. Original mask, chemistry, source and both movement limits
+remain unchanged. Budget: 900 total evaluations, 300 seconds, one CPU; no
+optimizer calls, alternative candidates, backtracking or automatic retries.
+
+A small **private** pure-Cartesian `observe_step` helper uses the existing
+`CoordinateMask` owners and native derivative checker. It checks both original
+masks before scoring, repeats start/candidate target and complete ordered mobile
+gradient, and requires returned scored coordinates to equal the explicit pose.
+The sufficient-decrease prediction uses the starting gradient dotted with the
+**actual proposed displacement**, with Armijo coefficient 10⁻⁴. It neither clips
+a proposal nor evaluates one coordinate set while reporting another. It retains
+the start on a cap, replay or decrease refusal. The native caller still owns
+chemical identity, full periodic force accumulation, sugar-sign guards, process
+budgets and exact source/native restoration.
+
+Eight pure controls pass: measured decrease/replay, stage-cap refusal, a different
+original-reference cap, uphill direction, worse measured target, stale scored
+coordinates, incomplete gradient and changed replay gradient. These are local
+adapter checks, not a public API or general optimizer qualification. No installed
+mixed-motion contract is weakened or supplied an invented rigid component.
+
+Fresh starting coordinates, target and all 66 mobile derivatives reproduce the
+retained W426 state exactly. Every starting derivative passes finite differences
+at 10⁻⁴ and 10⁻⁵ Å. The explicit step prediction agrees with W427 within
+1.1×10⁻¹⁴ native units. Its actual measured change has the opposite sign:
+
+| Native geometry quantity | Value |
+| --- | ---: |
+| Starting target | 55,421.8751 |
+| Scored probe target | 55,424.0237 |
+| Predicted target change | −9.0567 |
+| Measured target change | +2.1486 |
+| Required sufficient-decrease change | ≤−0.000906 |
+
+Both actual candidate target/gradient evaluations agree exactly. The helper
+returns **NO_SUFFICIENT_DECREASE**, keeps the prior state and emits no candidate
+PDB. The candidate's full/rounded finite-difference endpoint audits are not run
+after this refusal; they remain prerequisites for a successfully received model.
+The starting derivative audit and exact candidate replay are not mislabelled as
+those unperformed checks. The bounded counter records 273 objective evaluations and 2.54 seconds; direct
+native setup/restoration kernel probes are outside that counter. Source bytes,
+native state and hooks restore exactly; the owned process is stopped.
+
+The independent readback uses the actual scored Cartesian coordinates and agrees
+with W427's geometric probe within 10⁻⁹. Donor angles are 110.09° and 126.85°;
+outer O3′–P is 1.646 Å. Attachments slightly shorten to 1.575 and 1.520 Å, while
+the outer bond and near-ideal donor angle worsen. The two moving exterior joins
+are 1.650 and 1.606 Å; the other four are unchanged. All 833 held coordinates and
+126 sugar signs survive. Maximum displacement is 1.91486 Å from the original
+bent start and 19.139 Å from the construction reference. Local feasibility and
+mixed chemical changes do not establish a lower complete geometry target.
+
+**Decision:** the pure atomic receiving boundary can now measure and refuse this
+explicit finite step. The result does not establish that every smaller step fails,
+that the gradient is wrong, or that the physical allowance/anchors are inadequate.
+A separately bounded shorter-step or backtracking test is the next meaningful
+question; no such test is run here. Any future helper must retain actual-step
+score/gradient consistency, original caps, finite chemical readback and the last
+accepted state. W426 remains FAILED; W425 remains the earlier usable review
+candidate. No automatic model selection or larger allowance follows.
+
+Illustration:
+`ScienceCheckouts:Linden/2026-12-06-periodic-context/explicit-step-score.html`,
+with editable `explicit-step-score.svg`, links to the earlier movement-limit
+figure and molecular viewer. Visual inspection and offline Chrome 158 verify the
+figure, links and 390-pixel layout. Earlier figures/models remain unchanged.
+Evidence: `NASolve:branch-artifacts/willow/w428-explicit-native-step/`, including
+frozen scope/preflight, native score/gradient records, actual-coordinate chemical
+readback, process stop and final manifest. Private `w428_step.py` and its eight
+controls are retained with exact hashes. No public runtime/schema change, native
+optimization, diffraction, density, central-nick or scientific-adoption claim.
+Eight focused roadmap tests, 16-job audit and `git diff --check` cover the docs.
+Runtime remains 267a246d, last full-tested Willow 42a0d43f; no installation/full
+suite repeat. S04–S06 remain partial.

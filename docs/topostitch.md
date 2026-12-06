@@ -921,14 +921,14 @@ usable parent, noisy/misleading density, a tempting low-R broken model, explicit
 opt-out, and interrupted/resumed bounded trials. W418/W419 supply a reference-
 guided construction/work-signal control, not this MR-driven inference proof.
 
-**Current experimental boundary (W421–W427):** native recovery can improve the
+**Current experimental boundary (W421–W428):** native recovery improves the
 reference-guided outer connection while bases stay fixed, but a longer trial
-reaches the unchanged movement guard before convergence. Saved arithmetic finds
-a small alternative direction inside both original caps; it has not been scored.
-The [atomic-versus-mixed step boundary](topostitch-periodic.md#w427--distinguish-a-feasible-alternative-from-a-replay-of-the-refused-step)
-identifies the next missing adapter without granting more movement or changing
-anchors. The failed trial, prior usable model and illustrated history remain
-available. The inference/density router remains planned.
+reaches the unchanged movement guard before convergence. A small alternative
+fits within both original caps; its actual native target increases and the private
+atomic receiver correctly refuses it. The [scored-step record](topostitch-periodic.md#w428--measure-one-explicit-atomic-step-before-accepting-it)
+keeps prediction, measured score and chemistry separate. A smaller-step search
+remains untested; no larger allowance or automatic adoption follows. The earlier
+models/viewers remain available, and the inference/density router remains planned.
 
 ## Four layers of representation
 
