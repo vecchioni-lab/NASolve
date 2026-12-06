@@ -556,6 +556,13 @@ report-only findings into unreviewed universal gates.
 
 ### Q06 — Qualify the actual refinement consumer
 
+**Morning, 7 December — native Phenix base-pair hydrogen bonds.** Compare the
+explicit pairing edit and native secondary-structure route at identical A6–F28
+coordinates, with a healthy A:T and G:C control. Measure active targets, sigmas,
+atom pairs, neighbouring steric contacts and forces before matched refinement.
+Preserve the same observations and Free-R flags. Compare both pair distances,
+local geometry and maps. [NARestraints comparison and patch criteria](https://github.com/vecchioni-lab/NARestraints/pull/9).
+
 The [next comparison](#the-next-small-steps) uses the completed C586–C589 observations. The dated entries below preserve the scope of individual controls. [PDU chemistry and cycle-by-cycle evidence](backbone-chemistry.md#when-the-b4-tip-left-the-ring-plane).
 
 #### Crystal phosphates after an asymmetric-unit recut
