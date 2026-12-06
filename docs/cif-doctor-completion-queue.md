@@ -1700,6 +1700,59 @@ phosphate groups were measured in their declared crystal images. The six old
 requires attention in both crystals. These are local review metrics alongside
 Rwork/Rfree. No checkpoint was promoted by an aggregate score.
 
+##### Why A6 and F28 came together in 5LNA
+
+**Measured 6 December 2026, Phenix 2.2.1-6174.** A6 is thymidine and F28 is
+adenine in the locked crystal. In the original all-DNA model, before adding
+any locks, the first diffraction refinement took O4–N6 from 2.825 to 2.078 Å.
+The geometry-only coordinate update gave 2.730 Å. The
+lowest-resolution quarter of the working reflections supplied about 93% of the
+initial inward diffraction force projected onto separation of the intact bases.
+Work-only omit maps support the paired region at 4.91 Å. The local correlation
+ordering of the two final models reversed when the omission covered both full
+residues instead of just their bases, under both tested phase sources. The
+data do not distinguish their atomic spacings.
+
+At the stronger nine-cycle return (1.962 Å), the active 2.80 ± 0.20 Å
+hydrogen-bond spring pushes outward. The same Phenix bond edit removes the
+direct O4–N6 steric term and two nearby steric terms. Holding the original
+diffraction weight and harmonic fixed, restoring those interactions moved
+O4–N6 to 2.597 Å in one coordinate update, compared with 1.973 Å under the
+original neighbour list. Removing only the harmonic on that list gave
+1.906 Å. All 79 ordinary covalent angles touching the compressed pair were
+within 1.78 native widths of their targets. The inter-base distance caught
+a problem the local covalent-angle screen passed. Removing the flanking F27
+and A5 sugar contacts together changed the original one-step return by just
+0.029 Å. The existing Q06 checks distinguish a bonded edit from adding a
+restraint while keeping the same nonbonded neighbours.
+
+Withholding only this one distance for three full cycles brought it to
+2.488 Å (ordinary control 2.018 Å). The other hydrogen bond in the pair
+opened by 0.222 Å. The largest change in the other 73 contacts was 0.012 Å.
+After restoring the ordinary width for three more cycles, O4–N6 was 2.308 Å versus 2.081 Å in the continuously restrained control, with Rwork/Rfree 0.2497/0.2622 and 0.2497/0.2632, respectively. A separate control placed
+the two base cores from the original pre-diffraction 3T17 input and relaxed
+the adjoining sugars. After six ordinary cycles its two contacts measured
+2.441/2.671 Å (matched preparation
+2.158/2.558 Å), with all five ASU locks
+and all 15 locks and 179 strand links in the expanded molecule. Review these
+models alongside local covalent
+angles, sugar/phosphate reference exceptions, other pair contacts and the
+original 120 free reflections. None was selected automatically.
+
+The site-labelled measurements, failed observer attempts and source-bound
+native observations are in
+`NASolve:branch-artifacts/cedar/2026-12-06-5lna-pair-forces/manifest.json`.
+The molecular overlays, maps and editable figures are in
+`ScienceCheckouts:Rowan/2026-12-06_cedar-pair-forces/index.html`.
+The 12 models contributed 900 remeasured ASU contacts. Wider use of a
+short-range contact treatment needs a matched control on healthy pairs.
+The native full steric term plus the ordinary spring already has an
+isolated minimum at 2.89 Å. The general pairing protocol remains under Q06.
+
+The three geometry-reader test files passed all 32 tests. The checkout's
+`methods.md` and `execution-summary.json` record the focused test command,
+the native settings and the identical-input retry of the timed-out control.
+
 The prior OneDep repairs started from placed, already modified coordinates. Birch separately tested a 5LNA search from the drawing, mutation card and ideal duplexes, including ordinary MR. [Design-first benchmark](https://github.com/vecchioni-lab/NASolve/blob/birch/docs/campaign-model-roadmap.md#design-first-triangle-search-bodies-and-the-locked-3t17-control).
 
 ### Q12 — Resolve catalogue mappings and maintain support coverage

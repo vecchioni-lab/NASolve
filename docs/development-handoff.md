@@ -8,7 +8,7 @@ claims.
 
 Queued 4 December for the FANA paper. Start the mixed FANA/DNA repairs from the existing placements and true experimental flags, with the known DNA metal-pair context protected. The drawing benchmark and unsolved all-FANA search can proceed independently on Birch. [Experimental FANA/DNA crystals](cif-doctor-completion-queue.md#experimental-fanadna-crystals)
 
-The measured 3T17 control now reaches both locked crystals through MR, Coot rethreading, protected recutting and matched Phenix refinement. The handoff includes a geometry-weight comparison and a ChimeraX view of the locked sugar at the former representation cut. Use the saved results before repeating a search or changing the constructor. [Measured 3T17 to locked DNA](cif-doctor-completion-queue.md#mutate-the-measured-3t17-parent-to-locked-dna)
+The measured 3T17 control now reaches both locked crystals through MR, Coot rethreading, protected recutting and matched Phenix refinement. The handoff includes a geometry-weight comparison and a ChimeraX view of the locked sugar at the former representation cut. The 5LNA A6–F28 study traces the initial compression to the first diffraction fit and its persistence to the steric contacts excluded by the pairing edit. [5LNA A6–F28 force and geometry checks](cif-doctor-completion-queue.md#why-a6-and-f28-came-together-in-5lna). [Measured 3T17 to locked DNA](cif-doctor-completion-queue.md#mutate-the-measured-3t17-parent-to-locked-dna)
 
 ## Where to resume
 

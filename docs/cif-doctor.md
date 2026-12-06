@@ -62,6 +62,11 @@ The printed proxy can describe a distant asymmetric-unit copy of the same atom.
 The [locked-DNA control](cif-doctor-completion-queue.md#mutate-the-measured-3t17-parent-to-locked-dna)
 used these measurements alongside the existing independent standard-DNA ranges.
 
+A short hydrogen bond can retain its correct native target and weight. In the
+5LNA crystal the explicit O4–N6 distance edit also changed which atom pairs
+received short-range repulsion. Checking both the active spring and the
+nonbonded neighbour list explained the persistent overlap. [5LNA A6–F28 force and geometry checks](cif-doctor-completion-queue.md#why-a6-and-f28-came-together-in-5lna).
+
 To see which dimensions moved toward or away from their targets, supply the
 starting PDB and its own matching GEO, or two explicit checkpoints from one run.
 
