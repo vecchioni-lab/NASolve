@@ -282,7 +282,8 @@
         "W408 isolates C1-only anchoring under matched recovery: the stretched pair responds, but sugar strain persists. Eight declared local stacks are typed separately from two crossovers, whose large frame turns are not stacking failures. Native work parks without an automatic mask/cap/recovery sweep.",
         "W409 binds the frozen locked assembly and installed motion owners; no finite motion authority. Corrected GUI boundary retains delivered child/history inspection and the open human interaction gate.",
         "W418 maps 3GBI\u21927R96 and retains an approximate 31.6 degree reference-guided full-ASU bend, its original exact-endpoint refusal, all 855 atoms/126 sugar hands, fixed image-contact measurements and a checked viewer. Chemistry/diffraction and central-nick phase remain open.",
-        "W420 binds a source-declared outer continuation to four paired residues and six exterior boundaries in the reference-guided target orbit; retains the central ring/all-open/three nick-phase hypotheses without chemical adoption."
+        "W420 binds a source-declared outer continuation to four paired residues and six exterior boundaries in the reference-guided target orbit; retains the central ring/all-open/three nick-phase hypotheses without chemical adoption.",
+        "W421\u2013W423 bind the outer periodic context to four agreeing native links and compare six-atom versus22-atom endpoint recovery with every base held. Sugar breathing improves the two exterior links; remaining local strain and finite-iteration limitations stay explicit."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -291,7 +292,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "Use W420 outer periodic context for a bounded existing-owner chemical feasibility preflight, retaining original 20 A source cap, explicit bend anchors and six adjoining boundaries. Source connection identity and reference-guided target image are a hypothesis, not experimental target chemistry. Keep central nick alternatives unresolved; ordinary transfer still requires a genuine parent and W338 unselected REVIEW child. No replacement by the continuous-two-strand receiver.",
+      "next_action": "Before another W423 trial, inspect saved endpoint gradients and allowed motions to distinguish remaining convergence from held-base/adjacent-context constraints. Retain W422 and W423 as same-source controls, original20A/stage2A caps, six exterior boundaries and126 sugar signs. No new trajectory until that question is discriminating. Central nick/target routing and density-guided proposals remain unqualified; ordinary transfer needs a genuine parent and W338 unselected REVIEW child.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -477,14 +478,17 @@
         "E_C1_ANCHOR_RELEASE_COMPARISON",
         "E_LOCKED_ASSEMBLY_MOTION_INTAKE",
         "E_3GBI_7R96_REFERENCE_BEND",
-        "E_PERIODIC_BEND_CONTEXT"
+        "E_PERIODIC_BEND_CONTEXT",
+        "E_OUTER_NATIVE_INPUT",
+        "E_OUTER_SIX_ATOM_RECOVERY",
+        "E_OUTER_SUGAR_RELEASE"
       ],
       "last_audit": {
         "date": "2026-12-06",
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
         "reviewer": "Linden",
-        "human_update": 420,
-        "scope": "Saved periodic context only; no chemistry, routing or milestone completion implied"
+        "human_update": 423,
+        "scope": "Matched geometry-only periodic recovery with original caps, native/state restoration and incomplete local chemistry; S04 remains partial"
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -15306,6 +15310,135 @@
           "size": 591
         }
       ]
+    },
+    "E_OUTER_NATIVE_INPUT": {
+      "kind": "Conditional periodic outer-junction chemistry",
+      "date": "2026-12-06",
+      "human_update": 421,
+      "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
+      "reference": "docs/topostitch-periodic.md#w421--qualify-one-outer-connection-without-closing-the-centre",
+      "result": "Full fixed-coordinate native inventory: four independent matching DT-to-DG links agree on all eight terms; no central or outer bond auto-created. Explicit target frame added without changing855 atom records; cell-free refusal preserved.",
+      "limitation": "Reference-guided diagnostic outer connection. No central nick/chemistry decision, density target, diffraction improvement, convergence or scientific adoption. Local strain remains; native runtime unchanged.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w421-outer-chemical-intake/scope.json",
+          "sha256": "1ccf20db691a1e75807d3f7c168d67da663c477292d0dca8a4c072c4018b374e",
+          "size": 3561
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w421-outer-chemical-intake/frame-transfer.json",
+          "sha256": "3c8526199b4e9c13782bc24ae09d140d424df9f8a3a25b6e777d16d5b2e7da63",
+          "size": 1826
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w421-outer-chemical-intake/refusal-controls.json",
+          "sha256": "5bcb1bee12a79526eab93c7342ce4baa130f487cf116bc870f5a9f5bd1bc6b3a",
+          "size": 256
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w421-outer-chemical-intake/capture.json",
+          "sha256": "416e222776df70a33fcaf11d4968a47ba4246fa50b8ac95b197948ac3eee34d6",
+          "size": 719
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w421-outer-chemical-intake/inspection-native.json",
+          "sha256": "622e335e5baf97a37273a699f90dd4f96fa848207a16b5cc3d0e2fe8a540f48b",
+          "size": 7227
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w421-outer-chemical-intake/review.json",
+          "sha256": "2dc88c6249542dab849412a571d3f5183d86954cf3f9862d186764fd7ea1399b",
+          "size": 9065
+        }
+      ]
+    },
+    "E_OUTER_SIX_ATOM_RECOVERY": {
+      "kind": "Conditional periodic outer-junction chemistry",
+      "date": "2026-12-06",
+      "human_update": 422,
+      "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
+      "reference": "docs/topostitch-periodic.md#w422--recover-an-outer-image-connection-with-six-atoms-movable",
+      "result": "One full-native geometry trial, six mobile/849 held, outer gap1.962 to1.667A and improved phosphate angles; C209 O5-C5 stretched to1.710A. All38 internal links and126 sugar signs preserved; 50iteration stop,282 evaluations, exact state/hooks restored.",
+      "limitation": "Reference-guided diagnostic outer connection. No central nick/chemistry decision, density target, diffraction improvement, convergence or scientific adoption. Local strain remains; native runtime unchanged.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w422-outer-recovery/scope.json",
+          "sha256": "3cedbe517eaf436efae409ee9ac354926bc44b461d0b693febce0b98452c13ca",
+          "size": 3996
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w422-outer-recovery/native-result.json",
+          "sha256": "f7c96274f97468d95aed81d2fc89a609d2bf0097f3fe5176ac8c0dd9ff4f2d4d",
+          "size": 326316
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w422-outer-recovery/review.json",
+          "sha256": "dac05eb336144719d47aec3b8200be96b785ca279d011bcef828633361185ddb",
+          "size": 96579
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w422-outer-recovery/stopped.json",
+          "sha256": "98997c3977192f3f65a4b4d54b8994fa2120aba92f907d3aad258de02628fa59",
+          "size": 74
+        }
+      ]
+    },
+    "E_OUTER_SUGAR_RELEASE": {
+      "kind": "Conditional periodic outer-junction chemistry",
+      "date": "2026-12-06",
+      "human_update": 423,
+      "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
+      "reference": "docs/topostitch-periodic.md#w423--allow-the-two-endpoint-sugars-to-relax-while-bases-stay-fixed",
+      "result": "Matched same-start native trial,22mobile/833held, all bases fixed. Outer1.638A; two exterior joins1.652/1.609A, all126 sugar signs. Remaining donor136.6degree sugar angle and1.550A glycosidic attachment. 50iteration stop,852evaluations, exact restoration; checked three-state viewer.",
+      "limitation": "Reference-guided diagnostic outer connection. No central nick/chemistry decision, density target, diffraction improvement, convergence or scientific adoption. Local strain remains; native runtime unchanged.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w423-sugar-release/scope.json",
+          "sha256": "b22ef4aa0cbcbccb82519fff74279f5c69c5a9a57a62e614a2f699ef2a842169",
+          "size": 3939
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w423-sugar-release/native-result.json",
+          "sha256": "26a8b46825e8be89ab54ef2553a342cb5cddbe346fa332798ed9ccb56e32329e",
+          "size": 480250
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w423-sugar-release/review.json",
+          "sha256": "14925373914ce4ea0d5a50f74857f53daf82e1fba9032cb78d290385aebde8df",
+          "size": 130708
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w423-sugar-release/stopped.json",
+          "sha256": "f050d119e08423bb3d9573c666a282da3cd761991f7e2f3ae064d78b1b78a7ed",
+          "size": 73
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w423-sugar-release/viewer-check.json",
+          "sha256": "fe6859e8efb8e1a2403da92322516f2e96a0be17b63e7035b24ecd98ea6fdae2",
+          "size": 608
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w423-sugar-release/report-check.json",
+          "sha256": "2de6667ce2dc82b74a95a2f08b71c59203edf3ab5bd86af4f300ff5e55bd5f1e",
+          "size": 342
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -15337,7 +15470,7 @@
         "S04",
         "S06"
       ],
-      "remaining": "W418 retains the approximate reference-guided bend and exact-endpoint refusal. W419 adds matched fixed-pose working-data support over rigid controls, with no held-out scoring and no highest-band improvement. Bind periodic adjoining context and nick/terminal authority, recover under the original cap, then compare ordinary data-guided trials with matched recovery and original Free R. Earlier reverse-direction basic-dataset controls remain separate."
+      "remaining": "W418/W419 give a reference-guided bend and fixed-pose work signal. W420 retains actual periodic context and central nick alternatives. W421\u2013W423 qualify and compare conditional outer chemical recovery, improving gap and exterior links with local sugar strain remaining. Resolve convergence/anchor question from saved states; no density-inferred bend, actual target-routing selection or ordinary diffraction recovery is established."
     },
     {
       "id": "B04",
@@ -15594,8 +15727,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 420,
-    "next": 421,
+    "current": 423,
+    "next": 424,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -17923,6 +18056,24 @@
       {
         "number": 420,
         "title": "Bind periodic neighbours without inventing a central nick",
+        "state": "RECORDED",
+        "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
+      },
+      {
+        "number": 421,
+        "title": "Qualify one outer connection without closing the centre",
+        "state": "RECORDED",
+        "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
+      },
+      {
+        "number": 422,
+        "title": "Recover the outer image connection with six moving atoms",
+        "state": "RECORDED",
+        "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
+      },
+      {
+        "number": 423,
+        "title": "Compare two released sugars while every base stays fixed",
         "state": "RECORDED",
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
       }

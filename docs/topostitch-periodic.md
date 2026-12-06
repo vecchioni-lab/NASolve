@@ -24130,3 +24130,148 @@ this documentation change. Exact commands/results are in `validation.json`.
 The last full-tested Willow revision remains
 `42a0d43f40ce24fef28c75f8625c34be8f08c5d4` (15,083 passed, 18 skipped, 330 subtests);
 Rowan's later combined rehearsal remains separate evidence.
+
+
+## W421 — qualify one outer connection without closing the centre
+
+**6 December 2026; one complete fixed-coordinate Phenix 2.2.1-6174 inventory.**
+W420 supplies the source-declared D108→C209 identity and the explicitly reference-
+guided target image. The registered reader correctly refuses the original W418
+cell-free diagnostic. A separate input adds the pinned 7R96 CRYST1 frame, with
+all 855 atom records byte-identical. This is an identity Cartesian transfer,
+not a new placement; the original source and first refusal remain intact.
+
+The existing identity-registration and continuation owners receive one diagnostic
+outer connection only. Its two endpoints are representation boundaries within
+this hypothesis. Central B119/B125 remain unknown and explicitly do-not-connect;
+central and competing-donor declarations refuse before native execution. This
+request is not evidence of experimental target connectivity or a new nick choice.
+
+The native inventory completes in 1.18 seconds, with full monomer definitions,
+source atom order and no coordinate optimisation. There are 38 ordinary native
+O3′–P links and no bond incident to either requested outer endpoint or the two
+unresolved central endpoints. Four ordinary DT→DG references agree:
+A109→A110, C212→C213, D103→D104 and D106→D107. The existing chemistry owner
+qualifies the complete bond, four angles and three torsions and writes the
+explicit image-bond request. Native source and frozen inputs are unchanged.
+`AGREEING_REFERENCES` qualifies chemical targets, not geometry or scientific adoption.
+
+Local evidence: `NASolve:branch-artifacts/willow/w421-outer-chemical-intake/`,
+including `frame-transfer.json`, both original and frame-bound registration inputs,
+`scope.json`, `refusal-controls.json`, `capture.json`, the complete native capture,
+`inspection-native.json`, `outer-bond.phil` and `review.json`. Reproduction owners
+are `w421_outer_request.py` and `w421_read_capture.py` in the usual ignored runner
+directory. The initial missing-openpyxl caller environment stopped before work;
+the established dependency path then allowed the actual cell-frame refusal and
+its explicit correction. No runtime, public API or restraint-policy edit occurred.
+
+## W422 — recover an outer image connection with six atoms movable
+
+**6 December 2026; one bounded geometry-only trial on the entire 855-atom model.**
+Reuse W235's existing `RegisteredPhosphateRuntime`, `CoordinateMask`,
+`run_native_masked_trial` and endpoint audit. The six variables are D108 O3′
+and C209 P/OP1/OP2/O5′/C5′. All 849 other atoms are held, including every base
+and sugar ring. Native Phenix owns the explicit image bond and its four second-
+shell exclusions; the runtime adds the four angles and three torsions from W421's
+four agreeing references. The full periodic native nonbonded/monomer manager
+remains active. No pair/stack term has a moving base atom in this scope.
+
+The stage limit is 2 Å per selected atom from the bent start, separately from
+W418's 20 Å limit against its original, unrounded proximal-three-pair-aligned
+source. Every evaluation checks both limits and three affected ordered volume
+signs. The run uses one CPU, 50 optimiser iterations, 180 optimiser-call and
+450 total-evaluation limits, and a 300-second owned-process timeout. It finishes
+at the iteration limit after 58 optimiser calls / 282 total evaluations and
+12.2 seconds; this is not convergence. Initial, full-precision and rounded
+endpoint derivative checks cover all 18 variables at 10⁻⁴ and 10⁻⁵ Å, with worst
+absolute error 6.92×10⁻⁵ against the existing 10⁻³ numerical bound.
+
+The outer image gap improves 1.962→1.667 Å and the four angles improve from
+149.7/160.9/61.2/91.0° to 129.5/117.7/103.5/104.9°. However, C209 O5′–C5′
+stretches 1.427→1.710 Å against its 1.418 Å native target; D108 C4′–C3′–O3′
+opens 110.1→131.6° against 109.7°. This is strain transfer into held attachments,
+not a healthy recovered junction. The full geometry target decreases
+58,250.5→56,068.9, which alone does not establish chemical success.
+
+All 38 internal O3′–P links, six exterior-context links, 849 held atom records,
+B/occupancy and 126 sugar handedness signs remain unchanged/preserved as
+applicable. Maximum selected movement is 0.998 Å; maximum displacement against
+the original source remains 19.139 Å. The source hierarchy, baseline target and
+runtime hooks are restored exactly. Original and written coordinates, source
+chemistry, all eight junction terms and every affected ordinary bond/angle are
+retained. No central image bond, diffraction calculation or scientific adoption.
+
+Evidence: `NASolve:branch-artifacts/willow/w422-outer-recovery/`; runners
+`w422_prepare.py`, `w422_launch.py`, `w422_native_outer.py`, `w422_readback.py`.
+The candidate hash is
+`2b933d947bb279fa7cdc059f6949d055c31b8bc3c07821e6930e49cb74987680`.
+Keep this six-atom control alongside the broader matched scope below.
+
+## W423 — allow the two endpoint sugars to relax while bases stay fixed
+
+**6 December 2026; one matched scope comparison, then stop.** Start again from
+exactly W421's frame-bound bent model, not W422's returned coordinates. Release
+22 sugar/backbone atoms in D108 and C209: P/OP1/OP2/O5′/C5′/C4′/O4′/C3′/O3′/C2′/C1′.
+The other 833 atoms, all bases and both paired neighbours stay fixed. Use the
+same native references, complete objective, 50-iteration / 180-call optimiser
+limits, 2 Å stage allowance and original 20 Å cap. Only the total-evaluation
+allowance increases to 1,100 to cover all 66 gradient variables at the same two
+finite-difference steps. Protect all 126 ordered sugar signs during this trial.
+
+| Measurement | Same bent start | Six atoms, W422 | Two sugars, W423 |
+| --- | ---: | ---: | ---: |
+| Outer image O3′–P, Å | 1.962 | 1.667 | 1.638 |
+| C3′–O3′–P, degrees | 149.7 | 129.5 | 128.8 |
+| O3′–P–O5′, degrees | 160.9 | 117.7 | 108.8 |
+| O3′–P–OP1 / OP2, degrees | 61.2 / 91.0 | 103.5 / 104.9 | 109.7 / 108.7 |
+| C209 O5′–C5′, Å | 1.427 | 1.710 | 1.593 |
+| D108 O3′–C3′–C2′, degrees | 110.7 | 123.2 | 136.6 |
+| C209→C210 exterior O3′–P, Å | 1.833 | 1.833 | 1.652 |
+| D107→D108 exterior O3′–P, Å | 1.640 | 1.640 | 1.609 |
+
+Sugar breathing helps the phosphate angles and both affected exterior joins.
+The other four exterior bonds stay fixed, including their existing strain.
+Thirty-six of the 38 internal links are unchanged; the two above improve.
+All 855 atom identities/thermal values, 833 held records and 126 sugar signs
+survive. Every base-pair/stack plane remains fixed; sugar positions may change,
+so this is not a claim that every sugar-based helix-frame metric is identical.
+Largest stage movement is 1.653 Å; original maximum remains 19.139 Å.
+
+The same initial native target, 58,250.5, becomes 55,626.7. The trial reaches
+50 iterations after 52 optimiser calls / 852 total evaluations, in 3.58 seconds.
+All three derivative audits pass (worst error 1.08×10⁻⁴, existing bound 10⁻³);
+exact baseline replay, native state and hook restoration pass. Independent
+Cartesian/matrix readback reproduces the selected image distances and angles;
+all affected ordinary terms use their actual source-native targets and widths.
+The source inputs and both stopped native processes are retained.
+
+**Limit and next question.** The 1.593 Å O5′–C5′ bond remains stretched. Donor
+O3′–C3′–C2′ reaches 136.6° against 109.4°, and C1′–N1 is 1.550 Å against 1.468 Å.
+The native objective has redistributed strain; neither trial establishes a
+healthy or converged junction. Before another run, inspect the saved endpoint
+forces and allowed motions to distinguish remaining iteration progress from a
+held-base or neighbour constraint. Do not infer physical impossibility from a
+50-iteration endpoint, silently widen the moving mask or substitute a lower
+total for good local geometry. No further native expansion is queued here.
+Density-led recovery, the actual central nick and ordinary-parent transfer remain
+open. These are conditional geometry controls, not diffraction or routing success.
+
+Evidence: `NASolve:branch-artifacts/willow/w423-sugar-release/`, with native result,
+written candidate, independent readback, original inputs, process-stop receipt
+and the paired W422 references. Runners `w423_prepare.py`, `w423_launch.py`,
+`w423_native_outer.py`, `w423_readback.py` reuse the existing owners; no installed
+runtime or API changes. The local manifest pins all method/output bytes.
+The compact illustrated report is
+`ScienceCheckouts:Linden/2026-12-06-periodic-context/outer-recovery.html`, with
+editable `outer-recovery.svg` and `open_outer_recovery.py`. It preserves W420's
+original context report. All seven molecular controls pass isolated ChimeraX
+1.12; three 2,565-atom image neighbourhoods each retain 114 displayed same-segment
+links. Offline Chrome 158 verifies links, SVG and 390-px layout without errors.
+The scientific figure is visually inspected. Scientific data remain local,
+excluded from Git; source-relative anchors/hashes are not a relocation claim.
+
+Focused documentation checks cover the eight existing roadmap cases, 16-job
+synchronisation and `git diff --check`. No new full suite or installation run:
+runtime is unchanged at 267a246d, last full-tested Willow remains 42a0d43f
+(15,083 passed, 18 skipped, 330 passing subtests). The separate combined rehearsal
+is already recorded. W421–W423 do not close S04–S06 or alter refinement defaults.

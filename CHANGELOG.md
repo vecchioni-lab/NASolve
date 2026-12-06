@@ -8,6 +8,12 @@ repository history.
 
 ## [Unreleased]
 
+- Willow records source-qualified outer image-junction recovery on the saved
+  reference-guided bend, comparing six connecting atoms with two released sugars.
+  Native controls, remaining strain, original movement limits and a checked
+  before/after viewer are retained. This is documentation/evidence only; no
+  runtime behavior, ordinary refinement default or scientific selection changes.
+
 - Willow records the periodic neighbouring-strand and unresolved-nick context of
   the reference-guided 3GBI-to-7R96 bend. The planned opt-in sticky-end router now
   explicitly includes lower-ranked alternatives, density-aware matched recovery,

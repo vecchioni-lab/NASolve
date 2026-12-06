@@ -894,8 +894,8 @@ a new GUI control, scanner, automatic bend or refinement policy today.
    necessary. Vary bend location/distribution only within the declared budget.
 4. If a route fails chemistry, connection, density or post-recovery fit checks,
    retain that failure and try the next lower-ranked eligible route. Do not keep
-   forcing the first guess, invent chemistry, delete atoms or widen the mask to
-   improve R values. Resume must not repeat already completed attempts.
+   forcing the first guess, invent chemistry, delete atoms or silently widen the mask to
+   improve R values. A justified wider window is a new bounded candidate. Resume must not repeat already completed attempts.
 5. Compare recovered siblings on sequence/content, physical connectivity, local
    geometry/stacking/packing, density support and matched diffraction statistics.
    Preserve ties and competing explanations. The original Free-R assignments
@@ -905,7 +905,9 @@ a new GUI control, scanner, automatic bend or refinement policy today.
    unmet contacts and alternatives available for review. “Best R” is among
    scientifically eligible, comparably refined siblings, not an empty/damaged
    model or proof that the route is correct. If none is usable, retain the original
-   usable parent. The exact ranking/tie policy still needs qualification; there is
+   usable parent. Usable need not mean ideal geometry: a chemically consistent,
+   refinable strained model can remain a review candidate with its residuals
+   visible. The exact ranking/tie policy still needs qualification; there is
    no new universal numerical cutoff or automatic topology acceptance.
 7. Use the existing unselected REVIEW-child and Campaign desk paths. Selecting
    the best numerical candidate is separate from claiming that the crystal is
@@ -918,6 +920,14 @@ candidate, an indistinguishable pair of schemes, no viable route with a preserve
 usable parent, noisy/misleading density, a tempting low-R broken model, explicit
 opt-out, and interrupted/resumed bounded trials. W418/W419 supply a reference-
 guided construction/work-signal control, not this MR-driven inference proof.
+
+**Current experimental boundary (W421–W423):** the reference-guided outer image
+connection can enter the existing native chemical owner. A matched two-sugar
+release improves its gap and adjoining links while every base is held, but local
+sugar strain remains after 50 iterations. This is useful intermediate construction,
+not an implemented inference/density router or finished chemistry. The
+[matched controls and viewer](topostitch-periodic.md#w423--allow-the-two-endpoint-sugars-to-relax-while-bases-stay-fixed)
+retain the restrictive six-atom trial and the broader endpoint scope together.
 
 ## Four layers of representation
 

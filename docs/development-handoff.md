@@ -61,18 +61,20 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W420 — periodic neighbours are explicit; the central nick is not.**
-The unchanged bent seed's outer image gap is 1.96 Å, with four paired residues
-and six exterior boundaries identified independently of the central nick phase.
-Its phosphate angles still need recovery. Closing every central repeat produces
-a 21-nt ring; all three one-nick alternatives and the all-open alternative remain
-visible in the checked viewer. No physical nick or new bond is selected.
-[W420 methods and illustrated context](topostitch-periodic.md#w420--bind-periodic-neighbours-without-inventing-a-central-nick).
-Next qualify a bounded outer-junction chemical feasibility request through the
-existing native owner, preserving the original 20 Å cap and explicit bend anchors.
-No native job is running. The planned router now explicitly tries lower-ranked
-eligible schemes, uses density and matched recovery, and returns a flagged best
-usable result if none connects. Runtime stays 267a246d; S02–S08 are not closed.
+**W423 — two endpoint sugars can relax while the bent base arrangement stays fixed.**
+The conditional outer image gap improves 1.962→1.638 Å; the two affected exterior
+links improve 1.833→1.652 and 1.640→1.609 Å. All 855 atoms, 833 held records and 126
+sugar signs survive. W422's six-atom control remains visible: its 1.710 Å O5′–C5′
+bond reduces to 1.593 Å when sugars move, but donor sugar/glycosidic strain remains.
+Both matched native trials stop at 50 iterations, not convergence; source/state/hooks
+restore exactly. Native jobs are stopped. Runtime remains 267a246d.
+[Methods and three-state viewer](topostitch-periodic.md#w423--allow-the-two-endpoint-sugars-to-relax-while-bases-stay-fixed).
+Next inspect the saved endpoint forces and allowed motions before deciding whether
+more iterations or a different anchor/context is warranted. No automatic mask
+expansion, central bond or scientific adoption. W421 qualifies four independent
+native references; W420 preserves the central ring/all-open/three nick hypotheses.
+The planned opt-in router retains lower-ranked alternatives, density and matched
+recovery, and an unresolved best-usable-result fallback. S04–S06 remain partial.
 
 **W419 — a matched fixed-pose comparison now supports the bent seed.**
 Using identical 855-atom inventories and 1,412 working amplitudes, the W418 bend
