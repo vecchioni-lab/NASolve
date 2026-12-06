@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- Willow records an unscored feasible-direction check and the missing pure-atomic
+  step adapter, distinguishing it from replay of an unavailable rejected vector.
+  Original movement limits and the retained failed-trial history stay unchanged.
+
 - Willow records a predeclared longer junction recovery that stops at its original
   movement guard, preserving the last accepted state and prior model. Chemistry
   and numerical stopping remain separate; runtime and refinement defaults are unchanged.

@@ -285,7 +285,8 @@
         "W420 binds a source-declared outer continuation to four paired residues and six exterior boundaries in the reference-guided target orbit; retains the central ring/all-open/three nick-phase hypotheses without chemical adoption.",
         "W421\u2013W423 bind the outer periodic context to four agreeing native links and compare six-atom versus22-atom endpoint recovery with every base held. Sugar breathing improves the two exterior links; remaining local strain and finite-iteration limitations stay explicit.",
         "W424/W425 show available saved-force descent and finite recovery after a same-mask restart: one donor angle and both attachments improve, neighbouring donor angle worsens. Original movement references, all held bases and native state remain protected; not converged chemistry.",
-        "W426 uses one declared longer same-mask recovery. It reaches an unscored 2.033 \u00c5 OP2 proposal against the unchanged 2 \u00c5 cap after 61 accepted steps. The retained state brings one donor angle to 109.8 degrees but leaves the neighbouring angle and attachments strained. This is a guard-limited refusal with a checked last accepted state, not convergence or adoption."
+        "W426 uses one declared longer same-mask recovery. It reaches an unscored 2.033 \u00c5 OP2 proposal against the unchanged 2 \u00c5 cap after 61 accepted steps. The retained state brings one donor angle to 109.8 degrees but leaves the neighbouring angle and attachments strained. This is a guard-limited refusal with a checked last accepted state, not convergence or adoption.",
+        "W427 finds a small unscored negative-gradient move feasible within both original caps, but does not reconstruct the unavailable W426 rejected vector. The prior mixed rigid/flexible step helper refuses the pure Cartesian mask; a native atomic feasible-step adapter is a real integration gap. No native score, coordinate export or cap relaxation."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -294,7 +295,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "Review existing exact-radius/feasible-step and retained-state owners for a bounded atomic line-search policy before another native trajectory. W426 demonstrates an overlong proposal, not absence of a useful shorter step or an inadequate physical allowance. Preserve the original caps, W425 fallback, both donor-angle/attachment and six-boundary readouts, and actual scored-coordinate/gradient binding. No automatic cap expansion, mask release or adoption.",
+      "next_action": "Qualify a pure-Cartesian feasible-step/native adapter using existing mask and retained-state owners. Keep original cap origins, complete actual scored-coordinate/gradient binding, finite chemical readback and actual-step decrease. Do not invent rigid parts, silently clip objectives or widen physical allowance. Exact rejected-direction replay additionally needs an explicitly retained vector; W426 stores only its hash. W425 remains fallback; no new long native run before this interface decision.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -486,14 +487,15 @@
         "E_OUTER_SUGAR_RELEASE",
         "E_OUTER_SAVED_FORCE_READBACK",
         "E_OUTER_SAME_MASK_RESTART",
-        "E_OUTER_BOUNDED_RECOVERY_STOP"
+        "E_OUTER_BOUNDED_RECOVERY_STOP",
+        "E_OUTER_FEASIBLE_DIRECTION_BOUNDARY"
       ],
       "last_audit": {
         "date": "2026-12-06",
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
         "reviewer": "Linden",
-        "human_update": 426,
-        "scope": "One predeclared same-mask run reaches the original motion guard; failure and last accepted coordinates preserved"
+        "human_update": 427,
+        "scope": "Saved-gradient feasibility and precise atomic-versus-mixed-driver integration boundary"
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -15573,6 +15575,41 @@
           "size": 350
         }
       ]
+    },
+    "E_OUTER_FEASIBLE_DIRECTION_BOUNDARY": {
+      "kind": "Saved-gradient feasibility and atomic-adapter boundary",
+      "date": "2026-12-06",
+      "human_update": 427,
+      "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
+      "reference": "docs/topostitch-periodic.md#w427--distinguish-a-feasible-alternative-from-a-replay-of-the-refused-step",
+      "result": "Exact failed L-BFGS direction is unavailable: receipt retains hash and first violation only. A separately declared negative-gradient 0.01 \u00c5 probe passes both original caps and all hands, reducing maximum motion 1.91548\u21921.91486 \u00c5; local geometry trades off. Existing mixed-motion helper refuses pure Cartesian scope as designed.",
+      "limitation": "Zero native calls; predicted decrease is not measured. No shortened replay, scored improvement, chemistry acceptance or extra movement authority. Atomic-compatible feasible-step/native adapter remains unqualified.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w427-saved-feasible-direction/criteria.json",
+          "sha256": "348bc159a85841a2e480f362241c6705d526c04631385aa2396c0d203a0a6961",
+          "size": 3124
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w427-saved-feasible-direction/caller-correction.json",
+          "sha256": "efd5612fc9f54484b7fef98665026726c4bee0b8037ff5c5ab37d04be18a3348",
+          "size": 457
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w427-saved-feasible-direction/analysis.json",
+          "sha256": "5127abe809d406c1eae47796892a11272e97d38b7b3b937ad2bf8beeb8be7bac",
+          "size": 7435
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w427-saved-feasible-direction/owner-contract.json",
+          "sha256": "0a166f759cc03deeeb807177bec662a99aa2a5efbbfe88a7755346c6031ef9f9",
+          "size": 345
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -15861,8 +15898,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 426,
-    "next": 427,
+    "current": 427,
+    "next": 428,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -18226,6 +18263,12 @@
       {
         "number": 426,
         "title": "Reach and preserve the actual same-mask recovery limit",
+        "state": "RECORDED",
+        "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
+      },
+      {
+        "number": 427,
+        "title": "Separate an unscored feasible direction from the refused search step",
         "state": "RECORDED",
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
       }

@@ -61,18 +61,17 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W426 — longer recovery reaches the movement guard, not convergence.**
-One predeclared 500-step run stops after 61 accepted steps: C209 OP2 proposes
-2.033 Å against the unchanged 2 Å original-source cap. The last accepted state
-passes derivative replay and brings the donor angle to 109.8°, but its neighbour
-remains 127.2° and attachments remain strained. W425 stays unchanged; no candidate
-PDB is exported. Native jobs are stopped; runtime remains 267a246d.
-[Methods, trajectory and retained-state limits](topostitch-periodic.md#w426--let-a-declared-recovery-budget-reach-its-actual-stopping-boundary).
-Next review the existing feasible-step owners for this atomic consumer before
-another native run: an overlong proposal does not establish an inadequate cap or
-anchor obstruction. Preserve both original limits, exact score/gradient binding,
-last usable state and the two-angle/six-boundary readback. S04–S06 remain partial;
-central nick, density-guided routing and ordinary-parent adoption remain open.
+**W427 — there is room for a small alternative, but no atomic step adapter yet.**
+The exact W426 rejected L-BFGS vector is unavailable: its receipt stores a hash and
+first violation only. A separately declared negative-gradient 0.01 Å probe stays
+inside both original caps and preserves all held sites/hands; geometry trades off
+and the predicted decrease is unscored. The existing mixed rigid/flexible helper
+refuses this pure Cartesian mask as designed.
+[Saved arithmetic and precise next dependency](topostitch-periodic.md#w427--distinguish-a-feasible-alternative-from-a-replay-of-the-refused-step).
+Next qualify an atomic feasible-step/native adapter with actual scored coordinates,
+full gradients, both cap origins and last-state retention. No fabricated rigid
+parts, implicit clipping or automatic cap expansion. W426 stays FAILED; W425
+remains unchanged. No new native job or coordinate export; S04–S06 stay partial.
 
 **W419 — a matched fixed-pose comparison now supports the bent seed.**
 Using identical 855-atom inventories and 1,412 working amplitudes, the W418 bend

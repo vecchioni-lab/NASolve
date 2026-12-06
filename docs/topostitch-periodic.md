@@ -24484,3 +24484,82 @@ remains 267a246d and no installation or full-suite repeat is warranted. Last
 full-tested Willow remains 42a0d43f (15,083 passed, 18 skipped, 330 subtests).
 S04–S06 remain partial. No density, diffraction, central-nick, automatic routing
 or ordinary-refinement adoption claim follows.
+
+
+## W427 — distinguish a feasible alternative from a replay of the refused step
+
+**6 December 2026; saved-state arithmetic and interface review only.** W426's
+failed-proposal observer intentionally stores a digest, mask identity and first
+violating atom/radius, not the full 66 proposed displacements. Consequently the
+exact refused L-BFGS direction cannot be reconstructed or shortened from that
+receipt. Its earlier failure remains intact. The full gradient at the retained
+accepted point *is* authenticated and available, permitting a separately declared
+alternative-direction calculation. No fresh native score is taken.
+
+Prior review checks the original W344 restoration/backtracking helper against its
+frozen criteria and reads the current `PartitionedMotion`, `CoordinateMask` and
+atomic driver. W344's `Domain`/`take_step` operates on mixed rigid and flexible
+parameters; `PartitionedMotion` requires both kinds. A pure Cartesian mask is
+refused as designed. Inventing a rigid part to pass that constructor would change
+the physical motion. The atomic driver's callback stops on the cap error and
+cannot return a shortened version of that proposal. Neither existing contract
+supplies a ready atomic bound-aware line search without an explicit adapter.
+
+The predeclared diagnostic uses the negative retained gradient, scaled so its
+largest atom speed is one Å per unit step. This is **not** the unavailable failed
+L-BFGS direction. Every moving atom's intersection with the original 2 Å sphere
+and every atom's intersection with the original 20 Å construction sphere are
+calculated analytically. Axial, tangential, zero-direction and outside-source
+controls check the formula. Independent bisection with the maintained
+`CoordinateMask` guards agrees with the first radial exit within 10⁻¹⁰ in step
+units; immediately below passes and immediately above refuses. The first exit
+is C209 OP2 at a step parameter of 1.6972. That is a radius calculation only,
+not a chemically qualified 1.7 Å move; handedness and chemistry are assessed
+only at the tiny probes below.
+
+A maximum-atom probe of min(0.01 Å, half that exit) and its half-step pass both
+original caps, keep 833 held coordinates exact and retain all 126 sugar signs.
+The first caller refused NumPy scalar types before direction arithmetic; the
+retained v2 adapter converts them to Python floats without changing the frozen
+criteria or numerical values. Both method hashes and that refusal remain local.
+
+| Full-precision geometric readout | W426 retained state | Unscored 0.01 Å probe |
+| --- | ---: | ---: |
+| Maximum motion from original bent source, Å | 1.91548 | 1.91486 |
+| Donor O3′–C3′–C2′, degrees | 109.819 | 110.091 |
+| Donor C4′–C3′–O3′, degrees | 127.180 | 126.846 |
+| Outer image O3′–P, Å | 1.63871 | 1.64636 |
+| C209 O5′–C5′, Å | 1.57601 | 1.57548 |
+| D108 C1′–N1, Å | 1.52074 | 1.52027 |
+| C209→C210 exterior join, Å | 1.65403 | 1.64986 |
+| D107→D108 exterior join, Å | 1.60547 | 1.60603 |
+
+The other four exterior joins are held at their original values. The construction
+maximum remains 19.139 Å. Extra digits in this small arithmetic comparison expose
+the probe's scale; they are not crystallographic accuracy. The saved-gradient
+prediction is a native-target change of −9.06 for the 0.01 Å probe; **the actual
+native change is unknown**. One donor angle and the outer bond move away from
+their ideals while the other angle and attachments improve. Finite radial and
+handedness feasibility plus predicted descent is not chemical or score acceptance.
+
+**Next dependency:** an atomic-compatible feasible-step/native adapter, using the
+existing original-frame mask and retained-state contracts, rather than additional
+movement authority or another unchanged long run. Its acceptance scope must bind
+the proposed and actually scored coordinates and complete ordered gradient, test
+sufficient decrease on the actual feasible step, preserve both original limits,
+stop with the last accepted state intact, and read both donor angles, attachments
+and all six boundaries. Do not silently clip inside the objective while returning
+gradients for another point. If the exact rejected search direction is to be
+replayed, a future observation must explicitly retain its full vector; a hash is
+not a reversible coordinate record. Existing W344/W359–W367 principles are prior
+work, not qualification of that missing atomic adapter.
+
+Evidence: `NASolve:branch-artifacts/willow/w427-saved-feasible-direction/`, with
+frozen criteria, caller correction, `analysis.json`, and an actual existing-owner
+pure-Cartesian refusal in `owner-contract.json`. Source helpers and runtime bytes
+are pinned. No native calls, new model files, public API or schema changes occur.
+W426 stays FAILED, W425 remains the usable prior candidate, and the W426 illustrated
+checkout remains the latest molecular context. Eight focused roadmap tests,
+16-job synchronization and `git diff --check` cover the documentation update.
+No full-suite or installation repeat; runtime and last full-tested revisions are
+unchanged. S04–S06 remain partial; density, central nick and adoption remain open.
