@@ -287,7 +287,8 @@
         "W424/W425 show available saved-force descent and finite recovery after a same-mask restart: one donor angle and both attachments improve, neighbouring donor angle worsens. Original movement references, all held bases and native state remain protected; not converged chemistry.",
         "W426 uses one declared longer same-mask recovery. It reaches an unscored 2.033 \u00c5 OP2 proposal against the unchanged 2 \u00c5 cap after 61 accepted steps. The retained state brings one donor angle to 109.8 degrees but leaves the neighbouring angle and attachments strained. This is a guard-limited refusal with a checked last accepted state, not convergence or adoption.",
         "W427 finds a small unscored negative-gradient move feasible within both original caps, but does not reconstruct the unavailable W426 rejected vector. The prior mixed rigid/flexible step helper refuses the pure Cartesian mask; a native atomic feasible-step adapter is a real integration gap. No native score, coordinate export or cap relaxation.",
-        "W428 qualifies a private explicit atomic receiving helper on eight controls and one native observation. The feasible 0.01 \u00c5 probe increases the actual target by 2.15 despite a predicted decrease of 9.06; it is refused, no model exported, and both original caps/prior states survive. This is not a line search or installed optimizer."
+        "W428 qualifies a private explicit atomic receiving helper on eight controls and one native observation. The feasible 0.01 \u00c5 probe increases the actual target by 2.15 despite a predicted decrease of 9.06; it is refused, no model exported, and both original caps/prior states survive. This is not a line search or installed optimizer.",
+        "W429 accepts the first predeclared half-step under unchanged caps: actual target decreases 1.72, all three derivative audits pass and written target also improves. The remainder scales approximately quadratically against W428. Only one local step is established; chemistry remains strained and the review PDB is unselected."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -296,7 +297,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "If justified, predeclare a bounded smaller-step/backtracking observation using the private W428 atomic receiver and current saved gradient. Measure actual targets before acceptance, then require endpoint derivative/chemical checks; retain original caps and last state. Do not repeat the same 0.01 \u00c5 proposal, widen movement allowance or reinterpret W426 as converged. Public promotion needs a concrete consumer and focused interface qualification.",
+      "next_action": "Qualify bounded atomic step selection and repeated last-accepted retention for a concrete consumer before public promotion or sustained native recovery. Reuse W426/W428 refusals and W429 accepted half-step without rerunning them; preserve both original limits, actual full/written score identity, finite chemistry and separate scientific adoption. Do not infer convergence or density support from one locally accepted step.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -490,14 +491,15 @@
         "E_OUTER_SAME_MASK_RESTART",
         "E_OUTER_BOUNDED_RECOVERY_STOP",
         "E_OUTER_FEASIBLE_DIRECTION_BOUNDARY",
-        "E_OUTER_EXPLICIT_NATIVE_STEP"
+        "E_OUTER_EXPLICIT_NATIVE_STEP",
+        "E_OUTER_BACKTRACKED_NATIVE_STEP"
       ],
       "last_audit": {
         "date": "2026-12-06",
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
         "reviewer": "Linden",
-        "human_update": 428,
-        "scope": "One actually scored Cartesian step refuses decrease; last-state retention and chemical readback qualified privately"
+        "human_update": 429,
+        "scope": "One frozen backtracking ladder stops at its first actual decrease; original caps and finite chemistry preserved"
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -15659,6 +15661,53 @@
           "size": 364
         }
       ]
+    },
+    "E_OUTER_BACKTRACKED_NATIVE_STEP": {
+      "kind": "Bounded native half-step comparison",
+      "date": "2026-12-06",
+      "human_update": 429,
+      "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
+      "reference": "docs/topostitch-periodic.md#w429--the-first-shorter-step-restores-actual-native-decrease",
+      "result": "First declared 0.005 \u00c5 step decreases native target by 1.7237 versus predicted 4.5284 decrease; stops before other sizes. Linearization remainder is 0.250294 of W428 at twice the step, consistent with local curvature. All three derivative audits and full/written finite chemistry pass; original caps and prior refusals retained.",
+      "limitation": "One locally accepted step, not sustained recovery, healthy geometry, convergence or public optimizer qualification. Written review PDB remains unselected; no diffraction, density, central nick or adoption.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w429-bounded-backtracking/scope.json",
+          "sha256": "d97029c6369d0deda45c94d9b49c57624bfb8450772e4f6cda230a26ed47b4a6",
+          "size": 16313
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w429-bounded-backtracking/native-result.json",
+          "sha256": "943b3e92f1bbdebd2e83e6627a404175627c6f6daf0a624b285edfc1125d2a08",
+          "size": 627890
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w429-bounded-backtracking/review.json",
+          "sha256": "f7bb9ba34e9f8dca5915af7f8c78ee1e06010cb14b802c8cc1bab1f0b60de58d",
+          "size": 41653
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w429-bounded-backtracking/outer-geometry-candidate.pdb",
+          "sha256": "1b43a94ebc7f39e96fa4b7e41b5e1dbc8821979d15535b8eb6ca01528af2776e",
+          "size": 69631
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w429-bounded-backtracking/stopped.json",
+          "sha256": "88a2cc1a8dc1e2828cb9699123f0c30cf3e0e4ad341b91848d78fb205e55b22f",
+          "size": 74
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w429-bounded-backtracking/report-check.json",
+          "sha256": "84947bb98038d1e8d1f137a4f634767a2d3ddea2641a678da3fe70096f84d57b",
+          "size": 463
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -15947,8 +15996,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 428,
-    "next": 429,
+    "current": 429,
+    "next": 430,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -18324,6 +18373,12 @@
       {
         "number": 428,
         "title": "Score and refuse one explicit pure-Cartesian step",
+        "state": "RECORDED",
+        "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
+      },
+      {
+        "number": 429,
+        "title": "Accept the first predeclared shorter atomic step",
         "state": "RECORDED",
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
       }

@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- Willow records a predeclared half-step that achieves measured native decrease
+  after the larger step was refused. Original limits, derivative audits, residual
+  strain and unselected review status remain explicit; public refinement is unchanged.
+
 - Willow records one actually scored Cartesian recovery probe and its decrease
   refusal, preserving the previous state and original limits. The private observation
   helper does not change public refinement or enable automatic recovery.

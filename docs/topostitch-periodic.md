@@ -24646,3 +24646,89 @@ optimization, diffraction, density, central-nick or scientific-adoption claim.
 Eight focused roadmap tests, 16-job audit and `git diff --check` cover the docs.
 Runtime remains 267a246d, last full-tested Willow 42a0d43f; no installation/full
 suite repeat. S04–S06 remain partial.
+
+
+## W429 — the first shorter step restores actual native decrease
+
+**6 December 2026; one bounded backtracking comparison, then park.** W428
+measures a feasible but uphill 0.01 Å step. The starting derivatives already pass;
+a short, fixed ladder can distinguish finite local curvature from a failed
+first-order calculation without changing the physical allowance. Before running,
+the maximum-atom step sizes are frozen at **0.005, 0.0025, 0.00125 and 0.000625 Å**.
+Every proposal starts from the same retained W426 state along the same saved
+negative gradient. Only `NO_SUFFICIENT_DECREASE` may advance to the next size;
+any cap, sugar-sign, replay or derivative failure stops. Stop at the first measured
+decrease followed by complete derivative and finite-chemistry readback. No
+iterative advance from that point, widened mask, changed cap or extra candidate.
+
+The unchanged private W428 `observe_step` helper and installed native owners are
+reused. Source, atom order, terms and both original references are pinned; native
+image terms explicitly equal W428's. Budget remains 900 counted objective calls,
+300 seconds and one CPU, without an optimizer. The first **0.005 Å** step passes,
+so the remaining three sizes are not evaluated.
+
+| Comparison from the identical start | W428: 0.01 Å | W429: 0.005 Å |
+| --- | ---: | ---: |
+| Predicted target change | −9.0567 | −4.5284 |
+| Actual full-precision target change | +2.1486 | −1.7237 |
+| Actual change minus linear prediction | 11.2053 | 2.8046 |
+| Sufficient decrease | Refused | Pass |
+
+The half-step's linearization remainder is **0.250294** of the full-step remainder.
+Together with the derivative audits, this is consistent with strong local
+curvature making the longer linear step unsuitable. It does not isolate the force
+component responsible, establish an exact Hessian, or prove behavior at other
+sizes or structures. Native target at the accepted point is 55,420.1513 versus
+55,421.8751 at the common start. Actual-step Armijo requires a change no greater
+than −0.0004528, which passes. Exact starting and candidate score/gradient replays
+agree. All three 66-variable derivative audits pass; their worst absolute error
+is 6.61×10⁻⁵ against the unchanged 10⁻³ bound. The written PDB's separately measured
+target also decreases, by 1.7775. Full precision and written scores are retained
+separately rather than transferred across rounding.
+
+| Full-precision chemistry | Retained start | Accepted half-step |
+| --- | ---: | ---: |
+| Donor O3′–C3′–C2′, degrees | 109.819 | 109.955 |
+| Donor C4′–C3′–O3′, degrees | 127.180 | 127.014 |
+| Outer image O3′–P, Å | 1.63871 | 1.64253 |
+| C209 O5′–C5′, Å | 1.57601 | 1.57574 |
+| D108 C1′–N1, Å | 1.52074 | 1.52051 |
+| C209→C210 exterior join, Å | 1.65403 | 1.65195 |
+| D107→D108 exterior join, Å | 1.60547 | 1.60575 |
+
+All six exterior boundaries are read; the other four are held unchanged, including
+inherited short bonds. All 855 written atom identities/thermal metadata, 833 held
+records and 126 sugar signs survive. Every applicable ordinary bond/angle readout
+is finite and bond lengths positive. These are finite chemical checks, not a new
+healthy-geometry threshold: the neighbouring donor angle and attachments remain
+strained, and some individual terms worsen slightly. Maximum motion is 1.91517 Å
+from the original bent source and 19.139 Å from the construction reference; both
+original caps are unchanged. Extra digits expose the tiny step, not structural
+accuracy. The output is an **unselected experimental review PDB**, not an ordinary
+checkpoint or a scientifically adopted repaired model.
+
+The native process finishes in 15.39 seconds with 805 counted objective calls;
+direct setup/restoration probes are outside that counter. Source/native state
+and hooks restore exactly and the process is stopped. W426 stays FAILED, W428
+stays refused, W425 remains preserved, and no additional native work follows.
+
+**Next gate:** qualify bounded step selection and repeated last-state retention
+for a concrete atomic consumer before generalizing or promoting the private
+adapter. A single locally accepted step does not establish sustained recovery,
+convergence, healthy endpoint geometry or diffraction support. Keep numerical
+decrease, finite chemistry and scientific adoption separate. Do not rerun the
+same two sizes or widen the allowance merely to create another result.
+
+Illustration:
+`ScienceCheckouts:Linden/2026-12-06-periodic-context/shorter-step.html`, editable
+`shorter-step.svg`, and a link to the local review PDB. The earlier molecular
+viewer and full-step refusal remain linked and unchanged. The figure is visually
+inspected; offline Chrome 158 verifies its SVG, model/local links and 390-pixel
+layout. Evidence: `NASolve:branch-artifacts/willow/w429-bounded-backtracking/`,
+with frozen ladder/scope, native records, written model, independent chemistry,
+process stop and final manifest. The W428 helper and eight control results are
+reused unchanged, not rerun. Eight focused roadmap tests, 16-job synchronization
+and `git diff --check` cover the documentation-only change. Runtime remains
+267a246d and last full-tested Willow remains 42a0d43f; no installation/full-suite
+repeat. S04–S06 stay partial. No density, diffraction, R-value, central-nick or
+automatic routing/adoption claim follows.
