@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "topostitch-development-roadmap",
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
   "audited_code_commit": "fb4dc9814a480748c98b50ad75232962e374db24",
@@ -167,7 +167,8 @@
       "acceptance": [
         "Reuse NARestraints geometric seeds and weak-pair run rescue through logical routes; preserve alternatives, gaps, missing coverage and explicit do-not-connect declarations.",
         "Validate intact and mangled models, repeated/single-base overhangs and false neighbors; a guessed pair list cannot silently become complete topology.",
-        "Classify designed blunts from construct intent and observed coverage; allow one supported stacking pair and same-polarity contact without inferring covalent continuation."
+        "Classify designed blunts from construct intent and observed coverage; allow one supported stacking pair and same-polarity contact without inferring covalent continuation.",
+        "Opt-in Find and repair sticky ends starts from MR/initial-refinement and bounded design/sequence evidence, not deposited target endpoints; keep candidate registers, physical nicks, noncovalent association and explicit opt-out distinct."
       ],
       "next_action": "Build a bounded evidence adapter after the explicit-placement physics is qualified; do not reimplement the guesser.",
       "evidence": [
@@ -199,11 +200,13 @@
         "W47 binds exact forward/reciprocal incidence to fresh selected source/transformed atom audits. Periodic fitting requires one partner in that scope; screw/centering/translation and ambiguity controls pass. Complete molecular/global identity remains open.",
         "W177 records newly explicit investigator intent for FT B7 O3-prime to B1 P symmetry continuation. The current directed target-P operator is coordinate-derived -x+y,-x,z, reciprocal to the P-fixed view; C/D crossover remains tentative. No geometry, native angle/exclusion or molecular assignment qualification; D1 terminal intent is unchanged.",
         "W178 records investigator confirmation of FT C/D crossover conditional on A21, verified by Hazel in the exact current/PostMR/MR models. Both B7-to-B1 and C/D topology are now declared; residue/image realization remains source-derived and native-unqualified. New v2 intent supersedes prior tentativeness without rewriting historical receipts.",
-        "W321 combines selected-end atom-orbit evidence and reciprocal incidence across one explicit multi-edge proposal. It detects cross-edge aliases without merging identities or accepting a connection; the no-connection alternative and uncertainty remain explicit."
+        "W321 combines selected-end atom-orbit evidence and reciprocal incidence across one explicit multi-edge proposal. It detects cross-edge aliases without merging identities or accepting a connection; the no-connection alternative and uncertainty remain explicit.",
+        "W420 binds a source-declared outer continuation to four paired residues and six exterior boundaries in the reference-guided target orbit; retains the central ring/all-open/three nick-phase hypotheses without chemical adoption."
       ],
       "acceptance": [
         "A selected edge has verified physical image identity, sequence/register/orientation and capacity; wrong, ambiguous, self-orbit and impossible cases stay distinct.",
-        "Standalone use binds a concrete choice; opt-in inference freezes its scope and alternatives without creating undeclared covalent links."
+        "Standalone use binds a concrete choice; opt-in inference freezes its scope and alternatives without creating undeclared covalent links.",
+        "Freeze ranked scheme alternatives and an unconnected hypothesis. If a supported first guess fails after matched recovery, test lower-ranked eligible schemes within the declared budget; retain wrong-first, ambiguous and no-solution controls."
       ],
       "next_action": "Before consuming a proposed scheme, bind its sequence/register, declared strands and exact images, including explicit no-connection and unresolved alternatives. W321 supplies a read-only joint-capacity observation, not automatic choice. Preserve the prior 3LNA annotation-retention finding and close one explicit canonical pairing before broad inference. Curator action and the independent 5LNA return remain open.",
       "evidence": [
@@ -213,14 +216,15 @@
         "E_FT_USER_CONTINUATION_INTENT",
         "E_FT_CONFIRMED_CROSSOVER_INTENT",
         "E_PROCESSED_3LNA_V51_OBSERVATION",
-        "E_EXPLICIT_SCHEME_CAPACITY"
+        "E_EXPLICIT_SCHEME_CAPACITY",
+        "E_PERIODIC_BEND_CONTEXT"
       ],
       "last_audit": {
-        "date": "2026-11-28",
-        "human_update": 321,
-        "code_commit": "cacad3ab6c7dd341d4e467bd436903f510bd1e59",
+        "date": "2026-12-06",
+        "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
         "reviewer": "Linden",
-        "scope": "Explicit selected-coordinate scheme audit qualified; physical molecular equivalence, missing-atom completeness and connection acceptance remain open. No milestone closure"
+        "human_update": 420,
+        "scope": "Saved periodic context only; no chemistry, routing or milestone completion implied"
       }
     },
     {
@@ -277,7 +281,8 @@
         "W407 releases16 neighbouring C8/B26 sugar/phosphate atoms under the same starting state, native forces, cap and budget. Some G10 strain decreases but C8 strain rises. This isolates a receiving-mask effect with bases held; no clean chemical or diffraction adoption.",
         "W408 isolates C1-only anchoring under matched recovery: the stretched pair responds, but sugar strain persists. Eight declared local stacks are typed separately from two crossovers, whose large frame turns are not stacking failures. Native work parks without an automatic mask/cap/recovery sweep.",
         "W409 binds the frozen locked assembly and installed motion owners; no finite motion authority. Corrected GUI boundary retains delivered child/history inspection and the open human interaction gate.",
-        "W418 maps 3GBI\u21927R96 and retains an approximate 31.6 degree reference-guided full-ASU bend, its original exact-endpoint refusal, all 855 atoms/126 sugar hands, fixed image-contact measurements and a checked viewer. Chemistry/diffraction and central-nick phase remain open."
+        "W418 maps 3GBI\u21927R96 and retains an approximate 31.6 degree reference-guided full-ASU bend, its original exact-endpoint refusal, all 855 atoms/126 sugar hands, fixed image-contact measurements and a checked viewer. Chemistry/diffraction and central-nick phase remain open.",
+        "W420 binds a source-declared outer continuation to four paired residues and six exterior boundaries in the reference-guided target orbit; retains the central ring/all-open/three nick-phase hypotheses without chemical adoption."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -286,7 +291,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "Bind W418 physical cross-image neighbours, explicit recovery anchors, original 20 \u00c5 cap and nick/terminal intent to the existing grouped receiver before recovering the approximate seed. Do not replace periodic context with W399 continuous-two-strand assumptions or repeat exact-endpoint fitting. Keep the mixed-chemistry coupled-arm queue and its six physical crossings/cages separate. Ordinary transfer still requires a genuine AutoRefine parent and W338 unselected REVIEW child. Reference-guided controls do not qualify work-data/density inference.",
+      "next_action": "Use W420 outer periodic context for a bounded existing-owner chemical feasibility preflight, retaining original 20 A source cap, explicit bend anchors and six adjoining boundaries. Source connection identity and reference-guided target image are a hypothesis, not experimental target chemistry. Keep central nick alternatives unresolved; ordinary transfer still requires a genuine parent and W338 unselected REVIEW child. No replacement by the continuous-two-strand receiver.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -471,14 +476,15 @@
         "E_NEIGHBOUR_BACKBONE_ACCOMMODATION",
         "E_C1_ANCHOR_RELEASE_COMPARISON",
         "E_LOCKED_ASSEMBLY_MOTION_INTAKE",
-        "E_3GBI_7R96_REFERENCE_BEND"
+        "E_3GBI_7R96_REFERENCE_BEND",
+        "E_PERIODIC_BEND_CONTEXT"
       ],
       "last_audit": {
-        "date": "2026-12-05",
+        "date": "2026-12-06",
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
         "reviewer": "Linden",
-        "human_update": 418,
-        "scope": "Reference-guided correspondence and finite construction; scoped refusal and periodic receiver boundary retained, S04 remains partial"
+        "human_update": 420,
+        "scope": "Saved periodic context only; no chemistry, routing or milestone completion implied"
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -999,7 +1005,8 @@
         "Blunt and asymmetric-orientation trials retain matched observations/Free-R and independent bends/maps; calibrate inconclusive outcomes rather than force alignment or a statistical winner.",
         "Final B09 geotest gate: intended altered-arm symmetry contacts survive matched refinement with defensible geometry/density and reported Rwork/Rfree; preserve junctions and healthy 21-bp arms. No visual-only closure or repeated Rfree-driven tuning.",
         "Before advertising the sticky-end option, pass matched enabled/disabled controls, off-path compatibility, fresh-parent/manual/Doctor intent retention and honest refusal/review outcomes for each supported mode. Plane-only and unsupported cases remain visibly distinct; restraint satisfaction alone does not prove partner assignment.",
-        "Follow the S04 refinement_handoff_plan: temporary strained pairing/backbone geometry can be a usable construction result. Check technical entry and preserve the imposed bend with explicit anchors, then assess geometry and diffraction after a bounded existing NASolve/Phenix recovery. No guaranteed rescue, silent scientific promotion or weakening of hard source/chemistry guards."
+        "Follow the S04 refinement_handoff_plan: temporary strained pairing/backbone geometry can be a usable construction result. Check technical entry and preserve the imposed bend with explicit anchors, then assess geometry and diffraction after a bounded existing NASolve/Phenix recovery. No guaranteed rescue, silent scientific promotion or weakening of hard source/chemistry guards.",
+        "For inferred routes, bind density to actual model/data/frame and distinguish work-only adaptive evidence from display maps containing test observations. Compare matched recovered siblings; low R alone cannot accept lost atoms, wrong sequence or unsupported connectivity."
       ],
       "next_action": "Retain W297 as an unselected geometry comparison. W298 identifies whole-model solvent/thermal context before more motion. A matched fixed-XYZ grouped-B sensitivity remains parked until a genuine registered parent and equivalent group/restraint/scaling protocol exist; current Refine Doctor has no independent receiver-output entry point. Advance an independent documented Willow/Pine gate meanwhile; no B reset, fabricated ancestry or Free-R-driven search. For W419, bind periodic neighbours, anchors and physical ends before recovery; the fixed-pose work gain does not settle the nick or qualify density-guided bend inference.",
       "evidence": [
@@ -1240,9 +1247,10 @@
       "acceptance": [
         "Freeze campaign authorization once; re-resolve logical schemes in each member, preserve donor ancestry and negative evidence, honor vetoes and bound retries/resources.",
         "Use the existing Campaign Doctor and Campaign desk; verify mixed success/failure, deterministic resume and held-out families before claiming unattended support. No automatic global recipe promotion.",
-        "Optional asymmetric-triangle check preserves three distinct sequence-labelled physical placements, detects duplicates and bounds multi-copy branching; GUI/export retains all matched outcomes."
+        "Optional asymmetric-triangle check preserves three distinct sequence-labelled physical placements, detects duplicates and bounds multi-copy branching; GUI/export retains all matched outcomes.",
+        "On exhausted or unsuccessful routing, flag unresolved connectivity and expose the best usable comparably refined sibling with Rwork/Rfree, remaining contacts and failures; preserve the usable parent if no candidate qualifies. Ranking/tie policy needs qualification, current selection requires explicit authority, and completed attempts must not repeat on resume."
       ],
-      "next_action": "Reuse the qualified standalone engine and campaign owners; enable broad inference only after member-level evidence is reliable. W165 default-check planning stays in its pipeline position: qualify source-bound noisy density detection before operational triggers; expose read-only findings before permissioned trials and separate adoption.",
+      "next_action": "Reuse the qualified standalone engine and campaign owners; enable broad inference only after member-level evidence is reliable. W165 default-check planning stays in its pipeline position: qualify source-bound noisy density detection before operational triggers; expose read-only findings before permissioned trials and separate adoption. The planned router must progress to lower-ranked eligible schemes after a failed recovered guess and return a flagged best usable result when none connects; see the 6 December router plan for density and held-out-data boundaries.",
       "evidence": [
         "E_BLUNT_ASYM_PLAN",
         "E_DEFAULT_BACKBONE_CHECK_PLAN"
@@ -15257,6 +15265,47 @@
           "size": 437
         }
       ]
+    },
+    "E_PERIODIC_BEND_CONTEXT": {
+      "kind": "Saved periodic neighbour and nick-phase audit",
+      "date": "2026-12-06",
+      "human_update": 420,
+      "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
+      "reference": "docs/topostitch-periodic.md#w420--bind-periodic-neighbours-without-inventing-a-central-nick",
+      "result": "Source four covalent rows reduce to two relative-image identities. Full target C3 orbit preserves 2565 atoms; all-closed central ring versus three one-nick alternatives and all-open remain explicit. Outer bent gap 1.96 A, four paired residues and six exterior boundaries qualified independently of central phase. Independent matrices/graph and offline Chrome/ChimeraX checks pass.",
+      "limitation": "Reference-guided target images and conditional topology only. No native recovery, new density calculation or routing authority. Central nick, strained phosphate angles and original exact-fit refusal remain. Source operation numbering and target setting are separate.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w420-periodic-context/context.json",
+          "sha256": "1c3d3965556a257a091b6dc2868ab58588af2f4e9651e53b48b72804e4bf1273",
+          "size": 290868
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w420-periodic-context/independent-review.json",
+          "sha256": "41044bff0ac91aebf67ff400fb0afb365031b1b5b9b3a8a8cdb65d053183eee9",
+          "size": 253110
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w420-periodic-context/initial-frame-mismatch.json",
+          "sha256": "479905c92f8e42a54e1b8ce40d123dab6a65185af6bec8acd3be90bfc8cb642e",
+          "size": 485
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w420-periodic-context/report-check.json",
+          "sha256": "2e0d553536dd21cef06d3baf0f0df6f6ce02d500b8efc5b0b3d8b7f7026981e6",
+          "size": 524
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w420-periodic-context/viewer-check.json",
+          "sha256": "e43b008571734c467b2548a9aa351cf6a13a055c0c64a40832ddf7fd61be5ea0",
+          "size": 591
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -15545,8 +15594,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 419,
-    "next": 420,
+    "current": 420,
+    "next": 421,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -17870,6 +17919,12 @@
         "title": "Compare the bent seed with rigid controls on working amplitudes",
         "state": "RECORDED",
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
+      },
+      {
+        "number": 420,
+        "title": "Bind periodic neighbours without inventing a central nick",
+        "state": "RECORDED",
+        "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
       }
     ]
   },
@@ -18401,5 +18456,25 @@
         "remaining": "Native jobs parked after the matched anchor comparison. Keep W405/W407/W408 as source-bound construction/receiving controls. Next integration requires an actual ordinary AutoRefine dataset parent/capture and existing W338 unselected REVIEW-child path; Rowan confirms current3T17 trials are not that parent. Qualify collective placement or data-supported recovery under a separately declared experiment, retaining sequence/nick/physical edges, construction gains/losses and original reference. Do not repeat local mask/cap sweeps or treat crossover angles as stack failures."
       }
     }
+  },
+  "sticky_end_router_plan": {
+    "status": "PLANNED",
+    "updated": "2026-12-06",
+    "reference": "docs/topostitch.md#sticky-end-router-alternatives-density-and-an-honest-best-result-planned",
+    "jobs": [
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "S07",
+      "S08"
+    ],
+    "enabled_by_default": false,
+    "entry": "MR/first-refinement plus explicit sticky-end inference permission",
+    "search": "Bounded ranked alternative inter-cell partner/register schemes, then bounded bend location/profile and matched recovery",
+    "evidence": "Source-bound work-data/density, chemistry, content, connectivity and matched post-recovery R statistics; original Free-R assignments retained",
+    "exhaustion": "Unresolved-connectivity review with best usable sibling or original usable parent; numerical ranking is not topology acceptance",
+    "open": "Scientific ranking/tie criteria, density calibration and end-to-end wrong-first/no-solution/resume qualification; no new runtime control"
   }
 }

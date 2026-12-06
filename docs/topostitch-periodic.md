@@ -24031,3 +24031,102 @@ tests/test_topostitch_roadmap.py` gives **8 passed** (0.09 seconds);
 `git diff --check` passes. The retained full Willow revision is
 `42a0d43f40ce24fef28c75f8625c34be8f08c5d4` (15,083 passed, 18 skipped, 330 passing
 subtests); Rowan's later combined rehearsal is separately recorded above.
+
+
+## W420 — bind periodic neighbours without inventing a central nick
+
+**6 December 2026; saved-coordinate context audit, no native refinement.**
+W418 constructed a reference-guided bend and W419 compared its fixed-pose working
+signal. Before chemical recovery, this step binds the adjoining strands and
+crystal images with the existing periodic graph, transport and phosphate readers.
+The unchanged 855-atom states are expanded into three consistent target-frame
+images (2,565 atoms / 126 nucleotides); no fitting or scientific-coordinate edit
+is performed. Source B values, occupancies and atom identities are retained.
+
+**Separate authorities.** The four deposited 3GBI covalent rows normalise to two
+relative donor-image declarations, B125 O3′→B119 P and D108 O3′→C209 P. Numeric
+source operation IDs are resolved through the source PDB REMARK 290 table: its
+CIF has no operation loop, and a library-generated numbering is not equivalent.
+Normalisation uses inverse(acceptor image) composed with donor image. These are
+source connection identities, not authority for target-cell chemistry.
+The target is the W418 7R96 P6₃ frame, with generator
+`g = -x+y-1,-x,z`, `g² = -y,x-y+1,z`; full `g³` is identity including translation.
+No transfer of the H3 source cell or its operator numbering is implied.
+
+**The centre has an unresolved chemical choice.** There are 114 within-image
+backbone edges. Adding three outer and all three central edges gives 120 edges,
+seven components and one closed 21-nucleotide central ring. Leaving all central
+edges open gives 117 edges and nine components. Omitting exactly one central
+edge gives 119 edges and seven linear strands, with lengths
+14, 14, 14, 21, 21, 21, 21. All three possible nick phases are retained.
+A one-phase omission is not invariant under this C3 action: one equivalent bond
+rule cannot bond two copies while leaving the third nicked without additional
+physical-copy authority. These conditional graphs do not establish experimental
+routing, delete a phosphate, or turn an ASU boundary into a physical nick.
+
+**Outer recovery can have a bounded context.** For the selected outer contact,
+D108 in image 2 approaches C209 in image 0. Their paired neighbours are A116 in
+image 2 and A108 in image 0. These four residues have six explicit exterior
+covalent boundaries: image-0 A107→108, A108→109 and C209→210; image-2 A115→116,
+A116→117 and D107→108. This local context is independent of the central nick
+phase. The 57 spatial pairs are the existing W418 assignments repeated three
+times; they are not a newly inferred or independently designed pairing scheme.
+
+| Unchanged state | Outer image O3′–P, Å | Central image O3′–P, Å | Six outer boundaries, Å |
+| --- | ---: | ---: | ---: |
+| Proximal rigid source | 10.49 | 8.52 | 1.59–1.60 |
+| Bent seed | 1.96 | 1.39 | 1.39–1.83 |
+| Deposited reference | 3.27 | 3.22 | 1.61–1.61 |
+
+The bent outer C3′–O3′–P, O3′–P–O5′, O3′–P–OP1 and O3′–P–OP2 angles are
+149.7°, 160.9°, 61.2° and 91.0°. The short gap is a candidate for recovery, not
+recovered phosphate geometry. The deposited reference also has open image gaps;
+its coordinates cannot substitute for a chemical target. Competing contacts are
+reported within the declared three-image set only. Reversing the chosen image
+sense changes the bent outer distance to 32.82 Å and central distance to 24.23 Å.
+The rigid outer donor's closest P is instead B124 at 3.74 Å: nearest-neighbour
+selection would not recover the source-declared identity.
+
+**Independent checks and retained failure.** A separate matrix/Cartesian reader
+and graph traversal reproduce all three states, all five topology hypotheses,
+selected/exterior distances, four angles, and every written atom's B/occupancy.
+The first comparison stopped because W418's unrounded analytical proximal value
+was compared with the written three-decimal PDB. `initial-frame-mismatch.json`
+retains that failure. The revised readback uses the derived two-endpoint PDB
+rounding allowance only for that proximal comparison; other exact checks and the
+original 20 Å construction allowance remain unchanged. Per-atom assertions are
+not counted as thousands of independent scientific experiments.
+
+Evidence is local under `NASolve:branch-artifacts/willow/w420-periodic-context/`,
+including `context.json`, `independent-review.json`, the initial mismatch, all
+three inspection PDBs and browser/viewer receipts. The runners are
+`w420_periodic_context.py`, `w420_independent_context.py`, `w420_make_report.py`,
+`w420_check_report.cjs` and `w420_check_viewer.py` in the established ignored
+runner directory. The local manifest binds methods, original inputs and outputs.
+Scientific payloads remain excluded from Git.
+
+The illustrated report is
+`ScienceCheckouts:Linden/2026-12-06-periodic-context/index.html`, with editable
+`periodic-context.svg` and `open_periodic_context.py`. Offline Chrome 158 checks
+all five graph choices, every local link, SVG loading and 390-px layout without
+errors. ChimeraX 1.12 loads three 2,565-atom models and exercises all seven viewer
+controls in an isolated headless session. Each retains 114 source same-chain
+links and adds no displayed chemical bond between the proposed endpoints.
+The figure is visually inspected; the headless check is not a GUI usability claim.
+
+**Next and limitations.** The outer context supports a separately declared,
+reference-guided chemical feasibility test through the existing native owner,
+with fixed bend anchors, original displacement cap, adjoining geometry and
+competing contacts measured. Target physical intent remains a hypothesis. The
+central nick phase remains open, and neither automatic routing nor density-led
+bending is established. Runtime, schema, installation and ordinary refinement
+are unchanged. The opt-in [router plan](topostitch.md#sticky-end-router-alternatives-density-and-an-honest-best-result-planned)
+now explicitly retains lower-ranked routes, density checks, matched recovery and
+an unresolved best-usable-result fallback. S02–S08 remain partial/open as before.
+
+Focused documentation validation uses the existing eight roadmap checks and
+16-job generated-roadmap audit; no native or full-suite rerun is warranted by
+this documentation change. Exact commands/results are in `validation.json`.
+The last full-tested Willow revision remains
+`42a0d43f40ce24fef28c75f8625c34be8f08c5d4` (15,083 passed, 18 skipped, 330 subtests);
+Rowan's later combined rehearsal remains separate evidence.

@@ -870,6 +870,55 @@ and inspection required. Resume must honor a subsequent human veto/current
 selection and must not repeat completed attempts. Review warnings survive a
 numerical SOLVED label. Reusing a scheme does not inherit its human approval.
 
+### Sticky-end router: alternatives, density and an honest best result (planned)
+
+**6 December 2026 clarification; S02/S03 → S04–S06 → S07/S08.** The eventual
+opt-in **Find and repair sticky ends** action is the human “connect the things”
+button. It starts from an actual MR/initial-refinement model and allowed design
+intent, not a deposited target shape. Crystals without this option keep their
+existing behavior. This extends the existing inference plan; it does not enable
+a new GUI control, scanner, automatic bend or refinement policy today.
+
+1. Identify eligible duplex ends and bounded crystal-image/register alternatives,
+   using sequence, pairing, orientation, design constraints and observed coverage.
+   Retain the unconnected hypothesis, real nicks and explicit do-not-connect sites.
+   A sticky-end pairing or stack does not authorize a covalent bond.
+2. Freeze the candidate schemes and their ranking reasons, shared observations,
+   original Free-R membership, motion/recovery budget and stop criteria. Try the
+   strongest supported scheme first. A distance ranking is a proposal, not truth.
+3. Infer a bounded bend/placement and give existing NARestraints/Cedar/AutoRefine
+   tools matched opportunities to recover strained geometry. Local maps must be
+   bound to the actual model, data and crystal frame. Use work-set evidence for
+   adaptive proposals; a display map containing test observations cannot silently
+   become the search objective. The separate S06 density/noise calibration remains
+   necessary. Vary bend location/distribution only within the declared budget.
+4. If a route fails chemistry, connection, density or post-recovery fit checks,
+   retain that failure and try the next lower-ranked eligible route. Do not keep
+   forcing the first guess, invent chemistry, delete atoms or widen the mask to
+   improve R values. Resume must not repeat already completed attempts.
+5. Compare recovered siblings on sequence/content, physical connectivity, local
+   geometry/stacking/packing, density support and matched diffraction statistics.
+   Preserve ties and competing explanations. The original Free-R assignments
+   remain fixed; repeated adaptive tuning against Rfree is not a search strategy.
+6. When the budget is exhausted or no scheme is supported, flag **unresolved
+   connectivity** and retain the best usable refined result with its Rwork/Rfree,
+   unmet contacts and alternatives available for review. “Best R” is among
+   scientifically eligible, comparably refined siblings, not an empty/damaged
+   model or proof that the route is correct. If none is usable, retain the original
+   usable parent. The exact ranking/tie policy still needs qualification; there is
+   no new universal numerical cutoff or automatic topology acceptance.
+7. Use the existing unselected REVIEW-child and Campaign desk paths. Selecting
+   the best numerical candidate is separate from claiming that the crystal is
+   connected correctly; any campaign selection authority must be explicit and
+   the warning must remain visible. One member's unresolved route must not stop
+   unrelated campaign members.
+
+Acceptance controls must include a wrong first-ranked route rescued by a later
+candidate, an indistinguishable pair of schemes, no viable route with a preserved
+usable parent, noisy/misleading density, a tempting low-R broken model, explicit
+opt-out, and interrupted/resumed bounded trials. W418/W419 supply a reference-
+guided construction/work-signal control, not this MR-driven inference proof.
+
 ## Four layers of representation
 
 1. **Logical construct:** strand/domain identities, sequence and register,
@@ -1281,6 +1330,13 @@ residual falls 0.423→0.411. The highest-resolution band does not improve.
 All 87 original test indices remain withheld. This is reference-guided fixed-pose
 signal, not refined Rwork/Rfree, blind solution or completed junction recovery.
 [Matched comparison and editable figure](topostitch-periodic.md#w419--compare-the-bent-seed-with-rigid-controls-on-working-amplitudes).
+
+**W420 periodic context:** the source-declared outer continuation now has four
+paired residues and six exterior boundaries in the target crystal orbit. The
+central repeat can be a ring, three open fragments or one strand in three possible
+nick phases; none is adopted. The 1.96 Å outer gap retains strained phosphate
+angles. [Context, conditional graphs and viewer](topostitch-periodic.md#w420--bind-periodic-neighbours-without-inventing-a-central-nick)
+qualify the next chemical feasibility request, not general routing or recovery.
 
 The existing reverse-direction B03 cases (7R96/8CS1 into straight-frame data)
 remain useful; they are not replaced by this forward control. General inference

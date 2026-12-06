@@ -1,6 +1,6 @@
 # NASolve development handoff — Willow
 
-Updated **2026-12-05**. Linden owns Willow/TopoStitch/Pine topology; Rowan
+Updated **2026-12-06**. Linden owns Willow/TopoStitch/Pine topology; Rowan
 coordinates Cedar/Pine/main, and Hazel owns Alder. The everyday Pine checkout,
 other owners' work and scientific runs remain separate.
 
@@ -60,6 +60,19 @@ own exact methods and validation. Historical milestone `Next` paragraphs are not
 additional current queues.
 
 ## Next bounded checkpoint
+
+**W420 — periodic neighbours are explicit; the central nick is not.**
+The unchanged bent seed's outer image gap is 1.96 Å, with four paired residues
+and six exterior boundaries identified independently of the central nick phase.
+Its phosphate angles still need recovery. Closing every central repeat produces
+a 21-nt ring; all three one-nick alternatives and the all-open alternative remain
+visible in the checked viewer. No physical nick or new bond is selected.
+[W420 methods and illustrated context](topostitch-periodic.md#w420--bind-periodic-neighbours-without-inventing-a-central-nick).
+Next qualify a bounded outer-junction chemical feasibility request through the
+existing native owner, preserving the original 20 Å cap and explicit bend anchors.
+No native job is running. The planned router now explicitly tries lower-ranked
+eligible schemes, uses density and matched recovery, and returns a flagged best
+usable result if none connects. Runtime stays 267a246d; S02–S08 are not closed.
 
 **W419 — a matched fixed-pose comparison now supports the bent seed.**
 Using identical 855-atom inventories and 1,412 working amplitudes, the W418 bend

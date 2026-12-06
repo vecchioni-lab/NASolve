@@ -8,6 +8,12 @@ repository history.
 
 ## [Unreleased]
 
+- Willow records the periodic neighbouring-strand and unresolved-nick context of
+  the reference-guided 3GBI-to-7R96 bend. The planned opt-in sticky-end router now
+  explicitly includes lower-ranked alternatives, density-aware matched recovery,
+  and an unresolved-connectivity fallback retaining the best usable result.
+  This changes documentation only; no new bond, runtime control or default.
+
 - Willow records a reference-guided 3GBI-to-7R96 construction control, including
   strand correspondence, the refused exact endpoint request, an inspectable
   approximate bend and its periodic recovery boundary. A matched fixed-pose
