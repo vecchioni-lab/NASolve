@@ -283,7 +283,8 @@
         "W409 binds the frozen locked assembly and installed motion owners; no finite motion authority. Corrected GUI boundary retains delivered child/history inspection and the open human interaction gate.",
         "W418 maps 3GBI\u21927R96 and retains an approximate 31.6 degree reference-guided full-ASU bend, its original exact-endpoint refusal, all 855 atoms/126 sugar hands, fixed image-contact measurements and a checked viewer. Chemistry/diffraction and central-nick phase remain open.",
         "W420 binds a source-declared outer continuation to four paired residues and six exterior boundaries in the reference-guided target orbit; retains the central ring/all-open/three nick-phase hypotheses without chemical adoption.",
-        "W421\u2013W423 bind the outer periodic context to four agreeing native links and compare six-atom versus22-atom endpoint recovery with every base held. Sugar breathing improves the two exterior links; remaining local strain and finite-iteration limitations stay explicit."
+        "W421\u2013W423 bind the outer periodic context to four agreeing native links and compare six-atom versus22-atom endpoint recovery with every base held. Sugar breathing improves the two exterior links; remaining local strain and finite-iteration limitations stay explicit.",
+        "W424/W425 show available saved-force descent and finite recovery after a same-mask restart: one donor angle and both attachments improve, neighbouring donor angle worsens. Original movement references, all held bases and native state remain protected; not converged chemistry."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -292,7 +293,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "Before another W423 trial, inspect saved endpoint gradients and allowed motions to distinguish remaining convergence from held-base/adjacent-context constraints. Retain W422 and W423 as same-source controls, original20A/stage2A caps, six exterior boundaries and126 sugar signs. No new trajectory until that question is discriminating. Central nick/target routing and density-guided proposals remain unqualified; ordinary transfer needs a genuine parent and W338 unselected REVIEW child.",
+      "next_action": "Qualify a declared same-mask recovery budget and numerical/chemical stop rule before any wider window: monitor both donor angles, both attachments, six exterior boundaries,126sugar signs, original2A-stage/20A-construction references and native state restoration. W425 still stops at50iterations with nonzero gradient; neither anchor insufficiency nor eventual healthy convergence is proved. Retain earlier controls; density-guided recovery, central nick and genuine-parent ordinary transfer remain open.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -481,14 +482,16 @@
         "E_PERIODIC_BEND_CONTEXT",
         "E_OUTER_NATIVE_INPUT",
         "E_OUTER_SIX_ATOM_RECOVERY",
-        "E_OUTER_SUGAR_RELEASE"
+        "E_OUTER_SUGAR_RELEASE",
+        "E_OUTER_SAVED_FORCE_READBACK",
+        "E_OUTER_SAME_MASK_RESTART"
       ],
       "last_audit": {
         "date": "2026-12-06",
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
         "reviewer": "Linden",
-        "human_update": 423,
-        "scope": "Matched geometry-only periodic recovery with original caps, native/state restoration and incomplete local chemistry; S04 remains partial"
+        "human_update": 425,
+        "scope": "Same-mask convergence diagnostic; no mask expansion or scientific acceptance"
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -15439,6 +15442,94 @@
           "size": 342
         }
       ]
+    },
+    "E_OUTER_SAVED_FORCE_READBACK": {
+      "kind": "Periodic outer-junction convergence diagnostic",
+      "date": "2026-12-06",
+      "human_update": 424,
+      "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
+      "reference": "docs/topostitch-periodic.md#w424--distinguish-unfinished-recovery-from-an-anchor-limitation",
+      "result": "Available same-mask target/angle descent, including rank27 bond tangent with39 free directions. Last accepted steps and nonzero gradient show a finite-iteration endpoint; no native calls. Held-base reactions were not saved.",
+      "limitation": "Local geometry only, not density or diffraction. Both donor angles matter; strain redistributes. No anchor-sufficiency, convergence, actual target routing, central nick or adoption claim. No runtime change.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w424-saved-endpoint-forces/criteria.json",
+          "sha256": "21a8f223949e283931ffd782e2c69bd1b01806f57305f2738a90ff09ed6167de",
+          "size": 3439
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w424-saved-endpoint-forces/caller-serialization-correction.json",
+          "sha256": "0eb476f7b7c4a73ab20150112b512908a529b0faf77db522c043a2aade71cc93",
+          "size": 426
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w424-saved-endpoint-forces/analysis.json",
+          "sha256": "4a4a172394ffba23f9bca715ba0a6f426e9dbdd3871eec05423d71f0131535d2",
+          "size": 48014
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w424-saved-endpoint-forces/summary.json",
+          "sha256": "78b3aa2103b35f2fb01c3678949db229ba6132ec0d9ed9c801809333bae18ae8",
+          "size": 3069
+        }
+      ]
+    },
+    "E_OUTER_SAME_MASK_RESTART": {
+      "kind": "Periodic outer-junction convergence diagnostic",
+      "date": "2026-12-06",
+      "human_update": 425,
+      "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
+      "reference": "docs/topostitch-periodic.md#w425--test-another-bounded-stage-without-freeing-another-atom",
+      "result": "Fresh start coordinates,target and66 gradient components exactly reproduce W423. Another50iterations improve donor angle136.6 to121.6degrees and attachments1.593 to1.572A /1.550 to1.516A; neighbouring donor angle worsens114.8 to129.6degrees. All833held/126sugar signs preserved; original caps unchanged. Still iteration-limited, no healthy convergence claim.",
+      "limitation": "Local geometry only, not density or diffraction. Both donor angles matter; strain redistributes. No anchor-sufficiency, convergence, actual target routing, central nick or adoption claim. No runtime change.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w425-same-mask-restart/scope.json",
+          "sha256": "0631550067a3f246debb86b5b4cc76dc308b5793ca8e6d3db57ebec4cdcfd5b2",
+          "size": 6728
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w425-same-mask-restart/native-result.json",
+          "sha256": "c141dde24c04a7ebac9ad64b0c901035e321828f59dd67dd9c6542bcc5b65910",
+          "size": 484465
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w425-same-mask-restart/review.json",
+          "sha256": "2922be6ec16bfba7850db8f014ab35e3ed46e1882684599ae333513fc2be3941",
+          "size": 130906
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w425-same-mask-restart/stopped.json",
+          "sha256": "06107cf5d19a75feabdae7d8c220d60f3836f780c02cc9a55ce32dd0a00f04c2",
+          "size": 74
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w425-same-mask-restart/display-check.json",
+          "sha256": "0105ca39a2cb7c92f3f6f4102f889e59d5c6425b3efcea8c18f3b2a109319b6a",
+          "size": 295
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w425-same-mask-restart/report-check.json",
+          "sha256": "326060581ef30189c7bfa823481289e9df724cc48ce57960287cc1ce9d634f0a",
+          "size": 377
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w425-same-mask-restart/viewer-check.json",
+          "sha256": "ef8988eb781d4aade1eda999835e24859cc88621a43f8175235fd7b8caa4c34c",
+          "size": 584
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -15727,8 +15818,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 423,
-    "next": 424,
+    "current": 425,
+    "next": 426,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -18074,6 +18165,18 @@
       {
         "number": 423,
         "title": "Compare two released sugars while every base stays fixed",
+        "state": "RECORDED",
+        "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
+      },
+      {
+        "number": 424,
+        "title": "Diagnose unfinished recovery from the saved endpoint forces",
+        "state": "RECORDED",
+        "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
+      },
+      {
+        "number": 425,
+        "title": "Restart within the original mask and movement limits",
         "state": "RECORDED",
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
       }

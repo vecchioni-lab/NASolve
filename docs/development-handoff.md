@@ -61,20 +61,20 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W423 — two endpoint sugars can relax while the bent base arrangement stays fixed.**
-The conditional outer image gap improves 1.962→1.638 Å; the two affected exterior
-links improve 1.833→1.652 and 1.640→1.609 Å. All 855 atoms, 833 held records and 126
-sugar signs survive. W422's six-atom control remains visible: its 1.710 Å O5′–C5′
-bond reduces to 1.593 Å when sugars move, but donor sugar/glycosidic strain remains.
-Both matched native trials stop at 50 iterations, not convergence; source/state/hooks
-restore exactly. Native jobs are stopped. Runtime remains 267a246d.
-[Methods and three-state viewer](topostitch-periodic.md#w423--allow-the-two-endpoint-sugars-to-relax-while-bases-stay-fixed).
-Next inspect the saved endpoint forces and allowed motions before deciding whether
-more iterations or a different anchor/context is warranted. No automatic mask
-expansion, central bond or scientific adoption. W421 qualifies four independent
-native references; W420 preserves the central ring/all-open/three nick hypotheses.
-The planned opt-in router retains lower-ranked alternatives, density and matched
-recovery, and an unresolved best-usable-result fallback. S04–S06 remain partial.
+**W425 — further recovery is possible without widening the mask.**
+W424 finds same-mask downhill angle repair in the saved forces. A fresh native
+restart reproduces the prior coordinates/target/all 66 derivatives exactly, then
+reduces donor O3′–C3′–C2′ 136.6→121.6° and both attachments; the neighbouring
+C4′–C3′–O3′ angle worsens 114.8→129.6°. Outer image bond: 1.636 Å. All 833 held
+atoms/base planes and 126 sugar signs remain; both original movement caps stay
+unchanged. This is useful recovery/strain redistribution, not converged chemistry.
+[Methods, trajectory and four-state viewer](topostitch-periodic.md#w425--test-another-bounded-stage-without-freeing-another-atom).
+Native jobs are stopped; runtime remains 267a246d. Next qualify a declared same-mask
+recovery budget and numerical/chemical stop rule, monitoring both donor angles,
+attachments and six exterior boundaries before considering a wider window.
+The central nick, density-guided routing and ordinary-parent adoption remain open.
+The opt-in router plan retains lower-ranked alternatives and a flagged best usable
+result. S04–S06 remain partial; all earlier models and illustrated pages are retained.
 
 **W419 — a matched fixed-pose comparison now supports the bent seed.**
 Using identical 855-atom inventories and 1,412 working amplitudes, the W418 bend

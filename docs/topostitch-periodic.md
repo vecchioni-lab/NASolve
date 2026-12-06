@@ -24275,3 +24275,123 @@ synchronisation and `git diff --check`. No new full suite or installation run:
 runtime is unchanged at 267a246d, last full-tested Willow remains 42a0d43f
 (15,083 passed, 18 skipped, 330 passing subtests). The separate combined rehearsal
 is already recorded. W421–W423 do not close S04–S06 or alter refinement defaults.
+
+
+## W424 — distinguish unfinished recovery from an anchor limitation
+
+**6 December 2026; saved forces and arithmetic only, no native execution.**
+W423 leaves a strained donor O3′–C3′–C2′ angle after 50 iterations. Before freeing
+more atoms, bind its actual full-precision initial/final coordinates and ordered
+66-component mobile gradient. W335/W402 already own analytical bond/angle
+calculus and the projected-direction diagnostic; those exact helper bytes are
+reused with the current Cartesian mask. No new force field or optimizer is added.
+The first caller rejected NumPy scalars at the strict mask boundary; the retained
+v2 correction converts them to ordinary Python floats without changing values,
+criteria or native evidence.
+
+All 66 analytic columns are independently checked by Cartesian differences at
+10⁻⁵ and 5×10⁻⁶ Å. Current ordinary bonds plus the explicit image bond give
+27 independent length constraints and 39 tangent directions, stable at relative
+SVD tolerances 10⁻¹⁰ and 10⁻⁸. Preserving these lengths to first order is a
+diagnostic restriction, including already strained lengths, not a new restraint
+policy or finite chemical acceptance rule. Unit directions use collective
+Cartesian norm, not maximum-atom displacement or centroid motion.
+
+| Endpoint direction | Predicted native-target slope per collective Å | Donor-angle slope, degrees per collective Å |
+| --- | ---: | ---: |
+| Native steepest descent | −397.32 | −3.38 |
+| Donor-angle correction alone | −15.21 | −88.37 |
+| Combined target/angle descent | −286.27 | −63.67 |
+| Combined descent tangent to current bond lengths | −227.02 | −48.09 |
+
+Tiny arithmetic probes independently reproduce the angle/harmonic-term
+responses, preserve 833 held sites, all 126 sugar signs and both original
+movement limits. No probe is exported as a molecular model or given a fresh
+native score. The gradient remainder includes torsions, chirality, planes and
+nonbonded terms; it cannot be called a measured packing-only force.
+
+The final gradient norm is 397.32, and the stage has 0.347 Å of unused maximum-
+atom allowance. Accepted steps 45–50 lower the target 55,683.2→55,626.7 while
+the donor angle changes 138.71→136.64°. This is a nonstationary, finite-iteration
+endpoint with available local improvement. It does not establish a held-anchor
+obstruction. Only the 66 mobile derivatives were retained, so reaction forces on
+the held bases are not measured. Neither local descent nor a first-order bond
+tangent proves a healthy finite endpoint or eventual sufficiency of the anchors.
+
+The smallest discriminating follow-up is a bounded cold restart from the saved
+full-precision endpoint, with exactly the same chemical references, coordinate
+source, atom mask and two movement caps. Fresh score/gradient parity must pass
+before optimization; resetting the mask origin would change the question.
+Evidence lives at `NASolve:branch-artifacts/willow/w424-saved-endpoint-forces/`:
+`criteria.json`, the caller correction, `analysis.json` and `summary.json`, with
+both method versions and their hashes retained. No runtime change or native run.
+
+## W425 — test another bounded stage without freeing another atom
+
+**6 December 2026; one Phenix 2.2.1-6174 same-mask cold restart.** Reuse W423's
+full-precision accepted displacements in `run_native_masked_trial`; do not start
+from its rounded PDB or reset the mask. The fresh full native manager reproduces
+all restart coordinates, the target and every one of the 66 mobile derivatives
+**exactly** before optimization. The predeclared numerical comparison allows
+10⁻⁸; observed differences are zero. This is a new L-BFGS history at the saved
+endpoint, not continuation of the prior quasi-Newton state.
+
+The same 22 sugar/backbone atoms move, 833 atoms/all bases stay held, and the
+same complete image chemistry, 2 Å stage limit measured from the original bent
+start, and 20 Å original-construction limit apply. All 126 sugar signs remain
+protected. The second stage uses 50 iterations / 180 optimizer-call / 1,100 total-
+evaluation limits, one CPU and a 300-second owned-process timeout. It returns
+after 52 optimizer calls / 853 evaluations in 3.56 seconds, again at the iteration
+limit rather than convergence. All initial/full/written derivative audits,
+original-source replay, model preservation and native hook restoration pass.
+
+| Feature | W423, first 50 iterations | W425, another 50 | Native target |
+| --- | ---: | ---: | ---: |
+| Outer image O3′–P, Å | 1.638 | 1.636 | 1.607 |
+| Donor O3′–C3′–C2′, degrees | 136.6 | 121.6 | 109.4 |
+| Donor C4′–C3′–O3′, degrees | 114.8 | 129.6 | 109.7 |
+| C209 O5′–C5′, Å | 1.593 | 1.572 | 1.418 |
+| D108 C1′–N1, Å | 1.550 | 1.516 | 1.468 |
+
+The most strained donor angle and both attachments can improve without changing
+anchors, but the neighbouring donor angle worsens. Both angles are plotted; this
+is not uniform sugar repair. Maximum affected ordinary-angle deviation decreases
+10.89→7.94 native widths, while meaningful residual strain remains. The two
+moving exterior O3′–P joins are 1.649 and 1.610 Å; four other context boundaries
+and 36 internal links stay fixed, including their inherited defects. All 855
+atoms, thermal values, 833 held records and 126 sugar signs survive. Largest
+movement from the original bent start decreases 1.653→1.022 Å; the original
+construction maximum stays 19.139 Å. Neither allowance is reset at restart.
+
+The complete native target decreases 55,626.7→55,463.1. The endpoint mobile
+gradient norm remains 211.17, so a constrained local minimum is not established.
+The result proves a material part of W423's strain was recoverable within its
+existing mask. It does not prove that more iterations will finish the junction
+or that the current anchors are ultimately adequate. The next recovery-budget
+qualification should monitor both donor angles, both attachments and all six
+exterior boundaries under a declared numerical/chemical stop rule. Keep a
+same-mask route ahead of widening the region; only a qualified stalled/converged
+result can inform a separate held-base or neighbour comparison. No automatic
+retry chain or further native trial is authorized by this evidence alone.
+
+Native jobs are stopped. W422/W423 models, receipts and reports remain immutable.
+The updated illustrated continuation is
+`ScienceCheckouts:Linden/2026-12-06-periodic-context/endpoint-follow-through.html`,
+with editable `endpoint-follow-through.svg` and `open_outer_restart.py`. It
+preserves the earlier pages and shows all four states in one common crystal
+viewing frame. The trajectory distinguishes the optimizer restart at iteration
+50 and shows both improving and worsening angle traces. The diagram is visually
+inspected; offline Chrome 158 checks local links/SVG/390-px layout, and isolated
+ChimeraX 1.12 exercises the four-state controls. Scientific artifacts stay local.
+
+Local evidence is `NASolve:branch-artifacts/willow/w425-same-mask-restart/`,
+including source/endpoint bindings, `scope.json`, full native result, exact restart
+parity, independent chemical readback, process-stop and viewer receipts. Runners
+`w425_prepare.py`, `w425_native_outer.py`, `w425_launch.py`, `w425_readback.py` and
+the report tools reuse existing owners. This changes documentation only, with no
+schema, public API, installation or ordinary-refinement change. Focused validation
+uses the eight roadmap tests, synchronized 16-job view and `git diff --check`.
+The last full-tested Willow revision remains 42a0d43f (15,083 passed, 18 skipped,
+330 subtests); the combined rehearsal remains separately recorded. No repeated
+full suite. S04–S06 stay partial, the central nick stays unknown, and no density,
+diffraction, Rwork/Rfree, automatic-route or scientific-adoption claim is made.

@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- Willow records saved-force and same-mask restart controls for the periodic
+  outer junction. Further local recovery is possible with the existing anchors,
+  while donor-angle strain redistributes. Original bounds, incomplete convergence
+  and all earlier controls remain explicit; no runtime or refinement default changes.
+
 - Willow records source-qualified outer image-junction recovery on the saved
   reference-guided bend, comparing six connecting atoms with two released sugars.
   Native controls, remaining strain, original movement limits and a checked
