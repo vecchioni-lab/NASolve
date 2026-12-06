@@ -284,7 +284,8 @@
         "W418 maps 3GBI\u21927R96 and retains an approximate 31.6 degree reference-guided full-ASU bend, its original exact-endpoint refusal, all 855 atoms/126 sugar hands, fixed image-contact measurements and a checked viewer. Chemistry/diffraction and central-nick phase remain open.",
         "W420 binds a source-declared outer continuation to four paired residues and six exterior boundaries in the reference-guided target orbit; retains the central ring/all-open/three nick-phase hypotheses without chemical adoption.",
         "W421\u2013W423 bind the outer periodic context to four agreeing native links and compare six-atom versus22-atom endpoint recovery with every base held. Sugar breathing improves the two exterior links; remaining local strain and finite-iteration limitations stay explicit.",
-        "W424/W425 show available saved-force descent and finite recovery after a same-mask restart: one donor angle and both attachments improve, neighbouring donor angle worsens. Original movement references, all held bases and native state remain protected; not converged chemistry."
+        "W424/W425 show available saved-force descent and finite recovery after a same-mask restart: one donor angle and both attachments improve, neighbouring donor angle worsens. Original movement references, all held bases and native state remain protected; not converged chemistry.",
+        "W426 uses one declared longer same-mask recovery. It reaches an unscored 2.033 \u00c5 OP2 proposal against the unchanged 2 \u00c5 cap after 61 accepted steps. The retained state brings one donor angle to 109.8 degrees but leaves the neighbouring angle and attachments strained. This is a guard-limited refusal with a checked last accepted state, not convergence or adoption."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -293,7 +294,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "Qualify a declared same-mask recovery budget and numerical/chemical stop rule before any wider window: monitor both donor angles, both attachments, six exterior boundaries,126sugar signs, original2A-stage/20A-construction references and native state restoration. W425 still stops at50iterations with nonzero gradient; neither anchor insufficiency nor eventual healthy convergence is proved. Retain earlier controls; density-guided recovery, central nick and genuine-parent ordinary transfer remain open.",
+      "next_action": "Review existing exact-radius/feasible-step and retained-state owners for a bounded atomic line-search policy before another native trajectory. W426 demonstrates an overlong proposal, not absence of a useful shorter step or an inadequate physical allowance. Preserve the original caps, W425 fallback, both donor-angle/attachment and six-boundary readouts, and actual scored-coordinate/gradient binding. No automatic cap expansion, mask release or adoption.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -484,14 +485,15 @@
         "E_OUTER_SIX_ATOM_RECOVERY",
         "E_OUTER_SUGAR_RELEASE",
         "E_OUTER_SAVED_FORCE_READBACK",
-        "E_OUTER_SAME_MASK_RESTART"
+        "E_OUTER_SAME_MASK_RESTART",
+        "E_OUTER_BOUNDED_RECOVERY_STOP"
       ],
       "last_audit": {
         "date": "2026-12-06",
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
         "reviewer": "Linden",
-        "human_update": 425,
-        "scope": "Same-mask convergence diagnostic; no mask expansion or scientific acceptance"
+        "human_update": 426,
+        "scope": "One predeclared same-mask run reaches the original motion guard; failure and last accepted coordinates preserved"
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -15530,6 +15532,47 @@
           "size": 584
         }
       ]
+    },
+    "E_OUTER_BOUNDED_RECOVERY_STOP": {
+      "kind": "Bounded atomic recovery refusal with retained endpoint",
+      "date": "2026-12-06",
+      "human_update": 426,
+      "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
+      "reference": "docs/topostitch-periodic.md#w426--let-a-declared-recovery-budget-reach-its-actual-stopping-boundary",
+      "result": "Predeclared 500-iteration run stops after 61 accepted steps when C209 OP2 proposes 2.033 \u00c5 against original 2 \u00c5 cap. Last accepted motion 1.915 \u00c5; donor angles 109.8/127.2 degrees, outer bond 1.639 \u00c5. Failed trial preserved; full and rounded retained-state derivatives pass. No candidate export.",
+      "limitation": "Guard-limited, not convergence or constrained optimum. Attachments remain strained; no wider cap, anchor release, density/diffraction or adoption. W425 remains unchanged.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w426-bounded-recovery/scope.json",
+          "sha256": "5f266ab8bc2d7a82a3f2df3b82d363cbf7a541b3de59e2e42fef2b7591354a42",
+          "size": 7978
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w426-bounded-recovery/native-result.json",
+          "sha256": "abba81c3fdabf7a01ab70fac772479c3e3fa455cb4ab587c033bb9f3fede6967",
+          "size": 541089
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w426-bounded-recovery/review.json",
+          "sha256": "19a7f6b281efa66388c74748bca4d5914b359cbcb3676102d742b93dba65c063",
+          "size": 93377
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w426-bounded-recovery/stopped.json",
+          "sha256": "7b905ed295343603a794e45048b27295712bbd4bcb486b6513a3a096f29fbe8a",
+          "size": 73
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w426-bounded-recovery/report-check.json",
+          "sha256": "e3a76df7662c5b476fbd9d335f7c2b9d1a19ff6ba70c5b7b8e41c37ea29871d3",
+          "size": 350
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -15818,8 +15861,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 425,
-    "next": 426,
+    "current": 426,
+    "next": 427,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -18177,6 +18220,12 @@
       {
         "number": 425,
         "title": "Restart within the original mask and movement limits",
+        "state": "RECORDED",
+        "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
+      },
+      {
+        "number": 426,
+        "title": "Reach and preserve the actual same-mask recovery limit",
         "state": "RECORDED",
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
       }

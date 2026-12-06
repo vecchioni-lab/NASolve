@@ -61,20 +61,18 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W425 — further recovery is possible without widening the mask.**
-W424 finds same-mask downhill angle repair in the saved forces. A fresh native
-restart reproduces the prior coordinates/target/all 66 derivatives exactly, then
-reduces donor O3′–C3′–C2′ 136.6→121.6° and both attachments; the neighbouring
-C4′–C3′–O3′ angle worsens 114.8→129.6°. Outer image bond: 1.636 Å. All 833 held
-atoms/base planes and 126 sugar signs remain; both original movement caps stay
-unchanged. This is useful recovery/strain redistribution, not converged chemistry.
-[Methods, trajectory and four-state viewer](topostitch-periodic.md#w425--test-another-bounded-stage-without-freeing-another-atom).
-Native jobs are stopped; runtime remains 267a246d. Next qualify a declared same-mask
-recovery budget and numerical/chemical stop rule, monitoring both donor angles,
-attachments and six exterior boundaries before considering a wider window.
-The central nick, density-guided routing and ordinary-parent adoption remain open.
-The opt-in router plan retains lower-ranked alternatives and a flagged best usable
-result. S04–S06 remain partial; all earlier models and illustrated pages are retained.
+**W426 — longer recovery reaches the movement guard, not convergence.**
+One predeclared 500-step run stops after 61 accepted steps: C209 OP2 proposes
+2.033 Å against the unchanged 2 Å original-source cap. The last accepted state
+passes derivative replay and brings the donor angle to 109.8°, but its neighbour
+remains 127.2° and attachments remain strained. W425 stays unchanged; no candidate
+PDB is exported. Native jobs are stopped; runtime remains 267a246d.
+[Methods, trajectory and retained-state limits](topostitch-periodic.md#w426--let-a-declared-recovery-budget-reach-its-actual-stopping-boundary).
+Next review the existing feasible-step owners for this atomic consumer before
+another native run: an overlong proposal does not establish an inadequate cap or
+anchor obstruction. Preserve both original limits, exact score/gradient binding,
+last usable state and the two-angle/six-boundary readback. S04–S06 remain partial;
+central nick, density-guided routing and ordinary-parent adoption remain open.
 
 **W419 — a matched fixed-pose comparison now supports the bent seed.**
 Using identical 855-atom inventories and 1,412 working amplitudes, the W418 bend

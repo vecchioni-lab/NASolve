@@ -921,14 +921,14 @@ usable parent, noisy/misleading density, a tempting low-R broken model, explicit
 opt-out, and interrupted/resumed bounded trials. W418/W419 supply a reference-
 guided construction/work-signal control, not this MR-driven inference proof.
 
-**Current experimental boundary (W421–W425):** the reference-guided outer image
-connection reaches the existing native chemical owner. Two endpoint sugars can
-relax while every base stays fixed. Saved forces and a same-mask restart show
-further recovery without expanding the allowed region, but donor angles exchange
-strain and the stage still stops at its iteration limit. The
-[matched controls and four-state viewer](topostitch-periodic.md#w425--test-another-bounded-stage-without-freeing-another-atom)
-retain the full history. This is useful intermediate construction, not an
-implemented inference/density router or finished chemistry.
+**Current experimental boundary (W421–W426):** the reference-guided outer image
+connection reaches the native chemical owner. Sugars can relax while every base
+stays fixed. Further recovery repairs one donor angle, but a longer trial reaches
+the original movement guard before convergence; neighbouring strain remains.
+The [bounded recovery and retained-state record](topostitch-periodic.md#w426--let-a-declared-recovery-budget-reach-its-actual-stopping-boundary)
+keeps the failed proposal separate from the last accepted state and preserves the
+earlier four-state viewer. Feasible-step handling is the next engineering question,
+not an automatic larger allowance. The inference/density router remains planned.
 
 ## Four layers of representation
 

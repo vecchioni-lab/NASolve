@@ -24395,3 +24395,92 @@ The last full-tested Willow revision remains 42a0d43f (15,083 passed, 18 skipped
 330 subtests); the combined rehearsal remains separately recorded. No repeated
 full suite. S04–S06 stay partial, the central nick stays unknown, and no density,
 diffraction, Rwork/Rfree, automatic-route or scientific-adoption claim is made.
+
+
+## W426 — let a declared recovery budget reach its actual stopping boundary
+
+**6 December 2026; one Phenix 2.2.1-6174 geometry observation, then stop.**
+W425 proves further recovery with the same fixed atoms but ends at 50 iterations.
+The next question is whether one larger, predeclared budget reaches a numerical
+stop or a different explicit limit. W90/W91 already qualify the installed
+`run_native_masked_trial` ceiling and diagnostic-start semantics; W53/W54 retain
+failed last-accepted observations. The existing owners are reused unchanged.
+
+Before execution, `scope.json` fixes 500 iterations, 2,000 optimizer calls,
+3,000 total evaluations (including the three derivative audits), a 300-second
+owned-process timeout and one CPU. These are experimental computing limits, not
+chemical thresholds. The numerical criterion remains scitbx's existing
+traditional test at 10⁻⁵. The original 22-atom mask, 833 held sites, 126 sugar
+signs, source frame, native terms, 2 Å bent-source allowance and 20 Å construction
+allowance remain unchanged. W425 is the immutable fallback. No automatic retry,
+mask expansion, relaxed guard or adoption is permitted. Chemical readback is
+predeclared for both donor angles, both attachments, all six exterior links and
+all ordinary bond/angle terms touching the moving sites. Native restraint widths
+are descriptive scales, not independently calibrated chemical acceptance bands.
+
+Fresh coordinates, native target and all 66 mobile derivatives reproduce W425's
+full-precision endpoint exactly. After **61 accepted steps and 67 successful
+optimizer evaluations**, the next line-search proposal moves **C209 OP2 by
+2.033 Å** from the original bent source. The 2 Å guard refuses that proposal
+before scoring. The trial remains **FAILED**. It does not reach the numerical
+criterion or the iteration budget and does not demonstrate a constrained optimum.
+The existing failure observer replays the last accepted state exactly and passes
+full-precision and rounded derivative checks, while preserving the failed parent.
+No new candidate PDB or replacement refinement checkpoint is exported.
+
+| Measurement | W425 full-precision start | Last accepted W426 state | Native ideal |
+| --- | ---: | ---: | ---: |
+| Outer image O3′–P, Å | 1.636 | 1.639 | 1.607 |
+| Donor O3′–C3′–C2′, degrees | 121.5 | 109.8 | 109.4 |
+| Donor C4′–C3′–O3′, degrees | 129.6 | 127.2 | 109.7 |
+| C209 O5′–C5′, Å | 1.572 | 1.576 | 1.418 |
+| D108 C1′–N1, Å | 1.516 | 1.521 | 1.468 |
+
+These measurements use the actual full-precision scored coordinates; W425's
+previous table used written PDB precision. Small rounding differences are not
+new motion. The two mobile exterior links are 1.654 and 1.605 Å. The four held
+A-chain boundaries retain their original 1.435, 1.561, 1.563 and 1.389 Å lengths,
+including inherited short bonds; 36 other internal joins remain unchanged.
+Every held coordinate and all 126 sugar signs survive. Largest accepted motion
+is 1.915 Å from the original bent start; construction maximum remains 19.139 Å.
+
+The complete target decreases 55,463.1→55,421.9; the mobile gradient norm is still
+383.5. One donor angle reaches its target, the neighbouring angle remains strained,
+and both attachments slightly lengthen. A lower total does not establish healthy
+chemistry. The observation completes in 3.58 seconds and 868 total evaluations,
+including retained-endpoint audits and restoration. Source bytes, native state
+and hooks are restored; the owned process is stopped. W425 stays usable and
+unchanged, with its earlier limitations, while this refusal remains visible.
+
+**Decision:** this is a movement-guard stop, not an iteration-limited result,
+anchor-insufficiency proof or converged chemical endpoint. The atomic driver uses
+an unconstrained L-BFGS proposal with a hard refusal guard; it is not a
+bound-constrained optimizer. An overlong proposal does not prove that no shorter
+useful step exists. Before changing the physical allowance or releasing anchors,
+review the exact-radius and feasible-step owners (W341–W345), retained-state
+contracts (W359–W367) and their scoring-frame requirements. The installed
+`recover_joined_motion` callback driver also refuses invalid proposals and does
+not supply an atomic bound-aware search by itself. A future change needs a
+qualified feasible-direction/line-search policy for this atomic consumer,
+preserving original caps, target/gradient consistency and last-accepted state.
+No such runtime change or second native trial is made here.
+
+The illustrated record is
+`ScienceCheckouts:Linden/2026-12-06-periodic-context/bounded-recovery.html`, with
+editable `bounded-recovery.svg`. It plots both angles, attachments and maximum
+motion; the rejected unscored proposal is marked separately. Earlier models and
+four-state ChimeraX viewer remain linked and unchanged. The figure is visually
+inspected and offline Chrome 158 verifies its SVG, local links and 390-pixel
+layout. No additional molecular export or new ChimeraX check is needed.
+
+Evidence is anchored at `NASolve:branch-artifacts/willow/w426-bounded-recovery/`:
+predeclared `scope.json`, `native-result.json`, process stop, source-bound
+`review.json`, figure, browser receipt and final manifest. Private runners reuse
+the existing native worker and chemistry readers. The unused success-only
+readback adapter was removed after the failure; the separate saved-state reader
+preserves the actual failure schema. Documentation-only changes use eight
+roadmap tests, the synchronized 16-job audit and `git diff --check`; runtime
+remains 267a246d and no installation or full-suite repeat is warranted. Last
+full-tested Willow remains 42a0d43f (15,083 passed, 18 skipped, 330 subtests).
+S04–S06 remain partial. No density, diffraction, central-nick, automatic routing
+or ordinary-refinement adoption claim follows.

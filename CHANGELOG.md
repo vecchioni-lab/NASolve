@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- Willow records a predeclared longer junction recovery that stops at its original
+  movement guard, preserving the last accepted state and prior model. Chemistry
+  and numerical stopping remain separate; runtime and refinement defaults are unchanged.
+
 - Willow records saved-force and same-mask restart controls for the periodic
   outer junction. Further local recovery is possible with the existing anchors,
   while donor-angle strain redistributes. Original bounds, incomplete convergence
