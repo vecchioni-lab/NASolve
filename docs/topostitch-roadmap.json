@@ -300,7 +300,8 @@
         "W443 identifies the exact next receiver/context boundary from existing owners; no native run or public scope expansion. Registered endpoint masks and existing Free-inclusive display maps cannot silently qualify the205-atom interior data search.",
         "W444 qualifies the actual work-only native gradient on both saved models; W445 verifies a late-profile common-descent direction and retains the finite strain and PDB-rounding refusal. No infinitesimal gain is promoted as material repair.",
         "W446 compares one identical staged bend under geometry-only and fixed work-coupled flexible recovery. Component scores before/after writing, local chemistry, held identities, original limits and stopping are retained. This is a private diagnostic, not ordinary admission.",
-        "W447 gives the other W442 sibling the identical W446 work-coupled treatment, retains both source identities and reports the score/chemical comparison without repeating the earlier trajectory."
+        "W447 gives the other W442 sibling the identical W446 work-coupled treatment, retains both source identities and reports the score/chemical comparison without repeating the earlier trajectory.",
+        "W448 qualifies three work-only unweighted residual maps and a fixed-source all14phosphate readback. Signed coefficients, native scale, original Free exclusion and independent Fourier sampling pass; no calibrated density trigger or movement is implied."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -309,7 +310,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "Resolve the shared source-bound working-data receiver and ordinary REVIEW-parent handoff before a larger profile search. Preserve both sibling models, exact work/Free membership and chemical tradeoffs. A work-map/search-window receiver needs qualified coefficient provenance; this comparison does not select a universal profile or data weight.",
+      "next_action": "Bind a shared work-data/map receiver and ordinary REVIEW lineage before a larger search. W448 qualifies exact work-only unweighted coefficients and fixed-map inspection, not an ordinary map, local force or calibrated red-density detector. Preserve both near-tied siblings and chemical costs.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -522,14 +523,15 @@
         "E_WORK_TARGET_CARTESIAN",
         "E_WORK_GEOMETRY_PROFILE",
         "E_MATCHED_WORK_RECOVERY",
-        "E_WORK_RECOVERED_PROFILE_COMPARISON"
+        "E_WORK_RECOVERED_PROFILE_COMPARISON",
+        "E_WORK_ONLY_FIXED_MAP"
       ],
       "last_audit": {
         "date": "2026-12-07",
-        "human_update": 447,
+        "human_update": 448,
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
         "reviewer": "Linden",
-        "scope": "Two-profile comparison using one new matched native recovery and frozen prior evidence"
+        "scope": "Fixed-coordinate work-map provenance and all-site sampling, no native refinement"
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -1046,7 +1048,8 @@
         "W443 identifies the exact next receiver/context boundary from existing owners; no native run or public scope expansion. Registered endpoint masks and existing Free-inclusive display maps cannot silently qualify the205-atom interior data search.",
         "W444 qualifies the actual work-only native gradient on both saved models; W445 verifies a late-profile common-descent direction and retains the finite strain and PDB-rounding refusal. No infinitesimal gain is promoted as material repair.",
         "W446 compares one identical staged bend under geometry-only and fixed work-coupled flexible recovery. Component scores before/after writing, local chemistry, held identities, original limits and stopping are retained. This is a private diagnostic, not ordinary admission.",
-        "W447 gives the other W442 sibling the identical W446 work-coupled treatment, retains both source identities and reports the score/chemical comparison without repeating the earlier trajectory."
+        "W447 gives the other W442 sibling the identical W446 work-coupled treatment, retains both source identities and reports the score/chemical comparison without repeating the earlier trajectory.",
+        "W448 qualifies three work-only unweighted residual maps and a fixed-source all14phosphate readback. Signed coefficients, native scale, original Free exclusion and independent Fourier sampling pass; no calibrated density trigger or movement is implied."
       ],
       "acceptance": [
         "Use identical observations, Free-R flags, phase policy, refinement budget and unrelated restraints for candidate and no-repair siblings; report contacts, geometry, maps, Rwork/Rfree and tradeoffs.",
@@ -1059,7 +1062,7 @@
         "Follow the S04 refinement_handoff_plan: temporary strained pairing/backbone geometry can be a usable construction result. Check technical entry and preserve the imposed bend with explicit anchors, then assess geometry and diffraction after a bounded existing NASolve/Phenix recovery. No guaranteed rescue, silent scientific promotion or weakening of hard source/chemistry guards.",
         "For inferred routes, bind density to actual model/data/frame and distinguish work-only adaptive evidence from display maps containing test observations. Compare matched recovered siblings; low R alone cannot accept lost atoms, wrong sequence or unsupported connectivity."
       ],
-      "next_action": "Resolve the shared source-bound working-data receiver and ordinary REVIEW-parent handoff before a larger profile search. Preserve both sibling models, exact work/Free membership and chemical tradeoffs. A work-map/search-window receiver needs qualified coefficient provenance; this comparison does not select a universal profile or data weight.",
+      "next_action": "Bind a shared work-data/map receiver and ordinary REVIEW lineage before a larger search. W448 qualifies exact work-only unweighted coefficients and fixed-map inspection, not an ordinary map, local force or calibrated red-density detector. Preserve both near-tied siblings and chemical costs.",
       "evidence": [
         "E_MR_LOCAL",
         "E_PUBLIC_REFERENCE",
@@ -1215,14 +1218,15 @@
         "E_WORK_TARGET_CARTESIAN",
         "E_WORK_GEOMETRY_PROFILE",
         "E_MATCHED_WORK_RECOVERY",
-        "E_WORK_RECOVERED_PROFILE_COMPARISON"
+        "E_WORK_RECOVERED_PROFILE_COMPARISON",
+        "E_WORK_ONLY_FIXED_MAP"
       ],
       "last_audit": {
         "date": "2026-12-07",
-        "human_update": 447,
+        "human_update": 448,
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
         "reviewer": "Linden",
-        "scope": "Two-profile comparison using one new matched native recovery and frozen prior evidence"
+        "scope": "Fixed-coordinate work-map provenance and all-site sampling, no native refinement"
       }
     },
     {
@@ -16490,6 +16494,41 @@
           "sha256": "6df557d08878d1754d6ab276e550106e697be170b743616efab6a0f98d04b334"
         }
       ]
+    },
+    "E_WORK_ONLY_FIXED_MAP": {
+      "kind": "Three fixed-coordinate native unweighted work-only maps; independent Fourier readback",
+      "date": "2026-12-07",
+      "human_update": 448,
+      "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
+      "reference": "docs/topostitch-periodic.md#w448--inspect-all-phosphates-in-one-work-only-map",
+      "result": "All1412work indices and no87original test indices. Native signed coefficients and scale agree independently; Gemmi reproduces all site samples within0.000001sigma. Common-map centers become less negative at9/10control and8/10late mobile phosphates; four held sites unchanged. No coordinate refinement.",
+      "limitation": "Model-phased unweighted Fo-Fc under fixed scattering/no solvent, not mFo-DFc or independent validation. Broad negative phosphate residual is not a calibrated detector. Ordinary lineage, map conditioning, local force and central nick remain open.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w448-work-only-maps/qualified/plan.json",
+          "sha256": "7497317949a5e63627e0043c7da7f0afb6e26438f02e702153d774e683ee8b3a",
+          "size": 29413
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w448-work-only-maps/qualified/result.json",
+          "sha256": "0a9f619012fd2668643f3a10756257bc5fe4c53229342f16ce6cadbfa276b766",
+          "size": 97464
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w448-work-only-maps/qualified/independent.json",
+          "sha256": "7e51f7e9d0078d01da08c6c6c552d906efccfbf7b36d4f0983f45f359c5e24fa",
+          "size": 11220
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w448-work-only-maps/manifest.json",
+          "sha256": "8dcbef5bcd4e3e37c7ca90a7d3a6a5f06d9210b4445df406fca24bfe42e69e7c",
+          "size": 9006
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -16826,8 +16865,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 447,
-    "next": 448,
+    "current": 448,
+    "next": 449,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -19317,6 +19356,12 @@
       {
         "number": 447,
         "title": "Compare both bend profiles after the same work-coupled recovery",
+        "state": "RECORDED",
+        "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
+      },
+      {
+        "number": 448,
+        "title": "Inspect all fourteen phosphates in a fixed work-only map",
         "state": "RECORDED",
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
       }

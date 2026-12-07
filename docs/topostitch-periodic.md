@@ -25643,3 +25643,75 @@ python -m pytest -q tests/test_topostitch_roadmap.py` — **8 passed**; `python
 scripts/audit_topostitch_roadmap.py --check` — **16 synchronized jobs**;
 `git diff --check` passes. No full-suite or installation rerun; runtime267a246d
 and last full-tested Willow42a0d43f remain unchanged.
+
+
+## W448 — inspect all phosphates in one work-only map
+
+**7 December 2026; fixed coordinates, no new recovery.** W446/W447 already
+establish the working-data and chemical tradeoff. W443 records why older
+Free-inclusive display maps cannot become a working search objective. W448 uses
+the qualified W444 F-model at three exact written models: the W446 staged source
+and the two work-coupled returns. Both sets of starting/returned coordinates are
+sampled in each map; the **primary comparison keeps the W446 starting map fixed**.
+All fourteen P sites in A109–115 and B119–125 were declared before inspection.
+
+The native non-ML `mmtbx.map_tools.fo_fc_scales`/`combine` owners generate
+`(Fo − k|Fc|) exp(iφc)`, with acentric and centric multipliers both one and
+`k = sum(Fo |Fc|)/sum(|Fc|²)`. This explicitly bypasses the unused ML helper;
+no sigmaA weights, fabricated phases or replacement Free split are introduced.
+Exactly 1,412 original working rows enter the F-model; all 87 original test
+indices are physically absent. Scattering, B/occupancy, zero solvent and unit
+anisotropic/isotropic scale arrays stay as W444. There is no missing-data fill,
+sharpening, ML weighting, coordinate refinement or ordinary parent claim.
+Positive residual denotes observed excess and negative calculated excess with
+the chosen model phases; neither sign is a directional atomic force.
+
+The independent coefficient calculation agrees to better than 1e-12 in the
+recorded amplitude units. Source/control-return/late-return k values are
+0.03885881 / 0.03902275 / 0.03898768. Written MTZs retain exact work membership;
+all samples use their reread coefficients. Each native 90×90×45 FFT is normalized
+by its own whole-cell sigma. The fixed-map coordinate comparison shares one
+normalization; differences between separately normalized maps are descriptive,
+not absolute electron-density changes. The A72 sampler supplies center and
+123-point, 1.5 Å sphere readbacks at 0.5 Å spacing.
+
+| Same common map | Control | Late profile |
+| --- | ---: | ---: |
+| Mobile P centers becoming less negative | 9 of 10 | 8 of 10 |
+| Mean signed center change | +0.110 σ | +0.105 σ |
+| Range of center changes | −0.081 to +0.437 σ | −0.0014 to +0.351 σ |
+
+All fourteen starting P centers are negative (the map-generating model spans
+−3.82 to −0.76 σ). The four held phosphates remain exactly unchanged. This broad
+signal cannot establish fourteen misplaced atoms: model-phase bias and the
+deliberately unconditioned scattering/solvent model remain. A signed site gain
+is not a refinement target decrease, geometry acceptance or independent test.
+The all-site atlas preserves worsening sites, real movement scale and the
+out-of-plane component rather than selecting a favourable slice after inspection.
+
+Two technical refusals remain visible. The first exact-label read refused the
+guessed phase label before FFT/sampling; the writer supplies `PHIWORKFOFC`, now
+explicitly requested with `WORKFOFC` and no fallback. Gemmi separately refused
+the native odd-z grid as incompatible with its P63 FFT constraints. Its valid
+90×90×90 Fourier expansion was then sampled at every second z-plane, giving
+the identical original fractional grid; independent center and sphere values
+agree within 9e-7 σ. No coefficient, original grid, data or pose was changed.
+
+The successful native observation took 3.24 seconds on one CPU and passed
+246 source/state/numerical assertions; independent readback passes 24 checks.
+All 99 earlier sealed files retain their hashes and both owned processes are
+stopped. Offline Chrome verifies all three atlas choices, fourteen rows, local
+links and 390-pixel layout. The native run uses Phenix 2.2.1-6174; the independent
+Fourier reader is Gemmi 0.7.5. This is a complete fixed-coordinate calculation,
+not a dry-run and not a refinement.
+
+Evidence, both refusals, exact policies, three MTZs and the manifest are local at
+`NASolve:branch-artifacts/willow/w448-work-only-maps/`. The editable SVG atlas and
+earlier rotating molecular inspector are linked from
+`ScienceCheckouts:Linden/2026-12-07-bounded-recovery/work-map-atlas.html`.
+Generated models, observations, coefficients and reports remain excluded from
+Git; public changes are the descriptor, roadmap, changelog and handoff only.
+S04/S06 remain partial. Next: shared work-data/map receiving, ordinary REVIEW
+lineage and local-density calibration before automatic window/routing decisions.
+No public runtime/API/schema change; runtime267a246d and last full-tested
+Willow42a0d43f remain unchanged. Validation: `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -m pytest -q tests/test_topostitch_roadmap.py` — **8 passed** (sandbox cache-write warning only); `python scripts/audit_topostitch_roadmap.py --check` — **16 jobs synchronized**; `git diff --check` passes. No full-suite or installation rerun.

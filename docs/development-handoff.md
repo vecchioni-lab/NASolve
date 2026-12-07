@@ -61,6 +61,18 @@ additional current queues.
 
 ## Next bounded checkpoint
 
+**W448 — fixed working-data map inspection qualified.**
+Three unweighted Fo−Fc maps bind exact generating models and all 1,412 working
+indices, excluding all 87 original test indices. In the same starting map, 9/10
+control and 8/10 late-profile mobile phosphate centers become less negative;
+four held sites stay unchanged. All fourteen sites are shown, with independent
+Fourier sampling and unchanged prior evidence. Broad negative density is not a
+calibrated repair trigger: fixed scattering/no solvent and model phases remain.
+[Methods, all-site atlas and limits](topostitch-periodic.md#w448--inspect-all-phosphates-in-one-work-only-map).
+No refinement or automatic adoption. The exact-label refusal and independent
+grid incompatibility are retained; written-map readback now passes. The next
+gate remains a shared receiver/ordinary lineage and calibrated local context.
+
 **W446–W447 — working diffraction participates in bend recovery.**
 The same staged late profile gains working agreement with the fixed data term,
 with a measured chemical cost. The other W442 sibling now receives the identical

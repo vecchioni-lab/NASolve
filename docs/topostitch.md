@@ -949,7 +949,7 @@ W444 separately qualifies the native unphased work-only Cartesian gradient on
 the saved models. W445 uses existing tapered motion to distinguish a promising
 late bend direction from its finite geometric cost; tiny rounded gains remain
 refused. [Work-guided direction and staged-recovery boundary](topostitch-periodic.md#w444w445--let-working-diffraction-test-a-local-bend-direction).
-W446 now supplies the [matched flexible work-coupled comparison](topostitch-periodic.md#w446--let-working-diffraction-guide-flexible-recovery), with full and written component scores and remaining chemistry. This does not qualify ordinary campaign adoption. W447 [compares the other starting profile under the identical treatment](topostitch-periodic.md#w447--compare-starting-profiles-after-identical-work-coupled-recovery), retaining metric disagreement and chemistry.
+W446 now supplies the [matched flexible work-coupled comparison](topostitch-periodic.md#w446--let-working-diffraction-guide-flexible-recovery), with full and written component scores and remaining chemistry. This does not qualify ordinary campaign adoption. W447 [compares the other starting profile under the identical treatment](topostitch-periodic.md#w447--compare-starting-profiles-after-identical-work-coupled-recovery), retaining metric disagreement and chemistry. W448 adds [fixed work-only map inspection](topostitch-periodic.md#w448--inspect-all-phosphates-in-one-work-only-map), with all fourteen phosphates, native coefficient provenance and independent sampling; this does not supply a calibrated density trigger or ordinary map receiver.
 
 
 

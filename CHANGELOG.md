@@ -8,6 +8,12 @@ repository history.
 
 ## [Unreleased]
 
+- Willow records fixed-model work-only residual-map inspection for the bend
+  window. Exact model phases, coefficient scale, original test exclusion and
+  all fourteen phosphate sites are retained alongside controls and refusals.
+  The editable atlas distinguishes this unweighted diagnostic from ordinary
+  refinement maps and a calibrated repair trigger. Runtime is unchanged.
+
 - Willow records matched flexible bend recovery with and without working
   diffraction, preserving the original data, motion limits and chemical costs.
   A second starting profile receives the identical treatment without rerunning
