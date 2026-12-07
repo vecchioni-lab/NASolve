@@ -69,8 +69,10 @@ state. The real run stops at its three-step budget; no native jobs remain.
 Net movement is only 0.00570 Å and successive gradients partly reverse; donor
 sugar/attachment strain persists. The PDB is an unselected local review model.
 [Comparison and next gate](topostitch-periodic.md#w430--retain-successive-accepted-atomic-recovery-states).
-Next review the existing curvature-aware proposal owner against these saved
-states before extending the trajectory. No public runtime/API change, adoption,
+W431 now exposes the full native request, but a shortened point cannot silently
+inherit that request’s line-search history. [Interface audit](topostitch-periodic.md#w431--observe-the-native-request-without-changing-its-history).
+Next qualify explicit request/history ownership on an analytic or saved control
+before extending the molecular trajectory. No public runtime/API change, adoption,
 density claim or wider allowance. Runtime remains 267a246d; S04–S06 stay partial.
 
 **W419 — a matched fixed-pose comparison now supports the bent seed.**

@@ -21,6 +21,7 @@ refinement child; protected-cut defaults and missing clearance policy are explic
 - **W430 bounded local recovery:** three fresh-gradient moves lower the native
   target while preserving exact accepted states, original limits and held atoms.
   Residual sugar strain and slow zigzagging remain; no ordinary adoption.
+  W431 identifies the native request/history boundary before longer recovery.
   [Measured result and next gate](topostitch-periodic.md#w430--retain-successive-accepted-atomic-recovery-states).
 
 - **W419 working-data comparison:** the reference-guided 3GBI bend gains modest

@@ -289,7 +289,8 @@
         "W427 finds a small unscored negative-gradient move feasible within both original caps, but does not reconstruct the unavailable W426 rejected vector. The prior mixed rigid/flexible step helper refuses the pure Cartesian mask; a native atomic feasible-step adapter is a real integration gap. No native score, coordinate export or cap relaxation.",
         "W428 qualifies a private explicit atomic receiving helper on eight controls and one native observation. The feasible 0.01 \u00c5 probe increases the actual target by 2.15 despite a predicted decrease of 9.06; it is refused, no model exported, and both original caps/prior states survive. This is not a line search or installed optimizer.",
         "W429 accepts the first predeclared half-step under unchanged caps: actual target decreases 1.72, all three derivative audits pass and written target also improves. The remainder scales approximately quadratically against W428. Only one local step is established; chemistry remains strained and the review PDB is unselected.",
-        "W430 qualifies repeated atomic accepted-state retention with eight controls and three actual native advances under original caps. Target decreases 3.05, but small net movement and reversing gradients expose slow zigzagging; chemical strain and ordinary adoption remain open."
+        "W430 qualifies repeated atomic accepted-state retention with eight controls and three actual native advances under original caps. Target decreases 3.05, but small net movement and reversing gradients expose slow zigzagging; chemical strain and ordinary adoption remain open.",
+        "W431 observes the complete first native request from W430 saved forces and distinguishes it from an externally shortened point. Both fit original caps, but native line-search history cannot silently follow substituted coordinates; no candidate was scored."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -298,7 +299,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "Review the existing curvature-aware direction owner before extending the private atomic consumer. Bind any proposal to W430 exact accepted coordinates and ordered gradient, then discriminate finite admissibility and actual decrease under both original caps. Preserve all prior refusals and full/written identity; no automatic wider mask, repeated panel, density or convergence claim.",
+      "next_action": "Qualify an explicit native-request/history contract before using curvature-aware atomic directions: preserve native accepted-step ownership and score only exact outstanding requests, or explicitly reset/rebuild history after external shortening. Use an analytic/saved control with stale-point refusal before another molecular trajectory. Keep W430 accepted states, both original caps, full/written identity and chemical/diffraction admission separate.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -494,14 +495,15 @@
         "E_OUTER_FEASIBLE_DIRECTION_BOUNDARY",
         "E_OUTER_EXPLICIT_NATIVE_STEP",
         "E_OUTER_BACKTRACKED_NATIVE_STEP",
-        "E_OUTER_BOUNDED_ATOMIC_RECOVERY"
+        "E_OUTER_BOUNDED_ATOMIC_RECOVERY",
+        "E_NATIVE_ATOMIC_REQUEST_BOUNDARY"
       ],
       "last_audit": {
         "date": "2026-12-07",
+        "human_update": 431,
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
         "reviewer": "Linden",
-        "human_update": 430,
-        "scope": "Three bounded fresh-gradient atomic advances; private retention/refusal controls and full/written chemical readback"
+        "scope": "Existing native proposal/line-search boundary; saved forces only, no molecular score"
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -15751,6 +15753,29 @@
           "size": 73
         }
       ]
+    },
+    "E_NATIVE_ATOMIC_REQUEST_BOUNDARY": {
+      "kind": "Saved-force native request audit",
+      "date": "2026-12-07",
+      "human_update": 431,
+      "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
+      "reference": "docs/topostitch-periodic.md#w431--observe-the-native-request-without-changing-its-history",
+      "result": "Two independent fresh scitbx instances request identical full parameters from the saved W430 state. Maximum atom request 0.53477 A fits original caps; exact-request guard refuses an externally shortened point. No geometry evaluation or accepted move.",
+      "limitation": "Fresh negative-gradient initialization, not curvature history or a scored candidate. Does not reconstruct W426 direction or authorize overwriting native line-search state.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w431-native-proposal-boundary/scope.json",
+          "sha256": "bdb98728be8a896d763fc5990dca0b16b9da8780a0ef1ea5581d8db1f59b0712",
+          "size": 2145
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w431-native-proposal-boundary/review.json",
+          "sha256": "58100ff73f8f72e3f0445380b70b76fda87f90d65f90e67788cf4e5cf2749b45",
+          "size": 111805
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -16039,8 +16064,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 430,
-    "next": 431,
+    "current": 431,
+    "next": 432,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -18428,6 +18453,12 @@
       {
         "number": 430,
         "title": "Retain successive accepted atomic recovery states",
+        "state": "RECORDED",
+        "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
+      },
+      {
+        "number": 431,
+        "title": "Bind native optimizer requests without changing their history",
         "state": "RECORDED",
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
       }

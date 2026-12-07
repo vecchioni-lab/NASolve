@@ -11,7 +11,8 @@ repository history.
 - Willow records bounded repeated atomic recovery with exact accepted-state
   retention, original movement limits and per-state chemical readback. Three
   native advances pass; residual strain and private experimental scope remain
-  explicit. Public refinement and installation are unchanged.
+  explicit. A saved-force follow-up records the native request/history boundary
+  without scoring another model. Public refinement and installation are unchanged.
 
 - Willow records a predeclared half-step that achieves measured native decrease
   after the larger step was refused. Original limits, derivative audits, residual

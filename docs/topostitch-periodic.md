@@ -24815,3 +24815,51 @@ Eight focused roadmap tests, 16-job synchronization and whitespace validation
 cover the documentation change; full suite is not repeated. Last full-tested
 Willow remains 42a0d43f. S04–S06 remain partial. The central nick alternatives,
 whole-crystal/density recovery and ordinary adoption remain unresolved.
+
+
+## W431 — observe the native request without changing its history
+
+**7 December 2026; saved-force/interface audit, no molecular scoring.** W430
+shows three accepted but zigzagging gradient steps. Before adding another
+optimizer, inspect the existing `run_native_masked_trial` and its installed
+`scitbx.lbfgs.run_c_plus_plus` / C++ minimizer. The latter exposes the entire
+requested coordinate vector through reverse communication, but owns its line
+search and curvature history. Its request is not an independently accepted state.
+The existing wrapper also guards final accepted-step identity; do not weaken it.
+
+One fresh minimizer receives the exact W430 final 66 parameters, target and
+ordered gradient and stops at its first request. A second independent instance
+repeats that request exactly. These are two optimizer arithmetic calls, **zero
+native geometry evaluations**, no model interpretation or trajectory. Source
+Python, C++ header/binding, extension and Willow trial owner are hashed.
+
+The request moves an atom by at most **0.53477 Å** (1 Å aggregate displacement
+norm). Its maxima from the original bent/construction sources are **1.92490 /
+19.139 Å**, so both original caps pass. The first displacement equals the native
+step scalar times the negative saved gradient: a fresh initialization, not a
+curvature-aware direction imported from W430. The requested point remains
+unscored and unaccepted; no chemistry or target improvement is claimed.
+
+A half-request also passes both caps but differs from the outstanding native
+request. A private exact-request binding control refuses that substitution.
+This is an adapter requirement, not a claim that scitbx itself validates an
+externally overwritten `x`. Feeding the half-point's score back while keeping
+history for the full request would misbind the line search. Likewise, W430's
+externally accepted sequence cannot be replayed as though scitbx had selected
+those points. W426's missing failed vector is not reconstructed by this audit.
+
+**Next gate:** preserve the native request/accepted-step owner when capturing a
+complete proposed direction. Any external shorter-step receiver needs an explicit
+history reset/rebuild contract or a qualified native line-search interface that
+continues to score exactly its own requests. First discriminate that boundary on
+a saved or analytic control, including stale-point refusal, before extending
+molecular recovery. Do not widen caps or promote the private W430 controller to
+public automatic refinement. The original scientific goals remain chemical
+recovery followed by matched working-data assessment and ordinary review.
+
+Evidence: `NASolve:branch-artifacts/willow/w431-native-proposal-boundary/`, scope,
+exact source hashes, full requested/retained parameters, replay and refusal
+readback. No coordinate file, native geometry job, new library, public API or
+schema change. W430's illustrated, actually scored result stays unchanged.
+Focused roadmap validation covers the documentation update; no full-suite or
+installation repeat. Runtime 267a246d; last full-tested Willow 42a0d43f.
