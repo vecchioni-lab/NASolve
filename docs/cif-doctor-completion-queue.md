@@ -1806,8 +1806,8 @@ of 48 distance and 96 angle residuals from 3.10/2.11 to 2.13/1.21 restraint
 widths. The median angle between their relative planes rose from 5.11° to
 6.33°. These readbacks describe different aspects of the same coordinates.
 
-NARestraints now offers `--pair-mode native` in its review branch. The
-existing explicit route remains the compatibility default. Standard eligible
+NARestraints 1.2.0 uses `--pair-mode native` by default. The option
+`--pair-mode edits` selects the established explicit recipes. Standard eligible
 A:T/U and G:C pairs ask Phenix for its atom-specific terms. Open canonical
 pairs and supported noncanonical or modified components keep explicit
 recipes. The single-pair and whole-design controls reused Cedar's existing
@@ -1901,6 +1901,42 @@ with 2 opt-in skips. Both runs used
 The local supplementary archive records the wheel, the input-order
 regressions, the matched plane treatments and both unfiltered reports at
 `NASolve:branch-artifacts/cedar/2026-12-07-native-base-pairs/followup/manifest.json`.
+
+##### NARestraints 1.2.0 on the six-site scaffold
+
+One Phenix 2.2.1-6174 cycle started from the archived 863-atom six-site
+PostMR model. The standalone NARestraints CLI received the 19 original pair
+declarations. The original stack definitions, eight dictionaries, two sulfur
+links, terminal phosphate policy and host reflections accompanied the new
+pair file into Cedar’s checked plane worker. Ten eligible pairs gave 27
+native distances and 54 adjoining angles. The four modified and five open
+pairs gave 23 explicit distances and 38 explicit pair angles. Both geometry
+reports retained all 19 pair planes and 38 stacks. The returned mmCIF marked
+the 27 native contacts as `hydrog`.
+
+Rwork/Rfree went from 0.2579/0.2552 to 0.2302/0.2335. All 38 backbone links,
+all 23 monitored modified-site stereocentres, the sulfur hand and the original
+125 test reflections used in refinement survived. UY1 O2···AS N6 finished at
+2.84 Å. LCC O2···2MG N2 improved from 4.81 to 3.66 Å against its 2.80 Å
+target. The final bond/angle RMS deviations were 0.079 Å/3.38°. The unmodified
+host supplied the diffraction. These measurements qualify mixed restraint
+entry and one-cycle refinement. Geometry and chemistry still require review.
+
+The new default belongs to standalone NARestraints and its ordinary Python
+builder. Existing Cedar callers with an explicit atom map or geometry
+override retain their chosen recipe. The 1BNA forced-class control applied
+once and reproduced the previous PHIL byte for byte. The ordinary PostMR
+restart and selection test for a native policy remains open. No NASolve
+checkpoint or schema changed in this release check.
+
+All 82 NARestraints source tests passed with Phenix enabled. Both relocated
+distributions passed 78 tests with four source-only skips. Seven existing
+Cedar consumer modules passed 269 tests on `c813dd8a`. The last unfiltered
+Cedar regression is recorded above. The released wheel reproduced the exact
+six-site default and opt-out files. The local results, versioned checksums and
+relocated measurement replay are at
+`NASolve:branch-artifacts/cedar/2026-12-07-native-base-pairs/release-1.2.0/manifest.json`.
+[Release and opt-out](https://github.com/vecchioni-lab/NARestraints/releases/tag/v1.2.0).
 
 The prior OneDep repairs started from placed, already modified coordinates. Birch separately tested a 5LNA search from the drawing, mutation card and ideal duplexes, including ordinary MR. [Design-first benchmark](https://github.com/vecchioni-lab/NASolve/blob/birch/docs/campaign-model-roadmap.md#design-first-triangle-search-bodies-and-the-locked-3t17-control).
 

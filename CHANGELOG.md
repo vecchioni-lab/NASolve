@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- Verified NARestraints 1.2.0’s standalone native pair default and explicit
+  opt-out with Cedar. A six-substitution scaffold completed one checked
+  Phenix refinement cycle with all 50 pair distances and 38 strand links.
+
 - Checked PostMR now accepts an explicit pair-edit file that turns off
   automatic nucleic-acid pairing alongside a separately declared scaffold.
   It preserves the original files and their geometric restraints on replay.

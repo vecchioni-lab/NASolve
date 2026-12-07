@@ -966,6 +966,12 @@ in the tested Phenix build. Cedar's existing checked plane forces agreed
 with independent coordinate displacements. [Base-pair controls, models and
 software](cif-doctor-completion-queue.md#native-hydrogen-bonds-angles-and-planes-in-5lna).
 
+In NARestraints 1.2.0 the standalone default uses native contacts and their
+two adjoining angles for eligible pairs. The six-modification scaffold kept
+all 50 intended contacts through a complete Cedar/Phenix cycle, with a mix
+of native and explicit distances. An explicit caller-supplied pair chemistry
+retains precedence. [Six-site measurements and limits](cif-doctor-completion-queue.md#narestraints-120-on-the-six-site-scaffold).
+
 The accepted project policy makes NARestraints' pair selections, stacking
 relationships, mapped base planes and recipe targets authoritative over Phenix's
 automatic secondary-structure guesses.
