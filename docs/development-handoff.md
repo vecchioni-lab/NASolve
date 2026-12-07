@@ -61,22 +61,19 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W430 — repeated atomic recovery retains each accepted state.**
-Three fresh-gradient moves lower the native target by 3.05, with all original
-caps, 833 held atoms, 126 sugar signs and full/written derivative audits intact.
-Eight controls cover failure/budget/chemistry refusal without losing the accepted
-state. The real run stops at its three-step budget; no native jobs remain.
-Net movement is only 0.00570 Å and successive gradients partly reverse; donor
-sugar/attachment strain persists. The PDB is an unselected local review model.
-[Comparison and next gate](topostitch-periodic.md#w430--retain-successive-accepted-atomic-recovery-states).
-W431 now exposes the full native request, but a shortened point cannot silently
-inherit that request’s line-search history. [Interface audit](topostitch-periodic.md#w431--observe-the-native-request-without-changing-its-history).
-W432 also retains the accepted state after incomplete score responses: ten
-controls pass and the saved W430 native result replays exactly.
-[Receiving fix](topostitch-periodic.md#w432--retain-the-accepted-state-after-an-incomplete-score-response).
-Next qualify explicit request/history ownership on an analytic or saved control
-before extending the molecular trajectory. No public runtime/API change, adoption,
-density claim or wider allowance. Runtime remains 267a246d; S04–S06 stay partial.
+**W434 — the existing native caller makes five further bounded advances.**
+Target decreases 7.66; outer link remains 1.641 Å. All original caps, 833 held
+sites, 126 sugar signs and full/written derivative audits survive. Both donor
+angles and one attachment worsen slightly; stop is the five-iteration budget,
+not convergence. All nine scored returns retain their native accepted/unaccepted
+roles. No native job remains. [Result, model and limits](topostitch-periodic.md#w434--let-the-existing-native-line-search-own-five-further-advances).
+W433 separately qualifies full failed-request capture and a shorter receiving
+step after native return on an analytic control. No molecular hard refusal
+occurred in W434. W432 retains accepted states after incomplete responses.
+Next use the saved endpoint and existing chemical-direction owners to identify
+one specific remaining strain and a discriminating bounded recovery question.
+No public API/runtime change, ordinary adoption, wider allowance or density claim.
+Runtime remains 267a246d; S04–S06 stay partial.
 
 **W419 — a matched fixed-pose comparison now supports the bent seed.**
 Using identical 855-atom inventories and 1,412 working amplitudes, the W418 bend
@@ -86,9 +83,9 @@ band does not improve. All 87 original test indices remain excluded; these are
 fixed-pose scores, not refined Rwork/Rfree or blind structure solution.
 [W419 methods, evidence and illustrated report](topostitch-periodic.md#w419--compare-the-bent-seed-with-rigid-controls-on-working-amplitudes).
 The original exact-fit refusal, 31.6° finite construction and unresolved physical
-ends remain visible. Next bind actual periodic neighbours, anchors and terminal
-intent to the existing grouped recovery owner; do not substitute the isolated
-continuous-duplex contract. Runtime stays 267a246d. No native refinement launched.
+ends remain visible. W420–W434 subsequently bind the explicit outer-image
+connection and observe bounded geometry recovery; central-nick and ordinary
+diffraction/adoption gates remain open. Runtime stays 267a246d.
 
 **W417 — declared ends and display seams are distinct in the inspector.**
 The installed display lists chemical/representation/unknown endpoints, focuses

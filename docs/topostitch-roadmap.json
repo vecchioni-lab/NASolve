@@ -291,7 +291,8 @@
         "W429 accepts the first predeclared half-step under unchanged caps: actual target decreases 1.72, all three derivative audits pass and written target also improves. The remainder scales approximately quadratically against W428. Only one local step is established; chemistry remains strained and the review PDB is unselected.",
         "W430 qualifies repeated atomic accepted-state retention with eight controls and three actual native advances under original caps. Target decreases 3.05, but small net movement and reversing gradients expose slow zigzagging; chemical strain and ordinary adoption remain open.",
         "W431 observes the complete first native request from W430 saved forces and distinguishes it from an externally shortened point. Both fit original caps, but native line-search history cannot silently follow substituted coordinates; no candidate was scored.",
-        "W432 closes malformed-return retention in the versioned private atomic consumer. Ten tests/14 malformed subcases pass; old/new results exactly reproduce twelve saved W430 callbacks. No native rerun or change to scientific results."
+        "W432 closes malformed-return retention in the versioned private atomic consumer. Ten tests/14 malformed subcases pass; old/new results exactly reproduce twelve saved W430 callbacks. No native rerun or change to scientific results.",
+        "W433 binds a complete actual native failed request to its receipt and qualifies a separate shorter analytic step after native return. W434 then uses the unchanged native caller for five molecular advances: target\u22127.66, all original caps/derivative checks intact, but residual donor/sugar strain and iteration limitation remain."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -300,7 +301,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "Qualify an explicit native-request/history contract before using curvature-aware atomic directions: preserve native accepted-step ownership and score only exact outstanding requests, or explicitly reset/rebuild history after external shortening. Use an analytic/saved control with stale-point refusal before another molecular trajectory. Keep W430 accepted states, both original caps, full/written identity and chemical/diffraction admission separate.",
+      "next_action": "Use W434 saved endpoint and existing chemical-direction/reference owners to identify one specific residual strain and a bounded recovery/stop question. Native line-search ownership is qualified; no competing optimizer needed. Any longer run must preserve original caps, capture actual failed requests separately and retain exact accepted state. Do not infer anchor limitation, widen masks or claim density support from an iteration-limited global target decrease.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -498,14 +499,16 @@
         "E_OUTER_BACKTRACKED_NATIVE_STEP",
         "E_OUTER_BOUNDED_ATOMIC_RECOVERY",
         "E_NATIVE_ATOMIC_REQUEST_BOUNDARY",
-        "E_ATOMIC_INCOMPLETE_SCORE_RETENTION"
+        "E_ATOMIC_INCOMPLETE_SCORE_RETENTION",
+        "E_NATIVE_FAILED_REQUEST_CAPTURE",
+        "E_OUTER_NATIVE_RECOVERY_OBSERVER"
       ],
       "last_audit": {
         "date": "2026-12-07",
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
-        "human_update": 432,
+        "human_update": 434,
         "reviewer": "Linden",
-        "scope": "Private malformed-response retention regression and exact saved W430 replay"
+        "scope": "W433 analytic capture/phase boundary and W434 actual native five-step continuation; no hard molecular refusal"
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -15813,6 +15816,70 @@
           "size": 735
         }
       ]
+    },
+    "E_NATIVE_FAILED_REQUEST_CAPTURE": {
+      "kind": "Capture an actual failed native request for a separate receiver",
+      "date": "2026-12-07",
+      "human_update": 433,
+      "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
+      "reference": "docs/topostitch-periodic.md#w433--capture-a-real-rejected-request-before-separate-shorter-step-recovery",
+      "result": "Actual native analytic caller accepts x=1, refuses x=2.5 beyond original1.5 cap. Full request binds receipt hashes; separate quarter-step receiver accepts x=1.375 after native return. Nine checks, no molecular score.",
+      "limitation": "Analytic caller control only; no native history continuation, reconstructed W426 direction or molecular fallback.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w433-failed-request-capture/scope.json",
+          "sha256": "91978d4cfe98dded371c608f1d94ed14efc1a1e704f4208c8e3e9403797442ed",
+          "size": 1485
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w433-failed-request-capture/review.json",
+          "sha256": "1216edfbc40ebd0e15308d7a5d9341f5b909f941e4d5d7a205f273d18684ef32",
+          "size": 13780
+        }
+      ]
+    },
+    "E_OUTER_NATIVE_RECOVERY_OBSERVER": {
+      "kind": "Observe five further advances under the existing native owner",
+      "date": "2026-12-07",
+      "human_update": 434,
+      "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
+      "reference": "docs/topostitch-periodic.md#w434--let-the-existing-native-line-search-own-five-further-advances",
+      "result": "Five native accepted advances lower target7.6569 with original caps, identities and all derivative audits intact. Nine score returns retain unaccepted intermediates; endpoint has net0.03486 A movement.",
+      "limitation": "Iteration-limited with residual donor-angle/sugar strain. No hard refusal occurred; no molecular fallback, density, diffraction, central-nick or ordinary adoption.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w434-observed-native-recovery/scope.json",
+          "sha256": "90174e79e9083e76403fb43999df3f811d300f6c6b8fdca2f82ea3067e487b2a",
+          "size": 8505
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w434-observed-native-recovery/native-result.json",
+          "sha256": "e1d0b930c72331cac20afb5dda8a26ecf2bedf3980fc83f401f0de248ece25fe",
+          "size": 375281
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w434-observed-native-recovery/review.json",
+          "sha256": "9d35994f8e75d19057af157936c40f2c36f55804a4b7adda1d56be31d37cd001",
+          "size": 50641
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w434-observed-native-recovery/outer-geometry-candidate.pdb",
+          "sha256": "3f445dfc35f35d27689d46e93152227d97e090b8ab38d66f751edae0c25b392d",
+          "size": 69631
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w434-observed-native-recovery/stopped.json",
+          "sha256": "caae954a7185356c1adca3aa32a48ce024a68b006ec55c41b9ba3990686bd849",
+          "size": 74
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -16101,8 +16168,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 432,
-    "next": 433,
+    "current": 434,
+    "next": 435,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -18502,6 +18569,18 @@
       {
         "number": 432,
         "title": "Retain accepted states after incomplete score responses",
+        "state": "RECORDED",
+        "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
+      },
+      {
+        "number": 433,
+        "title": "Capture an actual failed native request for a separate receiver",
+        "state": "RECORDED",
+        "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
+      },
+      {
+        "number": 434,
+        "title": "Observe five further advances under the existing native owner",
         "state": "RECORDED",
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
       }

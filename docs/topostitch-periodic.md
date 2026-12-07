@@ -24896,3 +24896,98 @@ installation or ordinary-refinement change. Eight focused roadmap tests and
 16-job synchronization cover the documentation. The last full-tested Willow
 remains 42a0d43f; full suite and installation are not repeated. W431's explicit
 native-request/history gate remains next. All native jobs are stopped.
+
+
+## W433 — capture a real rejected request before separate shorter-step recovery
+
+**7 December 2026; analytic control through the existing native caller.** W431
+establishes that an external shorter point cannot silently inherit another
+request's native line-search history. A private objective observer now retains
+the full first unsuccessful request without changing any arguments, returned
+scores or exception. After `run_native_masked_trial` returns, the observer binds
+its captured vector and mask hashes to the native failed-proposal receipt and
+requires the owner's exact last-accepted replay. A substituted receipt refuses
+before another objective call. The native caller itself remains unchanged.
+
+The declared analytic function `(x−2.5)²+y²+z²`, one mobile point, one held point
+and an original 1.5-unit cap discriminate the phases. The real scitbx caller
+accepts **x=1**, then refuses **x=2.5** beyond that cap. The last accepted
+full/written derivative audits pass. Only after the native trial ends, the
+unchanged W428 receiver scores the predeclared quarter-distance point **x=1.375**.
+Its actual change **−0.984375** passes sufficient decrease against prediction
+−1.125. The original failed trial and its saved endpoint remain unchanged; the
+old optimizer history is discarded, never resumed. Any later native start must
+explicitly use fresh history and the same original source.
+
+Nine checks pass, with 48 analytic objective evaluations and **zero molecular
+geometry evaluations**. This qualifies an actual caller/interface path, not DNA
+chemistry, convergence or reconstruction of W426's missing vector. Evidence:
+`NASolve:branch-artifacts/willow/w433-failed-request-capture/`; native source
+Phenix 2.2.1-6174/scitbx, exact sources and complete trial preserved. Public runtime
+and schema unchanged. A molecular use must independently bind its context and
+qualify the finite returned point.
+
+## W434 — let the existing native line search own five further advances
+
+**7 December 2026; one short molecular observation, then stop.** W433's observer
+is placed around the existing atomic trial objective. From W430's exact
+full-precision accepted endpoint, the predeclared limits are five native accepted
+iterations, 50 optimizer evaluations, 900 total counted objective calls, 300
+seconds and one CPU. The original W421 bent-source 2 Å / W418 construction-source
+20 Å caps, 22 mobile atoms, 833 held atoms and 126 sugar signs remain. No external
+shortening or automatic restart is allowed in this experiment.
+
+The unchanged native owner completes **five accepted advances / nine optimizer
+score returns** and stops at `max_iterations`, with convergence criterion false.
+Fresh starting coordinates, target and ordered gradient match W430 exactly.
+Target decreases **7.6569** native units; the separately written model decreases
+7.6924. Initial, full-precision and written derivative audits pass. Maximum net
+atom movement is **0.03486 Å**. All accepted targets decrease, while complete
+unaccepted trials remain visible: two uphill points and one lower-target
+intermediate that the native line search did not accept. A lower score alone
+must not replace native accepted-step identity.
+
+| Full-precision chemistry | W430 start | W434 final | Existing native target |
+| --- | ---: | ---: | ---: |
+| D108 O3′–C3′–C2′, ° | 110.02 | 110.55 | 109.4 |
+| D108 C4′–C3′–O3′, ° | 127.19 | 127.41 | 109.7 |
+| Outer image O3′–P, Å | 1.6424 | 1.6410 | See registered image terms |
+| C209 O5′–C5′, Å | 1.5754 | 1.5837 | See pinned native term readback |
+| D108 C1′–N1, Å | 1.5210 | 1.5166 | See pinned native term readback |
+| C209→C210 exterior join, Å | 1.6507 | 1.6510 | Unchanged context |
+| D107→D108 exterior join, Å | 1.6061 | 1.6097 | Unchanged context |
+
+Both donor-angle deviations increase slightly; one sugar attachment lengthens
+and the glycosidic attachment shortens. This is useful bounded native progress,
+not finished chemical repair. All nine scored poses and the written endpoint
+retain original caps, 833 held coordinates and 126 signs. The four held exterior
+links retain their inherited short geometry. Full/written local bonds and angles
+remain finite, bond lengths positive, all 855 atom identities/thermal metadata
+unchanged. Final maxima are 1.9191 / 19.139 Å from the two original references.
+
+No hard refusal occurs: `captured_failed_request` is null. Therefore W433's
+capture/fallback contract remains analytically qualified; this successful
+molecular observation does not establish a molecular failed-request fallback.
+No old refusal is erased. The process finishes in **3.55 seconds / 810 counted
+objective calls**, with direct setup/restoration checks additional. Native state,
+hooks and source restore; owned process is stopped. Output is an unselected local
+review PDB, not an ordinary child, deposition model or scientific adoption.
+
+**Next gate:** use the saved endpoint, native chemical references and earlier
+chemical-direction controls to identify a specific remaining strain and a
+bounded discriminating recovery question. The native caller is usable; another
+optimizer is not required by this result. A longer run must have a declared
+chemical/stop purpose, preserve the original source/movement limits and record
+any complete actual failed request separately from the last accepted model.
+Do not infer anchor limitation from an iteration-limited endpoint, widen the mask
+silently or equate target decrease with density-supported placement.
+
+Evidence: `NASolve:branch-artifacts/willow/w434-observed-native-recovery/`, frozen
+scope, native trial/all score returns, actual accepted indices, chemical
+readback, review PDB and stopped process. Illustrated report with editable SVG:
+`ScienceCheckouts:Linden/2026-12-07-bounded-recovery/native-recovery.html`.
+All nine returns are tabulated; the figure labels accepted states explicitly.
+Offline Chrome checks figure, model links and narrow layout. Public runtime
+267a246d, no schema/dependency/installation changes. Focused roadmap validation
+only; last full-tested Willow remains 42a0d43f. S04–S06 remain partial; density,
+diffraction, central-nick assignment and ordinary adoption remain open.

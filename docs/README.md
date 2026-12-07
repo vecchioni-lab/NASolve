@@ -18,12 +18,10 @@ refinement child; protected-cut defaults and missing clearance policy are explic
 
 ## What's current?
 
-- **W430 bounded local recovery:** three fresh-gradient moves lower the native
-  target while preserving exact accepted states, original limits and held atoms.
-  Residual sugar strain and slow zigzagging remain; no ordinary adoption.
-  W431 identifies the native request/history boundary before longer recovery;
-  W432 retains accepted states when a score response is incomplete.
-  [Measured result and next gate](topostitch-periodic.md#w430--retain-successive-accepted-atomic-recovery-states).
+- **W434 native local recovery:** five accepted advances lower the native target
+  under original caps; residual donor/sugar strain remains. W433 separately
+  qualifies complete failed-request capture on an analytic caller control.
+  [Measured result, model and next gate](topostitch-periodic.md#w434--let-the-existing-native-line-search-own-five-further-advances).
 
 - **W419 working-data comparison:** the reference-guided 3GBI bend gains modest
   signal over a global rigid overlay, with identical atoms and working observations.

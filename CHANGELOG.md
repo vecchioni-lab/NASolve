@@ -14,7 +14,9 @@ repository history.
   explicit. A saved-force follow-up records the native request/history boundary
   without scoring another model. The private consumer additionally preserves its
   last accepted state after malformed score responses, with exact saved-result
-  replay. Public refinement and installation are unchanged.
+  replay. A separate analytic control binds complete failed native requests;
+  five actual native advances then preserve the outer link and original bounds,
+  with residual sugar strain explicit. Public refinement and installation are unchanged.
 
 - Willow records a predeclared half-step that achieves measured native decrease
   after the larger step was refused. Original limits, derivative audits, residual
