@@ -13,6 +13,9 @@ repository history.
   declared-route, pairing, protected-site and free-site boundaries. Existing
   preview admission still owns actual coordinates and limits; ordinary terminal
   discovery, refinement and saved artifact schemas are unchanged.
+  A source-bound fixed-coordinate comparison now retains all three installed
+  proposals and the unchanged parent under one frozen working scale, without
+  choosing or rejecting a raw bend. Matched recovery remains separate.
 
 - Willow records fixed-model work-only residual-map inspection for the bend
   window. Exact model phases, coefficient scale, original test exclusion and

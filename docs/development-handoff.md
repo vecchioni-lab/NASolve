@@ -61,19 +61,27 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W452 — the planner can list eligible interiors without naming each window.**
-Optional fixed-width enumeration returns ordered, movable and fixed paired
-roles. Three five-pair intervals on the retained seven-pair source pass the
-installed preview: 123 mobile / 732 held each; added motion0.335–0.351 Å,
-all original caps retained. A real crossed/protected interval stays excluded.
-[Figure, API and limits](topostitch-periodic.md#w452--enumerate-eligible-interiors-before-choosing-a-bend).
-Code1772cb1b is installed and source-qualified: 13 new regressions fail before;
-152 affected tests and50 real-source checks pass. Chemistry profile:1866 passed,
-six older-NARestraints1.1.3 fixture failures,10 passing subtests. Same six fail on
-pre-patch parent and pass with only1.2.0 overlaid; original failures retained.
-No full-suite claim; last full-tested Willow42a0d43f. No native jobs running.
-Next: actual source-bound work-data/ordinary recovery receiving, with shared
-scale treatment, original caps, partner/nick authority and REVIEW lineage.
+**W453 — every located proposal reaches the same working-data comparison.**
+The installed W452 generator supplies all three windows; a private read-only
+receiver keeps them beside the unchanged parent on the same frozen scale.
+Work LS is **0.07124** for the parent and **0.07137 / 0.07165 / 0.07152** for
+the raw proposals. None is selected or rejected: matched recovery remains due.
+[Illustration, methods and retained cell refusal](topostitch-periodic.md#w453--receive-all-located-windows-on-one-frozen-work-scale).
+All 1,412 working observations and 87 withheld test indices stay fixed; 85
+source/arithmetic checks and the offline browser check pass. No new native
+fit, scale fit or refinement. Owned jobs are parked.
+
+W452's installed interval generator remains at code1772cb1b: 13 new regressions,
+152 affected tests and50 real-source checks pass. The broader chemistry profile
+retains1866 passes/six older-loader failures/10 passing subtests. Same six fail
+before the patch and pass with only NARestraints1.2.0 overlaid. The loader fix
+already exists in1.1.4; it is separate from1.2.0's native H-bond default.
+No full-suite claim; last full-tested Willow42a0d43f.
+
+**Next:** matched recovery through a concrete work/chemistry receiver and an
+ordinary unselected REVIEW parent, retaining original limits, physical partners
+and nick alternatives. A fixed full-scale objective cannot borrow the earlier
+optimal-scalar derivative without qualification. No repeated raw-score panel.
 
 **W449–W451 remain the controls and usable handoff.** Overall scaling alone
 flips11/14 phosphate signs without atom movement. Both saved recoveries retain

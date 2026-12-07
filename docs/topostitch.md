@@ -934,6 +934,11 @@ matched fixed-base recovery; they do not implement this automatic moving search.
 
 ### Eligible interior windows
 
+The [W453 complete intake](topostitch-periodic.md#w453--receive-all-located-windows-on-one-frozen-work-scale)
+compares every generated alternative and the unchanged parent on one frozen
+working scale. This private read-only comparison does not select or refine a
+window; matched chemical recovery remains a separate gate.
+
 The [W452 real-source control](topostitch-periodic.md#w452--enumerate-eligible-interiors-before-choosing-a-bend)
 qualifies three overlapping windows and retains a crossed/protected refusal.
 

@@ -25989,7 +25989,9 @@ those six pass on the same Willow source/Python/numerical dependencies: six
 passed,48 deselected in3.62 s. The everyday environment is untouched. Rowan's
 independent loader trace explains the difference:1.1.3 overwrites the named
 UY1 glycosidic C5 field from the legacy cell after Function (N1);1.2.0 uses that
-legacy position only when the named field is empty. The same source CIF has
+legacy position only when the named field is empty. Rowan confirms this named-
+column precedence already exists in the 1.1.4 source tag; it predates the 1.2.0
+native hydrogen-bond default. The same source CIF has
 C1′–C5. The topology guard therefore correctly refuses the older loader's
 attachment conflict; its downstream message mentions leaving-group support.
 This is not a changed scientific threshold or an interior-window regression.
@@ -26022,3 +26024,78 @@ optional discovery helper, its focused tests, descriptor, roadmap and handoff.
 W452 documentation audit: roadmap tests **8 passed in 0.08 s**; roadmap `--check`
 reports **16 synchronized jobs** and `git diff --check` passes. The focused
 chemistry failures and isolated release control above remain part of this handoff.
+
+
+## W453 — receive all located windows on one frozen work scale
+
+**7 December 2026; installed generation and private fixed-coordinate scoring.**
+W452 supplies reusable interval enumeration; W450 already owns the saved-factor
+comparison. This control connects those stages without selecting an alternative
+by hand. The installed W452 package re-enumerates all three intervals, checks
+their immutable plans and replays each existing preview/receipt exactly before
+the receiving plan is frozen. It includes the unchanged parent and retains the
+crossed/protected refusal separately. Original construction and subsequent
+movement limits, atom identities and noncoordinate PDB fields remain intact.
+
+**Method.** Gemmi0.7.5 direct neutral IT1992 factors cover all855 atoms and six
+P63 images with their original isotropic B and occupancy. All1,412 original
+working observations use the same W449 anisotropic tensor **and scalar**; the
+87 original test indices are excluded. Four shell contributions and an
+independent scalar summation check the total. No per-pose scaling, native fit,
+refinement or test score is performed. This is a private read-only adapter;
+the existing public phased-data reader is not bypassed by fabricated phases.
+
+| State | Frozen full-scale work LS | Change from parent |
+| --- | ---: | ---: |
+| Unchanged parent | 0.071244 | 0 |
+| Window1 | 0.071366 | +0.000122 |
+| Window2 | 0.071647 | +0.000404 |
+| Window3 | 0.071515 | +0.000271 |
+
+All three new raw starts score slightly worse here. **None is selected or
+rejected.** A strained but recoverable bend may improve after matched recovery;
+this comparison has not tested that. It establishes complete intake and shared
+conditioning, not the best bend location or independent diffraction validation.
+The parent retains its reference-guided ancestry, unknown nick alternatives and
+previous chemical costs; rescoring does not resolve them.
+
+The initial strict cell comparison refuses before any factor calculation:
+125.206 in the declared file differs from125.20600000000002 in native saved
+parameters. Both representations and the original runner are retained. The
+successful runner recreates the exact original Phenix2.2.1-6174 coordinate/cell
+reader (`use_scale_matrix_if_available=False`) and requires exact equality to
+its saved normalized cell and space group. No tolerance is weakened. This is
+native coordinate interpretation only, not a new optimization.
+
+Independent parent factors differ from the retained native factors by at most
+3.162e-8 in the recorded normalization. Its score differs by1.277e-9, within the
+1.574e-8 bound propagated from the actual amplitude discrepancy. Both source
+and returned numerical representations stay visible. The completed readback
+passes **85 source/arithmetic checks** in0.82 s. Offline Chrome158 loads the
+figure and all eight local links with no browser errors or390-pixel overflow.
+
+Exact scientific command (from the declared NASolve anchor, native environment
+Phenix2.2.1-6174/Gemmi0.7.5/NumPy2.4.6):
+`OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 phenix.python branch-artifacts/willow/runners/w453_score_v2.py`.
+All four models and their original manifests remain unchanged. There is no
+runtime/API, dependency or schema change in W453 and no migration.
+Documentation verification: `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -m pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py` passes eight tests in0.07 s;
+`python scripts/audit_topostitch_roadmap.py --check` passes all16 job/reference
+checks, and `git diff --check` is clean. No scientific panel or full suite was
+repeated for this documentation-only record. Generated
+coordinates, factor arrays, runners and illustrated science stay outside Git;
+public changes are descriptors, roadmap, handoff and this methods record.
+
+**Next gate:** a concrete source-bound work/chemistry caller must give located
+alternatives matched recovery and retain the unselected REVIEW lineage. The
+W444 optimal-scalar derivative is not automatically the derivative of this
+frozen-full-scale score. Preserve all siblings, original caps and physical
+partner/nick authority. Do not launch another raw-score panel or a scale sweep
+as a substitute for that missing receiver. S04/S06 remain partial.
+
+Private evidence and failed control:
+`NASolve:branch-artifacts/willow/w453-located-window-work-intake/`;
+editable figure and scientist page:
+`ScienceCheckouts:Linden/2026-12-07-bounded-recovery/located-window-work.html`.
+Its links retain the installed W452 generator and pinned W451 replay kit as
+separate user-reproducible capabilities.

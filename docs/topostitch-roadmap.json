@@ -305,7 +305,8 @@
         "W449 holds every atom fixed and fits only native overall scaling:11/14phosphate signs change. This establishes conditioning as a necessary map-context check for the present model, without selecting a bend or calibrating a trigger.",
         "W450 compares both saved recovery siblings under the same frozen source tensor and scalar. Both molecular gains persist, but their return scores are nearly tied; this does not select a bend profile.",
         "W451 qualifies the existing installed schema-3 owner as a relocatable scientist replay: exact seven-proposal control plus seven proposals from a recovered source, with original movement limits and unknown physical ends retained. No new automatic choice or refinement.",
-        "W452 adds optional fixed-width interior enumeration with explicit movable/fixed pairs, preserving route/protection boundaries. Three real alternatives pass the existing installed preview and inherited caps; no automatic density choice."
+        "W452 adds optional fixed-width interior enumeration with explicit movable/fixed pairs, preserving route/protection boundaries. Three real alternatives pass the existing installed preview and inherited caps; no automatic density choice.",
+        "W453 receives all three installed located proposals plus the unchanged parent on one frozen full work scale. Raw alternatives score slightly worse; none is selected or rejected before matched recovery."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -314,7 +315,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "Receive eligible interior alternatives through the existing source-bound preview/motion and an actual work-data recovery caller. Keep one shared justified scale treatment, original masks/caps, real partner/nick authority and unselected REVIEW lineage. A logical eligible interval does not authorize chemical recovery or select a density-supported bend.",
+      "next_action": "Qualify matched recovery for located alternatives through a concrete source-bound work/chemistry caller and ordinary unselected REVIEW lineage. Preserve original caps, physical partners/nick alternatives, all siblings and unchanged parent. The fixed full-scale objective needs its own coordinate/derivative convention; W444 optimal-scalar derivatives are not interchangeable. Do not reject a recoverable bend from its raw starting score.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -532,14 +533,15 @@
         "E_FIXED_POSE_SCALE_CONTROL",
         "E_SHARED_SCALE_POSE_COMPARISON",
         "E_INSTALLED_PROFILE_REPLAY",
-        "E_INTERIOR_WINDOW_ENUMERATION"
+        "E_INTERIOR_WINDOW_ENUMERATION",
+        "E_LOCATED_WINDOW_WORK_INTAKE"
       ],
       "last_audit": {
         "date": "2026-12-07",
-        "human_update": 452,
-        "code_commit": "1772cb1b4670682a3d82018013c231aae7d579c8",
+        "human_update": 453,
+        "code_commit": "d61feb4e378f1bc28902e384b584bdfedd7c2ad1",
         "reviewer": "Linden",
-        "scope": "Installed logical-window caller and real protected-route refusal; no native trajectory"
+        "scope": "Complete located-candidate fixed-coordinate intake; no native trajectory or milestone closure"
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -1072,7 +1074,7 @@
         "Follow the S04 refinement_handoff_plan: temporary strained pairing/backbone geometry can be a usable construction result. Check technical entry and preserve the imposed bend with explicit anchors, then assess geometry and diffraction after a bounded existing NASolve/Phenix recovery. No guaranteed rescue, silent scientific promotion or weakening of hard source/chemistry guards.",
         "For inferred routes, bind density to actual model/data/frame and distinguish work-only adaptive evidence from display maps containing test observations. Compare matched recovered siblings; low R alone cannot accept lost atoms, wrong sequence or unsupported connectivity."
       ],
-      "next_action": "W449/W450 establish conditioning and near-tied saved recoveries; W451/W452 now supply reproducible explicit and enumerated candidate inputs. The remaining gate is source-bound ordinary work-data/map receiving and matched recovery with unselected REVIEW lineage, not another unconditioned colour-trigger or profile-only panel.",
+      "next_action": "Qualify matched recovery for located alternatives through a concrete source-bound work/chemistry caller and ordinary unselected REVIEW lineage. Preserve original caps, physical partners/nick alternatives, all siblings and unchanged parent. The fixed full-scale objective needs its own coordinate/derivative convention; W444 optimal-scalar derivatives are not interchangeable. Do not reject a recoverable bend from its raw starting score.",
       "evidence": [
         "E_MR_LOCAL",
         "E_PUBLIC_REFERENCE",
@@ -16675,6 +16677,41 @@
           "size": 16757
         }
       ]
+    },
+    "E_LOCATED_WINDOW_WORK_INTAKE": {
+      "kind": "Installed generation followed by private fixed-coordinate work comparison",
+      "date": "2026-12-07",
+      "human_update": 453,
+      "code_commit": "d61feb4e378f1bc28902e384b584bdfedd7c2ad1",
+      "reference": "docs/topostitch-periodic.md#w453--receive-all-located-windows-on-one-frozen-work-scale",
+      "result": "All three W452 alternatives and unchanged parent received without selection. Frozen full-scale work LS: parent0.07124, windows0.07137/0.07165/0.07152;85 source/arithmetic checks,1412 work,87 test withheld. Independent factors reproduce saved native parent within the measured propagated discrepancy.",
+      "limitation": "Raw unrefined proposals; no rejection, preferred bend, matched recovery, independent validation or ordinary adoption. Frozen scale objective is distinct from earlier optimal-scalar work target.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w453-located-window-work-intake/plan.json",
+          "sha256": "e851f115b5dbfe024c8aac19db126368e9fce218df5f5b53d8e02fcfbedea227",
+          "size": 15223
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w453-located-window-work-intake/result.json",
+          "sha256": "adccce245c8295ae872161a3249be9c1ce80eef1c865ce7c424f94a440f590e2",
+          "size": 13685
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w453-located-window-work-intake/initial-refusal.json",
+          "sha256": "b74ffaad7e63a68f29a4a16f000cd8d8922ece35afdebdaf2b3dc92f7e06c345",
+          "size": 915
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w453-located-window-work-intake/manifest.json",
+          "sha256": "e11198a4cda93f89d692a03779d766f655617fa782577fc193711bbb34b666f6",
+          "size": 3779
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -17011,8 +17048,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 452,
-    "next": 453,
+    "current": 453,
+    "next": 454,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -19534,6 +19571,12 @@
         "title": "Enumerate eligible paired interiors with fixed flanks",
         "state": "RECORDED",
         "code_commit": "1772cb1b4670682a3d82018013c231aae7d579c8"
+      },
+      {
+        "number": 453,
+        "title": "Receive every located window on one frozen working scale",
+        "state": "RECORDED",
+        "code_commit": "d61feb4e378f1bc28902e384b584bdfedd7c2ad1"
       }
     ]
   },
