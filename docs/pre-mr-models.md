@@ -148,6 +148,18 @@ Open `inspected-triangle/molecule.cif` in ChimeraX. It contains one complete can
 
 The model reference is relative to the output directory. Source references are relative to the supplied search packet, with checksums for replay after relocation. A second export requires a new directory. The operation preserves short contacts and large gaps at their measured distances. Covalent repair, lattice completion, modified-residue construction and diffraction refinement each require their own evidence.
 
+#### Read a numbered placement against the drawing
+
+```sh
+nasolve premr junctions --slice cut --parts parts --packet search --run 1 --rank 2 --out rank-2-joins
+```
+
+Use the original drawing-derived slice and parts with a numbered search that placed that complete slice once per asymmetric unit. The target sequence card can specify an equivalent scattering composition. The original drawing supplies the physical strand routes. If the packet carries a design repeat, its target and layout must match the slice. Supply the original mutation card when one protected the cut.
+
+The reader rechecks the requested rank's rigid transform, coordinates, map and complete indexed work amplitudes in the input crystal setting. Within each possible threefold rotation it finds the single lattice translation that minimizes the largest measurable O3′–P distance across the cut. A junction-centred cut can carry intact crossovers within the search body. In that case the external duplex joins test the placement. A template step can also represent a physical nick in one copy. The report retains these different physical meanings.
+
+`junctions.json` records the inspected run, rank, TFZ, LLG and input hashes in `nasolve.pre-mr-junctions/2`. To inspect a particular image, repeat the command with `--generator=OPERATOR` and a fresh output folder, using the exact operator printed in the first report. Pine receives only complete continuation orbits. This review leaves the Phaser run available for further rank comparisons. The `--automr-run` form continues to write the ordinary placement report. For a numbered search prepared from flagged experimental amplitudes, `--observed-mtz` also verifies its original work selection.
+
 ### Search just the paired middle of a duplex
 
 Choose the first and last **physical residue numbers on the axis strand** of one drawn arm. Both endpoints are included. Every position must have its drawn partner, even when those partners belong to different strands. The selected atoms retain their original coordinates, residue names and phosphate inventory. A cut made for the search does not create a chemical nick.

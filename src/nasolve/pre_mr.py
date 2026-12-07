@@ -101,12 +101,17 @@ def add_pre_mr_parser(subparsers):
     cut.add_argument("--keep-duplex", action="append", default=[], metavar="AXIS",
                      help="keep this whole physical duplex together, for example a metal-bearing helix")
     cut.add_argument("--out", type=Path, required=True, help="new folder for the model, AutoMR card and physical site map")
-    joints = actions.add_parser("junctions", help="trace drawn strand connections through a single ordinary Phaser placement")
+    joints = actions.add_parser("junctions", help="trace drawn strand connections in one written Phaser placement")
     joints.add_argument("--slice", type=Path, required=True, help="original premr slice folder")
     joints.add_argument("--parts", type=Path, required=True, help="reviewed source parts used for that slice")
     joints.add_argument("--mutation-card", type=Path, help="original physical card if supplied to slice")
-    joints.add_argument("--automr-run", type=Path, required=True, help="numbered ordinary AutoMR run for this slice")
-    joints.add_argument("--work-mtz", type=Path, required=True, help="original merged working amplitude/sigma MTZ used in that search")
+    placement = joints.add_mutually_exclusive_group(required=True)
+    placement.add_argument("--automr-run", type=Path, help="numbered ordinary AutoMR run for this slice")
+    placement.add_argument("--packet", type=Path, help="verified PreMR search packet containing a numbered run")
+    joints.add_argument("--run", type=int, help="numbered PreMR search in the packet")
+    joints.add_argument("--rank", type=int, help="written Phaser rank in that numbered search")
+    joints.add_argument("--work-mtz", type=Path, help="original working MTZ (required for ordinary AutoMR, optional cross-check for a packet)")
+    joints.add_argument("--observed-mtz", type=Path, help="recheck a packet's measured source and original Free R selection")
     joints.add_argument("--generator", help="one full operator from the measured finite images, including its lattice shift")
     joints.add_argument("--out", type=Path, required=True, help="new directory for measurements and any declared Pine continuations")
     scaffold = actions.add_parser("scaffold", help="trim and resequence one measured DNA span per physical strand")
@@ -564,10 +569,18 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
 def pre_mr_command(args) -> int:
     try:
         if args.pre_mr_action == "junctions":
-            from .pre_mr_junctions import inspect_junctions
+            from .pre_mr_junctions import inspect_junctions, inspect_ranked_junctions
 
-            result = inspect_junctions(args.slice, args.parts, args.automr_run, args.work_mtz, args.out,
-                                       mutation_card=args.mutation_card, generator=args.generator)
+            options = {"mutation_card": args.mutation_card, "generator": args.generator}
+            if args.packet is None:
+                if args.work_mtz is None or any(x is not None for x in (args.run, args.rank, args.observed_mtz)):
+                    raise ValueError("Ordinary AutoMR inspection needs --automr-run and --work-mtz. Numbered ranks belong to --packet.")
+                result = inspect_junctions(args.slice, args.parts, args.automr_run, args.work_mtz, args.out, **options)
+            else:
+                if args.run is None or args.rank is None:
+                    raise ValueError("Choose the numbered --run and written --rank from the PreMR packet.")
+                result = inspect_ranked_junctions(args.slice, args.parts, args.packet, args.run, args.rank, args.out,
+                                                  work=args.work_mtz, observed_mtz=args.observed_mtz, **options)
             print(f"Measured {len(result['images']['by_operation'])} finite crystal-image alternatives. {args.out / 'junctions.json'}")
             for adjacency in result["mixed_template_adjacencies"]:
                 print(f"Template step {adjacency['model_from']} to {adjacency['model_to']} represents "

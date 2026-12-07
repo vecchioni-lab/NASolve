@@ -169,3 +169,91 @@ def test_close_template_bond_can_represent_a_real_nick_in_one_physical_copy():
         (2, "G:17", "G:18", "consecutive"),
     ]
     assert _mixed_template_adjacencies(source, {})[0]["distance_A"] is None
+
+
+def make_ranked_slice(tmp_path, monkeypatch, shared, *, other_composition=False, subset=False):
+    import gemmi
+    import numpy as np
+    from nasolve.automr_input import read_intent
+    from .test_pre_mr import work_mtz
+    from .test_pre_mr_placements import install_test_launcher
+
+    cut = tmp_path / "crossing"
+    assert command(shared, cut, "--junction", "auto") == 0
+    assert read(cut)["mode"] == "junction_slice"
+    strands = read_intent(cut / "nasolve.txt").sequences
+    # Composition can be supplied as one equivalent fragment; the drawing is
+    # still the authority for physical strand identities and connectivity.
+    bases = "".join(strands.values())
+    target = tmp_path / "composition.txt"
+    target.write_text("Q = " + ("A" * len(bases) if other_composition else bases) + "\n")
+    work = work_mtz(tmp_path / "work.mtz")
+    table = gemmi.read_mtz_file(str(work))
+    table.spacegroup = gemmi.find_spacegroup_by_name("P 3")
+    table.set_cell_for_all(gemmi.UnitCell(60, 60, 90, 90, 90, 120))
+    table.set_data(np.array([[1, 2, 3, 10, 1], [1, 2, 4, 8, 1]], dtype="float32"))
+    table.write_to_file(str(work))
+    packet = tmp_path / "numbered"
+    assert main(["premr", "prepare", "--target-sequences", str(target), "--model", str(cut / "model.pdb"),
+                 "--work-mtz", str(work), "--keep-placements", "4", "--out", str(packet)]) == 0
+    install_test_launcher(tmp_path, monkeypatch, "rigid-triangle", subset=subset)
+    assert main(["premr", "run", str(packet)]) == 0
+    return cut, packet
+
+
+def test_junctions_follow_the_requested_written_rank_after_relocation(shared, tmp_path, monkeypatch):
+    cut, packet = make_ranked_slice(tmp_path, monkeypatch, shared)
+    packet = packet.rename(tmp_path / "relocated")
+    result_file = packet / "searches/run_001/result.json"
+    original = result_file.read_bytes()
+    run = json.loads(original)
+    opts = ["premr", "junctions", "--slice", str(cut), "--parts", str(shared),
+            "--packet", str(packet), "--run", "1"]
+    first = tmp_path / "first-rank"
+    assert main([*opts, "--rank", "1", "--out", str(first)]) == 0
+    first_report = json.loads((first / "junctions.json").read_bytes())
+    generator = first_report["images"]["by_operation"][0]["generator"]
+    second = tmp_path / "second-rank"
+    assert main([*opts, "--rank", "2", "--out", str(second)]) == 0
+    second_report = json.loads((second / "junctions.json").read_bytes())
+    for report, rank in ((first_report,1), (second_report,2)):
+        placed = run["placements"][rank-1]
+        assert report["schema"] == "nasolve.pre-mr-junctions/2"
+        assert report["ranked_search"]["rank"] == rank and report["ranked_search"]["run"] == 1
+        assert report["ranked_search"]["result_sha256"] == digest(result_file)
+        assert report["source_sha256"] == digest(cut / "model.pdb")
+        assert report["measured_model_sha256"] == placed["model"]["sha256"]
+        assert report["map_sha256"] == placed["map"]["sha256"]
+        assert report["observations"]["status"] == "EXACT"
+        assert report["images"]["criterion"] == "smallest maximum physical seam distance per threefold operation"
+    assert first_report["measured_model_sha256"] != second_report["measured_model_sha256"]
+    chosen = tmp_path / "inspect-only"
+    assert main([*opts, "--rank", "1", "--out", str(chosen), f"--generator={generator}"]) == 0
+    data = json.loads((chosen/"junctions.json").read_bytes())
+    assert data["native_refinement_run"] is False and data["physical_ends"] == read(cut)["ends"]
+    assert all(len(row["represented_edges"]) == 3 for row in data["complete_continuations"])
+    assert result_file.read_bytes() == original
+
+
+@pytest.mark.parametrize("mismatch", ["other-slice", "composition", "rank", "subset", "work", "original", "packet-output"])
+def test_ranked_junction_review_requires_the_same_body_and_observations(shared, tmp_path, monkeypatch, mismatch):
+    cut, packet = make_ranked_slice(tmp_path, monkeypatch, shared, other_composition=mismatch == "composition",
+                                   subset=mismatch == "subset")
+    if mismatch == "other-slice":
+        cut = tmp_path/"uncut"
+        assert command(shared,cut) == 0
+    options = []
+    if mismatch == "work":
+        decoy = tmp_path / "unrelated.mtz"
+        decoy.write_bytes(b"not the submitted observations")
+        options = ["--work-mtz", str(decoy)]
+    if mismatch == "original":
+        options = ["--observed-mtz", str(tmp_path / "work.mtz")]
+    if mismatch == "subset":
+        recorded = json.loads((packet / "searches/run_001/result.json").read_bytes())
+        assert recorded["placements"][0]["map_frame"]["work_observations"]["status"] == "SUBSET"
+    out = (packet if mismatch == "packet-output" else tmp_path) / "mistaken-readback"
+    code = main(["premr", "junctions", "--slice", str(cut), "--parts", str(shared), "--packet", str(packet),
+                 "--run", "1", "--rank", "3" if mismatch == "rank" else "1", "--out", str(out), *options])
+    assert code == 2
+    assert not out.exists()

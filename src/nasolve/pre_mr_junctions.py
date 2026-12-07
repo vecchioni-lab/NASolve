@@ -1,20 +1,21 @@
-"""Connect a reviewed threefold drawing to the actual rigid placement of its AutoMR slice."""
+"""Trace a reviewed threefold drawing through a written Phaser placement."""
 from __future__ import annotations
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from hashlib import sha256
 import json
 import math
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from .automr_input import read_intent
+from .automr_input import read_intent, read_sequence_file
 from .construct_registration import build_identity_registration
 from .model_assessment import file_sha256, inspect_pdb
 from .pre_mr import _work_observations
 from .pre_mr_assembly import _selected_images
+from .pre_mr_handoff import _packet_file
 from .pre_mr_placements import _map_frame, _pose
-from .pre_mr_pose import _rigid_placement, heavy_atoms_from_pdb, report_bytes, write_new_outputs
+from .pre_mr_pose import _rigid_placement, heavy_atoms_from_pdb, read_pose, report_bytes, write_new_outputs
 from .pre_mr_reflections import indexed_amplitudes
 from .pre_mr_repeat_images import closest_closed_images
 from .pre_mr_slice import plan_slice
@@ -195,12 +196,58 @@ def _registered_inputs(pdb, model_hash, slice_record, seams, stage):
     return data, complete, incomplete, graph["report_sha256"]
 
 
-def inspect_junctions(folder: Path, parts: Path, run: Path, work: Path, out: Path, *, mutation_card=None, generator=None):
-    """Measure whole-image closure. Only fully repeated physical edges can enter Pine's registered graph."""
-    if out.exists() or out.is_symlink() or any(out.resolve().is_relative_to(p.resolve(strict=True)) for p in (folder, parts, run)):
+def _fresh_output(out, *inputs):
+    if out.exists() or out.is_symlink() or any(out.resolve().is_relative_to(p.resolve(strict=True)) for p in inputs):
         raise ValueError("Choose a fresh output directory outside the frozen inputs.")
+
+
+def inspect_junctions(folder: Path, parts: Path, run: Path, work: Path, out: Path, *, mutation_card=None, generator=None):
+    """Measure the model returned by ordinary AutoMR against the drawing."""
+    _fresh_output(out, folder, parts, run)
     slice_record, model = _replay_slice(folder, parts, mutation_card)
-    pdb, points, frame, pins, transform = _placed_model(run, work, folder, model)
+    placed = _placed_model(run, work, folder, model)
+    return _inspect_placement(slice_record, placed, out, generator)
+
+
+def inspect_ranked_junctions(folder: Path, parts: Path, packet: Path, number: int, rank: int, out: Path,
+                             *, work=None, observed_mtz=None, mutation_card=None, generator=None):
+    """Measure one complete, unselected PreMR slice at its actual written rank."""
+    _fresh_output(out, folder, parts, packet)
+    slice_record, model = _replay_slice(folder, parts, mutation_card)
+    pose = read_pose(packet, number, rank, observed_mtz=observed_mtz)
+    if len(pose["bodies"]) != 1 or pose["unplaced_bodies"] or pose["target_copies"] != 1:
+        raise ValueError("The ranked placement must search a single slice as one ASU copy.")
+    body = pose["bodies"][0]
+    reps = slice_record["representatives"]
+    if body["nucleotides"] != len(reps) or _packet_file(packet, body["model"]).read_bytes() != model:
+        raise ValueError("The ranked search body differs from the complete drawing-derived slice.")
+    if "asu_repeat" in pose:
+        if (pose["target"]["sha256"] != slice_record["target_sha256"]
+                or pose["sources"]["layout.json"]["sha256"] != slice_record["layout_sha256"]
+                or pose["asu_repeat"]["nucleotides"] != len(reps)):
+            raise ValueError("The packet and slice refer to different physical repeat designs.")
+    else:
+        strands = read_sequence_file(_packet_file(packet, pose["target"]))
+        if Counter("".join(strands.values())) != Counter(row["base"] for row in reps):
+            raise ValueError("The packet's ASU composition differs from the bases in the complete slice.")
+    frame = pose["map_frame"]
+    if not frame["same_input_setting"] or not frame["same_input_cell"] or frame["work_observations"]["status"] != "EXACT":
+        raise ValueError("The ranked map must reproduce all submitted work amplitudes in their original setting.")
+    if work is not None and file_sha256(work) != pose["work_mtz"]["sha256"]:
+        raise ValueError("The supplied work MTZ differs from the packet that produced this rank.")
+    pdb = _packet_file(packet, pose["model"])
+    after = heavy_atoms_from_pdb(pdb.read_bytes())
+    points = {(f"{chain}:{number}", atom): xyz for (chain, number, _, _, atom, _), xyz in after.items()}
+    pins = {"model": pose["model"]["sha256"], "map": pose["map"]["sha256"], "work": pose["work_mtz"]["sha256"]}
+    ranked = {"run": number, "rank": rank, "setup_sha256": pose["setup"]["sha256"],
+              "result_sha256": pose["result"]["sha256"], "target_sha256": pose["target"]["sha256"],
+              "tfz": pose["tfz"], "llg": pose["llg"], "score_kind": pose["score_kind"]}
+    return _inspect_placement(slice_record, (pdb, points, frame, pins, body), out, generator, ranked=ranked)
+
+
+def _inspect_placement(slice_record, placed, out, generator, *, ranked=None):
+    """Only complete physical edge orbits can enter Pine's registered graph."""
+    pdb, points, frame, pins, transform = placed
     pairs, unmeasurable = [], []
     for edge in slice_record["seams"]:
         ends = (points.get((edge["source_site"], "O3'")), points.get((edge["target_site"], "P")))
@@ -212,6 +259,7 @@ def inspect_junctions(folder: Path, parts: Path, run: Path, work: Path, out: Pat
     if not pairs:
         raise ValueError("No representation seam has both O3′ and P present for measuring crystal images.")
     orbits = closest_closed_images(frame["cell"], frame["space_group"], pairs)
+    orbits["criterion"] = "smallest maximum physical seam distance per threefold operation"
     result = {"schema": "nasolve.pre-mr-junctions/1", "role": "placement_review",
               "slice_sha256": sha256(report_bytes(slice_record)).hexdigest(), "source_sha256": slice_record["model_sha256"],
               "measured_model_sha256": pins["model"], "map_sha256": pins["map"], "work_sha256": pins["work"],
@@ -221,6 +269,8 @@ def inspect_junctions(folder: Path, parts: Path, run: Path, work: Path, out: Pat
                                  "boundary_conflicts": slice_record["cut_conflicts"]},
               "mixed_template_adjacencies": _mixed_template_adjacencies(slice_record, points),
               "physical_ends": slice_record["ends"], "unmeasurable_seams": unmeasurable, "images": orbits}
+    if ranked is not None:
+        result.update(schema="nasolve.pre-mr-junctions/2", ranked_search=ranked)
     data = {}
     if generator is not None:
         operators, _ = _selected_images(orbits, generator)

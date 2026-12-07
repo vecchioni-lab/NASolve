@@ -23,9 +23,9 @@ def prepared(tmp_path, keep=4):
     return target
 
 
-def install_test_launcher(tmp_path, monkeypatch, mode):
+def install_test_launcher(tmp_path, monkeypatch, mode, *, subset=False):
     script = tmp_path/"test-Phaser"
-    script.write_text("#!" + sys.executable + "\nmode = " + repr(mode) + "\n" + """
+    script.write_text("#!" + sys.executable + "\nmode = " + repr(mode) + "\nsubset = " + repr(subset) + "\n" + """
 from pathlib import Path
 import gemmi
 import sys
@@ -78,6 +78,9 @@ for rank in ((1,) if single else (1, 2)):
             lines.append(line)
         pdb.write_text("".join(lines))
     table = gemmi.read_mtz_file(str(root/"inputs/work.mtz"))
+    if subset:
+        assert table.nreflections > 1
+        table.set_data(table.array[:-1].copy())
     if mode == "other-data" and rank == 1:
         table.column_with_label("F").array[0] += 0.1
     table.add_column("FWT","F"); table.add_column("PHWT","P")
