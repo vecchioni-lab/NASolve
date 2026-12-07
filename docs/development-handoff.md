@@ -61,17 +61,20 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W446 — matched work-coupled flexible recovery recorded.**
-The work-coupled state retains better working agreement than the geometry-only state.
-Native work LS changes from 0.192259 at the common seed to
-0.192532 / 0.186360 (geometry only / work coupled).
-These are search targets, not Rwork/Rfree. Both retain the same 205-mobile/
-650-held mask, original movement caps, physical-end caveats and chemical bundle.
-Full and written scores, residual local strain and actual stopping remain visible.
-[Evidence and illustrated comparison](topostitch-periodic.md#w446--let-working-diffraction-guide-flexible-recovery).
-No public runtime change, ordinary adoption or calibrated density claim.
-Next: one matched work-coupled recovery of the other W442 sibling, then the
-shared receiving/ordinary-lineage gate. W446 jobs are stopped. Runtime267a246d, last full-tested Willow42a0d43f.
+**W446–W447 — working diffraction participates in bend recovery.**
+The same staged late profile gains working agreement with the fixed data term,
+with a measured chemical cost. The other W442 sibling now receives the identical
+treatment; the first return stays frozen. Final observed ordering: native least squares: control, then late profile; shell-normalised CC: late profile, then control; four-scale residual: control, then late profile.
+[Matched work/geometry control](topostitch-periodic.md#w446--let-working-diffraction-guide-flexible-recovery)
+· [Two-profile comparison and models](topostitch-periodic.md#w447--compare-starting-profiles-after-identical-work-coupled-recovery).
+The ten interior C1′ positions are 0.121 Å RMS apart at the starts and 0.112 Å
+at return, with no fitting; all 650 held coordinates agree exactly.
+Both original profiles, full/written states, source identities and residual pair/
+sugar strain remain visible. These are shared-work search results, not Rfree,
+convergence, a calibrated weight or ordinary adoption. All owned jobs are stopped.
+Next: the shared data receiver, ordinary REVIEW lineage and qualified work-map
+provenance; no further trajectory or weight search. Runtime267a246d, last full-
+tested Willow42a0d43f. No public runtime/API change or repeated full suite.
 
 **W443 — next receiver boundary identified; no extra native trial.**
 The generic driver supports the required variables, but the registered phosphate

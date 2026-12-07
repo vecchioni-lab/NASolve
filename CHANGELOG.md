@@ -10,6 +10,8 @@ repository history.
 
 - Willow records matched flexible bend recovery with and without working
   diffraction, preserving the original data, motion limits and chemical costs.
+  A second starting profile receives the identical treatment without rerunning
+  the first; both source identities and score/chemistry differences are retained.
   A local illustrated comparison uses the existing offline and ChimeraX viewers.
   Public refinement, installation and schemas are unchanged.
 

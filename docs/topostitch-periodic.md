@@ -25580,3 +25580,66 @@ scripts/audit_topostitch_roadmap.py --check` — **16 jobs synchronized**;
 `git diff --check` passes. No full-suite, installation or earlier native-panel
 rerun. Generated scientific inputs/results and the local report remain excluded
 from Git; public changes are the descriptor, roadmap, handoff and changelog.
+
+
+## W447 — compare starting profiles after identical work-coupled recovery
+
+**7 December 2026; one new native arm, no W446 rerun.** The question is whether
+the initial profile preference survives the same data-coupled recovery. W445
+already supplies the zero sibling's 0.25° late increment; W447 uses it with
+W446's exact coefficient, 205/650 mask, original caps, chemical terms, working
+observations and 50/150/8,000/1,800 budgets. All W446 methods and limitations apply.
+The coefficient is reused unchanged, not recomputed from the new source.
+
+The first preflight refused whole-policy byte identity: the two W441 policies
+correctly bind distinct input models. Their complete content differs only in
+those declared model digests; both original files are verified, all compiled
+restraints and the native PHIL are identical. The first refusal is retained
+before any native calculation. The corrected preflight passes 86 checks. The
+native worker differs from frozen W446 only in its output-root literal.
+
+| Starting profile | Native work LS staged → written | Shell work CC staged → written | Written four-scale residual | Max additional move / Å |
+| --- | ---: | ---: | ---: | ---: |
+| zero | 0.19219291 → 0.18563908 | 0.51028 → 0.52417 | 0.40133 | 0.619 |
+| late_plus | 0.19225877 → 0.18636047 | 0.51321 → 0.52448 | 0.40243 | 0.596 |
+
+The two sets of ten interior C1′ positions differ by
+0.121 Å RMS at
+the staged starts and 0.112 Å RMS after recovery.
+These are direct per-atom differences in the shared crystal frame: no fitting,
+origin shift or image reassignment. All 650 held coordinates agree exactly across
+the four written models. The separately retained centroid displacement is a
+different quantity; RMS here is not movement of a helix centroid.
+
+Final observed order, better score first: **native least squares: control, then late profile; shell-normalised CC: late profile, then control; four-scale residual: control, then late profile**. This describes these
+shared-work observations, not an independent model-selection result. Native LS,
+shell CC and four-scale residual are different measures. Preserve an ambiguity
+rather than manufacture one winning profile or tune its weight.
+
+- zero: local links 1.599–1.622 Å; shortest pair A:114 O6 · B:120 N4, 2.501 Å against 2.80 Å; selected bond RMS 0.005803 Å; stop `max_iterations`.
+- late_plus: local links 1.601–1.618 Å; shortest pair B:122 O4 · A:112 N6, 2.488 Å against 2.80 Å; selected bond RMS 0.005896 Å; stop `max_iterations`.
+
+The new arm returned 50 accepted steps in 7442
+native evaluations including full derivative checks; recorded runtime
+1517.43 seconds. Original identities, hands, caps, held atoms and
+native restoration pass the independent readback. Earlier states and controls
+remain unchanged. Only two new fixed poses receive reporting-factor calculations;
+W446 and the global rigid observations are reused. The new chemical readback passes 33 checks; independent Gemmi factors,
+work membership and metrics pass 34 checks; the frozen/new comparison passes
+87 checks, including the common-frame sugar measurement. No original test reflection is scored.
+
+**Next:** Resolve the shared source-bound working-data receiver and ordinary REVIEW-parent handoff before a larger profile search. Preserve both sibling models, exact work/Free membership and chemical tradeoffs. A work-map/search-window receiver needs qualified coefficient provenance; this comparison does not select a universal profile or data weight. S04/S06 stay partial. No runtime, API, schema or installed
+behavior changes. Evidence lives at
+`NASolve:branch-artifacts/willow/w447-other-profile-recovery/`, including the
+initial preflight refusal, exact scope, native return, comparison and manifest.
+The editable figure, offline inspector and four-model ChimeraX view are linked
+from `ScienceCheckouts:Linden/2026-12-07-bounded-recovery/profile-work-recovery-v2.html`.
+The presentation-only revision says “Separate reporting metric” to avoid an
+independent-validation implication; the original report and every scientific
+value remain sealed. `presentation-correction.json` binds both versions.
+Public changes are docs/roadmap only; scientific artifacts remain local and
+excluded from Git. Validation: `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src
+python -m pytest -q tests/test_topostitch_roadmap.py` — **8 passed**; `python
+scripts/audit_topostitch_roadmap.py --check` — **16 synchronized jobs**;
+`git diff --check` passes. No full-suite or installation rerun; runtime267a246d
+and last full-tested Willow42a0d43f remain unchanged.

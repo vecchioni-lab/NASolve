@@ -18,9 +18,11 @@ refinement child; protected-cut defaults and missing clearance policy are explic
 
 ## What's current?
 
-- **W446 matched work-coupled recovery:** the same staged bend receives matched
+- **W446–W447 matched work-coupled recovery:** the same staged bend receives matched
   flexible recovery with and without working diffraction. Both component scores,
-  written coordinates, chemical costs and stopping are retained.
+  written coordinates, chemical costs and stopping are retained. The other
+  starting profile receives the same treatment in the
+  [two-profile follow-up](topostitch-periodic.md#w447--compare-starting-profiles-after-identical-work-coupled-recovery).
   [Measured result and illustrated controls](topostitch-periodic.md#w446--let-working-diffraction-guide-flexible-recovery).
 
 - **W443 data-coupled boundary:** existing owners are identified; the interior
