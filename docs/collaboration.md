@@ -49,6 +49,9 @@ an orthographic camera and thin nucleic-acid ring fills. Set the camera with
 Scientific custom renderers and the established interactive inspection style
 remain welcome. Low-text reports may combine those views with actual ChimeraX
 exports and optional comparison scripts; ChimeraX is not a required renderer.
+Export new report PNGs with `transparentBackground true`, keeping grey for the
+live viewer. Let the report supply its background colour; verify the PNG alpha
+channel rather than assuming the save option succeeded.
 Keep shared frames/scales explicit when comparing models, whichever renderer is
 used.
 
@@ -404,7 +407,10 @@ allowed when it serves a clear scientific or readability purpose; state that rea
 Colors, other representations, framing and remaining presentation choices are task-specific.
 Use these defaults for new or deliberately refreshed scripts; preserve immutable
 historical evidence. The ChimeraX command for the requested soft graphics preset
-is `lighting soft`. Rowan, Hazel and Linden share this presentation convention.
+is `lighting soft`. For report exports, use `save figure.png transparentBackground true`
+with the desired size/supersampling, and verify background alpha is zero. This
+does not change the live grey background or justify replacing frozen historical
+figures. Rowan, Hazel and Linden share this presentation convention.
 
 Use focused 2D density illustrations alongside the 3D inspector when they make
 the scientific change clearer. The user particularly values a clean red/green

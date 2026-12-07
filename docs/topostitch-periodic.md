@@ -26427,3 +26427,98 @@ NASolve/.venv/bin/python -m pytest -q -p no:cacheprovider
 tests/test_topostitch_roadmap.py` from Willow passes eight tests in 0.07 s. The
 roadmap writer validates/synchronizes all 16 jobs, and `git diff --check` passes.
 No code tests or full suite are claimed by these documentation checks.
+
+<a id="w462w463--terminal-reach-and-neighbour-packing"></a>
+## W462–W463 — terminal reach and neighbour packing
+
+**2026-12-07; Willow code `579c18b33c89efd7cddc2cbe26bc5ccdf5cf8019`.**
+The fixed Birch work-oriented 3T18 parent supplies an explicit external CA/TG
+partner. W462 shows that terminal bending can supply the missing height while
+holding all six physical crossovers. W463 shows why contact distance alone is
+not sufficient for choosing a usable seed. These are private geometric proposals
+and fixed-coordinate working-data observations, not a recovered structure.
+
+**Input and method.** Source `NASolve:branch-artifacts/birch/2026-12-07-3t18-junction/coherent-placement/orientation-selected.pdb`
+SHA256 `776471e8d8892eb2142760f2ac141c137fac51051fb22598b2b28ac35c85477b`
+has 1265 atoms. The finite molecular generator is `-x+y,-x+1,z`; the fixed external
+partner is `x-y+1,x,z-1/2`. B1:C pairs with image C2:G and B2:A with image C1:T,
+using the five independently specified donor/acceptor contacts, each targeting
+2.8 Å. This is a declared sticky pairing hypothesis, not automatic routing.
+
+W388 mid-step frame transport moves whole pairs along B-axis positions 7→3 and
+26→31. The first pair in each interval stays held; B1/B2 and C1/C2 follow their
+terminal paired frames. All central pairs and the junction flanks remain fixed.
+Four transverse angular components have predeclared ±30° bounds, allowing a
+resultant of 42.43° per end; the original source displacement cap is 20 Å. One
+zero-start distance-only least-squares fit returns after 80 residual calls within
+a 256-call budget. It reaches 32.47°/31.68° terminal rotations, maximum 10.82 Å atom
+movement and all six exact crossover readbacks. Proper pair rotations retain
+all 558 expanded sugar signs. Inter-pair backbone links are not constrained by
+this construction primitive.
+
+The five contacts improve from 11.64–13.53 Å to 2.07–4.11 Å. Sticky ring planes
+remain 41.90°/51.56° apart in the written model, and the 179 physical backbone
+links span 0.777–2.481 Å. In particular C12→13 compresses and F3→4 stretches.
+A B2 N6···image C1 C2 contact of 0.562 Å makes fixed-base recovery of this endpoint
+inappropriate: it would preserve the collision. The successful reach and the
+failed packing are retained together, without adopting the model.
+
+**Matched fractions.** W463 predeclares 0/25/50/75/100% of the same four component
+values, reconstructs actual frame transport at each fraction, and preserves the
+source and full endpoint atom rows exactly. No optimizer or native trajectory
+is repeated. The existing Birch crystal-context owner checks every competitive
+nearby lattice image and independently reproduces the structure factors with
+Gemmi. All five keep the same best sticky neighbour; no rerouting is performed.
+
+| Bend fraction | Five sticky distances / Å |179 backbone lengths / Å| External pairs below 2.2 Å* | Companion fixed-scale LS | All-work normalized CC |
+| --- | --- | --- | --- | --- | --- |
+|0%|11.64–13.53|1.602–1.616|0|0.332|0.251|
+|25%|8.45–10.38|1.365–1.806|2|0.293|0.241|
+|50%|5.29–7.50|1.138–2.021|22|0.280|0.226|
+|75%|2.34–5.16|0.936–2.247|76|0.288|0.213|
+|100%|2.07–4.11|0.777–2.481|120|0.299|0.199|
+
+*Counts are per written ASU over external images, including reciprocal contacts;
+this is a descriptive proximity count, not a clashscore or acceptance threshold.
+At 25%, the two records describe reciprocal A13:DC OP1···C2:DG C4′ contacts at
+1.650 Å. At 50%, the closest is A13 O3′···image C3 C5′ at 1.021 Å. The quarter
+seed therefore needs neighbouring-backbone context even though the terminal
+bases have not yet collided. Isolated recovery would miss that interaction.
+
+**Working-data scope.** The 1909 working amplitudes retain Birch's 1532/377
+partition; all 143 original flag-zero indices remain excluded. Absolute and
+least-squares residuals use the same four source scale factors, with no candidate
+scale fit. The correlation follows the existing per-model training mean/SD
+normalization and answers a different question. Full-bend all-work LS improves
+0.36049→0.34259 while normalized CC decreases0.25086→0.19930. These mixed raw
+scores do not select a structure. No density optimization, Rfree result or
+ordinary refinement parent is claimed. Deposited coordinates were seen earlier
+in this pilot, but do not enter these proposals or scores; do not call it blind.
+The repeated ASU template's centre-nick phase/extra phosphate remains unresolved.
+
+**Evidence and next gate.** The two manifests bind 66 scientific files, including
+failed import/vector-type preflights, the render-only missing-Gemmi refusal,
+original plans, all proposals, working amplitudes, native-library source pins
+and independent readbacks. No public runtime/schema/dependency is changed.
+Use Phenix 2.2.1-6174 Python 3.11.15, NumPy 2.4.6, SciPy 1.17.1 and Gemmi 0.7.5 for the
+private numerical runners; this is not a Phenix refinement execution.
+
+- `NASolve:branch-artifacts/willow/w462-fixed-junction-terminal-bend/manifest.json`,
+  SHA256 `59effccfd1ec2d6b12ae485bc5ebdaa429c785f37114b5c3b0247498161ca7c5`.
+- `NASolve:branch-artifacts/willow/w463-terminal-bend-fractions/manifest.json`,
+  SHA256 `52761ae44229847e8b7d7a79b741f9f74c3225e4bdd60dea0cd72fc83319e757`.
+- Editable local report source: W463 `checkout/index.html`; delivered report:
+  `ScienceCheckouts:Linden/2026-12-07-3t18-terminal-bend/index.html`.
+  Actual ChimeraX 1.12 transparent PNGs use identical cameras/scales. Alpha-channel
+  checks confirm transparent backgrounds and opaque model pixels. Offline
+  Chrome 158 loads all images/links, switches paper/slate and fits 390 px without
+  page overflow. Historical opaque exports remain unchanged.
+
+Next qualify a coupled terminal movement/recovery with the actual neighbouring
+backbone and base orientation, preserving the physical graph, original cap and
+junctions. A local direction check may distinguish a bad approach direction
+from a missing motion freedom. Neither wider bounds nor isolated fixed-base
+refinement is justified merely by this contact improvement. S04/S06 remain
+partial; the installed general router/repair loop is not delivered by this assay.
+
+W462–W463 documentation validation: `PYTHONDONTWRITEBYTECODE=1 python3 scripts/audit_topostitch_roadmap.py --check` passes16 synchronized jobs; `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src /Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/bin/python -m pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py` gives8 passed in0.08 s; `git diff --check` passes. All66 scientific manifest records were reread unchanged. No full suite was rerun for this documentation/private-experiment checkpoint; the last full-tested Willow revision remains the W337 revision in the current handoff.

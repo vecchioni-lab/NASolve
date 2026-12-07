@@ -61,33 +61,34 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W459–W461 — coherent inputs, unresolved placement.** Rowan's design-derived
-3T18 parent supplies matched duplex and X cuts (1265 atoms each). Four ranked
-placements per search preserve all 1909 working observations and exclude all
-143 original flag-zero indices. Full duplex rank 3 has the best external
-connections (8.51/10.28 Å); rank 1 scores better in Phaser but leaves 28.46 Å.
-The best-scoring X leaves 56.34/63.11 Å despite good internal junctions. Matched
-16-pair/656-atom subfragments do not establish a better junction anchor. Their
-full-parent projections are explicitly unscored extrapolations.
+**W462–W463 — terminal reach demonstrated; packing unresolved.** On Rowan's
+frozen work-oriented 3T18 parent, two terminal bends 32.47°/31.68° bring the five
+sticky contacts from 11.64–13.53 Å to 2.07–4.11 Å, with all six junctions held.
+The 179 backbone links become 0.777–2.481 Å and a 0.562 Å base collision prevents
+fixed-base recovery of that full endpoint. Five source-to-proposal fractions
+retain the same neighbour and reveal a 1.650 Å phosphate–sugar collision already
+at 25% bend. No native trajectory or adoption follows. Original source, failed
+endpoint and all intermediate models remain unselected comparisons.
 
-Read-only common-translation analysis of 16 poses/two C3 senses leaves a 5.91 Å
-RMS floor for full duplex rank 3; translation or polar-origin choice alone
-cannot close it. All physical seams use one finite generator. Real G54/G1 ends
-and the duplex's short artificial template step remain explicit. No native
-recovery, Rfree or topology adoption. [Methods and retained failures](topostitch-periodic.md#w459w461--coherent-search-cuts-partial-fragments-and-a-translation-limit).
+All nearby crystal images and independent Gemmi factors are checked. Frozen-scale
+LS improves while normalized all-workCC worsens; all 143 original test indices
+remain withheld. [Methods, costs and exact evidence](topostitch-periodic.md#w462w463--terminal-reach-and-neighbour-packing).
 
-**Next:** Rowan owns a source-only coherent C3 placement and the reusable ranked
-seam receiver. Willow owns comparison/figures and any justified next bend step.
-No duplicate local rank-to-C3 fit. Prefer coherent Birch models; cut/place/fill
-requires credible junction orientation and explicit missing-residue chemistry.
-Otherwise report unresolved MR and offer alternative models or data/phasing.
-The user window ends 23:00 Europe/London on 7 December. Image-led report:
-`ScienceCheckouts:Linden/2026-12-07-3t18-design-search/index.html` (final assembly
-pending). Scientific manifests bind 199 files across W459–W461; report delivery
-is sealed separately. Four installed search returns verify; 32 translation
-cases pass independent algebra checks. No public runtime or dependency change,
-no full suite. Original W454–W458 controls are retained, including the
-retrospective strand-role qualification; this study is not blind.
+**Next:** coupled movement/recovery must carry the actual neighbouring backbone,
+base orientation, physical graph and original limits. A source-bound local
+feasibility check can distinguish approach direction from missing motion freedoms;
+no new sweep or isolated recovery that omits the collision. Rowan owns coherent
+placement/orient-then-trim and the ranked seam reader. Willow owns this terminal
+context and its graphics. The user window ends 23:00 Europe/London on 7 December.
+
+Illustrated handoffs: `ScienceCheckouts:Linden/2026-12-07-3t18-terminal-bend/index.html`
+and the retained `ScienceCheckouts:Linden/2026-12-07-3t18-design-search/index.html`.
+New actual ChimeraX PNGs have verified transparent backgrounds, common cameras
+and a paper/slate report switch. Scientific manifests bind 66 W462/W463 files;
+report delivery is sealed separately. W459–W461 retain 199 scientific files and
+all 16 independent search poses/32 translation controls. The ideal-duplex and
+retrospective strand-role controls remain; this study is not blind. No public
+runtime/schema/dependency change or full-suite rerun.
 
 W453 still qualifies the installed three-window intake at code 1772cb1b:
 all three raw alternatives remain beside the parent on one frozen working

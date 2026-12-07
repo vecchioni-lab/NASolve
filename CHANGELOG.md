@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- Scientific checkout figures now default to transparent ChimeraX PNG exports,
+  allowing the report to set its background while retaining the grey live-view
+  convention. Historical images and scientific coordinates are preserved.
+
 - Willow records the ideal 31-bp→3T18 pilot through installed PreMR, two actual
   MR searches, bounded 30° bend proposals and matched native backbone recovery.
   The low-text checkout includes actual ChimeraX exports, frozen work scores
@@ -15,6 +19,10 @@ repository history.
   establish the correct sequence-labelled arm. Original Free-R membership,
   all alternatives and receiving failures remain preserved. Runtime and saved
   artifact schemas are unchanged.
+  The design-aware follow-up preserves matched duplex/X searches and a terminal
+  bend that gains sticky-end reach with fixed junctions. Its graded controls
+  expose neighbouring-backbone/base collisions and mixed work scores; no
+  structure is adopted or isolated recovery claimed.
 
 - Willow adds opt-in enumeration of eligible paired interior bend windows.
   Each immutable plan separates movable pairs from both fixed flanks, retaining

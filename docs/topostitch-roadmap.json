@@ -307,7 +307,8 @@
         "W451 qualifies the existing installed schema-3 owner as a relocatable scientist replay: exact seven-proposal control plus seven proposals from a recovered source, with original movement limits and unknown physical ends retained. No new automatic choice or refinement.",
         "W452 adds optional fixed-width interior enumeration with explicit movable/fixed pairs, preserving route/protection boundaries. Three real alternatives pass the existing installed preview and inherited caps; no automatic density choice.",
         "W453 receives all three installed located proposals plus the unchanged parent on one frozen full work scale. Raw alternatives score slightly worse; none is selected or rejected before matched recovery.",
-        "W454\u2013W457 severe ideal31\u21923T18 pilot retains a30deg bend and work gain after matched fixed-base backbone recovery, but retrospective crystal-frame readback refuses the tested labelled placement; no scientific milestone closure."
+        "W454\u2013W457 severe ideal31\u21923T18 pilot retains a30deg bend and work gain after matched fixed-base backbone recovery, but retrospective crystal-frame readback refuses the tested labelled placement; no scientific milestone closure.",
+        "W462\u2013W463 demonstrate terminal reach with held junctions, then retain all five bend fractions and show why neighbour packing and base orientation must enter receiving before isolated recovery."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -316,7 +317,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "Qualify matched recovery for located alternatives through a concrete source-bound work/chemistry caller and ordinary unselected REVIEW lineage. Preserve original caps, physical partners/nick alternatives, all siblings and unchanged parent. The fixed full-scale objective needs its own coordinate/derivative convention; W444 optimal-scalar derivatives are not interchangeable. Do not reject a recoverable bend from its raw starting score.",
+      "next_action": "Qualify coupled terminal movement/recovery with the actual neighbouring backbone, physical graph, base orientation and original movement allowance. Preserve the quarter-step backbone collision and full-step base collision as controls; no isolated fixed-base recovery that omits the partner. General located-window matched recovery and ordinary unselected REVIEW lineage remain open.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -537,14 +538,15 @@
         "E_INTERIOR_WINDOW_ENUMERATION",
         "E_LOCATED_WINDOW_WORK_INTAKE",
         "E_STRAIGHT31_PILOT",
-        "E_BIRCH_3T18_MATCHED_SEARCH"
+        "E_BIRCH_3T18_MATCHED_SEARCH",
+        "E_3T18_TERMINAL_REACH_PACKING"
       ],
       "last_audit": {
         "date": "2026-12-07",
-        "human_update": 453,
-        "code_commit": "d61feb4e378f1bc28902e384b584bdfedd7c2ad1",
+        "human_update": 463,
+        "code_commit": "579c18b33c89efd7cddc2cbe26bc5ccdf5cf8019",
         "reviewer": "Linden",
-        "scope": "Complete located-candidate fixed-coordinate intake; no native trajectory or milestone closure"
+        "scope": "Terminal reach, graded packing and shared-scale work observations; no native recovery or milestone closure"
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -1065,7 +1067,8 @@
         "W448 qualifies three work-only unweighted residual maps and a fixed-source all14phosphate readback. Signed coefficients, native scale, original Free exclusion and independent Fourier sampling pass; no calibrated density trigger or movement is implied.",
         "W449 holds every atom fixed and fits only native overall scaling:11/14phosphate signs change. This establishes conditioning as a necessary map-context check for the present model, without selecting a bend or calibrating a trigger.",
         "W450 compares both saved recovery siblings under the same frozen source tensor and scalar. Both molecular gains persist, but their return scores are nearly tied; this does not select a bend profile.",
-        "W454\u2013W457 severe ideal31\u21923T18 pilot retains a30deg bend and work gain after matched fixed-base backbone recovery, but retrospective crystal-frame readback refuses the tested labelled placement; no scientific milestone closure."
+        "W454\u2013W457 severe ideal31\u21923T18 pilot retains a30deg bend and work gain after matched fixed-base backbone recovery, but retrospective crystal-frame readback refuses the tested labelled placement; no scientific milestone closure.",
+        "W462\u2013W463 demonstrate terminal reach with held junctions, then retain all five bend fractions and show why neighbour packing and base orientation must enter receiving before isolated recovery."
       ],
       "acceptance": [
         "Use identical observations, Free-R flags, phase policy, refinement budget and unrelated restraints for candidate and no-repair siblings; report contacts, geometry, maps, Rwork/Rfree and tradeoffs.",
@@ -1078,7 +1081,7 @@
         "Follow the S04 refinement_handoff_plan: temporary strained pairing/backbone geometry can be a usable construction result. Check technical entry and preserve the imposed bend with explicit anchors, then assess geometry and diffraction after a bounded existing NASolve/Phenix recovery. No guaranteed rescue, silent scientific promotion or weakening of hard source/chemistry guards.",
         "For inferred routes, bind density to actual model/data/frame and distinguish work-only adaptive evidence from display maps containing test observations. Compare matched recovered siblings; low R alone cannot accept lost atoms, wrong sequence or unsupported connectivity."
       ],
-      "next_action": "Qualify matched recovery for located alternatives through a concrete source-bound work/chemistry caller and ordinary unselected REVIEW lineage. Preserve original caps, physical partners/nick alternatives, all siblings and unchanged parent. The fixed full-scale objective needs its own coordinate/derivative convention; W444 optimal-scalar derivatives are not interchangeable. Do not reject a recoverable bend from its raw starting score.",
+      "next_action": "Qualify coupled terminal movement/recovery with the actual neighbouring backbone, physical graph, base orientation and original movement allowance. Preserve the quarter-step backbone collision and full-step base collision as controls; no isolated fixed-base recovery that omits the partner. General located-window matched recovery and ordinary unselected REVIEW lineage remain open.",
       "evidence": [
         "E_MR_LOCAL",
         "E_PUBLIC_REFERENCE",
@@ -1239,14 +1242,15 @@
         "E_FIXED_POSE_SCALE_CONTROL",
         "E_SHARED_SCALE_POSE_COMPARISON",
         "E_STRAIGHT31_PILOT",
-        "E_BIRCH_3T18_MATCHED_SEARCH"
+        "E_BIRCH_3T18_MATCHED_SEARCH",
+        "E_3T18_TERMINAL_REACH_PACKING"
       ],
       "last_audit": {
         "date": "2026-12-07",
-        "human_update": 450,
-        "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
+        "human_update": 463,
+        "code_commit": "579c18b33c89efd7cddc2cbe26bc5ccdf5cf8019",
         "reviewer": "Linden",
-        "scope": "Saved-factor shared-scale comparison with original work membership and chemical limitations"
+        "scope": "Terminal reach, graded packing and shared-scale work observations; no native recovery or milestone closure"
       }
     },
     {
@@ -16807,6 +16811,27 @@
           "sha256": "5ea2727636260e25cbcbce2da27dc1e6ce4348bed412d401c1968aa755f3794a"
         }
       ]
+    },
+    "E_3T18_TERMINAL_REACH_PACKING": {
+      "kind": "Bounded terminal geometry and fixed-scale work readback; no native recovery",
+      "date": "2026-12-07",
+      "human_update": 463,
+      "code_commit": "579c18b33c89efd7cddc2cbe26bc5ccdf5cf8019",
+      "reference": "docs/topostitch-periodic.md#w462w463--terminal-reach-and-neighbour-packing",
+      "result": "Two terminal bends of32.47/31.68 degrees bring five sticky contacts from11.64\u201313.53 to2.07\u20134.11 A with all six crossovers fixed. Five fractions expose a1.650 A quarter-step phosphate\u2013sugar approach and a0.562 A full-step base collision. All179 links, expanded sugar signs, complete nearby external images and both frozen work subsets retained.",
+      "limitation": "Successful reach is not recovered chemistry or correct packing. Mixed work-score changes select no fraction. All143 original flag-zero indices withheld; no Rfree, density optimization, ordinary parent or adoption. Centre nick phase remains unresolved.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w462-fixed-junction-terminal-bend/manifest.json",
+          "sha256": "59effccfd1ec2d6b12ae485bc5ebdaa429c785f37114b5c3b0247498161ca7c5"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w463-terminal-bend-fractions/manifest.json",
+          "sha256": "52761ae44229847e8b7d7a79b741f9f74c3225e4bdd60dea0cd72fc83319e757"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -16940,7 +16965,7 @@
           "next": "Use design-led strand/arm and periodic-connection evidence across retained placements before accepting a bend; then matched work/density-coupled recovery with real junctions/nicks and ordinaryREVIEWparent. Targetcoordinates now seen; subsequent3T18 work is not blind.",
           "frame_qualification": "E_STRAIGHT31_FRAME_AUDIT; original A-only refusal retained; exact C3 equivalence, chemical strand-role hypothesis and arbitrary shape fit are separate.",
           "next_search_models": {
-            "status": "MATCHED_FULL_AND_PARTIAL_SEARCHES_RECORDED_PLACEMENT_UNRESOLVED",
+            "status": "MATCHED_SEARCHES_AND_TERMINAL_REACH_RECORDED_PACKING_UNRESOLVED",
             "owner": "Rowan/Birch construction; Linden/Willow matched MR and periodic/bend assessment",
             "routes": [
               "Retained ideal duplex control",
@@ -16954,8 +16979,9 @@
               "Missing curvature/context can make the straight seed insufficient despite helical MR signal. A junction cut is a hypothesis, not guaranteed placement.",
               "Record source template and geometry assumptions; no target coordinates in construction, while acknowledging prior retrospective target access."
             ],
-            "next": "Rowan source-only coherent finite-C3 placement and ranked seam receiver; Willow compares actual geometry and data evidence before any native bend or conditional gap reconstruction. No forced junction anchor or duplicate local pose fit.",
-            "evidence": "E_BIRCH_3T18_MATCHED_SEARCH"
+            "next": "Retain Birch orient-then-trim support separately from independent MR searches. Coupled terminal motion/recovery must include the actual neighbouring backbone and base orientation before adopting any sticky contact. No wider cap or isolated collision-preserving refinement.",
+            "evidence": "E_BIRCH_3T18_MATCHED_SEARCH",
+            "terminal_reach_evidence": "E_3T18_TERMINAL_REACH_PACKING"
           }
         }
       }
@@ -17202,8 +17228,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 461,
-    "next": 462,
+    "current": 463,
+    "next": 464,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -19779,6 +19805,18 @@
         "title": "Separate translation from rotation and deformation with saved poses",
         "state": "RECORDED",
         "code_commit": "e3e2e76baf4e5da38dafb96e7583409d96e984c5"
+      },
+      {
+        "number": 462,
+        "title": "Test terminal reach with fixed junctions and declared sticky partners",
+        "state": "RECORDED",
+        "code_commit": "579c18b33c89efd7cddc2cbe26bc5ccdf5cf8019"
+      },
+      {
+        "number": 463,
+        "title": "Separate regained reach from neighbour crowding along the same bend",
+        "state": "RECORDED",
+        "code_commit": "579c18b33c89efd7cddc2cbe26bc5ccdf5cf8019"
       }
     ]
   },
