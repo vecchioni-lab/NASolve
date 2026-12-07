@@ -942,6 +942,10 @@ work-data/density-coupled recovery, preserving original caps, physical endpoints
 and the same observation/test membership. These remain reference-guided
 experimental children, not an automatic MR repair or ordinary adoption.
 [Matched mobile-base evidence](topostitch-periodic.md#w441w442--let-the-interior-bases-and-backbone-recover-together).
+W443 identifies the existing receiving owners and the specific missing context;
+[the source audit](topostitch-periodic.md#w443--identify-the-data-coupled-receiver-before-expanding-motion)
+does not widen an endpoint-only contract or turn a display map into search data.
+
 
 ## Four layers of representation
 

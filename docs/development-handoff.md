@@ -61,6 +61,14 @@ additional current queues.
 
 ## Next bounded checkpoint
 
+**W443 — next receiver boundary identified; no extra native trial.**
+The generic driver supports the required variables, but the registered phosphate
+and counted-native scopes do not yet establish this 205-mobile/650-held contract.
+Existing saved display maps include test coefficients; they cannot silently
+become the working-data objective. Rowan has the ten-source audit and exact
+input requirements for a shared receiving decision. [Boundary and next intake](topostitch-periodic.md#w443--identify-the-data-coupled-receiver-before-expanding-motion).
+No public API expansion, new map/force implementation or model modification.
+
 **W441–W442 — mobile bases smooth the bend but expose a data tradeoff.**
 The two W440 siblings now recover with 205 interior atoms mobile and 650 held,
 using identical declared pair/stack chemistry and the original periodic context.

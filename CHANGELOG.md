@@ -11,7 +11,9 @@ repository history.
 - Willow qualifies combined pair/stack and periodic-phosphate native context for
   two matched mobile-base recoveries. The bend and local joins survive; residual
   strain and a working-data tradeoff remain explicit. The next gate is data-coupled
-  recovery. Public refinement, schemas and installation are unchanged.
+  recovery. A source-bound follow-up identifies the existing receiver/mask and
+  work-map provenance boundary without another native run. Public refinement,
+  schemas and installation are unchanged.
   The existing B06 queue now orders drawing-led 4T28/8SJW and 3T18/8SJS transfer
   controls after moving-window qualification, requiring paper-agnostic installed
   replay without embedded-agent steering. No new run is implied.

@@ -25361,3 +25361,51 @@ no:cacheprovider tests/test_topostitch_roadmap.py` passes8 tests using the every
 `.venv/bin/python`; `scripts/audit_topostitch_roadmap.py --check` passes16 jobs;
 `git diff --check` passes. Runtime267a246d, public interfaces and schemas unchanged.
 Last full-tested Willow remains42a0d43f; no full-suite/install repeat warranted.
+
+
+## W443 — identify the data-coupled receiver before expanding motion
+
+**7 December 2026; source/evidence audit, no native run.** W442's geometry/data
+tradeoff warrants a matched data-coupled comparison, not another geometry-only
+restart. Check the actual owners at Willow188051b3 rather than introducing a
+second F-model or map engine. Ten working files match their exact Git objects;
+150 files from W440–W442 manifests remain unchanged.
+
+| Existing owner | Reusable capability | Boundary for the current siblings |
+| --- | --- | --- |
+| `topostitch_trial` | Bounded variables, exact score/gradient and accepted/failed-state retention | Requires a caller-qualified full native objective; generic callbacks do not grant F-model authority |
+| `topostitch_phosphate` / `topostitch_phosphate_scope` | Registered six-atom connection or two canonical sugar/base endpoints | Does not admit the205-atom, ten-residue interior window as an existing endpoint scope |
+| `topostitch_phased` / `refinement_diffraction_source` | Source-array/Free/phase/scattering and actual native-target binding | Current packet has no bound HL quartet; do not fabricate phase input to enter MLHL |
+| `SourceBoundParentBuilder` | Preserves candidate diffraction during parent preparation | Preparation evidence is not a diffraction-gradient adapter |
+| `refinement_counted` / AutoRefine | Ordinary lineage and qualified native controls | Checked counted scope uses individual sites/all; native selection capability alone does not qualify the new mask and original-cap semantics |
+| `map_coefficients`, shared sampling and `density_inspection` | Exact coefficient selectors, provenance, sampling and display | W340 explicitly includes Free coefficients; header/label equality does not establish work-only generation |
+
+The next intake must retain both immutable W442 models; all855 identities and
+known sequence/end caveats;205mobile/650held atoms; the original2/20 Å caps;
+the same67-term bundle and periodic chemical authority. Bind original amplitudes,
+Free membership, units, frame, B/occupancy/scattering state, native filtering and
+scale/weight policy. A fresh score must bind to the actual full coordinates and
+ordered gradients, with state restoration and matching preflight. A work-map
+objective additionally needs its generating model, observation membership,
+fill/filter/scale procedure and crystal-frame proof. Existing display thresholds
+are not a calibrated motion detector.
+
+This is an audited boundary **on Willow**, not a claim that no other branch can
+supply the receiver. Rowan has the source/ownership question. A new public scope
+or shared native adapter requires joint compatibility qualification; no broad
+runtime change or new native experiment is made here. Ordinary adoption still
+requires a genuine parent and unselected W338 REVIEW child. The W442 models remain
+experimental and no phase or lineage authority is inferred from their geometry.
+
+Evidence: `NASolve:branch-artifacts/willow/w443-data-recovery-boundary/audit.json`;
+source references retain repository revision, relative path and SHA-256, so they
+can be recovered with Git independently of the development worktree. The audit
+also pins the exact W340 producers and prior manifests. No coordinates,
+observations, scientific outputs or shared branch state changed. Public runtime
+267a246d and all earlier native qualifications remain unchanged. S04/S06 stay
+partial; B06's paper-agnostic4T28→3T18 controls remain downstream planning.
+
+Documentation validation: affected roadmap tests8passed; generated16-job roadmap
+and `git diff --check` pass. No full-suite/install or native replay; last full-
+tested Willow remains42a0d43f. The W442 illustrated report remains the science
+handoff, with this source audit supplying its specific next integration decision.

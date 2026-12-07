@@ -18,6 +18,11 @@ refinement child; protected-cut defaults and missing clearance policy are explic
 
 ## What's current?
 
+- **W443 data-coupled boundary:** existing owners are identified; the interior
+  motion mask, source-bound native objective and work-map generation need a
+  jointly qualified receiver. No additional native job or public scope expansion.
+  [Audit](topostitch-periodic.md#w443--identify-the-data-coupled-receiver-before-expanding-motion).
+
 - **W441–W442 mobile-base recovery:** matched pair/stack recovery smooths local
   turning while retaining the imposed endpoints and phosphate links. Working
   agreement drops modestly, so data-coupled recovery is the next gate.

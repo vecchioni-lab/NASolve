@@ -296,7 +296,8 @@
         "W435\u2013W437 establish one finite local chemical repair route under original bounds. A0.94-degree donor-angle improvement lowers full/written native targets; the larger uphill point remains refused. Current-length tangency is diagnostic only; residual strain and ordinary diffraction/adoption gates remain.",
         "W438 qualifies one captured-target finite direction without freezing strained bond lengths. Both local defects improve slightly and actual native decrease matches prediction. This is not material recovery or an adopted repeated-step strategy.",
         "W439-W440 compare seven interior profiles and recover the zero/late siblings with100 backbone atoms mobile. Small work-data preference survives matched recovery; bases, C1 sites and junction endpoints held. This is a search result, not independent validation or a density-aware solution.",
-        "W441/W442 qualify fresh combined native chemistry and release205interior atoms in two matched100iteration recoveries. Endpoint frame relation and12local joins survive; local turning smooths but working CC drops in both. Some contacts/stack spacing remain strained, so further geometry alone is not the selected next gate."
+        "W441/W442 qualify fresh combined native chemistry and release205interior atoms in two matched100iteration recoveries. Endpoint frame relation and12local joins survive; local turning smooths but working CC drops in both. Some contacts/stack spacing remain strained, so further geometry alone is not the selected next gate.",
+        "W443 identifies the exact next receiver/context boundary from existing owners; no native run or public scope expansion. Registered endpoint masks and existing Free-inclusive display maps cannot silently qualify the205-atom interior data search."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -305,7 +306,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "Qualify a matched work-data/density-coupled recovery input for the retained zero and late siblings, using existing native and map owners. Preserve exact original Free-R membership, source/held masks and geometry/readback; distinguish search ranking from independent evaluation. No further geometry-only restart to seek a scalar winner. Ordinary adoption still requires a genuine parent and unselected REVIEW child.",
+      "next_action": "Coordinate the versioned data-coupled receiving contract with Rowan: exact W442205/650mask and original caps, same67-term chemistry, actual F-model scores/full gradients and unchanged source observations/Free. Reuse ordinary/native/map owners; qualify coefficient-generation membership before any work-map search. Current packet has no bound HL quartet or ordinary REVIEW lineage. Preserve both models and avoid another geometry-only restart.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -513,14 +514,15 @@
         "E_WORK_BEND_PROFILE",
         "E_MATCHED_PROFILE_RECOVERY",
         "E_MOBILE_PROFILE_CONTEXT",
-        "E_MOBILE_PROFILE_RECOVERY"
+        "E_MOBILE_PROFILE_RECOVERY",
+        "E_DATA_RECOVERY_RECEIVER_BOUNDARY"
       ],
       "last_audit": {
         "date": "2026-12-07",
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
-        "human_update": 442,
+        "human_update": 443,
         "reviewer": "Linden",
-        "scope": "Matched complete-pair recovery with original caps, full native derivatives, chemical/frame and independent work readback"
+        "scope": "Ten-source receiving audit;150earlier evidence files unchanged; no native calculation"
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -1033,7 +1035,8 @@
         "W413 reads the real canonical refine-005/refine-007 return through the existing observer with an explicitly pinned newer Birch history reader. The unchanged installed Willow v14 refusal is retained; no restart, recut or chemical admission is added.",
         "W419 compares the saved reference-guided 3GBI bend against two rigid controls with identical atoms and working observations. Modest overall signal gain, highest-band non-improvement and all original withheld indices remain explicit; no native refinement or closure claim.",
         "W439-W440 compare seven interior profiles and recover the zero/late siblings with100 backbone atoms mobile. Small work-data preference survives matched recovery; bases, C1 sites and junction endpoints held. This is a search result, not independent validation or a density-aware solution.",
-        "W441/W442 qualify fresh combined native chemistry and release205interior atoms in two matched100iteration recoveries. Endpoint frame relation and12local joins survive; local turning smooths but working CC drops in both. Some contacts/stack spacing remain strained, so further geometry alone is not the selected next gate."
+        "W441/W442 qualify fresh combined native chemistry and release205interior atoms in two matched100iteration recoveries. Endpoint frame relation and12local joins survive; local turning smooths but working CC drops in both. Some contacts/stack spacing remain strained, so further geometry alone is not the selected next gate.",
+        "W443 identifies the exact next receiver/context boundary from existing owners; no native run or public scope expansion. Registered endpoint masks and existing Free-inclusive display maps cannot silently qualify the205-atom interior data search."
       ],
       "acceptance": [
         "Use identical observations, Free-R flags, phase policy, refinement budget and unrelated restraints for candidate and no-repair siblings; report contacts, geometry, maps, Rwork/Rfree and tradeoffs.",
@@ -1046,7 +1049,7 @@
         "Follow the S04 refinement_handoff_plan: temporary strained pairing/backbone geometry can be a usable construction result. Check technical entry and preserve the imposed bend with explicit anchors, then assess geometry and diffraction after a bounded existing NASolve/Phenix recovery. No guaranteed rescue, silent scientific promotion or weakening of hard source/chemistry guards.",
         "For inferred routes, bind density to actual model/data/frame and distinguish work-only adaptive evidence from display maps containing test observations. Compare matched recovered siblings; low R alone cannot accept lost atoms, wrong sequence or unsupported connectivity."
       ],
-      "next_action": "Qualify a matched work-data/density-coupled recovery input for the retained zero and late siblings, using existing native and map owners. Preserve exact original Free-R membership, source/held masks and geometry/readback; distinguish search ranking from independent evaluation. No further geometry-only restart to seek a scalar winner. Ordinary adoption still requires a genuine parent and unselected REVIEW child.",
+      "next_action": "Coordinate the versioned data-coupled receiving contract with Rowan: exact W442205/650mask and original caps, same67-term chemistry, actual F-model scores/full gradients and unchanged source observations/Free. Reuse ordinary/native/map owners; qualify coefficient-generation membership before any work-map search. Current packet has no bound HL quartet or ordinary REVIEW lineage. Preserve both models and avoid another geometry-only restart.",
       "evidence": [
         "E_MR_LOCAL",
         "E_PUBLIC_REFERENCE",
@@ -1197,14 +1200,15 @@
         "E_WORK_BEND_PROFILE",
         "E_MATCHED_PROFILE_RECOVERY",
         "E_MOBILE_PROFILE_CONTEXT",
-        "E_MOBILE_PROFILE_RECOVERY"
+        "E_MOBILE_PROFILE_RECOVERY",
+        "E_DATA_RECOVERY_RECEIVER_BOUNDARY"
       ],
       "last_audit": {
         "date": "2026-12-07",
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
-        "human_update": 442,
+        "human_update": 443,
         "reviewer": "Linden",
-        "scope": "Matched complete-pair recovery with original caps, full native derivatives, chemical/frame and independent work readback"
+        "scope": "Ten-source receiving audit;150earlier evidence files unchanged; no native calculation"
       }
     },
     {
@@ -16328,6 +16332,29 @@
           "size": 575
         }
       ]
+    },
+    "E_DATA_RECOVERY_RECEIVER_BOUNDARY": {
+      "kind": "Audit the existing data-coupled receiving boundary",
+      "date": "2026-12-07",
+      "human_update": 443,
+      "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
+      "reference": "docs/topostitch-periodic.md#w443--identify-the-data-coupled-receiver-before-expanding-motion",
+      "result": "Ten exact Git source files and150 prior evidence files verified. Existing trial driver supports the variables; registered phosphate and counted-native scopes do not establish this205/650window contract. W340 maps include Free coefficients. No native run or model change.",
+      "limitation": "Source audit of Willow188051b3, not proof of absence on other branches. Rowan owns shared receiver compatibility. No new public API, F-model gradient, work-map generation or ordinary adoption.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w443-data-recovery-boundary/audit.json",
+          "sha256": "1a9ed931a64635fd000954d7717a9258877b109ae9639629a07b6a02a20f8a99",
+          "size": 7691
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/runners/w443_receiver_audit.py",
+          "sha256": "9ca1341e846b530d9a79dd10041826107130c83a941d88f8513d2554ef123786",
+          "size": 5486
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -16664,8 +16691,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 442,
-    "next": 443,
+    "current": 443,
+    "next": 444,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -19125,6 +19152,12 @@
       {
         "number": 442,
         "title": "Release interior bases in matched bend-profile recovery",
+        "state": "RECORDED",
+        "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
+      },
+      {
+        "number": 443,
+        "title": "Bind the next data-coupled recovery to existing owners",
         "state": "RECORDED",
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
       }
