@@ -1914,6 +1914,16 @@ pairs gave 23 explicit distances and 38 explicit pair angles. Both geometry
 reports retained all 19 pair planes and 38 stacks. The returned mmCIF marked
 the 27 native contacts as `hydrog`.
 
+The same mmCIF lists 23 explicit pair edits and both dictionary-defined
+backbone joins flanking AS at D:4 as `covale`. Its `_struct_conn.details`
+field distinguishes the custom edits from the two chemical links. The PDB
+has 48 `LINK` records for 25 distinct atom pairs. Each explicit pair edit
+appears on two identical lines, each D:4 join appears once, and the 27
+native hydrogen bonds have no `LINK` records. The final geometry report
+counts each requested pair distance once. Exact atoms, original requests,
+dictionaries and both written formats are bound in
+`NASolve:branch-artifacts/cedar/2026-12-07-native-base-pairs/connection-labels/readback.json`.
+
 Rwork/Rfree went from 0.2579/0.2552 to 0.2302/0.2335. All 38 backbone links,
 all 23 monitored modified-site stereocentres, the sulfur hand and the original
 125 test reflections used in refinement survived. UY1 O2···AS N6 finished at
