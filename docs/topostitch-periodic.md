@@ -25492,3 +25492,91 @@ successes and refusals. Runners remain under the ignored Willow runner anchor.
 Public runtime267a246d and last full-tested Willow42a0d43f are unchanged.
 Documentation validation: eight affected roadmap checks, generated16-job audit
 and `git diff --check`; no full-suite or installation rerun.
+
+
+## W446 — let working diffraction guide flexible recovery
+
+**7 December 2026; one matched native comparison.** W442 showed that freeing
+bases smooths the imposed bend but can lose working agreement. W444 qualified
+native work-only Cartesian gradients; W445 found a common descending late
+profile but retained finite-strain and PDB-rounding refusals. W446 changes neither
+those outcomes nor the reference-guided origin of the construction.
+
+Both treatments start from the same written 0.25° late-profile seed, about
+0.041 Å peak movement from W442's late return. Exactly 205 interior atoms may
+move, while 650 atoms—including complete flanks and junction endpoints—remain
+held. The same 18 pair distances, 30 angles, 19 pair/stack planes and registered
+outer-image phosphate apply. Original 2 Å local/profile and 20 Å construction
+caps, sugar signs and atom identity remain checked. The treatment is the complete
+work-coupled objective; no difference is assigned to an isolated restraint.
+
+Phenix 2.2.1-6174 uses the W444 native `ls_wunit_k1` owner on exactly 1,412 original
+working observations, with all 87 original test indices absent. B/occupancy,
+scattering and solvent/scale-array conventions remain fixed. Geometry and data
+bind to the same actual native stored coordinates and full ordered derivatives;
+submitted coordinates remain separately traceable. A single diagnostic coefficient
+107661.65520269 is frozen before either run: one half the ratio of
+selected geometry/work-gradient norms at the pre-move W445 source. This borrows
+the gradient-norm convention but is not Phenix's shaken/filtered automatic weight,
+a weight sweep or a production default. The control has zero data coefficient
+but retains the same work observations for component readback. NARestraints 1.2.0's
+release during this calculation did not replace the frozen explicit bundle.
+
+The common seed scores geometry 54660.28661, work LS 0.19225877.
+
+| Treatment | Work LS full / written | Geometry full / written | Maximum additional move / Å | 12 written O3′–P links / Å | Shell work CC |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| geometry_only | 0.19253328 / 0.19253195 | 54564.71 / 54565.66 | 0.249 | 1.599–1.612 | 0.51282 |
+| work_coupled | 0.18635875 / 0.18636047 | 54874.66 / 54875.35 | 0.596 | 1.601–1.618 | 0.52448 |
+
+The work-coupled state retains better working agreement than the geometry-only state. A lower aggregate geometry score includes held remote packing costs and
+is not a whole-molecule chemical certificate. Native LS, shell CC and the earlier
+four-scale residual remain distinct measures. Working observations both selected
+the profile and assess its recovery; this is search evidence, not independent
+validation, a refined Rfree or a map-supported local diagnosis.
+
+**geometry_only:** RETURNED_BUDGETED_STATE; 50 accepted steps, 7442 native evaluations including full derivative checks; 1305.16 seconds recorded monotonic execution. Stop: `{"reason": "max_iterations", "error": null, "iterations": 50, "calls": 54, "max_iterations": 50, "native_criterion_met": false}`. Worst standardized bond `[['B', 120, "O5'"], ['B', 120, "C5'"]]` is 1.377 Å against 1.418 Å. Worst standardized angle `[['A', 112, "C3'"], ['A', 112, "C2'"], ['A', 112, "C1'"]]` is 106.60° against 102.50°.
+
+**work_coupled:** RETURNED_BUDGETED_STATE; 50 accepted steps, 7442 native evaluations including full derivative checks; 1304.50 seconds recorded monotonic execution. Stop: `{"reason": "max_iterations", "error": null, "iterations": 50, "calls": 54, "max_iterations": 50, "native_criterion_met": false}`. Worst standardized bond `[['B', 120, "O5'"], ['B', 120, "C5'"]]` is 1.379 Å against 1.418 Å. Worst standardized angle `[['A', 110, "C3'"], ['A', 110, "C2'"], ['A', 110, "C1'"]]` is 106.28° against 102.50°.
+
+Both receive the same 50-iteration, 150-optimizer-call, 8,000-total-evaluation and
+1,800-second execution budgets. Full selected Cartesian derivative audits before,
+after and after writing are development qualification, not expected production
+cost. They pass with the original tolerances. All native chemical/data hooks and
+source states restore; owned jobs are stopped. 60 independent
+readback checks cover actual-coordinate binding, identities, hands, bounds,
+component arithmetic and matched inputs. Clock timestamps and measured monotonic
+execution are retained separately; their difference is not silently used to
+extend the configured deadline.
+
+The shortest work-coupled pair contact is **B122 O4···A112 N6, 2.488 Å**,
+against its declared 2.80 ± 0.20 Å target. The geometry-only minimum is
+A110 O6···B124 N4 at 2.519 Å. Selected ordinary-bond RMS is 0.00555 Å at
+the common seed, 0.00409 Å after geometry-only recovery and 0.00590 Å after
+work-coupled recovery. Thus the work improvement has a measured chemical cost.
+Summed local pair-normal turning is 60.69° → 60.78° / 61.42°; complete held
+flanks retain the 57.715° endpoint relation. These are frame descriptors, not
+an inferred helix-axis bend. Independent Gemmi factors agree with CCTBX to
+3.18e-8 maximum normalized difference; all 60 factor/membership checks pass.
+
+**Decision and next gate:** W447: compare the other W442 sibling after the same 0.25-degree late increment and work-coupled recovery, using the identical frozen coefficient, original masks/caps, work observations and stopping rules. This tests survival of the initial profile preference; no weight sweep. Downstream, qualify the concrete shared receiver for this work-only interior-window recovery, retaining source observations, actual native coordinates/full gradient, fixed coefficient provenance, original caps and explicit chemistry. Establish ordinary parent/review lineage and work-map coefficient provenance before campaign adoption or map-driven placement. No weight sweep or further geometry-only restart is implied. S04/S06 remain partial. No native force
+engine, public API, ordinary reader, CLI or artifact schema changed. The experiment
+retains the unresolved central nick and source/target chemistry caveats. W445's
+written refusals remain alongside this comparison.
+
+Evidence: `NASolve:branch-artifacts/willow/w446-matched-work-recovery/`, including
+criteria, both native returns, full/written scores, independent chemistry and
+helical reviews, matched reporting factors and manifest. The compact editable
+figure, offline inspector and four-model ChimeraX controls are under
+`ScienceCheckouts:Linden/2026-12-07-bounded-recovery/work-recovery.html` and its
+linked files. Grey background, silhouettes, soft lighting and thin rings follow
+the shared style. Viewer inventories, offline interaction, local links and phone
+layout are checked without touching Simon's open session.
+
+Public runtime267a246d and last full-tested Willow42a0d43f remain unchanged.
+Validation: `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -m pytest -q
+tests/test_topostitch_roadmap.py` — **8 passed**; `python
+scripts/audit_topostitch_roadmap.py --check` — **16 jobs synchronized**;
+`git diff --check` passes. No full-suite, installation or earlier native-panel
+rerun. Generated scientific inputs/results and the local report remain excluded
+from Git; public changes are the descriptor, roadmap, handoff and changelog.

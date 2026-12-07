@@ -61,19 +61,17 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W446 in progress — matched work-coupled recovery of one staged bend.**
-W444 qualifies both immutable models against the native work-only LS target;
-W445 finds a late-profile direction that initially improves work and geometry.
-The finite0.25° move (~0.041 Å) strains geometry; smaller joint gains do not
-survive PDB rounding. Those refusals stay visible. W446 now gives one identical
-written0.25° seed two50-iteration recoveries: geometry only versus one fixed
-work/geometry coefficient, with205mobile/650held, the same67-term bundle and
-original2/20 Å caps. No weight sweep, held-out scoring, public API or ordinary
-adoption. One CPU sequentially under
-`NASolve:branch-artifacts/willow/w446-matched-work-recovery/`; full derivative
-checks and last-accepted-state preservation precede interpretation. Rowan has
-scope and ownership; Willow window ends15:00 London. Current pushedf7b60dac,
-runtime267a246d; no repeated full suite.
+**W446 — matched work-coupled flexible recovery recorded.**
+The work-coupled state retains better working agreement than the geometry-only state.
+Native work LS changes from 0.192259 at the common seed to
+0.192532 / 0.186360 (geometry only / work coupled).
+These are search targets, not Rwork/Rfree. Both retain the same 205-mobile/
+650-held mask, original movement caps, physical-end caveats and chemical bundle.
+Full and written scores, residual local strain and actual stopping remain visible.
+[Evidence and illustrated comparison](topostitch-periodic.md#w446--let-working-diffraction-guide-flexible-recovery).
+No public runtime change, ordinary adoption or calibrated density claim.
+Next: one matched work-coupled recovery of the other W442 sibling, then the
+shared receiving/ordinary-lineage gate. W446 jobs are stopped. Runtime267a246d, last full-tested Willow42a0d43f.
 
 **W443 — next receiver boundary identified; no extra native trial.**
 The generic driver supports the required variables, but the registered phosphate

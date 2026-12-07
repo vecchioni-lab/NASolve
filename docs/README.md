@@ -18,11 +18,10 @@ refinement child; protected-cut defaults and missing clearance policy are explic
 
 ## What's current?
 
-- **W444–W445 work-guided direction:** the native work-only gradient passes on
-  both saved bends. A late profile has a jointly descending local direction,
-  but larger moves strain geometry and tiny gains do not survive PDB rounding.
-  Matched data-coupled recovery is in progress; no candidate is promoted.
-  [Evidence and limits](topostitch-periodic.md#w444w445--let-working-diffraction-test-a-local-bend-direction).
+- **W446 matched work-coupled recovery:** the same staged bend receives matched
+  flexible recovery with and without working diffraction. Both component scores,
+  written coordinates, chemical costs and stopping are retained.
+  [Measured result and illustrated controls](topostitch-periodic.md#w446--let-working-diffraction-guide-flexible-recovery).
 
 - **W443 data-coupled boundary:** existing owners are identified; the interior
   motion mask, source-bound native objective and work-map generation need a

@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- Willow records matched flexible bend recovery with and without working
+  diffraction, preserving the original data, motion limits and chemical costs.
+  A local illustrated comparison uses the existing offline and ChimeraX viewers.
+  Public refinement, installation and schemas are unchanged.
+
 - Willow records a native work-only gradient qualification and a finite bend-
   profile control. The original test observations remain excluded; strained and
   serialization-refused candidates are retained. Public refinement, artifact
