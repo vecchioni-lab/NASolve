@@ -1573,7 +1573,10 @@ scaling alone changes eleven of fourteen phosphate residual signs in the current
 reference-guided bend, with all atoms and atomic ADPs fixed. Preserve the exact
 scale tensor, source phases, observations and common/own sigma when comparing
 maps. This does not nominate an anisotropic scale default or a repaired model;
-W157/W159/W160 retain the earlier scaling, position/B and normalization controls.
+W157/W159/W160 retain the earlier scaling, position/B and normalization controls. The
+[W450 shared-scale readback](topostitch-periodic.md#w450--compare-the-saved-bends-under-one-shared-scale)
+retains both saved molecular gains but leaves the two profiles nearly tied.
+Source conditioning and candidate selection therefore remain separate decisions.
 
 Schedule the first density feature as a **read-only S06 diagnostic**, then expose
 its evidence in S07/campaign review; direct density-guided motion follows later.

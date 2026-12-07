@@ -61,16 +61,18 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W449 — condition maps before choosing where to bend.**
-At the exact W448 source, native overall scaling changes 11/14 phosphate
-residual signs and 12 site ranks without moving any atom or changing atomic
-ADPs/occupancies. Work LS falls 0.19226→0.07435; this is a scale gain, not
-coordinate recovery. The exact tensor, common/own sigma, protected data and
-restored native state pass independent replay. [Figure and evidence](topostitch-periodic.md#w449--condition-the-map-before-interpreting-red-phosphates).
-Next: apply that one frozen source scale to the two saved profile returns using
-their existing factors, before another trajectory. No red-density trigger or
-ordinary adoption is qualified. All owned jobs are stopped; runtime267a246d and
-last full-tested Willow42a0d43f remain unchanged.
+**W449–W450 — distinguish scale conditioning from molecular recovery.**
+Overall scaling alone flips 11/14 phosphate residual signs with every atom fixed.
+Applying that one frozen tensor and scalar to both saved recovery siblings still
+shows molecular gains: control 0.074724→0.071231; late 0.074347→0.071244.
+Their near tie does not choose the bend location. The global rigid control is
+0.103331. All 87 original test indices remain withheld; no new native trajectory
+or scale fit. [Scale-only figure](topostitch-periodic.md#w449--condition-the-map-before-interpreting-red-phosphates)
+· [Matched pose comparison](topostitch-periodic.md#w450--compare-the-saved-bends-under-one-shared-scale).
+Next: qualify a relocatable scientist replay kit through the existing installed
+paired-window candidate owner, preserving explicit pairs, protections and caps.
+Ordinary data/map receiving and REVIEW lineage remain open. Runtime267a246d and
+last full-tested Willow42a0d43f are unchanged; all native jobs are stopped.
 
 **W446–W448 — working-data recovery and fixed-map inspection remain qualified.**
 Both profiles retain their component scores, chemical costs and original masks;

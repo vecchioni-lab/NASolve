@@ -302,7 +302,8 @@
         "W446 compares one identical staged bend under geometry-only and fixed work-coupled flexible recovery. Component scores before/after writing, local chemistry, held identities, original limits and stopping are retained. This is a private diagnostic, not ordinary admission.",
         "W447 gives the other W442 sibling the identical W446 work-coupled treatment, retains both source identities and reports the score/chemical comparison without repeating the earlier trajectory.",
         "W448 qualifies three work-only unweighted residual maps and a fixed-source all14phosphate readback. Signed coefficients, native scale, original Free exclusion and independent Fourier sampling pass; no calibrated density trigger or movement is implied.",
-        "W449 holds every atom fixed and fits only native overall scaling:11/14phosphate signs change. This establishes conditioning as a necessary map-context check for the present model, without selecting a bend or calibrating a trigger."
+        "W449 holds every atom fixed and fits only native overall scaling:11/14phosphate signs change. This establishes conditioning as a necessary map-context check for the present model, without selecting a bend or calibrating a trigger.",
+        "W450 compares both saved recovery siblings under the same frozen source tensor and scalar. Both molecular gains persist, but their return scores are nearly tied; this does not select a bend profile."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -311,7 +312,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "Use the W449 frozen source tensor and scalar for a saved-factor comparison of both W447 siblings before another trajectory. Ordinary source-bound data/map receiving and REVIEW lineage remain open. Condition maps before testing a calibrated local-density trigger; preserve atomic B/occupancy, original work/Free and both sigma conventions.",
+      "next_action": "Qualify a scientist-usable relocatable replay kit through the existing installed schema-3 paired-window preview owner, with explicit source, pairs, profiles, protections and unchanged movement bounds. Do not infer a winning bend from the nearly tied saved profiles. Ordinary data/map receiving and REVIEW lineage remain open.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -526,14 +527,15 @@
         "E_MATCHED_WORK_RECOVERY",
         "E_WORK_RECOVERED_PROFILE_COMPARISON",
         "E_WORK_ONLY_FIXED_MAP",
-        "E_FIXED_POSE_SCALE_CONTROL"
+        "E_FIXED_POSE_SCALE_CONTROL",
+        "E_SHARED_SCALE_POSE_COMPARISON"
       ],
       "last_audit": {
         "date": "2026-12-07",
-        "human_update": 449,
+        "human_update": 450,
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
         "reviewer": "Linden",
-        "scope": "Fixed-pose scale control with exact tensor replay and both sigma conventions"
+        "scope": "Saved-factor shared-scale comparison with original work membership and chemical limitations"
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -1052,7 +1054,8 @@
         "W446 compares one identical staged bend under geometry-only and fixed work-coupled flexible recovery. Component scores before/after writing, local chemistry, held identities, original limits and stopping are retained. This is a private diagnostic, not ordinary admission.",
         "W447 gives the other W442 sibling the identical W446 work-coupled treatment, retains both source identities and reports the score/chemical comparison without repeating the earlier trajectory.",
         "W448 qualifies three work-only unweighted residual maps and a fixed-source all14phosphate readback. Signed coefficients, native scale, original Free exclusion and independent Fourier sampling pass; no calibrated density trigger or movement is implied.",
-        "W449 holds every atom fixed and fits only native overall scaling:11/14phosphate signs change. This establishes conditioning as a necessary map-context check for the present model, without selecting a bend or calibrating a trigger."
+        "W449 holds every atom fixed and fits only native overall scaling:11/14phosphate signs change. This establishes conditioning as a necessary map-context check for the present model, without selecting a bend or calibrating a trigger.",
+        "W450 compares both saved recovery siblings under the same frozen source tensor and scalar. Both molecular gains persist, but their return scores are nearly tied; this does not select a bend profile."
       ],
       "acceptance": [
         "Use identical observations, Free-R flags, phase policy, refinement budget and unrelated restraints for candidate and no-repair siblings; report contacts, geometry, maps, Rwork/Rfree and tradeoffs.",
@@ -1065,7 +1068,7 @@
         "Follow the S04 refinement_handoff_plan: temporary strained pairing/backbone geometry can be a usable construction result. Check technical entry and preserve the imposed bend with explicit anchors, then assess geometry and diffraction after a bounded existing NASolve/Phenix recovery. No guaranteed rescue, silent scientific promotion or weakening of hard source/chemistry guards.",
         "For inferred routes, bind density to actual model/data/frame and distinguish work-only adaptive evidence from display maps containing test observations. Compare matched recovered siblings; low R alone cannot accept lost atoms, wrong sequence or unsupported connectivity."
       ],
-      "next_action": "Use the W449 frozen source tensor and scalar for a saved-factor comparison of both W447 siblings before another trajectory. Ordinary source-bound data/map receiving and REVIEW lineage remain open. Condition maps before testing a calibrated local-density trigger; preserve atomic B/occupancy, original work/Free and both sigma conventions.",
+      "next_action": "Qualify a scientist-usable relocatable replay kit through the existing installed schema-3 paired-window preview owner, with explicit source, pairs, profiles, protections and unchanged movement bounds. Do not infer a winning bend from the nearly tied saved profiles. Ordinary data/map receiving and REVIEW lineage remain open.",
       "evidence": [
         "E_MR_LOCAL",
         "E_PUBLIC_REFERENCE",
@@ -1223,14 +1226,15 @@
         "E_MATCHED_WORK_RECOVERY",
         "E_WORK_RECOVERED_PROFILE_COMPARISON",
         "E_WORK_ONLY_FIXED_MAP",
-        "E_FIXED_POSE_SCALE_CONTROL"
+        "E_FIXED_POSE_SCALE_CONTROL",
+        "E_SHARED_SCALE_POSE_COMPARISON"
       ],
       "last_audit": {
         "date": "2026-12-07",
-        "human_update": 449,
+        "human_update": 450,
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
         "reviewer": "Linden",
-        "scope": "Fixed-pose scale control with exact tensor replay and both sigma conventions"
+        "scope": "Saved-factor shared-scale comparison with original work membership and chemical limitations"
       }
     },
     {
@@ -16568,6 +16572,35 @@
           "size": 10486
         }
       ]
+    },
+    "E_SHARED_SCALE_POSE_COMPARISON": {
+      "kind": "Saved-factor comparison under one frozen source tensor and scalar",
+      "date": "2026-12-07",
+      "human_update": 450,
+      "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
+      "reference": "docs/topostitch-periodic.md#w450--compare-the-saved-bends-under-one-shared-scale",
+      "result": "Both recoveries retain improvement: control 0.074724 to 0.071231; late 0.074347 to 0.071244. The shared-scale global rigid score is 0.103331. Return gap 0.00001276 does not establish a preferred profile. 59 binding/arithmetic checks; no native calls or test reflections scored.",
+      "limitation": "Reference-guided construction and shared working data underpin selection, recovery and comparison. Scale was fitted on the late source. Prior chemical costs remain. No automatic profile adoption or ordinary refinement claim.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w450-shared-scale-ranking/plan.json",
+          "sha256": "e7bc16084a1ba440bc49e8a751995336a89b306e1006cae64cb637ce16aa9bd2",
+          "size": 3721
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w450-shared-scale-ranking/result.json",
+          "sha256": "c5ee1b5511e1bfa0ff365d7b824fe1be9c275f2e1bbbb3c7d7f37f0c203e6717",
+          "size": 13007
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w450-shared-scale-ranking/manifest.json",
+          "sha256": "297a37ff48e97fd05fcd0ac2cf4f45b6a600a213ea49eafde4663d83de62bfbc",
+          "size": 2819
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -16904,8 +16937,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 449,
-    "next": 450,
+    "current": 450,
+    "next": 451,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -19407,6 +19440,12 @@
       {
         "number": 449,
         "title": "Test phosphate residual signs with every atom held fixed",
+        "state": "RECORDED",
+        "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
+      },
+      {
+        "number": 450,
+        "title": "Compare saved bend recovery under one shared scale",
         "state": "RECORDED",
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
       }

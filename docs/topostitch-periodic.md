@@ -25786,3 +25786,63 @@ tensor are linked there. Illustrated, editable checkout:
 Scientific files remain excluded from Git. Public changes are descriptor,
 roadmap, handoff and changelog only; runtime267a246d and last full-tested
 Willow42a0d43f stay unchanged. Validation: `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -m pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py` — **8 passed**; `python scripts/audit_topostitch_roadmap.py --check` — **16 jobs synchronized**; `git diff --check` passes. No full-suite or installation rerun.
+
+
+## W450 — compare the saved bends under one shared scale
+
+**7 December 2026; saved coordinates and factors only.** W449 demonstrates that
+scale conditioning alone changes eleven phosphate residual signs. W450 asks a
+different question: do W446/W447's molecular gains survive when every pose is
+scored under exactly that same conditioning? Prior review located the already
+qualified, source-bound factors and observations; no model, factor calculation,
+Phenix trajectory or scale fit was repeated.
+
+The primary comparison freezes both W449's full anisotropic tensor and scalar.
+It computes normalized squared amplitude disagreement from the same ordered
+1,412 working observations for each pose. All 87 original test indices remain
+excluded. A second explicitly labelled calculation retains the tensor but fits
+an analytical scalar per pose; it answers a different question. The original
+unit-shape native scores are reproduced as a control. Independent summation and
+four shell contributions check the primary arithmetic. All source coordinates,
+factor files, native contexts, work membership and scale arrays are hash-bound.
+
+| Saved model | Original unit-shape LS | Shared tensor AND scalar LS | Shared tensor, per-pose scalar LS |
+| --- | ---: | ---: | ---: |
+| Control start | 0.192193 | 0.074724 | 0.074724 |
+| Control recovered | 0.185639 | 0.071231 | 0.071230 |
+| Late-profile start | 0.192259 | 0.074347 | 0.074347 |
+| Late-profile recovered | 0.186360 | 0.071244 | 0.071243 |
+| Global rigid control | 0.211215 | 0.103331 | 0.100626 |
+
+Both recoveries retain a gain under the complete shared scale (−0.003493 and
+−0.003103). The returned scores differ by only 0.00001276; the control is
+numerically lower under all three conventions, but these observations do not
+establish a preferred bend profile. The ten interior C1′ sites still differ by
+0.112 Å RMS, as measured in W447. No change of scoring context repairs the
+previously measured chemical costs or converts the iteration stops into
+converged structures. The highest-resolution shell also remains explicitly
+available rather than being inferred from the total score.
+
+This is reference-guided construction. The same working data were used for
+profile ranking, recovery and this comparison, and the shared scale was fitted
+on the late starting model. It is not independent validation, an Rfree result,
+a causal explanation of the residual map or automatic adoption. The two retained
+siblings and the rigid benchmark remain separately identifiable.
+
+**Decision:** proceed toward reproducible candidate input and generation rather
+than another trajectory justified by map colour or this near tie. Existing
+schema-3 paired windows, registered identities, preview receipts and motion
+owners already provide the core. The next bounded gate is a scientist-usable
+relocatable replay through that installed interface, with protected context and
+original movement limits explicit. Ordinary data/map receiving and an unselected
+REVIEW parent remain separate integration dependencies.
+
+Private result: `NASolve:branch-artifacts/willow/w450-shared-scale-ranking/result.json`
+(**59 binding/arithmetic checks**, zero native calls, zero new scale fits, zero
+test reflections scored). The manifest seals the plan, result, producer and
+illustration alongside the unchanged W449 evidence. Illustrated editable source:
+`ScienceCheckouts:Linden/2026-12-07-bounded-recovery/shared-scale-ranking.html`
+and its SVG; offline Chrome 158 checks the figure, six local links and 390-pixel
+layout. Public changes are documentation only; no runtime, API or schema changes.
+
+Documentation validation: `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src /Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/bin/python -m pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py` — **8 passed**; `PYTHONDONTWRITEBYTECODE=1 python3 scripts/audit_topostitch_roadmap.py --check` — **16 jobs synchronized**; `git diff --check` passes. No runtime or full-suite rerun. Last full-tested Willow remains42a0d43f.

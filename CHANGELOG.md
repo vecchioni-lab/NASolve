@@ -15,7 +15,9 @@ repository history.
   refinement maps and a calibrated repair trigger. A same-pose scale control
   shows that overall conditioning changes eleven phosphate residual signs
   without atomic movement; the tensor, both sigma conventions and failed
-  captures are retained. Runtime is unchanged.
+  captures are retained. Both saved bend recoveries retain a work-score gain
+  under one frozen source scale, while their near tie leaves profile selection
+  unresolved. Runtime is unchanged.
 
 - Willow records matched flexible bend recovery with and without working
   diffraction, preserving the original data, motion limits and chemical costs.
