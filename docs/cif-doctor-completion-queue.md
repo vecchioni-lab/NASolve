@@ -1815,6 +1815,33 @@ also records two corrected plane selections, the 6I1V pseudouridine control
 and the mixed-component limits. [Native base-pair review](https://github.com/vecchioni-lab/NARestraints/pull/9).
 [Pseudouridine O2 prerequisite](https://github.com/vecchioni-lab/NARestraints/pull/8).
 
+In an 80-iteration geometry-only control on deposited 1BNA, 486 DNA atoms
+could move and 80 waters stayed fixed. The initial target was 10,950.69
+under both force calculations. At return the stock and checked targets
+were 1,851.76 and 1,744.75. RMS tilt across the same 22 stacks was 7.88°
+and 5.96°, respectively. RMS error across ten adjoining hydrogen-bond
+angles was 1.88° and 1.76°. Ordinary covalent-angle RMS moved slightly the
+other way, 0.94° and 0.98°. Gemmi remeasured all 156 values across both
+starts and returns. Both runs reached the iteration limit.
+
+The packaged W-frame model provides a separate compatibility control. Its
+17 literal scaffold pairs name 44 possible contacts. Phenix built 36 at
+the supplied coordinates. Five pairs lost part of their contact set and
+one lost both contacts. Adding the central three-pair edits-only file kept
+those same 36 distances, 72 angles and 17 planes in either file order.
+With all 20 design pairs passed through the new NARestraints mode, Phenix
+built all 52 declared distances, 32 native and 20 explicit. This was a
+fixed-coordinate interpretation of the frame.
+
+The checked PostMR literal reader previously rejected the empty
+`nucleic_acid { enabled = False }` block in the edits-only file. It now
+accepts this suppression of automatic pairing when separate explicit
+relationships are supplied. The real W-frame input reopened with the same
+163 explicit geometry requests as the previous input grammar in either
+file order. The original inputs and their checksums remain in the
+checkpoint preparation. Nondefault native targets, cutoffs and other
+settings still require the native consumer.
+
 The models, ChimeraX launcher, editable comparison and validation commands
 are in `ScienceCheckouts:Rowan/2026-12-07_native-base-pairs/index.html`.
 Native records and original specifications are in

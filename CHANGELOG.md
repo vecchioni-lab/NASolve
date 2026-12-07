@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- Checked PostMR now accepts an explicit pair-edit file that turns off
+  automatic nucleic-acid pairing alongside a separately declared scaffold.
+  It preserves the original files and their geometric restraints on replay.
+
 - `nasolve cif-doctor profile --carbon-bridges` identifies branched
   2′,4′ carbon-bridged sugars from the source bonds. It reports the terminal
   bond order and declared hand. A locked-sugar request for such a component

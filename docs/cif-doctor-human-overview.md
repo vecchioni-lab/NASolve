@@ -978,6 +978,15 @@ achieved-geometry checks remain necessary. The diagnostic compiler is
 implemented and passes both returned native membership checks; geometry
 qualification remains open.
 
+An edits-only NARestraints file can turn off automatic nucleic-acid pairing
+while a second input supplies the scaffold. In the W-frame control, Phenix
+kept all 36 active scaffold distances, 72 adjoining angles and 17 pair planes
+in either file order. Checked PostMR now accepts that empty discovery-control
+block and retains the supplied edits. The existing explicit recipe compiler
+still requires declared relationships. Native hydrogen-bond targets and
+weights use the separate native policy.
+See the [input composition and plane measurements](cif-doctor-completion-queue.md#native-hydrogen-bonds-angles-and-planes-in-5lna).
+
 Stacking reuses the existing NARestraints base-class plane mapping and
 neighbour builder. Its canonical native declarations and explicit modified-base
 parallelities both carry that policy; suppressing competing inference must
