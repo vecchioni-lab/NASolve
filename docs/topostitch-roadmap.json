@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "topostitch-development-roadmap",
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
   "audited_code_commit": "fb4dc9814a480748c98b50ad75232962e374db24",
@@ -288,7 +288,8 @@
         "W426 uses one declared longer same-mask recovery. It reaches an unscored 2.033 \u00c5 OP2 proposal against the unchanged 2 \u00c5 cap after 61 accepted steps. The retained state brings one donor angle to 109.8 degrees but leaves the neighbouring angle and attachments strained. This is a guard-limited refusal with a checked last accepted state, not convergence or adoption.",
         "W427 finds a small unscored negative-gradient move feasible within both original caps, but does not reconstruct the unavailable W426 rejected vector. The prior mixed rigid/flexible step helper refuses the pure Cartesian mask; a native atomic feasible-step adapter is a real integration gap. No native score, coordinate export or cap relaxation.",
         "W428 qualifies a private explicit atomic receiving helper on eight controls and one native observation. The feasible 0.01 \u00c5 probe increases the actual target by 2.15 despite a predicted decrease of 9.06; it is refused, no model exported, and both original caps/prior states survive. This is not a line search or installed optimizer.",
-        "W429 accepts the first predeclared half-step under unchanged caps: actual target decreases 1.72, all three derivative audits pass and written target also improves. The remainder scales approximately quadratically against W428. Only one local step is established; chemistry remains strained and the review PDB is unselected."
+        "W429 accepts the first predeclared half-step under unchanged caps: actual target decreases 1.72, all three derivative audits pass and written target also improves. The remainder scales approximately quadratically against W428. Only one local step is established; chemistry remains strained and the review PDB is unselected.",
+        "W430 qualifies repeated atomic accepted-state retention with eight controls and three actual native advances under original caps. Target decreases 3.05, but small net movement and reversing gradients expose slow zigzagging; chemical strain and ordinary adoption remain open."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -297,7 +298,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "Qualify bounded atomic step selection and repeated last-accepted retention for a concrete consumer before public promotion or sustained native recovery. Reuse W426/W428 refusals and W429 accepted half-step without rerunning them; preserve both original limits, actual full/written score identity, finite chemistry and separate scientific adoption. Do not infer convergence or density support from one locally accepted step.",
+      "next_action": "Review the existing curvature-aware direction owner before extending the private atomic consumer. Bind any proposal to W430 exact accepted coordinates and ordered gradient, then discriminate finite admissibility and actual decrease under both original caps. Preserve all prior refusals and full/written identity; no automatic wider mask, repeated panel, density or convergence claim.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -492,14 +493,15 @@
         "E_OUTER_BOUNDED_RECOVERY_STOP",
         "E_OUTER_FEASIBLE_DIRECTION_BOUNDARY",
         "E_OUTER_EXPLICIT_NATIVE_STEP",
-        "E_OUTER_BACKTRACKED_NATIVE_STEP"
+        "E_OUTER_BACKTRACKED_NATIVE_STEP",
+        "E_OUTER_BOUNDED_ATOMIC_RECOVERY"
       ],
       "last_audit": {
-        "date": "2026-12-06",
+        "date": "2026-12-07",
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
         "reviewer": "Linden",
-        "human_update": 429,
-        "scope": "One frozen backtracking ladder stops at its first actual decrease; original caps and finite chemistry preserved"
+        "human_update": 430,
+        "scope": "Three bounded fresh-gradient atomic advances; private retention/refusal controls and full/written chemical readback"
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -15708,6 +15710,47 @@
           "size": 463
         }
       ]
+    },
+    "E_OUTER_BOUNDED_ATOMIC_RECOVERY": {
+      "kind": "Bounded atomic recovery consumer",
+      "date": "2026-12-07",
+      "human_update": 430,
+      "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
+      "reference": "docs/topostitch-periodic.md#w430--retain-successive-accepted-atomic-recovery-states",
+      "result": "Eight private retention/refusal controls pass. Three fresh-gradient native advances lower target by 3.05 under original limits; full/written derivative checks and per-state finite chemistry pass. Stops by declared three-step budget, net maximum move 0.00570 A.",
+      "limitation": "Private consumer, not installed API or convergence. Donor sugar/attachment strain remains; no density, diffraction, central-nick or ordinary adoption. Native failure retention is covered by separate controls, not the successful trajectory.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w430-bounded-atomic-recovery/scope.json",
+          "sha256": "ba5cd049403104eeddb76ad6b4fd70366f444dad72f56b09887fcf2a1f1d72cb",
+          "size": 8689
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w430-bounded-atomic-recovery/native-result.json",
+          "sha256": "5d4e049c139b1aa9d29b3dce6598ab7231010c471f59903f7bcbd99bf4207319",
+          "size": 1248489
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w430-bounded-atomic-recovery/review.json",
+          "sha256": "8b83dcff23b278cfdbff35f1e2c422577a8a7acaf34397cbe16615fba7f04f2a",
+          "size": 47371
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w430-bounded-atomic-recovery/outer-geometry-candidate.pdb",
+          "sha256": "b8a9e62bf3c8919be4e57bdace9b9638e4c77044d2b0b82a0c88e54065ab5e34",
+          "size": 69631
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w430-bounded-atomic-recovery/stopped.json",
+          "sha256": "b7a3ebc3b4de6ba88be92dc055218d178dc411c362728ac65c920a9b41dae7de",
+          "size": 73
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -15996,8 +16039,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 429,
-    "next": 430,
+    "current": 430,
+    "next": 431,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -18379,6 +18422,12 @@
       {
         "number": 429,
         "title": "Accept the first predeclared shorter atomic step",
+        "state": "RECORDED",
+        "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
+      },
+      {
+        "number": 430,
+        "title": "Retain successive accepted atomic recovery states",
         "state": "RECORDED",
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
       }

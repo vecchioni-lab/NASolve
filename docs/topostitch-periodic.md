@@ -24732,3 +24732,86 @@ and `git diff --check` cover the documentation-only change. Runtime remains
 267a246d and last full-tested Willow remains 42a0d43f; no installation/full-suite
 repeat. S04–S06 stay partial. No density, diffraction, R-value, central-nick or
 automatic routing/adoption claim follows.
+
+
+## W430 — retain successive accepted atomic recovery states
+
+**7 December 2026; private bounded consumer, one native observation.** Prior
+W345/W364/W367 retain accepted mixed-motion states; W428/W429 qualify an explicit
+pure-Cartesian step and its shorter passing alternative. The remaining consumer
+gap was repeated atomic movement using the gradient at each newly accepted pose,
+with the last accepted state preserved if the next proposal fails. The installed
+mixed-motion contract is not widened to pretend an atomic mask is a rigid part.
+
+A thin private `w430_recover.py` calls the unchanged W428 `observe_step`. It binds
+complete coordinates, native target and the ordered 66-component mobile gradient;
+checks exact current-state replay before a new candidate; and updates only after
+measured sufficient decrease and finite chemical checks. Eight controls cover
+fresh-gradient direction, budget stop, later callback failure, changed accepted
+gradient, chemical refusal despite a lower target, original stage refusal,
+exhausted decrease ladder and mismatched initial coordinates. All pass. Native
+failure retention is not inferred from the successful observation below.
+
+The frozen experiment starts from W429's **full-precision** accepted state, with
+its 22 mobile and 833 held atoms. It allows at most three advances, each using
+maximum-atom step sizes 0.005, 0.0025, 0.00125 and 0.000625 Å in order. Only an
+insufficient-decrease refusal tries the next size; any other refusal returns the
+previous accepted state. The original W421 bent-source 2 Å cap and W418
+construction-source 20 Å cap never reset. Budget: 48 loop callback calls, 900
+counted objective evaluations including derivative audits, 300 seconds, one CPU.
+
+All three advances accept their first 0.005 Å proposal. Fresh initial coordinates,
+target and gradient match W429 exactly. Initial, final full-precision and written
+PDB derivative audits pass. Native terms match the pinned predecessor, hooks and
+model state restore, and the process stops after **5.1 seconds / 813 counted
+objective evaluations** (direct setup/restoration probes are additional).
+
+| Full-precision state | Target change from W429 | O3′–C3′–C2′, ° | C4′–C3′–O3′, ° | Outer O3′–P, Å |
+| --- | ---: | ---: | ---: | ---: |
+| Starting W429 | 0 | 109.95 | 127.01 | 1.6425 |
+| Advance 1 | −1.42 | 109.92 | 127.22 | 1.6426 |
+| Advance 2 | −1.67 | 110.04 | 127.01 | 1.6423 |
+| Advance 3 | −3.05 | 110.02 | 127.19 | 1.6424 |
+
+The actual sufficient-decrease calculation uses each current gradient and actual
+parameter displacement. All accepted states retain 126 sugar signs, 833 held
+coordinates, positive local bond lengths and finite applicable native angles.
+All six exterior links are read at every state; four held links retain their
+inherited short geometry. Final O5′–C5′ / C1′–N1 attachments are 1.5754 / 1.5210 Å.
+All 855 written atom identities and thermal metadata survive. Written target
+changes by −3.10, separately from the full-precision −3.05. No healthy-geometry
+threshold is invented from these observations.
+
+The net maximum movement is only **0.00570 Å** over the three advances; the
+existing large bend is preserved, not enlarged. Consecutive gradient cosines are
+−0.453, −0.542 and −0.519, with positive secant curvature along each actual step.
+These saved-state calculations support a zigzagging steepest-descent path through
+stiff local geometry; they neither isolate a force term nor establish a global
+Hessian or convergence. Stop reason is the predeclared three-advance budget.
+Maximum motion remains 1.9150 Å from the bent source and 19.139 Å from the
+construction reference. Donor angle and attachment strain persists.
+
+**Decision / next gate:** repeated accepted-state bookkeeping now has a native
+consumer. Before extending recovery, review the existing curvature-aware
+proposal owner and require an explicit proposed direction bound to the exact
+saved state. Test whether a useful finite proposal can pass the same original
+limits and measured-decrease receiver. A shorter or differently directed step
+is not a larger physical allowance. Do not repeat the three-step panel or infer
+chemical repair, density support or scientific adoption from its target decrease.
+
+Local evidence: `NASolve:branch-artifacts/willow/w430-bounded-atomic-recovery/`
+(scope, exact scores/gradients, all attempted and accepted poses, independent
+chemical readback, unselected PDB, process stop and manifest). Illustration:
+`ScienceCheckouts:Linden/2026-12-07-bounded-recovery/index.html`, editable
+`three-steps.svg`, linked review PDB and earlier molecular context. The figure is
+visually inspected and the report is checked offline. Caller readback initially
+lacked NumPy/Gemmi on its import path; it completed with the existing Phenix Python
+libraries and explicit source path, without repeating native work. Chrome needed
+the ordinary isolated-browser sandbox escalation. No new dependencies installed.
+
+Public runtime remains 267a246d; no schema, CLI, installation or migration change.
+Generated scientific data and private runners stay local and excluded from Git.
+Eight focused roadmap tests, 16-job synchronization and whitespace validation
+cover the documentation change; full suite is not repeated. Last full-tested
+Willow remains 42a0d43f. S04–S06 remain partial. The central nick alternatives,
+whole-crystal/density recovery and ordinary adoption remain unresolved.

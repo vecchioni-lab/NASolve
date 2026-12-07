@@ -921,14 +921,14 @@ usable parent, noisy/misleading density, a tempting low-R broken model, explicit
 opt-out, and interrupted/resumed bounded trials. W418/W419 supply a reference-
 guided construction/work-signal control, not this MR-driven inference proof.
 
-**Current experimental boundary (W421–W429):** native recovery improves the
-reference-guided outer connection while bases stay fixed. After preserving a
-movement-limit refusal and a feasible but uphill step, a predeclared half-step
-achieves measured native decrease under the same caps. The [half-step comparison](topostitch-periodic.md#w429--the-first-shorter-step-restores-actual-native-decrease)
-retains full/written derivative checks, finite chemistry and both earlier refusals.
-This is one locally accepted step with residual strain, not sustained recovery,
-convergence or adoption. Bounded atomic step-selection integration remains next;
-the inference/density router remains planned.
+**Current experimental boundary (W421–W430):** native recovery improves the
+reference-guided outer connection while bases stay fixed. A private bounded
+consumer now takes successive actually scored steps, retaining exact accepted
+states on later refusal. The [three-step comparison](topostitch-periodic.md#w430--retain-successive-accepted-atomic-recovery-states)
+preserves both original caps, derivative checks and finite chemistry. Residual
+strain and zigzagging remain; this is not convergence or ordinary adoption.
+Curvature-aware proposal admission is the next engineering gate; inference and
+density-directed routing remain planned.
 
 ## Four layers of representation
 

@@ -1,6 +1,6 @@
 # NASolve documentation map
 
-Updated **2026-12-05** for **`willow`**. Start with the
+Updated **2026-12-07** for **`willow`**. Start with the
 [current development handoff](development-handoff.md) for the proven edge,
 remaining gates and next bounded task. Historical handoffs are evidence, not
 current instructions; other branches retain their own status and validation pins.
@@ -17,6 +17,11 @@ refinement child; protected-cut defaults and missing clearance policy are explic
 [Evidence and next gate](topostitch-periodic.md#w410--read-a-genuine-parent-and-separate-cut-protection-from-link-admission).
 
 ## What's current?
+
+- **W430 bounded local recovery:** three fresh-gradient moves lower the native
+  target while preserving exact accepted states, original limits and held atoms.
+  Residual sugar strain and slow zigzagging remain; no ordinary adoption.
+  [Measured result and next gate](topostitch-periodic.md#w430--retain-successive-accepted-atomic-recovery-states).
 
 - **W419 working-data comparison:** the reference-guided 3GBI bend gains modest
   signal over a global rigid overlay, with identical atoms and working observations.

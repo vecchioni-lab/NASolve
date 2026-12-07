@@ -1,6 +1,6 @@
 # NASolve development handoff — Willow
 
-Updated **2026-12-06**. Linden owns Willow/TopoStitch/Pine topology; Rowan
+Updated **2026-12-07**. Linden owns Willow/TopoStitch/Pine topology; Rowan
 coordinates Cedar/Pine/main, and Hazel owns Alder. The everyday Pine checkout,
 other owners' work and scientific runs remain separate.
 
@@ -61,16 +61,17 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W429 — the first predeclared half-step gives real native decrease.**
-At 0.005 Å maximum atom motion, target change is −1.72; the ladder stops there.
-The linearization remainder is 0.2503 of W428's at twice the step, consistent with
-local curvature. All three derivative audits pass; the written PDB also lowers
-the target. Held atoms, sugar signs and both original caps survive. Residual
-chemical strain remains; the review PDB is unselected and earlier refusals intact.
-[Measured comparison, model and limits](topostitch-periodic.md#w429--the-first-shorter-step-restores-actual-native-decrease).
-Next qualify bounded atomic step selection/repeated-state retention for a concrete
-consumer; one accepted local step is not convergence or sustained recovery.
-No further native jobs: all stopped. Runtime remains 267a246d; S04–S06 stay partial.
+**W430 — repeated atomic recovery retains each accepted state.**
+Three fresh-gradient moves lower the native target by 3.05, with all original
+caps, 833 held atoms, 126 sugar signs and full/written derivative audits intact.
+Eight controls cover failure/budget/chemistry refusal without losing the accepted
+state. The real run stops at its three-step budget; no native jobs remain.
+Net movement is only 0.00570 Å and successive gradients partly reverse; donor
+sugar/attachment strain persists. The PDB is an unselected local review model.
+[Comparison and next gate](topostitch-periodic.md#w430--retain-successive-accepted-atomic-recovery-states).
+Next review the existing curvature-aware proposal owner against these saved
+states before extending the trajectory. No public runtime/API change, adoption,
+density claim or wider allowance. Runtime remains 267a246d; S04–S06 stay partial.
 
 **W419 — a matched fixed-pose comparison now supports the bent seed.**
 Using identical 855-atom inventories and 1,412 working amplitudes, the W418 bend
