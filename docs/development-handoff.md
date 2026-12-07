@@ -61,6 +61,14 @@ additional current queues.
 
 ## Next bounded checkpoint
 
+**W466 — bend location remains unresolved by short-window midpoint turning.**
+The deposited 29-pair path misses its best one-hinge approximation by 3.04 Å RMS;
+the drawing control also oscillates (1.91 Å). Changing tangent windows from
+3 to 5 to 7 pairs changes the apparent local peaks. Synthetic shape controls and
+an independent eigenvector/written-reference readback pass, but no physical
+hinge/distributed-bend call follows at 6.31 Å. All 17 frozen forward files remain
+unchanged. [Methods and figure](topostitch-periodic.md#w466--do-midpoint-paths-identify-a-bend-location).
+
 **W462–W463 — terminal reach demonstrated; packing unresolved.** On Rowan's
 frozen work-oriented 3T18 parent, two terminal bends 32.47°/31.68° bring the five
 sticky contacts from 11.64–13.53 Å to 2.07–4.11 Å, with all six junctions held.
@@ -90,9 +98,10 @@ and ranked seam reader. His later retrospective 8SJS comparison is queued under
 contact closure can improve while curvature is spent in the wrong region and
 crystal placement worsens. Four owner receipt hashes and their saved measurements
 are verified and linked in B06, including the 17-entry forward freeze; this was
-read-only verification, with no repeated coordinate analysis or target-specific rule. Willow is parked after W465; no further native or path
-job is running. Source limits and failed comparisons remain unchanged. The user
-window ends 23:00 Europe/London on 7 December.
+read-only receipt verification. W466 separately measures the midpoint paths,
+without changing any molecular coordinates or fitting to diffraction. Willow is
+parked after W466; no owned jobs remain. Source limits and failed comparisons
+remain unchanged. The extended window ends 23:30 Europe/London on 7 December.
 
 Illustrated handoffs: `ScienceCheckouts:Linden/2026-12-07-3t18-terminal-bend/index.html`
 and the retained `ScienceCheckouts:Linden/2026-12-07-3t18-design-search/index.html`.

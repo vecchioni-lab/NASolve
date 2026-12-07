@@ -28,7 +28,11 @@ repository history.
   backbone-strain cost and the unresolved complete-path requirement.
   A bounded continuation preserves six advances and all failed requests when
   a second neighbouring contact reaches its diagnostic guard; the exact and
-  written states remain distinct and unselected.
+  written states remain distinct and unselected. A retrospective 29-pair
+  midpoint-path diagnostic now retains the original drawing control and three
+  window widths: local turning does not establish a physical bend location.
+  Source-bound measurements and an editable figure preserve that limitation;
+  forward models and runtime remain unchanged.
 
 - Willow adds opt-in enumeration of eligible paired interior bend windows.
   Each immutable plan separates movable pairs from both fixed flanks, retaining

@@ -2305,7 +2305,13 @@ the range above. The comparison and trace bind the same forward freeze.
 This is receipt/content verification, not an independent rerun of Rowan's
 coordinate analysis. The owner report is
 `ScienceCheckouts:Rowan/2026-12-07_3t18-junction/index.html`.
-This note adds no fit, experiment, runtime rule or milestone closure.
+This note adds no fit, experiment, runtime rule or milestone closure. The later
+[W466 midpoint-path check](topostitch-periodic.md#w466--do-midpoint-paths-identify-a-bend-location)
+finds that short-window turning oscillates in both the deposited and drawing
+models. A one-hinge approximation does not reproduce the centres exactly, but
+these descriptors cannot resolve physical bend distribution at 6.31 Å. Keep
+alternative locations for matched recovery and working-data comparison; do not
+turn the largest midpoint-tangent peak into an automatic hinge choice.
 
 
 

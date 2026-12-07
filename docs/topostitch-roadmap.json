@@ -317,7 +317,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "Bind the actual neighbouring atoms and physical links for coupled recovery or a chemically explicit short-overhang rebuild. W465 retains its exact last accepted state and second-contact refusal. Do not silently widen the path threshold, source cap or atom mask. General located-window matched recovery and ordinary unselected REVIEW lineage remain open.",
+      "next_action": "Bind the actual neighbouring atoms and physical links for coupled recovery or a chemically explicit short-overhang rebuild. W465 retains its exact last accepted state and second-contact refusal. Do not silently widen the path threshold, source cap or atom mask. General located-window matched recovery and ordinary unselected REVIEW lineage remain open. W466 forbids choosing a physical bend site from an uncalibrated short-window midpoint peak; retain competing locations for matched work-data recovery.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -541,14 +541,15 @@
         "E_BIRCH_3T18_MATCHED_SEARCH",
         "E_3T18_TERMINAL_REACH_PACKING",
         "E_3T18_LOCAL_PACKING_DIRECTION",
-        "E_3T18_SAFEGUARDED_PATH"
+        "E_3T18_SAFEGUARDED_PATH",
+        "E_3T18_BEND_LOCATION_DESCRIPTOR"
       ],
       "last_audit": {
         "date": "2026-12-07",
-        "human_update": 465,
-        "code_commit": "ce5a3a7ac4db12a8ae8c27c1e8eda305f3433f92",
+        "human_update": 466,
+        "code_commit": "c630b61185b0463d53440574bc1eee5e6debbfa9",
         "reviewer": "Linden",
-        "scope": "Six accepted geometric path steps and specific second-neighbour stop; no recovery or milestone closure"
+        "scope": "Retrospective bend-location descriptor remains ambiguous; no recovery or milestone closure"
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -1083,7 +1084,7 @@
         "Follow the S04 refinement_handoff_plan: temporary strained pairing/backbone geometry can be a usable construction result. Check technical entry and preserve the imposed bend with explicit anchors, then assess geometry and diffraction after a bounded existing NASolve/Phenix recovery. No guaranteed rescue, silent scientific promotion or weakening of hard source/chemistry guards.",
         "For inferred routes, bind density to actual model/data/frame and distinguish work-only adaptive evidence from display maps containing test observations. Compare matched recovered siblings; low R alone cannot accept lost atoms, wrong sequence or unsupported connectivity."
       ],
-      "next_action": "Qualify coupled terminal movement/recovery with the actual neighbouring backbone, physical graph, base orientation and original movement allowance. Preserve the quarter-step backbone collision and full-step base collision as controls; no isolated fixed-base recovery that omits the partner. General located-window matched recovery and ordinary unselected REVIEW lineage remain open.",
+      "next_action": "Qualify coupled terminal movement/recovery with the actual neighbouring backbone, physical graph, base orientation and original movement allowance. Preserve the quarter-step backbone collision and full-step base collision as controls; no isolated fixed-base recovery that omits the partner. General located-window matched recovery and ordinary unselected REVIEW lineage remain open. W466 forbids choosing a physical bend site from an uncalibrated short-window midpoint peak; retain competing locations for matched work-data recovery.",
       "evidence": [
         "E_MR_LOCAL",
         "E_PUBLIC_REFERENCE",
@@ -1245,14 +1246,15 @@
         "E_SHARED_SCALE_POSE_COMPARISON",
         "E_STRAIGHT31_PILOT",
         "E_BIRCH_3T18_MATCHED_SEARCH",
-        "E_3T18_TERMINAL_REACH_PACKING"
+        "E_3T18_TERMINAL_REACH_PACKING",
+        "E_3T18_BEND_LOCATION_DESCRIPTOR"
       ],
       "last_audit": {
         "date": "2026-12-07",
-        "human_update": 463,
-        "code_commit": "579c18b33c89efd7cddc2cbe26bc5ccdf5cf8019",
+        "human_update": 466,
+        "code_commit": "c630b61185b0463d53440574bc1eee5e6debbfa9",
         "reviewer": "Linden",
-        "scope": "Terminal reach, graded packing and shared-scale work observations; no native recovery or milestone closure"
+        "scope": "Retrospective bend-location descriptor remains ambiguous; no recovery or milestone closure"
       }
     },
     {
@@ -16866,6 +16868,22 @@
           "sha256": "e2401ac6b2a33a94a945c6caa72df17bfd99268c121319601168888509888381"
         }
       ]
+    },
+    "E_3T18_BEND_LOCATION_DESCRIPTOR": {
+      "kind": "Read-only retrospective geometry with synthetic and independent arithmetic controls",
+      "date": "2026-12-07",
+      "human_update": 466,
+      "code_commit": "c630b61185b0463d53440574bc1eee5e6debbfa9",
+      "reference": "docs/topostitch-periodic.md#w466--do-midpoint-paths-identify-a-bend-location",
+      "result": "The 29-pair deposited midpoint path has a best single-hinge residual of 3.04 A RMS, versus 1.91 A for the drawing control. Short-window tangent profiles change with 3/5/7-pair width and oscillate in both models, preventing a reliable physical hinge/distributed-bend assignment.",
+      "limitation": "6.31 A coordinates; no calibrated uncertainty, density inference or independent C3 replicates. Window endpoints differ. No new placement/refinement or forward-model change.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w466-retrospective-bend-location/manifest.json",
+          "sha256": "2c1f69fe24aae170dbd42d2a283b5338d8bdc26402e7d4ead558f22e942c95b3"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -17088,6 +17106,12 @@
             ],
             "forward_manifest_entries": 17,
             "illustrated_owner_report": "ScienceCheckouts:Rowan/2026-12-07_3t18-junction/index.html"
+          },
+          "bend_location_followup": {
+            "evidence": "E_3T18_BEND_LOCATION_DESCRIPTOR",
+            "reference": "docs/topostitch-periodic.md#w466--do-midpoint-paths-identify-a-bend-location",
+            "status": "DESCRIPTOR_AMBIGUOUS",
+            "decision": "Retain alternative bend locations; distinguish centre-path oscillation from physical helix-axis bending before automated peak selection."
           }
         }
       }
@@ -17334,8 +17358,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 465,
-    "next": 466,
+    "current": 466,
+    "next": 467,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -19935,6 +19959,12 @@
         "title": "Retain a bounded terminal path at a second competing neighbour",
         "state": "RECORDED",
         "code_commit": "ce5a3a7ac4db12a8ae8c27c1e8eda305f3433f92"
+      },
+      {
+        "number": 466,
+        "title": "Test retrospective bend-location sensitivity to midpoint windows",
+        "state": "RECORDED",
+        "code_commit": "c630b61185b0463d53440574bc1eee5e6debbfa9"
       }
     ]
   },

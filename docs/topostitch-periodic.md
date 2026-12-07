@@ -26625,3 +26625,92 @@ chemically declared overhang rebuild replaces, and the actual physical links.
 Do not continue this path by silently changing its contact threshold, mask or cap.
 
 W465 documentation validation: roadmap synchronization passes 16 jobs; the focused roadmap command above gives 8 passed in 0.09 s and `git diff --check` passes. No full-suite or native-refinement rerun was needed. Last full-tested Willow revision remains recorded in the current handoff.
+
+
+<a id="w466--do-midpoint-paths-identify-a-bend-location"></a>
+## W466 — do midpoint paths identify a bend location?
+
+**2026-12-07; source c630b611.** This retrospective check asks whether the
+29 deposited pair centres support one sharp hinge or distributed curvature.
+W391 already distinguishes canonical frame-normal turns from origin chords;
+Rowan's frozen 8SJS readback measures the two flanking axes. Neither establishes
+where a physical bend occurs. No public measurement owner or runtime is replaced.
+
+**Method.** Reconstruct each C1′ midpoint from the saved whole-strand/image
+mapping and the drawing's exact 29 pairs (long-strand positions 3–31). Compare
+the deposited trace with the original drawing model. Fit a local line by total
+least squares through 3, 5 or 7 consecutive centres, orient it along the long
+strand and measure adjacent tangent turns. These are unsigned geometric angles,
+not a new helix-axis definition. Mark partner-strand transitions after pair 5
+and pair 23; neither geometric ordering nor a centre path creates covalent
+connections or resolves the centre nick phase.
+
+A descriptive single-hinge path uses two continuous linear segments, fitted in
+Cartesian space against the observed cumulative arc lengths. Enumerate the
+allowed hinge intervals with at least three centres per flank, solve the linear
+coefficients and minimize the scalar hinge position within each interval. Also
+report the less restrictive best two independent lines. This is a shape
+approximation, not a changed molecular model or a diffraction fit. Straight,
+single-60°-hinge and smooth-60°-arc controls pass through the same measurements.
+
+**Result.** The best continuous hinge misses the deposited midpoint path by
+3.04 Å RMS; allowing two disconnected lines still leaves 2.98 Å perpendicular
+RMS. The drawing control has residuals 1.91/1.79 Å respectively. Neither real
+midpoint path is an exact two-line curve. Local turning also oscillates in the
+drawing control, so departure from a single hinge is not itself evidence for a
+resolved distributed physical bend.
+
+| Tangent width | Deposited endpoint / summed turn | Drawing endpoint / summed turn |
+| --- | --- | --- |
+| 3 pairs | 74.5° / 521.2° | 37.8° / 318.5° |
+| 5 pairs | 62.8° / 370.7° | 30.7° / 241.1° |
+| 7 pairs | 42.0° / 273.1° | 14.4° / 172.9° |
+
+The very large sums count every unsigned oscillation; they are **not physical
+net bends**. Window width also changes the endpoint spans, so those endpoint
+angles are different descriptors rather than repeated estimates of one angle.
+A synthetic sharp hinge stays at 60° endpoint/summed turn for all three widths;
+the circular arc's endpoint span shortens predictably. The apparent local peaks
+in the real traces do not give a stable automatic hinge choice. At 6.31 Å there
+is no coordinate-error calibration or statistical discrimination in this assay.
+All three deposited arms repeat the same shape to 4.3e-14 Å in their distance
+matrices; they are consistency checks, not three independent observations.
+
+**Decision.** Keep multiple bend locations and compare matched chemistry
+recovery with working-data/density support. Do not drive automatic bending from
+a short-window C1′ midpoint peak. A suitable helix-axis/frame descriptor must
+first distinguish helical midpoint oscillation from the curvature of interest.
+This result closes the diagnostic question only; S04/S06 remain partial.
+
+**Evidence and verification.**
+`NASolve:branch-artifacts/willow/w466-retrospective-bend-location/manifest.json`,
+SHA256 `2c1f69fe24aae170dbd42d2a283b5338d8bdc26402e7d4ead558f22e942c95b3`,
+binds nine files: plan, full pair mapping/profiles, independent readback, view,
+PNG/editable SVG and private methods. The independent written-reference midpoint
+check differs by at most 0.000574 Å (PDB rounding); covariance-eigenvector and SVD
+tangent calculations agree within 5.1e-13°. Straight/hinge/arc and proper rigid
+invariance controls pass. All 17 frozen forward inputs retain their hashes.
+The Phenix 2.2.1-6174 Python interpreter ran numerical readers only; no Phenix
+refinement, diffraction calculation, new native trajectory or Free-R access.
+
+Private commands, from the declared NASolve anchor:
+
+```text
+PYTHONDONTWRITEBYTECODE=1 phenix.python branch-artifacts/willow/runners/w466_bend_location.py NASOLVE_ANCHOR
+PYTHONDONTWRITEBYTECODE=1 phenix.python branch-artifacts/willow/runners/w466_verify_and_plot.py NASOLVE_ANCHOR
+PYTHONDONTWRITEBYTECODE=1 phenix.python branch-artifacts/willow/runners/w466_render.py NASOLVE_ANCHOR/branch-artifacts/willow/w466-retrospective-bend-location
+```
+
+The final renderer only fixes figure layout; numerical results are untouched.
+Illustration: `ScienceCheckouts:Linden/2026-12-07-3t18-terminal-bend/w466-bend-location.html`
+with a checked PNG, editable SVG and exact measurements. Earlier sealed checkout
+files remain unchanged. Generated data/methods remain local and excluded from
+Git. No API/schema/dependency or migration change; no full-suite rerun needed.
+
+W466 documentation checks: `PYTHONDONTWRITEBYTECODE=1 python3 scripts/audit_topostitch_roadmap.py --check`
+passes 16 synchronized jobs; `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src
+NASOLVE_ANCHOR/.venv/bin/python -m pytest -q -p no:cacheprovider
+tests/test_topostitch_roadmap.py` gives 8 passed in 0.07 s. `git diff --check`
+passes. All nine W466 bindings and all seventeen forward files were rechecked
+unchanged after figure delivery. The last full-tested runtime remains in the
+current handoff; no owned jobs remain.
