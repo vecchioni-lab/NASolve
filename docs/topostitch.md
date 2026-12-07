@@ -2070,6 +2070,8 @@ curvature without treating the deposited shape or greater smoothness as an
 automatic winner. The detector, density-driven bend placement and this benchmark
 remain planned work, not implemented features.
 
+<a id="drawing-led-bend-transfer-controls"></a>
+
 **Drawing-led transfer sequence (7 December 2026; planning only):** after the
 moving bend-window search and matched data-supported recovery are qualified,
 try **4T28/8SJW first, then 3T18/8SJS**. The design source is the PNAS paper
