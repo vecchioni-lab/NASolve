@@ -90,10 +90,15 @@ exact accepted `request_006`; the PDB's tiny rounding-induced diagnostic guard
 failure is explicit. This is a limit of that path and constraint set, not general
 impossibility or evidence that all bends need a larger mask. [Specific stop](topostitch-periodic.md#w465--safeguarded-approach-and-a-second-neighbour).
 
-**Next:** name the neighbour atoms that remain and those a chemically declared
-short-overhang rebuild would replace, together with the actual physical links,
-before coupled recovery. Rowan owns the distinct sticky-duplex/azimuth control
-and ranked seam reader. His later retrospective 8SJS comparison is queued under
+**Next 3T18:** inspect the placed W459 full-duplex rank-3 triangle and working
+density through the duplex/flanks, keep credible bend distributions, then bridge
+declared physical continuations with local chemistry and neighbouring packing.
+Compare repaired and unbridged siblings through matched ordinary refinement,
+using original observations/Free-R and reporting actual refined Rwork/Rfree and
+local geometry. Gaps in straight-fragment seeds are a recovery task, not alone a
+placement veto. [Bound input and acceptance scope](topostitch.md#3t18-placed-triangle-bend-handoff).
+The work-only Phaser MTZ does not yet establish the ordinary refinement parent.
+Rowan owns the distinct sticky-duplex/azimuth control and ranked seam reader. His later retrospective 8SJS comparison is queued under
 [B06 curvature location](topostitch.md#retrospective-curvature-location-control):
 contact closure can improve while curvature is spent in the wrong region and
 crystal placement worsens. Four owner receipt hashes and their saved measurements

@@ -2314,6 +2314,36 @@ alternative locations for matched recovery and working-data comparison; do not
 turn the largest midpoint-tangent peak into an automatic hinge choice.
 
 
+<a id="3t18-placed-triangle-bend-handoff"></a>
+**Next 3T18 handoff — bend the placed triangle (planning only).** Treat W459's
+full-duplex rank 3 as a concrete triangle seed with bending and physical closure
+still to recover: TFZ 8.7, LLG 82, external gaps 8.51/10.28 Å. Straight fragments
+placed in curved arms can leave these gaps; gap size alone does not discard the
+placement. Inspect the whole triangle, placed duplex and flanks with working
+density before choosing where to deform it. Preserve several credible bend
+distributions and the unchanged seed. W466's midpoint peaks alone cannot select
+a physical hinge, and the 6.31 Å deposited model remains retrospective.
+
+Bind the correct physical continuations, actual crystal images, real nick and
+neighbour context, then bridge under local chemical and packing checks. Keep
+junction positions as revisable starting assumptions. Use matched ordinary
+refinement of repaired and unbridged siblings with the same observations,
+original Free-R membership, chemistry/restraints and relaxation opportunity.
+Report actual refined Rwork/Rfree changes, density support, local pairing,
+backbone geometry and packing; do not substitute raw-gap closure or a fixed-pose
+work score for that comparison. Retain failures and unresolved alternatives.
+
+The input is
+`NASolve:branch-artifacts/willow/w459-3t18-design-search/matched-duplex/searches/run_001/PHASER.3.pdb`
+(SHA256 `ab6fb289cff8ada15b4cfcf7ad8afd259d5aaf857178b1ddd4e789d9663f74de`),
+with the adjacent `PHASER.3.mtz`
+(`dbe7181929028c01626149420f86f53667237b6498579697046e12a15dd9ecc2`).
+Both hashes were checked. That MTZ contains the real work-only search output;
+it does not supply a full ordinary refinement parent or replace the original
+observations/Free-R assignments. Qualify that handoff before the matched trial.
+This is a planning-only handoff; no new run has been performed.
+
+
 
 Junctions are hard boundaries for automatic extension and topology changes.
 Initially hold junction coordinates fixed. A later explicit hinge capability

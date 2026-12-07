@@ -17113,6 +17113,35 @@
             "status": "DESCRIPTOR_AMBIGUOUS",
             "decision": "Retain alternative bend locations; distinguish centre-path oscillation from physical helix-axis bending before automated peak selection."
           }
+        },
+        "placed_triangle_bend_handoff": {
+          "status": "PLANNED_NOT_RUN",
+          "reference": "docs/topostitch.md#3t18-placed-triangle-bend-handoff",
+          "seed": "W459 matched full duplex rank 3; triangle seed with curvature and physical closure still to recover",
+          "reported_search": {
+            "TFZ": 8.7,
+            "LLG": 82,
+            "external_gaps_A": [
+              8.51,
+              10.28
+            ]
+          },
+          "inputs": [
+            {
+              "anchor": "NASolve",
+              "path": "branch-artifacts/willow/w459-3t18-design-search/matched-duplex/searches/run_001/PHASER.3.pdb",
+              "sha256": "ab6fb289cff8ada15b4cfcf7ad8afd259d5aaf857178b1ddd4e789d9663f74de"
+            },
+            {
+              "anchor": "NASolve",
+              "path": "branch-artifacts/willow/w459-3t18-design-search/matched-duplex/searches/run_001/PHASER.3.mtz",
+              "sha256": "dbe7181929028c01626149420f86f53667237b6498579697046e12a15dd9ecc2"
+            }
+          ],
+          "next": "Inspect triangle and work density through duplex/flanks; retain credible bend distributions; bridge declared physical continuations with local chemistry and complete neighbouring packing.",
+          "acceptance": "Matched ordinary repaired/unbridged siblings with identical observations, original Free-R, chemistry/restraints and relaxation opportunity; actual refined Rwork/Rfree response, local geometry and density support. Preserve failures.",
+          "dependency": "Work-only Phaser output is not a full ordinary parent. Bind original observations/Free-R, physical strand/image/nick authority and ordinary lineage first.",
+          "reference_use": "6.31 A deposited model is retrospective; W466 midpoint peaks alone cannot choose a hinge."
         }
       }
     },
