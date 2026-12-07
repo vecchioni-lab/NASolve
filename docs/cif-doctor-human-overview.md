@@ -967,10 +967,15 @@ with independent coordinate displacements. [Base-pair controls, models and
 software](cif-doctor-completion-queue.md#native-hydrogen-bonds-angles-and-planes-in-5lna).
 
 In NARestraints 1.2.0 the standalone default uses native contacts and their
-two adjoining angles for eligible pairs. The six-modification scaffold kept
-all 50 intended contacts through a complete Cedar/Phenix cycle, with a mix
-of native and explicit distances. An explicit caller-supplied pair chemistry
-retains precedence. [Six-site measurements and limits](cif-doctor-completion-queue.md#narestraints-120-on-the-six-site-scaffold).
+two adjoining angles for eligible pairs. Cedar carried a mixture of ten
+native and nine explicit pairs from one ordinary Phenix cycle to the next
+on the six-modification scaffold. One initially open pair crossed the native
+distance cutoff. Reusing the saved recipe kept its three explicit contacts.
+Regenerating from the later coordinates gave a different choice. On restart,
+inspect the actual hydrogen-bond distances and adjoining angles in the new
+Phenix geometry report. A native plane can survive even when a contact drops
+out. Explicit caller-supplied pair chemistry retains precedence.
+[Matched checkpoint and fixed-coordinate readbacks](cif-doctor-completion-queue.md#restarting-the-six-site-pair-restraints).
 
 The accepted project policy makes NARestraints' pair selections, stacking
 relationships, mapped base planes and recipe targets authoritative over Phenix's

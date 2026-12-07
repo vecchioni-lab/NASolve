@@ -561,12 +561,24 @@ adjoining angles opened the short 5LNA contact from 2.018 to 2.405 Å across
 matched three-cycle refinements. Most of the opening followed the tighter
 distance widths. Ordinary pairing edits and native hydrogen bonds removed
 the same three local steric contacts. The reviewed NARestraints option now
-generates the declared native pairs. The next integration check is to record
-the chosen source-bound policy on an ordinary PostMR/AutoRefine checkpoint,
-reopen it with its dictionaries and true crystal continuations, and verify
-the actual distances, angles and plane forces on restart. Bind one coherent
-set of pair restraints at preparation. AutoRefine appends extra restraints
-to the inherited set. On public 1BNA, the current PostMR builder honored
+generates the declared native pairs. The six-site ordinary AutoRefine restart
+retained the chosen recipe, all 50 pair distances, all 92 adjoining angles
+and all 57 pair/stack planes. Its two sulfur links belong to the same ASU.
+The remaining combined check is to choose one coherent recipe during checked
+PostMR and reopen it with the original dictionaries and registered
+crystal-image phosphate continuations. The original 5LNA manual checkpoint
+supplies the exact observed MTZ from that native experiment. Its 1,265-atom
+canonical model also matches the Coot construction. The image registration
+uses a later protected cut, and the five-lock input has 1,275 atoms. Both
+coordinate sources still need their own ordinary lineage. The historical
+parent also carries 73 explicit pair bonds, 124 angles and 86 relative
+planes under the original atom labels, with automatic secondary structure
+disabled. A manual child inherits that file. Choose the pair recipe before
+starting the recut refinement so both policies are not applied together.
+The read-only comparison is at
+`NASolve:branch-artifacts/cedar/2026-12-07-native-base-pairs/geometry-weight/five-lock-lineage/manifest.json`.
+AutoRefine appends extra restraints to the inherited set.
+[Six-site restart and matched opt-out](#restarting-the-six-site-pair-restraints). On public 1BNA, the current PostMR builder honored
 an explicit A:T geometry choice exactly once. A test-only blanket switch
 to native pairs bypassed the explicit-recipe hook, and the existing
 once-only check correctly refused the output. The future option needs to
@@ -1952,9 +1964,9 @@ entry and one-cycle refinement. Geometry and chemistry still require review.
 The new default belongs to standalone NARestraints and its ordinary Python
 builder. Existing Cedar callers with an explicit atom map or geometry
 override retain their chosen recipe. The 1BNA forced-class control applied
-once and reproduced the previous PHIL byte for byte. The ordinary PostMR
-restart and selection test for a native policy remains open. No NASolve
-checkpoint or schema changed in this release check.
+once and reproduced the previous PHIL byte for byte. The ordinary
+checkpoint restart is measured below. The release introduced no change to
+the NASolve checkpoint format.
 
 All 82 NARestraints source tests passed with Phenix enabled. Both relocated
 distributions passed 78 tests with four source-only skips. Seven existing
@@ -1964,6 +1976,85 @@ six-site default and opt-out files. The local results, versioned checksums and
 relocated measurement replay are at
 `NASolve:branch-artifacts/cedar/2026-12-07-native-base-pairs/release-1.2.0/manifest.json`.
 [Release and opt-out](https://github.com/vecchioni-lab/NARestraints/releases/tag/v1.2.0).
+
+##### Restarting the six-site pair restraints
+
+Phaser placed the W host at TFZ 17.1. Checked PostMR rebuilt the six
+substitutions with Coot 1.3.3. With pairing supplied at the refinement
+stage, only the 21 UY1 atoms differed from the earlier preparation, by up
+to 0.25 Å. A child of that preparation received the exact release coordinates.
+The first ordinary one-cycle Phenix 2.2.1-6174 run reproduced the earlier
+863-atom PDB byte for byte. The second inherited the saved pair file, stack
+file and dictionaries. Both used Cedar’s checked plane forces and the same
+125 free reflections from the unmodified host. The selected PostMR
+checkpoint was restored after a relocated selection test.
+
+| Written-model measurement | Cycle one | Cycle two, native default | All edits | Geometry-conservative, native default |
+| --- | ---: | ---: | ---: | ---: |
+| Rwork / Rfree | 0.2302 / 0.2335 | 0.2182 / 0.2252 | 0.2207 / 0.2247 | 0.2341 / 0.2360 |
+| LCC A4 C2′–C1′–N1, target 108.95° | 115.4° | 125.3° | 124.9° | 122.95° |
+| 6MZ B5 C5–N7, target 1.407 Å | 1.511 Å | 1.571 Å | 1.565 Å | 1.450 Å |
+| LCC A4 O2 ··· 2MG C12 N2, target 2.80 Å | 3.66 Å | 3.82 Å | 3.87 Å | 3.87 Å |
+| Intraresidue bonds / angles beyond four restraint widths | 8 / 32 | 2 / 11 | 1 / 6 | 0 / 2 |
+
+All three second-cycle jobs began at the same written coordinates. Each
+retained 38 strand bonds, both sulfur links and all monitored sugar and
+sulfur hands. For the mixed pair recipe, all 1,015 bond, 1,578 angle and
+57 relative-plane definitions matched the first native report. Cedar also
+remeasured the same 927 intraresidue bonds and 1,334 angles in all 42
+residues against their active targets. The usual and all-edits jobs used
+coordinate weights of 23.13 and 19.84 with the same 0.5 multiplier.
+`AutoRefine/geometry-conservative` kept the mixed pair file and its
+23.13 weight, changing the multiplier to 0.1. Both mixed-policy returns
+remain unselected children of refine-001 in the conservative control.
+
+With greater geometry weight, B5 came within 1.4 restraint widths of its
+target. A4 remained 6.5 widths above target. The other angle beyond four
+widths was B7 C1′–O4′–C4′, 105.14° against 110.10°. Phenix lists A5 OP1
+as the largest van der Waals overlap for A4 O2′ in all three returns.
+The common start had 0.385 Å clearance. The usual, all-edits and
+geometry-conservative returns placed the same atoms 0.625, 0.599 and
+0.418 Å inside their 3.040 Å nonbonded radius. The source-bound native
+rows and ordered images are in `contacts/` beside the geometry-weight
+archive. This local correlation leaves the cause of the A4 angle open.
+
+An earlier five-cycle run using the same six-site entrance opened the A4
+angle from 108.94° to 120.90°. Two earlier 27-atom fits at the neighbouring
+phosphate left A4 at 117.60° and 119.82°. Those two fits used a different
+refinement schedule from the present matched siblings. The evidence for
+both comparisons, including the archived coordinates and force definitions,
+is indexed at
+`NASolve:branch-artifacts/cedar/2026-12-07-native-base-pairs/geometry-weight/manifest.json`.
+
+Six methyl-ether fixture cases also passed on current Cedar using
+NARestraints 1.2.0. On Willow, those six failed with the older 1.1.3
+catalogue reader and passed with 1.2.0 under the same Python and numerical
+dependencies. On identical UY1 workbook and component bytes, 1.1.3 read N1
+as the glycosidic attachment in place of the declared C5. The later reader
+honours C5, which matches the C1′–C5 component bond. This reader change
+was present in NARestraints 1.1.4, before the native pair default. Exact
+versions, molecular inputs and the original refusal are indexed at
+`NASolve:branch-artifacts/cedar/2026-12-07-native-base-pairs/ordinary-optout/uy1-dependency/manifest.json`.
+
+Cytosine A17 N4 ··· guanine D6 O6 shortened from 3.42 to 3.29 to 3.02 Å.
+The saved recipe kept all three explicit pair distances and six adjoining
+angles. Fresh NARestraints generation on the three successive models would
+choose 10, 11 and 13 native pairs. Two fixed-coordinate Phenix preparations
+checked the regenerated 11-pair file. On the matching cycle-one model it
+gave A17–D6 three native distances and six angles. On the earlier, more
+open model it gave two distances and four angles while retaining the pair
+plane. On a separate copy Cedar refused a changed frozen pair file before
+another refinement round began.
+
+The archive with the ordinary runs, selection and independent readbacks is
+`NASolve:branch-artifacts/cedar/2026-12-07-native-base-pairs/ordinary-restart/manifest.json`.
+The matched opt-out adds a separate manual child with the exact cycle-one
+coordinates and the original chemistry. Its full run can be reassembled
+from that archive and
+`NASolve:branch-artifacts/cedar/2026-12-07-native-base-pairs/ordinary-optout/manifest.json`.
+The three returned mmCIFs and the common-frame figure are linked from
+`ScienceCheckouts:Rowan/2026-12-07_native-base-pairs/pair-optout/index.html`.
+The continuation instructions are in the [NARestraints Phenix guide](https://github.com/vecchioni-lab/NARestraints/blob/main/docs/phenix-base-pairs.md).
 
 The prior OneDep repairs started from placed, already modified coordinates. Birch separately tested a 5LNA search from the drawing, mutation card and ideal duplexes, including ordinary MR. [Design-first benchmark](https://github.com/vecchioni-lab/NASolve/blob/birch/docs/campaign-model-roadmap.md#design-first-triangle-search-bodies-and-the-locked-3t17-control).
 
