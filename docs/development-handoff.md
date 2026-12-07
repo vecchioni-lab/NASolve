@@ -74,6 +74,11 @@ All nearby crystal images and independent Gemmi factors are checked. Frozen-scal
 LS improves while normalized all-workCC worsens; all 143 original test indices
 remain withheld. [Methods, costs and exact evidence](topostitch-periodic.md#w462w463--terminal-reach-and-neighbour-packing).
 
+**W464 adds one local direction witness:** a 0.25° parameter step shortens all
+five sticky distances, opens the competing separation to 1.669 Å and improves
+both plane angles, without another close contact. Bond strain slightly worsens;
+no complete-path or recovery claim follows. [Exact finite check](topostitch-periodic.md#w464--a-local-approach-that-opens-the-competing-contact).
+
 **Next:** coupled movement/recovery must carry the actual neighbouring backbone,
 base orientation, physical graph and original limits. A source-bound local
 feasibility check can distinguish approach direction from missing motion freedoms;

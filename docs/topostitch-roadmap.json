@@ -539,14 +539,15 @@
         "E_LOCATED_WINDOW_WORK_INTAKE",
         "E_STRAIGHT31_PILOT",
         "E_BIRCH_3T18_MATCHED_SEARCH",
-        "E_3T18_TERMINAL_REACH_PACKING"
+        "E_3T18_TERMINAL_REACH_PACKING",
+        "E_3T18_LOCAL_PACKING_DIRECTION"
       ],
       "last_audit": {
         "date": "2026-12-07",
-        "human_update": 463,
-        "code_commit": "579c18b33c89efd7cddc2cbe26bc5ccdf5cf8019",
+        "human_update": 464,
+        "code_commit": "056df0d1cf96a874b81abc5c3989f9330efd8905",
         "reviewer": "Linden",
-        "scope": "Terminal reach, graded packing and shared-scale work observations; no native recovery or milestone closure"
+        "scope": "One finite local approach witness with all-neighbour readback; no milestone closure"
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -16832,6 +16833,22 @@
           "sha256": "52761ae44229847e8b7d7a79b741f9f74c3225e4bdd60dea0cd72fc83319e757"
         }
       ]
+    },
+    "E_3T18_LOCAL_PACKING_DIRECTION": {
+      "kind": "Source-bound local linear feasibility and one finite geometric witness",
+      "date": "2026-12-07",
+      "human_update": 464,
+      "code_commit": "056df0d1cf96a874b81abc5c3989f9330efd8905",
+      "reference": "docs/topostitch-periodic.md#w464--a-local-approach-that-opens-the-competing-contact",
+      "result": "One0.25-degree parameter-norm step shortens all five long sticky distances, opens OP1-to-image-C4prime1.650\u21921.669 A and improves both plane angles, with no new close pair in complete neighbouring-image readback. All six junctions and sugar signs retained.",
+      "limitation": "Link strain slightly worsens; raw work changes tiny/mixed. The starting collision remains, and local feasibility does not establish a complete path, recovery or adoption.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w464-quarter-local-direction/manifest.json",
+          "sha256": "5c12ff8dbe0beefccd89f8b39642f4946b5a86bb51a911a798f29c4138e2dc27"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -17228,8 +17245,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 463,
-    "next": 464,
+    "current": 464,
+    "next": 465,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -19817,6 +19834,12 @@
         "title": "Separate regained reach from neighbour crowding along the same bend",
         "state": "RECORDED",
         "code_commit": "579c18b33c89efd7cddc2cbe26bc5ccdf5cf8019"
+      },
+      {
+        "number": 464,
+        "title": "Find a finite terminal direction that opens the competing contact",
+        "state": "RECORDED",
+        "code_commit": "056df0d1cf96a874b81abc5c3989f9330efd8905"
       }
     ]
   },

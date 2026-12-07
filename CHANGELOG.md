@@ -23,6 +23,9 @@ repository history.
   bend that gains sticky-end reach with fixed junctions. Its graded controls
   expose neighbouring-backbone/base collisions and mixed work scores; no
   structure is adopted or isolated recovery claimed.
+  A subsequent finite local direction improves contact reach and opens the
+  competing approach without another close pair, while retaining its small
+  backbone-strain cost and the unresolved complete-path requirement.
 
 - Willow adds opt-in enumeration of eligible paired interior bend windows.
   Each immutable plan separates movable pairs from both fixed flanks, retaining

@@ -26522,3 +26522,46 @@ refinement is justified merely by this contact improvement. S04/S06 remain
 partial; the installed general router/repair loop is not delivered by this assay.
 
 W462–W463 documentation validation: `PYTHONDONTWRITEBYTECODE=1 python3 scripts/audit_topostitch_roadmap.py --check` passes16 synchronized jobs; `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src /Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/bin/python -m pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py` gives8 passed in0.08 s; `git diff --check` passes. All66 scientific manifest records were reread unchanged. No full suite was rerun for this documentation/private-experiment checkpoint; the last full-tested Willow revision remains the W337 revision in the current handoff.
+
+
+<a id="w464--a-local-approach-that-opens-the-competing-contact"></a>
+## W464 — a local approach that opens the competing contact
+
+**2026-12-07; code `056df0d1` (full revision in the manifest environment).**
+W403 already supplies the local feasibility pattern: independently check the
+parameter derivatives, normalize the constraint rows, solve a small linear
+program and test a finite move separately. W464 applies it to the four existing
+terminal angular components at the exact W463 quarter-frame state. It asks for
+simultaneous shortening of all five long sticky distances, opening of the
+A13 OP1···image C2 C4′ approach and nonworsening of both sticky-plane angles.
+The actual neighbour and its reciprocal are retained. This does not add a motion
+freedom, a chemical restraint or a new native refinement.
+
+Central finite differences at 0.001° and 0.0005° agree to 9.88e-10 in the eight
+metric derivatives. The normalized linear program has positive margin 0.5945.
+One predeclared 0.25° parameter-norm step then shortens the five contacts by
+0.027–0.037 Å, opens the collision from 1.6496 to 1.6690 Å, and reduces the two
+plane angles by 0.124°/0.153°. Written-coordinate changes preserve each sign;
+source rounding is recorded separately (maximum 0.00050 Å per component).
+The complete neighbouring-image reader finds only the same reciprocal close
+contact, with no new pair below 2.2 Å. All six crossover readbacks remain exact,
+all 558 expanded sugar signs are retained, and the original 20 Å cap applies.
+
+There is a chemical cost: the 179 link range changes from 1.365–1.806 Å to
+1.358–1.813 Å. Fixed-source all-work LS changes only 0.353164→0.353137 while
+normalized CC changes 0.240577→0.240139. This is a geometric direction witness,
+not a selected structure or meaningful diffraction improvement. The exact
+quarter-state starting model is still colliding; a local feasible direction
+neither proves a complete path nor justifies isolated recovery without the
+neighbour. No native trajectory, free-set use or automatic adoption occurred.
+
+Evidence: `NASolve:branch-artifacts/willow/w464-quarter-local-direction/manifest.json`.
+The retained plan binds W403, W388, W463's finite chemistry reader, original
+source and quarter coordinates. The actual finite witness and its independent
+packing/factor result are saved beside the linear prediction. The existing
+W462/W463 illustrated report remains unchanged; this small move does not warrant
+another nearly identical molecular panel. Next, if justified, test persistence
+with a predeclared short path that monitors all competing neighbours and retains
+failed steps, rather than extrapolating this local result into closure.
+
+W464 documentation checks: roadmap synchronization passes16 jobs; the same focused roadmap command recorded under W463 gives8 passed in0.08 s; `git diff --check` passes. Native and full regression suites are not rerun for this private geometry/documentation result.
