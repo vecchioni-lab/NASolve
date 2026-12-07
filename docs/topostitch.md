@@ -932,6 +932,43 @@ noise-calibration gate. W439–W440 test seven profiles in one fixed window and
 matched fixed-base recovery; they do not implement this automatic moving search.
 [Measured profile comparison](topostitch-periodic.md#w439w440--compare-bend-location-and-recover-the-backbone).
 
+### Eligible interior windows
+
+The opt-in Python helper `enumerate_interior_pair_windows` in
+`nasolve.topostitch_discovery` lists consecutive antiparallel intervals of an
+explicit requested size. It replays the existing discovery report before using
+its declared routes and partners. Unknown outer ends do not prevent inspection
+of a declared paired interior. Missing partners, route breaks, protected sites
+and declared free sites stop an interval, including at its fixed flanks.
+
+Each returned immutable `InteriorPairWindow` distinguishes `ordered_pairs`,
+`movable_pairs` and `fixed_pairs`; `fixed_anchor_pairs` counts pairs **per flank**.
+Reversing the input description does not duplicate a physical interval. The
+helper returns an empty tuple when no requested interval is eligible. These are
+alternative logical scopes, not simultaneously movable windows or inferred
+physical connections.
+
+```python
+from nasolve.topostitch_discovery import enumerate_interior_pair_windows
+
+windows = enumerate_interior_pair_windows(
+    discovery_report, base_pair_count=5, fixed_anchor_pairs=1)
+for window in windows:
+    print(window.movable_pairs, window.fixed_pairs)
+    # Supply list(map(list, window.ordered_pairs)) to the existing schema-3
+    # trial, then inspect it against the exact model and registration.
+```
+
+Existing scope/preview admission still checks source identity, canonical atoms,
+weights, fixed flanks, actual displacement and backbone changes. Historical
+movement caps remain the receiving caller's independent responsibility, as in
+the [installed W451 kit](topostitch-periodic.md#w451--replay-explicit-window-proposals-from-an-installed-package).
+This helper does not choose a bend location or width, supply a Cartesian target,
+use density, dispatch refinement or change the ordinary terminal-window route.
+It introduces no saved artifact format or migration requirement. Focused tests
+cover sliding intervals, reversed descriptions, protected/free flanks, broken
+routes, incomplete pairing, stale reports and existing schema-3 admission.
+
 **Current experimental boundary (W439–W442):** seven predeclared interior
 profiles can be compared with working data while holding both paired flanks.
 The preferred profile survives matched backbone-only and then complete-pair
