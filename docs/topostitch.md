@@ -934,6 +934,9 @@ matched fixed-base recovery; they do not implement this automatic moving search.
 
 ### Eligible interior windows
 
+The [W452 real-source control](topostitch-periodic.md#w452--enumerate-eligible-interiors-before-choosing-a-bend)
+qualifies three overlapping windows and retains a crossed/protected refusal.
+
 The opt-in Python helper `enumerate_interior_pair_windows` in
 `nasolve.topostitch_discovery` lists consecutive antiparallel intervals of an
 explicit requested size. It replays the existing discovery report before using
@@ -951,6 +954,8 @@ physical connections.
 ```python
 from nasolve.topostitch_discovery import enumerate_interior_pair_windows
 
+# Use the discovery_assessment returned by load_registered_end_assignments,
+# not the unprocessed discovery input manifest.
 windows = enumerate_interior_pair_windows(
     discovery_report, base_pair_count=5, fixed_anchor_pairs=1)
 for window in windows:

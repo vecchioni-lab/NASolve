@@ -61,30 +61,27 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W451 — a scientist can replay explicit bend proposals from the installed tool.**
-A clean wheel of Willow3f962330 reproduces all seven earlier candidates and
-receipts after the initial kit and build source are removed. The same installed
-route writes seven proposals from the retained late recovery: 205 mobile / 650
-held atoms, up to 0.404 Å added motion, original caps checked independently.
-Changed inputs/owner, incompatible earlier limits and reused output refuse.
-89 replay checks; 118 focused preview/endpoint tests; offline installed viewer
-works. [Kit, figure and limits](topostitch-periodic.md#w451--replay-explicit-window-proposals-from-an-installed-package).
-No public runtime or schema change, native job, reflections or automatic choice.
-Next is a concrete source-bound ordinary work-data/recovery caller; unknown
-physical nick and unselected REVIEW lineage remain prerequisites. Avoid another
-profile panel merely to repeat this already-qualified generation step.
+**W452 — the planner can list eligible interiors without naming each window.**
+Optional fixed-width enumeration returns ordered, movable and fixed paired
+roles. Three five-pair intervals on the retained seven-pair source pass the
+installed preview: 123 mobile / 732 held each; added motion0.335–0.351 Å,
+all original caps retained. A real crossed/protected interval stays excluded.
+[Figure, API and limits](topostitch-periodic.md#w452--enumerate-eligible-interiors-before-choosing-a-bend).
+Code1772cb1b is installed and source-qualified: 13 new regressions fail before;
+152 affected tests and50 real-source checks pass. Chemistry profile:1866 passed,
+six older-NARestraints1.1.3 fixture failures,10 passing subtests. Same six fail on
+pre-patch parent and pass with only1.2.0 overlaid; original failures retained.
+No full-suite claim; last full-tested Willow42a0d43f. No native jobs running.
+Next: actual source-bound work-data/ordinary recovery receiving, with shared
+scale treatment, original caps, partner/nick authority and REVIEW lineage.
 
-**W449–W450 — distinguish scale conditioning from molecular recovery.**
-Overall scaling alone flips 11/14 phosphate residual signs with every atom fixed.
-Applying that one frozen tensor and scalar to both saved recovery siblings still
-shows molecular gains: control 0.074724→0.071231; late 0.074347→0.071244.
-Their near tie does not choose the bend location. The global rigid control is
-0.103331. All 87 original test indices remain withheld; no new native trajectory
-or scale fit. [Scale-only figure](topostitch-periodic.md#w449--condition-the-map-before-interpreting-red-phosphates)
+**W449–W451 remain the controls and usable handoff.** Overall scaling alone
+flips11/14 phosphate signs without atom movement. Both saved recoveries retain
+gains under one frozen scale but remain nearly tied. The pinned, relocatable
+[W451 replay kit](topostitch-periodic.md#w451--replay-explicit-window-proposals-from-an-installed-package)
+and its older exact wheel remain intact; W452 does not silently rewrite it.
+[Scale control](topostitch-periodic.md#w449--condition-the-map-before-interpreting-red-phosphates)
 · [Matched pose comparison](topostitch-periodic.md#w450--compare-the-saved-bends-under-one-shared-scale).
-The installed candidate replay is now qualified by W451 above.
-Ordinary data/map receiving and REVIEW lineage remain open. Runtime267a246d and
-last full-tested Willow42a0d43f are unchanged; all native jobs are stopped.
 
 **W446–W448 — working-data recovery and fixed-map inspection remain qualified.**
 Both profiles retain their component scores, chemical costs and original masks;

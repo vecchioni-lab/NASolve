@@ -304,7 +304,8 @@
         "W448 qualifies three work-only unweighted residual maps and a fixed-source all14phosphate readback. Signed coefficients, native scale, original Free exclusion and independent Fourier sampling pass; no calibrated density trigger or movement is implied.",
         "W449 holds every atom fixed and fits only native overall scaling:11/14phosphate signs change. This establishes conditioning as a necessary map-context check for the present model, without selecting a bend or calibrating a trigger.",
         "W450 compares both saved recovery siblings under the same frozen source tensor and scalar. Both molecular gains persist, but their return scores are nearly tied; this does not select a bend profile.",
-        "W451 qualifies the existing installed schema-3 owner as a relocatable scientist replay: exact seven-proposal control plus seven proposals from a recovered source, with original movement limits and unknown physical ends retained. No new automatic choice or refinement."
+        "W451 qualifies the existing installed schema-3 owner as a relocatable scientist replay: exact seven-proposal control plus seven proposals from a recovered source, with original movement limits and unknown physical ends retained. No new automatic choice or refinement.",
+        "W452 adds optional fixed-width interior enumeration with explicit movable/fixed pairs, preserving route/protection boundaries. Three real alternatives pass the existing installed preview and inherited caps; no automatic density choice."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -313,7 +314,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "Use the existing explicit paired-window and source-bound replay as the candidate intake for a concrete ordinary work-data recovery caller. Keep fixed-source scale conditioning, unknown nick/partner authority, original caps and unselected REVIEW lineage explicit; do not add another profile panel without a receiving decision. Automatic window location and ranking remain open.",
+      "next_action": "Receive eligible interior alternatives through the existing source-bound preview/motion and an actual work-data recovery caller. Keep one shared justified scale treatment, original masks/caps, real partner/nick authority and unselected REVIEW lineage. A logical eligible interval does not authorize chemical recovery or select a density-supported bend.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -530,14 +531,15 @@
         "E_WORK_ONLY_FIXED_MAP",
         "E_FIXED_POSE_SCALE_CONTROL",
         "E_SHARED_SCALE_POSE_COMPARISON",
-        "E_INSTALLED_PROFILE_REPLAY"
+        "E_INSTALLED_PROFILE_REPLAY",
+        "E_INTERIOR_WINDOW_ENUMERATION"
       ],
       "last_audit": {
         "date": "2026-12-07",
-        "human_update": 451,
-        "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
+        "human_update": 452,
+        "code_commit": "1772cb1b4670682a3d82018013c231aae7d579c8",
         "reviewer": "Linden",
-        "scope": "Fresh wheel, relocated explicit candidate kit and installed viewer; no native trajectory"
+        "scope": "Installed logical-window caller and real protected-route refusal; no native trajectory"
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -1070,7 +1072,7 @@
         "Follow the S04 refinement_handoff_plan: temporary strained pairing/backbone geometry can be a usable construction result. Check technical entry and preserve the imposed bend with explicit anchors, then assess geometry and diffraction after a bounded existing NASolve/Phenix recovery. No guaranteed rescue, silent scientific promotion or weakening of hard source/chemistry guards.",
         "For inferred routes, bind density to actual model/data/frame and distinguish work-only adaptive evidence from display maps containing test observations. Compare matched recovered siblings; low R alone cannot accept lost atoms, wrong sequence or unsupported connectivity."
       ],
-      "next_action": "Qualify a scientist-usable relocatable replay kit through the existing installed schema-3 paired-window preview owner, with explicit source, pairs, profiles, protections and unchanged movement bounds. Do not infer a winning bend from the nearly tied saved profiles. Ordinary data/map receiving and REVIEW lineage remain open.",
+      "next_action": "W449/W450 establish conditioning and near-tied saved recoveries; W451/W452 now supply reproducible explicit and enumerated candidate inputs. The remaining gate is source-bound ordinary work-data/map receiving and matched recovery with unselected REVIEW lineage, not another unconditioned colour-trigger or profile-only panel.",
       "evidence": [
         "E_MR_LOCAL",
         "E_PUBLIC_REFERENCE",
@@ -16638,6 +16640,41 @@
           "size": 40076
         }
       ]
+    },
+    "E_INTERIOR_WINDOW_ENUMERATION": {
+      "kind": "Opt-in logical interval enumeration with installed real-source admission",
+      "date": "2026-12-07",
+      "human_update": 452,
+      "code_commit": "1772cb1b4670682a3d82018013c231aae7d579c8",
+      "reference": "docs/topostitch-periodic.md#w452--enumerate-eligible-interiors-before-choosing-a-bend",
+      "result": "Three overlapping five-pair windows pass installed schema3 scope/preview, each123 mobile/732 held; original caps retained. Real crossed/protected interval excluded.50 source/caller checks;152 affected tests. Older-environment chemistry failures reproduced before patch and six pass with only NARestraints1.2.0 overlaid.",
+      "limitation": "Explicit width and profile; no density ranking, pairing inference, simultaneous-window adoption or native refinement. Broader chemistry profile remains a recorded1866-pass/six-failure1.1.3 run, not a full1.2.0 or integration pass.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w452-interior-window-enumeration/plan.json",
+          "sha256": "4212d056a070ed2bb6e736365f003b6fb0b3e5ce38713556abcf14511459ecc6",
+          "size": 2115
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w452-interior-window-enumeration/result.json",
+          "sha256": "96cb3ca276095a98b11c4d58ef420f4b3e2fd051664f1b7856683dcebd0a8b29",
+          "size": 178565
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w452-interior-window-enumeration/validation.json",
+          "sha256": "c3825ed14010f1366886e93499f12ac284a06353b35332a7da8b411c1f4e5884",
+          "size": 2484
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w452-interior-window-enumeration/manifest.json",
+          "sha256": "f3bbd30316f0cdd78b3d715f3514bde40c46427796d865c9a4b2cc319a144cf2",
+          "size": 16757
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -16974,8 +17011,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 451,
-    "next": 452,
+    "current": 452,
+    "next": 453,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -19491,6 +19528,12 @@
         "title": "Replay explicit bend proposals from a clean installed package",
         "state": "RECORDED",
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
+      },
+      {
+        "number": 452,
+        "title": "Enumerate eligible paired interiors with fixed flanks",
+        "state": "RECORDED",
+        "code_commit": "1772cb1b4670682a3d82018013c231aae7d579c8"
       }
     ]
   },

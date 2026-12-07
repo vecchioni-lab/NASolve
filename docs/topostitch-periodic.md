@@ -25924,3 +25924,101 @@ another proposal panel alone would not close that dependency.
 W451 documentation audit: roadmap tests **8 passed in 0.07 s** using the same
 focused command with `tests/test_topostitch_roadmap.py`; roadmap `--check`
 reports **16 synchronized jobs** and `git diff --check` passes.
+
+
+## W452 — enumerate eligible interiors before choosing a bend
+
+**7 December 2026; optional logical planning and installed coordinate admission.**
+W451 makes explicit profile generation reproducible. Prior owner review finds
+terminal expansion in `plan_editable_windows`, and validation of one supplied
+interior interval in schema-3 preview, but no interior interval enumerator.
+The new `enumerate_interior_pair_windows` helper fills that bounded gap. It
+replays the existing discovery report, walks consecutive antiparallel declared
+partners for a requested fixed width and returns each interval once. Its
+immutable result separates ordered pairs, movable pairs and both fixed flanks.
+Overlapping windows are alternatives, not a request to move them simultaneously.
+No ordinary caller changes and no saved artifact schema is introduced.
+
+A fresh wheel at **1772cb1b4670682a3d82018013c231aae7d579c8**, with declared
+dependencies, passes `pip check`. After its archived build source is removed,
+the installed helper finds exactly three five-pair intervals inside the W451
+retained A109–115/B125–119 context. The existing installed schema-3 scope,
+preview, motion and endpoint owners independently admit each:
+
+| Alternative | Movable A sites (and their partners) | Fixed A flanks | Additional max motion |
+| --- | --- | --- | ---: |
+| A109–113 / B125–121 | A110–112 | A109, A113 | 0.351 Å |
+| A110–114 / B124–120 | A111–113 | A110, A114 | 0.341 Å |
+| A111–115 / B123–119 | A112–114 | A111, A115 | 0.335 Å |
+
+Each contains **123 movable and 732 held atoms**. The same two-degree amplitude,
+source-defined transverse axis and symmetric weights `[0, .5, 1, .5, 0]` are
+explicit, not learned from density. The original construction, W421, W438 and
+staged-seed caps are checked at full precision and after writing. No source
+identity, noncoordinate byte or held atom changes. All three are PREVIEW_ONLY.
+
+The known source pair inventory also supplies the negative A107–111 interval:
+its partner route changes C209→B125 and it includes protected A108/C209. The
+enumerator excludes it; the existing preview independently reports protection
+first. **Both constraints coincide**; this is not evidence that that refusal
+alone isolates the route check. A synthetic route-only regression does isolate
+continuity. Neither a separate representative route nor this refusal assigns a
+physical nick. Original unknown ends and central-nick alternatives remain.
+
+Thirteen new regression cases fail before implementation and pass afterward.
+The affected discovery/preview/endpoint command
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -m pytest -q -p no:cacheprovider tests/test_topostitch_discovery.py tests/test_topostitch_preview.py tests/test_topostitch_endpoint.py`
+passes **152 tests in 1.54 s**. The scientific installed control passes **50
+source/caller checks**. Offline Chrome158 verifies the illustration, twelve
+local links, 390-pixel layout and actual proposal rotation/model toggling.
+No Phenix/Coot execution or reflection read occurs.
+
+### Keep the dependency qualification separate
+
+The required focused `python scripts/run_tests.py chemistry` run, under the
+everyday Python3.12.14 / NARestraints1.1.3 / NumPy2.5.3 environment, records
+**1,866 passed, six failed and ten passing subtests in 362.27 s**. All six fail
+while preparing the synthetic UY1 fixture in
+`test_methyl_ether_selection_requires_both_tables_and_exact_internal_chemistry`,
+before their intended case. They reproduce on exact pre-patch parent98c4b5cc
+with the same environment: six failed,48 deselected in1.62 s. No Cedar code or
+fixture was changed.
+
+Changing **only** the isolated pure NARestraints package to released1.2.0 makes
+those six pass on the same Willow source/Python/numerical dependencies: six
+passed,48 deselected in3.62 s. The everyday environment is untouched. Rowan's
+independent loader trace explains the difference:1.1.3 overwrites the named
+UY1 glycosidic C5 field from the legacy cell after Function (N1);1.2.0 uses that
+legacy position only when the named field is empty. The same source CIF has
+C1′–C5. The topology guard therefore correctly refuses the older loader's
+attachment conflict; its downstream message mentions leaving-group support.
+This is not a changed scientific threshold or an interior-window regression.
+Rowan's paired source/loader receipts are retained at
+`NASolve:branch-artifacts/cedar/2026-12-07-native-base-pairs/ordinary-optout/uy1-dependency/manifest.json`.
+
+The original profile failures, parent reproduction and isolated six-case pass
+are all retained. **This is not a full1.2.0 chemistry-profile pass or a full-suite
+claim.** The fresh installed scientific control uses Python3.14.7 and released
+NARestraints1.2.0; it is explicitly distinct from the focused source-test
+environment. Full integration regression remains due at merge; last full-tested
+Willow is42a0d43f.
+
+**Decision:** eligible interior locations now have a reusable installed owner;
+width, Cartesian direction/profile and subsequent selection remain explicit.
+No density ranking, new partner inference, native recovery or adoption is
+qualified here. The next useful receiver needs source-bound working data,
+shared justified scale treatment and an actual ordinary recovery/REVIEW parent,
+while preserving original limits and physical intent. Do not repeat this
+logical panel as a substitute for that integration.
+
+Private evidence: `NASolve:branch-artifacts/willow/w452-interior-window-enumeration/`,
+with plan, installed results, validation logs/JUnit, environment identities,
+refusal and manifest. Editable illustration and three actual inspectors:
+`ScienceCheckouts:Linden/2026-12-07-bounded-recovery/interior-windows.html`.
+The pinned W451 replay kit remains unchanged and linked. Generated coordinates,
+wheels and test artifacts remain outside Git; changed public files are the
+optional discovery helper, its focused tests, descriptor, roadmap and handoff.
+
+W452 documentation audit: roadmap tests **8 passed in 0.08 s**; roadmap `--check`
+reports **16 synchronized jobs** and `git diff --check` passes. The focused
+chemistry failures and isolated release control above remain part of this handoff.
