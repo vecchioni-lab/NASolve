@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- Willow records a native work-only gradient qualification and a finite bend-
+  profile control. The original test observations remain excluded; strained and
+  serialization-refused candidates are retained. Public refinement, artifact
+  schemas and installed behavior are unchanged.
+
 - Willow qualifies combined pair/stack and periodic-phosphate native context for
   two matched mobile-base recoveries. The bend and local joins survive; residual
   strain and a working-data tradeoff remain explicit. The next gate is data-coupled

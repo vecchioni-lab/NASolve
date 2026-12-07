@@ -25409,3 +25409,86 @@ Documentation validation: affected roadmap tests8passed; generated16-job roadmap
 and `git diff --check` pass. No full-suite/install or native replay; last full-
 tested Willow remains42a0d43f. The W442 illustrated report remains the science
 handoff, with this source audit supplying its specific next integration decision.
+
+
+## W444–W445 — let working diffraction test a local bend direction
+
+**7 December 2026; two bounded native observations, no ordinary refinement.**
+W443 names the missing receiving context. Prior W162 checked an LS/ML profile
+but retained a failed data-slope tolerance; it does not qualify this model or
+permit a relaxed tolerance. W444 uses the existing Phenix2.2.1-6174
+`mmtbx.f_model` least-squares owner with the exact W419 working observations.
+All1,412 original work rows are present and all87 original test indices are
+physically absent. Native all-false flags describe this selected working array;
+they are never exported as replacement flags for the complete dataset.
+
+The target is native unit-weight amplitude least squares with its optimal
+single multiplicative scale per evaluation, normalized by the sum of squared
+observed amplitudes. Direct IT1992 factors use unchanged isotropic B/occupancy,
+zero anomalous factors, zero solvent and unit isotropic/anisotropic scale arrays.
+No scale-matrix or bulk-solvent fitting occurs. This is distinct from W419's
+four-shell CC/residual and ordinary maximum-likelihood refinement. The target
+scalar is independently recomputed from the exact native factors; those factors
+match W442's independently Gemmi-qualified arrays.
+
+Both saved W442 siblings pass every one of615 selected Cartesian derivatives at
+0.0001 and0.00001 Å. The predeclared bound is1e-7 plus1e-4 times the larger
+numerical/analytic derivative magnitude; measured maximum errors are5.35e-11
+and6.71e-11. Full855-atom gradients, submitted coordinates and actual stored
+coordinates are kept separately. Native fractional round trips differ by at
+most1.63e-14 Å, but exact actual-coordinate digests bind receipts. A nearby-pose
+receipt refuses as stale; repeated target/full gradient and source state restore.
+Each sibling uses2,464 target calls, taking171.55/161.31 seconds on one CPU.
+No coordinate optimization or map generation occurs. Independent readback passes
+51 checks. The first attempt refused before target creation because a temporary
+hierarchy lost its parent label context; the retained-hierarchy correction has
+new source/attempt records and unchanged scientific inputs/tolerances.
+
+W445 then composes this data observation with W442's exact registered outer
+phosphate and67-term pair/stack chemistry, using the existing tapered motion.
+Both components are evaluated at the same actual native coordinates. Fresh
+geometry target/gradient match the saved written models within the predeclared
+1e-7 arithmetic bound; diffraction replays exactly. Early/middle/late profile
+derivatives pass at0.001/0.0001 degrees. All205 mobile and650 held atoms, complete
+flanks, physical-end caveats and original2/20 Å movement allowances remain.
+There is no fitted mixture weight in this diagnostic.
+
+| Profile slope at the recovered model, per degree | Zero geometry | Zero work LS | Late geometry | Late work LS |
+| --- | ---: | ---: | ---: | ---: |
+| Early | −18.98 | +0.000304 | −19.05 | +0.000342 |
+| Middle | −11.11 | +0.000121 | −13.33 | +0.000173 |
+| Late | −11.80 | −0.000286 | −16.36 | −0.000213 |
+
+Only late-positive predicts descent in both components for both siblings.
+The predeclared finite ladder0.25,0.125,0.0625,0.03125,0.015625° stops at the
+first actual joint decrease. At0.25° the maximum atom moves are0.0413/0.0411 Å;
+work LS decreases by7.00e-5/5.18e-5 while geometry rises by12.94/12.74 on a total
+near54,650. At0.03125° (~0.005 Å) both full-precision targets decrease, but PDB
+rounding erases the small geometry gain. **Both written candidates remain
+`ROUNDING_LOST_JOINT_DECREASE`.** All full states, larger failed trials and written
+coordinates remain inspectable. Neither a tiny numerical gain nor a lower work
+score alone is scientific acceptance.
+
+Independent readback passes62 checks. All126 sugar hands and855 identities/B/Q
+survive; the outer bond stays1.641 Å. Twelve local links remain about1.599–1.613
+and1.601–1.615 Å in the refused written candidates. Original sugar/attachment
+strain persists. A lower aggregate geometry target is not a complete local
+chemistry check. Each native observation uses23 calls,12.72/6.63 seconds;
+chemical and diffraction state and both native hooks restore.
+
+**Decision:** the working data can discriminate a local bend direction without
+using target-coordinate positions, but the starting model remains reference-
+guided. Larger movement requires staged flexible-backbone recovery. W446 is the
+matched same-seed geometry-only/work-coupled test, with one explicitly frozen
+diagnostic weight and unchanged budgets/limits. Do not optimize tiny PDB rounding
+to manufacture a successful molecular repair. No native gradient owner is
+reimplemented, public receiving scope widened, ordinary parent inferred, density
+detector calibrated or original Free-R membership changed. S04/S06 remain partial.
+
+Evidence: `NASolve:branch-artifacts/willow/w444-work-target-preflight/` and
+`NASolve:branch-artifacts/willow/w445-data-geometry-profiles/`, each with source-
+bound scopes, full native states, independent review and a manifest retaining
+successes and refusals. Runners remain under the ignored Willow runner anchor.
+Public runtime267a246d and last full-tested Willow42a0d43f are unchanged.
+Documentation validation: eight affected roadmap checks, generated16-job audit
+and `git diff --check`; no full-suite or installation rerun.

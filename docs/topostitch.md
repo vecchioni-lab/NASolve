@@ -945,6 +945,11 @@ experimental children, not an automatic MR repair or ordinary adoption.
 W443 identifies the existing receiving owners and the specific missing context;
 [the source audit](topostitch-periodic.md#w443--identify-the-data-coupled-receiver-before-expanding-motion)
 does not widen an endpoint-only contract or turn a display map into search data.
+W444 separately qualifies the native unphased work-only Cartesian gradient on
+the saved models. W445 uses existing tapered motion to distinguish a promising
+late bend direction from its finite geometric cost; tiny rounded gains remain
+refused. [Work-guided direction and staged-recovery boundary](topostitch-periodic.md#w444w445--let-working-diffraction-test-a-local-bend-direction).
+
 
 
 ## Four layers of representation
