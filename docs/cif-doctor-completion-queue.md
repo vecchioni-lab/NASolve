@@ -2054,6 +2054,12 @@ from that archive and
 `NASolve:branch-artifacts/cedar/2026-12-07-native-base-pairs/ordinary-optout/manifest.json`.
 The three returned mmCIFs and the common-frame figure are linked from
 `ScienceCheckouts:Rowan/2026-12-07_native-base-pairs/pair-optout/index.html`.
+A fresh Cedar installation fetched the published NARestraints 1.2.0 source
+and regenerated both six-site pair files byte for byte. The installed Doctor
+command reproduced all 2,261 intraresidue bond and angle comparisons. With
+the topology extra it also reproduced all 42 sugar-pucker readings on each
+model. The commands and input checksums are in
+`NASolve:branch-artifacts/cedar/2026-12-07-native-base-pairs/geometry-weight/installed-client/manifest.json`.
 The continuation instructions are in the [NARestraints Phenix guide](https://github.com/vecchioni-lab/NARestraints/blob/main/docs/phenix-base-pairs.md).
 
 The prior OneDep repairs started from placed, already modified coordinates. Birch separately tested a 5LNA search from the drawing, mutation card and ideal duplexes, including ordinary MR. [Design-first benchmark](https://github.com/vecchioni-lab/NASolve/blob/birch/docs/campaign-model-roadmap.md#design-first-triangle-search-bodies-and-the-locked-3t17-control).
