@@ -25256,3 +25256,108 @@ Documentation validation uses the everyday `.venv/bin/python`:
 `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -m pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py`
 (8 tests), `scripts/audit_topostitch_roadmap.py --check` (16 jobs) and
 `git diff --check`. No public code/schema change, full-suite or install repeat.
+
+
+## W441–W442 — let the interior bases and backbone recover together
+
+**7 December 2026; two matched geometry-only returns, no diffraction refinement.**
+W440 left bases/C1′ fixed. That experiment cannot say whether its preferred
+profile survives realistic pair/stack adjustment. Review W392/W399's explicit
+NA policy and corrected native plane owner, but do not reuse their isolated
+363-atom receipt or invent a continuous two-strand identity for the whole ASU.
+The current window is the actual continuous seven-pair A109–115/B125–119 segment;
+the full 855-atom crystal manager and W421 outer-image authority remain in place.
+
+W441 compiles the two W440 returns through the existing NARestraints owner:
+**18 distance edits, 30 adjoining angles and 19 parallelity terms** for seven
+pairs and twelve same-chain stacks. Exact native memberships, targets and widths
+match between siblings. The corrected plane kernel and registered phosphate
+runtime compose without changing either owner. All **615 selected Cartesian
+derivatives** pass at 0.0001/0.00001 Å; maximum errors are 0.000336/0.00000360.
+Both bindings and original native state restore. Independent readback passes
+36 checks; no minimization occurs in W441. One duplicated `src` path fails before
+interpretation; the failed process and fresh path-corrected attempts remain.
+No scientific threshold changes.
+
+W442 makes every atom in the five interior pairs mobile: **205 mobile, 650 held**.
+Both complete flanking pairs, all junction endpoints and central-nick alternatives
+remain fixed. These are the two existing recovered siblings, not another search.
+The same full bundle is applied to both; explicit H-bond edits include their
+native exclusion effects. This does not isolate one force or substitute native
+plane targets for a global bend constraint.
+
+The predeclared budget is 100 iterations, 250 optimizer calls and 8,000 total
+native calls per sibling. Measured preflight cost (92–105 seconds) motivates a
+600-second wall budget **before launch**, sufficient for three full derivative
+audits. The original 2 Å W421/W438 source caps, 20 Å W418 construction cap and
+2 Å stage cap remain unchanged. Every scored point preserves all 126 sugar signs.
+Fresh starting scores, full selected gradients, coordinates and compiled native
+terms reproduce the exact preflight. Native hooks/state restore afterward.
+
+| Measurement | Zero profile | Late-positive profile |
+| --- | ---: | ---: |
+| Full native target before → after | 56612.41 → 54651.43 | 56623.75 → 54645.82 |
+| Twelve local O3′–P links after, Å | 1.595–1.613 | 1.596–1.616 |
+| Maximum additional atom move, Å | 1.308 | 1.285 |
+| Summed local pair-normal turn before → after, ° | 100.6 → 60.3 | 99.5 → 60.7 |
+| Working CC before → after | 0.51438 → 0.50995 | 0.51891 → 0.51294 |
+| Four-scale amplitude residual after | 0.410446 | 0.410487 |
+
+The flanking pair-normal relation remains **57.715°** because those complete
+pairs are held. Summed unsigned local turning can exceed that endpoint angle;
+its reduction means less local reversal, not that the helix straightened to zero.
+Neither quantity is a universal helix-axis bend. All six measured step twists
+remain positive, approximately 29–46°. Ring-only frame/stack observations remain
+separate from native planes that include C1′ where declared.
+
+Chemistry is still imperfect. A110 O6···B124 N4 shortens to **2.459/2.480 Å**
+against its 2.80 ± 0.20 Å target, although the total 18-contact harmonic target
+improves from about20.1 to15.5/15.7. Five flank contacts are held. Stack-plane
+orientations improve unevenly, but normal spacings still span about2.53–4.27 Å.
+The largest selected ordinary angle residual is A112 C3′–C2′–C1′ at106.64/106.58°
+against102.5 ±1.2°. B120 O5′–C5′ is1.370/1.362 Å against1.418 ±0.025 Å.
+The outer image bond stays1.641 Å and both outer donor angles stay126.461/110.511°;
+this interior scope cannot repair those held sites. No strained candidate is
+silently called an ideal molecule, and no atom is deleted to improve a statistic.
+
+Both runs pass initial, final and written derivative audits and stop at their
+**100-iteration budget, not convergence**. Each uses7,491 objective calls;
+Phenix2.2.1-6174 on one CPU takes337.34/256.98 seconds, sequentially. Independent
+geometry readback passes **1,357 checks** over595 captured ordinary chemical rows,
+all38 written links, the outer image bond, atom metadata, hands and all caps.
+Independent Gemmi factors pass47 checks against CCTBX at about3.2e-8 normalized
+maximum difference. Original1,412 working observations and87 excluded test
+indices are unchanged; no Rfree is computed or used for tuning.
+
+**Decision:** complete-pair recovery smooths the interior while retaining the
+imposed bend and local links. The small late-profile CC advantage survives, but
+both CC values decline and the residual metric is effectively tied. The saved
+global rigid control remainsCC0.48649/residual0.42317. These are search-data
+scores, not independent evidence selecting the correct topology. A further
+geometry-only restart is not the next discriminating experiment. Qualify a
+matched work-data/density-coupled recovery context using existing owners, with
+bound coefficient-generation/reflection membership and matched opportunity for
+both siblings. Ordinary transfer still needs a genuine parent and W338 REVIEW
+child. Central-nick assignment, density calibration and S04/S06 remain open.
+
+Evidence: `NASolve:branch-artifacts/willow/w441-mobile-profile-context/` and
+`NASolve:branch-artifacts/willow/w442-mobile-profile-recovery/`. Manifests retain
+original sources, complete refusals, exact full/rounded coordinates, compiled
+policies, native states, derivative samples, all producers and independent
+readbacks. W438–W441 prior manifests verify unchanged. Generated coordinates,
+reflections, native logs and private runners stay outside Git.
+
+Illustrated report/editable figure:
+`ScienceCheckouts:Linden/2026-12-07-bounded-recovery/mobile-profile.html` and
+`mobile-profile.svg`; the earlier `bend-location.html` remains separate.
+Chrome158.0.8127.108 verifies local links,390-pixel layout, model switching and
+rotation with network requests blocked. ChimeraX1.12 checks all four855-atom,
+42-residue models,38 same-chain links each and all four controls headlessly.
+No density is invented for the model-only inspector. Requested grey/soft/thin-ring
+style is retained.
+
+Validation: `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -m pytest -q -p
+no:cacheprovider tests/test_topostitch_roadmap.py` passes8 tests using the everyday
+`.venv/bin/python`; `scripts/audit_topostitch_roadmap.py --check` passes16 jobs;
+`git diff --check` passes. Runtime267a246d, public interfaces and schemas unchanged.
+Last full-tested Willow remains42a0d43f; no full-suite/install repeat warranted.

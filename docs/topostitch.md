@@ -932,14 +932,16 @@ noise-calibration gate. W439–W440 test seven profiles in one fixed window and
 matched fixed-base recovery; they do not implement this automatic moving search.
 [Measured profile comparison](topostitch-periodic.md#w439w440--compare-bend-location-and-recover-the-backbone).
 
-**Current experimental boundary (W421–W437):** after bounded native recovery,
-the existing chemical-motion calculus supplies a finite step that improves a
-strained donor angle while lowering the full/written native targets. The
-[directed-step comparison](topostitch-periodic.md#w437--a-smaller-directed-point-improves-the-angle-and-actual-native-target)
-retains the larger refusal, original bounds and residual strain. Current-length
-tangency is diagnostic, not production restraints. Repeated chemical recovery,
-density-directed routing, central-nick assignment and ordinary adoption remain
-open; private receiving/history controls do not bypass these scientific gates.
+**Current experimental boundary (W439–W442):** seven predeclared interior
+profiles can be compared with working data while holding both paired flanks.
+The preferred profile survives matched backbone-only and then complete-pair
+recovery, but the latter reduces working agreement in both siblings while
+smoothing local turning. Some pair contacts and stack spacings remain strained;
+there is no unambiguous scientific winner. The next gate is source-bound
+work-data/density-coupled recovery, preserving original caps, physical endpoints
+and the same observation/test membership. These remain reference-guided
+experimental children, not an automatic MR repair or ordinary adoption.
+[Matched mobile-base evidence](topostitch-periodic.md#w441w442--let-the-interior-bases-and-backbone-recover-together).
 
 ## Four layers of representation
 
@@ -2067,6 +2069,27 @@ interpretation still need inspection. Compare localized and redistributed
 curvature without treating the deposited shape or greater smoothness as an
 automatic winner. The detector, density-driven bend placement and this benchmark
 remain planned work, not implemented features.
+
+**Drawing-led transfer sequence (7 December 2026; planning only):** after the
+moving bend-window search and matched data-supported recovery are qualified,
+try **4T28/8SJW first, then 3T18/8SJS**. The design source is the PNAS paper
+[Engineering tertiary chirality in helical biopolymers](https://doi.org/10.1073/pnas.2321992121).
+The primary entry titles confirm the construct mappings; exact SI/drawing strand
+tracing still needs review. Rowan/Birch/NAPrep owns design intake, construction
+and ordinary MR; Willow/Pine owns downstream placement, routing and bending.
+
+Drawings and measured data are inputs, not paper-specific runtime rules. The
+installed workflow must reproduce the scientific bend/connection outcome of the
+agent-assisted control without an embedded agent or undocumented manual edits.
+Do not hard-code B:11, a target kink, an entry-specific mask or a design-name
+exception. Record budgets, all candidates/refusals, source identities and
+repeatable/resumable commands. Preserve real strands, nicks, protected chemistry
+and original Free-R assignments. Freeze proposals before using deposited
+coordinates for retrospective comparison; prior familiarity with 4T28 is explicit.
+Use 3T18 as a subsequent transfer test of the same general mechanics, retaining
+uncertainty rather than forcing the known answer. This request does not interrupt
+W442 or enable a new scientific run. B06 owns the machine-readable scope.
+
 
 
 Junctions are hard boundaries for automatic extension and topology changes.

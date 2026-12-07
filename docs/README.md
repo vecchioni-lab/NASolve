@@ -18,10 +18,10 @@ refinement child; protected-cut defaults and missing clearance policy are explic
 
 ## What's current?
 
-- **W439–W440 bend-location comparison:** the late-profile work-data preference
-  survives matched fixed-base backbone recovery. Junctions stay fixed; base/stack
-  release, density and ordinary adoption remain open.
-  [Methods and illustrated evidence](topostitch-periodic.md#w439w440--compare-bend-location-and-recover-the-backbone).
+- **W441–W442 mobile-base recovery:** matched pair/stack recovery smooths local
+  turning while retaining the imposed endpoints and phosphate links. Working
+  agreement drops modestly, so data-coupled recovery is the next gate.
+  [Methods, limitations and illustrated evidence](topostitch-periodic.md#w441w442--let-the-interior-bases-and-backbone-recover-together).
 
 - **W419 working-data comparison:** the reference-guided 3GBI bend gains modest
   signal over a global rigid overlay, with identical atoms and working observations.

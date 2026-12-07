@@ -8,6 +8,15 @@ repository history.
 
 ## [Unreleased]
 
+- Willow qualifies combined pair/stack and periodic-phosphate native context for
+  two matched mobile-base recoveries. The bend and local joins survive; residual
+  strain and a working-data tradeoff remain explicit. The next gate is data-coupled
+  recovery. Public refinement, schemas and installation are unchanged.
+  The existing B06 queue now orders drawing-led 4T28/8SJW and 3T18/8SJS transfer
+  controls after moving-window qualification, requiring paper-agnostic installed
+  replay without embedded-agent steering. No new run is implied.
+
+
 - Willow records a fixed-end bend-profile search and matched backbone recovery,
   with the same working observations, withheld test indices and original caps.
   The small late-profile advantage survives recovery; held bases, residual strain

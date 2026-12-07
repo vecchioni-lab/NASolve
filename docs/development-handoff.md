@@ -61,20 +61,26 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W439–W440 — a local bend preference survives matched backbone recovery.**
-Seven fixed-end profiles reuse the existing paired motion owner. The late profile
-retains a small working-CC advantage after equal recovery: **0.5189 versus
-0.5144**, compared with **0.4865** for the saved global rigid control. Its twelve
-local O3′–P links recover from 1.44–1.82 to 1.59–1.62 Å. The same 1,412 working
-amplitudes rank and compare candidates; all 87 original test indices stay withheld.
-[Methods, evidence and illustrated comparison](topostitch-periodic.md#w439w440--compare-bend-location-and-recover-the-backbone).
-Both 100-iteration jobs stop at their budget, with bases/C1′, flanks and junction
-ends held. Residual strain remains; this is not convergence or density-aware
-refinement. Next: test whether the profile preference survives bounded base/stack
-relaxation through existing chemical owners, before matched diffraction recovery.
-The moving-window idea is recorded in the existing router plan, with junction
-placement a revisable prior. W438 and prior refusals remain intact. All native
-jobs stopped; runtime 267a246d unchanged; S04–S06 remain partial.
+**W441–W442 — mobile bases smooth the bend but expose a data tradeoff.**
+The two W440 siblings now recover with 205 interior atoms mobile and 650 held,
+using identical declared pair/stack chemistry and the original periodic context.
+All derivatives, 126 sugar signs, atom identities and movement limits pass.
+Twelve local O3′–P links finish at 1.595–1.613 / 1.596–1.616 Å. Summed local
+pair-normal turning falls to 60.3° / 60.7° while the held endpoint relation stays
+57.7°; these are pair-frame descriptors, not helix-axis bend angles.
+[Measured result and illustrated comparison](topostitch-periodic.md#w441w442--let-the-interior-bases-and-backbone-recover-together).
+Working CC falls to 0.5099 / 0.5129 from the fixed-base 0.5144 / 0.5189;
+the four-scale residual is essentially tied. Some pair/stack/sugar strain remains.
+Next: source-bound work-data/density-coupled recovery through existing owners,
+not another geometry-only restart. All 87 original test indices stay withheld;
+ranking and comparison reuse working data. Both 100-iteration trials stopped,
+not converged. No public runtime/API change or ordinary adoption; runtime267a246d,
+S04–S06 partial. W439–W440 and every earlier refusal remain unchanged.
+B06 now queues drawing-led 4T28/8SJW, then 3T18/8SJS from the PNAS tertiary-chirality
+paper, **after** the moving-window/data-supported recovery gate. The acceptance
+condition is installed, paper-agnostic replay without embedded-agent steering;
+this is planning only and does not change the active native scope.
+
 
 **W419 — a matched fixed-pose comparison now supports the bent seed.**
 Using identical 855-atom inventories and 1,412 working amplitudes, the W418 bend
