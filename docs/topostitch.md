@@ -2268,6 +2268,35 @@ an unsupported junction orientation.
 No target-coordinate guidance enters the new design-derived construction;
 target coordinates have nevertheless been seen, so this is not a blind study.
 
+<a id="retrospective-curvature-location-control"></a>
+**Retrospective curvature-location control (Rowan handoff, 7 December):** after
+freezing the forward panel, the reported 8SJS comparison traces all 186 sugars
+under the drawing register and all 179 reference links at 1.585–1.640 Å. A local
+fit of the central 18 paired positions gives 2.45 Å over 36 sugars, while the
+first five and last six paired flanks miss by 10.46/4.48 Å in that same local
+fit. The angle between axes through those flanking pair centres is reported as
+26.46° in the original construction, 28.01° after rebuilding and 56.30° in the
+deposit. This is that specific axis descriptor, not accumulated base-step turn.
+
+Keep shape and placement separate: the rebuilt model's proper whole-shape RMS
+improves 6.38→5.90 Å, while its working-crystal-frame RMS worsens to 7.37 Å
+(original triangle 6.41 Å). The inherited 16-pair X reports 5.64 Å and independent
+full-duplex MR rank 3 reports 6.65 Å; their atom scopes and placement histories
+must remain distinct. The same external sticky neighbour survives exact image
+conjugation. Its deposited five contacts span 4.43–5.71 Å at 6.31 Å resolution,
+whereas the imposed cap gives 2.66–2.90 Å. Those deposited distances are
+observations, **not replacement ideal restraint targets**.
+
+For the existing moving-window gate, test where curvature is spent: compare
+credible central placement, flanking trajectories, physical joins, working-data
+support and matched recovery together. Watson–Crick closure alone must not pick
+the bend location or override contradictory density/placement evidence. Retain
+localized and distributed alternatives and the option to leave the result
+unresolved. Do not hard-code this entry's bend angle, window or contact values.
+Rowan owns the source-bound comparison and overlays; these numbers are attributed
+to that handoff, with the durable receipt pointer and independent Willow readback
+pending. This note adds no fit, experiment, runtime rule or milestone closure.
+
 
 
 Junctions are hard boundaries for automatic extension and topology changes.

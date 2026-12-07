@@ -85,7 +85,11 @@ impossibility or evidence that all bends need a larger mask. [Specific stop](top
 **Next:** name the neighbour atoms that remain and those a chemically declared
 short-overhang rebuild would replace, together with the actual physical links,
 before coupled recovery. Rowan owns the distinct sticky-duplex/azimuth control
-and ranked seam reader. Willow is parked after W465; no further native or path
+and ranked seam reader. His later retrospective 8SJS comparison is queued under
+[B06 curvature location](topostitch.md#retrospective-curvature-location-control):
+contact closure can improve while curvature is spent in the wrong region and
+crystal placement worsens. Source receipt pointer remains pending; no new fit or
+target-specific rule. Willow is parked after W465; no further native or path
 job is running. Source limits and failed comparisons remain unchanged. The user
 window ends 23:00 Europe/London on 7 December.
 

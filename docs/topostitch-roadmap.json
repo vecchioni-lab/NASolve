@@ -17017,6 +17017,54 @@
             "evidence": "E_BIRCH_3T18_MATCHED_SEARCH",
             "terminal_reach_evidence": "E_3T18_TERMINAL_REACH_PACKING"
           }
+        },
+        "retrospective_curvature_location_control": {
+          "status": "OWNER_REPORTED_RECEIPT_POINTER_PENDING",
+          "date": "2026-12-07",
+          "owner": "Rowan/Birch; Willow queue cross-reference only",
+          "reference": "docs/topostitch.md#retrospective-curvature-location-control",
+          "source_chat": "01a0b525-9fb0-7461-8965-a007e51305d9",
+          "forward_panel_frozen_before_reference": true,
+          "reported_observations": {
+            "mapped_sugars": 186,
+            "reference_links": 179,
+            "reference_link_range_A": [
+              1.585,
+              1.64
+            ],
+            "central_18_pair_local_fit_sugar_RMS_A": 2.45,
+            "central_fit_sugar_count": 36,
+            "flanks_in_that_local_fit_RMS_A": [
+              10.46,
+              4.48
+            ],
+            "flanking_pair_centre_axes_angle_deg": {
+              "original": 26.46,
+              "rebuilt": 28.01,
+              "deposited": 56.3
+            },
+            "working_crystal_RMS_A": {
+              "original": 6.41,
+              "rebuilt": 7.37
+            },
+            "proper_shape_RMS_A": {
+              "original": 6.38,
+              "rebuilt": 5.9
+            },
+            "reference_sticky_contact_range_A": [
+              4.43,
+              5.71
+            ],
+            "imposed_cap_contact_range_A": [
+              2.66,
+              2.9
+            ],
+            "resolution_A": 6.31
+          },
+          "interpretation": "A central fit or improved whole-shape agreement can coexist with misplaced flanks and poorer crystal placement. Contact closure alone must not choose where to spend curvature.",
+          "acceptance_scope": "Compare window location, flanking trajectory, actual crystal-image contacts, working-data/density evidence and matched recovery. Deposited measurements are retrospective observations, never fitted target coordinates or replacement ideal contact restraints.",
+          "new_runtime_authority": false,
+          "new_experiment": false
         }
       }
     },
