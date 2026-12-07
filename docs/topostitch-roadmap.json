@@ -16825,7 +16825,23 @@
           "Distinguish model construction, refinement readiness and supported recovered structure. Failure/ambiguity is a valid reported outcome; do not force the deposited answer."
         ],
         "current_runtime_authority": false,
-        "reference": "docs/topostitch.md#drawing-led-bend-transfer-controls"
+        "reference": "docs/topostitch.md#drawing-led-bend-transfer-controls",
+        "severe_straight_seed_control": {
+          "status": "PLANNED_NOT_RUN",
+          "requested": "2026-12-07",
+          "construct": "3T18",
+          "pdb": "8SJS",
+          "input": "Ideal straight nominal 31-bp duplex as a severe simplified search control; a separately declared shorter design-labelled duplex controls placement capture.",
+          "prior_work": "Rowan reports no recorded ideal straight31-mer to8SJS placement/recovery in reviewed Birch manifests, Cedar ledger or local Git history. Existing tested31-nt locked strands belong to3T17, not this control.",
+          "design_boundary": "Primary paper gives31bp per three-turn edge and18bp between junctions. Trace physical strands, register, overhangs and seed composition from drawing/SI before construction; nominal duplex length is not physical-strand authority.",
+          "acceptance": [
+            "Distinguish failure of full straight-seed MR from failure of bending after a credible placement; retain a short-seed placement control and the unchanged rigid placement.",
+            "Compare distributed curvature and two-region profiles including illustrative15-degree plus15-degree proposals; neither those angles nor bend locations are known truth. Measure composed net turning separately.",
+            "Use the same working data and matched restrained recovery, preserve original Free R and all failed/tied siblings; withhold deposited coordinates until retrospective assessment.",
+            "At6.31A, allow several local curvature profiles to remain unresolved even if the broad duplex path improves. Reuse general installed mechanics without construct-specific branches."
+          ],
+          "pipeline": "Existing B06 transfer scope; no reorder of active milestones, new run or autonomous model adoption."
+        }
       }
     },
     {

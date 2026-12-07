@@ -51,6 +51,8 @@ repository history.
   The existing B06 queue now orders drawing-led 4T28/8SJW and 3T18/8SJS transfer
   controls after moving-window qualification, requiring paper-agnostic installed
   replay without embedded-agent steering. No new run is implied.
+  The planned 3T18 control also includes an ideal straight 31-bp search seed
+  and a shorter placement control, separating MR capture from bend recovery.
 
 
 - Willow records a fixed-end bend-profile search and matched backbone recovery,

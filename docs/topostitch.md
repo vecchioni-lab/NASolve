@@ -2160,7 +2160,26 @@ repeatable/resumable commands. Preserve real strands, nicks, protected chemistry
 and original Free-R assignments. Freeze proposals before using deposited
 coordinates for retrospective comparison; prior familiarity with 4T28 is explicit.
 Use 3T18 as a subsequent transfer test of the same general mechanics, retaining
-uncertainty rather than forcing the known answer. This request does not interrupt
+uncertainty rather than forcing the known answer.
+
+**Severe straight-seed control, added 7 December (planning only):** Simon proposes
+an ideal straight 31-bp duplex into 3T18/8SJS. Rowan found no recorded prior run
+of that control; existing tested 31-nt locked strands belong to 3T17. The primary
+paper gives a nominal 31-bp three-turn edge and 18 bp between junctions. Physical
+strand routing, register, overhangs and actual seed composition still need the
+SI/drawing trace. Label the ideal duplex as a simplified search model.
+
+Separate full-length MR capture from bending: retain a shorter design-labelled
+duplex placement control, then compare the unchanged rigid placement with
+matched recovered bend proposals. Two roughly 15-degree regions are candidate
+shapes, alongside unequal and distributed curvature, not imposed target truth;
+compose and measure the resulting turn. Use working data for adaptive decisions,
+preserve original Free R, and withhold deposited coordinates until retrospective
+readback. The [8SJS entry](https://www.rcsb.org/structure/8SJS) reports 6.31 Å:
+several local profiles may remain unresolved even when the broad path improves.
+This adds a severe input to B06 without changing the current milestone order or
+launching a run.
+ This request does not interrupt
 W442 or enable a new scientific run. B06 owns the machine-readable scope.
 
 
