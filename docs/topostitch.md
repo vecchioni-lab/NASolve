@@ -921,6 +921,17 @@ usable parent, noisy/misleading density, a tempting low-R broken model, explicit
 opt-out, and interrupted/resumed bounded trials. W418/W419 supply a reference-
 guided construction/work-signal control, not this MR-driven inference proof.
 
+**Moving bend-window plan (7 December):** compare bounded local windows along a
+paired helix, with alternative centres, widths, directions and curvature
+profiles. Give siblings the same chemical recovery opportunity before ranking.
+Credible junction positions are a starting prior, not a permanent constraint:
+work data, density and adjoining geometry may require revisiting them. Preserve
+real nicks, protected modified/metal spans and original movement limits. Keep
+source-bound work-map generation separate from display maps and use the existing
+noise-calibration gate. W439–W440 test seven profiles in one fixed window and
+matched fixed-base recovery; they do not implement this automatic moving search.
+[Measured profile comparison](topostitch-periodic.md#w439w440--compare-bend-location-and-recover-the-backbone).
+
 **Current experimental boundary (W421–W437):** after bounded native recovery,
 the existing chemical-motion calculus supplies a finite step that improves a
 strained donor angle while lowering the full/written native targets. The

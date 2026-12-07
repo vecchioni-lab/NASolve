@@ -18,10 +18,10 @@ refinement child; protected-cut defaults and missing clearance policy are explic
 
 ## What's current?
 
-- **W438 chemical-target direction:** native bond/angle targets permit a small
-  simultaneous donor/attachment improvement, with the actual full target decrease
-  matching its prediction. Material recovery remains the next question.
-  [Measured result and boundaries](topostitch-periodic.md#w438--use-captured-chemical-targets-without-freezing-strained-lengths).
+- **W439–W440 bend-location comparison:** the late-profile work-data preference
+  survives matched fixed-base backbone recovery. Junctions stay fixed; base/stack
+  release, density and ordinary adoption remain open.
+  [Methods and illustrated evidence](topostitch-periodic.md#w439w440--compare-bend-location-and-recover-the-backbone).
 
 - **W419 working-data comparison:** the reference-guided 3GBI bend gains modest
   signal over a global rigid overlay, with identical atoms and working observations.

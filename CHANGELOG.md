@@ -8,6 +8,13 @@ repository history.
 
 ## [Unreleased]
 
+- Willow records a fixed-end bend-profile search and matched backbone recovery,
+  with the same working observations, withheld test indices and original caps.
+  The small late-profile advantage survives recovery; held bases, residual strain
+  and search-selection limits remain explicit. The existing router plan now names
+  the moving bend-window search and revisable junction prior. Public runtime and
+  refinement defaults are unchanged.
+
 - Willow records bounded repeated atomic recovery with exact accepted-state
   retention, original movement limits and per-state chemical readback. Three
   native advances pass; residual strain and private experimental scope remain

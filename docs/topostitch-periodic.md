@@ -25168,3 +25168,91 @@ passes **8 tests** using the everyday NASolve `.venv/bin/python`;
 `scripts/audit_topostitch_roadmap.py --check` passes all **16 jobs** and
 `git diff --check` passes. No full-suite or installation repeat was warranted;
 last full-tested Willow remains 42a0d43f. Compatibility and schemas are unchanged.
+
+
+## W439–W440 — compare bend location and recover the backbone
+
+**7 December 2026; reference-guided ancestry, working-data profile selection.**
+The question changes from making another tiny local descent step to locating a
+bend within a declared paired window. Existing W196 motion and W229 protected
+window rules supply seven finite candidates: zero, and positive/negative early,
+middle and late profiles. W438's 855-atom written model is the common parent;
+W418's original aligned source and W421's physical frame remain movement owners.
+No new motion engine or native force policy is introduced.
+
+The window contains seven pairs A109–115/B125–119. Its two flank pairs and all
+periodic junction/nick endpoints remain fixed. Five complete interior pairs
+(205 atoms) move about one source-derived transverse axis and common pivot.
+Profiles have equal peak (2°) and summed positive weights, not equal atom RMS
+or necessarily equal curvature. Maximum movements are 0.35–0.40 Å. Independent
+Rodrigues reconstruction, within-pair distances, 650 held atoms, all 126 sugar
+signs and original caps pass 60 checks. Endpoint pair-normal turning is identical
+across profiles; summed local turning varies. These are frame observations, not
+a universal helix-axis bend measurement.
+
+W419's exact 1,412 working amplitudes, four shell scales and IT1992 direct-factor
+calculation rank the profiles. All 87 original test indices remain excluded.
+The late-positive profile scores highest but has the largest local bond change.
+Its 0.5151 working CC versus zero's 0.5132 is a **search result**, not independent
+validation. Independent Gemmi factors pass 112 checks. The original reference-
+guided alignment and target ancestry remain explicit; no target coordinates
+enter this profile ranking, and no density map is generated.
+
+### Matched recovery and readback
+
+Only the zero and late-positive seeds receive recovery. Both use exactly 100
+mobile sugar/phosphate atoms (ten per interior residue), 755 held atoms including
+bases and C1′ sites, the same full native chemical manager/outer-image terms,
+and a predeclared 100-iteration, 250-optimizer-call, 4,200-total-call budget.
+Original 2 Å limits from the W421 and W438 sources and the 20 Å W418 construction
+limit remain active. The native input authority is W421; each seed's complete
+coordinates are explicitly scored, rather than rebinding an older inspection.
+Both native states restore. No secondary-structure force policy is changed.
+
+| Measurement | Zero profile | Late-positive profile |
+| --- | ---: | ---: |
+| Twelve local O3′–P links before, Å | 1.477–1.770 | 1.436–1.816 |
+| Same links after, Å | 1.592–1.621 | 1.594–1.618 |
+| Full native target, before → after | 55409.26 → 54291.87 | 56282.41 → 54307.65 |
+| Working CC before → after | 0.51325 → 0.51438 | 0.51508 → 0.51891 |
+| Four-scale amplitude residual after | 0.40764 | 0.40687 |
+
+The unchanged outer-image link is 1.641 Å. All 855 identities/thermal fields,
+126 sugar signs, held atoms, original limits and 330 captured ordinary bond/angle
+rows are read back: 756 checks. Initial, final and written 300-variable native
+derivative audits pass. Phenix **2.2.1-6174**, one CPU sequentially, uses
+3,715/3,714 total calls and 13.12/21.68 seconds. Both runs stop at **100 iterations,
+not native convergence**. Other sugar/angle strain remains. Fixed bases mean
+this stage cannot repair pair/stack orientation.
+
+The recovered late-minus-zero working-CC advantage is 0.00453; before recovery
+it was 0.00183. The saved global rigid control remains 0.48649 (residual 0.42317).
+A separate 47-check Gemmi readback reproduces post-recovery factors. Working data
+both selected and compared the candidate: no significance, held-out validation,
+refined Rwork/Rfree, ordinary adoption or central-nick assignment is claimed.
+
+**Next decision:** does the preference survive a justified base/stack release
+under the same original bounds and matched chemical treatment? Reuse existing
+owners, then assess diffraction-supported recovery and source-bound density.
+The longer-term moving-window search may vary location and width while treating
+credible junctions as a revisable prior. W439 is one fixed-window panel, not that
+automatic search. S04/S06 remain partial; W438 and every earlier refusal remain.
+
+Evidence: `NASolve:branch-artifacts/willow/w439-bend-profile-comparison/` and
+`NASolve:branch-artifacts/willow/w440-matched-profile-recovery/`, with source,
+criteria, exact native states, failed preparation attempts and runner manifests.
+Bare-Phenix dependency and wrapper-type failures preceded scoring and are retained;
+no scientific threshold changed to pass them. Generated models/runners stay out
+of Git. Runtime remains 267a246d; last full-tested Willow remains 42a0d43f.
+
+Local illustrated report and editable figure:
+`ScienceCheckouts:Linden/2026-12-07-bounded-recovery/bend-location.html` and
+`bend-location.svg`. The existing inspector displays recovered models without
+invented density; offline Chrome checks model switching/rotation and report links.
+The four-model ChimeraX comparison checks 855 atoms, 42 residues and 38 declared
+same-chain links per model, all four actions and the requested display style.
+
+Documentation validation uses the everyday `.venv/bin/python`:
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -m pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py`
+(8 tests), `scripts/audit_topostitch_roadmap.py --check` (16 jobs) and
+`git diff --check`. No public code/schema change, full-suite or install repeat.

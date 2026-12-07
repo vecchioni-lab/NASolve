@@ -294,7 +294,8 @@
         "W432 closes malformed-return retention in the versioned private atomic consumer. Ten tests/14 malformed subcases pass; old/new results exactly reproduce twelve saved W430 callbacks. No native rerun or change to scientific results.",
         "W433 binds a complete actual native failed request to its receipt and qualifies a separate shorter analytic step after native return. W434 then uses the unchanged native caller for five molecular advances: target\u22127.66, all original caps/derivative checks intact, but residual donor/sugar strain and iteration limitation remain.",
         "W435\u2013W437 establish one finite local chemical repair route under original bounds. A0.94-degree donor-angle improvement lowers full/written native targets; the larger uphill point remains refused. Current-length tangency is diagnostic only; residual strain and ordinary diffraction/adoption gates remain.",
-        "W438 qualifies one captured-target finite direction without freezing strained bond lengths. Both local defects improve slightly and actual native decrease matches prediction. This is not material recovery or an adopted repeated-step strategy."
+        "W438 qualifies one captured-target finite direction without freezing strained bond lengths. Both local defects improve slightly and actual native decrease matches prediction. This is not material recovery or an adopted repeated-step strategy.",
+        "W439-W440 compare seven interior profiles and recover the zero/late siblings with100 backbone atoms mobile. Small work-data preference survives matched recovery; bases, C1 sites and junction endpoints held. This is a search result, not independent validation or a density-aware solution."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -303,7 +304,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "Use the W438 full chemical-target and W435 directed-repair controls to choose a material local correction or justified coupled context before repeated recovery. Do not repeat tiny successful steps as a substitute for chemical progress. Preserve original caps, exact native scoring, held sites/hands, all six boundaries and refusal history; density, central nick and ordinary adoption remain separate gates.",
+      "next_action": "Determine whether the matched profile preference survives appropriately bounded base/stack relaxation using existing chemical and corrected-plane owners; then assess matched diffraction/density support. Preserve original caps, fixed work/free membership, all alternatives and actual junction/nick authority. Do not repeat the answered fixed-base comparison.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -507,14 +508,16 @@
         "E_OUTER_CHEMICAL_TANGENT",
         "E_OUTER_DIRECTED_STEP_REFUSAL",
         "E_OUTER_DIRECTED_STEP_ACCEPTED",
-        "E_OUTER_NATIVE_CHEMICAL_TARGET"
+        "E_OUTER_NATIVE_CHEMICAL_TARGET",
+        "E_WORK_BEND_PROFILE",
+        "E_MATCHED_PROFILE_RECOVERY"
       ],
       "last_audit": {
         "date": "2026-12-07",
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
-        "human_update": 438,
+        "human_update": 440,
         "reviewer": "Linden",
-        "scope": "Same-mask captured-target direction with one full native score and finite chemical readback"
+        "scope": "Fixed-flank profile search and matched fixed-base recovery, with independent work/geometry readback"
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -1025,7 +1028,8 @@
         "W297: explicit canonical endpoint-base release through the existing installed receiver;37/825 local scope, preserved BQ/proxies/sugar hands, raw post-exit packing and matched own-map/plane review. Geometry gain does not close density or packing gates.",
         "W298 audits all42 nucleotides on unchanged saved maps and reconstructs FMODEL from saved atomic/mask/scale components. Base weakness is model-wide and already present in the forward model. Ten completed-report FFTs, anchored hashes, exact common1909/124 data/Free tuples and figure readback pass; no fit or scientific acceptance.",
         "W413 reads the real canonical refine-005/refine-007 return through the existing observer with an explicitly pinned newer Birch history reader. The unchanged installed Willow v14 refusal is retained; no restart, recut or chemical admission is added.",
-        "W419 compares the saved reference-guided 3GBI bend against two rigid controls with identical atoms and working observations. Modest overall signal gain, highest-band non-improvement and all original withheld indices remain explicit; no native refinement or closure claim."
+        "W419 compares the saved reference-guided 3GBI bend against two rigid controls with identical atoms and working observations. Modest overall signal gain, highest-band non-improvement and all original withheld indices remain explicit; no native refinement or closure claim.",
+        "W439-W440 compare seven interior profiles and recover the zero/late siblings with100 backbone atoms mobile. Small work-data preference survives matched recovery; bases, C1 sites and junction endpoints held. This is a search result, not independent validation or a density-aware solution."
       ],
       "acceptance": [
         "Use identical observations, Free-R flags, phase policy, refinement budget and unrelated restraints for candidate and no-repair siblings; report contacts, geometry, maps, Rwork/Rfree and tradeoffs.",
@@ -1038,7 +1042,7 @@
         "Follow the S04 refinement_handoff_plan: temporary strained pairing/backbone geometry can be a usable construction result. Check technical entry and preserve the imposed bend with explicit anchors, then assess geometry and diffraction after a bounded existing NASolve/Phenix recovery. No guaranteed rescue, silent scientific promotion or weakening of hard source/chemistry guards.",
         "For inferred routes, bind density to actual model/data/frame and distinguish work-only adaptive evidence from display maps containing test observations. Compare matched recovered siblings; low R alone cannot accept lost atoms, wrong sequence or unsupported connectivity."
       ],
-      "next_action": "Retain W297 as an unselected geometry comparison. W298 identifies whole-model solvent/thermal context before more motion. A matched fixed-XYZ grouped-B sensitivity remains parked until a genuine registered parent and equivalent group/restraint/scaling protocol exist; current Refine Doctor has no independent receiver-output entry point. Advance an independent documented Willow/Pine gate meanwhile; no B reset, fabricated ancestry or Free-R-driven search. For W419, bind periodic neighbours, anchors and physical ends before recovery; the fixed-pose work gain does not settle the nick or qualify density-guided bend inference.",
+      "next_action": "Determine whether the matched profile preference survives appropriately bounded base/stack relaxation using existing chemical and corrected-plane owners; then assess matched diffraction/density support. Preserve original caps, fixed work/free membership, all alternatives and actual junction/nick authority. Do not repeat the answered fixed-base comparison.",
       "evidence": [
         "E_MR_LOCAL",
         "E_PUBLIC_REFERENCE",
@@ -1185,14 +1189,16 @@
         "E_REFERENCE_GUIDED_REFINEMENT_READINESS",
         "E_ANCHORED_PAIR_REFINEMENT_HANDOFF",
         "E_ORDINARY_RETURN_READER_COMPOSITION",
-        "E_7R96_MATCHED_WORK_SIGNAL"
+        "E_7R96_MATCHED_WORK_SIGNAL",
+        "E_WORK_BEND_PROFILE",
+        "E_MATCHED_PROFILE_RECOVERY"
       ],
       "last_audit": {
-        "date": "2026-12-05",
-        "human_update": 419,
+        "date": "2026-12-07",
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
-        "reviewer": "Linden; bounded fixed-work comparison coordinated with Rowan",
-        "scope": "Completed fixed-pose factors and independent saved-factor review; prior W298 context remains separate. No new refinement or acceptance policy."
+        "human_update": 440,
+        "reviewer": "Linden",
+        "scope": "Fixed-flank profile search and matched fixed-base recovery, with independent work/geometry readback"
       }
     },
     {
@@ -16056,6 +16062,130 @@
           "size": 73
         }
       ]
+    },
+    "E_WORK_BEND_PROFILE": {
+      "kind": "Compare fixed-end local bend profiles on working amplitudes",
+      "date": "2026-12-07",
+      "human_update": 439,
+      "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
+      "reference": "docs/topostitch-periodic.md#w439w440--compare-bend-location-and-recover-the-backbone",
+      "result": "Seven fixed-flank profiles reuse existing motion owners; late-positive ranks best on 1412 working amplitudes. 60 independent geometry and112 factor checks; 87 original test indices withheld.",
+      "limitation": "Reference-guided ancestry; working reflections used for ranking and comparison. Bases held during recovery; iteration-budget stop, residual strain, unresolved central nick. No density map, significance, diffraction refinement or ordinary adoption.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w439-bend-profile-comparison/criteria.json",
+          "sha256": "b78bcfb6479708383c08be4772858077d405d7330ff625feee765e0efd6c0b4f",
+          "size": 2898
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w439-bend-profile-comparison/review.json",
+          "sha256": "caa4cfcccbf520afeb912dfae2b3059b22290035ff18ee2eedaee1fe85d9aeaf",
+          "size": 1417336
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w439-bend-profile-comparison/manifest.json",
+          "sha256": "dc3c7b98b3ca70394afc056f54404e4803076eeda595f03580079adf07940a81",
+          "size": 18468
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w439-bend-profile-comparison/geometry-review.json",
+          "sha256": "27a9fbe4440ce807661ca0b99404ff9485ed385d82a6759dc64de04a67210fae",
+          "size": 305701
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w439-bend-profile-comparison/scores.json",
+          "sha256": "f65199a738a760d8e439a8cf4d54a14a69547cd28ee580c34a4b231a8f4bbce4",
+          "size": 30509
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w439-bend-profile-comparison/independent-review.json",
+          "sha256": "558c14d0ad5a432b9c205130427512fc0ec6a9c57909b5602bb2eae16c78a922",
+          "size": 7463
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w439-bend-profile-comparison/stopped.json",
+          "sha256": "cc7fa118343e1c9259c6155e60bd63cb18e923a50c12ef2f34ce4c9330b20b04",
+          "size": 73
+        }
+      ]
+    },
+    "E_MATCHED_PROFILE_RECOVERY": {
+      "kind": "Recover two bend profiles with the same held bases",
+      "date": "2026-12-07",
+      "human_update": 440,
+      "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
+      "reference": "docs/topostitch-periodic.md#w439w440--compare-bend-location-and-recover-the-backbone",
+      "result": "Matched 100-iteration recoveries retain755 held atoms/126 sugar hands. Twelve local O3-P joins finish1.592-1.621 A (zero) and1.594-1.618 A (late). Working CC0.5144/0.5189 versus0.4865 global rigid. 756 chemical checks,47 independent factor checks and native derivative audits pass.",
+      "limitation": "Reference-guided ancestry; working reflections used for ranking and comparison. Bases held during recovery; iteration-budget stop, residual strain, unresolved central nick. No density map, significance, diffraction refinement or ordinary adoption.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w440-matched-profile-recovery/criteria.json",
+          "sha256": "b847f2b517dbd8222dfec6bf1b9990e91962de18dbe50626e14f241425b176f7",
+          "size": 2208
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w440-matched-profile-recovery/review.json",
+          "sha256": "0922d13b8c08b07d382a03cee9b0a1f49e4f83e87e68f424c50249b94a834477",
+          "size": 1343819
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w440-matched-profile-recovery/manifest.json",
+          "sha256": "9d61c88bff3e385a4ae68fb79b900125a18314a2794556f943304e7ce59d00ef",
+          "size": 11480
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w440-matched-profile-recovery/zero/native-result.json",
+          "sha256": "043f6fa63ff5d6448e3df10751191c05f2a32b53a1256452e49955d1f52041fa",
+          "size": 1820157
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w440-matched-profile-recovery/late_plus/native-result.json",
+          "sha256": "a7226110c42c838ace1f0f04b4a6979030248690773a384fd1353beee7c4cf1f",
+          "size": 1807302
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w440-matched-profile-recovery/scoring/scores.json",
+          "sha256": "5a407176449e9db3ce3c46c4b7755966f5b64ae27da40a0835b60755501a92e5",
+          "size": 19573
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w440-matched-profile-recovery/scoring/independent-review.json",
+          "sha256": "911f13c9f94e031b550752dd1d6a23c95386a62341dc633cab9e29950846c453",
+          "size": 3276
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w440-matched-profile-recovery/viewer-check.json",
+          "sha256": "81ff0ae6855dca90e5f9a1e99a51c67719a2d929d494909411220a186039f971",
+          "size": 549
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w440-matched-profile-recovery/inspector-check.json",
+          "sha256": "7b0eeba5be00ec1d87f13243d19d2edaa77217ef68c9f7e5f429128b208c5487",
+          "size": 198
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w440-matched-profile-recovery/report-check.json",
+          "sha256": "530e3f0ae9545e7a15353529ac47e5e3286aae3370f07941873dd53436a7f5d6",
+          "size": 575
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -16344,8 +16474,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 438,
-    "next": 439,
+    "current": 440,
+    "next": 441,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -18783,6 +18913,18 @@
         "title": "Qualify captured chemical targets for one finite native step",
         "state": "RECORDED",
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
+      },
+      {
+        "number": 439,
+        "title": "Compare fixed-end local bend profiles on working amplitudes",
+        "state": "RECORDED",
+        "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
+      },
+      {
+        "number": 440,
+        "title": "Recover two bend profiles with the same held bases",
+        "state": "RECORDED",
+        "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
       }
     ]
   },
@@ -19317,7 +19459,7 @@
   },
   "sticky_end_router_plan": {
     "status": "PLANNED",
-    "updated": "2026-12-06",
+    "updated": "2026-12-07",
     "reference": "docs/topostitch.md#sticky-end-router-alternatives-density-and-an-honest-best-result-planned",
     "jobs": [
       "S02",
@@ -19333,6 +19475,7 @@
     "search": "Bounded ranked alternative inter-cell partner/register schemes, then bounded bend location/profile and matched recovery",
     "evidence": "Source-bound work-data/density, chemistry, content, connectivity and matched post-recovery R statistics; original Free-R assignments retained",
     "exhaustion": "Unresolved-connectivity review with best usable sibling or original usable parent; numerical ranking is not topology acceptance",
-    "open": "Scientific ranking/tie criteria, density calibration and end-to-end wrong-first/no-solution/resume qualification; no new runtime control"
+    "open": "Scientific ranking/tie criteria, density calibration and end-to-end wrong-first/no-solution/resume qualification; no new runtime control",
+    "moving_bend_window": "PLANNED: move a bounded recovery window along the declared paired helix, comparing centre, width, direction and curvature profiles. Credible junction positions are a revisable starting prior. Preserve physical nicks, protected chemistry/metal spans, source movement limits, observations and original Free-R membership. Rank on working data and source-bound density, give siblings matched recovery, retain failures and ties, and audit junction placement if no usable interior solution exists. W439-W440 only qualify seven predeclared profiles in one fixed window; no automatic ripple search or density-driven selection yet."
   }
 }

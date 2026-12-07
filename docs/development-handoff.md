@@ -61,17 +61,20 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W438 — captured chemical targets give one verified native descent step.**
-The same 22-atom mask can improve both the donor angle and stretched O5′–C5′
-attachment without freezing their current lengths. Actual target change −0.14924
-matches prediction −0.14944; all derivative audits, source caps, held atoms and
-sugar signs pass. The chemical gain is tiny, not material recovery.
-[Measured result and next gate](topostitch-periodic.md#w438--use-captured-chemical-targets-without-freezing-strained-lengths).
-W435–W437's larger repair and refusal remain intact. Before repeated recovery,
-choose a material targeted correction or justified coupled context using those
-controls; do not accumulate tiny steps solely to lower the aggregate target.
-All native jobs stopped. No public runtime/API change or ordinary adoption.
-Runtime 267a246d; S04–S06 partial; density and central-nick gates remain open.
+**W439–W440 — a local bend preference survives matched backbone recovery.**
+Seven fixed-end profiles reuse the existing paired motion owner. The late profile
+retains a small working-CC advantage after equal recovery: **0.5189 versus
+0.5144**, compared with **0.4865** for the saved global rigid control. Its twelve
+local O3′–P links recover from 1.44–1.82 to 1.59–1.62 Å. The same 1,412 working
+amplitudes rank and compare candidates; all 87 original test indices stay withheld.
+[Methods, evidence and illustrated comparison](topostitch-periodic.md#w439w440--compare-bend-location-and-recover-the-backbone).
+Both 100-iteration jobs stop at their budget, with bases/C1′, flanks and junction
+ends held. Residual strain remains; this is not convergence or density-aware
+refinement. Next: test whether the profile preference survives bounded base/stack
+relaxation through existing chemical owners, before matched diffraction recovery.
+The moving-window idea is recorded in the existing router plan, with junction
+placement a revisable prior. W438 and prior refusals remain intact. All native
+jobs stopped; runtime 267a246d unchanged; S04–S06 remain partial.
 
 **W419 — a matched fixed-pose comparison now supports the bent seed.**
 Using identical 855-atom inventories and 1,412 working amplitudes, the W418 bend
