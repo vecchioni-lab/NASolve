@@ -1842,6 +1842,19 @@ Both models retained all 179 physical strand links and 15 locks. These
 comparisons used the original 120 free reflections and the same
 weight-selection procedure.
 
+A8 thymine with F26 adenine retained the largest adjoining-angle RMS
+among the 18 eligible pairs in each of the four models. The original
+recipe supplied two angles centred on adenine. The full native recipe
+also supplied the O4 and N3 angles on thymine. Its four-angle RMS fell
+from 6.20 to 3.10 native widths, while the final ring tilt was only 2.85°.
+The C4–O4···N6 angle remained 136.6° against a 121.2° target, and
+C2–N3···N1 remained 129.0° against 115.8°. A14–B3 was the sole increase
+in pair angle RMS, from 0.541 to 0.548 widths. The per-site audit remeasured
+576 distances and angles from the four written models and checked all
+144 pair RMS values. The figure, active angle inventories and reproducible
+measurements are at
+`NASolve:branch-artifacts/cedar/2026-12-07-native-base-pairs/followup/site-inspection/manifest.json`.
+
 In an 80-iteration geometry-only control on deposited 1BNA, 486 DNA atoms
 could move and 80 waters stayed fixed. The initial target was 10,950.69
 under both force calculations. At return the stock and checked targets
