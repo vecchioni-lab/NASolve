@@ -9,7 +9,7 @@ owns the current code/validation edge, and cited evidence owns scientific claims
 A recut changes representation; a bend changes the physical structure. Neither
 operation authorizes a chemical nick or chemistry change.
 
-**Current update: W457 — Recover the backbone and retain the reference placement refusal.** Next: W458.
+**Current update: W458 — Separate crystal-image equivalence, strand roles and search-model alternatives.** Next: W459.
 
 Use these numbers in human updates. Exact commits remain in the machine ledger;
 earlier history is not renumbered. An update number does not close a scientific gate.
@@ -18,7 +18,6 @@ earlier history is not renumbered. An update number does not close a scientific 
 
 | Update | Work | Record |
 | --- | --- | --- |
-| W448 | Inspect all fourteen phosphates in a fixed work-only map | RECORDED |
 | W449 | Test phosphate residual signs with every atom held fixed | RECORDED |
 | W450 | Compare saved bend recovery under one shared scale | RECORDED |
 | W451 | Replay explicit bend proposals from a clean installed package | RECORDED |
@@ -28,6 +27,7 @@ earlier history is not renumbered. An update number does not close a scientific 
 | W455 | Compare40 large bends at the first retained placement | RECORDED |
 | W456 | Repeat the bend panel at the core-supported placement | RECORDED |
 | W457 | Recover the backbone and retain the reference placement refusal | RECORDED |
+| W458 | Separate crystal-image equivalence, strand roles and search-model alternatives | RECORDED |
 
 ## Finish lines
 
@@ -3503,6 +3503,13 @@ All three W452 alternatives and unchanged parent received without selection. Fro
 [Evidence contract](topostitch-periodic.md#w454w457--ideal31-to-3t18-search-bending-and-a-placement-refusal) at [W457](https://github.com/vecchioni-lab/NASolve/commit/6be1f0788d17deb67a55f971044ba06c779d7797).
 TwoMR searches,40profiles per fullrank1/2,1909work/all143flag0withheld. Matched rank2recovery: bent workLS0.20323 versus straight0.28390;30.025deg endpointpairnormalturn,60links1.603–1.607A,all1265atoms/186sugarhands retained. Depositedreference opened only afterforwardfreeze refusescorrectplacement:rank2labelled31C1RMS47.26→49.14A;closestwrittenrank4=9.12A.
 **Limit:** Synthetic complement is not physical target routing. Fixedbases, isolatedgeometry, reusedworkranking, noRfree, noordinaryparent/adoption. Reference-informed futurehistory must remain explicit. No publicruntime change.
+
+<a id="e_straight31_frame_audit"></a>
+### E_STRAIGHT31_FRAME_AUDIT — Retrospective saved-coordinate audit; no native run
+
+[Evidence contract](topostitch-periodic.md#w458--crystal-images-strand-roles-and-search-model-alternatives) at [W458](https://github.com/vecchioni-lab/NASolve/commit/2d2b2035daed4554b3968a8e4e1b0958fce87689).
+Exact C3 reference images preserve the rank-2 A-only 47.264 A residual. Complementary-strand role hypothesis gives 12.013 A; rank 3 gives 9.069 A. Arbitrary proper shape fit is 5.217 A. Preserve original measurements; the A-only diagnosis is narrower than whole-body placement.
+**Limit:** Retrospective role changes are not chemical relabelling authority. Shape fit changes crystal pose. Straight seed still has no demonstrated connected solution; no new search/recovery or milestone closure.
 
 ## Deferred extensions, not hidden blockers
 

@@ -26236,3 +26236,57 @@ runners remain outside Git. The exact Birch wheel is retained locally rather
 than relying solely on its temporary installation path.
 Editable low-text HTML/SVG and actual ChimeraX 1.12 PNG exports:
 `ScienceCheckouts:Linden/2026-12-07-3t18-pilot/index.html`.
+
+
+## W458 — crystal images, strand roles and search-model alternatives
+
+The scientist's frame question prompted a read-only audit of all four saved
+full-length placements. The original labelled A→deposited A+D comparison is
+retained. Repeating its search for each of the three exact C3 reference images
+gives the same rank-2 residual within 1e-10 Å: 47.264 Å. The original search
+already included those crystal images. It used one whole-body P6₃ operator,
+a bounded a/b lattice neighbourhood and one common continuous polar c shift.
+No per-residue image fitting is permitted.
+
+The missing distinction was search-strand role. Comparing the complementary
+synthetic strand B to the forward physical axis gives rank 2 12.013 Å and rank 3
+9.069 Å; the original A comparison gives rank 1 12.123 Å and rank 4 9.121 Å.
+These are retrospective alternative role hypotheses, not sequence-preserving
+relabel operations. Correct physical routing must come from the design.
+Arbitrary proper rigid alignment yields approximately 5.217 Å shape discrepancy
+for the ideal duplex; it changes crystal placement and does not establish
+agreement with the measured observations. Full-precision earlier coordinates
+and the written reference PDB differ slightly through serialization; each
+receipt binds the exact input it used.
+
+**Decision:** the original A-only test was too narrow to diagnose complete MR
+failure. It does not rescue the straight duplex as a connected model. Missing
+curvature, role assignment and junction context remain distinct limitations.
+The next matched control is a design-aware duplex and a junction-centred cut
+from one common Birch parent, retaining the simple ideal seed. Construction
+must not use deposited target coordinates. All subsequent comparisons declare
+that the target has already been inspected. Whole C3 equivalence is legitimate;
+arbitrary shape alignment is an explicitly separate diagnostic.
+
+The three-base-pair representation challenge is queued under the existing
+B11/PUB05 fragmented-ASU plan after successful bend recovery and mixed-image
+chemistry/restart qualification. It is not a sequence scramble and has not run.
+
+Evidence: `NASolve:branch-artifacts/willow/w458-placement-frame-audit/manifest.json`,
+SHA-256 `11dbe67011c6e0a10f5d87ddb88ce076bf2436b55f040d898d568bcd41806c5f`.
+The manifest binds four actual Phaser placements, written reference, prior
+readback, private runner, result, log and numerical environment. The exact
+readback command is `/private/tmp/w454-env/bin/python
+branch-artifacts/willow/runners/w458_frame_audit.py` from the NASolve anchor;
+that interpreter's environment is recorded, not a portable installed command.
+No native search, refinement, new coordinate proposal or public runtime change
+was made for this audit. Original W454–W457 files and refusals are unchanged.
+
+W458 documentation validation: `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src
+NASolve/.venv/bin/python -m pytest -q -p no:cacheprovider
+tests/test_topostitch_roadmap.py` from the Willow worktree passes eight tests in
+0.08 s. The named interpreter resolves through the everyday NASolve anchor.
+`/private/tmp/w454-env/bin/python scripts/audit_topostitch_roadmap.py --write`
+validates and synchronizes all 16 jobs; `git diff --check` passes. The fresh
+search environment and Homebrew Python lack pytest; those initial test launches
+did not run tests. No dependency was added and no full suite was repeated.

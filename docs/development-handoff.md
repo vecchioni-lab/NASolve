@@ -61,6 +61,20 @@ additional current queues.
 
 ## Next bounded checkpoint
 
+**W458 — placement qualification and the next search-model control.** Exact C3
+images preserve the prior labelled result. Allowing the complementary synthetic
+search strand the axis role changes rank 2 from 47.3 to 12.0 Å; this is a
+retrospective rethreading hypothesis, not permission to relabel chemistry.
+Arbitrary alignment measures a separate 5.2 Å shape discrepancy. The straight
+input remains insufficient for connected-model recovery. Rowan/Birch is
+constructing two cuts of one design-aware common parent; Willow will compare
+the duplex and junction-centred searches with the same working data and retained
+Free-R exclusion. No new native job in W458. The original pilot below remains
+unchanged, with its A-only comparison explicitly scoped by
+[the frame audit](topostitch-periodic.md#w458--crystal-images-strand-roles-and-search-model-alternatives).
+The later three-bp re-imaging challenge is in B11/PUB05, not an active detour.
+
+
 **W454–W457 — ideal 31→3T18 pilot: a recoverable bend, unresolved placement.**
 Installed PreMR constructs/searches the synthetic 31-bp seed and 18-bp crop on
 1909 work reflections; all 143 original flag0 indices remain withheld. Forty

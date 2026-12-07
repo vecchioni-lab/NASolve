@@ -46,6 +46,11 @@ they do not replace the maintained queue, handoff or machine-readable receipts.
 For new ChimeraX scripts, use a grey background, silhouettes, soft lighting,
 an orthographic camera and thin nucleic-acid ring fills. Set the camera with
 `run(session, "camera ortho")` before framing or saving the figure.
+Scientific custom renderers and the established interactive inspection style
+remain welcome. Low-text reports may combine those views with actual ChimeraX
+exports and optional comparison scripts; ChimeraX is not a required renderer.
+Keep shared frames/scales explicit when comparing models, whichever renderer is
+used.
 
 ## Documentation roles
 

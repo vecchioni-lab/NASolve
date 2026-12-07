@@ -261,6 +261,20 @@ owners and gates.
 
 ## Maximally fragmented ASU refinement stress test (planned)
 
+**Queued pre-bend three-base-pair challenge (7 December):** after a successful
+connected bend recovery, use Pine to change the ASU representatives in declared
+three-base-pair blocks before repeating that recovery. This moves displayed
+pieces between crystal images, not physical bases along the sequence. Retain
+both strands' whole residues, source identities, true nicks, all connection and
+restraint images, occupancies and ADPs. Compare the unchanged and re-imaged
+inputs in one canonical physical frame, with the same data, Free R, recovery
+budget and intended connections. Audit the periodic orbit before bending and
+map the returned coordinates back before comparing bend and chemistry. A
+sequence permutation is a different experiment. This extends B11/PUB05 after
+the existing mixed-image, complete-chemistry and restart prerequisites; it is
+not implemented or run by W458.
+
+
 **B11 / PUB05; requested by Simon, 2026-11-25. Planning only: no new models,
 refinement, benchmark result or figure.** Revisit this after the relevant P03
 mixed-image export, P04 chemistry and P05 restart capabilities are qualified.
@@ -2186,6 +2200,34 @@ placement. [Methods, refusals and image-led checkout](topostitch-periodic.md#w45
 keep construction success separate from a solved structure. B06 remains open;
 the broader 4T28→3T18 transfer sequence and moving-window/data/physical-routing
 requirements remain in force. This explicit pilot is not automatic adoption.
+
+
+**Search-model alternatives (W458, 7 December):** the ideal straight duplex was
+insufficient for this pilot's connected-model objective. Missing curvature and
+junction context can leave credible helical MR signal with incompatible ends.
+This is an observed limitation of the simplified input, not proof that every
+ideal duplex fails or that a junction fragment must succeed. Retain three
+reusable routes: a simple duplex control, a design-aware duplex, and a
+junction-centred fragment carrying the relative arm geometry. AlphaFold is a
+separate supported model source, not a prerequisite for these geometric routes.
+Birch owns drawing/sequence/physical routing and construction; Willow owns this
+pilot's matched MR, periodic placement readback and bend/recovery comparison.
+Compare the two new cuts from one common parent with identical composition,
+working observations, original Free-R exclusion and search opportunities.
+Independent ideal duplexes do not yet define a common junction frame.
+
+The W458 retrospective audit qualifies the earlier placement diagnosis: exact
+C3 images were already considered, but the comparison fixed search strand A as
+the physical axis. Rank 2's complementary search strand gives 12.0 Å instead of
+47.3 Å to that axis; this is a role/rethreading hypothesis, not authority to
+silently change sequence or strand identity. Arbitrary proper superposition
+gives about 5.2 Å shape discrepancy but changes the crystal placement. Thus
+C3-equivalent representations should count, while shape agreement and physical
+routing remain separate checks. The straight seed still has no demonstrated
+connected solution. Preserve the original A-only measurements and images beside
+[this qualification](topostitch-periodic.md#w458--crystal-images-strand-roles-and-search-model-alternatives).
+No target-coordinate guidance enters the new design-derived construction;
+target coordinates have nevertheless been seen, so this is not a blind study.
 
 
 

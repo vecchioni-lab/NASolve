@@ -16763,6 +16763,22 @@
           "size": 12282
         }
       ]
+    },
+    "E_STRAIGHT31_FRAME_AUDIT": {
+      "kind": "Retrospective saved-coordinate audit; no native run",
+      "date": "2026-12-07",
+      "human_update": 458,
+      "code_commit": "2d2b2035daed4554b3968a8e4e1b0958fce87689",
+      "reference": "docs/topostitch-periodic.md#w458--crystal-images-strand-roles-and-search-model-alternatives",
+      "result": "Exact C3 reference images preserve the rank-2 A-only 47.264 A residual. Complementary-strand role hypothesis gives 12.013 A; rank 3 gives 9.069 A. Arbitrary proper shape fit is 5.217 A. Preserve original measurements; the A-only diagnosis is narrower than whole-body placement.",
+      "limitation": "Retrospective role changes are not chemical relabelling authority. Shape fit changes crystal pose. Straight seed still has no demonstrated connected solution; no new search/recovery or milestone closure.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w458-placement-frame-audit/manifest.json",
+          "sha256": "11dbe67011c6e0a10f5d87ddb88ce076bf2436b55f040d898d568bcd41806c5f"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -16893,7 +16909,25 @@
           ],
           "pipeline": "User explicitly authorized W454\u2013W457 pilot before fullB06closure. Broader4T28\u21923T18 transfer and moving-window/density/physical-routing gates remain open; no modeladoption.",
           "evidence": "E_STRAIGHT31_PILOT",
-          "next": "Use design-led strand/arm and periodic-connection evidence across retained placements before accepting a bend; then matched work/density-coupled recovery with real junctions/nicks and ordinaryREVIEWparent. Targetcoordinates now seen; subsequent3T18 work is not blind."
+          "next": "Use design-led strand/arm and periodic-connection evidence across retained placements before accepting a bend; then matched work/density-coupled recovery with real junctions/nicks and ordinaryREVIEWparent. Targetcoordinates now seen; subsequent3T18 work is not blind.",
+          "frame_qualification": "E_STRAIGHT31_FRAME_AUDIT; original A-only refusal retained; exact C3 equivalence, chemical strand-role hypothesis and arbitrary shape fit are separate.",
+          "next_search_models": {
+            "status": "DESIGN_CONSTRUCTION_IN_PROGRESS",
+            "owner": "Rowan/Birch construction; Linden/Willow matched MR and periodic/bend assessment",
+            "routes": [
+              "Retained ideal duplex control",
+              "Design-aware duplex from common parent",
+              "Junction-centred cut from that same parent"
+            ],
+            "acceptance": [
+              "Same ASU scattering hypothesis, working reflections, original Free-R exclusion and matched search budget.",
+              "Bind physical strands, paired register, real nick and crossover partners before placement scoring.",
+              "Test all required contacts in one consistent crystal orbit; no independently selected image per contact.",
+              "Missing curvature/context can make the straight seed insufficient despite helical MR signal. A junction cut is a hypothesis, not guaranteed placement.",
+              "Record source template and geometry assumptions; no target coordinates in construction, while acknowledging prior retrospective target access."
+            ],
+            "next": "Receive immutable qualified Birch cuts, then matched installed searches; do not duplicate construction or infer a shared frame from independent Coot duplexes."
+          }
         }
       }
     },
@@ -17117,8 +17151,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 457,
-    "next": 458,
+    "current": 458,
+    "next": 459,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -19670,6 +19704,12 @@
         "title": "Recover the backbone and retain the reference placement refusal",
         "state": "RECORDED",
         "code_commit": "6be1f0788d17deb67a55f971044ba06c779d7797"
+      },
+      {
+        "number": 458,
+        "title": "Separate crystal-image equivalence, strand roles and search-model alternatives",
+        "state": "RECORDED",
+        "code_commit": "2d2b2035daed4554b3968a8e4e1b0958fce87689"
       }
     ]
   },
@@ -19917,7 +19957,25 @@
         "claim_limit": "Compare the same LNA model before/after representation change; working aliases do not authorize canonicalization or chemical relabelling."
       }
     ],
-    "chemistry_extension_reference": "docs/topostitch.md#chemistry-extensions-hg-and-lna-planned"
+    "chemistry_extension_reference": "docs/topostitch.md#chemistry-extensions-hg-and-lna-planned",
+    "pre_bend_three_bp_challenge": {
+      "status": "PLANNED_NOT_RUN",
+      "requested": "2026-12-07",
+      "trigger": "Successful connected bend recovery and existing B11 mixed-image complete-chemistry/restart qualification",
+      "scope": "Re-image declared three-base-pair blocks without changing the physical periodic model; sequence permutation is a separate experiment.",
+      "preserve": [
+        "Whole residues on both paired strands",
+        "Physical strand identity, sequence, real nicks and connection/restraint images",
+        "Occupancies, total ADPs, scattering inventory, original observations and Free-R membership",
+        "Matched bend/recovery budget and source geometry"
+      ],
+      "acceptance": [
+        "Verify identical physical crystal orbit before bending.",
+        "Map both returns to one canonical frame and compare bend, connectivity, chemistry and data agreement.",
+        "Retain failures and ambiguity; no silent canonical repair or evidence-free adoption."
+      ],
+      "reference": "docs/topostitch.md#maximally-fragmented-asu-refinement-stress-test-planned"
+    }
   },
   "independent_leg_assembly_plan": {
     "status": "QUEUED_NOT_IMPLEMENTED",
