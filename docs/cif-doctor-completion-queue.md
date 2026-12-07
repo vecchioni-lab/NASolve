@@ -1924,6 +1924,17 @@ counts each requested pair distance once. Exact atoms, original requests,
 dictionaries and both written formats are bound in
 `NASolve:branch-artifacts/cedar/2026-12-07-native-base-pairs/connection-labels/readback.json`.
 
+Phenix reopened both returned formats with the original restraint file,
+dictionaries and observations in two zero-cycle Cedar preparations.
+All 1,015 bond and 1,578 angle definitions matched the first cycle’s final
+GEO by atoms, origin, target, width and weight at printed precision.
+All 57 relative-plane definitions matched by atoms and native parameters.
+The duplicate PDB rows produced one explicit distance restraint per requested
+contact on re-entry. A first staging attempt found two paths for the same
+observations. Rebinding the data-manager path to the verified original MTZ
+resolved the ambiguity. Both outcomes and the relocation readback are under
+`NASolve:branch-artifacts/cedar/2026-12-07-native-base-pairs/connection-labels/manifest.json`.
+
 Rwork/Rfree went from 0.2579/0.2552 to 0.2302/0.2335. All 38 backbone links,
 all 23 monitored modified-site stereocentres, the sulfur hand and the original
 125 test reflections used in refinement survived. UY1 O2···AS N6 finished at
