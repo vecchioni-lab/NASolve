@@ -292,7 +292,8 @@
         "W430 qualifies repeated atomic accepted-state retention with eight controls and three actual native advances under original caps. Target decreases 3.05, but small net movement and reversing gradients expose slow zigzagging; chemical strain and ordinary adoption remain open.",
         "W431 observes the complete first native request from W430 saved forces and distinguishes it from an externally shortened point. Both fit original caps, but native line-search history cannot silently follow substituted coordinates; no candidate was scored.",
         "W432 closes malformed-return retention in the versioned private atomic consumer. Ten tests/14 malformed subcases pass; old/new results exactly reproduce twelve saved W430 callbacks. No native rerun or change to scientific results.",
-        "W433 binds a complete actual native failed request to its receipt and qualifies a separate shorter analytic step after native return. W434 then uses the unchanged native caller for five molecular advances: target\u22127.66, all original caps/derivative checks intact, but residual donor/sugar strain and iteration limitation remain."
+        "W433 binds a complete actual native failed request to its receipt and qualifies a separate shorter analytic step after native return. W434 then uses the unchanged native caller for five molecular advances: target\u22127.66, all original caps/derivative checks intact, but residual donor/sugar strain and iteration limitation remain.",
+        "W435\u2013W437 establish one finite local chemical repair route under original bounds. A0.94-degree donor-angle improvement lowers full/written native targets; the larger uphill point remains refused. Current-length tangency is diagnostic only; residual strain and ordinary diffraction/adoption gates remain."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -301,7 +302,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "Use W434 saved endpoint and existing chemical-direction/reference owners to identify one specific residual strain and a bounded recovery/stop question. Native line-search ownership is qualified; no competing optimizer needed. Any longer run must preserve original caps, capture actual failed requests separately and retain exact accepted state. Do not infer anchor limitation, widen masks or claim density support from an iteration-limited global target decrease.",
+      "next_action": "Use W437 as a finite local-route control, not a reason to repeat the same probes. Before repeated directed repair, qualify the chemical objective and any justified coupled context; do not preserve already strained lengths as production targets. Keep original caps, actual native request/accepted-state ownership, finite chemistry and separate density/matched-refinement assessment. Central nick and ordinary adoption remain unresolved.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -501,14 +502,17 @@
         "E_NATIVE_ATOMIC_REQUEST_BOUNDARY",
         "E_ATOMIC_INCOMPLETE_SCORE_RETENTION",
         "E_NATIVE_FAILED_REQUEST_CAPTURE",
-        "E_OUTER_NATIVE_RECOVERY_OBSERVER"
+        "E_OUTER_NATIVE_RECOVERY_OBSERVER",
+        "E_OUTER_CHEMICAL_TANGENT",
+        "E_OUTER_DIRECTED_STEP_REFUSAL",
+        "E_OUTER_DIRECTED_STEP_ACCEPTED"
       ],
       "last_audit": {
         "date": "2026-12-07",
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
-        "human_update": 434,
+        "human_update": 437,
         "reviewer": "Linden",
-        "scope": "W433 analytic capture/phase boundary and W434 actual native five-step continuation; no hard molecular refusal"
+        "scope": "Existing chemical direction at W434 endpoint; larger actual refusal and smaller actual native/angle improvement"
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -15880,6 +15884,111 @@
           "size": 74
         }
       ]
+    },
+    "E_OUTER_CHEMICAL_TANGENT": {
+      "kind": "Find a finite chemically directed local route",
+      "date": "2026-12-07",
+      "human_update": 435,
+      "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
+      "reference": "docs/topostitch-periodic.md#w435--test-a-chemically-directed-route-at-the-actual-endpoint",
+      "result": "Existing derivative owner gives a28-rank bond/other-angle diagnostic tangent and38 directions. Independently checked finite probes improve strained donor angle under original caps; unscored.",
+      "limitation": "First-order preservation includes already strained lengths, not production restraints or native decrease.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w435-donor-angle-direction/criteria.json",
+          "sha256": "60024e91f855bec8294285ee1c93de5248459daef6d8184c67e23188b08e49e8",
+          "size": 3742
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w435-donor-angle-direction/analysis.json",
+          "sha256": "65175aeb95c9ca36fc9e8a565d671cafaa08787faf6a7c2306a3071d2a97e0df",
+          "size": 33193
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w435-donor-angle-direction/summary.json",
+          "sha256": "47322933bb0e90b1f908a2a9341b12ec91be872bde3fdbe18fd2a39a24338b5f",
+          "size": 3026
+        }
+      ]
+    },
+    "E_OUTER_DIRECTED_STEP_REFUSAL": {
+      "kind": "Retain the larger chemical step refusal",
+      "date": "2026-12-07",
+      "human_update": 436,
+      "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
+      "reference": "docs/topostitch-periodic.md#w436--preserve-the-larger-directed-points-measured-refusal",
+      "result": "Collective0.05 A point improves donor angle2.35 degrees but actual native target rises4.3776 against predicted decrease3.3848; sufficient-decrease refusal preserved.",
+      "limitation": "No accepted/exported candidate or final/written audit; not proof of unusable construction for later anchored refinement.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w436-directed-chemical-step/scope.json",
+          "sha256": "05d613e2d20355b1c00c984525ad6812ce557a00a8c8de990e1332bc537c2ce0",
+          "size": 10435
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w436-directed-chemical-step/native-result.json",
+          "sha256": "043788ee53f6dc2274cc4763107399c055e3d546748dcc146fc2a2edaccf3704",
+          "size": 425272
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w436-directed-chemical-step/review.json",
+          "sha256": "1d57c752f4d3e40eca70d970d36c939fdf25025783613d585574a48665cc8a14",
+          "size": 1429
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w436-directed-chemical-step/stopped.json",
+          "sha256": "7ea003bf5d901d5b9b959a0c8c1017177688e4826aef7967e46f014fe89b254a",
+          "size": 73
+        }
+      ]
+    },
+    "E_OUTER_DIRECTED_STEP_ACCEPTED": {
+      "kind": "Score a smaller angle-improving native step",
+      "date": "2026-12-07",
+      "human_update": 437,
+      "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
+      "reference": "docs/topostitch-periodic.md#w437--a-smaller-directed-point-improves-the-angle-and-actual-native-target",
+      "result": "Collective0.02 A point improves donor angle127.41 to126.47 degrees with actual target\u22120.10005, written\u22120.21776. All derivative, identity, hand and original-cap checks pass.",
+      "limitation": "One local step with residual strain; no production preservation of current lengths, convergence, density, central-nick or ordinary adoption.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w437-smaller-directed-step/scope.json",
+          "sha256": "60036dbb5fa2f69a84e14352abb340848e82b51674755e6e9a13ffba5ded26d6",
+          "size": 10248
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w437-smaller-directed-step/native-result.json",
+          "sha256": "5dfbed37de5359f40e32f3c208087fc723f7e15cea2ef6d36e0dc5a08c399139",
+          "size": 628196
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w437-smaller-directed-step/review.json",
+          "sha256": "7e699c3a7b5ff3afc8f12151c764e005c480b85b7158f7cd11da752156555862",
+          "size": 45722
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w437-smaller-directed-step/outer-geometry-candidate.pdb",
+          "sha256": "a147cdf87a41225b3e1c5929bdcf80a0ba9ae0cb06a440da1404147d4502912f",
+          "size": 69631
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w437-smaller-directed-step/stopped.json",
+          "sha256": "79f7dba18facb5ca0411fb0361ffa60da8045a66b64303b5664f11cde0b97c8d",
+          "size": 74
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -16168,8 +16277,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 434,
-    "next": 435,
+    "current": 437,
+    "next": 438,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -18581,6 +18690,24 @@
       {
         "number": 434,
         "title": "Observe five further advances under the existing native owner",
+        "state": "RECORDED",
+        "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
+      },
+      {
+        "number": 435,
+        "title": "Find a finite chemically directed local route",
+        "state": "RECORDED",
+        "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
+      },
+      {
+        "number": 436,
+        "title": "Retain the larger chemical step refusal",
+        "state": "RECORDED",
+        "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
+      },
+      {
+        "number": 437,
+        "title": "Score a smaller angle-improving native step",
         "state": "RECORDED",
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
       }

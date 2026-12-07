@@ -24991,3 +24991,107 @@ Offline Chrome checks figure, model links and narrow layout. Public runtime
 267a246d, no schema/dependency/installation changes. Focused roadmap validation
 only; last full-tested Willow remains 42a0d43f. S04–S06 remain partial; density,
 diffraction, central-nick assignment and ordinary adoption remain open.
+
+
+## W435 — test a chemically directed route at the actual endpoint
+
+**7 December 2026; saved-coordinate and saved-force diagnostic.** W434 lowers
+the total geometry target but leaves D108 C4′–C3′–O3′ strained. Review W402/W424's
+existing analytic calculus and W404's distinction between native restraints,
+population references and refinability before adding a new motion engine.
+Reusing the pinned W335/W402 derivative helper at W434's actual full-precision
+endpoint, preserve current ordinary/image bond lengths and the other donor angle
+to first order. This is a diagnostic subset, not a new chemical restraint policy;
+some preserved lengths are already strained.
+
+The **27 bond rows plus one angle row** give rank 28 and 38 available directions,
+stable at the two declared rank tolerances. All 66 derivative columns agree with
+independent coordinate differences. The legacy `bond_rows` output key counts all
+28 constraint rows in this adaptation; it is not a count of 28 bonds. Combine
+unit projected native descent with unit projected correction of the strained
+angle, using the existing equal-weight construction. Predicted slopes are
+−67.70 native target units and −47.04° angle change per collective Cartesian Å.
+Only mobile forces are available; held-base reaction forces are not measured.
+The gradient remainder includes torsions, chirality, planes and nonbonded terms,
+not a separately measured packing force.
+
+Three predeclared arithmetic probes, collective 0.005/0.02/0.05 Å, preserve held
+sites, 126 signs and both original caps. At 0.05 Å the strained angle changes
+127.41→125.06°, other donor 110.55→110.52°, maximum bond drift 0.000586 Å. At 0.02 Å,
+the changes are 127.41→126.47°, 110.55→110.55°, maximum bond drift 0.000094 Å. These
+are **unscored** probes, not exported models or established native decreases.
+The useful next question is one actual finite score, not whether the infinitesimal
+calculus alone proves chemical recovery or the need for density.
+
+Evidence: `NASolve:branch-artifacts/willow/w435-donor-angle-direction/`, frozen
+criteria, pinned derivative owner, full analysis and summary. A relative `runpy`
+invocation failed during preparation before criteria were written; the same
+method ran with an absolute script path. No method, scientific input or native
+score changed to resolve that invocation issue.
+
+## W436 — preserve the larger directed point's measured refusal
+
+**7 December 2026; one exact point from the W434 start.** The existing W428
+receiver scores the predeclared collective 0.05 Å W435 probe (maximum atom move
+0.02665 Å), with the same native terms and original 2 Å/20 Å caps. Predicted target
+change is −3.3848; actual change is **+4.3776**. Initial derivatives and exact score
+replays pass, but the point fails the declared sufficient-decrease rule. It is
+not adopted or exported as a candidate PDB; final/written derivative audits are
+correctly absent. The actual scored coordinates remain in the native record.
+
+The angle improvement is real even though the step is numerically refused. This
+is not proof that the construction is unusable for anchored, data-supported
+refinement. It also does not justify silently changing the receiver's policy.
+The native process finishes/stops with 273 counted objective calls and restored
+state/hooks. Evidence: `NASolve:branch-artifacts/willow/w436-directed-chemical-step/`.
+No trajectory, extra point or automatic backtracking occurs in this experiment.
+
+## W437 — a smaller directed point improves the angle and actual native target
+
+**7 December 2026; one separately declared medium probe, then stop.** Score the
+already-declared W435 collective 0.02 Å point from the identical W434 coordinates,
+target and ordered gradient; retain W436 unchanged. Maximum atom motion is
+**0.01066 Å**. Actual native target change **−0.10005** passes sufficient decrease
+against prediction −1.35390. The separately rounded PDB also decreases the target,
+by 0.21776. Initial, full-precision and written derivative audits pass; source,
+native state and hooks restore. 805 counted objective calls, 3.57 seconds, one CPU,
+owned process stopped; setup/restoration probes are additional.
+
+| Full-precision local geometry | W434 start | Accepted directed point |
+| --- | ---: | ---: |
+| Strained D108 C4′–C3′–O3′, ° | 127.4107 | 126.4699 |
+| Other donor O3′–C3′–C2′, ° | 110.5529 | 110.5478 |
+| Outer image O3′–P, Å | 1.64104 | 1.64110 |
+| C209 O5′–C5′, Å | 1.58366 | 1.58366 |
+| D108 C1′–N1, Å | 1.51663 | 1.51663 |
+
+The **0.94°** strained-angle improvement is a finite local result. Some image
+phosphate angles change as strain is shared; one changes 126.02→126.72°. All six
+exterior links are measured, the four held ones unchanged. All 833 held sites,
+126 sugar signs and 855 atom identities/thermal metadata survive. Finite applicable
+bond/angle measurements and positive bond lengths pass. Original displacement
+maxima are 1.92145 / 19.139 Å, not reanchored at W434. The accepted PDB remains an
+unselected experimental review model. Substantial sugar-angle and attachment
+strain persists; this is not a converged/healthy endpoint.
+
+**Decision / next gate:** existing local chemical-motion owners admit a real
+finite repair direction here. Missing density has not been established as the
+reason this angle cannot move. Density and matched refinement are still required
+to judge the correct crystal-wide bend. Before repeated directed repair, qualify
+a specific chemical objective and whether strain should be shared with a
+justified coupled context. Do not turn preservation of already strained lengths
+into production restraints, infer held-anchor obstruction from finite-iteration
+results, widen original limits silently or equate target decrease with adoption.
+A longer native run is not required to repeat the answered local-route question.
+
+Evidence: `NASolve:branch-artifacts/willow/w437-smaller-directed-step/`, with the
+same-start comparison, both actual scored points, full/written checks, candidate
+and stopped process. Illustrated summary/editable SVG:
+`ScienceCheckouts:Linden/2026-12-07-bounded-recovery/directed-repair.html`.
+The larger refusal and earlier molecular context remain linked. The report is
+visually inspected and checked offline in Chrome. Public runtime remains 267a246d;
+no API/schema/dependency or ordinary-refinement change. Generated science and
+private runners remain local. Eight roadmap tests, 16-job synchronization and
+whitespace checks cover documentation; no full-suite/install repeat. Last full-
+tested Willow remains 42a0d43f. S04–S06 remain partial; central-nick, diffraction
+and ordinary adoption gates remain open.

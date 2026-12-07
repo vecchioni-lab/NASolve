@@ -18,10 +18,10 @@ refinement child; protected-cut defaults and missing clearance policy are explic
 
 ## What's current?
 
-- **W434 native local recovery:** five accepted advances lower the native target
-  under original caps; residual donor/sugar strain remains. W433 separately
-  qualifies complete failed-request capture on an analytic caller control.
-  [Measured result, model and next gate](topostitch-periodic.md#w434--let-the-existing-native-line-search-own-five-further-advances).
+- **W437 local chemical repair:** a finite directed point improves the strained
+  donor angle by 0.94° and lowers the full/written native targets under original
+  bounds. The larger refusal and residual strain remain explicit.
+  [Measured comparison and model](topostitch-periodic.md#w437--a-smaller-directed-point-improves-the-angle-and-actual-native-target).
 
 - **W419 working-data comparison:** the reference-guided 3GBI bend gains modest
   signal over a global rigid overlay, with identical atoms and working observations.

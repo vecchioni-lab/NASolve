@@ -61,19 +61,18 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W434 — the existing native caller makes five further bounded advances.**
-Target decreases 7.66; outer link remains 1.641 Å. All original caps, 833 held
-sites, 126 sugar signs and full/written derivative audits survive. Both donor
-angles and one attachment worsen slightly; stop is the five-iteration budget,
-not convergence. All nine scored returns retain their native accepted/unaccepted
-roles. No native job remains. [Result, model and limits](topostitch-periodic.md#w434--let-the-existing-native-line-search-own-five-further-advances).
-W433 separately qualifies full failed-request capture and a shorter receiving
-step after native return on an analytic control. No molecular hard refusal
-occurred in W434. W432 retains accepted states after incomplete responses.
-Next use the saved endpoint and existing chemical-direction owners to identify
-one specific remaining strain and a discriminating bounded recovery question.
-No public API/runtime change, ordinary adoption, wider allowance or density claim.
-Runtime remains 267a246d; S04–S06 stay partial.
+**W437 — a finite chemically directed step improves the strained donor angle.**
+The existing calculus gives 127.41→126.47° while the other donor angle stays nearly
+fixed and the outer link stays 1.641 Å. Actual full/written targets decrease;
+all derivative audits, held sites, sugar signs and original caps pass. The larger
+angle-improving but uphill point remains refused. Residual strain persists.
+[Measured comparison, model and next gate](topostitch-periodic.md#w437--a-smaller-directed-point-improves-the-angle-and-actual-native-target).
+W434's five native advances and W430–433's receiving/history controls remain
+preserved. All owned native jobs stopped. Next qualify the chemical objective
+and any coupled context before repeated directed repair; current-length tangency
+is a diagnostic, not production restraints. Density/matched refinement remains
+needed for the crystal-wide bend. No public runtime/API change or adoption.
+Runtime 267a246d; S04–S06 partial; central nick and ordinary-parent gates open.
 
 **W419 — a matched fixed-pose comparison now supports the bent seed.**
 Using identical 855-atom inventories and 1,412 working amplitudes, the W418 bend

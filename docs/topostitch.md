@@ -921,13 +921,14 @@ usable parent, noisy/misleading density, a tempting low-R broken model, explicit
 opt-out, and interrupted/resumed bounded trials. W418/W419 supply a reference-
 guided construction/work-signal control, not this MR-driven inference proof.
 
-**Current experimental boundary (W421–W434):** the existing native recovery
-caller makes five further accepted moves under the original bounds, preserving
-the explicit outer connection and held context. The [measured comparison](topostitch-periodic.md#w434--let-the-existing-native-line-search-own-five-further-advances)
-retains all scored trials and derivative checks; donor/sugar strain remains.
-Private controls retain accepted states after malformed responses and bind a
-failed native request before a separate shorter-step phase. Molecular fallback,
-convergence, density-directed routing and ordinary adoption remain unproven.
+**Current experimental boundary (W421–W437):** after bounded native recovery,
+the existing chemical-motion calculus supplies a finite step that improves a
+strained donor angle while lowering the full/written native targets. The
+[directed-step comparison](topostitch-periodic.md#w437--a-smaller-directed-point-improves-the-angle-and-actual-native-target)
+retains the larger refusal, original bounds and residual strain. Current-length
+tangency is diagnostic, not production restraints. Repeated chemical recovery,
+density-directed routing, central-nick assignment and ordinary adoption remain
+open; private receiving/history controls do not bypass these scientific gates.
 
 ## Four layers of representation
 

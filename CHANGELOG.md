@@ -16,7 +16,9 @@ repository history.
   last accepted state after malformed score responses, with exact saved-result
   replay. A separate analytic control binds complete failed native requests;
   five actual native advances then preserve the outer link and original bounds,
-  with residual sugar strain explicit. Public refinement and installation are unchanged.
+  with residual sugar strain explicit. A separately scored chemical direction
+  improves the donor angle by 0.94 degrees while lowering full/written targets;
+  the larger refusal remains. Public refinement and installation are unchanged.
 
 - Willow records a predeclared half-step that achieves measured native decrease
   after the larger step was refused. Original limits, derivative audits, residual
