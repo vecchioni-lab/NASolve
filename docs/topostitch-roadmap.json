@@ -17019,7 +17019,7 @@
           }
         },
         "retrospective_curvature_location_control": {
-          "status": "OWNER_REPORTED_RECEIPT_POINTER_PENDING",
+          "status": "OWNER_RECEIPTS_VERIFIED_READ_ONLY",
           "date": "2026-12-07",
           "owner": "Rowan/Birch; Willow queue cross-reference only",
           "reference": "docs/topostitch.md#retrospective-curvature-location-control",
@@ -17064,7 +17064,31 @@
           "interpretation": "A central fit or improved whole-shape agreement can coexist with misplaced flanks and poorer crystal placement. Contact closure alone must not choose where to spend curvature.",
           "acceptance_scope": "Compare window location, flanking trajectory, actual crystal-image contacts, working-data/density evidence and matched recovery. Deposited measurements are retrospective observations, never fitted target coordinates or replacement ideal contact restraints.",
           "new_runtime_authority": false,
-          "new_experiment": false
+          "new_experiment": false,
+          "receipt_verification": {
+            "scope": "Willow verified the four receipt hashes and read the saved measurements; no coordinate analysis, factor calculation or native experiment was repeated.",
+            "anchor": "NASolve",
+            "files": [
+              {
+                "path": "branch-artifacts/birch/2026-12-07-3t18-junction/retrospective/comparison.json",
+                "sha256": "77b9e828427062d2575d510b6ad474c08f991de161b9146e1a5d6785bd3a7ebe"
+              },
+              {
+                "path": "branch-artifacts/birch/2026-12-07-3t18-junction/retrospective/cold-readback.json",
+                "sha256": "905d4fc4474d2ef0962d196d11385a90ca457c95f880917ab133f8dcdc26dfd3"
+              },
+              {
+                "path": "branch-artifacts/birch/2026-12-07-3t18-junction/retrospective/experimental-trace.json",
+                "sha256": "eef1a35a980ecc4cb67d4c0f6b090f2957142f2eed204d389e3d8f30b8382466"
+              },
+              {
+                "path": "branch-artifacts/birch/2026-12-07-3t18-junction/retrospective/forward-freeze.json",
+                "sha256": "c5a82258ecfaeddbd0a734b8fc8110571e4438bedfc4b59c09f2b3f802842258"
+              }
+            ],
+            "forward_manifest_entries": 17,
+            "illustrated_owner_report": "ScienceCheckouts:Rowan/2026-12-07_3t18-junction/index.html"
+          }
         }
       }
     },

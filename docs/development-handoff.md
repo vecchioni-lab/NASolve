@@ -88,8 +88,9 @@ before coupled recovery. Rowan owns the distinct sticky-duplex/azimuth control
 and ranked seam reader. His later retrospective 8SJS comparison is queued under
 [B06 curvature location](topostitch.md#retrospective-curvature-location-control):
 contact closure can improve while curvature is spent in the wrong region and
-crystal placement worsens. Source receipt pointer remains pending; no new fit or
-target-specific rule. Willow is parked after W465; no further native or path
+crystal placement worsens. Four owner receipt hashes and their saved measurements
+are verified and linked in B06, including the 17-entry forward freeze; this was
+read-only verification, with no repeated coordinate analysis or target-specific rule. Willow is parked after W465; no further native or path
 job is running. Source limits and failed comparisons remain unchanged. The user
 window ends 23:00 Europe/London on 7 December.
 

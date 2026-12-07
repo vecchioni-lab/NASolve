@@ -2293,9 +2293,19 @@ support and matched recovery together. Watson–Crick closure alone must not pic
 the bend location or override contradictory density/placement evidence. Retain
 localized and distributed alternatives and the option to leave the result
 unresolved. Do not hard-code this entry's bend angle, window or contact values.
-Rowan owns the source-bound comparison and overlays; these numbers are attributed
-to that handoff, with the durable receipt pointer and independent Willow readback
-pending. This note adds no fit, experiment, runtime rule or milestone closure.
+Rowan owns the source-bound comparison and overlays. Willow verified the hashes
+and read the saved measurements in
+`NASolve:branch-artifacts/birch/2026-12-07-3t18-junction/retrospective/`:
+`comparison.json` (77b9e828…), `cold-readback.json` (905d4fc4…),
+`experimental-trace.json` (eef1a35a…) and the 17-entry `forward-freeze.json`
+(c5a82258…). Full hashes and anchored paths are retained in B06's
+`retrospective_curvature_location_control.receipt_verification`. The trace
+contains 186 physical sites and 179 links; its five sticky distances agree with
+the range above. The comparison and trace bind the same forward freeze.
+This is receipt/content verification, not an independent rerun of Rowan's
+coordinate analysis. The owner report is
+`ScienceCheckouts:Rowan/2026-12-07_3t18-junction/index.html`.
+This note adds no fit, experiment, runtime rule or milestone closure.
 
 
 
