@@ -26,6 +26,9 @@ repository history.
   A subsequent finite local direction improves contact reach and opens the
   competing approach without another close pair, while retaining its small
   backbone-strain cost and the unresolved complete-path requirement.
+  A bounded continuation preserves six advances and all failed requests when
+  a second neighbouring contact reaches its diagnostic guard; the exact and
+  written states remain distinct and unselected.
 
 - Willow adds opt-in enumeration of eligible paired interior bend windows.
   Each immutable plan separates movable pairs from both fixed flanks, retaining

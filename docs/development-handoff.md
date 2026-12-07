@@ -74,17 +74,20 @@ All nearby crystal images and independent Gemmi factors are checked. Frozen-scal
 LS improves while normalized all-workCC worsens; all 143 original test indices
 remain withheld. [Methods, costs and exact evidence](topostitch-periodic.md#w462w463--terminal-reach-and-neighbour-packing).
 
-**W464 adds one local direction witness:** a 0.25° parameter step shortens all
-five sticky distances, opens the competing separation to 1.669 Å and improves
-both plane angles, without another close contact. Bond strain slightly worsens;
-no complete-path or recovery claim follows. [Exact finite check](topostitch-periodic.md#w464--a-local-approach-that-opens-the-competing-contact).
+**W464–W465 — a better local direction, then a second neighbour.** One finite
+step shows that five sticky distances and both planes can improve while the
+first collision opens. A conservative bounded continuation makes six advances,
+then stops as OP1 approaches the neighbour's O4′. Keep all twelve requests and
+exact accepted `request_006`; the PDB's tiny rounding-induced diagnostic guard
+failure is explicit. This is a limit of that path and constraint set, not general
+impossibility or evidence that all bends need a larger mask. [Specific stop](topostitch-periodic.md#w465--safeguarded-approach-and-a-second-neighbour).
 
-**Next:** coupled movement/recovery must carry the actual neighbouring backbone,
-base orientation, physical graph and original limits. A source-bound local
-feasibility check can distinguish approach direction from missing motion freedoms;
-no new sweep or isolated recovery that omits the collision. Rowan owns coherent
-placement/orient-then-trim and the ranked seam reader. Willow owns this terminal
-context and its graphics. The user window ends 23:00 Europe/London on 7 December.
+**Next:** name the neighbour atoms that remain and those a chemically declared
+short-overhang rebuild would replace, together with the actual physical links,
+before coupled recovery. Rowan owns the distinct sticky-duplex/azimuth control
+and ranked seam reader. Willow is parked after W465; no further native or path
+job is running. Source limits and failed comparisons remain unchanged. The user
+window ends 23:00 Europe/London on 7 December.
 
 Illustrated handoffs: `ScienceCheckouts:Linden/2026-12-07-3t18-terminal-bend/index.html`
 and the retained `ScienceCheckouts:Linden/2026-12-07-3t18-design-search/index.html`.

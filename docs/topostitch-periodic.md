@@ -26565,3 +26565,63 @@ with a predeclared short path that monitors all competing neighbours and retains
 failed steps, rather than extrapolating this local result into closure.
 
 W464 documentation checks: roadmap synchronization passes16 jobs; the same focused roadmap command recorded under W463 gives8 passed in0.08 s; `git diff --check` passes. Native and full regression suites are not rerun for this private geometry/documentation result.
+
+<a id="w465--safeguarded-approach-and-a-second-neighbour"></a>
+## W465 — safeguarded approach and a second neighbour
+
+**2026-12-07; code `ce5a3a7a` (full revision in the environment receipt).**
+One bounded continuation asks whether W464's local improvements persist without
+increasing the worst backbone-length departure from the original source.
+This is explicitly a conservative diagnostic subset, not a newly proposed
+chemical tolerance or a requirement for accepting all bend seeds.
+
+The starting point is the exact quarter-frame state. The four angular controls,
+original ±30° component bounds, 20 Å atom cap, five sticky partners and crystal
+images are unchanged. The plan permits at most 32 accepted steps, with parameter
+norms 0.25°, 0.125°, 0.0625°, 0.03125° and 0.015625° tried in that order.
+Each local solve shortens all five long sticky distances, opens existing close
+external pairs and keeps the two plane angles nonworsening. A finite trial must
+retain all held coordinates, the original worst-source-bond departure ceiling,
+and introduce no new external pair below the descriptive 2.2 Å cutoff. No
+working-data score chooses the steps. The complete external-image arithmetic
+reuses Birch's bounded image enumeration, is checked against the saved quarter
+state and independently replayed by its original reader at the returned state.
+
+Six advances pass; twelve finite requests are preserved, including refusals.
+The five sticky distances shorten by 0.012–0.075 Å from the exact quarter state.
+OP1···image C4′ opens from 1.6496 to 1.6592 Å and the two plane angles change
+55.88°/65.45°→54.09°/63.69°. The 179 written link lengths span 1.365–1.832 Å,
+with all six crossover readbacks and expanded sugar signs retained. This remains
+a strained, partly connected proposal—not a recovered model.
+
+**Specific stop.** Every final attempted step brings A13:DC OP1 toward the
+neighbouring C2:DG O4′, creating a second close pair and its reciprocal. The
+smallest refused distance is 2.199397 Å. The largest attempt also exceeds the
+source-strain guard; the smaller four do not. Thus this path stops at the new
+neighbour guard, not simply at the first collision or the link-strain ceiling.
+The near-threshold value is an operational stop, not evidence of a sharp physical
+barrier. It proves neither that all paths in these controls fail nor that a
+backbone release is universally necessary. Rowan separately owns reconstruction
+of the short sticky duplex and its replaceable atoms; those are different models.
+
+The exact accepted state remains `request_006` in `finite-requests.npz`, bound
+to the source atom order and stored parameters. PDB rounding adds only
+0.000034 Å beyond the exact diagnostic source-strain inequality; the written
+check is explicitly false and the cap is not widened. This negligible physical
+change still matters to honest software-state reporting. Written output remains
+unselected. Independent Gemmi factors and the original complete-neighbour reader
+agree with the retained coordinates. All-work fixed-source LS changes
+0.353164→0.352697 from the quarter state, while normalized CC changes
+0.240577→0.238493. These tiny, mixed changes do not support structure adoption.
+All 143 original flag-zero indices stay withheld. No native refinement runs.
+
+Evidence: `NASolve:branch-artifacts/willow/w465-safeguarded-terminal-path/manifest.json`,
+SHA256 `e2401ac6b2a33a94a945c6caa72df17bfd99268c121319601168888509888381`,
+binds twelve scientific files including every full-precision finite request,
+the last accepted state, exact and written scores, final refusal and methods.
+The prior W462/W463 transparent illustrated checkout stays unchanged. The
+next receiving question must name the neighbour atoms that stay, those that a
+chemically declared overhang rebuild replaces, and the actual physical links.
+Do not continue this path by silently changing its contact threshold, mask or cap.
+
+W465 documentation validation: roadmap synchronization passes 16 jobs; the focused roadmap command above gives 8 passed in 0.09 s and `git diff --check` passes. No full-suite or native-refinement rerun was needed. Last full-tested Willow revision remains recorded in the current handoff.
