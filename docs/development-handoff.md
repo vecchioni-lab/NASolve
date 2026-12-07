@@ -61,40 +61,26 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W448 — fixed working-data map inspection qualified.**
-Three unweighted Fo−Fc maps bind exact generating models and all 1,412 working
-indices, excluding all 87 original test indices. In the same starting map, 9/10
-control and 8/10 late-profile mobile phosphate centers become less negative;
-four held sites stay unchanged. All fourteen sites are shown, with independent
-Fourier sampling and unchanged prior evidence. Broad negative density is not a
-calibrated repair trigger: fixed scattering/no solvent and model phases remain.
-[Methods, all-site atlas and limits](topostitch-periodic.md#w448--inspect-all-phosphates-in-one-work-only-map).
-No refinement or automatic adoption. The exact-label refusal and independent
-grid incompatibility are retained; written-map readback now passes. The next
-gate remains a shared receiver/ordinary lineage and calibrated local context.
+**W449 — condition maps before choosing where to bend.**
+At the exact W448 source, native overall scaling changes 11/14 phosphate
+residual signs and 12 site ranks without moving any atom or changing atomic
+ADPs/occupancies. Work LS falls 0.19226→0.07435; this is a scale gain, not
+coordinate recovery. The exact tensor, common/own sigma, protected data and
+restored native state pass independent replay. [Figure and evidence](topostitch-periodic.md#w449--condition-the-map-before-interpreting-red-phosphates).
+Next: apply that one frozen source scale to the two saved profile returns using
+their existing factors, before another trajectory. No red-density trigger or
+ordinary adoption is qualified. All owned jobs are stopped; runtime267a246d and
+last full-tested Willow42a0d43f remain unchanged.
 
-**W446–W447 — working diffraction participates in bend recovery.**
-The same staged late profile gains working agreement with the fixed data term,
-with a measured chemical cost. The other W442 sibling now receives the identical
-treatment; the first return stays frozen. Final observed ordering: native least squares: control, then late profile; shell-normalised CC: late profile, then control; four-scale residual: control, then late profile.
-[Matched work/geometry control](topostitch-periodic.md#w446--let-working-diffraction-guide-flexible-recovery)
-· [Two-profile comparison and models](topostitch-periodic.md#w447--compare-starting-profiles-after-identical-work-coupled-recovery).
-The ten interior C1′ positions are 0.121 Å RMS apart at the starts and 0.112 Å
-at return, with no fitting; all 650 held coordinates agree exactly.
-Both original profiles, full/written states, source identities and residual pair/
-sugar strain remain visible. These are shared-work search results, not Rfree,
-convergence, a calibrated weight or ordinary adoption. All owned jobs are stopped.
-Next: the shared data receiver, ordinary REVIEW lineage and qualified work-map
-provenance; no further trajectory or weight search. Runtime267a246d, last full-
-tested Willow42a0d43f. No public runtime/API change or repeated full suite.
-
-**W443 — next receiver boundary identified; no extra native trial.**
-The generic driver supports the required variables, but the registered phosphate
-and counted-native scopes do not yet establish this 205-mobile/650-held contract.
-Existing saved display maps include test coefficients; they cannot silently
-become the working-data objective. Rowan has the ten-source audit and exact
-input requirements for a shared receiving decision. [Boundary and next intake](topostitch-periodic.md#w443--identify-the-data-coupled-receiver-before-expanding-motion).
-No public API expansion, new map/force implementation or model modification.
+**W446–W448 — working-data recovery and fixed-map inspection remain qualified.**
+Both profiles retain their component scores, chemical costs and original masks;
+ten interior C1′ sites differ by only 0.112 Å RMS after recovery. The work metrics
+do not nominate one clear winner. W448 supplies exact work-only unweighted maps
+and all fourteen phosphate readbacks, not an ordinary mFo−DFc map or detector.
+[Matched recovery](topostitch-periodic.md#w447--compare-starting-profiles-after-identical-work-coupled-recovery)
+· [All-site atlas](topostitch-periodic.md#w448--inspect-all-phosphates-in-one-work-only-map).
+W443's shared receiver/ordinary REVIEW-parent boundary remains open; older
+Free-inclusive display maps cannot silently become search data.
 
 **W441–W442 — mobile bases smooth the bend but expose a data tradeoff.**
 The two W440 siblings now recover with 205 interior atoms mobile and 650 held,

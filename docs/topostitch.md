@@ -1567,6 +1567,14 @@ its [map interpretation notes](https://phenix-online.org/phenixwebsite_static/ma
 distinguish coordinate and electron-count explanations for difference features.
 Those capabilities require native qualification before integration here.
 
+The [W449 same-pose control](topostitch-periodic.md#w449--condition-the-map-before-interpreting-red-phosphates)
+now shows why conditioning belongs before a density-driven proposal: overall
+scaling alone changes eleven of fourteen phosphate residual signs in the current
+reference-guided bend, with all atoms and atomic ADPs fixed. Preserve the exact
+scale tensor, source phases, observations and common/own sigma when comparing
+maps. This does not nominate an anisotropic scale default or a repaired model;
+W157/W159/W160 retain the earlier scaling, position/B and normalization controls.
+
 Schedule the first density feature as a **read-only S06 diagnostic**, then expose
 its evidence in S07/campaign review; direct density-guided motion follows later.
 Look for sustained negative difference-density patches along sugar-phosphate

@@ -25715,3 +25715,74 @@ S04/S06 remain partial. Next: shared work-data/map receiving, ordinary REVIEW
 lineage and local-density calibration before automatic window/routing decisions.
 No public runtime/API/schema change; runtime267a246d and last full-tested
 Willow42a0d43f remain unchanged. Validation: `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -m pytest -q tests/test_topostitch_roadmap.py` — **8 passed** (sandbox cache-write warning only); `python scripts/audit_topostitch_roadmap.py --check` — **16 jobs synchronized**; `git diff --check` passes. No full-suite or installation rerun.
+
+
+## W449 — condition the map before interpreting red phosphates
+
+**7 December 2026; a fixed-pose scale control.** Prior review found W157/W159's
+separation of scaling and coordinate recovery and W160's position/B ambiguity
+and zero-residual sigma problem. Those panels were not repeated. W449 asks the
+specific unresolved question for W448's exact source: does its broad phosphate
+excess change under overall scale conditioning alone?
+
+Phenix 2.2.1-6174's existing slow bulk-solvent/scaling owner fits the two
+symmetry-constrained P6₃ tensor parameters and optimal scalar, with one scale
+macrocycle and the owner's 25-iteration cap. Solvent, outlier removal, Fobs
+rescaling, hydrogen fitting and back-tracing scale into atomic B factors are
+disabled. All 855 coordinates, atomic scattering/ADP/occupancy fields, source
+phases, 1,412 working F/SIGF values and all 87 original test exclusions remain
+exact. No XYZ refinement occurs. The original native state and score restore.
+
+| Same fixed model | Before | After overall scaling |
+| --- | ---: | ---: |
+| Native working LS | 0.19225877 | 0.07434724 |
+| Negative P centers | 14/14 | 3/14 |
+| Center range using original map σ | −3.824 to −0.758 | −0.876 to +1.263 |
+| Raw residual-map σ / original σ | 1 | 0.596690 |
+| Atomic movement | 0 Å | 0 Å |
+
+Eleven signs and twelve site ranks change (rank correlation 0.8593). Sign and
+ordering are unchanged by the positive choice of denominator, but amplitudes
+are not: the record and figure retain both common-source and own-map sigma.
+All fourteen sites were predeclared in W448, including the four held endpoints.
+The returned Cartesian overall B tensor has diagonal
+266.051238 / 266.051238 / 426.012834 Å² and effectively zero off-diagonal terms.
+The native stored scalar is 0.05958230834; its separate residual optimal scale
+is one to rounding. These are overall scale terms, not atomic ADP updates.
+The complete arrays and tensor are retained for exact replay.
+
+The first capture refused because the native return exposes a tensor tuple
+rather than the internal scaler method. The second preserved the full returned
+state, then refused a too-restrictive unit-isotropic-array assertion: the slow
+scaler stores its allowed optimal scalar there. Subsequent work replays that
+saved state; **no third scale fit** was run. An exact replay witness initially
+refused native tuples versus JSON lists. Lossless JSON value comparison fixes
+that representation mismatch, retaining every numeric value and original hash;
+no scientific tolerance or source gate is relaxed. All failed captures and
+restoration checks remain in the evidence. The complete replay passes 125
+assertions in 1.78 seconds; the earlier fits/captures each took under one second.
+
+Independent Gemmi 0.7.5 readback passes 18 checks, reconstructing the tensor and
+all signed complex coefficients (relative discrepancy 1.8e-7), native work LS,
+sigma ratio and all fourteen atom samples without fitting. The final installed
+Phenix context is restored, all owned processes are stopped and W448's sealed
+evidence remains exact. The fixed-map figure and HTML pass offline Chrome,
+local-link and 390-pixel layout checks. Native scale logs include a generic
+`free` column on their already selected work-only array; this is **not** a
+measurement of held-out Rfree and is not reported as such.
+
+**Decision:** map conditioning must be explicit before a red-phosphate signal
+drives the next bend window. A global scale can absorb several sources of
+disagreement; this does not diagnose their cause, establish correct geometry or
+set a production scaling default. W446/W447's molecular gains and chemical costs
+remain unchanged. Next compare their saved factors under this one frozen source
+scale, keeping per-pose scale refitting separate; no trajectory from map colour.
+Ordinary parent/REVIEW lineage and a calibrated local detector remain open.
+
+Private evidence and refusals: `NASolve:branch-artifacts/willow/w449-fixed-pose-scaling/`.
+Exact final replay: `replay-v2/result.json`; independent replay and full source
+tensor are linked there. Illustrated, editable checkout:
+`ScienceCheckouts:Linden/2026-12-07-bounded-recovery/scale-only-phosphates.html`.
+Scientific files remain excluded from Git. Public changes are descriptor,
+roadmap, handoff and changelog only; runtime267a246d and last full-tested
+Willow42a0d43f stay unchanged. Validation: `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -m pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py` — **8 passed**; `python scripts/audit_topostitch_roadmap.py --check` — **16 jobs synchronized**; `git diff --check` passes. No full-suite or installation rerun.

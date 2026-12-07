@@ -12,7 +12,10 @@ repository history.
   window. Exact model phases, coefficient scale, original test exclusion and
   all fourteen phosphate sites are retained alongside controls and refusals.
   The editable atlas distinguishes this unweighted diagnostic from ordinary
-  refinement maps and a calibrated repair trigger. Runtime is unchanged.
+  refinement maps and a calibrated repair trigger. A same-pose scale control
+  shows that overall conditioning changes eleven phosphate residual signs
+  without atomic movement; the tensor, both sigma conventions and failed
+  captures are retained. Runtime is unchanged.
 
 - Willow records matched flexible bend recovery with and without working
   diffraction, preserving the original data, motion limits and chemical costs.
