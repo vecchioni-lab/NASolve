@@ -1935,6 +1935,12 @@ observations. Rebinding the data-manager path to the verified original MTZ
 resolved the ambiguity. Both outcomes and the relocation readback are under
 `NASolve:branch-artifacts/cedar/2026-12-07-native-base-pairs/connection-labels/manifest.json`.
 
+In ChimeraX 1.12 the mmCIF opened with all 27 native contacts in its
+**hydrogen bonds** pseudobond group and the 23 explicit contacts in
+**missing structure**. The two dictionary-defined D:4 joins appeared as
+ordinary model bonds in both file formats. The saved viewer observations
+are in the same directory under `viewer.json`.
+
 Rwork/Rfree went from 0.2579/0.2552 to 0.2302/0.2335. All 38 backbone links,
 all 23 monitored modified-site stereocentres, the sulfur hand and the original
 125 test reflections used in refinement survived. UY1 O2···AS N6 finished at
