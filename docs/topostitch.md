@@ -1577,6 +1577,9 @@ W157/W159/W160 retain the earlier scaling, position/B and normalization controls
 [W450 shared-scale readback](topostitch-periodic.md#w450--compare-the-saved-bends-under-one-shared-scale)
 retains both saved molecular gains but leaves the two profiles nearly tied.
 Source conditioning and candidate selection therefore remain separate decisions.
+The [W451 installed replay](topostitch-periodic.md#w451--replay-explicit-window-proposals-from-an-installed-package)
+provides a portable local example for explicit proposals, preserving paired
+scope and historical caps. It does not select a window or rank candidates.
 
 Schedule the first density feature as a **read-only S06 diagnostic**, then expose
 its evidence in S07/campaign review; direct density-guided motion follows later.

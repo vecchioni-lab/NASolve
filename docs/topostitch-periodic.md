@@ -25846,3 +25846,81 @@ and its SVG; offline Chrome 158 checks the figure, six local links and 390-pixel
 layout. Public changes are documentation only; no runtime, API or schema changes.
 
 Documentation validation: `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src /Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/bin/python -m pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py` — **8 passed**; `PYTHONDONTWRITEBYTECODE=1 python3 scripts/audit_topostitch_roadmap.py --check` — **16 jobs synchronized**; `git diff --check` passes. No runtime or full-suite rerun. Last full-tested Willow remains42a0d43f.
+
+
+## W451 — replay explicit window proposals from an installed package
+
+**7 December 2026; reproducible candidate input and inspection.** Prior review
+found W196's schema-3 interior windows, W229's route-break protection and W439's
+actual profile construction already use the public preview, transport and
+endpoint owners. No new taper engine, public schema or automatic window chooser
+was needed. W451 packages a local scientific example around the installed
+`nasolve-topostitch-preview`, its scope inspection and exact receipt/motion replay.
+
+A wheel built from Willow **3f962330271448f2c01b1a278ae04e56478c91eb** installs
+with its declared dependencies into a fresh environment; `pip check` passes.
+The initial example directory and archived build source are removed before
+qualification from a relocated copy, with no PYTHONPATH source override.
+All seven W439 candidate hashes **and preview receipt hashes** reproduce exactly.
+The same installed route then writes zero and signed early/middle/late two-degree
+proposals from W446's retained work-coupled late return. That source is an example,
+not a selection over W447's nearly tied control.
+
+The explicit seven-pair scope is A109–115 / B125–119, with five interior pairs
+(205 atoms) mobile and 650 atoms held. Current-source C1′ chord and middle-pair
+span define the transverse axis. Each profile has the same peak and summed
+weights, not equal displacement or curvature. The six nonzero new proposals
+move atoms by at most 0.341–0.404 Å; the zero proposal is byte-identical.
+The public preview checks stage displacement and backbone-change bounds.
+The local receiving script additionally preserves every inherited allowance,
+checking full precision and written coordinates separately:
+
+| Reference retained for every new proposal | Largest written displacement | Limit |
+| --- | ---: | ---: |
+| Original construction frame | 19.139 Å | 20 Å |
+| W421 bent source | 1.923 Å | 2 Å |
+| W438 profile parent | 1.845 Å | 2 Å |
+| W446 staged seed | 0.760 Å | 2 Å |
+
+The all-atom historical bounds confer no additional movement authority; the
+separate 205-atom mask still governs what may change. Atom identity, noncoordinate
+bytes and fixed context are independently audited. Protected sites and unknown
+strand ends remain declared exactly; the kit does not infer a physical nick,
+partner or new connection from proximity.
+
+Qualification passes **89 binding/replay checks**. Changed source bytes, changed
+installed owner, an incompatible historical movement allowance and an existing
+output directory all refuse before a new candidate. Dispositions retain refused
+proposals rather than silently accepting the last file written. The installed
+viewer renders a real new proposal; offline Chrome158 verifies original/candidate
+toggling, rotation, 205 displayed moved atoms, the 0.403 Å readout, local links and
+390-pixel layout. No model is selected by viewing it.
+
+This is a **local example kit over existing installed interfaces**, not a new
+public batch API, automatic density-guided selector or ordinary refinement
+receiver. Initial construction remains reference-guided; no target coordinates
+are used to generate these profiles. No reflection or map is read, and no native
+job is run. The exact wheel and dependency inventory are retained; dependencies
+are not vendored, so a fresh installation may require network access. The kit's
+operational files are relative and checksummed, with historical anchors kept
+separately. No scientific coordinates are committed to Git.
+
+Scientist entry: `ScienceCheckouts:Linden/2026-12-07-bounded-recovery/candidate-replay.html`,
+with downloadable kit, exact wheel, editable SVG, individual PDBs and the
+installed inspector. Private evidence:
+`NASolve:branch-artifacts/willow/w451-installed-window-replay/manifest.json`.
+Run the kit using its qualified environment:
+`python replay-kit/replay.py --case recovered_late --out NEW_OUTPUT_DIRECTORY`.
+Then `nasolve-topostitch-view NEW_OUTPUT_DIRECTORY/early_plus --out inspection.html`.
+
+Focused source verification:
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -m pytest -q -p no:cacheprovider tests/test_topostitch_preview.py tests/test_topostitch_endpoint.py`
+— **118 passed in 1.52 s**. This is not a full-suite claim. Public runtime remains
+267a246d; last full-tested Willow42a0d43f remains unchanged. Next integrate this
+explicit source/paired-window intake with an actual ordinary work-data recovery
+caller, retaining scale treatment, original caps and unselected REVIEW lineage;
+another proposal panel alone would not close that dependency.
+
+W451 documentation audit: roadmap tests **8 passed in 0.07 s** using the same
+focused command with `tests/test_topostitch_roadmap.py`; roadmap `--check`
+reports **16 synchronized jobs** and `git diff --check` passes.

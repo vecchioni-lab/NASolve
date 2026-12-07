@@ -303,7 +303,8 @@
         "W447 gives the other W442 sibling the identical W446 work-coupled treatment, retains both source identities and reports the score/chemical comparison without repeating the earlier trajectory.",
         "W448 qualifies three work-only unweighted residual maps and a fixed-source all14phosphate readback. Signed coefficients, native scale, original Free exclusion and independent Fourier sampling pass; no calibrated density trigger or movement is implied.",
         "W449 holds every atom fixed and fits only native overall scaling:11/14phosphate signs change. This establishes conditioning as a necessary map-context check for the present model, without selecting a bend or calibrating a trigger.",
-        "W450 compares both saved recovery siblings under the same frozen source tensor and scalar. Both molecular gains persist, but their return scores are nearly tied; this does not select a bend profile."
+        "W450 compares both saved recovery siblings under the same frozen source tensor and scalar. Both molecular gains persist, but their return scores are nearly tied; this does not select a bend profile.",
+        "W451 qualifies the existing installed schema-3 owner as a relocatable scientist replay: exact seven-proposal control plus seven proposals from a recovered source, with original movement limits and unknown physical ends retained. No new automatic choice or refinement."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -312,7 +313,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "Qualify a scientist-usable relocatable replay kit through the existing installed schema-3 paired-window preview owner, with explicit source, pairs, profiles, protections and unchanged movement bounds. Do not infer a winning bend from the nearly tied saved profiles. Ordinary data/map receiving and REVIEW lineage remain open.",
+      "next_action": "Use the existing explicit paired-window and source-bound replay as the candidate intake for a concrete ordinary work-data recovery caller. Keep fixed-source scale conditioning, unknown nick/partner authority, original caps and unselected REVIEW lineage explicit; do not add another profile panel without a receiving decision. Automatic window location and ranking remain open.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -528,14 +529,15 @@
         "E_WORK_RECOVERED_PROFILE_COMPARISON",
         "E_WORK_ONLY_FIXED_MAP",
         "E_FIXED_POSE_SCALE_CONTROL",
-        "E_SHARED_SCALE_POSE_COMPARISON"
+        "E_SHARED_SCALE_POSE_COMPARISON",
+        "E_INSTALLED_PROFILE_REPLAY"
       ],
       "last_audit": {
         "date": "2026-12-07",
-        "human_update": 450,
+        "human_update": 451,
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
         "reviewer": "Linden",
-        "scope": "Saved-factor shared-scale comparison with original work membership and chemical limitations"
+        "scope": "Fresh wheel, relocated explicit candidate kit and installed viewer; no native trajectory"
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -16601,6 +16603,41 @@
           "size": 2819
         }
       ]
+    },
+    "E_INSTALLED_PROFILE_REPLAY": {
+      "kind": "Installed and relocated explicit paired-window candidate handoff",
+      "date": "2026-12-07",
+      "human_update": 451,
+      "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
+      "reference": "docs/topostitch-periodic.md#w451--replay-explicit-window-proposals-from-an-installed-package",
+      "result": "Exact seven-candidate/receipt replay after initial kit and build source removal; seven new proposals from retained recovery, 205 movable/650 held, all inherited caps. 89 replay/binding checks, four refusal controls, 118 focused tests. Installed offline viewer works. No new native job or reflection use.",
+      "limitation": "Local example kit over existing public owners, not a new public batch schema or automatic bend selector. Reference-guided ancestry, unknown physical nick and ordinary receiving/lineage remain open. Installation dependencies are recorded, not vendored for offline install.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w451-installed-window-replay/plan.json",
+          "sha256": "93e06a6edd4adb489b0b9eec5064d67ac4bf71dd0d95cf81480fd203a571f0a0",
+          "size": 1798
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w451-installed-window-replay/qualification.json",
+          "sha256": "a559d7134c39054dbd6026b5705f186aa2cef496b3a45651b828ec1155ad32af",
+          "size": 4498
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w451-installed-window-replay/recovered_late-outputs/summary.json",
+          "sha256": "9c5b70894c3dc4a974c4c510575d53ae96d01a5fec2b439047f23163b14c6526",
+          "size": 334489
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w451-installed-window-replay/manifest.json",
+          "sha256": "30802f411c44ddc21925315bda47c73f2d4954f81eb3b2102ac41cdc9714d723",
+          "size": 40076
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -16937,8 +16974,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 450,
-    "next": 451,
+    "current": 451,
+    "next": 452,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -19446,6 +19483,12 @@
       {
         "number": 450,
         "title": "Compare saved bend recovery under one shared scale",
+        "state": "RECORDED",
+        "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
+      },
+      {
+        "number": 451,
+        "title": "Replay explicit bend proposals from a clean installed package",
         "state": "RECORDED",
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
       }

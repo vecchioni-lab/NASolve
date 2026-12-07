@@ -61,6 +61,19 @@ additional current queues.
 
 ## Next bounded checkpoint
 
+**W451 — a scientist can replay explicit bend proposals from the installed tool.**
+A clean wheel of Willow3f962330 reproduces all seven earlier candidates and
+receipts after the initial kit and build source are removed. The same installed
+route writes seven proposals from the retained late recovery: 205 mobile / 650
+held atoms, up to 0.404 Å added motion, original caps checked independently.
+Changed inputs/owner, incompatible earlier limits and reused output refuse.
+89 replay checks; 118 focused preview/endpoint tests; offline installed viewer
+works. [Kit, figure and limits](topostitch-periodic.md#w451--replay-explicit-window-proposals-from-an-installed-package).
+No public runtime or schema change, native job, reflections or automatic choice.
+Next is a concrete source-bound ordinary work-data/recovery caller; unknown
+physical nick and unselected REVIEW lineage remain prerequisites. Avoid another
+profile panel merely to repeat this already-qualified generation step.
+
 **W449–W450 — distinguish scale conditioning from molecular recovery.**
 Overall scaling alone flips 11/14 phosphate residual signs with every atom fixed.
 Applying that one frozen tensor and scalar to both saved recovery siblings still
@@ -69,8 +82,7 @@ Their near tie does not choose the bend location. The global rigid control is
 0.103331. All 87 original test indices remain withheld; no new native trajectory
 or scale fit. [Scale-only figure](topostitch-periodic.md#w449--condition-the-map-before-interpreting-red-phosphates)
 · [Matched pose comparison](topostitch-periodic.md#w450--compare-the-saved-bends-under-one-shared-scale).
-Next: qualify a relocatable scientist replay kit through the existing installed
-paired-window candidate owner, preserving explicit pairs, protections and caps.
+The installed candidate replay is now qualified by W451 above.
 Ordinary data/map receiving and REVIEW lineage remain open. Runtime267a246d and
 last full-tested Willow42a0d43f are unchanged; all native jobs are stopped.
 

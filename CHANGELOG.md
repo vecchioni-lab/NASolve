@@ -17,7 +17,9 @@ repository history.
   without atomic movement; the tensor, both sigma conventions and failed
   captures are retained. Both saved bend recoveries retain a work-score gain
   under one frozen source scale, while their near tie leaves profile selection
-  unresolved. Runtime is unchanged.
+  unresolved. A relocatable local candidate kit qualifies the existing installed
+  paired-window preview and viewer with exact replay and inherited movement
+  limits. Runtime is unchanged.
 
 - Willow records matched flexible bend recovery with and without working
   diffraction, preserving the original data, motion limits and chemical costs.
