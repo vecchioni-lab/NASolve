@@ -1565,6 +1565,35 @@ Apply the smallest feasible operation first:
 5. Audit full atomic geometry and native interpretation; refine a new child
    and test whether the intended connection survives.
 
+**Junction-anchored partial rebuilding (7 December; conditional route):** a
+junction supported by working-data density may be a better anchor than an
+uncertain arm. Coherent Birch-built models remain the preferred route. At low
+resolution, uncertain junction orientation disqualifies this fallback: a
+connected-looking reconstruction can still be wrong. Compare its alternative orientations first, then retain that
+reviewed junction while omitting a declared uncertain arm interval from a new
+sibling. An omitted interval is missing model content, not a new physical nick.
+Its sequence, residue count, paired register and intended connections remain in
+the target graph. Reconstruct oriented paired frames between the retained
+boundaries, then use qualified backbone construction and native restrained
+recovery. Where necessary, enlarge the interval by complete paired steps within
+explicit protection and movement limits; do not silently move a trusted junction
+or cross a modified/metal-bearing protected span.
+
+This route is not evidence that arbitrary gap filling is implemented. First
+require source-bound anchors, two-sided position/orientation and twist/register
+feasibility, canonical construction chemistry and a matched recovery control.
+Judge density with the same documented phase source and scale treatment; map
+colour alone is not authority to delete an atom. Preserve the intact parent and
+all failed/tied siblings. Partial-search composition still describes the full
+supported ASU contents. Compare completed models at the same target inventory,
+observations and Free-R membership; a lower score after deleting difficult atoms
+cannot establish recovery. A failed closure stays visibly incomplete, with
+residue coverage, packing, local chemistry and data fit reported together.
+The current two-cut MR comparison precedes this conditional experiment. If
+supported model routes leave placement or connectivity unresolved, return an
+explicit unresolved MR outcome and suggest another model source (for example
+AlphaFold) or improved data/phasing. Do not manufacture certainty by filling.
+
 A numerical stop alone does not justify expanding the editable window. Separate
 an unevaluated/rejected optimizer proposal or line-search failure from evidence
 that a chemically admissible connection is unreachable under the current scope.

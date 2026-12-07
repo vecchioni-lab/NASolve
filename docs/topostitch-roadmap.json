@@ -17100,7 +17100,29 @@
   "deferred": [
     {
       "scope": "Canonical rebuilding / missing-residue generation",
-      "trigger": "Only after intact-duplex placement is qualified and an explicit rebuilding case requires it; preserve sequence and separately qualify chemistry."
+      "trigger": "After qualified anchor placement (intact duplex or design-defined junction) and an explicit rebuilding case; source-bound sequence/count/paired register and independently qualified construction chemistry remain required.",
+      "junction_anchored_route": {
+        "requested": "2026-12-07",
+        "status": "CONDITIONAL_NOT_IMPLEMENTED",
+        "window": "Joint Willow/Birch work through 23:00 Europe/London; finish matched two-cut MR before selecting this follow-up.",
+        "algorithm": "Compare junction orientations against working data; omit a declared uncertain arm interval in a new sibling; preserve the physical target graph; build oriented paired frames and regularize a chemically complete backbone between retained anchors.",
+        "required": [
+          "Credible work-density junction support with explicit phase/model bias and scale policy",
+          "Real sequence, count, pairing register, full boundary frames and intended periodic partners",
+          "Protected chemistry and movement/expansion budgets",
+          "Retained intact parent and matched recovery opportunity",
+          "Full target scattering composition for partial searches; equal completed atom inventory for final comparison"
+        ],
+        "refusals": [
+          "Unresolved junction orientation or partner/register",
+          "Unreachable boundary frames within allowed length/twist/geometry",
+          "No qualified constructor for the chemistry",
+          "Missing target coverage must not masquerade as a better R value"
+        ],
+        "ownership": "Birch design/construction and search-source authority; Willow/Pine placement, periodic topology, bounded bend/rebuild handoff; Cedar native chemistry/refinement.",
+        "priority": "Coherent Birch models preferred. Cut/place/fill only after credible junction placement/orientation; low-resolution orientation uncertainty is a refusal.",
+        "unresolved_exit": "Preserve best supported siblings and report unresolved placement/connectivity; suggest another model source such as AlphaFold or improved data/phasing, without forced closure."
+      }
     },
     {
       "scope": "Regional helicity MR-model construction",

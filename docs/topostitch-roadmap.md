@@ -3513,7 +3513,7 @@ Exact C3 reference images preserve the rank-2 A-only 47.264 A residual. Compleme
 
 ## Deferred extensions, not hidden blockers
 
-- **Canonical rebuilding / missing-residue generation:** Only after intact-duplex placement is qualified and an explicit rebuilding case requires it; preserve sequence and separately qualify chemistry.
+- **Canonical rebuilding / missing-residue generation:** After qualified anchor placement (intact duplex or design-defined junction) and an explicit rebuilding case; source-bound sequence/count/paired register and independently qualified construction chemistry remain required.
 - **Regional helicity MR-model construction:** After intact-duplex placement and supported backbone repair; canonical, one-free-end profiles first. Reuse pair-frame bending and Cedar/NARestraints, qualify twist convention, transitions, achieved geometry and fixed-end feasibility. See docs/helical-geometry-plan.json planned_model_generation and docs/topostitch-preview.md#regional-helicity-model-building-planned. Planning only; Current source-chemistry and ordinary execution/lifetime integration stay ahead of this feature.
 - **Junction hinges and broader modified/RNA/backbone chemistry:** Explicit capability and native tests; fixed junctions and canonical DNA remain the first supported scope.
 - **AlphaFold provider integration:** Separate input-provider work; existing predicted coordinates can be benchmark inputs without an AI runtime dependency.
