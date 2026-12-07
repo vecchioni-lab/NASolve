@@ -293,7 +293,8 @@
         "W431 observes the complete first native request from W430 saved forces and distinguishes it from an externally shortened point. Both fit original caps, but native line-search history cannot silently follow substituted coordinates; no candidate was scored.",
         "W432 closes malformed-return retention in the versioned private atomic consumer. Ten tests/14 malformed subcases pass; old/new results exactly reproduce twelve saved W430 callbacks. No native rerun or change to scientific results.",
         "W433 binds a complete actual native failed request to its receipt and qualifies a separate shorter analytic step after native return. W434 then uses the unchanged native caller for five molecular advances: target\u22127.66, all original caps/derivative checks intact, but residual donor/sugar strain and iteration limitation remain.",
-        "W435\u2013W437 establish one finite local chemical repair route under original bounds. A0.94-degree donor-angle improvement lowers full/written native targets; the larger uphill point remains refused. Current-length tangency is diagnostic only; residual strain and ordinary diffraction/adoption gates remain."
+        "W435\u2013W437 establish one finite local chemical repair route under original bounds. A0.94-degree donor-angle improvement lowers full/written native targets; the larger uphill point remains refused. Current-length tangency is diagnostic only; residual strain and ordinary diffraction/adoption gates remain.",
+        "W438 qualifies one captured-target finite direction without freezing strained bond lengths. Both local defects improve slightly and actual native decrease matches prediction. This is not material recovery or an adopted repeated-step strategy."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -302,7 +303,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "Use W437 as a finite local-route control, not a reason to repeat the same probes. Before repeated directed repair, qualify the chemical objective and any justified coupled context; do not preserve already strained lengths as production targets. Keep original caps, actual native request/accepted-state ownership, finite chemistry and separate density/matched-refinement assessment. Central nick and ordinary adoption remain unresolved.",
+      "next_action": "Use the W438 full chemical-target and W435 directed-repair controls to choose a material local correction or justified coupled context before repeated recovery. Do not repeat tiny successful steps as a substitute for chemical progress. Preserve original caps, exact native scoring, held sites/hands, all six boundaries and refusal history; density, central nick and ordinary adoption remain separate gates.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -505,14 +506,15 @@
         "E_OUTER_NATIVE_RECOVERY_OBSERVER",
         "E_OUTER_CHEMICAL_TANGENT",
         "E_OUTER_DIRECTED_STEP_REFUSAL",
-        "E_OUTER_DIRECTED_STEP_ACCEPTED"
+        "E_OUTER_DIRECTED_STEP_ACCEPTED",
+        "E_OUTER_NATIVE_CHEMICAL_TARGET"
       ],
       "last_audit": {
         "date": "2026-12-07",
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
-        "human_update": 437,
+        "human_update": 438,
         "reviewer": "Linden",
-        "scope": "Existing chemical direction at W434 endpoint; larger actual refusal and smaller actual native/angle improvement"
+        "scope": "Same-mask captured-target direction with one full native score and finite chemical readback"
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -15989,6 +15991,71 @@
           "size": 74
         }
       ]
+    },
+    "E_OUTER_NATIVE_CHEMICAL_TARGET": {
+      "kind": "Qualify captured chemical targets for one finite native step",
+      "date": "2026-12-07",
+      "human_update": 438,
+      "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
+      "reference": "docs/topostitch-periodic.md#w438--use-captured-chemical-targets-without-freezing-strained-lengths",
+      "result": "75 native bond/angle targets give one finite simultaneous donor/attachment improvement. Predicted full-target change -0.14944; observed -0.14924, written -0.08416. All derivative audits and120 independent checks pass; old W437 evidence unchanged.",
+      "limitation": "Chemical improvements are tiny: no material recovery, convergence, density, central-nick or ordinary adoption. Harmonic subset excludes other native terms; original movement limits remain.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w438-native-chemical-direction/criteria.json",
+          "sha256": "579f3942bfa15936dff41d0d38c07deac6a6b0b6a7ebed817d608ad8fdc6d0ce",
+          "size": 3134
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w438-native-chemical-direction/analysis.json",
+          "sha256": "ef95fb6291e3a9ae5a46e322701b9dd88eadd96e98fd57e2888ac2c64613cfba",
+          "size": 276742
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w438-native-chemical-direction/scope.json",
+          "sha256": "1bfb1f5608b7a7274688536db694359b82a4e0ce9f1cd4cf167afa1a428bd6a8",
+          "size": 10233
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w438-native-chemical-direction/native-result.json",
+          "sha256": "161906e813f785d30f8dbf89eaccb88e94716966fc3198bbac4c3472d4cc8d22",
+          "size": 628162
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w438-native-chemical-direction/review.json",
+          "sha256": "97030d439a7d34d01c7046beb83eca4dfe91c31fb59094fd3d639a7229ab9af0",
+          "size": 46092
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w438-native-chemical-direction/outer-geometry-candidate.pdb",
+          "sha256": "2177a23428ac9fc804a9f099e1b234c6cb412a9abbcd24c8690d84adb6083d2a",
+          "size": 69631
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w438-native-chemical-direction/validation.json",
+          "sha256": "d56c2f21bc065879440a14603799d375ea2d0abc3105409df657bfbe15033c95",
+          "size": 617
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w438-native-chemical-direction/manifest.json",
+          "sha256": "184797c925955289e04fe31a1d16f72e2b97e3f020c66467491031cffabfd0c2",
+          "size": 4124
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w438-native-chemical-direction/stopped.json",
+          "sha256": "d2242e91af11c72422e6d29d30c6c6e6020dbca2cd1b2bd23e388a9da4ec3a87",
+          "size": 73
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -16277,8 +16344,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 437,
-    "next": 438,
+    "current": 438,
+    "next": 439,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -18708,6 +18775,12 @@
       {
         "number": 437,
         "title": "Score a smaller angle-improving native step",
+        "state": "RECORDED",
+        "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
+      },
+      {
+        "number": 438,
+        "title": "Qualify captured chemical targets for one finite native step",
         "state": "RECORDED",
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
       }

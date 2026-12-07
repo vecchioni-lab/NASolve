@@ -25095,3 +25095,76 @@ private runners remain local. Eight roadmap tests, 16-job synchronization and
 whitespace checks cover documentation; no full-suite/install repeat. Last full-
 tested Willow remains 42a0d43f. S04–S06 remain partial; central-nick, diffraction
 and ordinary adoption gates remain open.
+
+
+## W438 — use captured chemical targets without freezing strained lengths
+
+**7 December 2026; saved-coordinate comparison and one finite native score.**
+W435–W437 established a donor-angle repair direction while preserving current
+bond lengths to first order. That diagnostic also preserves stretched bonds.
+Before repeating it, reuse the same captured canonical chemical references,
+W335/W402 analytic derivatives and W428 actual-step receiver. The existing
+`topostitch_fit` owns a six-parameter contact fit; this is a private 66-coordinate
+linear diagnostic, not a replacement optimizer or public recovery route.
+
+At W437's full-precision accepted state, form residuals against the **27 bond
+and 48 angle native ideals**, scaled by their original restraint widths. The
+weighted Jacobian has rank 66 at both declared relative cutoffs, with condition
+number about 1,723. Every column agrees with independent coordinate differences
+at two step sizes. The minimum-norm linearized correction is computed by SVD;
+no new ideal, restraint weight or current-length equality is introduced.
+The complete native gradient remains a separate acceptance input because these
+75 rows omit torsions, chirality, planes and nonbonded forces.
+
+Three directions and maximum per-atom probes of 0.0025, 0.005 and 0.01 Å are
+predeclared. Simple harmonic descent, and its equal-unit combination with native
+descent, shorten C209 O5′–C5′ but worsen D108 C4′–C3′–O3′. The linearized chemical-
+target direction improves both. The fixed selection rule chooses its smallest
+probe for **one actual Phenix score**, from the unchanged W437 endpoint.
+All other probes remain unscored; the failures of simultaneous improvement remain
+in `analysis.json` rather than being discarded.
+
+| Full-precision measurement | W437 start | W438 finite point |
+| --- | ---: | ---: |
+| D108 C4′–C3′–O3′, ° | 126.46994 | 126.46587 |
+| D108 O3′–C3′–C2′, ° | 110.54781 | 110.54754 |
+| C209 O5′–C5′, Å | 1.583659 | 1.583619 |
+| Outer image O3′–P, Å | 1.641095 | 1.641087 |
+| Captured bond/angle target | 387.6338 | 387.4614 |
+
+These extra digits distinguish a tiny numerical control; they are not experimental
+precision or material chemical recovery. The largest atom move is 0.0025 Å at
+C209 OP1. Predicted full-native target change **−0.14944** agrees with actual
+**−0.14924**. The written PDB separately gives −0.08416. Initial, full-precision
+and written 66-variable derivative audits pass. Phenix 2.2.1-6174 performs 805
+counted objective calls on one CPU; the owned process finishes in 13.63 seconds
+and is stopped. Native hooks/state and all source bytes restore.
+
+Independent readback passes 120 checks: all 855 identities and thermal fields,
+833 held atoms, 126 sugar signs, both original movement limits, all six exterior
+links and all 75 finite local terms. Original displacement maxima are
+1.92310 / 19.139 Å against the unchanged 2 / 20 Å limits. No current-length
+restraint was added. The written model is an unselected experimental child;
+no ordinary lineage, density or R-factor claim follows.
+
+**Decision / next gate:** the chemical-target proposal predicts a real native
+decrease without requiring the donor/attachment tradeoff of simple descent.
+Its selected step produces negligible chemical gain, so repeating such tiny
+steps is not a demonstrated useful recovery strategy. Before a longer trial,
+use existing motion/chemical owners to determine whether a targeted correction
+or justified coupled context gives material donor and attachment improvement
+within the original allowance. Retain native scoring, all boundary/hand checks
+and explicit refusals. A lower aggregate target alone remains insufficient;
+central-nick assignment, diffraction-supported bend selection and ordinary
+adoption are still open. S04–S06 remain partial.
+
+Evidence and candidate: `NASolve:branch-artifacts/willow/w438-native-chemical-direction/`.
+The frozen criteria, alternative directions, exact scored/rounded coordinates,
+120-check review and input/runner manifest are retained. W437's manifest remains
+intact. Public runtime is unchanged at 267a246d; generated scientific inputs and
+private scripts stay outside Git. Focused validation: `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src
+python -m pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py`
+passes **8 tests** using the everyday NASolve `.venv/bin/python`;
+`scripts/audit_topostitch_roadmap.py --check` passes all **16 jobs** and
+`git diff --check` passes. No full-suite or installation repeat was warranted;
+last full-tested Willow remains 42a0d43f. Compatibility and schemas are unchanged.

@@ -18,10 +18,10 @@ refinement child; protected-cut defaults and missing clearance policy are explic
 
 ## What's current?
 
-- **W437 local chemical repair:** a finite directed point improves the strained
-  donor angle by 0.94° and lowers the full/written native targets under original
-  bounds. The larger refusal and residual strain remain explicit.
-  [Measured comparison and model](topostitch-periodic.md#w437--a-smaller-directed-point-improves-the-angle-and-actual-native-target).
+- **W438 chemical-target direction:** native bond/angle targets permit a small
+  simultaneous donor/attachment improvement, with the actual full target decrease
+  matching its prediction. Material recovery remains the next question.
+  [Measured result and boundaries](topostitch-periodic.md#w438--use-captured-chemical-targets-without-freezing-strained-lengths).
 
 - **W419 working-data comparison:** the reference-guided 3GBI bend gains modest
   signal over a global rigid overlay, with identical atoms and working observations.

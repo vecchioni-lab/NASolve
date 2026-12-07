@@ -61,18 +61,17 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W437 — a finite chemically directed step improves the strained donor angle.**
-The existing calculus gives 127.41→126.47° while the other donor angle stays nearly
-fixed and the outer link stays 1.641 Å. Actual full/written targets decrease;
-all derivative audits, held sites, sugar signs and original caps pass. The larger
-angle-improving but uphill point remains refused. Residual strain persists.
-[Measured comparison, model and next gate](topostitch-periodic.md#w437--a-smaller-directed-point-improves-the-angle-and-actual-native-target).
-W434's five native advances and W430–433's receiving/history controls remain
-preserved. All owned native jobs stopped. Next qualify the chemical objective
-and any coupled context before repeated directed repair; current-length tangency
-is a diagnostic, not production restraints. Density/matched refinement remains
-needed for the crystal-wide bend. No public runtime/API change or adoption.
-Runtime 267a246d; S04–S06 partial; central nick and ordinary-parent gates open.
+**W438 — captured chemical targets give one verified native descent step.**
+The same 22-atom mask can improve both the donor angle and stretched O5′–C5′
+attachment without freezing their current lengths. Actual target change −0.14924
+matches prediction −0.14944; all derivative audits, source caps, held atoms and
+sugar signs pass. The chemical gain is tiny, not material recovery.
+[Measured result and next gate](topostitch-periodic.md#w438--use-captured-chemical-targets-without-freezing-strained-lengths).
+W435–W437's larger repair and refusal remain intact. Before repeated recovery,
+choose a material targeted correction or justified coupled context using those
+controls; do not accumulate tiny steps solely to lower the aggregate target.
+All native jobs stopped. No public runtime/API change or ordinary adoption.
+Runtime 267a246d; S04–S06 partial; density and central-nick gates remain open.
 
 **W419 — a matched fixed-pose comparison now supports the bent seed.**
 Using identical 855-atom inventories and 1,412 working amplitudes, the W418 bend

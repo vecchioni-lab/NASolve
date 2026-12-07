@@ -18,7 +18,9 @@ repository history.
   five actual native advances then preserve the outer link and original bounds,
   with residual sugar strain explicit. A separately scored chemical direction
   improves the donor angle by 0.94 degrees while lowering full/written targets;
-  the larger refusal remains. Public refinement and installation are unchanged.
+  the larger refusal remains. A captured-target direction also improves the donor
+  and attachment together, with a verified but tiny finite gain. Public refinement
+  and installation are unchanged.
 
 - Willow records a predeclared half-step that achieves measured native decrease
   after the larger step was refused. Original limits, derivative audits, residual
