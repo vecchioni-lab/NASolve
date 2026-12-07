@@ -536,7 +536,8 @@
         "E_INSTALLED_PROFILE_REPLAY",
         "E_INTERIOR_WINDOW_ENUMERATION",
         "E_LOCATED_WINDOW_WORK_INTAKE",
-        "E_STRAIGHT31_PILOT"
+        "E_STRAIGHT31_PILOT",
+        "E_BIRCH_3T18_MATCHED_SEARCH"
       ],
       "last_audit": {
         "date": "2026-12-07",
@@ -1237,7 +1238,8 @@
         "E_WORK_ONLY_FIXED_MAP",
         "E_FIXED_POSE_SCALE_CONTROL",
         "E_SHARED_SCALE_POSE_COMPARISON",
-        "E_STRAIGHT31_PILOT"
+        "E_STRAIGHT31_PILOT",
+        "E_BIRCH_3T18_MATCHED_SEARCH"
       ],
       "last_audit": {
         "date": "2026-12-07",
@@ -16779,6 +16781,32 @@
           "sha256": "11dbe67011c6e0a10f5d87ddb88ce076bf2436b55f040d898d568bcd41806c5f"
         }
       ]
+    },
+    "E_BIRCH_3T18_MATCHED_SEARCH": {
+      "kind": "Installed matched MR searches and source-bound geometric readback",
+      "date": "2026-12-07",
+      "human_update": 461,
+      "code_commit": "e3e2e76baf4e5da38dafb96e7583409d96e984c5",
+      "reference": "docs/topostitch-periodic.md#w459w461--coherent-search-cuts-partial-fragments-and-a-translation-limit",
+      "result": "Two full1265-atom and two partial656-atom searches, four written ranks each, same1909work/all143flag0excluded. Full duplex rank3 gaps8.51/10.28A; best-scoreX56.34/63.11A. ShortX does not rescue placement.32analytic common-translation cases; full duplexrank3 RMSfloor5.907A. All ranks/refusals retained.",
+      "limitation": "No solved structure, target adoption, Rfree, ordinary refinement parent or native recovery. Partial full-parent projections are unscored. Repeated template retains mixed centre-nick chemistry. No public runtime change.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w459-3t18-design-search/manifest.json",
+          "sha256": "58e012438fbf286c8b8a08af029e02966a6585470a4ed0562e519f7c75b7583a"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w460-3t18-partial-search/manifest.json",
+          "sha256": "7e735c61b32d2e5efbdab3c348a03a90ac80b166a6ef28b30ef20fc74760c536"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w461-translation-feasibility/manifest.json",
+          "sha256": "5ea2727636260e25cbcbce2da27dc1e6ce4348bed412d401c1968aa755f3794a"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -16912,7 +16940,7 @@
           "next": "Use design-led strand/arm and periodic-connection evidence across retained placements before accepting a bend; then matched work/density-coupled recovery with real junctions/nicks and ordinaryREVIEWparent. Targetcoordinates now seen; subsequent3T18 work is not blind.",
           "frame_qualification": "E_STRAIGHT31_FRAME_AUDIT; original A-only refusal retained; exact C3 equivalence, chemical strand-role hypothesis and arbitrary shape fit are separate.",
           "next_search_models": {
-            "status": "DESIGN_CONSTRUCTION_IN_PROGRESS",
+            "status": "MATCHED_FULL_AND_PARTIAL_SEARCHES_RECORDED_PLACEMENT_UNRESOLVED",
             "owner": "Rowan/Birch construction; Linden/Willow matched MR and periodic/bend assessment",
             "routes": [
               "Retained ideal duplex control",
@@ -16926,7 +16954,8 @@
               "Missing curvature/context can make the straight seed insufficient despite helical MR signal. A junction cut is a hypothesis, not guaranteed placement.",
               "Record source template and geometry assumptions; no target coordinates in construction, while acknowledging prior retrospective target access."
             ],
-            "next": "Receive immutable qualified Birch cuts, then matched installed searches; do not duplicate construction or infer a shared frame from independent Coot duplexes."
+            "next": "Rowan source-only coherent finite-C3 placement and ranked seam receiver; Willow compares actual geometry and data evidence before any native bend or conditional gap reconstruction. No forced junction anchor or duplicate local pose fit.",
+            "evidence": "E_BIRCH_3T18_MATCHED_SEARCH"
           }
         }
       }
@@ -17173,8 +17202,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 458,
-    "next": 459,
+    "current": 461,
+    "next": 462,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -19732,6 +19761,24 @@
         "title": "Separate crystal-image equivalence, strand roles and search-model alternatives",
         "state": "RECORDED",
         "code_commit": "2d2b2035daed4554b3968a8e4e1b0958fce87689"
+      },
+      {
+        "number": 459,
+        "title": "Compare coherent duplex and junction search cuts",
+        "state": "RECORDED",
+        "code_commit": "e3e2e76baf4e5da38dafb96e7583409d96e984c5"
+      },
+      {
+        "number": 460,
+        "title": "Test matched shorter paired search fragments",
+        "state": "RECORDED",
+        "code_commit": "e3e2e76baf4e5da38dafb96e7583409d96e984c5"
+      },
+      {
+        "number": 461,
+        "title": "Separate translation from rotation and deformation with saved poses",
+        "state": "RECORDED",
+        "code_commit": "e3e2e76baf4e5da38dafb96e7583409d96e984c5"
       }
     ]
   },

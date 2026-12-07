@@ -26238,6 +26238,8 @@ Editable low-text HTML/SVG and actual ChimeraX 1.12 PNG exports:
 `ScienceCheckouts:Linden/2026-12-07-3t18-pilot/index.html`.
 
 
+<a id="w458--crystal-images-strand-roles-and-search-model-alternatives"></a>
+
 ## W458 — crystal images, strand roles and search-model alternatives
 
 The scientist's frame question prompted a read-only audit of all four saved
@@ -26290,3 +26292,138 @@ tests/test_topostitch_roadmap.py` from the Willow worktree passes eight tests in
 validates and synchronizes all 16 jobs; `git diff --check` passes. The fresh
 search environment and Homebrew Python lack pytest; those initial test launches
 did not run tests. No dependency was added and no full suite was repeated.
+
+
+<a id="w459w461--coherent-search-cuts-partial-fragments-and-a-translation-limit"></a>
+
+## W459–W461 — coherent search cuts, partial fragments and a translation limit
+
+**Question and prior work.** W458 separates exact C3 equivalence, template
+strand-role hypotheses and arbitrary shape alignment. It does not make the
+straight ideal duplex a connected solution. Rowan/Birch now supplies a
+geometry-only common seven-strand 3T18 parent from the SI/drawing, with 87 pairs,
+179 physical backbone links and the real G54/G1 ends kept open. The installed
+construction/geometry check is Birch's evidence, not a Willow rerun. W459 tests
+an intact duplex and junction-centred cut of that same parent. W460 asks whether
+shorter arms give a better junction placement. W461 reuses the W396/Birch
+common-translation analysis to distinguish translation from rotation/deformation.
+
+**Inputs and native execution.** Both W459 bodies have 62 sites, 1265 atoms and
+identical element counts with B=20. The X retains A8→A9 and G30→G31 inside the
+body; its five external continuation edges are the placement test. All six
+crossovers are external to the intact duplex. Original 1909 work amplitudes and
+all 143 withheld flag-zero indices are unchanged. The 62-nt ASU composition is
+an explicit one-third-motif hypothesis, separate from the full 186-nt intent.
+Installed Birch f9217cb9fe505017406da04436f9b7d3b3860386 runs `premr prepare
+--model MODEL --target-sequences ASU-COMPOSITION.txt --work-mtz work.mtz
+--keep-placements 4`, then `verify`, `run --phenix-root PHENIX --timeout 900`,
+and `verify --run 1`. Exact argument arrays and logs are retained. Both full
+searches and both partial searches finish in Phenix 2.2.1-6174 / Phaser 2.9.0,
+one CPU sequentially. Returned map observations match all 1909 inputs exactly.
+No original test reflection is scored and no rank is selected.
+
+| Full body | Rank | TFZ-eq / LLG | Best common-orbit external gaps (Å) |
+| --- | ---: | --- | --- |
+| Duplex | 1 | 9.2 / 85 | 27.65–28.46 |
+| Duplex | 2 | 8.3 / 82 | 17.44–18.55 |
+| Duplex | 3 | 8.7 / 82 | 8.51–10.28 |
+| Duplex | 4 | 7.7 / 82 | 21.55–21.89 |
+| Junction X | 1 | 7.1 / 64 | 56.34–63.11 |
+| Junction X | 2 | 4.9 / 45 | 81.26–91.56 |
+| Junction X | 3 | 5.5 / 40 | 15.47–39.23 |
+| Junction X | 4 | 4.3 / 39 | 66.28–70.23 |
+
+Readback reuses installed `read_pose`, `closest_closed_images` and physical-seam
+measurement. Every seam shares one proper finite C3 generator and its square;
+its full cube is identity. Independent expansion of the source-bound physical
+site map reproduces all 179 edges and every reported seam/crossover distance.
+The real centre nick is excluded, not repaired because a template step is short.
+The full duplex's written G18→19 step represents G54/G1 in one copy (~1.606 Å);
+the X moves that mixed interpretation to the representation seam. Neither
+construction nor MR resolves the experimental nick phase.
+
+**Shorter matched control.** The 16-pair X keeps B4–11 and F22–29 plus their
+specified partners, including both real internal junctions. The 16-pair duplex
+keeps B3–18 and mates: it matches the X's 10 GC/6 AT pairs. Among equal-composition
+contiguous intervals nearest the axis centre, B3–18 and B14–29 tie; the lower
+start is chosen before search. Both have 656 unchanged source atom rows, 32
+whole residues and the same elemental composition. Every omitted boundary is
+recorded; no new physical nick is inferred. The installed single-axis
+`--paired-core` owner does not support multi-axis X selection, so this subset is
+an explicit private experiment, not a new installed feature.
+
+Partial duplex ranks have TFZ-eq/LLG 7.1/67, 6.5/61, 7.3/61 and 7.1/61; partial
+X ranks 5.1/52, 6.3/51, 4.8/48 and 4.2/42. Their complete-parent projections give
+largest external gaps 30.25/10.66/26.29/75.71 Å and
+38.30/74.04/72.32/74.63 Å respectively. These are **unscored rigid extrapolations**
+from authenticated partial poses, not completed placed models. All common atoms
+reproduce the scored coordinates within the measured rigid-fit error plus one
+PDB rounding bound. No extra fit is hidden in the projection. Shortening the X
+has not established a credible junction anchor.
+
+**Fixed-rotation translation limit.** W461 checks all 16 retained poses (actual
+full-size poses or explicitly projected partial parents), both finite senses:
+32 analytic cases. Independent stacked least squares reproduces the common-
+translation solution; normal-equation gradients vanish, perturbations cannot
+lower the minimum and polar c motion leaves contacts unchanged. For full duplex
+rank 3 the best RMS endpoint-gap floor is 5.907 Å (other sense 6.228 Å); X rank 1
+has 33.531 Å at its better sense. Even partial duplex rank 1's projected parent
+has a 3.836 Å floor. Every case exceeds 1.6 Å. These are exact minimum RMS gaps
+for unlimited common translation at fixed rotation; they prove that translation
+alone cannot make every required link 1.6 Å. The coincidence objective is not a
+chemical bond/angle solution, and a low floor would not establish feasibility.
+No translated coordinates, native trajectory, working score or cap change is
+produced. Rotation/deformation remains a distinct question.
+
+**Packing and pictures.** The three-image orbit has 45, 6 and 183 cross-image
+heavy-atom contacts below 2.2 Å for full duplex ranks 1/3 and X rank 1, excluding
+declared O3′–P edges. This descriptive cutoff is not a MolProbity clashscore,
+full-crystal audit or automatic acceptance threshold. The only competing O3′/P
+contact below 2.2 Å in those duplex orbits is the known template G54/G1 step.
+ChimeraX 1.12 exports use the same camera/scale and documented whole-orbit polar
+shift, grey background, silhouettes, soft light and thin rings. Dashed guides
+show intended connections, not new covalent bonds. The repeated search template
+contains 3795 atoms; it is not a chemically adopted 3792-atom seven-strand model.
+The optional comparison script opens six bundled models without closing user
+models. Its initial selector syntax failure is retained; the corrected isolated
+check verifies 7590 atoms, three initially visible models and 5+6 gap guides.
+The scientific render's initial Gemmi Fractional/list type error is retained;
+no native search was rerun for either graphics correction.
+
+**Decision and pipeline.** Coherent Birch models remain preferred. Neither full
+nor short X establishes the junction orientation needed for cut/place/fill.
+The next distinct route is Rowan's source-only coherent finite-C3 placement,
+with working-data support assessed separately from construction. Do not invent
+connections to force a solution. The conditional rebuild and explicit unresolved
+MR exit remain in the maintained construction plan. No target coordinates enter
+W459/W460 construction, search or closure ranking; the target was seen earlier,
+so the study is not blind. No ordinary AutoRefine parent, Rfree, native bend
+recovery, topology adoption or scientific milestone closure is claimed here.
+
+Local reproducible methods under `NASolve:branch-artifacts/willow/runners/`:
+`w459_search.py`, `w459_readback.py`, `w460_partial_search.py`,
+`w460_readback.py`, `w461_translation_floor.py`. The first two searches are fresh
+numbered runs, not modifications of the earlier ideal pilot. No public runtime,
+artifact schema or dependency changes. Scientific coordinates/reflections and
+private methods remain outside Git. Original evidence is held by these manifests:
+
+- `NASolve:branch-artifacts/willow/w459-3t18-design-search/manifest.json`,
+  SHA-256 `58e012438fbf286c8b8a08af029e02966a6585470a4ed0562e519f7c75b7583a` (106 files).
+- `NASolve:branch-artifacts/willow/w460-3t18-partial-search/manifest.json`,
+  SHA-256 `7e735c61b32d2e5efbdab3c348a03a90ac80b166a6ef28b30ef20fc74760c536` (89 files).
+- `NASolve:branch-artifacts/willow/w461-translation-feasibility/manifest.json`,
+  SHA-256 `5ea2727636260e25cbcbce2da27dc1e6ce4348bed412d401c1968aa755f3794a` (4 files).
+
+The image-led report and optional comparison script are staged in
+`NASolve:branch-artifacts/willow/w459-3t18-design-search/checkout/`; delivery is
+`ScienceCheckouts:Linden/2026-12-07-3t18-design-search/index.html` after final
+assembly. The editable report is sealed separately from the science files.
+Offline Chrome 158 loads all images/links at desktop and 390-pixel width without
+page overflow. No full suite is rerun for these experimental observations and
+documentation; last full-tested Willow remains 42a0d43f.
+
+W459–W461 documentation validation: `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src
+NASolve/.venv/bin/python -m pytest -q -p no:cacheprovider
+tests/test_topostitch_roadmap.py` from Willow passes eight tests in 0.07 s. The
+roadmap writer validates/synchronizes all 16 jobs, and `git diff --check` passes.
+No code tests or full suite are claimed by these documentation checks.

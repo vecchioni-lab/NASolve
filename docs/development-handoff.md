@@ -61,51 +61,33 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W458 — placement qualification and the next search-model control.** Exact C3
-images preserve the prior labelled result. Allowing the complementary synthetic
-search strand the axis role changes rank 2 from 47.3 to 12.0 Å; this is a
-retrospective rethreading hypothesis, not permission to relabel chemistry.
-Arbitrary alignment measures a separate 5.2 Å shape discrepancy. The straight
-input remains insufficient for connected-model recovery. Rowan/Birch is
-constructing two cuts of one design-aware common parent; Willow will compare
-the duplex and junction-centred searches with the same working data and retained
-Free-R exclusion. No new native job in W458. The original pilot below remains
-unchanged, with its A-only comparison explicitly scoped by
-[the frame audit](topostitch-periodic.md#w458--crystal-images-strand-roles-and-search-model-alternatives).
-The later three-bp re-imaging challenge is in B11/PUB05, not an active detour.
+**W459–W461 — coherent inputs, unresolved placement.** Rowan's design-derived
+3T18 parent supplies matched duplex and X cuts (1265 atoms each). Four ranked
+placements per search preserve all 1909 working observations and exclude all
+143 original flag-zero indices. Full duplex rank 3 has the best external
+connections (8.51/10.28 Å); rank 1 scores better in Phaser but leaves 28.46 Å.
+The best-scoring X leaves 56.34/63.11 Å despite good internal junctions. Matched
+16-pair/656-atom subfragments do not establish a better junction anchor. Their
+full-parent projections are explicitly unscored extrapolations.
 
+Read-only common-translation analysis of 16 poses/two C3 senses leaves a 5.91 Å
+RMS floor for full duplex rank 3; translation or polar-origin choice alone
+cannot close it. All physical seams use one finite generator. Real G54/G1 ends
+and the duplex's short artificial template step remain explicit. No native
+recovery, Rfree or topology adoption. [Methods and retained failures](topostitch-periodic.md#w459w461--coherent-search-cuts-partial-fragments-and-a-translation-limit).
 
-**W454–W457 — ideal 31→3T18 pilot: a recoverable bend, unresolved placement.**
-Installed PreMR constructs/searches the synthetic 31-bp seed and 18-bp crop on
-1909 work reflections; all 143 original flag0 indices remain withheld. Forty
-predeclared profiles per full rank 1/2 keep the central pair fixed. Matched
-Phenix geometry recovery retains a measured 30.0° pair-normal turn, all 1265
-atoms/186 sugar hands and 60 O3′–P joins at 1.603–1.607Å. The largest move is 7.14Å.
-Frozen-scale work LS after recovery is 0.2032 bent versus 0.2839 straight; this is
-not Rwork/Rfree, and most gain is low-resolution.
-
-All forward results were frozen before reference access. The tested rank 2
-agrees with the short search but disagrees with the deposited labelled axis:
-47.3Å C1′ RMSD before bending, 49.1Å after. Closest written rank 4 is 9.12Å and
-remains an untouched retrospective control. No solve/adoption claim.
-[Methods and exact limits](topostitch-periodic.md#w454w457--ideal31-to-3t18-search-bending-and-a-placement-refusal).
-Low-text actual ChimeraX exports and models:
-`ScienceCheckouts:Linden/2026-12-07-3t18-pilot/index.html`.
-
-Both installed search returns verify; profile panels pass 92/93 checks; each
-native recovery 78, cold review 22, plus frame/stack and offline browser checks.
-All receiving refusals and original inputs remain recorded. No public runtime,
-dependency or schema change; no full suite. Last full-tested Willow 42a0d43f.
-Documentation checks: eight roadmap tests pass in 0.07 s; all 16 job/reference
-checks synchronize and `git diff --check` passes. Owned native jobs and isolated
-graphics processes have exited.
-
-**Next:** design-labelled placement/periodic-routing checks across retained
-alternatives before accepting curvature, followed by matched work/density-
-coupled recovery with true junctions/nicks, mobile bases and an ordinary
-unselected REVIEW parent. The reference is now seen; do not call a subsequent
-3T18 trial blind. No target-guided correction or new profile sweep is warranted
-by this pilot alone. S04/S06/B06 remain partial.
+**Next:** Rowan owns a source-only coherent C3 placement and the reusable ranked
+seam receiver. Willow owns comparison/figures and any justified next bend step.
+No duplicate local rank-to-C3 fit. Prefer coherent Birch models; cut/place/fill
+requires credible junction orientation and explicit missing-residue chemistry.
+Otherwise report unresolved MR and offer alternative models or data/phasing.
+The user window ends 23:00 Europe/London on 7 December. Image-led report:
+`ScienceCheckouts:Linden/2026-12-07-3t18-design-search/index.html` (final assembly
+pending). Scientific manifests bind 199 files across W459–W461; report delivery
+is sealed separately. Four installed search returns verify; 32 translation
+cases pass independent algebra checks. No public runtime or dependency change,
+no full suite. Original W454–W458 controls are retained, including the
+retrospective strand-role qualification; this study is not blind.
 
 W453 still qualifies the installed three-window intake at code 1772cb1b:
 all three raw alternatives remain beside the parent on one frozen working

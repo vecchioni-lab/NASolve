@@ -2255,6 +2255,16 @@ C3-equivalent representations should count, while shape agreement and physical
 routing remain separate checks. The straight seed still has no demonstrated
 connected solution. Preserve the original A-only measurements and images beside
 [this qualification](topostitch-periodic.md#w458--crystal-images-strand-roles-and-search-model-alternatives).
+W459–W461 now retain the matched full and 16-pair searches: the full duplex's
+best-closing written rank has 8.5–10.3 Å external gaps; neither full nor short X
+establishes a usable junction placement. At that duplex rotation, even unlimited
+common translation leaves a 5.9 Å RMS gap floor. Rotation/deformation is required.
+The [matched searches and translation control](topostitch-periodic.md#w459w461--coherent-search-cuts-partial-fragments-and-a-translation-limit)
+retain all ranks, source-bound omissions and the distinction between good
+internal X bonds and successful external placement. This supplies a real
+negative control for the next coherent whole-triangle route; no filling follows
+an unsupported junction orientation.
+
 No target-coordinate guidance enters the new design-derived construction;
 target coordinates have nevertheless been seen, so this is not a blind study.
 
