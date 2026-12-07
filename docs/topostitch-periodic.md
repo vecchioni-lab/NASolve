@@ -26099,3 +26099,140 @@ editable figure and scientist page:
 `ScienceCheckouts:Linden/2026-12-07-bounded-recovery/located-window-work.html`.
 Its links retain the installed W452 generator and pinned W451 replay kit as
 separate user-reproducible capabilities.
+
+
+<a id="w454w457--ideal31-to-3t18-search-bending-and-a-placement-refusal"></a>
+
+## W454–W457 — ideal 31 to 3T18: search, bending and a placement refusal
+
+**7 December 2026; user-requested severe-input pilot, not B06 closure.**
+The prior-work review found no straight31-bp→8SJS control. W454 reuses the
+installed Birch PreMR constructor/search, W455–456 the existing pair-frame
+transport and frozen-scale work reader, and W457 the W390 ordinary fixed-base
+geometry observer. No public runtime, dependency, schema or migration change.
+
+**Inputs and methods.** SI page 3 of the PNAS tertiary-chirality paper supplies
+three 13-nt strands, three 31-nt strands and one 54-nt centre (186nt). The ideal
+search duplex is the 31-nt axis and a **synthetic reverse complement**, not the
+physical target topology. Coot 1.3.3 builds 1265 atoms with two 5′ hydroxyls.
+The separate 62-nt ASU composition card declares one-third-motif occupancy;
+space-group compatibility alone does not prove this hypothesis. The 18-pair
+control is an exact 738-atom crop of the same seed. Its representation cuts do
+not create physical nicks.
+
+The sole deposited reflection block contains intensities, not measured
+amplitudes. Phenix 2.2.1-6174 French–Wilson conversion acts on the **1909 working
+reflections only**, with merge=false, min_bin_size=40, max_bins=60 and rejection
+criterion−4. All survive. All 143 original flag0 indices remain withheld,
+including 99 observed test reflections. Excluded/missing rows and the complete
+original CIF stay retained. Deposited Fcalc/map fields are not used. This
+conversion does not manufacture a complete ordinary AutoRefine parent.
+
+Two complete one-CPU Phaser 2.9.0 searches retain four written placements each.
+Full 31 rank 1 gives TFZ8.4/LLG97; short 18 rank 1 gives TFZ9.0/LLG80. Different
+search contents prohibit direct LLG winner selection. Under one whole-body
+P6₃ operator, lattice a/b and a common polar c shift, the 738 labelled core
+atoms differ by36.37Å for full rank 1 versus short rank 1, but1.144Å for full
+rank 2. This is agreement between searches using the same data, not independent
+experimental validation.
+
+Both full ranks1 and2 receive the same predeclared40 proposals: early/middle/
+late15° ramps, two 15° flanks and distributed 30°, each in eight transverse
+source-defined directions. The complete central pair stays fixed. Per-pair
+proper rotations retain base geometry but can strain adjoining sugar/phosphate
+links. The original construction allowance is20Å. Each source's overall native
+anisotropic tensor and scalar are frozen across its panel; no per-candidate
+scale, solvent or coordinate fit. Gemmi 0.7.5 direct IT1992 factors independently
+replay native factors within3.5e−8 of their maximum amplitude. Scores are
+Σ(Fobs−scale·|Fcalc|)²/ΣFobs², **not Rwork or Rfree**.
+
+| Rank2 sibling | Frozen work LS | Sixty O3′–P distances |
+| --- | ---: | ---: |
+| Straight, raw | 0.27617 | 1.598–1.600Å |
+| Distributed30°, raw | 0.19100 | 1.502–1.703Å |
+| Straight, recovered | 0.28390 | 1.605–1.607Å |
+| Distributed30°, recovered | 0.20323 | 1.603–1.607Å |
+
+Rank1's separate panel also prefers distributed 30° (0.27376→0.18884).
+Most gain is in the lowest-resolution shell. The two 15° flank proposal is
+second for rank 2 (0.20261 before recovery) and improves every shell, so the
+single minimum does not establish uniquely correct curvature.
+
+**Matched recovery.** One 200-iteration native geometry macrocycle per rank 2
+sibling uses 654 mobile sugar/phosphate atoms and 611 held atoms, including every
+base core and the central pair. A 500Å computational P1 box keeps the actual
+Cartesian frame but excludes experimental packing. All 60 template links are
+present as native covalent terms. Final source 20Å/seed 2Å endpoint allowances
+pass; these do not constrain every native intermediate proposal. The bent
+return moves at most1.21Å during recovery and7.14Å from MR. All 186 sugar-hand
+signs survive. Its measured endpoint pair-normal turn remains30.025°, with
+identical held-base stacking readout. Native bond/angle deviations above 4σ fall
+67/18→1/0 (straight31/0→1/0). The remaining inherited, held A16 C1′–N1 bond is
+1.555Å versus native ideal1.468Å. This is not a deposition validation pass,
+mobile-base stacking recovery, convergence claim or full crystal refinement.
+
+**Retrospective placement refusal.** All forward starts, ranks, scores and
+returns were hash-frozen before opening deposited8SJS coordinates. The SI axis
+matches depositedA101–119+D101–112 exactly; D at (−y,x−y,z)+(0,1,0) gives a
+unique sub2.5Å continuation, measured1.634Å. Whole-body P6₃ images and one
+polar-origin shift are allowed; arbitrary superposition and indexing changes
+are not. Labelled31-C1′ residuals for the four original ranks are12.12,47.26,
+48.21 and9.12Å. Rank2's recovered bend is49.14Å in its unchanged comparison
+frame. Rank1's already-frozen raw bend changes12.12→11.61Å. Thus the work gain
+and chemical recovery are real, but the tested placement is not the deposited
+sequence-labelled arm in this indexing. The closest written rank 4 is shown,
+not selected or refined after reference access. The synthetic complementary
+strand has no target-routing authority.
+
+**Checks and refusals.** Both installed PreMR returns/poses verify. W455/W456
+complete 92/93 source, context and arithmetic checks. Each geometry return
+passes 78 observer checks; the cold written-coordinate/work review passes 22,
+and the existing source helical reader preserves held-base stacking exactly. Native
+versions above describe actual executions, not dry runs. Offline Chrome 158
+loads all images/local links without errors or390px overflow. Preserve:
+
+- Original namespace-only Gemmi prepare failure; an isolated installation of
+  the exact qualified Birch wheel f9217cb9 fixes the environment.
+- Ordered atom-label refusal before scale fitting; the private hierarchy reader
+  explicitly preserves file order. Exact labels remain required.
+- A pre-baseline fractional-coordinate witness refusal after one source fit;
+  actual scored coordinates are subsequently bound. Rank1 makes two source
+  scale calls total, rank 2 one; there is no scale sweep.
+- Complex-map coefficient type/sigma failures after rank 1 scale capture and
+  a submitted/scored receipt mistake. Saved scale replay performs no refit,
+  restores the exact native state and uses proper complex arrays.
+- Initial geometry intake refuses direct decimal-PDB/native equality before
+  minimization. Existing W390 two-roundtrip storage replay reproduces every
+  actual native coordinate exactly, without a loosened tolerance.
+- Cold-score equality fails under a different NumPy environment; replay in the
+  original one-thread native numerical environment matches exactly.
+
+**Next decision:** apply design-labelled strand/arm and periodic-connection
+checks to retained placements before accepting a bend. Then qualify matched
+work/density-coupled recovery with mobile bases, true junctions/nicks and an
+ordinary unselected REVIEW parent. No further target-guided proposal or native
+trajectory follows this pilot. S04/S06 and B06 remain partial; W453's installed
+window receiver and its original evidence remain unchanged.
+
+Exact commands are retained with the private plans. Native recovery from the
+NASolve anchor uses `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+phenix.python branch-artifacts/willow/runners/w457_native_received.py
+NASOLVE_ANCHOR straight-received` (and the matched `bent-received`), then the
+same environment runs `branch-artifacts/willow/runners/w457_review.py`.
+These scripts create immutable experimental outputs; they are not a new
+installed general-purpose pipeline. Public docs change only. `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -m pytest -q
+-p no:cacheprovider tests/test_topostitch_roadmap.py` passes eight tests in 0.07 s.
+`python scripts/audit_topostitch_roadmap.py --check` validates all 16 jobs and
+`git diff --check` passes. The initial abbreviated-code provenance refusal was
+corrected to the exact 40-character revision. Last full-tested Willow remains
+42a0d43f; no full suite is rerun for this documentation-only change.
+
+Evidence anchors: `NASolve:branch-artifacts/willow/w454-3t18-straight-seed/`,
+`w455-3t18-large-profiles/`, `w456-3t18-supported-placement/` and
+`w457-3t18-matched-backbone-recovery/` under the same Willow artifact directory.
+Each has a hash manifest retaining controls, failed attempts, inputs, runtime
+sources and returns. Scientific coordinates, observations, wheels, figures and
+runners remain outside Git. The exact Birch wheel is retained locally rather
+than relying solely on its temporary installation path.
+Editable low-text HTML/SVG and actual ChimeraX 1.12 PNG exports:
+`ScienceCheckouts:Linden/2026-12-07-3t18-pilot/index.html`.

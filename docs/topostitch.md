@@ -2162,7 +2162,7 @@ coordinates for retrospective comparison; prior familiarity with 4T28 is explici
 Use 3T18 as a subsequent transfer test of the same general mechanics, retaining
 uncertainty rather than forcing the known answer.
 
-**Severe straight-seed control, added 7 December (planning only):** Simon proposes
+**Severe straight-seed control, added 7 December; pilot now recorded:** Simon proposes
 an ideal straight 31-bp duplex into 3T18/8SJS. Rowan found no recorded prior run
 of that control; existing tested 31-nt locked strands belong to 3T17. The primary
 paper gives a nominal 31-bp three-turn edge and 18 bp between junctions. Physical
@@ -2177,10 +2177,15 @@ compose and measure the resulting turn. Use working data for adaptive decisions,
 preserve original Free R, and withhold deposited coordinates until retrospective
 readback. The [8SJS entry](https://www.rcsb.org/structure/8SJS) reports 6.31 Å:
 several local profiles may remain unresolved even when the broad path improves.
-This adds a severe input to B06 without changing the current milestone order or
-launching a run.
- This request does not interrupt
-W442 or enable a new scientific run. B06 owns the machine-readable scope.
+Simon explicitly opened the W454–W457 pilot after this planning note. Installed
+PreMR/Coot/Phaser produced straight 31 and short 18 controls; forty source-defined
+bend proposals per full placement and matched fixed-base backbone recovery
+show that a 30° turn can retain good template links and a working-data gain.
+The later deposited-coordinate check refuses the tested sequence-labelled
+placement. [Methods, refusals and image-led checkout](topostitch-periodic.md#w454w457--ideal31-to-3t18-search-bending-and-a-placement-refusal)
+keep construction success separate from a solved structure. B06 remains open;
+the broader 4T28→3T18 transfer sequence and moving-window/data/physical-routing
+requirements remain in force. This explicit pilot is not automatic adoption.
 
 
 

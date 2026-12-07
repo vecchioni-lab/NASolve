@@ -306,7 +306,8 @@
         "W450 compares both saved recovery siblings under the same frozen source tensor and scalar. Both molecular gains persist, but their return scores are nearly tied; this does not select a bend profile.",
         "W451 qualifies the existing installed schema-3 owner as a relocatable scientist replay: exact seven-proposal control plus seven proposals from a recovered source, with original movement limits and unknown physical ends retained. No new automatic choice or refinement.",
         "W452 adds optional fixed-width interior enumeration with explicit movable/fixed pairs, preserving route/protection boundaries. Three real alternatives pass the existing installed preview and inherited caps; no automatic density choice.",
-        "W453 receives all three installed located proposals plus the unchanged parent on one frozen full work scale. Raw alternatives score slightly worse; none is selected or rejected before matched recovery."
+        "W453 receives all three installed located proposals plus the unchanged parent on one frozen full work scale. Raw alternatives score slightly worse; none is selected or rejected before matched recovery.",
+        "W454\u2013W457 severe ideal31\u21923T18 pilot retains a30deg bend and work gain after matched fixed-base backbone recovery, but retrospective crystal-frame readback refuses the tested labelled placement; no scientific milestone closure."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -534,7 +535,8 @@
         "E_SHARED_SCALE_POSE_COMPARISON",
         "E_INSTALLED_PROFILE_REPLAY",
         "E_INTERIOR_WINDOW_ENUMERATION",
-        "E_LOCATED_WINDOW_WORK_INTAKE"
+        "E_LOCATED_WINDOW_WORK_INTAKE",
+        "E_STRAIGHT31_PILOT"
       ],
       "last_audit": {
         "date": "2026-12-07",
@@ -1061,7 +1063,8 @@
         "W447 gives the other W442 sibling the identical W446 work-coupled treatment, retains both source identities and reports the score/chemical comparison without repeating the earlier trajectory.",
         "W448 qualifies three work-only unweighted residual maps and a fixed-source all14phosphate readback. Signed coefficients, native scale, original Free exclusion and independent Fourier sampling pass; no calibrated density trigger or movement is implied.",
         "W449 holds every atom fixed and fits only native overall scaling:11/14phosphate signs change. This establishes conditioning as a necessary map-context check for the present model, without selecting a bend or calibrating a trigger.",
-        "W450 compares both saved recovery siblings under the same frozen source tensor and scalar. Both molecular gains persist, but their return scores are nearly tied; this does not select a bend profile."
+        "W450 compares both saved recovery siblings under the same frozen source tensor and scalar. Both molecular gains persist, but their return scores are nearly tied; this does not select a bend profile.",
+        "W454\u2013W457 severe ideal31\u21923T18 pilot retains a30deg bend and work gain after matched fixed-base backbone recovery, but retrospective crystal-frame readback refuses the tested labelled placement; no scientific milestone closure."
       ],
       "acceptance": [
         "Use identical observations, Free-R flags, phase policy, refinement budget and unrelated restraints for candidate and no-repair siblings; report contacts, geometry, maps, Rwork/Rfree and tradeoffs.",
@@ -1233,7 +1236,8 @@
         "E_WORK_RECOVERED_PROFILE_COMPARISON",
         "E_WORK_ONLY_FIXED_MAP",
         "E_FIXED_POSE_SCALE_CONTROL",
-        "E_SHARED_SCALE_POSE_COMPARISON"
+        "E_SHARED_SCALE_POSE_COMPARISON",
+        "E_STRAIGHT31_PILOT"
       ],
       "last_audit": {
         "date": "2026-12-07",
@@ -16712,6 +16716,53 @@
           "size": 3779
         }
       ]
+    },
+    "E_STRAIGHT31_PILOT": {
+      "kind": "Installed PreMR and private source-bound bend/recovery pilot",
+      "date": "2026-12-07",
+      "human_update": 457,
+      "code_commit": "6be1f0788d17deb67a55f971044ba06c779d7797",
+      "reference": "docs/topostitch-periodic.md#w454w457--ideal31-to-3t18-search-bending-and-a-placement-refusal",
+      "result": "TwoMR searches,40profiles per fullrank1/2,1909work/all143flag0withheld. Matched rank2recovery: bent workLS0.20323 versus straight0.28390;30.025deg endpointpairnormalturn,60links1.603\u20131.607A,all1265atoms/186sugarhands retained. Depositedreference opened only afterforwardfreeze refusescorrectplacement:rank2labelled31C1RMS47.26\u219249.14A;closestwrittenrank4=9.12A.",
+      "limitation": "Synthetic complement is not physical target routing. Fixedbases, isolatedgeometry, reusedworkranking, noRfree, noordinaryparent/adoption. Reference-informed futurehistory must remain explicit. No publicruntime change.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w454-3t18-straight-seed/manifest.json",
+          "sha256": "c7b744f31179e5ea44132707f81d4f2b5f5154687e10145cc87b75c6049e6546",
+          "size": 20652
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w455-3t18-large-profiles/manifest.json",
+          "sha256": "4a24d40c653771a7a79ef4840d0ac66aefa3824e7709c32ba43c1bc633a04816",
+          "size": 16999
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w456-3t18-supported-placement/manifest.json",
+          "sha256": "f2a75f852b15308dfa7bbef432786d145a8fbe9bc13d6a4284187e6e2db81deb",
+          "size": 14166
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w457-3t18-matched-backbone-recovery/manifest.json",
+          "sha256": "5075f2d2b799d9b47bb16d7c29baca59784d3b548a79005b50b941d42a7be4e3",
+          "size": 25716
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w457-3t18-matched-backbone-recovery/review.json",
+          "sha256": "2eb57ddac387020cdaa894f6ef89038cc4216c3453b1d2852749c7312ec4191c",
+          "size": 150957
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w457-3t18-matched-backbone-recovery/reference-readback.json",
+          "sha256": "3d18435530a94ce5785e3ed6ab9ed63df5ec706e4804ec63e0dd4812674d36e6",
+          "size": 12282
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -16804,7 +16855,7 @@
             "https://www.rcsb.org/structure/8SJW",
             "https://www.rcsb.org/structure/8SJS"
           ],
-          "verification": "Primary paper index and RCSB titles confirm construct/entry mapping. Exact drawing/SI strand tracing and residue/frame mapping remain to qualify; no design extraction or run performed for this request."
+          "verification": "Primary paper/RCSB establish construct identities. W454 verifies SIpage3 sequences for3T18 and runs an explicitly authorized severe synthetic pilot; full drawing-derived physical routing remains unqualified."
         },
         "depends_on": [
           "Bounded moving bend-window proposals and matched recovery",
@@ -16827,7 +16878,7 @@
         "current_runtime_authority": false,
         "reference": "docs/topostitch.md#drawing-led-bend-transfer-controls",
         "severe_straight_seed_control": {
-          "status": "PLANNED_NOT_RUN",
+          "status": "PILOT_RECORDED_PLACEMENT_UNRESOLVED",
           "requested": "2026-12-07",
           "construct": "3T18",
           "pdb": "8SJS",
@@ -16840,7 +16891,9 @@
             "Use the same working data and matched restrained recovery, preserve original Free R and all failed/tied siblings; withhold deposited coordinates until retrospective assessment.",
             "At6.31A, allow several local curvature profiles to remain unresolved even if the broad duplex path improves. Reuse general installed mechanics without construct-specific branches."
           ],
-          "pipeline": "Existing B06 transfer scope; no reorder of active milestones, new run or autonomous model adoption."
+          "pipeline": "User explicitly authorized W454\u2013W457 pilot before fullB06closure. Broader4T28\u21923T18 transfer and moving-window/density/physical-routing gates remain open; no modeladoption.",
+          "evidence": "E_STRAIGHT31_PILOT",
+          "next": "Use design-led strand/arm and periodic-connection evidence across retained placements before accepting a bend; then matched work/density-coupled recovery with real junctions/nicks and ordinaryREVIEWparent. Targetcoordinates now seen; subsequent3T18 work is not blind."
         }
       }
     },
@@ -17064,8 +17117,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 453,
-    "next": 454,
+    "current": 457,
+    "next": 458,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -19593,6 +19646,30 @@
         "title": "Receive every located window on one frozen working scale",
         "state": "RECORDED",
         "code_commit": "d61feb4e378f1bc28902e384b584bdfedd7c2ad1"
+      },
+      {
+        "number": 454,
+        "title": "Search an ideal31-bp duplex and matched18-bp core into3T18",
+        "state": "RECORDED",
+        "code_commit": "6be1f0788d17deb67a55f971044ba06c779d7797"
+      },
+      {
+        "number": 455,
+        "title": "Compare40 large bends at the first retained placement",
+        "state": "RECORDED",
+        "code_commit": "6be1f0788d17deb67a55f971044ba06c779d7797"
+      },
+      {
+        "number": 456,
+        "title": "Repeat the bend panel at the core-supported placement",
+        "state": "RECORDED",
+        "code_commit": "6be1f0788d17deb67a55f971044ba06c779d7797"
+      },
+      {
+        "number": 457,
+        "title": "Recover the backbone and retain the reference placement refusal",
+        "state": "RECORDED",
+        "code_commit": "6be1f0788d17deb67a55f971044ba06c779d7797"
       }
     ]
   },

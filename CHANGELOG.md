@@ -8,6 +8,14 @@ repository history.
 
 ## [Unreleased]
 
+- Willow records the ideal 31-bp→3T18 pilot through installed PreMR, two actual
+  MR searches, bounded 30° bend proposals and matched native backbone recovery.
+  The low-text checkout includes actual ChimeraX exports, frozen work scores
+  and the retrospective placement refusal: improved shape/chemistry does not
+  establish the correct sequence-labelled arm. Original Free-R membership,
+  all alternatives and receiving failures remain preserved. Runtime and saved
+  artifact schemas are unchanged.
+
 - Willow adds opt-in enumeration of eligible paired interior bend windows.
   Each immutable plan separates movable pairs from both fixed flanks, retaining
   declared-route, pairing, protected-site and free-site boundaries. Existing

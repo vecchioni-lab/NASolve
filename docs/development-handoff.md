@@ -61,27 +61,45 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W453 — every located proposal reaches the same working-data comparison.**
-The installed W452 generator supplies all three windows; a private read-only
-receiver keeps them beside the unchanged parent on the same frozen scale.
-Work LS is **0.07124** for the parent and **0.07137 / 0.07165 / 0.07152** for
-the raw proposals. None is selected or rejected: matched recovery remains due.
-[Illustration, methods and retained cell refusal](topostitch-periodic.md#w453--receive-all-located-windows-on-one-frozen-work-scale).
-All 1,412 working observations and 87 withheld test indices stay fixed; 85
-source/arithmetic checks and the offline browser check pass. No new native
-fit, scale fit or refinement. Owned jobs are parked.
+**W454–W457 — ideal 31→3T18 pilot: a recoverable bend, unresolved placement.**
+Installed PreMR constructs/searches the synthetic 31-bp seed and 18-bp crop on
+1909 work reflections; all 143 original flag0 indices remain withheld. Forty
+predeclared profiles per full rank 1/2 keep the central pair fixed. Matched
+Phenix geometry recovery retains a measured 30.0° pair-normal turn, all 1265
+atoms/186 sugar hands and 60 O3′–P joins at 1.603–1.607Å. The largest move is 7.14Å.
+Frozen-scale work LS after recovery is 0.2032 bent versus 0.2839 straight; this is
+not Rwork/Rfree, and most gain is low-resolution.
 
-W452's installed interval generator remains at code1772cb1b: 13 new regressions,
-152 affected tests and50 real-source checks pass. The broader chemistry profile
-retains1866 passes/six older-loader failures/10 passing subtests. Same six fail
-before the patch and pass with only NARestraints1.2.0 overlaid. The loader fix
-already exists in1.1.4; it is separate from1.2.0's native H-bond default.
-No full-suite claim; last full-tested Willow42a0d43f.
+All forward results were frozen before reference access. The tested rank 2
+agrees with the short search but disagrees with the deposited labelled axis:
+47.3Å C1′ RMSD before bending, 49.1Å after. Closest written rank 4 is 9.12Å and
+remains an untouched retrospective control. No solve/adoption claim.
+[Methods and exact limits](topostitch-periodic.md#w454w457--ideal31-to-3t18-search-bending-and-a-placement-refusal).
+Low-text actual ChimeraX exports and models:
+`ScienceCheckouts:Linden/2026-12-07-3t18-pilot/index.html`.
 
-**Next:** matched recovery through a concrete work/chemistry receiver and an
-ordinary unselected REVIEW parent, retaining original limits, physical partners
-and nick alternatives. A fixed full-scale objective cannot borrow the earlier
-optimal-scalar derivative without qualification. No repeated raw-score panel.
+Both installed search returns verify; profile panels pass 92/93 checks; each
+native recovery 78, cold review 22, plus frame/stack and offline browser checks.
+All receiving refusals and original inputs remain recorded. No public runtime,
+dependency or schema change; no full suite. Last full-tested Willow 42a0d43f.
+Documentation checks: eight roadmap tests pass in 0.07 s; all 16 job/reference
+checks synchronize and `git diff --check` passes. Owned native jobs and isolated
+graphics processes have exited.
+
+**Next:** design-labelled placement/periodic-routing checks across retained
+alternatives before accepting curvature, followed by matched work/density-
+coupled recovery with true junctions/nicks, mobile bases and an ordinary
+unselected REVIEW parent. The reference is now seen; do not call a subsequent
+3T18 trial blind. No target-guided correction or new profile sweep is warranted
+by this pilot alone. S04/S06/B06 remain partial.
+
+W453 still qualifies the installed three-window intake at code 1772cb1b:
+all three raw alternatives remain beside the parent on one frozen working
+scale, with matched recovery pending. Its 85 checks and the earlier six-case
+NARestraints loader evidence remain unchanged. W452 retains 152 focused passes,
+1866 broader-profile passes/six old-loader failures, and the isolated six-case
+release pass; this is not a new full chemistry-profile result. The named-field precedence fix
+predates 1.2.0 (already 1.1.4); no changed fixture or science threshold.
 
 **W449–W451 remain the controls and usable handoff.** Overall scaling alone
 flips11/14 phosphate signs without atom movement. Both saved recoveries retain
