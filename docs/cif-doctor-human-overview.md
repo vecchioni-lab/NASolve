@@ -957,6 +957,15 @@ neither report changes the original checks or claims chemical approval. Explicit
 hydrogen-bond membership, convergence, full qualification, production integration
 and adoption remain separate.
 
+In the 5LNA A6/F28 comparison, the native hydrogen bond and a numerically
+matched explicit edit produced the same forces and coordinates. The native
+record carried the correct hydrogen-bond type. Both written coordinate files
+needed the pairing declaration on restart to restore the two distances and
+four angles. Standalone native relative-plane derivatives were inaccurate
+in the tested Phenix build. Cedar's existing checked plane forces agreed
+with independent coordinate displacements. [Base-pair controls, models and
+software](cif-doctor-completion-queue.md#native-hydrogen-bonds-angles-and-planes-in-5lna).
+
 The accepted project policy makes NARestraints' pair selections, stacking
 relationships, mapped base planes and recipe targets authoritative over Phenix's
 automatic secondary-structure guesses.

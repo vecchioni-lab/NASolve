@@ -1,6 +1,6 @@
 # NASolve development handoff
 
-Updated 1 December 2026. Six of the eight Q07 substitutions have now completed five ordinary Phenix diffraction cycles together. SJO and the carbon-bridged uridine URX remain open.
+Updated 7 December 2026. Six of the eight Q07 substitutions have now completed five ordinary Phenix diffraction cycles together. SJO and the carbon-bridged uridine URX remain open.
 Q06 keeps the PDU B:4 site under review. The aim is for a scientist to use a supported modified nucleotide without hand-editing a CIF. Coot builds the
 residue, NARestraints supplies the intended pairs and stacks, and Cedar checks what
 ReadySet and Phenix actually use. The [completion queue](cif-doctor-completion-queue.md#pipeline-position) owns the work order. The [capability table](cif-doctor.md#current-capability-boundary) owns the support
@@ -8,7 +8,7 @@ claims.
 
 Queued 4 December for the FANA paper. Start the mixed FANA/DNA repairs from the existing placements and true experimental flags, with the known DNA metal-pair context protected. The drawing benchmark and unsolved all-FANA search can proceed independently on Birch. [Experimental FANA/DNA crystals](cif-doctor-completion-queue.md#experimental-fanadna-crystals)
 
-The measured 3T17 control now reaches both locked crystals through MR, Coot rethreading, protected recutting and matched Phenix refinement. The handoff includes a geometry-weight comparison and a ChimeraX view of the locked sugar at the former representation cut. The 5LNA A6–F28 study traces the initial compression to the first diffraction fit and its persistence to the steric contacts excluded by the pairing edit. [5LNA A6–F28 force and geometry checks](cif-doctor-completion-queue.md#why-a6-and-f28-came-together-in-5lna). [Measured 3T17 to locked DNA](cif-doctor-completion-queue.md#mutate-the-measured-3t17-parent-to-locked-dna)
+The measured 3T17 control now reaches both locked crystals through MR, Coot rethreading, protected recutting and matched Phenix refinement. The handoff includes a geometry-weight comparison and a ChimeraX view of the locked sugar at the former representation cut. In 5LNA, the native hydrogen-bond distances and angles opened A6 O4–F28 N6 from 2.02 to 2.40 Å at essentially the same R values. The tighter distance widths supplied most of the change. The all-eligible comparison retained all 15 physical locks and 179 strand connections. The opt-in NARestraints patch and the pseudouridine O2 prerequisite are under review. [5LNA geometry and remaining PostMR restart check](cif-doctor-completion-queue.md#native-hydrogen-bonds-angles-and-planes-in-5lna). [Measured 3T17 to locked DNA](cif-doctor-completion-queue.md#mutate-the-measured-3t17-parent-to-locked-dna)
 
 ## Where to resume
 

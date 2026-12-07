@@ -556,12 +556,16 @@ report-only findings into unreviewed universal gates.
 
 ### Q06 — Qualify the actual refinement consumer
 
-**Morning, 7 December — native Phenix base-pair hydrogen bonds.** Compare the
-explicit pairing edit and native secondary-structure route at identical A6–F28
-coordinates, with a healthy A:T and G:C control. Measure active targets, sigmas,
-atom pairs, neighbouring steric contacts and forces before matched refinement.
-Preserve the same observations and Free-R flags. Compare both pair distances,
-local geometry and maps. [NARestraints comparison and patch criteria](https://github.com/vecchioni-lab/NARestraints/pull/9).
+**Measured 7 December 2026.** The native Phenix A:T hydrogen bonds and
+adjoining angles opened the short 5LNA contact from 2.018 to 2.405 Å across
+matched three-cycle refinements. Most of the opening followed the tighter
+distance widths. Ordinary pairing edits and native hydrogen bonds removed
+the same three local steric contacts. The reviewed NARestraints option now
+generates the declared native pairs. The next integration check is to record
+the chosen source-bound policy on an ordinary PostMR/AutoRefine checkpoint,
+reopen it with its dictionaries and true crystal continuations, and verify
+the actual distances, angles and plane forces on restart.
+[5LNA geometry, controls and software](#native-hydrogen-bonds-angles-and-planes-in-5lna).
 
 The [next comparison](#the-next-small-steps) uses the completed C586–C589 observations. The dated entries below preserve the scope of individual controls. [PDU chemistry and cycle-by-cycle evidence](backbone-chemistry.md#when-the-b4-tip-left-the-ring-plane).
 
@@ -1759,6 +1763,66 @@ isolated minimum at 2.89 Å. The general pairing protocol remains under Q06.
 The three geometry-reader test files passed all 32 tests. The checkout's
 `methods.md` and `execution-summary.json` record the focused test command,
 the native settings and the identical-input retry of the timed-out control.
+
+##### Native hydrogen bonds, angles and planes in 5LNA
+
+**Phenix 2.2.1-6174, 7 December 2026.** Eight new three-cycle runs and the
+verified legacy control used the same coordinates, five ASU locks, two
+registered phosphate continuations, 2,255 working and 120 free reflections.
+At A6 thymine O4 / F28 adenine N6, changing only the two A:T distance ideals
+gave 2.0455 Å. Changing only their widths gave 2.2950 Å. Changing both gave
+2.3601 Å. Changing only the two original angle terms to the four native
+terms gave 2.0786 Å. With both native distances and their four angles the
+contact reached 2.4048 Å against its 3.00 Å native ideal. The legacy control
+was 2.0182 Å. Its Rwork/Rfree was 0.2531/0.2628, compared with 0.2530/0.2633
+in the native single-pair run. The original weight-selection procedure used
+free-set statistics internally. The four work-only omit controls gave
+opposing preferences under bases-only versus whole-residue omissions. At
+4.91 Å the data do not settle the exact interatomic spacing.
+
+Matched numerical edits and native declarations gave identical 3,825 Cartesian
+force components, all 11,007 directed nonbonded records and the same returned
+atomic coordinates, B factors and occupancies. The native declaration wrote
+`hydrog` and the equivalent edit wrote `covale`. Reinterpreting either mmCIF
+alone with secondary structure off restored zero A6/F28 distances or angles.
+Supplying the native pair restored two distances and four adjoining angles.
+One of 28 component-resolved pairs crossed the 3.4 Å eligibility cutoff on
+the all-eligible return. A regenerated request is a new checkpoint input.
+Keep the exact original model and pairing policy to reproduce an earlier run.
+
+The single-pair change moved the other 73 hydrogen-bond distances by at most
+0.0271 Å. It retained 15 physical locks and 179 strand connections. The
+single-pair return had seven sugar/phosphate outer-range exceptions and two
+locked-cage angles over four dictionary widths. On the separately measured
+native-definition reference, changing all 18 eligible pairs lowered the RMS
+of 48 distance and 96 angle residuals from 3.10/2.11 to 2.13/1.21 restraint
+widths. The median angle between their relative planes rose from 5.11° to
+6.33°. These readbacks describe different aspects of the same coordinates.
+
+NARestraints now offers `--pair-mode native` in its review branch. The
+existing explicit route remains the compatibility default. Standard eligible
+A:T/U and G:C pairs ask Phenix for its atom-specific terms. Open canonical
+pairs and supported noncanonical or modified components keep explicit
+recipes. The single-pair and whole-design controls reused Cedar's existing
+plane-force correction and grouped image-phosphate runtime. In the public
+1BNA finite differences, native adjoining angles and joint planes agreed
+with their energies. A relative-plane force disagreed even on one base pair.
+For two pairs and 22 stacks the largest derivative error was 56.46 target
+units/Å. The checked Cedar kernel kept the energy and brought the error below
+4 × 10⁻⁸. Standalone Phenix users can omit relative planes and stacks when
+testing just the native hydrogen bonds and angles. The NARestraints guide
+also records two corrected plane selections, the 6I1V pseudouridine control
+and the mixed-component limits. [Native base-pair review](https://github.com/vecchioni-lab/NARestraints/pull/9).
+[Pseudouridine O2 prerequisite](https://github.com/vecchioni-lab/NARestraints/pull/8).
+
+The models, ChimeraX launcher, editable comparison and validation commands
+are in `ScienceCheckouts:Rowan/2026-12-07_native-base-pairs/index.html`.
+Native records and original specifications are in
+`NASolve:branch-artifacts/cedar/2026-12-07-native-base-pairs/manifest.json`.
+The software head `821570d36aca8d4dbf6ade7d7e8cbd3868592e3a` passed 78
+source tests with Phenix. Each relocated distribution passed 74 tests with
+four source-only skips. Cedar passed 227 focused consumer tests. Cedar's
+last unfiltered runtime suite was at `199f49d8`.
 
 The prior OneDep repairs started from placed, already modified coordinates. Birch separately tested a 5LNA search from the drawing, mutation card and ideal duplexes, including ordinary MR. [Design-first benchmark](https://github.com/vecchioni-lab/NASolve/blob/birch/docs/campaign-model-roadmap.md#design-first-triangle-search-bodies-and-the-locked-3t17-control).
 
