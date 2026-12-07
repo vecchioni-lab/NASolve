@@ -24863,3 +24863,36 @@ readback. No coordinate file, native geometry job, new library, public API or
 schema change. W430's illustrated, actually scored result stays unchanged.
 Focused roadmap validation covers the documentation update; no full-suite or
 installation repeat. Runtime 267a246d; last full-tested Willow 42a0d43f.
+
+
+## W432 — retain the accepted state after an incomplete score response
+
+**7 December 2026; private receiving fix, no molecular rerun.** A concrete
+consumer audit finds a remaining W430 failure: after one accepted step, omitting
+the next returned `gradient` raises `KeyError` before a retained-state result is
+returned. Missing or noniterable coordinate fields similarly escape as
+`KeyError`/`TypeError`. W430's eight earlier controls did not cover malformed
+response shape; its actual native results remain valid and immutable.
+
+The versioned private W432 consumer validates required score fields and translates
+noniterable vector payloads into the existing explicit validation failure. It
+then returns the exact last accepted parameters, target and ordered gradient
+through the existing refusal path. A malformed initial state refuses before
+calling the scorer. No target, derivative, motion limit, mask, accepted-state
+rule or native calculation is changed. Frozen W430 helper/results are untouched.
+
+The new regression fails against the old helper. **Ten tests pass** with the new
+helper: the original eight plus malformed-initial and fourteen malformed-response
+subcases, tested both at current-state replay and candidate evaluation after a
+prior acceptance. A saved native replay supplies W430's twelve recorded callback
+returns to both helpers. New, old and saved results are identical, including all
+ordered requested parameters and the final retained state. This reuses native
+evidence; it is not a fresh force calculation or chemical reassessment.
+
+Evidence: `NASolve:branch-artifacts/willow/w432-incomplete-score-retention/`, with
+before/after logs, exact replay, source hashes and manifest. This is a private
+experimental consumer fix; public runtime remains 267a246d, with no schema,
+installation or ordinary-refinement change. Eight focused roadmap tests and
+16-job synchronization cover the documentation. The last full-tested Willow
+remains 42a0d43f; full suite and installation are not repeated. W431's explicit
+native-request/history gate remains next. All native jobs are stopped.

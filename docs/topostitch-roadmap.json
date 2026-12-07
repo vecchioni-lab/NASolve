@@ -290,7 +290,8 @@
         "W428 qualifies a private explicit atomic receiving helper on eight controls and one native observation. The feasible 0.01 \u00c5 probe increases the actual target by 2.15 despite a predicted decrease of 9.06; it is refused, no model exported, and both original caps/prior states survive. This is not a line search or installed optimizer.",
         "W429 accepts the first predeclared half-step under unchanged caps: actual target decreases 1.72, all three derivative audits pass and written target also improves. The remainder scales approximately quadratically against W428. Only one local step is established; chemistry remains strained and the review PDB is unselected.",
         "W430 qualifies repeated atomic accepted-state retention with eight controls and three actual native advances under original caps. Target decreases 3.05, but small net movement and reversing gradients expose slow zigzagging; chemical strain and ordinary adoption remain open.",
-        "W431 observes the complete first native request from W430 saved forces and distinguishes it from an externally shortened point. Both fit original caps, but native line-search history cannot silently follow substituted coordinates; no candidate was scored."
+        "W431 observes the complete first native request from W430 saved forces and distinguishes it from an externally shortened point. Both fit original caps, but native line-search history cannot silently follow substituted coordinates; no candidate was scored.",
+        "W432 closes malformed-return retention in the versioned private atomic consumer. Ten tests/14 malformed subcases pass; old/new results exactly reproduce twelve saved W430 callbacks. No native rerun or change to scientific results."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -496,14 +497,15 @@
         "E_OUTER_EXPLICIT_NATIVE_STEP",
         "E_OUTER_BACKTRACKED_NATIVE_STEP",
         "E_OUTER_BOUNDED_ATOMIC_RECOVERY",
-        "E_NATIVE_ATOMIC_REQUEST_BOUNDARY"
+        "E_NATIVE_ATOMIC_REQUEST_BOUNDARY",
+        "E_ATOMIC_INCOMPLETE_SCORE_RETENTION"
       ],
       "last_audit": {
         "date": "2026-12-07",
-        "human_update": 431,
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
+        "human_update": 432,
         "reviewer": "Linden",
-        "scope": "Existing native proposal/line-search boundary; saved forces only, no molecular score"
+        "scope": "Private malformed-response retention regression and exact saved W430 replay"
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -15776,6 +15778,41 @@
           "size": 111805
         }
       ]
+    },
+    "E_ATOMIC_INCOMPLETE_SCORE_RETENTION": {
+      "kind": "Private consumer malformed-response regression",
+      "date": "2026-12-07",
+      "human_update": 432,
+      "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
+      "reference": "docs/topostitch-periodic.md#w432--retain-the-accepted-state-after-an-incomplete-score-response",
+      "result": "Old helper loses returned-state result on missing/noniterable fields. Versioned guard passes ten tests including fourteen malformed-response subcases. Old/new consumer results exactly reproduce W430 twelve recorded calls without native rerun.",
+      "limitation": "Private experimental consumer only. No new force/chemistry measurement, public API, native history adapter or ordinary adoption.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w432-incomplete-score-retention/scope.json",
+          "sha256": "421c909b492fc3a676aacd8e9a1d51c3e2b83aa9d155cfb0d2db60a29e72329b",
+          "size": 578
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w432-incomplete-score-retention/before.log",
+          "sha256": "7c7f02b0a7a6287ad6b8c0f4bc09d4e326be2f2c268a068c47bf98249a9f7e7c",
+          "size": 37785
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w432-incomplete-score-retention/after.log",
+          "sha256": "ec69cb11217f2cb1aba5c86a827fddd15d8b8fee07caacfec264a1012f1196f6",
+          "size": 1431
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w432-incomplete-score-retention/replay.json",
+          "sha256": "888772fa9b0e2ad08634ef5c131991640aa7ec295f61c826b3e60a1fd0e9d80c",
+          "size": 735
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -16064,8 +16101,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 431,
-    "next": 432,
+    "current": 432,
+    "next": 433,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -18459,6 +18496,12 @@
       {
         "number": 431,
         "title": "Bind native optimizer requests without changing their history",
+        "state": "RECORDED",
+        "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
+      },
+      {
+        "number": 432,
+        "title": "Retain accepted states after incomplete score responses",
         "state": "RECORDED",
         "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060"
       }

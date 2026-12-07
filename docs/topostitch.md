@@ -921,10 +921,10 @@ usable parent, noisy/misleading density, a tempting low-R broken model, explicit
 opt-out, and interrupted/resumed bounded trials. W418/W419 supply a reference-
 guided construction/work-signal control, not this MR-driven inference proof.
 
-**Current experimental boundary (W421–W431):** native recovery improves the
+**Current experimental boundary (W421–W432):** native recovery improves the
 reference-guided outer connection while bases stay fixed. A private bounded
 consumer now takes successive actually scored steps, retaining exact accepted
-states on later refusal. The [three-step comparison](topostitch-periodic.md#w430--retain-successive-accepted-atomic-recovery-states)
+states on later refusal, including incomplete score responses. The [three-step comparison](topostitch-periodic.md#w430--retain-successive-accepted-atomic-recovery-states)
 preserves both original caps, derivative checks and finite chemistry. Residual
 strain and zigzagging remain; this is not convergence or ordinary adoption.
 The native request/history boundary is now explicit; a shortened proposal cannot

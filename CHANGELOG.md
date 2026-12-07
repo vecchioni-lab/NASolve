@@ -12,7 +12,9 @@ repository history.
   retention, original movement limits and per-state chemical readback. Three
   native advances pass; residual strain and private experimental scope remain
   explicit. A saved-force follow-up records the native request/history boundary
-  without scoring another model. Public refinement and installation are unchanged.
+  without scoring another model. The private consumer additionally preserves its
+  last accepted state after malformed score responses, with exact saved-result
+  replay. Public refinement and installation are unchanged.
 
 - Willow records a predeclared half-step that achieves measured native decrease
   after the larger step was refused. Original limits, derivative audits, residual

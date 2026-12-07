@@ -71,6 +71,9 @@ sugar/attachment strain persists. The PDB is an unselected local review model.
 [Comparison and next gate](topostitch-periodic.md#w430--retain-successive-accepted-atomic-recovery-states).
 W431 now exposes the full native request, but a shortened point cannot silently
 inherit that request’s line-search history. [Interface audit](topostitch-periodic.md#w431--observe-the-native-request-without-changing-its-history).
+W432 also retains the accepted state after incomplete score responses: ten
+controls pass and the saved W430 native result replays exactly.
+[Receiving fix](topostitch-periodic.md#w432--retain-the-accepted-state-after-an-incomplete-score-response).
 Next qualify explicit request/history ownership on an analytic or saved control
 before extending the molecular trajectory. No public runtime/API change, adoption,
 density claim or wider allowance. Runtime remains 267a246d; S04–S06 stay partial.
