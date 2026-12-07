@@ -985,7 +985,7 @@ in either file order. Checked PostMR now accepts that empty discovery-control
 block and retains the supplied edits. The existing explicit recipe compiler
 still requires declared relationships. Native hydrogen-bond targets and
 weights use the separate native policy.
-See the [input composition and plane measurements](cif-doctor-completion-queue.md#native-hydrogen-bonds-angles-and-planes-in-5lna).
+On 5LNA, keeping the native hydrogen bonds and angles while varying the paired-plane width from 0.027 to 0.0335 on the original plane atoms gave median aromatic ring tilts of 5.22° and 6.29°. The complete native plane definition gave 6.25°. See the [input composition and plane measurements](cif-doctor-completion-queue.md#native-hydrogen-bonds-angles-and-planes-in-5lna).
 
 Stacking reuses the existing NARestraints base-class plane mapping and
 neighbour builder. Its canonical native declarations and explicit modified-base

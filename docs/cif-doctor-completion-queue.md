@@ -564,7 +564,14 @@ the same three local steric contacts. The reviewed NARestraints option now
 generates the declared native pairs. The next integration check is to record
 the chosen source-bound policy on an ordinary PostMR/AutoRefine checkpoint,
 reopen it with its dictionaries and true crystal continuations, and verify
-the actual distances, angles and plane forces on restart.
+the actual distances, angles and plane forces on restart. Bind one coherent
+set of pair restraints at preparation. AutoRefine appends extra restraints
+to the inherited set. On public 1BNA, the current PostMR builder honored
+an explicit A:T geometry choice exactly once. A test-only blanket switch
+to native pairs bypassed the explicit-recipe hook, and the existing
+once-only check correctly refused the output. The future option needs to
+retain explicit user choices and the source-bound chemistry of working
+aliases.
 [5LNA geometry, controls and software](#native-hydrogen-bonds-angles-and-planes-in-5lna).
 
 The [next comparison](#the-next-small-steps) uses the completed C586–C589 observations. The dated entries below preserve the scope of individual controls. [PDU chemistry and cycle-by-cycle evidence](backbone-chemistry.md#when-the-b4-tip-left-the-ring-plane).
@@ -1815,6 +1822,26 @@ also records two corrected plane selections, the 6I1V pseudouridine control
 and the mixed-component limits. [Native base-pair review](https://github.com/vecchioni-lab/NARestraints/pull/9).
 [Pseudouridine O2 prerequisite](https://github.com/vecchioni-lab/NARestraints/pull/8).
 
+Across the same 18 canonical pairs the ring-only median tilt rose from
+5.04° to 6.25°.
+Independent least-squares fits to each six- or nine-atom aromatic ring
+gave the same result. All 18 pairs had smaller distance residuals and
+17 had smaller adjoining-angle residuals. All 18 ring tilts increased.
+Two additional matched three-cycle 5LNA refinements retained the native
+hydrogen bonds and angles. With the original pair-plane atoms and the
+original 0.027 width, median ring tilt was 5.22°.
+Changing only the width to 0.0335 gave 6.29°.
+This reduced the plane coefficient by 35%. The two input captures matched
+in every other recorded geometry field.
+The native definition added C1′ to each of the 36 base planes. At the
+same width its median was 6.25°. Most of the measured tilt change
+in this model followed the width change.
+On the original plane atoms, the tighter width gave Rfree 0.2634 and nine
+sugar/phosphate flags. The wider width gave Rfree 0.2647 and six flags.
+Both models retained all 179 physical strand links and 15 locks. These
+comparisons used the original 120 free reflections and the same
+weight-selection procedure.
+
 In an 80-iteration geometry-only control on deposited 1BNA, 486 DNA atoms
 could move and 80 waters stayed fixed. The initial target was 10,950.69
 under both force calculations. At return the stock and checked targets
@@ -1838,8 +1865,11 @@ The checked PostMR literal reader previously rejected the empty
 accepts this suppression of automatic pairing when separate explicit
 relationships are supplied. The real W-frame input reopened with the same
 163 explicit geometry requests as the previous input grammar in either
-file order. The original inputs and their checksums remain in the
-checkpoint preparation. Nondefault native targets, cutoffs and other
+file order. All three preparations reopened after relocation. Fresh Phenix
+interpretations of the three compiled bundles matched all 52 bonds, 88
+angles, 20 relative planes and three joint planes, including atom identities
+and weights. The checkpoint preparation retains the original inputs and
+their checksums. Nondefault native targets, cutoffs and other
 settings still require the native consumer.
 
 The models, ChimeraX launcher, editable comparison and validation commands
@@ -1848,8 +1878,16 @@ Native records and original specifications are in
 `NASolve:branch-artifacts/cedar/2026-12-07-native-base-pairs/manifest.json`.
 The software head `821570d36aca8d4dbf6ade7d7e8cbd3868592e3a` passed 78
 source tests with Phenix. Each relocated distribution passed 74 tests with
-four source-only skips. Cedar passed 227 focused consumer tests. Cedar's
-last unfiltered runtime suite was at `199f49d8`.
+four source-only skips. The initial Cedar consumer panel passed 227 tests.
+The reader panel passed 172 tests and the chemistry profile passed 1,884
+tests and 10 subtests. With the review wheel installed, unfiltered Cedar
+at `6773f2cb` passed 13,560 tests and 321 subtests.
+The final runtime at `70ce8572` passed 13,565 tests and 321 subtests,
+with 2 opt-in skips. Both runs used
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -B scripts/run_tests.py full --junitxml full.xml`.
+The local supplementary archive records the wheel, the input-order
+regressions, the matched plane treatments and both unfiltered reports at
+`NASolve:branch-artifacts/cedar/2026-12-07-native-base-pairs/followup/manifest.json`.
 
 The prior OneDep repairs started from placed, already modified coordinates. Birch separately tested a 5LNA search from the drawing, mutation card and ideal duplexes, including ordinary MR. [Design-first benchmark](https://github.com/vecchioni-lab/NASolve/blob/birch/docs/campaign-model-roadmap.md#design-first-triangle-search-bodies-and-the-locked-3t17-control).
 
