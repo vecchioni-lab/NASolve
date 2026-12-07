@@ -375,6 +375,8 @@ The oriented drawing model lies 6.41 Å from the deposited triangle across 186 l
 
 Phaser scored the two 18-pair cores with identical atom inventories and scattering composition. Their input sugar coordinates differ by only 0.41 Å after superposition. Each supplied four written alternatives. The projected flanks inherit their parent’s geometry and have no independent Phaser score. For an unresolved placement, retain lower ranks, inspect the external junctions and test competing arm curvatures against working diffraction. The centre-nick phase still has three symmetry-equivalent assignments. The original Free R set remains available for a later assessment.
 
+Across 28 written ranks from seven related searches, six search bodies had a physical parent for checking external joins. For all four duplex-derived bodies with a parent, the rank with the smallest worst external gap was also closest to 8SJS on the scored sugars. The full and shortened X bodies each broke that correspondence. Their best worst gaps remained 39.2 and 38.3 Å. The ideal core had no defined physical flanks. These single-crystal comparisons support reviewing external gaps alongside Phaser scores, with separate checks for each cut and absolute gap size.
+
 The illustrated checkout is anchored at `ScienceCheckouts/Rowan/2026-12-07_3t18-junction/index.html`. The source models, measured ranks, image conventions, local geometry, validation commands and checksums are indexed under the everyday NASolve checkout at `branch-artifacts/birch/2026-12-07-3t18-junction/manifest.json`. No coordinates or reflection data accompany this guide.
 
 #### Does an assembled search model survive refinement?
