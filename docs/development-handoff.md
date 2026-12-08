@@ -78,14 +78,17 @@ connects the molecule but exceeds the existing 2 Å allowance and remains refuse
 One predeclared 80% partial respects the cap (1.976 Å), keeps all 179 links
 (1.433–1.816 Å), and improves fixed-scale work LS to .295993 while retaining
 six short held-base contacts and phosphate strain. No Free values were read.
-Rowan owns the matched ordinary diffraction comparison of this exact sibling;
-there is no reason to generate more variants before that result.
+Rowan's matched ordinary result is now received: registered local Rwork/Rfree
+0.4032/0.3799, all 179 links 1.585–1.642 Å, six short contacts cleared and no
+sugar-hand flips. Local NA-Val exceptions improve 86→61. It is a better connected
+candidate than the broad treatment, but the gapped control still fits better
+(0.3812/0.3280); placement/bend remains unresolved. No model is selected.
 [W470–473 methods, refusal and local view](topostitch-periodic.md#w470w473--retain-the-placed-arm-with-a-smaller-local-bridge).
 
 All owned numerical/render jobs are stopped. Runtime remains 08d9ce0f; the
-scientific record is sealed with this documentation. Next gate: receive the matched ordinary
-results, compare local chemistry and work/Free response, and decide whether a
-one-junction fallback or another density-supported window is warranted. Do not
+scientific record is sealed with this documentation. The matched ordinary result is recorded in W473. The next scientific decision
+is whether a one-junction fallback or another density-supported window is
+warranted; no additional trajectory is authorized by this receipt alone. Do not
 infer a general tolerance or automated winning window from this crystal.
 
 Prior controls remain bound in the evidence ledger: W462–465 exposed terminal

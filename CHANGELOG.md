@@ -17,7 +17,9 @@ repository history.
   A smaller paired-window follow-up retains the placed exterior and records an
   over-budget native return alongside one predeclared bounded partial. Working
   agreement improves while held-base/phosphate strain remains; matched ordinary
-  assessment stays separate, with no automatic model selection.
+  assessment stays separate, with no automatic model selection. The source-bound
+  ordinary follow-through now records cleared contacts and recovered links, while
+  the gapped control retains the better diffraction fit; no model is promoted.
 
 
 - Scientific checkout figures now default to transparent ChimeraX PNG exports,

@@ -19,8 +19,9 @@ refinement child; protected-cut defaults and missing clearance policy are explic
 ## What's current?
 
 - **W470–W473 local bridge:** two small paired windows preserve the placed exterior.
-  The full cleanup exceeds its original cap; a predeclared bounded partial keeps
-  the links and more working agreement, with chemical costs still explicit.
+  The full cleanup exceeds its original cap; a predeclared bounded partial is
+  retained. Rowan’s subsequent ordinary refinement clears its short contacts
+  and recovers all links, while placement/bend remains unresolved.
   [Comparison and next gate](topostitch-periodic.md#w470w473--retain-the-placed-arm-with-a-smaller-local-bridge).
 
 

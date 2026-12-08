@@ -26975,3 +26975,36 @@ link and delivery-manifest checks. The separate cold readback verifies original
 coordinates, masks, all physical links and the zero-iteration native return.
 Last full-tested Willow runtime remains W337/42a0d43f; no full suite was rerun
 for documentation and private numerical observations.
+
+
+**W473 ordinary follow-through — Rowan/Birch, 8 December.** Willow verified the
+three supplied receipt hashes and their exact W473 source model identity; no
+native calculation was repeated. The registered local sibling `refine-012`
+returns Rwork/Rfree **0.4032/0.3799**, with both image links active at
+1.6177/1.6381 Å. All 179 links span 1.585–1.642 Å; the six short internal contacts
+clear, with no external contact below 2.2 Å or sugar-hand flip. Across the same
+2,136 local NA-Val terms, outer-interval exceptions fall 86→61. Clashscore is
+25.95, compared with 72.26 for registered W469. These population checks are not
+complete deposition validation. Without registered links the local sibling
+returns 0.4142/0.3731 and gaps 3.216/3.013 Å.
+
+The gapped control remains better in native diffraction fit (0.3812/0.3280);
+registered broad W469 is 0.4066/0.4781. On 1,908 common working observations and
+all 99 original test observations, each model's single work-derived scale gives
+held-out residuals local 0.3755, gapped 0.3365, broad 0.5070. The paired local−gapped
+difference is +0.0390 with a conditional 95% band −0.0441 to +0.1340. This is a
+better connected candidate than the broad treatment by these measurements,
+**not a selected or resolved placement/bend**. The held-out results arrive after
+the original local proposal freeze and do not retrospectively choose its mask.
+Candidate generation remains parked.
+
+Owner receipts under `NASolve:branch-artifacts/birch/2026-12-08-3t18-bend/`:
+
+- `paired-local-001/results.json`: `e922c0df3797786338f8f1254b4da9085a418525b110171d82216fdb80f3959b`.
+- `registered-local-geometry.json`: `9cd732dcde28985f21f6fbd4a8fca354394565d0c4337d831bb565fc65f194f0`.
+- `chemistry-extra-001/summary.json`: `68d83cd1026ae25655bd8bf1cf78a44c61d33c73840c85b02888e4f0775cb0ca`.
+
+Owner-note validation: the three supplied hashes and exact W473 input identity
+match; roadmap synchronization passes 16 jobs, focused roadmap tests pass
+**8/8 in 0.11 s**, and `git diff --check` passes. No new candidate, native run,
+full-suite rerun or selection.

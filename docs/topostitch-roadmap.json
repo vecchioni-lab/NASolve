@@ -317,7 +317,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "Receive matched ordinary diffraction results for the frozen broad/local/unbridged siblings before another proposal. Keep original limits, nick, work/Free membership and retained refusals; no general automatic winner yet.",
+      "next_action": "Matched ordinary local refinement recovers links and clears short contacts, but gapped diffraction fit remains better. Retain all siblings and assess the next bounded placement/bend question; no model promotion.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -1086,7 +1086,7 @@
         "Follow the S04 refinement_handoff_plan: temporary strained pairing/backbone geometry can be a usable construction result. Check technical entry and preserve the imposed bend with explicit anchors, then assess geometry and diffraction after a bounded existing NASolve/Phenix recovery. No guaranteed rescue, silent scientific promotion or weakening of hard source/chemistry guards.",
         "For inferred routes, bind density to actual model/data/frame and distinguish work-only adaptive evidence from display maps containing test observations. Compare matched recovered siblings; low R alone cannot accept lost atoms, wrong sequence or unsupported connectivity."
       ],
-      "next_action": "Receive matched ordinary diffraction results for the frozen broad/local/unbridged siblings before another proposal. Keep original limits, nick, work/Free membership and retained refusals; no general automatic winner yet.",
+      "next_action": "Matched ordinary local refinement recovers links and clears short contacts, but gapped diffraction fit remains better. Retain all siblings and assess the next bounded placement/bend question; no model promotion.",
       "evidence": [
         "E_MR_LOCAL",
         "E_PUBLIC_REFERENCE",
@@ -16944,7 +16944,46 @@
           "path": "branch-artifacts/willow/w473-bounded-local-partial/manifest.json",
           "sha256": "dfb06500292222e017faea81045166199daa6d57697dab24093781c8f84ab855"
         }
-      ]
+      ],
+      "ordinary_followthrough": {
+        "owner": "Rowan/Birch",
+        "verification": "Source-bound receipt/hash readback only; no repeated native calculation",
+        "checkpoint": "refine-012",
+        "native_Rwork_Rfree": [
+          0.4032,
+          0.3799
+        ],
+        "all_179_links_A": [
+          1.585,
+          1.642
+        ],
+        "internal_external_contacts_below_2p2": [
+          0,
+          0
+        ],
+        "local_NAVal_exceptions_before_after": [
+          86,
+          61
+        ],
+        "interpretation": "Better connected than broad W469; gapped control fits better. Placement/bend unresolved; no model selection or new trajectory.",
+        "receipts": [
+          {
+            "anchor": "NASolve",
+            "path": "branch-artifacts/birch/2026-12-08-3t18-bend/paired-local-001/results.json",
+            "sha256": "e922c0df3797786338f8f1254b4da9085a418525b110171d82216fdb80f3959b"
+          },
+          {
+            "anchor": "NASolve",
+            "path": "branch-artifacts/birch/2026-12-08-3t18-bend/registered-local-geometry.json",
+            "sha256": "9cd732dcde28985f21f6fbd4a8fca354394565d0c4337d831bb565fc65f194f0"
+          },
+          {
+            "anchor": "NASolve",
+            "path": "branch-artifacts/birch/2026-12-08-3t18-bend/chemistry-extra-001/summary.json",
+            "sha256": "68d83cd1026ae25655bd8bf1cf78a44c61d33c73840c85b02888e4f0775cb0ca"
+          }
+        ]
+      }
     }
   },
   "benchmarks": [
@@ -17176,7 +17215,7 @@
           }
         },
         "placed_triangle_bend_handoff": {
-          "status": "GEOMETRIC_CANDIDATE_FROZEN_MATCHED_DIFFRACTION_PENDING",
+          "status": "ORDINARY_COMPARISON_RECEIVED_PLACEMENT_UNRESOLVED",
           "reference": "docs/topostitch.md#3t18-placed-triangle-bend-handoff",
           "seed": "W459 matched full duplex rank 3; triangle seed with curvature and physical closure still to recover",
           "reported_search": {
@@ -17199,16 +17238,16 @@
               "sha256": "dbe7181929028c01626149420f86f53667237b6498579697046e12a15dd9ecc2"
             }
           ],
-          "next": "Matched ordinary unbridged/raw/smoothed comparisons owned by Rowan; saved source-map displacement readback for a smaller local-motion alternative owned by Willow.",
+          "next": "Matched ordinary comparison received; preserve all siblings and decide the next scientific scope without promoting a model.",
           "acceptance": "Matched ordinary repaired/unbridged siblings with identical observations, original Free-R, chemistry/restraints and relaxation opportunity; actual refined Rwork/Rfree response, local geometry and density support. Preserve failures.",
           "dependency": "Work-only Phaser output is not a full ordinary parent. Bind original observations/Free-R, physical strand/image/nick authority and ordinary lineage first.",
           "reference_use": "6.31 A deposited model is retrospective; W466 midpoint peaks alone cannot choose a hinge.",
           "evidence": "E_3T18_PLACED_PERIODIC_BRIDGE",
           "local_alternative": {
-            "status": "BOUNDED_PARTIAL_FROZEN_ORDINARY_COMPARISON_PENDING",
+            "status": "ORDINARY_REFINEMENT_RECOVERS_GEOMETRY_PLACEMENT_UNRESOLVED",
             "evidence": "E_3T18_LOCAL_BOUNDED_BRIDGE",
             "reference": "docs/topostitch-periodic.md#w470w473--retain-the-placed-arm-with-a-smaller-local-bridge",
-            "next": "No further candidates until matched ordinary readback; a one-junction fallback is a distinct scope, not a completed triangle."
+            "next": "Parked after owner receipt. A one-junction fallback or different density-supported bend needs a new bounded question."
           }
         }
       }

@@ -2355,8 +2355,10 @@ S04/S06 do not close. [Exact methods, limitations and evidence](topostitch-perio
 one smaller two-window control. Its full native return exceeds the unchanged
 cleanup cap and is retained as a refusal. One predeclared bounded partial leaves
 the exterior fixed, retains all physical links and improves working agreement,
-while six held-base contacts and phosphate strain remain. Rowan owns matched
-ordinary assessment; no automatic selection or further candidate generation.
+while six held-base contacts and phosphate strain remain. Rowan's subsequent registered ordinary refinement clears those six contacts and
+recovers every link to 1.585–1.642 Å, but Rwork/Rfree 0.4032/0.3799 still trails
+the gapped control. Placement/bend remains unresolved; no model is selected
+and candidate generation stays parked.
 [Local methods and illustration](topostitch-periodic.md#w470w473--retain-the-placed-arm-with-a-smaller-local-bridge).
 
 
