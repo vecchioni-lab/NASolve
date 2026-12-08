@@ -1,5 +1,6 @@
 """Receive one deliberately chosen complete DNA placement into a fresh ordinary AutoMR run."""
 from datetime import datetime, timezone
+from hashlib import sha256
 import json
 from pathlib import Path
 import shutil
@@ -43,7 +44,8 @@ def _publish_report(path, report):
 
 
 def handoff_placement(packet: Path, number: int, rank: int, dataset: Path, *,
-                      original_flags: OriginalFlags | None = None) -> Path:
+                      original_flags: OriginalFlags | None = None, slice_folder: Path | None = None,
+                      parts: Path | None = None, mutation_card: Path | None = None, generator: str | None = None) -> Path:
     """Audit before allocating; copying and publishing never changes the sending run or active checkpoint."""
     dataset, packet = Path(dataset).resolve(strict=True), Path(packet).resolve(strict=True)
     config = dataset / "nasolve.txt"
@@ -54,24 +56,38 @@ def handoff_placement(packet: Path, number: int, rank: int, dataset: Path, *,
     if not observations.resolve().is_relative_to(dataset):
         raise ValueError("The authoritative observed MTZ must travel with the receiving dataset.")
     pose = read_pose(packet, number, rank)
-    if ("asu_repeat" in pose or "paired_core" in pose or len(pose["bodies"]) != 1 or pose["unplaced_bodies"]
-            or pose["target_copies"] != 1 or pose.get("strand_crossings")):
+    if (slice_folder is None) != (parts is None) or (slice_folder is None and (mutation_card is not None or generator is not None)):
+        raise ValueError("A drawing handoff needs both --slice and --parts. A physical card or image belongs to that slice.")
+    if ("paired_core" in pose or len(pose["bodies"]) != 1 or pose["unplaced_bodies"] or pose["target_copies"] != 1
+            or (slice_folder is None and ("asu_repeat" in pose or pose.get("strand_crossings")))):
         raise ValueError("The ordinary handoff needs original measured flags and one complete physical target model.")
     frame = pose["map_frame"]
     if (not frame["same_input_cell"] or not frame["same_input_setting"]
             or frame["work_observations"]["status"] not in ("EXACT", "SUBSET")):
         raise ValueError("The placement must use the original reflection setting and indexed work amplitudes.")
     body = pose["bodies"][0]
-    if body["nucleotides"] != pose["target_nucleotides"] or file_sha256(resolved.model) != body["model"]["sha256"]:
+    if file_sha256(resolved.model) != body["model"]["sha256"]:
         raise ValueError("The receiving dataset must name the same complete unplaced search model.")
-    strands = read_sequence_file(_packet_file(packet, pose["target"]))
-    if resolved.sequences != strands or resolved.mutations or resolved.allow_op3_sites:
-        raise ValueError("The receiving strand sequences and end chemistry must match this canonical 5′-OH model.")
-    if resolved.backbone_sites or resolved.phosphorothioate_recipe:
+    if resolved.mutations or resolved.allow_op3_sites or resolved.backbone_sites or resolved.phosphorothioate_recipe:
         raise ValueError("This canonical DNA handoff requires the measured strand chemistry.")
     model = _packet_file(packet, pose["model"])
     maps = _packet_file(packet, pose["map"])
-    chemistry = _whole_model(model, strands)
+    if slice_folder is None:
+        strands = read_sequence_file(_packet_file(packet, pose["target"]))
+        if body["nucleotides"] != pose["target_nucleotides"] or resolved.sequences != strands:
+            raise ValueError("The receiving strand sequences must match this complete canonical 5′-OH model.")
+        chemistry = _whole_model(model, strands)
+    else:
+        from .pre_mr_junctions import ranked_slice_review
+        design, junctions = ranked_slice_review(slice_folder, parts, packet, pose, mutation_card=mutation_card,
+                                                generator=generator)
+        # Canonical sequences in the receiving card are the written ASU fragments.
+        # The design separately supplies the physical strands and their termini.
+        intent = read_intent(slice_folder / "nasolve.txt")
+        strands = intent.sequences
+        if resolved.sequences != strands or resolved.restraint_scope != intent.restraint_scope:
+            raise ValueError("The receiving sequences and restraint scope must match the replayed slice card.")
+        chemistry = {"kind": "drawing_slice", "design": design, "junctions": junctions}
     proof, proof_origin = handoff_selection(pose, _packet_file(packet, pose["work_mtz"]),
                                            observations, original_flags)
     status = tfz_status(pose["tfz"])
@@ -101,7 +117,8 @@ def handoff_placement(packet: Path, number: int, rank: int, dataset: Path, *,
         products[key] = {**artifact_reference(path, run), "sha256": original["sha256"]}
         products[key + "_sha256"] = original["sha256"]
     receipt = directory / "premr-placement.json"
-    receipt.write_text(json.dumps({"schema": "nasolve.pre-mr-handoff/1", "pose": pose, "chemistry": chemistry,
+    receipt.write_text(json.dumps({"schema": "nasolve.pre-mr-handoff/1" if slice_folder is None else "nasolve.pre-mr-handoff/2",
+                                   "pose": pose, "chemistry": chemistry,
                                    "pose_reference_root": "original_pre_mr_packet",
                                    "work_selection": proof, "work_selection_origin": proof_origin,
                                    "original_observations": {**artifact_reference(observations, run),
@@ -127,7 +144,8 @@ def handoff_placement(packet: Path, number: int, rank: int, dataset: Path, *,
 
 
 def _received_record(report, run):
-    if report["execution"].get("placement_source") != "premr":
+    execution = report.get("execution")
+    if not isinstance(execution, dict) or execution.get("placement_source") != "premr":
         raise ValueError("The transfer record lacks its PreMR source declaration.")
     phaser = report["execution"].get("phaser")
     if not isinstance(phaser, dict):
@@ -140,7 +158,21 @@ def _received_record(report, run):
         raise ValueError("The imported placement record is missing or changed.")
     record = json.loads(path.read_bytes())
     pose = record["pose"]
-    if (record["schema"] != "nasolve.pre-mr-handoff/1" or phaser["selected_rank"] != pose["rank"]
+    if record["schema"] == "nasolve.pre-mr-handoff/2":
+        from .pre_mr_pose import report_bytes
+        chemistry = record["chemistry"]
+        design, junctions = chemistry["design"], chemistry["junctions"]
+        if (chemistry.get("kind") != "drawing_slice" or junctions.get("schema") != "nasolve.pre-mr-junctions/2"
+                or junctions["slice_sha256"] != sha256(report_bytes(design)).hexdigest()
+                or junctions["source_sha256"] != pose["bodies"][0]["model"]["sha256"]
+                or junctions["measured_model_sha256"] != pose["model"]["sha256"]
+                or junctions["map_sha256"] != pose["map"]["sha256"] or junctions["work_sha256"] != pose["work_mtz"]["sha256"]
+                or junctions["ranked_search"]["result_sha256"] != pose["result"]["sha256"]
+                or junctions["ranked_search"]["rank"] != pose["rank"] or junctions["ranked_search"]["run"] != pose["run"]):
+            raise ValueError("The saved drawing, placement and numbered search no longer agree.")
+    elif record["schema"] != "nasolve.pre-mr-handoff/1":
+        raise ValueError("Unknown ordinary placement handoff format.")
+    if (phaser["selected_rank"] != pose["rank"]
             or phaser["best_tfz"] != pose["tfz"] or phaser["best_llg"] != pose["llg"]):
         raise ValueError("The receiving run no longer identifies the recorded native rank.")
     selection = report["execution"].get("source_selection")

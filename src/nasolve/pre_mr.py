@@ -49,11 +49,15 @@ def add_pre_mr_parser(subparsers):
     expand.add_argument("--generator", required=True, help="full crystal operator from pose --repeat-orbits")
     expand.add_argument("--observed-mtz", type=Path, help="also verify the original work and Free R assignments")
     expand.add_argument("--out", type=Path, required=True, help="new directory for the inspection mmCIF and report")
-    handoff = actions.add_parser("handoff", help="take a chosen whole-model rank into a fresh ordinary AutoMR run")
+    handoff = actions.add_parser("handoff", help="receive a chosen whole-model or drawing-slice rank into ordinary PostMR and refinement")
     handoff.add_argument("packet", type=Path)
     handoff.add_argument("--run", type=int, required=True, help="numbered PreMR search")
     handoff.add_argument("--rank", type=int, required=True, help="written native placement to use")
     handoff.add_argument("--dataset", type=Path, required=True, help="matching NASolve dataset with its original measured MTZ")
+    handoff.add_argument("--slice", type=Path, help="drawing-derived ASU slice, including its model and physical register")
+    handoff.add_argument("--parts", type=Path, help="original parts library used to construct the slice")
+    handoff.add_argument("--mutation-card", type=Path, help="physical card used to protect sites when cutting")
+    handoff.add_argument("--generator", help="also retain junction measurements for this exact printed threefold image")
     handoff.add_argument("--free-label", help="original integer flag column, required for a work-only packet")
     handoff.add_argument("--test-flag-value", type=int, help="original withheld value for that flag column")
     handoff.add_argument("--amplitudes", nargs=2, metavar=("F", "SIGF"), help="mean amplitudes and sigmas in the original data")
@@ -101,6 +105,10 @@ def add_pre_mr_parser(subparsers):
     cut.add_argument("--keep-duplex", action="append", default=[], metavar="AXIS",
                      help="keep this whole physical duplex together, for example a metal-bearing helix")
     cut.add_argument("--out", type=Path, required=True, help="new folder for the model, AutoMR card and physical site map")
+    geometry = actions.add_parser("checkpoint-geometry", help="measure drawn strand connections in a refinement checkpoint")
+    geometry.add_argument("run_directory", type=Path, help="ordinary run that received the drawing slice")
+    geometry.add_argument("--checkpoint", required=True, help="explicit checkpoint ID or bookmark to measure")
+    geometry.add_argument("--out", type=Path, required=True, help="new JSON report outside the numbered run")
     joints = actions.add_parser("junctions", help="trace drawn strand connections in one written Phaser placement")
     joints.add_argument("--slice", type=Path, required=True, help="original premr slice folder")
     joints.add_argument("--parts", type=Path, required=True, help="reviewed source parts used for that slice")
@@ -568,6 +576,12 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
 
 def pre_mr_command(args) -> int:
     try:
+        if args.pre_mr_action == "checkpoint-geometry":
+            from .pre_mr_checkpoint_geometry import measure_checkpoint
+            result = measure_checkpoint(args.run_directory, args.checkpoint, args.out)
+            measured = sum(row["distance_A"] is not None for row in result["links"])
+            print(f"Measured {measured} of {len(result['links'])} drawn phosphodiesters in {result['checkpoint']['id']}. {args.out}")
+            return 0
         if args.pre_mr_action == "junctions":
             from .pre_mr_junctions import inspect_junctions, inspect_ranked_junctions
 
@@ -617,7 +631,9 @@ def pre_mr_command(args) -> int:
             flags = None
             if args.free_label is not None or args.test_flag_value is not None or args.amplitudes is not None:
                 flags = OriginalFlags(*(args.amplitudes or ("F", "SIGF")), args.free_label, args.test_flag_value)
-            run = handoff_placement(args.packet, args.run, args.rank, args.dataset, original_flags=flags)
+            run = handoff_placement(args.packet, args.run, args.rank, args.dataset, original_flags=flags,
+                                    slice_folder=args.slice, parts=args.parts, mutation_card=args.mutation_card,
+                                    generator=args.generator)
             report = json.loads((run / "report.json").read_bytes())
             print(f"{report['message']} {report['status']}. Ordinary run: {run}")
             return phaser_exit_code(report["status"])

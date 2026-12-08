@@ -8,6 +8,8 @@ repository history.
 
 ## [Unreleased]
 
+- Birch can carry one written, drawing-derived threefold placement into PostMR with the original observations and physical strand register. `premr checkpoint-geometry` follows those same physical links in a named checkpoint and reports crossover angles. AutoRefine accepts `--no-weight-search` for matched comparison rounds.
+
 - Birch can trace a drawn strand across crystal images for any written rank of a numbered PreMR search. `nasolve premr junctions --packet PACKET --run N --rank R` checks the submitted slice, returned coordinates, map and work amplitudes before measuring the physical joins. Its review report records the native rank and search history. The ordinary AutoMR form remains available.
 
 - Manual checkpoint import and reuse now verify fixed-column PDB atom records and finite coordinates. This catches a restraint dictionary, a coordinate mmCIF or an empty model before ordinary refinement. Historical entries remain accessible for review.

@@ -213,8 +213,15 @@ def inspect_ranked_junctions(folder: Path, parts: Path, packet: Path, number: in
                              *, work=None, observed_mtz=None, mutation_card=None, generator=None):
     """Measure one complete, unselected PreMR slice at its actual written rank."""
     _fresh_output(out, folder, parts, packet)
-    slice_record, model = _replay_slice(folder, parts, mutation_card)
     pose = read_pose(packet, number, rank, observed_mtz=observed_mtz)
+    _, result = ranked_slice_review(folder, parts, packet, pose, out=out, work=work,
+                                    mutation_card=mutation_card, generator=generator)
+    return result
+
+
+def ranked_slice_review(folder, parts, packet, pose, *, out=None, work=None, mutation_card=None, generator=None):
+    """Bind an authenticated numbered pose to its complete source slice and physical strand register."""
+    slice_record, model = _replay_slice(folder, parts, mutation_card)
     if len(pose["bodies"]) != 1 or pose["unplaced_bodies"] or pose["target_copies"] != 1:
         raise ValueError("The ranked placement must search a single slice as one ASU copy.")
     body = pose["bodies"][0]
@@ -239,10 +246,11 @@ def inspect_ranked_junctions(folder: Path, parts: Path, packet: Path, number: in
     after = heavy_atoms_from_pdb(pdb.read_bytes())
     points = {(f"{chain}:{number}", atom): xyz for (chain, number, _, _, atom, _), xyz in after.items()}
     pins = {"model": pose["model"]["sha256"], "map": pose["map"]["sha256"], "work": pose["work_mtz"]["sha256"]}
-    ranked = {"run": number, "rank": rank, "setup_sha256": pose["setup"]["sha256"],
+    ranked = {"run": pose["run"], "rank": pose["rank"], "setup_sha256": pose["setup"]["sha256"],
               "result_sha256": pose["result"]["sha256"], "target_sha256": pose["target"]["sha256"],
               "tfz": pose["tfz"], "llg": pose["llg"], "score_kind": pose["score_kind"]}
-    return _inspect_placement(slice_record, (pdb, points, frame, pins, body), out, generator, ranked=ranked)
+    review = _inspect_placement(slice_record, (pdb, points, frame, pins, body), out, generator, ranked=ranked)
+    return slice_record, review
 
 
 def _inspect_placement(slice_record, placed, out, generator, *, ranked=None):
@@ -284,6 +292,8 @@ def _inspect_placement(slice_record, placed, out, generator, *, ranked=None):
                       registered_graph_sha256=graph_hash, native_refinement_run=False)
     if file_sha256(pdb) != pins["model"]:
         raise ValueError("The measured model changed while its junctions were being bound.")
+    if out is None:
+        return result
     out.mkdir()
     try:
         data["junctions.json"] = report_bytes(result)

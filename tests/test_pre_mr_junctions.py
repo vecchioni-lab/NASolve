@@ -257,3 +257,96 @@ def test_ranked_junction_review_requires_the_same_body_and_observations(shared, 
                  "--run", "1", "--rank", "3" if mismatch == "rank" else "1", "--out", str(out), *options])
     assert code == 2
     assert not out.exists()
+
+
+def test_complete_slice_can_enter_an_ordinary_run_at_its_written_rank(shared, tmp_path, monkeypatch):
+    import shutil
+    import gemmi
+    import numpy as np
+    from .helpers import make_dataset
+    from nasolve.postmr import _solution_model
+    from nasolve.pre_mr_handoff import received_selection
+    from nasolve.run_context import resolve_artifact_path
+
+    cut, packet = make_ranked_slice(tmp_path, monkeypatch, shared)
+    dataset = make_dataset(tmp_path / "ordinary", include_model=False)
+    for name in ("model.pdb", "nasolve.txt"):
+        shutil.copyfile(cut / name, dataset / name)
+    original = dataset / "staraniso-alldata.mtz"
+    table = gemmi.read_mtz_file(str(tmp_path / "work.mtz"))
+    table.add_column("Held", "I")
+    table.set_data(np.array([[1,2,3,10,1,3], [1,2,4,8,1,2], [1,2,5,9,2,0]], dtype="float32"))
+    table.write_to_file(str(original))
+    call = ["premr", "handoff", str(packet), "--run", "1", "--rank", "2", "--dataset", str(dataset),
+            "--free-label", "Held", "--test-flag-value", "0"]
+    # Whole physical DNA and a representational cut require different evidence.
+    assert main(call) == 2
+    assert main([*call, "--slice", str(cut)]) == 2
+    assert main([*call, "--generator=x,y,z"]) == 2
+    assert not (dataset / "AutoMR").exists()
+    inspect = tmp_path / "unselected-images"
+    assert main(["premr", "junctions", "--slice", str(cut), "--parts", str(shared), "--packet", str(packet),
+                 "--run", "1", "--rank", "2", "--out", str(inspect)]) == 0
+    generator = json.loads((inspect / "junctions.json").read_bytes())["images"]["by_operation"][0]["generator"]
+    assert main([*call, "--slice", str(cut), "--parts", str(shared), f"--generator={generator}"]) == 4  # Fixture rank 2 has TFZ 5.4.
+    run = dataset / "AutoMR/run_001"
+    report = json.loads((run / "report.json").read_bytes())
+    receipt = json.loads((run / "Phaser/premr-placement.json").read_bytes())
+    assert report["status"] == "MR_FAILED"
+    assert receipt["schema"] == "nasolve.pre-mr-handoff/2"
+    assert receipt["chemistry"]["kind"] == "drawing_slice"
+    assert receipt["chemistry"]["design"]["representatives"] == read(cut)["representatives"]
+    review = receipt["chemistry"]["junctions"]
+    assert review["ranked_search"]["rank"] == 2 and review["physical_ends"] == read(cut)["ends"]
+    placed = packet / "searches/run_001/PHASER.2.pdb"
+    assert _solution_model(run, report).read_bytes() == placed.read_bytes()
+    for source in (packet, shared, cut):
+        source.rename(source.with_name(source.name + "-offline"))
+    dataset = dataset.rename(tmp_path / "relocated")
+    run = dataset / "AutoMR/run_001"
+    data = resolve_artifact_path(receipt["original_observations"], run)
+    assert received_selection(report, run, data).test_value == 0
+    assert _solution_model(run, report).read_bytes() == (run / "Phaser/mr_solution.pdb").read_bytes()
+    assert receipt["work_selection"]["withheld"] == 1 and receipt["work_selection"]["work"] == 2
+
+    from nasolve.checkpoints import add_checkpoint, read_registry
+
+    prepared = run / "PostMR/Model/prepared.pdb"
+    prepared.parent.mkdir(parents=True)
+    shutil.copyfile(run / "Phaser/mr_solution.pdb", prepared)
+    report.update(stage="postmr", postmr={"status": "POSTMR_READY", "prepared_model": str(prepared),
+                                          "prepared_sha256": digest(prepared), "restraints": []})
+    (run / "report.json").write_text(json.dumps(report))
+    # The audit must follow an imported coordinate change without refitting it or choosing another image.
+    rows = prepared.read_text().splitlines(keepends=True)
+    i = next(i for i, line in enumerate(rows) if line.startswith("ATOM") and line[12:16].strip() == "O3'")
+    rows[i] = rows[i][:30] + f"{float(rows[i][30:38])+0.75:8.3f}" + rows[i][38:]
+    moved = tmp_path / "moved.pdb"
+    moved.write_text("".join(rows))
+    node = add_checkpoint(run, name="manual change", parent="postmr", model=moved)
+    path = tmp_path / "geometry.json"
+    argv = ["premr", "checkpoint-geometry", str(run), "--checkpoint", node.checkpoint_id, "--out", str(path)]
+    assert main(argv) == 0
+    audit = json.loads(path.read_bytes())
+    design = receipt["chemistry"]["design"]
+    assert audit["checkpoint"]["id"] == node.checkpoint_id and audit["checkpoint"]["model_sha256"] == digest(moved)
+    assert audit["operators"] == review["operators"]
+    assert len(audit["links"]) == design["coverage"]["physical_links"]
+    assert all((e["from"], e["to"]) != ("G:6", "G:1") for e in audit["links"])
+    for e in audit["links"]:
+        assert int(e["to"].split(":")[1]) == int(e["from"].split(":")[1])+1
+    assert any(e["placed_distance_A"] != e["distance_A"] for e in audit["links"])
+    assert audit["work_selection"]["withheld"] == 1
+    assert read_registry(run)[1]["current"] == "postmr"
+    assert main(argv) == 2
+    alien = tmp_path / "different-frame.pdb"
+    alien.write_text(moved.read_text().replace("CRYST1   60.000", "CRYST1   61.000"))
+    assert alien.read_bytes() != moved.read_bytes()
+    wrong = add_checkpoint(run, name="other cell", parent="postmr", model=alien)
+    assert main([*argv[:3], "--checkpoint", wrong.checkpoint_id, "--out", str(tmp_path / "wrong.json")]) == 2
+    assert not (tmp_path / "wrong.json").exists()
+    truncated = tmp_path / "missing-site.pdb"
+    truncated.write_text("".join(rows[:i] + rows[i + 1:]))
+    missing = add_checkpoint(run, name="missing atom", parent="postmr", model=truncated)
+    assert main([*argv[:3], "--checkpoint", missing.checkpoint_id, "--out", str(tmp_path / "incomplete.json")]) == 2
+    assert not (tmp_path / "incomplete.json").exists()

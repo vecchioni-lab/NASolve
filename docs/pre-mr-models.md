@@ -259,6 +259,20 @@ Unjoined bodies, different crystal settings, phosphorylated 5′ ends, modified 
 
 A transfer interrupted during copying leaves a `PREMR_HANDOFF_PENDING` record. Repeating the command takes a new run number. The earlier run and the selected native search retain their original files.
 
+#### Refine and assess a drawing-derived threefold placement
+
+A crystal may contain one duplex representative per asymmetric unit while the physical strands run through three copies. A numbered PreMR search can supply that placement directly to ordinary PostMR. Give the original parts and cut, the native rank, the receiving dataset and a finite image operator printed by `premr junctions`. The receiving card must specify the same canonical ASU fragments and restraint scope. The new `nasolve.pre-mr-handoff/2` record carries the replayed drawing and its physical strand ends alongside the measured rank. Earlier whole-strand handoffs continue to use version 1.
+
+```sh
+nasolve premr handoff TRIAL --run 1 --rank 3 --dataset DATASET --slice CUT --parts PARTS --generator='-x+y+1,-x,z' --amplitudes F SIGF --free-label FreeR_flag --test-flag-value 0
+nasolve postmr DATASET/AutoMR/run_NNN --restraint-scope all
+nasolve premr checkpoint-geometry DATASET/AutoMR/run_NNN --checkpoint refine-001 --out geometry.json
+```
+
+Use the operator and actual observation labels for that crystal. The last command reads a named checkpoint after refinement. It also accepts the prepared checkpoint `postmr` and a named manual candidate. It checks the original crystal setting, indexed observations, Free R assignment and heavy-atom identities, then measures every consecutive O3′–P along the physical strands. For each drawing-defined crossover it reports the six angles at P and the two adjoining sugar angles. Both the placed and current values remain available. Missing endpoint atoms appear explicitly. An apparent bond across the physical strand ends stays outside the link count even when written ASU coordinates bring those atoms together. Equivalent symmetry copies contribute separate physical links but share one geometric observation.
+
+For a matched starting-model comparison, freeze candidates using drawing, packing and working data before examining the held-out results. Run each candidate from the same recorded parent with the same observations, restraint policy and cycle budget. The optional AutoRefine switch `--no-weight-search` disables the Phenix XYZ and ADP weight grids. Phenix still estimates the starting weights. Inspect the actual Rwork and Rfree alongside crossover distances, angles, steric contacts and any resolution-dependent filtering. A gap or a crowded bridge can remain a useful starting hypothesis. Keep the alternatives when their diffraction and chemistry give different answers. The geometry report is a measurement and leaves selection to the scientist.
+
 #### Two orientations on the same 9ZYW diffraction data
 
 Two written placements of the same AlphaFold model each received the same 57 base pairs and 119 stacks through ordinary PostMR, ReadySet and one Phenix 2.2.1-6174 diffraction cycle. Phaser 2.9.0 searched 1,149 work reflections. Of 1,201 measured amplitudes, 52 carried the original free flag. Phenix filtered the same 11 work and one free observation in both refinements. We checked the original flags and both returned reflection files by Miller index.

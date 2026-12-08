@@ -343,6 +343,7 @@ def write_recipe_parameters(
     refine_occupancies: bool = True,
     anomalous_mode: str = "refine",
     refine_coordinates: bool = True,
+    optimize_weights: bool = True,
     xyz_wxc_scale: float = 0.5,
     anomalous_groups: Mapping[str, Mapping[str, object]] | None = None,
     counted_protocol: str | None = None,
@@ -354,6 +355,8 @@ def write_recipe_parameters(
             counted_cap = control_iteration_cap(counted_protocol)
         except ValueError as exc:
             raise AutoRefineError(str(exc)) from exc
+    if not isinstance(optimize_weights, bool):
+        raise AutoRefineError("The weight-search choice must be true or false")
     if macro_cycles < 1:
         raise AutoRefineError("AutoRefine requires at least one macrocycle")
     if adp_mode not in {"group", "individual", "none"}:
@@ -500,8 +503,8 @@ def write_recipe_parameters(
     lines.extend([
         "  }",
         "  target_weights {",
-        f"    optimize_xyz_weight = {False if counted_protocol is not None else refine_coordinates}",
-        f"    optimize_adp_weight = {adp_mode != 'none'}",
+        f"    optimize_xyz_weight = {optimize_weights and counted_protocol is None and refine_coordinates}",
+        f"    optimize_adp_weight = {optimize_weights and adp_mode != 'none'}",
         f"    wxc_scale = {xyz_wxc_scale:g}",
         *([
             "    fix_wxc = 1.0",
@@ -1710,6 +1713,7 @@ def execute_autorefine(
     anomalous_groups: Mapping[str, Mapping[str, object]] | None = None,
     extra_restraints: Sequence[Path] = (),
     terminal_geometry_protection: Mapping[str, object] | None = None,
+    optimize_weights: bool = True,
     auto_select_success: bool = True,
     correct_native_parallelity: bool = False,
     phenix_python_executable: Path | None = None,
@@ -2073,6 +2077,7 @@ def execute_autorefine(
         anomalous_mode=anomalous_mode,
         refine_coordinates=refine_coordinates,
         xyz_wxc_scale=xyz_wxc_scale,
+        optimize_weights=optimize_weights,
         anomalous_groups=anomalous_groups,
         **({'counted_protocol': counted_protocol, 'counted_crystal': counted_crystal}
            if counted_protocol is not None else {}),
@@ -2587,9 +2592,9 @@ def execute_autorefine(
             "refine_occupancies": refine_occupancies,
             "refine_coordinates": refine_coordinates,
             "weights": {
-                "optimize_xyz": False if counted_protocol is not None else refine_coordinates,
+                "optimize_xyz": optimize_weights and counted_protocol is None and refine_coordinates,
                 **({"fix_wxc": 1.0, "wc": 1.0} if counted_protocol is not None else {}),
-                "optimize_adp": adp_mode != "none",
+                "optimize_adp": optimize_weights and adp_mode != "none",
                 "wxc_scale": xyz_wxc_scale,
             },
             "ordered_solvent": False,

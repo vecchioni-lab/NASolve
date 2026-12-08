@@ -247,6 +247,10 @@ def build_parser() -> argparse.ArgumentParser:
         help="number of refinement macrocycles (default: 5)",
     )
     autorefine.add_argument(
+        "--no-weight-search", action="store_true",
+        help="disable Phenix's XYZ and ADP weight searches for this round, including when comparing starting models",
+    )
+    autorefine.add_argument(
         "--checked-plane-forces", action="store_true",
         help="explicit native plane-force correction for this round (qualified Phenix build required)",
     )
@@ -1322,6 +1326,8 @@ def _autorefine(args: argparse.Namespace) -> int:
                                    phenix_python_executable=python_executable)
             if phosphate is not None:
                 runtime_options["phosphate_request"] = phosphate
+        if args.no_weight_search:
+            runtime_options["optimize_weights"] = False
         result = execute_autorefine(
             run,
             phenix.executables["phenix.refine"],
