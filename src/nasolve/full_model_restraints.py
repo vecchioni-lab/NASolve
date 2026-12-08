@@ -10,7 +10,7 @@ from pathlib import Path
 
 
 def prepare_full_model_restraints(model, output, *, data_root=None,
-                                  ready_set_executable=None):
+                                  ready_set_executable=None, exclude_secondary_sites=()):
     from restraints import guesser
     from restraints.residue_library import load_residue_records
     from .cif_explicit_na_policy import _model, compile_explicit_na_policy
@@ -22,6 +22,12 @@ def prepare_full_model_restraints(model, output, *, data_root=None,
     if output.exists() or any(p.is_symlink() for p in [output, *output.parents]):
         raise FileExistsError('Full-model restraints require a fresh regular output directory')
     before, _, residues, codes, _, _ = _model(model)
+    if not isinstance(exclude_secondary_sites, (tuple, list)) or any(
+            not isinstance(site, str) or site not in residues for site in exclude_secondary_sites):
+        raise ValueError('Each secondary-site exclusion must name an existing CHAIN:RESIDUE in the model')
+    excluded = set(exclude_secondary_sites)
+    if len(excluded) != len(exclude_secondary_sites):
+        raise ValueError('Duplicate secondary-site exclusion')
     records, corrections = _patch_narestraints_records(load_residue_records(), set(codes.values()))
     for code in sorted(set(codes.values())):
         try:
@@ -51,6 +57,16 @@ def prepare_full_model_restraints(model, output, *, data_root=None,
                 segments[site] = segment; order.append(site)
     stacks = [(a, b) for a, b in zip(order, order[1:])
               if a.split(':')[0] == b.split(':')[0] and segments[a] == segments[b]]
+    omissions = {}
+    if excluded:
+        removed_pairs = [row['sites'] for row in pairs if excluded.intersection(row['sites'])]
+        removed_stacks = [list(edge) for edge in stacks if excluded.intersection(edge)]
+        pairs = [row for row in pairs if excluded.isdisjoint(row['sites'])]
+        stacks = [edge for edge in stacks if excluded.isdisjoint(edge)]
+        if not pairs:
+            raise ValueError('No retained base pairs after secondary-site exclusions')
+        omissions = {'omitted_relationships': {'sites': sorted(excluded), 'pairs': removed_pairs,
+                                               'stacks': removed_stacks}}
     sources = {code: ligand_source(code, data_root, ready_set_executable=ready_set_executable)
                for code in sorted(set(codes.values()))}
     if model.read_bytes() != before:
@@ -68,6 +84,7 @@ def prepare_full_model_restraints(model, output, *, data_root=None,
         'schema_version': 1, 'mode': 'full-model', 'scope': 'all',
         'policy_authority': 'NARestraints', 'automatic_adoption': False,
         'model_sha256': sha256(before).hexdigest(),
+        **omissions,
         'mapped_site_count': len(residues), 'retained_pair_count': len(pairs),
         'stack_count': len(stacks), 'include_stacking': True,
         'retained_pairs': pairs, 'unpaired_sites': [s for s in order if s not in paired],

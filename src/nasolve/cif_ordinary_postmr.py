@@ -91,7 +91,7 @@ class PreparedPostMRRequest:
 
 def initialize_ordinary_postmr_request(run_directory, phenix: PhenixInstallation, *,
         expected_dialect, coot_executable=None, data_root=None, allow_mr_review=False,
-        modified_pairs_only=False, restraint_scope=None, allow_unreviewed_backbone=False,
+        modified_pairs_only=False, restraint_scope=None, exclude_secondary_sites=(), allow_unreviewed_backbone=False,
         narestraints_builder=None, modified_pair_builder=None, generation_options=None,
         continuation_options=None, automatic_plane_support=False, bond_targets=None, automatic_bond_targets=False,
         frozen_sources=None, construction_choices=None, furanose_substitution=None,
@@ -282,6 +282,7 @@ def initialize_ordinary_postmr_request(run_directory, phenix: PhenixInstallation
     result = _prepare_postmr(run_directory,configured.ready_set_executable,phenix_installation=phenix,
         coot_executable=coot_executable,environment=phenix.environment,data_root=data_root,
         allow_mr_review=allow_mr_review,modified_pairs_only=modified_pairs_only,restraint_scope=restraint_scope,
+        **({"exclude_secondary_sites": exclude_secondary_sites} if exclude_secondary_sites else {}),
         allow_unreviewed_backbone=allow_unreviewed_backbone,narestraints_builder=narestraints_builder,
         modified_pair_builder=modified_pair_builder,_dictionary_handler=initialize,
         **({'_furanose_input': sugars[0] if len(sugars) == 1 else tuple(sugars)} if sugars else {}),

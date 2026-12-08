@@ -191,6 +191,9 @@ def build_parser() -> argparse.ArgumentParser:
                         help="choose the Phenix input recipe (v1 uses one fixed representation, v2 selects a representation for each source)")
     postmr.add_argument("--automatic-plane-support", action="store_true",
                         help="request bounded source-checked support for missing planes; requires --checked-preparation")
+    secondary_site_help = "omit pairs and stacks touching this written model site in the full-model recipe; repeat for further sites"
+    postmr.add_argument("--exclude-secondary-site", action="append", metavar="CHAIN:RESIDUE",
+                        help=secondary_site_help)
     postmr.add_argument("--restraint-scope", choices=("all",),
                         help="use NARestraints for model-derived pairs and all chain-order stacks")
     postmr.add_argument(
@@ -301,6 +304,8 @@ def build_parser() -> argparse.ArgumentParser:
     checked.add_argument("--coot", help="one-run Coot executable override")
     checked.add_argument("--allow-mr-review", action="store_true", help="explicitly allow a recorded MR_REVIEW result")
     checked.add_argument("--modified-pairs-only", action="store_true", help="restrain only pairs containing a modified nucleotide")
+    checked.add_argument("--exclude-secondary-site", action="append", metavar="CHAIN:RESIDUE",
+                         help=secondary_site_help)
     checked.add_argument("--restraint-scope", choices=("all",), help="restrain all model-derived pairs and chain-order stacks")
     checked.add_argument("--allow-unreviewed-backbone", action="store_true", help="allow the declared experimental backbone passthrough")
     checked.add_argument("--dictionary-input-policy", choices=(ORDINARY_INPUT_POLICY, SOURCE_SELECTED_INPUT_POLICY),
@@ -1130,6 +1135,8 @@ def _postmr(args: argparse.Namespace) -> int:
             allow_mr_review=args.allow_mr_review,
             modified_pairs_only=args.modified_pairs_only,
             restraint_scope=args.restraint_scope,
+            **({"exclude_secondary_sites": tuple(args.exclude_secondary_site)}
+               if getattr(args, "exclude_secondary_site", None) else {}),
             allow_unreviewed_backbone=args.allow_unreviewed_backbone,
             checked_preparation=getattr(args, "checked_preparation", False),
             **source_options,
@@ -2271,6 +2278,8 @@ def _cif_checked_preparation(args: argparse.Namespace) -> int:
                     **_postmr_source_options(args),
                     coot_executable=coot.executable if coot else None,
                     allow_mr_review=args.allow_mr_review, restraint_scope=args.restraint_scope,
+                    **({"exclude_secondary_sites": tuple(args.exclude_secondary_site)}
+                       if getattr(args, "exclude_secondary_site", None) else {}),
                     modified_pairs_only=args.modified_pairs_only,
                     allow_unreviewed_backbone=args.allow_unreviewed_backbone,
                     **({"automatic_plane_support":True} if args.automatic_plane_support else {}),

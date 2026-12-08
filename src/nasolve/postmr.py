@@ -2242,6 +2242,7 @@ def prepare_postmr(
     allow_mr_review: bool = False,
     modified_pairs_only: bool = False,
     restraint_scope: str | None = None,
+    exclude_secondary_sites: tuple[str, ...] = (),
     allow_unreviewed_backbone: bool = False,
     data_root: Path | None = None,
     narestraints_builder: Callable[[Path, Path, Path], object] | None = None,
@@ -2292,6 +2293,8 @@ def prepare_postmr(
         modified_pairs_only=modified_pairs_only, restraint_scope=restraint_scope,
         allow_unreviewed_backbone=allow_unreviewed_backbone, data_root=data_root,
         narestraints_builder=narestraints_builder, modified_pair_builder=modified_pair_builder)
+    if exclude_secondary_sites:
+        options['exclude_secondary_sites'] = exclude_secondary_sites
     if checked_preparation:
         if phenix_installation is None:
             raise PostMRPreparationError('Checked preparation requires a selected Phenix installation')
@@ -2322,6 +2325,7 @@ def _prepare_postmr(
     allow_mr_review: bool = False,
     modified_pairs_only: bool = False,
     restraint_scope: str | None = None,
+    exclude_secondary_sites: tuple[str, ...] = (),
     allow_unreviewed_backbone: bool = False,
     data_root: Path | None = None,
     narestraints_builder: Callable[[Path, Path, Path], object] | None = None,
@@ -2357,6 +2361,8 @@ def _prepare_postmr(
         selected_scope = validate_restraint_scope(restraint_scope) or recorded_scope
     except (AutoMRInputError, AttributeError) as exc:
         raise PostMRPreparationError(f"Invalid restraint scope: {exc}") from exc
+    if exclude_secondary_sites and selected_scope != "all":
+        raise PostMRPreparationError("Secondary-site exclusions require restraint_scope = all")
     if selected_scope == "all" and modified_pairs_only:
         raise PostMRPreparationError("Full-model restraint_scope conflicts with --modified-pairs-only")
     if selected_scope == "all" and plan.get("restraint_geometry_override") is not None:
@@ -2675,6 +2681,7 @@ def _prepare_postmr(
             narestraints_report = prepare_full_model_restraints(
                 prepared, full_root, data_root=data_root,
                 ready_set_executable=ready_set_executable,
+                **({"exclude_secondary_sites": exclude_secondary_sites} if exclude_secondary_sites else {}),
             )
         except (ValueError, OSError, KeyError) as exc:
             raise PostMRPreparationError(f"Full-model NARestraints preparation failed: {exc}") from exc
