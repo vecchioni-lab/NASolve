@@ -8,6 +8,12 @@ repository history.
 
 ## [Unreleased]
 
+- Willow records a joint MR search of complementary DNA fragments, preserving
+  distinct physical coverage, the disconnected return, a native chain-renaming
+  refusal and the difference between requested and actual search order. Exact
+  controls and a transparent molecular report remain linked from the roadmap.
+  No assembly is selected and public runtime/schemas are unchanged.
+
 - Willow records joint accommodation of two crossover phosphates, retaining the
   bounded construction and a geometry-recovery refusal under the original motion
   allowance. Matched ordinary refinement preserves enclosure and improves local

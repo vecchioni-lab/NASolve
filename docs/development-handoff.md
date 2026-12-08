@@ -61,6 +61,21 @@ additional current queues.
 
 ## Next bounded checkpoint
 
+**W477–W479 complete — complementary fragments still return an open assembly.**
+The original short X plus its orbit-disjoint ten-pair core represent 156 of 186
+physical sites without double counting. Their one unique joint placement has
+TFZ-equivalent 8.3 / LLG 97, but twelve continuations span 20.8–48.7 Å in the best
+tested common orbit, with substantial short contacts. Four native executions
+return identical atom records. Requested input order, first native attempt and
+later permutations are now recorded separately: even both explicit native
+switches off do not establish exclusive order in this FAST run.
+The original installed chain-renaming refusal remains intact; private complete
+identity mapping supports the measured readback. Rowan owns general PreMR mapping
+and order-policy integration. No new model is selected or refined; native jobs
+are parked. Continue from the retained placed/bent siblings with a new work/density
+or chemistry question, not a repeat of these settings.
+[Methods, exact controls and transparent illustration](topostitch-periodic.md#w477w479--place-complementary-fragments-in-one-search).
+
 **W475–W476 complete — both neighbouring phosphates can accommodate.**
 Two whole phosphate-group translations clear the oxygen probe's nine new
 clashes inside the original 2 Å allowance, keeping the placed exterior fixed.

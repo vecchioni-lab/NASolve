@@ -27292,3 +27292,123 @@ scripts/audit_topostitch_roadmap.py --write` synchronizes all 16 jobs;
 No full suite was repeated for documentation/private experiments. The last full
 Willow source qualification remains W337/42a0d43f; the separate combined
 Birch/Willow/Cedar rehearsal remains W416's recorded evidence, not a new run.
+
+## W477–W479 — place complementary fragments in one search
+
+**Purpose and prior work.** W474 compared independently returned overlapping
+fragments and established no extra supported physical coverage. This experiment
+asks whether Phaser can place a complementary core in the diffraction context
+of the original W460 short X. Existing Birch `pre_mr`, `pre_mr_pose` and finite
+threefold image owners supply preparation, native execution and readback; no
+Willow runtime is added. Source bodies remain the original W459/W460 common-parent
+construction, never the later bent/repaired or deposited models.
+
+**Inputs and identity.** The X contains 16 complete pairs / 656 atoms. The unique
+longest continuous paired interval whose entire physical orbit is absent from
+that X is B12–21: ten pairs / 410 atoms. The other eligible intervals contain
+one and two pairs. The two bodies cover 52 written / 156 physical sites, leaving
+30 of 186 absent; the ASU scattering composition remains 62 nucleotides. Twelve
+true inter-body continuations and 137 other present physical links come from the
+original seven-strand graph. There is no duplicate scoring atom or invented fill.
+The core's repeated G18→G19 template adjacency represents G54/G1 in one image:
+the physical nick stays open with its declared 5′ OH. A scattering template is
+not a new chemical bond; experimental nick phase remains unresolved.
+
+**Four executions, one unique returned placement.** All use Phenix 2.2.1-6174 /
+Phaser 2.9.0, the same 1,909 working amplitudes, 143 excluded original test indices,
+atom/B/Q records, full ASU composition, up to four final ranks, one CPU and a
+900-second limit. Each completes and writes one complete two-body rank with
+TFZ-equivalent **8.3**, LLG **97**. Every one of the **1,066 native ATOM records**,
+including coordinates and B/Q, is byte-identical across the four executions.
+Intermediate native trials remain in the original logs.
+
+| Request | First native attempt | Later initial permutation | Final continuation |
+| --- | --- | --- | --- |
+| X→core, ordinary installed defaults | X | core | X placed, then core |
+| core→X, ordinary installed defaults | X | core | X placed, then core |
+| core→X, native `search.order_auto=False` | core | X | X placed, then core |
+| core→X, additionally native `permutations=False` | core | X | X placed, then core |
+
+W478 and W479 are explicitly private native controls, not fabricated installed
+numbered runs. Their exact parameter changes and input hashes are frozen before
+execution. The installed packets remain untouched. W479's dry keyword conversion
+calls both `setSEAR_ORDE_AUTO(False)` and `setPERM(False)`, yet its native FAST log
+still reports the alternative initial permutation. This proves neither exclusive
+core-first behavior nor a failed PHIL parser. Retain that observed boundary;
+Rowan owns any general search-policy implementation and native interpretation.
+No further settings sweep follows from this result.
+
+**Actual coordinates and geometry.** Phaser renames the core B/G chains to C/D.
+The unchanged installed pose reader refuses the renamed output. Private readback
+uniquely matches complete chain residue/atom/element inventories and checks every
+atom against both the source rigid transform and the rounded native pose records.
+Maximum rigid residuals are **0.00085 / 0.00083 Å**. A separate display copy changes
+chain columns only; it does not alter native evidence or expand installed support.
+
+Three cyclic core assignments and both finite C3 senses use one common generator
+for all twelve continuations, preserving one crystal frame. The best tested
+common orbit leaves connections **20.76–48.69 Å** apart. The unchanged compatible
+source parent gives a 1.606 Å maximum; shifting its core by 10 Å gives 11.25 Å.
+Full present-atom readback contains 3,195 physical atoms after the real 5′-OH
+omission. The 2.2 Å descriptive screen finds **228** cross-body/inter-image pairs
+and **72 directed** neighbour-molecule contacts. Same rigid-body/same-image pairs
+and the 149 present declared covalent joins are excluded from the first screen.
+The external screen uses both full-molecule cosets and all lattice translations
+allowed by fractional bounding intervals. These counts are not MolProbity
+clashscore, complete-model chemistry or independent experimental observations.
+
+The original two returns receive **126,402 scalar provenance/coordinate/image
+checks**. The later controls reuse geometry only after fresh equality of all
+native atom records. This is a conditional readback of the written placement,
+not a universal search over body images, assignments or deformations. No score
+on Free observations, deposited coordinates, model selection or ordinary
+refinement enters the experiment. No fragment assembly or new bend is accepted.
+
+**Retained methods and illustration.** Local immutable manifests:
+
+- `NASolve:branch-artifacts/willow/w477-conditional-fragment-search/manifest.json`,
+  SHA-256 `41dedfc3901cc03b0118b85767e217137b05332a600e83975b9fe994c013d662`.
+- `NASolve:branch-artifacts/willow/w478-forced-core-first/manifest.json`,
+  SHA-256 `cdcb8b1f460d09b32dc389adb7ebd2c314cba000cec672c1d72161eab61d9290`.
+- `NASolve:branch-artifacts/willow/w479-exclusive-core-first/manifest.json`,
+  SHA-256 `bfd22f5687ea85fe665612f9a1cbbc437fe4fde2028a2cb5901bb585bf1aa312`.
+
+These 121 artifact/method entries total 31.20 MB, including original native logs,
+inputs, all controls, private runners and figure sources. The initial private
+preparation error confused the atom-key element with an alternate-location field;
+it stops before native work and is retained beside corrected preparation.
+The immutable `prepared-002` inputs and run receipts own W477. W478/479 retain
+native request/parameter/input hashes and exact keyword histories separately.
+
+The installed environment is the recorded Birch `f9217cb9` wheel, Python 3.12.14,
+NumPy 2.5.5 and Gemmi 0.7.5; original modules and input hashes are bound in the
+W477 plan. Private runners under `NASolve:branch-artifacts/willow/
+runners/` are `w477_prepare.py`, `w477_readback.py`, `w477_packing_check.py`,
+`w478_forced_order.py`, `w478_readback.py`, `w479_exclusive_order.py` and
+`w479_readback.py`. Preparation/search/readback use the retained Birch interpreter;
+packing uses the retained Phenix Python/SciPy environment. Use
+`PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1`; existing-output
+refusals are intentional. This is fixed-context evidence, not a new portability
+or installed-interface claim. Original environments and packets are unchanged.
+
+The editable illustrated report is
+`ScienceCheckouts:Linden/2026-12-08-3t18-bridge/conditional-fragments/index.html`.
+Its transparent ChimeraX 1.12 export shows actual coordinates and dashed intended
+connections, not invented bonds or density. Chrome 158 checks the report offline,
+all five local links and 390-pixel layout without errors or overflow. The native
+partial ASU, restored-label copy, inspection orbit and compact measurements are
+linked. Scientific data and images stay out of Git.
+
+S04/S05/S06 and B06 remain partial. Continue from an existing placed/bent sibling
+with a new working-data/local-chemistry question; do not rerun this conditional
+search to stay busy. Rowan owns general chain-mapping/search-policy integration
+and ordinary diffraction. No Willow runtime/schema, dependency, migration or
+selection change; no full suite repeated. The last full Willow qualification
+remains W337/42a0d43f, with W416's separate combined rehearsal preserved.
+
+W477–W479 documentation validation: `PYTHONDONTWRITEBYTECODE=1 python3
+scripts/audit_topostitch_roadmap.py --write` synchronizes all 16 jobs;
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src NASolve/.venv/bin/python -m pytest
+-q -p no:cacheprovider tests/test_topostitch_roadmap.py` passes **8 tests in
+0.09 s**; `git diff --check` passes. All 121 artifact/method hashes are retained.
+No full suite was repeated for documentation and private native controls.

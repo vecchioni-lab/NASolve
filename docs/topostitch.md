@@ -2386,6 +2386,15 @@ local chemical recovery, not accepted placement or automatic cap expansion.
 
 
 
+**Complementary-fragment follow-through W477–W479:** a short X and its unique
+orbit-disjoint ten-pair core place jointly without double counting the target.
+The return remains disconnected and crowded. Four native executions yield one
+unique atom arrangement; automatic order, initial-order preference and actual
+permuted attempts are distinct. The installed identity refusal is retained while
+a private source-bound map explains Phaser's renamed core. General PreMR mapping
+and order-policy integration remain Rowan's work; no supported assembly or new
+bend is claimed. [Methods and molecular report](topostitch-periodic.md#w477w479--place-complementary-fragments-in-one-search).
+
 Junctions are hard boundaries for automatic extension and topology changes.
 Initially hold junction coordinates fixed. A later explicit hinge capability
 may allow coordinated arm bending without changing strand routing or tearing
