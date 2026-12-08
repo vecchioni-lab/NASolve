@@ -572,7 +572,7 @@
       ],
       "last_audit": {
         "date": "2026-12-08",
-        "code_commit": "25449343c78be6fa1de43b5d40d3f0288eecae3b",
+        "code_commit": "3e557bc128ed5b72d10243c08184e3027af3a604",
         "reviewer": "Linden",
         "scope": "W486/W487 native graph admission and one fixed-base recovery with retained source-cap/phosphate refusals"
       },
@@ -1003,7 +1003,7 @@
       ],
       "last_audit": {
         "date": "2026-12-08",
-        "code_commit": "25449343c78be6fa1de43b5d40d3f0288eecae3b",
+        "code_commit": "3e557bc128ed5b72d10243c08184e3027af3a604",
         "reviewer": "Linden",
         "scope": "W486/W487 native graph admission and one fixed-base recovery with retained source-cap/phosphate refusals"
       }
@@ -1323,7 +1323,7 @@
       ],
       "last_audit": {
         "date": "2026-12-08",
-        "code_commit": "25449343c78be6fa1de43b5d40d3f0288eecae3b",
+        "code_commit": "3e557bc128ed5b72d10243c08184e3027af3a604",
         "reviewer": "Linden",
         "scope": "W486/W487 native graph admission and one fixed-base recovery with retained source-cap/phosphate refusals"
       }
@@ -17262,7 +17262,7 @@
       "kind": "Admit the full measured-arm graph before moving it",
       "date": "2026-12-08",
       "human_update": 486,
-      "code_commit": "25449343c78be6fa1de43b5d40d3f0288eecae3b",
+      "code_commit": "3e557bc128ed5b72d10243c08184e3027af3a604",
       "reference": "docs/topostitch-periodic.md#w486--admit-the-declared-measured-arm-graph-before-moving-it",
       "result": "Nine held-sugar grafts fail a necessary span bound. Actual native default admits334/358 links; private graph-audited6.08A recognition admits358 bonds,1432angles,1074torsions with no extra covalence. Zero optimization.",
       "limitation": "Necessary bound and local native interpretation only; no recovered model, movement-cap increase, public default or diffraction. Initial exact-coordinate refusal retained.",
@@ -17278,7 +17278,7 @@
       "kind": "Retain fixed-base recovery and its source-cap refusal",
       "date": "2026-12-08",
       "human_update": 487,
-      "code_commit": "25449343c78be6fa1de43b5d40d3f0288eecae3b",
+      "code_commit": "3e557bc128ed5b72d10243c08184e3027af3a604",
       "reference": "docs/topostitch-periodic.md#w487--retain-a-fixed-base-recovery-that-exceeds-its-source-allowance",
       "result": "One full-periodic fixed-base200-iteration cycle closes358 bonds and clears132 screened contacts; written4.448A exceeds declared3.83A allowance. All558 single-molecule sugar signs survive, but3P enclosures and6named orders fail. No adoption.",
       "limitation": "Raw/projected/written states separate; source-bound closed drawing oxygen reference. No interpolation, restart, work/Free rescue or ordinary refinement.",
@@ -20577,13 +20577,13 @@
         "number": 486,
         "title": "Admit the full measured-arm graph before moving it",
         "state": "RECORDED",
-        "code_commit": "25449343c78be6fa1de43b5d40d3f0288eecae3b"
+        "code_commit": "3e557bc128ed5b72d10243c08184e3027af3a604"
       },
       {
         "number": 487,
         "title": "Retain fixed-base recovery and its source-cap refusal",
         "state": "RECORDED",
-        "code_commit": "25449343c78be6fa1de43b5d40d3f0288eecae3b"
+        "code_commit": "3e557bc128ed5b72d10243c08184e3027af3a604"
       }
     ]
   },
