@@ -561,7 +561,7 @@
       "last_audit": {
         "date": "2026-12-08",
         "human_update": 481,
-        "code_commit": "374a53896fb0c61577a17bd333c650e2569ff94c",
+        "code_commit": "ed043461632f2a08aeb0b16c41403a14c4d6ba75",
         "reviewer": "Linden",
         "scope": "Frozen local paired-step displacement/sequence controls; four chemical refusals, no native admission or runtime change."
       },
@@ -981,7 +981,7 @@
       "last_audit": {
         "date": "2026-12-08",
         "human_update": 481,
-        "code_commit": "374a53896fb0c61577a17bd333c650e2569ff94c",
+        "code_commit": "ed043461632f2a08aeb0b16c41403a14c4d6ba75",
         "reviewer": "Linden",
         "scope": "Frozen local paired-step displacement/sequence controls; four chemical refusals, no native admission or runtime change."
       }
@@ -1290,7 +1290,7 @@
       "last_audit": {
         "date": "2026-12-08",
         "human_update": 481,
-        "code_commit": "374a53896fb0c61577a17bd333c650e2569ff94c",
+        "code_commit": "ed043461632f2a08aeb0b16c41403a14c4d6ba75",
         "reviewer": "Linden",
         "scope": "Frozen local paired-step displacement/sequence controls; four chemical refusals, no native admission or runtime change."
       }
@@ -17149,7 +17149,7 @@
       "kind": "Local unchanged-sequence displacement and chemical refusal",
       "date": "2026-12-08",
       "human_update": 481,
-      "code_commit": "374a53896fb0c61577a17bd333c650e2569ff94c",
+      "code_commit": "ed043461632f2a08aeb0b16c41403a14c4d6ba75",
       "reference": "docs/topostitch-periodic.md#w481--local-paired-step-displacement-controls",
       "result": "Four source-measured local paired-step controls from refine018 preserve original typed sequences/pairs and fixed exterior; all fail packing/closure/enclosure.183-309 internal contacts, maximum links6.24-8.65A. Best squared work residual improves.21865->.20665 while absolute residual worsens.46253->.47211.13689 independent checks; no native recovery/model selection.",
       "limitation": "Not literal resequencing; four motions only, not a universal local-repair impossibility. Work readback is in-sample. Old2A backbone contract not reset at ordinary parent; original20A positional extent retained.",
@@ -20393,7 +20393,7 @@
         "number": 481,
         "title": "Separate a local paired-step displacement from a chemical stitch",
         "state": "RECORDED",
-        "code_commit": "374a53896fb0c61577a17bd333c650e2569ff94c"
+        "code_commit": "ed043461632f2a08aeb0b16c41403a14c4d6ba75"
       }
     ]
   },
