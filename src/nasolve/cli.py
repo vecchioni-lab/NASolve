@@ -370,6 +370,17 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     autorefine.add_argument(
+        "--xyz-weight", type=float, metavar="W",
+        help=(
+            "fix the X-ray/geometry weight for this round instead of Phenix's weight "
+            "search (phenix.refine fix_wxc = W, optimize_xyz_weight = False): W is on the "
+            "scale of the WEIGHT column of the weight trials in phenix.refine.log, and a "
+            "lower W lets geometry count more. Use it when the search takes its highest "
+            "weight because the base-pair restraints keep Phenix's bond RMSD above its "
+            "0.015 A limit at every weight. Not kept by later rounds"
+        ),
+    )
+    autorefine.add_argument(
         "--geometry", action="append", default=[], metavar="[METAL=]PRESET",
         help=(
             "preset coordination geometry for a --coordination site: sqp = square planar "
@@ -1421,6 +1432,7 @@ def _autorefine(args: argparse.Namespace) -> int:
             coordination_geometry=args.geometry,
             start_model=args.model,
             fix_xyz=args.fix_xyz,
+            xyz_weight=args.xyz_weight,
             progress=progress,
             live_report=lambda line: print(line, flush=True),
             name=args.name,
@@ -1448,6 +1460,10 @@ def _autorefine(args: argparse.Namespace) -> int:
             print(f"Starting model: {start.get('source')} "
                   f"(instead of the model of {result.parent_checkpoint})")
         print("Target: Automatic")
+        weights = refinement.get("weights")
+        fixed_weight = weights.get("fixed_xyz_weight") if isinstance(weights, dict) else None
+        if isinstance(fixed_weight, (int, float)):
+            print(f"X-ray/geometry weight: fixed at {fixed_weight:g} (Phenix weight search off)")
         print("Observations: " + ",".join(inputs.get("observation_labels", [])))
         phase_labels = inputs.get("phase_labels", [])
         print("Phases: " + (",".join(phase_labels) if phase_labels else "none"))

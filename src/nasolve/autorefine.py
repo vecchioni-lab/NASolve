@@ -534,6 +534,7 @@ def write_recipe_parameters(
     xyz_wxc_scale: float = 0.5,
     anomalous_groups: Mapping[str, Mapping[str, object]] | None = None,
     fixed_site_selections: Sequence[str] = (),
+    fixed_xyz_weight: float | None = None,
 ) -> tuple[str, ...]:
     if macro_cycles < 1:
         raise AutoRefineError("AutoRefine requires at least one macrocycle")
@@ -569,6 +570,16 @@ def write_recipe_parameters(
         or xyz_wxc_scale <= 0
     ):
         raise AutoRefineError("X-ray/stereochemistry wxc_scale must be a positive finite number")
+    if fixed_xyz_weight is not None:
+        if not refine_coordinates:
+            raise AutoRefineError("--xyz-weight needs a recipe that refines coordinates")
+        if (
+            isinstance(fixed_xyz_weight, bool)
+            or not isinstance(fixed_xyz_weight, (int, float))
+            or not math.isfinite(fixed_xyz_weight)
+            or fixed_xyz_weight <= 0
+        ):
+            raise AutoRefineError("--xyz-weight must be a positive number")
     strategies = ["individual_sites"] if refine_coordinates else []
     if real_space_sites:
         strategies.append("individual_sites_real_space")
@@ -664,12 +675,25 @@ def write_recipe_parameters(
             "      }",
             "    }",
         ])
+    if fixed_xyz_weight is None:
+        xyz_weight_lines = [
+            f"    optimize_xyz_weight = {refine_coordinates}",
+            f"    optimize_adp_weight = {adp_mode != 'none'}",
+            f"    wxc_scale = {xyz_wxc_scale:g}",
+        ]
+    else:
+        # --xyz-weight: no weight search; Phenix (mmtbx/refinement/weights.py)
+        # then uses wxc = fix_wxc and sets wxc_scale = 1 itself.
+        xyz_weight_lines = [
+            "    optimize_xyz_weight = False",
+            f"    optimize_adp_weight = {adp_mode != 'none'}",
+            "    wxc_scale = 1",
+            f"    fix_wxc = {fixed_xyz_weight:g}",
+        ]
     lines.extend([
         "  }",
         "  target_weights {",
-        f"    optimize_xyz_weight = {refine_coordinates}",
-        f"    optimize_adp_weight = {adp_mode != 'none'}",
-        f"    wxc_scale = {xyz_wxc_scale:g}",
+        *xyz_weight_lines,
         "  }",
         "  output {",
         "    write_final_geo_file = True",
@@ -1861,6 +1885,7 @@ def execute_autorefine(
     coordination_geometry: Sequence[str] = (),
     start_model: Path | None = None,
     fix_xyz: Sequence[str] = (),
+    xyz_weight: float | None = None,
     terminal_geometry_protection: Mapping[str, object] | None = None,
     auto_select_success: bool = True,
     progress: Callable[[str, Path], None] | None = None,
@@ -1898,12 +1923,32 @@ def execute_autorefine(
     for this round only; occupancy, B and anomalous terms are still refined.
     Their start and final coordinates are recorded (``fixed_xyz``); one that
     moved more than ``FIXED_XYZ_TOLERANCE`` sends the round to review.
+
+    ``xyz_weight`` (``--xyz-weight W``) fixes the X-ray/geometry weight for
+    this round: phenix.refine gets ``optimize_xyz_weight = False`` and
+    ``fix_wxc = W`` (Phenix then uses wxc_scale 1), so the X-ray term is
+    multiplied by W in every macro-cycle - the scale of the WEIGHT column of
+    phenix.refine's weight trials. Phenix's search needs a bond RMSD of at
+    most 0.015 A, which the user-supplied base-pair restraints can keep out of
+    reach at every weight; the search then falls back on R-free and can take
+    its highest weight. Recorded as ``refinement.weights.fixed_xyz_weight``;
+    not kept by later rounds. It overrides a recipe's wxc_scale.
     """
     xyz_wxc_scale = (
         0.1
         if recipe == "AutoRefine/geometry-conservative"
         else 0.5
     )
+    if xyz_weight is not None:   # checked before anything is made
+        if not refine_coordinates:
+            raise AutoRefineError("--xyz-weight needs a recipe that refines coordinates")
+        if (
+            isinstance(xyz_weight, bool)
+            or not isinstance(xyz_weight, (int, float))
+            or not math.isfinite(xyz_weight)
+            or xyz_weight <= 0
+        ):
+            raise AutoRefineError("--xyz-weight must be a positive number")
     selector_policy = reflection_selector_policy(phenix_version)
     try:
         run, registry = initialize_registry(run_directory)
@@ -2259,6 +2304,7 @@ def execute_autorefine(
         xyz_wxc_scale=xyz_wxc_scale,
         anomalous_groups=anomalous_groups,
         fixed_site_selections=[atom.selection for atom in fixed_atoms],
+        fixed_xyz_weight=xyz_weight,
     )
     command = build_refine_command(
         refine_executable,
@@ -2663,9 +2709,11 @@ def execute_autorefine(
             "refine_occupancies": refine_occupancies,
             "refine_coordinates": refine_coordinates,
             "weights": {
-                "optimize_xyz": refine_coordinates,
+                "optimize_xyz": refine_coordinates and xyz_weight is None,
                 "optimize_adp": adp_mode != "none",
-                "wxc_scale": xyz_wxc_scale,
+                "wxc_scale": xyz_wxc_scale if xyz_weight is None else 1.0,
+                # --xyz-weight: phenix.refine fix_wxc, no weight search; None = searched
+                "fixed_xyz_weight": float(xyz_weight) if xyz_weight is not None else None,
             },
             "ordered_solvent": False,
             "simulated_annealing": False,

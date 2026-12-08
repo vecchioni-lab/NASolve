@@ -301,6 +301,24 @@ for review. It applies to that round only: give it again for the next one.
 ./nasolve autorefine "$RUN" --fix-xyz A:12 --fix-xyz B:4
 ```
 
+By default phenix.refine searches for the X-ray/geometry weight
+(`optimize_xyz_weight`): it tries weights up to its default and keeps one
+only if the bond RMSD is at most 0.015 A. That RMSD includes the base-pair
+(and metal) restraints, which can keep it near 0.1 A at every weight; the
+search then decides on R-free alone and can take its highest weight every
+macro-cycle (look at the weight trials in `phenix.refine.log`). At low
+resolution this can pull paired bases into each other, since Phenix does
+not repel two atoms joined by a hydrogen-bond restraint. To fix the weight
+for a round, give `--xyz-weight W`: phenix.refine gets
+`optimize_xyz_weight = False` and `fix_wxc = W`, so W is on the scale of the
+WEIGHT column of those trials, and a lower W lets geometry count more. It is
+recorded as `refinement.weights.fixed_xyz_weight` in the round report and
+applies to that round only.
+
+```bash
+./nasolve autorefine "$RUN" --from postmr --xyz-weight 1
+```
+
 A `--restraints` PHIL file that does not parse (e.g. a missing closing
 brace) is refused, since phenix.refine would skip it; and if phenix.refine
 still lists any file under "Files not used by program" in its log, the

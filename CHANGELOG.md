@@ -10,6 +10,21 @@ entries are reconstructed from repository history.
 
 ### Added
 
+- `nasolve autorefine RUN --xyz-weight W` (user's request, 2026-12-08): fixes
+  the X-ray/geometry weight for one round instead of phenix.refine's weight
+  search: `optimize_xyz_weight = False`, `fix_wxc = W` (Phenix 2.2.1
+  `mmtbx/refinement/weights.py` then uses wxc = W, wxc_scale = 1), so W is on
+  the scale of the WEIGHT column of the weight trials in `phenix.refine.log`.
+  Cause: in U-Y_Ag run_004 the search's bond-RMSD limit (0.015 A) was out of
+  reach at every trial weight (0.10-0.13 A, almost all from the user-supplied
+  base-pair and metal restraints; covalent bonds 0.011 A), so it fell back on
+  R-free from 47 free reflections and took its highest weight in every
+  macro-cycle; paired bases, which Phenix does not repel across a hydrogen-bond
+  restraint, closed to 1.7-2.3 A. The round report's `refinement.weights` gains
+  `fixed_xyz_weight` (null when searched) and `optimize_xyz` is false with a
+  fixed weight; the CLI prints the fixed weight. Overrides a recipe's
+  wxc_scale; refused (before a round exists) unless positive and finite, or
+  for a recipe that does not refine coordinates. Not inherited.
 - `nasolve autorefine RUN --coordination METAL=drop` (user's request and syntax,
   2026-11-26): removes a metal's inherited coordination restraints (bonds,
   angles, preset plane) from this round on; every other restraint stays. The
