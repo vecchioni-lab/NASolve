@@ -2412,6 +2412,13 @@ assignment requires chemical rebuilding from the physical 5′ strands.
 [Construction, sequence ledger and figures](topostitch-periodic.md#w481--local-paired-step-displacement-controls).
 
 
+**Original-register bend probes W482/W483:** fixed-terminal interior motion and
+fixed-crossover terminal transport have separate measured capabilities. Both
+retain the true sequence/image graph; prospective work-supported poses await
+matched ordinary recovery. Terminal chord and pair-normal angles are distinct.
+[Methods and receiving boundary](topostitch-periodic.md#w482w483--separate-interior-redistribution-from-terminal-turn).
+
+
 Junctions are hard boundaries for automatic extension and topology changes.
 Initially hold junction coordinates fixed. A later explicit hinge capability
 may allow coordinated arm bending without changing strand routing or tearing

@@ -61,21 +61,20 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W481 complete — local paired-step displacement is not a chemical stitch.**
-Four source-measured ±1-step controls hold the placed exterior and preserve
-complete typed pairs. All four fail local chemistry/packing (183–309 screened
-contacts, longest links 6.24–8.65 Å, one outside phosphate each). One improves
-squared work agreement despite the chemical damage. Keep the parent and every
-refusal; no native recovery or ordinary child was launched. Sequence/site
-assignments never change here. Rowan owns the separate physically resequenced
-stitch and global controls; Hazel owns map directions. Next gate is an actual
-rebuilt assignment or independently justified local motion, not another taper
-sweep or automatic mask expansion.
-[Methods, exact sources and transparent molecular page](topostitch-periodic.md#w481--local-paired-step-displacement-controls).
+**W482/W483 — two frozen original-register bend probes delivered.**
+Interior redistribution improves the squared work score with both terminal
+frames held. A separate terminal bend keeps all six crossovers exact and
+improves both work residuals, retaining all 179 phosphate enclosures and no
+screened short contacts. Backbone strain remains; Rowan owns the matched
+ordinary comparison against one shared zero, with no adoption yet. Terminal
+chord and pair-normal turns are explicitly separate descriptors.
+[Methods, source-bound candidates and figures](topostitch-periodic.md#w482w483--separate-interior-redistribution-from-terminal-turn).
 
-W480's fixed-flank placement control is also sealed: synthetic recovery succeeds,
-all eight real written cores remain disconnected, and output-B preservation is
-qualified separately. [Retained source and frame evidence](topostitch-periodic.md#w480--hold-the-flanks-and-search-the-core).
+**Next:** measured 8SJR/3T17 duplex provenance for 3T18, including the actual
+14/31/51→13/31/54 strand/site change and real nick. Qualify a sequence-correct
+conserved input before any bounded working-only MR comparison. No solved 8SJS
+coordinates used for construction. W480's fixed-flank and W481's local-step
+refusals remain preserved; no repeat or wider parameter sweep.
 
 **W475–W476 complete — both neighbouring phosphates can accommodate.**
 Two whole phosphate-group translations clear the oxygen probe's nine new

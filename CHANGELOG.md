@@ -8,6 +8,12 @@ repository history.
 
 ## [Unreleased]
 
+- Willow records separate original-register interior and terminal bend controls,
+  preserving physical crossovers, sequence and matched working-data provenance.
+  Frozen candidates, failed directions, actual end-angle descriptors and
+  illustrated recovery handoffs remain distinct from ordinary validation.
+  Runtime, schemas and selection are unchanged.
+
 - Willow records four source-measured local paired-step displacement controls,
   preserving sequence/routing and fixed duplex regions while retaining chemical
   refusals and mixed work-score changes. The maintained queue distinguishes

@@ -27588,3 +27588,86 @@ retained Phenix Python, one-thread environment and `PYTHONDONTWRITEBYTECODE=1`;
 all complete. `PYTHONDONTWRITEBYTECODE=1 python3 scripts/audit_topostitch_roadmap.py --write` passes all 16 jobs. `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src NASolve/.venv/bin/python -m pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py` passes **8 tests in 0.08 s**; `git diff --check` passes.
 Last full Willow qualification remains W337/42a0d43f, with W416's separate
 combined rehearsal; no full suite is repeated for private controls/docs.
+
+
+## W482–W483 — separate interior redistribution from terminal turn
+
+**Original register, 8 December 2026.** Rowan's original three-cycle ordinary
+return is the common parent, SHA-256
+`372a6374b7a73a8c2dabbe8a93e4bc5dc5136e5cf16f48427d3831896608e742`.
+Its physical expansion matches the seven-strand authority at written precision.
+All 186 sites, 179 directed links, real G54/G1 nick, terminal OH chemistry,
+original sequence/pair mapping and the exact C3 orbit remain unchanged.
+No solved 8SJS coordinates, retrospective bend magnitude/location or Free score
+chooses either panel; historical team knowledge remains explicit.
+
+W482 reuses `TaperedMotion`: complete pairs B10–23, held B9/B24 and all exterior,
+source-centred sin² weights, two source-defined transverse axes and ±5°.
+Four proposals plus identical zero test **interior redistribution only**.
+Both terminal directions stay fixed. Across-positive moves pair midpoints at
+most 0.570 Å, C1′ atoms 0.675 Å and any atom 0.956 Å; local tangent change reaches
+4.31°. These are not a five-degree net bend. All phosphates remain enclosed
+with unchanged named order and no screened short contacts. Internal links span
+1.333–1.806 Å and still need recovery.
+
+W483 reuses W462's actual terminal paired-frame family with W388 mid-step
+transport. Pairs 7/8 and 25/26 and all central sites stay held. Equal signed
+±5° transverse components in the two recorded local frames ramp along 7→3
+and 26→31; actual B1/B2 and C1/C2 overhangs follow their last paired frame.
+Four symmetric trials share W482's exact atom/coordinate/B/Q zero. Across-minus
+has a 1.739 Å maximum move within its declared parent-centred 2 Å limit; all
+six crossover lengths, angles and torsions stay exactly fixed. All 179 phosphate
+enclosures/orders and sugar hands survive, with no screened internal/external
+contacts. Internal links span 1.498–1.786 Å. Across-positive creates three short
+internal contacts and is retained as a failed alternative.
+
+| Frozen pose | Squared work residual | Absolute work residual |
+| --- | ---: | ---: |
+| Shared zero | 0.173714 | 0.421480 |
+| W482 interior across-positive | 0.172686 | 0.423377 |
+| W483 terminal across-negative | 0.172302 | 0.417722 |
+
+One parent-only scalar 0.04757968380528454 is frozen across both panels. Direct
+Phenix 2.2.1-6174/CCTBX it1992 factors use the same 1,909 original working
+observations; all 143 original test-bin indices remain excluded. Parent B/Q is
+unchanged, and no anisotropic records are omitted (parent has none). These are
+in-sample fixed-coordinate metrics, not ordinary Rwork/Rfree. W482 improves only
+the squared measure; W483 improves both. Each candidate choice is frozen before
+Rowan's matched ordinary continuation, using one shared zero; no model adopted.
+
+**Terminal descriptors differ.** W483's chosen extended sugar-centre chord angle
+(B3→B7 versus B27→B31) changes 28.806→29.532° (+0.726°). The canonical reader's
+oriented terminal pair-normal angle changes 9.811→6.148° (−3.664°).
+Both actual measurements are retained: “more bend” is not a single universal
+angle. W482 changes neither terminal direction. The net-turn boundary from
+W482 applies to moving crossover frames; W483 demonstrates the narrower
+fixed-crossover terminal family without requiring that retraction.
+
+**Evidence.** Private anchors under `NASolve:branch-artifacts/willow/`:
+`w482-original-interior-bend/manifest.json` SHA-256
+`437dae3175ddc8ebadd89259aca09e94e9e5c7f31659e1e278dd9bc9c476fbd6`;
+`w483-fixed-crossing-terminal-bend/manifest.json` SHA-256
+`60580f3d5a0e7aefab6c9e383b8b5efc25c48629d85433d3f0c474ff5fa74dc0`.
+Plans, actual profiles, all outcomes, `frozen-choice.json` and private runners
+retain sources and refusals. Independent finite reconstruction, metadata,
+held-coordinate, phosphate and score checks pass 10,699 / 11,363 checks.
+[Interior figure and exact profiles](../../../ScienceCheckouts/Linden/2026-12-08-3t18-bridge/interior-bend/index.html)
+and [terminal figure and separate end descriptors](../../../ScienceCheckouts/Linden/2026-12-08-3t18-bridge/terminal-bend/index.html)
+include editable SVG/HTML and prospective PDBs. Offline Chrome checks nine/seven
+local links, images and 390-pixel layouts. W482's browser receipt is supplemental
+to its original frozen manifest. No relocated public execution is claimed.
+
+**Receiving and next scope.** Rowan owns matched ordinary zero/interior/terminal
+observations and keeps them in REVIEW. Willow launches no duplicate native
+recovery. Simon now prefers measured-duplex provenance for 3T18: next audit the
+actual 8SJR/3T17 source, physical image/nick and 14/31/51→13/31/54 sequence/site
+assignment before any sequence-correct conserved search input. Blind bend work
+remains particularly relevant to asymmetric 899-9N. No new native search until
+that separate scope is declared. Public runtime/schemas/dependencies unchanged;
+S04/S05/S06 and B06 remain partial. Generated science stays out of Git.
+
+Validation: private `w482_interior_bend.py`, `w482_cold.py`, `w482_profiles.py`,
+`w483_terminal_panel.py`, `w483_cold.py`, `w483_end_frames.py` complete under the
+retained Phenix Python and one-thread environment. Roadmap audit and focused
+checks qualify documentation only: roadmap16 jobs,8 tests passed in0.11s, and `git diff --check` clean. Last full Willow remains
+W337/42a0d43f, with W416's separate combined rehearsal.
