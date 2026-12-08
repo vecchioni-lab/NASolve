@@ -553,7 +553,7 @@
       "last_audit": {
         "date": "2026-12-08",
         "human_update": 476,
-        "code_commit": "3ca7ff36ba4326b9fa4f851eccce4a2ddaf426e3",
+        "code_commit": "1bc7fde1a8d20d08aec4c1e5dee18d3f0c98f11d",
         "reviewer": "Linden",
         "scope": "Two phosphate groups accommodate; geometry recovery exceeds original cap. Separate ordinary return preserves enclosure with residual strain and unresolved fit. No adoption."
       },
@@ -965,7 +965,7 @@
       "last_audit": {
         "date": "2026-12-08",
         "human_update": 476,
-        "code_commit": "3ca7ff36ba4326b9fa4f851eccce4a2ddaf426e3",
+        "code_commit": "1bc7fde1a8d20d08aec4c1e5dee18d3f0c98f11d",
         "reviewer": "Linden",
         "scope": "Two phosphate groups accommodate; geometry recovery exceeds original cap. Separate ordinary return preserves enclosure with residual strain and unresolved fit. No adoption."
       }
@@ -1266,7 +1266,7 @@
       "last_audit": {
         "date": "2026-12-08",
         "human_update": 476,
-        "code_commit": "3ca7ff36ba4326b9fa4f851eccce4a2ddaf426e3",
+        "code_commit": "1bc7fde1a8d20d08aec4c1e5dee18d3f0c98f11d",
         "reviewer": "Linden",
         "scope": "Two phosphate groups accommodate; geometry recovery exceeds original cap. Separate ordinary return preserves enclosure with residual strain and unresolved fit. No adoption."
       }
@@ -17029,7 +17029,7 @@
       "kind": "Joint named-phosphate construction",
       "date": "2026-12-08",
       "human_update": 475,
-      "code_commit": "3ca7ff36ba4326b9fa4f851eccce4a2ddaf426e3",
+      "code_commit": "1bc7fde1a8d20d08aec4c1e5dee18d3f0c98f11d",
       "reference": "docs/topostitch-periodic.md#w475w476--make-room-for-both-crossover-phosphates",
       "result": "Two translations0.485/0.164A clear nine probe clashes, preserve both enclosures/named signs, all sugar hands and exterior; original cleanup max1.99902A.1292 independent checks.",
       "limitation": "Four attachments remain1.54-1.58A; donor sugar angle137.28deg. Within-cap strained seed, not chemical acceptance. No observations/Free/deposit.",
@@ -17045,7 +17045,7 @@
       "kind": "One periodic recovery and separate ordinary readback",
       "date": "2026-12-08",
       "human_update": 476,
-      "code_commit": "3ca7ff36ba4326b9fa4f851eccce4a2ddaf426e3",
+      "code_commit": "1bc7fde1a8d20d08aec4c1e5dee18d3f0c98f11d",
       "reference": "docs/topostitch-periodic.md#w475w476--make-room-for-both-crossover-phosphates",
       "result": "Geometry cycle retains both enclosures, links1.593-1.650A and no new contacts, but reaches2.790A from original W471; refused.24036 cold checks. Separate W475 ordinary refine018 retains enclosures/all179 links and54/2136 exceptions; Rwork/Rfree.4073/.3847.",
       "limitation": "Caps checked at endpoints, not enforced by native optimizer; no clipping/reset or new mask. Ordinary follow-through uses its own recipe and leaves compressed sugar attachment/pair strain; gapped control fits better. No model selected.",
@@ -20233,13 +20233,13 @@
         "number": 475,
         "title": "Accommodate two complete neighbouring phosphate groups",
         "state": "RECORDED",
-        "code_commit": "3ca7ff36ba4326b9fa4f851eccce4a2ddaf426e3"
+        "code_commit": "1bc7fde1a8d20d08aec4c1e5dee18d3f0c98f11d"
       },
       {
         "number": 476,
         "title": "Retain joint recovery and its original-cap refusal",
         "state": "RECORDED",
-        "code_commit": "3ca7ff36ba4326b9fa4f851eccce4a2ddaf426e3"
+        "code_commit": "1bc7fde1a8d20d08aec4c1e5dee18d3f0c98f11d"
       }
     ]
   },
