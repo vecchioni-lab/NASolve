@@ -557,7 +557,7 @@
       "last_audit": {
         "date": "2026-12-08",
         "human_update": 479,
-        "code_commit": "8fe357290309e011526591504f709caab2881d09",
+        "code_commit": "a2f9a38eadcf0d23ba816638b1fd0f13a96f883f",
         "reviewer": "Linden",
         "scope": "Source-bound conditional-fragment native/control readback; no runtime integration or scientific acceptance."
       },
@@ -973,7 +973,7 @@
       "last_audit": {
         "date": "2026-12-08",
         "human_update": 479,
-        "code_commit": "8fe357290309e011526591504f709caab2881d09",
+        "code_commit": "a2f9a38eadcf0d23ba816638b1fd0f13a96f883f",
         "reviewer": "Linden",
         "scope": "Source-bound conditional-fragment native/control readback; no runtime integration or scientific acceptance."
       }
@@ -1278,7 +1278,7 @@
       "last_audit": {
         "date": "2026-12-08",
         "human_update": 479,
-        "code_commit": "8fe357290309e011526591504f709caab2881d09",
+        "code_commit": "a2f9a38eadcf0d23ba816638b1fd0f13a96f883f",
         "reviewer": "Linden",
         "scope": "Source-bound conditional-fragment native/control readback; no runtime integration or scientific acceptance."
       }
@@ -17073,7 +17073,7 @@
       "kind": "Search a junction and its orbit-disjoint paired core together",
       "date": "2026-12-08",
       "human_update": 477,
-      "code_commit": "8fe357290309e011526591504f709caab2881d09",
+      "code_commit": "a2f9a38eadcf0d23ba816638b1fd0f13a96f883f",
       "reference": "docs/topostitch-periodic.md#w477w479--place-complementary-fragments-in-one-search",
       "result": "Two installed requested orders return the same 1,066-atom solution: TFZ-equivalent 8.3 / LLG 97. The 52 written sites cover 156 of 186 physical sites. Best tested common orbit leaves twelve interfaces 20.76\u201348.69 \u00c5 apart; 228 cross-body/image pairs and 72 directed neighbour contacts are shorter than 2.2 \u00c5. Compatible source maximum 1.606 \u00c5; displaced-core negative 11.25 \u00c5. Independent readback: 126,402 scalar checks.",
       "limitation": "Phaser renames the core chains; the original installed read_pose refusal is retained. A private unique full-chain identity map validates both rigid transforms. Both native runs try both initial permutations. No assembly, Free/deposit use or ordinary refinement.",
@@ -17089,7 +17089,7 @@
       "kind": "Distinguish initial search order from native permutations",
       "date": "2026-12-08",
       "human_update": 478,
-      "code_commit": "8fe357290309e011526591504f709caab2881d09",
+      "code_commit": "a2f9a38eadcf0d23ba816638b1fd0f13a96f883f",
       "reference": "docs/topostitch-periodic.md#w477w479--place-complementary-fragments-in-one-search",
       "result": "Explicit native order_auto=False starts the core first, then permits the other initial permutation. All 1,066 final native atom records match the automatic result exactly.",
       "limitation": "Direct native control, not a verified installed numbered run or exclusive-order claim; same fixed inputs, working observations, composition and budgets.",
@@ -17105,7 +17105,7 @@
       "kind": "Retain the failed exclusive-order interpretation",
       "date": "2026-12-08",
       "human_update": 479,
-      "code_commit": "8fe357290309e011526591504f709caab2881d09",
+      "code_commit": "a2f9a38eadcf0d23ba816638b1fd0f13a96f883f",
       "reference": "docs/topostitch-periodic.md#w477w479--place-complementary-fragments-in-one-search",
       "result": "order_auto=False plus permutations=False reaches both native setters, but the native FAST history still tries the alternate initial permutation. Four executions yield byte-identical 1,066 native atom records: one unique final observation. Offline illustrated report passes.",
       "limitation": "No strict-order support claimed. Rowan owns general PreMR chain mapping and order policy. No further search, geometry panel, selected assembly, public runtime/schema change or Free use.",
@@ -20319,19 +20319,19 @@
         "number": 477,
         "title": "Search a junction and its orbit-disjoint paired core together",
         "state": "RECORDED",
-        "code_commit": "8fe357290309e011526591504f709caab2881d09"
+        "code_commit": "a2f9a38eadcf0d23ba816638b1fd0f13a96f883f"
       },
       {
         "number": 478,
         "title": "Distinguish initial search order from native permutations",
         "state": "RECORDED",
-        "code_commit": "8fe357290309e011526591504f709caab2881d09"
+        "code_commit": "a2f9a38eadcf0d23ba816638b1fd0f13a96f883f"
       },
       {
         "number": 479,
         "title": "Retain the failed exclusive-order interpretation",
         "state": "RECORDED",
-        "code_commit": "8fe357290309e011526591504f709caab2881d09"
+        "code_commit": "a2f9a38eadcf0d23ba816638b1fd0f13a96f883f"
       }
     ]
   },
