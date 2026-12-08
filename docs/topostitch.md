@@ -2351,6 +2351,15 @@ alternatives survive. The tiny fixed-scale work gain and lost parent-map samplin
 leave diffraction support open. Rowan owns matched ordinary comparisons;
 S04/S06 do not close. [Exact methods, limitations and evidence](topostitch-periodic.md#w467w469--bridge-the-placed-triangle-and-recover-its-periodic-backbone).
 
+**Local follow-through W470–W473:** source-map displacement readback motivates
+one smaller two-window control. Its full native return exceeds the unchanged
+cleanup cap and is retained as a refusal. One predeclared bounded partial leaves
+the exterior fixed, retains all physical links and improves working agreement,
+while six held-base contacts and phosphate strain remain. Rowan owns matched
+ordinary assessment; no automatic selection or further candidate generation.
+[Local methods and illustration](topostitch-periodic.md#w470w473--retain-the-placed-arm-with-a-smaller-local-bridge).
+
+
 
 
 Junctions are hard boundaries for automatic extension and topology changes.

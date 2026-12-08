@@ -14,6 +14,10 @@ repository history.
   working maps and tiny fixed-scale score changes remain visible. Matched ordinary
   diffraction and adoption stay separate. An editable illustrated handoff records
   methods and limits; public runtime and saved schemas are unchanged.
+  A smaller paired-window follow-up retains the placed exterior and records an
+  over-budget native return alongside one predeclared bounded partial. Working
+  agreement improves while held-base/phosphate strain remains; matched ordinary
+  assessment stays separate, with no automatic model selection.
 
 
 - Scientific checkout figures now default to transparent ChimeraX PNG exports,

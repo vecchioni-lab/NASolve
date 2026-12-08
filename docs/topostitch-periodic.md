@@ -26841,3 +26841,137 @@ scripts/audit_topostitch_roadmap.py --check` passes 16 synchronized jobs;
 file, method and original-input bindings across the three records; report local
 links pass. Last full-tested runtime stays at W337/42a0d43f in the current
 handoff. No generated crystallographic data is staged.
+
+
+<a id="w470w473--retain-the-placed-arm-with-a-smaller-local-bridge"></a>
+## W470–W473 — retain the placed arm with a smaller local bridge
+
+**2026-12-08; source runtime 08d9ce0f.** W469 establishes a connected broad-bend
+candidate but loses substantial sampling of the fixed parent work map. Before
+another native trajectory, W470 reads the frozen uniform/inner/outer proposals
+against that same map. Uniform motion moves B27–31 by 5.80 Å mean pair-atom RMS;
+their original P/C1′ sampling averages 2.97σ and falls by 1.33σ. B10–23 average
+2.50σ and move 0.89 Å. Left route-adjacent B7–9 average 1.45σ and gain 0.18σ
+while moving 4.23 Å. These model-phased values motivate a controlled local
+alternative; they are not calibrated density support or independent evidence
+that any displaced atom is wrong. The measured plot retains all three profiles.
+
+**One local construction.** The drawing changes partner strands after paired
+slots B7 and B25. W471 uses two six-pair interiors, B5–10 and B23–28, with fixed
+flanks B4/B11 and B22/B29. Every other atom, including overhangs and the central
+arm, stays fixed. Existing `CoordinateMask`/`TaperedMotion` applies a shared
+sine-squared weight to every atom in each complete pair. Each window has three
+rotation components bounded at ±30° and three translations bounded at ±10 Å;
+the original per-atom 20 Å allowance remains. This is one declared local scope,
+not proof of the fewest possible movable slots. No new public motion owner.
+
+Reuse W468's independently sourced 179 link/716 angle targets and exploratory
+residual scales, with a source-bound contact union augmented by the earlier
+returns. Start once at zero, stop at 512 actual calls or optimizer convergence,
+retain the lowest-objective actually evaluated request, and then perform the
+complete physical/image readback. A finite control preserves all pair-internal
+distances within 2.0e-14 Å; the exact zero request is unchanged. The first caller
+preparation passed NumPy scalars to the strict native-number guard and stopped
+before any motion. Explicit Python scalar conversion fixes the private caller;
+the original refusal log is retained, with no relaxed public type policy.
+
+The sole fit converges after 275 calls. Maximum original move is 4.84 Å and
+both crossover classes shorten to 2.643/1.520 Å. All 558 sugar signs survive;
+links span 1.019–2.701 Å, with 69 internal contacts below 2.2 Å and none external.
+Six of those contacts involve bases held in the proposed backbone-only cleanup
+(minimum 2.078 Å), so that cleanup cannot deliver a clash-free model by itself.
+
+**W472 native recovery and refusal.** Expand the exact same physical P1 cell and
+nick convention as W469; only the local-window backbone is mobile: 1,440 of
+7,584 atoms (240 ASU atoms). All 358 native links and all 13 admission/return
+checks pass. One Phenix 2.2.1-6174 geometry cycle, at most 200 iterations, returns
+links 1.592–1.647 Å and six remaining held-base contacts, with no external
+contact below 2.2 Å. But C8 OP1 moves 2.470 Å after projection (2.472 Å at the
+native endpoint), exceeding the unchanged 2 Å cleanup cap. Preserve this
+**refused full return**; do not adopt it or silently widen the allowance. The
+centre-crossover OP angles remain 78.10/67.61°, another limitation distinct from
+link closure. Native-to-ASU projection changes a coordinate by at most 0.0034 Å.
+
+**W473 bounded partial.** Predeclare exactly 80% of the raw-to-native projected
+motion before any working score. Existing coordinate masks validate the original
+20 Å and cleanup 2 Å bounds, including written rounding. Maximum cleanup move is
+1.97585 Å (6.31 Å maximum from the original placed model); all exterior and
+held-base atoms remain exact. This is a finite partial
+recovery, not another optimizer or a work-selected interpolation. Its links span
+1.433–1.816 Å, crossovers 1.709/1.529 Å; all sugar signs survive, and the same six
+held base contacts remain at 2.078–2.158 Å. There are no additional external
+contacts under the same screening convention.
+
+One **zero-iteration**, fixed-coordinate Phenix observation confirms all 358
+native links and ten preflight checks, with exactly unchanged written native
+coordinates. The full-P1 geometry target is 72,002.8, versus 591,501.5 at the raw
+local input. The 40,899.8 full-return score belongs to the refused endpoint and
+is not inherited by the partial. These native scores use the rounded full-P1
+preparations; work scoring uses the explicitly bound written P63 ASU.
+
+| Frozen state | Original-scale work LS | Original-map P/C1′ mean / σ |
+| --- | --- | --- |
+| W459 placed | 0.307982 | 2.319 |
+| W469 broad cleanup | 0.307760 | 1.694 |
+| W471 local raw | 0.295712 | 2.245 |
+| W473 bounded local partial | 0.295993 | 2.258 |
+
+Use all 1,909 working observations, one unchanged source amplitude scale
+0.0380650961 and the same original phases; all 143 original test indices stay
+excluded. The local partial retains more working agreement than the broad
+candidate, with remaining chemical cost. No held-out improvement or correctness
+follows. Its pre-score frozen choice binds SHA256
+`e3b4df3480183787a9a5cefacde316ec020ad5b8212b33088b8cef522a68b4df`.
+Rowan receives this one partial as an unselected sibling for the same ordinary
+with/without-image-link comparison. No further candidate generation is pending
+on Willow at this checkpoint.
+
+**Independent verification and delivery.** A separate per-atom Gemmi crystal-image
+reader reproduces all 179 written lengths within 2.9e-14 Å. All 1,265 atom
+records outside XYZ and both movement masks are exact. All 7,584 coordinates
+written by the zero-iteration native observer equal its supplied P1 model.
+No deposited structure or test-reflection value enters construction or scoring.
+
+Local manifests under `NASolve:branch-artifacts/willow/`:
+
+- `w470-source-map-motion/manifest.json`: `f34d78efe7b349373ad3036d547a427deba18e1ba974712dc54665849e9097a9`.
+- `w471-local-route-bridge/manifest.json`: `af5950a2acfbf850a411b8b03a100d7a832b0feec919e09a1364ff426c5bf0f7`.
+- `w472-local-periodic-recovery/manifest.json`: `47e21da8c8e2dcb9528387d03371db2609f824d20afd74783596b4699d56c746`.
+- `w473-bounded-local-partial/manifest.json`: `dfb06500292222e017faea81045166199daa6d57697dab24093781c8f84ab855`.
+
+Retained sizes are 0.21/0.43/17.16/18.38 MB, with exact methods, masks,
+parameters, original data bindings, raw/refused/partial states and native files.
+Private commands, using the recorded Phenix 2.2.1-6174 installation:
+
+```text
+PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 phenix.python branch-artifacts/willow/runners/w470_source_map_motion.py
+PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 phenix.python branch-artifacts/willow/runners/w471_local_route_bridge.py
+PYTHONDONTWRITEBYTECODE=1 phenix.python branch-artifacts/willow/runners/w472_prepare.py
+PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 phenix.python branch-artifacts/willow/runners/w472_native.py NASOLVE_ANCHOR
+PYTHONDONTWRITEBYTECODE=1 phenix.python branch-artifacts/willow/runners/w472_readback.py
+PYTHONDONTWRITEBYTECODE=1 phenix.python branch-artifacts/willow/runners/w473_bounded_partial.py
+PYTHONDONTWRITEBYTECODE=1 phenix.python branch-artifacts/willow/runners/w473_prepare_score.py
+PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 phenix.python branch-artifacts/willow/runners/w473_native_score.py NASOLVE_ANCHOR
+PYTHONDONTWRITEBYTECODE=1 phenix.python branch-artifacts/willow/runners/w473_work_readback.py
+PYTHONDONTWRITEBYTECODE=1 phenix.python branch-artifacts/willow/runners/w473_cold_check.py NASOLVE_ANCHOR
+```
+
+No runtime/schema/installation change; generated science remains outside Git.
+The methods are source-bound local experiments, not a newly installed automatic
+window selector. S04/S06 remain partial pending ordinary diffraction and a
+qualified general receiver. The editable low-text comparison is
+`ScienceCheckouts:Linden/2026-12-08-3t18-bridge/local.html`, with two actual
+same-camera transparent ChimeraX exports and an editable map/motion SVG.
+[Editable milestone figure](figures/3t18-local-bridge.svg).
+
+
+W470–473 documentation checks: `PYTHONDONTWRITEBYTECODE=1 python3
+scripts/audit_topostitch_roadmap.py --check` passes 16 synchronized jobs;
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src NASOLVE_ANCHOR/.venv/bin/python -m pytest
+-q -p no:cacheprovider tests/test_topostitch_roadmap.py` gives **8 passed in
+0.10 s**. `git diff --check` passes. Fresh manifest verification checks 7/6/16/28
+file/method/context bindings for W470/471/472/473. Both report pages pass local
+link and delivery-manifest checks. The separate cold readback verifies original
+coordinates, masks, all physical links and the zero-iteration native return.
+Last full-tested Willow runtime remains W337/42a0d43f; no full suite was rerun
+for documentation and private numerical observations.

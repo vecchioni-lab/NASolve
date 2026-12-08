@@ -18,6 +18,12 @@ refinement child; protected-cut defaults and missing clearance policy are explic
 
 ## What's current?
 
+- **W470–W473 local bridge:** two small paired windows preserve the placed exterior.
+  The full cleanup exceeds its original cap; a predeclared bounded partial keeps
+  the links and more working agreement, with chemical costs still explicit.
+  [Comparison and next gate](topostitch-periodic.md#w470w473--retain-the-placed-arm-with-a-smaller-local-bridge).
+
+
 - **W467–W469 placed-triangle bridge:** all six physical gaps close after bounded
   bending and full-periodic backbone recovery, with source/failed alternatives
   and working-density limitations preserved. Matched ordinary diffraction remains

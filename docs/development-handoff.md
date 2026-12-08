@@ -72,68 +72,29 @@ falls. No diffraction success or model adoption follows. Rowan owns ordinary
 matched raw/smoothed/unbridged siblings; all Free results stayed closed during
 construction. [W467–469 methods and illustrated handoff](topostitch-periodic.md#w467w469--bridge-the-placed-triangle-and-recover-its-periodic-backbone).
 
-**Next bounded readback:** compare the three frozen profiles' displacement
-against the original work map before proposing a smaller local bend at either
-true route change. Keep the central nick phase, original cap and neighbouring
-packing explicit. Do not launch a combinatorial panel or duplicate Rowan's
-ordinary jobs. Native jobs on Willow are stopped; current source runtime
-101dea51, with documentation publication in progress.
+**W470–W473 — smaller local candidate delivered; candidate generation parked.**
+Two six-pair windows leave the placed exterior unchanged. A native cleanup
+connects the molecule but exceeds the existing 2 Å allowance and remains refused.
+One predeclared 80% partial respects the cap (1.976 Å), keeps all 179 links
+(1.433–1.816 Å), and improves fixed-scale work LS to .295993 while retaining
+six short held-base contacts and phosphate strain. No Free values were read.
+Rowan owns the matched ordinary diffraction comparison of this exact sibling;
+there is no reason to generate more variants before that result.
+[W470–473 methods, refusal and local view](topostitch-periodic.md#w470w473--retain-the-placed-arm-with-a-smaller-local-bridge).
 
-**W466 — bend location remains unresolved by short-window midpoint turning.**
-The deposited 29-pair path misses its best one-hinge approximation by 3.04 Å RMS;
-the drawing control also oscillates (1.91 Å). Changing tangent windows from
-3 to 5 to 7 pairs changes the apparent local peaks. Synthetic shape controls and
-an independent eigenvector/written-reference readback pass, but no physical
-hinge/distributed-bend call follows at 6.31 Å. All 17 frozen forward files remain
-unchanged. [Methods and figure](topostitch-periodic.md#w466--do-midpoint-paths-identify-a-bend-location).
+All owned numerical/render jobs are stopped. Runtime remains 08d9ce0f; the
+scientific record is sealed with this documentation. Next gate: receive the matched ordinary
+results, compare local chemistry and work/Free response, and decide whether a
+one-junction fallback or another density-supported window is warranted. Do not
+infer a general tolerance or automated winning window from this crystal.
 
-**W462–W463 — terminal reach demonstrated; packing unresolved.** On Rowan's
-frozen work-oriented 3T18 parent, two terminal bends 32.47°/31.68° bring the five
-sticky contacts from 11.64–13.53 Å to 2.07–4.11 Å, with all six junctions held.
-The 179 backbone links become 0.777–2.481 Å and a 0.562 Å base collision prevents
-fixed-base recovery of that full endpoint. Five source-to-proposal fractions
-retain the same neighbour and reveal a 1.650 Å phosphate–sugar collision already
-at 25% bend. No native trajectory or adoption follows. Original source, failed
-endpoint and all intermediate models remain unselected comparisons.
-
-All nearby crystal images and independent Gemmi factors are checked. Frozen-scale
-LS improves while normalized all-workCC worsens; all 143 original test indices
-remain withheld. [Methods, costs and exact evidence](topostitch-periodic.md#w462w463--terminal-reach-and-neighbour-packing).
-
-**W464–W465 — a better local direction, then a second neighbour.** One finite
-step shows that five sticky distances and both planes can improve while the
-first collision opens. A conservative bounded continuation makes six advances,
-then stops as OP1 approaches the neighbour's O4′. Keep all twelve requests and
-exact accepted `request_006`; the PDB's tiny rounding-induced diagnostic guard
-failure is explicit. This is a limit of that path and constraint set, not general
-impossibility or evidence that all bends need a larger mask. [Specific stop](topostitch-periodic.md#w465--safeguarded-approach-and-a-second-neighbour).
-
-**Next 3T18:** inspect the placed W459 full-duplex rank-3 triangle and working
-density through the duplex/flanks, keep credible bend distributions, then bridge
-declared physical continuations with local chemistry and neighbouring packing.
-Compare repaired and unbridged siblings through matched ordinary refinement,
-using original observations/Free-R and reporting actual refined Rwork/Rfree and
-local geometry. Gaps in straight-fragment seeds are a recovery task, not alone a
-placement veto. [Bound input and acceptance scope](topostitch.md#3t18-placed-triangle-bend-handoff).
-The work-only Phaser MTZ does not yet establish the ordinary refinement parent.
-Rowan owns the distinct sticky-duplex/azimuth control and ranked seam reader. His later retrospective 8SJS comparison is queued under
-[B06 curvature location](topostitch.md#retrospective-curvature-location-control):
-contact closure can improve while curvature is spent in the wrong region and
-crystal placement worsens. Four owner receipt hashes and their saved measurements
-are verified and linked in B06, including the 17-entry forward freeze; this was
-read-only receipt verification. W466 separately measures the midpoint paths,
-without changing any molecular coordinates or fitting to diffraction. Willow is
-parked after W466; no owned jobs remain. Source limits and failed comparisons
-remain unchanged. The extended window ends 23:30 Europe/London on 7 December.
-
-Illustrated handoffs: `ScienceCheckouts:Linden/2026-12-07-3t18-terminal-bend/index.html`
-and the retained `ScienceCheckouts:Linden/2026-12-07-3t18-design-search/index.html`.
-New actual ChimeraX PNGs have verified transparent backgrounds, common cameras
-and a paper/slate report switch. Scientific manifests bind 66 W462/W463 files;
-report delivery is sealed separately. W459–W461 retain 199 scientific files and
-all 16 independent search poses/32 translation controls. The ideal-duplex and
-retrospective strand-role controls remain; this study is not blind. No public
-runtime/schema/dependency change or full-suite rerun.
+Prior controls remain bound in the evidence ledger: W462–465 exposed terminal
+reach/packing limits on the distinct coherent placement; W466 does not resolve a
+physical hinge from short midpoint windows. They are not current work orders.
+The deposited 8SJS comparison stays retrospective and was not used in W467–473.
+Current illustrated handoff: `ScienceCheckouts:Linden/2026-12-08-3t18-bridge/index.html`
+with the smaller local alternative at `local.html`. All earlier figures and
+forward/refused models remain intact. No public runtime/schema change.
 
 W453 still qualifies the installed three-window intake at code 1772cb1b:
 all three raw alternatives remain beside the parent on one frozen working
