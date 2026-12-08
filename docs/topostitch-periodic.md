@@ -27008,3 +27008,123 @@ Owner-note validation: the three supplied hashes and exact W473 input identity
 match; roadmap synchronization passes 16 jobs, focused roadmap tests pass
 **8/8 in 0.11 s**, and `git diff --check` passes. No new candidate, native run,
 full-suite rerun or selection.
+
+
+**W473 chemical qualification, received 8 December.** Rowan's existing
+four-oxygen reader and independent barycentric calculation both find the
+G30→image-G13 phosphate outside the O3′/O5′/OP1/OP2 tetrahedron in the W473
+input and registered refine-012 (minimum weights −0.551/−0.692). C8→image-A9
+passes that check. This is an additional reason the local model is **not a
+chemically accepted endpoint**, despite recovered bond lengths, cleared short
+contacts and fewer aggregate exceptions. No model or assay is repeated here.
+Source: `NASolve:branch-artifacts/birch/2026-12-08-3t18-bend/phosphate-order-001/results.json`,
+SHA-256 `3a88db47280be32bf6be62936a911c3e6b1ff05b6fb6760b4b3a3dac2c83ef9e`.
+Willow checked that hash and the named local/registered-local state fields.
+
+<a id="w474--compare-shared-fragments-without-counting-a-recut-twice"></a>
+## W474 — compare shared fragments without counting a recut twice
+
+**Purpose and prior work.** Before combining independently placed fragments,
+ask whether their shared physical nucleotides occupy the same crystal frame
+and whether they add distinct molecular coverage. W454 already compares an
+ideal full/core pair using one P6₃ operation and polar origin. W459/W460 bind
+four ranks for each full/short duplex/X to a common constructed parent and
+physical-site maps. W461 checks each body's translation limit. None had tested
+cross-family overlap and coverage; this read-only assay fills that evidence gap,
+not the general independent-leg intake or automatic assembly feature.
+
+**Method.** Compare all six body-family combinations × 16 rank pairs, retaining
+three declared cyclic arm assignments and all six proper P6₃ operators. For each
+nonempty physical overlap, apply one operation, nearest integer ab translation
+and a single least-squares polar-c origin shift to the **entire** moving body.
+The hexagonal centroid lattice problem is bounded by its metric; no arbitrary
+rigid superposition, per-subfragment shift, new search or reference model enters.
+Record shared heavy atoms, sugars, complete pair midpoints and their spatial
+span; retain same-site disagreement and new-site contacts below 2.2 Å. Chemical
+component identity must agree. One pairwise transform is not a jointly qualified
+multi-body assembly. The physical G54/G1 nick and cyclic phase remain unresolved.
+
+| Best comparison among its four × four ranks | Shared sites / pairs | Heavy-atom RMS (Å) | Extra full-orbit sites |
+| --- | ---: | ---: | ---: |
+| Full duplex 2 / full X 1 | 36 / 17 | 20.74 | 0 |
+| Full duplex 2 / short duplex 2 | 32 / 16 | 3.58 | 0 |
+| Full duplex 1 / short X 4 | 16 / 8 | 20.69 | 0 |
+| Full X 1 / short duplex 2 | 32 / 16 | 22.10 | 0 |
+| Full X 2 / short X 3 | 32 / 16 | 10.13 | 0 |
+| Short duplex 4 / short X 4 | 16 / 8 | 18.25 | 48 potential |
+
+The closest pair's sugar RMS is 3.36 Å and pair-midpoint RMS 2.44 Å; its
+maximum shared-atom difference is 6.44 Å. The short fragment contains no new
+physical sites. Full X has 26 sites absent from the **written** full duplex,
+but both full representations already cover the same 186-site physical orbit.
+Adding them as independent mass would double count the molecule. The two short
+families each cover 96 orbit sites and could cover 144 together, but their
+observed overlap does not establish that combination. Its best alternative also
+has two new-site nonbonded approaches below 2.2 Å. These are descriptive contacts,
+not a complete crystal packing calculation or a MolProbity clashscore.
+
+Of 288 cyclic assignments, 128 have overlap (768 operation cases); **160 have
+no shared physical atoms and remain unassessed**. The study does not rule out
+all possible assemblies of disjoint fragments. No universal biological RMS
+threshold is introduced. All ranks, all operations and the 1/2/3 Å descriptive
+counts are retained; none of the overlapping X/duplex cases supplies a supported
+complementary placement. No combined model, new amplitude score or selection is
+produced. The shared 1,909 working reflections used by the original searches are
+not independent validation; all 143 original test indices remain excluded.
+
+**Controls and validation.** A same-parent X/duplex control, relocated by a proper
+crystal operation plus lattice and polar shifts, recovers shared atoms within
+0.00082 Å maximum. Its 26 extra written sites add zero full-orbit coverage.
+A relocated same-body control also adds zero. Moving one shared sugar by 0.05 Å
+fails the explicitly nonbiological 0.01 Å precision gate. A separate scalar
+Gemmi implementation replays all cases, checks a wider lattice-neighbour box
+and the zero common-c derivative: **3,846 checks**, maximum RMS discrepancy
+1.14×10⁻¹³ Å. All 70 pinned input files and the six original parent/chemistry
+receipt files retain their hashes. The source and consumer remain W459/W460;
+no later reference, Free score or W473 refinement result selects these fragments.
+
+Private replay commands from the NASolve anchor (new output required):
+
+```text
+PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 phenix.python branch-artifacts/willow/runners/w474_fragment_overlap.py --root NASOLVE_ANCHOR --out NEW_DIRECTORY
+PYTHONDONTWRITEBYTECODE=1 phenix.python branch-artifacts/willow/runners/w474_cold_check.py
+PYTHONDONTWRITEBYTECODE=1 phenix.python branch-artifacts/willow/runners/w474_coverage_view.py
+```
+
+The main assay uses explicit anchors/output; the private cold/view scripts bind
+the retained W474 directory and refuse output replacement. This is not a new
+installed portable workflow. Python/Gemmi 0.7.5 in Phenix 2.2.1-6174 supplies
+arithmetic only: no native minimization or Phaser execution. An initial helper
+interpreter lacked SciPy; scalar verification initially used an unavailable
+Gemmi convenience method. Both errors and corrected executions are retained.
+The initial sandboxed ChimeraX launch and clipped first frame are also retained;
+the final common camera changes only the view, not coordinates or scoring.
+
+The low-text report uses exact-coordinate transparent ChimeraX 1.12 exports,
+one common camera/scale and three same-site sugar distance guides. The fixed
+full-duplex rank-2 Phaser map is the recorded common reference; no density is
+shown or recalculated. A moving map would require the same recorded operation
+and origin shift. An offline Chrome 158 check loads all images and local evidence
+links, with no page errors or 390-pixel overflow. Editable HTML, camera JSON and
+rank-matrix SVG accompany the PNGs at
+`ScienceCheckouts:Linden/2026-12-08-3t18-bridge/fragments/index.html`.
+
+All scientific files remain local. The retained 68-file/method manifest (10.31 MB)
+is `NASolve:branch-artifacts/willow/w474-fragment-overlap/manifest.json`,
+SHA-256 `8690ccf6c584b591d71e1218e9d7e242d314f33792c4966b91d39a6087153040`.
+No public runtime, schema, dependency, refinement or migration change. Before a
+future combined-model score: qualify the shared physical register, one globally
+consistent frame, actual extra orbit coverage and joint chemistry/packing. A good
+TFZ, a different cut or an empty overlap cannot substitute for those checks.
+Rowan owns the separate new pre-bent search and Hazel the centroid/junction
+variant; **W474 is parked**, with no further fit requested.
+
+W474 documentation validation: `PYTHONDONTWRITEBYTECODE=1 python3
+scripts/audit_topostitch_roadmap.py --check` passes all 16 synchronized jobs;
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src NASOLVE_ANCHOR/.venv/bin/python -m pytest
+-q -p no:cacheprovider tests/test_topostitch_roadmap.py` passes **8 tests in
+0.13 s**. `git diff --check` passes; all 68 retained artifact/method hashes replay.
+No full suite was repeated for this documentation/private read-only assay;
+last full-tested Willow remains W337/42a0d43f. Scientific arrays/models and
+native data remain excluded from Git; the public change is the methods, current
+handoff, descriptor, existing figure qualification and maintained roadmap.

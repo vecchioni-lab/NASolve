@@ -61,6 +61,17 @@ additional current queues.
 
 ## Next bounded checkpoint
 
+**W474 complete — existing ranked fragments do not establish added coverage.**
+One global P6₃ operation/lattice/polar-c shift per whole moving body compares all
+96 cross-family rank pairs. The closest full/short duplex pair differs by
+3.58 Å on shared atoms but adds no physical sites. Full X/duplex overlaps differ
+by at least 20.74 Å; short X/duplex by 18.25 Å. Full cuts each already cover all
+186 sites through their orbit; newly written sites are not additional mass.
+All 160 no-overlap cyclic assignments remain unassessed. Relocated positive,
+zero-extra-coverage and coordinate-precision negative controls pass; 3,846 scalar
+readback checks agree. No new native job, score, combination or model selection.
+[Methods and same-frame figures](topostitch-periodic.md#w474--compare-shared-fragments-without-counting-a-recut-twice).
+
 **W469 — connected geometric candidate delivered to Rowan.** The placed W459
 rank-3 triangle's six 8.51/10.28 Å gaps become 1.61–1.62 Å after finite bend and
 one full-periodic fixed-base backbone recovery. All 179 links are 1.589–1.627 Å;
@@ -80,15 +91,18 @@ One predeclared 80% partial respects the cap (1.976 Å), keeps all 179 links
 six short held-base contacts and phosphate strain. No Free values were read.
 Rowan's matched ordinary result is now received: registered local Rwork/Rfree
 0.4032/0.3799, all 179 links 1.585–1.642 Å, six short contacts cleared and no
-sugar-hand flips. Local NA-Val exceptions improve 86→61. It is a better connected
+sugar-hand flips. Local NA-Val exceptions improve 86→61. Rowan’s four-oxygen audit nevertheless
+finds G13 phosphorus outside its oxygen tetrahedron (minimum weight −0.69);
+normal link lengths do not establish accepted phosphate chemistry. It is a better connected
 candidate than the broad treatment, but the gapped control still fits better
 (0.3812/0.3280); placement/bend remains unresolved. No model is selected.
 [W470–473 methods, refusal and local view](topostitch-periodic.md#w470w473--retain-the-placed-arm-with-a-smaller-local-bridge).
 
 All owned numerical/render jobs are stopped. Runtime remains 08d9ce0f; the
-scientific record is sealed with this documentation. The matched ordinary result is recorded in W473. The next scientific decision
-is whether a one-junction fallback or another density-supported window is
-warranted; no additional trajectory is authorized by this receipt alone. Do not
+scientific record is sealed with this documentation. The ordinary result and
+phosphate limitation are recorded in W473. W474 closes this saved-fragment
+comparison; Rowan owns the next source-only bend/search panel, Hazel the
+centroid/junction variant. No additional Willow fit or trajectory is queued. Do not
 infer a general tolerance or automated winning window from this crystal.
 
 Prior controls remain bound in the evidence ledger: W462–465 exposed terminal

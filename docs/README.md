@@ -18,10 +18,16 @@ refinement child; protected-cut defaults and missing clearance policy are explic
 
 ## What's current?
 
+- **W474 fragment coverage:** all retained ranks are compared through one common
+  crystal operation/origin. The closest overlap adds no physical coverage;
+  different full cuts cannot be counted as extra mass. Empty overlaps remain
+  unresolved. [Methods and figures](topostitch-periodic.md#w474--compare-shared-fragments-without-counting-a-recut-twice).
+
 - **W470–W473 local bridge:** two small paired windows preserve the placed exterior.
   The full cleanup exceeds its original cap; a predeclared bounded partial is
   retained. Rowan’s subsequent ordinary refinement clears its short contacts
-  and recovers all links, while placement/bend remains unresolved.
+  and recovers all links, but G13 phosphate enclosure still fails and
+  placement/bend remains unresolved.
   [Comparison and next gate](topostitch-periodic.md#w470w473--retain-the-placed-arm-with-a-smaller-local-bridge).
 
 

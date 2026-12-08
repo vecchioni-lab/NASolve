@@ -217,7 +217,8 @@
         "E_FT_CONFIRMED_CROSSOVER_INTENT",
         "E_PROCESSED_3LNA_V51_OBSERVATION",
         "E_EXPLICIT_SCHEME_CAPACITY",
-        "E_PERIODIC_BEND_CONTEXT"
+        "E_PERIODIC_BEND_CONTEXT",
+        "E_3T18_FRAGMENT_OVERLAP"
       ],
       "last_audit": {
         "date": "2026-12-06",
@@ -317,7 +318,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "Matched ordinary local refinement recovers links and clears short contacts, but gapped diffraction fit remains better. Retain all siblings and assess the next bounded placement/bend question; no model promotion.",
+      "next_action": "Retain matched local/broad/gapped siblings. G13 four-oxygen enclosure still fails despite recovered link lengths; placement/bend and chemical acceptance remain unresolved. W474 finds no supported complementary fragment among overlapping ranked returns; no additional Willow fit queued. Rowan owns the separate pre-bent search, Hazel the centroid/junction variant.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -1086,7 +1087,7 @@
         "Follow the S04 refinement_handoff_plan: temporary strained pairing/backbone geometry can be a usable construction result. Check technical entry and preserve the imposed bend with explicit anchors, then assess geometry and diffraction after a bounded existing NASolve/Phenix recovery. No guaranteed rescue, silent scientific promotion or weakening of hard source/chemistry guards.",
         "For inferred routes, bind density to actual model/data/frame and distinguish work-only adaptive evidence from display maps containing test observations. Compare matched recovered siblings; low R alone cannot accept lost atoms, wrong sequence or unsupported connectivity."
       ],
-      "next_action": "Matched ordinary local refinement recovers links and clears short contacts, but gapped diffraction fit remains better. Retain all siblings and assess the next bounded placement/bend question; no model promotion.",
+      "next_action": "Retain matched local/broad/gapped siblings. G13 four-oxygen enclosure still fails despite recovered link lengths; placement/bend and chemical acceptance remain unresolved. W474 finds no supported complementary fragment among overlapping ranked returns; no additional Willow fit queued. Rowan owns the separate pre-bent search, Hazel the centroid/junction variant.",
       "evidence": [
         "E_MR_LOCAL",
         "E_PUBLIC_REFERENCE",
@@ -1773,7 +1774,8 @@
       ],
       "next_action": "Use the existing Pine live-check bank, then add held-out cases only for genuinely untested behavior.",
       "evidence": [
-        "E_PINE_TEST_BANK"
+        "E_PINE_TEST_BANK",
+        "E_3T18_FRAGMENT_OVERLAP"
       ],
       "last_audit": {
         "date": "2026-11-13",
@@ -16982,8 +16984,37 @@
             "path": "branch-artifacts/birch/2026-12-08-3t18-bend/chemistry-extra-001/summary.json",
             "sha256": "68d83cd1026ae25655bd8bf1cf78a44c61d33c73840c85b02888e4f0775cb0ca"
           }
-        ]
+        ],
+        "phosphate_enclosure": {
+          "owner": "Rowan/Birch",
+          "G13_minimum_barycentric_weight_input_return": [
+            -0.5507007143095787,
+            -0.6917871336239154
+          ],
+          "interpretation": "Outside named four-oxygen tetrahedron; normal O3-P distances do not establish chemically accepted geometry.",
+          "artifact": {
+            "anchor": "NASolve",
+            "path": "branch-artifacts/birch/2026-12-08-3t18-bend/phosphate-order-001/results.json",
+            "sha256": "3a88db47280be32bf6be62936a911c3e6b1ff05b6fb6760b4b3a3dac2c83ef9e"
+          }
+        }
       }
+    },
+    "E_3T18_FRAGMENT_OVERLAP": {
+      "kind": "Saved-placement common-frame overlap and orbit-coverage audit",
+      "date": "2026-12-08",
+      "human_update": 474,
+      "code_commit": "d165679ec6635852496d3998e67a0042a267b3c5",
+      "reference": "docs/topostitch-periodic.md#w474--compare-shared-fragments-without-counting-a-recut-twice",
+      "result": "96 rank-pair comparisons,128 overlapping cyclic assignments/768 operation cases; nearest full/short duplex3.58A RMS adds0 orbit sites. Best fullX/duplex20.74A;shortX/duplex18.25A. Compatible relocated and zero-extra-coverage controls pass;0.05A perturbation fails precision equivalence;3846 scalar checks agree.",
+      "limitation": "160 cyclic assignments have no shared atoms and remain unassessed. No combined pose or additional coverage adopted; no independent subfragment fit, new search, Free/deposit use or native job. Pairwise origin choices do not establish one multi-body frame.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w474-fragment-overlap/manifest.json",
+          "sha256": "8690ccf6c584b591d71e1218e9d7e242d314f33792c4966b91d39a6087153040"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -17494,8 +17525,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 473,
-    "next": 474,
+    "current": 474,
+    "next": 475,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -20143,6 +20174,12 @@
         "title": "Qualify one bounded partial before matched ordinary refinement",
         "state": "RECORDED",
         "code_commit": "08d9ce0ff04fdd700c7c8f7763f55d995505e39c"
+      },
+      {
+        "number": 474,
+        "title": "Compare shared physical fragments without counting a recut twice",
+        "state": "RECORDED",
+        "code_commit": "d165679ec6635852496d3998e67a0042a267b3c5"
       }
     ]
   },
@@ -20691,6 +20728,13 @@
         "reference": "docs/topostitch-periodic.md#w408--let-bases-turn-around-held-sugar-positions",
         "remaining": "Native jobs parked after the matched anchor comparison. Keep W405/W407/W408 as source-bound construction/receiving controls. Next integration requires an actual ordinary AutoRefine dataset parent/capture and existing W338 unselected REVIEW-child path; Rowan confirms current3T17 trials are not that parent. Qualify collective placement or data-supported recovery under a separately declared experiment, retaining sequence/nick/physical edges, construction gains/losses and original reference. Do not repeat local mask/cap sweeps or treat crossover angles as stack failures."
       }
+    },
+    "fragment_overlap_control": {
+      "human_update": 474,
+      "evidence": "E_3T18_FRAGMENT_OVERLAP",
+      "reference": "docs/topostitch-periodic.md#w474--compare-shared-fragments-without-counting-a-recut-twice",
+      "required_before_scoring": "Shared source/physical-register authority, enough common paired anchors, one global crystal frame, real additional orbit coverage and joint chemistry/packing. A recut, TFZ or no-overlap case is insufficient.",
+      "decision": "No eligible overlapping complementary fragment established; all ranks and unassessed cases retained."
     }
   },
   "sticky_end_router_plan": {

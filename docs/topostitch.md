@@ -1119,6 +1119,15 @@ geometry penalty is neither Rwork nor Rfree; it cannot establish density support
 
 ## Independent-leg assembly handoff (planned)
 
+**Saved-fragment control W474 (8 December):** source-bound common-frame comparison
+of 96 ranked X/duplex/full/short pairs finds no supported complementary overlap.
+The nearest short/full pair adds no sites; a different full cut already covers
+the same 186-site physical orbit. Require both shared-register agreement and
+extra orbit coverage before treating another fragment as added molecular mass.
+Empty overlaps remain unassessed, not accepted. This private diagnostic does not
+implement an assembly importer. [Methods and all controls](topostitch-periodic.md#w474--compare-shared-fragments-without-counting-a-recut-twice).
+
+
 **Queued 2 December 2026 at Simon's request, relayed by Rowan.** This downstream
 Pine/MR Doctor gate does not change the current carried-backbone experiment.
 The ordinary whole-model route stays available. Existing one-model registration,
@@ -2357,7 +2366,9 @@ cleanup cap and is retained as a refusal. One predeclared bounded partial leaves
 the exterior fixed, retains all physical links and improves working agreement,
 while six held-base contacts and phosphate strain remain. Rowan's subsequent registered ordinary refinement clears those six contacts and
 recovers every link to 1.585–1.642 Å, but Rwork/Rfree 0.4032/0.3799 still trails
-the gapped control. Placement/bend remains unresolved; no model is selected
+the gapped control. The later four-oxygen audit finds G13 phosphorus outside its
+oxygen tetrahedron; link recovery is not chemical acceptance. Placement/bend
+remains unresolved; no model is selected
 and candidate generation stays parked.
 [Local methods and illustration](topostitch-periodic.md#w470w473--retain-the-placed-arm-with-a-smaller-local-bridge).
 

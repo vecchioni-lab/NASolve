@@ -8,6 +8,13 @@ repository history.
 
 ## [Unreleased]
 
+- Willow records a common-crystal-frame comparison of retained DNA fragments,
+  distinguishing shared-register agreement, written sites and full physical-orbit
+  coverage. Positive, precision-negative and zero-extra-coverage controls remain
+  alongside all ranked alternatives. No combination or extra molecular mass is
+  adopted; runtime/schemas stay unchanged. The local-bridge handoff additionally
+  records the owner-verified phosphate-enclosure failure despite normal link lengths.
+
 - Willow records source-bound bending and periodic backbone recovery of a placed
   3T18 triangle. Six crossovers close while all 179 strand links, chemical nick,
   original metadata and movement allowances survive. Failed profiles, original
