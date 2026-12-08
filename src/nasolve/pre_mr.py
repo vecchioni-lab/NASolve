@@ -105,6 +105,25 @@ def add_pre_mr_parser(subparsers):
     cut.add_argument("--keep-duplex", action="append", default=[], metavar="AXIS",
                      help="keep this whole physical duplex together, for example a metal-bearing helix")
     cut.add_argument("--out", type=Path, required=True, help="new folder for the model, AutoMR card and physical site map")
+    bend = actions.add_parser("bend", help="bend an unplaced drawing-defined duplex for a new MR search")
+    bend.add_argument("--slice", type=Path, required=True, help="original intact duplex slice")
+    bend.add_argument("--parts", type=Path, required=True, help="source drawing parts used to construct the slice")
+    bend.add_argument("--mutation-card", type=Path, help="physical card supplied to the original slice")
+    bend.add_argument("--turn", type=float, required=True, help="signed total rotation in degrees across the duplex")
+    bend.add_argument("--azimuth", type=float, required=True,
+                      help="bend-axis azimuth from the held pair's projected side A to side B direction")
+    bend.add_argument("--max-shift", type=float, required=True, help="maximum movement of any atom in angstroms")
+    bend.add_argument("--window", type=int, nargs=2, action="append", metavar=("FIRST", "LAST"), default=[],
+                      help="paired drawing slots over which to apply a share of the turn (default entire duplex)")
+    bend.add_argument("--anchor-slot", type=int, help="paired drawing slot to hold (default middle pair)")
+    bend.add_argument("--out", type=Path, required=True, help="new slice folder with proposed coordinates and physical register")
+    phase = actions.add_parser("placed-phases", help="phase the measured working amplitudes with a model already in the crystal")
+    phase.add_argument("--asu-model", required=True, type=Path, help="one placed asymmetric unit in a PDB with its crystal frame")
+    phase.add_argument("--observed-mtz", required=True, type=Path, help="merged mean X-ray amplitudes with original Free R flags")
+    phase.add_argument("--amplitudes", nargs=2, default=("F", "SIGF"), metavar=("F", "SIGF"))
+    phase.add_argument("--free-label", required=True, help="original integer flag column")
+    phase.add_argument("--test-flag-value", required=True, type=int, help="original held-out flag value")
+    phase.add_argument("--out", required=True, type=Path, help="new directory for the work-only model-phased MTZ and report")
     shape = actions.add_parser("search-shape", help="export a checkpoint in its original search-body frame for a new MR trial")
     shape.add_argument("run_directory", type=Path, help="ordinary run that received a single-body PreMR placement")
     shape.add_argument("--checkpoint", required=True, help="named checkpoint supplying the molecular coordinates")
@@ -112,6 +131,8 @@ def add_pre_mr_parser(subparsers):
     geometry = actions.add_parser("checkpoint-geometry", help="measure drawn strand connections in a refinement checkpoint")
     geometry.add_argument("run_directory", type=Path, help="ordinary run that received the drawing slice")
     geometry.add_argument("--checkpoint", required=True, help="explicit checkpoint ID or bookmark to measure")
+    geometry.add_argument("--phosphate-enclosure", action="store_true",
+                          help="check whether the four named oxygens enclose each crossover phosphorus")
     geometry.add_argument("--out", type=Path, required=True, help="new JSON report outside the numbered run")
     joints = actions.add_parser("junctions", help="trace drawn strand connections in one written Phaser placement")
     joints.add_argument("--slice", type=Path, required=True, help="original premr slice folder")
@@ -121,7 +142,9 @@ def add_pre_mr_parser(subparsers):
     placement.add_argument("--automr-run", type=Path, help="numbered ordinary AutoMR run for this slice")
     placement.add_argument("--packet", type=Path, help="verified PreMR search packet containing a numbered run")
     joints.add_argument("--run", type=int, help="numbered PreMR search in the packet")
-    joints.add_argument("--rank", type=int, help="written Phaser rank in that numbered search")
+    ranks = joints.add_mutually_exclusive_group()
+    ranks.add_argument("--rank", type=int, help="written Phaser rank in that numbered search")
+    ranks.add_argument("--all-ranks", action="store_true", help="compare the image alternatives at every written rank")
     joints.add_argument("--work-mtz", type=Path, help="original working MTZ (required for ordinary AutoMR, optional cross-check for a packet)")
     joints.add_argument("--observed-mtz", type=Path, help="recheck a packet's measured source and original Free R selection")
     joints.add_argument("--generator", help="one full operator from the measured finite images, including its lattice shift")
@@ -580,6 +603,19 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
 
 def pre_mr_command(args) -> int:
     try:
+        if args.pre_mr_action == "placed-phases":
+            from .pre_mr_placed_phases import placed_work_phases
+            flags = OriginalFlags(*args.amplitudes, args.free_label, args.test_flag_value)
+            result = placed_work_phases(args.asu_model, args.observed_mtz, flags, args.out)
+            print(f"Assigned model phases to {result['coefficients']['phased']} working reflections. {args.out / 'working-phases.mtz'}")
+            return 0
+        if args.pre_mr_action == "bend":
+            from .pre_mr_bend import bend_slice
+            bend_slice(args.slice, args.parts, args.out, mutation_card=args.mutation_card,
+                       turn_degrees=args.turn, azimuth_degrees=args.azimuth, max_shift_A=args.max_shift,
+                       windows=args.window, anchor_slot=args.anchor_slot)
+            print(f"Prepared a duplex search body with a {args.turn:g}° turn. {args.out / 'model.pdb'}")
+            return 0
         if args.pre_mr_action == "search-shape":
             from .pre_mr_search_shape import export_search_shape
             shape = export_search_shape(args.run_directory, args.checkpoint, args.out)
@@ -587,13 +623,22 @@ def pre_mr_command(args) -> int:
             return 0
         if args.pre_mr_action == "checkpoint-geometry":
             from .pre_mr_checkpoint_geometry import measure_checkpoint
-            result = measure_checkpoint(args.run_directory, args.checkpoint, args.out)
+            result = measure_checkpoint(args.run_directory, args.checkpoint, args.out,
+                                        phosphate_enclosure=args.phosphate_enclosure)
             measured = sum(row["distance_A"] is not None for row in result["links"])
             print(f"Measured {measured} of {len(result['links'])} drawn phosphodiesters in {result['checkpoint']['id']}. {args.out}")
             return 0
         if args.pre_mr_action == "junctions":
-            from .pre_mr_junctions import inspect_junctions, inspect_ranked_junctions
+            from .pre_mr_junctions import inspect_all_ranks, inspect_junctions, inspect_ranked_junctions
 
+            if args.all_ranks:
+                if args.packet is None or args.run is None or args.generator is not None:
+                    raise ValueError("--all-ranks needs a numbered PreMR packet and compares all finite images.")
+                result = inspect_all_ranks(args.slice, args.parts, args.packet, args.run, args.out,
+                                           work=args.work_mtz, observed_mtz=args.observed_mtz,
+                                           mutation_card=args.mutation_card)
+                print(f"Measured the drawing at {len(result['placements'])} written ranks. {args.out / 'all-ranks.json'}")
+                return 0
             options = {"mutation_card": args.mutation_card, "generator": args.generator}
             if args.packet is None:
                 if args.work_mtz is None or any(x is not None for x in (args.run, args.rank, args.observed_mtz)):

@@ -50,7 +50,27 @@ def _phosphate_angles(row, points, image):
     return angles
 
 
-def measure_checkpoint(run: Path, checkpoint: str, output: Path):
+def _crossover_phosphates(links, models, gemmi):
+    from .cif_phosphate_oxygen_order import read_named_oxygen_order
+
+    copies = {}
+    for row in links:
+        if row["design_crossover"]:
+            key = (row["source_site"], row["target_site"], row["operator"])
+            copies.setdefault(key, []).append([row["from"], row["to"]])
+    measurements = []
+    for (donor, acceptor, op), physical_links in copies.items():
+        # The strand ledger moves P onto O3′. The phosphate reader holds P fixed.
+        inverse = gemmi.Op(op).inverse().triplet()
+        group = {"source_site": donor, "target_site": acceptor, "physical_links": physical_links,
+                 "phosphate_image": op, "donor_image": inverse}
+        for label, (path, digest) in zip(("placed", "checkpoint"), models, strict=True):
+            group[label] = read_named_oxygen_order(path, digest, acceptor, donor, inverse)
+        measurements.append(group)
+    return measurements
+
+
+def measure_checkpoint(run: Path, checkpoint: str, output: Path, *, phosphate_enclosure=False):
     """Keep the original crystal operators and measure all declared links in the named model."""
     run, registry = read_registry(run)
     if output.resolve().is_relative_to(run):
@@ -73,7 +93,8 @@ def measure_checkpoint(run: Path, checkpoint: str, output: Path):
     source_keys = None
     frame = junctions["frame"]
     structures = []
-    for path, expected_sha in [(parent, junctions["measured_model_sha256"]), (paths["model"], item["model"]["sha256"])]:
+    models = [(parent, junctions["measured_model_sha256"]), (paths["model"], item["model"]["sha256"])]
+    for path, expected_sha in models:
         raw = path.read_bytes()
         if sha256(raw).hexdigest() != expected_sha:
             raise ValueError("The coordinates differ from the recorded checkpoint or Phaser placement.")
@@ -103,5 +124,8 @@ def measure_checkpoint(run: Path, checkpoint: str, output: Path):
               "checkpoint": {"id": item["id"], "parent": item["parent"], "status": item["status"],
                              "model_sha256": item["model"]["sha256"], "reported_metrics": item.get("metrics", {})},
               "operators": operators, "physical_ends": design["ends"], "links": current}
+    if phosphate_enclosure:
+        result["schema"] = "nasolve.pre-mr-checkpoint-geometry/2"
+        result["crossover_phosphates"] = _crossover_phosphates(current, models, gemmi)
     write_new_report(output, result)
     return result

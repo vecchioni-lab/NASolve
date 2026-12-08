@@ -281,6 +281,45 @@ nasolve premr search-shape DATASET/AutoMR/run_NNN --checkpoint manual-002 --out 
 
 The command writes `model.pdb` and `shape.json`. It verifies the original input, written Phaser rank, checkpoint and reflection selection, matches atoms by identity, and applies the inverse of the recorded proper rotation and translation. The output uses the original atom order, B factors, occupancies, and scattering records. Reapplying the transform to the written coordinates must reproduce the checkpoint within PDB rounding. Give this body to `premr prepare --model SECOND_BODY/model.pdb` with the original composition and data and inspect every returned placement. For a model whose orientation and position are already supported, keep its coordinates to calculate phases or enter refinement directly. A repeat search asks whether the shape can recover that placement independently of the starting transform.
 
+#### Try a bend before searching
+
+Start with a reviewed, intact duplex slice from a drawing. Keep the straight body as the control. Specify a total turn, its azimuth around the source helix, and the maximum allowed atom movement in Å. With no windows the change in angle is shared equally between consecutive paired slots. Repeating `--window FIRST LAST` divides the turn equally among those intervals and then among their steps. The endpoints are inclusive drawing slots. Adjacent windows can meet at a pair. The middle pair is held by default and `--anchor-slot` can name another paired slot.
+
+```sh
+nasolve premr bend --parts PARTS --slice DUPLEX --turn 30 --azimuth 90 --window 5 10 --window 23 28 --max-shift 20 --out BENT
+nasolve premr prepare --model BENT/model.pdb --target-sequences ASU_COMPOSITION.txt --observed-mtz OBSERVED.mtz --amplitudes F SIGF --free-label FreeR_flag --test-flag-value 0 --keep-placements 4 --out TRIAL
+nasolve premr run TRIAL
+nasolve premr junctions --parts PARTS --slice BENT --packet TRIAL --run 1 --all-ranks --out ALL_RANKS
+```
+
+Use the physical slots, ASU scattering composition and observation labels appropriate to the experiment. Supply the original physical mutation card when the source slice used one. The turn axis is defined by the end-to-end sugar-pair direction and the labelled across-pair direction at the anchor. The constructor rotates each complete pair, integrates successive pair-centre displacements at the mid-step angles and carries overhangs with their terminal pairs. The output keeps the original atom identities, occupancies, temperature factors, physical ends and drawing register. It records the source and motion in `slice.json` version 2. Preparing successive hypotheses from the same original slice gives each the same movement allowance. The written coordinates can contain strained joins.
+
+`all-ranks.json` reports each written placement in native rank order with its TFZ, LLG and the endpoints measured using one common finite threefold generator per alternative. It retains any native summaries without coordinates. A specific rank and generator can enter the existing handoff after review. In a matched search with the 3T18 data, a bent search body raised the highest LLG from 85 to 120. Its longest crossover was 15.39 Å in its better-closing orbit. The original straight rank 3 stayed closer at 10.28 Å. Separate the diffraction evidence for placing a body from the chemical work required to connect it.
+
+#### Phase a triangle that is already placed
+
+When the drawing, crystal symmetry and working diffraction have supplied an orientation and a position, retain that crystal frame. Supply one placed asymmetric unit and the original measured amplitudes and Free R assignments.
+
+```sh
+nasolve premr placed-phases --asu-model PLACED_ASU.pdb --observed-mtz OBSERVED.mtz --amplitudes F SIGF --free-label FreeR_flag --test-flag-value 0 --out WORK_PHASES
+```
+
+`working-phases.mtz` pairs the measured work amplitudes `FWORK` and their uncertainties `SIGFWORK` with `FCMODEL` and `PHIMODEL`. All coordinates, occupancies and displacement parameters are fixed. Gemmi sums neutral-atom X-ray scattering over the crystal symmetry. Systematic absences and numerical cancellations carry undefined phases. An important input check is that each crystallographic copy contributes once. Models with unresolved special-position multiplicities or duplicate symmetry copies need explicit preparation. The companion `phases.json` binds the ASU, the original work selection and the written coefficients. [Gemmi direct structure factors](https://gemmi.readthedocs.io/en/latest/scattering.html#direct-summation)
+
+These are model phases. For 3T18 the work-oriented intact triangle and its +30° azimuth control both produced phases for the same 1,909 working reflections. ADP-only refinement retained every one of their 1,265 coordinates and gave Rwork/Rfree of 0.519/0.472 and 0.571/0.532, respectively. The experiment supports the value of the orientation. A comparison against an independently placed body, a matched omit map and an ordinary refinement is still needed to assess a new crystal.
+
+#### Check the bridge after refinement
+
+```sh
+nasolve premr checkpoint-geometry DATASET/AutoMR/run_NNN --checkpoint refine-001 --phosphate-enclosure --out bridge.json
+```
+
+The optional version 2 geometry report adds a precision-aware check of each symmetry-distinct crossover phosphorus against its donor O3′ and acceptor O5′, OP1 and OP2. It maps the donor into the phosphate frame, includes all physical copies of each observation and reports the reason for an unassessed site. Use the ordered oxygen sign with a chemically justified source assignment. The default version 1 report remains available.
+
+The 3T18 comparison used one placed rank, one physical register, the same three-cycle Phenix protocol and the original Free R assignment. A local bridge gave plausible lengths for all 179 backbone bonds while G13 phosphorus lay outside its four oxygens. Stronger geometry weighting retained this error. Starting from a joint repositioning of the two crossover phosphates preserved both enclosures through refinement. All six crossover bonds were 1.605 Å, all 558 monitored sugar signs survived, and the screened contacts under 2.2 Å cleared. The adjoining A9 O5′–C5′ was still short at 1.302 Å. Rwork/Rfree was 0.407/0.385 for that repaired model, 0.403/0.380 for the earlier local bridge, and 0.381/0.328 for the gapped control. The 99 measured test reflections and the remaining geometry leave placement and the bend open. Keep each model available for comparison.
+
+For a separate X-shaped junction and duplex search, compare physically labelled overlapping sites under one crystal operation, lattice shift and permitted polar-origin adjustment for the whole moving body. Count extra sites after expansion to the physical molecule. The closest full-X/full-duplex match on this crystal differed by 20.74 Å over 36 shared residues, and both full cuts already represented all 186 sites. For a junction supported in a map, record the two labelled helix flanks as well as its centre. Vary the sampling mask before deriving a displacement. In the 6.31 Å 3T18 work-only crossover omit maps, shifting a 9 Å mask by 3 Å moved the apparent centre across a span of 8.35 Å in the weighted total map and 3.29 Å in the difference map. This was regional evidence for density. More precise arm directions would require additional information.
+
 #### Two orientations on the same 9ZYW diffraction data
 
 Two written placements of the same AlphaFold model each received the same 57 base pairs and 119 stacks through ordinary PostMR, ReadySet and one Phenix 2.2.1-6174 diffraction cycle. Phaser 2.9.0 searched 1,149 work reflections. Of 1,201 measured amplitudes, 52 carried the original free flag. Phenix filtered the same 11 work and one free observation in both refinements. We checked the original flags and both returned reflection files by Miller index.

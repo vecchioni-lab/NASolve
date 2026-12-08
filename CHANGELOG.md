@@ -8,6 +8,8 @@ repository history.
 
 ## [Unreleased]
 
+- Birch can apply an explicit bend to drawing-defined duplex slots before MR and compare the physical seams at every written rank with `premr junctions --all-ranks`. The bent slice retains its source register and original movement allowance. `premr placed-phases` calculates working-map coefficients at a supplied placement. `premr checkpoint-geometry --phosphate-enclosure` checks the four named oxygens around the crossover phosphorus in its physical crystal image.
+
 - `nasolve premr search-shape` exports the shape of a named checkpoint in the original single-body search frame. It restores the submitted scattering fields and records the source rank, checkpoint and coordinate round trip so a new, unrestricted MR search can test the shape.
 
 - Birch can carry one written, drawing-derived threefold placement into PostMR with the original observations and physical strand register. `premr checkpoint-geometry` follows those same physical links in a named checkpoint and reports crossover angles. AutoRefine accepts `--no-weight-search` for matched comparison rounds.

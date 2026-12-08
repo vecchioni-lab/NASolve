@@ -172,29 +172,39 @@ def measure_pose(packet, search, row):
 
 
 def read_pose(packet, number, rank, *, observed_mtz=None):
-    packet = Path(packet).resolve(strict=True)
     if type(rank) is not int or rank < 1:
         raise ValueError("Supply a positive native placement rank.")
+    _, poses = read_written_poses(packet, number, rank=rank, observed_mtz=observed_mtz)
+    return poses[0]
+
+
+def read_written_poses(packet, number, *, rank=None, observed_mtz=None):
+    """Verify the numbered search once before measuring its complete set or one requested rank."""
+    packet = Path(packet).resolve(strict=True)
     result_path = _run_folder(packet, number) / "result.json"
     result_ref = _reference(result_path, packet)
     setup_ref = _reference(packet / "setup.json", packet)
     search, run = read_numbered_search(packet, number, observed_mtz=observed_mtz)
     if run["status"] != "PLACEMENTS_RECORDED":
         raise ValueError("The numbered native search has no verified set of placements.")
-    row = next((item for item in run["placements"] if item["rank"] == rank), None)
-    if row is None:
+    rows = [row for row in run["placements"] if rank is None or row["rank"] == rank]
+    if not rows:
         if any(item["rank"] == rank for item in run["summary_only"]):
             raise ValueError("Phaser scored this rank but did not write its coordinates or map.")
         unprinted = run.get("unprinted_ranks")
         if unprinted and unprinted["first"] <= rank <= unprinted["last"]:
             raise ValueError("Phaser counted this rank but printed no individual history, coordinates or map.")
         raise ValueError("The numbered search does not contain that rank.")
-    measured = measure_pose(packet, search, row)
+    poses = [_pose_report(packet, search, run, number, row, result_ref, setup_ref) for row in rows]
     if result_ref != _reference(result_path, packet) or setup_ref != _reference(packet / "setup.json", packet):
         raise ValueError("The numbered search changed while measuring this pose.")
+    return run, poses
+
+
+def _pose_report(packet, search, run, number, row, result_ref, setup_ref):
     return {
         "schema": search["schema"].replace("pre-mr-search/", "pre-mr-pose/"),
-        "run": number, "rank": rank,
+        "run": number, "rank": row["rank"],
         "recorded_status": run.get("recorded_status", run["status"]),
         "recorded_schema": run.get("recorded_schema", run["schema"]),
         "result": result_ref, "setup": setup_ref, "target": search["target"],
@@ -208,7 +218,7 @@ def read_pose(packet, number, rank, *, observed_mtz=None):
         "model": row["model"], "map": row["map"], "map_frame": row["map_frame"],
         "tfz": row["tfz"], "llg": row["llg"], "score_kind": row["score_kind"],
         "coordinate_convention": "written Cartesian xyz = rotation @ input Cartesian xyz + translation_A",
-        **measured,
+        **measure_pose(packet, search, row),
     }
 
 

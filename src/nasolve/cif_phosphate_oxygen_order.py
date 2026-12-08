@@ -123,12 +123,27 @@ def assess_oxygen_tetrahedron(positions, radii, p, p_radius, result):
                 positions_A={"P": p, **dict(zip(OXYGENS, positions))})
 
 
+def read_named_oxygen_order(path, digest, phosphate, donor, donor_image):
+    """Measure one phosphorus and its four named oxygens at the supplied crystal image."""
+    from .cif_phosphate_image import PhosphateEndpointUnavailable, _inspect_coordinates
+
+    selected = dict(model_sha256=digest, phosphate_site=phosphate, o3_site=donor, o3_image=donor_image)
+    try:
+        read = _inspect_coordinates(path, phosphate=phosphate, o3=donor, o3_image=donor_image, measure_oxygen_order=True)
+    except PhosphateEndpointUnavailable as exc:
+        if sha256(Path(path).read_bytes()).hexdigest() != digest:
+            raise ValueError("Model changed during the named oxygen comparison") from exc
+        return dict(selected, status="UNASSESSED", reason=str(exc))
+    if read["model_sha256"] != digest:
+        raise ValueError("Model changed during the named oxygen comparison")
+    selected.update({key: read[key] for key in ("phosphate", "o3", "o3_image", "space_group", "cell")})
+    return dict(read["named_oxygen_order"], **selected)
+
+
 def with_oxygen_order_reference(model, inspection, reference):
     """Compare the bound candidate and an independently declared reference PDB and image."""
     if reference is None:
         return inspection
-    from .cif_phosphate_image import PhosphateEndpointUnavailable, _inspect_coordinates
-
     if not isinstance(reference, (tuple, list)) or len(reference) != 4:
         raise ValueError("Require a reference PDB, phosphate site, O3' site and explicit donor image")
     ref_model, ref_p, ref_o3, ref_image = reference
@@ -140,24 +155,13 @@ def with_oxygen_order_reference(model, inspection, reference):
     candidate_digest = inspection["model_sha256"]
     ref_digest = sha256(ref_model.read_bytes()).hexdigest()
 
-    def reading(path, digest, p_site, o3_site, image):
-        selected = dict(model_sha256=digest, phosphate_site=p_site, o3_site=o3_site, o3_image=image)
-        try:
-            read = _inspect_coordinates(path, phosphate=p_site, o3=o3_site, o3_image=image, measure_oxygen_order=True)
-        except PhosphateEndpointUnavailable as exc:
-            return dict(selected, status="UNASSESSED", reason=str(exc))
-        if read["model_sha256"] != digest:
-            raise ValueError("Model changed during the named oxygen comparison")
-        selected.update({key: read[key] for key in ("phosphate", "o3", "o3_image", "space_group", "cell")})
-        return dict(read["named_oxygen_order"], **selected)
-
     p_atom, donor = inspection["phosphate"], inspection["o3"]
     if "image_ranking" in inspection or not (p_atom and donor and inspection["o3_image"]):
         candidate = dict(status="UNASSESSED", model_sha256=candidate_digest, phosphate=p_atom, o3=donor,
                          o3_image=inspection["o3_image"], reason="Require an explicitly chosen or registered donor image")
     else:
-        candidate = reading(model, candidate_digest, p_atom[0], donor[0], inspection["o3_image"])
-    host = reading(ref_model, ref_digest, ref_p, ref_o3, ref_image)
+        candidate = read_named_oxygen_order(model, candidate_digest, p_atom[0], donor[0], inspection["o3_image"])
+    host = read_named_oxygen_order(ref_model, ref_digest, ref_p, ref_o3, ref_image)
     if sha256(model.read_bytes()).hexdigest() != candidate_digest or sha256(ref_model.read_bytes()).hexdigest() != ref_digest:
         raise ValueError("Model changed during the named oxygen comparison")
     relation = None

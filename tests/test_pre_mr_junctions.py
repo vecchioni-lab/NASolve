@@ -171,16 +171,17 @@ def test_close_template_bond_can_represent_a_real_nick_in_one_physical_copy():
     assert _mixed_template_adjacencies(source, {})[0]["distance_A"] is None
 
 
-def make_ranked_slice(tmp_path, monkeypatch, shared, *, other_composition=False, subset=False):
+def make_ranked_slice(tmp_path, monkeypatch, shared, *, other_composition=False, subset=False, cut=None):
     import gemmi
     import numpy as np
     from nasolve.automr_input import read_intent
     from .test_pre_mr import work_mtz
     from .test_pre_mr_placements import install_test_launcher
 
-    cut = tmp_path / "crossing"
-    assert command(shared, cut, "--junction", "auto") == 0
-    assert read(cut)["mode"] == "junction_slice"
+    if cut is None:
+        cut = tmp_path / "crossing"
+        assert command(shared, cut, "--junction", "auto") == 0
+        assert read(cut)["mode"] == "junction_slice"
     strands = read_intent(cut / "nasolve.txt").sequences
     # Composition can be supplied as one equivalent fragment; the drawing is
     # still the authority for physical strand identities and connectivity.
@@ -199,6 +200,32 @@ def make_ranked_slice(tmp_path, monkeypatch, shared, *, other_composition=False,
     install_test_launcher(tmp_path, monkeypatch, "rigid-triangle", subset=subset)
     assert main(["premr", "run", str(packet)]) == 0
     return cut, packet
+
+
+def test_review_all_written_ranks_preserves_alternatives(shared, tmp_path, monkeypatch):
+    cut, packet = make_ranked_slice(tmp_path, monkeypatch, shared)
+    original = (packet / "searches/run_001/result.json").read_bytes()
+    args = ["premr", "junctions", "--packet", str(packet), "--run", "1", "--slice", str(cut),
+            "--parts", str(shared), "--all-ranks"]
+    out = tmp_path / "comparison"
+    assert main([*args, "--out", str(out)]) == 0
+    report = json.loads((out / "all-ranks.json").read_bytes())
+    native = json.loads(original)
+    assert report["selected_rank"] is None
+    assert report["summary_only"] == native["summary_only"]
+    assert report["unprinted_ranks"] == native.get("unprinted_ranks")
+    assert len(report["placements"]) == len(native["placements"]) == 2
+    assert report["result_sha256"] == sha256(original).hexdigest()
+    for result, row in zip(report["placements"], native["placements"], strict=True):
+        assert result["ranked_search"]["rank"] == row["rank"]
+        assert result["measured_model_sha256"] == row["model"]["sha256"]
+        assert len(result["images"]["by_operation"]) == 2
+        assert result["physical_ends"] == read(cut)["ends"]
+        assert "complete_continuations" not in result
+    assert not (out / "continuations.json").exists()
+    assert main([*args, "--generator=x,y,z", "--out", str(tmp_path / "invalid")]) == 2
+    assert not (tmp_path / "invalid").exists()
+    assert (packet / "searches/run_001/result.json").read_bytes() == original
 
 
 def test_junctions_follow_the_requested_written_rank_after_relocation(shared, tmp_path, monkeypatch):
@@ -337,6 +364,19 @@ def test_complete_slice_can_enter_an_ordinary_run_at_its_written_rank(shared, tm
         assert int(e["to"].split(":")[1]) == int(e["from"].split(":")[1])+1
     assert any(e["placed_distance_A"] != e["distance_A"] for e in audit["links"])
     assert audit["work_selection"]["withheld"] == 1
+    oxygen_path = tmp_path / "enclosures.json"
+    assert main([*argv[:-1], str(oxygen_path), "--phosphate-enclosure"]) == 0
+    enclosures = json.loads(oxygen_path.read_bytes())
+    assert enclosures["schema"] == "nasolve.pre-mr-checkpoint-geometry/2"
+    assert enclosures["links"] == audit["links"]
+    groups = enclosures["crossover_phosphates"]
+    assert sorted((e["from"], e["to"]) for e in audit["links"] if e["design_crossover"]) == sorted(
+        (a, b) for group in groups for a, b in group["physical_links"])
+    for group in groups:
+        assert group["donor_image"] == gemmi.Op(group["phosphate_image"]).inverse().triplet()
+        assert group["checkpoint"]["model_sha256"] == digest(moved)
+        assert group["placed"]["model_sha256"] == digest(prepared)
+        assert group["checkpoint"]["status"] in ("MEASURED", "UNASSESSED")
     assert read_registry(run)[1]["current"] == "postmr"
     assert main(argv) == 2
     alien = tmp_path / "different-frame.pdb"

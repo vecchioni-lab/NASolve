@@ -15,7 +15,7 @@ from .pre_mr import _work_observations
 from .pre_mr_assembly import _selected_images
 from .pre_mr_handoff import _packet_file
 from .pre_mr_placements import _map_frame, _pose
-from .pre_mr_pose import _rigid_placement, heavy_atoms_from_pdb, read_pose, report_bytes, write_new_outputs
+from .pre_mr_pose import _rigid_placement, heavy_atoms_from_pdb, read_pose, read_written_poses, report_bytes, write_new_outputs
 from .pre_mr_reflections import indexed_amplitudes
 from .pre_mr_repeat_images import closest_closed_images
 from .pre_mr_slice import plan_slice
@@ -37,6 +37,14 @@ def _replay_slice(folder, parts, mutation_card):
     if (mutation_card is None) != (saved.get("mutation_card_sha256") is None):
         raise ValueError("Use the same physical mutation card that qualified the cut.")
     report, model, card = plan_slice(parts, saved["centre"], mutation_card=mutation_card, **request)
+    if saved.get("schema") == "nasolve.pre-mr-slice/2":
+        from .pre_mr_bend import apply_bend
+
+        motion = saved.get("bend")
+        fields = ("turn_degrees", "azimuth_degrees", "max_shift_A", "anchor_slot", "windows")
+        if not isinstance(motion, dict) or not all(k in motion for k in fields):
+            raise ValueError("The bent slice is missing its original paired-slot motion.")
+        report, model = apply_bend(report, model, **{k: motion[k] for k in fields})
     if (raw != report_bytes(report) or (folder / "model.pdb").read_bytes() != model
             or (folder / "nasolve.txt").read_bytes() != card):
         raise ValueError("The search body, its physical intent or its drawing register changed after preparation.")
@@ -222,6 +230,31 @@ def inspect_ranked_junctions(folder: Path, parts: Path, packet: Path, number: in
 def ranked_slice_review(folder, parts, packet, pose, *, out=None, work=None, mutation_card=None, generator=None):
     """Bind an authenticated numbered pose to its complete source slice and physical strand register."""
     slice_record, model = _replay_slice(folder, parts, mutation_card)
+    return slice_record, _review_slice_pose(slice_record, model, packet, pose, out, work, generator)
+
+
+def inspect_all_ranks(folder, parts, packet, number, out, *, work=None, observed_mtz=None, mutation_card=None):
+    """Keep every written rank and closed image alternative together for comparison."""
+    _fresh_output(out, folder, parts, packet)
+    drawing, model = _replay_slice(folder, parts, mutation_card)
+    run, poses = read_written_poses(packet, number, observed_mtz=observed_mtz)
+    placements = [_review_slice_pose(drawing, model, packet, pose, None, work, None) for pose in poses]
+    result = {"schema": "nasolve.pre-mr-junction-ranks/1", "run": number,
+              "slice_sha256": placements[0]["slice_sha256"], "result_sha256": poses[0]["result"]["sha256"],
+              "setup_sha256": poses[0]["setup"]["sha256"], "work_sha256": poses[0]["work_mtz"]["sha256"],
+              "placements": placements, "summary_only": run["summary_only"],
+              "unprinted_ranks": run.get("unprinted_ranks"), "selected_rank": None}
+    out.mkdir()
+    try:
+        write_new_outputs([(out / "all-ranks.json", report_bytes(result))])
+    except BaseException:
+        if not any(out.iterdir()):
+            out.rmdir()
+        raise
+    return result
+
+
+def _review_slice_pose(slice_record, model, packet, pose, out, work, generator):
     if len(pose["bodies"]) != 1 or pose["unplaced_bodies"] or pose["target_copies"] != 1:
         raise ValueError("The ranked placement must search a single slice as one ASU copy.")
     body = pose["bodies"][0]
@@ -249,8 +282,7 @@ def ranked_slice_review(folder, parts, packet, pose, *, out=None, work=None, mut
     ranked = {"run": pose["run"], "rank": pose["rank"], "setup_sha256": pose["setup"]["sha256"],
               "result_sha256": pose["result"]["sha256"], "target_sha256": pose["target"]["sha256"],
               "tfz": pose["tfz"], "llg": pose["llg"], "score_kind": pose["score_kind"]}
-    review = _inspect_placement(slice_record, (pdb, points, frame, pins, body), out, generator, ranked=ranked)
-    return slice_record, review
+    return _inspect_placement(slice_record, (pdb, points, frame, pins, body), out, generator, ranked=ranked)
 
 
 def _inspect_placement(slice_record, placed, out, generator, *, ranked=None):
