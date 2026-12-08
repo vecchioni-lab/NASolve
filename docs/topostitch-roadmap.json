@@ -559,7 +559,7 @@
       "last_audit": {
         "date": "2026-12-08",
         "human_update": 480,
-        "code_commit": "1324288d681dca1e9e790361576e7c919cd7c8e5",
+        "code_commit": "f13723d941b6102ebec25c526952197174660e8c",
         "reviewer": "Linden",
         "scope": "Known-partial fixed-frame control and complete retained experimental alternatives; no scientific adoption or runtime integration."
       },
@@ -977,7 +977,7 @@
       "last_audit": {
         "date": "2026-12-08",
         "human_update": 480,
-        "code_commit": "1324288d681dca1e9e790361576e7c919cd7c8e5",
+        "code_commit": "f13723d941b6102ebec25c526952197174660e8c",
         "reviewer": "Linden",
         "scope": "Known-partial fixed-frame control and complete retained experimental alternatives; no scientific adoption or runtime integration."
       }
@@ -1284,7 +1284,7 @@
       "last_audit": {
         "date": "2026-12-08",
         "human_update": 480,
-        "code_commit": "1324288d681dca1e9e790361576e7c919cd7c8e5",
+        "code_commit": "f13723d941b6102ebec25c526952197174660e8c",
         "reviewer": "Linden",
         "scope": "Known-partial fixed-frame control and complete retained experimental alternatives; no scientific adoption or runtime integration."
       }
@@ -17127,7 +17127,7 @@
       "kind": "Known-partial synthetic qualification and unresolved experimental core",
       "date": "2026-12-08",
       "human_update": 480,
-      "code_commit": "1324288d681dca1e9e790361576e7c919cd7c8e5",
+      "code_commit": "f13723d941b6102ebec25c526952197174660e8c",
       "reference": "docs/topostitch-periodic.md#w480--hold-the-flanks-and-search-the-core",
       "result": "Synthetic core0.07755A RMS; all527 held atoms preserved after exact whole-return crystal restoration. All8 written work-data alternatives remain disconnected: worst required join71.0-79.1A. Common-B work gains do not establish routing.250661 independent scalar checks; offline illustrated page passes.",
       "limitation": "Native FIXB/zero relative offset survives but output atomic B changes; internal normalized background factors not independently reconstructed. No model selected, Free/deposit, ordinary refinement or public runtime/schema change.",
@@ -20359,7 +20359,7 @@
         "number": 480,
         "title": "Hold the flanks while searching the complementary core",
         "state": "RECORDED",
-        "code_commit": "1324288d681dca1e9e790361576e7c919cd7c8e5"
+        "code_commit": "f13723d941b6102ebec25c526952197174660e8c"
       }
     ]
   },
