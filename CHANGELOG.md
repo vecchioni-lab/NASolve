@@ -8,6 +8,8 @@ repository history.
 
 ## [Unreleased]
 
+- `premr checkpoint-geometry --stitch-register DIR --offset N` now measures both the original and the proposed physical crossover sites at a named checkpoint. The optional phosphate readback follows each site into its declared crystal image.
+
 - PostMR can omit secondary-structure restraints at named nucleotide sites when preparing a full-model recipe. The report lists the omitted pairs and stacks, so matched register trials can use identical restraints on their shared relationships.
 
 - Birch can test a reciprocal DNA crossover one residue earlier or later. `premr stitch-register` traces the experimental 5′→3′ sequences and lists every changed partner. `premr stitch-model` rebuilds the changed bases with Coot, checks their atom identities and sugar hands, and measures each physical strand link in the written molecule.

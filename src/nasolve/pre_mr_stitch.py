@@ -149,6 +149,17 @@ def _trace(target, layout, sites):
     return result, strands, files
 
 
+def register_choice(record, offset):
+    """Return a traceable signed alternative from an authenticated register."""
+    choices = {choice["offset"]: choice for choice in record["alternatives"]}
+    if type(offset) is not int or offset not in choices:
+        raise ValueError("Select a stitch offset of -1, 0 or +1.")
+    choice = choices[offset]
+    if choice["status"] == "UNAVAILABLE":
+        raise ValueError(choice["reason"])
+    return choice
+
+
 def read_register(directory):
     manifest = directory / "register.json"
     if directory.is_symlink() or manifest.is_symlink() or not manifest.is_file():

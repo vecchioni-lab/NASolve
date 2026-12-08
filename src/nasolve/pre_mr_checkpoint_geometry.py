@@ -36,6 +36,27 @@ def _physical_links(design):
     return links
 
 
+def _stitch_hypothesis(directory, offset, design, links):
+    from .pre_mr_stitch import read_register, register_choice
+
+    record, _, files = read_register(directory)
+    if (record["source_layout_sha256"] != design["layout_sha256"]
+            or record["target_sha256"] != design["target_sha256"]
+            or record["physical_ends"] != design["ends"]
+            or record["physical_links"] != len(links)):
+        raise ValueError("The stitch register must use the original drawing, experimental strands and physical ends.")
+    original = register_choice(record, 0)
+    source_crossings = {row["from"] for row in links if row["design_crossover"]}
+    if set(original["all_crossovers_after"]) != source_crossings:
+        raise ValueError("The source stitch crossovers differ from the placed drawing.")
+    choice = register_choice(record, offset)
+    return {"register_sha256": sha256(files["register.json"]).hexdigest(),
+            "source_layout_sha256": record["source_layout_sha256"], "target_sha256": record["target_sha256"],
+            "offset": offset, "coordinate_role": "MEASURED_UNDER_DECLARED_REGISTER",
+            "crossovers_after": choice["all_crossovers_after"], "changed_pairs": choice["changed_pairs"],
+            "noncanonical_pairs": choice["noncanonical_pairs"]}
+
+
 def _phosphate_angles(row, points, image):
     atoms = {}
     for name in ("O3'", "C3'"):
@@ -50,12 +71,12 @@ def _phosphate_angles(row, points, image):
     return angles
 
 
-def _crossover_phosphates(links, models, gemmi):
+def _crossover_phosphates(links, models, gemmi, *, crossover="design_crossover"):
     from .cif_phosphate_oxygen_order import read_named_oxygen_order
 
     copies = {}
     for row in links:
-        if row["design_crossover"]:
+        if row[crossover]:
             key = (row["source_site"], row["target_site"], row["operator"])
             copies.setdefault(key, []).append([row["from"], row["to"]])
     measurements = []
@@ -70,11 +91,16 @@ def _crossover_phosphates(links, models, gemmi):
     return measurements
 
 
-def measure_checkpoint(run: Path, checkpoint: str, output: Path, *, phosphate_enclosure=False):
+def measure_checkpoint(run: Path, checkpoint: str, output: Path, *, phosphate_enclosure=False,
+                       stitch_register: Path | None = None, offset: int | None = None):
     """Keep the original crystal operators and measure all declared links in the named model."""
     run, registry = read_registry(run)
     if output.resolve().is_relative_to(run):
         raise ValueError("Choose a new geometry report outside the numbered run.")
+    if (stitch_register is None) != (offset is None):
+        raise ValueError("Supply both --stitch-register and --offset to measure a traced hypothesis.")
+    if stitch_register is not None and output.resolve().is_relative_to(stitch_register.resolve()):
+        raise ValueError("Choose a new geometry report outside the stitch register.")
     item = resolve_checkpoint(registry, checkpoint)
     paths = inherited_paths(item, run)
     report = json.loads((run / "report.json").read_bytes())
@@ -90,6 +116,12 @@ def measure_checkpoint(run: Path, checkpoint: str, output: Path, *, phosphate_en
         raise ValueError("The original placed coordinates are missing or changed.")
     operators = junctions["operators"]
     links = _physical_links(design)
+    hypothesis = None
+    if stitch_register is not None:
+        hypothesis = _stitch_hypothesis(stitch_register, offset, design, links)
+        crossings = set(hypothesis["crossovers_after"])
+        for row in links:
+            row["stitch_crossover"] = row["from"] in crossings
     source_keys = None
     frame = junctions["frame"]
     structures = []
@@ -110,13 +142,13 @@ def measure_checkpoint(run: Path, checkpoint: str, output: Path, *, phosphate_en
         images = [crystallographic_image(cell.parameters, group, operator) for operator in operators]
         measured = _measure(links, points, operators, images)
         for row in measured:
-            if row["design_crossover"]:
+            if row["design_crossover"] or row.get("stitch_crossover"):
                 row["angles_degrees"] = _phosphate_angles(row, points, images[row["image_step"]])
         structures.append(measured)
     placed, current = structures
     for old, row in zip(placed, current, strict=True):
         row["placed_distance_A"] = old["distance_A"]
-        if row["design_crossover"]:
+        if row["design_crossover"] or row.get("stitch_crossover"):
             row["placed_angles_degrees"] = old["angles_degrees"]
     result = {"schema": "nasolve.pre-mr-checkpoint-geometry/1", "ranked_search": junctions["ranked_search"],
               "handoff_sha256": phaser["imported_placement"]["sha256"], "placed_model_sha256": junctions["measured_model_sha256"],
@@ -127,5 +159,10 @@ def measure_checkpoint(run: Path, checkpoint: str, output: Path, *, phosphate_en
     if phosphate_enclosure:
         result["schema"] = "nasolve.pre-mr-checkpoint-geometry/2"
         result["crossover_phosphates"] = _crossover_phosphates(current, models, gemmi)
+    if hypothesis is not None:
+        result["schema"] = "nasolve.pre-mr-checkpoint-geometry/3"
+        if phosphate_enclosure:
+            hypothesis["crossover_phosphates"] = _crossover_phosphates(current, models, gemmi, crossover="stitch_crossover")
+        result["stitch_hypothesis"] = hypothesis
     write_new_report(output, result)
     return result

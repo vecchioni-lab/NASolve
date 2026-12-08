@@ -327,6 +327,10 @@ def test_complete_slice_can_enter_an_ordinary_run_at_its_written_rank(shared, tm
     assert review["ranked_search"]["rank"] == 2 and review["physical_ends"] == read(cut)["ends"]
     placed = packet / "searches/run_001/PHASER.2.pdb"
     assert _solution_model(run, report).read_bytes() == placed.read_bytes()
+    stitch = tmp_path / "stitch"
+    assert main(["premr", "stitch-register", "--target-sequences", str(shared / "target.txt"),
+                 "--layout", str(shared / "layout.json"), "--after", "A:2", "--out", str(stitch)]) == 0
+    stitch = stitch.rename(tmp_path / "relocated-stitch")
     for source in (packet, shared, cut):
         source.rename(source.with_name(source.name + "-offline"))
     dataset = dataset.rename(tmp_path / "relocated")
@@ -377,6 +381,32 @@ def test_complete_slice_can_enter_an_ordinary_run_at_its_written_rank(shared, tm
         assert group["checkpoint"]["model_sha256"] == digest(moved)
         assert group["placed"]["model_sha256"] == digest(prepared)
         assert group["checkpoint"]["status"] in ("MEASURED", "UNASSESSED")
+    traced_path = tmp_path / "resequenced-sites.json"
+    request = [*argv[:-1], str(traced_path), "--stitch-register", str(stitch), "--offset", "1", "--phosphate-enclosure"]
+    assert main(request) == 0
+    traced = json.loads(traced_path.read_bytes())
+    assert traced["schema"] == "nasolve.pre-mr-checkpoint-geometry/3"
+    hypothesis = traced["stitch_hypothesis"]
+    assert hypothesis["register_sha256"] == digest(stitch / "register.json")
+    assert hypothesis["offset"] == 1 and hypothesis["coordinate_role"] == "MEASURED_UNDER_DECLARED_REGISTER"
+    chosen = json.loads((stitch / "register.json").read_bytes())["alternatives"][2]
+    assert hypothesis["changed_pairs"] == chosen["changed_pairs"]
+    assert {r["from"] for r in traced["links"] if r["stitch_crossover"]} == set(chosen["all_crossovers_after"])
+    assert {r["from"] for r in traced["links"] if r["design_crossover"]} != set(chosen["all_crossovers_after"])
+    assert traced["crossover_phosphates"] == groups
+    assert {a for row in hypothesis["crossover_phosphates"] for a,b in row["physical_links"]} == set(chosen["all_crossovers_after"])
+    assert [r["distance_A"] for r in traced["links"]] == [r["distance_A"] for r in audit["links"]]
+    assert all("angles_degrees" in r for r in traced["links"] if r["stitch_crossover"])
+    assert not any("stitch_crossover" in r for r in audit["links"])
+    incomplete_args = [*argv[:-1], str(tmp_path / "incomplete-stitch.json")]
+    assert main([*incomplete_args, "--stitch-register", str(stitch)]) == 2
+    assert main([*incomplete_args, "--offset", "0"]) == 2
+    from .test_pre_mr_stitch_register import drawing
+    other = tmp_path / "other-stitch"
+    other.mkdir()
+    assert main([*drawing(other), "--after", "A:3", "--out", str(other / "packet")]) == 0
+    assert main([*incomplete_args, "--stitch-register", str(other / "packet"), "--offset", "1"]) == 2
+    assert not (tmp_path / "incomplete-stitch.json").exists()
     assert read_registry(run)[1]["current"] == "postmr"
     assert main(argv) == 2
     alien = tmp_path / "different-frame.pdb"

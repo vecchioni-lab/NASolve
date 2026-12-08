@@ -9,7 +9,7 @@ from .postmr import MutationAction, construct_postmr_model
 from .pre_mr_pose import report_bytes, write_new_outputs
 from .pre_mr_scaffold import _checks, _mutations, _read_product, _validated_residue, _write_seed
 from .pre_mr_slice import _label, _physical_site
-from .pre_mr_stitch import read_register
+from .pre_mr_stitch import read_register, register_choice
 
 
 def build_stitch_model(register, physical_model, offset, output, *, coot=None):
@@ -19,12 +19,7 @@ def build_stitch_model(register, physical_model, offset, output, *, coot=None):
     if physical_model.is_symlink() or not physical_model.is_file():
         raise ValueError("Supply a complete physical-strand coordinate PDB.")
     record, strands, files = read_register(register)
-    choices = {choice["offset"]: choice for choice in record["alternatives"]}
-    if type(offset) is not int or offset not in choices:
-        raise ValueError("Select a stitch offset of -1, 0 or +1.")
-    choice = choices[offset]
-    if choice["status"] == "UNAVAILABLE":
-        raise ValueError(choice["reason"])
+    choice = register_choice(record, offset)
     source_bytes = physical_model.read_bytes()
     if any(row.startswith((b"ANISOU", b"SIGUIJ")) for row in source_bytes.splitlines()):
         raise ValueError("The stitch constructor accepts isotropic PDB displacement parameters.")
