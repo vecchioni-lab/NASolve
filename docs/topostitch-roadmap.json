@@ -316,7 +316,8 @@
         "W481: Four source-measured local paired-step controls from refine018 preserve original typed sequences/pairs and fixed exterior; all fail packing/closure/enclosure.183-309 internal contacts, maximum links6.24-8.65A. Best squared work residual improves.21865->.20665 while absolute residual worsens.46253->.47211.13689 independent checks; no native recovery/model selection.",
         "W482: Held-terminal interior candidate improves squared work score only; exact zero, all179 enclosures and no screened contacts retained. Net terminal turn invariant.10699 checks.",
         "W483: Fixed-crossing terminal candidate improves both work residuals, all179 enclosures/orders and zero screened contacts retained. Net chord+0.726deg, pair-normal-3.664deg; separate descriptors.11363 checks.",
-        "W484: Twenty sequence-exact measured pairs versus matched drawing,820atoms each;four actual work-only ranks each; measuredrank2 agrees withW459rank3 at2.45A sugar RMS.120/186sites,all six crossovers incomplete;source3.956A gap retained.10696checks."
+        "W484: Twenty sequence-exact measured pairs versus matched drawing,820atoms each;four actual work-only ranks each; measuredrank2 agrees withW459rank3 at2.45A sugar RMS.120/186sites,all six crossovers incomplete;source3.956A gap retained.10696checks.",
+        "W485: Target-sequenced measured arm:14Coot base rebuilds,1265matched atoms,676backbone atoms held. One actual search,4ranks; leading5.23/2.41A crossings but63between-arm clashes and15stretched physical links.28076checks; no adoption."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -325,7 +326,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "Qualify the complete target-sequenced duplex on the measured8SJR arm through an existing builder. Preserve source gap,physical images and actual target5/18/6 routing. No target coordinates,unqualified filling or repeat of the20-pair search.",
+      "next_action": "Park W484/W485. Future periodic receiving must account for three internal discontinuity classes plus both crystal-image joins,all179links,neighbour packing,phosphate enclosure/order and real nick. No chemistry/adoption from MR likelihood alone; Rowan owns separate grading/ordinary comparison.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -562,13 +563,14 @@
         "E_3T18_LOCAL_PAIRED_STEP",
         "E_3T18_INTERIOR_REDISTRIBUTION",
         "E_3T18_FIXED_CROSSING_TERMINALS",
-        "E_3T18_MEASURED_CONSERVED_PARTIAL"
+        "E_3T18_MEASURED_CONSERVED_PARTIAL",
+        "E_3T18_MEASURED_TARGET_DUPLEX"
       ],
       "last_audit": {
         "date": "2026-12-08",
-        "code_commit": "961c9fef7a3b24385c8e8918b87066ec4b435b59",
+        "code_commit": "b8588f1cd7a5a8cffe763b96f0b5712708f5e14e",
         "reviewer": "Linden",
-        "scope": "W484 measured partial,actual matched searches,all ranks and chemistry/coverage limits"
+        "scope": "W485 target-sequenced measured arm,actual matched search,all ranks and explicit chemical refusal"
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -807,7 +809,8 @@
         "W481: Four source-measured local paired-step controls from refine018 preserve original typed sequences/pairs and fixed exterior; all fail packing/closure/enclosure.183-309 internal contacts, maximum links6.24-8.65A. Best squared work residual improves.21865->.20665 while absolute residual worsens.46253->.47211.13689 independent checks; no native recovery/model selection.",
         "W482: Held-terminal interior candidate improves squared work score only; exact zero, all179 enclosures and no screened contacts retained. Net terminal turn invariant.10699 checks.",
         "W483: Fixed-crossing terminal candidate improves both work residuals, all179 enclosures/orders and zero screened contacts retained. Net chord+0.726deg, pair-normal-3.664deg; separate descriptors.11363 checks.",
-        "W484: Twenty sequence-exact measured pairs versus matched drawing,820atoms each;four actual work-only ranks each; measuredrank2 agrees withW459rank3 at2.45A sugar RMS.120/186sites,all six crossovers incomplete;source3.956A gap retained.10696checks."
+        "W484: Twenty sequence-exact measured pairs versus matched drawing,820atoms each;four actual work-only ranks each; measuredrank2 agrees withW459rank3 at2.45A sugar RMS.120/186sites,all six crossovers incomplete;source3.956A gap retained.10696checks.",
+        "W485: Target-sequenced measured arm:14Coot base rebuilds,1265matched atoms,676backbone atoms held. One actual search,4ranks; leading5.23/2.41A crossings but63between-arm clashes and15stretched physical links.28076checks; no adoption."
       ],
       "acceptance": [
         "Audit and, where qualified, relax all affected backbone/sugar geometry, chirality, stacking, planes and periodic clashes; retain unchanged/protected regions and intended contacts.",
@@ -815,7 +818,7 @@
         "For advertised explicit sticky-end enforcement modes, qualify exact-image contact geometry and native/additive coverage; independently validate any plane-only mismatch recipe without inventing canonical H-bonds, stacking or covalent closure.",
         "Follow the S04 refinement_handoff_plan: temporary strained pairing/backbone geometry can be a usable construction result. Check technical entry and preserve the imposed bend with explicit anchors, then assess geometry and diffraction after a bounded existing NASolve/Phenix recovery. No guaranteed rescue, silent scientific promotion or weakening of hard source/chemistry guards."
       ],
-      "next_action": "Qualify the complete target-sequenced duplex on the measured8SJR arm through an existing builder. Preserve source gap,physical images and actual target5/18/6 routing. No target coordinates,unqualified filling or repeat of the20-pair search.",
+      "next_action": "Park W484/W485. Future periodic receiving must account for three internal discontinuity classes plus both crystal-image joins,all179links,neighbour packing,phosphate enclosure/order and real nick. No chemistry/adoption from MR likelihood alone; Rowan owns separate grading/ordinary comparison.",
       "evidence": [
         "E_NATIVE_8D93",
         "E_TIGHTER_NATIVE",
@@ -987,13 +990,14 @@
         "E_3T18_LOCAL_PAIRED_STEP",
         "E_3T18_INTERIOR_REDISTRIBUTION",
         "E_3T18_FIXED_CROSSING_TERMINALS",
-        "E_3T18_MEASURED_CONSERVED_PARTIAL"
+        "E_3T18_MEASURED_CONSERVED_PARTIAL",
+        "E_3T18_MEASURED_TARGET_DUPLEX"
       ],
       "last_audit": {
         "date": "2026-12-08",
-        "code_commit": "961c9fef7a3b24385c8e8918b87066ec4b435b59",
+        "code_commit": "b8588f1cd7a5a8cffe763b96f0b5712708f5e14e",
         "reviewer": "Linden",
-        "scope": "W484 measured partial,actual matched searches,all ranks and chemistry/coverage limits"
+        "scope": "W485 target-sequenced measured arm,actual matched search,all ranks and explicit chemical refusal"
       }
     },
     {
@@ -1113,7 +1117,8 @@
         "W481: Four source-measured local paired-step controls from refine018 preserve original typed sequences/pairs and fixed exterior; all fail packing/closure/enclosure.183-309 internal contacts, maximum links6.24-8.65A. Best squared work residual improves.21865->.20665 while absolute residual worsens.46253->.47211.13689 independent checks; no native recovery/model selection.",
         "W482: Held-terminal interior candidate improves squared work score only; exact zero, all179 enclosures and no screened contacts retained. Net terminal turn invariant.10699 checks.",
         "W483: Fixed-crossing terminal candidate improves both work residuals, all179 enclosures/orders and zero screened contacts retained. Net chord+0.726deg, pair-normal-3.664deg; separate descriptors.11363 checks.",
-        "W484: Twenty sequence-exact measured pairs versus matched drawing,820atoms each;four actual work-only ranks each; measuredrank2 agrees withW459rank3 at2.45A sugar RMS.120/186sites,all six crossovers incomplete;source3.956A gap retained.10696checks."
+        "W484: Twenty sequence-exact measured pairs versus matched drawing,820atoms each;four actual work-only ranks each; measuredrank2 agrees withW459rank3 at2.45A sugar RMS.120/186sites,all six crossovers incomplete;source3.956A gap retained.10696checks.",
+        "W485: Target-sequenced measured arm:14Coot base rebuilds,1265matched atoms,676backbone atoms held. One actual search,4ranks; leading5.23/2.41A crossings but63between-arm clashes and15stretched physical links.28076checks; no adoption."
       ],
       "acceptance": [
         "Use identical observations, Free-R flags, phase policy, refinement budget and unrelated restraints for candidate and no-repair siblings; report contacts, geometry, maps, Rwork/Rfree and tradeoffs.",
@@ -1126,7 +1131,7 @@
         "Follow the S04 refinement_handoff_plan: temporary strained pairing/backbone geometry can be a usable construction result. Check technical entry and preserve the imposed bend with explicit anchors, then assess geometry and diffraction after a bounded existing NASolve/Phenix recovery. No guaranteed rescue, silent scientific promotion or weakening of hard source/chemistry guards.",
         "For inferred routes, bind density to actual model/data/frame and distinguish work-only adaptive evidence from display maps containing test observations. Compare matched recovered siblings; low R alone cannot accept lost atoms, wrong sequence or unsupported connectivity."
       ],
-      "next_action": "Qualify the complete target-sequenced duplex on the measured8SJR arm through an existing builder. Preserve source gap,physical images and actual target5/18/6 routing. No target coordinates,unqualified filling or repeat of the20-pair search.",
+      "next_action": "Park W484/W485. Future periodic receiving must account for three internal discontinuity classes plus both crystal-image joins,all179links,neighbour packing,phosphate enclosure/order and real nick. No chemistry/adoption from MR likelihood alone; Rowan owns separate grading/ordinary comparison.",
       "evidence": [
         "E_MR_LOCAL",
         "E_PUBLIC_REFERENCE",
@@ -1301,13 +1306,14 @@
         "E_3T18_LOCAL_PAIRED_STEP",
         "E_3T18_INTERIOR_REDISTRIBUTION",
         "E_3T18_FIXED_CROSSING_TERMINALS",
-        "E_3T18_MEASURED_CONSERVED_PARTIAL"
+        "E_3T18_MEASURED_CONSERVED_PARTIAL",
+        "E_3T18_MEASURED_TARGET_DUPLEX"
       ],
       "last_audit": {
         "date": "2026-12-08",
-        "code_commit": "961c9fef7a3b24385c8e8918b87066ec4b435b59",
+        "code_commit": "b8588f1cd7a5a8cffe763b96f0b5712708f5e14e",
         "reviewer": "Linden",
-        "scope": "W484 measured partial,actual matched searches,all ranks and chemistry/coverage limits"
+        "scope": "W485 target-sequenced measured arm,actual matched search,all ranks and explicit chemical refusal"
       }
     },
     {
@@ -17212,7 +17218,7 @@
       "kind": "Measured-source partial work-only MR comparison",
       "date": "2026-12-08",
       "human_update": 484,
-      "code_commit": "961c9fef7a3b24385c8e8918b87066ec4b435b59",
+      "code_commit": "b8588f1cd7a5a8cffe763b96f0b5712708f5e14e",
       "reference": "docs/topostitch-periodic.md#w484--transfer-a-sequence-exact-measured-duplex-partial",
       "result": "Twenty sequence-exact measured pairs versus matched drawing,820atoms each;four actual work-only ranks each; measuredrank2 agrees withW459rank3 at2.45A sugar RMS.120/186sites,all six crossovers incomplete;source3.956A gap retained.10696checks.",
       "limitation": "Shared-work placement agreement,not solved or chemically closed. No target coordinates,Free selection,ordinary refinement or full builder claim.",
@@ -17221,6 +17227,22 @@
           "anchor": "NASolve",
           "path": "branch-artifacts/willow/w484-measured-3t17-input/manifest.json",
           "sha256": "cac5fba2f0ef9d31d52abeb80cbf7bb278bebeb2816804521fe6d2726aa7a9f7"
+        }
+      ]
+    },
+    "E_3T18_MEASURED_TARGET_DUPLEX": {
+      "kind": "Complete target-sequenced measured-arm work-only search",
+      "date": "2026-12-08",
+      "human_update": 485,
+      "code_commit": "b8588f1cd7a5a8cffe763b96f0b5712708f5e14e",
+      "reference": "docs/topostitch-periodic.md#w485--rebuild-the-target-sequence-on-a-measured-arm-shape",
+      "result": "Target-sequenced measured arm:14Coot base rebuilds,1265matched atoms,676backbone atoms held. One actual search,4ranks; leading5.23/2.41A crossings but63between-arm clashes and15stretched physical links.28076checks; no adoption.",
+      "limitation": "Search-only pilot,not automatic similar-structure construction or recovered chemistry. All4ranks,both image senses,source/new gaps and real nick retained. No target coordinates or Free selection.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w485-full-measured-duplex/manifest.json",
+          "sha256": "f4510a448b8869e9e290b43e919b4d124296c1bd265e93fe00af0dac2a549f37"
         }
       ]
     }
@@ -17769,8 +17791,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 484,
-    "next": 485,
+    "current": 485,
+    "next": 486,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -20483,7 +20505,13 @@
         "number": 484,
         "title": "Transfer a sequence-exact measured duplex partial",
         "state": "RECORDED",
-        "code_commit": "961c9fef7a3b24385c8e8918b87066ec4b435b59"
+        "code_commit": "b8588f1cd7a5a8cffe763b96f0b5712708f5e14e"
+      },
+      {
+        "number": 485,
+        "title": "Rebuild the target sequence on a measured arm shape",
+        "state": "RECORDED",
+        "code_commit": "b8588f1cd7a5a8cffe763b96f0b5712708f5e14e"
       }
     ]
   },

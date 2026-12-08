@@ -8,6 +8,8 @@ repository history.
 
 ## [Unreleased]
 
+- Willow records a complete target-sequenced measured-arm search using existing Coot mutation, with all ranks, closer crossover starts and explicit internal-gap/packing refusals. No runtime or adoption change.
+
 - Willow records a sequence-exact measured 3T17 partial against a matched drawing-derived 3T18 search control, retaining all ranks, source gaps, incomplete junction coverage and a transparent molecular comparison. No public runtime change.
 
 - Willow records separate original-register interior and terminal bend controls,

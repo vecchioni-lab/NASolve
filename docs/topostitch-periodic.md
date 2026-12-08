@@ -27763,3 +27763,79 @@ Source-bound readback under
 `2ba09a3a551d376aa96204188fef17351a309c2c29a2bc378edcd5fa231d4b2f`.
 [Rowan's matched ordinary figure](../../../ScienceCheckouts/Rowan/2026-12-08_3t18-reference/arms.html).
 These observations do not choose the separate W484 measured-source input.
+
+
+## W485 — rebuild the target sequence on a measured arm shape
+
+**Purpose and construction.** Extend W484's sequence-exact partial to all 29
+pairs and four overhang bases, so both endpoints of all six 3T18 crossovers can
+be inspected after MR. The same unmodified 8SJR source and explicit H3 image
+supply coordinates; the frozen 3T18 drawing supplies every target identity,
+5/18/6 pair partition and seven-strand route. In particular, source short-strand
+C109 at paired slot 8 becomes target centre G30. Geometry provenance does not
+transfer the source strand's covalent role or nick.
+
+The installed PostMR canonical-base construction worker calls Coot 1.3.3 to
+rebuild **14 bases**, checking each returned component. All 1,265 heavy-atom
+identities match the full drawing control, all 29 pairs are complementary and
+all 186 input sugar signs survive. **All 676 written sugar/phosphate atoms stay
+exactly fixed.** The source CIF→PDB rounding is separate (maximum 0.00082 Å).
+Source gaps and new target-adjacency gaps are deliberately retained. No local
+relaxation, target coordinate fitting or inferred physical nick enters this
+search-only model.
+
+**One new actual search.** Reuse W459's complete drawing-duplex run as the
+matched control: identical 62-nt ASU composition, 1,909 work amplitudes,
+B=20/occupancy=1, one CPU, four ranks and 900-second budget. Native parameter
+files match byte for byte. Phenix 2.2.1-6174 / Phaser 2.9.0 completes and the
+installed PreMR reader authenticates all four returns. Original 143 test-bin
+indices stay withheld; no Free or solved 8SJS coordinates choose construction,
+placement, displayed rank or physical partners. Team retrospective awareness
+remains explicit.
+
+| Measured rank | TFZ / LLG | Outer / centre crossover classes, Å | Internal / external contacts below 2.2 Å |
+| --- | --- | --- | --- |
+| 1 | 9.2 / 100 | 5.23 / 2.41 | 66 / 0 |
+| 2 | 9.6 / 90 | 11.56 / 10.20 | 3 / 2 |
+| 3 | 7.3 / 89 | 10.79 / 11.57 | 387 / 0 |
+| 4 | 9.0 / 83 | 13.83 / 13.66 | 3 / 4 |
+
+Rank 1 leads likelihood and gives the closest declared crossings under one
+finite generator, `-x+y-1,-x,z`. W459's previously followed drawing rank 3 gives
+TFZ 8.7 / LLG 82 and 10.28 / 8.51 Å crossings; the drawing's highest LLG is 85.
+This is a useful search improvement, not demonstrated correctness or chemical
+acceptance. Both finite generator senses, full strand identities and all 179
+physical links are retained for every measured rank.
+
+**Why the leading pose is not admitted as recovered chemistry.** Three short
+contacts are within the inherited arm and **63 are between arms**; the closest
+A8 O5′···G30 P contact is **0.554 Å**, with its equivalent copies. Rank 1 retains
+all 558 sugar hands, but only 173/179 phosphorus enclosures and 170/179 named
+oxygen orders match the drawing. Fifteen true bonds exceed 2 Å: three long
+source seams B19→20 (and copies) at 3.956 Å; three centre source seams
+G1→2/G19→20/G37→38 at 3.371 Å; three reassigned target adjacencies
+G11→12/G29→30/G47→48 at 6.078 Å; and the six 5.23/2.41 Å crossovers.
+The real G54/G1 nick remains open. Applying only the two existing registered
+image-link classes would miss these internal discontinuities. Full neighbour
+context and explicit native verification of all affected chemical links are
+prerequisites to recovery. No ordinary run or model adoption is claimed.
+
+**Evidence and view.** Private manifest
+`NASolve:branch-artifacts/willow/w485-full-measured-duplex/manifest.json`, SHA-256
+`f4510a448b8869e9e290b43e919b4d124296c1bd265e93fe00af0dac2a549f37`,
+binds source/target mapping, actual Coot script/log, raw/rebuilt coordinates,
+search packet, all four returned ranks, both image orbits, chemistry, private
+runners and transparent ChimeraX 1.12 exports. The written input is
+`78266990a18ab1df66083c3033c00915fc5a58393e686f0b4bf2534b606a218b`;
+rank 1 is `cfbfd0ddcb18254c5ef7deca2f4063d8813ea5ac5b481f8f2af7c2396c49ce5d`.
+Independent source/identity/native-transform, all-link and second-solver
+phosphate checks pass **28,076** comparisons. The common display transform
+preserves the complete threefold generator correspondence; no arm is fitted
+separately. [Low-text full-arm comparison and editable figure](../../../ScienceCheckouts/Linden/2026-12-08-3t18-bridge/measured-full/index.html).
+
+The conditional source-mapping and chemical construction remain a recorded
+pilot using existing owners, not an automatic similar-structure reconstruction
+command. Public runtime/schemas/dependencies are unchanged; private scientific
+outputs are excluded from Git. W484/W485 are parked with source and failed
+alternatives intact. Rowan owns any separate retrospective grading or future
+ordinary receiving. S04/S05/S06 and B06 remain partial.

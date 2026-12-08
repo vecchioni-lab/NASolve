@@ -61,23 +61,23 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W484 — measured 3T17 partial qualified for the 3T18 search comparison.**
-Twenty complete sequence-identical pairs,820atoms,transfer through an explicit
-source crystal image. Both measured and drawing controls return four verified
-work-only placements. Measured rank2 agrees with the existing placed rank3
-triangle at2.45Å over40sugars; this is shared-data agreement,not a solve.
-The source3.956Å gap and66missing physical sites remain; all six target
-crossovers lack an endpoint in this partial. No model adopted.
-[Methods, all ranks and transparent molecular figure](topostitch-periodic.md#w484--transfer-a-sequence-exact-measured-duplex-partial).
+**W485 — complete target-sequenced measured arm tested and parked.**
+Existing PostMR/Coot tools rebuild14bases on the8SJR arm with all676 written
+sugar/phosphate atoms held. All1265 target atoms and29pairs pass. One actual
+work-only search returns four ranks; leading TFZ9.2/LLG100 gives5.23/2.41Å
+crossovers versus10.28/8.51Å for the prior drawing control. Its63 between-arm
+short contacts and15 stretched physical links prevent a recovered-chemistry
+claim. Both image senses, all179links, the real nick and all outcomes remain.
+[Methods, source-bound evidence and full-arm figure](topostitch-periodic.md#w485--rebuild-the-target-sequence-on-a-measured-arm-shape).
 
-**Next:** qualify a complete target-sequenced duplex on the measured arm through
-existing chemical construction, retaining the source images/gap and changed
-5/18/6 routing. No solved target coordinates or repeated bend sweep.
+**Next receiving boundary:** include the three internal discontinuity classes,
+not only two registered image joins, in any future neighbour-aware recovery.
+No new native run or model selection. Rowan owns separate retrospective grading
+and any later ordinary comparison. W484's partial control remains preserved.
 
 **W482/W483 ordinary readback is separate:** the terminal candidate retains a
 native work gain, but increases local geometry outliers; common-scale held-out
-comparison is inconclusive. Rowan's matched zero/interior/terminal evidence is
-linked from the existing methods. All remain in REVIEW, with no adoption.
+comparison is inconclusive. All remain in REVIEW, with no adoption.
 
 **W475–W476 complete — both neighbouring phosphates can accommodate.**
 Two whole phosphate-group translations clear the oxygen probe's nine new
