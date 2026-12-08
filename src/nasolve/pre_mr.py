@@ -105,6 +105,19 @@ def add_pre_mr_parser(subparsers):
     cut.add_argument("--keep-duplex", action="append", default=[], metavar="AXIS",
                      help="keep this whole physical duplex together, for example a metal-bearing helix")
     cut.add_argument("--out", type=Path, required=True, help="new folder for the model, AutoMR card and physical site map")
+    stitch = actions.add_parser("stitch-register", help="trace a reciprocal crossover one nucleotide earlier or later")
+    stitch.add_argument("--target-sequences", type=Path, required=True, help="physical strand sequences used for the drawing")
+    stitch.add_argument("--layout", type=Path, required=True, help="source duplex layout with original physical numbering")
+    stitch.add_argument("--after", required=True, action="append", metavar="CHAIN:POSITION",
+                        help="donor before the crossover; repeat for distinct equivalent junctions")
+    stitch.add_argument("--out", type=Path, required=True, help="new directory for the register counts and canonical layouts")
+    stitch_model = actions.add_parser("stitch-model", help="rebuild the strand sequences on a shifted crossover")
+    stitch_model.add_argument("--register", type=Path, required=True, help="checked stitch-register directory")
+    stitch_model.add_argument("--physical-model", type=Path, required=True,
+                              help="one complete molecule in physical strand numbering, with its declared 5′ OH ends")
+    stitch_model.add_argument("--offset", type=int, choices=(-1, 0, 1), required=True, help="stitch to build")
+    stitch_model.add_argument("--coot", type=Path, help="headless Coot executable for changed bases")
+    stitch_model.add_argument("--out", type=Path, required=True, help="new coordinate construction directory")
     bend = actions.add_parser("bend", help="bend an unplaced drawing-defined duplex for a new MR search")
     bend.add_argument("--slice", type=Path, required=True, help="original intact duplex slice")
     bend.add_argument("--parts", type=Path, required=True, help="source drawing parts used to construct the slice")
@@ -618,6 +631,19 @@ def pre_mr_command(args) -> int:
             flags = OriginalFlags(*args.amplitudes, args.free_label, args.test_flag_value)
             result = placed_work_phases(args.asu_model, args.observed_mtz, flags, args.out)
             print(f"Assigned model phases to {result['coefficients']['phased']} working reflections. {args.out / 'working-phases.mtz'}")
+            return 0
+        if args.pre_mr_action == "stitch-register":
+            from .pre_mr_stitch import stitch_register
+            results = stitch_register(args.target_sequences, args.layout, args.after, args.out)
+            for trial in results["alternatives"]:
+                print(f"{trial['offset']:+d} {trial['status']}")
+            print(args.out / "register.json")
+            return 0
+        if args.pre_mr_action == "stitch-model":
+            from .pre_mr_stitch_model import build_stitch_model
+            result = build_stitch_model(args.register, args.physical_model, args.offset, args.out, coot=args.coot)
+            print(f"Rebuilt {len(result['base_substitutions'])} bases and measured {result['physical_links']} "
+                  f"physical strand links. {args.out / 'model.pdb'}")
             return 0
         if args.pre_mr_action == "bend":
             from .pre_mr_bend import bend_slice

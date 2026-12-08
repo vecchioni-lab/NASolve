@@ -165,6 +165,11 @@ def _physical_runs(record, drawn, starts):
     counts = {"pairs": len(pairs), "unassigned_nt": sum(map(len, drawn.values())) - len(used)}
     if record.get("counts") != counts or any(type(v) is not int for v in record["counts"].values()):
         raise ValueError("The drawn pairing counts disagree with the strand positions.")
+    return _pair_runs(pairs)
+
+
+def _pair_runs(pairs):
+    """Group explicitly ordered partners into consecutive antiparallel runs."""
     runs = []
     for (a, i), (b, j) in sorted(pairs):
         if runs:

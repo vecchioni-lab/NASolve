@@ -8,6 +8,8 @@ repository history.
 
 ## [Unreleased]
 
+- Birch can test a reciprocal DNA crossover one residue earlier or later. `premr stitch-register` traces the experimental 5′→3′ sequences and lists every changed partner. `premr stitch-model` rebuilds the changed bases with Coot, checks their atom identities and sugar hands, and measures each physical strand link in the written molecule.
+
 - `premr pose` can recover a multi-body Phaser placement when native output renames whole PDB chains. Version-4 pose reports retain the unique source-to-written chain mapping and both rigid-placement checks. For new comparisons, `premr prepare --search-order auto|input-first` binds the chosen initial-order policy and reports Phaser's actual stages, including later permutations. Existing default packets keep their parameters and unchanged-label pose versions.
 
 - Birch can apply an explicit bend to drawing-defined duplex slots before MR and compare the physical seams at every written rank with `premr junctions --all-ranks`. The bent slice retains its source register and original movement allowance. `premr placed-phases` calculates working-map coefficients at a supplied placement. `premr checkpoint-geometry --phosphate-enclosure` checks the four named oxygens around the crossover phosphorus in its physical crystal image.

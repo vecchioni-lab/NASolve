@@ -199,18 +199,26 @@ def _read_product(model, strands):
     return product
 
 
-def _checks(model, strands, sites, codes):
+def _checks(model, strands, sites, codes, *, measure_open_links=False):
     product = _read_product(model, strands)
     retained, maximum, links = 0, 0.0, []
     reference = files("nasolve").joinpath("data", "chemical_references", "na_val_2026_junctions.json")
     features = json.loads(reference.read_bytes())["features"]
     attachments = []
+    measured_links = []
     for c, sequence in strands.items():
         for i, base in enumerate(sequence, 1):
             expected, observed = sites[c, i], product[c, i]
             _validated_residue("D" + base, observed, i)
             if i > 1:
-                links.append(_link(product[c,i-1], observed, f"{c}:{i}"))
+                previous = product[c, i-1]
+                if measure_open_links:
+                    length = math.dist(previous["O3'"].xyz, observed["P"].xyz)
+                    measured_links.append({"donor": f"{c}:{i-1}", "acceptor": f"{c}:{i}",
+                                           "distance_A": round(length, 6)})
+                else:
+                    length = _link(previous, observed, f"{c}:{i}")
+                links.append(length)
             keep = expected.keys()
             if codes[c, i] != "D" + base:
                 keep = keep & _BACKBONE
@@ -231,7 +239,8 @@ def _checks(model, strands, sites, codes):
                 retained += 1
     return {"residues": len(product), "retained_heavy_atoms": retained, "max_retained_shift_A": round(maximum, 6),
             "internal_links": len(links), "link_range_A": [round(min(links), 6), round(max(links), 6)] if links else [],
-            "substituted_base_attachments": attachments}
+            "substituted_base_attachments": attachments,
+            **({"physical_link_measurements": measured_links} if measure_open_links else {})}
 
 
 def _read_template(path):
