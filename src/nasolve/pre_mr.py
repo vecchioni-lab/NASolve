@@ -105,6 +105,10 @@ def add_pre_mr_parser(subparsers):
     cut.add_argument("--keep-duplex", action="append", default=[], metavar="AXIS",
                      help="keep this whole physical duplex together, for example a metal-bearing helix")
     cut.add_argument("--out", type=Path, required=True, help="new folder for the model, AutoMR card and physical site map")
+    shape = actions.add_parser("search-shape", help="export a checkpoint in its original search-body frame for a new MR trial")
+    shape.add_argument("run_directory", type=Path, help="ordinary run that received a single-body PreMR placement")
+    shape.add_argument("--checkpoint", required=True, help="named checkpoint supplying the molecular coordinates")
+    shape.add_argument("--out", type=Path, required=True, help="new folder for model.pdb and its shape record")
     geometry = actions.add_parser("checkpoint-geometry", help="measure drawn strand connections in a refinement checkpoint")
     geometry.add_argument("run_directory", type=Path, help="ordinary run that received the drawing slice")
     geometry.add_argument("--checkpoint", required=True, help="explicit checkpoint ID or bookmark to measure")
@@ -576,6 +580,11 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
 
 def pre_mr_command(args) -> int:
     try:
+        if args.pre_mr_action == "search-shape":
+            from .pre_mr_search_shape import export_search_shape
+            shape = export_search_shape(args.run_directory, args.checkpoint, args.out)
+            print(f"Exported the shape of {shape['checkpoint']['id']} with {shape['heavy_atoms']} heavy atoms. {args.out / 'model.pdb'}")
+            return 0
         if args.pre_mr_action == "checkpoint-geometry":
             from .pre_mr_checkpoint_geometry import measure_checkpoint
             result = measure_checkpoint(args.run_directory, args.checkpoint, args.out)

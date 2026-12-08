@@ -273,6 +273,14 @@ Use the operator and actual observation labels for that crystal. The last comman
 
 For a matched starting-model comparison, freeze candidates using drawing, packing and working data before examining the held-out results. Run each candidate from the same recorded parent with the same observations, restraint policy and cycle budget. The optional AutoRefine switch `--no-weight-search` disables the Phenix XYZ and ADP weight grids. Phenix still estimates the starting weights. Inspect the actual Rwork and Rfree alongside crossover distances, angles, steric contacts and any resolution-dependent filtering. A gap or a crowded bridge can remain a useful starting hypothesis. Keep the alternatives when their diffraction and chemistry give different answers. The geometry report is a measurement and leaves selection to the scientist.
 
+To re-search a changed shape, remove the original single-body placement and use the same scattering composition and measured working data in a fresh search.
+
+```sh
+nasolve premr search-shape DATASET/AutoMR/run_NNN --checkpoint manual-002 --out SECOND_BODY
+```
+
+The command writes `model.pdb` and `shape.json`. It verifies the original input, written Phaser rank, checkpoint and reflection selection, matches atoms by identity, and applies the inverse of the recorded proper rotation and translation. The output uses the original atom order, B factors, occupancies, and scattering records. Reapplying the transform to the written coordinates must reproduce the checkpoint within PDB rounding. Give this body to `premr prepare --model SECOND_BODY/model.pdb` with the original composition and data and inspect every returned placement. For a model whose orientation and position are already supported, keep its coordinates to calculate phases or enter refinement directly. A repeat search asks whether the shape can recover that placement independently of the starting transform.
+
 #### Two orientations on the same 9ZYW diffraction data
 
 Two written placements of the same AlphaFold model each received the same 57 base pairs and 119 stacks through ordinary PostMR, ReadySet and one Phenix 2.2.1-6174 diffraction cycle. Phaser 2.9.0 searched 1,149 work reflections. Of 1,201 measured amplitudes, 52 carried the original free flag. Phenix filtered the same 11 work and one free observation in both refinements. We checked the original flags and both returned reflection files by Miller index.
