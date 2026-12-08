@@ -346,6 +346,8 @@ to Phaser. Missing independent sequence evidence must remain explicit.
 
 Different datasets in one campaign may use different providers.
 
+For a duplex-like arm, retain measured-neighbour and drawing-derived placement alternatives through the same working-data comparison. When a chemically accounted bend improves that fit, carry the repaired unperturbed control through the same ordinary treatment. Qualification of an automatic fallback still needs a transfer dataset, a verified physical route and a retained unresolved outcome when data or chemistry cannot distinguish the candidates. [Source choice and bend checks](pre-mr-models.md#choosing-a-duplex-and-testing-a-bend).
+
 ### Design-first triangle search bodies and the locked 3T17 control
 
 When a long duplex has credible support and its crossing appears displaced, compare a spatial move with a literal change of crossover register. The latter now has an experimental-strand trace, Coot reconstruction and local coordinate checks. In 3T18, held duplexes place different bases opposite one another after a one-step shift. The later stitch can reconnect in periodic geometry and enter ordinary refinement, while the earlier trial reverses named phosphate oxygens. Retain competing sequence-compatible models on another dataset when its working density supports them. Compare matched returns on the original Free R membership and inspect sugar attachments, base contacts and phosphate order before selecting a register. [Trace the strands and resequence them](pre-mr-models.md#resequence-a-moved-crossover).

@@ -8,6 +8,8 @@ repository history.
 
 ## [Unreleased]
 
+- The PreMR guide now describes how to compare measured and drawing-derived duplexes, verify all intended strand links after placement, and check a proposed arm bend at matched refinement weights.
+
 - `premr checkpoint-geometry --stitch-register DIR --offset N` now measures both the original and the proposed physical crossover sites at a named checkpoint. The optional phosphate readback follows each site into its declared crystal image.
 
 - PostMR can omit secondary-structure restraints at named nucleotide sites when preparing a full-model recipe. The report lists the omitted pairs and stacks, so matched register trials can use identical restraints on their shared relationships.
