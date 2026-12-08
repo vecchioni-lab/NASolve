@@ -61,6 +61,18 @@ additional current queues.
 
 ## Next bounded checkpoint
 
+**W488 — unbent source/placement survey complete.**
+Reused original 889/899 searches and ran paper-sequenced Birch duplex controls
+for 2T7→7R96 and 2T3→7SPL. Both asymmetric sources retain their internal links;
+the 899 GA/TC cap has a stronger fixed-anchor reach failure. Neither symmetric
+search establishes a closed triangle. Final SI/deposit sequence differences
+and all ranks are explicit; no new bend, refinement, Free choice or adoption.
+[Atlas, exact sources and limits](topostitch-periodic.md#w488--distinguish-end-repair-from-an-unresolved-mr-placement).
+
+Next: a qualified source/placement before diagnosing a symmetric bend; compare
+local end repair with distributed motion only on an admitted asymmetric pose.
+Native jobs are parked. The earlier measured-arm chemistry boundary remains:
+
 **W486/W487 — native graph admitted; one measured-arm recovery refused.**
 The exact W485 top placement can enter Phenix with all 358 physical bonds,
 1,432 adjoining angles and 1,074 torsions, after a private, graph-audited 6.08 Å

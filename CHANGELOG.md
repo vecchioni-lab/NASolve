@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- Willow records a four-case source-model MR/end-alignment survey, retaining
+  archived asymmetric controls, new paper-sequenced duplex searches, full
+  physical-image gaps and sequence/placement limitations. Compact transparent
+  figures distinguish end repair from an unestablished bend; no runtime change.
+
 - Willow records a complete native graph-admission check for the measured 3T18
   arm and one fixed-base recovery, retaining the movement-cap and phosphate
   refusals alongside bond/packing improvement. Source-bound figures and the

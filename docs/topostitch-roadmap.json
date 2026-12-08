@@ -201,7 +201,8 @@
         "W177 records newly explicit investigator intent for FT B7 O3-prime to B1 P symmetry continuation. The current directed target-P operator is coordinate-derived -x+y,-x,z, reciprocal to the P-fixed view; C/D crossover remains tentative. No geometry, native angle/exclusion or molecular assignment qualification; D1 terminal intent is unchanged.",
         "W178 records investigator confirmation of FT C/D crossover conditional on A21, verified by Hazel in the exact current/PostMR/MR models. Both B7-to-B1 and C/D topology are now declared; residue/image realization remains source-derived and native-unqualified. New v2 intent supersedes prior tentativeness without rewriting historical receipts.",
         "W321 combines selected-end atom-orbit evidence and reciprocal incidence across one explicit multi-edge proposal. It detects cross-edge aliases without merging identities or accepting a connection; the no-connection alternative and uncertainty remain explicit.",
-        "W420 binds a source-declared outer continuation to four paired residues and six exterior boundaries in the reference-guided target orbit; retains the central ring/all-open/three nick-phase hypotheses without chemical adoption."
+        "W420 binds a source-declared outer continuation to four paired residues and six exterior boundaries in the reference-guided target orbit; retains the central ring/all-open/three nick-phase hypotheses without chemical adoption.",
+        "W488: Source-bound asymmetric sticky-end and symmetric finite-orbit comparison separates local repair, sampled rigid-cap reach failure and unresolved placement, without bending."
       ],
       "acceptance": [
         "A selected edge has verified physical image identity, sequence/register/orientation and capacity; wrong, ambiguous, self-orbit and impossible cases stay distinct.",
@@ -218,14 +219,14 @@
         "E_PROCESSED_3LNA_V51_OBSERVATION",
         "E_EXPLICIT_SCHEME_CAPACITY",
         "E_PERIODIC_BEND_CONTEXT",
-        "E_3T18_FRAGMENT_OVERLAP"
+        "E_3T18_FRAGMENT_OVERLAP",
+        "E_UNBENT_MR_END_ALIGNMENT"
       ],
       "last_audit": {
-        "date": "2026-12-06",
-        "code_commit": "267a246d8a96b6157aabf76fae1775f5dfc1e060",
+        "date": "2026-12-08",
+        "code_commit": "8fdc6133fc92fd625c0bf5ae6946db92bf4ae93b",
         "reviewer": "Linden",
-        "human_update": 420,
-        "scope": "Saved periodic context only; no chemistry, routing or milestone completion implied"
+        "scope": "Four-case source/placement readback; no scientific acceptance or milestone completion."
       }
     },
     {
@@ -319,7 +320,8 @@
         "W484: Twenty sequence-exact measured pairs versus matched drawing,820atoms each;four actual work-only ranks each; measuredrank2 agrees withW459rank3 at2.45A sugar RMS.120/186sites,all six crossovers incomplete;source3.956A gap retained.10696checks.",
         "W485: Target-sequenced measured arm:14Coot base rebuilds,1265matched atoms,676backbone atoms held. One actual search,4ranks; leading5.23/2.41A crossings but63between-arm clashes and15stretched physical links.28076checks; no adoption.",
         "W486: Nine held-sugar grafts fail a necessary span bound. Actual native default admits334/358 links; private graph-audited6.08A recognition admits358 bonds,1432angles,1074torsions with no extra covalence. Zero optimization.",
-        "W487: One full-periodic fixed-base200-iteration cycle closes358 bonds and clears132 screened contacts; written4.448A exceeds declared3.83A allowance. All558 single-molecule sugar signs survive, but3P enclosures and6named orders fail. No adoption."
+        "W487: One full-periodic fixed-base200-iteration cycle closes358 bonds and clears132 screened contacts; written4.448A exceeds declared3.83A allowance. All558 single-molecule sugar signs survive, but3P enclosures and6named orders fail. No adoption.",
+        "W488: Source-bound asymmetric sticky-end and symmetric finite-orbit comparison separates local repair, sampled rigid-cap reach failure and unresolved placement, without bending."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -568,13 +570,14 @@
         "E_3T18_MEASURED_CONSERVED_PARTIAL",
         "E_3T18_MEASURED_TARGET_DUPLEX",
         "E_3T18_MEASURED_GRAPH_ADMISSION",
-        "E_3T18_MEASURED_FIXED_BASE_RECOVERY"
+        "E_3T18_MEASURED_FIXED_BASE_RECOVERY",
+        "E_UNBENT_MR_END_ALIGNMENT"
       ],
       "last_audit": {
         "date": "2026-12-08",
-        "code_commit": "3e557bc128ed5b72d10243c08184e3027af3a604",
+        "code_commit": "8fdc6133fc92fd625c0bf5ae6946db92bf4ae93b",
         "reviewer": "Linden",
-        "scope": "W486/W487 native graph admission and one fixed-base recovery with retained source-cap/phosphate refusals"
+        "scope": "Four-case source/placement readback; no scientific acceptance or milestone completion."
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -17289,6 +17292,22 @@
           "sha256": "6b74215d57e47cfe37ca6989532f1b97e128b998638762c7fa5365f7d4542e4c"
         }
       ]
+    },
+    "E_UNBENT_MR_END_ALIGNMENT": {
+      "kind": "Distinguish end repair from unresolved MR placement",
+      "date": "2026-12-08",
+      "human_update": 488,
+      "code_commit": "8fdc6133fc92fd625c0bf5ae6946db92bf4ae93b",
+      "reference": "docs/topostitch-periodic.md#w488--distinguish-end-repair-from-an-unresolved-mr-placement",
+      "result": "Two authenticated archived asymmetric searches and two actual four-rank paper-duplex MR controls.119links reconstructed per physical molecule.889/899 GA-TC rigid-cap bounds2.005/4.566A; symmetric six-crossing orbits remain open.764checks, work membership exact; no deformation or adoption.",
+      "limitation": "Asymmetric sources already carry construction shape; only archived top coordinates retained. Symmetric inputs are independent duplexes, not a qualified common parent.2T3 SI/deposit sequences differ;2T7 target overhang differs. No Free selection, bend diagnosis or full-molecule target fit.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w488-unbent-mr-atlas/manifest.json",
+          "sha256": "9cde1bb9b6635a5822cbfa8ea650b940a3d232709a717655d4b363965f8c0ce5"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -17607,6 +17626,12 @@
         ],
         "status": "GRAPH_ADMITTED_RECOVERY_REFUSED_CAP_AND_PHOSPHATE",
         "next": "Park W486/W487. Full native358-link receiving is available only in this authenticated physical context. Next finite repair must address long-seam and reassigned-centre phosphate order/enclosure with sugar attachments, periodic neighbours and an explicit source budget. Do not repeat/interpolate the refused4.448A return or enlarge its3.83A cap to adopt it. Rowan owns eventual ordinary diffraction; no Free/target steering."
+      },
+      "unbent_mr_end_survey": {
+        "human_update": 488,
+        "evidence": "E_UNBENT_MR_END_ALIGNMENT",
+        "status": "UNSELECTED_PLACEMENT_AND_END_REPAIR_CONTROLS",
+        "next": "Qualify source/placement and sequence authority before interpreting a symmetric gap as a bend requirement; preserve W487 chemistry handoff separately."
       }
     },
     {
@@ -17851,8 +17876,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 487,
-    "next": 488,
+    "current": 488,
+    "next": 489,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -20584,6 +20609,12 @@
         "title": "Retain fixed-base recovery and its source-cap refusal",
         "state": "RECORDED",
         "code_commit": "3e557bc128ed5b72d10243c08184e3027af3a604"
+      },
+      {
+        "number": 488,
+        "title": "Distinguish end repair from unresolved MR placement",
+        "state": "RECORDED",
+        "code_commit": "8fdc6133fc92fd625c0bf5ae6946db92bf4ae93b"
       }
     ]
   },

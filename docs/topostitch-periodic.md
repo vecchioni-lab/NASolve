@@ -27977,3 +27977,112 @@ compatibility or migration change. The last full-suite revision remains the
 W337 integration recorded above; this focused documentation pass is not a new
 full regression. No additional suite is required before this documentation-only
 push; branch integration still requires its normal full qualification.
+
+
+## W488 — distinguish end repair from an unresolved MR placement
+
+**Requested scope.** Inspect Birch-family 889/899 models against original
+MegaAsym collections, paper 2T7 against 7R96 and paper 2T3 against 7SPL. No new
+bend or refinement. Rowan supplied the atlas convention: retain physical labels,
+one allowed whole-case crystal operation/origin and explicit neighbour contacts;
+separate a rigid placement error from a shape difference.
+
+**Prior work and sources.** The 2 December asymmetric archive already contains
+actual work-only top placements for 889-9N RJS_04-06 and 899-8N RJS_04-09.
+Its payloads and the original MegaAsym MTZ/CIF hashes match. These two searches
+are reused, not rerun. The full source models have neighbouring-scaffold shape
+and prior construction relaxation; they are not initially straight duplexes or
+a de novo paper-only construction. The archive keeps four rank summaries and
+hashes, but only the top coordinates. Exact as-grown nick phase and competing
+hexagonal hands remain qualified by that original evidence.
+
+No separate complete 2T7/2T3 Birch common parent was qualified. The new controls
+therefore use installed Birch parts/repeat and Coot 1.3.3 to construct canonical
+unbent duplexes from the final Rule of Thirds SI, with 6/7/6 and 8/3/8 partitions.
+Both preserve the complete 126-site, seven-strand ledger, 57 pairs and real
+centre nick. One checked 42-nt repeat is the ASU composition, 855 search atoms.
+These are explicitly independent duplex search bodies, not joined triangles.
+The final SI 2T3 sequence differs from deposited 7SPL. The 2T7 source also has
+GA rather than the AG overhang of 7R96. Neither discrepancy is silently changed
+from the target coordinates.
+
+**Actual new MR.** Phenix 2.2.1-6174 / Phaser 2.9.0 completed two one-CPU,
+four-written-rank searches with 900-second caps. 7R96 uses W419's 1,412 work
+amplitudes and excludes all 87 original test indices. 7SPL has 563 work rows,
+excluding all 45 original test indices. Its second deposited block supplies
+measured F/SIGF after exact agreement of the 1,014 original indices, flags,
+intensities and sigmas; four additional amplitude rows are not admitted.
+No calculated/map amplitudes or fresh intensity conversion are used.
+
+| Test | Written rank | LLG | TFZ | Best common-generator six O3′–P gaps, Å |
+| --- | ---: | ---: | ---: | --- |
+| Paper 2T7 → 7R96 | 1 | 53 | 8.5 | 29.01–29.03 |
+| | 2 | 53 | 7.7 | 42.45–42.56 |
+| | 3 | 52 | 7.0 | 49.40–49.43 |
+| | 4 | 52 | 8.3 | 16.25–16.32 |
+| Paper 2T3 → 7SPL | 1 | 71 | 4.3 | 34.56–35.45 |
+| | 2 | 70 | 4.3 | 33.26–34.54 |
+| | 3 | 69 | 4.3 | 10.49–10.93 |
+| | 4 | 68 | 4.6 | 21.89–22.44 |
+
+Installed pose/orbit readers authenticate every written model/map and its exact
+work set, retaining both proper finite-threefold senses and all competitive
+integer shifts under the existing complete bound. A single generator supplies
+all six crossings; its full cube is identity. Independent physical expansion
+reproduces all 119 links and the six crossing distances. The real centre nick
+remains open; copied P/OP1/OP2 are omitted at that 5′ OH in the diagnostic
+126-site expansion. No nearest-independent-image shortcut, closure or selection.
+
+All forward files were frozen before the permitted retrospective 7R96 readback.
+One proper crystal operation, integer basal translation and common polar-c
+shift on the complete 38-paired-sugar duplex gives RMS 31.43/19.29/21.43/13.19 Å
+for ranks 1–4. This excludes the two changed sticky bases and is not a full
+126-site physical registration. The placements remain unresolved; large gaps
+alone do not establish the required bend of a correctly placed triangle.
+
+**New asymmetric end readback.** 889/899 each retain all 119 internal O3′–P
+links at about 1.60–1.61 Å, inherited from construction. All three unique
+complementary two-base sticky interfaces are tested in both directions, with
+one image shared by every contact on an edge. Sticky-contact ranges are
+2.34–6.28 Å and 1.87–18.44 Å; every one of the 338/234 directed external
+heavy-atom contacts below 2.2 Å touches an overhang. These counts include
+reciprocal descriptions and are not independent clashes. Source end-plane
+angles and every competing retained image are in the readback.
+
+Reusing Birch's two-oxygen span necessity, the GA/TC receiving P3 separation
+is 16.62/21.77 Å. For a sampled source-matched rigid cap with outgoing O3′ span
+`d` and receiver span `D`, its best possible worst exit bond is bounded below
+by `abs(D-d)/2`. Best bounds are **2.005/4.566 Å**. Therefore those sampled
+rigid caps cannot restore ordinary bonds while the receiving phosphates stay
+fixed. This supports a larger reach problem for the chosen 899 pose, not a
+universal need for a helix bend: flexible end/backbone geometry or a changed
+placement remain alternatives. TG/CA passes this necessary length test;
+AA/TT has no eligible two-step exemplar and is left uncalibrated. No cap is
+grafted and no candidate moves.
+
+**Validation and delivery.** CCTBX independently reproduces the recorded
+Gemmi image distances. Exact native-map membership, complete physical-link
+reconstruction, cap arithmetic, original-data pins and transparent exports
+pass 764 saved-state checks; all 76 frozen files are unchanged. Both installed
+PreMR input and return verifications pass. The redundant `--body` plus
+`--asu-repeat` preparation refusal is retained; the repeat already owns the
+body and the supported command succeeds without a runtime patch. No public
+runtime, schema, dependency, scientific default or selection changes.
+
+Private evidence: `NASolve:branch-artifacts/willow/w488-unbent-mr-atlas/manifest.json`,
+SHA-256 `9cde1bb9b6635a5822cbfa8ea650b940a3d232709a717655d4b363965f8c0ce5`. The compact
+[four-case atlas and editable figure](../../../ScienceCheckouts/Linden/2026-12-08-unbent-mr/index.html)
+includes transparent ChimeraX 1.12 exports and all ranks, source receipts and
+methods. Source exports are preserved; unused transparent viewport is cropped
+only in report copies. Each case and its context share one viewing rotation;
+the cases are not superposed or shown at a common Å scale. Offline Chrome 158
+loads the four figures/links and passes 390-pixel width without overflow.
+Scientific models/data remain private ignored artifacts, not Git payloads.
+
+**Next decision.** An admitted asymmetric placement can test local end repair
+against distributed density-supported motion. A symmetric bend inference first
+needs a credible source/placement and, for 2T3, resolved sequence authority.
+A future junction-aware common parent must be explicitly constructed and
+qualified, not inferred from this independent duplex control. W487 remains
+parked separately with its source-cap and phosphate refusals. S03/S04 and B06
+are not closed by this survey. No new job is running.
