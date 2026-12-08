@@ -119,6 +119,70 @@ def test_library_order_and_the_partner_in_the_written_image(tmp_path, both):
         assert edge["acceptor"]["xyz_A"] is None and edge["as_written_distance_A"] is None
 
 
+def test_multibody_native_chain_rename_keeps_source_crossings(tmp_path):
+    from nasolve.pre_mr_pose import _pose_report
+
+    search, row = fixture_pose(tmp_path, chains=("A", "A"))
+    search["parts_source"] = {
+        "selected": [{"id": "part1", "axis": "Q", "chain_ids": {"Q": "A"}},
+                     {"id": "part2", "axis": "Q", "chain_ids": {"Q": "A"}}],
+        "strand_crossings": [{"strand": "Q", "after": 1,
+                              "donor": ["part1", "A", 1, "O3'"], "acceptor": ["part2", "A", 2, "P"]}],
+    }
+    path = tmp_path / "placed.pdb"
+    renamed = [line[:21] + "C" + line[22:] if line.startswith("ATOM") and int(line[22:26]) == 2 else line
+               for line in path.read_text().splitlines()]
+    path.write_text("\n".join(renamed) + "\n")
+    row["model"] = _reference(path, tmp_path)
+    original = path.read_bytes()
+    row["poses"].reverse()
+    report = measure_pose(tmp_path, search, row)
+    assert [(b["id"], b["written_chain_ids"]) for b in report["bodies"]] == [
+        ("body_002", {"A": "C"}), ("body_001", {"A": "A"})]
+    assert all(b["matched_heavy_atoms"] == 5 and b["max_error_A"] < 1e-6 for b in report["bodies"])
+    edge, = report["strand_crossings"]
+    assert edge["donor"]["chain"] == edge["acceptor"]["chain"] == "A"
+    assert edge["donor"]["xyz_A"] == pytest.approx([4, .6, .5])
+    assert edge["acceptor"]["xyz_A"] == pytest.approx([7, .6, .5])
+    assert edge["as_written_distance_A"] == pytest.approx(3.0)
+    assert path.read_bytes() == original
+    pose = _pose_report(tmp_path, dict(search, schema="nasolve.pre-mr-search/1", target={}, work_mtz={},
+                                      observations={}),
+                        {"status": "PLACEMENTS_RECORDED", "schema": "nasolve.pre-mr-placements/2",
+                         "phenix_version": "unit-test", "phaser_version": "2.9.0"},
+                        1, dict(row, map={}, tfz=8.3, llg=97., score_kind="TFZ-equivalent"), {}, {})
+    assert pose["schema"] == "nasolve.pre-mr-pose/4" and pose["bodies"] == report["bodies"]
+
+
+@pytest.mark.parametrize("case", ["ambiguous", "split", "extra", "wrong-residue", "wrong-element", "wrong-pose", "deformed"])
+def test_native_chain_rename_still_needs_unique_inventories_and_native_transforms(tmp_path, case):
+    search, row = fixture_pose(tmp_path, chains=("A", "B"))
+    path = tmp_path / "placed.pdb"
+    block = [line for line in path.read_text().splitlines() if line.startswith("ATOM")]
+    first, second = block[:5], [line[:21] + "C" + line[22:] for line in block[5:]]
+    if case == "ambiguous":
+        source = write_model(tmp_path / "body_002.pdb", coordinate_rows("B"))
+        search["bodies"][1]["model"] = _reference(source, tmp_path)
+        second = coordinate_rows("C", xyz=[(-y + 6, x, z) for x, y, z in XYZ]).splitlines()
+    elif case == "split":
+        second[0] = second[0][:21] + "D" + second[0][22:]
+    elif case == "extra":
+        second.append(second[0][:21] + "D" + second[0][22:])
+    elif case == "wrong-residue":
+        second[0] = second[0][:17] + " DG" + second[0][20:]
+    elif case == "wrong-element":
+        second[0] = second[0][:76] + " N"
+    elif case == "wrong-pose":
+        row["poses"][1]["fractional_translation"][0] += .1
+    elif case == "deformed":
+        second[0] = second[0][:30] + f"{6.1:8.3f}" + second[0][38:]
+    write_model(path, "\n".join(first + second) + "\n")
+    row["model"] = _reference(path, tmp_path)
+    with pytest.raises(ValueError):
+        measure_pose(tmp_path, search, row)
+
+
+
 def test_public_pose_follows_the_requested_rank_and_packet_after_moving(tmp_path, monkeypatch):
     original = tmp_path / "inputs"
     original.mkdir()

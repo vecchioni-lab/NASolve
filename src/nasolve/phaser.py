@@ -20,6 +20,9 @@ class PhaserExecutionError(RuntimeError):
     """Raised when a frozen run cannot be prepared for Phaser."""
 
 
+SEARCH_ORDER_POLICIES = ("auto", "input-first")
+
+
 @dataclass(frozen=True)
 class PhaserExecutionResult:
     status: str
@@ -171,6 +174,7 @@ def phaser_search_parameters(
     *,
     single_cpu: bool = False,
     keep_placements: int | None = None,
+    search_order: str | None = None,
 ) -> str:
     """Render one NA composition and the ordered search for explicitly named bodies."""
     lines = [
@@ -210,6 +214,10 @@ def phaser_search_parameters(
         f"  output_dir = {_phil_string(output)}",
         "  keywords {",
     ])
+    if search_order is not None and search_order not in SEARCH_ORDER_POLICIES:
+        raise ValueError("Choose auto or input-first for the Phaser search order.")
+    if search_order == "input-first":
+        lines.append("    search.order_auto = False")
     if keep_placements is not None:
         if type(keep_placements) is not int or keep_placements < 1:
             raise ValueError("The requested number of Phaser placements must be a positive integer.")

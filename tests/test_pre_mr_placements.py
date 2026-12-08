@@ -40,6 +40,13 @@ if mode == "empty":
     print("EXIT STATUS: SUCCESS")
     sys.exit(0)
 print("Version: 2.9.0")
+if mode == "ordered":
+    for rows in ([("body_001","*"),("body_002","")], [("body_002","*"),("body_001","")],
+                 [("body_001","+"),("body_002","*")]):
+        print("** Search Order (next search *) (placed +):")
+        for i,(name,state) in enumerate(rows,1):
+            print(f"**    #{i}   {name} {state}")
+        print()
 cap_cases = ("cap", "cap-missing-rank", "cap-wrong", "cap-unannounced")
 if mode in cap_cases:
     print("** There were 6 solutions")
@@ -150,6 +157,82 @@ def test_retention_is_part_of_the_verified_parameters(tmp_path):
     data["keep_placements"] = 2
     manifest.write_text(json.dumps(data))
     assert main(["premr","verify",str(packet)]) == 2
+
+
+def test_submitted_order_is_executed_recorded_and_rechecked(tmp_path, monkeypatch):
+    from nasolve.pre_mr_placements import _parameters, read_result
+
+    target = tmp_path / "target.txt"
+    target.write_text("A = AA\n")
+    packet = tmp_path / "packet"
+    args = ["premr", "prepare", "--model", str(model(tmp_path/"first.pdb")),
+            "--model", str(model(tmp_path/"second.pdb")), "--target-sequences", str(target),
+            "--work-mtz", str(work_mtz(tmp_path/"work.mtz")), "--search-order", "input-first", "--out", str(packet)]
+    assert main(args) == 0
+    data = json.loads((packet/"setup.json").read_bytes())
+    assert data["search_order"] == "input-first" and data["schema"] == "nasolve.pre-mr-search/4"
+    assert "search.order_auto = False" in (packet/"phaser.eff").read_text()
+    assert "search.order_auto = False" in _parameters(data)
+    install_test_launcher(tmp_path, monkeypatch, "ordered")
+    assert main(["premr", "run", str(packet)]) == 0
+    moved = packet.rename(tmp_path / "moved")
+    result = read_result(moved, 1)
+    order = result["search_order"]
+    assert order["requested"] == "input-first"
+    assert order["submitted"] == ["body_001", "body_002"]
+    assert order["stages"] == [
+        {"order":["body_001","body_002"],"next":"body_001","placed":[]},
+        {"order":["body_002","body_001"],"next":"body_002","placed":[]},
+        {"order":["body_001","body_002"],"next":"body_002","placed":["body_001"]}]
+    assert order["initial_order_matches_input"] is True
+    assert order["all_reported_orders_match_input"] is False
+    assert main(["premr","verify",str(moved),"--run","1"]) == 0
+    data["search_order"] = "auto"
+    (moved/"setup.json").write_text(json.dumps(data))
+    assert main(["premr","verify",str(moved)]) == 2
+
+
+@pytest.mark.parametrize(("policy","manual"), [(None, False), ("auto", False), ("input-first", True)])
+def test_search_order_is_bound_in_both_phaser_files(tmp_path, policy, manual):
+    from nasolve.pre_mr import prepare_search, verify_search
+    from nasolve.pre_mr_placements import _parameters
+
+    target = tmp_path / "target.txt"
+    target.write_text("A = AA\n")
+    packet = tmp_path / "trial"
+    record = prepare_search(target, 1, [model(tmp_path/"first.pdb"), model(tmp_path/"second.pdb")],
+                            work_mtz(tmp_path/"data.mtz"), packet, search_order=policy)
+    assert verify_search(packet) == record
+    assert record["schema"] == ("nasolve.pre-mr-search/4" if policy else "nasolve.pre-mr-search/1")
+    for parameters in ((packet/"phaser.eff").read_text(), _parameters(record)):
+        assert ("    search.order_auto = False" in parameters) == manual
+        assert "permutations = False" not in parameters
+    record["search_order"] = None
+    (packet/"setup.json").write_text(json.dumps(record))
+    with pytest.raises(ValueError):
+        verify_search(packet)
+
+
+def test_printed_order_requires_matching_stage_progression():
+    from nasolve.pre_mr_placements import _search_order_evidence
+
+    header = "** Search Order (next search *) (placed +):"
+    lines = [header, "** #1 body_001 *", "** #2 body_002", "",
+             header, "** #1 body_001 +", "** #2 body_002 *"]
+    names = ["body_001","body_002"]
+    assert _search_order_evidence(lines, names, "input-first")["all_reported_orders_match_input"] is True
+    lines[-2] = "** #1 body_001"
+    assert _search_order_evidence(lines, names, "input-first")["all_reported_orders_match_input"] is False
+
+
+def test_partial_order_log_does_not_certify_an_initial_search():
+    from nasolve.pre_mr_placements import _search_order_evidence
+
+    for text in ("", "** Search Order (next search *) (placed +):\n**    #1   body_001 *\n",
+                 "** Search Order (next search *) (placed +):\n**    #1   body_004 *\n**    #2   body_002 \n",
+                 "** Search Order (next search *) (placed +):\n** #1 body_001 *\n** #2 body_002\n** #3 ?? malformed row"):
+        report = _search_order_evidence(text.splitlines(), ["body_001","body_002"], "input-first")
+        assert report["initial_order_matches_input"] is None
 
 
 def test_two_numbered_runs_preserve_each_rank_and_relocate(tmp_path, monkeypatch):

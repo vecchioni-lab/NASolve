@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import math
 import os
+from collections import defaultdict
 from contextlib import ExitStack
 from hashlib import sha256
 from itertools import product
@@ -11,7 +12,7 @@ from pathlib import Path
 import tempfile
 
 from .pre_mr import _reference
-from .pre_mr_placements import _run_folder, read_numbered_search
+from .pre_mr_placements import _run_folder, _search_order_evidence, read_numbered_search
 from .run_context import RUN_ANCHOR, resolve_artifact_path
 
 
@@ -124,6 +125,40 @@ def _strand_crossings(parts, library, endpoints, core_sites=None):
     return rows
 
 
+def _chain_signatures(atoms):
+    chains = defaultdict(set)
+    for key in atoms:
+        chains[key[0]].add(key[1:])
+    return {chain: frozenset(sites) for chain, sites in chains.items()}
+
+
+def _written_chain_maps(sources, written):
+    """Account for native whole-chain renames using complete heavy-atom inventories."""
+    claimed = set().union(*sources.values())
+    if claimed == written.keys() and len(claimed) == sum(map(len, sources.values())):
+        return None
+    if len(sources) < 2:
+        raise ValueError("Heavy-atom identities are missing, relabelled or shared in this placement.")
+
+    written_chains = _chain_signatures(written)
+    by_signature = defaultdict(list)
+    for chain, signature in written_chains.items():
+        by_signature[signature].append(chain)
+    mappings, used = {}, set()
+    for name, atoms in sources.items():
+        mapping = {}
+        for chain, signature in _chain_signatures(atoms).items():
+            candidates = by_signature.get(signature, ())
+            if len(candidates) != 1 or candidates[0] in used:
+                raise ValueError("A source chain has no unique, complete corresponding chain in the written rank.")
+            mapping[chain] = candidates[0]
+            used.add(candidates[0])
+        mappings[name] = mapping
+    if used != written_chains.keys():
+        raise ValueError("The written rank contains a chain unaccounted for by its placed bodies.")
+    return mappings
+
+
 def measure_pose(packet, search, row):
     """Match heavy-atom identities and recover source-to-crystal transformations from a written rank."""
     import gemmi
@@ -137,19 +172,25 @@ def measure_pose(packet, search, row):
     by_id = {item["id"]: item for item in search["bodies"]}
     by_search = dict(zip(by_id, parts["selected"], strict=True)) if parts else {}
     by_library = {record["id"]: search_id for search_id, record in by_search.items()}
-    claimed, endpoints, reports = set(), {}, []
+    names = [pose["ensemble"] for pose in row["poses"]]
+    if len(set(names)) != len(names) or not set(names) <= by_id.keys():
+        raise ValueError("The rank must place distinct submitted search bodies.")
+    sources = {name: _heavy_atoms(packet, by_id[name]["model"]) for name in names}
+    if not all(sources.values()):
+        raise ValueError("Each placed body needs heavy atoms.")
+    mappings = _written_chain_maps(sources, written)
+    endpoints, reports = {}, []
     for pose in row["poses"]:
         name = pose["ensemble"]
-        if name not in by_id or name in endpoints:
-            raise ValueError("The rank must place distinct submitted search bodies.")
         body = by_id[name]
-        source = _heavy_atoms(packet, body["model"])
-        if not source or not source.keys() <= written.keys() or claimed.intersection(source):
-            raise ValueError("Heavy-atom identities are missing, relabelled or shared between placed bodies.")
-        claimed.update(source)
-        actual = [written[key] for key in source]
+        source = sources[name]
+        matched = written if mappings is None else {
+            key: written[(mappings[name][key[0]], *key[1:])] for key in source}
+        actual = [matched[key] for key in source]
         result = _rigid_placement(np.asarray(list(source.values())), np.asarray(actual), pose, cell)
         result.update(id=name, model=body["model"], nucleotides=body["nucleotides"])
+        if mappings is not None:
+            result["written_chain_ids"] = mappings[name]
         endpoints[name] = {}
         if parts:
             original = by_search[name]
@@ -157,10 +198,8 @@ def measure_pose(packet, search, row):
             for key in source:
                 chain, position, insertion, _, atom, _ = key
                 if not insertion and atom in ("P", "O3'"):
-                    endpoints[name][chain, position, atom] = written[key]
+                    endpoints[name][chain, position, atom] = matched[key]
         reports.append(result)
-    if claimed != written.keys():
-        raise ValueError("The written rank contains heavy atoms unaccounted for by its named input bodies.")
     result = {"bodies": reports, "unplaced_bodies": [name for name in by_id if name not in endpoints]}
     if parts:
         core_sites = None
@@ -196,14 +235,29 @@ def read_written_poses(packet, number, *, rank=None, observed_mtz=None):
             raise ValueError("Phaser counted this rank but printed no individual history, coordinates or map.")
         raise ValueError("The numbered search does not contain that rank.")
     poses = [_pose_report(packet, search, run, number, row, result_ref, setup_ref) for row in rows]
+    renamed = [p for p in poses if any("written_chain_ids" in body for body in p["bodies"])]
+    if renamed and "search_order" not in run:
+        # Older packets used Phaser's automatic order. The retained launcher log
+        # is the evidence for an attempted permutation, independent of PDB chain order.
+        history = (_run_folder(packet, number) / "launcher.log").read_bytes()
+        if sha256(history).hexdigest() != run["log"]["sha256"]:
+            raise ValueError("The native log changed while reading the actual search order.")
+        order = _search_order_evidence(history.decode("utf-8", errors="replace").splitlines(),
+                                       [body["id"] for body in search["bodies"]], "auto")
+        for pose in renamed:
+            pose["search_order"] = order
     if result_ref != _reference(result_path, packet) or setup_ref != _reference(packet / "setup.json", packet):
         raise ValueError("The numbered search changed while measuring this pose.")
     return run, poses
 
 
 def _pose_report(packet, search, run, number, row, result_ref, setup_ref):
+    placement = measure_pose(packet, search, row)
+    schema = search["schema"].replace("pre-mr-search/", "pre-mr-pose/")
+    if any("written_chain_ids" in body for body in placement["bodies"]):
+        schema = "nasolve.pre-mr-pose/4"
     return {
-        "schema": search["schema"].replace("pre-mr-search/", "pre-mr-pose/"),
+        "schema": schema,
         "run": number, "rank": row["rank"],
         "recorded_status": run.get("recorded_status", run["status"]),
         "recorded_schema": run.get("recorded_schema", run["schema"]),
@@ -218,7 +272,8 @@ def _pose_report(packet, search, run, number, row, result_ref, setup_ref):
         "model": row["model"], "map": row["map"], "map_frame": row["map_frame"],
         "tfz": row["tfz"], "llg": row["llg"], "score_kind": row["score_kind"],
         "coordinate_convention": "written Cartesian xyz = rotation @ input Cartesian xyz + translation_A",
-        **measure_pose(packet, search, row),
+        **({"search_order": run["search_order"]} if "search_order" in run else {}),
+        **placement,
     }
 
 

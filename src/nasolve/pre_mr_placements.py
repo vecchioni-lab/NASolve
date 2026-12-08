@@ -23,6 +23,7 @@ _SOLUTION_COUNT = re.compile(r"\*\* There (?:was|were) (\d+) solutions?", re.I)
 _WRITTEN_COUNT = re.compile(r"\*\* Pdb and/or Mtz files have been written with results for (\d+) of these solutions?", re.I)
 _PRINT_LIMIT = re.compile(r"Annotation shown below for a maximum of a further (\d+) solutions?", re.I)
 _ANNOTATION_CONTINUATION = re.compile(r"^(?:RFZ|TFZ|PAK|LLG)={1,2}\S+(?:\s|$)")
+_ORDER_ROW = re.compile(r"\*\*\s+#(\d+)\s+(\S+)\s*([+*]?)")
 _ORIGINAL_RESULT = "nasolve.pre-mr-placements/1"
 _NUMBERED_RESULT = "nasolve.pre-mr-placements/2"
 _SINGLE_RESULT = "nasolve.pre-mr-placements/3"
@@ -65,7 +66,48 @@ def _parameters(record):
     bodies = [(body["id"], inputs / f"{body['id']}.pdb", 1) for body in record["bodies"]]
     return phaser_search_parameters(inputs / "work.mtz", Path("."), composition_nucleotides(record),
                                     record["target_copies"], bodies, single_cpu=True,
-                                    keep_placements=record.get("keep_placements"))
+                                    keep_placements=record.get("keep_placements"), search_order=record.get("search_order"))
+
+
+def _search_order_evidence(lines, submitted, policy):
+    """Read each starred search stage in order, retaining gaps in the native evidence."""
+    blocks = []
+    current = None
+    for raw in lines:
+        line = raw.strip()
+        if line == "** Search Order (next search *) (placed +):":
+            current = []
+            blocks.append(current)
+        elif current is not None:
+            row = _ORDER_ROW.fullmatch(line)
+            if row:
+                current.append(row.groups())
+            else:
+                if re.match(r"\*\*\s+#", line):
+                    current.clear()
+                current = None
+
+    stages = []
+    for block in blocks:
+        order = [name for _, name, _ in block]
+        next_bodies = [name for _, name, marker in block if marker == "*"]
+        placed = [name for _, name, marker in block if marker == "+"]
+        if ([int(num) for num, _, _ in block] != list(range(1, len(submitted) + 1))
+                or set(order) != set(submitted) or len(next_bodies) != 1):
+            stages.append(None)
+        else:
+            stages.append({"order": order, "next": next_bodies[0], "placed": placed})
+    first = stages[0] if stages else None
+    initial = None
+    if first and not first["placed"]:
+        initial = first["order"] == submitted and first["next"] == submitted[0]
+    all_match = None
+    if stages and all(stages):
+        all_match = all(stage["order"] == submitted
+                        and stage["placed"] + [stage["next"]] == submitted[:len(stage["placed"]) + 1]
+                        for stage in stages)
+    return {"requested": policy, "submitted": submitted, "stages": stages,
+            "initial_order_matches_input": initial, "all_reported_orders_match_input": all_match}
 
 
 def _pose(text):
@@ -304,13 +346,19 @@ def _result(packet, folder, request, search, code, timed_out, work, *, schema=No
         status = "NO_PLACEMENT"
     else:
         status = "PLACEMENTS_RECORDED"
+    order = {}
+    if "search_order" in search:
+        with launcher_log.open(encoding="utf-8", errors="replace") as stream:
+            order["search_order"] = _search_order_evidence(
+                stream, [body["id"] for body in search["bodies"]], search["search_order"])
     return {"schema": schema, "run": request["run"],
             "request": _reference(folder / "request.json", packet), "phenix_version": request["phenix_version"],
             "phaser_version": version, "parameters": _reference(folder / "phaser.eff", packet),
             "log": _reference(launcher_log, packet), "return_code": code, "timed_out": timed_out,
             "native_exit_status": exit_status, "native_solution_count": total, "native_written_count": written,
             **({"unprinted_ranks": unprinted} if unprinted else {}),
-            "status": status, "problems": problems, "placements": rows, "summary_only": summary_only, "selected_rank": None}
+            "status": status, "problems": problems, "placements": rows, "summary_only": summary_only, "selected_rank": None,
+            **order}
 
 
 def _write(path, record):
@@ -402,6 +450,17 @@ def read_result(packet, number, *, observed_mtz=None):
 def print_result(result, packet):
     print(f"PreMR run {result['run']}: {result['status']} ({len(result['placements'])} file ranks, "
           f"{len(result['summary_only'])} additional native summaries).")
+    if "search_order" in result:
+        order = result["search_order"]
+        print(f"  Requested search order: {order['requested']}.")
+        for stage in order["stages"]:
+            if stage is None:
+                print("  Phaser printed an incomplete search stage.")
+            else:
+                placed = ", ".join(stage["placed"]) or "none"
+                print(f"  Placed: {placed}. Next search: {stage['next']}.")
+        if not order["stages"]:
+            print("  No native search-order stages were reported.")
     if "recorded_status" in result:
         print(f"  Original record: {result['recorded_status']}. Rechecked the native score and print history.")
     if "unprinted_ranks" in result:

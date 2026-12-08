@@ -11,7 +11,7 @@ from pathlib import Path
 
 from .automr_input import read_sequence_file
 from .model_assessment import file_sha256, inspect_pdb
-from .phaser import phaser_search_parameters
+from .phaser import SEARCH_ORDER_POLICIES, phaser_search_parameters
 from .pre_mr_reflections import OriginalFlags, select_work, verify_work_selection
 from .run_context import artifact_reference
 
@@ -188,7 +188,7 @@ def add_pre_mr_parser(subparsers):
         "--model",
         type=Path,
         action="append",
-        help="PDB search body, once per placement in the desired search order",
+        help="PDB search body, once per placement in the submitted order",
     )
     reflections = prepare.add_mutually_exclusive_group(required=True)
     reflections.add_argument("--work-mtz", type=Path, help="reviewed work-only amplitudes with one F/SIGF pair")
@@ -199,6 +199,9 @@ def add_pre_mr_parser(subparsers):
                          help="mean amplitude and sigma labels in the observed MTZ (default F SIGF)")
     prepare.add_argument("--keep-placements", type=int, metavar="N",
                          help="request up to N ranked Phaser outputs; retain alternative orientations when N exceeds one")
+    prepare.add_argument("--search-order", choices=SEARCH_ORDER_POLICIES,
+                         help="record Phaser's search stages; use automatic ordering or start in the submitted order "
+                              "and retain any later permutations")
     prepare.add_argument("--out", type=Path, required=True, help="new search packet directory")
 
 
@@ -269,7 +272,9 @@ def composition_nucleotides(record):
     return record["target_nucleotides"]
 
 
-def _search_schema(paired_core, asu_repeat):
+def _search_schema(paired_core, asu_repeat, search_order=None):
+    if search_order is not None:
+        return "nasolve.pre-mr-search/4"
     if paired_core:
         return "nasolve.pre-mr-search/3"
     if asu_repeat:
@@ -288,6 +293,7 @@ def prepare_search(
     prediction: dict | None = None,
     scaffold: dict | None = None,
     keep_placements: int | None = None,
+    search_order: str | None = None,
     observed_mtz: Path | None = None,
     free_flags: OriginalFlags | None = None,
     source_files: dict[str, tuple[Path, str]] | None = None,
@@ -372,12 +378,12 @@ def prepare_search(
     eff.write_text(
         phaser_search_parameters(
             work_file.relative_to(out), Path("."), composition, copies, search,
-            single_cpu=True, keep_placements=keep_placements
+            single_cpu=True, keep_placements=keep_placements, search_order=search_order
         ),
         encoding="utf-8",
     )
     record = {
-        "schema": _search_schema(core is not None, one_repeat),
+        "schema": _search_schema(core is not None, one_repeat, search_order),
         "status": "UNPLACED",
         "target_nucleotides": target_nt,
         "target_copies": copies,
@@ -404,6 +410,8 @@ def prepare_search(
         record["parts_source"] = parts_record
     if keep_placements is not None:
         record["keep_placements"] = keep_placements
+    if search_order is not None:
+        record["search_order"] = search_order
     if prediction is not None:
         if (
             len(bodies) != 1 or record["target"]["sha256"] != prediction["target_sha256"]
@@ -433,7 +441,9 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
     record = json.loads(manifest.read_bytes())
     if (
         not isinstance(record, dict)
-        or record.get("schema") != _search_schema("paired_core" in record, "asu_repeat" in record)
+        or ("search_order" in record and record["search_order"] not in SEARCH_ORDER_POLICIES)
+        or record.get("schema") != _search_schema("paired_core" in record, "asu_repeat" in record,
+                                                 record.get("search_order"))
         or record.get("status") != "UNPLACED"
     ):
         raise ValueError("Expected a completed unplaced NASolve search packet.")
@@ -497,7 +507,7 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
     composition = composition_nucleotides(record)
     expected = phaser_search_parameters(
         mtz.relative_to(root), Path("."), composition, copies, search,
-        single_cpu=True, keep_placements=record.get("keep_placements")
+        single_cpu=True, keep_placements=record.get("keep_placements"), search_order=record.get("search_order")
     )
     if size > composition * copies or eff.read_text(encoding="utf-8") != expected:
         raise ValueError(
@@ -731,6 +741,10 @@ def pre_mr_command(args) -> int:
             for body in result["bodies"]:
                 print(f"  {body['id']}: matched {body['matched_heavy_atoms']} heavy atoms, "
                       f"maximum rigid-placement difference {body['max_error_A']:.4f} Å.")
+                renamed = [f"{source} → {written}" for source, written in body.get("written_chain_ids", {}).items()
+                           if source != written]
+                if renamed:
+                    print("    Source to written PDB chains: " + ", ".join(renamed) + ".")
             if result["unplaced_bodies"]:
                 print("Unplaced search bodies: " + ", ".join(result["unplaced_bodies"]))
             if args.repeat_orbits:
@@ -881,6 +895,7 @@ def pre_mr_command(args) -> int:
             prediction=prediction,
             scaffold=scaffold,
             keep_placements=args.keep_placements,
+            search_order=args.search_order,
             source_files=sources,
             paired_range=args.paired_core,
         )
