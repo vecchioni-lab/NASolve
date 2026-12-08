@@ -8,6 +8,12 @@ repository history.
 
 ## [Unreleased]
 
+- Willow records four source-measured local paired-step displacement controls,
+  preserving sequence/routing and fixed duplex regions while retaining chemical
+  refusals and mixed work-score changes. The maintained queue distinguishes
+  these from a chemically rebuilt resequenced stitch. Transparent figures and
+  independent checks are linked; runtime, schemas and model selection unchanged.
+
 - Willow records a fixed-flank core-placement control with an exact crystal-frame
   witness, retained output B-factor limitation, all experimental alternatives and
   a transparent molecular comparison. Improved working-data agreement does not

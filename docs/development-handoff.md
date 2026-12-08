@@ -61,19 +61,21 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W480 complete — fixed flanks do not resolve the experimental core.**
-The native known-partial control holds all 527 flank atoms, after one exact
-whole-return crystal-image conversion, and recovers a synthetic 18-pair core
-to 0.08 Å RMS. Two matched work-data searches each write four alternatives;
-none satisfies the declared route (worst required join 71–79 Å), despite
-improved working-amplitude agreement. Native atomic B output differs from the
-input, so coordinate preservation and normalized scattering are reported
-separately. All ranks, equality refusals and source controls remain retained.
-No core is adopted, no ordinary refinement is repeated, and native jobs are
-parked. Next: a source-bound local paired-step/taper experiment from the corrected
-refine-018 bridge, keeping supported distal/central duplexes fixed. Rowan owns
-literal rethreading and whole-rod screw controls; Hazel owns map-direction checks.
-[Methods, limits and transparent comparison](topostitch-periodic.md#w480--hold-the-flanks-and-search-the-core).
+**W481 complete — local paired-step displacement is not a chemical stitch.**
+Four source-measured ±1-step controls hold the placed exterior and preserve
+complete typed pairs. All four fail local chemistry/packing (183–309 screened
+contacts, longest links 6.24–8.65 Å, one outside phosphate each). One improves
+squared work agreement despite the chemical damage. Keep the parent and every
+refusal; no native recovery or ordinary child was launched. Sequence/site
+assignments never change here. Rowan owns the separate physically resequenced
+stitch and global controls; Hazel owns map directions. Next gate is an actual
+rebuilt assignment or independently justified local motion, not another taper
+sweep or automatic mask expansion.
+[Methods, exact sources and transparent molecular page](topostitch-periodic.md#w481--local-paired-step-displacement-controls).
+
+W480's fixed-flank placement control is also sealed: synthetic recovery succeeds,
+all eight real written cores remain disconnected, and output-B preservation is
+qualified separately. [Retained source and frame evidence](topostitch-periodic.md#w480--hold-the-flanks-and-search-the-core).
 
 **W475–W476 complete — both neighbouring phosphates can accommodate.**
 Two whole phosphate-group translations clear the oxygen probe's nine new

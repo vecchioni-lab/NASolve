@@ -2403,6 +2403,15 @@ separate limitation. This does not authorize filling or a new junction anchor.
 [Exact controls and fixed-frame figures](topostitch-periodic.md#w480--hold-the-flanks-and-search-the-core).
 
 
+**Local paired-step follow-through W481:** measured forward/inverse motions at
+both crossings preserve typed pairs and supported exterior atoms, but all four
+raw steps create severe local contacts and lose a phosphate enclosure. The
+squared work-score winner is retained as a refusal. This unchanged-sequence
+control is distinct from Simon's actual resequenced stitch; a changed directed
+assignment requires chemical rebuilding from the physical 5′ strands.
+[Construction, sequence ledger and figures](topostitch-periodic.md#w481--local-paired-step-displacement-controls).
+
+
 Junctions are hard boundaries for automatic extension and topology changes.
 Initially hold junction coordinates fixed. A later explicit hinge capability
 may allow coordinated arm bending without changing strand routing or tearing

@@ -27515,3 +27515,76 @@ W480 validation: roadmap audit/write passes all 16 jobs; `PYTHONDONTWRITEBYTECOD
 PYTHONPATH=src NASolve/.venv/bin/python -m pytest -q -p no:cacheprovider
 tests/test_topostitch_roadmap.py` passes **8 tests in 0.09 s**; `git diff --check`
 passes. No full suite repeated for private native experiments and documentation.
+
+
+## W481 — local paired-step displacement controls
+
+**Result.** Four full one-step local motions preserve the original complete
+base pairs and fixed duplex exterior but do not produce a usable stitch.
+The best squared working-data residual improves 0.21865→0.20665 while its
+absolute amplitude residual worsens 0.46253→0.47211. That candidate has 303
+screened internal contacts and an 8.05 Å maximum physical link. All four are
+retained as refusals; no ordinary input or native recovery is admitted.
+
+**Construction and chemical identity.** The explicitly requested parent is
+Rowan's unselected ordinary refine-018, SHA-256
+`1debe256596902dc5cf630a3d38dd1aea5ffac24a0d6d3db9f27b424c6e7ce66`.
+The existing canonical pair-frame reader and C1′ centres measure frame turns
+26.85°/36.03° and rises 4.20/3.59 Å at B7–8/B25–26. These are measured geometric
+frame transitions across declared partner-route breaks, not inferred covalent
+steps. The exact forward/inverse transform moves all atoms of each typed pair
+through existing `TaperedMotion`: full weight on the two crossing-adjacent slots,
+raised-cosine taper across B5–10 or B23–28, fixed B4/11 or B22/29 flanks.
+Each proposal holds 1,019 of 1,265 atoms exactly; maximum movement is 6.89–7.95 Å.
+
+All seven directed sequences, 87 physical pairs, 179 links, image identities,
+5′ hydroxyl chemistry and G54/G1 nick remain unchanged at every interpolation
+fraction. **This is a displacement control, not a resequenced stitch.** Rowan
+owns the literal changed sequence-to-site assignment and chemical rebuilding.
+A changed assignment must be rebuilt from the actual 5′ strands before ordinary
+refinement; a relabel or spatial shift does not perform that work.
+
+**Guards and evidence.** The measured one-step family has an analytic displacement
+extent, while all candidates remain below the original rank-3 20 Å positional
+envelope. The historical W471-centred 2 Å backbone cleanup contract is explicitly
+reported as separate; it is not reset at refine-018 or claimed for whole-pair
+movement. All four break the declared seed geometry screen: 183–309 internal
+contacts below 2.2 Å, maximum links 6.24–8.65 Å, and one outside-oxygen phosphate
+each. All sugar hands persist, all external screened contacts remain zero, and
+same-residue sugar attachments stay rigid; adjoining phosphate angles are
+retained numerically. These four controls do not prove local repair impossible.
+
+The 1,909 original work amplitudes exclude all 143 original test-bin indices
+and their Friedel counterparts. One scalar least-squares scale is determined
+from refine-018 before evaluating the candidates, with identical parent B/Q.
+The old W467 scalar is a separately retained readback. Native direct factors use
+Phenix 2.2.1-6174/CCTBX it1992; no optimization, Free score or deposited coordinate
+is used. These are in-sample fixed-coordinate work metrics, not refined R values.
+
+The anchored manifest `NASolve:branch-artifacts/willow/w481-local-paired-step/manifest.json`
+has SHA-256 `b0888f7d146be7ff4be14489134dc6eb5cb60bd15af21d9c88ee4830705538e5`, 47 files and eight pinned private runners.
+`plan.json`, `sequence-and-route.json`, `geometry.json`, `work.json` and
+`cold-check.json` bind controls, refusals and sources. Independent Rodrigues
+reconstruction, complete identity/B/Q checks, every physical link, alternate
+barycentric solves, brute-force contact counts and scale replay pass **13,689
+checks**. Existing source and image owners are reused; no public runtime/schema,
+dependency, migration, selection or supported API changes.
+
+[Five transparent same-camera views and compact comparison](../../../ScienceCheckouts/Linden/2026-12-08-3t18-bridge/local-step/index.html)
+retain editable HTML and unselected PDBs. ChimeraX 1.12 uses source-declared
+bonds, soft light, silhouettes and thin rings; the cropped display is not a
+physical recut. Offline Chrome verifies ten local links, all five images and
+390-pixel layout. The private archive is not claimed as a relocated public run.
+
+**Next gate.** S04/S05/S06 and B06 stay partial. Await an actually rebuilt
+sequence-aware local stitch or another independently supported local-motion
+hypothesis; retain the qualified parent and all four displacement refusals.
+Do not repeat this taper panel, widen its window automatically, or send the
+crowded score winner to ordinary refinement. Rowan owns the separate global
+screw/sequence controls and ordinary comparison; Hazel owns map direction.
+
+Validation: run `w481_local_step.py`, `w481_work.py`, `w481_cold.py` with the
+retained Phenix Python, one-thread environment and `PYTHONDONTWRITEBYTECODE=1`;
+all complete. `PYTHONDONTWRITEBYTECODE=1 python3 scripts/audit_topostitch_roadmap.py --write` passes all 16 jobs. `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src NASolve/.venv/bin/python -m pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py` passes **8 tests in 0.08 s**; `git diff --check` passes.
+Last full Willow qualification remains W337/42a0d43f, with W416's separate
+combined rehearsal; no full suite is repeated for private controls/docs.

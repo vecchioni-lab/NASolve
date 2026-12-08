@@ -312,7 +312,8 @@
         "W462\u2013W463 demonstrate terminal reach with held junctions, then retain all five bend fractions and show why neighbour packing and base orientation must enter receiving before isolated recovery.",
         "W475-W476 preserve a within-cap two-phosphate construction and one over-cap native recovery. The separate matched ordinary return retains enclosures/all179 links and improves local exceptions, without resolving placement or all sugar/pair geometry.",
         "W477-W479 qualify complementary physical coverage and preserve a disconnected joint MR return, installed chain-label refusal and native search-order boundary; no new assembly or bend accepted.",
-        "W480 qualifies the known-partial coordinate route with a synthetic control, then retains eight disconnected experimental cores and the separate atomic-B limitation. No core is adopted."
+        "W480 qualifies the known-partial coordinate route with a synthetic control, then retains eight disconnected experimental cores and the separate atomic-B limitation. No core is adopted.",
+        "W481: Four source-measured local paired-step controls from refine018 preserve original typed sequences/pairs and fixed exterior; all fail packing/closure/enclosure.183-309 internal contacts, maximum links6.24-8.65A. Best squared work residual improves.21865->.20665 while absolute residual worsens.46253->.47211.13689 independent checks; no native recovery/model selection."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -321,7 +322,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "W480 closes the held-flank conditional-placement question. Take one source-bound local paired-step/taper panel from corrected refine-018, keeping well-supported distal and central sites fixed, actual pairing/end identities and movement origins explicit. Compare geometry/packing/work before any ordinary request. Rowan owns literal rethreading and global screw controls; do not repeat X searches or treat an MR score as closure.",
+      "next_action": "W481 closes the four unchanged-sequence paired-step controls: all refused despite one squared-work gain. Retain refine018 and exact original sequence/site mappings. Next requires a chemically rebuilt changed assignment from Rowan or another independently justified motion, with local chemistry/packing and work-only qualification before ordinary readback. No automatic taper/window/cap sweep or additional X/global search; Hazel owns map direction.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -554,14 +555,15 @@
         "E_3T18_CONDITIONAL_FRAGMENTS",
         "E_3T18_INITIAL_ORDER",
         "E_3T18_EXCLUSIVE_ORDER_BOUNDARY",
-        "E_3T18_FIXED_FLANK_CORE"
+        "E_3T18_FIXED_FLANK_CORE",
+        "E_3T18_LOCAL_PAIRED_STEP"
       ],
       "last_audit": {
         "date": "2026-12-08",
-        "human_update": 480,
-        "code_commit": "f13723d941b6102ebec25c526952197174660e8c",
+        "human_update": 481,
+        "code_commit": "374a53896fb0c61577a17bd333c650e2569ff94c",
         "reviewer": "Linden",
-        "scope": "Known-partial fixed-frame control and complete retained experimental alternatives; no scientific adoption or runtime integration."
+        "scope": "Frozen local paired-step displacement/sequence controls; four chemical refusals, no native admission or runtime change."
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -796,7 +798,8 @@
         "W315 completes one19-atom coupled-sugar trial: bond1.60677 Angstrom, max motion0.46310 Angstrom, six hands/fixed bases/other seam preserved.50-iteration cap, no convergence; epsilon circular error improves0.03049 degrees, failing predeclared35-degree progress. Five directed contacts newly positive; no scientific acceptance.25 cold science checks plus manifest repair, three-model/eight-control ChimeraX check.",
         "W475-W476 preserve a within-cap two-phosphate construction and one over-cap native recovery. The separate matched ordinary return retains enclosures/all179 links and improves local exceptions, without resolving placement or all sugar/pair geometry.",
         "W477-W479 qualify complementary physical coverage and preserve a disconnected joint MR return, installed chain-label refusal and native search-order boundary; no new assembly or bend accepted.",
-        "W480 qualifies the known-partial coordinate route with a synthetic control, then retains eight disconnected experimental cores and the separate atomic-B limitation. No core is adopted."
+        "W480 qualifies the known-partial coordinate route with a synthetic control, then retains eight disconnected experimental cores and the separate atomic-B limitation. No core is adopted.",
+        "W481: Four source-measured local paired-step controls from refine018 preserve original typed sequences/pairs and fixed exterior; all fail packing/closure/enclosure.183-309 internal contacts, maximum links6.24-8.65A. Best squared work residual improves.21865->.20665 while absolute residual worsens.46253->.47211.13689 independent checks; no native recovery/model selection."
       ],
       "acceptance": [
         "Audit and, where qualified, relax all affected backbone/sugar geometry, chirality, stacking, planes and periodic clashes; retain unchanged/protected regions and intended contacts.",
@@ -804,7 +807,7 @@
         "For advertised explicit sticky-end enforcement modes, qualify exact-image contact geometry and native/additive coverage; independently validate any plane-only mismatch recipe without inventing canonical H-bonds, stacking or covalent closure.",
         "Follow the S04 refinement_handoff_plan: temporary strained pairing/backbone geometry can be a usable construction result. Check technical entry and preserve the imposed bend with explicit anchors, then assess geometry and diffraction after a bounded existing NASolve/Phenix recovery. No guaranteed rescue, silent scientific promotion or weakening of hard source/chemistry guards."
       ],
-      "next_action": "W480 closes the held-flank conditional-placement question. Take one source-bound local paired-step/taper panel from corrected refine-018, keeping well-supported distal and central sites fixed, actual pairing/end identities and movement origins explicit. Compare geometry/packing/work before any ordinary request. Rowan owns literal rethreading and global screw controls; do not repeat X searches or treat an MR score as closure.",
+      "next_action": "W481 closes the four unchanged-sequence paired-step controls: all refused despite one squared-work gain. Retain refine018 and exact original sequence/site mappings. Next requires a chemically rebuilt changed assignment from Rowan or another independently justified motion, with local chemistry/packing and work-only qualification before ordinary readback. No automatic taper/window/cap sweep or additional X/global search; Hazel owns map direction.",
       "evidence": [
         "E_NATIVE_8D93",
         "E_TIGHTER_NATIVE",
@@ -972,14 +975,15 @@
         "E_3T18_CONDITIONAL_FRAGMENTS",
         "E_3T18_INITIAL_ORDER",
         "E_3T18_EXCLUSIVE_ORDER_BOUNDARY",
-        "E_3T18_FIXED_FLANK_CORE"
+        "E_3T18_FIXED_FLANK_CORE",
+        "E_3T18_LOCAL_PAIRED_STEP"
       ],
       "last_audit": {
         "date": "2026-12-08",
-        "human_update": 480,
-        "code_commit": "f13723d941b6102ebec25c526952197174660e8c",
+        "human_update": 481,
+        "code_commit": "374a53896fb0c61577a17bd333c650e2569ff94c",
         "reviewer": "Linden",
-        "scope": "Known-partial fixed-frame control and complete retained experimental alternatives; no scientific adoption or runtime integration."
+        "scope": "Frozen local paired-step displacement/sequence controls; four chemical refusals, no native admission or runtime change."
       }
     },
     {
@@ -1095,7 +1099,8 @@
         "W462\u2013W463 demonstrate terminal reach with held junctions, then retain all five bend fractions and show why neighbour packing and base orientation must enter receiving before isolated recovery.",
         "W475-W476 preserve a within-cap two-phosphate construction and one over-cap native recovery. The separate matched ordinary return retains enclosures/all179 links and improves local exceptions, without resolving placement or all sugar/pair geometry.",
         "W477-W479 qualify complementary physical coverage and preserve a disconnected joint MR return, installed chain-label refusal and native search-order boundary; no new assembly or bend accepted.",
-        "W480 qualifies the known-partial coordinate route with a synthetic control, then retains eight disconnected experimental cores and the separate atomic-B limitation. No core is adopted."
+        "W480 qualifies the known-partial coordinate route with a synthetic control, then retains eight disconnected experimental cores and the separate atomic-B limitation. No core is adopted.",
+        "W481: Four source-measured local paired-step controls from refine018 preserve original typed sequences/pairs and fixed exterior; all fail packing/closure/enclosure.183-309 internal contacts, maximum links6.24-8.65A. Best squared work residual improves.21865->.20665 while absolute residual worsens.46253->.47211.13689 independent checks; no native recovery/model selection."
       ],
       "acceptance": [
         "Use identical observations, Free-R flags, phase policy, refinement budget and unrelated restraints for candidate and no-repair siblings; report contacts, geometry, maps, Rwork/Rfree and tradeoffs.",
@@ -1108,7 +1113,7 @@
         "Follow the S04 refinement_handoff_plan: temporary strained pairing/backbone geometry can be a usable construction result. Check technical entry and preserve the imposed bend with explicit anchors, then assess geometry and diffraction after a bounded existing NASolve/Phenix recovery. No guaranteed rescue, silent scientific promotion or weakening of hard source/chemistry guards.",
         "For inferred routes, bind density to actual model/data/frame and distinguish work-only adaptive evidence from display maps containing test observations. Compare matched recovered siblings; low R alone cannot accept lost atoms, wrong sequence or unsupported connectivity."
       ],
-      "next_action": "W480 closes the held-flank conditional-placement question. Take one source-bound local paired-step/taper panel from corrected refine-018, keeping well-supported distal and central sites fixed, actual pairing/end identities and movement origins explicit. Compare geometry/packing/work before any ordinary request. Rowan owns literal rethreading and global screw controls; do not repeat X searches or treat an MR score as closure.",
+      "next_action": "W481 closes the four unchanged-sequence paired-step controls: all refused despite one squared-work gain. Retain refine018 and exact original sequence/site mappings. Next requires a chemically rebuilt changed assignment from Rowan or another independently justified motion, with local chemistry/packing and work-only qualification before ordinary readback. No automatic taper/window/cap sweep or additional X/global search; Hazel owns map direction.",
       "evidence": [
         "E_MR_LOCAL",
         "E_PUBLIC_REFERENCE",
@@ -1279,14 +1284,15 @@
         "E_3T18_CONDITIONAL_FRAGMENTS",
         "E_3T18_INITIAL_ORDER",
         "E_3T18_EXCLUSIVE_ORDER_BOUNDARY",
-        "E_3T18_FIXED_FLANK_CORE"
+        "E_3T18_FIXED_FLANK_CORE",
+        "E_3T18_LOCAL_PAIRED_STEP"
       ],
       "last_audit": {
         "date": "2026-12-08",
-        "human_update": 480,
-        "code_commit": "f13723d941b6102ebec25c526952197174660e8c",
+        "human_update": 481,
+        "code_commit": "374a53896fb0c61577a17bd333c650e2569ff94c",
         "reviewer": "Linden",
-        "scope": "Known-partial fixed-frame control and complete retained experimental alternatives; no scientific adoption or runtime integration."
+        "scope": "Frozen local paired-step displacement/sequence controls; four chemical refusals, no native admission or runtime change."
       }
     },
     {
@@ -17138,6 +17144,22 @@
           "sha256": "ab691cdeabd7b8b1a26f290c7265f4f74a1e57890e40b49b256d54df8e619bd8"
         }
       ]
+    },
+    "E_3T18_LOCAL_PAIRED_STEP": {
+      "kind": "Local unchanged-sequence displacement and chemical refusal",
+      "date": "2026-12-08",
+      "human_update": 481,
+      "code_commit": "374a53896fb0c61577a17bd333c650e2569ff94c",
+      "reference": "docs/topostitch-periodic.md#w481--local-paired-step-displacement-controls",
+      "result": "Four source-measured local paired-step controls from refine018 preserve original typed sequences/pairs and fixed exterior; all fail packing/closure/enclosure.183-309 internal contacts, maximum links6.24-8.65A. Best squared work residual improves.21865->.20665 while absolute residual worsens.46253->.47211.13689 independent checks; no native recovery/model selection.",
+      "limitation": "Not literal resequencing; four motions only, not a universal local-repair impossibility. Work readback is in-sample. Old2A backbone contract not reset at ordinary parent; original20A positional extent retained.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w481-local-paired-step/manifest.json",
+          "sha256": "b0888f7d146be7ff4be14489134dc6eb5cb60bd15af21d9c88ee4830705538e5"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -17425,6 +17447,12 @@
         ],
         "status": "COMPLETE_DIAGNOSTIC_NO_ASSEMBLY_ADOPTED",
         "next": "W477\u2013W479 close the conditional-fragment/order control: 156 of 186 physical sites are represented, but the one unique returned placement is disconnected and crowded. Do not adopt it or repeat these native settings. Rowan owns general unique-chain readback and qualified search-order behavior. Resume a source-bound work/density-guided coupled bend or chemistry question from the retained placed siblings; preserve original caps, nick and failed alternatives. No universal rejection of fragment search follows."
+      },
+      "local_paired_step_control": {
+        "human_update": 481,
+        "evidence": "E_3T18_LOCAL_PAIRED_STEP",
+        "status": "FOUR_DISPLACEMENT_CONTROLS_REFUSED_SEQUENCE_UNCHANGED",
+        "next": "W481 closes the four unchanged-sequence paired-step controls: all refused despite one squared-work gain. Retain refine018 and exact original sequence/site mappings. Next requires a chemically rebuilt changed assignment from Rowan or another independently justified motion, with local chemistry/packing and work-only qualification before ordinary readback. No automatic taper/window/cap sweep or additional X/global search; Hazel owns map direction."
       }
     },
     {
@@ -17669,8 +17697,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 480,
-    "next": 481,
+    "current": 481,
+    "next": 482,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -20360,6 +20388,12 @@
         "title": "Hold the flanks while searching the complementary core",
         "state": "RECORDED",
         "code_commit": "f13723d941b6102ebec25c526952197174660e8c"
+      },
+      {
+        "number": 481,
+        "title": "Separate a local paired-step displacement from a chemical stitch",
+        "state": "RECORDED",
+        "code_commit": "374a53896fb0c61577a17bd333c650e2569ff94c"
       }
     ]
   },
