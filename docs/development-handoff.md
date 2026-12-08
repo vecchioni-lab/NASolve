@@ -61,19 +61,25 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W485 — complete target-sequenced measured arm tested and parked.**
-Existing PostMR/Coot tools rebuild14bases on the8SJR arm with all676 written
-sugar/phosphate atoms held. All1265 target atoms and29pairs pass. One actual
-work-only search returns four ranks; leading TFZ9.2/LLG100 gives5.23/2.41Å
-crossovers versus10.28/8.51Å for the prior drawing control. Its63 between-arm
-short contacts and15 stretched physical links prevent a recovered-chemistry
-claim. Both image senses, all179links, the real nick and all outcomes remain.
-[Methods, source-bound evidence and full-arm figure](topostitch-periodic.md#w485--rebuild-the-target-sequence-on-a-measured-arm-shape).
+**W486/W487 — native graph admitted; one measured-arm recovery refused.**
+The exact W485 top placement can enter Phenix with all 358 physical bonds,
+1,432 adjoining angles and 1,074 torsions, after a private, graph-audited 6.08 Å
+link-recognition setting. The default omits 24 true bonds. This is recognition,
+not recovery or a new public default.
 
-**Next receiving boundary:** include the three internal discontinuity classes,
-not only two registered image joins, in any future neighbour-aware recovery.
-No new native run or model selection. Rowan owns separate retrospective grading
-and any later ordinary comparison. W484's partial control remains preserved.
+One fixed-base/C1′ geometry cycle closes all links and clears the short contacts,
+but exceeds its predeclared 3.83 Å new-source allowance (written maximum 4.45 Å).
+Three P enclosures and six named oxygen orders still fail. No interpolation,
+restart, work-score rescue or adoption. Native jobs are parked.
+[Receiving bound and native inventory](topostitch-periodic.md#w486--admit-the-declared-measured-arm-graph-before-moving-it) ·
+[Refused recovery and molecular figure](topostitch-periodic.md#w487--retain-a-fixed-base-recovery-that-exceeds-its-source-allowance).
+
+**Next decision:** a finite, source-bound correction of the inherited long-arm
+and reassigned centre phosphate orientations, including sugar attachments and
+periodic neighbours, before another trajectory. The bases need not be released
+merely because holding all sugars was too restrictive. W484/W485's all-rank
+search controls and measured-source provenance remain intact. Rowan owns any
+ordinary diffraction comparison; retrospective grading stays separate.
 
 **W482/W483 ordinary readback is separate:** the terminal candidate retains a
 native work gain, but increases local geometry outliers; common-scale held-out

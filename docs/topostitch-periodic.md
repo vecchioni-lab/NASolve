@@ -27732,7 +27732,7 @@ and native all-atom checks. A known whole-body relocation returns at numerical
 precision; a 0.05 Å displaced-atom control remains distinguishable. Original
 inputs retain their hashes. Chrome 158 checks both images, six local links and
 the 390-pixel layout offline; browser receipts supplement the frozen manifest.
-[Low-text comparison and editable figure](../../../ScienceCheckouts/Linden/2026-12-08-3t18-bridge/measured-fragment/index.html).
+[Low-text comparison and editable figure](../../ScienceCheckouts/Linden/2026-12-08-3t18-bridge/measured-fragment/index.html).
 Public runtime, schemas and dependencies are unchanged; generated science is
 excluded from Git. The focused roadmap checks cover documentation, not a new
 full-suite or general reconstruction qualification.
@@ -27831,7 +27831,7 @@ rank 1 is `cfbfd0ddcb18254c5ef7deca2f4063d8813ea5ac5b481f8f2af7c2396c49ce5d`.
 Independent source/identity/native-transform, all-link and second-solver
 phosphate checks pass **28,076** comparisons. The common display transform
 preserves the complete threefold generator correspondence; no arm is fitted
-separately. [Low-text full-arm comparison and editable figure](../../../ScienceCheckouts/Linden/2026-12-08-3t18-bridge/measured-full/index.html).
+separately. [Low-text full-arm comparison and editable figure](../../ScienceCheckouts/Linden/2026-12-08-3t18-bridge/measured-full/index.html).
 
 The conditional source-mapping and chemical construction remain a recorded
 pilot using existing owners, not an automatic similar-structure reconstruction
@@ -27839,3 +27839,141 @@ command. Public runtime/schemas/dependencies are unchanged; private scientific
 outputs are excluded from Git. W484/W485 are parked with source and failed
 alternatives intact. Rowan owns any separate retrospective grading or future
 ordinary receiving. S04/S05/S06 and B06 remain partial.
+
+
+## W486 — admit the declared measured-arm graph before moving it
+
+**Question and geometric limit.** W485's native top rank 1 is the prospective
+parent, selected by the already frozen forward search. The target drawing owns
+all 179 physical links and the G54/G1 nick; the unmodified measured source owns
+the starting shape. No solved 8SJS coordinate, retrospective bend location or
+Free result enters this receiving check.
+
+With C3′ and C5′ held, a rigid five-atom phosphate from the chemically closed
+drawing parent can span at most `|C3′–O3′| + |O3′–O5′| + |O5′–C5′|`.
+Nine of the fifteen long links fail this necessary bound:
+
+| Representative physical edge | Held C3′–C5′, Å | Rigid-reference reach, Å | Looser four-bond sum, Å |
+| --- | --- | --- | --- |
+| A8→9, plus C/E copies | 6.47 | 5.38 | 6.06 |
+| B19→20, plus D/F copies | 7.33 | 5.34 | 6.05 |
+| G11→12, plus G29/G47 copies | 6.24 | 5.33 | 6.05 |
+
+The same nine fail even if all intervening angles were free while the four
+reference bond lengths stayed fixed. The other six passing this bound are not
+therefore constructible or chemically acceptable. Some sugar-anchor motion or
+changed bond lengths is necessary in this family; movement of the bases is not
+proved necessary. The longest 6.078 Å O3′–P gap also requires at least 2.238 Å
+motion at one endpoint to attain its reference length, even if both endpoints
+move. The old 2 Å cleanup cannot close it.
+
+**Actual installed native comparison, zero optimization.** Expand the same rank
+through its finite generator `-x+y-1,-x,z` and the other P6₃ molecular image into
+7,584 atoms in P1. The fourteen contiguous strand sequences equal exactly the
+358 declared directed links; all fourteen first residues lack P/OP1/OP2.
+Phenix 2.2.1-6174's default 3 Å link-recognition cutoff admits only 334 bonds,
+1,336 adjoining angles and 1,002 torsions. Twelve physical links per molecule
+are absent: the outer crossing, long-source seam, centre-source seam and new
+G11→12 adjacency classes. The centre crossover at 2.412 Å is already admitted.
+
+One private fixed-coordinate interpretation raises **recognition**, not a bond
+target or movement allowance, to 6.08 Å. It admits exactly **358 unique identity
+bonds, 1,432 named adjoining angles and 1,074 torsions**, no extra inter-residue
+covalence, with 165 nonidentity periodic-neighbour records. Every numerical
+target/weight/period matches the installed `rna3p` definition; previously present
+terms are unchanged. This is a qualified local interpretation, not a public
+default change or a recovered model.
+
+The first observer refused byte-exact Cartesian equality before counting terms.
+That refusal is retained. The successor records both submitted and stored
+coordinates: native fractional-coordinate round trip is at most 5.86e-14 Å,
+and the two conditions store identical coordinates. Neither calls minimization.
+Independent matrix reconstruction, exact bound controls and native-proxy checks
+pass 4,359 + 9,485 comparisons. No diffraction is run.
+
+**Reference and next gate.** W486 uses the closed drawing parent
+`molecular-closure/refine-001/recovered.pdb`, SHA-256
+`1319e0963b1da4a21c0966c181e5e36c666deeb7ae47fc6fb596d9f8a57548ac`.
+Its named oxygen order must not be confused with W485's earlier comparison to
+the different, gapped W459 placed reference. Both remain recorded. A declared
+sugar/backbone mask and independently justified new-source movement budget are
+still required before recovery. The 63 between-arm contacts are unchanged.
+
+Private manifest `NASolve:branch-artifacts/willow/w486-measured-receiving-bounds/manifest.json`,
+SHA-256 `52e74b1958e0bd858dc6bc8adfb33892ec0ffd4776b7f23264ecd9d04351f181`,
+binds the source, all 179 bounds, original observer refusal, two actual native
+interpretations, dictionaries/proxies, stored coordinates, controls and figure.
+[Compact receiving comparison and editable span figure](../../ScienceCheckouts/Linden/2026-12-08-3t18-bridge/measured-receiving/index.html).
+Offline Chrome 158 loads both figures and all six local links, including at
+390-pixel width without horizontal overflow. Browser receipts are supplemental
+to the frozen manifest. Private scientific files stay excluded from Git.
+
+## W487 — retain a fixed-base recovery that exceeds its source allowance
+
+**One predeclared new-source test.** W486 shows that all required chemical terms
+can enter the existing native engine. None of W485's 66 intramolecular short
+contacts involves a base or C1′; all are between movable backbone atoms. Hold
+every base/C1′ atom and permit the ten standard sugar/phosphate atom names to
+move in the complete two-molecule cell: 3,678 mobile and 3,906 held atoms.
+The source's median adjacent paired-sugar-centre spacing is 3.8209 Å. Declare
+one such spacing, rounded upward to **3.83 Å**, as this new source's per-atom
+endpoint allowance. This is not a reset of W471/W469 and is not calibrated from
+the solved structure. The allowance is checked after optimization, not enforced
+inside it. One 200-iteration geometry cycle; no restart or interpolation.
+
+**Measured progress and refusal.** Phenix 2.2.1-6174 closes all 358 bonds to
+1.605–1.628 Å and removes the original 132 screened full-cell contacts below
+2.2 Å. All 3,906 held coordinates remain exact; all 1,116 sugar signs survive.
+But 36 atoms exceed the declared allowance: raw maximum **4.477 Å**, projected
+maximum **4.448 Å**. The written projection also fails at 4.448 Å. The endpoint
+is refused; no work/Free score or ordinary refinement is used to rescue it.
+
+Inverse-image averaging moves some native positions by up to 0.455 Å, so raw,
+projected and written states have separate geometry and fresh native targets.
+The written seven-strand molecule has all 179 links at 1.604–1.627 Å, zero
+screened contacts, all 558 sugar signs and seven real 5′ OH ends. Nevertheless,
+only **176/179 phosphorus centres are enclosed** and **173/179 named orders**
+match the closed drawing reference. G11→12/G29→30/G47→48 remain outside the
+four-oxygen enclosure; those three and B19→20/D19→20/F19→20 have wrong named
+order. Source values under this same closed reference are 173 enclosures and
+176 matching orders. W485's older 170-order count used the separately pinned
+gapped W459 reference, not this chemically closed reference.
+
+All 1,265 ASU non-coordinate records are unchanged, and all 651 held ASU atom
+rows remain byte-identical. Independent matrix reprojection and a second
+barycentric solver pass 6,794 checks. Rounding preserves the refusal and the
+phosphate classifications. This demonstrates real bond/packing recovery within
+the existing engine, not an admissible endpoint. It does not establish that a
+larger cap, more iterations or moving bases would solve the remaining problem.
+
+**Next gate and handoff.** Preserve the original placement and every refused
+state. A next finite construction must address the named phosphate orientation
+at the inherited long-arm seam and reassigned centre step, with sugar
+attachments, the same neighbours and an explicit source budget. Do not simply
+repeat or interpolate this trajectory. Rowan owns any eventual matched ordinary
+diffraction. Native jobs are parked; S04/S05/S06 and B06 remain partial.
+
+Private manifest `NASolve:branch-artifacts/willow/w487-measured-periodic-recovery/manifest.json`,
+SHA-256 `6b74215d57e47cfe37ca6989532f1b97e128b998638762c7fa5365f7d4542e4c`,
+binds the source/mask/budget, exact native worker derivation, raw/full/projected
+coordinates, all chemical and packing readbacks, independent checks, transparent
+ChimeraX 1.12 figures and editable comparison. [Same-frame local molecular comparison](../../ScienceCheckouts/Linden/2026-12-08-3t18-bridge/measured-recovery/index.html).
+The mesh is the four named oxygen vertices, not density; sugar/backbone atoms
+are displayed, while the fixed paired bases are omitted for clarity.
+Public runtime, artifact schemas, dependencies and selection are unchanged.
+Generated scientific data are deliberately excluded from Git.
+
+
+**W486/W487 validation and integration scope.** From the Willow checkout,
+`PYTHONDONTWRITEBYTECODE=1 python3 scripts/audit_topostitch_roadmap.py --write`
+passes all 16 roadmap jobs. The focused command
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src /Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/bin/python -m pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py`
+passes **8 tests**; `git diff --check` passes. Private runners and exact external
+tool versions/execution outcomes are bound by the two manifests. Offline Chrome
+158 loads the W487 figures and all five local links, with no errors or horizontal
+overflow at 390 pixels. Browser receipts supplement the frozen manifests. The
+public changes are methods, handoff, changelog and roadmap only; no schema,
+compatibility or migration change. The last full-suite revision remains the
+W337 integration recorded above; this focused documentation pass is not a new
+full regression. No additional suite is required before this documentation-only
+push; branch integration still requires its normal full qualification.
