@@ -27671,3 +27671,95 @@ Validation: private `w482_interior_bend.py`, `w482_cold.py`, `w482_profiles.py`,
 retained Phenix Python and one-thread environment. Roadmap audit and focused
 checks qualify documentation only: roadmap16 jobs,8 tests passed in0.11s, and `git diff --check` clean. Last full Willow remains
 W337/42a0d43f, with W416's separate combined rehearsal.
+
+
+## W484 — transfer a sequence-exact measured duplex partial
+
+**Question.** Can a measured 3T17 arm supply a useful 3T18 search shape without
+copying its different strand routing? The unmodified 8SJR source comes from
+Cedar's pinned `crystal-evidence.zip` (SHA-256
+`048626243fea63c642859c33d5229e4f55357ab41c145e0d9fdb10edc2054581`),
+member `common/8SJR.cif` (`ad39d8e8…cee6f`). Its measured 14/31/51 strand
+family and 6/17/6 pairing partition differ from the target 13/31/54 and 5/18/6.
+The earlier locked mutations and 5LNA observations are not used.
+
+**Construction.** Source long-strand positions 12–31 exactly match the target,
+as do all twenty complementary mates. Retain all 40 complete residues at target
+B12–31/G13–26/C3–8; the drawing-derived control uses exactly the same 820 heavy
+atom identities, B=20 and occupancy=1. Source A112–119 stays in its measured
+frame; D110–121 and their source mates use the single source H3 operation
+`-x+y,-x,z`. The source A119→D110 O3′–P gap is **3.956 Å**; the next candidate
+image exceeds 43 Å. This gap remains visible. Seventeen of twenty pairs carry
+source contact annotations; three follow the declared register and retain their
+measured stretched geometry. This is a partial search shape, not a repaired
+covalently closed source molecule. No target coordinates, target fit or base
+mutation enters construction. Prior team exposure to 8SJS remains explicit.
+
+**Actual matched searches.** The installed Birch PreMR preparation, verification,
+execution and return reader run both bodies against the same 1,909 working
+amplitudes, 62-nt ASU scattering hypothesis, one CPU, four retained ranks and
+900-second limit. All 143 original test-bin indices stay excluded. Phenix
+2.2.1-6174 / Phaser 2.9.0 completes both. Measured ranks return TFZ
+8.2/9.5/9.2/8.6 and LLG 91/90/85/83; drawing ranks return 9.1/8.8/9.3/8.3 and
+94/88/79/78. No rank is selected.
+
+Measured rank 2 agrees with the existing W459 full-duplex rank 3 over 820
+labelled atoms at **2.72 Å RMS**, or **2.45 Å over 40 sugars**. Each comparison
+uses one proper P6₃ operation, integer lattice translation and common polar
+c-origin shift for the entire body, never an arbitrary superposition. The
+closest drawing partial to that same control is rank 4 (5.89 Å all-atom RMS).
+Drawing rank 1 instead matches W459 rank 4 at 0.75 Å sugar RMS. All 32
+partial-to-existing-rank comparisons are retained. Agreement on shared working
+observations is not independent validation or proof that the full control is
+correct.
+
+**Coverage limits.** The threefold expansion covers 120 of 186 physical sites;
+one endpoint of every true crossover is absent. Its 110 represented physical
+links can be read, but missing endpoints cannot certify or repair the six
+junctions. No new physical nick is invented; G54/G1 remains open and its
+experimental phase remains unresolved. Retained-atom cross-arm and complete
+competitive lattice-image screens find no contacts below 2.2 Å. The missing
+66 sites and their packing remain unassessed. No complete source projection,
+ordinary refinement or model adoption is claimed.
+
+**Evidence and validation.**
+`NASolve:branch-artifacts/willow/w484-measured-3t17-input/manifest.json`, SHA-256
+`cac5fba2f0ef9d31d52abeb80cbf7bb278bebeb2816804521fe6d2726aa7a9f7`,
+binds input roles, target/source site mapping, both native packets, all eight
+returns, complete comparisons, private runners and transparent ChimeraX 1.12
+exports. The private `w484_cold_check.py` passes **10,696** identity, source-image
+and native all-atom checks. A known whole-body relocation returns at numerical
+precision; a 0.05 Å displaced-atom control remains distinguishable. Original
+inputs retain their hashes. Chrome 158 checks both images, six local links and
+the 390-pixel layout offline; browser receipts supplement the frozen manifest.
+[Low-text comparison and editable figure](../../../ScienceCheckouts/Linden/2026-12-08-3t18-bridge/measured-fragment/index.html).
+Public runtime, schemas and dependencies are unchanged; generated science is
+excluded from Git. The focused roadmap checks cover documentation, not a new
+full-suite or general reconstruction qualification.
+
+**Next boundary.** Qualify a complete target-sequenced duplex on the measured
+arm shape through an existing sequence-aware builder, preserving the source gap,
+source images and every target pair/endpoint. Earlier source bases and the
+changed partner routing require actual chemical rebuilding and explicit
+mapping. A complete 3T17 triangle cannot simply be relabelled as 3T18.
+
+
+### W482–W483 ordinary receiving result (Rowan)
+
+The prospectively frozen zero, interior and terminal candidates each completed
+three matched ordinary macrocycles. Native Rwork/Rfree are 0.3325/0.3574,
+0.3454/0.3621 and 0.3229/0.3462. All returns share 1,908 working and 99 original
+test observations; native processing excludes working (17,10,1) in these rounds.
+The terminal work gain survives, but the common work-scale held-out comparison
+is inconclusive and local geometry worsens: covered NA-Val outside values are
+120/78/147 and screened internal short contacts 3/6/3. All 179 phosphate
+enclosures/orders and 558 sugar hands survive. No model is adopted.
+
+Source-bound readback under
+`NASolve:branch-artifacts/birch/2026-12-08-3t18-bend/`:
+`arm-paired-001/results.json` SHA-256
+`2ba61c0e563351f961370a944792af4d2ae9a8c37b84a9f6cd07e95bfc46bd77`;
+`arm-physical-001/results.json`
+`2ba09a3a551d376aa96204188fef17351a309c2c29a2bc378edcd5fa231d4b2f`.
+[Rowan's matched ordinary figure](../../../ScienceCheckouts/Rowan/2026-12-08_3t18-reference/arms.html).
+These observations do not choose the separate W484 measured-source input.

@@ -61,20 +61,23 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W482/W483 — two frozen original-register bend probes delivered.**
-Interior redistribution improves the squared work score with both terminal
-frames held. A separate terminal bend keeps all six crossovers exact and
-improves both work residuals, retaining all 179 phosphate enclosures and no
-screened short contacts. Backbone strain remains; Rowan owns the matched
-ordinary comparison against one shared zero, with no adoption yet. Terminal
-chord and pair-normal turns are explicitly separate descriptors.
-[Methods, source-bound candidates and figures](topostitch-periodic.md#w482w483--separate-interior-redistribution-from-terminal-turn).
+**W484 — measured 3T17 partial qualified for the 3T18 search comparison.**
+Twenty complete sequence-identical pairs,820atoms,transfer through an explicit
+source crystal image. Both measured and drawing controls return four verified
+work-only placements. Measured rank2 agrees with the existing placed rank3
+triangle at2.45Å over40sugars; this is shared-data agreement,not a solve.
+The source3.956Å gap and66missing physical sites remain; all six target
+crossovers lack an endpoint in this partial. No model adopted.
+[Methods, all ranks and transparent molecular figure](topostitch-periodic.md#w484--transfer-a-sequence-exact-measured-duplex-partial).
 
-**Next:** measured 8SJR/3T17 duplex provenance for 3T18, including the actual
-14/31/51→13/31/54 strand/site change and real nick. Qualify a sequence-correct
-conserved input before any bounded working-only MR comparison. No solved 8SJS
-coordinates used for construction. W480's fixed-flank and W481's local-step
-refusals remain preserved; no repeat or wider parameter sweep.
+**Next:** qualify a complete target-sequenced duplex on the measured arm through
+existing chemical construction, retaining the source images/gap and changed
+5/18/6 routing. No solved target coordinates or repeated bend sweep.
+
+**W482/W483 ordinary readback is separate:** the terminal candidate retains a
+native work gain, but increases local geometry outliers; common-scale held-out
+comparison is inconclusive. Rowan's matched zero/interior/terminal evidence is
+linked from the existing methods. All remain in REVIEW, with no adoption.
 
 **W475–W476 complete — both neighbouring phosphates can accommodate.**
 Two whole phosphate-group translations clear the oxygen probe's nine new
