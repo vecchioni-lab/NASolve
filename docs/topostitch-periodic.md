@@ -27128,3 +27128,167 @@ No full suite was repeated for this documentation/private read-only assay;
 last full-tested Willow remains W337/42a0d43f. Scientific arrays/models and
 native data remain excluded from Git; the public change is the methods, current
 handoff, descriptor, existing figure qualification and maintained roadmap.
+
+
+<a id="w475w476--make-room-for-both-crossover-phosphates"></a>
+## W475–W476 — make room for both crossover phosphates
+
+**8 December 2026; construction, one geometry-only recovery, and a separately
+owned ordinary follow-through.** The local W473 bridge closes the strand but
+puts G13 phosphorus outside its four named oxygens. Rowan's oxygen-only repair
+restores enclosure, exceeds the original cleanup cap at OP1 (2.046 Å), and adds
+nine short contacts against the other crossing backbone. W472 already releases
+both neighboring backbones; its wrong starting phosphate arrangement is the
+remaining distinction. W469's good enclosure belongs to a differently moved
+broad arm, so it is a chemical control, not replacement coordinates.
+
+**W475 construction.** Translate the two complete five-atom groups together:
+G12 O3′ plus G13 P/O5′/OP1/OP2, and C8 O3′ plus C9 P/O5′/OP1/OP2. These names
+refer to one actual physical junction; the existing source/image map propagates
+the two moves through the finite C3 orbit. Only ten ASU atoms change. Every
+other W473 atom stays exact, including all bases and the placed exterior.
+The six-variable SLSQP problem minimizes squared translations with fixed-normal
+separation halfspaces for relevant contacts initially within 8 Å. A 2.205 Å
+separation margin and 1.999 Å displacement reserve cover writing, not biological
+tolerances. The 2 Å radius is measured from W471 raw, never W473 or the new seed.
+The separate original rank-3 20 Å allowance is checked after construction.
+All 179 physical links, sugar signs and nearby crystal images are reread.
+No observations, maps, Free scores or deposited coordinates choose the move.
+
+Six arithmetic evaluations give translations **0.485 / 0.164 Å**. Both P atoms
+remain enclosed with the drawing reference's named oxygen signs; the nine new
+probe contacts clear. No new screened internal contact or external contact
+below 2.2 Å appears. The six inherited fixed-base contacts remain. Maximum
+original cleanup displacement is **1.99902 Å** in the written ASU and
+**1.99911 Å** after writing the full P1 cell. The original placement maximum is
+6.353 Å. The four attachments become strained:
+
+| Physical attachment | W473 | W475 construction | W476 written return |
+| --- | ---: | ---: | ---: |
+| G12 C3′–O3′ | 1.373 Å | 1.541 Å | 1.460 Å |
+| G13 O5′–C5′ | 1.418 Å | 1.553 Å | 1.435 Å |
+| C8 C3′–O3′ | 1.469 Å | 1.575 Å | 1.490 Å |
+| C9 O5′–C5′ | 1.517 Å | 1.576 Å | 1.563 Å |
+
+G12 C2′–C3′–O3′ rises from 119.36° to **137.28°**; C4′–C3′–O3′ falls from
+110.77° to 99.11°. The saved readback records all adjoining sugar/phosphate
+angles, not just the joining distance. Independent reconstruction passes
+**1,292 checks** and confirms W469's separate good-enclosure control.
+W475 is a within-cap, strained construction, not chemical acceptance.
+
+**W476 one native recovery.** Reuse the W472 full-periodic owner: two real
+seven-strand molecules, 7,584 atoms and **358 native physical links**, with both
+G54/G1 and N54/N1 declared 5′-OH nicks. The same 240 ASU backbone atoms become
+1,440 mobile P1 atoms. All bases/C1′ and the exterior stay held. Phenix
+**2.2.1-6174** executes one macrocycle with a **200-iteration budget**, no
+secondary-structure forcing, no NCS, no diffraction and no new chemistry recipe.
+The complete P1 model supplies neighboring strands; native periodic neighbor
+machinery is checked too. The current close periodic proxies touch held atoms,
+while the neighboring crossing backbones are present in the explicit P1 cell.
+
+The motion caps are **endpoint checks, not optimizer constraints**. Raw native,
+exact inverse-image projection and the written ASU are all checked against
+W471 and rank 3. The returned result **fails the original 2 Å allowance**:
+
+| State | Maximum from W471 | Full geometry target |
+| --- | ---: | ---: |
+| Written W475 full-cell input | 1.99911 Å | 72,277.4 |
+| Native return | 2.79025 Å | 39,348.5 |
+| Exact symmetry projection | 2.78888 Å | 39,338.5 |
+| Written ASU re-expanded | 2.78853 Å | 39,341.4 |
+
+Seven distinct ASU atoms (42 physical full-cell atoms) exceed the cleanup cap.
+The extra move from W475 is only 1.007 Å: resetting the radius there would
+incorrectly admit this return. W475 remains the last qualified starting
+construction; no unrecorded intermediate is claimed. No interpolation, clipping,
+cap enlargement, second trajectory or model selection follows.
+
+The refused return is still informative: all 179 written links are
+**1.593–1.650 Å**, both phosphate classes stay enclosed in all six physical
+copies with the original named signs, all 1,116 full-cell sugar signs survive,
+and no new screened close contacts appear. G12 C2′–C3′–O3′ improves to
+**124.34°**. Residual strain remains: C9 O5′–C5′ is 1.563 Å and the six G13
+O–P–O angles span **93.3–129.1°**. Enclosure is necessary context, not a full
+phosphate-geometry pass. Independent cold readback passes **24,036 checks**,
+including the incorrect-reanchoring counterexample, actual source frames,
+metadata, both named reference signs and the written coordinates. These are
+arithmetic/provenance checks, not independent experiments.
+
+**Separate ordinary follow-through — Rowan/Birch.** Before Free readback,
+Rowan receives the exact W475 model as `manual-006`, then runs `refine-018`
+with the same three-cycle registered recipe as the W473 `refine-012` control.
+Willow verifies the four owner receipts, source model, actual returned atoms,
+three-cycle parameters, observations/Free labels, restraints and unselected
+status without rerunning refinement. Both P atoms remain enclosed (minimum
+barycentric weights **+0.209 / +0.220**), both junctions are 1.6047/1.6048 Å,
+all 179 links span **1.579–1.643 Å**, all 558 sugar signs survive, and screened
+internal/external short contacts are zero. NA-Val exceptions are **54/2,136**,
+versus 61 for the earlier local registered return. Remaining costs include
+A9 O5′–C5′ **1.302 Å** and pair contacts **2.34–4.07 Å**.
+
+| Ordinary sibling | Rwork | Rfree |
+| --- | ---: | ---: |
+| Joint construction → refine-018 | 0.4073 | 0.3847 |
+| Earlier local bridge → refine-012 | 0.4032 | 0.3799 |
+| Gapped control | 0.3812 | 0.3280 |
+
+On the 1,908 common work / 99 original test observations, the paired
+single-work-scale held-out residual difference versus refine-012 is +0.0038,
+with conditional 95% band −0.0069 to +0.0135. This small difference does not
+select a model. The gapped control still has better fit; placement/bend and
+other chemistry remain unresolved. Ordinary refinement uses its own matched
+recipe: **its optimization does not impose W476's construction cap**. It does
+not convert the W476 refusal into a pass.
+
+**Retained evidence and reproducibility.** Local manifests:
+
+- `NASolve:branch-artifacts/willow/w475-joint-phosphate-construction/manifest.json`,
+  SHA-256 `af2c8d1d6b4a2981ef9c31a5409f48977fefa3ba5dc31adfd3355683241918f4`.
+- `NASolve:branch-artifacts/willow/w476-joint-periodic-recovery/manifest.json`,
+  SHA-256 `bb5eb96be8563de7390c0ba9438447ea3cb5ae11c2341bee6d1a683aa9003eb3`.
+- The W476 `ordinary-followthrough.json` binds Rowan's four receipts, original
+  seed and actual native return; the ordinary lineage remains Rowan's owner.
+
+The 65 retained artifact/method entries total 21.73 MB. Exact seed SHA-256
+`c00f1e8cd9391e8f3ea8a62da2859c04380820e4bec66c859cd80cc9142b0abf`;
+refused written return `8f6526c913c039ab7b70f74158ef2e60553051132ce64343c79fe4859b5ea9d5`.
+Private runners live under the everyday anchor's
+`branch-artifacts/willow/runners/`. Execute with the retained Phenix interpreter,
+`PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1`:
+`w475_joint_tetrahedra.py`, `w475_cold_check.py`, `w476_prepare.py`,
+`w476_native.py NASOLVE_ANCHOR`, `w476_readback.py`, `w476_cold_check.py`, then
+`w476_ordinary_readback.py` for the owner receipt. Scientific output directories
+are immutable and existing-output refusals are intentional; this is private
+fixed-context evidence, not a newly installed or relocated workflow.
+
+The first cold caller supplied NumPy scalars to the existing strict Cartesian
+interface; explicit Python floats resolve that caller error without changing
+inputs or the guard. A report interpreter lacked Pillow; the retained Phenix
+interpreter renders the report. Initial display fragments used physical-image
+order rather than strand order; the final display sorts physical residues and
+checks the two actual inter-residue bonds. No scientific coordinates change.
+These errors and corrected checks remain in the logs/figure receipt.
+
+The illustrated handoff is
+`ScienceCheckouts:Linden/2026-12-08-3t18-bridge/phosphates/index.html`: transparent
+ChimeraX 1.12 exports, one actual frame/camera, editable HTML, camera/coordinate
+recipe and exact model downloads. Wire tetrahedra connect actual oxygens, not
+density. Offline Chrome 158 loads all images and ten local links without errors
+or 390-pixel overflow. The chemistry-only figures and separate ordinary result
+are labelled explicitly.
+
+No public runtime, artifact schema, dependency, selection or migration changes.
+Scientific data, coordinates, private runners and figures stay out of Git.
+S04/S05/S06 remain partial. The next useful question concerns supported placement
+and residual local chemistry, using the retained ordinary siblings and existing
+bounded motion owners; no repeated cap/weight sweep or automatic wider mask is
+queued. Rowan owns the reciprocal-space and ordinary comparison.
+
+W475–W476 documentation validation: `PYTHONDONTWRITEBYTECODE=1 python3
+scripts/audit_topostitch_roadmap.py --write` synchronizes all 16 jobs;
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src NASOLVE_ANCHOR/.venv/bin/python -m pytest
+-q -p no:cacheprovider tests/test_topostitch_roadmap.py` passes **8 tests in
+0.10 s**; `git diff --check` passes. All 65 retained artifact/method hashes replay.
+No full suite was repeated for documentation/private experiments. The last full
+Willow source qualification remains W337/42a0d43f; the separate combined
+Birch/Willow/Cedar rehearsal remains W416's recorded evidence, not a new run.

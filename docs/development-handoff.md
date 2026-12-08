@@ -61,6 +61,21 @@ additional current queues.
 
 ## Next bounded checkpoint
 
+**W475–W476 complete — both neighbouring phosphates can accommodate.**
+Two whole phosphate-group translations clear the oxygen probe's nine new
+clashes inside the original 2 Å allowance, keeping the placed exterior fixed.
+A single full-periodic geometry cycle retains both enclosures and improves
+attachments, but reaches 2.79 Å from W471: refused, with no cap reset or
+interpolation. W475 remains the within-cap strained construction.
+Rowan's separate matched ordinary refinement from W475 preserves both
+phosphate enclosures, all 179 links and sugar hands, clears the short contacts
+and leaves 54/2,136 local geometry exceptions. Rwork/Rfree 0.4073/0.3847 is close
+to the previous local sibling (0.4032/0.3799), with residual sugar/pair strain;
+the gapped control still fits better. No model is selected. Native jobs are
+parked; choose the next placement/local-chemistry question from these saved
+states rather than repeating the cap or weight sweep.
+[Methods, refusals and illustrated handoff](topostitch-periodic.md#w475w476--make-room-for-both-crossover-phosphates).
+
 **W474 complete — existing ranked fragments do not establish added coverage.**
 One global P6₃ operation/lattice/polar-c shift per whole moving body compares all
 96 cross-family rank pairs. The closest full/short duplex pair differs by

@@ -2372,6 +2372,17 @@ remains unresolved; no model is selected
 and candidate generation stays parked.
 [Local methods and illustration](topostitch-periodic.md#w470w473--retain-the-placed-arm-with-a-smaller-local-bridge).
 
+**Joint phosphate follow-through W475–W476:** move both complete neighbouring
+phosphate groups instead of inserting named oxygens into an occupied backbone.
+One source-bound construction clears the nine new contacts within the original
+allowance. One periodic geometry cycle smooths attachments but exceeds that
+allowance and remains refused. From the within-cap construction, Rowan's matched
+ordinary refinement preserves both enclosures and all links, while residual
+sugar/pair strain and poorer fit than the gapped control remain. This is useful
+local chemical recovery, not accepted placement or automatic cap expansion.
+[Construction, ordinary comparison and same-frame figures](topostitch-periodic.md#w475w476--make-room-for-both-crossover-phosphates).
+
+
 
 
 

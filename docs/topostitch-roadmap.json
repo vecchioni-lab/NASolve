@@ -309,7 +309,8 @@
         "W452 adds optional fixed-width interior enumeration with explicit movable/fixed pairs, preserving route/protection boundaries. Three real alternatives pass the existing installed preview and inherited caps; no automatic density choice.",
         "W453 receives all three installed located proposals plus the unchanged parent on one frozen full work scale. Raw alternatives score slightly worse; none is selected or rejected before matched recovery.",
         "W454\u2013W457 severe ideal31\u21923T18 pilot retains a30deg bend and work gain after matched fixed-base backbone recovery, but retrospective crystal-frame readback refuses the tested labelled placement; no scientific milestone closure.",
-        "W462\u2013W463 demonstrate terminal reach with held junctions, then retain all five bend fractions and show why neighbour packing and base orientation must enter receiving before isolated recovery."
+        "W462–W463 demonstrate terminal reach with held junctions, then retain all five bend fractions and show why neighbour packing and base orientation must enter receiving before isolated recovery.",
+        "W475-W476 preserve a within-cap two-phosphate construction and one over-cap native recovery. The separate matched ordinary return retains enclosures/all179 links and improves local exceptions, without resolving placement or all sugar/pair geometry."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -318,7 +319,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "Retain matched local/broad/gapped siblings. G13 four-oxygen enclosure still fails despite recovered link lengths; placement/bend and chemical acceptance remain unresolved. W474 finds no supported complementary fragment among overlapping ranked returns; no additional Willow fit queued. Rowan owns the separate pre-bent search, Hazel the centroid/junction variant.",
+      "next_action": "W475 within-cap joint construction survives matched ordinary refinement with both phosphates enclosed; W476 geometry return remains refused at2.79A from the original2A origin. Retain all siblings. Placement/bend and residual local chemistry remain unresolved; use source-bound work/map evidence and existing constrained-motion owners for the next declared question, without a repeated cap/weight sweep. Rowan owns ordinary comparisons.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -545,14 +546,16 @@
         "E_3T18_SAFEGUARDED_PATH",
         "E_3T18_BEND_LOCATION_DESCRIPTOR",
         "E_3T18_PLACED_PERIODIC_BRIDGE",
-        "E_3T18_LOCAL_BOUNDED_BRIDGE"
+        "E_3T18_LOCAL_BOUNDED_BRIDGE",
+        "E_3T18_JOINT_PHOSPHATE_CONSTRUCTION",
+        "E_3T18_JOINT_PHOSPHATE_RECOVERY"
       ],
       "last_audit": {
         "date": "2026-12-08",
-        "human_update": 473,
-        "code_commit": "08d9ce0ff04fdd700c7c8f7763f55d995505e39c",
+        "human_update": 476,
+        "code_commit": "3ca7ff36ba4326b9fa4f851eccce4a2ddaf426e3",
         "reviewer": "Linden",
-        "scope": "Local bounded partial delivered; full-return cap refusal and chemical costs retained. Ordinary comparison pending."
+        "scope": "Two phosphate groups accommodate; geometry recovery exceeds original cap. Separate ordinary return preserves enclosure with residual strain and unresolved fit. No adoption."
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -784,7 +787,8 @@
         "W312 matched five/six-atom geometry trials shorten D7/C8 O3-P to1.6101/1.6098 Angstrom but both reach50 iterations without convergence and leave epsilon near its periodic maximum. Six sugar hands/fixed atoms/other junction survive; one existing OP2-image-C2-prime contact worsens. Native term read confirms retained-force opposition, not missing epsilon force.",
         "W313 binds existing19-atom coupled-sugar scope to actual W304 D7/C8 source:23 bonds,4 fixed boundaries,6 sugar hands,20 held base atoms,6 held outer-phosphate atoms and6 C1-dependent planes.36 scope/10 cold checks; no movement/admission. Prior B1/B7 scope not inherited.",
         "W314 qualifies all57 derivatives of the actual19-atom D7/C8 mask with both registered groups. Worst errors7.800e-5/7.447e-7 pass; selected raw/corrected gradient difference22.09996 at D7 C1-prime shows plane correction is necessary.236 full calls, source/packing restored;20 cold checks. No motion.",
-        "W315 completes one19-atom coupled-sugar trial: bond1.60677 Angstrom, max motion0.46310 Angstrom, six hands/fixed bases/other seam preserved.50-iteration cap, no convergence; epsilon circular error improves0.03049 degrees, failing predeclared35-degree progress. Five directed contacts newly positive; no scientific acceptance.25 cold science checks plus manifest repair, three-model/eight-control ChimeraX check."
+        "W315 completes one19-atom coupled-sugar trial: bond1.60677 Angstrom, max motion0.46310 Angstrom, six hands/fixed bases/other seam preserved.50-iteration cap, no convergence; epsilon circular error improves0.03049 degrees, failing predeclared35-degree progress. Five directed contacts newly positive; no scientific acceptance.25 cold science checks plus manifest repair, three-model/eight-control ChimeraX check.",
+        "W475-W476 preserve a within-cap two-phosphate construction and one over-cap native recovery. The separate matched ordinary return retains enclosures/all179 links and improves local exceptions, without resolving placement or all sugar/pair geometry."
       ],
       "acceptance": [
         "Audit and, where qualified, relax all affected backbone/sugar geometry, chirality, stacking, planes and periodic clashes; retain unchanged/protected regions and intended contacts.",
@@ -792,7 +796,7 @@
         "For advertised explicit sticky-end enforcement modes, qualify exact-image contact geometry and native/additive coverage; independently validate any plane-only mismatch recipe without inventing canonical H-bonds, stacking or covalent closure.",
         "Follow the S04 refinement_handoff_plan: temporary strained pairing/backbone geometry can be a usable construction result. Check technical entry and preserve the imposed bend with explicit anchors, then assess geometry and diffraction after a bounded existing NASolve/Phenix recovery. No guaranteed rescue, silent scientific promotion or weakening of hard source/chemistry guards."
       ],
-      "next_action": "Pause D7/C8 fits. Distinguish starting conformer versus torsion-target suitability with spatial density and independently justified same-chemistry/pucker context; saved point samples do not select a direction. W318 qualifies the installed Cedar/Willow composition and W319 exposes the verified-child caller; W316 lifecycle evidence remains retained. W304 already includes fixed-map spatial contours, so another equivalent rendering is not new discriminating evidence. W317 actual-browser review remains unqualified after its protocol-policy refusal. W320 metal-parent admission is a separate handoff, not a substitute for this conformer/target gate.",
+      "next_action": "W475 within-cap joint construction survives matched ordinary refinement with both phosphates enclosed; W476 geometry return remains refused at2.79A from the original2A origin. Retain all siblings. Placement/bend and residual local chemistry remain unresolved; use source-bound work/map evidence and existing constrained-motion owners for the next declared question, without a repeated cap/weight sweep. Rowan owns ordinary comparisons.",
       "evidence": [
         "E_NATIVE_8D93",
         "E_TIGHTER_NATIVE",
@@ -954,14 +958,16 @@
         "E_D7_C8_COUPLED_DERIVATIVES",
         "E_D7_C8_COUPLED_MOVEMENT",
         "E_REFERENCE_GUIDED_REFINEMENT_READINESS",
-        "E_ANCHORED_PAIR_REFINEMENT_HANDOFF"
+        "E_ANCHORED_PAIR_REFINEMENT_HANDOFF",
+        "E_3T18_JOINT_PHOSPHATE_CONSTRUCTION",
+        "E_3T18_JOINT_PHOSPHATE_RECOVERY"
       ],
       "last_audit": {
-        "date": "2026-11-27",
-        "code_commit": "29fded465e95878677670be15d3c8f4999224854",
+        "date": "2026-12-08",
+        "human_update": 476,
+        "code_commit": "3ca7ff36ba4326b9fa4f851eccce4a2ddaf426e3",
         "reviewer": "Linden",
-        "human_update": 315,
-        "scope": "W315 coupled-sugar motion complete but progress criterion failed; no convergence or scientific closure"
+        "scope": "Two phosphate groups accommodate; geometry recovery exceeds original cap. Separate ordinary return preserves enclosure with residual strain and unresolved fit. No adoption."
       }
     },
     {
@@ -1074,7 +1080,8 @@
         "W449 holds every atom fixed and fits only native overall scaling:11/14phosphate signs change. This establishes conditioning as a necessary map-context check for the present model, without selecting a bend or calibrating a trigger.",
         "W450 compares both saved recovery siblings under the same frozen source tensor and scalar. Both molecular gains persist, but their return scores are nearly tied; this does not select a bend profile.",
         "W454\u2013W457 severe ideal31\u21923T18 pilot retains a30deg bend and work gain after matched fixed-base backbone recovery, but retrospective crystal-frame readback refuses the tested labelled placement; no scientific milestone closure.",
-        "W462\u2013W463 demonstrate terminal reach with held junctions, then retain all five bend fractions and show why neighbour packing and base orientation must enter receiving before isolated recovery."
+        "W462–W463 demonstrate terminal reach with held junctions, then retain all five bend fractions and show why neighbour packing and base orientation must enter receiving before isolated recovery.",
+        "W475-W476 preserve a within-cap two-phosphate construction and one over-cap native recovery. The separate matched ordinary return retains enclosures/all179 links and improves local exceptions, without resolving placement or all sugar/pair geometry."
       ],
       "acceptance": [
         "Use identical observations, Free-R flags, phase policy, refinement budget and unrelated restraints for candidate and no-repair siblings; report contacts, geometry, maps, Rwork/Rfree and tradeoffs.",
@@ -1087,7 +1094,7 @@
         "Follow the S04 refinement_handoff_plan: temporary strained pairing/backbone geometry can be a usable construction result. Check technical entry and preserve the imposed bend with explicit anchors, then assess geometry and diffraction after a bounded existing NASolve/Phenix recovery. No guaranteed rescue, silent scientific promotion or weakening of hard source/chemistry guards.",
         "For inferred routes, bind density to actual model/data/frame and distinguish work-only adaptive evidence from display maps containing test observations. Compare matched recovered siblings; low R alone cannot accept lost atoms, wrong sequence or unsupported connectivity."
       ],
-      "next_action": "Retain matched local/broad/gapped siblings. G13 four-oxygen enclosure still fails despite recovered link lengths; placement/bend and chemical acceptance remain unresolved. W474 finds no supported complementary fragment among overlapping ranked returns; no additional Willow fit queued. Rowan owns the separate pre-bent search, Hazel the centroid/junction variant.",
+      "next_action": "W475 within-cap joint construction survives matched ordinary refinement with both phosphates enclosed; W476 geometry return remains refused at2.79A from the original2A origin. Retain all siblings. Placement/bend and residual local chemistry remain unresolved; use source-bound work/map evidence and existing constrained-motion owners for the next declared question, without a repeated cap/weight sweep. Rowan owns ordinary comparisons.",
       "evidence": [
         "E_MR_LOCAL",
         "E_PUBLIC_REFERENCE",
@@ -1252,14 +1259,16 @@
         "E_3T18_TERMINAL_REACH_PACKING",
         "E_3T18_BEND_LOCATION_DESCRIPTOR",
         "E_3T18_PLACED_PERIODIC_BRIDGE",
-        "E_3T18_LOCAL_BOUNDED_BRIDGE"
+        "E_3T18_LOCAL_BOUNDED_BRIDGE",
+        "E_3T18_JOINT_PHOSPHATE_CONSTRUCTION",
+        "E_3T18_JOINT_PHOSPHATE_RECOVERY"
       ],
       "last_audit": {
         "date": "2026-12-08",
-        "human_update": 473,
-        "code_commit": "08d9ce0ff04fdd700c7c8f7763f55d995505e39c",
+        "human_update": 476,
+        "code_commit": "3ca7ff36ba4326b9fa4f851eccce4a2ddaf426e3",
         "reviewer": "Linden",
-        "scope": "Local bounded partial delivered; full-return cap refusal and chemical costs retained. Ordinary comparison pending."
+        "scope": "Two phosphate groups accommodate; geometry recovery exceeds original cap. Separate ordinary return preserves enclosure with residual strain and unresolved fit. No adoption."
       }
     },
     {
@@ -17015,6 +17024,38 @@
           "sha256": "8690ccf6c584b591d71e1218e9d7e242d314f33792c4966b91d39a6087153040"
         }
       ]
+    },
+    "E_3T18_JOINT_PHOSPHATE_CONSTRUCTION": {
+      "kind": "Joint named-phosphate construction",
+      "date": "2026-12-08",
+      "human_update": 475,
+      "code_commit": "3ca7ff36ba4326b9fa4f851eccce4a2ddaf426e3",
+      "reference": "docs/topostitch-periodic.md#w475w476--make-room-for-both-crossover-phosphates",
+      "result": "Two translations0.485/0.164A clear nine probe clashes, preserve both enclosures/named signs, all sugar hands and exterior; original cleanup max1.99902A.1292 independent checks.",
+      "limitation": "Four attachments remain1.54-1.58A; donor sugar angle137.28deg. Within-cap strained seed, not chemical acceptance. No observations/Free/deposit.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w475-joint-phosphate-construction/manifest.json",
+          "sha256": "af2c8d1d6b4a2981ef9c31a5409f48977fefa3ba5dc31adfd3355683241918f4"
+        }
+      ]
+    },
+    "E_3T18_JOINT_PHOSPHATE_RECOVERY": {
+      "kind": "One periodic recovery and separate ordinary readback",
+      "date": "2026-12-08",
+      "human_update": 476,
+      "code_commit": "3ca7ff36ba4326b9fa4f851eccce4a2ddaf426e3",
+      "reference": "docs/topostitch-periodic.md#w475w476--make-room-for-both-crossover-phosphates",
+      "result": "Geometry cycle retains both enclosures, links1.593-1.650A and no new contacts, but reaches2.790A from original W471; refused.24036 cold checks. Separate W475 ordinary refine018 retains enclosures/all179 links and54/2136 exceptions; Rwork/Rfree.4073/.3847.",
+      "limitation": "Caps checked at endpoints, not enforced by native optimizer; no clipping/reset or new mask. Ordinary follow-through uses its own recipe and leaves compressed sugar attachment/pair strain; gapped control fits better. No model selected.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w476-joint-periodic-recovery/manifest.json",
+          "sha256": "bb5eb96be8563de7390c0ba9438447ea3cb5ae11c2341bee6d1a683aa9003eb3"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -17269,16 +17310,23 @@
               "sha256": "dbe7181929028c01626149420f86f53667237b6498579697046e12a15dd9ecc2"
             }
           ],
-          "next": "Matched ordinary comparison received; preserve all siblings and decide the next scientific scope without promoting a model.",
+          "next": "W475 within-cap joint construction survives matched ordinary refinement with both phosphates enclosed; W476 geometry return remains refused at2.79A from the original2A origin. Retain all siblings. Placement/bend and residual local chemistry remain unresolved; use source-bound work/map evidence and existing constrained-motion owners for the next declared question, without a repeated cap/weight sweep. Rowan owns ordinary comparisons.",
           "acceptance": "Matched ordinary repaired/unbridged siblings with identical observations, original Free-R, chemistry/restraints and relaxation opportunity; actual refined Rwork/Rfree response, local geometry and density support. Preserve failures.",
           "dependency": "Work-only Phaser output is not a full ordinary parent. Bind original observations/Free-R, physical strand/image/nick authority and ordinary lineage first.",
           "reference_use": "6.31 A deposited model is retrospective; W466 midpoint peaks alone cannot choose a hinge.",
           "evidence": "E_3T18_PLACED_PERIODIC_BRIDGE",
           "local_alternative": {
-            "status": "ORDINARY_REFINEMENT_RECOVERS_GEOMETRY_PLACEMENT_UNRESOLVED",
+            "status": "LINKS_RECOVERED_G13_ENCLOSURE_FAILED",
             "evidence": "E_3T18_LOCAL_BOUNDED_BRIDGE",
             "reference": "docs/topostitch-periodic.md#w470w473--retain-the-placed-arm-with-a-smaller-local-bridge",
-            "next": "Parked after owner receipt. A one-junction fallback or different density-supported bend needs a new bounded question."
+            "next": "Parked after owner receipt. A one-junction fallback or different density-supported bend needs a new bounded question.",
+            "joint_phosphate_followthrough": {
+              "human_update": 476,
+              "evidence": "E_3T18_JOINT_PHOSPHATE_RECOVERY",
+              "reference": "docs/topostitch-periodic.md#w475w476--make-room-for-both-crossover-phosphates",
+              "status": "ENCLOSURE_SURVIVES_ORDINARY_RESIDUAL_CHEMISTRY_AND_PLACEMENT_UNRESOLVED",
+              "next": "W475 within-cap joint construction survives matched ordinary refinement with both phosphates enclosed; W476 geometry return remains refused at2.79A from the original2A origin. Retain all siblings. Placement/bend and residual local chemistry remain unresolved; use source-bound work/map evidence and existing constrained-motion owners for the next declared question, without a repeated cap/weight sweep. Rowan owns ordinary comparisons."
+            }
           }
         }
       }
@@ -17525,8 +17573,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 474,
-    "next": 475,
+    "current": 476,
+    "next": 477,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -20180,6 +20228,18 @@
         "title": "Compare shared physical fragments without counting a recut twice",
         "state": "RECORDED",
         "code_commit": "d165679ec6635852496d3998e67a0042a267b3c5"
+      },
+      {
+        "number": 475,
+        "title": "Accommodate two complete neighbouring phosphate groups",
+        "state": "RECORDED",
+        "code_commit": "3ca7ff36ba4326b9fa4f851eccce4a2ddaf426e3"
+      },
+      {
+        "number": 476,
+        "title": "Retain joint recovery and its original-cap refusal",
+        "state": "RECORDED",
+        "code_commit": "3ca7ff36ba4326b9fa4f851eccce4a2ddaf426e3"
       }
     ]
   },

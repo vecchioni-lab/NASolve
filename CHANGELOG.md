@@ -8,6 +8,13 @@ repository history.
 
 ## [Unreleased]
 
+- Willow records joint accommodation of two crossover phosphates, retaining the
+  bounded construction and a geometry-recovery refusal under the original motion
+  allowance. Matched ordinary refinement preserves enclosure and improves local
+  geometry with unresolved placement and residual strain. Source-bound receipts,
+  controls and transparent molecular figures accompany the maintained handoff;
+  runtime, schemas and model selection are unchanged.
+
 - Willow records a common-crystal-frame comparison of retained DNA fragments,
   distinguishing shared-register agreement, written sites and full physical-orbit
   coverage. Positive, precision-negative and zero-extra-coverage controls remain
