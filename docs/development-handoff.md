@@ -61,20 +61,19 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W477–W479 complete — complementary fragments still return an open assembly.**
-The original short X plus its orbit-disjoint ten-pair core represent 156 of 186
-physical sites without double counting. Their one unique joint placement has
-TFZ-equivalent 8.3 / LLG 97, but twelve continuations span 20.8–48.7 Å in the best
-tested common orbit, with substantial short contacts. Four native executions
-return identical atom records. Requested input order, first native attempt and
-later permutations are now recorded separately: even both explicit native
-switches off do not establish exclusive order in this FAST run.
-The original installed chain-renaming refusal remains intact; private complete
-identity mapping supports the measured readback. Rowan owns general PreMR mapping
-and order-policy integration. No new model is selected or refined; native jobs
-are parked. Continue from the retained placed/bent siblings with a new work/density
-or chemistry question, not a repeat of these settings.
-[Methods, exact controls and transparent illustration](topostitch-periodic.md#w477w479--place-complementary-fragments-in-one-search).
+**W480 complete — fixed flanks do not resolve the experimental core.**
+The native known-partial control holds all 527 flank atoms, after one exact
+whole-return crystal-image conversion, and recovers a synthetic 18-pair core
+to 0.08 Å RMS. Two matched work-data searches each write four alternatives;
+none satisfies the declared route (worst required join 71–79 Å), despite
+improved working-amplitude agreement. Native atomic B output differs from the
+input, so coordinate preservation and normalized scattering are reported
+separately. All ranks, equality refusals and source controls remain retained.
+No core is adopted, no ordinary refinement is repeated, and native jobs are
+parked. Next: a source-bound local paired-step/taper experiment from the corrected
+refine-018 bridge, keeping supported distal/central duplexes fixed. Rowan owns
+literal rethreading and whole-rod screw controls; Hazel owns map-direction checks.
+[Methods, limits and transparent comparison](topostitch-periodic.md#w480--hold-the-flanks-and-search-the-core).
 
 **W475–W476 complete — both neighbouring phosphates can accommodate.**
 Two whole phosphate-group translations clear the oxygen probe's nine new

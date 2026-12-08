@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- Willow records a fixed-flank core-placement control with an exact crystal-frame
+  witness, retained output B-factor limitation, all experimental alternatives and
+  a transparent molecular comparison. Improved working-data agreement does not
+  establish physical closure. No runtime/schema or model-selection change.
+
 - Willow records a joint MR search of complementary DNA fragments, preserving
   distinct physical coverage, the disconnected return, a native chain-renaming
   refusal and the difference between requested and actual search order. Exact

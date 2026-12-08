@@ -2395,6 +2395,14 @@ a private source-bound map explains Phaser's renamed core. General PreMR mapping
 and order-policy integration remain Rowan's work; no supported assembly or new
 bend is claimed. [Methods and molecular report](topostitch-periodic.md#w477w479--place-complementary-fragments-in-one-search).
 
+**Known-partial follow-through W480:** hold the work-oriented flanks and search
+one pose-erased 18-pair core. A noiseless control verifies coordinates and recovers
+the core; all eight written experimental alternatives remain disconnected under
+the physical strand ledger. Literal output B preservation fails and remains a
+separate limitation. This does not authorize filling or a new junction anchor.
+[Exact controls and fixed-frame figures](topostitch-periodic.md#w480--hold-the-flanks-and-search-the-core).
+
+
 Junctions are hard boundaries for automatic extension and topology changes.
 Initially hold junction coordinates fixed. A later explicit hinge capability
 may allow coordinated arm bending without changing strand routing or tearing

@@ -27412,3 +27412,106 @@ scripts/audit_topostitch_roadmap.py --write` synchronizes all 16 jobs;
 -q -p no:cacheprovider tests/test_topostitch_roadmap.py` passes **8 tests in
 0.09 s**; `git diff --check` passes. All 121 artifact/method hashes are retained.
 No full suite was repeated for documentation and private native controls.
+
+
+## W480 — hold the flanks and search the core
+
+**Purpose and result.** Test an existing work-oriented partial triangle as a
+fixed background for placing its missing core. This differs from W477–W479,
+which searched both bodies. The known-partial route works on noiseless data:
+all 527 flank atoms remain fixed after exact crystal-frame restoration, and the
+738-atom core returns to 0.07755 Å RMS from its known source position. On actual
+working amplitudes, neither the aligned nor the +30-degree flank hypothesis
+produces a connected written core. Their eight alternatives have 71.0–79.1 Å
+worst required joins even after the retained exact image choices. No model is
+selected and no ordinary refinement is run.
+
+**Method.** Use the pinned Birch `core-omit-001` 26-nucleotide flanks and the
+same original drawing-derived B8–25/G30–13 core, erased by centring before
+search. All 738 core identities match both source core shapes by one proper
+rigid transform within 0.00083 Å. Preserve the 62-nucleotide ASU composition,
+1,909 working amplitudes and all 143 excluded original test-bin indices. The
+seven-strand, 186-site graph still owns 179 physical links and the G54/G1 nick.
+Native `mr_ndim` explicitly fixes flank rotation, translation and relative B
+offset; only `core` appears in the search list. Phenix 2.2.1-6174 / Phaser 2.9.0,
+one CPU, four written final ranks and 900 seconds per arm; the synthetic and two
+experimental calls all complete. The noiseless control uses direct it1992
+factors of the exact source geometry on the same work HKLs, not measured test
+amplitudes. No deposited coordinates enter any choice.
+
+**Frame and scattering are separate.** Raw XYZ equality fails because Phaser
+re-expresses the entire output into a crystallographically equivalent image.
+The exact inverse P6₃ operation is applied once to all 1,265 returned atoms,
+without an arbitrary fit or adjusted polar origin. Every flank atom agrees
+within 0.00069 Å; native FIXR/FIXT/FIXB flags and zero flank offset persist.
+Unique complete chain signatures bind native renaming. The native-cell float
+values own this frame witness; the physical-edge readback explicitly uses the
+original printed cell convention. The independent reader keeps them distinct.
+
+Literal atomic B preservation fails. Both inputs use B = 335.25 Å², but the
+written flank B becomes 271.52 in the synthetic run and 271.07 in both real
+runs; the core has independently returned offsets/output B. Phaser ensemble-mean
+normalization is described in [McCoy, sections 6.2.6 and 6.3.4](https://api.repository.cam.ac.uk/server/api/core/bitstreams/953685bf-b669-4f39-87a1-207002ed4b2b/content).
+This source does not establish the exact installed writer formula or reconstruct
+the native background factors. The separately frozen conditional-placement
+scope preserves that limitation, the original B20 file, an unrun mixed-B
+preparation, and both original equality refusals. It is not a fixed-Fcalc or
+fixed-phase continuation. Derived common-scattering copies restore input
+B335.25/Q1 through complete identities while retaining their returned XYZ.
+
+**Chemical and work readback.** One original finite C3 generator anchors the
+flanks. For each exact space-group operation and each cyclic core assignment,
+reciprocal-row interval bounds exhaust integer translations able to improve the
+seed maximum over six flank/core boundaries and three variable core crossovers.
+The same image applies to the whole core. All 179 edges, the real nick, and
+nearby full-molecule lattice images are inspected; no extra coverage is counted.
+Unchanged source controls have approximately 1.61 Å maximum links. A displaced
+core fails; synthetic rank 1 has a 1.76 Å maximum and no screened collision.
+The two experimental rank-1 scores are TFZ 8.86/8.90, LLG 74/77, but both have
+a 74.2 Å largest required join. Short internal contacts vary by rank. The
+descriptive 2.2 Å screen is not a MolProbity clashscore.
+
+At the original aligned-parent four shell scales, common-B rank-1 residuals
+improve 0.56069→0.54823 (aligned) and 0.66716→0.56118 (+30 degrees). Every
+1,909 work row was used by the new searches, including the 377 former companion
+rows: these are search readbacks, not independent validation or refined R values.
+The native records retain 70/13/10 solutions (synthetic/aligned/control), four
+written in each. Unwritten ranks do not inherit a written-model geometry claim.
+Reversing pair-centre order alone does not repair the labelled discrepancy.
+
+**Evidence and delivery.**
+
+- `NASolve:branch-artifacts/willow/w480-fixed-flank-search/manifest.json`,
+  SHA-256 `ab691cdeabd7b8b1a26f290c7265f4f74a1e57890e40b49b256d54df8e619bd8` (159 retained files, including unsuccessful preparation and
+  original/corrected inspection reads; scientific data excluded from Git).
+- Primary `prepared-003/plan.json` and `position-only-plan.json`; native
+  `synthetic-control/`, `aligned/`, `azimuth-control/`; `geometry-002/`,
+  `common-scattering/`, `cold-readback.json` and the source-bound `checkout/`.
+- [Transparent same-camera molecular page](../../../ScienceCheckouts/Linden/2026-12-08-3t18-bridge/fixed-flanks/index.html),
+  with editable HTML, measurements and derived ASU downloads. Actual ChimeraX
+  1.12 exports: soft lighting, silhouettes, thin rings, transparent background;
+  automatic missing-structure dashes hidden so declared routes remain explicit.
+
+Private runners live under `NASolve:branch-artifacts/willow/runners/w480_*`.
+Preparation/native calls use the exact Phenix Python; the source-bound identity
+reader uses the retained Birch interpreter. Complete executions:
+`w480_launch.py synthetic-control`, then the separately qualified
+`w480_launch.py aligned` / `azimuth-control`; `w480_frame.py` reads each arm.
+`w480_geometry.py`, `w480_work_readback.py`, and `w480_cold.py` qualify the
+written outputs. The independent readback passes **250,661 scalar checks**.
+Offline Chrome 158 verifies all seven links, three images and the 390-pixel
+layout without script errors or page overflow. The local archive is source-bound;
+no relocated public/native replay or new supported API is claimed.
+
+**Pipeline boundary.** S04/S05/S06 and B06 remain partial. Resume the local
+paired-step/taper question on a retained chemically qualified bridge, with
+distal/central anchors and work-only selection. No additional X or global
+screw panel is implied. Rowan owns ordinary diffraction and upstream search
+integration; Hazel owns the independent map-direction check. Public runtime,
+schemas, dependencies, migration and selection are unchanged. Last full Willow
+qualification remains W337/42a0d43f; W416's combined rehearsal is separate.
+
+W480 validation: roadmap audit/write passes all 16 jobs; `PYTHONDONTWRITEBYTECODE=1
+PYTHONPATH=src NASolve/.venv/bin/python -m pytest -q -p no:cacheprovider
+tests/test_topostitch_roadmap.py` passes **8 tests in 0.09 s**; `git diff --check`
+passes. No full suite repeated for private native experiments and documentation.

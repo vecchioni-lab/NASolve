@@ -309,9 +309,10 @@
         "W452 adds optional fixed-width interior enumeration with explicit movable/fixed pairs, preserving route/protection boundaries. Three real alternatives pass the existing installed preview and inherited caps; no automatic density choice.",
         "W453 receives all three installed located proposals plus the unchanged parent on one frozen full work scale. Raw alternatives score slightly worse; none is selected or rejected before matched recovery.",
         "W454\u2013W457 severe ideal31\u21923T18 pilot retains a30deg bend and work gain after matched fixed-base backbone recovery, but retrospective crystal-frame readback refuses the tested labelled placement; no scientific milestone closure.",
-        "W462–W463 demonstrate terminal reach with held junctions, then retain all five bend fractions and show why neighbour packing and base orientation must enter receiving before isolated recovery.",
+        "W462\u2013W463 demonstrate terminal reach with held junctions, then retain all five bend fractions and show why neighbour packing and base orientation must enter receiving before isolated recovery.",
         "W475-W476 preserve a within-cap two-phosphate construction and one over-cap native recovery. The separate matched ordinary return retains enclosures/all179 links and improves local exceptions, without resolving placement or all sugar/pair geometry.",
-        "W477-W479 qualify complementary physical coverage and preserve a disconnected joint MR return, installed chain-label refusal and native search-order boundary; no new assembly or bend accepted."
+        "W477-W479 qualify complementary physical coverage and preserve a disconnected joint MR return, installed chain-label refusal and native search-order boundary; no new assembly or bend accepted.",
+        "W480 qualifies the known-partial coordinate route with a synthetic control, then retains eight disconnected experimental cores and the separate atomic-B limitation. No core is adopted."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -320,7 +321,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "W477\u2013W479 close the conditional-fragment/order control: 156 of 186 physical sites are represented, but the one unique returned placement is disconnected and crowded. Do not adopt it or repeat these native settings. Rowan owns general unique-chain readback and qualified search-order behavior. Resume a source-bound work/density-guided coupled bend or chemistry question from the retained placed siblings; preserve original caps, nick and failed alternatives. No universal rejection of fragment search follows.",
+      "next_action": "W480 closes the held-flank conditional-placement question. Take one source-bound local paired-step/taper panel from corrected refine-018, keeping well-supported distal and central sites fixed, actual pairing/end identities and movement origins explicit. Compare geometry/packing/work before any ordinary request. Rowan owns literal rethreading and global screw controls; do not repeat X searches or treat an MR score as closure.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -552,14 +553,15 @@
         "E_3T18_JOINT_PHOSPHATE_RECOVERY",
         "E_3T18_CONDITIONAL_FRAGMENTS",
         "E_3T18_INITIAL_ORDER",
-        "E_3T18_EXCLUSIVE_ORDER_BOUNDARY"
+        "E_3T18_EXCLUSIVE_ORDER_BOUNDARY",
+        "E_3T18_FIXED_FLANK_CORE"
       ],
       "last_audit": {
         "date": "2026-12-08",
-        "human_update": 479,
-        "code_commit": "a2f9a38eadcf0d23ba816638b1fd0f13a96f883f",
+        "human_update": 480,
+        "code_commit": "1324288d681dca1e9e790361576e7c919cd7c8e5",
         "reviewer": "Linden",
-        "scope": "Source-bound conditional-fragment native/control readback; no runtime integration or scientific acceptance."
+        "scope": "Known-partial fixed-frame control and complete retained experimental alternatives; no scientific adoption or runtime integration."
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -793,7 +795,8 @@
         "W314 qualifies all57 derivatives of the actual19-atom D7/C8 mask with both registered groups. Worst errors7.800e-5/7.447e-7 pass; selected raw/corrected gradient difference22.09996 at D7 C1-prime shows plane correction is necessary.236 full calls, source/packing restored;20 cold checks. No motion.",
         "W315 completes one19-atom coupled-sugar trial: bond1.60677 Angstrom, max motion0.46310 Angstrom, six hands/fixed bases/other seam preserved.50-iteration cap, no convergence; epsilon circular error improves0.03049 degrees, failing predeclared35-degree progress. Five directed contacts newly positive; no scientific acceptance.25 cold science checks plus manifest repair, three-model/eight-control ChimeraX check.",
         "W475-W476 preserve a within-cap two-phosphate construction and one over-cap native recovery. The separate matched ordinary return retains enclosures/all179 links and improves local exceptions, without resolving placement or all sugar/pair geometry.",
-        "W477-W479 qualify complementary physical coverage and preserve a disconnected joint MR return, installed chain-label refusal and native search-order boundary; no new assembly or bend accepted."
+        "W477-W479 qualify complementary physical coverage and preserve a disconnected joint MR return, installed chain-label refusal and native search-order boundary; no new assembly or bend accepted.",
+        "W480 qualifies the known-partial coordinate route with a synthetic control, then retains eight disconnected experimental cores and the separate atomic-B limitation. No core is adopted."
       ],
       "acceptance": [
         "Audit and, where qualified, relax all affected backbone/sugar geometry, chirality, stacking, planes and periodic clashes; retain unchanged/protected regions and intended contacts.",
@@ -801,7 +804,7 @@
         "For advertised explicit sticky-end enforcement modes, qualify exact-image contact geometry and native/additive coverage; independently validate any plane-only mismatch recipe without inventing canonical H-bonds, stacking or covalent closure.",
         "Follow the S04 refinement_handoff_plan: temporary strained pairing/backbone geometry can be a usable construction result. Check technical entry and preserve the imposed bend with explicit anchors, then assess geometry and diffraction after a bounded existing NASolve/Phenix recovery. No guaranteed rescue, silent scientific promotion or weakening of hard source/chemistry guards."
       ],
-      "next_action": "W477\u2013W479 close the conditional-fragment/order control: 156 of 186 physical sites are represented, but the one unique returned placement is disconnected and crowded. Do not adopt it or repeat these native settings. Rowan owns general unique-chain readback and qualified search-order behavior. Resume a source-bound work/density-guided coupled bend or chemistry question from the retained placed siblings; preserve original caps, nick and failed alternatives. No universal rejection of fragment search follows.",
+      "next_action": "W480 closes the held-flank conditional-placement question. Take one source-bound local paired-step/taper panel from corrected refine-018, keeping well-supported distal and central sites fixed, actual pairing/end identities and movement origins explicit. Compare geometry/packing/work before any ordinary request. Rowan owns literal rethreading and global screw controls; do not repeat X searches or treat an MR score as closure.",
       "evidence": [
         "E_NATIVE_8D93",
         "E_TIGHTER_NATIVE",
@@ -968,14 +971,15 @@
         "E_3T18_JOINT_PHOSPHATE_RECOVERY",
         "E_3T18_CONDITIONAL_FRAGMENTS",
         "E_3T18_INITIAL_ORDER",
-        "E_3T18_EXCLUSIVE_ORDER_BOUNDARY"
+        "E_3T18_EXCLUSIVE_ORDER_BOUNDARY",
+        "E_3T18_FIXED_FLANK_CORE"
       ],
       "last_audit": {
         "date": "2026-12-08",
-        "human_update": 479,
-        "code_commit": "a2f9a38eadcf0d23ba816638b1fd0f13a96f883f",
+        "human_update": 480,
+        "code_commit": "1324288d681dca1e9e790361576e7c919cd7c8e5",
         "reviewer": "Linden",
-        "scope": "Source-bound conditional-fragment native/control readback; no runtime integration or scientific acceptance."
+        "scope": "Known-partial fixed-frame control and complete retained experimental alternatives; no scientific adoption or runtime integration."
       }
     },
     {
@@ -1088,9 +1092,10 @@
         "W449 holds every atom fixed and fits only native overall scaling:11/14phosphate signs change. This establishes conditioning as a necessary map-context check for the present model, without selecting a bend or calibrating a trigger.",
         "W450 compares both saved recovery siblings under the same frozen source tensor and scalar. Both molecular gains persist, but their return scores are nearly tied; this does not select a bend profile.",
         "W454\u2013W457 severe ideal31\u21923T18 pilot retains a30deg bend and work gain after matched fixed-base backbone recovery, but retrospective crystal-frame readback refuses the tested labelled placement; no scientific milestone closure.",
-        "W462–W463 demonstrate terminal reach with held junctions, then retain all five bend fractions and show why neighbour packing and base orientation must enter receiving before isolated recovery.",
+        "W462\u2013W463 demonstrate terminal reach with held junctions, then retain all five bend fractions and show why neighbour packing and base orientation must enter receiving before isolated recovery.",
         "W475-W476 preserve a within-cap two-phosphate construction and one over-cap native recovery. The separate matched ordinary return retains enclosures/all179 links and improves local exceptions, without resolving placement or all sugar/pair geometry.",
-        "W477-W479 qualify complementary physical coverage and preserve a disconnected joint MR return, installed chain-label refusal and native search-order boundary; no new assembly or bend accepted."
+        "W477-W479 qualify complementary physical coverage and preserve a disconnected joint MR return, installed chain-label refusal and native search-order boundary; no new assembly or bend accepted.",
+        "W480 qualifies the known-partial coordinate route with a synthetic control, then retains eight disconnected experimental cores and the separate atomic-B limitation. No core is adopted."
       ],
       "acceptance": [
         "Use identical observations, Free-R flags, phase policy, refinement budget and unrelated restraints for candidate and no-repair siblings; report contacts, geometry, maps, Rwork/Rfree and tradeoffs.",
@@ -1103,7 +1108,7 @@
         "Follow the S04 refinement_handoff_plan: temporary strained pairing/backbone geometry can be a usable construction result. Check technical entry and preserve the imposed bend with explicit anchors, then assess geometry and diffraction after a bounded existing NASolve/Phenix recovery. No guaranteed rescue, silent scientific promotion or weakening of hard source/chemistry guards.",
         "For inferred routes, bind density to actual model/data/frame and distinguish work-only adaptive evidence from display maps containing test observations. Compare matched recovered siblings; low R alone cannot accept lost atoms, wrong sequence or unsupported connectivity."
       ],
-      "next_action": "W477\u2013W479 close the conditional-fragment/order control: 156 of 186 physical sites are represented, but the one unique returned placement is disconnected and crowded. Do not adopt it or repeat these native settings. Rowan owns general unique-chain readback and qualified search-order behavior. Resume a source-bound work/density-guided coupled bend or chemistry question from the retained placed siblings; preserve original caps, nick and failed alternatives. No universal rejection of fragment search follows.",
+      "next_action": "W480 closes the held-flank conditional-placement question. Take one source-bound local paired-step/taper panel from corrected refine-018, keeping well-supported distal and central sites fixed, actual pairing/end identities and movement origins explicit. Compare geometry/packing/work before any ordinary request. Rowan owns literal rethreading and global screw controls; do not repeat X searches or treat an MR score as closure.",
       "evidence": [
         "E_MR_LOCAL",
         "E_PUBLIC_REFERENCE",
@@ -1273,14 +1278,15 @@
         "E_3T18_JOINT_PHOSPHATE_RECOVERY",
         "E_3T18_CONDITIONAL_FRAGMENTS",
         "E_3T18_INITIAL_ORDER",
-        "E_3T18_EXCLUSIVE_ORDER_BOUNDARY"
+        "E_3T18_EXCLUSIVE_ORDER_BOUNDARY",
+        "E_3T18_FIXED_FLANK_CORE"
       ],
       "last_audit": {
         "date": "2026-12-08",
-        "human_update": 479,
-        "code_commit": "a2f9a38eadcf0d23ba816638b1fd0f13a96f883f",
+        "human_update": 480,
+        "code_commit": "1324288d681dca1e9e790361576e7c919cd7c8e5",
         "reviewer": "Linden",
-        "scope": "Source-bound conditional-fragment native/control readback; no runtime integration or scientific acceptance."
+        "scope": "Known-partial fixed-frame control and complete retained experimental alternatives; no scientific adoption or runtime integration."
       }
     },
     {
@@ -17116,6 +17122,22 @@
           "sha256": "bfd22f5687ea85fe665612f9a1cbbc437fe4fde2028a2cb5901bb585bf1aa312"
         }
       ]
+    },
+    "E_3T18_FIXED_FLANK_CORE": {
+      "kind": "Known-partial synthetic qualification and unresolved experimental core",
+      "date": "2026-12-08",
+      "human_update": 480,
+      "code_commit": "1324288d681dca1e9e790361576e7c919cd7c8e5",
+      "reference": "docs/topostitch-periodic.md#w480--hold-the-flanks-and-search-the-core",
+      "result": "Synthetic core0.07755A RMS; all527 held atoms preserved after exact whole-return crystal restoration. All8 written work-data alternatives remain disconnected: worst required join71.0-79.1A. Common-B work gains do not establish routing.250661 independent scalar checks; offline illustrated page passes.",
+      "limitation": "Native FIXB/zero relative offset survives but output atomic B changes; internal normalized background factors not independently reconstructed. No model selected, Free/deposit, ordinary refinement or public runtime/schema change.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w480-fixed-flank-search/manifest.json",
+          "sha256": "ab691cdeabd7b8b1a26f290c7265f4f74a1e57890e40b49b256d54df8e619bd8"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -17182,7 +17204,7 @@
         "S04",
         "S06"
       ],
-      "remaining": "After qualified geometric placement and matched refinement, add a read-only model/map-bound detector of sustained negative difference-density patches along sugar-phosphate backbones. Calibrate with Simon against healthy/noisy and displaced controls across resolution, occupancy/ADP and map-processing conditions before proposing motion. Then consider nonuniform/strand-specific density-guided fitting; a red voxel or universal sigma cutoff is not a displacement instruction. Also qualify bend center/width and localized, distributed or distal curvature variants using support before and after refinement. Construct 4T28/PDB 8SJW at 7.64 A is a user-proposed localized B:11 bend control; entry identity verified, residue/density interpretation pending. Predeclare search budgets and retain all attempts; avoid repeated Rfree-guided tuning. Reuse Hazel's maintained nasolve.metal.map_diagnostics and saved-coefficient provenance/periodic-sampling checks through a shared owner; keep own-endpoint versus common-reference sampling distinct. Hg sigma/radius and occupancy/scattering assumptions are not phosphate calibration; no new map reader or density decision implementation is authorized by this reuse note. Before density-guided search, bind coefficient generation including work/free selection, missing-data fill, filtering/isotropization/sharpening. Ordinary display maps are not implicitly work-only; exact coefficient membership does not alone establish use of observed amplitudes. W153 adds an experimental counterexample to geometry-only acceptance: no-op/reference drift, more ideal planes and persistent B2P negative density with fixed B/occupancy. Preserve original raw observations/Free and explicitly record adaptive effective-work filtering. Common endpoint R arithmetic does not retroactively equalize trajectories. W155 now records prescribed known-phase displacement/Q/B scattering counterexamples, not an experimental/model-assisted/noisy attribution matrix. Its original version-API capture is unavailable and explicitly retained. Hazel's matched global-scale and own/common-position controls remain separate precedents. W160 adds the declared noiseless model-assisted zero/position/B panel and near-zero normalization caveat; noisy/experimental attribution and detector calibration remain open.",
+      "remaining": "After qualified geometric placement and matched refinement, add a read-only model/map-bound detector of sustained negative difference-density patches along sugar-phosphate backbones. Calibrate with Simon against healthy/noisy and displaced controls across resolution, occupancy/ADP and map-processing conditions before proposing motion. Then consider nonuniform/strand-specific density-guided fitting; a red voxel or universal sigma cutoff is not a displacement instruction. Also qualify bend center/width and localized, distributed or distal curvature variants using support before and after refinement. Construct 4T28/PDB 8SJW at 7.64 A is a user-proposed localized B:11 bend control; entry identity verified, residue/density interpretation pending. Predeclare search budgets and retain all attempts; avoid repeated Rfree-guided tuning. Reuse Hazel's maintained nasolve.metal.map_diagnostics and saved-coefficient provenance/periodic-sampling checks through a shared owner; keep own-endpoint versus common-reference sampling distinct. Hg sigma/radius and occupancy/scattering assumptions are not phosphate calibration; no new map reader or density decision implementation is authorized by this reuse note. Before density-guided search, bind coefficient generation including work/free selection, missing-data fill, filtering/isotropization/sharpening. Ordinary display maps are not implicitly work-only; exact coefficient membership does not alone establish use of observed amplitudes. W153 adds an experimental counterexample to geometry-only acceptance: no-op/reference drift, more ideal planes and persistent B2P negative density with fixed B/occupancy. Preserve original raw observations/Free and explicitly record adaptive effective-work filtering. Common endpoint R arithmetic does not retroactively equalize trajectories. W155 now records prescribed known-phase displacement/Q/B scattering counterexamples, not an experimental/model-assisted/noisy attribution matrix. Its original version-API capture is unavailable and explicitly retained. Hazel's matched global-scale and own/common-position controls remain separate precedents. W160 adds the declared noiseless model-assisted zero/position/B panel and near-zero normalization caveat; noisy/experimental attribution and detector calibration remain open. W480 fixed-flank core searches remain unselected; resume local source-measured paired-step/taper construction from the corrected placed bridge.",
       "drawing_led_transfer_plan": {
         "status": "PLANNED_AFTER_MOVING_WINDOW_GATE",
         "requested": "2026-12-07",
@@ -17647,8 +17669,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 479,
-    "next": 480,
+    "current": 480,
+    "next": 481,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -20332,6 +20354,12 @@
         "title": "Retain the failed exclusive-order interpretation",
         "state": "RECORDED",
         "code_commit": "a2f9a38eadcf0d23ba816638b1fd0f13a96f883f"
+      },
+      {
+        "number": 480,
+        "title": "Hold the flanks while searching the complementary core",
+        "state": "RECORDED",
+        "code_commit": "1324288d681dca1e9e790361576e7c919cd7c8e5"
       }
     ]
   },
