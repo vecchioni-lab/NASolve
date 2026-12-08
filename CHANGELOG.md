@@ -8,6 +8,14 @@ repository history.
 
 ## [Unreleased]
 
+- Willow records source-bound bending and periodic backbone recovery of a placed
+  3T18 triangle. Six crossovers close while all 179 strand links, chemical nick,
+  original metadata and movement allowances survive. Failed profiles, original
+  working maps and tiny fixed-scale score changes remain visible. Matched ordinary
+  diffraction and adoption stay separate. An editable illustrated handoff records
+  methods and limits; public runtime and saved schemas are unchanged.
+
+
 - Scientific checkout figures now default to transparent ChimeraX PNG exports,
   allowing the report to set its background while retaining the grey live-view
   convention. Historical images and scientific coordinates are preserved.

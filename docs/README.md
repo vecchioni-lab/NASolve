@@ -1,6 +1,6 @@
 # NASolve documentation map
 
-Updated **2026-12-07** for **`willow`**. Start with the
+Updated **2026-12-08** for **`willow`**. Start with the
 [current development handoff](development-handoff.md) for the proven edge,
 remaining gates and next bounded task. Historical handoffs are evidence, not
 current instructions; other branches retain their own status and validation pins.
@@ -17,6 +17,12 @@ refinement child; protected-cut defaults and missing clearance policy are explic
 [Evidence and next gate](topostitch-periodic.md#w410--read-a-genuine-parent-and-separate-cut-protection-from-link-admission).
 
 ## What's current?
+
+- **W467–W469 placed-triangle bridge:** all six physical gaps close after bounded
+  bending and full-periodic backbone recovery, with source/failed alternatives
+  and working-density limitations preserved. Matched ordinary diffraction remains
+  Rowan's separate gate. [Science and images](topostitch-periodic.md#w467w469--bridge-the-placed-triangle-and-recover-its-periodic-backbone).
+
 
 - **W446–W447 matched work-coupled recovery:** the same staged bend receives matched
   flexible recovery with and without working diffraction. Both component scores,

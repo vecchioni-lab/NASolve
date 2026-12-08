@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "topostitch-development-roadmap",
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
   "audited_code_commit": "fb4dc9814a480748c98b50ad75232962e374db24",
@@ -317,7 +317,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "Bind the actual neighbouring atoms and physical links for coupled recovery or a chemically explicit short-overhang rebuild. W465 retains its exact last accepted state and second-contact refusal. Do not silently widen the path threshold, source cap or atom mask. General located-window matched recovery and ordinary unselected REVIEW lineage remain open. W466 forbids choosing a physical bend site from an uncalibrated short-window midpoint peak; retain competing locations for matched work-data recovery.",
+      "next_action": "Compare matched ordinary siblings on original work/Free observations; inspect smaller junction-local motion using only frozen source/maps before further proposals. Preserve failed profiles and unresolved nick phase.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -542,14 +542,15 @@
         "E_3T18_TERMINAL_REACH_PACKING",
         "E_3T18_LOCAL_PACKING_DIRECTION",
         "E_3T18_SAFEGUARDED_PATH",
-        "E_3T18_BEND_LOCATION_DESCRIPTOR"
+        "E_3T18_BEND_LOCATION_DESCRIPTOR",
+        "E_3T18_PLACED_PERIODIC_BRIDGE"
       ],
       "last_audit": {
-        "date": "2026-12-07",
-        "human_update": 466,
-        "code_commit": "c630b61185b0463d53440574bc1eee5e6debbfa9",
+        "date": "2026-12-08",
+        "human_update": 469,
+        "code_commit": "101dea51ed322f8b9199dd71f4d761fd5ae5c909",
         "reviewer": "Linden",
-        "scope": "Retrospective bend-location descriptor remains ambiguous; no recovery or milestone closure"
+        "scope": "All physical joins recover in the placed triangle; ordinary diffraction and general motion receiver remain open."
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -1084,7 +1085,7 @@
         "Follow the S04 refinement_handoff_plan: temporary strained pairing/backbone geometry can be a usable construction result. Check technical entry and preserve the imposed bend with explicit anchors, then assess geometry and diffraction after a bounded existing NASolve/Phenix recovery. No guaranteed rescue, silent scientific promotion or weakening of hard source/chemistry guards.",
         "For inferred routes, bind density to actual model/data/frame and distinguish work-only adaptive evidence from display maps containing test observations. Compare matched recovered siblings; low R alone cannot accept lost atoms, wrong sequence or unsupported connectivity."
       ],
-      "next_action": "Qualify coupled terminal movement/recovery with the actual neighbouring backbone, physical graph, base orientation and original movement allowance. Preserve the quarter-step backbone collision and full-step base collision as controls; no isolated fixed-base recovery that omits the partner. General located-window matched recovery and ordinary unselected REVIEW lineage remain open. W466 forbids choosing a physical bend site from an uncalibrated short-window midpoint peak; retain competing locations for matched work-data recovery.",
+      "next_action": "Compare matched ordinary siblings on original work/Free observations; inspect smaller junction-local motion using only frozen source/maps before further proposals. Preserve failed profiles and unresolved nick phase.",
       "evidence": [
         "E_MR_LOCAL",
         "E_PUBLIC_REFERENCE",
@@ -1247,14 +1248,15 @@
         "E_STRAIGHT31_PILOT",
         "E_BIRCH_3T18_MATCHED_SEARCH",
         "E_3T18_TERMINAL_REACH_PACKING",
-        "E_3T18_BEND_LOCATION_DESCRIPTOR"
+        "E_3T18_BEND_LOCATION_DESCRIPTOR",
+        "E_3T18_PLACED_PERIODIC_BRIDGE"
       ],
       "last_audit": {
-        "date": "2026-12-07",
-        "human_update": 466,
-        "code_commit": "c630b61185b0463d53440574bc1eee5e6debbfa9",
+        "date": "2026-12-08",
+        "human_update": 469,
+        "code_commit": "101dea51ed322f8b9199dd71f4d761fd5ae5c909",
         "reviewer": "Linden",
-        "scope": "Retrospective bend-location descriptor remains ambiguous; no recovery or milestone closure"
+        "scope": "All physical joins recover in the placed triangle; ordinary diffraction and general motion receiver remain open."
       }
     },
     {
@@ -16884,6 +16886,32 @@
           "sha256": "2c1f69fe24aae170dbd42d2a283b5338d8bdc26402e7d4ead558f22e942c95b3"
         }
       ]
+    },
+    "E_3T18_PLACED_PERIODIC_BRIDGE": {
+      "kind": "Source-only finite bend, native periodic geometry and independent written readback",
+      "date": "2026-12-08",
+      "human_update": 469,
+      "code_commit": "101dea51ed322f8b9199dd71f4d761fd5ae5c909",
+      "reference": "docs/topostitch-periodic.md#w467w469--bridge-the-placed-triangle-and-recover-its-periodic-backbone",
+      "result": "Six gaps 8.51/10.28 A close to1.61\u20131.62 A; all179 strand links1.589\u20131.627 A, no screened internal/external nonbonded pairs below2.2 A,558 sugar hands retained. Original20 A and cleanup2 A caps pass. Tiny fixed-scale working residual gain.",
+      "limitation": "Fixed bases and assumed nick phase; residual sugar/torsion strain, model-biased parent map and ordinary diffraction support unresolved. No automatic adoption or public runtime change.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w467-placed-triangle-bridge/manifest.json",
+          "sha256": "ad108d96c015cbc96ab8cb7d6f4232bdfebd6077f04bdd4b5dbffad4e98000c5"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w468-chemical-bridge-panel/manifest.json",
+          "sha256": "bdf31637292ec6c065ac153c801e1f966143b3e1a053b4bdca6bc12c93fc80bb"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w469-periodic-backbone-recovery/manifest.json",
+          "sha256": "1fb96dd2042da51178309d8787251008710361ac0976ac53328dcdb4ee91290c"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -17115,7 +17143,7 @@
           }
         },
         "placed_triangle_bend_handoff": {
-          "status": "PLANNED_NOT_RUN",
+          "status": "GEOMETRIC_CANDIDATE_FROZEN_MATCHED_DIFFRACTION_PENDING",
           "reference": "docs/topostitch.md#3t18-placed-triangle-bend-handoff",
           "seed": "W459 matched full duplex rank 3; triangle seed with curvature and physical closure still to recover",
           "reported_search": {
@@ -17138,10 +17166,11 @@
               "sha256": "dbe7181929028c01626149420f86f53667237b6498579697046e12a15dd9ecc2"
             }
           ],
-          "next": "Inspect triangle and work density through duplex/flanks; retain credible bend distributions; bridge declared physical continuations with local chemistry and complete neighbouring packing.",
+          "next": "Matched ordinary unbridged/raw/smoothed comparisons owned by Rowan; saved source-map displacement readback for a smaller local-motion alternative owned by Willow.",
           "acceptance": "Matched ordinary repaired/unbridged siblings with identical observations, original Free-R, chemistry/restraints and relaxation opportunity; actual refined Rwork/Rfree response, local geometry and density support. Preserve failures.",
           "dependency": "Work-only Phaser output is not a full ordinary parent. Bind original observations/Free-R, physical strand/image/nick authority and ordinary lineage first.",
-          "reference_use": "6.31 A deposited model is retrospective; W466 midpoint peaks alone cannot choose a hinge."
+          "reference_use": "6.31 A deposited model is retrospective; W466 midpoint peaks alone cannot choose a hinge.",
+          "evidence": "E_3T18_PLACED_PERIODIC_BRIDGE"
         }
       }
     },
@@ -17387,8 +17416,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 466,
-    "next": 467,
+    "current": 469,
+    "next": 470,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -19994,6 +20023,24 @@
         "title": "Test retrospective bend-location sensitivity to midpoint windows",
         "state": "RECORDED",
         "code_commit": "c630b61185b0463d53440574bc1eee5e6debbfa9"
+      },
+      {
+        "number": 467,
+        "title": "Bind the placed triangle and refuse distance-only collapsed bridges",
+        "state": "RECORDED",
+        "code_commit": "101dea51ed322f8b9199dd71f4d761fd5ae5c909"
+      },
+      {
+        "number": 468,
+        "title": "Retain chemically informed bend and roll alternatives",
+        "state": "RECORDED",
+        "code_commit": "101dea51ed322f8b9199dd71f4d761fd5ae5c909"
+      },
+      {
+        "number": 469,
+        "title": "Recover all physical joins in the full periodic cell",
+        "state": "RECORDED",
+        "code_commit": "101dea51ed322f8b9199dd71f4d761fd5ae5c909"
       }
     ]
   },

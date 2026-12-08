@@ -1,6 +1,6 @@
 # NASolve development handoff — Willow
 
-Updated **2026-12-07**. Linden owns Willow/TopoStitch/Pine topology; Rowan
+Updated **2026-12-08**. Linden owns Willow/TopoStitch/Pine topology; Rowan
 coordinates Cedar/Pine/main, and Hazel owns Alder. The everyday Pine checkout,
 other owners' work and scientific runs remain separate.
 
@@ -60,6 +60,24 @@ own exact methods and validation. Historical milestone `Next` paragraphs are not
 additional current queues.
 
 ## Next bounded checkpoint
+
+**W469 — connected geometric candidate delivered to Rowan.** The placed W459
+rank-3 triangle's six 8.51/10.28 Å gaps become 1.61–1.62 Å after finite bend and
+one full-periodic fixed-base backbone recovery. All 179 links are 1.589–1.627 Å;
+all sugar hands and original metadata survive, with zero screened nonbonded
+pairs below 2.2 Å. Original 20 Å / cleanup 2 Å allowances pass. Source, failed
+profiles and native/projection distinctions remain in the evidence.
+Working residual barely changes (.307982→.307760) and fixed parent-map sampling
+falls. No diffraction success or model adoption follows. Rowan owns ordinary
+matched raw/smoothed/unbridged siblings; all Free results stayed closed during
+construction. [W467–469 methods and illustrated handoff](topostitch-periodic.md#w467w469--bridge-the-placed-triangle-and-recover-its-periodic-backbone).
+
+**Next bounded readback:** compare the three frozen profiles' displacement
+against the original work map before proposing a smaller local bend at either
+true route change. Keep the central nick phase, original cap and neighbouring
+packing explicit. Do not launch a combinatorial panel or duplicate Rowan's
+ordinary jobs. Native jobs on Willow are stopped; current source runtime
+101dea51, with documentation publication in progress.
 
 **W466 — bend location remains unresolved by short-window midpoint turning.**
 The deposited 29-pair path misses its best one-hinge approximation by 3.04 Å RMS;

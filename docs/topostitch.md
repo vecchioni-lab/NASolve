@@ -2315,7 +2315,7 @@ turn the largest midpoint-tangent peak into an automatic hinge choice.
 
 
 <a id="3t18-placed-triangle-bend-handoff"></a>
-**Next 3T18 handoff — bend the placed triangle (planning only).** Treat W459's
+**3T18 handoff — bend the placed triangle.** Treat W459's
 full-duplex rank 3 as a concrete triangle seed with bending and physical closure
 still to recover: TFZ 8.7, LLG 82, external gaps 8.51/10.28 Å. Straight fragments
 placed in curved arms can leave these gaps; gap size alone does not discard the
@@ -2341,7 +2341,15 @@ with the adjacent `PHASER.3.mtz`
 Both hashes were checked. That MTZ contains the real work-only search output;
 it does not supply a full ordinary refinement parent or replace the original
 observations/Free-R assignments. Qualify that handoff before the matched trial.
-This is a planning-only handoff; no new run has been performed.
+**W467–W469 now qualify one connected geometric candidate.** Three frozen bend
+profiles retain the original 20 Å allowance and complete physical graph. A
+chemically informed uniform bend followed by one periodic fixed-base backbone
+recovery closes all six crossovers to 1.61–1.62 Å; all 179 strand links are
+1.589–1.627 Å, with no screened nonbonded pair below 2.2 Å. Bases and three
+central pairs remain anchored, the real nick remains open, and all source/failed
+alternatives survive. The tiny fixed-scale work gain and lost parent-map sampling
+leave diffraction support open. Rowan owns matched ordinary comparisons;
+S04/S06 do not close. [Exact methods, limitations and evidence](topostitch-periodic.md#w467w469--bridge-the-placed-triangle-and-recover-its-periodic-backbone).
 
 
 

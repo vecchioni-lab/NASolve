@@ -26714,3 +26714,130 @@ tests/test_topostitch_roadmap.py` gives 8 passed in 0.07 s. `git diff --check`
 passes. All nine W466 bindings and all seventeen forward files were rechecked
 unchanged after figure delivery. The last full-tested runtime remains in the
 current handoff; no owned jobs remain.
+
+
+<a id="w467w469--bridge-the-placed-triangle-and-recover-its-periodic-backbone"></a>
+## W467–W469 — bridge the placed triangle and recover its periodic backbone
+
+**2026-12-08; original runtime 101dea51.** W459 full-duplex rank 3 supplies a
+placed 3T18 triangle with two repeated gaps, 8.51/10.28 Å. W388 already owns
+paired-frame transport; W462–465 exposed the need for complete neighbour checks,
+and W466 does not justify choosing a hinge from midpoint peaks. This experiment
+uses those owners on the actual placed triangle. No deposited coordinates,
+retrospective bend location or test-reflection values enter construction.
+
+**Methods and controls.** The drawing declares 29 pairs, all 179 physical strand
+links, six crossovers and an open G54/G1 nick. The finite molecular generator is
+`-x+y+1,-x,z`; the nick phase remains assumed. Hold the central three pairs
+(B16–18 and partners), transport both flanks with the original 20 Å per-atom
+allowance, and retain uniform, inner-half and outer-half rotation profiles.
+W467's four transverse components each stay within ±30°. Distance-only closure
+collapses atoms: uniform/inner proposals leave 528/360 close pairs, respectively.
+The outer proposal remains open despite a better fixed-pose work residual.
+These are retained refusals, not a structure-selection rule based on raw fit.
+
+W468 adds one bounded axial-roll component per flank (six components, each
+±30°; the resultant rotation is not limited to 30°). Use independently generated
+canonical Phenix targets for all 179 links and 716 adjoining angles, plus a
+source-bound nonbonded deficit term. The residual scales 0.15 Å/20°/0.2 Å are
+exploratory optimization scales, not native weights or calibrated acceptance
+intervals. The final complete image check also catches a new 0.556 Å collision
+outside a monitored contact list in an outer partial proposal. No such partial
+is admitted. Select uniform by its less-crowded closed geometry before any
+candidate work score or Free result; keep every alternative.
+
+W469 restores the complete P1 cell: two seven-strand molecules, 7,584 atoms,
+358 directed phosphodiester joins, 14 physical 5′ hydroxyls and both open centre
+nicks. Exactly 3,318 backbone atoms can move; bases, C1′ and the three-pair core
+are held (4,266 atoms). A single Phenix **2.2.1-6174 geometry-only** cycle has a
+200-iteration maximum, ordinary periodic nonbonded forces, no NCS and secondary
+structure disabled. Admission verifies all 358 joins without extra inter-residue
+bonds, 406 nonidentity neighbour terms touching movers, identities/BQ, anchors
+and finite ordered forces. Earlier mask/order preparation failures stop before
+native execution and are retained alongside the admitted prepared-003 input.
+
+Project the P1 return through exact inverse crystal operations and physical-site
+identities to one ASU, retaining original held coordinates. Use six witnesses
+per ordinary atom and four for the three atoms omitted at the real 5′ ends.
+This projection changes a native atom by at most 0.199 Å; a fresh native target
+is evaluated on the actual projected coordinates. The 2 Å cleanup and original
+20 Å movement caps pass on both returned and written states. They are endpoint
+checks, not constraints inside the native optimizer.
+
+| Written state | Two crossover distances / Å | All 179 links / Å | Internal nonbonded pairs <2.2 Å | Fixed-source-scale work LS |
+| --- | --- | --- | --- | --- |
+| W459 placed | 8.506 / 10.280 | 1.602–10.280 | 6 | 0.307982 |
+| W468 uniform | 1.581 / 1.793 | 1.261–1.859 | 48 | 0.309887 |
+| W469 projected cleanup | 1.610 / 1.623 | 1.589–1.627 | 0 | 0.307760 |
+
+All three have zero additional external contacts under the same 2.2 Å screen.
+All 558 sugar signs survive. W469's largest written cleanup move is 1.733 Å;
+maximum from the original rank is 16.94 Å. The native target falls
+151,075.6→13,934.8; the exact projected target is 14,037.7, not a score asserted
+for rounded PDB coordinates. Residual sugar/torsion strain remains. The four
+adjoining angles at the first crossover are 120.95/109.82/106.45/109.91°;
+at the centre-chain crossover 121.34/101.96/109.53/108.00°. Closure is materially
+improved, but the packing screen is not universal geometry certification.
+
+**Working maps and decision.** Exactly 1,909 working amplitudes and the original
+143 excluded test indices are bound. The latter comprise 99 measured Free rows
+and 44 originally excluded rows; none is used in proposal construction. Calculate
+Gemmi IT92 complex factors from the unchanged written rank and use its phases
+with measured F, sample_rate=3, normalizing by the original whole-cell mean/SD.
+Keep that map, an independent Phaser FWT/PHWT map, and one parent amplitude scale
+fixed across candidates. P/C1′ mean Fo-map sampling falls 2.319→1.710→1.694 σ.
+This is model-biased density inspection, not independent validation. The tiny
+work-residual gain does not establish the correct bend or compensate for the
+sampling loss. Rowan owns genuinely matched ordinary refinement of unchanged,
+raw and smoothed siblings, with/without registered image chemistry, using the
+original observed data and Free-R. No such R-factor result is claimed here.
+
+**Verification and artifacts.** Atom-wise Gemmi image arithmetic independently
+reproduces all 179 written link lengths within 4×10⁻¹⁴ Å. The original 1,265 ASU
+atom records are byte-identical outside XYZ; original source hashes remain exact.
+All 13 native admission/return checks pass. Raw, projected and written states
+remain separate. Final ASU SHA256:
+`0cc63a5bf50f81cb7eded915104ddb14d939f13bcdfe4f15ca9af6db23cd0843`.
+Local manifests under `NASolve:branch-artifacts/willow/`:
+
+- `w467-placed-triangle-bridge/manifest.json`: `ad108d96c015cbc96ab8cb7d6f4232bdfebd6077f04bdd4b5dbffad4e98000c5`.
+- `w468-chemical-bridge-panel/manifest.json`: `bdf31637292ec6c065ac153c801e1f966143b3e1a053b4bdca6bc12c93fc80bb`.
+- `w469-periodic-backbone-recovery/manifest.json`: `1fb96dd2042da51178309d8787251008710361ac0976ac53328dcdb4ee91290c`.
+
+These retain 2.79/1.47/27.48 MB respectively, including models, methods, full
+native input/output, refusals and transparent images. Methods remain local;
+there is no new public motion API or automatic selection rule.
+
+Commands from the declared NASolve anchor (each producer refuses an existing
+numbered output; rendering/sealing update only the owned delivery):
+
+```text
+PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 phenix.python branch-artifacts/willow/runners/w467_panel.py NASOLVE_ANCHOR
+PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 phenix.python branch-artifacts/willow/runners/w468_steric_bridge.py NASOLVE_ANCHOR
+PYTHONDONTWRITEBYTECODE=1 phenix.python branch-artifacts/willow/runners/w469_prepare.py NASOLVE_ANCHOR
+PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 phenix.python branch-artifacts/willow/runners/w469_native.py NASOLVE_ANCHOR
+PYTHONDONTWRITEBYTECODE=1 phenix.python branch-artifacts/willow/runners/w469_readback_visuals.py NASOLVE_ANCHOR
+ChimeraX --exit --notools --script NASOLVE_ANCHOR/branch-artifacts/willow/runners/w469_chimerax.py
+```
+
+Illustrated editable HTML and three same-camera transparent ChimeraX 1.12 PNGs:
+`ScienceCheckouts:Linden/2026-12-08-3t18-bridge/index.html`.
+The map panel explicitly restores the sampled Cartesian origin and uses thin
+opaque blue mesh without silhouette outlines; molecular panels retain the
+requested silhouettes/soft lighting/thin rings. All exports have checked alpha
+and uncropped bounds. [Editable summary](figures/3t18-bridge.svg).
+
+S04/S06 remain partial. Next: inspect whether a smaller junction-local proposal
+can preserve more of the fixed parent-map-supported arm, without changing the
+source, chemistry or test exclusion. A one-junction fallback remains distinct
+from a closed triangle. Runtime/schemas/installation unchanged; generated data
+excluded from Git. No full-suite rerun or duplicate ordinary refinement.
+
+W467–469 documentation validation: `PYTHONDONTWRITEBYTECODE=1 python3
+scripts/audit_topostitch_roadmap.py --check` passes 16 synchronized jobs;
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src NASOLVE_ANCHOR/.venv/bin/python -m pytest
+-q -p no:cacheprovider tests/test_topostitch_roadmap.py` gives **8 passed in
+0.08 s**. `git diff --check` passes. Fresh manifest readback checks 24/21/50
+file, method and original-input bindings across the three records; report local
+links pass. Last full-tested runtime stays at W337/42a0d43f in the current
+handoff. No generated crystallographic data is staged.
