@@ -1,18 +1,51 @@
 # TopoStitch: periodic DNA connections, recutting and repair
 
-Current scope, **2026-11-26 (W292 scope audit)**: explicit placement proposals,
-source-bound ASU inspection, whole-original-asym **diagnostic** CIF save/replay,
-and opt-in local six-atom native receiving are available on `willow` within their
-qualified scopes. Automatic end repair, mixed-fragment output, persistent child/
-refine GUI and campaign adoption remain open. The [audited roadmap](topostitch-roadmap.md)
-owns milestones; the design below does not itself authorize future operations.
-These branch entry points are not all present in the inspected local Pine checkout.
+Current scope, **9 December 2026**: Willow provides explicit end/image inspection,
+source-bound paired-window proposals, saved cut views and qualified local native
+receiving components. Private 889/899 and 3T18 experiments show what those owners
+can construct or refuse; they do not yet provide general automatic repair,
+connection selection or adoption. The maintained roadmap separates S03 routing,
+S04 paired-arm motion, S05 atomic recovery, S06 diffraction and S07 ordinary review.
 
-TopoStitch helps a crystallographer separate two problems: whether DNA needs to
-move to make an intended contact, and whether an already connected periodic object
-would be clearer in a different asymmetric-unit representation. Present tools use
-explicit model/construct assignments and chosen connections. They keep the original
-model and report missing information, competing choices and unsupported chemistry.
+The practical path is to recognize the physical strands and ends, account for
+all required neighbours, propose the needed local or collective motion, and let
+NASolve/NARestraints/Phenix recover the allowed chemistry while retaining that
+construction. Evaluate actual returned geometry, packing and working diffraction;
+keep failed or unresolved siblings available. A poor initial bond or base pair
+need not invalidate a consistent construction, and successful reading or one
+short O3′–P distance does not establish a chemically recovered model.
+
+Pine can gather an interface into a convenient common crystal image and re-split
+it through the exact inverse mapping. This changes representation, not physical
+connectivity. It must preserve sequence, true nicks, protected modifications,
+metal-bearing helices and the full periodic scattering object.
+
+[Current evidence and next gate](development-handoff.md) ·
+[Audited roadmap](topostitch-roadmap.md) ·
+[Editable pipeline figure](figures/willow-pine-timeline.svg).
+
+## Current demonstrations and remaining qualification
+
+| Pipeline stage | Retained evidence | Open receiving requirement |
+| --- | --- | --- |
+| S03: complete routing | Four-case end network, reciprocal images and self-image controls (W491). | Establish physical capacity/register and choose among density-supported alternatives without stranding required ends. |
+| S04: paired motion | Nine-pair bend, terminal/interior profiles and retained crossover controls. | Choose where and how much to move from source geometry and working data; preserve all neighbouring connections. |
+| S05: chemical recovery | 889 paired cap and local sugar repair (W497–502); 899 two-frame construction (W504) and original-end control (W505); connected-template/reopened-native comparison (W507). | Qualified full-context receiving with actual stopping, strain, phosphate order and competing-contact outcomes. |
+| S06: diffraction | Bound work gradients, scale-sensitive map controls and matched ordinary siblings; W503 fixed-scale end comparison. | Match a genuine ordinary parent and observation/phase/scale policy; useful local chemistry need not improve every data metric. |
+| S07/P05: scientist review | Reopen immutable children/cuts and retain disposable source-bound preferences; combined installation/browser checks. | Persist one real edit/recover/refine REVIEW child, make the physical nick and display seam understandable, and qualify adoption separately. |
+
+The current repair library is 889, 899, 2T7→7R96 and 2T3→7SPL. These are
+complementary tests, not four accepted structures. Follow 9Y3B only after
+learning from these local repairs. Keep 8DAG (base 2T8, P6₃) distinct from 7R96,
+and keep the modified/metal controls in their owning queues.
+
+![Current end-repair path](figures/willow-pine-timeline.svg)
+
+The figure follows the scientific handoff rather than elapsed development time.
+The prior timeline remains in the recorded Git history. Evidence at each stage
+does not close the downstream acceptance gate.
+
+## Installed commands and limits
 
 | Installed command | Present behavior |
 | --- | --- |
@@ -22,25 +55,37 @@ model and report missing information, competing choices and unsupported chemistr
 | `nasolve-topostitch-cut-preview` | Describe graph IDs or freeze a proposal; explicit `--export-preview` / `--replay-export` also save and verify reviewed whole-asym diagnostic CIFs. No checkpoint or native restart. |
 | `nasolve-topostitch-view` | Inspect replayed proposals or trusted saved exports in offline HTML; compare explicit cuts and save a source-bound preference. No approval or selection. |
 
-A declared backbone continuation can now retain its directed partner and exact
-symmetry image across proposed cuts. Both endpoint boundaries must already be
-marked as representation boundaries; a chemical nick, unknown boundary or
-explicit do-not-connect choice is not overridden. Missing coordinates stay
-visible. P/OP1/OP2 intent, geometric partner resolution and native enforcement
-remain separate: a resolved connection does not activate a symmetry bond or
-qualify its surrounding angles.
+Commands are branch-specific; the current main release guide remains separate.
+The W414/W417 browser and download controls are now recorded. Human nick/seam
+interpretation, persistent edits and ordinary adoption remain open. Read-only
+observation is not motion authority; a saved preference does not select a model.
 
-The [coordinate adapter](topostitch-coordinates.md), [periodic usage guide](topostitch-periodic.md)
-and [bend-preview guide](topostitch-preview.md) describe inputs, optional dependencies,
-commands and limits. Software, installed-package and viewer-logic checks exist;
-actual browser/download/human cut review remains open. Native scientific gates
-remain open beyond the qualified local route: Cedar image forces and complete
-local receiving have controls, while general damaged-duplex repair, faithful
-mixed-ASU restart and ordinary campaign adoption require separate admission.
-Saved preferences do not select a checkpoint or constitute scientific approval.
+## Current source-card qualifications
 
-[Machine-readable intent](topostitch-intent.json) is development metadata, not
-runtime authorization. Existing NASolve `full-auto` does not enable this work.
+The shared 2T3/7SPL card resolves W488's apparent paper/deposit mismatch: author
+A1–17 plus the single DC at A101 (label_asym E) is the complete 18-mer;
+B1–11 + C1–10 is the 21-mer; D's ACC is a cyclic representative of CAC.
+One H3 orbit recovers all six crossover lengths near 1.61 Å. Only 116/119
+physical backbone distances are measurable, with a maximum present link of
+4.29 Å. Missing coordinates/source gaps remain; the historical partial MR
+placement is not requalified by this sequence correction.
+
+The shared base-2T8 card identifies 8DAG in P6₃, a=b=130.428 Å, c=53.404 Å,
+6.16 Å refinement limit. It is distinct from 7R96 and the earlier cubic
+hypothesis. Exact graph/geometry/whole-card hashes are retained in the
+[reassessment receipt](topostitch-periodic.md#w508--reconcile-current-repair-stages-with-the-retained-evidence).
+9Y3B remains the later mixed blunt/sticky control in B07.
+
+**Methods and pipeline role.** Bind design strands and chemistry to the actual
+model, use one declared symmetry operation per physical interaction, and compare
+source-defined end axes, plane orientation, phase and axial/transverse offsets.
+Retain complete partner matchings and alternatives. Propose bounded paired or
+local motions with the existing transport/native owners, read the actual written
+state and all neighbouring images, then compare matched data/geometry under
+recorded observation and scale policies. These steps are qualified components
+and experiments; automatic bend localization and general deployment remain
+planned. The following detailed sections preserve their dated design/evidence
+context; current priority comes from the roadmap above.
 
 ## Construction, refinement entry and scientific acceptance
 
@@ -108,8 +153,9 @@ remain intact. Existing logical-site protection does not yet enforce that comple
 cut policy. [Owners, limits and queued acceptance](topostitch-periodic.md#w410--read-a-genuine-parent-and-separate-cut-protection-from-link-admission).
 
 **W411 protected-span display:** the installed inspector makes existing protected
-sites visible and focusable without inventing a cut decision. The physical planner,
-modified-site clearance and actual browser review remain separate. [Evidence](topostitch-periodic.md#w411--show-declared-protected-spans-without-certifying-a-cut).
+sites visible and focusable without inventing a cut decision. The physical planner and
+modified-site clearance remain separate; W414/W417 qualify the scoped offline
+browser controls, not human chemical acceptance. [Evidence](topostitch-periodic.md#w411--show-declared-protected-spans-without-certifying-a-cut).
 
 ## Purpose and ownership
 

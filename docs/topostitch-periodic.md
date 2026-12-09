@@ -29225,3 +29225,71 @@ passed. The scientific executable, bundled report interpreter and system Python
 lack pytest; no package environment was modified. The recorded everyday test
 interpreter was used. No unfiltered suite was rerun for this documentation-only
 record. Exact methods and the sealed scientific packet remain unchanged.
+
+
+## W508 — reconcile current repair stages with the retained evidence
+
+**9 December; documentation-only reassessment.** The current four-case library
+is 889, 899, 2T7→7R96 and 2T3→7SPL. The short handoff and documentation map
+replace accumulated current-status diaries; the feature descriptor and editable
+pipeline figure distinguish available tools, private scientific demonstrations
+and remaining integration. Exact pre-reassessment Git files and hashes are in
+`docs/history/willow-2026-12-09-reassessment.json`. All 485 earlier evidence
+entries, numbered updates, milestone statuses, acceptance criteria and dependency
+edges remain unchanged. Periodic/API milestone anchors are preserved.
+
+S03 owns complete partner routing, including eligible self images and physical
+capacity. S04 owns paired-arm motion. S05 now also links the W492–507 local
+receiving controls; S06 links the W503 working-data comparison. S07 remains the
+ordinary unselected REVIEW-child handoff. Historical links from S04 remain.
+Pine gathering/recutting is representation-only; persistent GUI review is not
+implied by the qualified W414/W417 automated browser controls. The separate
+combined8c3aff88 full-suite rehearsal is acknowledged without a duplicate run.
+
+The shared 2T3 source card resolves W488's sequence qualification: author
+A1–17 plus DC A101/label_asymE gives the18-mer; B1–11+C1–10 gives the21-mer;
+D'sACC is the cyclicCAC representative. OneH3 physical orbit gives all six
+crossovers near1.61Å. Only116/119 physical backbone distances are measurable,
+with a4.29Å maximum. Source coordinate gaps and the earlier partial MR result
+remain explicit. Base2T8 is8DAG inP6₃, distinct from7R96 and the cubic hypothesis;
+9Y3B remains after the present repair lessons. This is source reconciliation,
+not a new placement, repair or acceptance.
+
+The authenticated source cards are under
+`Models/NASolve-MR-Library:tertiary-chirality-v2/cards/`:
+
+| Case / file | SHA-256 |
+| --- | --- |
+| 2T3/graph.json | 670543aef2ecba249e5c6570725432a9f371261630a07804b2840a6f64b48966 |
+| 2T3/geometry.json | 4093475936b1e649f407ffc832dbd53864f79c33bf68ebcd2416e6ced6c0e506 |
+| 2T3/whole.json | 63f145e6cb0e5adccec0b2e7f95ca183e19c8b3f2f8f78bd163a7c804dff018b |
+| 2T8/graph.json | 07f8a161cfa97e690056da4f53347b3c4b05e7b60343bcf5b03ee36afb2b4b76 |
+| 2T8/geometry.json | b08336ef6f606bb433cc5e5729ca842154992b7835e5494bb3d04ebb167546ca |
+| 2T8/whole.json | edd0152b8b3b3fb878432771a7a65e34097193b4cf232571cdc23950905d8fd8 |
+
+The current-document source, proposed edits and preservation/link checks are
+retained at `NASolve:branch-artifacts/willow/docs-review-2026-12-09/rebased-W508/`.
+The human-facing runtime and schemas do not change. Models, reflections,
+workers, scientific outputs, private reports and all refusals stay untouched.
+No native trajectory, diffraction calculation or unfiltered suite is repeated
+for this documentation-only change. Exact post-application validation and
+coordination are recorded with the reassessment receipt.
+
+W506 remains the earlier validated but unapplied draft. This review is rebased
+against the actual sealed W507 record and Rowan's confirmed ownership split:
+Birch owns drawing/donor MR, common crystal frames, diffraction and fixed-model
+phases; Pine owns reversible recuts; Willow owns bounded accommodation; Cedar
+owns chemistry authority. No private artifacts enter Git. The temporary connected
+template, native recovery after restoring the real nicks and future diffraction
+comparison remain separate. No new native trajectory is launched for this review.
+
+**Applied validation (16:00 London).** The guarded rebase passed 1,166 checks,
+104 local links and preservation of all 485 earlier evidence entries before
+applying ten documents. The focused roadmap tests passed 8/8 with
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src` and the everyday test environment;
+`python3 scripts/audit_topostitch_roadmap.py --check` passed. Static SVG rendering
+and visual inspection passed; an offline Chrome screenshot attempt timed out
+and is not claimed as browser validation. Generated SVG trailing whitespace
+was removed without changing its geometry/text. No runtime/native/full-suite
+change. The application receipt records exact initial copied bytes; the final
+commit adds this validation note and the whitespace-only figure cleanup.

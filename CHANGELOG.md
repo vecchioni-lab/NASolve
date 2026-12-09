@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- Reorganize Willow/Pine current documentation around the four-case end library
+  and the routing → motion → chemistry → diffraction → review path. Preserve
+  exact prior Git documents, all experiment evidence and acceptance gates;
+  reconcile shared 2T3/8DAG cards and separate branch ownership after W507.
+
 - Willow records a connected-template 899 end construction and bounded recovery
   after restoring the real nicks, with both attachments, neighbouring chemistry,
   execution limits and rotatable controls retained. The earlier documentation

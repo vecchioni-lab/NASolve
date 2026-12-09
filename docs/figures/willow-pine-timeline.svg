@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1152pt" height="936pt" viewBox="0 0 1152 936" xmlns="http://www.w3.org/2000/svg" version="1.1">
- <title>Willow and Pine established milestones and integration gates</title>
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="864pt" height="698.4pt" viewBox="0 0 864 698.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:title>Willow and Pine established milestones and integration gates</dc:title>
+    <dc:date>2026-12-09T14:14:40.828607</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -22,452 +21,193 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 936
-L 1152 936
-L 1152 0
+   <path d="M 0 698.4
+L 864 698.4
+L 864 0
 L 0 0
 z
-" style="fill: #f6f5f1"/>
+" style="fill: #fbfaf7"/>
   </g>
   <g id="axes_1">
-   <g id="line2d_1">
-    <path d="M 74.88 151.2
-L 74.88 637.92
-" clip-path="url(#p1fab4873a8)" style="fill: none; stroke: #bdc8c9; stroke-width: 2; stroke-linecap: square"/>
-   </g>
    <g id="patch_2">
-    <path d="M 133.92 135.36
-L 596.88 135.36
-Q 604.8 135.36 604.8 143.28
-L 604.8 218.16
-Q 604.8 226.08 596.88 226.08
-L 133.92 226.08
-Q 126 226.08 126 218.16
-L 126 143.28
-Q 126 135.36 133.92 135.36
+    <path d="M 37.44 140.4
+L 826.56 140.4
+Q 833.76 140.4 833.76 133.2
+L 833.76 79.2
+Q 833.76 72 826.56 72
+L 37.44 72
+Q 30.24 72 30.24 79.2
+L 30.24 133.2
+Q 30.24 140.4 37.44 140.4
 z
-" clip-path="url(#p1fab4873a8)" style="fill: #ffffff; stroke: #d6deda; stroke-width: 0.9; stroke-linejoin: miter"/>
+" clip-path="url(#p642c205286)" style="fill: #ffffff; stroke: #d8dfda; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
-    <path d="M 637.92 135.36
-L 1100.88 135.36
-Q 1108.8 135.36 1108.8 143.28
-L 1108.8 218.16
-Q 1108.8 226.08 1100.88 226.08
-L 637.92 226.08
-Q 630 226.08 630 218.16
-L 630 143.28
-Q 630 135.36 637.92 135.36
+    <path d="M 37.44 220.32
+L 826.56 220.32
+Q 833.76 220.32 833.76 213.12
+L 833.76 159.12
+Q 833.76 151.92 826.56 151.92
+L 37.44 151.92
+Q 30.24 151.92 30.24 159.12
+L 30.24 213.12
+Q 30.24 220.32 37.44 220.32
 z
-" clip-path="url(#p1fab4873a8)" style="fill: #ffffff; stroke: #d6deda; stroke-width: 0.9; stroke-linejoin: miter"/>
+" clip-path="url(#p642c205286)" style="fill: #ffffff; stroke: #d8dfda; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
-    <path d="M 133.92 239.76
-L 596.88 239.76
-Q 604.8 239.76 604.8 247.68
-L 604.8 322.56
-Q 604.8 330.48 596.88 330.48
-L 133.92 330.48
-Q 126 330.48 126 322.56
-L 126 247.68
-Q 126 239.76 133.92 239.76
+    <path d="M 37.44 300.24
+L 826.56 300.24
+Q 833.76 300.24 833.76 293.04
+L 833.76 239.04
+Q 833.76 231.84 826.56 231.84
+L 37.44 231.84
+Q 30.24 231.84 30.24 239.04
+L 30.24 293.04
+Q 30.24 300.24 37.44 300.24
 z
-" clip-path="url(#p1fab4873a8)" style="fill: #ffffff; stroke: #d6deda; stroke-width: 0.9; stroke-linejoin: miter"/>
+" clip-path="url(#p642c205286)" style="fill: #ffffff; stroke: #d8dfda; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
-    <path d="M 637.92 239.76
-L 1100.88 239.76
-Q 1108.8 239.76 1108.8 247.68
-L 1108.8 322.56
-Q 1108.8 330.48 1100.88 330.48
-L 637.92 330.48
-Q 630 330.48 630 322.56
-L 630 247.68
-Q 630 239.76 637.92 239.76
+    <path d="M 37.44 380.16
+L 826.56 380.16
+Q 833.76 380.16 833.76 372.96
+L 833.76 318.96
+Q 833.76 311.76 826.56 311.76
+L 37.44 311.76
+Q 30.24 311.76 30.24 318.96
+L 30.24 372.96
+Q 30.24 380.16 37.44 380.16
 z
-" clip-path="url(#p1fab4873a8)" style="fill: #ffffff; stroke: #d6deda; stroke-width: 0.9; stroke-linejoin: miter"/>
+" clip-path="url(#p642c205286)" style="fill: #ffffff; stroke: #d8dfda; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
-    <path d="M 133.92 344.16
-L 596.88 344.16
-Q 604.8 344.16 604.8 352.08
-L 604.8 426.96
-Q 604.8 434.88 596.88 434.88
-L 133.92 434.88
-Q 126 434.88 126 426.96
-L 126 352.08
-Q 126 344.16 133.92 344.16
+    <path d="M 37.44 460.08
+L 826.56 460.08
+Q 833.76 460.08 833.76 452.88
+L 833.76 398.88
+Q 833.76 391.68 826.56 391.68
+L 37.44 391.68
+Q 30.24 391.68 30.24 398.88
+L 30.24 452.88
+Q 30.24 460.08 37.44 460.08
 z
-" clip-path="url(#p1fab4873a8)" style="fill: #ffffff; stroke: #d6deda; stroke-width: 0.9; stroke-linejoin: miter"/>
+" clip-path="url(#p642c205286)" style="fill: #ffffff; stroke: #d8dfda; stroke-linejoin: miter"/>
    </g>
    <g id="patch_7">
-    <path d="M 637.92 344.16
-L 1100.88 344.16
-Q 1108.8 344.16 1108.8 352.08
-L 1108.8 426.96
-Q 1108.8 434.88 1100.88 434.88
-L 637.92 434.88
-Q 630 434.88 630 426.96
-L 630 352.08
-Q 630 344.16 637.92 344.16
+    <path d="M 37.44 540
+L 826.56 540
+Q 833.76 540 833.76 532.8
+L 833.76 478.8
+Q 833.76 471.6 826.56 471.6
+L 37.44 471.6
+Q 30.24 471.6 30.24 478.8
+L 30.24 532.8
+Q 30.24 540 37.44 540
 z
-" clip-path="url(#p1fab4873a8)" style="fill: #ffffff; stroke: #d6deda; stroke-width: 0.9; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_8">
-    <path d="M 133.92 448.56
-L 596.88 448.56
-Q 604.8 448.56 604.8 456.48
-L 604.8 531.36
-Q 604.8 539.28 596.88 539.28
-L 133.92 539.28
-Q 126 539.28 126 531.36
-L 126 456.48
-Q 126 448.56 133.92 448.56
-z
-" clip-path="url(#p1fab4873a8)" style="fill: #ffffff; stroke: #d6deda; stroke-width: 0.9; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_9">
-    <path d="M 637.92 448.56
-L 1100.88 448.56
-Q 1108.8 448.56 1108.8 456.48
-L 1108.8 531.36
-Q 1108.8 539.28 1100.88 539.28
-L 637.92 539.28
-Q 630 539.28 630 531.36
-L 630 456.48
-Q 630 448.56 637.92 448.56
-z
-" clip-path="url(#p1fab4873a8)" style="fill: #ffffff; stroke: #d6deda; stroke-width: 0.9; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_10">
-    <path d="M 133.92 552.96
-L 596.88 552.96
-Q 604.8 552.96 604.8 560.88
-L 604.8 635.76
-Q 604.8 643.68 596.88 643.68
-L 133.92 643.68
-Q 126 643.68 126 635.76
-L 126 560.88
-Q 126 552.96 133.92 552.96
-z
-" clip-path="url(#p1fab4873a8)" style="fill: #ffffff; stroke: #d6deda; stroke-width: 0.9; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_11">
-    <path d="M 637.92 552.96
-L 1100.88 552.96
-Q 1108.8 552.96 1108.8 560.88
-L 1108.8 635.76
-Q 1108.8 643.68 1100.88 643.68
-L 637.92 643.68
-Q 630 643.68 630 635.76
-L 630 560.88
-Q 630 552.96 637.92 552.96
-z
-" clip-path="url(#p1fab4873a8)" style="fill: #ffffff; stroke: #d6deda; stroke-width: 0.9; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_12">
-    <path d="M 40.32 701.28
-L 380.88 701.28
-Q 388.8 701.28 388.8 709.2
-L 388.8 794.16
-Q 388.8 802.08 380.88 802.08
-L 40.32 802.08
-Q 32.4 802.08 32.4 794.16
-L 32.4 709.2
-Q 32.4 701.28 40.32 701.28
-z
-" clip-path="url(#p1fab4873a8)" style="fill: #f2eadf; stroke: #cfb997; stroke-width: 0.9; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_13">
-    <path d="M 411.12 701.28
-L 751.68 701.28
-Q 759.6 701.28 759.6 709.2
-L 759.6 794.16
-Q 759.6 802.08 751.68 802.08
-L 411.12 802.08
-Q 403.2 802.08 403.2 794.16
-L 403.2 709.2
-Q 403.2 701.28 411.12 701.28
-z
-" clip-path="url(#p1fab4873a8)" style="fill: #f2eadf; stroke: #cfb997; stroke-width: 0.9; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_14">
-    <path d="M 781.92 701.28
-L 1122.48 701.28
-Q 1130.4 701.28 1130.4 709.2
-L 1130.4 794.16
-Q 1130.4 802.08 1122.48 802.08
-L 781.92 802.08
-Q 774 802.08 774 794.16
-L 774 709.2
-Q 774 701.28 781.92 701.28
-z
-" clip-path="url(#p1fab4873a8)" style="fill: #f2eadf; stroke: #cfb997; stroke-width: 0.9; stroke-linejoin: miter"/>
+" clip-path="url(#p642c205286)" style="fill: #ffffff; stroke: #d8dfda; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
-    <text style="font-weight: 700; font-size: 29px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="32.4" y="43.635469" transform="rotate(-0 32.4 43.635469)">Willow / Pine</text>
+    <text style="font-weight: 700; font-size: 22px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #223b43" x="32.4" y="32.4" transform="rotate(-0 32.4 32.4)">Willow / Pine · from placed model to reviewed repair</text>
    </g>
    <g id="text_2">
-    <text style="font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="32.4" y="68.357344" transform="rotate(-0 32.4 68.357344)">From a connected model to a useful, inspectable refinement trial</text>
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #65777d" x="32.4" y="56.88" transform="rotate(-0 32.4 56.88)">9 December 2026 · current mechanics, scientific controls and remaining handoffs</text>
    </g>
    <g id="text_3">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #596b73" x="32.4" y="88.278281" transform="rotate(-0 32.4 88.278281)">Established scope and next gates • 4 December 2026 • W414</text>
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #00786e" x="43.2" y="92.16" transform="rotate(-0 43.2 92.16)">01  Declare the physical object</text>
    </g>
    <g id="text_4">
-    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #267568" x="129.6" y="119.277187" transform="rotate(-0 129.6 119.277187)">TOPOSTITCH · CONSTRUCT &amp; RECOVER</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #263a43" x="43.2" y="112.32" transform="rotate(-0 43.2 112.32)">Exact strand, sequence, ends and protected chemistry.</text>
    </g>
    <g id="text_5">
-    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #3b648b" x="633.6" y="119.277187" transform="rotate(-0 633.6 119.277187)">PINE · REPRESENT, INSPECT &amp; HAND OFF</text>
-   </g>
-   <g id="PathCollection_1">
-    <defs>
-     <path id="mfadeacbd1c" d="M 0 3.535534
-C 0.937635 3.535534 1.836992 3.163008 2.5 2.5
-C 3.163008 1.836992 3.535534 0.937635 3.535534 0
-C 3.535534 -0.937635 3.163008 -1.836992 2.5 -2.5
-C 1.836992 -3.163008 0.937635 -3.535534 0 -3.535534
-C -0.937635 -3.535534 -1.836992 -3.163008 -2.5 -2.5
-C -3.163008 -1.836992 -3.535534 -0.937635 -3.535534 0
-C -3.535534 0.937635 -3.163008 1.836992 -2.5 2.5
-C -1.836992 3.163008 -0.937635 3.535534 0 3.535534
-z
-" style="stroke: #267568"/>
-    </defs>
-    <g clip-path="url(#p1fab4873a8)">
-     <use xlink:href="#mfadeacbd1c" x="74.88" y="162.72" style="fill: #267568; stroke: #267568"/>
-    </g>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #65777d" x="43.2" y="129.6" transform="rotate(-0 43.2 129.6)">Existing registration and explicit end inspection.</text>
    </g>
    <g id="text_6">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #596b73" x="24.48" y="191.957422" transform="rotate(-0 24.48 191.957422)">18 Nov</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #9b663c" x="471.6" y="129.6" transform="rotate(-0 471.6 129.6)">Ambiguous nick/image identity remains visible.</text>
    </g>
    <g id="text_7">
-    <a xlink:href="../topostitch-periodic.md#w143--make-backbone-density-inspectable-in-3d" target="_blank">
-     <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="139.68" y="157.557656" transform="rotate(-0 139.68 157.557656)">See the model in density</text>
-    </a>
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #00786e" x="43.2" y="172.08" transform="rotate(-0 43.2 172.08)">02  Account for every required end</text>
    </g>
    <g id="text_8">
-    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="139.68" y="177.598125" transform="rotate(-0 139.68 177.598125)">Rotate the backbone and compare saved maps.</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #263a43" x="43.2" y="192.24" transform="rotate(-0 43.2 192.24)">Find candidate partners, including eligible self images.</text>
    </g>
    <g id="text_9">
-    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="139.68" y="193.438125" transform="rotate(-0 139.68 193.438125)">Separate map choice from the model being viewed.</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #65777d" x="43.2" y="209.52" transform="rotate(-0 43.2 209.52)">Complete label matchings and reciprocal image checks.</text>
    </g>
    <g id="text_10">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #267568" x="139.68" y="214.238438" transform="rotate(-0 139.68 214.238438)">Inspection component</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #9b663c" x="471.6" y="209.52" transform="rotate(-0 471.6 209.52)">A good local fit must not strand another end.</text>
    </g>
    <g id="text_11">
-    <a xlink:href="../topostitch.md#purpose-and-ownership" target="_blank">
-     <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="643.68" y="157.557656" transform="rotate(-0 643.68 157.557656)">One graph, two kinds of change</text>
-    </a>
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #00786e" x="43.2" y="252" transform="rotate(-0 43.2 252)">03  Propose the needed motion</text>
    </g>
    <g id="text_12">
-    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="643.68" y="177.598125" transform="rotate(-0 643.68 177.598125)">Physical connectivity and crystal representation</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #263a43" x="43.2" y="272.16" transform="rotate(-0 43.2 272.16)">Separate displacement, tilt, phase and axial separation.</text>
    </g>
    <g id="text_13">
-    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="643.68" y="193.438125" transform="rotate(-0 643.68 193.438125)">stay distinct: an ASU cut is not a new nick.</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #65777d" x="43.2" y="289.44" transform="rotate(-0 43.2 289.44)">Bounded paired-window and source-frame transport owners.</text>
    </g>
    <g id="text_14">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #3b648b" x="643.68" y="214.238438" transform="rotate(-0 643.68 214.238438)">Design contract</text>
-   </g>
-   <g id="PathCollection_2">
-    <g clip-path="url(#p1fab4873a8)">
-     <use xlink:href="#mfadeacbd1c" x="74.88" y="267.12" style="fill: #267568; stroke: #267568"/>
-    </g>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #9b663c" x="471.6" y="289.44" transform="rotate(-0 471.6 289.44)">End mismatch alone does not locate a bend.</text>
    </g>
    <g id="text_15">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #596b73" x="24.48" y="296.357422" transform="rotate(-0 24.48 296.357422)">27–30 Nov</text>
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #00786e" x="43.2" y="331.92" transform="rotate(-0 43.2 331.92)">04  Recover local chemistry</text>
    </g>
    <g id="text_16">
-    <a xlink:href="../topostitch-periodic.md#w304--three-cycle-ordinary-recovery-with-map-review" target="_blank">
-     <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="139.68" y="261.957656" transform="rotate(-0 139.68 261.957656)">Recover after a real recut</text>
-    </a>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #263a43" x="43.2" y="352.08" transform="rotate(-0 43.2 352.08)">Keep the intended connection; let allowed atoms accommodate.</text>
    </g>
    <g id="text_17">
-    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="139.68" y="281.998125" transform="rotate(-0 139.68 281.998125)">Two crystal connections; 862 identities retained.</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #65777d" x="43.2" y="369.36" transform="rotate(-0 43.2 369.36)">889 paired-end controls; 899 construction / restored-nick recovery.</text>
    </g>
    <g id="text_18">
-    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="139.68" y="297.838125" transform="rotate(-0 139.68 297.838125)">Ordinary recovery runs, with geometry/map review.</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #9b663c" x="471.6" y="369.36" transform="rotate(-0 471.6 369.36)">Check full neighbour context, attachments and phosphate order.</text>
    </g>
    <g id="text_19">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #267568" x="139.68" y="318.638438" transform="rotate(-0 139.68 318.638438)">Bounded native result</text>
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #00786e" x="43.2" y="411.84" transform="rotate(-0 43.2 411.84)">05  Assess against working data</text>
    </g>
    <g id="text_20">
-    <a xlink:href="../topostitch-periodic.md#w319--reopen-cuts-of-the-refined-child-through-the-installed-command" target="_blank">
-     <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="643.68" y="261.957656" transform="rotate(-0 643.68 261.957656)">Reopen the exact refined child</text>
-    </a>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #263a43" x="43.2" y="432" transform="rotate(-0 43.2 432)">Use the actual model, common frame and a recorded scale policy.</text>
    </g>
    <g id="text_21">
-    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="643.68" y="281.998125" transform="rotate(-0 643.68 281.998125)">Installed cut comparison and saved preference.</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #65777d" x="43.2" y="449.28" transform="rotate(-0 43.2 449.28)">889 fixed-scale comparison; earlier matched ordinary controls.</text>
    </g>
    <g id="text_22">
-    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="643.68" y="297.838125" transform="rotate(-0 643.68 297.838125)">Authenticated history; viewed ≠ selected.</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #9b663c" x="471.6" y="449.28" transform="rotate(-0 471.6 449.28)">No automatic winner from shared-work or map colour alone.</text>
    </g>
    <g id="text_23">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #3b648b" x="643.68" y="318.638438" transform="rotate(-0 643.68 318.638438)">Installed inspection · W319 / W324</text>
-   </g>
-   <g id="PathCollection_3">
-    <g clip-path="url(#p1fab4873a8)">
-     <use xlink:href="#mfadeacbd1c" x="74.88" y="371.52" style="fill: #267568; stroke: #267568"/>
-    </g>
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #00786e" x="43.2" y="491.76" transform="rotate(-0 43.2 491.76)">06  Review one ordinary sibling</text>
    </g>
    <g id="text_24">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #596b73" x="24.48" y="400.757422" transform="rotate(-0 24.48 400.757422)">1–2 Dec</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #263a43" x="43.2" y="511.92" transform="rotate(-0 43.2 511.92)">Retain parent, failed alternatives and original Free membership.</text>
    </g>
    <g id="text_25">
-    <a xlink:href="../topostitch-periodic.md#w366--cap-each-corrected-step-from-the-last-accepted-model" target="_blank">
-     <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="139.68" y="366.357656" transform="rotate(-0 139.68 366.357656)">Keep failed moves from replacing good ones</text>
-    </a>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #65777d" x="43.2" y="529.2" transform="rotate(-0 43.2 529.2)">Checkpoint/inspection owners and joint-install rehearsal.</text>
    </g>
    <g id="text_26">
-    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="139.68" y="386.398125" transform="rotate(-0 139.68 386.398125)">Check actual scored coordinates and original limits.</text>
+    <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #9b663c" x="471.6" y="529.2" transform="rotate(-0 471.6 529.2)">General repair-to-REVIEW workflow is still open.</text>
    </g>
    <g id="text_27">
-    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="139.68" y="402.238125" transform="rotate(-0 139.68 402.238125)">Retain the last accepted model when recovery stops.</text>
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #00786e" x="32.4" y="568.8" transform="rotate(-0 32.4 568.8)">Pine recutting runs alongside this path</text>
    </g>
    <g id="text_28">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #267568" x="139.68" y="423.038438" transform="rotate(-0 139.68 423.038438)">Experimental driver · W364–W366</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #263a43" x="32.4" y="588.24" transform="rotate(-0 32.4 588.24)">Gather interacting images for a clearer construction; return through the exact inverse mapping.</text>
    </g>
    <g id="text_29">
-    <a xlink:href="../topostitch-periodic.md#w337--qualify-published-main-and-older-refinement-readers" target="_blank">
-     <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="643.68" y="366.357656" transform="rotate(-0 643.68 366.357656)">Qualify shared owners</text>
-    </a>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #263a43" x="32.4" y="604.8" transform="rotate(-0 32.4 604.8)">A display seam is not a physical nick. Recutting does not close a gap or improve the diffraction fit.</text>
    </g>
    <g id="text_30">
-    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="643.68" y="386.398125" transform="rotate(-0 643.68 386.398125)">Main integration: 15,083 tests at the frozen revision.</text>
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #223b43" x="32.4" y="637.92" transform="rotate(-0 32.4 637.92)">Current library: 889 · 899 · 2T7 → 7R96 · 2T3</text>
    </g>
    <g id="text_31">
-    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="643.68" y="402.238125" transform="rotate(-0 643.68 402.238125)">Later focused checks are not another full-suite pass.</text>
+    <text style="font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #65777d" x="32.4" y="656.64" transform="rotate(-0 32.4 656.64)">Later transfer: 9Y3B mixed blunt/sticky interfaces. 8DAG/P63 is a distinct bending control.</text>
    </g>
    <g id="text_32">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #3b648b" x="643.68" y="423.038438" transform="rotate(-0 643.68 423.038438)">Integration evidence · W337</text>
-   </g>
-   <g id="PathCollection_4">
-    <g clip-path="url(#p1fab4873a8)">
-     <use xlink:href="#mfadeacbd1c" x="74.88" y="475.92" style="fill: #267568; stroke: #267568"/>
-    </g>
-   </g>
-   <g id="text_33">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #596b73" x="24.48" y="505.157422" transform="rotate(-0 24.48 505.157422)">3 Dec</text>
-   </g>
-   <g id="text_34">
-    <a xlink:href="../topostitch-periodic.md#w395--recover-an-endpoint-fitted-bend-in-a-second-plane" target="_blank">
-     <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="139.68" y="470.757656" transform="rotate(-0 139.68 470.757656)">Construct and retain a substantial bend</text>
-    </a>
-   </g>
-   <g id="text_35">
-    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="139.68" y="490.798125" transform="rotate(-0 139.68 490.798125)">Nine pairs: about 30° imposed, about 28° recovered.</text>
-   </g>
-   <g id="text_36">
-    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="139.68" y="506.638125" transform="rotate(-0 139.68 506.638125)">All 16 joins retained; explicit artificial endpoints.</text>
-   </g>
-   <g id="text_37">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #267568" x="139.68" y="527.438437" transform="rotate(-0 139.68 527.438437)">Geometry control · W389–W395</text>
-   </g>
-   <g id="text_38">
-    <a xlink:href="../topostitch-periodic.md#w396--identify-the-physical-partners-before-fitting-the-ends" target="_blank">
-     <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="643.68" y="470.757656" transform="rotate(-0 643.68 470.757656)">Check the right physical partners</text>
-    </a>
-   </g>
-   <g id="text_39">
-    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="643.68" y="490.798125" transform="rotate(-0 643.68 490.798125)">Drawing-declared crossings beat close wrong ends.</text>
-   </g>
-   <g id="text_40">
-    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="643.68" y="506.638125" transform="rotate(-0 643.68 506.638125)">A plausible placement still needs topology checks.</text>
-   </g>
-   <g id="text_41">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #3b648b" x="643.68" y="527.438437" transform="rotate(-0 643.68 527.438437)">Source-bound control · W396</text>
-   </g>
-   <g id="PathCollection_5">
-    <g clip-path="url(#p1fab4873a8)">
-     <use xlink:href="#mfadeacbd1c" x="74.88" y="580.32" style="fill: #267568; stroke: #267568"/>
-    </g>
-   </g>
-   <g id="text_42">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #596b73" x="24.48" y="609.557422" transform="rotate(-0 24.48 609.557422)">4 Dec</text>
-   </g>
-   <g id="text_43">
-    <a xlink:href="../topostitch-periodic.md#w408--let-bases-turn-around-held-sugar-positions" target="_blank">
-     <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="139.68" y="575.157656" transform="rotate(-0 139.68 575.157656)">Let refinement accommodate the construction</text>
-    </a>
-   </g>
-   <g id="text_44">
-    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="139.68" y="595.198125" transform="rotate(-0 139.68 595.198125)">Anchors retain intent while bases/backbone relax.</text>
-   </g>
-   <g id="text_45">
-    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="139.68" y="611.038125" transform="rotate(-0 139.68 611.038125)">Pairing improves partly; residual sugar strain stays visible.</text>
-   </g>
-   <g id="text_46">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #267568" x="139.68" y="631.838438" transform="rotate(-0 139.68 631.838438)">Matched recovery · W405–W408</text>
-   </g>
-   <g id="text_47">
-    <a xlink:href="../topostitch-periodic.md#w414--inspect-two-cuts-of-one-measured-placement" target="_blank">
-     <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="643.68" y="575.157656" transform="rotate(-0 643.68 575.157656)">Compare cuts of one measured placement</text>
-    </a>
-   </g>
-   <g id="text_48">
-    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="643.68" y="595.198125" transform="rotate(-0 643.68 595.198125)">Seven paired steps move only to symmetry images.</text>
-   </g>
-   <g id="text_49">
-    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="643.68" y="611.038125" transform="rotate(-0 643.68 611.038125)">Protected sites stay marked; centre nick phase is open.</text>
-   </g>
-   <g id="text_50">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #3b648b" x="643.68" y="631.838438" transform="rotate(-0 643.68 631.838438)">W414 inspection · W413 versioned-history boundary</text>
-   </g>
-   <g id="text_51">
-    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="32.4" y="686.117344" transform="rotate(-0 32.4 686.117344)">NEXT · Shared integration, in this order</text>
-   </g>
-   <g id="text_52">
-    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #99632e" x="44.64" y="724.197656" transform="rotate(-0 44.64 724.197656)">1  Couple the motion</text>
-   </g>
-   <g id="text_53">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="44.64" y="744.918281" transform="rotate(-0 44.64 744.918281)">Declare the original limits and movable regions.</text>
-   </g>
-   <g id="text_54">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="44.64" y="762.198281" transform="rotate(-0 44.64 762.198281)">Keep crossings, locked cages and adjacent geometry.</text>
-   </g>
-   <g id="text_55">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #99632e" x="44.64" y="785.198437" transform="rotate(-0 44.64 785.198437)">S04 / S05 · partial; not end-to-end delivery</text>
-   </g>
-   <g id="text_56">
-    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #99632e" x="415.44" y="724.197656" transform="rotate(-0 415.44 724.197656)">2  Recover in a genuine run</text>
-   </g>
-   <g id="text_57">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="415.44" y="744.918281" transform="rotate(-0 415.44 744.918281)">Import an unselected review child, then refine.</text>
-   </g>
-   <g id="text_58">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="415.44" y="762.198281" transform="rotate(-0 415.44 762.198281)">Keep observations / Free-R and construction intent.</text>
-   </g>
-   <g id="text_59">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #99632e" x="415.44" y="785.198437" transform="rotate(-0 415.44 785.198437)">S06 / S07 · partial; not end-to-end delivery</text>
-   </g>
-   <g id="text_60">
-    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #99632e" x="786.24" y="724.197656" transform="rotate(-0 786.24 724.197656)">3  Make review an ordinary task</text>
-   </g>
-   <g id="text_61">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="786.24" y="744.918281" transform="rotate(-0 786.24 744.918281)">Show proposed → ran → reviewed as distinct states.</text>
-   </g>
-   <g id="text_62">
-    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="786.24" y="762.198281" transform="rotate(-0 786.24 762.198281)">Compare cuts; choose explicitly; preserve lineage.</text>
-   </g>
-   <g id="text_63">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #99632e" x="786.24" y="785.198437" transform="rotate(-0 786.24 785.198437)">P02 / P05 · partial; not end-to-end delivery</text>
-   </g>
-   <g id="text_64">
-    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="32.4" y="840.917344" transform="rotate(-0 32.4 840.917344)">Is Simon holding up the UI?  No.</text>
-   </g>
-   <g id="text_65">
-    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="32.4" y="861.598125" transform="rotate(-0 32.4 861.598125)">The layout and state model are agreed. Engineering can connect the existing inspector and checkpoint owners.</text>
-   </g>
-   <g id="text_66">
-    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #243844" x="32.4" y="881.038125" transform="rotate(-0 32.4 881.038125)">Later human check: compare two cuts, identify nick versus seam, save/reopen a preference without selecting a model.</text>
-   </g>
-   <g id="text_67">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #596b73" x="32.4" y="911.198438" transform="rotate(-0 32.4 911.198438)">Scope: no general automatic closure, density-supported large-bend claim or persistent GUI claimed. Roadmap remains the status authority.</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #65777d" x="32.4" y="676.8" transform="rotate(-0 32.4 676.8)">Private scientific demonstrations do not by themselves qualify a general unattended repair or adoption command.</text>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="p1fab4873a8">
-   <rect x="0" y="0" width="1152" height="936"/>
+  <clipPath id="p642c205286">
+   <rect x="0" y="0" width="864" height="698.4"/>
   </clipPath>
  </defs>
 </svg>
