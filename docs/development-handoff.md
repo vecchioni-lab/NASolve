@@ -10,25 +10,31 @@ Queued 4 December for the FANA paper. Start the mixed FANA/DNA repairs from the 
 
 Measured 3T17 reached both locked crystals through MR, Coot rethreading, protected recutting and matched refinement. In 5LNA, tighter hydrogen-bond distance widths explained most of the A6 O4–F28 N6 opening from 2.02 to 2.40 Å. NARestraints 1.2.0 now defaults to native contacts on eligible pairs. On the six-site W scaffold, ordinary AutoRefine inherited all 50 pair distances, 92 adjoining angles and 57 pair/stack planes. The native default and explicit opt-out gave Rfree 0.2252 and 0.2247. Both left the locked A4 sugar–base angle near 125° against 108.95°. Stronger geometry weighting improved B5 and left A4 at 122.95°. Next carry one chosen pair recipe through checked PostMR with registered crystal-image phosphate links. [Six-site restart and matched models](cif-doctor-completion-queue.md#restarting-the-six-site-pair-restraints). [Measured 3T17 to locked DNA](cif-doctor-completion-queue.md#mutate-the-measured-3t17-parent-to-locked-dna)
 
-## C666 — DU-like restraint recovery and cohort 001, 9 December
+## C666 — DU-like restraint recovery and staged cohorts, 9 December
 
-The fixed panel now has **19 qualified isolated dictionaries and PDU held (Q06)**;
-six also passed W construction/ReadySet delivery. Generic fixes cover source-only
-curated-name protection, missing ideal-coordinate families and native print-rounding
-at the connected-order recovery boundary. Existing source RNA pucker handling
-clears 5BU/OMU. DU separately qualifies; no new refinement/OneDep pass is claimed.
-The first fixed fifty remains sealed at **38 qualified, 10 reviews, DB source
-unavailable, and PDU held**. A separate IG follow-up now passes after correcting
-period-zero/positive-weight torsion classification; 39 codes have isolated
-qualification evidence across those two checkpoints. No targets changed.
-DB is the workbook's deoxy-isoguanine placeholder; reuse the existing B → IGU
-route with an explicit catalogue bridge. Ordinary preparation already converts
-1WA → DP under the reviewed policy; the raw-source screen did not exercise that
-route. Next qualify MTU/N6G's source-declared hydroxyl `rna3p` handling, then the
-missing source-bound ring representations. Keep 1DP/XTY pairing-role issues
-separate and PDU held. Verified cohort archives occupy 30.1 MiB and completed
-restart starts no cases. Hazel owns C666, with Rowan coordinating.
-[Scope, automatic repair plan and evidence](cif-catalogue-gauntlet.md#automatic-chemistry-follow-up-what-the-exceptions-actually-require).
+The repaired first fifty completed: **44 isolated qualifications, five open ring
+cases and PDU held**. This explicit preparation repeat includes DB → IGU,
+1WA → DP and 1W5 → DZ; it does not claim literal 1WA passed. MTU/N6G now qualify
+with the source hydroxyl observed-pucker permission, 18Q with a source-declared
+thiophene rule, and IG with the corrected native torsion classification.
+The independent second fifty stopped after thirteen: **six qualified, six review,
+31M format/ownership block; 37 unrun**. A fourth, execution-only fix preflights
+control models before creating output; 31M now refuses cleanly. Its old attempt
+remains preserved and blocked, not retroactively qualified. All exceptions have
+source/native evidence and existing Cedar owners.
+
+The original nineteen non-held panel dictionaries and DU remain qualified;
+six prior W construction/ReadySet checks remain six. No new diffraction or
+OneDep acceptance. Focused chemistry plus new regressions: **1,936 tests and
+10 subtests passed**. Affected caller tests: **322 passed**.
+The later preflight change passed **159 focused tests** plus
+**59 enclosing acquisition tests**.
+No full suite or main integration. Completed cases retain 5,240 verified archive
+members in 26.2 MiB compressed; their expanded work is pruned. Blocked 31M stays
+expanded. PDU stays Q06. Hazel owns C666, Rowan coordinates Cedar.
+Resume from the [current problem list and acceptance](cif-catalogue-gauntlet.md#open-problem-list),
+not another copy of the completed native screen. The report is
+`ScienceCheckouts:Hazel/2026-12-09_du-recovery/cycles-001.html`.
 
 ## Where to resume
 

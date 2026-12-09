@@ -21,7 +21,7 @@ from .cif_dictionary_store import _bytes, _json, _snapshot_destination
 from .cif_generation_process import _valid_attempt_identity
 from .cif_native_validation import inspect_native_bundle, NATIVE_POLICY_ID
 from .cif_postmr_cache import verify_current_consumer
-from .cif_triple_bond_audit import component_control_model_bytes, write_component_control_model
+from .cif_triple_bond_audit import component_control_model_bytes
 
 POLICY_ID = 'cif-two-seed-qualification-execution-v1'
 LITERAL_EXECUTION = 'cif-two-seed-source-literal-rna-v1'
@@ -220,16 +220,25 @@ def execute_candidate_qualification(source,candidate,code,consumer,phenix,output
           and not any(path.resolve().is_relative_to(root) for path in originals), 'Qualification output overlaps selected inputs/installation')
     _need(verify_current_consumer(phenix,phenix.executables['phenix.ready_set'],p['consumer']), 'Selected native consumer differs')
     _need(reassess_complete_candidate(*originals,code,bond_representation_policy=bond_representation_policy)['candidate_status']=='CANDIDATE_REVIEW', 'Candidate does not preserve declared chemistry')
+    # Reject unrepresentable coordinate seeds or changed tables before creating
+    # an output that could otherwise look like an interrupted, unowned job.
+    model_bytes=[component_control_model_bytes(path,code)[0] for path in originals]
+    tables = {"rna2p":_literal_rna_table} if _literal_rna_table is not None else (_literal_rna_tables or {})
+    table_payloads={}
+    for modifier, (table, pin) in tables.items():
+        from .cif_rna_pucker import table_bytes
+        table_payloads[modifier]=table_bytes(table,pin,modifier=modifier)
+    _need([_read(path) for path in originals]==before, 'Selected qualification inputs changed during preflight')
     remaining();root.mkdir(parents=True,exist_ok=False)
     base=root/'inputs';base.mkdir()
     for seed,data in zip(_SEEDS,before):
         folder=base/seed;folder.mkdir();(folder/(seed+'.cif')).write_bytes(data)
-    tables = {"rna2p":_literal_rna_table} if _literal_rna_table is not None else (_literal_rna_tables or {})
-    for modifier, (table, pin) in tables.items():
-        from .cif_rna_pucker import table_bytes
-        (base/(modifier+".cif")).write_bytes(table_bytes(table, pin, modifier=modifier))
+    for modifier,data in table_payloads.items():
+        (base/(modifier+".cif")).write_bytes(data)
     (base/'protocol.json').write_bytes(_bytes(p));(base/'isolated.phil').write_bytes(_LITERAL_PHIL if 'literal_rna' in p else _PHIL)
-    for seed in _SEEDS:write_component_control_model(base/seed/(seed+'.cif'),code,base/'models'/(seed+'.pdb'))
+    (base/'models').mkdir()
+    for seed,data in zip(_SEEDS,model_bytes):
+        (base/'models'/(seed+'.pdb')).write_bytes(data)
     p,paths,models,phil=_inputs(root)
     owner=CandidateQualificationProcesses(root,attempt_identity=_attempt_identity);sealed=False
     try:

@@ -102,8 +102,8 @@ def _current_qualification(recipe, policy):
     if policy == _qualification_policy(recipe):
         return True
     if 'rna_pucker_table' in recipe:
-        from .cif_rna_pucker import ETHER_PAIRED_USABILITY, PAIRED_USABILITY, observed_ether_permission
-        expected = ETHER_PAIRED_USABILITY if observed_ether_permission(recipe['rna_pucker_table']) else PAIRED_USABILITY
+        from .cif_rna_pucker import paired_usability_policy
+        expected = paired_usability_policy(recipe['rna_pucker_table'])
         return policy == expected
     return False
 

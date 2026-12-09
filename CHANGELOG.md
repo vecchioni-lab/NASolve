@@ -8,6 +8,24 @@ repository history.
 
 ## [Unreleased]
 
+- Checked source-preserving preparation now has a separately versioned hydroxyl
+  RNA permission for the native 2′-endo or 3′-endo choice. Independent default
+  and literal-dictionary reads must explain every change from both coordinate
+  seeds. Historical single-table and methyl-ether recipes retain their identities.
+- Source-declared neutral C4S thiophene rings can qualify their complete aromatic
+  representation while retaining source hydrogens, charge, valence and substituents.
+  This closes 18Q's isolated dictionary refusal; linked construction remains separate.
+- `DB` is an explicit input alias for the reviewed deoxy-isoguanine identity IGU.
+  The developer catalogue diagnostic adds opt-in `plan --reviewed-preparation`,
+  recording DB → IGU and the existing 1WA → DP / 1W5 → DZ preparation policies
+  separately from literal-source results. Old plans and raw dictionary bytes are
+  unchanged. New policy-bearing passes require a new pass ID (C666).
+
+- Isolated qualification now validates control-coordinate serialization and
+  pinned RNA table bytes before creating its output directory. Invalid inputs
+  refuse without leaving a new ownerless job; old incomplete attempts remain
+  unchanged and do not acquire a success claim (C666).
+
 - Native dictionary qualification now classifies torsions by restraint uncertainty,
   matching Phenix: positive-weight period-zero terms remain active dihedrals;
   zero-uncertainty terms remain constants. Exact target/weight/collection checks

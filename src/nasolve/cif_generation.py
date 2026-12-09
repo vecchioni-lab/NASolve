@@ -21,7 +21,7 @@ from typing import Mapping
 
 from .cif_doctor import assess_dictionaries, compare_dictionaries, _bridges, _number, _ORDERS
 from .ligand_profiles import _blocks
-from .cif_purine_representation import validate_policy, assess_bond_representation, EXACT_POLICY_ID, OXO_POLICY_ID, THIOXO_POLICY_ID, FIVE_RING_POLICY_ID, CYCLE_LOCAL_POLICY_ID
+from .cif_purine_representation import validate_policy, assess_bond_representation, EXACT_POLICY_ID, OXO_POLICY_ID, THIOXO_POLICY_ID, FIVE_RING_POLICY_ID, CYCLE_LOCAL_POLICY_ID, THIOPHENE_POLICY_ID
 
 POLICY_ID = "cif-independent-elbow-candidate-v4"
 BOND_REPRESENTATION_POLICY = "cif-source-declared-six-member-aromatic-v1"
@@ -294,6 +294,8 @@ def inspect_component_generation(source: Path, generated: Path | None, code: str
                              if bond_representation_policy == EXACT_POLICY_ID else
                              "The explicit neutral five-membered C/N policy additionally permits complete declared rings with one pyrrolic nitrogen, unchanged source H/charges and single bridge substituents; fused rings and other order changes remain rejected."
                              if bond_representation_policy == FIVE_RING_POLICY_ID else
+                             "The explicit thiophene rule permits a complete declared neutral C4S ring with divalent sulfur and two localized C=C bonds; substituents, H and charge remain source-owned."
+                             if bond_representation_policy == THIOPHENE_POLICY_ID else
                              "The explicit cycle-local policy permits only the same isolated neutral five/six C/N rings; a flagged single bridge between independently qualified rings stays single, and source declarations remain intact."
                              if bond_representation_policy == CYCLE_LOCAL_POLICY_ID else
                              "The explicit neutral purine policy additionally permits the bounded fused 5/6 graph with unchanged single-bridge substituents; exocyclic multiple bonds and other order changes remain rejected."),

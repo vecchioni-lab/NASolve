@@ -62,7 +62,21 @@ def runtime_digest():
     return sha256(''.join(str(p.relative_to(root)) + ':' + digest(p) + '\n'
                          for p in sorted(root.rglob('*.py'))).encode()).hexdigest()
 
-def initialize(root, ready_set, codes=None, holds=None):
+def reviewed_catalogue_component(code, rows):
+    """Use only reviewed identities; never apply single-letter user aliases to CCD rows."""
+    from .component_normalization import POLICY as preferred_policy, preferred_component
+    if code == 'DB':
+        expected={'Base Analog':'B','Sugar Type':'DNA','Glycosidic atom':'N9','N2':'O2','O6':'N6'}
+        if not rows or any(any(r.get(k)!=v for k,v in expected.items())
+                           or 'DEOXYISOGUANINE' not in str(r.get('Name','')).upper()
+                           or 'placeholder' not in str(r.get('Notes','')).lower() for r in rows):
+            raise ValueError('DB placeholder disagrees with reviewed deoxy-isoguanine identity')
+        return 'IGU', 'catalogue-placeholder-deoxyisoguanine-v1'
+    target=preferred_component(code)
+    return target, preferred_policy if target!=code else None
+
+
+def initialize(root, ready_set, codes=None, holds=None, *, reviewed_preparation=False):
     from restraints.residue_library import load_residue_records
     from .curated_ligands import ligand_source, LigandDictionarySource
     root = directory(root)
@@ -82,18 +96,20 @@ def initialize(root, ready_set, codes=None, holds=None):
     for code in chosen:
         row = dict(code=code, catalogue=[r for r in records if r['Ligand code']==code])
         if code in holds: row['hold'] = holds[code]
+        selected_code, policy = reviewed_catalogue_component(code,row['catalogue']) if reviewed_preparation else (code,None)
+        if policy is not None:row.update(prepared_component=selected_code,identity_policy=policy)
         try:
-            if len(code) <= 3:
-                selected = ligand_source(code, ready_set_executable=Path(ready_set))
+            if len(selected_code) <= 3:
+                selected = ligand_source(selected_code, ready_set_executable=Path(ready_set))
             else:
                 # The existing catalogue supports five-character CCD IDs even
                 # where the ordinary PDB mutation interface is three-character.
                 from .cif_phenix_configuration import _library
                 from .cif_catalogue import _source
                 ccd = _library(Path(ready_set).resolve().parent.parent)/'chem_data/chemical_components'
-                info, _ = _source(ccd, code)
+                info, _ = _source(ccd, selected_code)
                 if info['status'] != 'RECORDED': raise ValueError('Installed CCD: '+info['status'])
-                selected = LigandDictionarySource(code, ccd/info['reference']['path'], 'NATIVE', 'installed-phenix-ccd')
+                selected = LigandDictionarySource(selected_code, ccd/info['reference']['path'], 'NATIVE', 'installed-phenix-ccd')
             source = selected.path.read_bytes()
             target = root/'sources'/(code+'.cif')
             target.write_bytes(source)
@@ -104,6 +120,7 @@ def initialize(root, ready_set, codes=None, holds=None):
         entries.append(row)
     plan = dict(policy=POLICY, workbook_sha256=sha256(workbook).hexdigest(), entries=entries,
                 scope='ISOLATED_SOURCE_GENERATION_AND_NATIVE_QUALIFICATION; NO_POLYMER_OR_DIFFRACTION')
+    if reviewed_preparation:plan['input_mode']='reviewed-preparation-v1'
     write(root/'plan.json', plan)
     return plan
 
@@ -117,7 +134,13 @@ def verify_plan(root):
     plan = read(root/'plan.json')
     if plan['policy'] != POLICY or digest(root/'Ligands.xlsx') != plan['workbook_sha256']:
         raise ValueError('Frozen catalogue changed')
+    mode=plan.get('input_mode','literal-source')
+    if mode not in {'literal-source','reviewed-preparation-v1'}:raise ValueError('Unknown catalogue input mode')
     for row in plan['entries']:
+        target,policy=reviewed_catalogue_component(row['code'],row.get('catalogue',[])) if mode=='reviewed-preparation-v1' else (row['code'],None)
+        if row.get('prepared_component',row['code'])!=target or row.get('identity_policy')!=policy:
+            raise ValueError('Frozen catalogue identity route changed')
+        if policy is None and 'prepared_component' in row:raise ValueError('Unexpected catalogue identity route')
         if 'hold' in row: validate_hold(row['hold'])
         if not re.fullmatch(r'[A-Z0-9]{1,5}', row['code']): raise ValueError('Invalid catalogue code')
         if 'source' in row:
@@ -163,15 +186,16 @@ def source_pucker_generation(source, code, generation, installation):
     not excuse a target mismatch or select a linked reaction for a polymer.
     """
     from .cif_stereochemistry_audit import _values
-    from .cif_rna_pucker import (available_pucker_pin, available_methyl_ether_tables,
+    from .cif_rna_pucker import (available_hydroxyl_tables, available_methyl_ether_tables,
                                 pucker_reference_permission, require_pucker_source)
     if 'rna_pucker_table' in generation:
         return generation
     values = _values(source, code)
     if [' '.join(t.upper().split()) for t in values.get('_chem_comp.type', ())] != ['RNA LINKING']:
         return generation
-    pin = available_pucker_pin(installation)
-    if pin is not None:
+    hydroxyl = available_hydroxyl_tables(installation)
+    if hydroxyl is not None:
+        pin = pucker_reference_permission(hydroxyl)
         try:
             require_pucker_source(values, pin)
         except ValueError:
@@ -195,7 +219,7 @@ def probe(root, entry, case, store, sdk, cfg):
     from .cif_acquisition_attempt import inspect_acquisition_request
     from .cif_acquisition_recovery import read_connected_order_failure
     if 'source' not in entry: return dict(status='SOURCE_UNAVAILABLE', detail=entry['source_error'])
-    source = root/entry['source']; code = entry['code']
+    source = root/entry['source']; code = entry.get('prepared_component',entry['code'])
     generation = source_selected_generation(source, code, cfg.generation)
     generation = source_pucker_generation(source, code, generation, sdk.root)
     first = case/'request'
@@ -302,6 +326,7 @@ def run(root, pass_id, *, phenix_root=None, threads=2, seconds=3600, max_cases=N
                 states=[inspect_acquisition_request(work/n) for n in ['request','recovery'] if (work/n).exists()]
                 blocked=any(s['state']!='NOT_RECORDED' and s['availability']=='BLOCKED' for s in states)
                 value=dict(status='BLOCKED' if blocked else 'REVIEW',error_type=type(exc).__name__,detail=str(exc))
+            if 'prepared_component' in entry:value.update(prepared_component=entry['prepared_component'],identity_policy=entry['identity_policy'])
             value.update(code=entry['code'],source_sha256=entry.get('source_sha256'),pass_sha256=digest(config),elapsed_seconds=round(time.monotonic()-start,3))
             result_write(result_path,value);completed+=1
             if archive: archive_case(case)
@@ -323,13 +348,13 @@ def summary(root, pass_id):
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     sub=parser.add_subparsers(dest='action',required=True)
-    p=sub.add_parser('plan');p.add_argument('root',type=Path);p.add_argument('--phenix-root',type=Path,required=True);p.add_argument('--codes',nargs='+');p.add_argument('--holds',type=Path)
+    p=sub.add_parser('plan');p.add_argument('root',type=Path);p.add_argument('--phenix-root',type=Path,required=True);p.add_argument('--codes',nargs='+');p.add_argument('--holds',type=Path);p.add_argument('--reviewed-preparation',action='store_true')
     p=sub.add_parser('run');p.add_argument('root',type=Path);p.add_argument('--pass-id',required=True);p.add_argument('--phenix-root',type=Path,required=True)
     p.add_argument('--threads',type=int,default=2);p.add_argument('--seconds',type=int,default=3600);p.add_argument('--max-cases',type=int);p.add_argument('--max-disk-mb',type=int,default=2048);p.add_argument('--keep-expanded',action='store_true')
     p=sub.add_parser('status');p.add_argument('root',type=Path);p.add_argument('--pass-id',required=True)
     args=parser.parse_args(argv)
     if args.action=='plan':
-        result=initialize(args.root,args.phenix_root/'bin/phenix.ready_set',args.codes,read(args.holds) if args.holds else None)
+        result=initialize(args.root,args.phenix_root/'bin/phenix.ready_set',args.codes,read(args.holds) if args.holds else None,reviewed_preparation=args.reviewed_preparation)
         print(json.dumps(dict(entries=len(result['entries']),plan=str(args.root/'plan.json'))));return 0
     if args.action=='status': result=summary(args.root,args.pass_id)
     else: result=run(args.root,args.pass_id,phenix_root=args.phenix_root,threads=args.threads,seconds=args.seconds,

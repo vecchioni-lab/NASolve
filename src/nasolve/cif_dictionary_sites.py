@@ -417,12 +417,12 @@ def read_dictionary_sites(output):
             else:_need(original==path.read_bytes(), 'Prepared numerical or policy bytes do not replay')
     expected=_report(root,controls,saved,links,policy)
     _need(_bytes(report)==_bytes(expected), 'Site preparation claim differs from frozen evidence')
-    from .cif_rna_pucker import ETHER_PAIRED_USABILITY, PAIRED_USABILITY
+    from .cif_rna_pucker import OBSERVED_PAIRED_POLICIES, PAIRED_USABILITY
     qualification = saved['qualification']
     tables = {}
     if table is not None and qualification['policy_id'] == PAIRED_USABILITY:
         tables = {c['site']:(root/table['path'], table['pin']) for c in controls['contexts']}
-    elif table is not None and qualification['policy_id'] == ETHER_PAIRED_USABILITY:
+    elif table is not None and qualification['policy_id'] in OBSERVED_PAIRED_POLICIES:
         review = qualification['paired_rna']['default']
         verified = review.get('tables', {'rna2p': review.get('table')})
         refs = pucker_references(table)

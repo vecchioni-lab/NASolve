@@ -35,12 +35,12 @@ def ordinary_generation_options(policy):
 def source_selected_generation(source, code, generation):
     """Bind one frozen source to an existing representation or the exact-order reader."""
     from .cif_purine_representation import POLICY_ID as PURINE_POLICY
-    from .cif_purine_representation import EXACT_POLICY_ID, OXO_POLICY_ID, THIOXO_POLICY_ID, FIVE_RING_POLICY_ID
+    from .cif_purine_representation import EXACT_POLICY_ID, OXO_POLICY_ID, THIOXO_POLICY_ID, FIVE_RING_POLICY_ID, THIOPHENE_POLICY_ID
     from .cif_source_representation import UnsupportedAromaticConversion, generation_representation_contract
 
     if "bond_representation_policy" in generation:
         raise ValueError("Cannot combine an explicit bond representation with source selection")
-    for policy in (PURINE_POLICY, OXO_POLICY_ID, THIOXO_POLICY_ID, FIVE_RING_POLICY_ID):
+    for policy in (PURINE_POLICY, OXO_POLICY_ID, THIOXO_POLICY_ID, FIVE_RING_POLICY_ID, THIOPHENE_POLICY_ID):
         try:
             generation_representation_contract(source, code, policy)
         except UnsupportedAromaticConversion:
