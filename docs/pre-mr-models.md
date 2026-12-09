@@ -346,6 +346,10 @@ These are model phases. For 3T18 the work-oriented intact triangle and its +30°
 
 We then omitted all 18 central pairs and calculated phases from just the 26 flanking ASU residues. Adding the aligned core back to those flanks gave an amplitude residual of 0.596 on 377 companion work reflections, compared with 0.611 for the rotated core. Four band scales for each model had been fitted on the other 1,532 work reflections. The paired conditional 95% interval for the difference spanned −0.089 to +0.058. The central ten pairs sampled weakly positive density in the flank-phased map. The experiment supported computing phases at the fixed pose but could not distinguish the two core positions reliably. These companion reflections had already been used for earlier comparisons. The original test reflections stayed out of these maps and scores.
 
+A separate native Phaser test on placed 3T13 held the orientation, translation and relative ensemble B fixed and disabled rigid-body refinement. The written sites stayed fixed. Trimming 1,265 to 1,148 scattering sites in that frame changed the median work phase by 11.9° and gave a 0.925 correlation between the corresponding Fo maps. A 30° azimuth control changed the median phase by 94.5°. Phaser can normalize ensemble B on output. Obtaining the target orientation, origin and occupied symmetry orbit remains the crystallographic placement problem.
+
+After a complete P1 model has been independently refined, measure how closely its equivalent arms still agree. In four complete 3T13 returns, taking one intact 62-site repeat changed the median work phase by 0.73–1.51° versus the full orientation average. Averaging corresponding coordinates gave 0.008–0.042°. Both calculations retained occupancy 2/3 for the central nick phosphate. The exact complex average remains available when equivalent arms diverge.
+
 #### Check the bridge after refinement
 
 ```sh
@@ -468,6 +472,22 @@ A measured duplex can supply curvature before MR. Map each target strand and par
 These comparisons can be made without a solved target. The lab's measured-duplex and asymmetric-arm controls exercise them as separate steps. Automatic choice among model sources and automatic release of a repaired scaffold remain development work. A local crossover shift still requires the physical strand sequences to be propagated through the new sites. [Measured neighbour construction](#build-from-a-measured-neighbour) · [Fixed-pose phases](#phase-a-triangle-that-is-already-placed) · [Crossover resequencing](#resequence-a-moved-crossover).
 
 The proposed library comparison tests whether the target drawing can retrieve a useful measured neighbour and which cut carries its shape into MR. [Donor selection, winged duplexes and the withheld-target test](campaign-model-roadmap.md#select-measured-mr-templates-from-a-drawing).
+
+#### Join and recut a measured donor before MR
+
+In the 3T18 development test we rebuilt 3T17 for the target 31-mer and its 5/18/6 crossover register. The deposited donor's two 1.61 Å connections became 8.24 and 6.31 Å gaps at the new sites. Moving paired blocks with opposite local 12° twists reduced these to 6.33 and 4.86 Å. A single geometry-only Phenix cycle with the 179 intended backbone bonds, 87 base pairs and 161 stacking steps joined both crossover classes near 1.62 Å. Both phosphorus atoms lay within their four oxygens with the expected oxygen order. Six older gaps elsewhere remained at 3.37 or 3.96 Å. Both joined sources exceeded the exploratory one-base-rise movement allowance and were retained only as search hypotheses.
+
+![First-ranked 3T18 long and winged duplex placements against 8SJS and their longest independent strand joins](figures/birch-measured-donor-mr.svg)
+
+The 28-pair duplex and the 20-pair stem with two four-pair wings have identical atom counts and cover the same 168 physical sites. The long fragment has to find both crossover partners after placement. The wing carries both crossovers inside the cut, so its independent test is the duplex continuation between copies. Among 31 placements, the first joined, untwisted long duplex lay 2.82 Å RMS from the deposited sugars. Applying a twist before joining gave 2.79 Å and shortened the two independent joins from 4.19/3.41 to 2.88/2.73 Å. Its common-scale working-amplitude residual rose from 0.468 to 0.481. The 0.03 Å difference in sugar agreement at 6.31 Å resolution offers little basis for choosing a twist. The comparison uses one crystallographic operation, lattice translation and common polar origin for the labelled model.
+
+| Transfer control | What the matched experiment showed |
+| --- | --- |
+| 3T12 donor into 3T13 | Four complete seven-strand models retained all 179 bonds at 1.60–1.62 Å after one restrained cycle. The untwisted, initially gapped model gave original-setting Rwork/Rfree of 0.410/0.442 versus 0.418/0.468 when joined before MR. On the 67 measured free reflections the paired interval for the final Rfree difference was +0.009 to +0.042. |
+| 2T7 donor into the base 2T8 crystal, 8DAG | The untreated long duplex placed 96 common sugars at 2.86 Å RMS at rank 1. Prejoining after a positive local twist produced good source crossover bonds but its closest returned long duplex lay 26.55 Å away. The prejoined, untwisted wing retained a 4.35 Å placement at rank 2. |
+| Annealing two partial 3T13 models | Relative to three coordinate cycles alone, one 2,500→300 K anneal moved original Rfree from 0.474 to 0.454 in the gapped start and from 0.441 to 0.523 in the repaired start. Both paired intervals included zero. Intramolecular contacts below 2.2 Å rose from 6 to 24 and from 6 to 12. |
+
+These are controlled research comparisons. For an unseen crystal retain a straight drawing model and the untreated measured donor alongside the prejoined donor. Keep the physical nick, the inter-copy joins and the neighbouring molecule visible. Before promoting a placement, check the paired rings, sugar attachments, phosphate order and the original free reflections after matched refinement. The library records the open 2T5 and 3T15 architectures explicitly.
 
 #### Planned drawing-to-bend checks
 
