@@ -33,6 +33,17 @@ PDU stays Q06. Hazel owns C666, Rowan coordinates Cedar. Read the saved failure
 before another attempt; do not repeat the completed panels.
 Report: `ScienceCheckouts:Hazel/2026-12-09_du-recovery/cycles-002.html`.
 
+Linked DU follow-through constructed DU A:9 beside DA B:7 with all 38 local
+strand bonds and three sugar hands preserved; no bond/angle exceeded five
+Coot reference widths. Ordinary manual import correctly refused the chemical
+identity change against its checked DT preparation, so neither five-cycle
+sibling ran. The earlier DOHU replay separately stops at two unregistered
+phosphate continuations. Next use a fresh DU-declared checked preparation and
+its source-bound linked dictionary, then the matched DT/DU refinement. Do not
+weaken either gate or reopen the cohorts. [Measured scope, exact evidence and
+handoff](cif-catalogue-gauntlet.md#linked-du-follow-through).
+Report: `ScienceCheckouts:Hazel/2026-12-09_du-recovery/linked-du.html`.
+
 ## Where to resume
 
 The six-site W model contains LCC–2MG, UY1–AS, 5MC and 6MZ. The returned coordinates retained all 23 monitored modified-sugar configurations, all 108 checks on the ordinary sugars, the requested sulfur side, 38 strand bonds and the 125 original free reflections. One LCC–2MG contact still measured 3.60 Å. Preserving the original checkpoint, we tested two starts through the same 27-atom local fit and five cycles apiece on the host data. Rebuilding five atoms of the following phosphate opened its contact with LCC C6′ from 2.85 to 4.82 Å. All three pair contacts finished between 2.80 and 2.99 Å in the rebuilt arm. Rfree was 0.2360 for the usual start and 0.2376 for the rebuilt start. Keep both for inspection. The crystal used for diffraction contains unmodified DNA. [Six-site measurements and scope](cif-doctor-completion-queue.md#q07--one-mixed-scaffold-ordinary-acceptance-run).

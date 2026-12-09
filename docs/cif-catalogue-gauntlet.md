@@ -84,6 +84,76 @@ unsupported family to a milestone does not make it repaired. Source chemistry,
 generated numerical restraint quality, polymer construction and refinement are
 separate acceptance gates. PDU remains explicitly parked under Q06.
 
+## Linked DU follow-through
+
+The next C666/Q06 control returned to DU in a strand, rather than opening a
+third catalogue cohort. It has **clean source-bound construction but no new
+diffraction refinement**. Cedar runtime at `1be79218` was unchanged.
+
+- A fresh ordinary replay of the old DOHU DU:C placement reproduced all 856
+  atoms, XYZ, occupancy and B exactly. Its DU had zero of 20 heavy bonds and
+  zero of 28 angles beyond five installed Coot/CCP4 reference widths. Ordinary
+  preparation refused B:1 and C:8 incoming phosphates without registered
+  continuations. DU:C also lacks a specific pair recipe. No new dictionary
+  generation, ReadySet or refinement ran.
+- The archived six-site W lineage supplied DT A:9 with its retained DA B:7
+  partner. Source-driven Coot construction produced DU A:9 with 862 atoms:
+  all 843 other atoms and all 11 A:9 scaffold atoms retained exact XYZ/Q/B.
+  All three declared sugar hands survived. DU had zero of 20 heavy bonds and
+  zero of 28 angles beyond five Coot reference widths; maximum deviations
+  were 2.664 and 3.105 widths. All 38 local O3′–P distances stayed unchanged,
+  spanning 1.592–1.647 Å. The DU flanks were 1.619 and 1.614 Å.
+- The ordinary manual-checkpoint owner correctly refused the changed A:9
+  component/heavy-atom inventory against its checked DT preparation. The
+  registry and selected checkpoint remain unchanged. C251 alternatives use
+  the same frozen construction, so they cannot authorize this chemical edit.
+  **Neither planned five-cycle sibling ran.** There are no new R values,
+  active DU target measurements or OneDep results.
+
+The two absent lattice-continuation phosphorus sites in the W host remain
+outside this local scope. Its original 3,236 source indices / 178 test flags
+are unchanged; the historical parent used 2,267 / 125. Do not relabel those as
+new refinement evidence. The new base starts at Coot B=20 Å² while its restored
+scaffold retains 211.8–280.2 Å². The future open-B run must account for that
+initialization before any frozen-B interpretation.
+
+**Next acceptance.** Use a fresh ordinary checked preparation that explicitly
+declares DU A:9 and the actual local strand context, plus an unchanged DT
+sibling from the same source placement/data/Free assignment. Keep chemical
+source and numerical dictionary separate. The isolated generated dictionary
+is non-polymer; bind source DNA classification and site modifications through
+`cif_linked_preparation.prepare_linked_component` and its existing native
+qualification owner. Do not hand-edit a header or weaken
+`validate_prepared_model_topology`. Verify active native intramonomer targets,
+both flanking links and all 38 local links before matched open XYZ/B refinement.
+This is a preparation/ancestry dependency, not evidence that the DU restraint
+repair failed. Full lattice and OneDep acceptance remain separate.
+
+**Reproduction and validation.** Source archive
+`NASolve:branch-artifacts/cedar/2026-12-07-native-base-pairs/ordinary-restart/six-site-ordinary-restart.zip`
+is SHA-256 `4bb494121e32248298e6de4b47f0ff4b50308dc61178ca278622e576701f217a`.
+The experiment and exact source/model/flag receipts are under
+`NASolve:branch-artifacts/Alder/2026-12-09_du-recovery/linked-du-002`.
+`read_construction.py` passed with Phenix 2.2.1-6174 `phenix.python -B`, with
+`OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1`.
+Coot 1.3.3 construction completed; no native refinement, regression rerun or
+full suite was needed for this evidence-only follow-through. Reopening the
+archive required recorded NumPy 2.5.5 and the byte-verified NARestraints 1.2.0
+source copy. The environment's older installed distribution metadata is
+recorded separately. An initial harness mistake supplied the numerical CIF
+to the source-graph constructor; its extra OP3 stopped the inventory assertion.
+The refused intermediate and correction are retained, not overwritten.
+The 65.35 MiB extracted lineage was reconstructed and verified from its
+unchanged parent archive plus a 0.255 MiB additions ZIP (812 files), then only
+the newly extracted copy was retired. Two small inspection models remain.
+Use the saved `restore_lineage.py` with the exact parent archive to reopen;
+this is verified byte recovery, not a new native or portability qualification.
+
+The illustrated local report is
+`ScienceCheckouts:Hazel/2026-12-09_du-recovery/linked-du.html`, with editable SVG,
+full-precision JSON and methods. Scientific files remain outside Git. No
+runtime/schema, migration, Ginkgo, main-integration or catalogue-count change.
+
 ## Open problem list
 
 | Components | Saved finding | Existing owner | Next acceptance |
@@ -224,6 +294,7 @@ Report: `ScienceCheckouts:Hazel/2026-12-09_du-recovery/cycles-002.html`.
    the affected fixed subset in a fresh context. Keep earlier results and the
    old blocked 31M attempt immutable. Do not repeat all 100 entries or open a
    third panel merely to avoid the current representation/coordinate questions.
-4. Keep linked DU construction/refinement/OneDep as a separate acceptance step,
-   preserving original Free-R flags and DY/DYI chemical intake. Isolated coverage
-   cannot replace this model-level test.
+4. Resume the linked DU question through the fresh DU-declared preparation
+   described above, not the refused manual import or a repeated catalogue pass.
+   Preserve original Free-R flags and DY/DYI chemical intake. Isolated coverage
+   cannot replace linked native refinement or OneDep acceptance.

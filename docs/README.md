@@ -30,6 +30,9 @@ to check support for a particular modification. [Chemistry capability table](cif
   for: 34 qualified, 16 review. A literal atom-name fix clears 31M without
   changing chemistry. Linked construction/refinement remain separate gates.
   [Current results, problem list and cohort method](cif-catalogue-gauntlet.md).
+  [Linked DU follow-through](cif-catalogue-gauntlet.md#linked-du-follow-through)
+  preserves clean construction; a DU-declared checked preparation is needed
+  before the matched refinement can run.
 - **Captured reader settings.** Cedar can carry four reviewed Phenix settings
   separately from geometric restraints. Consult the scope for the particular
   parent and consumer before transferring a canonical result to a modified or
