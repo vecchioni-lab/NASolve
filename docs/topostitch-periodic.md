@@ -29777,3 +29777,70 @@ dependency changed; no migration. All generated models, native receipts and
 private runners remain deliberately excluded from Git. Existing full-suite
 qualification is unchanged. W516 is a complete static native execution; W517
 is one complete geometry cycle, retained as over-budget evidence.
+
+
+## W518 — search one literal target-sequenced junction X
+
+Hazel's unrelaxed, complete 186-site body supplies actual target components and
+coordinates. Its source is the measured 8SJR donor, with drawing-defined
+3T18 frame resampling and ordinary Coot base mutation, never target-deposit
+coordinates. Source SHA256 1c7e28310c4c234d127376782d3879a79b664471987ee2fa56cc5ab22bb1d4c2.
+
+One literal cut: B1–16, F17–31, A1–13 and G22–39, 62 sites/1,265 atoms,
+29 complete target pairs and four sticky nucleotides A1/A2/B1/B2. Both
+A8→9 and G30→31 crossovers remain 1.614 Å. No fitting, relaxation or atom
+changes in extraction. Source internal strain remains in the scattering body.
+The target has 18 bp between junctions, unlike W513's 17-bp donor control.
+
+This X is not an exact representative of the full target triangle. The other
+two literal cuts have 1,262/1,265 atoms and differ by 4.53/2.93 Å RMS over common
+atoms under the original donor C3 operations (maxima 16.44/11.67 Å). Real G1 OH
+removes three phosphate atoms in one copy; repeating this selected X would add
+those three versus the complete 3,792-atom target. The actual G54/G1 nick stays
+open in the 179-edge physical ledger. Source-derived coordinate asymmetry,
+terminal chemistry and the full target identities are recorded, not averaged
+away. Each reported repeated-orbit edge/packing measurement is conditional on
+that repeated-X scattering hypothesis, not the exact full parent.
+
+One installed PreMR/Phaser 2.9.0 (Phenix 2.2.1-6174) search, one CPU, 180 s
+limit, four written ranks, 62-nt ASU composition and the same original 1,909
+work amplitudes. Original 143 test-bin indices remain excluded. Preparation,
+input verification, execution and return verification all pass. Native search
+ran 6.2 s; three additional unwritten native summaries are retained. No retry,
+new optimization, Free/deposit use or model adoption. Prior team exposure to
+the target deposit is acknowledged but did not build or choose this input.
+
+|Rank|TFZ/LLG|Two duplex seams Å|Axis mismatch °|Cross-copy short contacts|
+|---|---|---|---|---|
+|1|8.8/73|7.41/2.16|26.1|51|
+|2|7.1/55|107.39/84.67|15.2|0|
+|3|4.7/41|32.27/24.18|37.2|69|
+|4|4.2/38|32.56/14.99|43.7|0|
+
+Both proper finite C3 senses remain in readback.json for every written rank;
+one common operation/lattice assignment minimizes the worst of the two seam
+lengths within each sense. No independent fragment superposition. All 179
+physical edges and complete typed atom correspondence are checked. Short
+contacts are distinct-copy heavy distances below 2.2 Å excluding named bonds;
+this is an internal-orbit screen, not complete external packing qualification.
+The direction metric uses pair centres at slots 14–16 and 17–19. Rank 1's
+adjacent pair-centre separation is 6.47 Å.
+
+Rank 1 has smaller gaps than W513 donor rank 1 (8.88/3.75 Å), but lower
+TFZ/LLG (donor 9.2/88) and still a large first gap, directional mismatch and
+crowding. A target-sequenced search is now demonstrated; a chemically connected
+solution is not. Retain both immutable experiments. No further search, repair
+or diffraction refinement requested. All jobs parked.
+
+Exact source/cut/identity/copy limits are in plan.json; trial/ retains actual
+input, all written placements, maps, native logs and additional summaries.
+Generated scientific artifacts and runners remain private and excluded from Git.
+
+NASolve-relative private manifest `branch-artifacts/willow/w518-target-ordinary-x/manifest.json`, SHA256 `39154e53ac7d39b1086b868c8e604fd9d62e7d338072b1db41ab3c696afe508e`. No runtime/schema/dependency change or migration.
+
+W518 documentation validation: `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src
+/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/bin/python
+-m pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py`:8passed
+(0.12s). `git diff --check` passed. Focused checks only; prior full-suite
+qualification unchanged. Complete native search and installed verification,
+not a dry run. Private generated inputs/returns deliberately excluded from Git.

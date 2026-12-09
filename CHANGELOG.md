@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- Record one target-sequenced junction-X work-only search and its exact physical
+  copy/nick limitations, retaining all ranks and the donor comparison.
+  Documentation/evidence only; no public runtime or schema change.
+
 - Record donor-specific P1/native covalent admission and one fixed-base seam
   recovery, retaining the over-budget return, original-source limit and held
   packing failures. No public runtime, schema or compatibility changes.

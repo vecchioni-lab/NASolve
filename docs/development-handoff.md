@@ -30,6 +30,13 @@ cannot create a physical nick or repair a gap.
 
 ## Next bounded checkpoint
 
+W518 completes the final literal target-sequenced ordinary-X search from
+Hazel's unrelaxed source-frame body. TopTFZ8.8/LLG73,7.41/2.16Å duplex gaps;
+all four ranks retained. Three literal physical copies are not equivalent:
+repeating this X is not exact full-triangle scattering. No repair/adoption.
+[Source, nick, copy limits and native results](topostitch-periodic.md#w518--search-one-literal-target-sequenced-junction-x).
+All jobs parked; donor W513 and W516/517 remain separate immutable controls.
+
 W516 now admits the actual measured donor14/31/51 graph in two physical P1
 molecules:358 bonds and all adjoining angle/torsion terms, real centre5′OH nicks,
 734 independent checks. W517's one fixed-base local cycle closes the two main

@@ -232,7 +232,8 @@
         "E_MEASURED_STEM_WING_SOURCE",
         "E_END_MOTION_NETWORK_LIBRARY",
         "E_DONOR_REGISTER_REPAIR_STICKY_SCOPE",
-        "E_ORDINARY_DONOR_X_SEARCH"
+        "E_ORDINARY_DONOR_X_SEARCH",
+        "E_LITERAL_TARGET_X_SEARCH"
       ],
       "last_audit": {
         "date": "2026-12-09",
@@ -620,7 +621,8 @@
         "E_DONOR_MID_DUPLEX_FINITE",
         "E_DONOR_NATIVE_CONTEXT_BOUNDARY",
         "E_DONOR_P1_NATIVE_ADMISSION",
-        "E_DONOR_SEAM_FIXED_BASE_RECOVERY"
+        "E_DONOR_SEAM_FIXED_BASE_RECOVERY",
+        "E_LITERAL_TARGET_X_SEARCH"
       ],
       "last_audit": {
         "date": "2026-12-09",
@@ -17835,6 +17837,22 @@
           "sha256": "5cc30bb89ccc23e75c04144901f179fa71b05b54eb8f52cc1c3b590a003a5162"
         }
       ]
+    },
+    "E_LITERAL_TARGET_X_SEARCH": {
+      "kind": "One source-only literal target X work search",
+      "date": "2026-12-09",
+      "human_update": 518,
+      "code_commit": "39b22285152bd6f4c458bc9decd7f730bed052bd",
+      "reference": "docs/topostitch-periodic.md#w518--search-one-literal-target-sequenced-junction-x",
+      "result": "62sites/29pairs+4sticky nucleotides, intact1.614A crossovers. One four-rank work-only search: topTFZ8.8/LLG73,7.41/2.16A duplex gaps,26.1deg mismatch.",
+      "limitation": "Three physical Xs not equivalent in coordinates/terminal inventory. Repeated selected X is not exact full-triangle scattering. Internal strain, gaps and crowding remain; no refinement/adoption.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w518-target-ordinary-x/manifest.json",
+          "sha256": "39154e53ac7d39b1086b868c8e604fd9d62e7d338072b1db41ab3c696afe508e"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -18412,8 +18430,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 517,
-    "next": 518,
+    "current": 518,
+    "next": 519,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -21325,6 +21343,12 @@
         "title": "Recover the donor seam with bases held",
         "state": "RECORDED",
         "code_commit": "2c806b99480fb095325f9a800c9727f25f1cc0bf"
+      },
+      {
+        "number": 518,
+        "title": "Search one literal target-sequenced junction X",
+        "state": "RECORDED",
+        "code_commit": "39b22285152bd6f4c458bc9decd7f730bed052bd"
       }
     ]
   },
