@@ -28086,3 +28086,43 @@ A future junction-aware common parent must be explicitly constructed and
 qualified, not inferred from this independent duplex control. W487 remains
 parked separately with its source-cap and phosphate refusals. S03/S04 and B06
 are not closed by this survey. No new job is running.
+
+
+## W489 — inspect each physical end with its actual crystal neighbour
+
+W488's small atlas showed partial neighbour caps. Simon requested ends 1–6
+for all four cases using Rowan's latest rotating viewer before resuming the
+measured-source cut comparison. All 24 end views now retain a complete parent
+and complete single-image neighbour, plus close-ups of residues 1–6 and their
+declared paired flanks. No atom fitting, scoring, bending or model selection.
+
+889/899 retain the exact W488 sequence partners and image operations. The
+2T7 rank-4 and 2T3 rank-3 diagnostic orbits retain their open internal junctions;
+their newly displayed nearest complementary common-image tips are provisional,
+not a solved lattice routing. The parent's finite threefold orbit is excluded
+from external candidates. Repeated-sequence arm identities and alternatives
+are retained. The physical central nick remains separate from the six tips.
+
+ChimeraX 1.12 exports actual atoms/bonds/rings and 24 transparent stills.
+Rowan's `3t18-rotatable` viewer and Hazel's camera are reused with parameterized
+end scenes, parent/neighbour labels and optional nonbonded contact guides.
+Whole-neighbour views use the same coordinates; selecting an end changes only
+the camera and visible sites. Drawn inter-residue bonds are named successive
+O3′–P contacts no longer than 2.10 Å, never arbitrary short atom pairs.
+
+Independent CCTBX image reconstruction and native scene checks pass 132,936
+checks across all 24 ends, including the unchanged W488 source hashes and
+≤0.00088 Å display rounding. Offline Chrome opens all 48 local/whole views;
+rotation/reset, zoom, layers and picked 3D distances pass, with no remote
+requests or script errors and no horizontal overflow at 390 px. This is a
+private scientific viewer, not a public NASolve API/runtime change. No full
+suite or native refinement was run. Original scientific payloads stay ignored.
+
+[Six-end viewer and transparent figures](../../../ScienceCheckouts/Linden/2026-12-09-end-views/index.html).
+Evidence `NASolve:branch-artifacts/willow/w489-end-views/manifest.json`, SHA-256
+`e5b8385625916ba17230b009ffde891dbff0d81c377ba869b0fec5c9eca7ea07`. The source images, native geometry, image choices and original
+failed headless launch are retained. On this Mac, installed GUI rendering was
+needed; the requested transparent files were successfully exported afterward.
+
+Next: the separate source-only measured 3T17→3T18 stem/wing audit with Rowan.
+No new search is inferred from these views. W487's chemical refusal remains.

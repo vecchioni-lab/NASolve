@@ -202,7 +202,8 @@
         "W178 records investigator confirmation of FT C/D crossover conditional on A21, verified by Hazel in the exact current/PostMR/MR models. Both B7-to-B1 and C/D topology are now declared; residue/image realization remains source-derived and native-unqualified. New v2 intent supersedes prior tentativeness without rewriting historical receipts.",
         "W321 combines selected-end atom-orbit evidence and reciprocal incidence across one explicit multi-edge proposal. It detects cross-edge aliases without merging identities or accepting a connection; the no-connection alternative and uncertainty remain explicit.",
         "W420 binds a source-declared outer continuation to four paired residues and six exterior boundaries in the reference-guided target orbit; retains the central ring/all-open/three nick-phase hypotheses without chemical adoption.",
-        "W488: Source-bound asymmetric sticky-end and symmetric finite-orbit comparison separates local repair, sampled rigid-cap reach failure and unresolved placement, without bending."
+        "W488: Source-bound asymmetric sticky-end and symmetric finite-orbit comparison separates local repair, sampled rigid-cap reach failure and unresolved placement, without bending.",
+        "W489: Six selectable physical ends per W488 case, native transparent figures and actual full-neighbour rotatable views; no inference of solved routing."
       ],
       "acceptance": [
         "A selected edge has verified physical image identity, sequence/register/orientation and capacity; wrong, ambiguous, self-orbit and impossible cases stay distinct.",
@@ -220,7 +221,8 @@
         "E_EXPLICIT_SCHEME_CAPACITY",
         "E_PERIODIC_BEND_CONTEXT",
         "E_3T18_FRAGMENT_OVERLAP",
-        "E_UNBENT_MR_END_ALIGNMENT"
+        "E_UNBENT_MR_END_ALIGNMENT",
+        "E_END_NEIGHBOUR_VIEWS"
       ],
       "last_audit": {
         "date": "2026-12-08",
@@ -17308,6 +17310,22 @@
           "sha256": "9cde1bb9b6635a5822cbfa8ea650b940a3d232709a717655d4b363965f8c0ce5"
         }
       ]
+    },
+    "E_END_NEIGHBOUR_VIEWS": {
+      "kind": "Six physical ends with complete crystal neighbours",
+      "date": "2026-12-09",
+      "human_update": 489,
+      "code_commit": "38e25324a8a10374648ac7140ee7adeed79b995c",
+      "reference": "docs/topostitch-periodic.md#w489--inspect-each-physical-end-with-its-actual-crystal-neighbour",
+      "result": "24 source-bound end scenes;132936 coordinate checks;48 offline local/whole views, rotation and atom picking checked.",
+      "limitation": "Symmetric ranks remain diagnostic and routing ambiguous. No new MR, fitting, bend, refinement or adoption.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w489-end-views/manifest.json",
+          "sha256": "e5b8385625916ba17230b009ffde891dbff0d81c377ba869b0fec5c9eca7ea07"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -17876,8 +17894,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 488,
-    "next": 489,
+    "current": 489,
+    "next": 490,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -20615,6 +20633,12 @@
         "title": "Distinguish end repair from unresolved MR placement",
         "state": "RECORDED",
         "code_commit": "8fdc6133fc92fd625c0bf5ae6946db92bf4ae93b"
+      },
+      {
+        "number": 489,
+        "title": "Inspect six ends and their crystal neighbours",
+        "state": "RECORDED",
+        "code_commit": "38e25324a8a10374648ac7140ee7adeed79b995c"
       }
     ]
   },

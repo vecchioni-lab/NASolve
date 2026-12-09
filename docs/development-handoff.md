@@ -61,6 +61,14 @@ additional current queues.
 
 ## Next bounded checkpoint
 
+**W489 — all six ends are inspectable beside their crystal neighbour.**
+The 24-end viewer reuses Rowan/Hazel's rotator with native ChimeraX geometry,
+transparent stills, complete-neighbour overview and exact atom-distance picks.
+889/899 image choices are unchanged; symmetric diagnostic tips remain ambiguous.
+[Viewer, source checks and scope](topostitch-periodic.md#w489--inspect-each-physical-end-with-its-actual-crystal-neighbour).
+Next: source-only measured 3T17→3T18 continuous stem/wing cut audit, with Rowan
+owning matched searches. No end-view score or chemistry changes.
+
 **W488 — unbent source/placement survey complete.**
 Reused original 889/899 searches and ran paper-sequenced Birch duplex controls
 for 2T7→7R96 and 2T3→7SPL. Both asymmetric sources retain their internal links;

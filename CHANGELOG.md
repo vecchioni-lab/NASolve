@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- Willow’s private four-case MR atlas now has six physical end views per case,
+  complete named crystal neighbours, transparent figures and an offline
+  rotatable atom-distance viewer. Original placements and ambiguities remain.
+
 - Willow records a four-case source-model MR/end-alignment survey, retaining
   archived asymmetric controls, new paper-sequenced duplex searches, full
   physical-image gaps and sequence/placement limitations. Compact transparent
