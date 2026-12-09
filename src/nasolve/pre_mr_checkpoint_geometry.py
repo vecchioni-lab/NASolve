@@ -1,6 +1,7 @@
 """Measure a named ordinary checkpoint in the physical register of its placed drawing."""
 from hashlib import sha256
 import json
+import math
 from pathlib import Path
 
 from .checkpoints import inherited_paths, read_registry, resolve_checkpoint
@@ -57,7 +58,7 @@ def _stitch_hypothesis(directory, offset, design, links):
             "noncanonical_pairs": choice["noncanonical_pairs"]}
 
 
-def _phosphate_angles(row, points, image):
+def _crossover_geometry(row, points, image, *, sugar_attachments):
     atoms = {}
     for name in ("O3'", "C3'"):
         atoms[name] = points.get((row["source_site"], name))
@@ -68,7 +69,14 @@ def _phosphate_angles(row, points, image):
     for names in (*PHOSPHATE_TRIPLETS, *SUGAR_TRIPLETS):
         xyz = [atoms[k] for k in names]
         angles["-".join(names)] = _angle(xyz) if all(p is not None for p in xyz) else None
-    return angles
+    measured = {"angles_degrees": angles}
+    if sugar_attachments:
+        lengths = {}
+        for a, b in (("C3'", "O3'"), ("O5'", "C5'"), ("C3'", "C5'")):
+            left, right = atoms[a], atoms[b]
+            lengths[f"{a}-{b}"] = math.dist(left, right) if left is not None and right is not None else None
+        measured["sugar_attachments_A"] = lengths
+    return measured
 
 
 def _crossover_phosphates(links, models, gemmi, *, crossover="design_crossover"):
@@ -91,7 +99,7 @@ def _crossover_phosphates(links, models, gemmi, *, crossover="design_crossover")
     return measurements
 
 
-def measure_checkpoint(run: Path, checkpoint: str, output: Path, *, phosphate_enclosure=False,
+def measure_checkpoint(run: Path, checkpoint: str, output: Path, *, phosphate_enclosure=False, sugar_attachments=False,
                        stitch_register: Path | None = None, offset: int | None = None):
     """Keep the original crystal operators and measure all declared links in the named model."""
     run, registry = read_registry(run)
@@ -143,13 +151,15 @@ def measure_checkpoint(run: Path, checkpoint: str, output: Path, *, phosphate_en
         measured = _measure(links, points, operators, images)
         for row in measured:
             if row["design_crossover"] or row.get("stitch_crossover"):
-                row["angles_degrees"] = _phosphate_angles(row, points, images[row["image_step"]])
+                row.update(_crossover_geometry(row, points, images[row["image_step"]], sugar_attachments=sugar_attachments))
         structures.append(measured)
     placed, current = structures
     for old, row in zip(placed, current, strict=True):
         row["placed_distance_A"] = old["distance_A"]
         if row["design_crossover"] or row.get("stitch_crossover"):
             row["placed_angles_degrees"] = old["angles_degrees"]
+            if sugar_attachments:
+                row["placed_sugar_attachments_A"] = old["sugar_attachments_A"]
     result = {"schema": "nasolve.pre-mr-checkpoint-geometry/1", "ranked_search": junctions["ranked_search"],
               "handoff_sha256": phaser["imported_placement"]["sha256"], "placed_model_sha256": junctions["measured_model_sha256"],
               "slice_sha256": junctions["slice_sha256"], "work_selection": receipt["work_selection"],
@@ -164,5 +174,7 @@ def measure_checkpoint(run: Path, checkpoint: str, output: Path, *, phosphate_en
         if phosphate_enclosure:
             hypothesis["crossover_phosphates"] = _crossover_phosphates(current, models, gemmi, crossover="stitch_crossover")
         result["stitch_hypothesis"] = hypothesis
+    if sugar_attachments:
+        result["schema"] = "nasolve.pre-mr-checkpoint-geometry/4"
     write_new_report(output, result)
     return result

@@ -352,6 +352,10 @@ def test_complete_slice_can_enter_an_ordinary_run_at_its_written_rank(shared, tm
     rows = prepared.read_text().splitlines(keepends=True)
     i = next(i for i, line in enumerate(rows) if line.startswith("ATOM") and line[12:16].strip() == "O3'")
     rows[i] = rows[i][:30] + f"{float(rows[i][30:38])+0.75:8.3f}" + rows[i][38:]
+    # Move only the acceptor oxygen to expose an attachment change independently of O3′–P.
+    for j, line in enumerate(rows):
+        if line.startswith("ATOM") and line[12:16].strip() == "O5'":
+            rows[j] = line[:30] + f"{float(line[30:38])+2.1:8.3f}" + line[38:]
     moved = tmp_path / "moved.pdb"
     moved.write_text("".join(rows))
     node = add_checkpoint(run, name="manual change", parent="postmr", model=moved)
@@ -398,6 +402,48 @@ def test_complete_slice_can_enter_an_ordinary_run_at_its_written_rank(shared, tm
     assert [r["distance_A"] for r in traced["links"]] == [r["distance_A"] for r in audit["links"]]
     assert all("angles_degrees" in r for r in traced["links"] if r["stitch_crossover"])
     assert not any("stitch_crossover" in r for r in audit["links"])
+    assert audit["schema"] == "nasolve.pre-mr-checkpoint-geometry/1"
+    assert not any("sugar_attachments_A" in r for r in [*audit["links"], *enclosures["links"], *traced["links"]])
+    model_points = []
+    for path in (prepared, moved):
+        st = gemmi.read_structure(str(path))
+        model_points.append((st.cell, {(f"{ch.name}:{res.seqid.num}", a.name): a.pos
+                             for ch in st[0] for res in ch for a in res}))
+    for stitching in (False, True):
+        for oxygen in (False, True):
+            geometry_path = tmp_path / f"sugars-{stitching}-{oxygen}.json"
+            args = [*argv[:-1], str(geometry_path), "--sugar-attachments"]
+            if stitching:
+                args.extend(["--stitch-register", str(stitch), "--offset", "1"])
+            if oxygen:
+                args.append("--phosphate-enclosure")
+            assert main(args) == 0
+            geometry = json.loads(geometry_path.read_bytes())
+            assert geometry["schema"] == "nasolve.pre-mr-checkpoint-geometry/4"
+            assert ("stitch_hypothesis" in geometry) == stitching
+            assert ("crossover_phosphates" in geometry) == oxygen
+            if stitching:
+                assert ("crossover_phosphates" in geometry["stitch_hypothesis"]) == oxygen
+            original_links = traced["links"] if stitching else audit["links"]
+            for row, original in zip(geometry["links"], original_links, strict=True):
+                assert {k: v for k, v in row.items() if not k.endswith("sugar_attachments_A")} == original
+                crossing = row["design_crossover"] or row.get("stitch_crossover", False)
+                for field, (cell, points) in zip(("placed_sugar_attachments_A", "sugar_attachments_A"), model_points, strict=True):
+                    assert (field in row) == crossing
+                    if crossing:
+                        donor, acceptor = row["source_site"], row["target_site"]
+                        c3 = points[donor, "C3'"]
+                        c5 = points[acceptor, "C5'"]
+                        image = gemmi.Op(row["operator"])
+                        transformed = image.apply_to_xyz(list(cell.fractionalize(c5)))
+                        mate = cell.orthogonalize(gemmi.Fractional(*transformed))
+                        assert row[field] == pytest.approx({
+                            "C3'-O3'": c3.dist(points[donor, "O3'"]),
+                            "O5'-C5'": c5.dist(points[acceptor, "O5'"]),
+                            "C3'-C5'": c3.dist(mate),
+                        })
+                if crossing:
+                    assert row["sugar_attachments_A"]["O5'-C5'"] != row["placed_sugar_attachments_A"]["O5'-C5'"]
     incomplete_args = [*argv[:-1], str(tmp_path / "incomplete-stitch.json")]
     assert main([*incomplete_args, "--stitch-register", str(stitch)]) == 2
     assert main([*incomplete_args, "--offset", "0"]) == 2
@@ -420,3 +466,17 @@ def test_complete_slice_can_enter_an_ordinary_run_at_its_written_rank(shared, tm
     missing = add_checkpoint(run, name="missing atom", parent="postmr", model=truncated)
     assert main([*argv[:3], "--checkpoint", missing.checkpoint_id, "--out", str(tmp_path / "incomplete.json")]) == 2
     assert not (tmp_path / "incomplete.json").exists()
+
+
+def test_sugar_measurements_keep_individually_available_distances():
+    from nasolve.pre_mr_checkpoint_geometry import _crossover_geometry
+    from nasolve.topostitch_transport import crystallographic_image
+
+    row = {"source_site": "A:1", "target_site": "B:4"}
+    points = {("A:1", "C3'"): (0, 0, 0), ("B:4", "O5'"): (3, 4, 0),
+              ("B:4", "C5'"): (3, 2, 0)}
+    identity = crystallographic_image((20, 20, 20, 90, 90, 90), "P 1", "x,y,z")
+    measured = _crossover_geometry(row, points, identity, sugar_attachments=True)["sugar_attachments_A"]
+    assert measured["C3'-O3'"] is None
+    assert measured["O5'-C5'"] == pytest.approx(2.0)
+    assert measured["C3'-C5'"] == pytest.approx(13**0.5)

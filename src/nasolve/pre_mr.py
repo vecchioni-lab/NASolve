@@ -150,6 +150,8 @@ def add_pre_mr_parser(subparsers):
     geometry.add_argument("--checkpoint", required=True, help="explicit checkpoint ID or bookmark to measure")
     geometry.add_argument("--phosphate-enclosure", action="store_true",
                           help="check whether the four named oxygens enclose each crossover phosphorus")
+    geometry.add_argument("--sugar-attachments", action="store_true",
+                          help="measure the two sugar attachment lengths and C3′–C5′ span at each crossover")
     geometry.add_argument("--stitch-register", type=Path, help="replayed stitch-register packet from the same drawing and sequences")
     geometry.add_argument("--offset", type=int, choices=(-1, 0, 1), help="measure the crossover sites in this register hypothesis")
     geometry.add_argument("--out", type=Path, required=True, help="new JSON report outside the numbered run")
@@ -671,6 +673,7 @@ def pre_mr_command(args) -> int:
             from .pre_mr_checkpoint_geometry import measure_checkpoint
             result = measure_checkpoint(args.run_directory, args.checkpoint, args.out,
                                         phosphate_enclosure=args.phosphate_enclosure,
+                                        sugar_attachments=args.sugar_attachments,
                                         stitch_register=args.stitch_register, offset=args.offset)
             measured = sum(row["distance_A"] is not None for row in result["links"])
             print(f"Measured {measured} of {len(result['links'])} drawn phosphodiesters in {result['checkpoint']['id']}. {args.out}")
