@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- Willow records a matched fixed/mobile-base end-cap recovery: pairing survives
+  while donor sugar strain and the movement-limit stop remain explicit. Exact
+  controls, private models and transparent comparison figures are retained;
+  public runtime, schemas and model selection are unchanged.
+
 - Willow records the exact failed-step boundary and a shorter unscored geometry
   probe, distinguishing feasible movement, sugar strain and predicted target
   change. Earlier models/refusals and public runtime remain unchanged.

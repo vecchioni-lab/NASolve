@@ -103,12 +103,21 @@ caps and preserves packing/enclosure, but contracts the donor sugar angle
 95.8→93.8°. Its predicted target decrease is not a measured score.
 [Saved-direction evidence](topostitch-periodic.md#w498--shorten-the-actual-failed-direction-without-scoring-it).
 
-All owned jobs are stopped. The next proposed discriminator is a matched
-cap-03 sibling that releases the four end bases/C1′ using the existing 96-atom
-mask, with unchanged pair/stack forces and both source envelopes. Coordinate
-the scientific scope with Rowan before native work; no automatic restart,
-cap increase or ordinary diffraction. The 13:30 check and 16:00 documentation
-reassessment remain scheduled.
+**W499 complete — mobile bases preserve the paired end, with residual strain.**
+The matched 96-atom control keeps contacts at 2.79–2.92 Å and both partner-plane
+mismatches below 1.6°. All phosphate orientations and sugar hands survive;
+one new unique image contact remains. The donor C3′–O3′ bond improves, but
+its sugar angle contracts to 93.5°. Ten accepted steps precede a 2.053 Å
+request refused by the unchanged 2 Å cleanup cap. Both retained models,
+all old refusals and the exact matched-start evidence remain available.
+[Comparison and low-text figures](topostitch-periodic.md#w499--compare-fixed-and-mobile-bases-at-the-same-paired-end).
+
+**Parked for the short check:** all owned native/render/browser processes have
+stopped. No more mask/cap changes or trajectories are implied. The remaining
+local question needs the actual donor forces and neighbour/anchor context;
+paired construction is demonstrated, general repair and diffraction support are
+not. At 16:00 reassess the current Willow/Pine documentation with Rowan before
+the 16:30 final checkout, retaining older evidence and one current queue.
 
 **Later:** 9Y3B is the mixed blunt/sticky transfer check after these repair
 lessons. Its seven-strand SI source is pinned; the exact interface graph still

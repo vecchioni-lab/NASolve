@@ -28651,3 +28651,82 @@ Phenix's Python only as the existing numerical environment, with zero native
 geometry calls. Models and context stay in the W497 transparent report. Runtime,
 schema, selection and last full-suite revision are unchanged; roadmap tests and
 `git diff --check` cover this documentation update.
+
+
+## W499 — compare fixed and mobile bases at the same paired end
+
+**9 December; one matched native geometry control, then park.** W497 constructs
+a paired 889 end and partly repairs its backbone, while W498 finds that merely
+shortening the stopped direction contracts the residual donor sugar angle.
+W499 therefore restarts from the **same original cap-03**, not W497's endpoint,
+with the earlier 96-atom end mask: four complete end residues plus backbone
+atoms at each adjoining site 3. This releases the 42 base/C1′ atoms held in
+W497. The two image-pair bundles, four relative stack terms, original 7.56 Å
+construction envelope, 2 Å cap-relative cleanup limit, tether and numerical
+budget remain identical. All 2,466 other atoms stay fixed.
+
+The source target, native static definitions and all **162 common backbone
+gradient components match exactly** before optimization. Both masks see the
+same full P6₅ context, 119 physical links, 476 adjoining angles, 357 torsions
+and seven true 5′ OH ends. This is a comparison of bounded recovery policies,
+not the same number of accepted steps or a converged-state comparison.
+
+| Retained written state | W497 fixed bases | W499 mobile bases |
+| --- | ---: | ---: |
+| Sticky contact distances / Å | 2.800–2.918 | 2.792–2.916 |
+| Two partner-plane angles / degrees | 0.73 / 2.76 | 1.59 / 0.91 |
+| End 6 donor C3′–O3′ / Å | 1.361 | 1.390 |
+| End 6 donor sugar angle / degrees | 95.8 | 93.5 |
+| All 119 physical link lengths / Å | 1.524–1.611 | 1.513–1.611 |
+| Directed external short observations | 216 | 214 |
+| New unique external short contacts vs original MR | 2 | 1 |
+| Accepted native advances | 6 | 10 |
+
+The paired connection survives the extra base freedom. Both returns keep all
+119 phosphorus enclosures/named orders, all 378 sugar signs and zero internal
+short contacts. One new external contact remains in W499: end 1 site 1 O4′
+to strand 5 site 13 N7 in the named neighbour, **2.084 Å**. Its reciprocal
+is counted separately in the directed screen. Distance screening is not a
+complete clashscore. The donor sugar angle becomes more contracted, despite
+the improved C3′–O3′ attachment and slightly reduced packing cost. Freeing
+the bases alone has not resolved that strain within this bounded experiment.
+
+W499 stops when F1 C5′ requests **2.053 Å** from the cap. Its last accepted
+state moves **1.855 Å** from the cap and **7.070 Å** from the original MR
+pose, inside both unchanged bounds. The actual failed request is independently
+matched to its native vector/mask hashes; it is unscored and remains separate.
+No interpolation, optimizer resumption, cap increase or further trajectory
+follows. The original W492 refusal and W497/W498 records remain byte-identical.
+Neither local return is selected or claimed to solve the other ends or the
+crystal. No density, working/test reflections or solved coordinates are used.
+
+**Validation.** Phenix 2.2.1-6174; fresh preflight 148 grouped checks, native
+trial 153 checks and independent written readback 15 checks. All 288 selected
+derivatives pass at two step sizes on source, retained full precision and
+serialized state; maximum absolute error 0.000207 against 0.001. The trial uses
+11 optimizer score returns and 3,474 total objective evaluations in 571 s;
+the owned process is stopped. Exact preparations differ only in the stated
+mask and PHIL selection, with the unchanged shared inputs pinned separately.
+Commands reuse the W497 environment and owners: `w499_native.py NASOLVE_ROOT
+preflight 001`, `w499_launch.py`, then `w499_readback.py`. Native/source/worker
+hashes and all exact runners are retained under the private `methods/` directory.
+
+The compact report is
+`ScienceCheckouts:Linden/2026-12-09-889-mobile-cap/index.html`, with three actual
+transparent ChimeraX 1.12 exports in one camera and editable
+`figures/comparison.svg`. Offline desktop/mobile inspection passes for all
+images, eight metric rows and links without network access or page errors.
+Private manifest:
+`NASolve:branch-artifacts/willow/w499-mobile-base-cap/manifest.json`, SHA-256
+`f446171a41ba5ada645fd70f5a96472a2069ef71620b6ca8f0dc07b4601e69b0`.
+All generated science stays local, excluded from Git. No runtime, public schema,
+ordinary refinement or selection changes; focused roadmap validation is not a
+new full-suite result.
+
+**Next boundary:** keep native work parked for the short check. Further local
+chemistry work must identify the actual forces and neighbour/anchor constraints
+at the strained donor before choosing another motion or budget. The maintained
+plans are reassessed with Rowan at 16:00: local end repair belongs with S05,
+larger bend propagation with S04, whole-network choice with S03 and matched
+diffraction with S06. Preserve these records as evidence; none closes those
+general milestones.
