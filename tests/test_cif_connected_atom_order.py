@@ -235,3 +235,22 @@ def test_seed_is_only_a_permutation_not_a_claim_of_native_graph_invariance(tmp_p
     assert result["output_atom_order"] == ["C", "LINK", "R3", "R1", "R2", "H"]
     assert rows(component_values(out, "Q17")) == rows(v)
     assert result["native_qualification"] == "NOT_RUN"
+
+
+@pytest.mark.parametrize('printed,error,ambiguous,accepted',[
+    ('5.775','5.77',False,True),('4.015','4.02',False,True),
+    ('5.776','5.77',False,False),('5.774','5.77',True,False),
+    ('5.775','5.77',True,False)])
+def test_two_and_three_decimal_native_lengths_use_overlapping_rounding_intervals(printed,error,ambiguous,accepted):
+    from nasolve.cif_connected_atom_order import unlisted_builder_bond
+    from nasolve.cif_stereochemistry_audit import _graph
+    values,_=tetrahedron();elements,bonds,_,_=_graph(values)
+    terminal=sorted(n for n in elements if elements[n] not in {'H','D'} and sum(n in e for e in bonds)==1)
+    extra=tuple(terminal[:2])
+    rows=[['Q17',*edge,order.lower(),'1.430','0.020'] for edge,order in bonds.items()]
+    rows.append(['Q17',*extra,'single',printed,'0.040'])
+    if ambiguous:rows[0][-2]=printed
+    diagnostic=dict(blocking_stage='NATIVE_BUILDER',candidate_state='ABSENT',builder_started=True,
+        native_exception=dict(exception_type='Sorry',message='Bond length too long : '+error))
+    result=unlisted_builder_bond(values,'Q17',diagnostic,'\n'.join(' '.join(r) for r in rows))
+    assert (result is not None)==accepted

@@ -2240,6 +2240,13 @@ only after available evidence and proven usable fallbacks cannot settle it.
 
 ### Q14 — Recover missing challenges and calibrate scientific findings
 
+**9 December DU-like checkpoint:** 19 of the fixed twenty now qualify as isolated
+dictionaries after generic input/recovery fixes; PDU is held under Q06. Six of
+those nineteen passed construction/ReadySet delivery, while linked DU refinement
+remains open. Simon authorized fixed cohorts of fifty with repair/retest and
+explicit existing-milestone exceptions before advancing. Cohort 001 is active;
+no full-library run. [Scope, outcomes and cohort work order](cif-catalogue-gauntlet.md).
+
 The first archive pilot covered 57 modified sites in six entries from five
 studies. The chemistry-only screen nominated two sites. Both exact measurements
 were already flagged in the deposited validation reports. In 6JV5 A5 an ordinary

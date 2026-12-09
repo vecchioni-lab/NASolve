@@ -10,6 +10,17 @@ Queued 4 December for the FANA paper. Start the mixed FANA/DNA repairs from the 
 
 Measured 3T17 reached both locked crystals through MR, Coot rethreading, protected recutting and matched refinement. In 5LNA, tighter hydrogen-bond distance widths explained most of the A6 O4–F28 N6 opening from 2.02 to 2.40 Å. NARestraints 1.2.0 now defaults to native contacts on eligible pairs. On the six-site W scaffold, ordinary AutoRefine inherited all 50 pair distances, 92 adjoining angles and 57 pair/stack planes. The native default and explicit opt-out gave Rfree 0.2252 and 0.2247. Both left the locked A4 sugar–base angle near 125° against 108.95°. Stronger geometry weighting improved B5 and left A4 at 122.95°. Next carry one chosen pair recipe through checked PostMR with registered crystal-image phosphate links. [Six-site restart and matched models](cif-doctor-completion-queue.md#restarting-the-six-site-pair-restraints). [Measured 3T17 to locked DNA](cif-doctor-completion-queue.md#mutate-the-measured-3t17-parent-to-locked-dna)
 
+## DU-like sugar restraint recovery — cohort 001, 9 December
+
+The fixed panel now has **19 qualified isolated dictionaries and PDU held (Q06)**;
+six also passed W construction/ReadySet delivery. Generic fixes cover source-only
+curated-name protection, missing ideal-coordinate families and native print-rounding
+at the connected-order recovery boundary. Existing source RNA pucker handling
+clears 5BU/OMU. DU separately qualifies; no new refinement/OneDep pass is claimed.
+Simon authorized a fixed first cohort of 50, with explicit Cedar-owned exceptions,
+repair/retest before the next cohort and bounded restartable execution. Hazel owns
+the diagnostic with Rowan coordinating. [Exact scope, evidence and cohort work order](cif-catalogue-gauntlet.md).
+
 ## Where to resume
 
 The six-site W model contains LCC–2MG, UY1–AS, 5MC and 6MZ. The returned coordinates retained all 23 monitored modified-sugar configurations, all 108 checks on the ordinary sugars, the requested sulfur side, 38 strand bonds and the 125 original free reflections. One LCC–2MG contact still measured 3.60 Å. Preserving the original checkpoint, we tested two starts through the same 27-atom local fit and five cycles apiece on the host data. Rebuilding five atoms of the following phosphate opened its contact with LCC C6′ from 2.85 to 4.82 Å. All three pair contacts finished between 2.80 and 2.99 Å in the rebuilt arm. Rfree was 0.2360 for the usual start and 0.2376 for the rebuilt start. Keep both for inspection. The crystal used for diffraction contains unmodified DNA. [Six-site measurements and scope](cif-doctor-completion-queue.md#q07--one-mixed-scaffold-ordinary-acceptance-run).

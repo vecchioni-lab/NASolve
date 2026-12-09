@@ -1777,13 +1777,14 @@ def _require_generic_parameterization(
 ) -> None:
     """Quarantine unusable generated numerics for generic source-only graphs.
 
-    Curated ligand behavior remains unchanged: only non-curated, unparameterized
-    inputs must be backed by usable ReadySet numerical rows of the same ID.
+    Every source-only input must be backed by usable ReadySet numerical rows
+    of the same ID, including named curated chemical sources. A catalogue or
+    curated designation does not supply numerical restraint qualification.
     Dictionary assessment elsewhere remains report-only. This generation gate
     never edits targets, adopts a candidate or judges supplier chemical identity.
     """
     required = sorted(code for code, source_info in sources.items()
-                      if code not in CURATED_LIGANDS and not source_info["parameterized"])
+                      if not source_info["parameterized"])
     if not required:
         return  # Explicit parameterized inputs have established precedence.
     parse_error = None

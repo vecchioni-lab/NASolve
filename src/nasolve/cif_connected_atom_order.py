@@ -172,10 +172,13 @@ def unlisted_builder_bond(values, code, diagnostic, log, *, allowed_systems=(), 
     edge, = additional
     if any(elements[n] in _HYDROGENS for n in edge):
         return None
-    # Other rows at either rounding boundary could also have triggered the error.
+    # The exception rounds to 0.01 A and the table to 0.001 A. Their closed
+    # rounding intervals may overlap up to 0.0055 A apart (including ties).
+    # Other rows at either boundary could also have triggered the error; the
+    # unique-extra-row check must still exclude every such ambiguity.
     consistent = {pair for pair, (_, length) in printed.items() if abs(length-specified) <= Decimal("0.0055")}
     order, length = printed[edge]
-    if (consistent != additional or abs(length-specified) >= Decimal("0.0045")
+    if (consistent != additional or abs(length-specified) > Decimal("0.0055")
             or order not in {"SINGLE", "DOUBLE", "TRIPLE", "AROMATIC"}):
         return None
     proof = {"atoms": list(edge), "native_length_angstrom": float(length), "source_bonds_matched": len(bonds)}

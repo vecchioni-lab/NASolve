@@ -8,6 +8,22 @@ repository history.
 
 ## [Unreleased]
 
+- Source-preserving preparation can use a complete source model-coordinate
+  family when ideal coordinates are wholly unknown and explicitly declared
+  absent. Partial and nonfinite preferred families still refuse. Connected-order
+  recovery now accounts for the different printed precisions of native failed
+  bond lengths while retaining unique-bond and exact-source checks. The catalogue
+  diagnostic selects existing source-eligible RNA pucker qualifications and
+  records owner/milestone exceptions without executing or counting them as passes.
+
+
+- Source-only curated components now receive the same generated-restraint
+  admission checks as other source-only inputs, closing the DF/5IU exemption
+  for DU-like sugar stereochemistry conflicts. Explicit numerical inputs retain
+  their precedence. Added a bounded, restartable developer catalogue diagnostic
+  with verified evidence compression; full catalogue execution remains held.
+
+
 - Verified NARestraints 1.2.0’s standalone native pair default and explicit
   opt-out with Cedar. The six-site scaffold carried all 50 pair distances,
   92 adjoining angles and 57 pair/stack planes into a second ordinary
