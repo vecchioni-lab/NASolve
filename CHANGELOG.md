@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- Record donor-specific P1/native covalent admission and one fixed-base seam
+  recovery, retaining the over-budget return, original-source limit and held
+  packing failures. No public runtime, schema or compatibility changes.
+
 - Retain the finite paired donor-duplex repair and the separate native receiving
   boundary: donor nick/sequence admission and held exterior contacts remain open.
   No runtime, schema or compatibility changes; no new native recovery.

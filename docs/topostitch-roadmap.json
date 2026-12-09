@@ -618,7 +618,9 @@
         "E_DONOR_REGISTER_REPAIR_STICKY_SCOPE",
         "E_ORDINARY_DONOR_X_SEARCH",
         "E_DONOR_MID_DUPLEX_FINITE",
-        "E_DONOR_NATIVE_CONTEXT_BOUNDARY"
+        "E_DONOR_NATIVE_CONTEXT_BOUNDARY",
+        "E_DONOR_P1_NATIVE_ADMISSION",
+        "E_DONOR_SEAM_FIXED_BASE_RECOVERY"
       ],
       "last_audit": {
         "date": "2026-12-09",
@@ -1068,7 +1070,9 @@
         "E_3T18_PAIRED_JUNCTION_TEMPLATE_FINITE",
         "E_DONOR_REGISTER_REPAIR_STICKY_SCOPE",
         "E_DONOR_MID_DUPLEX_FINITE",
-        "E_DONOR_NATIVE_CONTEXT_BOUNDARY"
+        "E_DONOR_NATIVE_CONTEXT_BOUNDARY",
+        "E_DONOR_P1_NATIVE_ADMISSION",
+        "E_DONOR_SEAM_FIXED_BASE_RECOVERY"
       ],
       "last_audit": {
         "date": "2026-12-09",
@@ -17799,6 +17803,38 @@
           "sha256": "d750288c5e42be8321b225f4331f4f711c5c43b48d5f4792127a3911a76f7488"
         }
       ]
+    },
+    "E_DONOR_P1_NATIVE_ADMISSION": {
+      "kind": "admit the actual donor P1 graph",
+      "date": "2026-12-09",
+      "human_update": 516,
+      "code_commit": "2c806b99480fb095325f9a800c9727f25f1cc0bf",
+      "reference": "docs/topostitch-periodic.md#w516--admit-the-actual-donor-P1-graph",
+      "result": "Two actual donor molecules, real G51/G1 and N51/N1 OHs;358bonds/1432angles/1074torsions,734 independent checks. Zero minimization.",
+      "limitation": "Covalent admission only; SS roles recorded but not active. Held clashes and strain remain.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w516-donor-p1-admission/manifest.json",
+          "sha256": "566c7f6976804893aca51ea9c88c4867fd4345b025fb92a6d95e5f2511b627ea"
+        }
+      ]
+    },
+    "E_DONOR_SEAM_FIXED_BASE_RECOVERY": {
+      "kind": "recover the donor seam with bases held",
+      "date": "2026-12-09",
+      "human_update": 517,
+      "code_commit": "2c806b99480fb095325f9a800c9727f25f1cc0bf",
+      "reference": "docs/topostitch-periodic.md#w517--recover-the-donor-seam-with-bases-held",
+      "result": "One native cycle:3.207/1.070 to1.619/1.604A; all58local links1.604\u20131.634A, local enclosures pass, base/C1/pair/planes fixed.",
+      "limitation": "Over-budget:2.997A seed/4.112A original vs2/3.4A. Held exterior clashes remain; ASU projection differs1.057A. No admission/refinement/adoption.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w517-donor-seam-recovery/manifest.json",
+          "sha256": "5cc30bb89ccc23e75c04144901f179fa71b05b54eb8f52cc1c3b590a003a5162"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -18376,8 +18412,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 515,
-    "next": 516,
+    "current": 517,
+    "next": 518,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -21277,6 +21313,18 @@
         "title": "Donor native receiving boundary",
         "state": "RECORDED",
         "code_commit": "e268b461971ac0159b55e832e7af88fe6d97a250"
+      },
+      {
+        "number": 516,
+        "title": "Admit the actual donor p1 graph",
+        "state": "RECORDED",
+        "code_commit": "2c806b99480fb095325f9a800c9727f25f1cc0bf"
+      },
+      {
+        "number": 517,
+        "title": "Recover the donor seam with bases held",
+        "state": "RECORDED",
+        "code_commit": "2c806b99480fb095325f9a800c9727f25f1cc0bf"
       }
     ]
   },

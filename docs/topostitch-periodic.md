@@ -29673,3 +29673,107 @@ orders are both−1, matching the candidate (enclosure still fails). Existing
 roadmap audit and `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -m pytest
 -q -p no:cacheprovider tests/test_topostitch_roadmap.py`:8 passed;
 `git diff --check` passes. No runtime or full-suite/integration claim.
+
+
+## W516 — admit the actual donor P1 graph
+
+Materialize original W513 rank 1 and the W514 finite donor seed as two physical
+seven-strand molecules in the actual P1 cell. The donor is 14/31/51, not the
+3T18 target. Every site is traced through its proper molecular image and the
+second P63-related layer x-y,x,z+1/2. Each written model has 7,584 atoms and
+358 directed links. Remove only the physical G1/N1 P/OP1/OP2 groups: six atoms,
+no others, fourteen true 5′OH ends, including G51/G1 and N51/N1 nicks.
+Mapping, inverse-coordinate checks, pair and paired-step roles are retained.
+This physical chemistry intentionally changes the raw-ASU scattering inventory.
+
+One fixed-coordinate Phenix 2.2.1-6174 interpretation observes exactly 358
+named bonds, 1,432 adjoining angles and 1,074 adjoining torsions, with no extra
+inter-residue covalence. All 358 complete native link bundles independently
+match installed rna3p dictionary targets/weights/periodicities; 734 independent
+checks pass. Native coordinate roundtrip is 5.86e-14 Å. No minimization occurs.
+991 nonidentity periodic nonbonded records establish neighbour machinery.
+The 3.96 Å recognition cutoff encompasses the existing maximum declared link;
+it is not an ideal length or movement permission. Pair/stack roles are recorded,
+but explicit secondary-structure forces are disabled in this observation.
+
+This closes W515's missing donor covalent-admission boundary only. Existing
+strain and the held 0.726/1.129 Å exterior contacts remain. No refinement,
+diffraction claim, target-register rebuild or adoption. Source and candidate
+are separately retained; materialization.json binds original models, exact
+reversible site/image mappings and hashes. native-static/receipt.json is the
+completed observation; its immutable plan retains the initial PREPARING state.
+
+NASolve-relative private manifest `branch-artifacts/willow/w516-donor-p1-admission/manifest.json`, SHA256 `566c7f6976804893aca51ea9c88c4867fd4345b025fb92a6d95e5f2511b627ea`.
+
+
+## W517 — recover the donor seam with bases held
+
+One Phenix 2.2.1-6174 geometry cycle from the exact W516-materialized W514 seed.
+Release the ten sugar/phosphate atom names at paired slots 15–18 on each long
+rod and their real centre partners, in both P1 layers: 474 atoms mobile, 7,110
+held. This includes both neighbours of the newly stretched edges. Every base
+and C1′ is fixed exactly, preserving pair distances, base planes and stacking
+coordinates without explicit secondary-structure forces. All true ends/nicks
+and both donor junction neighbourhoods retain their actual identities.
+
+The frozen budget is 2.0 Å from the W514 seed plus W514's existing 3.4 Å guard
+from original W513. These are endpoint screens, not constraints during native
+LBFGS. No retries, cap changes or interpolation. Initial preparation incorrectly
+expected 480 movers; its assertion is retained. Six missing phosphate atoms
+are the deliberate G1/N1 OH chemistry, giving the correct 474 before any run.
+
+|Measurement|Written seed|Native return|
+|---|---:|---:|
+|B16→17 O3′–P (Å)|3.207|1.619|
+|G18→19 O3′–P (Å)|1.070|1.604|
+|B/G phosphate enclosure minimum|−0.006/−0.171|+0.216/+0.208|
+|All 58 links touching the mobile window (Å)|1.069–3.884|1.604–1.634|
+|Local outside-enclosure phosphates|18|0|
+|Short contacts touching movers, within cell|56|0|
+|All within-cell screened contacts|72|16|
+|Directed nonzero-lattice screened contacts|160|160|
+
+All 358 native bonds are present with no extra covalence. All 1,116 sugar
+signs and named phosphate orders are unchanged. Pair contacts/planes and every
+base/C1′ are exactly fixed in the native return. The original six donor
+crossovers are outside the mask. Local sugar attachments remain measurable:
+C3′–O3′ 1.414–1.458 Å and O5′–C5′ 1.400–1.517 Å; adjoining angles
+108.43–115.45° and 109.11–111.52°. Full geometry is not accepted: six held
+phosphates remain outside enclosure and the inherited 3.956 Å link remains.
+The held exterior 0.726 Å and 1.129 Å collisions are unchanged.
+
+The returned maximum movement is 2.997 Å from seed and 4.112 Å from W513,
+exceeding both frozen limits. Keep the result as an over-budget local recovery,
+not an admitted scaffold. It does demonstrate closure with secondary-structure
+coordinates held. Geometry target falls 1,251,538→506,394, not a diffraction
+score. No reflections, target coordinates or selection were used.
+
+Raw P1, inverse-image average, and rounded ASU expansion are retained and scored
+separately. The projection changes an atom by up to 1.057 Å from native P1;
+physical nick chemistry breaks equivalent-copy response. Its O5′–C5′ minimum
+is 1.369 Å and it also fails both movement limits. Thus it is not an accepted
+representative of the local native result. The actual written native PDB was
+independently read: 1.619/1.605 Å main bonds, exact held coordinates to numerical
+roundoff, unchanged hands/orders, and the same packing/enclosure result.
+Screened contacts are all heavy inter-residue distances below 2.2 Å excluding
+only named covalent bonds; these counts are not a native clashscore.
+
+Exact plan/mask/source hashes: prepared-002/plan.json. Native execution and
+coordinate-bound scores: prepared-002/native-001/. Full raw/projected/written
+geometry: prepared-002/readback.json. Final refusal: decision.json. The last
+within-budget input remains the strained W514 seed; no whole model selected.
+No shared runtime/API/schema changes, no ordinary refinement. Parked after one
+complete execution. A future scope must justify movement/exterior repair and
+handle physically inequivalent copies before native adoption.
+
+NASolve-relative private manifest `branch-artifacts/willow/w517-donor-seam-recovery/manifest.json`, SHA256 `5cc30bb89ccc23e75c04144901f179fa71b05b54eb8f52cc1c3b590a003a5162`.
+
+Validation for this documentation-only handoff: `PYTHONDONTWRITEBYTECODE=1
+PYTHONPATH=src /Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/bin/python
+-m pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py` passed
+8 tests (0.13 s); `git diff --check` passed. This is focused validation, not
+a new full-suite qualification. No installed product code, public schema or
+dependency changed; no migration. All generated models, native receipts and
+private runners remain deliberately excluded from Git. Existing full-suite
+qualification is unchanged. W516 is a complete static native execution; W517
+is one complete geometry cycle, retained as over-budget evidence.

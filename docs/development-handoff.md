@@ -30,11 +30,21 @@ cannot create a physical nick or repair a gap.
 
 ## Next bounded checkpoint
 
-W514's four-pair donor construction reduces the main seam8.88→3.21Å, compresses
-the opposite to1.07Å and stretches adjacent links; junctions/pairing stay fixed.
-W515 stops native transfer at the unqualified donor14/31/51 context: the mixed
-centre nick must be materialized with real5′OH chemistry and all terms checked.
-Severe held exterior clashes also remain outside the seam mask. [Finite result](topostitch-periodic.md#w514--paired-donor-mid-duplex-construction) and [receiving boundary](topostitch-periodic.md#w515--donor-native-receiving-boundary) are retained. No native recovery launched.
+W516 now admits the actual measured donor14/31/51 graph in two physical P1
+molecules:358 bonds and all adjoining angle/torsion terms, real centre5′OH nicks,
+734 independent checks. W517's one fixed-base local cycle closes the two main
+seams to1.619/1.604Å with positive phosphate enclosures and no local short
+contacts. Bases/C1′, pairing and planes stay fixed. It exceeds both declared
+movement limits (2.997/4.112Å vs2/3.4Å), so the returned and ASU-projected states
+remain unselected, over-budget evidence. Held exterior clashes and six other
+outside-enclosure phosphates remain. No retry or ordinary refinement.
+[Donor admission](topostitch-periodic.md#w516--admit-the-actual-donor-p1-graph) ·
+[Recovery and refusal](topostitch-periodic.md#w517--recover-the-donor-seam-with-bases-held).
+
+Parked. Next decision must justify the required movement and exterior scope,
+and address inequivalent physical copies before adopting a representative ASU.
+The earlier W514 finite construction and W515 input refusal remain evidence;
+W516 supersedes only the missing donor covalent-admission requirement.
 
 W513 completes the separate ordinary donor slot16 X search: top TFZ9.2,
 8.88/3.75Å duplex seams,36.8° axis mismatch and packing costs. All four ranks
