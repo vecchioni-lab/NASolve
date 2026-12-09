@@ -28198,3 +28198,90 @@ are unchanged. Private models remain owned by Birch and excluded from Git.
 the same observations. A wing-assisted placement still requires full target
 image/connection and packing checks; donor image uniqueness is not proof of
 target closure. Willow's W487 receiving limitation remains separate.
+
+
+## W491 — distinguish end mismatch, repair motion and complete routing
+
+**Purpose.** Turn W489's four-case end views into reusable observations before
+choosing an 889 repair. The existing canonical pair-frame, periodic search,
+one-partner matching and present-atom orbit owners are reused. A new pure
+`topostitch_end_motion.describe_end_frame_offset` supplies the missing signed
+axial/lateral decomposition and shortest-swing radial phase. It requires two
+proper frames in one Cartesian crystal frame and an explicit convention; no
+atom fitting, partner selection, chemical acceptance or coordinate change.
+Antipodal facing axes have an undefined twist, not an arbitrary zero.
+
+**What the numbers mean.** Tilt is the mismatch of two ends, not evidence of a
+bend already present or the location where one should be made. With supported
+flanks fixed, closure can require distributed/local deformation; an allowed
+whole-body relocation or different route is a separate hypothesis. Raw phase
+and axial separation are not twist/compression corrections without a matched
+joined-end reference. Reciprocal ends can have different signed projections.
+
+The actual library uses PCA of existing canonical fitted pair origins over four
+paired positions, with two/three/four-position sensitivity. Local paired-base
+normals and the two sticky base-plane normals remain separate. The first
+C1′-midpoint chord report is retained: short sugar traces can produce much
+larger apparent tilt. Eight attempted cap-reference readouts are explicitly
+excluded because their flanks change arms despite consecutive strand numbers.
+No joined-reference subtraction or repair threshold is qualified.
+
+| Interface | Four-position axis mismatch | Sticky base-plane mismatch |
+| --- | ---: | ---: |
+| 889 ends 1/6 | 13.2° | 12.5–15.1° |
+| 889 ends 2/3 | 23.5° | 16.7–17.7° |
+| 889 ends 4/5 | 19.8° | 20.7–21.9° |
+| 899 ends 1/6 | 14.9° | 37.6–42.7° |
+| 899 ends 2/3 | 20.4° | 43.6–45.0° |
+| 899 ends 4/5 | 23.5° | 33.1–37.0° |
+| 2T7→7R96 diagnostic end | 62.0° | 65.8–67.0° |
+| 2T3→7SPL diagnostic end | 10.8° | 15.5–15.7° |
+
+These source-only angles are descriptive; symmetric placement and routing
+qualifications from W488 remain. The image is unchanged for every contact in
+an edge. 7R96 is related to, not the same entry as, the queued 2T8 control.
+
+**Whole-network scope.** In the declared 35 Å neighbourhood the existing
+full-register complementary search gives three candidates for each asymmetric
+model and nine for each symmetric model. Each asymmetric graph has one complete
+six-tip matching and seven partial/empty alternatives; each symmetric graph has
+six complete label matchings and 28 partial/empty alternatives. All are retained.
+The complete present-atom orbit reader finds zero coincidences in each
+asymmetric model and 2,559 in each expanded symmetric view. Therefore distinct
+expanded labels cannot establish distinct physical end capacity or independent
+networks. No graph is adopted. The initial two-million atom-test budget refuses;
+the separately declared forty-million budget completes the same 0.01 Å audit.
+
+The inherited AT/P2 control explicitly retains a self-image partner under an
+involutive operator. Translational self edges with distinct forward/inverse
+neighbours remain deferred; identity self is excluded. A self-image edge and
+an external edge cannot both consume one end. These test cases' actual two-base
+sequences are not self-complementary under the current full-register policy.
+Partial registers or different chemistry need an explicit future scope.
+Required ends must be covered together; intended free/blunt ends have different
+intent. A good local contact cannot silently strand another required interface.
+
+**Evidence and compatibility.** 221 focused owner tests, 1,872 chemistry tests
+and ten subtests pass; 544 cold source/coordinate/quaternion checks and an offline
+Chrome page check bind all 24 rows. Isolated dependencies retain Python 3.12.14,
+NumPy 2.5.3 and NARestraints 1.2.0; the frame panel also uses verified Gemmi 0.7.5.
+Earlier missing-package, old-loader and sandbox process-test failures are kept,
+not fixed by changing science thresholds. Scientific readback uses the existing
+Phenix 2.2.1-6174 environment, with zero optimization or reflection access.
+No existing CLI, worker, checkpoint or artifact schema changes. The standalone
+observer returns its own schema-1 observation; no migration is required. The
+full integration gate has not been rerun.
+
+Private local evidence: `NASolve:branch-artifacts/willow/w491-end-motion/manifest.json`,
+SHA-256 `4945cf6753ceaf21a9c48998b678b9f635cf03266148c39be9388f62a5090086`. It binds the raw and corrected frame conventions, excluded
+references, all routing alternatives and validation commands. The editable
+figure and 24-row page are at
+`ScienceCheckouts:Linden/2026-12-09-end-metrics/index.html`; unchanged rotatable
+neighbours remain in W489. Scientific models/data are excluded from Git.
+
+**Next.** Review one bounded 889 local steric/sticky-pair recovery through the
+existing native owners, with its exact source, atom mask, periodic neighbours,
+original movement origin and all required interfaces explicit. Observe all
+119 physical links, six crossovers, real ends, phosphate order and packing.
+No universal bend requirement follows from this diagnostic. Later 9Y3B is
+queued after the current repair lessons, not substituted for them.

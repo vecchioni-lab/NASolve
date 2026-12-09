@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "topostitch-development-roadmap",
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
   "audited_code_commit": "fb4dc9814a480748c98b50ad75232962e374db24",
@@ -134,7 +134,8 @@
       ],
       "goal": "Describe existing ends and canonical pairing geometry without moving atoms or selecting a partner.",
       "delivered": [
-        "Verified end frames, canonical NARestraints contact observations, strict manifests and explicit incomplete outcomes are implemented."
+        "Verified end frames, canonical NARestraints contact observations, strict manifests and explicit incomplete outcomes are implemented.",
+        "W491: Pure signed frame-offset observer and24end benchmark readback; canonical-origin axes, plane tilt and raw phase remain distinct."
       ],
       "acceptance": [
         "Known explicit ends produce source-bound observations; missing atoms, free ends and unsupported chemistry remain visible.",
@@ -142,7 +143,8 @@
       ],
       "next_action": "Reuse this inspector as the observation layer for all later trials.",
       "evidence": [
-        "E_SOFTWARE"
+        "E_SOFTWARE",
+        "E_END_MOTION_NETWORK_LIBRARY"
       ],
       "last_audit": {
         "date": "2026-11-13",
@@ -204,14 +206,16 @@
         "W420 binds a source-declared outer continuation to four paired residues and six exterior boundaries in the reference-guided target orbit; retains the central ring/all-open/three nick-phase hypotheses without chemical adoption.",
         "W488: Source-bound asymmetric sticky-end and symmetric finite-orbit comparison separates local repair, sampled rigid-cap reach failure and unresolved placement, without bending.",
         "W489: Six selectable physical ends per W488 case, native transparent figures and actual full-neighbour rotatable views; no inference of solved routing.",
-        "W490: Independently verified nonduplicate measured/drawing stem-wing cuts, donor image and target-register gaps; no new search or chemical acceptance."
+        "W490: Independently verified nonduplicate measured/drawing stem-wing cuts, donor image and target-register gaps; no new search or chemical acceptance.",
+        "W491: Existing self-image/matching/orbit owners exercised on4end cases; complete label coverage is not physical scheme acceptance."
       ],
       "acceptance": [
         "A selected edge has verified physical image identity, sequence/register/orientation and capacity; wrong, ambiguous, self-orbit and impossible cases stay distinct.",
         "Standalone use binds a concrete choice; opt-in inference freezes its scope and alternatives without creating undeclared covalent links.",
-        "Freeze ranked scheme alternatives and an unconnected hypothesis. If a supported first guess fails after matched recovery, test lower-ranked eligible schemes within the declared budget; retain wrong-first, ambiguous and no-solution controls."
+        "Freeze ranked scheme alternatives and an unconnected hypothesis. If a supported first guess fails after matched recovery, test lower-ranked eligible schemes within the declared budget; retain wrong-first, ambiguous and no-solution controls.",
+        "Account for all design-required ends in one periodic scheme, including permitted self-image partners. A local connection cannot strand another required end; intended free/blunt ends remain explicit."
       ],
-      "next_action": "Before consuming a proposed scheme, bind its sequence/register, declared strands and exact images, including explicit no-connection and unresolved alternatives. W321 supplies a read-only joint-capacity observation, not automatic choice. Preserve the prior 3LNA annotation-retention finding and close one explicit canonical pairing before broad inference. Curator action and the independent 5LNA return remain open.",
+      "next_action": "Use W491 observations for a bounded889 repair after source/periodic-neighbour admission; retain whole-network alternatives, physical-orbit ambiguity and no-connection outcomes.",
       "evidence": [
         "E_SOFTWARE",
         "E_IMAGE_AUDIT",
@@ -224,7 +228,8 @@
         "E_3T18_FRAGMENT_OVERLAP",
         "E_UNBENT_MR_END_ALIGNMENT",
         "E_END_NEIGHBOUR_VIEWS",
-        "E_MEASURED_STEM_WING_SOURCE"
+        "E_MEASURED_STEM_WING_SOURCE",
+        "E_END_MOTION_NETWORK_LIBRARY"
       ],
       "last_audit": {
         "date": "2026-12-08",
@@ -334,7 +339,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "Park W486/W487. Full native358-link receiving is available only in this authenticated physical context. Next finite repair must address long-seam and reassigned-centre phosphate order/enclosure with sugar attachments, periodic neighbours and an explicit source budget. Do not repeat/interpolate the refused4.448A return or enlarge its3.83A cap to adopt it. Rowan owns eventual ordinary diffraction; no Free/target steering.",
+      "next_action": "First qualify a bounded889 local steric/sticky-end accommodation with119links/six crossovers and all required interfaces retained; distinguish endpoint tilt from the bend/rigid relocation needed to close it. Later compare899 and qualified symmetric cases; preserve older bend evidence.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -17344,6 +17349,22 @@
           "sha256": "ea68150b8edb3edc84c370d164533084a914c84589ef4901ac896e1cac123dad"
         }
       ]
+    },
+    "E_END_MOTION_NETWORK_LIBRARY": {
+      "kind": "Pure end-frame observations and complete routing controls",
+      "date": "2026-12-09",
+      "human_update": 491,
+      "code_commit": "d394a0cd62ac9241129447808aaf0531382c50a7",
+      "reference": "docs/topostitch-periodic.md#w491--distinguish-end-mismatch-repair-motion-and-complete-routing",
+      "result": "221 focused tests;1872 chemistry tests+10subtests;544 cold checks;24end rows. Asymmetric1complete/7partial schemes; symmetric6/28 with2559 atom-orbit coincidences.",
+      "limitation": "No adopted topology or repair;35A diagnostic scope. Raw phase/axial pose uncalibrated. All8 bridge-reference flanks cross arm routes. No new native trajectory or diffraction.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w491-end-motion/manifest.json",
+          "sha256": "4945cf6753ceaf21a9c48998b678b9f635cf03266148c39be9388f62a5090086"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -17680,7 +17701,15 @@
         "S05",
         "S06"
       ],
-      "remaining": "Reconstruct labelled contact frames/operators and signed-twist convention; qualify density-supported single-pair contact and healthy/wrong-mate controls without coaxial or covalent closure. Local SI table inspected; no fit/refinement executed."
+      "remaining": "Reconstruct labelled contact frames/operators and signed-twist convention; qualify density-supported single-pair contact and healthy/wrong-mate controls without coaxial or covalent closure. Local SI table inspected; no fit/refinement executed.",
+      "queued_transfer_9y3b": {
+        "status": "PLANNED_AFTER_CURRENT_END_REPAIRS",
+        "reference": "docs/topostitch.md#9y3b-after-the-current-end-repair-library-9-december-planned",
+        "source_anchor": "OutboxManuscripts",
+        "source_path": "2024/Blunts/SI_blunt_stacking_2.8.pdf",
+        "sha256": "2f5ca8b6e3d916cce726b239c42b6ea133ac678696a02dfdbb01338a96db54c5",
+        "scope": "Mixed21_7[001]/C2221 seven-strand control. Trace exact per-interface intent before trial; preserve stacking/sticky/covalent distinctions, real ends, self-images and complete-network occupancy. No new experiment."
+      }
     },
     {
       "id": "B08",
@@ -17912,8 +17941,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 490,
-    "next": 491,
+    "current": 491,
+    "next": 492,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -20663,6 +20692,12 @@
         "title": "Audit measured stem and reciprocal wings",
         "state": "RECORDED",
         "code_commit": "34fbe54c457681b4d968b126d701bc41e521e35d"
+      },
+      {
+        "number": 491,
+        "title": "Separate end mismatch and complete routing",
+        "state": "RECORDED",
+        "code_commit": "d394a0cd62ac9241129447808aaf0531382c50a7"
       }
     ]
   },
@@ -21222,7 +21257,7 @@
   },
   "sticky_end_router_plan": {
     "status": "PLANNED",
-    "updated": "2026-12-07",
+    "updated": "2026-12-09",
     "reference": "docs/topostitch.md#sticky-end-router-alternatives-density-and-an-honest-best-result-planned",
     "jobs": [
       "S02",
@@ -21239,6 +21274,7 @@
     "evidence": "Source-bound work-data/density, chemistry, content, connectivity and matched post-recovery R statistics; original Free-R assignments retained",
     "exhaustion": "Unresolved-connectivity review with best usable sibling or original usable parent; numerical ranking is not topology acceptance",
     "open": "Scientific ranking/tie criteria, density calibration and end-to-end wrong-first/no-solution/resume qualification; no new runtime control",
-    "moving_bend_window": "PLANNED: move a bounded recovery window along the declared paired helix, comparing centre, width, direction and curvature profiles. Credible junction positions are a revisable starting prior. Preserve physical nicks, protected chemistry/metal spans, source movement limits, observations and original Free-R membership. Rank on working data and source-bound density, give siblings matched recovery, retain failures and ties, and audit junction placement if no usable interior solution exists. W439-W440 only qualify seven predeclared profiles in one fixed window; no automatic ripple search or density-driven selection yet."
+    "moving_bend_window": "PLANNED: move a bounded recovery window along the declared paired helix, comparing centre, width, direction and curvature profiles. Credible junction positions are a revisable starting prior. Preserve physical nicks, protected chemistry/metal spans, source movement limits, observations and original Free-R membership. Rank on working data and source-bound density, give siblings matched recovery, retain failures and ties, and audit junction placement if no usable interior solution exists. W439-W440 only qualify seven predeclared profiles in one fixed window; no automatic ripple search or density-driven selection yet.",
+    "whole_network": "Retain self-image candidates and exact forward/reciprocal capacity. All design-required ends must be accounted for together; incomplete schemes motivate alternative routing or whole-model orientation. Free/blunt intent is separate. W491 exposes label matchings and atom aliases but does not select a physical network."
   }
 }

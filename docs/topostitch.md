@@ -1499,6 +1499,26 @@ pair/plane and NARestraints atom-mapping owners need explicit supported recipes.
 Benchmark preserved 9PGR contact, perturbed contacts and healthy no-op/wrong-mate
 controls; do not hard-code its angle into a general acceptance threshold.
 
+### 9Y3B after the current end-repair library (9 December; planned)
+
+Simon nominates 9Y3B as the next mixed-interface transfer case **after** the
+889/899/2T7→7R96/2T3 diagnosis and repair lessons. The local manuscript anchor
+is `OutboxManuscripts:2024/Blunts/SI_blunt_stacking_2.8.pdf`, SHA-256
+`2f5ca8b6e3d916cce726b239c42b6ea133ac678696a02dfdbb01338a96db54c5`.
+Table S1 (page 3) supplies 001-1 through 001-7; Table S3 (page 19) identifies
+21₇[001], mixed design, C222₁, 9Y3B. The exact per-interface drawing graph must
+still be traced before a repair trial; sequence or a truncated model alone
+cannot declare which face is blunt. The source and queue receipt are
+`NASolve:branch-artifacts/willow/w491-end-motion/queued-9y3b/queue.json`.
+
+Reuse explicit per-interface intent, self-image/complete-network checks, plane
+separation, lateral overlap and signed phase. Preserve real chemical ends;
+stacking does not request a phosphodiester bond or Watson–Crick pairing. Retain
+wrong-route, no-contact and healthy controls, and later use matched original
+observations/Free membership. Do not bake a solved stacking angle into a repair
+rule. This is planning only: no 9Y3B coordinates, reflections, MR or refinement
+were opened or run for this addition.
+
 ## Finding candidate connections
 
 Start read-only from an explicit, checksummed checkpoint and its frozen target,
@@ -1541,6 +1561,14 @@ Symmetry-equivalent candidate edges are one orbit, not independent votes. A
 logical self-edge can validly connect different images of the same site.
 Reciprocal transformations must agree. Track winding through the lattice;
 periodic graph cycles need not have zero lattice translation.
+
+**9 December end-library clarification:** account for the complete set of
+design-required interfaces together, including partners that are another image
+of the same labelled end. A locally improved edge that leaves another required
+end unmatched is an incomplete scheme, prompting alternative routing or model
+orientation. Keep intended free/blunt ends explicitly exempt from sticky-pair
+coverage; do not force all ends to pair in every crystal. Matchings on expanded
+labels must pass physical atom-orbit/capacity review before adoption.
 
 Record a connection as observed/intended separately from whether it is healthy,
 distorted, absent or unknown in this model. A useful dangling-end hypothesis

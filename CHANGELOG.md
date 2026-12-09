@@ -8,6 +8,12 @@ repository history.
 
 ## [Unreleased]
 
+- Willow adds a pure relative end-frame observer for signed axial/lateral
+  displacement, facing-axis tilt and radial phase, with explicit undefined
+  twist and no repair/selection authority. The four-case end library reuses
+  existing complete-matching, self-image and atom-orbit checks. Raw pose and
+  actual repair corrections remain separate; 9Y3B is queued for later transfer.
+
 - Willow independently records the source-only measured stem/wing comparison:
   distinct contiguous cuts, exact shared stem, unique donor image and the
   target-register gaps remain explicit before placement or chemical acceptance.

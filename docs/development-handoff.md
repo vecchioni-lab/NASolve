@@ -1,6 +1,6 @@
 # NASolve development handoff — Willow
 
-Updated **2026-12-08**. Linden owns Willow/TopoStitch/Pine topology; Rowan
+Updated **2026-12-09**. Linden owns Willow/TopoStitch/Pine topology; Rowan
 coordinates Cedar/Pine/main, and Hazel owns Alder. The everyday Pine checkout,
 other owners' work and scientific runs remain separate.
 
@@ -61,35 +61,35 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W490 — source-only stem/wing audit complete.**
-Rowan's 20-pair stem + 4+4 wing is the longest nonduplicate cut at that crossing;
-the opposite cut allows 19+4+4. The measured neighbour is uniquely identified,
-but the target's one-pair routing change leaves 8.24/6.31 Å gaps. All six input
-bodies retain exact shared-stem scattering and the physical nick. Birch owns
-the frozen searches; Willow opened no new scores or target coordinates.
-[Independent source/image audit](topostitch-periodic.md#w490--audit-a-measured-stem-with-two-short-junction-wings).
-No owned native jobs. Next: assess the actual matched placement before any
-chemical receiving step; do not infer target closure from the donor's bonds.
+**W491 — end measurements and whole-network review complete.**
+The new pure frame observer separates axial/lateral displacement, axis tilt and
+signed phase. It does not equate tilt with an existing bend or raw phase with a
+repair correction. Existing canonical pair frames, partner enumeration,
+self-image capacity and atom-orbit readers now serve the 24-end library.
+889/899 each have one complete label matching in the declared neighbourhood;
+the symmetric cases retain six and require physical-orbit reduction.
+[Measured library, controls and limits](topostitch-periodic.md#w491--distinguish-end-mismatch-repair-motion-and-complete-routing).
 
-**W489 — all six ends are inspectable beside their crystal neighbour.**
-The 24-end viewer reuses Rowan/Hazel's rotator with native ChimeraX geometry,
-transparent stills, complete-neighbour overview and exact atom-distance picks.
-889/899 image choices are unchanged; symmetric diagnostic tips remain ambiguous.
-[Viewer, source checks and scope](topostitch-periodic.md#w489--inspect-each-physical-end-with-its-actual-crystal-neighbour).
-Next: source-only measured 3T17→3T18 continuous stem/wing cut audit, with Rowan
-owning matched searches. No end-view score or chemistry changes.
+**Active next step:** one source-bound 889 local repair feasibility/receiving
+check, preserving all six intended interfaces and actual periodic neighbours.
+Then compare 899's mixed displacements/plane tilts and the qualified symmetric
+controls. No native repair has started at W491. Keep misplaced/ambiguous inputs
+as diagnostic siblings rather than claiming they are solved structures.
 
-**W488 — unbent source/placement survey complete.**
-Reused original 889/899 searches and ran paper-sequenced Birch duplex controls
-for 2T7→7R96 and 2T3→7SPL. Both asymmetric sources retain their internal links;
-the 899 GA/TC cap has a stronger fixed-anchor reach failure. Neither symmetric
-search establishes a closed triangle. Final SI/deposit sequence differences
-and all ranks are explicit; no new bend, refinement, Free choice or adoption.
-[Atlas, exact sources and limits](topostitch-periodic.md#w488--distinguish-end-repair-from-an-unresolved-mr-placement).
+**Later:** 9Y3B is the mixed blunt/sticky transfer check after these repair
+lessons. Its seven-strand SI source is pinned; the exact interface graph still
+needs independent design tracing. 7R96 remains distinct from 2T8/8DAG; the B12
+space-group/source naming discrepancy is with Rowan for verification.
 
-Next: a qualified source/placement before diagnosing a symmetric bend; compare
-local end repair with distributed motion only on an admitted asymmetric pose.
-Native jobs are parked. The earlier measured-arm chemistry boundary remains:
+**16:00 coordination:** reassess and rebalance the maintained Willow/Pine plans
+with Rowan before the 16:30 checkout. Preserve old milestones as linked
+evidence, keep one active queue and distinguish shipped tools, qualified
+experiments and planned work. A one-time local follow-up is scheduled.
+
+W490's source-only donor-wing audit and W489's unchanged end viewer are complete
+evidence; Birch owns their separate matched source searches. W488 remains the
+source/placement survey, not a bend or chemical acceptance. Earlier measured-arm
+receiving limits remain available below and in the periodic evidence ledger.
 
 **W486/W487 — native graph admitted; one measured-arm recovery refused.**
 The exact W485 top placement can enter Phenix with all 358 physical bonds,
