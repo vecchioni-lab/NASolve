@@ -97,11 +97,18 @@ precede a 2.095 Å request refused under the 2 Å cleanup limit; the last accept
 strain remains, and no model is adopted.
 [Exact sources, stopping and transparent figures](topostitch-periodic.md#w497--construct-a-paired-end-before-bounded-backbone-cleanup).
 
-All owned native/render/browser jobs are stopped. Next, review the saved failed
-request against existing feasible-step owners before deciding whether a shorter
-step or changed held geometry is informative. No automatic cap increase,
-restarted trajectory or ordinary diffraction. Keep the 13:30 short check and
-the 16:00 documentation reassessment with Rowan.
+**W498 complete — shorter motion is feasible, with a sugar tradeoff.** A
+0.062 Å unscored probe along the actual failed direction passes both original
+caps and preserves packing/enclosure, but contracts the donor sugar angle
+95.8→93.8°. Its predicted target decrease is not a measured score.
+[Saved-direction evidence](topostitch-periodic.md#w498--shorten-the-actual-failed-direction-without-scoring-it).
+
+All owned jobs are stopped. The next proposed discriminator is a matched
+cap-03 sibling that releases the four end bases/C1′ using the existing 96-atom
+mask, with unchanged pair/stack forces and both source envelopes. Coordinate
+the scientific scope with Rowan before native work; no automatic restart,
+cap increase or ordinary diffraction. The 13:30 check and 16:00 documentation
+reassessment remain scheduled.
 
 **Later:** 9Y3B is the mixed blunt/sticky transfer check after these repair
 lessons. Its seven-strand SI source is pinned; the exact interface graph still

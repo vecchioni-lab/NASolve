@@ -28604,3 +28604,50 @@ need to change held geometry, using the complete saved failed request and
 existing feasible-step owners first. Neither a larger cap nor another native
 trajectory is inferred from this stop. The current four-case queue and planned
 16:00 documentation review remain the active handoff.
+
+
+## W498 — shorten the actual failed direction without scoring it
+
+**9 December; saved coordinates and gradient only.** W497 captures the complete
+refused request, unlike the old W426 receipt. W433's exact digest convention
+binds that request and mask to the finished native trial; the last accepted
+coordinates reproduce its scored record. W427's pinned sphere-intersection
+arithmetic and the maintained `CoordinateMask` independently locate the first
+boundary along this actual direction. Prior numerical demonstrations are reused
+as methods, not as qualification of this new molecular point.
+
+F1 C5′ reaches the unchanged 2 Å cap at **0.54823** of the failed step. Both
+original guards agree with the analytic boundary within 1e-10 in step fraction;
+the immediately smaller/larger probes pass/refuse. Before geometry readback,
+the one probe was fixed at min(quarter-step, half the first exit), following
+W433's quarter-distance convention. Here it is a quarter-step, with a largest
+atomic displacement of **0.06225 Å** from the exact accepted state.
+
+| Full-precision readout | W497 retained | Unscored quarter-step |
+| --- | ---: | ---: |
+| Shortest physical link / Å | 1.5240 | 1.5335 |
+| End 6 donor C3′–O3′ / Å | 1.3615 | 1.3743 |
+| End 6 donor sugar angle / degrees | 95.80 | 93.77 |
+
+All 119 phosphorus enclosures/named orders and 378 sugar signs survive, all
+2,508 held atoms are exact, and the same 216 directed external contacts remain
+with no new or removed pair. Both movement envelopes pass. The complete saved
+162-component gradient predicts −315.2 native target units, but **the actual
+target change is unknown**: there is no native evaluation, new coordinate PDB,
+optimizer continuation or accepted candidate. Twenty-two source/numerical checks
+pass. The earlier refused request and last accepted model remain unchanged.
+
+This distinguishes a direct-driver cap stop from an absence of shorter feasible
+motion. It also shows that this direction exchanges attachment improvement for
+a more contracted donor sugar angle; a descending prediction alone is insufficient
+to choose it. It does not prove that held bases make recovery impossible. A
+matched release of their constraints from the original cap is a separate question,
+requiring its own fixed source, masks, caps, pair/stack forces and return checks.
+
+Private evidence is `NASolve:branch-artifacts/willow/w498-saved-cap-direction/manifest.json`,
+SHA-256 `1b73241a91e5359a4b3db2d42a3451f3a2c8ed261fd32c5987dd09b880fad8a5`.
+The runner `w498_saved_direction.py prepare` freezes the rule; `analyze` uses
+Phenix's Python only as the existing numerical environment, with zero native
+geometry calls. Models and context stay in the W497 transparent report. Runtime,
+schema, selection and last full-suite revision are unchanged; roadmap tests and
+`git diff --check` cover this documentation update.

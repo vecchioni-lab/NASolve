@@ -335,7 +335,8 @@
         "W493: Four source-bound relative stack terms and exact common-image graph/coordinate round trip; no new native optimization.",
         "W494/495: Source-cap/core and independent-pair fits retain all12refused alternatives; no eligible seed inside original movement scope.",
         "W496: One matched four-stack native recovery retains slight stack/packing improvement and the original movement-cap refusal; no closure or selected model.",
-        "W497: A separately scoped paired-cap construction and54-atom fixed-base cleanup retain paired geometry, partial attachment repair and complete periodic chemical readback; original and stage bounds both survive with a preserved refusal."
+        "W497: A separately scoped paired-cap construction and54-atom fixed-base cleanup retain paired geometry, partial attachment repair and complete periodic chemical readback; original and stage bounds both survive with a preserved refusal.",
+        "W498: Actual captured direction admits a shorter finite point under both old bounds, but retains a donor sugar tradeoff; no native score or adopted step."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -344,7 +345,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "Review savedW497 failed request with existing feasible-step/held-geometry owners before any shorter scored step or changed mask. No automatic cap increase/restart. Reconcile local repair underS05 at the16h documentation review.",
+      "next_action": "Coordinate one matched original-cap sibling releasing end bases/C1 through the existing96-atom mask while retaining pair/stack forces and both construction/cleanup caps. No new native work until source/scope is frozen; documentation rebalance at16h.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -590,7 +591,8 @@
         "E_LOCAL_STACK_COMMON_IMAGE_INTAKE",
         "E_SOURCE_CAP_CORE_AND_INDEPENDENT_PAIR_LIMITS",
         "E_MATCHED_END_STACK_RECOVERY",
-        "E_PAIRED_END_CAP_BACKBONE_RECOVERY"
+        "E_PAIRED_END_CAP_BACKBONE_RECOVERY",
+        "E_SAVED_CAP_FAILED_DIRECTION"
       ],
       "last_audit": {
         "date": "2026-12-09",
@@ -17460,6 +17462,22 @@
           "sha256": "7daba71b3622b0af8f196271e9233781676bb10e2d9f3490647b4c6790faeef7"
         }
       ]
+    },
+    "E_SAVED_CAP_FAILED_DIRECTION": {
+      "kind": "Saved failed-direction finite geometry and radial bound",
+      "date": "2026-12-09",
+      "human_update": 498,
+      "code_commit": "9c6b8f667eb4f665538dc7f17dfbbe773d1b0f2a",
+      "reference": "docs/topostitch-periodic.md#w498--shorten-the-actual-failed-direction-without-scoring-it",
+      "result": "Actual captured direction has a shorter admissible0.062A probe; attachments improve while donor sugar angle contracts95.8to93.8degrees.22checks, no new neighbour contact.",
+      "limitation": "Predicted native decrease only; no score, coordinatePDB, optimizer continuation, accepted candidate or proof of anchor impossibility.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w498-saved-cap-direction/manifest.json",
+          "sha256": "1b73241a91e5359a4b3db2d42a3451f3a2c8ed261fd32c5987dd09b880fad8a5"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -18036,8 +18054,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 497,
-    "next": 498,
+    "current": 498,
+    "next": 499,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -20829,6 +20847,12 @@
         "title": "Construct a paired end before bounded backbone cleanup",
         "state": "RECORDED",
         "code_commit": "91987bedca0701f68d465f36fc69f386da34d3af"
+      },
+      {
+        "number": 498,
+        "title": "Read a shorter actual failed direction before scoring",
+        "state": "RECORDED",
+        "code_commit": "9c6b8f667eb4f665538dc7f17dfbbe773d1b0f2a"
       }
     ]
   },

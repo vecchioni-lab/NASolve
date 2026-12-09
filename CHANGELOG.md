@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- Willow records the exact failed-step boundary and a shorter unscored geometry
+  probe, distinguishing feasible movement, sugar strain and predicted target
+  change. Earlier models/refusals and public runtime remain unchanged.
+
 - Willow records a separately bounded paired-end construction followed by
   fixed-base backbone cleanup, with both movement origins, preserved refusal,
   remaining sugar strain and transparent same-frame views. Generated models
