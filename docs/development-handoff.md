@@ -30,13 +30,17 @@ cannot create a physical nick or repair a gap.
 
 ## Next bounded checkpoint
 
+W513 completes the separate ordinary donor slot16 X search: top TFZ9.2,
+8.88/3.75Å duplex seams,36.8° axis mismatch and packing costs. All four ranks
+retained; no refinement/adoption. [Exact cut, nick and measured limits](topostitch-periodic.md#w513--ordinary-measured-junction-x-work-only-search).
+
 W512 records Simon's acceptance of W511 as a useful placed17bp donor scaffold.
 Next construction: sequence-correct6/17/6→5/18/6 paired reassignment (short
 strands14→13nt, centre51→54nt; total186nt unchanged), then899-like paired
 accommodation and native regularization with real ends and periodic context.
 The source-restored, unsearched sticky ends remain9.02–13.48Å apart with
 47.1/71.2° plane mismatch. This is a later coupled check, not a reason to discard
-the scaffold. [Plan, source bindings and limits](topostitch-periodic.md#w512--retain-the-donor-scaffold-and-check-restored-sticky-ends). No new repair/refinement; native jobs parked. The ordinary measured-X cut remains a separate audit.
+the scaffold. [Plan, source bindings and limits](topostitch-periodic.md#w512--retain-the-donor-scaffold-and-check-restored-sticky-ends). No new repair/refinement; native jobs parked. The ordinary measured-X search is now recorded atW513.
 
 The short W510 transfer to 3T18 is parked: the local graft repairs selected
 phosphate geometry but introduces larger neighbouring gaps/crowding and exceeds

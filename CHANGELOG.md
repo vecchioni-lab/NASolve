@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- Record the ordinary measured donor junction-X search, duplex-seam and packing
+  readback, preserving its distinction from the wing control and target repair.
+  No public runtime or artifact schema changes.
+
 - Record the retained donor scaffold, planned target-register redistribution and
   source-anchored sticky-end diagnostic; distinguish unsearched restoration from
   observed MR coordinates and future native repair. No runtime change.

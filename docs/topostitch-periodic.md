@@ -29525,3 +29525,67 @@ inspection PDB (within0.002Å). `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src
 python -m pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py`
 with the NASolve development interpreter:8 passed. `git diff --check` passes.
 No full-suite/integration claim; only maintained documentation changed.
+
+
+## W513 — ordinary measured junction X work-only search
+
+
+One new work-only search, separate from W511's20+4+4wing. Original measured
+8SJR donor bases/coordinates are copied through the source graph's proper
+crystal images into the ordinary slot16 junction-centred cut.62representatives,
+186physical sites,29pairs,1265heavy atoms; B20/Q1 uniform search scattering.
+The archived drawing cut's centre labels are one position ahead of the measured
+card. The paired slots therefore select donor G19–35, not archived G20–36;
+actual donor sequences and physical pair identities, not archive mutations,
+control the transfer. No new Cartesian fitting or geometry repair.
+
+Both rigid internal donor junctions A8→9 and G26→27 remain1.614Å. All179
+physical links are named, including six artificial duplex seams. The three
+long strands cut16→17; paired sides remain antiparallel. The actual G51/G1 nick
+is never a physical bond. Written G34→35 has one nick image and two continuous
+images: this exact donor ASU is a scattering representation, not a fully
+interpreted native seven-strand chemistry input. Physical terminal identities
+are retained in the graph; no terminal atoms were invented or removed.
+
+Installed PreMR prepare, input verify, run and return verify all pass. One CPU,
+Phaser2.9.0/Phenix2.2.1-6174, four ranks,180s timeout, same62nt ASU composition
+and1909 work rows asW511. No target8SJS or test observations used; prior team
+exposure remains acknowledged. Every returned atom key/component matches input.
+
+|Rank|TFZ/LLG|Two duplex seams Å|Pair-centre spacing Å|Axis mismatch °|Short contacts: internal orbit/external directed ASU|
+|---|---|---|---|---|---|
+|1|9.2/88|8.88/3.75|6.59|36.8|27/32|
+|2|6.8/67|107.25/85.94|97.85|27.3|0/242|
+|3|5.7/55|87.49/66.04|76.28|45.7|0/188|
+|4|5.7/54|54.33/44.62|45.61|51.7|297/0|
+
+Both proper finite C3 senses are retained for every rank. For each sense, one
+common image minimizes the largest of the two strand gaps; no independent
+fragment superposition. Axis directions use increasing long-strand slots14–16
+and17–19. Centres use paired C1′ averages at16/17. Counts screen heavy-atom
+separations below2.2Å: internal counts compare distinct copies and exclude named
+covalent edges; external counts exhaust possible nearby P63 images using
+fractional bounds and exclude the selected molecular orbit. They are geometric
+screens, not native clashscores or full chemical acceptance.
+
+The top peak is a useful placed hypothesis but does not establish a directly
+stitchable scaffold: both seams, direction mismatch and packing need work.
+Donor17bp register remains distinct from target18bp. W512's source/target
+reassignment plan and W511 wing are preserved. No refinement, bending, new
+search panel, target-based rank selection or model adoption. All jobs finished.
+
+Source records: `plan.json`, `archived-slice.json`, `readback.json`,
+`external-packing.json`, and `trial/` under this NASolve-relative directory.
+Runners: `branch-artifacts/willow/runners/w513_{prepare,search,readback,packing,record}.py`.
+The initial readback import failed before coordinates were analysed; the corrected
+runner explicitly imports the already-qualified installed PreMR owner. It did
+not repeat the native search. Generated models/maps/reflections remain private.
+
+Private manifest SHA256`b606bb1cde42504d3af944fdc2614ee6db10b2bf456a634ac3b3917f6f8bf053` at NASolve:`branch-artifacts/willow/w513-ordinary-donor-x/manifest.json`. Documentation/evidence only; no runtime/schema/compatibility changes.
+
+Validation: all sealed-file hashes verified; all four written native map returns
+match1909 submitted working observations; eight retained orbit alternatives
+each report all179 physical links. Roadmap validation and
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -m pytest -q -p no:cacheprovider
+tests/test_topostitch_roadmap.py` pass (8 tests, development interpreter).
+`git diff --check` passes. No full-suite/integration claim.

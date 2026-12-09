@@ -231,7 +231,8 @@
         "E_END_NEIGHBOUR_VIEWS",
         "E_MEASURED_STEM_WING_SOURCE",
         "E_END_MOTION_NETWORK_LIBRARY",
-        "E_DONOR_REGISTER_REPAIR_STICKY_SCOPE"
+        "E_DONOR_REGISTER_REPAIR_STICKY_SCOPE",
+        "E_ORDINARY_DONOR_X_SEARCH"
       ],
       "last_audit": {
         "date": "2026-12-09",
@@ -614,7 +615,8 @@
         "E_PAIRED_END_METHOD_AUTOMATIC_BOUNDARY",
         "E_3T18_PAIRED_JUNCTION_TEMPLATE_FINITE",
         "E_INTACT_DONOR_WING_SEAM",
-        "E_DONOR_REGISTER_REPAIR_STICKY_SCOPE"
+        "E_DONOR_REGISTER_REPAIR_STICKY_SCOPE",
+        "E_ORDINARY_DONOR_X_SEARCH"
       ],
       "last_audit": {
         "date": "2026-12-09",
@@ -17745,6 +17747,22 @@
           "sha256": "94170c6de6039c978e2f626a1634dc1a9f9d194b10ad906a7bc5a9afd8bf4085"
         }
       ]
+    },
+    "E_ORDINARY_DONOR_X_SEARCH": {
+      "kind": "Ordinary donor X work-only placement and periodic seam check",
+      "date": "2026-12-09",
+      "human_update": 513,
+      "code_commit": "74a9a473f1ca3b921f9c86b8a7e1039484b57ebf",
+      "reference": "docs/topostitch-periodic.md#w513--ordinary-measured-junction-x-work-only-search",
+      "result": "One four-rank search. Top TFZ9.2/LLG88, intact donor internal junctions,8.88/3.75A duplex seams and36.8deg mismatch.27 inter-copy and32 directed external short contacts retained.",
+      "limitation": "Donor17bp, not rebuilt target18bp; mixed nick phase is scattering-only. No refinement, target-coordinate input or adoption. All ranks and both C3 senses retained.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w513-ordinary-donor-x/manifest.json",
+          "sha256": "b606bb1cde42504d3af944fdc2614ee6db10b2bf456a634ac3b3917f6f8bf053"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -18322,8 +18340,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 512,
-    "next": 513,
+    "current": 513,
+    "next": 514,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -21205,6 +21223,12 @@
         "title": "Record paired register repair and source-restored sticky ends",
         "state": "RECORDED",
         "code_commit": "763ba94bb3235512714bc3520c9d4a0eaf4dc19b"
+      },
+      {
+        "number": 513,
+        "title": "Search ordinary measured donor X and inspect duplex seams",
+        "state": "RECORDED",
+        "code_commit": "74a9a473f1ca3b921f9c86b8a7e1039484b57ebf"
       }
     ]
   },
