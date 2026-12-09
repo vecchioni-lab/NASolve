@@ -29472,3 +29472,56 @@ Documentation validation: `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src
 /Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/bin/python
 -m pytest -q tests/test_topostitch_roadmap.py`:8 passed (cache-write permission
 warning only). This absolute interpreter is historical environment provenance.
+
+
+## W512 — retain the donor scaffold and check restored sticky ends
+
+
+Simon accepts W511 as a useful placed17-bp donor scaffold. The next construction
+is a sequence-correct6/17/6→5/18/6 repartition. Three short strands change14→13nt;
+the centre changes51→54nt; the three31nt long strands stay31nt. Total186nt and87
+paired positions stay fixed. Rebuild actual target chemistry before copying the
+899 paired-template/reopened-recovery strategy; retain failures and unmodified
+parent. This construction has not yet run and is not a solved-structure claim.
+
+## Sticky-end check
+
+The wing search omitted all four representative sticky bases. The admitted
+`anchored-002` diagnostic restores original donor CA/TG ends in the exact source
+images attached to written F104/E103; local aliasB means physicalD, aliasC means
+physicalC. The rigid fit uses all1148 written atoms: RMS0.000706Å,
+maximum0.001448Å, positive determinant. Restored anchor
+C1′ positions agree with the searched wing within0.003Å. These added atoms were
+never searched, optimized or data-scored.
+
+A finite750-image P63 screen uses all five complementary contacts under one
+operator. The best external image is `-x,-y-1,z-1/2`. Distances are
+10.63, 12.09, 13.48, 9.02, 9.45Å; base-plane mismatches
+47.1/71.2°; receiving
+third-residue phosphate spacing18.82Å.
+No two restored overhang heavy atoms cross2.2Å at this image. This is an open,
+misoriented interface in the unrelaxed donor extension, not a clash-based
+refusal or a universal bend requirement. Reciprocal distances independently
+agree within1e-10Å. No full surrounding-atom packing or global routing acceptance
+is inferred from this local cap readback. The unchanged MR placement may still
+be useful; the two repairs must be assessed together after target rebuilding.
+
+The initial identity-image CA extension did not directly bind to the retained
+wing F104; its numerical output is preserved at the root but is not the admitted
+result. `first-restoration-limit.txt` and `anchored-002` retain the correction.
+No new MR, Phenix refinement, work/Free evaluation or deposited-target input.
+
+Methods: `NASolve:branch-artifacts/willow/runners/w512_sticky.py`,
+`w512_sticky_anchored.py`, `w512_record.py`; all artifacts stay private.
+Existing Phenix2.2.1-6174 Python supplies Gemmi/NumPy for coordinate arithmetic
+only. No native minimization executed. Both original W511 files and its sealed
+manifest are unchanged.
+
+Private manifest: `NASolve:branch-artifacts/willow/w512-donor-sticky-readback/manifest.json`, SHA256`94170c6de6039c978e2f626a1634dc1a9f9d194b10ad906a7bc5a9afd8bf4085`. Documentation only; no runtime/schema/migration change.
+
+Validation:42 sealed-manifest/written-coordinate checks pass, including unchanged
+W511 evidence and all five distances independently recomputed from the rounded
+inspection PDB (within0.002Å). `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src
+python -m pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py`
+with the NASolve development interpreter:8 passed. `git diff --check` passes.
+No full-suite/integration claim; only maintained documentation changed.

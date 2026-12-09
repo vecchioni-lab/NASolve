@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- Record the retained donor scaffold, planned target-register redistribution and
+  source-anchored sticky-end diagnostic; distinguish unsearched restoration from
+  observed MR coordinates and future native repair. No runtime change.
+
 - Record the intact donor wing MR control and distinguish its unresolved duplex
   seams from the still-pending ordinary junction-centred X test. No runtime change.
 

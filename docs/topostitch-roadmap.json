@@ -230,7 +230,8 @@
         "E_UNBENT_MR_END_ALIGNMENT",
         "E_END_NEIGHBOUR_VIEWS",
         "E_MEASURED_STEM_WING_SOURCE",
-        "E_END_MOTION_NETWORK_LIBRARY"
+        "E_END_MOTION_NETWORK_LIBRARY",
+        "E_DONOR_REGISTER_REPAIR_STICKY_SCOPE"
       ],
       "last_audit": {
         "date": "2026-12-09",
@@ -354,7 +355,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "Use the sealed W504\u2013507 receiving evidence to choose one source/work-supported motion only if it answers a new limitation. Retain both attachments and the complete network; end mismatch alone does not locate a bend. No repeated local cap sweep.",
+      "next_action": "Retain W511 as useful17bp donor scaffold; rebuild target6/17/6\u21925/18/6 register and chemistry at fixed186nt, then qualify one paired-template bridge with original parent/limits/full neighbours. W512 donor sticky restoration remains9.02\u201313.48A and unsearched. W507 is method precedent, not junction or diffraction qualification; ordinary-X midpoint audit remains separate.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -612,7 +613,8 @@
         "E_899_CONNECTED_TEMPLATE_REOPENED",
         "E_PAIRED_END_METHOD_AUTOMATIC_BOUNDARY",
         "E_3T18_PAIRED_JUNCTION_TEMPLATE_FINITE",
-        "E_INTACT_DONOR_WING_SEAM"
+        "E_INTACT_DONOR_WING_SEAM",
+        "E_DONOR_REGISTER_REPAIR_STICKY_SCOPE"
       ],
       "last_audit": {
         "date": "2026-12-09",
@@ -1059,7 +1061,8 @@
         "E_899_TWO_SIDED_END_FRAMES",
         "E_899_ORIGINAL_FLEXIBLE_END",
         "E_PAIRED_END_METHOD_AUTOMATIC_BOUNDARY",
-        "E_3T18_PAIRED_JUNCTION_TEMPLATE_FINITE"
+        "E_3T18_PAIRED_JUNCTION_TEMPLATE_FINITE",
+        "E_DONOR_REGISTER_REPAIR_STICKY_SCOPE"
       ],
       "last_audit": {
         "date": "2026-12-09",
@@ -17726,6 +17729,22 @@
           "sha256": "adbb19330a419dfbbad0b42ba7c4ec7affe05e2159feb5b1552ee99e9626a623"
         }
       ]
+    },
+    "E_DONOR_REGISTER_REPAIR_STICKY_SCOPE": {
+      "kind": "Source-restored sticky diagnostic and prospective paired redistribution",
+      "date": "2026-12-09",
+      "human_update": 512,
+      "code_commit": "763ba94bb3235512714bc3520c9d4a0eaf4dc19b",
+      "reference": "docs/topostitch-periodic.md#w512--retain-the-donor-scaffold-and-check-restored-sticky-ends",
+      "result": "Useful17bp donor scaffold retained by investigator. Source-anchored unsearched sticky restoration gives9.02\u201313.48A contacts and47.1/71.2deg plane mismatch. Sequence-correct6/17/6\u21925/18/6 repair queued at unchanged186nt.",
+      "limitation": "Restored tips were absent fromMR; no target rebuilding, native recovery, diffraction or global-routing acceptance. Initial unanchored extension retained but not admitted.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w512-donor-sticky-readback/manifest.json",
+          "sha256": "94170c6de6039c978e2f626a1634dc1a9f9d194b10ad906a7bc5a9afd8bf4085"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -18303,8 +18322,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 511,
-    "next": 512,
+    "current": 512,
+    "next": 513,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -21180,6 +21199,12 @@
         "title": "Retain intact donor wing search and ordinary-X boundary",
         "state": "RECORDED",
         "code_commit": "fd23c995f9fa72cc31db6119aa0d794ca8949896"
+      },
+      {
+        "number": 512,
+        "title": "Record paired register repair and source-restored sticky ends",
+        "state": "RECORDED",
+        "code_commit": "763ba94bb3235512714bc3520c9d4a0eaf4dc19b"
       }
     ]
   },
