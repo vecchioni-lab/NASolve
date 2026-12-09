@@ -8,6 +8,12 @@ repository history.
 
 ## [Unreleased]
 
+- Native dictionary qualification now classifies torsions by restraint uncertainty,
+  matching Phenix: positive-weight period-zero terms remain active dihedrals;
+  zero-uncertainty terms remain constants. Exact target/weight/collection checks
+  are preserved. A separately paired native IG check now qualifies without
+  changing source chemistry or numerical targets (C666).
+
 - Source-preserving preparation can use a complete source model-coordinate
   family when ideal coordinates are wholly unknown and explicitly declared
   absent. Partial and nonfinite preferred families still refuse. Connected-order

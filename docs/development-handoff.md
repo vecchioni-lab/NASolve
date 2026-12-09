@@ -17,13 +17,18 @@ six also passed W construction/ReadySet delivery. Generic fixes cover source-onl
 curated-name protection, missing ideal-coordinate families and native print-rounding
 at the connected-order recovery boundary. Existing source RNA pucker handling
 clears 5BU/OMU. DU separately qualifies; no new refinement/OneDep pass is claimed.
-The first fixed fifty completed: **38 qualified, 10 reviews, DB source unavailable,
-and PDU held**. The reviews split into seven aromatic-family permissions, two
-explained `rna3p` selections requiring a hydroxyl permission, and one period-zero
-torsion collection discrepancy. Next qualify the two bounded validation issues
-before advancing cohorts; retain the chemical cases under Q12/Q13. Verified
-archives retain the entire cohort in 30.1 MiB; completed-pass restart starts no
-cases and changes no evidence bytes. Hazel owns the diagnostic with Rowan coordinating. [Exact scope, evidence and cohort work order](cif-catalogue-gauntlet.md).
+The first fixed fifty remains sealed at **38 qualified, 10 reviews, DB source
+unavailable, and PDU held**. A separate IG follow-up now passes after correcting
+period-zero/positive-weight torsion classification; 39 codes have isolated
+qualification evidence across those two checkpoints. No targets changed.
+DB is the workbook's deoxy-isoguanine placeholder; reuse the existing B → IGU
+route with an explicit catalogue bridge. Ordinary preparation already converts
+1WA → DP under the reviewed policy; the raw-source screen did not exercise that
+route. Next qualify MTU/N6G's source-declared hydroxyl `rna3p` handling, then the
+missing source-bound ring representations. Keep 1DP/XTY pairing-role issues
+separate and PDU held. Verified cohort archives occupy 30.1 MiB and completed
+restart starts no cases. Hazel owns C666, with Rowan coordinating.
+[Scope, automatic repair plan and evidence](cif-catalogue-gauntlet.md#automatic-chemistry-follow-up-what-the-exceptions-actually-require).
 
 ## Where to resume
 

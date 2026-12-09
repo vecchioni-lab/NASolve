@@ -26,8 +26,9 @@ construction/ReadySet observations or linked-model/refinement coverage.
 The seven aromatic-representation cases stop before optimization: atom identity,
 connectivity and starting coordinates match, but the bond-order conversion is not
 covered by an existing permission. These are not demonstrated erroneous source
-chemistries. The ten reviews remain reviews; assigning an owner does not turn them
-into repaired or qualified residues. Hazel retains this cohort's evidence, with
+chemistries. Those were the first-pass review statuses; assigning an owner did not turn them
+into repaired or qualified residues. The separate IG follow-up below supersedes
+its unresolved status without changing this sealed pass. Hazel retains this cohort's evidence, with
 Rowan coordinating the existing Cedar queue. Cohort two is not started.
 
 All **4,156 archive members** verified against their receipts. Expanded native
@@ -50,6 +51,105 @@ only assigned C666. The report is
 `ScienceCheckouts:Hazel/2026-12-09_du-recovery/cohort-001.html`. Earlier panel
 reports/manifests are retained unchanged. No new diffraction, OneDep, full suite,
 main integration or whole-library qualification is implied.
+
+## Automatic chemistry follow-up: what the exceptions actually require
+
+C666 follow-up, 9 December. Simon asked for the chemical decisions to be automatic
+where the existing sources and reviewed policies already settle them. The source
+files describe the atoms, bond graph, hydrogens and charge in these cases; a missing
+representation rule is not itself evidence that a scientist must choose a new state.
+Do not mix the literal-source diagnostic with ordinary prepared-component policy.
+
+**IG is now qualified in a separate follow-up.** Cedar incorrectly classified all
+period-zero torsions as constant. The installed Phenix reader routes by torsion
+uncertainty: zero ESD gives a zero-weight constant, while positive ESD gives an
+active dihedral, including period zero. The generic comparison now follows that
+rule while still requiring exact atom tuples, target, weight and periodicity.
+No restraint target, source chemical graph or optimizer changed. Four new synthetic
+controls include rejection of the wrong collection, changed target and changed
+weight. Before the fix, two failed and two passed; the affected four-module set
+then passed 202 tests. This also closes the converse error that could accept the
+wrong constant collection for a positive-weight declaration.
+
+Reused IG's original candidate and two saved default native reads. Added only the
+two missing literal native reads, with Phenix **2.2.1-6174**. The existing paired
+qualification passed; no geometry generation or diffraction ran. Thus **39 of the
+50 codes now have isolated qualification evidence across the original pass and
+this follow-up**; the sealed first pass remains 38/10/1/1. This is not a new complete
+50-member run, linked-model validation, automatic adoption or OneDep acceptance.
+The follow-up archive verified all 148 members before its expanded work was pruned.
+
+| Case | Decision already available | Automatic work still needed |
+|---|---|---|
+| DB | Frozen workbook says deoxy-isoguanine, base analogue B, O2/N6, and explicitly calls DB a placeholder. Existing laboratory alias B resolves to IGU; RNA rB resolves to IG. | Add a catalogue-to-reviewed-source bridge with both identities and source hash recorded. Reuse checked IGU generation/qualification; never merely rename the historically problematic raw dictionary. Small integration task, not a new molecular identity decision. |
+| 1WA | Ordinary preparation already applies the reviewed `preferred-DZ-DP-v1` conversion 1WA → DP. It deliberately changes the source +2/protonation/bond-order state to the lab's preferred DP state; this is not an alias. | Exercise that existing preparation path separately from literal 1WA. Do not claim raw 1WA passed or that this screen closed DP construction/refinement limitations. No new chemical choice is needed for the already reviewed lab policy. |
+| MTU, N6G | Both saved seeds select installed `rna3p`; every adjustment is explained. Their hydroxyl chemistry is already known. | Qualify a versioned hydroxyl observed-state permission and the missing literal reads. Reuse the existing RNA machinery, retaining historical `rna2p` and methyl-ether recipes. Small/moderate extension, not an ad hoc target correction. |
+| 18Q | Declared thiophene ring contains C/S. | Extend the source-bound five-membered aromatic-family check beyond its current C/N scope, with controls retaining sulfur valence and substituents. |
+| 3ZO, XTS | Declared dioxopurine graphs and H states. | One checked dioxopurine representation family, qualified against both independent sugar/backbone sources. |
+| 18M | Declared N3–H, N1=C2 and C6=O6 state. | Recognize this specified tautomer without substituting the usual N1–H guanine pattern. No pH inference. |
+| 1DP, XTY | Declared deaza and fused C-linked graphs. | Extend representation checks, then handle source-to-NARestraints role disagreements separately. A source carbon replacing N cannot retain nitrogen donor/acceptor behavior. Dictionary qualification alone cannot close pairing/construction support. |
+| PDU | Explicit existing hold. | Remains Q06; no new native job. |
+
+The DB workbook note is `placeholder: IGU wrong in pdb`. The selected IGU source
+hash is `1ddaaef74adafd0e989679ec9cf2197d7a8590002c472f8d6b764f52202e3a8f`, matching
+the earlier reviewed source. This establishes the intended identity/available
+source, not sound numerical targets in an unprocessed supplier file. Follow
+[the IGU preparation evidence](native-modified-pair-live-validation.md) and the
+existing checked dictionary-acquisition owner. The 1WA conversion is implemented
+in `component_normalization.py` and documented in
+[preferred-component preparation](modified-component-preparation.md#standing-preferred-component-preparation-p2).
+
+Next bounded order: qualify the hydroxyl permission; bridge DB to its existing
+reviewed route and distinguish preferred-component outcomes in the diagnostic;
+then add source-preserving ring-family coverage with negative controls. Retain
+1DP/XTY pairing-role work under Q12 and PDU under Q06. These remaining changes
+are scoped, not implemented by this checkpoint. No second cohort or full-library
+run has started. Rowan retains coordination and has no competing Cedar edit.
+
+Private evidence: `NASolve:branch-artifacts/Alder/2026-12-09_du-recovery/automatic-followup-001/`
+contains the separate native result/archive; `ig_followup.py` is its reproduction
+method. The native classification authority is the installed
+`mmtbx/monomer_library/pdb_interpretation.py`, SHA-256
+`6b9c8ad96e521b933d4bf02c626598378efe731542d4e34b8433b1af1e3c3235`.
+The comparison changes qualification behavior only: no schema migration, no
+rewriting old receipts and no source-identity substitution. New diagnostic passes
+must use a new pass ID after this runtime change. Scientific files remain private.
+
+### IG follow-up validation
+
+The affected native-classification tests passed 202 cases (`ig-torsion-green.log`).
+The final existing **chemistry** profile passed **1,884 tests and 10 subtests in
+393.13 s**, with the already qualified NARestraints 1.2.0 loader and native worker
+visibility. No full suite was run. Its selection is the existing
+`scripts.run_tests.select_paths(['chemistry'])`; no profile or test selector changed.
+From the Cedar root, using the existing Python environment and qualified loader:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="src:$NARESTRAINTS_120_ROOT" "$NASOLVE_TEST_PYTHON" -B - <<'PY'
+import pytest
+from scripts.run_tests import select_paths
+raise SystemExit(pytest.main(['-q', '-p', 'no:cacheprovider', *select_paths(['chemistry'])]))
+PY
+```
+
+The private `ig-chemistry-profile.log` and follow-up methods record the exact
+interpreter/loader roots used. The convenience `scripts/run_tests.py` launcher
+replaces `PYTHONPATH`; importing its unchanged selector in this process preserves
+the independently qualified loader without changing the user's installation.
+The source-classification regression alone uses
+`tests/test_cif_native_usability_representation.py -k positive_esd_zero_period`:
+it failed before the fix (2 failed / 2 passed) and passes in both reported green sets.
+The native follow-up command, from the everyday NASolve root, was:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=../NASolve-c96/src .venv/bin/python -B branch-artifacts/Alder/2026-12-09_du-recovery/ig_followup.py
+```
+
+That script creates a new follow-up directory and deliberately refuses to overwrite
+it. Its two fresh literal reads completed; archived default reads are explicitly
+marked reused. No native process remains. The last recorded unfiltered full-tested
+Cedar revision stays `70ce85721bf5050c4e48cbeba5d3f3c78c73d5f6`; it is historical
+and does not validate these changes. Branch integration still needs the full suite.
 
 ## Follow-up repair checkpoint and staged cohorts
 

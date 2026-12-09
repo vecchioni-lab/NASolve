@@ -2109,8 +2109,10 @@ record and run equivalent aliases once. Conflicting entries keep their separate 
 **C666 isolated coverage checkpoint:** the first fixed fifty completed with 38
 qualified dictionaries, ten explicit reviews, DB unavailable from the selected
 source, and PDU held. This does not satisfy the construction/refinement census
-above. Source-bound exception receipts are assigned to Q13/Q14, with existing
-1DP role and DB availability gaps retained. [Cohort outcomes and acceptance](cif-catalogue-gauntlet.md#first-fifty-completed-scope-and-remaining-work).
+above. Source-bound exception receipts are assigned to Q13/Q14. Follow-up identifies
+DB as the workbook's deoxy-isoguanine placeholder with the existing B → IGU route;
+add a source-bound catalogue bridge instead of inventing chemistry. The 1DP/XTY
+pairing-role gaps remain separate from dictionary representation. [Cohort outcomes and acceptance](cif-catalogue-gauntlet.md#first-fifty-completed-scope-and-remaining-work).
 
 ### Q13 — Close chemical-state and attachment-policy gaps
 
@@ -2251,12 +2253,14 @@ dictionaries after generic input/recovery fixes; PDU is held under Q06. Six of
 those nineteen passed construction/ReadySet delivery, while linked DU refinement
 remains open. Simon authorized fixed cohorts of fifty with repair/retest and
 explicit existing-milestone exceptions before advancing. Cohort 001 is sealed:
-38 qualified, 10 reviews, DB source unavailable and PDU held. MTU/N6G need a
-qualified hydroxyl `rna3p` permission; IG needs a period-zero native torsion
-collection check. These are the next bounded Q14 checks. The seven aromatic
-representation exceptions stay under Q13/Q12; neither a native numerical
-correction nor a change to the source is justified by these stops. No cohort two
-or full-library run. [Scope, outcomes and cohort work order](cif-catalogue-gauntlet.md).
+38 qualified, 10 reviews, DB source unavailable and PDU held. A separate IG
+follow-up now qualifies after the generic native torsion-collection correction,
+without changing targets; 39 codes have evidence across the checkpoints.
+MTU/N6G still need a qualified hydroxyl `rna3p` permission. Source-declared ring
+states should receive automatic representation checks, not repeated human
+chemical choices. Ordinary 1WA → DP preparation already exists; its raw-source
+refusal is not a new policy question. No cohort two or full-library run.
+[Automatic repair scope and acceptance](cif-catalogue-gauntlet.md#automatic-chemistry-follow-up-what-the-exceptions-actually-require).
 
 The first archive pilot covered 57 modified sites in six entries from five
 studies. The chemistry-only screen nominated two sites. Both exact measurements
