@@ -338,7 +338,8 @@
         "W497: A separately scoped paired-cap construction and54-atom fixed-base cleanup retain paired geometry, partial attachment repair and complete periodic chemical readback; original and stage bounds both survive with a preserved refusal.",
         "W498: Actual captured direction admits a shorter finite point under both old bounds, but retains a donor sugar tradeoff; no native score or adopted step.",
         "W499: Matched mobile-base cap cleanup preserves pairing, enclosure and hands but retains donor sugar strain and a movement-cap stop. All original controls remain; no diffraction/adoption.",
-        "W500 records native donor targets and local force tradeoffs under unchanged envelopes; no further trajectory or arm-motion claim."
+        "W500 records native donor targets and local force tradeoffs under unchanged envelopes; no further trajectory or arm-motion claim.",
+        "W501: Damping yields finite donor-angle motion but fails the joint attachment criterion; no new native score or cap change."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -596,7 +597,8 @@
         "E_PAIRED_END_CAP_BACKBONE_RECOVERY",
         "E_SAVED_CAP_FAILED_DIRECTION",
         "E_MATCHED_MOBILE_BASE_CAP_RECOVERY",
-        "E_END_FORCE_CONTEXT_889"
+        "E_END_FORCE_CONTEXT_889",
+        "E_DAMPED_END_CHEMISTRY_REFUSAL"
       ],
       "last_audit": {
         "date": "2026-12-09",
@@ -17514,6 +17516,22 @@
           "sha256": "dac932616904a42b73fbe3d87e354ea6c36e97562732337418a9a486889789e0"
         }
       ]
+    },
+    "E_DAMPED_END_CHEMISTRY_REFUSAL": {
+      "kind": "Damped native-chemical end proposals",
+      "date": "2026-12-09",
+      "human_update": 501,
+      "code_commit": "ffcb4fffd509a9866d1ddbad727987fb6a2b14ea",
+      "reference": "docs/topostitch-periodic.md#w501--test-a-damped-local-chemical-direction-before-native-scoring",
+      "result": "Three finite radii preserve caps, phosphate/sugar signs and contact inventory but shorten both attachments while opening donor angle. No eligible native score.",
+      "limitation": "Local harmonic proposal only; no convergence, actual native gain or arm-motion inference.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w501-balanced-end-direction/manifest.json",
+          "sha256": "09e83256bd046957c8d6e74739f101a527687998792106433681c1dd9eada805"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -18090,8 +18108,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 500,
-    "next": 501,
+    "current": 501,
+    "next": 502,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -20901,6 +20919,12 @@
         "title": "Distinguish paired-end chemical force tradeoffs from arm motion",
         "state": "RECORDED",
         "code_commit": "dc4ab355280955646f2688327a2756bc558de195"
+      },
+      {
+        "number": 501,
+        "title": "Refuse damped sugar proposals that shorten both attachments",
+        "state": "RECORDED",
+        "code_commit": "ffcb4fffd509a9866d1ddbad727987fb6a2b14ea"
       }
     ]
   },

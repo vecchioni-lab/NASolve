@@ -8,6 +8,9 @@ repository history.
 
 ## [Unreleased]
 
+- Willow retains three finite local chemical proposals that fail their paired
+  attachment criterion, with no new native run or change to movement limits.
+
 - Willow binds the residual paired-end sugar strain to exact native chemical
   targets and saved forces, retaining the donor-site correction, unscored
   alternatives and original movement limits. No runtime or selection changes.

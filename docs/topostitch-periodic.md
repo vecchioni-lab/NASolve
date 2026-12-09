@@ -28787,3 +28787,42 @@ and attachment together under the same masks, then survive an actual native
 score. Tiny least-norm improvements do not justify repeated trajectories, and
 this nonstationary endpoint does not prove the held duplex is an obstruction.
 The 16:00 joint documentation review remains scheduled.
+
+
+## W501 — test a damped local chemical direction before native scoring
+
+**9 December; three finite proposals refused for the stated chemical purpose.**
+W500's least-norm direction barely repairs the donor because weak chemical
+directions dominate its scaled displacement. This private source-bound control
+minimizes the same linearized 284-row native bond/angle residual inside a
+numerical coordinate-norm sphere, using damped SVD. The damping satisfies the
+declared sphere; it changes no native targets, weights or scoring policy.
+The existing 96 movable atoms, 2 Å cap-relative limit, 7.56 Å original limit,
+full periodic molecule and seven true ends remain unchanged.
+
+All three predeclared total-coordinate radii (0.05/0.10/0.25 Å) fit both original
+movement limits, retain all phosphate enclosures/orders and sugar signs, and
+create no new screened internal or external contact. The largest moves any
+single atom by 0.107 Å and opens the actual donor angle **93.48→98.92°**.
+It nevertheless shortens C3′–O3′ **1.3896→1.3823 Å** and acceptor O5′–C5′
+**1.4053→1.3987 Å**, away from their captured 1.435/1.418 Å ideals.
+The other two proposals show the same tradeoff. Thus none passes the frozen
+simultaneous local-repair rule, regardless of its lower harmonic residual or
+predicted full-target decrease. **No fresh native score or recovery is run.**
+This demonstrates available movement room and a chemical tradeoff, not a need
+to move the arm or relax either original cap.
+
+The algebra passes 26 checks, including a known diagonal trust-region problem,
+an unconstrained limit, independent direct solutions and KKT residuals for all
+three real proposals. These checks qualify the numerical proposal only. The
+captured harmonic Jacobian is not the full native curvature; torsion, chirality,
+planes and repulsion remain outside it. Commands use the W500 environment:
+`w501_balanced_direction.py prepare`, then `analyze`. Exact criteria, method,
+coordinates as parameter vectors, full chemical/packing rows and refusal are
+local under `NASolve:branch-artifacts/willow/w501-balanced-end-direction/`;
+manifest SHA-256 `09e83256bd046957c8d6e74739f101a527687998792106433681c1dd9eada805`.
+No candidate PDB, model selection, diffraction, runtime or public schema change.
+
+**Next boundary:** a distinct proposal must explicitly improve both attachments
+as well as the angle, then face the unchanged native objective. Do not repeat
+the unconstrained direction or soften its prospective acceptance after scoring.

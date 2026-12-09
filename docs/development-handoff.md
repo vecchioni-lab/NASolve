@@ -120,6 +120,11 @@ no new recovery or arm-motion inference. The receiving-site versus donor-site
 identity correction is explicit and both records remain available.
 [Exact targets, controls and editable figure](topostitch-periodic.md#w500--distinguish-local-sugar-force-tradeoffs-from-arm-motion).
 
+**W501 complete — damping alone does not repair the three local defects.**
+Three bounded chemical proposals open the angle but shorten both attachments;
+all fail the prospective rule and receive no native score. Packing, phosphate
+order and movement limits remain intact. [Finite comparison](topostitch-periodic.md#w501--test-a-damped-local-chemical-direction-before-native-scoring).
+
 **Next:** a material joint angle/attachment repair needs a finite, actually
 scored direction inside the existing source limits. Native jobs are stopped;
 no automatic cap or mask expansion. Reassess the maintained plans with Rowan
