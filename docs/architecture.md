@@ -1340,6 +1340,11 @@ bytes and rechecks source bytes before creating an output. A rejected input
 therefore creates no new qualification owner or native job. Historical partial
 attempts keep their original ownership status; preflight is not atom renaming,
 chemical qualification or permission to retry unknown work.
+Control serialization also preserves a literal backtick inside the bounded
+four-column atom-name field. It is not converted to a prime or another atom
+name. Exact native atom identity and the existing numerical/chemical checks
+remain mandatory. Previously accepted control bytes are unchanged; controls
+containing backticks require the updated reader.
 
 Explicit source-preserving generation shares the campaign live-process runner
 for its help/build invocations (C156). Immutable per-phase UUID/job, owned-process

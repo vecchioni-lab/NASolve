@@ -10,31 +10,28 @@ Queued 4 December for the FANA paper. Start the mixed FANA/DNA repairs from the 
 
 Measured 3T17 reached both locked crystals through MR, Coot rethreading, protected recutting and matched refinement. In 5LNA, tighter hydrogen-bond distance widths explained most of the A6 O4–F28 N6 opening from 2.02 to 2.40 Å. NARestraints 1.2.0 now defaults to native contacts on eligible pairs. On the six-site W scaffold, ordinary AutoRefine inherited all 50 pair distances, 92 adjoining angles and 57 pair/stack planes. The native default and explicit opt-out gave Rfree 0.2252 and 0.2247. Both left the locked A4 sugar–base angle near 125° against 108.95°. Stronger geometry weighting improved B5 and left A4 at 122.95°. Next carry one chosen pair recipe through checked PostMR with registered crystal-image phosphate links. [Six-site restart and matched models](cif-doctor-completion-queue.md#restarting-the-six-site-pair-restraints). [Measured 3T17 to locked DNA](cif-doctor-completion-queue.md#mutate-the-measured-3t17-parent-to-locked-dna)
 
-## C666 — DU-like restraint recovery and staged cohorts, 9 December
+## C666 — DU-like restraint recovery and two fixed cohorts, 9 December
 
-The repaired first fifty completed: **44 isolated qualifications, five open ring
-cases and PDU held**. This explicit preparation repeat includes DB → IGU,
-1WA → DP and 1W5 → DZ; it does not claim literal 1WA passed. MTU/N6G now qualify
-with the source hydroxyl observed-pucker permission, 18Q with a source-declared
-thiophene rule, and IG with the corrected native torsion classification.
-The independent second fifty stopped after thirteen: **six qualified, six review,
-31M format/ownership block; 37 unrun**. A fourth, execution-only fix preflights
-control models before creating output; 31M now refuses cleanly. Its old attempt
-remains preserved and blocked, not retroactively qualified. All exceptions have
-source/native evidence and existing Cedar owners.
+The repaired first fifty retain **44 isolated qualifications, five review cases
+and PDU held**. The second fifty are now fully accounted for across explicit
+checkpoints: **34 qualified and 16 review**. No third cohort was opened.
+These are dictionary qualifications; the six earlier W construction/ReadySet
+checks remain six, and linked refinement/OneDep acceptance is still separate.
 
-The original nineteen non-held panel dictionaries and DU remain qualified;
-six prior W construction/ReadySet checks remain six. No new diffraction or
-OneDep acceptance. Focused chemistry plus new regressions: **1,936 tests and
-10 subtests passed**. Affected caller tests: **322 passed**.
-The later preflight change passed **159 focused tests** plus
-**59 enclosing acquisition tests**.
-No full suite or main integration. Completed cases retain 5,240 verified archive
-members in 26.2 MiB compressed; their expanded work is pruned. Blocked 31M stays
-expanded. PDU stays Q06. Hazel owns C666, Rowan coordinates Cedar.
-Resume from the [current problem list and acceptance](cif-catalogue-gauntlet.md#open-problem-list),
-not another copy of the completed native screen. The report is
-`ScienceCheckouts:Hazel/2026-12-09_du-recovery/cycles-001.html`.
+31M's literal backtick atom name now passes the bounded control writer without
+renaming. Two fresh Phenix reads retained all 75 atoms and passed every existing
+native check. The old blocked attempt is unchanged. The other 37 second-cohort
+entries ran once in a frozen continuation with the same sources/workbook.
+Four new regressions failed before the repair; **212 focused tests passed**.
+No full suite or main integration.
+
+Completed evidence occupies **41.5 MiB compressed**
+(8,397 verified members); completed expanded work is pruned.
+The old blocked 31M evidence stays intact. Source/policy families needing repair
+are in the [current problem list](cif-catalogue-gauntlet.md#open-problem-list).
+PDU stays Q06. Hazel owns C666, Rowan coordinates Cedar. Read the saved failure
+before another attempt; do not repeat the completed panels.
+Report: `ScienceCheckouts:Hazel/2026-12-09_du-recovery/cycles-002.html`.
 
 ## Where to resume
 

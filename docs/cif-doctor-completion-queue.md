@@ -2106,15 +2106,14 @@ record and run equivalent aliases once. Conflicting entries keep their separate 
   experimental crystal contained the substitution. Retain compact per-row evidence and
   representative exceptions using the existing receipt and replay machinery.
 
-**C666 isolated coverage checkpoint:** repaired cohort one has 44 qualified
-dictionary routes, five review cases and PDU held. DB → IGU and the existing
-1WA → DP / 1W5 → DZ preparation routes are explicit; literal sources are not
-renamed or declared repaired. Cohort two is partial: six qualified, six review,
-one format/ownership block and 37 unrun. The execution-only preflight repair
-leaves 31M chemistry unresolved and preserves its original blocked attempt.
-This does not satisfy the construction/refinement census above. Keep 1DP/XTY
-pairing-role disagreements distinct from ring representation and reuse the
-existing family owners. [Current problem list and acceptance](cif-catalogue-gauntlet.md#open-problem-list).
+**C666 isolated coverage checkpoint:** first fifty: 44 qualified dictionary
+routes, five review cases and PDU held. DB → IGU and existing 1WA → DP / 1W5 → DZ
+routes remain explicit. The second fifty are now accounted for across recorded
+checkpoints: 34 qualified, 16 review. Literal backtick atom-name transport
+qualifies 31M in two native reads; its old failed attempt stays unchanged.
+This is isolated coverage, not the construction/refinement census above. Keep
+pairing-role questions distinct from dictionary representation. No third cohort.
+[Current problem list and acceptance](cif-catalogue-gauntlet.md#open-problem-list).
 
 ### Q13 — Close chemical-state and attachment-policy gaps
 
@@ -2250,16 +2249,14 @@ only after available evidence and proven usable fallbacks cannot settle it.
 
 ### Q14 — Recover missing challenges and calibrate scientific findings
 
-**C666 — 9 December source-restraint repair/cohort checkpoint:** the generic
-DU-like fixes retain nineteen isolated panel qualifications plus DU; six original
-construction/ReadySet observations remain six. Three later cycles qualified
-source hydroxyl 3′-endo handling, a declared thiophene ring and reviewed catalogue
-identity routes. The repaired first fifty closed at 44 qualified / five review /
-PDU held; second fifty is partial: six qualified, six review, one format block,
-37 unrun. A fourth preflight repair stops new invalid controls before output
-creation. Every attempted exception remains visible with its
-source/native evidence and Q12/Q13/Q14 owner. PDU stays Q06. No new model refinement,
-OneDep or full-library run. [Methods and next acceptance](cif-catalogue-gauntlet.md).
+**C666 — 9 December source-restraint repair/cohort checkpoint:** first fifty:
+44 qualified / five review / PDU held. Second fifty: 34 qualified / 16 review,
+with all 37 previously unrun entries completed. The latest atom-name repair
+preserves the source label and all native chemistry checks; two 31M native reads
+and 212 focused tests pass. PDU stays Q06. The six earlier linked construction
+observations remain six. No new refinement, OneDep, full-library or third-cohort
+run. Use the retained exception receipts to choose a family repair rather than
+repeating the completed panels. [Methods and acceptance](cif-catalogue-gauntlet.md).
 
 The first archive pilot covered 57 modified sites in six entries from five
 studies. The chemistry-only screen nominated two sites. Both exact measurements

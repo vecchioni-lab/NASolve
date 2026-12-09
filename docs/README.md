@@ -25,11 +25,10 @@ to check support for a particular modification. [Chemistry capability table](cif
   100-dataset capacity remain open. [Current handoff](development-handoff.md) ·
   [Work order](cif-doctor-completion-queue.md#pipeline-position) ·
   [Support by chemistry](cif-doctor.md#current-capability-boundary).
-- **C666 source-restraint audit.** The repaired first fifty have 44 isolated
-  qualifications, five open ring cases and PDU held, with explicit prepared
-  identities distinguished from literal sources. The next fifty is partial:
-  six qualified, six review, one format/ownership block and 37 unrun. Linked
-  construction and refinement remain separate gates.
+- **C666 source-restraint audit.** The first fifty retain 44 isolated
+  qualifications, five review cases and PDU held. The second fifty are accounted
+  for: 34 qualified, 16 review. A literal atom-name fix clears 31M without
+  changing chemistry. Linked construction/refinement remain separate gates.
   [Current results, problem list and cohort method](cif-catalogue-gauntlet.md).
 - **Captured reader settings.** Cedar can carry four reviewed Phenix settings
   separately from geometric restraints. Consult the scope for the particular

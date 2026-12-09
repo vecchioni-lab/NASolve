@@ -12,7 +12,7 @@ These are **isolated dictionary checks**, not OneDep or diffraction acceptance.
 | Original fixed twenty | 19 | PDU held | Six also completed W construction/ReadySet; not nineteen linked passes. DU separately qualifies. |
 | Original literal fifty, sealed | 38 | 10 review, DB source unavailable, PDU held | Original bytes/results unchanged. |
 | Repaired fifty, reviewed preparation | 44 | 5 review, PDU held | 41 unchanged component identities and 3 explicit prepared identities. |
-| Independent next fifty, partial | 6 | 1 blocked, 37 pending, 6 review | New codes fixed before outcomes; previous prepared identities excluded. |
+| Independent next fifty, accounted for | 34 | 16 review | Original 12 completed entries + fresh 31M qualification + 37-entry continuation; original receipts retained. |
 
 The new first-fifty plan deliberately exercises **DB → IGU, 1WA → DP and
 1W5 → DZ**. DB is the workbook's deoxy-isoguanine placeholder. The other two are
@@ -38,7 +38,7 @@ reports `report.html`, `after-repairs.html`, `cohort-001.html` and
 `automatic-followup.html` under the same science-checkout folder. Their negative
 results are evidence, not current instructions or permission to repeat the work.
 
-Three chemical/identity cycles and one execution-boundary repair are now implemented:
+Three chemical/identity cycles and two execution/transport repairs are now implemented:
 
 1. **Source hydroxyl ribose.** MTU and N6G selected the installed 3′-endo table.
    Their adjustments were already explained in saved evidence. The new
@@ -64,11 +64,20 @@ Three chemical/identity cycles and one execution-boundary repair are now impleme
    The default diagnostic remains literal source selection.
 4. **Qualification preflight.** Isolated control-model serialization and pinned
    RNA table reads now precede output creation. Source bytes are checked again
-   before freezing inputs. 31M's unsupported `H5`-backtick atom name still refuses;
-   this repair prevents a fresh ownerless output, not a chemistry waiver or atom
-   rename. A saved-input preflight check launched zero native jobs, created no
-   directory and left all retained 31M files unchanged. Its old blocked attempt
-   is not rewritten, pruned or retried.
+   before freezing inputs. At `c29917de`, 31M's backtick atom name still refused
+   cleanly: zero native jobs and no new directory. That preflight evidence and
+   its older blocked attempt remain unchanged.
+5. **Literal atom-name transport.** The source's `H5` followed by a backtick is
+   preserved in its four-column PDB field, matching the native writer's own
+   saved output. No alias, prime conversion or chemical change is applied.
+   Four new transport regressions fail before the change; 212 focused checks
+   pass afterward. Fresh native qualification from the retained generated
+   dictionary passes both seeds, preserving all 75 atom identities, the native
+   effective terms and the prior chemical checks. This does not adopt a model
+   or rewrite the old blocked attempt. Unsupported widths, whitespace and
+   other unqualified characters remain refused. The fresh qualification
+   archive reopened at a different path after its original expanded root was
+   removed, with no native rerun.
 
 All repairs are automatic within these checked families. Merely assigning an
 unsupported family to a milestone does not make it repaired. Source chemistry,
@@ -79,22 +88,31 @@ separate acceptance gates. PDU remains explicitly parked under Q06.
 
 | Components | Saved finding | Existing owner | Next acceptance |
 |---|---|---|---|
+| 0R8 | Builder reached the 180-second deadline | Q14 / Q12 | One separately bounded longer execution may establish whether the retained source can finish; this is not a demonstrated chemistry error. |
 | 18M | Declared N3–H / 6-oxo tautomer outside the permitted ring family | Q13 / Q12 | Qualify the declared tautomer with exact H/charge and native controls; do not replace it with a different guanine state. |
 | 1DP | Deaza ring and separate pairing-role disagreement | Q12 / Q13 | Qualify the source ring, then audit carbon versus nitrogen pairing roles separately. |
-| 3ZO | Dioxo purine representation | Q13 / Q12 | Qualify one generic dioxo family against distinct sources, preserving both carbonyls, hydrogens and each sugar/backbone. |
-| PDU | Explicitly parked; no native cohort job | Q06 | Retain the existing linked/refinement investigation; no duplicate cohort repair. |
-| XTS | Dioxo purine representation | Q13 / Q12 | Qualify one generic dioxo family against distinct sources, preserving both carbonyls, hydrogens and each sugar/backbone. |
-| XTY | Fused carbon/dioxo ring and separate C-linked pairing-role work | Q13 / Q12 | Preserve source carbonyls, H and C-linked sugar while qualifying the ring; do not infer pairing support from a dictionary pass. |
-| 0R8 | Builder reached the 180-second deadline | Q14 / Q12 | One separately bounded longer execution may establish whether the retained source can finish; this is not a demonstrated chemistry error. |
 | 1SC | Source declares fixed P hand; generated P restraint says both | Q13 / Q07 sulfur owner | Use source-defined phosphorus hand and the existing sulfur-restraint owner to qualify a signed term. Coordinates preserve hand; small angle notes did not cause this refusal. |
 | 2JU | Fused carbon aromatic representation is outside the permitted families | Q13 / Q12 | Qualify complete source-declared fused aromatic systems with unchanged H/charge/substituents and negative controls. |
 | 2JV | Fused carbon aromatic representation is outside the permitted families | Q13 / Q12 | Qualify complete source-declared fused aromatic systems with unchanged H/charge/substituents and negative controls. |
 | 2LA | Deaza/fused heterocycle representation is outside the permitted families | Q13 / Q12 | Qualify the source-declared heterocycle without substituting ordinary purine nitrogen identities. |
 | 2SA | Two ideal H coordinates missing; complete model coordinates available | Q14 / Q12 | Consider a versioned whole-family fallback for explicit missing-ideal flag Y plus incomplete ideal coordinates. Preserve the old refusal and prohibit mixed coordinate families. |
-| 31M | Unsupported H5` control-PDB atom name; old partial qualification lacks owner record | Q14 execution / Q12 format support | Preflight now refuses before output creation. Preserve the old blocked attempt; qualify source-faithful atom-name transport separately before a fresh request. No renaming or chemistry pass is inferred. |
+| 3ZO | Dioxo purine representation | Q13 / Q12 | Qualify one generic dioxo family against distinct sources, preserving both carbonyls, hydrogens and each sugar/backbone. |
+| 4DU | Source-to-native ring representation remains outside qualified families | Q13 / Q12 | Qualify the declared graph with unchanged identity, H, charge and configuration; no chemistry replacement |
+| 4E9 | Source-to-native ring representation remains outside qualified families | Q13 / Q12 | Qualify the declared graph with unchanged identity, H, charge and configuration; no chemistry replacement |
+| 4EN | Source-to-native ring representation remains outside qualified families | Q13 / Q12 | Qualify the declared graph with unchanged identity, H, charge and configuration; no chemistry replacement |
+| 56B | Source-to-native ring representation remains outside qualified families | Q13 / Q12 | Qualify the declared graph with unchanged identity, H, charge and configuration; no chemistry replacement |
+| 5UD | Non-polymer fluorouridine receives native RNA-pucker adjustments | Q12 / Q14 RNA qualification | Check a source-bound isolated nucleoside permission and explain every native adjustment with paired literal controls; retain NON-POLYMER and do not infer linked construction. |
+| 75B | Source-declared selenophene ring is outside the C4S permission | Q13 / Q12 | Qualify a separate source-bound selenium-ring representation with its own native numerical checks; preserve Se rather than treating it as S. |
+| 77Y | Source-to-native ring representation remains outside qualified families | Q13 / Q12 | Qualify the declared graph with unchanged identity, H, charge and configuration; no chemistry replacement |
+| 85Y | Source-to-native ring representation remains outside qualified families | Q13 / Q12 | Qualify the declared graph with unchanged identity, H, charge and configuration; no chemistry replacement |
+| CJ1 | Source-to-native ring representation remains outside qualified families | Q13 / Q12 | Qualify the declared graph with unchanged identity, H, charge and configuration; no chemistry replacement |
+| PDU | Explicitly parked; no native cohort job | Q06 | Retain the existing linked/refinement investigation; no duplicate cohort repair. |
+| XCS | Source-to-native ring representation remains outside qualified families | Q13 / Q12 | Qualify the declared graph with unchanged identity, H, charge and configuration; no chemistry replacement |
+| XTS | Dioxo purine representation | Q13 / Q12 | Qualify one generic dioxo family against distinct sources, preserving both carbonyls, hydrogens and each sugar/backbone. |
+| XTY | Fused carbon/dioxo ring and separate C-linked pairing-role work | Q13 / Q12 | Preserve source carbonyls, H and C-linked sugar while qualifying the ring; do not infer pairing support from a dictionary pass. |
 
 The machine-readable list retains each code, source/result hashes and archive
-references at `NASolve:branch-artifacts/Alder/2026-12-09_du-recovery/cycles-001/problem-list.json`.
+references at `NASolve:branch-artifacts/Alder/2026-12-09_du-recovery/cycles-002/aggregate.json`.
 The first cohort's 1DP/XTY pairing-role discrepancies remain separate from
 dictionary representation: a deaza carbon cannot inherit nitrogen donor/acceptor
 behavior. Source-defined tautomers do not require a new human chemistry choice
@@ -113,13 +131,14 @@ deposition data as a side effect.
 
 After a completed result, every ZIP member is hashed and verified before only
 that case's expanded work tree is removed. Sources, compact results, failed
-evidence and qualified dictionaries remain. Completed cases in the two new cohorts compress
-231.6 MiB of expanded native work into
-**26.2 MiB**, with **5,240 members verified**. All completed expanded
-work is absent. The blocked 31M attempt remains expanded and inventoried.
-The second cohort is **partial: 13 attempted, 37 unrun**. The 1 GiB root allowance
-and 2 GiB free-disk floor are checked
-between cases; they are not strict peak-memory or peak-disk guarantees.
+evidence and qualified dictionaries remain. Completed evidence across both panels
+and the fresh 31M qualification compresses **367.7 MiB** into
+**41.5 MiB**, with **8,397 members verified**.
+Completed expanded work is absent; the old blocked 31M attempt remains intact
+(2.9 MiB). The original second panel is now accounted for;
+its earlier 13-entry stop and the 37-entry continuation retain distinct contexts.
+The 1 GiB root allowance and 2 GiB free-disk floor are checked between cases;
+they are not strict peak-memory or peak-disk guarantees.
 
 Closing a laptop does not run computation during sleep. Reissue the same command
 after waking: completed cases are read back and unfinished attempts go through
@@ -157,10 +176,17 @@ qualify the new permissions. No production numbered-run/checkpoint schema change
   exposed deadline-test instrumentation tied to the old file-writing function;
   it now delays the serialization boundary and still asserts no late native job.
   The saved 31M proof is preflight only, not a native qualification.
+- Later literal-name transport: four regressions failed before the change;
+  **212 focused tests passed**. Actual 31M completed two fresh native reads
+  without regenerating or changing its source/candidate. Each retained 75 atoms
+  including the literal hydrogen name. All 37 previously unrun entries then
+  completed once under runtime `ecb11a8515f8`; their numerical/source checks and
+  recorded outcomes remain unchanged, including explicit reviews.
+
 
 Exact commands, log hashes and runtime hash are in the private
 `cycles-001/validation.json` and `cycle4-validation.json`. The native cohort
-receipts bind runtime `19508de2d93c`; the final preflight code binds
+receipts bind runtime `19508de2d93c`; the intermediate preflight code binds
 `e44a654052c5`. Those are distinct contexts, not inherited native results. Source patches and
 regression modules are in
 `cycles-001/source-state/` and `source-state-004/`. The focused commands used `PYTHONDONTWRITEBYTECODE=1`
@@ -169,6 +195,11 @@ and `PYTHONPATH=src` plus a regular-file copy of the already-qualified NARestrai
 caller failures correctly rejected that loader's old symlinked builder; using
 verified regular files resolved the environment issue without weakening checks.
 The selected profile and its test-selection code did not change.
+The later atom-name repair and continuation have their exact command, logs,
+source patch and context in `cycles-002/validation.json`, `source-state/`,
+`continuation-plan.json` and `aggregate.json`. Latest evidence for the original
+fifty is a labelled combination of checkpoints, not one new run or a transfer
+of old native receipts to the new runtime.
 
 No full suite was requested or run. The last historical unfiltered Cedar pass is
 `70ce85721bf5050c4e48cbeba5d3f3c78c73d5f6`: 13,565 tests and 321 subtests, with two
@@ -180,7 +211,7 @@ Changed owners: RNA pucker acquisition/qualification and its store/site readers;
 source ring-representation selection; explicit residue aliases; the developer
 catalogue runner; isolated-qualification preflight; corresponding regressions and these maintained documents.
 Scientific inputs/native outputs remain private and deliberately excluded from Git.
-Report: `ScienceCheckouts:Hazel/2026-12-09_du-recovery/cycles-001.html`.
+Report: `ScienceCheckouts:Hazel/2026-12-09_du-recovery/cycles-002.html`.
 
 ## Resume order
 
@@ -188,11 +219,11 @@ Report: `ScienceCheckouts:Hazel/2026-12-09_du-recovery/cycles-001.html`.
    diagnosing a refusal again. Preserve earlier pass IDs and receipts.
 2. Choose one generic family repair with positive/negative controls. Reuse the
    appropriate Cedar Q12/Q13/Q14 owner; retain Q06's PDU hold.
-3. Do not reopen `screen-001` using changed runtime or overwrite its 31M result.
-   Finish source-faithful control-name transport or explicitly defer 31M; freeze
-   a continuation of the 37 pending codes under a fresh pass/context. Reuse the
-   twelve completed capsules as prior evidence, not as receipts for a new runtime.
-   Repeat native chemistry only where a relevant change needs it.
+3. Both original fifty-entry panels are now accounted for. Choose a shared
+   unresolved source family from the saved problem list; repair and rerun only
+   the affected fixed subset in a fresh context. Keep earlier results and the
+   old blocked 31M attempt immutable. Do not repeat all 100 entries or open a
+   third panel merely to avoid the current representation/coordinate questions.
 4. Keep linked DU construction/refinement/OneDep as a separate acceptance step,
    preserving original Free-R flags and DY/DYI chemical intake. Isolated coverage
    cannot replace this model-level test.

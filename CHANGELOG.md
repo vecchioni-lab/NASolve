@@ -8,6 +8,12 @@ repository history.
 
 ## [Unreleased]
 
+- Isolated control PDBs preserve literal backticks in four-column atom names.
+  The source and dictionary names remain unchanged. A retained 31M candidate
+  passes two independent native reads with all 75 atom identities preserved;
+  the old failed attempt remains immutable. Unsupported name widths and
+  characters still refuse (C666).
+
 - Checked source-preserving preparation now has a separately versioned hydroxyl
   RNA permission for the native 2′-endo or 3′-endo choice. Independent default
   and literal-dictionary reads must explain every change from both coordinate
