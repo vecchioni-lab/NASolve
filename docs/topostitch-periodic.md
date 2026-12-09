@@ -28462,3 +28462,63 @@ only W493's four soft relative stack terms. One fresh preflight checks exact
 membership and all original chemistry. One native attempt may retain a return
 or refusal; no graft, restart, interpolation, cap increase or weight search.
 This tests an existing receiving policy, not a new definition of acceptance.
+
+
+## W496 — compare local end recovery with four relative stack terms
+
+**9 December; one matched native geometry control.** The source, 96 movable
+atoms, two image-pair bundles, original 3.78 Å allowance, tether and numerical
+budget are exactly W492's. Only W493's four relative stack terms are added:
+sites 1→2 and 2→3 on each of the two interacting strands, zero relative angle
+and the existing NARestraints sigma 0.027. No global base orientation is held.
+Phenix 2.2.1-6174 retains the full P6₅ model, all 119 physical links, 476
+adjoining angles, 357 torsions, seven 5′ OH ends and actual periodic neighbours.
+No data, map, Free-R observation or solved model is used.
+
+| Last accepted written state | W492 pair bundle | W496 pair + stack bundle |
+| --- | ---: | ---: |
+| Longest intended sticky contact / Å | 6.334 | 6.335 |
+| End 1 first stack plane angle / degrees | 34.0 | 32.5 |
+| End 6 first stack plane angle / degrees | 9.5 | 8.5 |
+| Short external observations involving movers | 18 | 16 |
+| Largest movement from original / Å | 3.586 | 3.565 |
+| Next refused request / Å | 3.849 | 3.831 |
+
+Both trials stop after 19 accepted steps and 21 scored optimizer calls. W496's
+3.831 Å request exceeds the unchanged 3.78 Å limit. Its saved 3.565 Å state is
+the last accepted iterate of a refused optimizer, not a selected structure or
+completed connection. The two retained models differ by only 0.012 Å RMS over
+the 96 movers (0.054 Å maximum), without superposition. All 119 phosphate
+enclosures/named orders and 378 sugar hands survive; link lengths span
+1.546–1.625 Å. Costs remain: two base/base approaches at 1.966/2.039 Å,
+an O5′–C5′ attachment at 1.345 Å and four new unique external short contacts.
+This is modest decluttering and a small stack response, not sticky-end closure.
+
+**Validation and evidence.** Fresh native preflight passes 144 grouped checks;
+the bounded trial records 149 checks and 3,484 objective evaluations in 531 s.
+All 288 ordered movable Cartesian derivatives pass at two step sizes on the
+source, retained full-precision state and written state (maximum absolute error
+0.000180, bound 0.001). This does not claim a saved comparison of all held-atom
+gradients. Independent written readback passes 13 grouped checks. The native
+process is confirmed stopped; no restart, interpolation or weight sweep follows.
+Earlier W492–W495 payload hashes remain unchanged.
+
+The compact report is
+`ScienceCheckouts:Linden/2026-12-09-889-staged-end/index.html`: three actual
+transparent ChimeraX 1.12 views use one camera, with editable `figures/metrics.svg`.
+Offline desktop/mobile inspection passes without network access or page errors.
+Exact models, native files, failed request, methods and measurements remain local
+in `NASolve:branch-artifacts/willow/w496-stacked-original-end/manifest.json`,
+SHA-256 `0c782718ee4650154de9665d2f8a0b4590f71f0088220c80d0f3fd0a1768c2c4`.
+No runtime, artifact schema, installation default, ordinary refinement or
+selection changes. The current full-suite baseline remains W337; this is a
+scientific record, not a new full-suite pass.
+
+**Next decision (W497).** The already retained W492 cap-03 is a separate,
+chemically motivated two-overhang-step construction: its pair contacts and
+fixed bases are usable for a backbone test, but its 7.074 Å movement failed
+W492's 3.78 Å scope. A new 7.56 Å original-source construction envelope is
+declared from twice the measured 3.777 Å paired step, with at most 2 Å cleanup
+from that exact cap and both limits checked. All bases/C1′ remain fixed during
+cleanup. The earlier refusal is immutable; this broader experiment has its own
+outcome and cannot establish adoption or diffraction support.

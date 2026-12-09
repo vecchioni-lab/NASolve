@@ -82,12 +82,18 @@ separate; no native recovery was run from them. These are local scope limits,
 not a general claim that the model is irreparable.
 [Construction evidence](topostitch-periodic.md#w494w495--separate-end-core-fitting-from-attachment-and-stack-recovery).
 
-**Active W496:** one matched original-source recovery with the four existing
-relative stack terms, otherwise exactly W492's image, 96 movers, chemistry,
-3.78 Å cap/tether and budget. Native preflight passes 144 grouped checks.
-Owned one-CPU job: `NASolve:branch-artifacts/willow/w496-stacked-original-end/`,
-900-second limit and preserved process/stop receipts. No other Willow native
-job, cap increase, restarted trajectory, data or model selection.
+**W496 complete:** four relative stack restraints make a small difference
+(0.012 Å RMS between retained models); sticky closure remains open. The same
+3.78 Å limit stops the trial. Source, last accepted state, refused request,
+attachments and all neighbouring contacts are preserved; the native job is stopped.
+[Matched result and transparent views](topostitch-periodic.md#w496--compare-local-end-recovery-with-four-relative-stack-terms).
+
+**Next W497:** separately declared two-overhang-step construction using the
+already retained W492 cap-03, with a 7.56 Å envelope from the original MR pose
+and at most 2 Å fixed-base/C1′ backbone cleanup from the cap. Check both limits,
+all physical chemistry and periodic neighbours; preserve the old 3.78 Å refusal.
+No diffraction or adoption. Preparation only until the exact seed/mask/native
+admission passes; one bounded isolated attempt, no wider follow-up trajectory.
 
 **Later:** 9Y3B is the mixed blunt/sticky transfer check after these repair
 lessons. Its seven-strand SI source is pinned; the exact interface graph still

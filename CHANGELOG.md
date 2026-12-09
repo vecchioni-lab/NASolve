@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- Willow records the matched 889 relative-stack recovery, retaining the small
+  plane/packing response, original movement refusal and complete written
+  chemistry. Transparent comparison views and exact private evidence remain
+  linked; no runtime, schema, default or model-selection change.
+
 - Willow retains source-cap and independent-pair construction refusals under
   the original local movement limit, distinguishing closed pair contacts from
   backbone attachment and later stack repair. No runtime or adoption change.
