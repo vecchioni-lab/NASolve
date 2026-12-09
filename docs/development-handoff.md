@@ -133,11 +133,17 @@ Both original caps and other interfaces remain fixed. The original exact-replay
 refusal and corrected accepted-parameter readback are preserved. No optimizer,
 diffraction or model adoption. [Sources, validation and transparent figures](topostitch-periodic.md#w502--receive-one-joint-sugar-and-attachment-repair-under-original-bounds).
 
-**Next:** a bounded continuation may test sustained joint improvement, retaining
-the original sources/caps and stopping on the first unresolved finite chemistry,
-packing or native-score failure. A new budget must be declared first. Native
-jobs are stopped. Coordinate the documentation reassessment with Rowan at
-16:00 and the final small handoff at 16:30.
+**W503 complete — local repair preserves fixed-scale working agreement.**
+On the authenticated 1,392-work 889 collection, residuals are MR 0.51336,
+paired cap 0.50588, cleanup 0.50544 and local step 0.50546. The final step is
+effectively tied with cleanup. No test score, optimizer or adoption; exact
+parent scale and independent membership/arithmetic checks are retained.
+[Evidence and compact figure](topostitch-periodic.md#w503--check-the-local-end-repair-against-one-frozen-working-scale).
+
+**Next:** park 889 tuning and assess 899's two-sided exit frames and cap reach,
+with its complete partner network and affected neighbours. Distinguish local
+accommodation from a placement or arm-motion hypothesis. Coordinate the 16:00
+documentation reassessment and 16:30 handoff with Rowan. Native jobs are stopped.
 
 **Later:** 9Y3B is the mixed blunt/sticky transfer check after these repair
 lessons. Its seven-strand SI source is pinned; the exact interface graph still

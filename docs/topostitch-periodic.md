@@ -28912,3 +28912,60 @@ refusal and retaining the last observed state. Do not turn one accepted step
 into a claim of convergence or general arm repair. Ordinary diffraction and
 complete routing remain separate gates; the 16:00 documentation reassessment
 will keep those dependencies explicit.
+
+
+## W503 — check the local end repair against one frozen working scale
+
+**9 December; saved models, no new trajectory.** The exact 889-9N RJS_04-06
+collection is authenticated through W488's original archive and measured
+F/SIGF/free-flag CIF. The unchanged MR pose, paired cap, W499 cleanup and W502
+finite step use the same 1,392 work observations, original nine axial omissions
+and P65 crystal frame. All 72 measured test observations remain unscored.
+The earlier 1,897-work collection is a distinct dataset and is not substituted.
+
+The archived neutral-wk1995 convention sets B=20 Å² and occupancy 1 for every
+factor calculation; model files keep their original B=385.96 Å². Four parent
+resolution-band scales reproduce the archived parent metrics before freezing.
+No candidate scale, B, solvent or coordinates are fitted. The archive did not
+retain numeric scalars: these are a checked recomputation of its parent policy.
+Parent shell means/SDs remain fixed for the additional normalized CC.
+
+| Saved pose | Fixed-scale amplitude residual | Amplitude CC | Parent-shell CC |
+| --- | ---: | ---: | ---: |
+| Unchanged MR | 0.51336 | 0.8245 | 0.5086 |
+| Paired cap | 0.50588 | 0.8264 | 0.5107 |
+| W499 cleanup | 0.50544 | 0.8268 | 0.5105 |
+| W502 local step | 0.50546 | 0.8268 | 0.5105 |
+
+The construction retains modestly better working agreement than MR. The final
+chemical step is effectively tied with cleanup (+0.000013 residual), not a
+further diffraction improvement. Highest-shell CC changes 0.288→0.285 from MR
+to final; not all measures improve. This is fixed-coordinate work agreement,
+not ordinary refined Rwork, independent validation or held-out selection.
+Sugar strain and existing neighbouring contacts remain explicit in W502.
+
+**Checks and receiving details.** Phenix 2.2.1-6174 supplies the four factor
+sets; 29 score/binding checks pass. Independent Gemmi 0.7.5 reads the original
+MTZ and confirms exact work HKL/F/SIGF; standard-library sums reproduce all
+four global and sixteen shell residuals (1,417 checks including unique HKLs).
+Its initial flag-only-row refusal is retained. The second reader used the MTZ
+text cell rather than CCTBX's float32 cell lengths; boundary shells changed.
+Using the exact frozen scoring cell, independently matched to float32(header),
+resolves this without changing any factors, scales, score or threshold.
+All earlier manifests remain intact. No optimization, native trajectory,
+runtime/schema change or model selection. Desktop/mobile offline report checks
+pass; the actual transparent molecular image is reused unchanged from W502.
+
+Commands: `w503_work_readback.py prepare`, then `score`, `w503_cold.py`,
+`w503_report.py` and `node w503_browser.cjs`. The Phenix one-CPU environment
+and source methods are retained in
+`NASolve:branch-artifacts/willow/w503-889-frozen-work/manifest.json`, SHA-256
+`14167199fe39e4ddee4a38768bb15f8750e85027ba0cd93b5b6e7e6ada7a6b19`. Scientist page:
+`ScienceCheckouts:Linden/2026-12-09-889-work-fit/index.html`, with editable
+`figures/work.svg`. Generated data/models remain private and excluded from Git.
+
+**Next:** park 889 tuning. Assess 899's two-sided exit frames, source-matched
+paired cap reach and affected neighbouring interfaces under the original
+physical graph. Tilt alone does not distinguish local accommodation, a
+placement problem or required arm deformation. No new recovery until that
+finite construction has a defensible receiving scope.

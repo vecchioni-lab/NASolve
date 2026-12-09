@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- Willow records the authenticated fixed-scale working-data comparison for four
+  saved 889 end models. The local repair preserves fit; independent membership,
+  original test isolation and reader refusals remain explicit. No runtime change.
+
 - Willow qualifies one native-scored local sugar/attachment repair with unchanged
   movement limits and crystal neighbours. Exact accepted-parameter replay, the
   initial refusal, residual strain and compact transparent views are retained;
