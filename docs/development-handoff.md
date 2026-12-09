@@ -140,10 +140,18 @@ effectively tied with cleanup. No test score, optimizer or adoption; exact
 parent scale and independent membership/arithmetic checks are retained.
 [Evidence and compact figure](topostitch-periodic.md#w503--check-the-local-end-repair-against-one-frozen-working-scale).
 
-**Next:** park 889 tuning and assess 899's two-sided exit frames and cap reach,
-with its complete partner network and affected neighbours. Distinguish local
-accommodation from a placement or arm-motion hypothesis. Coordinate the 16:00
-documentation reassessment and 16:30 handoff with Rowan. Native jobs are stopped.
+**W504 complete — 899 paired caps expose a two-sided receiving problem.**
+Five TG/CA and two GA/TC source caps retain the complete matching and other
+end geometry, but all create new held-neighbour collisions. The lowest-RMS
+TG/CA fit gives 1.205/2.150 Å exits and a 0.618 Å image collision; GA/TC
+remains span-limited. No native recovery or model adopted.
+[Sources, all alternatives and views](topostitch-periodic.md#w504--test-both-899-end-attachments-and-their-held-neighbours).
+
+**Next:** a bounded original-end flexible control could distinguish graft
+failure from local accommodation, through existing periodic pairing/stacking
+owners with a predeclared source allowance and finite stopping budget. Keep
+all other interfaces and neighbouring paired context visible. The 16:00 docs
+review and 16:30 handoff remain coordinated with Rowan; native jobs are stopped.
 
 **Later:** 9Y3B is the mixed blunt/sticky transfer check after these repair
 lessons. Its seven-strand SI source is pinned; the exact interface graph still

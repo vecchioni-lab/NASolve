@@ -341,7 +341,8 @@
         "W500 records native donor targets and local force tradeoffs under unchanged envelopes; no further trajectory or arm-motion claim.",
         "W501: Damping yields finite donor-angle motion but fails the joint attachment criterion; no new native score or cap change.",
         "W502: One actually scored constrained local step improves angle/attachments and119link range with preserved caps/neighbours; exact accepted-variable authority and original replay refusal recorded.",
-        "W503: Matched saved889 models preserve fixed-parent-scale work agreement; final local chemical step ties cleanup, with all original test observations excluded."
+        "W503: Matched saved889 models preserve fixed-parent-scale work agreement; final local chemical step ties cleanup, with all original test observations excluded.",
+        "W504: Seven899 paired-cap fits preserve other ends but collide with held paired context; a distinct original-end flexible control remains possible."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -350,7 +351,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "Park889 tuning. Assess899 source-bound two-sided exit frames/cap reach and affected neighbouring ends before a new repair. Keep tilt descriptive and routing/placement/local accommodation distinct. Coordinate16h docs review.",
+      "next_action": "If warranted, test flexible accommodation from original899 ends, not a fixed colliding cap. Bind exact original mask/cap, complete native periodic context and finite budget; retain all other interfaces and original controls.16h docs review separates pipeline stages.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -602,7 +603,8 @@
         "E_END_FORCE_CONTEXT_889",
         "E_DAMPED_END_CHEMISTRY_REFUSAL",
         "E_JOINT_SUGAR_ATTACHMENT_STEP",
-        "E_END_REPAIR_FIXED_WORK"
+        "E_END_REPAIR_FIXED_WORK",
+        "E_899_TWO_SIDED_END_FRAMES"
       ],
       "last_audit": {
         "date": "2026-12-09",
@@ -17568,6 +17570,22 @@
           "sha256": "14167199fe39e4ddee4a38768bb15f8750e85027ba0cd93b5b6e7e6ada7a6b19"
         }
       ]
+    },
+    "E_899_TWO_SIDED_END_FRAMES": {
+      "kind": "Source-only paired-cap receiving comparison",
+      "date": "2026-12-09",
+      "human_update": 504,
+      "code_commit": "bf9a8a71abdcf8641310df613775345750ce8585",
+      "reference": "docs/topostitch-periodic.md#w504--test-both-899-end-attachments-and-their-held-neighbours",
+      "result": "Seven899 caps pair the tips but leave attachment/held-neighbour costs; three cross-arm references excluded. Other required tips and complete matching stay fixed. All physical chemistry and competitive images retained.",
+      "limitation": "No native recovery, diffraction or adoption. Rigid-cap failure does not establish a universal bend requirement; AA/TT source exemplar absent.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w504-899-two-sided-frames/manifest.json",
+          "sha256": "3484309cccb50f2ad73c739dc11371828ce0e391724b0b4e8a0d54c70a43100f"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -18144,8 +18162,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 503,
-    "next": 504,
+    "current": 504,
+    "next": 505,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -20973,6 +20991,12 @@
         "title": "Check local end repair on one frozen work scale",
         "state": "RECORDED",
         "code_commit": "4b15b2ed177111908ca03453f72765660dbab4cc"
+      },
+      {
+        "number": 504,
+        "title": "Test both899 end attachments against held neighbouring duplexes",
+        "state": "RECORDED",
+        "code_commit": "bf9a8a71abdcf8641310df613775345750ce8585"
       }
     ]
   },

@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- Willow records both-sided 899 end-cap construction and periodic neighbour
+  costs, retaining all alternatives, unsupported references and complete end
+  matching. No native optimization, runtime change or adopted model.
+
 - Willow records the authenticated fixed-scale working-data comparison for four
   saved 889 end models. The local repair preserves fit; independent membership,
   original test isolation and reader refusals remain explicit. No runtime change.

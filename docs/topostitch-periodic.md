@@ -28969,3 +28969,63 @@ paired cap reach and affected neighbouring interfaces under the original
 physical graph. Tilt alone does not distinguish local accommodation, a
 placement problem or required arm deformation. No new recovery until that
 finite construction has a defensible receiving scope.
+
+
+## W504 — test both 899 end attachments and their held neighbours
+
+**9 December; source-only receiving construction.** W491's unique complete
+six-tip label matching, reciprocal images and absence of present-atom orbit
+coincidences are checked at the original W488 899 pose. This is still a placement
+hypothesis, not a selected network. Five same-source TG/CA and two GA/TC paired
+steps have both receiving P/O5′/C5′ triads on the same duplex; three references
+whose next step crosses arms are excluded. AA/TT has no same-source exemplar.
+All seven valid caps receive one proper rigid fit to both target exit triads.
+Only the four complete typed sticky residues are copied, retaining the actual
+5′ OH inventory and every other coordinate. All alternatives remain available.
+
+| Lowest two-frame residual per interface | Ends 1/6 | Ends 2/3 |
+| --- | ---: | ---: |
+| Six-atom exit-frame RMS / Å | 0.708 | 4.165 |
+| Two O3′–P exits / Å | 1.205 / 2.150 | 5.842 / 4.299 |
+| New unique screened contacts | 56 | 42 |
+| Closest new contact / Å | 0.618 | 0.610 |
+| Largest move from MR / Å | 11.51 | 13.00 |
+
+All seven caps make paired sticky contacts but introduce new collisions.
+TG/CA retains phosphate enclosure/order and sugar hands; GA/TC leaves one
+phosphate outside its four oxygens. Its prior best rigid span lower bound is
+about 4.57 Å, consistent with the attachment problem. The two individual exit
+triads ask for different rotations (TG/CA 49.8–75.6°, GA/TC 86.5–93.4°).
+These are source-dependent receiving-frame discrepancies, not helix-axis tilt
+or a prescribed twist correction. No universal bend requirement follows.
+
+Reciprocal contact deduplication gives 34–111 new contacts for TG/CA and 33–42
+for GA/TC. Many hit held paired bases beside the moving end. For the illustrated
+TG/CA cap, physical 6:1 C1′ meets image 6:21 N7 at 0.618 Å. Other sticky
+interfaces remain exact and no new contact hits their free tips, but their
+paired arm context cannot be ignored. All 119 links, six crossovers, 378 sugar
+hands, named phosphate order and full competitive lattice images are read.
+The 2.2 Å raw screen is not a native clashscore. None of these probes enters
+fixed-base recovery; this is an intact-cap-family limitation, not proof that
+flexible local repair cannot work.
+
+**Validation and evidence.** 583 construction/source checks and 3,708 independent
+written checks pass. Controls include no-op and known proper rigid transforms,
+a mirrored negative, separate barycentric calculation, actual contact vectors
+and every reciprocal contact identity. No native optimization, observations,
+solved structure, movement-budget change, public runtime/schema change or
+model selection. Four actual transparent ChimeraX 1.12 exports share the
+original per-interface cameras; desktop/mobile offline checks pass.
+Commands: `w504_exit_frames.py prepare`/`construct`, `w504_readback.py`,
+`w504_prepare_view.py`, ChimeraX `w504_export.py`, `w504_report.py` and
+`node w504_browser.cjs`; exact sources/methods are in
+`NASolve:branch-artifacts/willow/w504-899-two-sided-frames/manifest.json`,
+SHA-256 `3484309cccb50f2ad73c739dc11371828ce0e391724b0b4e8a0d54c70a43100f`. The compact scientist page is
+`ScienceCheckouts:Linden/2026-12-09-899-two-sided-ends/index.html`, with all
+probes and editable `figures/receiving.svg`. Generated science stays private.
+
+**Next boundary:** distinguish failure of these rigid grafts from flexible
+accommodation of the original ends. Reuse a source-bound mask and native
+periodic pairing/stacking owners if that question is taken; predeclare its
+original-source allowance and finite stop. Do not optimize a collision while
+holding its two colliding bases immobile or infer a global bend from this panel.
