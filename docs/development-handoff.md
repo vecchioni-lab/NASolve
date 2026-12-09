@@ -88,12 +88,20 @@ not a general claim that the model is irreparable.
 attachments and all neighbouring contacts are preserved; the native job is stopped.
 [Matched result and transparent views](topostitch-periodic.md#w496--compare-local-end-recovery-with-four-relative-stack-terms).
 
-**Next W497:** separately declared two-overhang-step construction using the
-already retained W492 cap-03, with a 7.56 Å envelope from the original MR pose
-and at most 2 Å fixed-base/C1′ backbone cleanup from the cap. Check both limits,
-all physical chemistry and periodic neighbours; preserve the old 3.78 Å refusal.
-No diffraction or adoption. Preparation only until the exact seed/mask/native
-admission passes; one bounded isolated attempt, no wider follow-up trajectory.
+**W497 complete — paired cap with partial backbone repair.** The separate
+two-step construction keeps all five contacts at 2.80–2.92 Å. Fixed-base cleanup
+improves the two exit bonds to 1.524/1.559 Å and clears the four internal short
+contacts, retaining all phosphate enclosures/orders and sugar hands. Six steps
+precede a 2.095 Å request refused under the 2 Å cleanup limit; the last accepted
+1.887 Å state remains inside its original-source envelope. Donor sugar/attachment
+strain remains, and no model is adopted.
+[Exact sources, stopping and transparent figures](topostitch-periodic.md#w497--construct-a-paired-end-before-bounded-backbone-cleanup).
+
+All owned native/render/browser jobs are stopped. Next, review the saved failed
+request against existing feasible-step owners before deciding whether a shorter
+step or changed held geometry is informative. No automatic cap increase,
+restarted trajectory or ordinary diffraction. Keep the 13:30 short check and
+the 16:00 documentation reassessment with Rowan.
 
 **Later:** 9Y3B is the mixed blunt/sticky transfer check after these repair
 lessons. Its seven-strand SI source is pinned; the exact interface graph still

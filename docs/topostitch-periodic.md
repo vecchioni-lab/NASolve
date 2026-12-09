@@ -28522,3 +28522,85 @@ declared from twice the measured 3.777 Å paired step, with at most 2 Å cleanup
 from that exact cap and both limits checked. All bases/C1′ remain fixed during
 cleanup. The earlier refusal is immutable; this broader experiment has its own
 outcome and cannot establish adoption or diffraction support.
+
+
+## W497 — construct a paired end before bounded backbone cleanup
+
+**9 December; separate two-overhang-step scope.** W492 cap-03 copies a measured,
+sequence-matched TG/CA paired step from the same original 889 model into the
+actual end 1/end 6 crystal interface. Its proper-rigid fit uses the two exit
+triads. All four typed residues, physical 5′ OH ends and neighbour images remain
+explicit. The 7.074 Å displacement correctly failed W492's 3.78 Å local scope.
+That refusal is unchanged. W497 declares a separate 7.56 Å construction envelope
+from the original MR coordinates: twice their measured 3.777 Å paired step,
+rounded up. This is an exploratory motion scope, not a chemical tolerance.
+
+The paired cap has no fixed-base short contact, all 119 phosphorus enclosures
+and named orders, and all 378 sugar signs. Its compressed end 1 site 2→3 bond
+is 1.247 Å. One Phenix 2.2.1-6174 geometry attempt moves only **54 backbone
+atoms** in end sites 1–3, with every base/C1′ and the other 2,508 atoms held.
+The existing mask owners check at most **2 Å from the cap** and **7.56 Å from
+the original MR model before every score**. Independent controls refuse an
+over-stage move and an over-original move that still passes the stage bound.
+The two image-pair bundles and four relative stack terms are constants for
+the held bases; ordinary native geometry and the full P6₅ neighbours remain active.
+
+| Readout | Paired cap | Last accepted cleanup |
+| --- | ---: | ---: |
+| Five sticky contacts / Å | 2.800–2.918 | unchanged |
+| End 1 site 2→3 O3′–P / Å | 1.247 | 1.524 |
+| End 6 site 2→3 O3′–P / Å | 1.372 | 1.559 |
+| All 119 link lengths / Å | 1.247–1.611 | 1.524–1.611 |
+| Internal short-distance observations | 4 | 0 |
+| Directed external observations below 2.2 Å | 230 | 216 |
+| External observations involving the 54 movers | 18 | 4 |
+
+Six steps are accepted before F1 C5′ requests 2.095 Å and exceeds the cleanup
+limit. The saved **1.887 Å** state remains inside both bounds; its maximum
+original-source displacement stays **7.074 Å**. The refused request was not
+scored and was not interpolated into a pass. All 119 phosphorus enclosures,
+named orders and 378 sugar signs survive. Pair and stack planes remain exactly
+fixed. Residual chemistry is material: end 6's donor sugar angle is **95.8°**,
+its C3′–O3′ attachment is **1.361 Å**, and there are two new unique external
+short contacts relative to MR. The 212 held-only external observations are
+unchanged by cleanup. Distance screens are not a complete clashscore.
+
+This supplies a paired, partially smoothed construction for this particular
+interface. It supports staged connection/backbone work without claiming that
+the optimizer finished, the other ends were repaired, the crystal placement
+was correct, or a model was selected. No working data, maps, Free-R values or
+solved coordinates enter construction or selection. No restart follows.
+
+**Validation.** Native preflight passes 145 grouped checks, including all 119
+physical O3′–P bonds without extra covalence, 476 adjoining angles, 357 torsions,
+seven true 5′ OH ends and actual periodic neighbours. The single trial records
+150 checks, 7 scored optimizer calls and 1,958 objective evaluations in 293 s.
+All 162 movable derivatives pass at two step sizes on source, retained full
+precision and serialized coordinates (maximum absolute error 0.000110; bound
+0.001). Independent written readback passes 15 grouped checks. The owned process
+is confirmed stopped. Earlier W492 payloads and its refusal are unchanged.
+
+Exact runners are retained in the private `methods/` directory. Commands use
+the pinned Phenix 2.2.1-6174 `phenix.python -B` with
+`PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1`:
+`w497_native.py NASOLVE_ROOT preflight 001`, the existing owned-process wrapper
+`w497_launch.py`, then `w497_readback.py`. The scope fixes 100 iterations,
+300 optimizer calls, 6,000 total evaluations and 900 seconds; the actual cap
+refusal ends it earlier. `w497_browser.cjs` verifies three transparent molecular
+views, eight metric rows, linked end viewer and offline mobile rendering.
+
+The shared-camera report is
+`ScienceCheckouts:Linden/2026-12-09-889-paired-cap/index.html`, with editable
+`figures/attachments.svg`. Private exact models, source references, native
+results, refused request, images and methods are bound by
+`NASolve:branch-artifacts/willow/w497-two-step-end-cap/manifest.json`, SHA-256
+`7daba71b3622b0af8f196271e9233781676bb10e2d9f3490647b4c6790faeef7`.
+Generated scientific files remain local and excluded from Git. Runtime, schemas,
+ordinary refinement and selection remain unchanged. The roadmap checks pass;
+no new full-suite or portability claim is made for this private experiment.
+
+**Remaining decision:** distinguish a shorter admissible continuation from a
+need to change held geometry, using the complete saved failed request and
+existing feasible-step owners first. Neither a larger cap nor another native
+trajectory is inferred from this stop. The current four-case queue and planned
+16:00 documentation review remain the active handoff.

@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- Willow records a separately bounded paired-end construction followed by
+  fixed-base backbone cleanup, with both movement origins, preserved refusal,
+  remaining sugar strain and transparent same-frame views. Generated models
+  remain private; runtime, schemas and ordinary refinement are unchanged.
+
 - Willow records the matched 889 relative-stack recovery, retaining the small
   plane/packing response, original movement refusal and complete written
   chemistry. Transparent comparison views and exact private evidence remain

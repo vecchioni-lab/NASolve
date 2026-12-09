@@ -334,7 +334,8 @@
         "W492: Full119-link889 periodic local native receiving and capped decluttering; closure/stacking not accepted.",
         "W493: Four source-bound relative stack terms and exact common-image graph/coordinate round trip; no new native optimization.",
         "W494/495: Source-cap/core and independent-pair fits retain all12refused alternatives; no eligible seed inside original movement scope.",
-        "W496: One matched four-stack native recovery retains slight stack/packing improvement and the original movement-cap refusal; no closure or selected model."
+        "W496: One matched four-stack native recovery retains slight stack/packing improvement and the original movement-cap refusal; no closure or selected model.",
+        "W497: A separately scoped paired-cap construction and54-atom fixed-base cleanup retain paired geometry, partial attachment repair and complete periodic chemical readback; original and stage bounds both survive with a preserved refusal."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -343,7 +344,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "W497 source-bound cap03 construction under a separately declared two-step7.56A original envelope, then at most2A fixed-base/C1 backbone cleanup with both bounds and full periodic chemistry. Preserve all earlier refusals; no diffraction/adoption.",
+      "next_action": "Review savedW497 failed request with existing feasible-step/held-geometry owners before any shorter scored step or changed mask. No automatic cap increase/restart. Reconcile local repair underS05 at the16h documentation review.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -588,7 +589,8 @@
         "E_889_LOCAL_END_ACCOMMODATION",
         "E_LOCAL_STACK_COMMON_IMAGE_INTAKE",
         "E_SOURCE_CAP_CORE_AND_INDEPENDENT_PAIR_LIMITS",
-        "E_MATCHED_END_STACK_RECOVERY"
+        "E_MATCHED_END_STACK_RECOVERY",
+        "E_PAIRED_END_CAP_BACKBONE_RECOVERY"
       ],
       "last_audit": {
         "date": "2026-12-09",
@@ -17442,6 +17444,22 @@
           "sha256": "0c782718ee4650154de9665d2f8a0b4590f71f0088220c80d0f3fd0a1768c2c4"
         }
       ]
+    },
+    "E_PAIRED_END_CAP_BACKBONE_RECOVERY": {
+      "kind": "Two-source bounded paired-cap native backbone cleanup",
+      "date": "2026-12-09",
+      "human_update": 497,
+      "code_commit": "91987bedca0701f68d465f36fc69f386da34d3af",
+      "reference": "docs/topostitch-periodic.md#w497--construct-a-paired-end-before-bounded-backbone-cleanup",
+      "result": "Existing cap03 under an explicitly separate two-step construction scope keeps paired contacts; fixed-base cleanup improves both exits and packing while retaining119phosphate enclosures/orders and378hands. Six accepted steps, then stage-cap refusal.",
+      "limitation": "Residual sugar/attachment strain and two new unique short image contacts; no completed optimizer, wider motion, diffraction or selected model. Earlier3.78A refusal unchanged.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w497-two-step-end-cap/manifest.json",
+          "sha256": "7daba71b3622b0af8f196271e9233781676bb10e2d9f3490647b4c6790faeef7"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -18018,8 +18036,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 496,
-    "next": 497,
+    "current": 497,
+    "next": 498,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -20805,6 +20823,12 @@
         "title": "Compare original-end recovery with relative stacks",
         "state": "RECORDED",
         "code_commit": "e8900d8bb3e77e068227475709daf1dbb02764e6"
+      },
+      {
+        "number": 497,
+        "title": "Construct a paired end before bounded backbone cleanup",
+        "state": "RECORDED",
+        "code_commit": "91987bedca0701f68d465f36fc69f386da34d3af"
       }
     ]
   },
