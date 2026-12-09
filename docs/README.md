@@ -4,6 +4,11 @@ Updated **9 December 2026**, Willow. Start with the [short handoff](development-
 for current ownership, evidence and the next bounded task. The [TopoStitch descriptor](topostitch.md)
 explains the full path; the [audited roadmap](topostitch-roadmap.md) owns open gates.
 
+**Paired-end method:** [construction, restored nicks, automatic receiving and
+retained alternatives](topostitch.md#paired-end-construction-with-restored-nicks).
+W507 demonstrates a useful recovered paired seed; W509 separates that success
+from remaining chemical/diffraction validation and the planned general receiver.
+
 ## Current end-repair library
 
 | Control | What the evidence establishes | What remains |

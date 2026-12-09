@@ -609,14 +609,15 @@
         "E_END_REPAIR_FIXED_WORK",
         "E_899_TWO_SIDED_END_FRAMES",
         "E_899_ORIGINAL_FLEXIBLE_END",
-        "E_899_CONNECTED_TEMPLATE_REOPENED"
+        "E_899_CONNECTED_TEMPLATE_REOPENED",
+        "E_PAIRED_END_METHOD_AUTOMATIC_BOUNDARY"
       ],
       "last_audit": {
         "date": "2026-12-09",
-        "code_commit": "99bbee4e7bdb256745fd94f9bb06cf2a99f992e5",
-        "human_update": 508,
-        "reviewer": "Linden / Rowan",
-        "scope": "Current-stage reassessment after sealed W507; statuses and acceptance unchanged"
+        "code_commit": "2f4a097e75d14334bcce749f65c12349dbeda339",
+        "human_update": 509,
+        "reviewer": "Linden; coordinated with Rowan",
+        "scope": "Method/automatic receiving audit after W507 and preserving documentation reconciliation; acceptance unchanged"
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -866,7 +867,7 @@
         "For advertised explicit sticky-end enforcement modes, qualify exact-image contact geometry and native/additive coverage; independently validate any plane-only mismatch recipe without inventing canonical H-bonds, stacking or covalent closure.",
         "Follow the S04 refinement_handoff_plan: temporary strained pairing/backbone geometry can be a usable construction result. Check technical entry and preserve the imposed bend with explicit anchors, then assess geometry and diffraction after a bounded existing NASolve/Phenix recovery. No guaranteed rescue, silent scientific promotion or weakening of hard source/chemistry guards."
       ],
-      "next_action": "Retain W507 connected-template construction, native reopened chemistry and eventual diffraction as distinct stages. Identify the exact remaining sugar/phosphate/packing cost before another recovery. Temporary native ligation/reopening remains unqualified. Preserve original movement origins and stopped states; improve timeout checkpoint persistence before relying on long unattended receiving.",
+      "next_action": "Use W509 paired-end method to prepare one explicit source-bound window/partner request through existing owners, preserving original/stage limits and restored chemistry. Qualify retained state persistence and a second end or matched ordinary receiving before general adoption. W505, rigid/adapted and 889 controls remain; no repeated W507 trajectory or unqualified temporary ligation.",
       "evidence": [
         "E_NATIVE_8D93",
         "E_TIGHTER_NATIVE",
@@ -1054,14 +1055,15 @@
         "E_DAMPED_END_CHEMISTRY_REFUSAL",
         "E_JOINT_SUGAR_ATTACHMENT_STEP",
         "E_899_TWO_SIDED_END_FRAMES",
-        "E_899_ORIGINAL_FLEXIBLE_END"
+        "E_899_ORIGINAL_FLEXIBLE_END",
+        "E_PAIRED_END_METHOD_AUTOMATIC_BOUNDARY"
       ],
       "last_audit": {
         "date": "2026-12-09",
-        "code_commit": "99bbee4e7bdb256745fd94f9bb06cf2a99f992e5",
-        "human_update": 508,
-        "reviewer": "Linden / Rowan",
-        "scope": "Current-stage reassessment after sealed W507; statuses and acceptance unchanged"
+        "code_commit": "2f4a097e75d14334bcce749f65c12349dbeda339",
+        "human_update": 509,
+        "reviewer": "Linden; coordinated with Rowan",
+        "scope": "Method/automatic receiving audit after W507 and preserving documentation reconciliation; acceptance unchanged"
       }
     },
     {
@@ -1420,7 +1422,7 @@
         "Show actual before/after coordinates, moved/fixed sites, mates, geometry and matched refinement deltas. Test stale evidence, interruption, relocation and explicit keep/reject/use decisions.",
         "For final B09 review, show source, proposed and refined geotest coordinates with the intended periodic mates and per-member pass/review/failure evidence."
       ],
-      "next_action": "Qualify one source-bound repair through the existing W338 unselected REVIEW-child and ordinary checkpoint owners when the same-dataset parent is authenticated. Carry actual motion, stopped/accepted state, rounding and geometry/data records. Existing private ordinary comparisons do not provide a general repair-to-review workflow.",
+      "next_action": "Integrate an explicit prepare/inspect/execute/review paired-end request with existing immutable child lineage only after its source/mask/chemistry and timeout checkpoint are qualified. Keep generic routing and scientific acceptance separate; no current human UI choice blocks this engineering.",
       "evidence": [
         "E_SOFTWARE",
         "E_VIEW",
@@ -1442,14 +1444,15 @@
         "E_DICTIONARY_PARENT_BINDING",
         "E_LOCAL_CLOSURE_FIXED_MAP",
         "E_WILLOW_PINE_DOC_AUDIT",
-        "E_ORDINARY_PARENT_AND_PROTECTED_CUT_INTAKE"
+        "E_ORDINARY_PARENT_AND_PROTECTED_CUT_INTAKE",
+        "E_PAIRED_END_METHOD_AUTOMATIC_BOUNDARY"
       ],
       "last_audit": {
         "date": "2026-12-09",
-        "code_commit": "99bbee4e7bdb256745fd94f9bb06cf2a99f992e5",
-        "human_update": 508,
-        "reviewer": "Linden / Rowan",
-        "scope": "Current-stage reassessment after sealed W507; statuses and acceptance unchanged"
+        "code_commit": "2f4a097e75d14334bcce749f65c12349dbeda339",
+        "human_update": 509,
+        "reviewer": "Linden; coordinated with Rowan",
+        "scope": "Method/automatic receiving audit after W507 and preserving documentation reconciliation; acceptance unchanged"
       }
     },
     {
@@ -17672,6 +17675,22 @@
           "sha256": "607508fed3f0e586686528c9cf4ba8f31bbbcf463e603f1d0caeee008dea48d2"
         }
       ]
+    },
+    "E_PAIRED_END_METHOD_AUTOMATIC_BOUNDARY": {
+      "kind": "Paired-end method and prospective explicit-request receiver",
+      "date": "2026-12-09",
+      "human_update": 509,
+      "code_commit": "2f4a097e75d14334bcce749f65c12349dbeda339",
+      "reference": "docs/topostitch-periodic.md#w509--record-paired-end-recovery-and-its-automatic-trial-boundary",
+      "result": "W507 paired construction survives recovery after restoring real nicks. Source-derived sequences, chemistry/held inventories and all sealed evidence verified; existing owners and explicit automatic-trial requirements documented with alternatives.",
+      "limitation": "Read-only method/receiving audit. No general runtime, new native science, automatic partner choice, diffraction acceptance or adoption; W507 residual chemistry and cap stop retained.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w509-paired-end-method/audit.json",
+          "sha256": "b3900040b88ba955e281941d57c856db991425358d6000d44c855d57051c3367"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -18249,8 +18268,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 508,
-    "next": 509,
+    "current": 509,
+    "next": 510,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -21108,6 +21127,12 @@
         "title": "Reconcile current repair stages with retained evidence",
         "state": "RECORDED",
         "code_commit": "99bbee4e7bdb256745fd94f9bb06cf2a99f992e5"
+      },
+      {
+        "number": 509,
+        "title": "Document paired-end recovery and automatic trial boundary",
+        "state": "RECORDED",
+        "code_commit": "2f4a097e75d14334bcce749f65c12349dbeda339"
       }
     ]
   },

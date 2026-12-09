@@ -29293,3 +29293,70 @@ and is not claimed as browser validation. Generated SVG trailing whitespace
 was removed without changing its geometry/text. No runtime/native/full-suite
 change. The application receipt records exact initial copied bytes; the final
 commit adds this validation note and the whitespace-only figure cleanup.
+
+
+## W509 — record paired-end recovery and its automatic-trial boundary
+
+**9 December; method and receiving assessment, no new native run.** Simon
+recognizes the W507 paired-end result as a successful construction. The
+[maintained method](topostitch.md#paired-end-construction-with-restored-nicks)
+now explains sequence-correct continuous template construction, fitting paired
+flanks, pair-wise transport, restoration of real terminal chemistry *before*
+Phenix and recovery with relative pairs/stacks and full periodic neighbours.
+The editable Mermaid workflow is part of that descriptor. Success means the
+paired scaffold survives reopened native recovery, not that its remaining
+phosphate/sugar/packing costs or diffraction response are resolved. The numerical
+cap refusal and last accepted state remain unchanged in the original evidence.
+
+The read-only audit authenticates all 111 sealed W507 files, derives the exact
+TGTGTC/GACACA sequences from the original physical model, verifies complementary
+pairing, seven real 5′OH inventories, original/non-coordinate atom identity and
+2,364 held records, and rejects an inventory with an unremoved temporary terminal
+phosphate. It checks the actual retained and refused movement limits and current
+transport/native/endpoint owner symbols and hashes. Coot 1.3.3 and Phenix
+2.2.1-6174 are the recorded construction/recovery versions. The audit performs
+2707 assertions; these are readback checks, not new native
+qualification, benchmark replication or a test of a new public receiver.
+
+**Automation decision.** Existing deterministic construction, transport,
+pair/stack, bounded native and written endpoint owners can support an explicit
+reviewed end request. The private W507 runner hard-codes its sites and image;
+there is no installed general automatic repair command. The next thin receiver
+must bind source graph/ends, sequence/register, one image, a complete paired
+window, protected sites, fixed/mobile atoms, original/stage bounds and numerical
+budget; prepare an immutable inspectable request; then execute and return an
+unselected child. Durable external-timeout checkpointing remains an identified
+engineering gap. S03 global partner routing, including self-image partners and
+not orphaning other ends, is distinct. Modified/metal cases need their existing
+chemistry owners. No force engine, public runtime or schema is changed here.
+
+**Alternatives preserved.** W505 original-end accommodation, W507 rigid versus
+frame-adapted construction, and W492–503 889 stack/fixed-versus-mobile controls
+remain evidence. W505 and W507 differ in mask/window/caps, so their result is not
+a matched causal estimate of template benefit. Literal native ligate/refine/reopen
+is explicitly untested. A broader paired-context trial is conditional on a
+specific residual; matched ordinary diffraction and second-end transfer are
+future validation gates. The separate 3T18 Coot pull stays parked at its API
+pointer. The four-case library and later 9Y3B transfer remain in the same queue.
+No successful example removes the controls or closes S03–S07.
+
+Private method draft and audit: `NASolve:branch-artifacts/willow/w509-paired-end-method/`,
+`audit.json` SHA-256 `b3900040b88ba955e281941d57c856db991425358d6000d44c855d57051c3367`. Command:
+`python3 branch-artifacts/willow/runners/w509_audit.py` (2,707 readback assertions,
+zero native jobs and zero coordinate writes). Source revision `99bbee4e7bdb256745fd94f9bb06cf2a99f992e5`.
+The existing four-state rotator remains unchanged; no duplicate scientific
+report, model or phase data was created. Generated audit evidence stays private.
+
+Documentation follows the W508 scheduled reconciliation at source `2f4a097e75d14334bcce749f65c12349dbeda339`.
+Focused roadmap, local-link/history and whitespace results are recorded with
+the final handoff. No fresh full-suite, native trajectory or adoption claim.
+
+**Final documentation validation:** the focused roadmap suite passes 8/8
+(`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src` with the recorded everyday Python;
+`-m pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py`). The roadmap
+`--check` and `git diff --check` pass. The independent final documentation audit
+passes 661 assertions and 107 local links, with every one of the 485 pre-review
+evidence records, earlier numbered updates, ledger bytes, milestone acceptance
+criteria and dependencies preserved. Exact commands and results are retained in
+`NASolve:branch-artifacts/willow/w509-paired-end-method/documentation-validation.json`.
+No code/schema/dependency change, migration, native repetition or full-suite claim.

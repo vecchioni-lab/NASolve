@@ -87,6 +87,137 @@ and experiments; automatic bend localization and general deployment remain
 planned. The following detailed sections preserve their dated design/evidence
 context; current priority comes from the roadmap above.
 
+## Paired-end construction with restored nicks
+
+**Purpose and demonstrated scope.** Place a sequence-correct paired scaffold
+between two interacting DNA ends, then let the existing native geometry engine
+accommodate the adjoining backbone while maintaining relative pairing and
+stacking. W507 is a successful construction-and-recovery demonstration: the
+paired end survives after its real nicks are restored. It is a useful seed,
+with recorded remaining strain, rather than a fully qualified chemical or
+diffraction endpoint. The method is currently an authenticated private caller
+of existing components; a general installed automatic trial is still planned.
+
+### How the demonstrated method works
+
+1. Bind the original model, physical 5′→3′ strand graph, paired register, real
+   terminal chemistry and one partner crystal image. Gather the interacting
+   residues in that common frame without changing their physical identities.
+2. Construct a canonical, sequence-correct continuous duplex with Birch/Coot.
+   W507 used six complete pairs spanning two sticky pairs and four flanking
+   pairs. Continuity provides a construction template; it does not change the
+   declared physical strands.
+3. Fit the two outer paired sugar frames separately using C1′, O4′ and C2′.
+   Distribute their relative proper rotation and translation over the complete
+   pairs with the existing tapered transport. Each pair moves rigidly during
+   this construction. Restore the actual outer atoms exactly and map the inner
+   residues back through the inverse crystal image.
+4. Restore the real nicks **before native recovery**. For the tested 5′OH
+   chemistry this removes the two temporary P/OP1/OP2 groups. A different
+   terminal chemistry requires its own declared inventory; phosphate removal
+   is not a universal rule. The two adapted artificial bonds were themselves
+   strained, so W507 does not qualify a temporarily ligated native model.
+5. Use the existing masked native recovery with the real covalent graph,
+   relative base-pair and within-strand stacking restraints, and actual
+   periodic neighbours. Hold outer base/C1′ frames; allow the inner bases and
+   adjoining backbone to accommodate. Do not impose global base-plane directions.
+6. Return the last fully scored, written and independently checked state next
+   to its unchanged parent, construction and refused request. Measure both
+   real nicks, attachments, pair/stack geometry, all physical links, phosphorus
+   enclosure/named order, sugar hands and competing images. A numerical stop
+   and the scientific usefulness of a retained seed are separate outcomes.
+
+```mermaid
+flowchart LR
+  A[Physical ends + partner image] --> B[Sequence-correct paired template]
+  B --> C[Fit flanks and transport complete pairs]
+  C --> D[Restore real nick chemistry]
+  D --> E[Bounded native recovery with pair + stack restraints]
+  E --> F[Written geometry and periodic packing review]
+  F --> G[Matched ordinary refinement: future gate]
+```
+
+**Methods and evidence.** W507 used the installed Birch `premr parts` constructor
+from qualified revision `f9217cb9`, Coot 1.3.3, existing Willow `CoordinateMask` /
+`TaperedMotion`, the pair-recipe/native masked-objective owners and Phenix
+2.2.1-6174. The six-pair sequence was TGTGTC/GACACA. The physical nicks were
+F21→image F1 and image E12→A1 under `y,-x+y,z+1/6`. Six pair bundles and eight
+relative within-strand stacks accompanied all 119 real bonds, 476 adjoining
+angles and 357 torsions; seven real 5′OH ends remained. There were 198 mobile
+and 2,364 held atoms. The 2 Å cleanup cap from the written construction and
+11.25 Å construction envelope from the original MR model were separate;
+these are the recorded experiment's bounds, not universal defaults.
+
+The retained 26-step result has sticky contacts 2.71–2.87 Å and all 119 links
+1.552–1.622 Å. Neither sugar hands nor named phosphate order changed, and
+there were no new screened external contacts relative to MR. One phosphate
+remains outside its four-oxygen enclosure, four internal short contacts and
+sugar-angle strain remain. The next 2.111 Å cleanup request was refused before
+scoring; the retained state is at 1.967 Å. Native `FAILED` records this cap stop;
+it does not erase the successful paired-end construction. No diffraction gain,
+convergence or automatic model adoption has been demonstrated.
+
+See [W507's full evidence](topostitch-periodic.md#w507--construct-a-paired-end-and-relax-the-restored-nicks),
+including the rigid construction, timeout and exact retained/refused states.
+The immutable packet is `NASolve:branch-artifacts/willow/w507-899-temporary-continuity/`,
+manifest SHA-256 `d32b355a397576bb29d0dfee1c75cd06e7bb0eb7638c0edcb59f8b5f1e31edc5`.
+The four-state molecular viewer is
+`ScienceCheckouts:Linden/2026-12-09-899-restored-nicks/index.html`.
+
+### Automatic trial: concrete receiving contract
+
+An opt-in **try paired-end repair** action can reuse these mechanics once a
+source-bound end request is supplied. The first integration should take an
+explicit, reviewed partner and local window. Automatic partner guessing is the
+separate S03 network problem, including self-image partners and alternatives;
+one repaired interface must not orphan other required ends.
+
+| Required input or stage | Existing owner / remaining work |
+| --- | --- |
+| Model and ordered physical graph, real ends, sequence, paired register, protected sites, cell and partner image | Pine/construct authority and existing source-end readers; refuse missing or contradictory identity. |
+| Complete paired window and fixed flank frames | Existing ordered-pair/protected-window and frame owners; the first receiver must bind an explicit window, not hard-code W507 sites or six pairs. |
+| Canonical sequence-correct template | Birch/Coot constructor; modified bases/metal context require a separately qualified construction and protection policy. |
+| Pair transport and reversible image gathering | Existing Willow transport/Pine image owners; retain atom identities, source placement and fixed atoms. |
+| Restored terminal inventory and all native terms | Cedar/native interpretation plus existing pair/stack recipe; prove no temporary chemistry or force remains before recovery. |
+| Construction and cleanup bounds, atom mask, stopping budget | Separate original-source and stage references; scientific caller declares them before scoring. Never promote W507's 11.25 Å to a generic default or relax a failed cap silently. |
+| Native execution and durable result | Existing masked trial and last-accepted owner. External-timeout persistence needs a durable checkpoint improvement before unattended campaigns; the first W507 execution exposed this gap. |
+| Review and data comparison | S05 finite chemistry/packing readback, then S06 matched ordinary parent/candidate with fixed observations, original Free membership and restraint policy. Return an unselected REVIEW child through existing lineage; never pick a candidate using Free R. |
+
+The smallest engineering increment is a thin **prepare → inspect → execute →
+review** receiver around these owners, not another force engine. Preparation
+should emit the template-to-physical mapping, temporary atom difference,
+restored graph, exact fixed/mobile sets, both movement origins and explicit
+refusal reasons without launching native work. A later execute call consumes
+that immutable request. It returns the retained seed and unresolved chemistry
+even when the next step is refused. The current private scripts have explicit
+W507 sites and images; they are reproducible evidence, not this generic product.
+
+Qualify that receiver first on the existing canonical nicked case and a second
+independently chosen end. Required controls include a wrong or missing partner
+image, noncomplementary/misregistered pair mapping, protected-site overlap,
+unrestored terminal phosphate, conflicting directed covalence, held-atom change,
+and a later over-cap request retaining the earlier accepted state. Relocation
+and ordinary unselected-child receiving remain integration requirements.
+
+### Alternatives retained in the same queue
+
+| Comparison | What it would distinguish / current evidence |
+| --- | --- |
+| Original-end accommodation, W505 | Already tested and retained: small native wiggles preserved chemistry but left 6.19–8.69 Å sticky contacts. Different mask and budget; not a matched efficacy estimate against W507. |
+| Rigid paired template versus paired-frame construction | Both retained in W507; rigid fit leaves worse boundary mismatch. The construction comparison did not include a second matched native run. |
+| 889 relative stacks, paired-cap, fixed versus mobile bases and finite recovery, W492–503 | Already-tested controls distinguish stack support and base freedom, with their own source/caps and work-only readback. Reuse them; the matched fixed/mobile comparison did not remove all donor strain. |
+| Literal ligate → refine → reopen → refine | Untested and distinct. Requires qualified temporary phosphate/force inventory, then removal/restoration and a zero-temporary-force paired-state readback. W507 must not be cited as this result. |
+| Matched original versus constructed start | W505 and W507 changed window, mask and bounds as well as starting shape. A future causal comparison must freeze common physical graph, pair/stack policy, objective and budget and explicitly state how stage/original caps and tether references compare. Do not credit the entire difference to the template alone. |
+| Wider paired context or released outer frames | Conditional on the measured donor/phosphate limitation; new bounded hypothesis with a new declared mask, not an automatic continuation of the refused trial. |
+| Matched diffraction receiving | Next scientific validation for W507 if the ordinary parent/data can be authenticated: unchanged MR, original-end control and paired seed with identical opportunity to relax; retain chemistry tradeoffs. |
+| Network alternatives and other test beds | Keep 899's other ends, 2T7→7R96 partner qualification and 2T3 collective rise/declutter; 9Y3B mixed blunt/sticky transfer follows these lessons. Failed routes remain siblings. |
+| Native Coot pull on the separate 3T18 donor | Parked at the installed API pointer. Held-atom behavior and full-graph admission are unqualified; no native pull or substitute was run. |
+
+S03–S07 stay partial: this demonstration establishes a useful construction and
+reopened recovery, while automatic routing, general transfer, ordinary data
+benefit and adoption remain separately testable decisions.
+
+
 ## Construction, refinement entry and scientific acceptance
 
 **Current end-construction observation (9 December, W507):** an installed

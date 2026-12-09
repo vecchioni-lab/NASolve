@@ -30,13 +30,14 @@ cannot create a physical nick or repair a gap.
 
 ## Next bounded checkpoint
 
-Retain the 889 paired end and all 899 controls, including W507's constructed
-and actually reopened native states. Native jobs are stopped. Choose the next
-local chemistry or data-receiving comparison from the measured limitation;
-do not repeat this trial, enlarge a cap to admit a refusal or infer one necessary
-arm bend from endpoint tilt alone. Bind both attachments, nearby paired context,
-protected spans and the complete required-end network. Temporary native
-ligation/reopening and ordinary diffraction are separate future demonstrations.
+W509 records W507 as a successful paired-end construction surviving native
+recovery with the real nicks restored. The [method and automatic-trial contract](topostitch.md#paired-end-construction-with-restored-nicks)
+reuse existing owners. Next engineering gate: an explicit source-bound
+end/window request with preparation/readback and durable timeout retention,
+followed by ordinary unselected REVIEW receiving. Automatic partner choice,
+chemical completion and diffraction benefit remain separate gates. Keep W505,
+the rigid/adapted templates and 889 controls; literal native ligation/reopening
+is untested. All native jobs and the separate Coot pull are parked.
 
 The [single audited roadmap](topostitch-roadmap.md) owns acceptance and ordering:
 S03 routing → S04 paired motion → S05 local recovery → S06 diffraction →
@@ -47,10 +48,11 @@ qualified private experiments and missing integration separately.
 
 ## Latest movement, refinement and stopping decisions
 
-- W507 returns `FAILED` with 26 accepted steps.
+- W507 successfully retains the paired seed; its numerical status is `FAILED`
+  because the next step exceeds the 2 Å cleanup cap, after 26 accepted steps.
   Both real 5′OH nicks and all 119 physical links are interpreted explicitly.
   Final links span 1.552–1.622 Å;
-  1 phosphate enclosures and 4
+  one phosphorus atom remains outside its enclosure and four
   internal short contacts remain. Both attachments and held paired flanks are
   measured. One execution-only retry followed a timeout; masks/caps were unchanged.
 
@@ -116,8 +118,8 @@ W507 used Phenix 2.2.1-6174 with 149 preflight,
 differences at source/full/written states. Its actual stopped outcome is retained.
 W505 used the same version: 144 preflight / 149 native / 13 written checks,
 all 288 derivatives at two differences at three coordinate states. Its actual
-budget refusal and retained model are both qualified records. Documentation-only
-validation uses `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -m pytest -q
+budget refusal and retained model are both qualified records. W509 authenticates the sealed packet and method without a native rerun.
+Documentation-only validation uses `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -m pytest -q
 -p no:cacheprovider tests/test_topostitch_roadmap.py`, the roadmap `--check`,
 history/links checks and `git diff --check`; a focused pass is not a full pass.
 

@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- Document the successful paired-end construction/reopened-recovery method,
+  existing automation components and the explicit-request receiver still needed.
+  Preserve alternative tests, chemical/data limits and numerical refusals;
+  no public runtime, schema or scientific artifact changes.
+
 - Reorganize Willow/Pine current documentation around the four-case end library
   and the routing → motion → chemistry → diffraction → review path. Preserve
   exact prior Git documents, all experiment evidence and acceptance gates;
@@ -16,7 +21,7 @@ repository history.
 - Willow records a connected-template 899 end construction and bounded recovery
   after restoring the real nicks, with both attachments, neighbouring chemistry,
   execution limits and rotatable controls retained. The earlier documentation
-  proposal remains an unapplied draft pending the scheduled review.
+  draft is retained separately from the subsequently applied W508 reconciliation.
 
 - Willow records bounded original 899 end accommodation, with improved planes
   and packing, open contacts, residual attachment strain and a preserved cap
