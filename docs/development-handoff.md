@@ -30,6 +30,12 @@ cannot create a physical nick or repair a gap.
 
 ## Next bounded checkpoint
 
+W514's four-pair donor construction reduces the main seam8.88→3.21Å, compresses
+the opposite to1.07Å and stretches adjacent links; junctions/pairing stay fixed.
+W515 stops native transfer at the unqualified donor14/31/51 context: the mixed
+centre nick must be materialized with real5′OH chemistry and all terms checked.
+Severe held exterior clashes also remain outside the seam mask. [Finite result](topostitch-periodic.md#w514--paired-donor-mid-duplex-construction) and [receiving boundary](topostitch-periodic.md#w515--donor-native-receiving-boundary) are retained. No native recovery launched.
+
 W513 completes the separate ordinary donor slot16 X search: top TFZ9.2,
 8.88/3.75Å duplex seams,36.8° axis mismatch and packing costs. All four ranks
 retained; no refinement/adoption. [Exact cut, nick and measured limits](topostitch-periodic.md#w513--ordinary-measured-junction-x-work-only-search).

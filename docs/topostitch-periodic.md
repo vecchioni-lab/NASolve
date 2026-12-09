@@ -29589,3 +29589,87 @@ each report all179 physical links. Roadmap validation and
 `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -m pytest -q -p no:cacheprovider
 tests/test_topostitch_roadmap.py` pass (8 tests, development interpreter).
 `git diff --check` passes. No full-suite/integration claim.
+
+
+## W514 — paired donor mid-duplex construction
+
+
+Frozen W513 top-rank/primary orbit; unchanged17bp donor register. Source-only
+connected measured8SJR pairs15–18 supply the exact donor sequence and geometry.
+All six source-window O3′–P steps pass1.5–1.7Å before construction. Complete
+pairs15/18 and all exterior atoms stay fixed; only pairs16/17 move through the
+existing TaperedMotion pair-frame interpolation. No phosphate graft, optimization,
+diffraction, target model or second candidate. The plan precedes the construction.
+
+82mobile/1183held ASU atoms; maximum original motion3.153Å against the declared
+3.4Å exploratory screen. Both outer-frame fits are below0.001Å. All atom identities,
+non-XYZ records and both donor junctions stay exact. The realG51/G1 nick remains
+excluded from the179-edge graph; mixed ASU nick chemistry is still unqualified
+for native receiving.
+
+|Physical step|Original Å|Finite construction Å|
+|---|---:|---:|
+|B15→16|1.618|3.884|
+|B16→17, principal seam|8.880|3.207|
+|B17→18|1.613|3.752|
+|G17→18|1.607|1.902|
+|G18→19, opposite seam|3.754|1.069|
+|G19→20|1.605|2.054|
+
+The construction distributes the gap but has not repaired the backbone. Both
+principal phosphate enclosures remain outside (minimum weights−0.0063/−0.1711).
+Named orders are compared with the connected donor in independent.json, not
+assumed from the original malformed gaps. Sugar attachments stay1.420–1.429Å;
+adjoining sugar angles remain approximately110–112°. Whole-pair transport
+preserves pairing: global contact range remains2.618–5.748Å, including existing
+outliers. All179link range changes1.596–8.880→1.069–3.956Å. Twelve phosphorus
+enclosures remain outside. Screened internal short contacts28→31; directed
+external contacts32→32. These are coordinate screens, not native clashscores.
+
+Useful coupled reach, with newly stretched neighbours and an overcompressed
+opposite bond. Retain as unselected finite construction; no native admission or
+chemical completion is established. This is a limit of one four-pair window,
+not a general impossibility or permission to enlarge its budget. Source and
+candidate stay available; no trajectory or further tuning launched.
+
+Reproduce with NASolve:branch-artifacts/willow/runners/w514_finite.py and
+w514_seal.py. Original source, measured-template binding and owner/cap are in
+plan.json; full before/after179phosphate, pairing and periodic contacts in
+readback.json. Phenix2.2.1-6174 Python supplied coordinate arithmetic only.
+Generated artifacts remain private, no runtime or schema change.
+
+Private NASolve manifest `branch-artifacts/willow/w514-donor-mid-duplex/manifest.json`, SHA256`13ffb953d9d8e820a477468b01edade5a42064a21333f87d03d3d6263047b050`.
+
+
+## W515 — donor native receiving boundary
+
+
+W514 is a donor-only finite construction. The qualified W487 periodic recovery
+receipt is target-specific13/31/54 chemistry withG54/G1; W507 is the119-link
+asymmetric end control. Neither admits the measured donor14/31/51 graph.
+
+The six outer donor5′OH ends are represented withoutP/OP1/OP2. The centreG1
+occurrence still inherits all three from mixed representativeG35. Native donor
+construction must remove that occurrence only and retain the other covalent
+copies, then authenticate all358 links/adjoining terms, pair/stack terms and
+periodic context in the explicit two-molecule P1 representation. No target
+receipt is reused, no count changed to bypass a gate, and no native job started.
+
+The exact held exterior also has0.726Å A14 O4′···imageA1 C7 and1.129Å
+A14 C1′···imageA1 C4. Those are outside the declared seam window. A seam-only
+cleanup cannot remove them; they predateW514. Broader motion would be a new
+question. This does not establish that local bond recovery is impossible.
+
+Retain W514's within-cap paired reach and residual strain separately. Stop at
+this donor-input/chemistry qualification boundary; no new runtime or native
+experiment. Exact candidate/owner hashes and next required checks are in audit.json.
+
+Private NASolve manifest `branch-artifacts/willow/w515-donor-native-boundary/manifest.json`, SHA256`d750288c5e42be8321b225f4331f4f711c5c43b48d5f4792127a3911a76f7488`.
+
+Validation for W514/W515: connected donor-template steps checked before
+construction; all atom/non-XYZ records and both retained junctions independently
+match source; only the four declared residues move. Template named phosphate
+orders are both−1, matching the candidate (enclosure still fails). Existing
+roadmap audit and `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -m pytest
+-q -p no:cacheprovider tests/test_topostitch_roadmap.py`:8 passed;
+`git diff --check` passes. No runtime or full-suite/integration claim.

@@ -616,7 +616,9 @@
         "E_3T18_PAIRED_JUNCTION_TEMPLATE_FINITE",
         "E_INTACT_DONOR_WING_SEAM",
         "E_DONOR_REGISTER_REPAIR_STICKY_SCOPE",
-        "E_ORDINARY_DONOR_X_SEARCH"
+        "E_ORDINARY_DONOR_X_SEARCH",
+        "E_DONOR_MID_DUPLEX_FINITE",
+        "E_DONOR_NATIVE_CONTEXT_BOUNDARY"
       ],
       "last_audit": {
         "date": "2026-12-09",
@@ -1064,7 +1066,9 @@
         "E_899_ORIGINAL_FLEXIBLE_END",
         "E_PAIRED_END_METHOD_AUTOMATIC_BOUNDARY",
         "E_3T18_PAIRED_JUNCTION_TEMPLATE_FINITE",
-        "E_DONOR_REGISTER_REPAIR_STICKY_SCOPE"
+        "E_DONOR_REGISTER_REPAIR_STICKY_SCOPE",
+        "E_DONOR_MID_DUPLEX_FINITE",
+        "E_DONOR_NATIVE_CONTEXT_BOUNDARY"
       ],
       "last_audit": {
         "date": "2026-12-09",
@@ -17763,6 +17767,38 @@
           "sha256": "b606bb1cde42504d3af944fdc2614ee6db10b2bf456a634ac3b3917f6f8bf053"
         }
       ]
+    },
+    "E_DONOR_MID_DUPLEX_FINITE": {
+      "kind": "paired donor mid-duplex construction",
+      "date": "2026-12-09",
+      "human_update": 514,
+      "code_commit": "e268b461971ac0159b55e832e7af88fe6d97a250",
+      "reference": "docs/topostitch-periodic.md#w514--paired-donor-mid-duplex-construction",
+      "result": "82mobile/1183held,3.153A movement; principal gap8.880\u21923.207A, opposite3.754\u21921.069A. Junctions and paired chemistry held; neighbouring steps stretch3.884/3.752A.",
+      "limitation": "One finite source-derived four-pair window; both phosphate enclosures outside, no native recovery/adoption.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w514-donor-mid-duplex/manifest.json",
+          "sha256": "13ffb953d9d8e820a477468b01edade5a42064a21333f87d03d3d6263047b050"
+        }
+      ]
+    },
+    "E_DONOR_NATIVE_CONTEXT_BOUNDARY": {
+      "kind": "donor native receiving boundary",
+      "date": "2026-12-09",
+      "human_update": 515,
+      "code_commit": "e268b461971ac0159b55e832e7af88fe6d97a250",
+      "reference": "docs/topostitch-periodic.md#w515--donor-native-receiving-boundary",
+      "result": "Existing target/admission receipts do not cover donor14/31/51 and mixedG51/G1. DonorG1 still carriesP/OP1/OP2 in the scattering expansion; held exterior overlaps persist.",
+      "limitation": "Read-only boundary. No native job, no general impossibility claim; new donor-specific native interpretation and separate exterior scope required.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w515-donor-native-boundary/manifest.json",
+          "sha256": "d750288c5e42be8321b225f4331f4f711c5c43b48d5f4792127a3911a76f7488"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -18340,8 +18376,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 513,
-    "next": 514,
+    "current": 515,
+    "next": 516,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -21229,6 +21265,18 @@
         "title": "Search ordinary measured donor X and inspect duplex seams",
         "state": "RECORDED",
         "code_commit": "74a9a473f1ca3b921f9c86b8a7e1039484b57ebf"
+      },
+      {
+        "number": 514,
+        "title": "Paired donor mid-duplex construction",
+        "state": "RECORDED",
+        "code_commit": "e268b461971ac0159b55e832e7af88fe6d97a250"
+      },
+      {
+        "number": 515,
+        "title": "Donor native receiving boundary",
+        "state": "RECORDED",
+        "code_commit": "e268b461971ac0159b55e832e7af88fe6d97a250"
       }
     ]
   },

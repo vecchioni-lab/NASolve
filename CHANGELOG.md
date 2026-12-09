@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- Retain the finite paired donor-duplex repair and the separate native receiving
+  boundary: donor nick/sequence admission and held exterior contacts remain open.
+  No runtime, schema or compatibility changes; no new native recovery.
+
 - Record the ordinary measured donor junction-X search, duplex-seam and packing
   readback, preserving its distinction from the wing control and target repair.
   No public runtime or artifact schema changes.
