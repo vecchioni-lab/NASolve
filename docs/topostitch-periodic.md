@@ -28730,3 +28730,60 @@ plans are reassessed with Rowan at 16:00: local end repair belongs with S05,
 larger bend propagation with S04, whole-network choice with S03 and matched
 diffraction with S06. Preserve these records as evidence; none closes those
 general milestones.
+
+
+## W500 — distinguish local sugar force tradeoffs from arm motion
+
+**9 December; saved-state analysis, no new recovery.** W499's paired end
+survives, but the sugar on physical strand 6 site 1 is compressed. A fixed-source
+Phenix 2.2.1-6174 interpretation reproduces the same static definitions and reads
+284 ordinary bond/angle targets touching the existing 96 movers. The exact 119
+links, adjoining terms, seven OH ends and P6₅ neighbours are retained. This
+interpretation performs no target evaluation or optimization. Its targets and
+the saved full 288-component gradient support four explicitly unscored local
+directions; none changes the 2 Å cleanup or 7.56 Å original-source envelope.
+
+The shortest native-descent probes can open the donor angle, but shorten its
+already-short attachment. At maximum per-atom step 0.01 Å, angle 93.479→93.769°
+and C3′–O3′ 1.38964→1.38510 Å trade off, with predicted target change −177.72.
+The captured-target least-norm direction improves angle and both attachments
+simultaneously, but only microscopically: 93.479→93.481° and
+1.389637→1.389643 Å; predicted change −0.821. These are predictions, not new
+native observations or materially repaired models. All twelve probes preserve
+the held atoms, caps, phosphate enclosures/orders, sugar signs and the exact
+screened neighbour-contact set. No screened <2.2 Å contact directly involves
+the donor C4′/C3′/O3′ atoms. This does not exclude longer-range repulsion or
+indirect transmission through the backbone; remaining forces are not labelled
+as packing alone. There is no evidence here requiring arm motion.
+
+**Identity and controls.** The attachment table indexes the receiving phosphate:
+its `[6,2]` row reports donor sugar 6:1 and acceptor 6:2. The initial analysis
+mistakenly summarized the adjacent donor 6:2/acceptor 6:3. Both records are
+retained; `donor-identity-readback.json` is authoritative for the compressed
+donor and checks against the actual W499 geometry. All four directions and
+twelve coordinates are independent of that reporting choice and were reused
+unchanged. The native ideal for the actual donor angle is 109.7°, C3′–O3′
+1.435 Å, and acceptor O5′–C5′ 1.418 Å. This is a local ideal-target comparison,
+not a deposition-acceptance interval.
+
+**Evidence.** 249 fixed-interpretation checks, 41 arithmetic checks and 14
+physical-donor identity checks pass. All 288 analytic chemical derivative
+columns agree with independent coordinate differences at two steps within
+2.45×10⁻⁸. The harmonic Jacobian has rank 262 in 288 variables; it is not an
+invertible full native Hessian. W435/W438, W498 and W499 manifests remain
+intact. Commands: `w500_prepare.py`; Phenix Python
+`w500_native_tables.py NASOLVE_ROOT preflight 001`; `w500_analyze.py`;
+`w500_donor_readback.py`; `w500_seal.py`. Use the same one-CPU environment
+as W499. No new PDB, optimization, diffraction, test data or model selection.
+
+Private manifest: `NASolve:branch-artifacts/willow/w500-end-force-context/manifest.json`,
+SHA-256 `dac932616904a42b73fbe3d87e354ea6c36e97562732337418a9a486889789e0`.
+Editable `figures/force-context.svg` and its PNG show the saved trajectory and
+finite force tradeoff. Generated science stays outside Git. Runtime, schemas,
+ordinary chemistry and compatibility remain unchanged.
+
+**Next boundary:** a materially useful local direction must address the angle
+and attachment together under the same masks, then survive an actual native
+score. Tiny least-norm improvements do not justify repeated trajectories, and
+this nonstationary endpoint does not prove the held duplex is an obstruction.
+The 16:00 joint documentation review remains scheduled.

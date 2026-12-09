@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- Willow binds the residual paired-end sugar strain to exact native chemical
+  targets and saved forces, retaining the donor-site correction, unscored
+  alternatives and original movement limits. No runtime or selection changes.
+
 - Willow records a matched fixed/mobile-base end-cap recovery: pairing survives
   while donor sugar strain and the movement-limit stop remain explicit. Exact
   controls, private models and transparent comparison figures are retained;

@@ -112,12 +112,18 @@ request refused by the unchanged 2 Å cleanup cap. Both retained models,
 all old refusals and the exact matched-start evidence remain available.
 [Comparison and low-text figures](topostitch-periodic.md#w499--compare-fixed-and-mobile-bases-at-the-same-paired-end).
 
-**Parked for the short check:** all owned native/render/browser processes have
-stopped. No more mask/cap changes or trajectories are implied. The remaining
-local question needs the actual donor forces and neighbour/anchor context;
-paired construction is demonstrated, general repair and diffraction support are
-not. At 16:00 reassess the current Willow/Pine documentation with Rowan before
-the 16:30 final checkout, retaining older evidence and one current queue.
+**W500 complete — local force tradeoff identified.** Saved native descent can
+open the compressed donor sugar angle while shortening its attachment bond.
+The simultaneous captured-target direction improves both only microscopically.
+All twelve unscored probes preserve original caps and neighbour/contact checks;
+no new recovery or arm-motion inference. The receiving-site versus donor-site
+identity correction is explicit and both records remain available.
+[Exact targets, controls and editable figure](topostitch-periodic.md#w500--distinguish-local-sugar-force-tradeoffs-from-arm-motion).
+
+**Next:** a material joint angle/attachment repair needs a finite, actually
+scored direction inside the existing source limits. Native jobs are stopped;
+no automatic cap or mask expansion. Reassess the maintained plans with Rowan
+at 16:00 before the 16:30 final checkout.
 
 **Later:** 9Y3B is the mixed blunt/sticky transfer check after these repair
 lessons. Its seven-strand SI source is pinned; the exact interface graph still
