@@ -163,23 +163,13 @@ the high Rfree prevents a satisfactory whole-structure claim. The source and
 active restraints are preserved, but passing five Coot reference widths is
 **not an actual OneDep/Mogul return**. No data were uploaded.
 
-**Next acceptance / existing owners.** Q06 retains the linked-refinement and
-deposition question; Q12/Q14 retain coverage/detection. The source-restraint
-repair clears the catastrophic sugar defect, but refined-host construction
-must also initialize B consistently. Reuse the existing `cif_base_displacement`
-and C617/`postmr_furanose` host-B policies where their chemical/context proofs
-apply. The private all-site median control is not an automatic ordinary DU
-constructor fix, and does not authorize changing exact scaffold-B restoration
-claims. Before integration, bind a generic supported construction route, add
-the failed-before regression and verify its actual written seed before any
-new matched run. Preserve the original failed DU, DT control and B-control
-receipts. No reason from this experiment alone to retune each ring bond or
-invent a generic numerical-reference transfer. Exact standard DU library
-comparison and an actual deposition return remain distinct future evidence.
-Do not weaken the ordinary checkpoint identity gate, reopen PDU or run another
-catalogue cohort for this local question.
+**Current follow-through.** The supported fresh-base initialization is now
+implemented and measured below. The earlier all-atom B control remains immutable;
+the ordinary correction changes only the newly built base and retains the exact
+restored scaffold B. Actual deposition acceptance and numerical-reference
+suitability remain separate. No ring target was retuned to clear this screen.
 
-**New execution evidence.** All inputs, plans, native receipts, final models
+**Earlier local execution evidence.** All inputs, plans, native receipts, final models
 and methods are under
 `NASolve:branch-artifacts/Alder/2026-12-09_du-recovery/local-three-residue-003`.
 The runners are in `NASolve:branch-artifacts/Alder/runners/`:
@@ -199,6 +189,124 @@ No new source regression/full suite was needed for these private assays; the
 prior 212 focused checks and full-suite history remain unchanged. No main
 integration, compatibility change or artifact-schema migration is claimed.
 Science report: `ScienceCheckouts:Hazel/2026-12-09_du-recovery/local-three-residue/report.html`.
+
+## Automatic starting B and the original twenty-member local panel
+
+**C666, 9 December 2026.** Fresh ordinary PostMR now enables
+`postmr-fresh-base-host-median-isotropic-b-v1` through the existing graph/scaffold
+restoration. The source-derived base fragment must be complete, typed, fully
+occupied and still carry one unchanged Coot seed B. Its canonical DNA host must
+have a complete heavy-atom inventory, full occupancy and finite positive B values.
+The new base receives the median of that host nucleotide's heavy-atom B values.
+Exact sugar/phosphate B, XYZ, Q, source chemistry and numerical restraints stay
+unchanged. This is a starting scale, not a statement of atom equivalence or a
+fixed B during refinement. Ambiguous, partial, anisotropic or already varied
+seeds are retained with a reason. Existing curated and whole-furanose policies
+are reused; no production placement bound is enlarged.
+
+**Automatic DU result.** Five local cycles give **0/17 base/sugar bond and 0/24
+angle findings**, maxima 4.60 and 4.35 installed-reference widths. All three
+source sugar hands survive. Flanks are 1.611/1.606 Å. Whole DU remains 1/20 bonds,
+0/28 angles: P–OP2 is 1.571 Å against the protonated active target 1.573 Å and
+comparison target 1.485 Å. Rwork/Rfree are 0.2802/0.5359. High whole-host Rfree
+still precludes an experimental solution claim.
+
+**Original denominator retained: 14/20 completed, plus DU control.** Every run
+uses five Phenix 2.2.1-6174 cycles with A8/A9/A10 XYZ and three group-B selections
+mobile, all Q and the other 802 atoms held, original Free assignments, 38 checked
+local backbone bonds, and no pair/stack restraints. Two unregistered lattice
+continuations are explicitly outside this assay. These are substitutions into
+an ordinary-DNA experimental host, not evidence of their chemical presence.
+
+| Completed cases | Preparation scope | Separate base/sugar reference result |
+| --- | --- | --- |
+| OHU, 5HU, UFP, 5DB, 5EJ | Fresh-base construction | 5HU/UFP clear; exact comparison entries absent for the other three |
+| 5IU, DF | Existing curated placement | 5IU clear; exact DF comparison absent |
+| 5BU | Existing whole-sugar placement, 2 Å bound | Clear |
+| UF2, UFT, ATL, TLN, OMU, 2ST | Separate existing 5 Å diagnostic envelope; their ordinary 2 Å refusals remain | OMU/2ST clear; UF2 reference absent; UFT/ATL/TLN reviewed below |
+| DU, additional control | New automatic fresh-base initialization | 0/17 bonds and 0/24 angles |
+
+Across the fifteen returns, **0/328 active bonds and 0/472 active angles** exceed
+five supplied widths; all 58 source-hand triples survive. The two moving
+neighbours contribute **0/660 reference bonds and 0/945 reference angles**, with
+all 90 sugar-hand checks retained. No active bond/angle targets changed from
+preflight to return. Written PDB coordinates agree with native full precision
+within 0.0005 Å per component. Supplied-restraint agreement alone is not an
+independent chemistry pass. Exact installed comparison entries exist for nine
+of the original fourteen returns: six clear this non-phosphate screen, three
+have the following numerical-reference conflicts; five have no exact entry.
+
+- UFT N3–C4: returned 1.446 Å, active 1.417 ± 0.032 Å, comparison
+  1.337 ± 0.020 Å; source ideal 1.348 Å. Retain a ring-target review. Its second
+  whole-residue flag is a separately counted phosphate-state discrepancy.
+- ATL/TLN C2′–C3′–C4′: returned 88.79°/87.88°, active
+  89.79 ± 2.274° / 89.58 ± 2.230°, comparison 111 ± 3° for both.
+  Source ideal angles are 93.21°/93.18° and placed seeds 89.79°/89.61°.
+  This is a locked-ring numerical-reference conflict already present before
+  refinement, not evidence of a large refinement-induced angular departure.
+  Do not transfer a generic target merely to clear the comparison screen.
+
+**Six unrun cases remain explicit.** UCL/TAF require phosphate leaving-state
+qualification (Q13); URX/T49 have no match in the currently used attachment
+profile (Q07); 125 needs 5.934 Å base movement, beyond both the ordinary 2 Å
+and diagnostic 5 Å bounds (Q07); PDU stays user-held (Q06). The early URX/T49
+harness KeyError is preserved alongside an explicit profile readback showing
+`NO_MATCH`; it is not a native failure. UCL's attempted preflight had no prepared
+plan and never ran refinement. All earlier preparation refusals stay available.
+
+**Methods and storage.** Source-bound plans, source snapshots, exact native
+arguments/receipts, all final models, reference values and failed attempts live
+at `NASolve:branch-artifacts/Alder/2026-12-09_du-recovery/local-panel-020`.
+Runners are `NASolve:branch-artifacts/Alder/runners/dec09_b_panel_*.py`.
+The exact replay capsule `local-panel-020-capsule.zip` is 11.78 MiB with
+1,130 individually hash-verified members; SHA-256
+`af91e42f25e9a11608982ee4cdeb3027158c69ff15e3a82fd9745e9f801ac6e8`.
+750 expanded copies were removed only after verification; selected final models,
+maps, receipts and measurements remain inspectable. Restore absent archive
+members at their declared repository anchor before replay, refusing divergent
+existing files. `local-panel-020/archive-manifest.json` owns exact inventory and
+restoration requirements. Inputs remain preserved in the capsule; no claim of
+unqualified portability or public data inclusion is made.
+`dec09_b_panel_native.py` is frozen in every run plan; dispatch uses at most two
+one-CPU workers, 900 s per stage, and completed receipts prevent duplicate work.
+The original source/restraint/Free inputs are reused from the preceding local
+control. The wider whole-furanose assay strips only cached LINK records from a
+bound host copy and supplies explicit local site contexts; all atomic/crystal
+records and the 38 native local-link checks are preserved. This is a local
+mechanics test, not ordinary whole-lattice qualification or OneDep/Mogul.
+Science checkout:
+`ScienceCheckouts:Hazel/2026-12-09_du-recovery/automatic-b-panel/report.html`.
+
+**Implementation and compatibility.** `postmr_base_displacement.py` owns the
+bounded median policy; `postmr.py` enables it for fresh ordinary construction.
+An optional low-level `initialize_replacement_base_b` flag defaults false, so
+historical direct callers and frozen seeds retain their prior behavior. The
+existing coordinate-restoration diagnostics gain `replacement_base_displacement`;
+no core artifact schema or migration is introduced. No main integration.
+
+**Validation.** Six regression cases failed before implementation. With
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src`, run
+`../NASolve/.venv/bin/python -m pytest -q tests/test_postmr_replacement_base_b.py tests/test_postmr_restoration.py tests/test_postmr_methylated_base_b.py tests/test_postmr_ribose_transport.py tests/test_postmr_context.py tests/test_cif_postmr_construction.py tests/test_postmr_canonical_lineage.py`:
+**131 passed** (two sandbox cache-write warnings). The ordinary-dispatch dummy
+DE fixture's unrelated acceptance failure reproduced on unchanged HEAD; the
+test now isolates construction dispatch from separately tested CIF acceptance.
+`PYTHONDONTWRITEBYTECODE=1 ../NASolve/.venv/bin/python -B scripts/run_tests.py chemistry`
+gave **1,871 passed + 10 subtests, 17 failed**. Repeating the exact seventeen
+failed selectors with process inspection/signalling permission cleared eleven;
+six `test_methyl_ether_selection_requires_both_tables_and_exact_internal_chemistry`
+fixtures still fail and reproduce with unchanged HEAD `postmr.py` and untouched
+furanose owners. They are a separate Q07 fixture/state issue, not a new green
+profile claim. Exact selectors, commands, logs and source hashes are in
+`local-panel-020/validation/validation.json`. No full suite this change; last
+recorded full revision is `70ce85721bf5050c4e48cbeba5d3f3c78c73d5f6`
+(13,565 tests + 321 subtests, two opt-in native modules skipped, 7 December).
+
+**Next acceptance.** Review UFT's source/active/reference ring term and the
+locked-sugar comparison targets before interpreting flags as chemistry failure.
+Keep the five absent reference entries explicit. Complete actual deposition
+validation separately; no data were uploaded. Resume only a relevant Q07/Q13
+held family with its original receipt, rather than rerunning the full twenty
+or opening a new catalogue cohort. PDU and Ginkgo remain parked.
 
 **Earlier construction checkpoint: reproduction and validation.** Source archive
 `NASolve:branch-artifacts/cedar/2026-12-07-native-base-pairs/ordinary-restart/six-site-ordinary-restart.zip`

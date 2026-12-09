@@ -2117,10 +2117,14 @@ pairing-role questions distinct from dictionary representation. No third cohort.
 The later C666 local DU control completed five cycles with just A8/A9/A10
 mobile. One host-median B initialization cleared four ring-bond findings while
 retaining the unchanged numerical dictionary, three sugar hands and both links.
-This has not been integrated as an ordinary constructor correction. Reuse C617's
-and the furanose constructor's source-bound displacement owners where applicable;
-keep the phosphate protonation discrepancy under Q13 and actual OneDep validation
-separate. [Local DU evidence and precise next step](cif-catalogue-gauntlet.md#linked-du-follow-through).
+Fresh ordinary construction now applies the bounded correction to the new base
+while preserving exact scaffold B. Fourteen of the fixed twenty plus DU completed
+five local cycles; six use a wider diagnostic placement and retain ordinary
+refusals. Active restraints and source hand survive, but UFT's ring target and
+ATL/TLN's locked-ring comparison definitions need distinct review. Five completed
+cases have no exact comparison entry. Six unrun cases remain assigned to Q06,
+Q07 or Q13; no cohort denominator changes. Keep actual OneDep validation separate.
+[Automatic B, fixed-panel accounting and next acceptance](cif-catalogue-gauntlet.md#automatic-starting-b-and-the-original-twenty-member-local-panel).
 
 ### Q13 — Close chemical-state and attachment-policy gaps
 

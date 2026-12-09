@@ -180,12 +180,15 @@ def test_ordinary_prepare_postmr_invokes_shared_construction_stage(tmp_path,monk
         calls.append((args,kwargs))
         return original(*args,**kwargs)
     monkeypatch.setattr(postmr,'construct_postmr_model',shared)
+    # This test owns construction dispatch; dictionary acceptance has separate tests.
+    monkeypatch.setattr(postmr, '_require_generic_parameterization', lambda *a, **kw: None)
     def builder(_model,_pairs,output):output.write_text('geometry_restraints.edits {}\n')
     result=postmr.prepare_postmr(run,make_ready_set(tmp_path),data_root=make_data_root(tmp_path),
                                narestraints_builder=builder)
     assert result.status=='POSTMR_READY' and len(calls)==1
     assert calls[0][0][3].name=='after_coot.pdb'
     assert calls[0][1]['reference_model'].name=='mr_solution.pdb'
+    assert calls[0][1]['initialize_replacement_base_b'] is True
 
 
 def test_shared_construction_noop_preserves_exact_input_and_refuses_overwrite(tmp_path):

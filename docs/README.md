@@ -31,9 +31,10 @@ to check support for a particular modification. [Chemistry capability table](cif
   changing chemistry. Linked construction/refinement remain separate gates.
   [Current results, problem list and cohort method](cif-catalogue-gauntlet.md).
   [Linked DU follow-through](cif-catalogue-gauntlet.md#linked-du-follow-through)
-  now includes three-residue five-cycle controls. A coherent starting B clears
-  four DU ring-bond outliers; ordinary initialization and OneDep acceptance
-  remain separate follow-ups.
+  now includes automatic fresh-base B initialization and five-cycle tests of
+  14/20 original substitutions plus DU. UFT and locked-sugar reference conflicts,
+  six construction/chemistry holds and actual OneDep acceptance remain explicit.
+  [Automatic B and fixed-panel evidence](cif-catalogue-gauntlet.md#automatic-starting-b-and-the-original-twenty-member-local-panel).
 - **Captured reader settings.** Cedar can carry four reviewed Phenix settings
   separately from geometric restraints. Consult the scope for the particular
   parent and consumer before transferring a canonical result to a modified or

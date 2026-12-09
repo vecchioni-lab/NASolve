@@ -33,21 +33,27 @@ PDU stays Q06. Hazel owns C666, Rowan coordinates Cedar. Read the saved failure
 before another attempt; do not repeat the completed panels.
 Report: `ScienceCheckouts:Hazel/2026-12-09_du-recovery/cycles-002.html`.
 
-Linked DU now completed the requested three-residue local test: A8/A9/A10
-XYZ/B mobile, all other atoms held, no pair/stack restraints. The unchanged DT
-control stayed clean. Mixed starting B values in DU produced four ring-bond
-outliers; a single source-bound host-median B control cleared all four without
-changing chemical targets. DU base/sugar/attachment: **0/17 bonds, 0/24 angles**
-beyond five Coot reference widths, all three hands and both flanks preserved.
-The sole whole-residue P–OP2 flag reflects the retained protonated source versus
-the comparison library; Q13 remains open. High whole-host Rfree and the absence
-of an actual OneDep return preclude deposition acceptance. This is a private
-initialization control, **not yet an automatic DU construction fix**. Reuse the
-existing B-inheritance owners with their source/context proofs before integrating
-a generic correction; do not patch ring numbers merely to clear this screen.
-No runtime change, new cohort, PDU work or main integration. All three native
-jobs stopped. [Exact controls, four bonds and next acceptance](cif-catalogue-gauntlet.md#linked-du-follow-through).
-Report: `ScienceCheckouts:Hazel/2026-12-09_du-recovery/local-three-residue/report.html`.
+Fresh ordinary Cedar construction now initializes a verified replacement DNA
+base from the complete host nucleotide's median B, preserving exact scaffold B,
+XYZ, Q and chemical targets. The automatic DU five-cycle return has **0/17
+base/sugar bond and 0/24 angle findings**, with all sugar hands and flanks intact.
+The separate protonated-phosphate discrepancy and actual OneDep acceptance remain.
+
+The original fixed panel is now **14/20 completed plus DU**, six unrun. Six of
+those fourteen use a separately labelled wider local placement assay; ordinary
+construction refusals are retained. All fifteen returns satisfy their active
+bond/angle screen and preserve 58 source-hand triples. Independent references
+still flag UFT's ring bond and ATL/TLN's locked-ring angle definitions; five
+completed entries lack an exact installed comparison. Both neighbours remain
+clean across 660 bonds/945 angles. Read the saved numerical disagreements before
+changing targets. UCL/TAF stay Q13, URX/T49/125 Q07, PDU Q06.
+
+**131 focused tests pass.** The chemistry profile has six pre-existing furanose
+fixture failures after eleven sandbox process failures clear with permission;
+no full pass or main integration. Exact source hashes, commands, test logs and
+native plans are saved with the panel. [Method, original denominator and next
+acceptance](cif-catalogue-gauntlet.md#automatic-starting-b-and-the-original-twenty-member-local-panel).
+Report: `ScienceCheckouts:Hazel/2026-12-09_du-recovery/automatic-b-panel/report.html`.
 
 ## Where to resume
 

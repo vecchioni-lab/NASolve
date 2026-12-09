@@ -880,6 +880,7 @@ def _restore_shared_parent_coordinates(
     *, displacement_reference: Path | None = None, site_dictionary_paths: Mapping[str, Path] | None = None,
     ribose_templates: Mapping[str, Path] | None = None, ribose_displacement_reference: Path | None = None,
     initialize_methylated_base_b: bool = False,
+    initialize_replacement_base_b: bool = False,
 ) -> dict[str, object]:
     """Restore supported DNA scaffolds without copying partial same-name bases.
 
@@ -950,6 +951,14 @@ def _restore_shared_parent_coordinates(
                         item["metadata_preserved"] = False
             elif host is not None:
                 replacements = host.apply(action, replacements, item)
+                if initialize_replacement_base_b:
+                    from .postmr_base_displacement import initialize_replacement_base
+                    starting = replacements
+                    replacements, item["replacement_base_displacement"] = initialize_replacement_base(
+                        starting, host, item, action,
+                        (site_dictionary_paths or {}).get(action.site, dictionary_paths[action.after]))
+                    if replacements != starting:
+                        item["metadata_preserved"] = False
             for index,line in zip(indices,replacements):
                 records[index] = line
         report[action.site] = item
@@ -2000,6 +2009,7 @@ def construct_postmr_model(
     coot_directory: Path | None = None,
     inherit_scaffold_b: bool = False,
     initialize_methylated_base_b: bool = False,
+    initialize_replacement_base_b: bool = False,
     reference_model: Path | None = None,
     timeout_seconds: float | None = None,
     allow_op3_sites: tuple[str, ...] = (),
@@ -2024,9 +2034,12 @@ def construct_postmr_model(
     Fresh ordinary PostMR sets inherit_scaffold_b to carry isotropic B factors
     from the original model for coordinate-identical restored scaffold atoms.
     initialize_methylated_base_b also initializes a graph-verified newly placed
-    methylated base from its canonical ribose parent.
+    methylated base from its canonical ribose parent. Fresh ordinary PostMR also
+    enables initialize_replacement_base_b: a complete, uniformly seeded DNA base
+    receives its canonical host nucleotide's median B. Restored scaffold B stays
+    exact. This is a starting estimate; XYZ/B refinement remains free afterward.
     """
-    if initialize_methylated_base_b and not inherit_scaffold_b:
+    if (initialize_methylated_base_b or initialize_replacement_base_b) and not inherit_scaffold_b:
         raise PostMRPreparationError("Base displacement initialization needs the verified host scaffold")
     if any(action.method == FURANOSE_METHOD for action in actions):
         raise PostMRPreparationError("Whole-furanose construction requires the ordinary phosphate-prepared frame")
@@ -2114,6 +2127,8 @@ def construct_postmr_model(
     restoration_options = {**site_options, **ribose_options}
     if inherit_scaffold_b:
         restoration_options["displacement_reference"] = reference_model
+        if initialize_replacement_base_b:
+            restoration_options["initialize_replacement_base_b"] = True
         if ribose_options:
             restoration_options["ribose_displacement_reference"] = native_input
             if initialize_methylated_base_b:
@@ -2591,6 +2606,7 @@ def _prepare_postmr(
         coot_input, coot_plan, coot_sources, after_coot,
         coot_executable=coot_executable, environment=environment,
         coot_directory=coot_dir, reference_model=original, inherit_scaffold_b=True,
+        initialize_replacement_base_b=True,
         allow_op3_sites=allowed_op3, passthrough_sites=passthrough_sites,
         **({'site_dictionary_paths':staged['site_dictionary_paths']} if staged is not None else {}),
         **({'canonical_seed_dictionaries': ribose_choices, 'initialize_methylated_base_b': True}

@@ -8,9 +8,19 @@ repository history.
 
 ## [Unreleased]
 
+- Fresh ordinary PostMR initializes a source-verified replacement DNA base with
+  its complete, fully occupied canonical host nucleotide's median isotropic B.
+  Restored sugar/phosphate B values, XYZ, Q and chemical targets stay unchanged.
+  The starting estimate and any refusal are recorded in coordinate restoration;
+  historical low-level construction defaults and frozen outputs remain unchanged.
+  C666's automatic DU control clears the four earlier ring-bond flags. Fourteen
+  of the original twenty substitutions complete local five-cycle tests; six of
+  those use a separately labelled wider diagnostic placement. Reference
+  disagreements, construction holds and actual OneDep acceptance remain distinct.
+
 - Record the C666 linked DU refinement and starting-B discriminator. The local
   host-median control clears four ring-bond findings without numerical restraint
-  edits; automatic construction integration and OneDep acceptance remain open.
+  edits; at that earlier checkpoint automatic construction integration and OneDep acceptance remained open.
   No runtime, schema or compatibility behavior changes in this evidence update.
 
 - Isolated control PDBs preserve literal backticks in four-column atom names.
