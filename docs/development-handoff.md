@@ -30,6 +30,11 @@ cannot create a physical nick or repair a gap.
 
 ## Next bounded checkpoint
 
+W511 retains an intact donor **wing** search, not the ordinary junction-centred X.
+Top rank has 2.46/5.71 Å proposed duplex seams and 51.3° local axis mismatch;
+no stitching/adoption. The donor midpoint-cut and physical-image audit is the
+remaining ordinary-X prerequisite. [Source-bound record](topostitch-periodic.md#w511--intact-donor-wing-control-and-ordinary-x-boundary). All jobs parked.
+
 The short W510 transfer to 3T18 is parked: the local graft repairs selected
 phosphate geometry but introduces larger neighbouring gaps/crowding and exceeds
 the retained source allowance. No native run; [finite result and scope](topostitch-periodic.md#w510--test-a-paired-junction-template-on-the-placed-3t18-duplex).

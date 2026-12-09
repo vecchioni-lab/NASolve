@@ -611,7 +611,8 @@
         "E_899_ORIGINAL_FLEXIBLE_END",
         "E_899_CONNECTED_TEMPLATE_REOPENED",
         "E_PAIRED_END_METHOD_AUTOMATIC_BOUNDARY",
-        "E_3T18_PAIRED_JUNCTION_TEMPLATE_FINITE"
+        "E_3T18_PAIRED_JUNCTION_TEMPLATE_FINITE",
+        "E_INTACT_DONOR_WING_SEAM"
       ],
       "last_audit": {
         "date": "2026-12-09",
@@ -17709,6 +17710,22 @@
           "sha256": "9f8da61d85ea13d44d8145e57a67a376e8b81f0374d6fc8a781493a9a1d3327e"
         }
       ]
+    },
+    "E_INTACT_DONOR_WING_SEAM": {
+      "kind": "Intact measured donor wing work-only search",
+      "date": "2026-12-09",
+      "human_update": 511,
+      "code_commit": "fd23c995f9fa72cc31db6119aa0d794ca8949896",
+      "reference": "docs/topostitch-periodic.md#w511--intact-donor-wing-control-and-ordinary-x-boundary",
+      "result": "Four ranks; top TFZ10.9/LLG118 retains donor internal bonds but leaves2.46/5.71A target-slot seams and51.3deg local axis mismatch under one common finite C3.",
+      "limitation": "Wing is not ordinary X; donor/target routes differ. No stitching, refinement or adoption. Ordinary donor midpoint-cut audit remains.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w511-intact-donor-x/manifest.json",
+          "sha256": "adbb19330a419dfbbad0b42ba7c4ec7affe05e2159feb5b1552ee99e9626a623"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -18286,8 +18303,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 510,
-    "next": 511,
+    "current": 511,
+    "next": 512,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -21157,6 +21174,12 @@
         "title": "Test paired junction transfer on the placed 3T18 duplex",
         "state": "RECORDED",
         "code_commit": "af5e612415e8314e508c968abf92639a7aa42e98"
+      },
+      {
+        "number": 511,
+        "title": "Retain intact donor wing search and ordinary-X boundary",
+        "state": "RECORDED",
+        "code_commit": "fd23c995f9fa72cc31db6119aa0d794ca8949896"
       }
     ]
   },

@@ -29428,3 +29428,47 @@ the legacy field. The source-bound clarification is
 `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src /Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/bin/python -m pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py`
 passes 8/8; the roadmap `--check` and `git diff --check` pass. No new full-suite
 claim; all generated models and numerical receipts stay private.
+
+
+## W511 — intact donor wing control and ordinary X boundary
+
+A ten-minute 8SJR donor-sequence search into 3T18 used the existing 20+4+4
+wing mask, not the requested ordinary junction-centred X. The original private
+filenames say X; this correction is authoritative. All 1,148 heavy atoms and
+56 complete donor residues are retained; both internal donor bonds remain
+1.614 Å. Phaser 2.9.0 through Phenix 2.2.1-6174 completed four written ranks
+on 1,909 working amplitudes, one CPU, 180-second timeout. Input/return verification
+and all-atom identity checks pass. Rank1 TFZ10.9/LLG118 has paired seam gaps
+2.46/5.71 Å, adjacent paired-centre spacing5.10 Å and local axis mismatch51.3°.
+Rank2 gives1.40/14.00 Å; ranks3/4 have much larger gaps. Both finite C3 senses
+are retained, one common image for both strands. No independent superposition.
+
+This is a geometric target-slot hypothesis: donor6/17/6 and target5/18/6 routing
+differ. A peak or one short bond does not establish a stitchable input. The
+ordinary measured X still requires a donor-graph midpoint cut with complete
+pair, true-nick and representative-image audit. No second search, stitching,
+refinement, new cap, target-coordinate or test-observation use. Prior aggregate
+Free-score exposure during history reading is recorded; no blind-team claim.
+
+Private NASolve anchor: `branch-artifacts/willow/w511-intact-donor-x/README.md`,
+`wing-readback.json`, and `manifest.json`. Manifest SHA256
+`adbb19330a419dfbbad0b42ba7c4ec7affe05e2159feb5b1552ee99e9626a623`.
+Preparation, search, written readback and seal runners remain under
+`branch-artifacts/willow/runners/w511_*.py`. Generated coordinates/maps/data
+are excluded from Git. No runtime/schema/compatibility change. No model selected;
+all owned jobs ended. Existing roadmap audit/tests validate this documentation
+update; no full-suite or integration claim.
+
+**Ordinary-X source pointer from Rowan:** the archived 3T17 drawing cut is
+`NASolve:branch-artifacts/birch/2026-12-04-ordinary-junction/placement-and-cuts.zip`,
+manifest key `product-junctions-001/matched-junction-slice/slice.json`
+(SHA prefix `9550f27cd97a`). It retains A8 and cuts after slot16, with62
+representatives/186 physical sites and179 links. A distinct automatic slot9
+cut is also retained. These provide seam/representative ledgers only: drawing
+coordinates and5LNA diffraction do not qualify measured8SJR construction.
+Compare each ledger with the measured donor graph/nick before an ordinary-X run.
+
+Documentation validation: `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src
+/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/bin/python
+-m pytest -q tests/test_topostitch_roadmap.py`:8 passed (cache-write permission
+warning only). This absolute interpreter is historical environment provenance.

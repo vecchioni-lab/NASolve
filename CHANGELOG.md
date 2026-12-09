@@ -8,6 +8,9 @@ repository history.
 
 ## [Unreleased]
 
+- Record the intact donor wing MR control and distinguish its unresolved duplex
+  seams from the still-pending ordinary junction-centred X test. No runtime change.
+
 - Retain the finite paired-junction transfer test on a placed 3T18 duplex.
   Selected phosphate geometry improves while neighbouring links/packing and
   movement limits prevent receiving; no native recovery or runtime change.
