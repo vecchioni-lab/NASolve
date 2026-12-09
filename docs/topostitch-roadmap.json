@@ -342,7 +342,8 @@
         "W501: Damping yields finite donor-angle motion but fails the joint attachment criterion; no new native score or cap change.",
         "W502: One actually scored constrained local step improves angle/attachments and119link range with preserved caps/neighbours; exact accepted-variable authority and original replay refusal recorded.",
         "W503: Matched saved889 models preserve fixed-parent-scale work agreement; final local chemical step ties cleanup, with all original test observations excluded.",
-        "W504: Seven899 paired-cap fits preserve other ends but collide with held paired context; a distinct original-end flexible control remains possible."
+        "W504: Seven899 paired-cap fits preserve other ends but collide with held paired context; a distinct original-end flexible control remains possible.",
+        "W505: Original899 end accommodation improves planes and packing but remains open at its unchanged source cap; finite retained and refused states are separate."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -351,7 +352,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "If warranted, test flexible accommodation from original899 ends, not a fixed colliding cap. Bind exact original mask/cap, complete native periodic context and finite budget; retain all other interfaces and original controls.16h docs review separates pipeline stages.",
+      "next_action": "Reassess current pipeline stages at16h. Any next899 paired-arm motion must bind the full end network, both attachments, held neighbouring sites, original source and work-only support; do not restart the answered local path.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -604,7 +605,8 @@
         "E_DAMPED_END_CHEMISTRY_REFUSAL",
         "E_JOINT_SUGAR_ATTACHMENT_STEP",
         "E_END_REPAIR_FIXED_WORK",
-        "E_899_TWO_SIDED_END_FRAMES"
+        "E_899_TWO_SIDED_END_FRAMES",
+        "E_899_ORIGINAL_FLEXIBLE_END"
       ],
       "last_audit": {
         "date": "2026-12-09",
@@ -17586,6 +17588,22 @@
           "sha256": "3484309cccb50f2ad73c739dc11371828ce0e391724b0b4e8a0d54c70a43100f"
         }
       ]
+    },
+    "E_899_ORIGINAL_FLEXIBLE_END": {
+      "kind": "Bounded original899 native end accommodation",
+      "date": "2026-12-09",
+      "human_update": 505,
+      "code_commit": "35566496c4696e6a4f169a67088de56209dc4409",
+      "reference": "docs/topostitch-periodic.md#w505--allow-the-original-899-ends-to-accommodate-with-the-arms-held",
+      "result": "62 accepted steps reduce partner-plane mismatch and clear25 unique neighbour contacts; five sticky distances remain6.19\u20138.69A. All119links, phosphate order/enclosure,378hands and other ends retained; sugar/attachment costs visible.",
+      "limitation": "Original3.75A cap refuses next3.768A request; retained3.6955A state is unselected. No diffraction, general bend requirement or restart.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w505-899-original-flexible-end/manifest.json",
+          "sha256": "8b2c3fbc80c3d393df9a85dcdce159c84db6211c1ededa2a9eff7fb144ea655c"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -18162,8 +18180,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 504,
-    "next": 505,
+    "current": 505,
+    "next": 506,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -20997,6 +21015,12 @@
         "title": "Test both899 end attachments against held neighbouring duplexes",
         "state": "RECORDED",
         "code_commit": "bf9a8a71abdcf8641310df613775345750ce8585"
+      },
+      {
+        "number": 505,
+        "title": "Measure original899 flexible-end accommodation under held arms",
+        "state": "RECORDED",
+        "code_commit": "35566496c4696e6a4f169a67088de56209dc4409"
       }
     ]
   },

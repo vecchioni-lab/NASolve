@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- Willow records bounded original 899 end accommodation, with improved planes
+  and packing, open contacts, residual attachment strain and a preserved cap
+  refusal. Transparent same-frame views accompany the private evidence; no
+  public runtime change or automatic model adoption.
+
 - Willow records both-sided 899 end-cap construction and periodic neighbour
   costs, retaining all alternatives, unsupported references and complete end
   matching. No native optimization, runtime change or adopted model.

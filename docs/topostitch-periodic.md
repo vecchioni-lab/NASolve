@@ -29029,3 +29029,66 @@ accommodation of the original ends. Reuse a source-bound mask and native
 periodic pairing/stacking owners if that question is taken; predeclare its
 original-source allowance and finite stop. Do not optimize a collision while
 holding its two colliding bases immobile or infer a global bend from this panel.
+
+
+## W505 — allow the original 899 ends to accommodate with the arms held
+
+**9 December; one bounded geometry-only observation.** W504's colliding rigid
+caps are not used as starts. The unchanged W488 899 MR model supplies the source,
+physical graph and P6₅ image `y,-x+y,z+1/6`. The original-end mask and two
+relative pair bundles/four stack terms follow W496's existing owners: 96 atoms
+move, including all four sticky residues and the two adjoining backbones;
+2,466 atoms stay held. This is a different crystal, not a same-source matched
+experiment. The measured 3.7495 Å median paired-sugar step motivates a separately
+declared **3.75 Å original-source cap** and tether sigma. No cap is enlarged.
+
+| Readout | Original | Last accepted, written |
+| --- | ---: | ---: |
+| Five sticky contacts / Å | 6.51–10.52 | 6.19–8.69 |
+| Two partner-plane angles / degrees | 42.65 / 37.62 | 14.03 / 15.29 |
+| All 119 O3′–P links / Å | 1.603–1.612 | 1.592–1.612 |
+| Unique screened external contacts below 2.2 Å | 117 | 92 |
+| Phosphate enclosure/order or sugar-sign changes | 0 | 0 |
+
+The retained state clears 25 existing short neighbour-contact pairs and creates
+none. Two of five intended contacts lengthen; closure is incomplete. All other
+four ends and all held atom/non-coordinate records stay exact. Local costs
+include physical 1:2 O5′–C5′ at 1.524 Å, its incoming donor 1:1 C3′–O3′ at
+1.492 Å, the next donor 1:2 C4′–C3′–O3′ angle at 94.37°, and the 6:2→6:3
+stack-plane angle at 18.11°. Good phosphate distances do not settle all local
+chemistry. The 2.2 Å raw screen is not a native clashscore.
+
+The declared 100-iteration / 300-call / 6,000-evaluation / 900-second budget
+stops after **62 accepted steps / 63 scored optimizer poses**, 3,526 native
+evaluations and 579 seconds. The last accepted maximum move is 3.69550 Å
+(written 3.69523 Å); the next A:1 DT C5′ request at 3.76802 Å is refused
+**before scoring**. Its full displacement vector, failed result and the last
+accepted state remain separate. There is no interpolation or restart. The
+geometry-only target falls 193,208→165,704; this is not diffraction evidence.
+
+**Validation.** Phenix 2.2.1-6174, one CPU, complete native execution through
+the recorded refusal. 144 preflight, 149 native and 13 independent written
+checks pass. Native entry includes 119 physical links, 476 adjoining angles,
+357 torsions, seven physical 5′ OH ends and real periodic neighbours. All 288
+Cartesian derivatives agree at source, retained full precision and serialized
+coordinates, using both 1e−4 and 1e−5 Å differences (maximum error 0.000226).
+The independent image readback agrees with CCTBX. All 378 sugar signs,
+phosphate enclosure/named order and remaining interfaces are checked.
+
+Commands/methods: `w505_prepare.py`, `w505_native.py` through the owned
+`w505_launch.py`, `w505_readback.py`, `w505_prepare_view.py`, ChimeraX
+`w505_export.py`, `w505_report.py`, and `node w505_browser.cjs`. The pinned
+scope and exact runtimes are in
+`NASolve:branch-artifacts/willow/w505-899-original-flexible-end/manifest.json`,
+SHA-256 `8b2c3fbc80c3d393df9a85dcdce159c84db6211c1ededa2a9eff7fb144ea655c`. No public runtime/schema change, original observation use,
+solved coordinates, ordinary refinement or model adoption. Generated models,
+native records, failure, methods and figures remain private. Desktop/mobile
+offline checks and visual inspection pass for the transparent same-camera
+ChimeraX 1.12 views at
+`ScienceCheckouts:Linden/2026-12-09-899-local-accommodation/index.html`.
+
+**Decision:** local flexible accommodation reduces plane mismatch and crowding
+but does not close this held-arm interface under its declared allowance. This
+does not prove that a unique bend, a larger mask or a different placement is
+required. Preserve the useful partial, complete partner network and both
+attachments when defining the next source/work-data-supported motion.

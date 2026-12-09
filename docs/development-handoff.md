@@ -147,11 +147,18 @@ TG/CA fit gives 1.205/2.150 Å exits and a 0.618 Å image collision; GA/TC
 remains span-limited. No native recovery or model adopted.
 [Sources, all alternatives and views](topostitch-periodic.md#w504--test-both-899-end-attachments-and-their-held-neighbours).
 
-**Next:** a bounded original-end flexible control could distinguish graft
-failure from local accommodation, through existing periodic pairing/stacking
-owners with a predeclared source allowance and finite stopping budget. Keep
-all other interfaces and neighbouring paired context visible. The 16:00 docs
-review and 16:30 handoff remain coordinated with Rowan; native jobs are stopped.
+**W505 complete — original 899 ends accommodate but remain open.**
+62 accepted steps improve partner planes to 14.0/15.3° and clear 25 existing
+unique neighbour contacts, with none new. Sticky distances remain 6.19–8.69 Å;
+attachment/sugar strain remains. All 119 links, P orientations, sugar hands and
+other ends survive. The 3.6955 Å retained state stays distinct from the next
+3.7680 Å request refused under the original 3.75 Å cap. Native work is stopped.
+[Exact original-source scope, result and figures](topostitch-periodic.md#w505--allow-the-original-899-ends-to-accommodate-with-the-arms-held).
+
+**Next:** seal the four-case scientific boundary into the 16:00 documentation
+reassessment with Rowan. Do not restart this local trajectory or enlarge its
+allowance merely to close the contacts. The next motion requires a distinct
+source/work-data question and complete partner/packing context.
 
 **Later:** 9Y3B is the mixed blunt/sticky transfer check after these repair
 lessons. Its seven-strand SI source is pinned; the exact interface graph still
