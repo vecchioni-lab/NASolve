@@ -22,6 +22,10 @@ def add_pre_mr_parser(subparsers):
     )
     parser.set_defaults(command="premr")
     actions = parser.add_subparsers(dest="pre_mr_action", required=True)
+    from .pre_mr_templates import add_template_arguments
+
+    templates = actions.add_parser("templates", help="list local design cards or find a measured neighbour from a drawing")
+    add_template_arguments(templates)
     verify = actions.add_parser(
         "verify", help="recheck frozen search inputs and the portable Phaser parameters"
     )
@@ -628,6 +632,10 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
 
 def pre_mr_command(args) -> int:
     try:
+        if args.pre_mr_action == "templates":
+            from .pre_mr_templates import report_templates
+
+            return report_templates(args)
         if args.pre_mr_action == "placed-phases":
             from .pre_mr_placed_phases import placed_work_phases
             flags = OriginalFlags(*args.amplitudes, args.free_label, args.test_flag_value)

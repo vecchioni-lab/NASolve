@@ -8,6 +8,8 @@ repository history.
 
 ## [Unreleased]
 
+- Birch can look up local molecular-replacement templates by the arrangement of their three paired intervals. The lookup retains tied donors, excludes the target and its recorded aliases, and reads the drawing index with the coordinate files closed. The illustrated local library groups tertiary-chirality, augmented, shifted-junction, blunt and laboratory designs. Each motif has symmetric and asymmetric tabs, with drawings, crystal structures and source sequences where available. The original 2T5 and 3T15 crystals are identified as open.
+
 - The campaign roadmap scopes a measured-template library keyed to the target drawing. The PreMR guide now points directly to fixed-coordinate work phases from an already placed asymmetric unit.
 
 - The PreMR guide now describes how to compare measured and drawing-derived duplexes, verify all intended strand links after placement, and check a proposed arm bend at matched refinement weights.

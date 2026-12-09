@@ -152,6 +152,13 @@
       "receipt_schema": "nasolve.pre-mr-handoff/1",
       "guide": "docs/pre-mr-models.md#refine-a-chosen-whole-model-rank"
     },
+    "pre_mr_template_library": {
+      "mode": "inspection",
+      "availability": "Birch development branch",
+      "argv": ["nasolve", "premr", "templates", "TEMPLATE_COLLECTION", "--like", "TARGET_DRAWING", "--json"],
+      "result": "Lists measured neighbours in a curated local topology using the 5′ to 3′ drawing intervals. The target, recorded aliases and explicit exclusions stay outside the donor list. The command uses collection metadata only.",
+      "guide": "docs/pre-mr-models.md#look-up-a-local-triangle-template"
+    },
     "pre_mr_measured_scaffold": {
       "mode": "preparation",
       "availability": "Birch development branch",

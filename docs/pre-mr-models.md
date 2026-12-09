@@ -18,6 +18,26 @@ A successful drawing-built seed gives AutoMR enough correctly arranged DNA to fi
 | An existing search PDB | Supply `--model MODEL.pdb` and `--target-sequences TARGET.txt`. Repeat `--model` only for bodies to place together. |
 | Several competing hypotheses | Make a separate packet for each using the same work reflections and complete target. This preserves each candidate and its search order. |
 
+### Look up a local triangle template
+
+Open **Birch Design Library** from the laboratory Desktop, ScienceCheckouts, or its first selection in Exemplary Images. The shared entrance is `Models/NASolve-MR-Library/index.html`. Choose a study or enter a motif or PDB name. The collection has 39 motif cards, 149 design and collection records, and 100 deposited coordinate files. Each parent offers symmetric and asymmetric forms. A form without a verified counterpart says so.
+
+The design and crystal buttons show different observations. The drawings give the published arm and junction dimensions. The crystal view rotates measured C1′ positions from the chosen deposition and lets the reader pick a distance. The sequence table compares the paper strands against the deposited polymer entities and identifies cyclic offsets. Crystal symmetry and molecular symmetry have separate fields. Within the 21₇ blunt family, for example, 9PM3 has the symmetric G|A design and 9Y3B has the asymmetric [001] design. A local MegaAsym collection and a historical laboratory model are identified separately from a PDB deposition. [Blunt-force assembly](https://doi.org/10.1038/s41467-026-69973-1)
+
+Birch and Pine can read every version through the shared `current/motifs.json` catalogue and its parent card files. Supply the `current` directory to the command below to rank the 18 seven-strand drawings with a checked three-interval partition. The other forms remain available for inspection and subsequent qualification. Diffraction links, original public coordinates and source records stay with the local collection.
+
+~~~bash
+nasolve premr templates TEMPLATE_COLLECTION --like 3T16 --exclude 3T13 --json
+~~~
+
+Given a curated target in `index.json`, the reader keeps its topology and compares the complete arm length first, followed by the middle paired length and the sum of the two directional flank differences. Drawing ties share a rank. Deposited resolution then name sets their display order. The reader omits the target, recorded aliases and explicit exclusions. It reads index metadata. Adding `--check-cards` verifies each returned card's bytes. The collection's `lookup.py` provides identical lookup when the active branch predates this command. Relative file references let the collection move with the user.
+
+All 18 drawings built three Coot 1.3.3 duplexes and reproduced the complete physical nucleotide inventory using `premr repeat`. Twelve have an exact sequence/register match and permit a three-arm crystal orbit with all six crossovers assessed. The remaining six retain individual measured duplexes and explicit sequence, crossover or space-group qualifications. Source gaps stay visible even in a registered orbit. The 2T5 (8SZ5) and 3T15 (8SJP) cards identify the open assemblies observed in the crystal. Their measured duplexes remain usable for fragment searches. The base 2T8 entry is P 63 8DAG. The author’s original tertiary-chirality figure session names the fused 8DAG model. [Design study](https://doi.org/10.1073/pnas.2321992121) · [Base 2T8](https://www.rcsb.org/structure/8DAG)
+
+**Validation, 9 December.** The installed drawing lookup and the standalone collection reader agreed after moving the files and withholding both target cards and their coordinate files. The unfiltered Birch suite passed 13,817 tests and 321 subtests, with two opt-in native modules skipped. The local collection check verified 951 files. All 101 distinct measured views, including the historical 899 model, opened offline and reproduced picked distances. All 6,812 public sugar positions matched the original mmCIF Cartesian coordinates. The ordinary lookup applies to the 18 registered drawings. Local evidence is under the everyday checkout at `branch-artifacts/birch/2026-12-09-tertiary-library/evidence` and `branch-artifacts/birch/2026-12-09-extended-library`.
+
+The 18 registered base drawings cover 2T3, 2T5, 2T6, 2T7, 2T8, 2T13, 3T7, 3T12 through 3T18, 4T7, 4T17, 4T24 and 4T28. A prospective search can use the target drawing while its solved coordinates stay closed. Eligibility of a whole donor for cutting requires the source strand/image correspondence and the target’s physical junction and nick assignments. [Transfer controls](campaign-model-roadmap.md#select-measured-mr-templates-from-a-drawing) · [Variant curation and donor criteria](campaign-model-roadmap.md#curate-variants-under-each-parent-design)
+
 ### Choose the search model and the chemistry stage
 
 The practical question is whether a change will help Phaser recognize the scattering body. A resolved placement changes the job. The job then becomes building and testing the actual sample chemistry in its density.
