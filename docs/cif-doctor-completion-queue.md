@@ -2106,6 +2106,12 @@ record and run equivalent aliases once. Conflicting entries keep their separate 
   experimental crystal contained the substitution. Retain compact per-row evidence and
   representative exceptions using the existing receipt and replay machinery.
 
+**C666 isolated coverage checkpoint:** the first fixed fifty completed with 38
+qualified dictionaries, ten explicit reviews, DB unavailable from the selected
+source, and PDU held. This does not satisfy the construction/refinement census
+above. Source-bound exception receipts are assigned to Q13/Q14, with existing
+1DP role and DB availability gaps retained. [Cohort outcomes and acceptance](cif-catalogue-gauntlet.md#first-fifty-completed-scope-and-remaining-work).
+
 ### Q13 — Close chemical-state and attachment-policy gaps
 
 <a id="df-hg-dt-comparison"></a>
@@ -2244,8 +2250,13 @@ only after available evidence and proven usable fallbacks cannot settle it.
 dictionaries after generic input/recovery fixes; PDU is held under Q06. Six of
 those nineteen passed construction/ReadySet delivery, while linked DU refinement
 remains open. Simon authorized fixed cohorts of fifty with repair/retest and
-explicit existing-milestone exceptions before advancing. Cohort 001 is active;
-no full-library run. [Scope, outcomes and cohort work order](cif-catalogue-gauntlet.md).
+explicit existing-milestone exceptions before advancing. Cohort 001 is sealed:
+38 qualified, 10 reviews, DB source unavailable and PDU held. MTU/N6G need a
+qualified hydroxyl `rna3p` permission; IG needs a period-zero native torsion
+collection check. These are the next bounded Q14 checks. The seven aromatic
+representation exceptions stay under Q13/Q12; neither a native numerical
+correction nor a change to the source is justified by these stops. No cohort two
+or full-library run. [Scope, outcomes and cohort work order](cif-catalogue-gauntlet.md).
 
 The first archive pilot covered 57 modified sites in six entries from five
 studies. The chemistry-only screen nominated two sites. Both exact measurements

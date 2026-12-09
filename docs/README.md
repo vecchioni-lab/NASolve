@@ -25,6 +25,12 @@ to check support for a particular modification. [Chemistry capability table](cif
   100-dataset capacity remain open. [Current handoff](development-handoff.md) ·
   [Work order](cif-doctor-completion-queue.md#pipeline-position) ·
   [Support by chemistry](cif-doctor.md#current-capability-boundary).
+- **C666 source-restraint audit.** Generic DU-like repairs passed the original
+  nineteen non-held dictionary cases again. The first fixed fifty now have
+  38 isolated qualifications and twelve explicitly unresolved/held cases.
+  Linked construction and refinement remain separate gates. The restartable
+  diagnostic preserves compact verified evidence. [Results, next checks and
+  cohort method](cif-catalogue-gauntlet.md).
 - **Captured reader settings.** Cedar can carry four reviewed Phenix settings
   separately from geometric restraints. Consult the scope for the particular
   parent and consumer before transferring a canonical result to a modified or

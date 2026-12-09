@@ -17,9 +17,13 @@ six also passed W construction/ReadySet delivery. Generic fixes cover source-onl
 curated-name protection, missing ideal-coordinate families and native print-rounding
 at the connected-order recovery boundary. Existing source RNA pucker handling
 clears 5BU/OMU. DU separately qualifies; no new refinement/OneDep pass is claimed.
-Simon authorized a fixed first cohort of 50, with explicit Cedar-owned exceptions,
-repair/retest before the next cohort and bounded restartable execution. Hazel owns
-the diagnostic with Rowan coordinating. [Exact scope, evidence and cohort work order](cif-catalogue-gauntlet.md).
+The first fixed fifty completed: **38 qualified, 10 reviews, DB source unavailable,
+and PDU held**. The reviews split into seven aromatic-family permissions, two
+explained `rna3p` selections requiring a hydroxyl permission, and one period-zero
+torsion collection discrepancy. Next qualify the two bounded validation issues
+before advancing cohorts; retain the chemical cases under Q12/Q13. Verified
+archives retain the entire cohort in 30.1 MiB; completed-pass restart starts no
+cases and changes no evidence bytes. Hazel owns the diagnostic with Rowan coordinating. [Exact scope, evidence and cohort work order](cif-catalogue-gauntlet.md).
 
 ## Where to resume
 

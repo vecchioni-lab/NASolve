@@ -2,6 +2,55 @@
 
 9 December 2026. **C666**, reserved with Rowan. Q12 catalogue coverage / Q14 error detection. Full-library execution remains held; the first fixed 50-member cohort is now authorized. These are restraint-preparation results, not a OneDep or diffraction-refinement pass.
 
+## First fifty completed: scope and remaining work
+
+The sealed `repaired-001` pass completed all **50 records: 38 isolated dictionaries
+qualified, 10 review cases, one unavailable selected source (DB), and one explicit
+hold (PDU)**. All nineteen repaired members of the original panel qualified again;
+DU also qualified. This expands isolated dictionary coverage, not the six prior
+construction/ReadySet observations or linked-model/refinement coverage.
+
+| Remaining cases | Saved finding | Existing owner / next acceptance |
+|---|---|---|
+| MTU, N6G | Both native seeds selected `rna3p`; read-only replay explains every adjusted target. The hydroxyl recipe currently permits only `rna2p`. | Q14/Q12: qualify a versioned hydroxyl observed-state permission and separate literal native reads. Preserve historical single-table and methyl-ether recipes. |
+| IG | Four period-zero base torsions appear in the native `dihedral` collection rather than `const_dihedral`; atom tuples, targets and weights match in both seeds. | Q14: qualify collection semantics with positive/negative controls before changing the comparison. Do not alter numerical targets to satisfy the check. |
+| 18M | Source declares N3–H and N1=C2 beside C6=O6; it is outside the existing mono-oxo lactam pattern. | Q13/Q12: preserve the declared tautomer and qualify its representation, not an assumed guanine state. |
+| 18Q | Source-declared thiophene becomes native aromatic bonds. | Q13/Q12: qualify the C/S ring family; the current neutral five-membered rule covers C/N. |
+| 1DP | Deaza fused-ring pattern is outside current purine permission. | Q12/Q13: retain the pre-existing missing-role mapping task and qualify deaza chemistry. Carbon is not a nitrogen alias. |
+| 1WA | Charged fused-ring system, source total charge +2. | Q13/Q12: qualify source charge/H and aromatic representation together. |
+| 3ZO, XTS | Dioxo purines, each with its own source sugar/backbone. | Q13/Q12: qualify a shared dioxo family against both independent components. |
+| XTY | A source-declared six-carbon aromatic ring fused to the dioxo nitrogen ring. | Q13/Q12: qualify that fused system while preserving carbonyls, hydrogens and the C-linked sugar. |
+| DB | No source in the selected installed CCD. | Q12: existing C105 availability/mapping gap; no similar-name substitution. |
+| PDU | Explicitly held by Simon. | Q06: retain the existing linked/refinement owner. No cohort native job. |
+
+The seven aromatic-representation cases stop before optimization: atom identity,
+connectivity and starting coordinates match, but the bond-order conversion is not
+covered by an existing permission. These are not demonstrated erroneous source
+chemistries. The ten reviews remain reviews; assigning an owner does not turn them
+into repaired or qualified residues. Hazel retains this cohort's evidence, with
+Rowan coordinating the existing Cedar queue. Cohort two is not started.
+
+All **4,156 archive members** verified against their receipts. Expanded native
+work occupied **175.1 MiB**; its verified archives occupy **20.2 MiB**, and the
+entire cohort including sources, workbook, results and dictionary store occupies
+**30.1 MiB**. No expanded completed work directories remain. Reissuing the same
+completed command returned in **1.1 s**, started **zero cases**, and left the
+entire cohort byte inventory unchanged. A separate 0AD archive was extracted to
+a fresh temporary root and reopened with the existing acquisition reader after
+its original expanded work directory was absent; all 82 member hashes matched.
+This is evidence for that archived readback, not blanket portability of every run.
+
+Frozen inputs and native outputs remain private under
+`NASolve:branch-artifacts/Alder/2026-12-09_du-recovery/`. Exact per-component
+sources, changed bond orders, native checks, archive hashes and next acceptance
+are in `cohort-triage.json`; saved IG/MTU/N6G target readback is in
+`cohort-pucker-readback.json`; compression and no-duplicate restart are in
+`cohort-verification.json`. Runtime was `08d45c28`; the later `f220cb87` commit
+only assigned C666. The report is
+`ScienceCheckouts:Hazel/2026-12-09_du-recovery/cohort-001.html`. Earlier panel
+reports/manifests are retained unchanged. No new diffraction, OneDep, full suite,
+main integration or whole-library qualification is implied.
+
 ## Follow-up repair checkpoint and staged cohorts
 
 9 December follow-up: all eight targeted non-PDU cases now qualify in isolation.
@@ -69,9 +118,8 @@ linked construction and diffraction evidence as separate columns.
 The runner's `plan --holds FILE.json` accepts a code-to-record mapping with
 `owner`, `milestone` and `reason`. A held case is recorded as `HELD`, launches no
 native job and remains visible in counts. Changing the plan requires a new
-pass ID. The active first pass is `repaired-001`, two threads, one component at
-a time, 1800-second between-case window and 2 GiB audit-root allowance. It may
-need continuation after that checkpoint; identical completed cases are skipped.
+pass ID. The completed first pass is `repaired-001`, two threads, one component at
+a time, 1800-second between-case window and 2 GiB audit-root allowance. Identical completed cases are skipped; all fifty records completed within this pass.
 The first-pass outcome/report must be sealed before selecting cohort two.
 
 ## Initial protection checkpoint
@@ -99,7 +147,7 @@ All five builder refusals report an excessively long bond during generation. Exi
 
 PDU timed out under a sandbox that prevented worker-state checks. A subsequent unsandboxed read proves `STOPPED_UNFINISHED` and available for a bounded explicit retry; no panel worker remains active. This is an inconclusive execution, not evidence that PDU chemistry fails. Keep the first attempt intact. The panel took 733 s and currently retains approximately 56 MB expanded evidence plus 2.4 MB dictionary store. DU's separate acquisition took 24.5 s.
 
-## Scripted gauntlet: prepared, not launched
+## Diagnostic runner and the unused full-catalogue plan
 
 `python -m nasolve.cif_catalogue_gauntlet` is a developer diagnostic for isolated dictionaries. It does not construct every sugar, choose linked chemistry, run refinement, or expand Q07/Q09–Q12 support. The plan freezes the installed NARestraints workbook and selected component sources with checksums; catalogue rows sharing one component code remain recorded. Today's saved plan has 618 rows / 599 distinct codes from the installed 1.1.3 package. The package is unchanged. Before a full run, explicitly choose and freeze the current 1.2.0 catalogue in a new plan if that is the intended release; do not relabel the existing plan.
 
@@ -117,7 +165,7 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -m nasolve.cif_catalogue_gauntle
 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -m nasolve.cif_catalogue_gauntlet status /absolute/private/audit --pass-id cedar-revision
 ```
 
-The native context serializes successfully without launching a job. Fourteen focused runner tests exercise resumability, duplicate-job prevention, interruption, completed-failure retention, source/result tampering, verified compression, interrupted deletion, relocation of completed results, and disk stopping. A small native runner pilot with interruption/resume and release-catalogue selection remains before the full run. The twenty-panel script used the same existing acquisition owner but is not itself that pilot.
+The native context serializes successfully without launching a job. The runner's focused tests exercise resumability, duplicate-job prevention, interruption, completed-failure retention, source/result tampering, verified compression, interrupted deletion, relocation of completed results, and disk stopping. The first fifty now exercise native generation, recovery, qualification, compression and completed-pass restart. An actual interrupted native cohort/restart remains to be demonstrated; focused process tests cover the ownership rules. The full library remains held.
 
 ## Validation and evidence
 
@@ -129,11 +177,25 @@ Relative commands below were run from the everyday NASolve checkout; `../NASolve
 - The four affected process test modules rerun with owned-process access: **210 passed** (`process-tests-unsandboxed.log`). Exact modules: `test_cif_candidate_qualification.py`, `test_cif_candidate_qualification_execution.py`, `test_cif_plane_generation.py`, `test_cif_repair_process.py`; same pytest flags as above.
 - Guard, generation-input, gauntlet and furanose-reaction modules with the already qualified 1.2.0 loader: **131 passed** (`focused-final.log`). The additional import root was `/private/tmp/cedar-six-site-restart.54xuEvbR/uy1-dependency/released`, historical provenance only; no user's installation was changed. Its loader SHA256 is `95b094d671e881495f55a56a54950f0c224f643157d0ebafac81daa7bfc67870`. The earlier dependency comparison remains in `NASolve:branch-artifacts/cedar/2026-12-07-native-base-pairs/ordinary-optout/uy1-dependency/manifest.json`.
 
-No full suite, release/integration validation, new diffraction refinement or OneDep submission. Last full-tested revision is not re-established by this patch; retain the existing integration ledger and run its required gate before integration. Changed runtime: `postmr.py`; new developer runner: `cif_catalogue_gauntlet.py`; tests and documentation only otherwise. New private diagnostic records use `cif-catalogue-gauntlet-v1`; production numbered-run/checkpoint schemas are unchanged. Existing explicit numerical dictionaries retain precedence. Source-only curated inputs may now correctly stop where they previously escaped the guard.
+No full suite, release/integration validation, new diffraction refinement or OneDep submission. The last recorded unfiltered Cedar pass is `70ce85721bf5050c4e48cbeba5d3f3c78c73d5f6`: 13,565 tests and 321 subtests with the NARestraints review wheel, two opt-in native modules skipped (7 December handoff). It does not validate these later changes. Changed production modules: `postmr.py`, `cif_connected_atom_order.py`, `cif_numerical_recovery.py` and `cif_stereochemistry_audit.py`; new developer runner: `cif_catalogue_gauntlet.py`; corresponding tests and documentation. Run the required integration gate before release. New private diagnostic records use `cif-catalogue-gauntlet-v1`; production numbered-run/checkpoint schemas are unchanged. Existing explicit numerical dictionaries retain precedence. Source-only curated inputs may now correctly stop where they previously escaped the guard.
+
+### Exact affected-test commands
+
+Run from the everyday checkout, using the already qualified dependency root
+identified above (historical local provenance, not an installation command):
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=../NASolve-c96/src:/private/tmp/cedar-six-site-restart.54xuEvbR/uy1-dependency/released .venv/bin/python -B -m pytest -q -p no:cacheprovider ../NASolve-c96/tests/test_cif_numerical_recovery.py ../NASolve-c96/tests/test_cif_connected_atom_order.py ../NASolve-c96/tests/test_cif_generation_input.py ../NASolve-c96/tests/test_cif_stereochemistry_audit.py ../NASolve-c96/tests/test_cif_catalogue_gauntlet.py ../NASolve-c96/tests/test_cif_rna_pucker.py ../NASolve-c96/tests/test_cif_acquisition_attempt.py ../NASolve-c96/tests/test_cif_ordinary_postmr.py ../NASolve-c96/tests/test_postmr_generation_failure.py
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=../NASolve-c96/src .venv/bin/python -B -m pytest -q -p no:cacheprovider ../NASolve-c96/tests/test_cif_catalogue_gauntlet.py
+```
+
+The first command requires owned-process visibility and passed 345 tests. The
+second passed 21 tests after explicit cohort holds were added. Do not rerun them
+for this documentation-only outcome record; earlier logs are preserved.
 
 ## Resume order
 
-1. Finish and seal cohort 001; keep PDU held and classify new failures against existing Cedar milestones.
-2. Make straightforward generic repairs, rerun the same cohort, and retain earlier outcomes. Source-definition/sugar-backbone work already owned by Cedar stays assigned there.
+1. Cohort 001 is sealed. Start with the bounded MTU/N6G hydroxyl-pucker permission and IG torsion-collection qualification, using the saved readback rather than repeating diagnosis.
+2. Make generic repairs in a new pass, rerun this same fixed cohort, and retain earlier outcomes. The seven chemical-representation cases and DB remain with Q12/Q13; PDU remains Q06. Do not change a source to inflate coverage.
 3. A native linked DU preparation/refinement still needs its own acceptance; preserve original Free-R flags and keep DY/DYI intake separate.
 4. Only after cohort closure select the next fixed fifty. Keep the full library out of a single unattended discovery run.
