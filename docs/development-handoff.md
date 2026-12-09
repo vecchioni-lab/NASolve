@@ -155,10 +155,22 @@ other ends survive. The 3.6955 Å retained state stays distinct from the next
 3.7680 Å request refused under the original 3.75 Å cap. Native work is stopped.
 [Exact original-source scope, result and figures](topostitch-periodic.md#w505--allow-the-original-899-ends-to-accommodate-with-the-arms-held).
 
-**Next:** seal the four-case scientific boundary into the 16:00 documentation
-reassessment with Rowan. Do not restart this local trajectory or enlarge its
-allowance merely to close the contacts. The next motion requires a distinct
-source/work-data question and complete partner/packing context.
+**W507 complete — paired construction with both real nicks restored.**
+The six-pair connected template is reopened before native recovery. Its exact
+119-link graph, seven 5′OH ends and periodic neighbours are admitted. The
+retained sticky contacts are 2.71–2.87 Å;
+backbone links 1.552–1.622 Å, with
+one P enclosure failure and four
+internal short contacts. Both nicks, sugar attachments, stacks and held flanks
+are measured. The next 2.111 Å request is refused at the 2 Å cleanup cap;
+the fully checked 1.967 Å retained state remains separate. First execution timed out; one identical-input retry returned the
+checked state. Both workers are stopped. No diffraction or model adoption.
+[Scope, costs and rotatable report](topostitch-periodic.md#w507--construct-a-paired-end-and-relax-the-restored-nicks).
+
+**Next:** the 16:00 documentation reassessment with Rowan. W506 records only
+the earlier validated, unapplied draft. Rebase it against W507; preserve every
+earlier evidence/gate and distinguish connected-template construction, native
+reopened chemistry and eventual diffraction. No new native trial is scheduled.
 
 **Later:** 9Y3B is the mixed blunt/sticky transfer check after these repair
 lessons. Its seven-strand SI source is pinned; the exact interface graph still

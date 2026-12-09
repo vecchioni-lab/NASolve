@@ -29092,3 +29092,136 @@ but does not close this held-arm interface under its declared allowance. This
 does not prove that a unique bend, a larger mask or a different placement is
 required. Preserve the useful partial, complete partner network and both
 attachments when defining the next source/work-data-supported motion.
+
+
+## W506 — prepare a preserving documentation reassessment
+
+**9 December; completed draft, not an applied reorganization.** A ten-document
+proposal at source `24179f0833be3cfef1ec450720f5cfc66e5c41a3` shortens the current handoff and documentation map,
+keeps the earlier evidence in its existing ledger/Git identities, and separates
+S03 routing, S04 motion, S05 chemical receiving, S06 diffraction and S07 ordinary
+review. The private draft passed 1039 preservation checks and
+102 local-link checks. All 483 earlier evidence entries,
+milestone statuses, acceptance criteria and dependencies were retained.
+
+The subsequent W507 experiment changed the active handoff before the scheduled
+16:00 review. The original proposal is therefore stale and its guards must not
+be bypassed. Rowan reviewed the ownership split and agreed to a fresh rebase
+against the actual W507 state. This entry records the completed planning work;
+it does not claim that the draft was applied. The actual reassessment receives
+the next available update number. No scientific or runtime change here.
+
+Private proposal and validation:
+`NASolve:branch-artifacts/willow/docs-review-2026-12-09/`,
+`draft-validation.json` SHA-256 `b1ef12ef7d1b4a2669a3fa5e2f857807d640a404d4d28b62ec6f4b1557aa05e5`;
+`intervening-science.json` records the required rebase. No native job or repeated
+scientific panel was part of this planning check.
+
+## W507 — construct a paired end and relax the restored nicks
+
+**9 December; source-bound construction and one bounded chemical observation.**
+Simon proposed forming a connected paired end and restoring its actual nicks.
+The installed Birch/Coot constructor supplies a six-pair TGTGTC/GACACA duplex.
+Its source-only placement uses the W488 899 model, existing physical pairs,
+two outer pair frames and the unchanged P6₅ image `y,-x+y,z+1/6`.
+Temporary continuity is parent F21→image F1 and image E12→parent A1. Both
+P/OP1/OP2 groups are removed before Phenix; the seven real 5′OH ends remain.
+This qualifies a connected-template construction followed by recovery of the
+real nicked model, **not** native ligate/refine/reopen chemistry.
+
+The rigid fit and paired-frame alternative are retained separately. The rigid
+fit keeps near-target sticky contacts but has 3.11–4.21 Å boundary links and
+43 internal short contacts. Existing pair-weighted transport distributes the
+outer-frame adjustment over six complete pairs and restores actual outside
+atoms exactly. Its reopened start has 0.677–2.400 Å links, four phosphorus
+enclosure failures and 37 internal short contacts. These are starts for recovery,
+not accepted chemical endpoints. The paired-frame transition also strains the
+two temporary nick links to 0.227 and 2.095 Å before removal of their phosphates.
+Those artificial links never enter native recovery; this limitation is separate
+from the 119 real backbone links.
+
+| State | Five sticky contacts / Å | All 119 O3′–P links / Å | Internal <2.2 Å | P outside |
+| --- | --- | --- | ---: | ---: |
+| Original MR | 6.511–10.521 | 1.603–1.612 | 0 | 0 |
+| W505 partial | 6.190–8.694 | 1.592–1.612 | 0 | 0 |
+| Paired construction, nicks restored | 2.793–2.892 | 0.677–2.400 | 37 | 4 |
+| Last observed native state | 2.711–2.874 | 1.552–1.622 | 4 | 1 |
+
+The final sticky-pair plane angles are 11.98° and
+12.41°. The full neighbouring-image screen contains
+91 unique contacts below 2.2 Å, 0
+new relative to MR; this is a raw screen, not a clashscore. There are
+0 changed named phosphorus orders and
+0 sugar-hand changes. The remaining outside phosphorus is F21, minimum barycentric weight −0.130;
+F20 O3′···F21 OP1 is 1.729 Å. Donor sugar angles F20/F21/E11 are
+87.09°/87.92°/89.75°. Both held outer pair contacts,
+all 2,364 held atoms, non-coordinate records and the other four end interfaces
+are checked separately. All six pair groups and eight stacks remain readable
+in the four-state comparison; local sugar costs are not hidden by link lengths.
+
+The two actual nicks are measured separately after native recovery:
+
+| Physical nick | O3′···O5′ / Å | Donor C3′–O3′ / Å | Acceptor O5′–C5′ / Å | Donor / acceptor sugar angles |
+| --- | ---: | ---: | ---: | --- |
+| F21 to image F1 | 2.483 | 1.428 | 1.446 | 87.92° / 107.40° |
+| image E12 to A1 | 2.226 | 1.411 | 1.416 | 108.65° / 107.43° |
+
+**Native scope and stop.** Phenix 2.2.1-6174, one CPU, 198 movable atoms:
+eight inner residues and four adjoining backbones; outside base/C1′ frames are
+fixed. Exact interpretation has 119 real bonds, 476 adjoining angles, 357
+torsions, six declared pair bundles, eight within-strand stack terms and actual
+periodic neighbours. No temporary bond, stack or phosphate crosses either nick.
+Cleanup is capped at 2 Å from the written construction, inside a separately
+declared 11.25 Å original-MR envelope (three measured paired steps). W505's
+3.75 Å allowance and refusal are unchanged; this is a new construction scope.
+
+The first 900-second execution stopped without a returned trial/accepted-state
+record. One identical-input execution with an explicitly frozen 1,800-second
+ceiling returned `FAILED`: 26 accepted steps,
+28 scored optimizer poses and 7163
+native evaluations. The scientific mask, caps, 100-iteration/300-call budget,
+10,000-evaluation allowance, initial score/gradient and worker bytes are identical.
+Both owned processes are verified stopped. External timeout persistence is a
+remaining receiver limitation; the first timeout is not a chemical refusal.
+
+The next unscored request moved 2.111067 Å from the construction and 9.287395 Å from MR; its full displacement/error and last accepted state remain distinct. No interpolation or further restart.
+
+Retained maximum movements are 1.967391 Å from construction
+and 9.250527 Å from MR. The same-context geometry target is
+217318.896→162197.311. No diffraction, Free-R or deposited
+coordinates enter construction or qualification; no model is adopted.
+
+**Validation and evidence.** 8886 independent construction
+checks, 149 preflight checks, 154
+native checks and 18 written-state checks. All 594 Cartesian
+derivatives pass at source, full-precision return and serialized return using
+both 1e−4 and 1e−5 Å differences. Actual display coordinates, transparent alpha,
+12 offline model/layer combinations, camera retention, picking and mobile
+layout are checked. Public runtime and schemas are unchanged; no full suite is
+claimed for this private observation.
+
+Exact commands, source bindings, native version, failed preparations, both
+execution attempts, raw/retained models and figures remain private at
+`NASolve:branch-artifacts/willow/w507-899-temporary-continuity/manifest.json`,
+SHA-256 `d32b355a397576bb29d0dfee1c75cd06e7bb0eb7638c0edcb59f8b5f1e31edc5`. Report:
+`ScienceCheckouts:Linden/2026-12-09-899-restored-nicks/index.html`.
+Methods include `w507_prepare.py`, `w507_construct.py`, `w507_transport.py`,
+`w507_native_prepare.py`, `w507_launch_retry.py`, `w507_readback.py`,
+`w507_report.py`, ChimeraX exports and `node w507_browser.cjs`.
+
+**Receiving decision:** retain the constructed/reopened comparison and all
+remaining local strain for the next reviewed geometry/data handoff. This
+observation does not certify the crystal placement or a general automatic
+repair. A fresh native trajectory needs a new discriminating question, not
+another restart or an enlarged allowance. The scheduled documentation review
+must incorporate these actual outcomes while preserving the direct W505 control.
+
+
+W507 documentation validation: `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src
+/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/bin/python -m
+pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py` — **8 passed**.
+`python3 scripts/audit_topostitch_roadmap.py --check` and `git diff --check`
+passed. The scientific executable, bundled report interpreter and system Python
+lack pytest; no package environment was modified. The recorded everyday test
+interpreter was used. No unfiltered suite was rerun for this documentation-only
+record. Exact methods and the sealed scientific packet remain unchanged.

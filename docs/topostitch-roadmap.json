@@ -352,7 +352,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "Reassess current pipeline stages at16h. Any next899 paired-arm motion must bind the full end network, both attachments, held neighbouring sites, original source and work-only support; do not restart the answered local path.",
+      "next_action": "Reassess the sealed W507 construction/reopened-native outcome with Rowan at the scheduled documentation review. Preserve all chemical costs, the W505 direct control and the two execution records; no automatic adoption or repeated trajectory.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -606,7 +606,8 @@
         "E_JOINT_SUGAR_ATTACHMENT_STEP",
         "E_END_REPAIR_FIXED_WORK",
         "E_899_TWO_SIDED_END_FRAMES",
-        "E_899_ORIGINAL_FLEXIBLE_END"
+        "E_899_ORIGINAL_FLEXIBLE_END",
+        "E_899_CONNECTED_TEMPLATE_REOPENED"
       ],
       "last_audit": {
         "date": "2026-12-09",
@@ -862,7 +863,7 @@
         "For advertised explicit sticky-end enforcement modes, qualify exact-image contact geometry and native/additive coverage; independently validate any plane-only mismatch recipe without inventing canonical H-bonds, stacking or covalent closure.",
         "Follow the S04 refinement_handoff_plan: temporary strained pairing/backbone geometry can be a usable construction result. Check technical entry and preserve the imposed bend with explicit anchors, then assess geometry and diffraction after a bounded existing NASolve/Phenix recovery. No guaranteed rescue, silent scientific promotion or weakening of hard source/chemistry guards."
       ],
-      "next_action": "Park W486/W487. Full native358-link receiving is available only in this authenticated physical context. Next finite repair must address long-seam and reassigned-centre phosphate order/enclosure with sugar attachments, periodic neighbours and an explicit source budget. Do not repeat/interpolate the refused4.448A return or enlarge its3.83A cap to adopt it. Rowan owns eventual ordinary diffraction; no Free/target steering.",
+      "next_action": "Reassess the sealed W507 construction/reopened-native outcome with Rowan at the scheduled documentation review. Preserve all chemical costs, the W505 direct control and the two execution records; no automatic adoption or repeated trajectory.",
       "evidence": [
         "E_NATIVE_8D93",
         "E_TIGHTER_NATIVE",
@@ -1037,7 +1038,8 @@
         "E_3T18_MEASURED_CONSERVED_PARTIAL",
         "E_3T18_MEASURED_TARGET_DUPLEX",
         "E_3T18_MEASURED_GRAPH_ADMISSION",
-        "E_3T18_MEASURED_FIXED_BASE_RECOVERY"
+        "E_3T18_MEASURED_FIXED_BASE_RECOVERY",
+        "E_899_CONNECTED_TEMPLATE_REOPENED"
       ],
       "last_audit": {
         "date": "2026-12-08",
@@ -17604,6 +17606,38 @@
           "sha256": "8b2c3fbc80c3d393df9a85dcdce159c84db6211c1ededa2a9eff7fb144ea655c"
         }
       ]
+    },
+    "E_CURRENT_REPAIR_REVIEW_DRAFT": {
+      "kind": "Prepare an unapplied preserving documentation review",
+      "date": "2026-12-09",
+      "human_update": 506,
+      "code_commit": "24179f0833be3cfef1ec450720f5cfc66e5c41a3",
+      "reference": "docs/topostitch-periodic.md#w506--prepare-a-preserving-documentation-reassessment",
+      "result": "Ten-document draft passes 1,039 preservation and 102 link checks; all earlier evidence and gates retained.",
+      "limitation": "Not applied; intervening W507 requires a source-checked rebase at the scheduled review.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/docs-review-2026-12-09/draft-validation.json",
+          "sha256": "b1ef12ef7d1b4a2669a3fa5e2f857807d640a404d4d28b62ec6f4b1557aa05e5"
+        }
+      ]
+    },
+    "E_899_CONNECTED_TEMPLATE_REOPENED": {
+      "kind": "Construct the paired 899 end and relax its actual nicks",
+      "date": "2026-12-09",
+      "human_update": 507,
+      "code_commit": "24179f0833be3cfef1ec450720f5cfc66e5c41a3",
+      "reference": "docs/topostitch-periodic.md#w507--construct-a-paired-end-and-relax-the-restored-nicks",
+      "result": "Paired construction and reopened native recovery retain exact physical nick identity; sticky contacts 2.71\u20132.87 \u00c5, all backbone links 1.552\u20131.622 \u00c5. Both nicks, paired flanks and neighbours measured.",
+      "limitation": "FAILED; phosphate, sugar, attachment and packing costs retained. No diffraction/adoption or native ligate/refine/reopen API. First execution timed out; identical-input retry only.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w507-899-temporary-continuity/manifest.json",
+          "sha256": "d32b355a397576bb29d0dfee1c75cd06e7bb0eb7638c0edcb59f8b5f1e31edc5"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -18180,8 +18214,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 505,
-    "next": 506,
+    "current": 507,
+    "next": 508,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -21021,6 +21055,18 @@
         "title": "Measure original899 flexible-end accommodation under held arms",
         "state": "RECORDED",
         "code_commit": "35566496c4696e6a4f169a67088de56209dc4409"
+      },
+      {
+        "number": 506,
+        "title": "Prepare an unapplied preserving documentation review",
+        "state": "RECORDED",
+        "code_commit": "24179f0833be3cfef1ec450720f5cfc66e5c41a3"
+      },
+      {
+        "number": 507,
+        "title": "Construct the paired 899 end and relax its actual nicks",
+        "state": "RECORDED",
+        "code_commit": "24179f0833be3cfef1ec450720f5cfc66e5c41a3"
       }
     ]
   },

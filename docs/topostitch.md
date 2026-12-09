@@ -44,6 +44,14 @@ runtime authorization. Existing NASolve `full-auto` does not enable this work.
 
 ## Construction, refinement entry and scientific acceptance
 
+**Current end-construction observation (9 December, W507):** an installed
+six-pair canonical template brings the 899 sticky end together; the two real
+5′OH nicks are restored before one bounded native recovery. The report retains
+both nick attachments, held paired flanks, all physical links and periodic
+packing. This is a private geometry experiment with explicit remaining strain,
+not a general ligate/refine/reopen feature or diffraction acceptance.
+[Exact measured outcome and controls](topostitch-periodic.md#w507--construct-a-paired-end-and-relax-the-restored-nicks).
+
 **Investigator clarification, 4 December 2026 (W404).** TopoStitch should deliver
 the bend or intended connection that ordinary refinement does not construct by
 itself. A chemically consistent proposal with strained base pairs can still be a

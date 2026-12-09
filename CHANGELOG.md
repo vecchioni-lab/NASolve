@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- Willow records a connected-template 899 end construction and bounded recovery
+  after restoring the real nicks, with both attachments, neighbouring chemistry,
+  execution limits and rotatable controls retained. The earlier documentation
+  proposal remains an unapplied draft pending the scheduled review.
+
 - Willow records bounded original 899 end accommodation, with improved planes
   and packing, open contacts, residual attachment strain and a preserved cap
   refusal. Transparent same-frame views accompany the private evidence; no
