@@ -301,6 +301,61 @@ profile claim. Exact selectors, commands, logs and source hashes are in
 recorded full revision is `70ce85721bf5050c4e48cbeba5d3f3c78c73d5f6`
 (13,565 tests + 321 subtests, two opt-in native modules skipped, 7 December).
 
+**Roadmap audit, 9 December 2026.** This is an extension of existing Cedar
+work, not a second repair engine. The finish-line contract already requires quiet,
+source-preserving recovery without manual CIF editing. C323–C324 bind numerical
+library provenance and ordered repairs. C332 (`2d77cb6e`) discovers differing
+supported targets by source chemistry, without residue-name rules. C333
+(`340bda12`) carries those choices through opt-in fresh preparation, native
+qualification, selection and ReadySet. C401 later completes ordinary execution
+on that supported route. The current documented numerical discovery family is
+neutral sp-carbon/sp3-carbon single bonds beside a triple bond; neither general
+uracil ring bonds nor locked-sugar angle references are included. C449–C450's
+mixed ring/plane work reuses two qualified bond corrections; it is not a general
+ring-target transfer implementation. Exact contracts are in
+[cif-doctor.md](cif-doctor.md#source-aware-bond-target-discovery-c332); evidence
+keys `source_aware_bond_discovery_2026_11_16`,
+`automatic_preparation_bond_discovery_2026_11_16` and
+`qualified_rings_and_mixed_repairs_2026_11_20` retain original scope.
+
+Existing owners: Q03/Q04 govern candidate qualification and recovery; Q06 actual
+refinement and prospective deposition screening; Q08 distinguishes wrong targets
+from competing forces; Q11 locked-sugar transfer; Q12 family/catalogue coverage;
+Q13 chemical-state identity; Q14 valid-reference selection and false positives;
+Q15/Q16 reporting/default exposure/release. The precise family-reference extension
+is now cross-linked under Q14 rather than left implicit across those jobs. The
+new design-intent paragraph below records Simon's request today, not evidence
+that this exact extension was already scheduled or implemented.
+
+The Q06 prospective wwPDB target assignment remains open despite successful
+5LNA/3LNA controls. A generic comparator must distinguish standard-library and
+component-specific targets, attachment/ring closure and both polymer neighbours.
+The panel's URX `NO_MATCH` describes the unextended profile it called. Q07 already
+has an optional carbon-bridge profile, two 3OZ4 source/data controls and C665's
+bounded W-host feasibility result: change paired-base/flank freedom next, rather
+than repeat fixed-frame trials. This audit does not erase that prior work or
+promote the panel's unavailable-reference rows to passes. No native runs.
+
+**Queued design intent: family-based numerical repair, not per-residue exceptions.**
+Simon requests automatic correction without a manually maintained record for every
+component. Reuse source graph/charge/H/stereo and fragment correspondence, plus
+existing reference-query and candidate/qualification owners. The current linear-
+bond target pathway is bounded to its declared neighborhoods; the existing
+base-equivalence signature qualifies displacement transfer, not numerical ring
+restraint transfer. Neither is authority for an immediate blanket ring repair.
+First qualify uracil-base numerical transfer across changed sugars, retaining
+complete substituent/tautomer and glycosidic-boundary context. Separately make
+validation reference selection aware of bridged/locked sugar topology before
+classifying a reference disagreement as a geometry defect. Select appropriate
+bond/angle targets and widths from a versioned, qualified reference family;
+chemical-name or atom-label equality alone is insufficient. Unknown or competing
+states remain review. Acceptance includes renamed-code/atom positive controls,
+changed H/charge/substituent/bridge negative controls, and the existing local
+five-cycle assay. A generic rule may generate a compact per-run provenance/cache
+record automatically; no hand-maintained residue-by-residue patch list is wanted.
+This is queued scope, not newly implemented numerical correction or independent
+deposition validation. No new native runs are needed to preserve this decision.
+
 **Next acceptance.** Review UFT's source/active/reference ring term and the
 locked-sugar comparison targets before interpreting flags as chemistry failure.
 Keep the five absent reference entries explicit. Complete actual deposition

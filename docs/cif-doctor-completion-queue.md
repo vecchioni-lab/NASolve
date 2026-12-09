@@ -2260,6 +2260,24 @@ only after available evidence and proven usable fallbacks cannot settle it.
 
 ### Q14 — Recover missing challenges and calibrate scientific findings
 
+**Explicit follow-through: chemistry-family numerical references (C666 audit,
+9 December).** Extend C332/C333's existing source-aware discovery and repair
+route, rather than add residue-code exceptions or another executor. First qualify
+uracil-base targets across changed sugars using full typed ring/substituent,
+H/charge/tautomer and attachment correspondence. Separately select appropriate
+locked/bridged-sugar comparison references; a mismatched validation target must
+not trigger an unqualified coordinate/dictionary correction. Keep target widths
+and provenance explicit, and unsupported or competing references in review.
+
+Acceptance: renamed-code/atom positive controls; changed chemistry/bridge negative
+controls; valid unusual geometry left alone; bounded native three-residue/five-cycle
+checks; source/active/reference values shown separately. Reuse Q03/Q04 for repair,
+Q06 for returned geometry, Q11 for locked-sugar transfer, Q12 for fixed-cohort
+accounting and Q13 for chemical state. Automatic numerical ring transfer and general
+prospective deposition reference assignment are still open; existing C333 delivery
+is already implemented for its narrow bond family. [Audit, existing evidence and
+scope](cif-catalogue-gauntlet.md#automatic-starting-b-and-the-original-twenty-member-local-panel).
+
 **C666 — 9 December source-restraint repair/cohort checkpoint:** first fifty:
 44 qualified / five review / PDU held. Second fifty: 34 qualified / 16 review,
 with all 37 previously unrun entries completed. The latest atom-name repair
