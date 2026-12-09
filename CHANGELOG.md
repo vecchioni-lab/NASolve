@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- Willow retains source-cap and independent-pair construction refusals under
+  the original local movement limit, distinguishing closed pair contacts from
+  backbone attachment and later stack repair. No runtime or adoption change.
+
 - Willow records relative end-stack admission and an exact common-image
   interface round trip, keeping staged backbone/stack recovery distinct from
   accepted geometry. No runtime, schema, default or selected model changes.

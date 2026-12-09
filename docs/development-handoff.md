@@ -75,12 +75,19 @@ stack terms reproduce without changing the original forces; Pine can gather
 the interface and invert the full graph/atom mapping exactly. This is saved-state
 evidence, not a second recovery. [Methods and bounds](topostitch-periodic.md#w493--receive-relative-stacks-and-gather-an-interface-without-moving-it).
 
-**Active next decision (W494):** test a same-source intact cap against the
-original end cores while allowing the adjoining backbone already present in
-the W492 mask. The old cap fit held those attachment frames. Keep the original
-3.78 Å allowance, full periodic neighbour context, all real ends and other
-interfaces; retain refusals. Backbone/connection construction may precede stack
-smoothing. No new native optimization is running or yet chosen.
+**W494/W495 complete:** fitting intact caps to the original end cores, or
+fitting the two pairs independently, does not produce a seed inside the original
+3.78 Å scope. All twelve contact-closed but displaced constructions remain
+separate; no native recovery was run from them. These are local scope limits,
+not a general claim that the model is irreparable.
+[Construction evidence](topostitch-periodic.md#w494w495--separate-end-core-fitting-from-attachment-and-stack-recovery).
+
+**Active W496:** one matched original-source recovery with the four existing
+relative stack terms, otherwise exactly W492's image, 96 movers, chemistry,
+3.78 Å cap/tether and budget. Native preflight passes 144 grouped checks.
+Owned one-CPU job: `NASolve:branch-artifacts/willow/w496-stacked-original-end/`,
+900-second limit and preserved process/stop receipts. No other Willow native
+job, cap increase, restarted trajectory, data or model selection.
 
 **Later:** 9Y3B is the mixed blunt/sticky transfer check after these repair
 lessons. Its seven-strand SI source is pinned; the exact interface graph still

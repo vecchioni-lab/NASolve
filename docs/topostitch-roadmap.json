@@ -332,7 +332,8 @@
         "W487: One full-periodic fixed-base200-iteration cycle closes358 bonds and clears132 screened contacts; written4.448A exceeds declared3.83A allowance. All558 single-molecule sugar signs survive, but3P enclosures and6named orders fail. No adoption.",
         "W488: Source-bound asymmetric sticky-end and symmetric finite-orbit comparison separates local repair, sampled rigid-cap reach failure and unresolved placement, without bending.",
         "W492: Full119-link889 periodic local native receiving and capped decluttering; closure/stacking not accepted.",
-        "W493: Four source-bound relative stack terms and exact common-image graph/coordinate round trip; no new native optimization."
+        "W493: Four source-bound relative stack terms and exact common-image graph/coordinate round trip; no new native optimization.",
+        "W494/495: Source-cap/core and independent-pair fits retain all12refused alternatives; no eligible seed inside original movement scope."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -341,7 +342,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "W494: same-source cap fit to original end cores with the existing flexible attachment scope, unchanged3.78A cap and all periodic neighbours. Backbone/connection may precede stack smoothing; retain every refusal and do not equate image relabeling with repair.",
+      "next_action": "W496 one matched original-source recovery adding only four qualified relative stacks, unchanged96movers/3.78A/budget; retain return/refusal and measured chemical costs. No repeated graft or cap increase.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -584,7 +585,8 @@
         "E_3T18_MEASURED_FIXED_BASE_RECOVERY",
         "E_UNBENT_MR_END_ALIGNMENT",
         "E_889_LOCAL_END_ACCOMMODATION",
-        "E_LOCAL_STACK_COMMON_IMAGE_INTAKE"
+        "E_LOCAL_STACK_COMMON_IMAGE_INTAKE",
+        "E_SOURCE_CAP_CORE_AND_INDEPENDENT_PAIR_LIMITS"
       ],
       "last_audit": {
         "date": "2026-12-09",
@@ -17401,6 +17403,27 @@
           "sha256": "f3320727d56a7aa81146efb6530e1fb6af099d1f82cc8cc879935ba492389cc3"
         }
       ]
+    },
+    "E_SOURCE_CAP_CORE_AND_INDEPENDENT_PAIR_LIMITS": {
+      "kind": "Source-only cap and independent-pair construction refusals",
+      "date": "2026-12-09",
+      "human_update": 495,
+      "code_commit": "260cfe8fe8c9deec8429fa5255f4f0911a671f3e",
+      "reference": "docs/topostitch-periodic.md#w494w495--separate-end-core-fitting-from-attachment-and-stack-recovery",
+      "result": "Six intact-cap and six independent-pair fits close pair contacts but all exceed the unchanged3.78A local source allowance; complete coordinates,119link/packing/phosphate/sugar readbacks retained.",
+      "limitation": "Two particular rigid source-copy constructions; no universal repairability claim, native recovery, data, adoption or widened cap.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w494-core-fitted-cap/manifest.json",
+          "sha256": "9edb692f43d5dac70535b33de2709a111e0a7571dbe8555c69059e1078fda26e"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w495-independent-end-pairs/manifest.json",
+          "sha256": "21739222565f40582dbdf6aa1a9f9c3cf8ec7caacb55ed85e0d22ca5ca41d351"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -17977,8 +18000,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 493,
-    "next": 494,
+    "current": 495,
+    "next": 496,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -20746,6 +20769,18 @@
         "title": "Qualify relative stacks and common-image staged repair intake",
         "state": "RECORDED",
         "code_commit": "fd61f4ca3d05a7b4d12a35922a64620b2c1d81c9"
+      },
+      {
+        "number": 494,
+        "title": "Fit a source cap to end cores with attachments free",
+        "state": "RECORDED",
+        "code_commit": "260cfe8fe8c9deec8429fa5255f4f0911a671f3e"
+      },
+      {
+        "number": 495,
+        "title": "Test independent pair construction before stack repair",
+        "state": "RECORDED",
+        "code_commit": "260cfe8fe8c9deec8429fa5255f4f0911a671f3e"
       }
     ]
   },

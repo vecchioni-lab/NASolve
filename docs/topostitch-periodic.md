@@ -28415,3 +28415,50 @@ molecules remain visible in its existing illustrated handoff. Setup refusals
 (missing SciPy in a separate interpreter and reciprocal-record counting) are
 recorded; neither altered scientific coordinates. No public runtime, schema,
 compatibility or default changed. No full-suite or integration pass is claimed.
+
+
+## W494–W495 — separate end-core fitting from attachment and stack recovery
+
+**9 December; geometric construction only.** W492's six same-source TG/CA caps
+were fitted to fixed exit triads. W494 instead fits all 42 named base-heavy/C1′
+atoms of the four original end residues in their common crystal image. Each
+candidate is one proper rigid cap; downstream attachment atoms are not fit
+targets. W495 fits each true pair separately, leaving mutual stacking free.
+Both reuse the existing proper-rigid owner, exact six donor choices, chemical
+identity, actual 5′ OH inventories and original MR frame. No target deposit,
+map, reflection, free set or new native optimization is used.
+
+| Construction | Core fit RMS / Å | Largest atom move / Å | Largest backbone link / Å |
+| --- | ---: | ---: | ---: |
+| W494 intact two-pair cap | 3.15–3.24 | 8.08–8.96 | 5.47–6.21 |
+| W495 independent pairs | 2.89–2.93 | 10.24–11.67 | 8.40–9.66 |
+
+All twelve constructions restore the intended five pair contacts to about
+2.49–2.97 Å. All exceed the **unchanged 3.78 Å original-source allowance**;
+none is passed to native recovery. Freeing the mutual stack slightly improves
+the core fit but worsens the phosphate/attachment displacement. The largest
+atom excursions are F2 OP1; W494 base-core atoms themselves still require
+5.39–5.76 Å. New base contacts, all 119 link/enclosure/order measurements,
+378 sugar signs and original/external packing are retained for every model.
+
+These are limits of two specific source-copy constructions and this local
+allowance. They do not establish that 889 is physically irreparable, needs a
+global bend, or cannot tolerate strained links before refinement. Stacking
+may be recovered after a consistent connection; no perfect-stack criterion was
+used here. A larger physical motion scope needs its own declared source,
+anchors and allowance, rather than silently rebasing either refused result.
+
+The methods retain the original coordinate record outside the four actual end
+residues, with the selected neighbour inverted back to the same ASU. Both
+rankings were declared before construction; neither has an eligible candidate.
+Private manifests are `NASolve:branch-artifacts/willow/w494-core-fitted-cap/manifest.json`
+(`9edb692f43d5dac70535b33de2709a111e0a7571dbe8555c69059e1078fda26e`) and `w495-independent-end-pairs/manifest.json`
+(`21739222565f40582dbdf6aa1a9f9c3cf8ec7caacb55ed85e0d22ca5ca41d351`). Models, geometry and refused alternatives remain local;
+no runtime/schema/default or selection changed.
+
+**Next bounded control (W496):** use the unchanged W492 original, its same 96
+movers, image-pair recipes, 3.78 Å source cap/tether and numerical budget; add
+only W493's four soft relative stack terms. One fresh preflight checks exact
+membership and all original chemistry. One native attempt may retain a return
+or refusal; no graft, restart, interpolation, cap increase or weight search.
+This tests an existing receiving policy, not a new definition of acceptance.
