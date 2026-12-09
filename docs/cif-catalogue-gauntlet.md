@@ -87,8 +87,9 @@ separate acceptance gates. PDU remains explicitly parked under Q06.
 ## Linked DU follow-through
 
 The next C666/Q06 control returned to DU in a strand, rather than opening a
-third catalogue cohort. It has **clean source-bound construction but no new
-diffraction refinement**. Cedar runtime at `1be79218` was unchanged.
+third catalogue cohort. The initial checkpoint below established clean source-bound construction;
+the later local refinement and B control are recorded separately below.
+Cedar runtime at `1be79218` stayed unchanged.
 
 - A fresh ordinary replay of the old DOHU DU:C placement reproduced all 856
   atoms, XYZ, occupancy and B exactly. Its DU had zero of 20 heavy bonds and
@@ -117,19 +118,89 @@ new refinement evidence. The new base starts at Coot B=20 Å² while its restore
 scaffold retains 211.8–280.2 Å². The future open-B run must account for that
 initialization before any frozen-B interpretation.
 
-**Next acceptance.** Use a fresh ordinary checked preparation that explicitly
-declares DU A:9 and the actual local strand context, plus an unchanged DT
-sibling from the same source placement/data/Free assignment. Keep chemical
-source and numerical dictionary separate. The isolated generated dictionary
-is non-polymer; bind source DNA classification and site modifications through
-`cif_linked_preparation.prepare_linked_component` and its existing native
-qualification owner. Do not hand-edit a header or weaken
-`validate_prepared_model_topology`. Verify active native intramonomer targets,
-both flanking links and all 38 local links before matched open XYZ/B refinement.
-This is a preparation/ancestry dependency, not evidence that the DU restraint
-repair failed. Full lattice and OneDep acceptance remain separate.
+**Local refinement completed, 9 December.** Simon explicitly narrowed the
+test to DU A:9 and its covalent neighbours A:8/A:10. The full host supplies
+diffraction context, with the other 802 atoms' XYZ/B and all occupancies held.
+The existing source-preserving linked v3 owner prepared the exact DU dictionary
+with both strand connections. No base-pair or stack restraints were required.
+Two matched five-cycle Phenix 2.2.1-6174 jobs completed: the unchanged DT sibling
+and the constructed DU. All 38 local backbone bonds and the original Free-R
+assignments survived. Actual native usage was 2,272 indices / 127 test flags;
+this is not the historical parent's 2,267 / 125 subset.
 
-**Reproduction and validation.** Source archive
+DT finished with 0/21 whole-residue bond and 0/30 angle findings beyond five
+installed Coot/CCP4 reference widths. DU developed four uracil-ring bond findings:
+
+| Bond | Refined (Å) | Active target ± width (Å) | Independent reference ± width (Å) |
+|---|---:|---:|---:|
+| N1–C2 | 1.449 | 1.422 ± 0.032 | 1.381 ± 0.009 |
+| N1–C6 | 1.421 | 1.390 ± 0.031 | 1.375 ± 0.009 |
+| C2–N3 | 1.449 | 1.397 ± 0.033 | 1.373 ± 0.007 |
+| N3–C4 | 1.436 | 1.416 ± 0.032 | 1.380 ± 0.009 |
+
+A separately frozen **single starting-B control** changed only the 19 DU A:9
+B fields to the unchanged DT host's median, 218.03 Å². XYZ, Q, dictionary,
+restraint means/widths, data, flags and five-cycle settings stayed identical.
+All four ring-bond findings cleared. In Simon's base/sugar/attachment scope,
+DU then has **0/17 bond and 0/24 angle findings**, maxima 4.72 and 4.55 reference
+widths. All three source-relative sugar hands remain; the two flanking O3′–P
+lengths are 1.608 and 1.607 Å. The written PDB was reopened and checked against
+the full-precision native snapshot and independent reference. The two moving
+neighbours also retain all six sugar hands in all three final models, with
+0/44 bonds and 0/63 angles beyond five reference widths (`neighbor-readback.json`).
+
+The complete result remains 1/20 bonds and 0/28 angles: P–OP2 is 1.578 Å, close
+to its retained protonated source target 1.573 Å, against the comparison
+dictionary's 1.485 Å. Keep this existing **Q13 phosphate-state question** separate;
+do not delete HOP2 or change formal chemistry just to remove the flag. The scope
+table retains all three excluded phosphate bonds and four phosphate angles.
+No numerical target or Cedar runtime was patched in this experiment.
+
+This is a private local chemistry control on unmodified host diffraction, not
+evidence that the experimental crystal contains DU. Whole-host Rwork/Rfree were
+0.2802/0.5449 for DT, 0.2819/0.5555 for mixed-B DU and 0.2810/0.5366 for host-B DU;
+the high Rfree prevents a satisfactory whole-structure claim. The source and
+active restraints are preserved, but passing five Coot reference widths is
+**not an actual OneDep/Mogul return**. No data were uploaded.
+
+**Next acceptance / existing owners.** Q06 retains the linked-refinement and
+deposition question; Q12/Q14 retain coverage/detection. The source-restraint
+repair clears the catastrophic sugar defect, but refined-host construction
+must also initialize B consistently. Reuse the existing `cif_base_displacement`
+and C617/`postmr_furanose` host-B policies where their chemical/context proofs
+apply. The private all-site median control is not an automatic ordinary DU
+constructor fix, and does not authorize changing exact scaffold-B restoration
+claims. Before integration, bind a generic supported construction route, add
+the failed-before regression and verify its actual written seed before any
+new matched run. Preserve the original failed DU, DT control and B-control
+receipts. No reason from this experiment alone to retune each ring bond or
+invent a generic numerical-reference transfer. Exact standard DU library
+comparison and an actual deposition return remain distinct future evidence.
+Do not weaken the ordinary checkpoint identity gate, reopen PDU or run another
+catalogue cohort for this local question.
+
+**New execution evidence.** All inputs, plans, native receipts, final models
+and methods are under
+`NASolve:branch-artifacts/Alder/2026-12-09_du-recovery/local-three-residue-003`.
+The runners are in `NASolve:branch-artifacts/Alder/runners/`:
+`dec09_du_local_dispatch.py` ran DT and DU sequentially (175.3 / 201.8 s);
+`dec09_du_b_control_dispatch.py` ran the single B control (145.2 s). All passed
+their actual five-cycle, selected-atom, outside-hold, link and Free-assignment
+checks. Each used one CPU and a 900 s cap. Readback commands were
+`phenix.python -B dec09_du_local_readback.py` and
+`phenix.python -B dec09_du_b_control_readback.py`, with
+`OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1` and the exact
+2.2.1-6174 interpreter recorded in process receipts. Plan `004` is the original
+pair; `B005` is the initialization-only extension. The earlier parser, explicit
+ADP-group selection and float32-versus-decimal B check corrections are retained;
+none ran refinement. The actual float32 B discrepancy was 1.465×10⁻⁵ Å²; the
+larger bound in the frozen plan note was imprecise, not an acceptance change.
+No new source regression/full suite was needed for these private assays; the
+prior 212 focused checks and full-suite history remain unchanged. No main
+integration, compatibility change or artifact-schema migration is claimed.
+Science report: `ScienceCheckouts:Hazel/2026-12-09_du-recovery/local-three-residue/report.html`.
+
+**Earlier construction checkpoint: reproduction and validation.** Source archive
 `NASolve:branch-artifacts/cedar/2026-12-07-native-base-pairs/ordinary-restart/six-site-ordinary-restart.zip`
 is SHA-256 `4bb494121e32248298e6de4b47f0ff4b50308dc61178ca278622e576701f217a`.
 The experiment and exact source/model/flag receipts are under
@@ -137,7 +208,7 @@ The experiment and exact source/model/flag receipts are under
 `read_construction.py` passed with Phenix 2.2.1-6174 `phenix.python -B`, with
 `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1`.
 Coot 1.3.3 construction completed; no native refinement, regression rerun or
-full suite was needed for this evidence-only follow-through. Reopening the
+full suite was needed for that initial construction checkpoint. Reopening the
 archive required recorded NumPy 2.5.5 and the byte-verified NARestraints 1.2.0
 source copy. The environment's older installed distribution metadata is
 recorded separately. An initial harness mistake supplied the numerical CIF
@@ -149,7 +220,7 @@ the newly extracted copy was retired. Two small inspection models remain.
 Use the saved `restore_lineage.py` with the exact parent archive to reopen;
 this is verified byte recovery, not a new native or portability qualification.
 
-The illustrated local report is
+The earlier construction-only report is
 `ScienceCheckouts:Hazel/2026-12-09_du-recovery/linked-du.html`, with editable SVG,
 full-precision JSON and methods. Scientific files remain outside Git. No
 runtime/schema, migration, Ginkgo, main-integration or catalogue-count change.

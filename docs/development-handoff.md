@@ -33,16 +33,21 @@ PDU stays Q06. Hazel owns C666, Rowan coordinates Cedar. Read the saved failure
 before another attempt; do not repeat the completed panels.
 Report: `ScienceCheckouts:Hazel/2026-12-09_du-recovery/cycles-002.html`.
 
-Linked DU follow-through constructed DU A:9 beside DA B:7 with all 38 local
-strand bonds and three sugar hands preserved; no bond/angle exceeded five
-Coot reference widths. Ordinary manual import correctly refused the chemical
-identity change against its checked DT preparation, so neither five-cycle
-sibling ran. The earlier DOHU replay separately stops at two unregistered
-phosphate continuations. Next use a fresh DU-declared checked preparation and
-its source-bound linked dictionary, then the matched DT/DU refinement. Do not
-weaken either gate or reopen the cohorts. [Measured scope, exact evidence and
-handoff](cif-catalogue-gauntlet.md#linked-du-follow-through).
-Report: `ScienceCheckouts:Hazel/2026-12-09_du-recovery/linked-du.html`.
+Linked DU now completed the requested three-residue local test: A8/A9/A10
+XYZ/B mobile, all other atoms held, no pair/stack restraints. The unchanged DT
+control stayed clean. Mixed starting B values in DU produced four ring-bond
+outliers; a single source-bound host-median B control cleared all four without
+changing chemical targets. DU base/sugar/attachment: **0/17 bonds, 0/24 angles**
+beyond five Coot reference widths, all three hands and both flanks preserved.
+The sole whole-residue P–OP2 flag reflects the retained protonated source versus
+the comparison library; Q13 remains open. High whole-host Rfree and the absence
+of an actual OneDep return preclude deposition acceptance. This is a private
+initialization control, **not yet an automatic DU construction fix**. Reuse the
+existing B-inheritance owners with their source/context proofs before integrating
+a generic correction; do not patch ring numbers merely to clear this screen.
+No runtime change, new cohort, PDU work or main integration. All three native
+jobs stopped. [Exact controls, four bonds and next acceptance](cif-catalogue-gauntlet.md#linked-du-follow-through).
+Report: `ScienceCheckouts:Hazel/2026-12-09_du-recovery/local-three-residue/report.html`.
 
 ## Where to resume
 

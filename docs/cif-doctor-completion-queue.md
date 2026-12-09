@@ -2114,6 +2114,13 @@ qualifies 31M in two native reads; its old failed attempt stays unchanged.
 This is isolated coverage, not the construction/refinement census above. Keep
 pairing-role questions distinct from dictionary representation. No third cohort.
 [Current problem list and acceptance](cif-catalogue-gauntlet.md#open-problem-list).
+The later C666 local DU control completed five cycles with just A8/A9/A10
+mobile. One host-median B initialization cleared four ring-bond findings while
+retaining the unchanged numerical dictionary, three sugar hands and both links.
+This has not been integrated as an ordinary constructor correction. Reuse C617's
+and the furanose constructor's source-bound displacement owners where applicable;
+keep the phosphate protonation discrepancy under Q13 and actual OneDep validation
+separate. [Local DU evidence and precise next step](cif-catalogue-gauntlet.md#linked-du-follow-through).
 
 ### Q13 — Close chemical-state and attachment-policy gaps
 

@@ -31,8 +31,9 @@ to check support for a particular modification. [Chemistry capability table](cif
   changing chemistry. Linked construction/refinement remain separate gates.
   [Current results, problem list and cohort method](cif-catalogue-gauntlet.md).
   [Linked DU follow-through](cif-catalogue-gauntlet.md#linked-du-follow-through)
-  preserves clean construction; a DU-declared checked preparation is needed
-  before the matched refinement can run.
+  now includes three-residue five-cycle controls. A coherent starting B clears
+  four DU ring-bond outliers; ordinary initialization and OneDep acceptance
+  remain separate follow-ups.
 - **Captured reader settings.** Cedar can carry four reviewed Phenix settings
   separately from geometric restraints. Consult the scope for the particular
   parent and consumer before transferring a canonical result to a modified or

@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- Record the C666 linked DU refinement and starting-B discriminator. The local
+  host-median control clears four ring-bond findings without numerical restraint
+  edits; automatic construction integration and OneDep acceptance remain open.
+  No runtime, schema or compatibility behavior changes in this evidence update.
+
 - Isolated control PDBs preserve literal backticks in four-column atom names.
   The source and dictionary names remain unchanged. A retained 31M candidate
   passes two independent native reads with all 75 atom identities preserved;
