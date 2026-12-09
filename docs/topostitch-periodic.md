@@ -28826,3 +28826,89 @@ No candidate PDB, model selection, diffraction, runtime or public schema change.
 **Next boundary:** a distinct proposal must explicitly improve both attachments
 as well as the angle, then face the unchanged native objective. Do not repeat
 the unconstrained direction or soften its prospective acceptance after scoring.
+
+
+## W502 — receive one joint sugar and attachment repair under original bounds
+
+**9 December; one finite native-scored step, no optimizer.** W501's damped
+chemical proposal opened the donor angle while shortening both attachments.
+W502 adds three explicit construction inequalities: make 10% linear progress
+toward the captured native ideal for donor 6:1 C4′–C3′–O3′, its C3′–O3′
+bond, and acceptor 6:2 O5′–C5′. This is a numerical proposal requirement, not
+a new native restraint, changed weight or deposition-health threshold.
+The same 284-row harmonic model is solved inside the already declared
+0.25 Å total-coordinate radius, enumerating the eight possible active sets.
+All 96 movers, 2,466 held atoms, full periodic context and both original caps
+remain fixed. A known constrained 2D solution, dual/primal feasibility,
+complementarity, KKT residual and independent saddle-system solve qualify the
+algebra. This harmonic curvature is not an invertible full native Hessian.
+
+The one finite proposal passes its prospective geometry/packing rule and then
+the existing W428 exact-coordinate Cartesian receiver. Its **actual native
+target change is −436.456**, versus prediction −845.981; sufficient decrease
+passes without changing either native or pair policy. Full target remains an
+unnormalized geometry sum, not a diffraction score. Bond and angle penalties
+fall by 482.617 and 297.166; periodic nonbonded penalty rises by 332.337.
+The absence of a newly screened <2.2 Å contact does not mean packing forces
+are unchanged.
+
+| Written geometry | W499 retained | W502 one step |
+| --- | ---: | ---: |
+| Donor sugar angle / degrees | 93.52 | 98.68 |
+| Donor C3′–O3′ / Å | 1.3899 | 1.3952 |
+| Acceptor O5′–C5′ / Å | 1.4055 | 1.4079 |
+| All 119 O3′–P links / Å | 1.513–1.611 | 1.565–1.611 |
+| Five sticky contacts / Å | 2.792–2.916 | 2.783–2.912 |
+| Two sticky partner-plane angles / degrees | 1.59 / 0.91 | 1.83 / 0.57 |
+| Internal / directed external short observations | 0 / 214 | 0 / 214 |
+
+All 119 P enclosures/named orders, all 378 sugar hands, all original atom
+identity/B/occupancy fields and the two other interfaces survive. No new
+screened contact identity appears. The largest proposed atom move is 0.107 Å;
+the proposal lies 1.779 Å from cap-03 and 7.077 Å from the original W488 MR
+pose, inside the unchanged 2/7.56 Å allowances. Written geometry is checked
+independently. Residual sugar strain and held external contacts remain: this
+is a useful local step, not full chemical recovery or model adoption.
+
+**Receiving refusal preserved.** The first caller reconstructed displacement
+parameters from saved XYZ. XYZ and native component sums matched, but the
+last bits of the tether changed (4.44×10⁻¹⁶ target and at most 5.68×10⁻¹⁴
+gradient difference). The exact gate refused before scoring any candidate.
+A diagnostic-only replay retained those values. The corrected private caller
+carries the original accepted displacement vector, and the original exact
+target/full-gradient gate passes unchanged. No tolerance was widened.
+The fresh native neighbour count is 24,745 versus the earlier sequence's
+24,749; exact component sums and complete gradient agree at the accepted
+state, but individual historical neighbour rows were not saved. A static
+bonded-table signature does not freeze the neighbour list.
+
+**Validation.** Phenix 2.2.1-6174, one CPU; 24 arithmetic, 160 native and 16
+independent written checks. Four directional derivatives (source/candidate at
+two step sizes) agree within 5.4×10⁻⁶ against 0.001. This is not a fresh
+288-component derivative audit; W499 retains that prior full check. The
+successful fixed-coordinate process uses 18 evaluations, with two in the
+original receiving refusal and three in its diagnostic. No optimization,
+restart, new movement origin, working/test reflections or solved coordinates.
+All owned native/render/browser processes completed. W499–W501 manifests
+remain intact. Runtime and public schemas are unchanged.
+
+Commands reuse the W500 one-CPU environment: `w502_prepare.py`,
+`w502_joint_direction.py prepare`/`analyze`, `w502_prepare_score.py`,
+the retained first receiving/diagnostic runners, then
+`w502_native_score_v2.py NASOLVE_ROOT preflight 002` and `w502_readback.py`.
+The method snapshots, exact criteria and every refusal are in
+`NASolve:branch-artifacts/willow/w502-joint-chemical-direction/manifest.json`,
+SHA-256 `b0ef9f59eea8e3aacb184ab946d4382f98b86eccc006c8440326f58fca95f4c1`.
+The low-text scientist page is
+`ScienceCheckouts:Linden/2026-12-09-889-joint-step/index.html`, with actual
+transparent ChimeraX 1.12 exports in the same camera, an inspection PDB and
+editable `figures/chemical-step.svg`. Desktop/390-pixel mobile offline checks
+pass for both molecular views, seven metric rows and the linked end viewer.
+All generated science remains local and excluded from Git.
+
+**Next boundary:** assess whether the same local policy can make sustained
+progress under original caps, stopping on an actual chemical/packing/score
+refusal and retaining the last observed state. Do not turn one accepted step
+into a claim of convergence or general arm repair. Ordinary diffraction and
+complete routing remain separate gates; the 16:00 documentation reassessment
+will keep those dependencies explicit.

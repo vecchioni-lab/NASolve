@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- Willow qualifies one native-scored local sugar/attachment repair with unchanged
+  movement limits and crystal neighbours. Exact accepted-parameter replay, the
+  initial refusal, residual strain and compact transparent views are retained;
+  runtime, public schemas and model selection remain unchanged.
+
 - Willow retains three finite local chemical proposals that fail their paired
   attachment criterion, with no new native run or change to movement limits.
 

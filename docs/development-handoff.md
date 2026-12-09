@@ -125,10 +125,19 @@ Three bounded chemical proposals open the angle but shorten both attachments;
 all fail the prospective rule and receive no native score. Packing, phosphate
 order and movement limits remain intact. [Finite comparison](topostitch-periodic.md#w501--test-a-damped-local-chemical-direction-before-native-scoring).
 
-**Next:** a material joint angle/attachment repair needs a finite, actually
-scored direction inside the existing source limits. Native jobs are stopped;
-no automatic cap or mask expansion. Reassess the maintained plans with Rowan
-at 16:00 before the 16:30 final checkout.
+**W502 complete — one observed local repair improves all three defects.**
+The donor sugar angle opens 93.52→98.68°, both attachments improve, and
+all 119 link lengths lie at 1.565–1.611 Å. Actual native target falls 436.46,
+with no new screened contact, wrong phosphate order or sugar-hand change.
+Both original caps and other interfaces remain fixed. The original exact-replay
+refusal and corrected accepted-parameter readback are preserved. No optimizer,
+diffraction or model adoption. [Sources, validation and transparent figures](topostitch-periodic.md#w502--receive-one-joint-sugar-and-attachment-repair-under-original-bounds).
+
+**Next:** a bounded continuation may test sustained joint improvement, retaining
+the original sources/caps and stopping on the first unresolved finite chemistry,
+packing or native-score failure. A new budget must be declared first. Native
+jobs are stopped. Coordinate the documentation reassessment with Rowan at
+16:00 and the final small handoff at 16:30.
 
 **Later:** 9Y3B is the mixed blunt/sticky transfer check after these repair
 lessons. Its seven-strand SI source is pinned; the exact interface graph still

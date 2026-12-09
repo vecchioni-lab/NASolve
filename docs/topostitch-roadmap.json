@@ -339,7 +339,8 @@
         "W498: Actual captured direction admits a shorter finite point under both old bounds, but retains a donor sugar tradeoff; no native score or adopted step.",
         "W499: Matched mobile-base cap cleanup preserves pairing, enclosure and hands but retains donor sugar strain and a movement-cap stop. All original controls remain; no diffraction/adoption.",
         "W500 records native donor targets and local force tradeoffs under unchanged envelopes; no further trajectory or arm-motion claim.",
-        "W501: Damping yields finite donor-angle motion but fails the joint attachment criterion; no new native score or cap change."
+        "W501: Damping yields finite donor-angle motion but fails the joint attachment criterion; no new native score or cap change.",
+        "W502: One actually scored constrained local step improves angle/attachments and119link range with preserved caps/neighbours; exact accepted-variable authority and original replay refusal recorded."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -348,7 +349,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "A materially useful joint angle/attachment direction must qualify finite chemistry and an actual native score under existing limits. Rebalance local repair S05, bend S04, routing S03 and diffraction S06 at the scheduled16h review.",
+      "next_action": "A separately budgeted continuation can test sustained local improvement, preserving original caps/accepted state and stopping on finite chemistry, packing or actual score refusal. At16h separate local repair S05 from bend S04, route S03 and diffraction S06.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -598,7 +599,8 @@
         "E_SAVED_CAP_FAILED_DIRECTION",
         "E_MATCHED_MOBILE_BASE_CAP_RECOVERY",
         "E_END_FORCE_CONTEXT_889",
-        "E_DAMPED_END_CHEMISTRY_REFUSAL"
+        "E_DAMPED_END_CHEMISTRY_REFUSAL",
+        "E_JOINT_SUGAR_ATTACHMENT_STEP"
       ],
       "last_audit": {
         "date": "2026-12-09",
@@ -17532,6 +17534,22 @@
           "sha256": "09e83256bd046957c8d6e74739f101a527687998792106433681c1dd9eada805"
         }
       ]
+    },
+    "E_JOINT_SUGAR_ATTACHMENT_STEP": {
+      "kind": "One actual native-scored joint end repair",
+      "date": "2026-12-09",
+      "human_update": 502,
+      "code_commit": "df3940a6a9b4d382829b751f2e618ec14f66736a",
+      "reference": "docs/topostitch-periodic.md#w502--receive-one-joint-sugar-and-attachment-repair-under-original-bounds",
+      "result": "One constrained local proposal improves donor angle and both attachments; native target drops436.46 with all original caps,119P orientations,378hands and neighbour identities retained. Exact replay refusal remains visible.",
+      "limitation": "Single geometry step with residual strain and a higher periodic repulsion component. No convergence, diffraction, public API promotion or model adoption.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w502-joint-chemical-direction/manifest.json",
+          "sha256": "b0ef9f59eea8e3aacb184ab946d4382f98b86eccc006c8440326f58fca95f4c1"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -18108,8 +18126,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 501,
-    "next": 502,
+    "current": 502,
+    "next": 503,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -20925,6 +20943,12 @@
         "title": "Refuse damped sugar proposals that shorten both attachments",
         "state": "RECORDED",
         "code_commit": "ffcb4fffd509a9866d1ddbad727987fb6a2b14ea"
+      },
+      {
+        "number": 502,
+        "title": "Observe a joint sugar-angle and attachment repair under original bounds",
+        "state": "RECORDED",
+        "code_commit": "df3940a6a9b4d382829b751f2e618ec14f66736a"
       }
     ]
   },
