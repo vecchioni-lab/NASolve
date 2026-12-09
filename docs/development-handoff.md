@@ -30,6 +30,11 @@ cannot create a physical nick or repair a gap.
 
 ## Next bounded checkpoint
 
+The short W510 transfer to 3T18 is parked: the local graft repairs selected
+phosphate geometry but introduces larger neighbouring gaps/crowding and exceeds
+the retained source allowance. No native run; [finite result and scope](topostitch-periodic.md#w510--test-a-paired-junction-template-on-the-placed-3t18-duplex).
+
+
 W509 records W507 as a successful paired-end construction surviving native
 recovery with the real nicks restored. The [method and automatic-trial contract](topostitch.md#paired-end-construction-with-restored-nicks)
 reuse existing owners. Next engineering gate: an explicit source-bound

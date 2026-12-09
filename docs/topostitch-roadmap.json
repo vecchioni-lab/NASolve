@@ -610,7 +610,8 @@
         "E_899_TWO_SIDED_END_FRAMES",
         "E_899_ORIGINAL_FLEXIBLE_END",
         "E_899_CONNECTED_TEMPLATE_REOPENED",
-        "E_PAIRED_END_METHOD_AUTOMATIC_BOUNDARY"
+        "E_PAIRED_END_METHOD_AUTOMATIC_BOUNDARY",
+        "E_3T18_PAIRED_JUNCTION_TEMPLATE_FINITE"
       ],
       "last_audit": {
         "date": "2026-12-09",
@@ -1056,7 +1057,8 @@
         "E_JOINT_SUGAR_ATTACHMENT_STEP",
         "E_899_TWO_SIDED_END_FRAMES",
         "E_899_ORIGINAL_FLEXIBLE_END",
-        "E_PAIRED_END_METHOD_AUTOMATIC_BOUNDARY"
+        "E_PAIRED_END_METHOD_AUTOMATIC_BOUNDARY",
+        "E_3T18_PAIRED_JUNCTION_TEMPLATE_FINITE"
       ],
       "last_audit": {
         "date": "2026-12-09",
@@ -17691,6 +17693,22 @@
           "sha256": "b3900040b88ba955e281941d57c856db991425358d6000d44c855d57051c3367"
         }
       ]
+    },
+    "E_3T18_PAIRED_JUNCTION_TEMPLATE_FINITE": {
+      "kind": "Finite paired-template transfer at two true3T18 crossovers",
+      "date": "2026-12-09",
+      "human_update": 510,
+      "code_commit": "af5e612415e8314e508c968abf92639a7aa42e98",
+      "reference": "docs/topostitch-periodic.md#w510--test-a-paired-junction-template-on-the-placed-3t18-duplex",
+      "result": "A whole-phosphate graft restores both selected bond lengths/enclosures/orders but leaves attachment costs,9.077A movement,8.814A other gaps and441 screened internal contacts. Exact held atoms, real nicks and all558 sugar signs retained.",
+      "limitation": "Unselected finite construction only, outside prior3.83A comparison. No native optimization, work/Free or solved-coordinate input; not general impossibility. W507 remains a separate successful nicked-end construction.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w510-3t18-paired-junction/manifest.json",
+          "sha256": "9f8da61d85ea13d44d8145e57a67a376e8b81f0374d6fc8a781493a9a1d3327e"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -18268,8 +18286,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 509,
-    "next": 510,
+    "current": 510,
+    "next": 511,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -21133,6 +21151,12 @@
         "title": "Document paired-end recovery and automatic trial boundary",
         "state": "RECORDED",
         "code_commit": "2f4a097e75d14334bcce749f65c12349dbeda339"
+      },
+      {
+        "number": 510,
+        "title": "Test paired junction transfer on the placed 3T18 duplex",
+        "state": "RECORDED",
+        "code_commit": "af5e612415e8314e508c968abf92639a7aa42e98"
       }
     ]
   },

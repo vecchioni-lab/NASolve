@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- Retain the finite paired-junction transfer test on a placed 3T18 duplex.
+  Selected phosphate geometry improves while neighbouring links/packing and
+  movement limits prevent receiving; no native recovery or runtime change.
+
 - Document the successful paired-end construction/reopened-recovery method,
   existing automation components and the explicit-request receiver still needed.
   Preserve alternative tests, chemical/data limits and numerical refusals;

@@ -29360,3 +29360,71 @@ evidence records, earlier numbered updates, ledger bytes, milestone acceptance
 criteria and dependencies preserved. Exact commands and results are retained in
 `NASolve:branch-artifacts/willow/w509-paired-end-method/documentation-validation.json`.
 No code/schema/dependency change, migration, native repetition or full-suite claim.
+
+
+## W510 — test a paired junction template on the placed 3T18 duplex
+
+**9 December; bounded finite transfer, then park.** Simon requested a fifteen-minute
+3T18 check of the paired-template approach, starting from a duplex MR model.
+The prior W485 native top rank1 is used prospectively, with its original
+`-x+y-1,-x,z` finite orbit and target seven-strand graph. W486/W487 already
+qualified complete native graph admission and demonstrated bond closure with
+remaining phosphate-order/cap failures. Rowan's separate wing-return controls
+also retained donor-seam oxygen-order problems. No search or recovery is repeated.
+
+The chemically closed, drawing-only 3T18 parent supplies two four-pair templates
+along C7–10 and G11–14, with their exact declared complementary partners. Each
+outer paired sugar frame is fitted to the actual placed source, using C1′/O4′/C2′.
+Existing `TaperedMotion` distributes the relative proper transform over four
+whole pairs. The two inner complete pairs are mapped back through the common
+crystal orbit; all 1,101 other ASU atoms remain byte-exact. There are 164 changed
+ASU atoms. This moves bases as well as backbone, unlike W487's fixed-base trial.
+A second finite sibling rigidly fits each complete five-atom phosphate group
+from the same closed drawing, preserving its named oxygen geometry. The original
+3.83 Å source allowance is reported as a conservative comparison; no new cleanup
+budget, optimization, cap reset, target coordinates or reflection score is used.
+
+| Written state | C8→9 / G12→13 O3′–P, Å | Maximum original move, Å | Internal <2.2 Å | All179 P enclosed / named order |
+| --- | --- | ---: | ---: | --- |
+| Original measured-duplex MR | 5.233 / 2.412 | 0 | 66 | 173 /176 |
+| Paired-frame transfer | 2.271 /0.613 | 9.077 | 432 | 149 /164 |
+| Transfer + whole phosphate graft | 1.614 /1.611 | 9.077 | 441 | 152 /167 |
+
+The graft restores both selected phosphate enclosures and named orders, but
+C8→9's C3′–O3′/O5′–C5′ attachments stretch to 1.832/1.674 Å; G12→13 gives
+1.527/1.536 Å and a 157.7° donor sugar angle. Other physical links reach 8.814 Å.
+All 558 sugar-hand signs survive, all seven real 5′OH ends remain, and the
+external-image screen remains zero. Outer-frame fit RMS spans 0.29–1.50 Å;
+actual outer atoms are restored exactly, so mismatch is carried by the local
+interior/boundaries rather than silently moving the placed rods.
+
+**Decision:** retain both unselected constructions, no native receiving or
+score. This tightly held four-pair transfer cannot accommodate the two covalent
+crossovers and adjoining placed rods within the prior allowance. It is a limit
+of this source/window family, not a proof against paired templates, broader
+coupled motion or later Phenix recovery. Unlike W507's nicked interface, these
+true covalent crossings cannot simply be reopened after fitting. No change to
+the successful 899 result or its automatic-trial plan follows.
+
+The first construction attempt refused NumPy scalar types before any model was
+written; native Python float conversion produced the separate retained attempt.
+Independent Gemmi image reconstruction and four-vector barycentric checks verify
+all written physical links, inventories, held/non-coordinate records and actual
+nick omission (16,262 assertions). Phenix 2.2.1-6174's Python interpreter was used
+for geometry arithmetic only: **zero native minimization or diffraction jobs**.
+The commands are `w510_paired_junction.py`, then `w510_check.py`, under the recorded
+interpreter with `PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1`.
+Original inputs and both construction PDBs are pinned in
+`NASolve:branch-artifacts/willow/w510-3t18-paired-junction/manifest.json`, SHA-256
+`9f8da61d85ea13d44d8145e57a67a376e8b81f0374d6fc8a781493a9a1d3327e`. No private science is committed. No new runtime/schema,
+migration or model-selection change; the existing W509 receiving plan remains.
+
+**Reader scope and validation.** The reused geometric reader's nested
+`geometry.held_exact` still describes W467's old motion partition. W510's
+authoritative mask result is the separate `states.<name>.held_exact`, checked
+independently against all 1,101 unchanged source rows; no native admission uses
+the legacy field. The source-bound clarification is
+`NASolve:branch-artifacts/willow/w510-field-scope.json`. Focused validation:
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src /Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/bin/python -m pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py`
+passes 8/8; the roadmap `--check` and `git diff --check` pass. No new full-suite
+claim; all generated models and numerical receipts stay private.
