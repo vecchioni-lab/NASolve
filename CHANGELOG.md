@@ -8,6 +8,8 @@ repository history.
 
 ## [Unreleased]
 
+- Birch `premr placed-phases` accepts an already placed coordinate mmCIF, preserving its Cartesian and occupancy precision for working-map coefficients. The same crystal-frame, molecular-copy and original Free R checks apply.
+
 - Birch `premr checkpoint-geometry --sugar-attachments` measures the two adjoining sugar bonds and the C3′–C5′ span at each drawn or traced crossover. The optional version-4 report retains values from both the placed duplex and the named checkpoint in their registered crystal images.
 
 - Birch can look up local molecular-replacement templates by the arrangement of their three paired intervals. The lookup retains tied donors, excludes the target and its recorded aliases, and reads the drawing index with the coordinate files closed. The illustrated local library groups tertiary-chirality, augmented, shifted-junction, blunt and laboratory designs. Each motif has symmetric and asymmetric tabs, with drawings, crystal structures and source sequences where available. The original 2T5 and 3T15 crystals are identified as open.

@@ -135,7 +135,7 @@ def add_pre_mr_parser(subparsers):
     bend.add_argument("--anchor-slot", type=int, help="paired drawing slot to hold (default middle pair)")
     bend.add_argument("--out", type=Path, required=True, help="new slice folder with proposed coordinates and physical register")
     phase = actions.add_parser("placed-phases", help="phase the measured working amplitudes with a model already in the crystal")
-    phase.add_argument("--asu-model", required=True, type=Path, help="one placed asymmetric unit in a PDB with its crystal frame")
+    phase.add_argument("--asu-model", required=True, type=Path, help="one placed asymmetric unit in PDB or coordinate mmCIF with its crystal frame")
     phase.add_argument("--observed-mtz", required=True, type=Path, help="merged mean X-ray amplitudes with original Free R flags")
     phase.add_argument("--amplitudes", nargs=2, default=("F", "SIGF"), metavar=("F", "SIGF"))
     phase.add_argument("--free-label", required=True, help="original integer flag column")

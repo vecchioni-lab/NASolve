@@ -131,3 +131,130 @@ def test_unknown_or_incompatible_placement_leaves_no_map(tmp_path, issue):
     model.write_text(raw)
     assert phase(model, observed, tmp_path / "bad") == 2
     assert not (tmp_path / "bad").exists()
+
+
+def cif_model(tmp_path, group="P 1"):
+    pdb, observed = inputs(tmp_path, group)
+    doc = gemmi.read_structure(str(pdb)).make_mmcif_document()
+    return doc, doc.sole_block(), tmp_path / "placed.cif", observed
+
+
+def test_mmcif_uses_written_model_scattering_and_original_work(tmp_path):
+    pdb, observed = inputs(tmp_path)
+    structure = gemmi.read_structure(str(pdb))
+    atom = structure[0][0][0][0]
+    atom.aniso = gemmi.SMat33f(.62, .38, .26, .07, .02, .03)
+    doc = structure.make_mmcif_document()
+    block = doc.sole_block()
+    block.find_values("_atom_site.occupancy")[0] = "0.666666666667"
+    block.find_values("_atom_site.Cartn_x")[0] = "5.000417"
+    model = tmp_path / "partial.cif"
+    doc.write_file(str(model))
+    before = model.read_bytes()
+    out = tmp_path / "work"
+    assert phase(model, observed, out) == 0
+    info = json.loads((out / "phases.json").read_bytes())
+    assert info["model_sha256"] == sha256(before).hexdigest()
+    assert model.read_bytes() == before
+    assert info["work_selection"]["withheld"] == 1
+    mtz = gemmi.read_mtz_file(str(out / "working-phases.mtz"))
+    assert list(map(tuple, mtz.make_miller_array())) == [(1, 0, 0), (0, -1, 0), (0, 0, 1)]
+    assert list(mtz.column_with_label("FWORK").array) == [12, 14, 16]
+    matrix = atom.aniso.as_mat33().tolist()
+    for h, k, l, _, _, amplitude, angle in mtz.array:
+        q = np.array([h / 20, k / 24, l / 30])
+        value = gemmi.Element("P").it92.calculate_sf(q @ q / 4)
+        value *= (2 / 3) * math.exp(-2 * math.pi**2 * q @ matrix @ q)
+        expected = value * cmath.exp(2j * math.pi * q @ [5.000417, 4, 3.75])
+        assert abs(amplitude * cmath.exp(1j * math.radians(angle)) - expected) < 2e-5
+
+
+def test_mmcif_and_pdb_give_identical_coefficients_for_same_scatterers(tmp_path):
+    doc, _, model, observed = cif_model(tmp_path, "P 1 21 1")
+    doc.write_file(str(model))
+    for path in (tmp_path / "position.pdb", model):
+        assert phase(path, observed, tmp_path / path.suffix[1:]) == 0
+    assert (tmp_path / "pdb/working-phases.mtz").read_bytes() == (tmp_path / "cif/working-phases.mtz").read_bytes()
+
+
+@pytest.mark.parametrize("issue", ["second-block", "second-model", "missing-cell", "conflicting-group",
+                                   "wrong-setting", "wrong-symops", "partial-scale", "shifted-scale",
+                                   "missing-occupancy", "missing-b", "bad-occupancy", "partial-aniso",
+                                   "orphan-aniso", "alternate-occupancy", "duplicate-image", "special-site",
+                                   "unwritten-ncs"])
+def test_ambiguous_or_incompatible_mmcif_is_refused(tmp_path, issue):
+    group = "P 1 2 1" if issue in ("special-site", "duplicate-image", "wrong-setting") else "P 1"
+    doc, block, path, observed = cif_model(tmp_path, group)
+    loop = block.find_loop("_atom_site.id").get_loop()
+    row = list(block.find_mmcif_category("_atom_site.")[0])
+    def add_atom(**changes):
+        modified = list(row)
+        for tag, val in changes.items():
+            modified[loop.tags.index("_atom_site." + tag)] = val
+        loop.add_row(modified)
+    if issue == "second-block":
+        doc.add_new_block("second")
+    elif issue == "second-model":
+        add_atom(id="2", pdbx_PDB_model_num="2")
+    elif issue == "missing-cell":
+        block.set_pair("_cell.angle_gamma", "?")
+    elif issue == "conflicting-group":
+        block.set_pair("_space_group.name_H-M_alt", "'P 21 21 21'")
+    elif issue == "wrong-setting":
+        block.set_pair("_symmetry.space_group_name_H-M", "'P 1 1 2'")
+    elif issue == "wrong-symops":
+        block.set_pair("_space_group_symop.operation_xyz", "'-x,y,-z'")
+    elif issue in ("partial-scale", "shifted-scale"):
+        block.set_pair("_atom_sites.fract_transf_vector[1]", "0.1")
+        if issue == "shifted-scale":
+            transform = gemmi.UnitCell(20, 24, 30, 90, 90, 90).frac
+            for i, matrow in enumerate(transform.mat.tolist(), 1):
+                for j, v in enumerate(matrow, 1):
+                    block.set_pair(f"_atom_sites.fract_transf_matrix[{i}][{j}]", str(v))
+            for i in (2, 3):
+                block.set_pair(f"_atom_sites.fract_transf_vector[{i}]", "0")
+    elif issue in ("missing-occupancy", "missing-b", "bad-occupancy"):
+        tag = "B_iso_or_equiv" if issue == "missing-b" else "occupancy"
+        block.find_values("_atom_site." + tag)[0] = "1.7" if issue == "bad-occupancy" else "?"
+    elif issue in ("partial-aniso", "orphan-aniso"):
+        block.set_pair("_atom_site_anisotrop.id", "9" if issue == "orphan-aniso" else "1")
+        axes = [(1, 1)] if issue == "partial-aniso" else [(1, 1), (2, 2), (3, 3), (1, 2), (1, 3), (2, 3)]
+        for i, j in axes:
+            block.set_pair(f"_atom_site_anisotrop.U[{i}][{j}]", "0.3" if i == j else "0")
+    elif issue == "alternate-occupancy":
+        block.find_values("_atom_site.label_alt_id")[0] = "A"
+        add_atom(id="2", label_alt_id="B", Cartn_x="5.125")
+    elif issue == "duplicate-image":
+        add_atom(id="2", auth_asym_id="B", Cartn_x="15", Cartn_z="26.25")
+    elif issue == "special-site":
+        block.find_values("_atom_site.Cartn_x")[0] = "0"
+        block.find_values("_atom_site.Cartn_z")[0] = "0"
+    elif issue == "unwritten-ncs":
+        block.set_pair("_struct_ncs_oper.id", "1")
+        block.set_pair("_struct_ncs_oper.code", "generate")
+        for i in (1, 2, 3):
+            for j in (1, 2, 3):
+                block.set_pair(f"_struct_ncs_oper.matrix[{i}][{j}]", str(int(i == j)))
+            block.set_pair(f"_struct_ncs_oper.vector[{i}]", str(i * 2))
+    doc.write_file(str(path))
+    assert phase(path, observed, tmp_path / "bad") == 2
+    assert not (tmp_path / "bad").exists()
+
+
+def test_mmcif_disorder_uses_both_partial_scatterers(tmp_path):
+    doc, block, path, observed = cif_model(tmp_path)
+    block.find_values("_atom_site.label_alt_id")[0] = "A"
+    block.find_values("_atom_site.occupancy")[0] = "0.25"
+    loop = block.find_loop("_atom_site.id").get_loop()
+    row = list(block.find_mmcif_category("_atom_site.")[0])
+    for tag, value in [("id", "2"), ("label_alt_id", "B"), ("occupancy", "0.75"), ("Cartn_x", "9.0")]:
+        row[loop.tags.index("_atom_site." + tag)] = value
+    loop.add_row(row)
+    doc.write_file(str(path))
+    assert phase(path, observed, tmp_path / "split") == 0
+    mtz = gemmi.read_mtz_file(str(tmp_path / "split/working-phases.mtz"))
+    for h, k, l, _, _, amplitude, angle in mtz.array:
+        q = np.array([h / 20, k / 24, l / 30])
+        f0 = gemmi.Element("P").it92.calculate_sf(q @ q / 4) * math.exp(-25 * (q @ q) / 4)
+        expected = sum(w * cmath.exp(2j * math.pi * q @ [x, 4, 3.75]) for w, x in ((.25, 5), (.75, 9)))
+        assert abs(amplitude * cmath.exp(1j * math.radians(angle)) - f0 * expected) < 2e-5
