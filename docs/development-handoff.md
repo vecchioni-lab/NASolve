@@ -70,11 +70,17 @@ All phosphate enclosures/orders and sugar signs survive, but stacking, sugar and
 new-contact costs remain. Six intact-cap grafts require 7–8 Å and are refused.
 [Exact scope, controls and figures](topostitch-periodic.md#w492--try-local-889-end-accommodation-without-moving-the-triangle).
 
-**Active next decision:** qualify collective/stack-preserving end motion from
-the saved local forces and existing owners, before another 889 trajectory.
-Retain the full periodic context and other interfaces; then compare 899 and the
-qualified symmetric cases. W491's end metrics and complete-network review stay
-the measurement/routing owners. No current native job is running.
+**W493 complete — relative stacks and common-image intake.** Four existing
+stack terms reproduce without changing the original forces; Pine can gather
+the interface and invert the full graph/atom mapping exactly. This is saved-state
+evidence, not a second recovery. [Methods and bounds](topostitch-periodic.md#w493--receive-relative-stacks-and-gather-an-interface-without-moving-it).
+
+**Active next decision (W494):** test a same-source intact cap against the
+original end cores while allowing the adjoining backbone already present in
+the W492 mask. The old cap fit held those attachment frames. Keep the original
+3.78 Å allowance, full periodic neighbour context, all real ends and other
+interfaces; retain refusals. Backbone/connection construction may precede stack
+smoothing. No new native optimization is running or yet chosen.
 
 **Later:** 9Y3B is the mixed blunt/sticky transfer check after these repair
 lessons. Its seven-strand SI source is pinned; the exact interface graph still

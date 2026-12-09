@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- Willow records relative end-stack admission and an exact common-image
+  interface round trip, keeping staged backbone/stack recovery distinct from
+  accepted geometry. No runtime, schema, default or selected model changes.
+
 - Willow records the bounded 889 local end-repair control, preserving intact-cap
   refusals, the last accepted native state and the over-limit request. The
   illustrated handoff distinguishes decluttering from closure and exposes the

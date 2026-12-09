@@ -28359,3 +28359,59 @@ geometry to qualify a collective or explicitly stacked end-motion scope before
 another trial. Preserve the original source limit, whole periodic neighbours,
 all required interfaces and the refused alternative. Do not simply repeat this
 Cartesian trajectory or equate a lower clash count with closure.
+
+
+## W493 — receive relative stacks and gather an interface without moving it
+
+**9 December; saved-coordinate observation only.** W492's local 889 trial had
+two complete image-pair bundles but no extra stacking terms. W392 already
+qualified a pair/stack bundle on a different nine-pair duplex; W403 preserves
+individual rigid base/C1′ cores, not entire stacks. Neither earlier result
+establishes this periodic end's recovery. No earlier native panel is repeated.
+
+The existing NARestraints 1.2.0 mapped-stack formatter supplies exactly four
+relative parallelities: physical strands 1 and 6, sites 1→2 and 2→3. Phenix
+2.2.1-6174 admits them with the existing zero-angle/0.027 convention. These are
+soft relative planes, not fixed Cartesian orientations, rise/twist restraints
+or exact preservation of the initial stack. The four terms' added cost is
+11.04 at the original coordinates and 333.13 at W492's retained coordinates.
+All other native components are unchanged; the complete ordered-gradient
+difference is exactly the added stack contribution within 9×10⁻¹³.
+
+The original 119 bonds, 476 adjoining angles, 357 torsions, seven actual OH ends,
+96-atom mask, 3.78 Å source limit and image-pair recipes remain bound. All static
+definitions excluding the four added planes reproduce the original signature;
+periodic nonbonded context remains active. Three saved coordinate states
+(source, full retained and written retained) pass all 288 added-stack Cartesian
+derivatives at both inherited step sizes, maximum error below 6.1×10⁻⁸.
+There are 164 grouped native checks, four full objective observations and **no
+minimization, new coordinate model, data use or adoption**.
+
+**Common-image construction.** Existing Pine graph relabeling and Cartesian
+image/gradient transport can gather all 431 atoms of physical strand 6 into
+the selected neighbour. Both sticky pairs then have the identity image.
+All 186 declared graph edges (119 covalent, 57 internal pairs, six sticky pairs,
+four stacks) retain their physical geometry; other pair operators transform
+accordingly. The 2,562-atom inverse round trip is within 5×10⁻¹⁴ Å and independent
+Gemmi coordinates agree within 3×10⁻¹⁴ Å. Reciprocal observations are counted
+once, with their inverse operators verified. No end disappears or becomes a
+covalent bond. This qualifies representation arithmetic; an isolated P1 native
+model or unconstrained duplicate ASU variables is not thereby admitted.
+
+**Staged interpretation.** A consistent backbone/connection can precede stack
+smoothing. Stack strain is a measured downstream cost, not a universal veto on
+a constructable intermediate. W492 nevertheless did not close its sticky
+contacts and exceeded its original movement allowance on the next request.
+Its intact-cap fit held both exit frames, although its later native mask allowed
+the adjoining backbone to move. A distinct next construction can fit an intact
+source cap to the original end cores with those attachment frames free, while
+retaining the same source cap, actual ends and complete neighbour checks.
+Do not claim that re-expression alone repairs geometry or that a lower total
+target establishes a connection.
+
+Private evidence: `NASolve:branch-artifacts/willow/w493-local-stack-intake/manifest.json`,
+SHA-256 `f3320727d56a7aa81146efb6530e1fb6af099d1f82cc8cc879935ba492389cc3`. All 73 W492 payloads retain their hashes; source and retained
+molecules remain visible in its existing illustrated handoff. Setup refusals
+(missing SciPy in a separate interpreter and reciprocal-record counting) are
+recorded; neither altered scientific coordinates. No public runtime, schema,
+compatibility or default changed. No full-suite or integration pass is claimed.
