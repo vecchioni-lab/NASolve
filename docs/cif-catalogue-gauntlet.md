@@ -1,6 +1,6 @@
-# DU-like restraint protection and catalogue diagnostic
+# C666 — Source-restraint repair and staged catalogue cohorts
 
-9 December 2026. Q12 catalogue coverage / Q14 error detection. Full-library execution remains held; the first fixed 50-member cohort is now authorized. These are restraint-preparation results, not a OneDep or diffraction-refinement pass.
+9 December 2026. **C666**, reserved with Rowan. Q12 catalogue coverage / Q14 error detection. Full-library execution remains held; the first fixed 50-member cohort is now authorized. These are restraint-preparation results, not a OneDep or diffraction-refinement pass.
 
 ## Follow-up repair checkpoint and staged cohorts
 

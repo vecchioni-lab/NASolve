@@ -10,7 +10,7 @@ Queued 4 December for the FANA paper. Start the mixed FANA/DNA repairs from the 
 
 Measured 3T17 reached both locked crystals through MR, Coot rethreading, protected recutting and matched refinement. In 5LNA, tighter hydrogen-bond distance widths explained most of the A6 O4–F28 N6 opening from 2.02 to 2.40 Å. NARestraints 1.2.0 now defaults to native contacts on eligible pairs. On the six-site W scaffold, ordinary AutoRefine inherited all 50 pair distances, 92 adjoining angles and 57 pair/stack planes. The native default and explicit opt-out gave Rfree 0.2252 and 0.2247. Both left the locked A4 sugar–base angle near 125° against 108.95°. Stronger geometry weighting improved B5 and left A4 at 122.95°. Next carry one chosen pair recipe through checked PostMR with registered crystal-image phosphate links. [Six-site restart and matched models](cif-doctor-completion-queue.md#restarting-the-six-site-pair-restraints). [Measured 3T17 to locked DNA](cif-doctor-completion-queue.md#mutate-the-measured-3t17-parent-to-locked-dna)
 
-## DU-like sugar restraint recovery — cohort 001, 9 December
+## C666 — DU-like restraint recovery and cohort 001, 9 December
 
 The fixed panel now has **19 qualified isolated dictionaries and PDU held (Q06)**;
 six also passed W construction/ReadySet delivery. Generic fixes cover source-only

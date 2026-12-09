@@ -2240,7 +2240,7 @@ only after available evidence and proven usable fallbacks cannot settle it.
 
 ### Q14 — Recover missing challenges and calibrate scientific findings
 
-**9 December DU-like checkpoint:** 19 of the fixed twenty now qualify as isolated
+**C666 — 9 December source-restraint repair/cohort checkpoint:** 19 of the fixed twenty now qualify as isolated
 dictionaries after generic input/recovery fixes; PDU is held under Q06. Six of
 those nineteen passed construction/ReadySet delivery, while linked DU refinement
 remains open. Simon authorized fixed cohorts of fifty with repair/retest and
