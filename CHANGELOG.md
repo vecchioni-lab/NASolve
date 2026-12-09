@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- Willow records the bounded 889 local end-repair control, preserving intact-cap
+  refusals, the last accepted native state and the over-limit request. The
+  illustrated handoff distinguishes decluttering from closure and exposes the
+  missing stacking control; no public runtime, schema or default changes.
+
 - Willow adds a pure relative end-frame observer for signed axial/lateral
   displacement, facing-axis tilt and radial phase, with explicit undefined
   twist and no repair/selection authority. The four-case end library reuses

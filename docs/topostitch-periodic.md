@@ -28285,3 +28285,77 @@ original movement origin and all required interfaces explicit. Observe all
 119 physical links, six crossovers, real ends, phosphate order and packing.
 No universal bend requirement follows from this diagnostic. Later 9Y3B is
 queued after the current repair lessons, not substituted for them.
+
+
+## W492 — try local 889 end accommodation without moving the triangle
+
+**Purpose and method.** Test W491's 889 ends 1/6 (TG/CA) at the exact W488
+`y+1,-x+y,z+1/6` neighbour. Six existing same-source paired-step grafts are
+first fitted by the existing whole-cap rigid owner. Their five contacts close
+to about 2.5–3.0 Å, but named atoms move 6.97–8.09 Å. All exceed the declared
+3.78 Å local allowance, one median paired-sugar step of this source; none is
+admitted. This is a bound on these grafts, not a general repairability result.
+
+A separate control starts from the **unchanged original MR pose**. Existing
+`NativePairRecipe`, `NativeMaskedObjective` and bounded native trial owners
+compose ordinary Phenix geometry with two complete, frozen NARestraints 1.2.0
+canonical image-pair bundles: five distances, eight angles, two planarity and
+two parallelity terms. No native covalent table or exclusion changes, automatic
+secondary structure or added stacking restraints. All 96 atoms of four sticky
+residues and the ten backbone atoms of each adjoining site 3 may move; the other
+2,466 atoms, paired site-3 bases/C1′, crossovers and other interfaces stay exact.
+The original P6₅ ASU retains all 119 physical bonds, 476 adjoining angles,
+357 torsions, seven actual 5′ OH ends and periodic nonbonded neighbours.
+
+One 100-iteration / 300-optimizer-call / 6,000-evaluation / 900-second,
+single-CPU trial uses the same 3.78 Å original-source hard cap and tether width.
+It stops after **19 accepted steps / 21 scored optimizer calls** when a new
+request asks for 3.849 Å. The last accepted state is 3.586 Å away, passes the
+full and written derivative checks and remains an **inspection state from a
+refused trial**, not a successful endpoint or selected model. No restart,
+interpolation, cap increase or diffraction calculation follows.
+
+| Readout | Original | Retained step |
+| --- | ---: | ---: |
+| Five intended sticky contacts / Å | 2.34–6.28 | 2.72–6.33 |
+| Directed external <2.2 Å contacts involving movers | 126 | 18 |
+| Directed external <2.2 Å contacts involving only held atoms | 212 | 212 |
+| All 119 O3′–P links / Å | 1.605–1.611 | 1.547–1.624 |
+| P enclosures / named orders / 378 sugar signs lost | 0 / 0 / 0 | 0 / 0 / 0 |
+
+The nonbonded residual decreases substantially, while ordinary bond, angle and
+planarity costs rise. Five new undirected external short contacts and four
+internal short distances remain; two internal distances are phosphate-neighbour
+contacts rather than independent native clashes. Two adjacent-base contacts are
+1.93/2.01 Å. End-1 inter-base plane mismatch increases 1.7→34.0°, and end-6
+site-2 O5′–C5′ shortens 1.416→1.345 Å. Thus this is **local decluttering without
+sticky closure**, with strain and loss of stacking. A total-target decrease
+does not establish successful repair. The source's other end interfaces remain
+unresolved and unchanged. The native constraints did not include added stacking;
+this distinction is a concrete next receiving question, not a reason to claim
+that broader helix bending is universally necessary.
+
+**Evidence.** Phenix 2.2.1-6174, one entered geometry-only trial; 138 grouped
+preflight checks and all 288 Cartesian variables checked at 10⁻⁴/10⁻⁵ Å at the
+source, full retained state and serialized retained state. Maximum derivative
+error is below 0.00018 against the inherited 0.001 bound. An independent CCTBX
+image readback and existing exact byte/mask audit preserve the original source,
+all held atoms and metadata. Two pre-minimization technical refusals are retained:
+an incorrect source-path rebase, then tuple/list receipt equality. The latter
+had exact serialized scores, coordinates and gradients and was corrected using
+the existing canonical digest, with no numerical-tolerance change.
+
+The actual ChimeraX 1.12 transparent, same-camera exports and editable plot are
+at `ScienceCheckouts:Linden/2026-12-09-889-local-end/index.html`. Offline Chrome
+checks images, five measurement rows, original viewer link and 390-pixel layout.
+The private manifest is `NASolve:branch-artifacts/willow/w492-889-local-end/manifest.json`,
+SHA-256 `899f4923b2e17747b417dfb2e66272efa63abea8f01398c6f749b30094e06e5f`. It retains six graft refusals, the original, full rejected
+request, native trace, last accepted inspection, all chemistry and images.
+No scientific data are committed. No public runtime/schema/default or ordinary
+refinement changed; no full-suite or integration qualification is claimed.
+
+**Next gate.** Use the saved force components and actual local pair/stack
+geometry to qualify a collective or explicitly stacked end-motion scope before
+another trial. Preserve the original source limit, whole periodic neighbours,
+all required interfaces and the refused alternative. Do not simply repeat this
+Cartesian trajectory or equate a lower clash count with closure.

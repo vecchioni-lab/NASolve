@@ -330,7 +330,8 @@
         "W485: Target-sequenced measured arm:14Coot base rebuilds,1265matched atoms,676backbone atoms held. One actual search,4ranks; leading5.23/2.41A crossings but63between-arm clashes and15stretched physical links.28076checks; no adoption.",
         "W486: Nine held-sugar grafts fail a necessary span bound. Actual native default admits334/358 links; private graph-audited6.08A recognition admits358 bonds,1432angles,1074torsions with no extra covalence. Zero optimization.",
         "W487: One full-periodic fixed-base200-iteration cycle closes358 bonds and clears132 screened contacts; written4.448A exceeds declared3.83A allowance. All558 single-molecule sugar signs survive, but3P enclosures and6named orders fail. No adoption.",
-        "W488: Source-bound asymmetric sticky-end and symmetric finite-orbit comparison separates local repair, sampled rigid-cap reach failure and unresolved placement, without bending."
+        "W488: Source-bound asymmetric sticky-end and symmetric finite-orbit comparison separates local repair, sampled rigid-cap reach failure and unresolved placement, without bending.",
+        "W492: Full119-link889 periodic local native receiving and capped decluttering; closure/stacking not accepted."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -339,7 +340,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "First qualify a bounded889 local steric/sticky-end accommodation with119links/six crossovers and all required interfaces retained; distinguish endpoint tilt from the bend/rigid relocation needed to close it. Later compare899 and qualified symmetric cases; preserve older bend evidence.",
+      "next_action": "Review saved889 force components and actual pair/stack geometry against existing collective/stack-preserving motion owners before another bounded trial; retain3.78A original cap and complete periodic context. Then transfer lessons to899 and qualified symmetric cases;9Y3B remains later.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -580,13 +581,14 @@
         "E_3T18_MEASURED_TARGET_DUPLEX",
         "E_3T18_MEASURED_GRAPH_ADMISSION",
         "E_3T18_MEASURED_FIXED_BASE_RECOVERY",
-        "E_UNBENT_MR_END_ALIGNMENT"
+        "E_UNBENT_MR_END_ALIGNMENT",
+        "E_889_LOCAL_END_ACCOMMODATION"
       ],
       "last_audit": {
-        "date": "2026-12-08",
-        "code_commit": "8fdc6133fc92fd625c0bf5ae6946db92bf4ae93b",
+        "date": "2026-12-09",
+        "code_commit": "830ead8b6fb23440366e38decc4631c9af0b2b26",
         "reviewer": "Linden",
-        "scope": "Four-case source/placement readback; no scientific acceptance or milestone completion."
+        "scope": "W492 source-only cap controls and one original-end periodic local native trial"
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -17365,6 +17367,22 @@
           "sha256": "4945cf6753ceaf21a9c48998b678b9f635cf03266148c39be9388f62a5090086"
         }
       ]
+    },
+    "E_889_LOCAL_END_ACCOMMODATION": {
+      "kind": "Bounded original-end geometry control with retained cap refusal",
+      "date": "2026-12-09",
+      "human_update": 492,
+      "code_commit": "830ead8b6fb23440366e38decc4631c9af0b2b26",
+      "reference": "docs/topostitch-periodic.md#w492--try-local-889-end-accommodation-without-moving-the-triangle",
+      "result": "Six grafts exceed3.78A. One96-atom fullP65 native trial retains19acceptedsteps/3.586A before3.849A refusal; moving-contact count126\u219218, longeststicky6.33A.119P enclosures/orders and378hands survive; stacking/sugar/new contacts remain. Exact derivative and written-frame readbacks, transparent figures.",
+      "limitation": "Geometry-only local decluttering, not closure, convergence, diffraction, accepted scaffold or automatic routing. No cap increase/restart. Pair bundles present; added stacking absent.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w492-889-local-end/manifest.json",
+          "sha256": "899f4923b2e17747b417dfb2e66272efa63abea8f01398c6f749b30094e06e5f"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -17941,8 +17959,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 491,
-    "next": 492,
+    "current": 492,
+    "next": 493,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -20698,6 +20716,12 @@
         "title": "Separate end mismatch and complete routing",
         "state": "RECORDED",
         "code_commit": "d394a0cd62ac9241129447808aaf0531382c50a7"
+      },
+      {
+        "number": 492,
+        "title": "Measure local 889 decluttering and retained motion-limit refusal",
+        "state": "RECORDED",
+        "code_commit": "830ead8b6fb23440366e38decc4631c9af0b2b26"
       }
     ]
   },

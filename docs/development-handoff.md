@@ -61,25 +61,25 @@ additional current queues.
 
 ## Next bounded checkpoint
 
-**W491 — end measurements and whole-network review complete.**
-The new pure frame observer separates axial/lateral displacement, axis tilt and
-signed phase. It does not equate tilt with an existing bend or raw phase with a
-repair correction. Existing canonical pair frames, partner enumeration,
-self-image capacity and atom-orbit readers now serve the 24-end library.
-889/899 each have one complete label matching in the declared neighbourhood;
-the symmetric cases retain six and require physical-orbit reduction.
-[Measured library, controls and limits](topostitch-periodic.md#w491--distinguish-end-mismatch-repair-motion-and-complete-routing).
+**W492 — local 889 accommodation measured; no closure adopted.**
+The unchanged original ends can declutter locally: contacts below 2.2 Å involving
+the moving atoms fall 126→18, but the longest intended sticky contact remains
+6.33 Å. A guarded native trial stops after 19 accepted steps; its 3.586 Å retained
+state and 3.849 Å refused request stay separate under the original 3.78 Å limit.
+All phosphate enclosures/orders and sugar signs survive, but stacking, sugar and
+new-contact costs remain. Six intact-cap grafts require 7–8 Å and are refused.
+[Exact scope, controls and figures](topostitch-periodic.md#w492--try-local-889-end-accommodation-without-moving-the-triangle).
 
-**Active next step:** one source-bound 889 local repair feasibility/receiving
-check, preserving all six intended interfaces and actual periodic neighbours.
-Then compare 899's mixed displacements/plane tilts and the qualified symmetric
-controls. No native repair has started at W491. Keep misplaced/ambiguous inputs
-as diagnostic siblings rather than claiming they are solved structures.
+**Active next decision:** qualify collective/stack-preserving end motion from
+the saved local forces and existing owners, before another 889 trajectory.
+Retain the full periodic context and other interfaces; then compare 899 and the
+qualified symmetric cases. W491's end metrics and complete-network review stay
+the measurement/routing owners. No current native job is running.
 
 **Later:** 9Y3B is the mixed blunt/sticky transfer check after these repair
 lessons. Its seven-strand SI source is pinned; the exact interface graph still
-needs independent design tracing. 7R96 remains distinct from 2T8/8DAG; the B12
-space-group/source naming discrepancy is with Rowan for verification.
+needs independent design tracing. 7R96 remains distinct from 2T8/8DAG; Rowan has verified 8DAG as P6₃ from the author/deposit sources; the cubic
+13DG candidate remains separate. Bind the shared source card at the docs review.
 
 **16:00 coordination:** reassess and rebalance the maintained Willow/Pine plans
 with Rowan before the 16:30 checkout. Preserve old milestones as linked
