@@ -61,6 +61,16 @@ additional current queues.
 
 ## Next bounded checkpoint
 
+**W490 — source-only stem/wing audit complete.**
+Rowan's 20-pair stem + 4+4 wing is the longest nonduplicate cut at that crossing;
+the opposite cut allows 19+4+4. The measured neighbour is uniquely identified,
+but the target's one-pair routing change leaves 8.24/6.31 Å gaps. All six input
+bodies retain exact shared-stem scattering and the physical nick. Birch owns
+the frozen searches; Willow opened no new scores or target coordinates.
+[Independent source/image audit](topostitch-periodic.md#w490--audit-a-measured-stem-with-two-short-junction-wings).
+No owned native jobs. Next: assess the actual matched placement before any
+chemical receiving step; do not infer target closure from the donor's bonds.
+
 **W489 — all six ends are inspectable beside their crystal neighbour.**
 The 24-end viewer reuses Rowan/Hazel's rotator with native ChimeraX geometry,
 transparent stills, complete-neighbour overview and exact atom-distance picks.

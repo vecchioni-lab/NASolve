@@ -9,7 +9,7 @@ owns the current code/validation edge, and cited evidence owns scientific claims
 A recut changes representation; a bend changes the physical structure. Neither
 operation authorizes a chemical nick or chemistry change.
 
-**Current update: W489 — Inspect six ends and their crystal neighbours.** Next: W490.
+**Current update: W490 — Audit measured stem and reciprocal wings.** Next: W491.
 
 Use these numbers in human updates. Exact commits remain in the machine ledger;
 earlier history is not renumbered. An update number does not close a scientific gate.
@@ -18,7 +18,6 @@ earlier history is not renumbered. An update number does not close a scientific 
 
 | Update | Work | Record |
 | --- | --- | --- |
-| W480 | Hold the flanks while searching the complementary core | RECORDED |
 | W481 | Separate a local paired-step displacement from a chemical stitch | RECORDED |
 | W482 | Held-terminal interior candidate improves squared work score only | RECORDED |
 | W483 | Fixed-crossing terminal candidate improves both work residuals, all179 enclosures/orders and zero screened contacts retained. Net chord+0.726deg, pair-normal-3.664deg | RECORDED |
@@ -28,6 +27,7 @@ earlier history is not renumbered. An update number does not close a scientific 
 | W487 | Retain fixed-base recovery and its source-cap refusal | RECORDED |
 | W488 | Distinguish end repair from unresolved MR placement | RECORDED |
 | W489 | Inspect six ends and their crystal neighbours | RECORDED |
+| W490 | Audit measured stem and reciprocal wings | RECORDED |
 
 ## Finish lines
 
@@ -155,7 +155,7 @@ Reduce manual end declarations while retaining true nicks, protected junctions, 
 
 Identify which duplex ends should meet and in which image/register, with a no-connection alternative.
 
-**Delivered:** Exact nearby images and factorized one-partner alternatives exist; no physical/global assignment is approved. Periodic fitting now returns IMAGE_IDENTITY_REVIEW_REQUIRED with zero solver calls for selected-coordinate coincidences or occupancy uncertainty; no connection is automatically selected. W47 binds exact forward/reciprocal incidence to fresh selected source/transformed atom audits. Periodic fitting requires one partner in that scope; screw/centering/translation and ambiguity controls pass. Complete molecular/global identity remains open. W177 records newly explicit investigator intent for FT B7 O3-prime to B1 P symmetry continuation. The current directed target-P operator is coordinate-derived -x+y,-x,z, reciprocal to the P-fixed view; C/D crossover remains tentative. No geometry, native angle/exclusion or molecular assignment qualification; D1 terminal intent is unchanged. W178 records investigator confirmation of FT C/D crossover conditional on A21, verified by Hazel in the exact current/PostMR/MR models. Both B7-to-B1 and C/D topology are now declared; residue/image realization remains source-derived and native-unqualified. New v2 intent supersedes prior tentativeness without rewriting historical receipts. W321 combines selected-end atom-orbit evidence and reciprocal incidence across one explicit multi-edge proposal. It detects cross-edge aliases without merging identities or accepting a connection; the no-connection alternative and uncertainty remain explicit. W420 binds a source-declared outer continuation to four paired residues and six exterior boundaries in the reference-guided target orbit; retains the central ring/all-open/three nick-phase hypotheses without chemical adoption. W488: Source-bound asymmetric sticky-end and symmetric finite-orbit comparison separates local repair, sampled rigid-cap reach failure and unresolved placement, without bending. W489: Six selectable physical ends per W488 case, native transparent figures and actual full-neighbour rotatable views; no inference of solved routing.
+**Delivered:** Exact nearby images and factorized one-partner alternatives exist; no physical/global assignment is approved. Periodic fitting now returns IMAGE_IDENTITY_REVIEW_REQUIRED with zero solver calls for selected-coordinate coincidences or occupancy uncertainty; no connection is automatically selected. W47 binds exact forward/reciprocal incidence to fresh selected source/transformed atom audits. Periodic fitting requires one partner in that scope; screw/centering/translation and ambiguity controls pass. Complete molecular/global identity remains open. W177 records newly explicit investigator intent for FT B7 O3-prime to B1 P symmetry continuation. The current directed target-P operator is coordinate-derived -x+y,-x,z, reciprocal to the P-fixed view; C/D crossover remains tentative. No geometry, native angle/exclusion or molecular assignment qualification; D1 terminal intent is unchanged. W178 records investigator confirmation of FT C/D crossover conditional on A21, verified by Hazel in the exact current/PostMR/MR models. Both B7-to-B1 and C/D topology are now declared; residue/image realization remains source-derived and native-unqualified. New v2 intent supersedes prior tentativeness without rewriting historical receipts. W321 combines selected-end atom-orbit evidence and reciprocal incidence across one explicit multi-edge proposal. It detects cross-edge aliases without merging identities or accepting a connection; the no-connection alternative and uncertainty remain explicit. W420 binds a source-declared outer continuation to four paired residues and six exterior boundaries in the reference-guided target orbit; retains the central ring/all-open/three nick-phase hypotheses without chemical adoption. W488: Source-bound asymmetric sticky-end and symmetric finite-orbit comparison separates local repair, sampled rigid-cap reach failure and unresolved placement, without bending. W489: Six selectable physical ends per W488 case, native transparent figures and actual full-neighbour rotatable views; no inference of solved routing. W490: Independently verified nonduplicate measured/drawing stem-wing cuts, donor image and target-register gaps; no new search or chemical acceptance.
 
 **Closure audit:**
 
@@ -164,7 +164,7 @@ Identify which duplex ends should meet and in which image/register, with a no-co
 - Freeze ranked scheme alternatives and an unconnected hypothesis. If a supported first guess fails after matched recovery, test lower-ranked eligible schemes within the declared budget; retain wrong-first, ambiguous and no-solution controls.
 
 **Next action:** Before consuming a proposed scheme, bind its sequence/register, declared strands and exact images, including explicit no-connection and unresolved alternatives. W321 supplies a read-only joint-capacity observation, not automatic choice. Preserve the prior 3LNA annotation-retention finding and close one explicit canonical pairing before broad inference. Curator action and the independent 5LNA return remain open.
-**Evidence:** [E_SOFTWARE](#e_software), [E_IMAGE_AUDIT](#e_image_audit), [E_SINGLE_EDGE_CAPACITY](#e_single_edge_capacity), [E_FT_USER_CONTINUATION_INTENT](#e_ft_user_continuation_intent), [E_FT_CONFIRMED_CROSSOVER_INTENT](#e_ft_confirmed_crossover_intent), [E_PROCESSED_3LNA_V51_OBSERVATION](#e_processed_3lna_v51_observation), [E_EXPLICIT_SCHEME_CAPACITY](#e_explicit_scheme_capacity), [E_PERIODIC_BEND_CONTEXT](#e_periodic_bend_context), [E_3T18_FRAGMENT_OVERLAP](#e_3t18_fragment_overlap), [E_UNBENT_MR_END_ALIGNMENT](#e_unbent_mr_end_alignment), [E_END_NEIGHBOUR_VIEWS](#e_end_neighbour_views).
+**Evidence:** [E_SOFTWARE](#e_software), [E_IMAGE_AUDIT](#e_image_audit), [E_SINGLE_EDGE_CAPACITY](#e_single_edge_capacity), [E_FT_USER_CONTINUATION_INTENT](#e_ft_user_continuation_intent), [E_FT_CONFIRMED_CROSSOVER_INTENT](#e_ft_confirmed_crossover_intent), [E_PROCESSED_3LNA_V51_OBSERVATION](#e_processed_3lna_v51_observation), [E_EXPLICIT_SCHEME_CAPACITY](#e_explicit_scheme_capacity), [E_PERIODIC_BEND_CONTEXT](#e_periodic_bend_context), [E_3T18_FRAGMENT_OVERLAP](#e_3t18_fragment_overlap), [E_UNBENT_MR_END_ALIGNMENT](#e_unbent_mr_end_alignment), [E_END_NEIGHBOUR_VIEWS](#e_end_neighbour_views), [E_MEASURED_STEM_WING_SOURCE](#e_measured_stem_wing_source).
 **Last audit:** 2026-12-08, Linden, [earlier work](https://github.com/vecchioni-lab/NASolve/commit/8fdc6133fc92fd625c0bf5ae6946db92bf4ae93b); Four-case source/placement readback; no scientific acceptance or milestone completion..
 
 <a id="s04"></a>
@@ -3671,6 +3671,13 @@ Two authenticated archived asymmetric searches and two actual four-rank paper-du
 [Evidence contract](topostitch-periodic.md#w489--inspect-each-physical-end-with-its-actual-crystal-neighbour) at [W489](https://github.com/vecchioni-lab/NASolve/commit/38e25324a8a10374648ac7140ee7adeed79b995c).
 24 source-bound end scenes;132936 coordinate checks;48 offline local/whole views, rotation and atom picking checked.
 **Limit:** Symmetric ranks remain diagnostic and routing ambiguous. No new MR, fitting, bend, refinement or adoption.
+
+<a id="e_measured_stem_wing_source"></a>
+### E_MEASURED_STEM_WING_SOURCE — Independent source-only stem/wing and image audit
+
+[Evidence contract](topostitch-periodic.md#w490--audit-a-measured-stem-with-two-short-junction-wings) at [W490](https://github.com/vecchioni-lab/NASolve/commit/34fbe54c457681b4d968b126d701bc41e521e35d).
+63862 checks;154 four-per-side cut intervals;20+4+4 longest chosen stem,19+4+4 opposite. Unique donor image, exact820-atom shared stem and1148-atom matched long/winged bodies.
+**Limit:** Target one-slot reassignment leaves8.236/6.314A gaps. No new MR, target coordinates, reflection or score readback; Birch owns comparison. Full physical G1OH and179links remain distinct from scattering template.
 
 ## Deferred extensions, not hidden blockers
 

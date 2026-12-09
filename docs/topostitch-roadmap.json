@@ -203,7 +203,8 @@
         "W321 combines selected-end atom-orbit evidence and reciprocal incidence across one explicit multi-edge proposal. It detects cross-edge aliases without merging identities or accepting a connection; the no-connection alternative and uncertainty remain explicit.",
         "W420 binds a source-declared outer continuation to four paired residues and six exterior boundaries in the reference-guided target orbit; retains the central ring/all-open/three nick-phase hypotheses without chemical adoption.",
         "W488: Source-bound asymmetric sticky-end and symmetric finite-orbit comparison separates local repair, sampled rigid-cap reach failure and unresolved placement, without bending.",
-        "W489: Six selectable physical ends per W488 case, native transparent figures and actual full-neighbour rotatable views; no inference of solved routing."
+        "W489: Six selectable physical ends per W488 case, native transparent figures and actual full-neighbour rotatable views; no inference of solved routing.",
+        "W490: Independently verified nonduplicate measured/drawing stem-wing cuts, donor image and target-register gaps; no new search or chemical acceptance."
       ],
       "acceptance": [
         "A selected edge has verified physical image identity, sequence/register/orientation and capacity; wrong, ambiguous, self-orbit and impossible cases stay distinct.",
@@ -222,7 +223,8 @@
         "E_PERIODIC_BEND_CONTEXT",
         "E_3T18_FRAGMENT_OVERLAP",
         "E_UNBENT_MR_END_ALIGNMENT",
-        "E_END_NEIGHBOUR_VIEWS"
+        "E_END_NEIGHBOUR_VIEWS",
+        "E_MEASURED_STEM_WING_SOURCE"
       ],
       "last_audit": {
         "date": "2026-12-08",
@@ -17326,6 +17328,22 @@
           "sha256": "e5b8385625916ba17230b009ffde891dbff0d81c377ba869b0fec5c9eca7ea07"
         }
       ]
+    },
+    "E_MEASURED_STEM_WING_SOURCE": {
+      "kind": "Independent source-only stem/wing and image audit",
+      "date": "2026-12-09",
+      "human_update": 490,
+      "code_commit": "34fbe54c457681b4d968b126d701bc41e521e35d",
+      "reference": "docs/topostitch-periodic.md#w490--audit-a-measured-stem-with-two-short-junction-wings",
+      "result": "63862 checks;154 four-per-side cut intervals;20+4+4 longest chosen stem,19+4+4 opposite. Unique donor image, exact820-atom shared stem and1148-atom matched long/winged bodies.",
+      "limitation": "Target one-slot reassignment leaves8.236/6.314A gaps. No new MR, target coordinates, reflection or score readback; Birch owns comparison. Full physical G1OH and179links remain distinct from scattering template.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w490-source-wing-audit/audit-v2.json",
+          "sha256": "ea68150b8edb3edc84c370d164533084a914c84589ef4901ac896e1cac123dad"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -17894,8 +17912,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 489,
-    "next": 490,
+    "current": 490,
+    "next": 491,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -20639,6 +20657,12 @@
         "title": "Inspect six ends and their crystal neighbours",
         "state": "RECORDED",
         "code_commit": "38e25324a8a10374648ac7140ee7adeed79b995c"
+      },
+      {
+        "number": 490,
+        "title": "Audit measured stem and reciprocal wings",
+        "state": "RECORDED",
+        "code_commit": "34fbe54c457681b4d968b126d701bc41e521e35d"
       }
     ]
   },

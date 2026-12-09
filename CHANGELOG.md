@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- Willow independently records the source-only measured stem/wing comparison:
+  distinct contiguous cuts, exact shared stem, unique donor image and the
+  target-register gaps remain explicit before placement or chemical acceptance.
+
 - Willow’s private four-case MR atlas now has six physical end views per case,
   complete named crystal neighbours, transparent figures and an offline
   rotatable atom-distance viewer. Original placements and ambiguities remain.

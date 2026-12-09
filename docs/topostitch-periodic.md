@@ -28126,3 +28126,75 @@ needed; the requested transparent files were successfully exported afterward.
 
 Next: the separate source-only measured 3T17→3T18 stem/wing audit with Rowan.
 No new search is inferred from these views. W487's chemical refusal remains.
+
+
+## W490 — audit a measured stem with two short junction wings
+
+**Question and ownership.** Following W489's end views, Rowan supplied an
+already frozen source-only wing constructor. Willow independently checked its
+inputs and physical interpretation; it did not duplicate construction or open
+the new searches, score readbacks, target 8SJS coordinates, phases or reflections.
+Birch owns the actual matched searches and their interpretation. W484's measured
+and drawing stems already existed; W477's sequential independent-fragment and
+W460's short X controls do not establish this single rigid, measured winged body.
+
+**Prior authority.** W485's target-sequenced 8SJR arm preserves measured shape,
+including the 3.956 Å inherited seam, while the 3T18 drawing owns the 5/18/6
+partner roles. Both sources already carry their distinct limitations. Rowan's
+frozen `birch/2026-12-09-3t18-wings/plan.json` and `inputs-001/receipt.json`
+bind the source neighbour, cuts and actual models. Historical team exposure to
+8SJS remains explicit; this audit does not use that reference.
+
+**Distinct cuts.** A 24-pair stem plus two four-pair wings repeats the ASU
+scattering inventory. Only 29 paired slots exist in the 62-nt repeat; the
+remaining four sites are unpaired. More strictly, contiguous reciprocal-cut
+geometry limits the stem before the nominal mass bound is reached. Independent
+enumeration agrees on all 154 eligible intervals with four pairs on each side.
+
+| Pairs on each side of the wing crossing | Longest stem at the chosen end | Opposite end |
+| ---: | --- | --- |
+| 1 | B9–31, 23 pairs | B3–24, 22 pairs |
+| 2 | B10–31, 22 pairs | B3–23, 21 pairs |
+| 3 | B11–31, 21 pairs | B3–22, 20 pairs |
+| 4 | B12–31, 20 pairs | B3–21, 19 pairs |
+
+The chosen B12–31 stem plus D4–11 wing contains 28 complete pairs / 56 sites,
+expanding to 168 unique physical sites. The opposite 19+4+4 cut covers 162.
+The chosen stem spans 14+6 pairs around its route change; its neighbouring
+wing spans 4+4. The source-only longest-stem rule already distinguishes these
+choices. No new cut or post-score preference is needed to interpret the test.
+
+**Donor image versus target chemistry.** Independent CCTBX arithmetic with a
+complete 1.8 Å first-bond lattice bound admits one image for both actual donor
+connections: `-x+y,-x,z`, zero integer translation. The donor C108→C109 and
+B107→B108 joins are 1.61424 and 1.61412 Å. A wider 1,125-operation/translation
+comparison has a runner-up worst distance of 50.16 Å. The target changes one
+pair's strand role: target C8→C9 inherits donor C108→C110, skipping C109, and
+target G12→G13 inherits donor C109→B108. Their written target gaps are 8.236
+and 6.314 Å. Thus the measured source identifies the neighbouring arm, but
+does not supply a closed target-register junction. The matched drawing wing
+instead has 1.614/1.611 Å joins from its already relaxed construction.
+
+All six bodies keep the archived 820-atom stem coordinates, occupancies and B
+values exactly. Both 1,148-atom long/winged bodies have the same canonical
+scattering signature and physical orbit coverage; drawing and measured inputs
+have matching target bases. Native chemical preparation remains a separate
+gate. Written G19 represents G19/G37/G1; its template phosphate cannot become
+a physical phosphate at the real G1 5′ OH. The complete seven-strand graph has
+179 links and no G54→G1 bond. Artificial fragment cuts create no new real nick.
+
+**Evidence and limits.** 63,862 source-only checks cover source hashes, all
+complete pairs, unique site orbits, actual measured image coordinates, exact
+shared stem/scattering, drawing wing coordinates, true ends and the 179-edge
+graph. No MR, native optimization, work/Free assessment, public runtime or
+schema change. The independent report is
+`NASolve:branch-artifacts/willow/w490-source-wing-audit/audit-v2.json`, SHA-256
+`ea68150b8edb3edc84c370d164533084a914c84589ef4901ac896e1cac123dad`. The initial `audit.json` remains; v2 explicitly restricts donor
+coordinate correspondence to the measured model and independently verifies
+the drawing wing against its own closed source. All reported measurements
+are unchanged. Private models remain owned by Birch and excluded from Git.
+
+**Next decision.** Birch can compare its already fixed shapes and cuts using
+the same observations. A wing-assisted placement still requires full target
+image/connection and packing checks; donor image uniqueness is not proof of
+target closure. Willow's W487 receiving limitation remains separate.
