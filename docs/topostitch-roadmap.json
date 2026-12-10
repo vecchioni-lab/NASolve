@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "topostitch-development-roadmap",
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
   "audited_code_commit": "fb4dc9814a480748c98b50ad75232962e374db24",
@@ -624,14 +624,16 @@
         "E_DONOR_P1_NATIVE_ADMISSION",
         "E_DONOR_SEAM_FIXED_BASE_RECOVERY",
         "E_LITERAL_TARGET_X_SEARCH",
-        "E_TARGET_PAIRED_ENDS"
+        "E_TARGET_PAIRED_ENDS",
+        "E_TARGET_COMBINED_CONTEXT",
+        "E_TARGET_COMBINED_NATIVE"
       ],
       "last_audit": {
-        "date": "2026-12-09",
-        "code_commit": "2f4a097e75d14334bcce749f65c12349dbeda339",
-        "human_update": 509,
-        "reviewer": "Linden; coordinated with Rowan",
-        "scope": "Method/automatic receiving audit after W507 and preserving documentation reconciliation; acceptance unchanged"
+        "date": "2026-12-10",
+        "code_commit": "007278e2595474056f140700f39aa88deb6128a6",
+        "human_update": 524,
+        "reviewer": "Linden; independent composition/reach audit by Hazel",
+        "scope": "Exact two-molecule composition and one source-bound geometry-only receiving cycle. Cap refusal and held/mobile residuals retained; no scientific gate closed."
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -881,7 +883,7 @@
         "For advertised explicit sticky-end enforcement modes, qualify exact-image contact geometry and native/additive coverage; independently validate any plane-only mismatch recipe without inventing canonical H-bonds, stacking or covalent closure.",
         "Follow the S04 refinement_handoff_plan: temporary strained pairing/backbone geometry can be a usable construction result. Check technical entry and preserve the imposed bend with explicit anchors, then assess geometry and diffraction after a bounded existing NASolve/Phenix recovery. No guaranteed rescue, silent scientific promotion or weakening of hard source/chemistry guards."
       ],
-      "next_action": "Receive the immutable paired-end preparation through existing native owners only after graph/term, variable-count and derivative/evaluation/runtime budgeting. Preserve the original seed or last fully verified accepted checkpoint on interruption, and retain W521 size refusal/W522 timeout. Qualify ordinary REVIEW and matched diffraction separately; no silent cap, mask or derivative-policy change.",
+      "next_action": "Preserve W524 over-cap return and W523 seed separately. Before another native call, account for held broken-link families, fixed end-base contacts and six mobile invalid phosphate enclosures using exact mask/graph and independently grounded chemistry; do not repeat the same mask or silently enlarge its2Acleanup budget. In parallel qualify the thin prepare\u2192inspect paired-template receiver on saved899/3T18 controls. Diffraction and ordinary REVIEW remain separate.",
       "evidence": [
         "E_NATIVE_8D93",
         "E_TIGHTER_NATIVE",
@@ -1078,14 +1080,16 @@
         "E_DONOR_P1_NATIVE_ADMISSION",
         "E_DONOR_SEAM_FIXED_BASE_RECOVERY",
         "E_TARGET_END_RECEIVER",
-        "E_TARGET_END_SINGLE"
+        "E_TARGET_END_SINGLE",
+        "E_TARGET_COMBINED_CONTEXT",
+        "E_TARGET_COMBINED_NATIVE"
       ],
       "last_audit": {
-        "date": "2026-12-09",
-        "code_commit": "2f4a097e75d14334bcce749f65c12349dbeda339",
-        "human_update": 509,
-        "reviewer": "Linden; coordinated with Rowan",
-        "scope": "Method/automatic receiving audit after W507 and preserving documentation reconciliation; acceptance unchanged"
+        "date": "2026-12-10",
+        "code_commit": "007278e2595474056f140700f39aa88deb6128a6",
+        "human_update": 524,
+        "reviewer": "Linden; independent composition/reach audit by Hazel",
+        "scope": "Exact two-molecule composition and one source-bound geometry-only receiving cycle. Cap refusal and held/mobile residuals retained; no scientific gate closed."
       }
     },
     {
@@ -17921,6 +17925,38 @@
           "sha256": "fc42683991d63ce859c1269e7c5f82de7522f316958a2de374e1257237720af9"
         }
       ]
+    },
+    "E_TARGET_COMBINED_CONTEXT": {
+      "kind": "Compose the target middle and six paired ends",
+      "date": "2026-12-10",
+      "human_update": 523,
+      "code_commit": "007278e2595474056f140700f39aa88deb6128a6",
+      "reference": "docs/topostitch-periodic.md#w523--compose-the-target-middle-and-six-paired-ends",
+      "result": "Independent replay verifies disjoint3930middle/948end atom changes,2706held records, exact crossovers and14physicalOH ends.",
+      "limitation": "Geometry-only composition; native chemistry and held end packing require independent review.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w523-combined-target-context/manifest.json",
+          "sha256": "3164e9d74cf68d236b47009275999c481818b4d146e4699c764f205e2878f9da"
+        }
+      ]
+    },
+    "E_TARGET_COMBINED_NATIVE": {
+      "kind": "Receive the combined target in native geometry",
+      "date": "2026-12-10",
+      "human_update": 524,
+      "code_commit": "007278e2595474056f140700f39aa88deb6128a6",
+      "reference": "docs/topostitch-periodic.md#w524--receive-the-combined-target-in-native-geometry",
+      "result": "One100iteration native cycle admits358physical links and1732canonical terms; middle seams close to1.607\u20131.608A. Poutside42\u21926 and screened contacts361/10\u21926/0.",
+      "limitation": "24atoms exceed2Acleanup(max2.531);24long held links,6mobile invalid phosphate enclosures and held end-base overlaps remain. No interpolation/adoption/diffraction.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w524-combined-native-geometry/manifest.json",
+          "sha256": "d46683e373524d2dae185e77ed8fc1d5741472773a7b75b4580221349b4629e2"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -18498,8 +18534,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 522,
-    "next": 523,
+    "current": 524,
+    "next": 525,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -21441,6 +21477,18 @@
         "title": "Test one target sticky interface",
         "state": "RECORDED",
         "code_commit": "59aea7d2445c2cccde22927163d7d8bb593ce339"
+      },
+      {
+        "number": 523,
+        "title": "Compose the target middle and six paired ends",
+        "state": "RECORDED",
+        "code_commit": "007278e2595474056f140700f39aa88deb6128a6"
+      },
+      {
+        "number": 524,
+        "title": "Receive the combined target in native geometry",
+        "state": "RECORDED",
+        "code_commit": "007278e2595474056f140700f39aa88deb6128a6"
       }
     ]
   },

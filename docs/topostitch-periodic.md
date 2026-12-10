@@ -30018,3 +30018,109 @@ records, scenes and native outputs remain deliberately excluded from Git.
 The exact commands above identify the tested historical environment; artifact
 operation uses the declared NASolve anchors and pinned hashes. Full relocation
 of this private experiment has not been qualified.
+
+
+## W523 — compose the target middle and six paired ends
+
+**10 December 2026.** With Rowan holding scientific work at Simon's request,
+Linden receives the exact Hazel endpoint-operator bridge and W520 end construction.
+Four controls retain the original, middle-only, ends-only and combined P1 models.
+The combined source is `144865db8d5d82ee356eb3ff226754bade982f1ac85d1e6b63b8109239cdb4a5`.
+No fit, interpolation, molecular averaging or new coordinate proposal is used.
+
+All 7,584 atom identities, chemistry/B/Q and the exact W519 image mappings survive.
+Middle changes 3,930 atoms, ends 948; the sets are disjoint and 2,706 records are
+held. All twelve physical crossover endpoint records, fourteen 5′OH inventories
+and G54/G1 plus N54/N1 nicks are preserved. Hazel independently replays these
+claims. Her earlier frozen-piecewise negative control is not the middle bridge.
+
+| State | All 358 backbone lengths, Å | P outside enclosure | Internal / translated short-contact screen |
+| --- | --- | --- | --- |
+| Original | 0.711–9.055 | 68 | 508 / 160 |
+| Middle only | 0.655–3.793 | 30 | 304 / 160 |
+| Ends only | 0.711–9.055 | 80 | 565 / 10 |
+| Combined | 0.655–4.216 | 42 | 361 / 10 |
+
+All thirty combined sticky contacts are 2.792–2.893 Å. These screens are not
+MolProbity or acceptance thresholds; translated contacts count both directions.
+Hazel identifies end-base contacts just above the 2.2 Å reporting cutoff:
+short-strand3 N4→4 O6 is 2.207–2.209 Å, unchanged by middle composition. A fixed-base
+cleanup cannot resolve these contacts. Six middle19→20 C3′/C5′ spans exceed the
+frozen reference four-bond contour by approximately0.253 Å; the corresponding
+anchors are inside the proposed mobile middle, not a universal reach failure.
+
+Private source/controls: `NASolve:branch-artifacts/willow/w523-combined-target-context/`.
+Independent checks: `NASolve:branch-artifacts/Alder/2026-12-10_w523-independent-audit/`.
+The experiment has no reflection/deposited-coordinate input and no native minimization.
+
+## W524 — receive the combined target in native geometry
+
+**One completed geometry-only Phenix 2.2.1-6174 cycle, 109.9 seconds, one CPU.**
+Reuse Rowan's exact full-P1 covalent/1,732-term canonical verifier and the native
+geometry minimizer, with the existing corrected parallelity kernel. This is a
+separately declared receiving experiment, not a retry or weakening of W522's
+exhaustive atomic-driver policy. Eight directional derivatives at 10⁻⁴/10⁻⁵ Å
+agree within the predeclared10⁻³ absolute bound (largest2.73×10⁻⁴).
+
+All358 real bonds,1432 adjoining angles,1074 adjoining torsions,1732 canonical
+pair/stack requests and actual periodic neighbours are checked before and after.
+The mask releases3930 middle atoms and732 end sugar/backbone atoms; all end base
+heavy atoms stay fixed. Middle base/sugar positions may accommodate under the
+canonical terms. This explicitly releases240 formerly composition-held atoms;
+all2922 native-held atoms remain byte-exact. No new physical bond crosses a nick.
+
+Budget: one100-iteration cycle,600seconds,2Å displacement from the combined seed.
+The end construction retains its original14.4Å envelope; total displacement from
+the original parent is also recorded. The earlier middle construction had no
+independent absolute source cap. These caps are endpoint screens, not constraints
+during native optimization. Raw and rounded outputs are both checked. No restart,
+interpolation, shared runtime patch, diffraction or original Free observations.
+
+**Observed return:** six middle19→20 joins close to1.607–1.608Å, while C3′/C5′
+spans reduce6.300–6.301→4.957–4.959Å. Their sugar anchors move0.652–0.819Å;
+Hazel independently verifies the former reach deficit is resolved. All274 links
+touching mobile atoms span1.591–1.653Å. P outside enclosure falls42→6; contact
+screen361/10→6/0. All1116 sugar signs,12 crossover endpoints and14OH ends remain.
+Sticky geometry is identical because its bases are held. Native target falls
+2,098,533→536,837; a lower target is not chemical acceptance.
+
+**Refusal and limitations:**24 atoms exceed2Å (maximum2.531Å, short-strand3 O3′
+family). The original end envelope passes. Keep the written return
+`0889b9d598dbea616ff9f65f4f5137c250e0e97cb75fa6e735037465b2d9b15c`
+as `RETURNED_CAP_REFUSAL`, not an accepted replacement. All24 remaining long
+links2.725–3.793Å lie in held short9→10→11 or long5→6→7 intervals. Six mobile
+G/N3→4,21→22,39→40 phosphates remain outside their four oxygens despite1.61Å
+bond lengths and generate the six remaining screened O3′/OP2 contacts. Named
+phosphate-order changes and all attachments/angles are retained in readback.json.
+Held end-base overlaps near2.21Å are separate from those six sub2.2Å contacts.
+
+Independent exact-reference flank bounds indicate short10→11 needs at least
+0.174Å motion of one C3′/C5′ anchor at those exact bond lengths; this does not
+prove base/C1′ release is necessary. The other held-link families and boundary
+constraints need joint graph review before proposing a different mask.
+
+Private source, PHIL, native log/graph, full-precision and written results,
+refusal, methods and rotatable three-region comparison:
+`NASolve:branch-artifacts/willow/w524-combined-native-geometry/`.
+Hazel's independent return and flank audits are in
+`NASolve:branch-artifacts/Alder/2026-12-10_w524-return-audit/` and
+`2026-12-10_w524-flank-bounds/`. No private models/data are committed.
+
+The report reuses Rowan/Hazel's rotator and actual ChimeraX1.12 atom/bond/ring
+extraction. Offline Chrome checks all27 region/state/layer combinations, drag/
+reset and390px layout. Same frame/camera per region; whole view distinguishes
+outer strands from centreG, and the sticky view uses the actual translated A–K
+partner. No invented nick bond or retrospective alignment is displayed.
+
+S04/S05 remain partial. Next: inspect held/mobile residuals and qualify the thin
+paired-template prepare→inspect contract with saved899/3T18 controls. Neither
+another identical cycle nor silent cap/weight expansion follows. S06 diffraction
+and S07 unselected ordinary review remain separate. Public changes are docs and
+roadmap only; no runtime/schema/compatibility change or migration.
+
+W523/W524 validation: `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src
+/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/bin/python
+-m pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py`: **8 passed**
+(0.13 s); roadmap generation and `git diff --check` passed. Focused docs checks
+only; prior full-suite revision unchanged. Private native execution and browser
+checks are described above, not substituted for an unfiltered suite.

@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- Record exact target middle/end composition and one bounded full-cell native
+  geometry cycle, including the over-cap return, independent reach checks and
+  unresolved held/mobile chemistry. Update the rotatable science handoff and
+  preparation contract; no public runtime or schema change.
+
 - Document which paired-end steps are deterministic machinery versus investigator
   choices, the exact pair-frame transport recipe, and the smallest generic
   preparation receiver with saved-control acceptance checks. Documentation only;

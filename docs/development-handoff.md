@@ -48,12 +48,28 @@ retry is started. [Receiver](topostitch-periodic.md#w521--qualify-the-full-targe
 
 The [automation attribution and exact pair-frame recipe](topostitch.md#which-parts-were-automatic-and-which-were-investigator-choices) now distinguish deterministic machinery, investigator choices and the smallest generic preparation receiver. No new experiment is needed to recover the construction method.
 
-Next receiving decision: budget a verified full-cell derivative/cleanup call,
-or qualify a smaller faithful local receiver. Preserve both source envelopes,
-all physical neighbours and the unchanged parent. Hazel's middle mask is
-provably disjoint (3,930 expanded atoms versus 198 end movers); Rowan owns any
-combined native geometry and diffraction. Composition must use the exact W519
-per-row transformations, never ASU averaging. All owned jobs are parked.
+W523 composes Hazel's middle and all six paired ends in the exact two-layer
+P1 frame: 3,930 middle atoms + 948 end atoms, disjoint; 2,706 records held.
+Hazel independently verifies the images, all crossovers and both centre nicks.
+
+W524 then uses the existing full native geometry engine with 1,732 canonical
+pair/stack terms. One 100-iteration cycle closes the six middle seams to
+1.607–1.608 Å; the 274 links touching mobile atoms span 1.591–1.653 Å.
+Phosphorus outside enclosure falls 42→6, internal/translated short-contact
+screen counts 361/10→6/0. Sticky bases stay fixed. The return is **over-cap**:
+24 atoms exceed the separately declared 2 Å cleanup allowance (maximum 2.531 Å).
+No interpolation or adoption. Twenty-four long bonds remain wholly held; six
+mobile phosphate enclosures and held end-base contacts near 2.21 Å remain
+unacceptable/unresolved. [Composition](topostitch-periodic.md#w523--compose-the-target-middle-and-six-paired-ends) ·
+[Native result](topostitch-periodic.md#w524--receive-the-combined-target-in-native-geometry).
+
+Next receiving decision: diagnose those distinct held and mobile residuals
+before another trajectory. Generalize preparation separately using the saved
+899 and 3T18 input contracts; neither six-pair examples nor arithmetic replay
+qualify self-image routing, arbitrary chemistry or automatic adoption.
+Simon temporarily assigned Linden combined receiving while Rowan holds work;
+Hazel owns independent geometry/method checks. Native jobs are parked at W524.
+Diffraction remains separate and no Free observations were used.
 
 Earlier donor W513–517, literal target-X W518 and 899 W507 are immutable
 controls, with distinct sequences, nicks and receiving scopes. Their records

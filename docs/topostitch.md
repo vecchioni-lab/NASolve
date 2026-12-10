@@ -42,8 +42,7 @@ and keep the modified/metal controls in their owning queues.
 ![Current end-repair path](figures/willow-pine-timeline.svg)
 
 The figure follows the scientific handoff rather than elapsed development time.
-W519–522 add a target 3T18 network and paired construction to S03/S04, with a
-measured S05 receiving limit; they do not advance the diffraction/adoption gates.
+W519–524 add a target 3T18 network, paired construction and exact middle/end composition. One full native geometry cycle repairs the mobile middle seams, but its over-cap return, held broken links and residual phosphate/end packing remain explicit. S05 is partial; diffraction/adoption gates are unchanged.
 The prior timeline remains in the recorded Git history. Evidence at each stage
 does not close the downstream acceptance gate.
 
