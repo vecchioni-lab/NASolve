@@ -266,9 +266,84 @@ def plan_editable_windows(discovery_report: dict, *, max_base_pairs: int,
     return {'schema_version': 1, 'kind': 'topostitch-editable-window-proposals',
             'discovery_sha256': sha256(json.dumps(discovery_report, sort_keys=True, separators=(',', ':')).encode()).hexdigest(),
             'max_base_pairs': max_base_pairs, 'fixed_anchor_pairs': fixed_anchor_pairs,
-            'ends': records, 'selected_window': None, 'runtime_authority': False,
+            'ends': records,
+            'planning_status': ('WINDOWS_FOR_REVIEW' if any(r['windows'] for r in records) else
+                                'DUPLEX_PARTNERS_UNSPECIFIED' if not values['duplex_pairs']
+                                and not values['pairing_inventory_complete'] else 'NO_EDITABLE_WINDOWS'),
+            'selected_window': None, 'runtime_authority': False,
             'geometry_feasibility_evaluated': False, 'combined_overlap_checked': False,
             'changes': [], 'limitations': [
                 'Logical movement scope only; source coordinate mapping still required',
                 'No closure, strain, packing, density or periodic realization qualification',
                 'Multiple selected windows require a shared atom/anchor conflict check']}
+
+
+@dataclass(frozen=True)
+class InteriorPairWindow:
+    """An immutable logical interval, not permission to move its coordinates.
+
+    Each flank contains ``fixed_anchor_pairs`` pairs. The preview owner must
+    still bind the source, registration, profile weights and movement limits.
+    """
+    ordered_pairs: tuple[tuple[str, str], ...]
+    fixed_anchor_pairs: int
+
+    @property
+    def movable_pairs(self):
+        return self.ordered_pairs[self.fixed_anchor_pairs:-self.fixed_anchor_pairs]
+
+    @property
+    def fixed_pairs(self):
+        return self.ordered_pairs[:self.fixed_anchor_pairs]+self.ordered_pairs[-self.fixed_anchor_pairs:]
+
+
+def enumerate_interior_pair_windows(discovery_report: dict, *, base_pair_count: int,
+                                    fixed_anchor_pairs: int = 1) -> tuple[InteriorPairWindow, ...]:
+    """Enumerate fixed-width intervals inside declared antiparallel routes.
+
+    Unlike terminal expansion, this needs no chemical-end assignment: unknown
+    outer boundaries can coexist with an explicitly paired interior. It never
+    crosses a route break, missing pair, protected site or declared free site,
+    including at a fixed flank. Pair order follows the declared 5'→3' routes,
+    not residue numbers. Reversed descriptions of one window are returned once.
+
+    Replay the existing discovery owner before using any of its inputs. Return
+    immutable logical plans only; schema-3 preview admission remains responsible
+    for source identity, canonical geometry, weights, bounds and actual motion.
+    No window is selected, no pairing or physical connection is inferred, and
+    overlapping windows are alternatives rather than simultaneous movements.
+    """
+    if (type(base_pair_count) is not int or type(fixed_anchor_pairs) is not int
+            or fixed_anchor_pairs < 1 or base_pair_count <= 2*fixed_anchor_pairs):
+        raise ValueError('Interior windows require two positive fixed flanks and at least one movable pair')
+    # This owner already authenticates the entire discovery report, including
+    # the earlier schema-1 form without an optional free-site extension.
+    plan_editable_windows(discovery_report, max_base_pairs=base_pair_count,
+                          fixed_anchor_pairs=fixed_anchor_pairs)
+    values=discovery_report['inputs']
+    owner={}
+    for route in values['strands']:
+        sites=tuple(route['sites'])
+        owner.update({site:(sites,i) for i,site in enumerate(sites)})
+    partners={a:b for pair in values['duplex_pairs'] for a,b in (pair,pair[::-1])}
+    excluded=set(values['protected_sites']) | set(values.get('do_not_connect_sites',()))
+    found=set()
+    for pair in values['duplex_pairs']:
+        for a,b in (pair,pair[::-1]):
+            selected=[];used=set()
+            while len(selected)<base_pair_count:
+                if a in excluded or b in excluded or a in used or b in used:
+                    break
+                if partners.get(a)!=b:
+                    break
+                selected.append((a,b));used.update((a,b))
+                if len(selected)==base_pair_count:
+                    forward=tuple(selected)
+                    reverse=tuple((right,left) for left,right in reversed(selected))
+                    found.add(min(forward,reverse))
+                    break
+                left,i=owner[a];right,j=owner[b]
+                if i+1>=len(left) or j==0:
+                    break
+                a,b=left[i+1],right[j-1]
+    return tuple(InteriorPairWindow(pairs,fixed_anchor_pairs) for pairs in sorted(found))

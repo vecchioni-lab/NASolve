@@ -1,16 +1,12 @@
 # NASolve documentation map
 
-Updated **2026-11-28**. Use the subsystem contract for actual behavior, the
-[development handoff](development-handoff.md) for the current implementation and
-validation edge, and linked evidence for exact scientific claims. Historical
-milestone statements preserve their original scope; they are not a second queue.
+Updated **10 December 2026** for the joint development rehearsal. Start with the
+[user guide](../README.md) for a first solve, the
+[current behavior JSON](current-behavior.json) for command contracts and the
+[development handoff](development-handoff.md) for the current validation edge.
+The subsystem guides hold the supported scopes and methods.
 
-Start with the [user guide](../README.md) for a first solve or the
-[current behavior JSON](current-behavior.json) for the installed commands,
-their inputs and which operations change a model. Use the chemistry table
-to check support for a particular modification. [Chemistry capability table](cif-doctor.md#current-capability-boundary).
-
-## What's current?
+## Model preparation and refinement
 
 - **PreMR setup on Birch.** Prepare and inspect Phaser placements from a whole AlphaFold return, a drawing-assigned arm from that return, a resequenced neighbour, or individual duplexes. Inspect a finite repeat as the physical molecule or carry a chosen whole-model rank into ordinary refinement with the original test set. The shared PreMR commands rethread physical strands when a crossover moves one base and measure each proposed register in a returned checkpoint. [Resequencing a moved crossover](pre-mr-models.md#resequence-a-moved-crossover) · [Choosing the model and search parts](pre-mr-models.md) · [Using an intact duplex or protected crossover in ordinary AutoMR](pre-mr-models.md#use-a-duplex-or-a-protected-crossover-slice-in-ordinary-automr) · [Exporting the physical strands](pre-mr-models.md#inspect-one-placed-repeat-as-a-physical-molecule).
 
@@ -63,9 +59,46 @@ to check support for a particular modification. [Chemistry capability table](cif
   blind AlphaFold prerequisites, Scout/Topo and the metal GUI retain their separate
   scopes and do not enlarge this chemistry checkpoint.
 
-For a scientific or numerical claim, follow the [CIF Doctor evidence ledger](cif-linked-native-registration-evidence.json)
-or the named subsystem receipt. The [human overview](cif-doctor-human-overview.md)
-is an explanation, not an independent status ledger.
+## Current end-repair library
+
+The [paired-end method](topostitch.md#paired-end-construction-with-restored-nicks) covers construction, restored nicks and the proposed general preparation route.
+
+| Control | What the evidence establishes | What remains |
+| --- | --- | --- |
+| 889 | A paired sticky cap survives bounded native cleanup; a finite sugar/attachment step improves local chemistry while preserving fixed-scale work agreement. | Residual sugar strain and held contacts; ordinary matched refinement and general receiving. |
+| 899 | Original-end control and new connected-template/reopened-native comparison retain both real nicks; final contacts 2.71–2.87 Å. | Separate remaining local strain, eventual diffraction, and an unqualified native ligate/refine/reopen route. |
+| 2T7 → 7R96 | Source-defined end views and frame mismatch on a partial duplex placement. | Physical partner/register qualification before a large bend. |
+| 2T3 → 7SPL | The shared source card resolves the apparent sequence discrepancy; original partial MR and image ambiguity remain. | A declared collective-rise/declutter construction with full physical coverage. |
+
+The [end/frame report](topostitch-periodic.md#w491--distinguish-end-mismatch-repair-motion-and-complete-routing),
+[889 work comparison](topostitch-periodic.md#w503--check-the-local-end-repair-against-one-frozen-working-scale)
+and [899 receiving comparison](topostitch-periodic.md#w504--test-both-899-end-attachments-and-their-held-neighbours)
+and [flexible return](topostitch-periodic.md#w505--allow-the-original-899-ends-to-accommodate-with-the-arms-held)
+and [restored-nick construction](topostitch-periodic.md#w507--construct-a-paired-end-and-relax-the-restored-nicks)
+bind their exact models and private illustrated checkouts. Earlier controls and refusals
+stay in the evidence ledger, not in a second current queue.
+
+## Mechanics and integration
+
+- **Observe and route:** registered physical ends, exact images, full required-end
+  matching and explicit no-connection alternatives. A self image may be a partner;
+  duplicated labels do not establish additional physical capacity.
+- **Construct and recover:** bounded paired-frame motion is distinct from local
+  Phenix chemical recovery. Both retain source limits, all connections and neighbours.
+  A strained but consistent construction can be a useful refinement input.
+- **Assess and review:** bind the actual scored coordinates, working data and scale;
+  compare matched ordinary siblings with original Free membership. Scientific
+  adoption and a general unattended repair remain open.
+- **Pine representation:** exact common-image gathering/recutting can clarify an
+  interface. It cannot move atoms physically, create a nick or repair a gap.
+  Installed cut inspection and saved review exist; persistent edit/adopt/refine
+  integration remains a separate gate.
+
+![Current Willow/Pine path](figures/willow-pine-timeline.svg)
+
+The [periodic guide and immutable milestone ledger](topostitch-periodic.md),
+[preview/API contracts](topostitch-preview.md) and [roadmap evidence](topostitch-roadmap.json)
+retain implementation details. Historical dated “Next” paragraphs are not live instructions.
 
 ## User and contributor reading
 
@@ -103,9 +136,12 @@ is an explanation, not an independent status ledger.
 | Fresh synthetic DNA challenge | [Human overview, recipe, shuttle and evidence limits](synthetic-dna-mechanics-test.md) |
 | Other-family model selection and proposed providers | [Campaign model roadmap](campaign-model-roadmap.md), [model compatibility facts](model-compatibility-facts.md) |
 | Operational Scout and eventual ASU/Topo surgery | [Construct registration](construct-registration.md), [registration intent](construct-registration-intent.json), [Scout/Topo live checks](construct-registration-live-checks.md) |
-| Future GUI | [GUI contract](gui.md), [GUI live checks](gui-live-checks.md) |
-| Metal-coordination builder | [Design used by this Cedar checkout](metal-restraint-builder.md), [development intent](metal-restraint-builder-intent.json). Alder implements separate recipe and inspection entry points. Combined protected-site refinement and integration have their own acceptance gates. |
+| TopoStitch recut and connection repair | [Audited completion roadmap](topostitch-roadmap.md), [design contract](topostitch.md), [development intent](topostitch-intent.json) — [candidate screen](topostitch-backend.md) and [coordinate adapter](topostitch-coordinates.md), [periodic inspector, saved proposals and read-only representative views](topostitch-periodic.md) and [explicit bend previews and offline comparison](topostitch-preview.md); campaign inference, scheme transfer and repair remain planned |
+| Future GUI and shared dynamic inspection | [GUI contract](gui.md), [shared 3D inspector](architecture.md#shared-in-app-modeldensity-inspector), [GUI live checks](gui-live-checks.md) |
+| Metal-coordination design and intent (check Alder for implementation) | [Metal restraint builder](metal-restraint-builder.md), [development intent](metal-restraint-builder-intent.json) — branch-local design reference |
 
+Implementation-intent JSON is **not** runtime registration authority. Check each subsystem’s audited status and owning branch before treating a design
+as implemented or a diagnostic as production qualification.
 The release guide lists commands available on main. The implementation blueprints
 and experiment ledgers record design decisions and observations. Willow's additional
 recut tools and Alder's metal-site tools have their own branch guides. The

@@ -1,0 +1,1940 @@
+{
+  "schema_version": 1,
+  "kind": "topostitch-development-intent",
+  "date": "2026-11-26",
+  "status": "BOUNDED_PLACEMENT_PROPOSALS_IMPLEMENTED",
+  "runtime_authority": false,
+  "contract": "docs/topostitch.md",
+  "branch": "willow",
+  "base_branch": "pine",
+  "base_commit": "d7913dd",
+  "tool_name": "TopoStitch",
+  "earlier_discussion_spelling": "TopoStich",
+  "supersedes_tentative_repair_names": [
+    "Topo Surgeon",
+    "Topo Doctor"
+  ],
+  "separate_tool": "TopoTrace",
+  "ai_runtime_required": false,
+  "operations": [
+    "infer connection",
+    "realize periodic scheme",
+    "recut representation",
+    "bend existing model",
+    "bounded local reconstruction"
+  ],
+  "separate_authority_required": [
+    "change covalent topology or terminal chemistry",
+    "junction hinge",
+    "provisional checkpoint selection",
+    "global recipe promotion"
+  ],
+  "human_option": "Find and repair sticky ends",
+  "cli_and_runtime_schema_finalized": false,
+  "authorization": {
+    "default": "off",
+    "standalone_without_intent": "ask about concrete connection before editing",
+    "explicit_inference": "bounded attempts without repeated prompts",
+    "campaign": "freeze scoped opt-in; no per-member prompts",
+    "legacy_full_auto_implies_permission": false,
+    "do_not_connect_overrides_inference": true
+  },
+  "representations": [
+    "logical construct",
+    "logical connection scheme",
+    "dataset-specific periodic realization",
+    "evidence and decisions"
+  ],
+  "edge_types": [
+    "covalent backbone",
+    "base pairing",
+    "stacking",
+    "symmetry correspondence"
+  ],
+  "inference": {
+    "source": "immutable checkpoint and frozen target/chemistry/symmetry",
+    "duplex_ends_not_chain_ends": true,
+    "missing_coordinates_imply_sticky_end": false,
+    "nearest_neighbor_is_not_assignment": true,
+    "full_oriented_frames_required": true,
+    "include_no_connection_hypothesis": true,
+    "compatible_assignment_sets": true,
+    "symmetry_orbit_deduplication": true,
+    "periodic_self_edges_allowed": true,
+    "lattice_winding_allowed": true,
+    "truncated_search_can_claim_unique": false
+  },
+  "repair_order": [
+    "representation diagnosis",
+    "small bend/twist",
+    "bounded paired-window expansion",
+    "separately enabled canonical reconstruction",
+    "native atomic audit",
+    "matched refinement comparison"
+  ],
+  "junctions": {
+    "initial": "fixed boundary and routing",
+    "future": "explicit coordinated hinge capability"
+  },
+  "evaluation": {
+    "expected_correct_repair": "realize explicitly required contacts while preserving sequence, connectivity and content; lower Rwork/Rfree is desirable but not mandatory after recovery",
+    "matched_no_repair_refinement_control": true,
+    "original_observations_and_free_r": true,
+    "finite_predeclared_trial_set": true,
+    "tune_repeatedly_against_rfree": false,
+    "forced_contacts_are_independent_evidence": false,
+    "tiny_r_changes_prove_improvement": false,
+    "numerical_thresholds": "user-declared post-recovery project review gate 0.30; meaningful deltas and calibration remain benchmark-dependent",
+    "post_deformation_recovery": {
+      "status": "PLANNED_NOT_RUNTIME_AUTHORITY",
+      "reject_on_initial_rfree_alone": false,
+      "states": [
+        "parent",
+        "raw_deformation",
+        "optional_smoothing",
+        "post_phenix_recovery"
+      ],
+      "predeclared_matched_recovery_window": true,
+      "nonmonotonic_early_rfree_allowed": true,
+      "unsettled_budget_outcome": "recovery_unresolved_within_budget"
+    },
+    "post_recovery_review": {
+      "status": "PLANNED_NOT_RUNTIME_AUTHORITY",
+      "known_connectivity_requires_explicit_scientist_or_construct_source": true,
+      "r_work_fit_gate_max": 0.3,
+      "r_work_above_review_threshold": 0.3,
+      "r_free_above_review_threshold": 0.3,
+      "worse_final_rfree_requires_map_review_even_below_threshold": true,
+      "comparisons": [
+        "starting_model",
+        "matched_refined_no_repair_control"
+      ],
+      "numerical_gate_alone_approves": false,
+      "preserve": [
+        "sequence",
+        "connectivity",
+        "molecular_content",
+        "defensible_geometry"
+      ],
+      "structural_differential": [
+        "junctions",
+        "connections_and_pairing_register",
+        "bulges",
+        "sequence_assignment",
+        "triangle_orientation",
+        "phosphate_completeness_and_placement"
+      ],
+      "alternative_causes_remain_visible": true,
+      "automatic_topology_or_sequence_rewrite": false
+    }
+  },
+  "scheme_transfer": {
+    "scope": "explicitly related campaign members under frozen permission",
+    "transfer": [
+      "logical end roles",
+      "pairing register and orientation",
+      "edge types",
+      "protected nicks",
+      "applicability conditions"
+    ],
+    "resolve_again": [
+      "site mapping",
+      "recipient symmetry images",
+      "geometry feasibility",
+      "recipient diffraction support"
+    ],
+    "copy_as_authority": [],
+    "retain_ancestry_and_negatives": true,
+    "correlated_descendants_are_independent_votes": false,
+    "automatic_global_promotion": false,
+    "scheduling": "local pass then frozen scheme snapshot then bounded transfer pass"
+  },
+  "campaign": {
+    "initial_hook": "after initial usable refinement, including numerical SOLVED",
+    "engine_preserves_current": true,
+    "ordinary_autorefine_trial_adapter_required": true,
+    "selection": "separate explicit policy and receipt",
+    "user_approved_by_automation": false,
+    "inspection_required": true,
+    "ambiguous_or_failed": "retain original, flag review, continue other members",
+    "resume_respects_user_veto": true,
+    "asymmetric_triangle_orientation_check": {
+      "status": "PLANNED_NOT_IMPLEMENTED",
+      "contract": "docs/campaign-model-roadmap.md#three-orientation-asymmetric-triangle-check-w93-planned",
+      "proposed_flag": "-checkasym",
+      "default": "off",
+      "nominal_angles_degrees": [
+        0,
+        120,
+        240
+      ],
+      "axis": "Registered molecular approximate threefold axis and pivot; not assumed space-group symmetry.",
+      "fixed": [
+        "observations",
+        "cell/indexing/origin",
+        "Free-R flags",
+        "comparison/refinement policy and budget"
+      ],
+      "each_candidate": [
+        "sequence-labelled placement",
+        "independent bending/relaxation",
+        "matched refinement",
+        "recomputed model-dependent maps",
+        "complete retained provenance"
+      ],
+      "avoid": "MR reruns that undo the placed hypotheses; Rfree-guided repeated tuning; three-to-the-copy-count explosion.",
+      "decision_states": [
+        "favored",
+        "indistinguishable",
+        "same_final_placement",
+        "failed_or_incomparable"
+      ],
+      "public_control": "7U3O P1, 3.31 Angstrom; blinded fitting and later known-answer comparison",
+      "private_benchmark": "Three MegaAsym datasets inventoried locally. Available three examples suffice per user; missing third local AlphaFold model is optional follow-up, not a gate. Bind chosen examples, sequences and motif/copy mapping before execution.",
+      "runtime_authority": false,
+      "entry_checkpoint": "After PostMR and the first refinement; all three siblings share that immutable source checkpoint.",
+      "rerun_mr": false
+    }
+  },
+  "ui": {
+    "concept": "Campaign desk",
+    "review": [
+      "intended connection",
+      "local or borrowed evidence",
+      "what moved",
+      "symmetry mate",
+      "geometry and matched Rwork/Rfree deltas",
+      "alternatives"
+    ],
+    "actions": [
+      "Compare",
+      "Open in Coot",
+      "Keep original",
+      "Use candidate",
+      "Reject pairing"
+    ],
+    "pine_gui_required": true
+  },
+  "artifact_contract": {
+    "new_runtime_schemas_deployed": false,
+    "references": "declared anchor plus relative path and checksum",
+    "immutable_checkpoints": true,
+    "observations_and_free_r_unchanged": true
+  },
+  "first_implementation": "read-only finder and explicit proposal, then one selected bend trial",
+  "validation_required": [
+    "known-answer geometry",
+    "healthy no-op",
+    "wrong and ambiguous partner/register",
+    "true nick versus ASU seam",
+    "symmetry and lattice winding",
+    "changed recipient representation",
+    "correlated donor evidence",
+    "matched refinement control",
+    "bounded failure",
+    "resume and veto",
+    "relocation",
+    "focused regression suites; complete suite for shared/global mechanics",
+    "clean installation",
+    "native interpretation and refinement with exact versions"
+  ],
+  "open_decisions": [
+    "search bounds",
+    "objective and calibrated geometry priors",
+    "meaningful R-factor change policy",
+    "runtime schema",
+    "Cedar construction interface",
+    "qualified symmetry restraints",
+    "GUI renderer"
+  ],
+  "recut_invariants": [
+    "periodic orbit inventory and special-position multiplicity",
+    "chemical identity and occupancy",
+    "displacement parameters including transformed anisotropic tensors",
+    "equivalent unrefined calculated structure factors"
+  ],
+  "planning_change": {
+    "code_changes": false,
+    "scientific_runs": false,
+    "generated_scientific_artifacts_included": false,
+    "runtime_compatibility_change": false
+  },
+  "implementation": {
+    "contract": "docs/topostitch-backend.md",
+    "module": "nasolve.topostitch",
+    "scope": "explicit supplied canonical overhang candidate screen in one Cartesian frame",
+    "report_schema": 1,
+    "runtime_authority": false,
+    "coordinate_end_detection": false,
+    "symmetry_search": true,
+    "construction": false,
+    "campaign_integration": false,
+    "coordinate_adapter": {
+      "module": "nasolve.topostitch_coordinates",
+      "contract": "docs/topostitch-coordinates.md",
+      "format": "single-model PDB",
+      "topology_authority": "caller-declared coordinate-site assignments",
+      "verifies_source_hash": true,
+      "descriptive_end_frames": true,
+      "automatic_end_detection": false,
+      "report_schema": 1,
+      "geometry_validated": false,
+      "execution_state": "NOT_ATTEMPTED",
+      "review_state": "UNREVIEWED"
+    },
+    "periodic_search": true,
+    "periodic": {
+      "module": "nasolve.topostitch_periodic",
+      "contract": "docs/topostitch-periodic.md",
+      "dependency_extra": "topology",
+      "tested_gemmi_version": "0.7.5",
+      "supplied_end_scope_only": true,
+      "full_atom_orbit_distinctness": false,
+      "global_assignment": false,
+      "construction": false
+    },
+    "inspector": {
+      "command": "nasolve-topostitch-inspect",
+      "module": "nasolve.topostitch_inspect",
+      "input_kind": "topostitch-end-assignments",
+      "input_schema": 1,
+      "writes_files": false,
+      "changes_checkpoints": false
+    },
+    "contact_observations": {
+      "module": "nasolve.topostitch_contacts",
+      "cli_flag": "--contacts",
+      "canonical_scope": [
+        "AT",
+        "GC"
+      ],
+      "reference_source": "installed NARestraints role mappings and recipes",
+      "effective_reference_sha256": true,
+      "acceptance_evaluated": false,
+      "construction": false
+    },
+    "pairing_alternatives": {
+      "module": "nasolve.topostitch_pairings",
+      "cli_flag": "--pairings",
+      "scope": "factorized one-partner choices on admitted candidate graph",
+      "includes_empty_and_partial": true,
+      "physical_orbit_capacity_validated": false,
+      "selection": false
+    },
+    "logical_end_mapping": {
+      "module": "nasolve.topostitch_registration",
+      "cli_option": "--registration",
+      "input_kind": "topostitch-logical-end-assignments",
+      "registration_schema": 1,
+      "checks_actual_residue_identity": true,
+      "periodic_site_images_resolved": false,
+      "topology_inferred": false
+    },
+    "logical_end_discovery": {
+      "module": "nasolve.topostitch_discovery",
+      "input_kind": "topostitch-end-discovery-input",
+      "scope": "declared chemical routes and duplex-core pairing inventory",
+      "pairing_inventory_complete_default": false,
+      "coordinate_topology_inferred": false,
+      "preserves_unknown_boundaries": true,
+      "do_not_connect_sites": true
+    },
+    "editable_windows": {
+      "module": "nasolve.topostitch_discovery",
+      "cli_flag": "--windows",
+      "scope": "logical whole-pair expansion with fixed inner anchors",
+      "protected_junctions_stop_expansion": true,
+      "geometry_feasibility_evaluated": false,
+      "selection": false
+    },
+    "bend_preview": {
+      "module": "nasolve.topostitch_preview",
+      "command": "nasolve-topostitch-preview",
+      "contract": "docs/topostitch-preview.md",
+      "input_kind": "topostitch-window-transform",
+      "report_kind": "topostitch-bend-preview",
+      "schema_version": 2,
+      "scope": "explicit single-window smooth terminal transform with fixed inner anchors",
+      "writes_new_candidate_only": true,
+      "rotates_selected_anisou": true,
+      "audits_serialized_backbone_changes": true,
+      "portable_snapshot_replay": true,
+      "automatic_fitting": false,
+      "geometry_validated": false,
+      "refinement_state": "NOT_ATTEMPTED",
+      "review_state": "UNREVIEWED",
+      "campaign_adoption": false,
+      "fitting_proposal_command": "nasolve-topostitch-fit",
+      "supported_schema_versions": [
+        1,
+        2
+      ],
+      "schema_1_replay_preserved": true,
+      "schema_2_backbone_audit": "source-relative O3-P distance, four junction angles, circular epsilon/zeta/alpha changes; not ideal geometry"
+    },
+    "placement_fit": {
+      "module": "nasolve.topostitch_fit",
+      "command": "nasolve-topostitch-fit",
+      "dependency_extra": "topology-fit",
+      "request_kind": "topostitch-placement-request",
+      "report_kind": "topostitch-placement-proposal",
+      "schema_version": 2,
+      "scope": "one explicit pairing and window; six terminal motion variables; one zero initialization",
+      "counts_jacobian_residual_calls": true,
+      "post_serialization_audit": true,
+      "writes_models": false,
+      "uses_density_or_r_factors": false,
+      "geometry_validated": false,
+      "automatic_partner_selection": false,
+      "automatic_window_expansion": false,
+      "campaign_adoption": false,
+      "image_identity_precondition": "periodic source and serialized trial selected-coordinate audits; ambiguous source stops optimization, ambiguous trial is withheld",
+      "supported_schema_versions": [
+        1,
+        2
+      ],
+      "schema_1_replay_preserved": true,
+      "schema_2_backbone_audit": "source-relative O3-P distance, four junction angles, circular epsilon/zeta/alpha changes; not ideal geometry",
+      "post_transform_selected_image_audit": true,
+      "transformed_image_report_kind": "topostitch-transformed-image-identity"
+    },
+    "selected_image_identity": {
+      "module": "nasolve.topostitch_images",
+      "cli_flag": "--audit-image",
+      "contract": "docs/topostitch-periodic.md",
+      "report_schema": 1,
+      "scope": "present atoms in two explicitly selected end definitions",
+      "exact_symmetry_operators": true,
+      "metric_bounded_orbit_coincidences": true,
+      "identity_merging": false,
+      "physical_identity_validated": false,
+      "fitter_uses_audit": true,
+      "runtime_authority": false
+    },
+    "preview_view": {
+      "module": "nasolve.topostitch_view",
+      "command": "nasolve-topostitch-view",
+      "contract": "docs/topostitch-preview.md#offline-originalcandidate-view",
+      "scene_kind": "topostitch-preview-view",
+      "scene_schema_version": 1,
+      "scope": "verified frozen source/candidate coordinates and optional explicit source-search mate",
+      "output": "standalone offline HTML outside frozen preview",
+      "runtime_authority": false,
+      "writes_models": false,
+      "network_required": false,
+      "browser_visual_validation": "PENDING_LOCAL_FILE_POLICY_BLOCK",
+      "campaign_integration": false,
+      "pine_cut_selection": false
+    },
+    "image_transport": {
+      "module": "nasolve.topostitch_transport",
+      "scope": "proper Cartesian image coordinates and accumulated transpose-gradient pullback to shared ASU variables",
+      "consumers": [
+        "offline preview viewer",
+        "native image derivative probe"
+      ],
+      "optional_checked_factory": "cell, Sohncke group and exact operator membership with Gemmi",
+      "core_external_dependencies": false,
+      "production_native_optimizer": false,
+      "scientific_qualification": false,
+      "complete_reference_frame": {
+        "class": "ReferenceFrame",
+        "scope": "immutable complete-model numerical frame binding and explicit full permutation",
+        "caller_authenticates_context_and_crystal": true,
+        "partial_selection_supported": false,
+        "native_selection_hook": false,
+        "runtime_authority": false
+      },
+      "tapered_motion": {
+        "class": "TaperedMotion",
+        "mask_owner": "CoordinateMask",
+        "parameter_units": [
+          "degree",
+          "degree",
+          "degree",
+          "angstrom",
+          "angstrom",
+          "angstrom"
+        ],
+        "weights": "Complete immutable source-order weights in [0,1]; positive indices exactly match the movable mask",
+        "native_api": "NativeMaskedObjective.evaluate_motion",
+        "native_objective_changed": false,
+        "retains_cartesian_gradient": true,
+        "fixed_coordinates_exact": true,
+        "existing_preview_kernel_shared": true,
+        "optimizer_protocol": "Existing 3N trial runner is not a six-parameter consumer",
+        "model_writer": false,
+        "tensor_or_diffraction_handling": false,
+        "runtime_authority": false,
+        "full_live_policy_qualification": false
+      }
+    },
+    "native_packing_comparison": {
+      "module": "nasolve.topostitch_packing",
+      "developer_command": "scripts/compare_topostitch_native_packing.py",
+      "contract": "docs/topostitch-preview.md#captured-native-packing-comparison",
+      "report_kind": "topostitch-native-packing-comparison",
+      "report_schema_version": 1,
+      "capture_owner": "Cedar inspect_native_bundle and authenticated receipt binding",
+      "review_owner": "Cedar review_native_nonbonded / directed ASU policy",
+      "scope": "unchanged native context/static definitions; explicit atom identities and relative images; preserve directed multiplicity",
+      "core_external_dependencies": false,
+      "native_worker_added": false,
+      "runtime_authority": false,
+      "geometry_accepted": false,
+      "campaign_integration": false,
+      "representative_report": {
+        "api": "reframe_native_packing",
+        "report_kind": "topostitch-representative-native-packing",
+        "report_schema_version": 1,
+        "optional_dependency": "Gemmi",
+        "binding": "complete native atom order, source checksum, source cell, explicit group and per-atom images",
+        "image_rule": "g_i h g_j^-1; exact translations retained",
+        "scope": "captured coordinates/membership only, preserving source proxy kinds and directed multiplicity",
+        "native_pair_table_replacement": false,
+        "model_export": false,
+        "runtime_authority": false,
+        "saved_preview_binding": {
+          "api": "nasolve.topostitch_recut_bundle.observe_relabel_native_packing",
+          "report_kind": "topostitch-representative-native-packing-observation",
+          "report_schema_version": 1,
+          "capture_owner": "Cedar",
+          "packet_owner": "existing immutable representative preview",
+          "checks": [
+            "source and receipt bytes",
+            "complete native/preview atom correspondence",
+            "source coordinates and cell",
+            "proposed coordinates",
+            "unchanged inputs after evaluation"
+          ],
+          "output_files_created": false,
+          "cli_view_defaults_changed": false,
+          "native_pair_table_replacement": false
+        }
+      }
+    },
+    "captured_native_job": {
+      "module": "nasolve.topostitch_captured_job",
+      "api": "run_captured_objective",
+      "developer_command": "scripts/probe_topostitch_captured_objective.py",
+      "contract": "docs/topostitch-preview.md#w42--one-installed-captured-job-boundary",
+      "capture_and_process_owner": "Existing Cedar authentication, observation layers and owned runner",
+      "default_optimization": false,
+      "explicit_bounded_diagnostic_trial": true,
+      "initial_and_endpoint_derivative_gates": true,
+      "scientific_acceptance": false,
+      "campaign_integration": false,
+      "runtime_authority": false,
+      "endpoint_observation": {
+        "explicit_points_and_checksum": true,
+        "coordinate_cases": [
+          "source",
+          "full_precision",
+          "rounded"
+        ],
+        "coordinate_semantics": "SOURCE_PLUS_BINARY_DISPLACEMENTS",
+        "origin": "FIXED_MANAGER_EVALUATION_NOT_REINTERPRETATION",
+        "native_pair_capture_owner": "Cedar capture_asu_pairs",
+        "review_owner": "Cedar environment/arithmetic review plus existing TopoStitch packing comparison",
+        "new_optimization": false,
+        "new_derivative_qualification": false,
+        "scientific_acceptance": false,
+        "pair_attribution": {
+          "owner": "Existing native pair kernels; verify complete container sums",
+          "individual_terms": true,
+          "selected_and_core_changes": true,
+          "raw_scores_when_pair_weight_zero": true,
+          "acceptance_thresholds": false
+        },
+        "native_term_observation": {
+          "module": "nasolve.topostitch_native_terms",
+          "kernel_owner": "Cedar native_plane_evaluator, native_evaluator and dihedral_geometry",
+          "families": [
+            "dihedral",
+            "planarity"
+          ],
+          "live_policy_checked": true,
+          "complete_family_target_and_gradient_checked": true,
+          "chemical_qualification": false
+        }
+      },
+      "failure_endpoint_observation": {
+        "coordinate_origin": "LAST_ACCEPTED_OPTIMIZER_STEP",
+        "exact_trace_scalar_and_gradient_norm_replay": true,
+        "full_and_rounded_derivative_diagnostics": true,
+        "rejected_trial_is_endpoint": false,
+        "original_optimizer_failure_preserved": true,
+        "candidate_emission": false,
+        "stopping_policy_changed": false
+      }
+    },
+    "single_edge_capacity": {
+      "owner": "nasolve.topostitch_pairings and nasolve.topostitch_images",
+      "scope": "One declared undirected edge orbit, conditional on present selected-atom coordinate evidence",
+      "unwrapped_reciprocal_incidence": true,
+      "source_and_transformed_audits": true,
+      "periodic_fit_precondition": true,
+      "global_assignment_validated": false,
+      "full_molecular_identity_validated": false,
+      "runtime_authority": false
+    },
+    "declared_periodic_graph": {
+      "module": "nasolve.topostitch_graph",
+      "contract": "docs/topostitch-periodic.md#w48--declared-periodic-graph-for-pine",
+      "schema_version": 1,
+      "inputs": "exact registered discovery copy plus caller-declared noncovalent image edges",
+      "missing_sites_retained": true,
+      "edge_kinds_distinct": true,
+      "exact_noncommuting_cycle_images": true,
+      "other_copy_and_coordinate_scope_explicit": true,
+      "physical_orbit_identity_validated": false,
+      "covalent_seam_creation": false,
+      "cut_materialization": false,
+      "runtime_authority": false,
+      "representative_relabeling": {
+        "api": "relabel_periodic_graph",
+        "schema_version": 1,
+        "replays_complete_source_graph": true,
+        "exact_cycle_conjugacy": true,
+        "exact_inverse_graph_round_trip": true,
+        "coordinate_materialization": false,
+        "scattering_invariance_validated": false,
+        "runtime_authority": false
+      }
+    },
+    "present_model_orbit_observation": {
+      "module": "nasolve.topostitch_images",
+      "api": "inspect_model_orbit_identity",
+      "schema_version": 1,
+      "scope": "all present ATOM/HETATM records in source order",
+      "shared_bounded_orbit_engine": true,
+      "uncertainty_retained": true,
+      "identities_merged": false,
+      "physical_identity_validated": false,
+      "asu_cut_validated": false,
+      "runtime_authority": false
+    },
+    "registered_image_preview": {
+      "module": "nasolve.topostitch_recut",
+      "api": "preview_registered_relabel",
+      "schema_version": 1,
+      "requires_outer_registered_graph_hash": true,
+      "whole_residue_source_atom_ownership": true,
+      "fixed_context_preserved": true,
+      "edge_image_arithmetic_checked": true,
+      "coordinate_materialization": false,
+      "ANISOU_transport": false,
+      "chemical_boundary_edits": false,
+      "native_symmetry_bond_generation": false,
+      "graphical_review_recorded": false,
+      "runtime_authority": false
+    },
+    "representative_scattering_observation": {
+      "module": "nasolve.topostitch_scattering",
+      "api": "observe_registered_relabel_scattering",
+      "schema_version": 1,
+      "source_bound_registered_preview": true,
+      "explicit_reflection_sample": true,
+      "all_present_atoms": true,
+      "anisotropic_transport": "Gemmi Cartesian U rotation in memory; float32 Atom storage",
+      "complex_values_and_raw_differences": true,
+      "numerical_acceptance_threshold": null,
+      "coordinate_materialization": false,
+      "scattering_invariance_validated": false,
+      "runtime_authority": false
+    },
+    "representative_preview_bundle": {
+      "module": "nasolve.topostitch_recut_bundle",
+      "entry_point": "nasolve-topostitch-cut-preview",
+      "apis": [
+        "build_relabel_preview",
+        "load_relabel_preview"
+      ],
+      "receipt_kind": "topostitch-representative-preview-bundle",
+      "schema_version": 1,
+      "unchanged_source_snapshot": true,
+      "local_anchored_artifacts": true,
+      "full_replay_on_load": true,
+      "graphical_review": false,
+      "coordinates_materialized": false,
+      "chemical_connectivity_changed": false,
+      "runtime_authority": false,
+      "proposal_kinds": [
+        "topostitch-representative-proposal",
+        "topostitch-forest-proposal"
+      ],
+      "explicit_image_or_forest_choice": true,
+      "forest_selection_recomputed_on_replay": true
+    },
+    "representative_view": {
+      "module": "nasolve.topostitch_view",
+      "api": "representative_scene",
+      "entry_point": "nasolve-topostitch-view",
+      "schema_version": 1,
+      "scene_kind": "topostitch-representative-view",
+      "all_present_source_atoms": true,
+      "exact_per_edge_partner_images": true,
+      "declared_boundary_and_scope_inspection": true,
+      "shared_offline_renderer": true,
+      "rendered_browser_validation": false,
+      "cut_alternative_selection": false,
+      "persistent_review": false,
+      "coordinates_materialized": false,
+      "runtime_authority": false,
+      "validates_asset_before_output": true
+    },
+    "explicit_forest_representatives": {
+      "module": "nasolve.topostitch_graph",
+      "api": "propose_forest_representatives",
+      "schema_version": 1,
+      "kind": "topostitch-explicit-forest-representatives",
+      "explicit_edges_and_anchors": true,
+      "selected_forest_only": true,
+      "exact_path_order_and_root_rebasing": true,
+      "full_graph_winding_preserved": true,
+      "unselected_vertices_unchanged": true,
+      "automatic_cut_selection": false,
+      "coordinates_materialized": false,
+      "chemical_connectivity_changed": false,
+      "runtime_authority": false,
+      "saved_proposal_owner": "nasolve.topostitch_recut_bundle"
+    },
+    "representative_orbit_permutations": {
+      "module": "nasolve.topostitch_recut",
+      "api": "observe_registered_relabel_orbits",
+      "schema_version": 1,
+      "kind": "topostitch-registered-orbit-permutation-observation",
+      "exact_group_bijection": true,
+      "integer_lattice_shifts_retained": true,
+      "inverse_mapping_checked": true,
+      "source_atom_ownership": "Every present source atom exactly once; unchanged context included",
+      "labelled_multiplicity": "Full space-group expansion without special-position deduplication",
+      "coordinate_binding": "Independent Gemmi cell transform within arithmetic bound",
+      "special_position_weights_qualified": false,
+      "physical_identity_validated": false,
+      "scattering_invariance_validated": false,
+      "coordinates_materialized": false,
+      "runtime_authority": false
+    },
+    "representative_native_links": {
+      "module": "nasolve.topostitch_recut_bundle",
+      "api": "observe_relabel_native_links",
+      "schema_version": 1,
+      "kind": "topostitch-representative-native-link-observation",
+      "source_owner": "Cedar authenticated capture, native atoms and interpreted identity-link inventory",
+      "scope": "Existing interresidue identity simple bonds only; exact source identity mapping preserves reorder and proxy multiplicity",
+      "image_relation": "h_left * inverse(h_right)",
+      "source_symmetry_links": "Retained unqualified; not converted to identity links",
+      "phosphate_policy": "Inventory existing P/OP1/OP2; no atom creation/deletion or OP3 inference",
+      "viewer": "Optional --native-receipt on representative packets; --cedar-source is explicit trusted developer code",
+      "declared_graph_coverage": "Report missing source links without extending graph",
+      "bond_enforcement_enabled": false,
+      "chemical_connectivity_changed": false,
+      "phosphate_atoms_changed": false,
+      "coordinates_materialized": false,
+      "scientific_acceptance": false,
+      "runtime_authority": false
+    },
+    "representative_comparison": {
+      "module": "nasolve.topostitch_view",
+      "api": "representative_comparison",
+      "schema_version": 1,
+      "kind": "topostitch-representative-comparison-view",
+      "cli": "nasolve-topostitch-view --compare (repeatable)",
+      "input_scope": "2\u20138 explicit packets from one exact source and registered graph; no inferred alternatives",
+      "display_point_budget": 50000,
+      "camera": "Shared across cuts; rotation/pan/zoom/mode/toggles retained",
+      "stale_selection": "Atom/edge inspection cleared on cut switch; warnings, ownership and native seams refreshed",
+      "local_identifiers": "Cut 1, Cut 2, \u2026 in explicit input order; exact hashes retain proposal identity",
+      "legacy_scenes_unchanged": true,
+      "selection_applied": false,
+      "graphical_review_recorded": false,
+      "coordinates_materialized": false,
+      "chemical_connectivity_changed": false,
+      "runtime_authority": false
+    },
+    "representative_cut_preference": {
+      "module": "nasolve.topostitch_view",
+      "api": "validate_cut_preference",
+      "cli": "nasolve-topostitch-view --compare ... --preference FILE",
+      "request_kind": "topostitch-cut-preference",
+      "readback_kind": "topostitch-bound-cut-preference",
+      "schema_version": 1,
+      "decisions": [
+        "prefer_cut",
+        "keep_original",
+        "needs_revision"
+      ],
+      "binding": "Fresh replay of explicit ordered packet paths; exact source/graph/comparison/selected packet and request bytes",
+      "limits": {
+        "max_request_bytes": 16384,
+        "max_comment_characters": 2000
+      },
+      "persistence": "User-requested standalone JSON download, reopened through backend validation; no separate campaign/checkpoint history",
+      "reviewer_authenticated": false,
+      "scientific_acceptance": false,
+      "checkpoint_selection_applied": false,
+      "runtime_authority": false,
+      "browser_download_validated": false
+    },
+    "representative_backbone_intent": {
+      "module": "nasolve.topostitch_recut_bundle",
+      "api": "observe_relabel_backbone_intent",
+      "cli": "nasolve-topostitch-view --backbone-intent",
+      "kind": "topostitch-representative-backbone-intent",
+      "schema_version": 1,
+      "authority": "Read-only projection of verified registered routes and boundaries, not a second topology registry",
+      "partner_policy": "Declared directed O3-prime to P route only; representation-boundary partners remain unresolved without an explicit connection",
+      "phosphate_policy": "Preserve existing P/OP1/OP2 for declared continuation; report missing/ambiguous atoms and existing conflicting OP3; terminal phosphate authorization remains unknown",
+      "geometry": "Exact directed target-image transport with separately reported coordinate availability; no chemical validity assertion",
+      "legacy_views_unchanged_without_flag": true,
+      "preference_context_binds_optional_observation": true,
+      "bond_enforcement_enabled": false,
+      "phosphate_atoms_changed": false,
+      "runtime_authority": false
+    },
+    "explicit_backbone_continuations": {
+      "module": "nasolve.topostitch_graph",
+      "api": "build_registered_periodic_graph(..., backbone_continuations=...)",
+      "packet_owner": "nasolve.topostitch_recut_bundle",
+      "proposal_schema_version": 2,
+      "packet_schema_version": 1,
+      "proposal_kinds": [
+        "topostitch-representative-proposal",
+        "topostitch-forest-proposal"
+      ],
+      "fields": [
+        "continuation_id",
+        "source_site",
+        "target_site",
+        "target_operator_xyz"
+      ],
+      "policy": "Directed logical 3-prime route endpoint to 5-prime route endpoint; both boundaries must already be representation. No inference or automatic change of boundary intent.",
+      "conflicts_rejected": [
+        "chemical/unknown boundary",
+        "interior or unknown site",
+        "do-not-connect site",
+        "competing incoming/outgoing partner",
+        "invalid/nonmember/excessive operator",
+        "stale graph digest"
+      ],
+      "legacy": "Schema-1 packets and empty-declaration graph/view observations remain exact; old readers reject schema 2.",
+      "coordinate_presence_required_for_intent": false,
+      "native_enforcement_enabled": false,
+      "phosphate_atoms_changed": false,
+      "runtime_authority": false
+    },
+    "registered_graph_description": {
+      "module": "nasolve.topostitch_recut_bundle",
+      "api": "describe_relabel_graph",
+      "cli": "nasolve-topostitch-cut-preview --describe-graph",
+      "kind": "topostitch-registered-graph-description",
+      "schema_version": 1,
+      "output": "stdout JSON only; --out rejected",
+      "proposal_policy": "Optional existing schema-1/2 request supplies graph declarations; strict envelope validation; graph MATCH/MISMATCH is observed without rewriting the request",
+      "cut_selection_validated": false,
+      "input_bytes_preserved": true,
+      "runtime_authority": false,
+      "new_topology_registry": false
+    },
+    "native_angle_snapshot": {
+      "module": "nasolve.topostitch_native_terms",
+      "contract": "docs/topostitch-periodic.md#w71--reconstruct-image-bearing-angle-diagnostics-explicitly",
+      "snapshot_kind": "topostitch-native-angle-snapshot",
+      "schema_version": 1,
+      "scope": "read-only complete live angle family; private reconstruction and explicit unit-cell evaluation",
+      "capture_authentication_owner": "Cedar; caller must authenticate before freezing",
+      "preserves_live_symmetry_and_slack": true,
+      "serialized_state": "plain checked record; no native proxy pickle",
+      "automatic_reindexing": false,
+      "manager_integration": false,
+      "complete_seam_chemistry_qualified": false,
+      "runtime_authority": false
+    },
+    "active_pair_contribution": {
+      "state": "PROPOSED_NOT_ENABLED",
+      "native_policy_owner": "Cedar",
+      "pair_declaration_and_subset_owner": "Willow",
+      "contract": "docs/topostitch-periodic.md#w110--provider-normalization-and-active-contribution-contract",
+      "existing_apis": [
+        "select_pair_providers",
+        "review_pair_coverage",
+        "NativePairRecipe.evaluate_terms",
+        "NativePairContribution"
+      ],
+      "preserve_c331_callback_free_contract": true,
+      "duplicate_policy_reader": false,
+      "temporary_callback_detach_for_guard": false,
+      "callable_identity_persistent": false,
+      "restart_requires_frozen_factory": true,
+      "foreign_callback_may_be_overwritten": false,
+      "internally_forwarded_native_gradient_buffer_requires_authentication": true,
+      "model_level_weighting": "UNQUALIFIED_PROVIDER_INDEPENDENT_POLICY_REQUIRED",
+      "native_count_only_callback_is_provider_invariant": false,
+      "extension_objects_forwarded_by_ordinary_model_manager": false,
+      "actual_runtime_schema_finalized": false,
+      "runtime_authority": false,
+      "counted_contribution_diagnostic": {
+        "reference": "docs/topostitch-periodic.md#w111--counted-contributions-through-actual-model-entry",
+        "actual_model_provider_invariance": true,
+        "scope": "Four canonical proxy families; local geometry-method facade rejected by C331",
+        "installed_or_runtime_authority": false
+      },
+      "source_state_requires_distinct_hierarchy_and_scattering_bindings": true,
+      "dual_state_observation": {
+        "reference": "docs/topostitch-periodic.md#w112--bind-both-hierarchy-and-scattering-coordinates",
+        "api": "observe_native_pair_terms(state_owner=..., expected_state_owner_sha256=...)",
+        "opt_in_policy": "topostitch-native-pair-observation-v2",
+        "default_policy_unchanged": "topostitch-native-pair-observation-v1",
+        "reuses_cedar_output_state_owner": true,
+        "synchronizes_state": false,
+        "active_owner_authority": false
+      },
+      "frozen_factory": {
+        "reference": "docs/topostitch-periodic.md#w113--freeze-the-selected-pair-contribution-factory",
+        "source_module": "topostitch_native_recipe",
+        "class_name": "NativePairContribution",
+        "helper_closure": "CONTRIBUTION_SOURCE_MODULES",
+        "count_policy": "canonical-pair-one-per-proxy-v1",
+        "caller_evaluator_accepted": false,
+        "replans_native_ownership": false,
+        "observes_actual_manager": false,
+        "cedar_requires_entry_exit_revalidation": true,
+        "active_admission": false
+      }
+    }
+  },
+  "geometry_development": {
+    "smooth_taper_is_initialization_only": true,
+    "nonuniform_bending_future": true,
+    "strand_specific_backbone_relaxation_future": true,
+    "density_aware_fitting_implemented": false,
+    "negative_phosphate_density_is_unique_displacement_instruction": false,
+    "density_evidence": [
+      "signed difference features",
+      "nearby positive support",
+      "ordinary map fit",
+      "chemical geometry"
+    ],
+    "map_provenance_required": true,
+    "initial_and_post_refinement_motion_recorded_separately": true,
+    "existing_pair_inference_to_review": "NARestraints damaged-MR base-pair inference",
+    "core_shape_cases": [
+      "usable straight duplex to data-supported curved shape",
+      "usable bent MR duplex to straighter shape",
+      "usable curved duplex to a different curvature direction or distribution"
+    ],
+    "future_model_sources": [
+      "MR templates",
+      "AlphaFold-derived models"
+    ],
+    "alphafold_integration_implemented": false,
+    "preserve_usable_local_duplex_geometry": true,
+    "pair_inference_review": {
+      "module": "restraints.guesser",
+      "evidence": "geometric seeds, antiparallel runs, iterative weak edge rescue",
+      "current_route_basis": "chain labels and consecutive integer residue numbers",
+      "selected_output_is_complete_topology": false,
+      "logical_mapping_and_periodic_recheck_required": true
+    },
+    "backbone_difference_density_detection": {
+      "implemented": false,
+      "first_stage": "S06 read-only diagnostic after model/map provenance and matched-refinement baselines",
+      "scope": "coherent negative difference density at actual sugar/phosphate atoms or coherent positive density suggesting missing or displaced backbone support; not isolated voxels",
+      "calibration_owner": "scientist and developer together before operational thresholds",
+      "calibration_controls": [
+        "healthy and noisy backbones",
+        "known displaced segments",
+        "resolution and map processing",
+        "occupancy and ADP alternatives",
+        "spatial correlation and repeated testing across a model"
+      ],
+      "evidence": [
+        "patch extent and integrated/peak signed density",
+        "affected atoms and consecutive residues",
+        "nearby positive support",
+        "ordinary map fit",
+        "exact model/map/data provenance"
+      ],
+      "initial_action": "Default-on planned read-only check; flag ambiguity or propose a bounded trial, with no automatic displacement, deletion or replacement",
+      "later_action": "Permissioned bounded nonuniform or strand-specific trials followed by matched restraint-driven recovery and recorded review",
+      "default_check_policy": {
+        "implemented": false,
+        "planned_enabled_by_default": true,
+        "human_label": "Check backbone fit",
+        "placement": "After the first usable refinement and at explicitly refreshed checkpoints with source-bound model/map evidence",
+        "trigger": "Named project high-Rfree review criterion AND (coherent atom-associated negative phosphate/backbone difference density OR significant coherent positive difference density near a plausible backbone path)",
+        "thresholds": "Scientist-calibrated by resolution, map provenance and noise; viewer contour defaults are not detector thresholds",
+        "first_action": "Read-only evidence and explanation; flag a bounded bend/recovery proposal when displacement is supported",
+        "alternatives": [
+          "ADP/occupancy mismatch",
+          "missing atoms or alternate conformations",
+          "sequence or pairing-register errors",
+          "junction or connectivity errors",
+          "other data/model problems"
+        ],
+        "trial_permission": "Explicit user approval or an already-authorized bounded automatic campaign policy",
+        "adoption": "Separate from detection and execution; compare against an equivalently refined unchanged control and review geometry, maps, retained content/intent and original data/Free",
+        "automatic_replacement": false,
+        "early_deformation_rfree_is_rejection_gate": false
+      },
+      "saved_synthetic_counterexample": {
+        "human_update": 170,
+        "reference": "docs/topostitch-periodic.md#w170--inspect-saved-maps-at-the-remaining-b2a13-distortion",
+        "observation": "A13 C5-prime retains 1.18 A position error and 23.06 degrees of angle deviation at synthetic Rfree 0.0259. Ordinary density is higher at its misplaced point; its negative centre is only -2.30 own-map sigma while the generating point is +7.35. Use signed context and geometry; pointwise ordinary density or a red-only cutoff is insufficient in this example.",
+        "experimental_threshold_calibrated": false,
+        "default_policy_changed": false
+      }
+    },
+    "generality_contract": {
+      "goal": "General sequence-, identity-, symmetry- and data-aware duplex placement and reshaping; benchmark-specific success is experimental evidence, not the product definition.",
+      "benchmark_role": "8D93 and supplied hex_data are replaceable acceptance cases; no identifiers, coordinates, target transforms or dataset-specific thresholds belong in production logic.",
+      "inputs_drive_behavior": [
+        "model atom identities and sequence/registration",
+        "unit cell and space group",
+        "declared or qualified inferred connections",
+        "editable windows and protected junctions",
+        "explicit restraint and later map/data policies"
+      ],
+      "qualification": "Declare supported chemistry/representation scope; test independent structures, symmetry settings and forward/reverse/change-direction cases before broader claims."
+    },
+    "curvature_location_search": {
+      "implemented": false,
+      "stage": "S04 proposal parameterization after S06 density evidence is qualified; S07 displays alternatives",
+      "variables": [
+        "bend magnitude and direction",
+        "bend center and width",
+        "localized versus distributed curvature",
+        "distal relocation or staged propagation of curvature",
+        "strand-specific accommodation when paired geometry permits"
+      ],
+      "evidence_policy": "Assess density support before seeding and after each matched refinement; protect well-supported coordinates and retain uncertainty at weak regions. A sharp density-supported bend can be preferable to smoother geometry.",
+      "search_policy": "Bound and predeclare candidate/iteration budgets; preserve all attempts and parent lineage. Use working-set evidence for proposal/ranking; frozen Rfree is reserved for limited declared validation comparisons, not repeated tuning.",
+      "benchmark": {
+        "construct_name": "4T28",
+        "pdb_id": "8SJW",
+        "reference": "https://www.rcsb.org/structure/8SJW",
+        "resolution_angstrom": 7.64,
+        "user_reported_region": "chain B around residue 11",
+        "entry_identity_verified": true,
+        "coordinate_mapping_and_density_claim_verified": false,
+        "role": "localized versus redistributed curvature acceptance case, never a preferred algorithmic answer"
+      }
+    },
+    "reference_frame_observation": {
+      "reference": "docs/topostitch-periodic.md#w74--check-diffraction-agreement-and-deeper-model-boundaries",
+      "runtime_implemented": false,
+      "scope": "complete source objective and actual mmtbx energy-entry microprobe",
+      "selection_mapping_preserved": false,
+      "ordinary_refinement_qualified": false,
+      "source_missing_links_repaired": false,
+      "joint_synthetic_diffraction_target_checked": true,
+      "anisotropic_transport_scope": "in-memory fixed tensors only; no ADP refinement or serialization",
+      "model_copy_pair_proxy_protocol_qualified": false,
+      "complete_numerical_reindex_binding_checked": true,
+      "stock_source_consumer_protocol_observation": {
+        "human_update": 75,
+        "reference": "docs/topostitch-periodic.md#w75--observe-stock-native-consumers-before-choosing-an-integration-hook",
+        "dry_run_complete": true,
+        "coordinate_cycle_complete": true,
+        "synthetic_data_only": true,
+        "matched_profiler_control_passed": true,
+        "model_energy_only_hook_sufficient": false,
+        "full_consumer_protocol_qualified": false,
+        "ordinary_recut_refinement_qualified": false
+      },
+      "source_copy_observation": {
+        "human_update": 78,
+        "reference": "docs/topostitch-periodic.md#w78--distinguish-source-manager-copying-from-policy-preservation",
+        "phenix_version": "2.2.1-6174",
+        "source_identity_selection_and_model_deep_copy_energy_checked": true,
+        "generic_geometry_deepcopy_preserves_nonbonded_policy": false,
+        "complete_policy_independence_qualified": false,
+        "live_policy_owner": "Cedar",
+        "ordinary_representative_copy_qualified": false,
+        "runtime_change": false
+      },
+      "native_reporting_observation": {
+        "human_update": 79,
+        "reference": "docs/topostitch-periodic.md#w79--keep-outlier-queries-in-the-same-frame-as-the-energy",
+        "energy_only_outlier_semantics_valid": false,
+        "explicit_outlier_query_remapping_checked": true,
+        "source_frame_geo_semantic_comparison_checked": true,
+        "raw_geo_bytes_identical": false,
+        "representative_export_qualified": false,
+        "runtime_change": false
+      },
+      "bound_tensor_transport": {
+        "implemented": true,
+        "owner": "nasolve.topostitch_transport",
+        "component_order": [
+          "U11",
+          "U22",
+          "U33",
+          "U12",
+          "U13",
+          "U23"
+        ],
+        "coordinate_system": "Cartesian; caller converts fractional U_star",
+        "frame_binding": "complete source labels, context digest and full permutation",
+        "inverse_mapping": true,
+        "translation_applied": false,
+        "preview_anisou_writer_reuses_rotation": true,
+        "adp_flags_or_occupancies_changed": false,
+        "physical_adp_validation": false,
+        "native_refinement_or_asu_export_enabled": false
+      }
+    },
+    "designed_blunt_contacts": {
+      "status": "PLANNED_NOT_IMPLEMENTED",
+      "contract": "docs/topostitch.md#designed-blunt-contacts-and-single-base-stacking-w93-planned",
+      "classification": "Frozen construct/strand/end chemistry plus coordinate evidence; missing coordinates alone are insufficient.",
+      "contact_unit": "One individually supported base-stack pair can suffice; no whole-duplex coaxial or dual-base-overlap requirement.",
+      "same_polarity_allowed": true,
+      "canonical_interfacial_twist_required": false,
+      "new_covalent_bond_authorized": false,
+      "density_support_required_for_placement": true,
+      "benchmarks": [
+        "9PGR single-pyrimidine 5-prime/5-prime interface",
+        "healthy/no-op and wrong-image contacts"
+      ],
+      "source_twist_degrees": [
+        -123,
+        -38.2
+      ],
+      "exact_frame_operator_rederivation": "PENDING",
+      "schedule": [
+        "S02 classification",
+        "S04/S05 contact-specific placement",
+        "S06 density and matched refinement",
+        "S07 review"
+      ]
+    },
+    "cluster_accommodation": {
+      "implemented": false,
+      "qualified": false,
+      "human_update": 167,
+      "reference": "docs/topostitch.md#cluster-accommodation-bounded-helix-opening-and-closing-w167-planned",
+      "stage": "S04 bounded motion after supported parent-derived chemistry/child-diffraction integration; S05 chemical validation; S06 matched recovery, coordinated with Alder A03/A07",
+      "owners": {
+        "Alder": "Donor-defined metal networks, rigid cluster placement, coordination/oxidation hypotheses and assessment protocol",
+        "Willow": "Bounded local-frame DNA opening/closing proposals and neighboring-step readback",
+        "Cedar": "Source base/sugar/phosphate chemistry, native link/angle/torsion/chirality and exclusion validation; Q15 shared offline regional helical measurements"
+      },
+      "metal_contract": "docs/metal-restraint-builder.md#cluster-extension-and-chemical-declarations",
+      "sequence": [
+        "Place/rotate intact cluster with internal geometry held for that proposal",
+        "When needed, propose bounded coupled DNA opening/closing within declared windows",
+        "Use Alder admitted restrained open XYZ/B, environment-B preparation and frozen XYZ/ADP/f-prime f-double-prime/Q assessment"
+      ],
+      "nucleobase_participation": "Default cluster hypothesis; nonparticipating alternatives require strong recorded evidence",
+      "linear_bridge_constraint_inherited": false,
+      "metal_shape_coordination_and_oxidation_state_separate": true,
+      "dna_motion": [
+        "Candidate intact base poses and glycosidic orientation",
+        "Sugar pucker and both sugar-phosphate paths: connected sugar/backbone coordinates may move; preserving chemical identity and supported geometry does not freeze their initial conformation",
+        "Coupled local step twist/rise and asymmetric strand accommodation"
+      ],
+      "open_parameters": [
+        "Exact pivots and neighborhood",
+        "Mobility boundaries and displacement limits",
+        "Boundary restraints",
+        "Kinematic implementation",
+        "Ranking"
+      ],
+      "environment_b_policy": "After changed geometry return through open XYZ/B and refresh branch-environment B; never reuse old frozen B for the new assessment",
+      "invariants": [
+        "Exact atom/sequence identity and unchanged declared chemical state",
+        "Parent covalent links with associated angles/torsions/chirality and fixed exclusions",
+        "Nicks and protected junctions",
+        "Explicit applicable pair/register and coordination intent",
+        "Source-bound maps and original observations/Free"
+      ],
+      "forbidden_shortcuts": [
+        "Radial scaling of all atom coordinates to make room",
+        "Stretching ring/sugar bond targets instead of restrained conformational relaxation",
+        "Treating C1-prime span as a universal helix diameter",
+        "Relabelling W166 signed-bend evidence as cluster/width qualification"
+      ],
+      "measurements": [
+        "Cluster pose, donor spans/offsets, local coordination and metal-metal geometry",
+        "Explicit local-frame sugar spans, phosphate-path separation and cluster clearance",
+        "Neighboring pair step rise/shift/slide/roll/tilt/twist, pair contacts and stacking",
+        "Glycosidic/sugar/backbone geometry, link angles, boundary strain and periodic packing",
+        "Ordinary/difference density at donors/sugars/phosphates and matched post-recovery statistics"
+      ],
+      "controls": "Matched no-opening and predeclared bounded opening/closing alternatives; distinguish cluster pose from DNA response; retain ambiguous/failed results",
+      "count_inference": "Cluster-summed f-double-prime supports count hypotheses, not a uniquely determined atom count",
+      "current_evidence": "Canonical signed bends, W166 geometry-only transport and W168 private parent-chemistry/child-diffraction recovery; none qualifies cluster widening. Hazel reconfirmed W167 architecture. FT_Hg/A01 single-bridge observations remain separate descriptive/objective evidence.",
+      "coordination_provenance": {
+        "owner_branch": "Alder",
+        "commit": "928aa8e69835789ac48f4567b65560f710469c32",
+        "document": "docs/metal-restraint-builder.md",
+        "section": "Cluster placement and coupled DNA accommodation (20 November intent)",
+        "combined_runtime_qualified": false
+      },
+      "regional_analysis_owner": {
+        "branch": "Cedar",
+        "commit": "84257082ee9c15ce76ff809d06c0cd4f3ac1c0a2",
+        "document": "docs/helical-geometry-plan.json",
+        "milestone": "Q15 report; Q16 integration",
+        "implemented_in_willow": false,
+        "measurements": [
+          "Signed simple step twist under declared pair/frame method",
+          "Paired-phosphate distance",
+          "Each strand phosphate-to-local-axis radius"
+        ],
+        "not_equivalent_to": [
+          "C1-prime span",
+          "Donor spacing",
+          "Cluster clearance"
+        ]
+      },
+      "available_motion_scope": "Canonical whole-residue/pair rigid preview preserves internal shape before rounding, but shared pair motion cannot open the pair and differently transformed residues can strain flanking links. TaperedMotion supplies bounded arithmetic, not exact closure; W168/W169 are diagnostic/preservation evidence only.",
+      "two_donor_opening_with_flanking_polymer_closure_qualified": false,
+      "connected_region_inventory_owner": {
+        "branch": "Alder",
+        "commit": "9f490b6903917692b55fc63526132e37242ec499",
+        "module": "nasolve.metal.motion_scope",
+        "function": "inspect_movement_scope",
+        "document": "docs/metal-restraint-builder.md#inspecting-the-connected-movement-region",
+        "inputs": "Complete source-bound Cedar native capture, explicit prepared site/component/incoming/outgoing contexts and exact metal labels",
+        "scope": "Read-only whole-residue/metal membership, fixed flanks, junction measurements and crossing supported bonded terms; identity-symmetry movement region only",
+        "caller_authenticates_sources": true,
+        "fingerprint_is_authentication": false,
+        "willow_review": "Source and documented scope reviewed; peer test results not independently rerun",
+        "merged_into_willow": false,
+        "combined_runtime_qualified": false,
+        "movement_or_closure_qualified": false,
+        "packing_or_diffraction_qualified": false
+      },
+      "latest_ft_connectivity_intent": {
+        "reference": {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/ft-symmetry-contacts-20261120-03/user-connection-intent-v2.json",
+          "sha256": "64bb43560c27dbb6f34eb3166f7de69e808fa88402ba156982a7118826a3d09f"
+        },
+        "declared_continuation": "B:7 O3-prime to B:1 P",
+        "target_image": "-x+y,-x,z",
+        "inverse_phosphorus_fixed_view": "-y,x-y,z",
+        "operator_authority": "Coordinate-derived in the pinned model; not separately user-specified",
+        "crossover": "User confirmed C/D conditional on A21; exact current/PostMR/MR each have A:1-A:21. D:7 O3-prime to C:8 P correspondence remains source-derived, native-unqualified",
+        "D1": "Terminal intent unchanged",
+        "native_symmetry_restraints_qualified": false,
+        "slicing_origin": "UNESTABLISHED",
+        "whole_model_authority_complete": false,
+        "topology_followup_owner": "Rowan/Cedar; older free-end scaffold declarations do not override newer FT-specific investigator intent"
+      }
+    },
+    "saved_motion_parent_binding": {
+      "human_update": 171,
+      "module": "nasolve.topostitch_preview",
+      "function": "load_bend_motion",
+      "optional_keyword": "parent_model_bytes",
+      "implemented": true,
+      "code_commit": "ab84322f6697fc29a25c170b1dbdbab11282c6c9",
+      "reference": "docs/topostitch-periodic.md#w171--bind-a-saved-motion-to-the-current-parent-snapshot",
+      "scope": "Exact immutable current-parent snapshot versus pinned registered-preview source before returning existing full-precision motion",
+      "default_behavior_changed": false,
+      "stored_schema_changed": false,
+      "checkpoint_or_dispatch_authority": false,
+      "retained_native_lifecycle_qualified": false,
+      "modified_metal_motion_qualified": false
+    },
+    "retained_parent_topology_admission": {
+      "human_update": 172,
+      "reference": "docs/topostitch-periodic.md#w172--require-declared-topology-before-parent-coordinate-transfer",
+      "installed": false,
+      "ordinary_checkpoint_qualified": false,
+      "live_private_diagnostic_qualified": true,
+      "topology_owner": "nasolve.cif_topology_gate.review_native_topology",
+      "source_capture_owner": "nasolve.cif_attachment_native._capture",
+      "admission_order": [
+        "Bind exact current parent and prospective motion",
+        "Authenticate source capture and independent link/soft declarations",
+        "Interpret parent chemistry",
+        "Read actual manager and require exact topology before restoring child coordinates",
+        "Recheck topology, all supplied restraints and fixed parameters after transfer"
+      ],
+      "legacy_ss_policy": "REVIEW; matching native inventories cannot grant missing soft-restraint authority",
+      "explicit_control": "Distinct C21 policy with all20 original pair-planarity requests retained",
+      "canonical_scope_only": true,
+      "symmetry_covalent_seams_qualified": false,
+      "modified_metal_motion_qualified": false,
+      "optimization_runs": 0,
+      "next_action": "Coordinate a Cedar-owned typed separation of captured interpreter-control inputs from literal/plane compiler inputs. Preserve all capture settings and provenance, define how required controls reach later execution, and reject unsupported/misclassified settings; never merely discard a PHIL to make compilation pass. Reuse existing compiler/context/publication owners. Ordinary canonical ancestry and native transfer remain separate; no W173/modified-motion broadening or repeat fit.",
+      "whole_context_input_join": {
+        "human_update": 175,
+        "reference": "docs/topostitch-periodic.md#w175--bind-the-private-candidate-and-check-its-untouched-remainder",
+        "design_reference": "docs/topostitch.md#preserve-chemistry-before-a-bend-w175-integration-contract",
+        "scope": "Existing private W172 source/candidate/request; captured definitions partitioned moving/boundary/fixed",
+        "moving_atoms": 60,
+        "fixed_atoms": 799,
+        "ordinary_checkpoint_qualified": false,
+        "chemical_qualification": "NOT_ESTABLISHED",
+        "new_native_calls": 0,
+        "new_motion": false,
+        "source_contract_required_before_deformation": true,
+        "first_capture_required": [
+          "Exact selected parent model/identity and source component/library definitions plus declared link/nick/phosphate/symmetry intent",
+          "Original literal restraint declarations, compiler/source provenance, compiled ordered inputs and independent retained edits/planes",
+          "Complete native policy/monomer/geometry evidence with exact native input/version identity and mappings",
+          "Anchored verified references from ordinary checkpoint/request to those records; changed geometry must not regenerate source intention"
+        ],
+        "existing_producers": [
+          {
+            "module": "cif_model_context.py",
+            "functions": [
+              "derive_prepared_model_context",
+              "prepared_model_topology"
+            ],
+            "provides": "Verified prepared-model links, phosphate intent and identity context",
+            "limit": "Source preparation audit only; must be frozen before deformation, not regenerated by distance from the bent child."
+          },
+          {
+            "module": "cif_literal_na_inputs.py",
+            "functions": [
+              "prepare_literal_na_inputs",
+              "prepare_source_literal_na_inputs",
+              "read_literal_na_inputs"
+            ],
+            "provides": "Original/compiled ordered NAR inputs, source/compiler provenance and replay",
+            "limit": "Native-index and source/PDB-index policies are distinct. Source mode cannot be relabelled as a C128 native policy."
+          },
+          {
+            "module": "cif_complete_request.py",
+            "functions": [
+              "initialize_dictionary_request",
+              "_configuration"
+            ],
+            "provides": "Owned model/restraint contexts and compiler references joined to exact model/PHIL bytes",
+            "limit": "Dictionary preparation producer; does not establish canonical ordinary retained-manager motion."
+          },
+          {
+            "module": "cif_postmr_request.py",
+            "functions": [
+              "prepare_postmr_literal_inputs"
+            ],
+            "provides": "Source-aware ordinary literal intake through existing compiler",
+            "limit": "No new geometry or native motion authority."
+          },
+          {
+            "module": "cif_native_validation.py",
+            "functions": [
+              "inspect_native_bundle"
+            ],
+            "provides": "Checksummed native model/dictionaries/PHIL, policy and optional full monomer inventories",
+            "limit": "Explicit capture flags and exact source/version required. Observation is not independent intent or actual later manager retention."
+          },
+          {
+            "module": "refinement_parallelity.py",
+            "functions": [
+              "prepare_execution",
+              "read_execution_request"
+            ],
+            "provides": "Immutable child request, exact parent identifier, ordered inputs and frozen runtime code",
+            "limit": "No full expected-link/C21 compiler-authority reference in this execution policy."
+          },
+          {
+            "module": "refinement_counted.py",
+            "functions": [
+              "prepare_intent",
+              "read_intent",
+              "seal_admission",
+              "refinement_command"
+            ],
+            "provides": "Original pair intent/source, prepared-state admission and launch lifetime",
+            "limit": "Pair authority does not substitute for complete source chemical topology."
+          },
+          {
+            "module": "cif_topology_gate.py",
+            "functions": [
+              "review_native_topology"
+            ],
+            "provides": "Complete declared cross-site links and explicit soft-membership comparison",
+            "limit": "MATCH remains chemical_qualification=NOT_ESTABLISHED; cannot adopt solely from it."
+          },
+          {
+            "module": "cif_terminal_qualification.py",
+            "functions": [
+              "_proxy_subset"
+            ],
+            "provides": "Exact named proxy parameters and multiplicity outside chosen sites",
+            "limit": "Used for W175 definition retention; neither map/force validation nor chemical acceptance."
+          },
+          {
+            "module": "cif_native_target_comparison.py",
+            "functions": [
+              "review_native_target_comparison"
+            ],
+            "provides": "Fixed-coordinate dictionary comparison with complete source mappings",
+            "limit": "Not applicable directly to parent/child moved coordinates; do not relax or fork its fixed-coordinate contract."
+          }
+        ],
+        "next_action": "Coordinate Cedar first-capture/publication integration: reuse prepared model topology, literal/explicit NAR input producers and complete native capture; preserve their authenticated references for the exact ordinary parent and candidate before the existing executor transfers coordinates. Do not regenerate expected topology from bent coordinates or retrofit a policy to legacy FT/W168. Qualify actual native lifetime only after the ordinary parent, source chemistry and compiled-input join is available; no duplicate capture/compiler/executor or repeated private fit."
+      },
+      "maintained_fixed_parent_capture": {
+        "human_update": 176,
+        "reference": "docs/topostitch-periodic.md#w176--capture-the-complete-fixed-parent-through-the-maintained-native-owner",
+        "scope": "Fixed canonical parent, complete monomer/policy/native capture",
+        "native_calls": 1,
+        "refinement_runs": 0,
+        "atom_count": 859,
+        "monomer_count": 42,
+        "declared_links": 38,
+        "soft_distances": 51,
+        "custom_requests": 213,
+        "checks": 17,
+        "full_model_mapping_policy": "Explicit use_ncs_to_build_restraints=False; distinct capture, not historical optimizer replay",
+        "named_proxy_families_equal": 8,
+        "ordinary_checkpoint_qualified": false,
+        "chemical_qualification": "NOT_ESTABLISHED",
+        "next_action": "Read the ordinary parent through existing Cedar validate_published_preparation and read_dictionary_request_result. Expose exactly which frozen model/restraint/compiler/capture fields are authenticated, refuse a different parent, and preserve unavailable evidence explicitly. Reuse current published references before proposing any new schema. Genuine modified-parent controls remain evidence-only; no canonical motion adoption, reconstructed history, inferred chemistry or repeated private fit."
+      },
+      "ordinary_preparation_availability": {
+        "human_update": 177,
+        "reference": "docs/topostitch-periodic.md#w177--read-existing-ordinary-preparation-authority-without-admitting-motion",
+        "api": "nasolve.topostitch_preparation.inspect_checkpoint_preparation",
+        "owner": "Cedar checkpoints._read_registry_with_preparations; existing checked publication and complete result",
+        "scope": "Exact published postmr or explicit preparation; no refined descendants",
+        "requires_expected_checkpoint_id": true,
+        "requires_expected_model_sha256": true,
+        "context_pin_supported": true,
+        "source_selected_model_distinguished": true,
+        "missing_authority": "UNAVAILABLE",
+        "native_capture_coverage": "NOT_ASSESSED_BY_THIS_READER",
+        "native_calls": 0,
+        "chemical_admission": false,
+        "motion_admission": false,
+        "locking": false,
+        "installed_tests": 179,
+        "installed_subtests": 6,
+        "real_control": "C412 modified-parent evidence only;14 inputs unchanged",
+        "next_action": "Use the qualified preparation-availability reader in Cedar integration planning. Before extending motion beyond schema2, qualify the selected preparation/descendant lineage and an existing-owner source-compiler-to-native-membership join; source/PDB-order policies cannot be relabelled as C128 native policies. Identify one independently complete canonical ordinary parent, while modified C412/C461 remain evidence-only controls. Reuse existing readers/execution, retain missing authority, and do not repeat the private fit."
+      },
+      "source_bound_producer_evidence": {
+        "human_update": 178,
+        "reference": "docs/topostitch-periodic.md#w178--bind-the-existing-source-producer-without-inventing-ordinary-authority",
+        "producer": "cif_postmr_request.prepare_postmr_literal_inputs",
+        "reader": "cif_complete_request._compiler_input",
+        "role": "literal_na_inputs",
+        "source_policy_id": "narestraints-source-bound-literal-membership-v1",
+        "bound_roles": {
+          "model_sha256": "f33754cc170ab8167e8085cb848f4ef0b6bd0f545c81db6163a650a41f503e71",
+          "topology": {
+            "anchor": "evidence_directory",
+            "path": "declared-links.json",
+            "sha256": "501d1f29c45a9fe12aed0def66089790a4e8bfc653d4a7545f7eb0c936605f27",
+            "size": 9597
+          },
+          "role": "literal_na_inputs",
+          "compiler": {
+            "anchor": "evidence_directory",
+            "path": "literal/literal_na_inputs.json",
+            "sha256": "97a2b6f38a89fa5c904237765ee41512eb74d4de473bc13f7181685301f44d7b",
+            "size": 286602
+          }
+        },
+        "role_binding_sha256": "a9719094e8124aec8defc6fed5d6ac51c0aba7075d8d7a7b6a1251805a5b1cb9",
+        "checks": 22,
+        "native_calls": 0,
+        "ordinary_request": false,
+        "chemical_admission": false,
+        "next_action": "If needed, qualify prepare_literal_na_inputs against one genuinely maintained fixed capture of ORIGINAL literal pair/stack declarations plus retained edits, before compilation; W176 already-compiled inputs cannot supply that origin. Preserve independent38-link intent and source identities. A real ordinary canonical parent context and execution-role join remain separate; do not invent PostMR history, relabel source indices, repeat C412/C461 availability reads or broaden W173/modified motion."
+      },
+      "original_literal_native_producer_review": {
+        "human_update": 179,
+        "reference": "docs/topostitch-periodic.md#w179--capture-original-literal-intent-and-isolate-the-control-role-gap",
+        "native_calls": 1,
+        "refinement_runs": 0,
+        "atom_count": 859,
+        "full_monomer_count": 42,
+        "checks": 15,
+        "native_mechanics_checks": 14,
+        "native_mechanics_checks_pass": true,
+        "supplied_requests": 213,
+        "declared_links": 38,
+        "soft_distances": 51,
+        "compiled_policy_sha256": "dd9b46190f1aab02956c2df0deb9033a2fb504fe8069989ff0b2949225b8dbd4",
+        "native_policy_id": "narestraints-explicit-membership-v1",
+        "producer_refusal": "Unsupported line-oriented PHIL syntax",
+        "diagnostic_input_partition": true,
+        "capture_controls_preserved": true,
+        "supported_artifact_published": false,
+        "ordinary_parent_qualified": false,
+        "chemical_admission": false,
+        "next_action": "Coordinate a Cedar-owned typed separation of captured interpreter-control inputs from literal/plane compiler inputs. Preserve all capture settings and provenance, define how required controls reach later execution, and reject unsupported/misclassified settings; never merely discard a PHIL to make compilation pass. Reuse existing compiler/context/publication owners. Ordinary canonical ancestry and native transfer remain separate; no W173/modified-motion broadening or repeat fit."
+      }
+    },
+    "selected_checkpoint_motion_binding": {
+      "human_update": 173,
+      "module": "nasolve.topostitch_checkpoint",
+      "function": "load_checkpoint_bend_motion",
+      "implemented": true,
+      "code_commit": "16a5e13478a9fb4be9d559390bb65f3d084d3793",
+      "reference": "docs/topostitch-periodic.md#w173--bind-motion-to-the-selected-checkpoint-inputs",
+      "required_registry_schema": 2,
+      "input_roles": [
+        "model",
+        "observations",
+        "ordered restraints",
+        "optional declared phases"
+      ],
+      "exact_checkpoint_identity": true,
+      "context_pin_optional": true,
+      "read_only": true,
+      "existing_schema_changed": false,
+      "runtime_authority": false,
+      "locking": false,
+      "retained_native_lifecycle_qualified": false,
+      "modified_metal_motion_qualified": false,
+      "next_action": "Coordinate a Cedar-owned typed separation of captured interpreter-control inputs from literal/plane compiler inputs. Preserve all capture settings and provenance, define how required controls reach later execution, and reject unsupported/misclassified settings; never merely discard a PHIL to make compilation pass. Reuse existing compiler/context/publication owners. Ordinary canonical ancestry and native transfer remain separate; no W173/modified-motion broadening or repeat fit.",
+      "execution_join": {
+        "human_update": 174,
+        "function": "load_execution_bend_motion",
+        "code_commit": "02411806ad7d444672803a27e6699f68b11d888d",
+        "reference": "docs/topostitch-periodic.md#w174--join-checked-motion-to-the-frozen-child-request",
+        "implemented": true,
+        "explicit_request_model_roles": [
+          "parent",
+          "candidate"
+        ],
+        "shared_owners": [
+          "refinement_parallelity.read_execution_request",
+          "refinement_inputs.validate_refinement_inputs"
+        ],
+        "standalone_willow_requires_explicit_trusted_readers": true,
+        "generated_parameters_separate": true,
+        "ordered_additional_restraints_explicit": true,
+        "chemical_admission": false,
+        "runtime_authority": false,
+        "locking": false,
+        "ordinary_motion_qualified": false,
+        "next_action": "Coordinate a Cedar-owned typed separation of captured interpreter-control inputs from literal/plane compiler inputs. Preserve all capture settings and provenance, define how required controls reach later execution, and reject unsupported/misclassified settings; never merely discard a PHIL to make compilation pass. Reuse existing compiler/context/publication owners. Ordinary canonical ancestry and native transfer remain separate; no W173/modified-motion broadening or repeat fit."
+      }
+    },
+    "local_chain_alternatives": {
+      "status": "DIAGNOSTIC_ONLY",
+      "human_update": 212,
+      "source": "docs/topostitch-periodic.md#w211w212--local-corrections-survive-matched-refinement",
+      "scope": "Two nonchiral O5/C5 atoms between fixed P/C4 anchors, original/reflected congruent chain configurations; preserve chemical identity, complete native terms and sugar handedness.",
+      "candidate_selection": "Frozen intrinsic choices; chemistry and work-only amplitudes retain tradeoffs. No generator/Free/map ranking, no automatic adoption.",
+      "next": "A maintained consumer must be identified before adding discrete proposal API. Ordinary receiving first needs genuine checkpoint ancestry plus Cedar versioned typed parent role and qualified callbacks.",
+      "implemented_product_route": false,
+      "recovery_evidence": "Four frozen matched five-cycle arms; both local seeds survive, original chemistry/data/mask retained. A14 initial worse work-only score recovers; residual geometry prevents whole-model acceptance."
+    }
+  },
+  "planned_diffraction_benchmark": {
+    "starting_model": "8D93",
+    "recipient": "user-supplied hex_data crosschecked; five local native placement controls complete; copy/cut assumptions and repair/refinement qualification pending",
+    "coordinate_smoke_test_is_diffraction_validation": false,
+    "recipient_symmetry_resolved_independently": true,
+    "same_observations_and_free_r_for_matched_controls": true,
+    "starting_models": [
+      "8D93",
+      "5W6W"
+    ],
+    "reverse_models": [
+      "8CS1",
+      "7R96"
+    ],
+    "reverse_datasets": [
+      "suitable DOHU or DT straight-frame data"
+    ],
+    "private_artifacts_committed": false
+  },
+  "roadmap": {
+    "status_source": "docs/topostitch-roadmap.json",
+    "human_view": "docs/topostitch-roadmap.md",
+    "audit_command": "python scripts/audit_topostitch_roadmap.py --check",
+    "update_trigger": "each substantial validated slice, native result, changed assumption, blocker or handoff"
+  },
+  "periodic_connectivity_ownership": {
+    "intent_owner": "Pine",
+    "front_end": "TopoStitch",
+    "native_chemistry_enforcement_owner": "Cedar",
+    "editable_across_unit_cells_required": true,
+    "intent_partner_resolution_and_enforcement_distinct": true,
+    "preserve_user_choices_across_reslicing_or_flag_unresolved": true,
+    "persistent_editable_record_implemented": false,
+    "declared_phosphate_continuation": {
+      "retain": [
+        "P",
+        "OP1",
+        "OP2"
+      ],
+      "do_not_infer_terminal_OP3": true,
+      "missing_literal_neighbor_authorizes_dephosphorylation": false,
+      "generate_symmetry_bond_alone": false,
+      "complete_phosphate_angle_policy": "NATIVE_KERNEL_OBSERVED_LIFECYCLE_AND_COMPLETE_POLICY_UNQUALIFIED",
+      "native_angle_observation": {
+        "human_update": 68,
+        "phenix_version": "2.2.1-6174",
+        "scope": "Existing source-native crossing angles under two explicit representative cuts; no runtime activation",
+        "image_energies_and_gradients_match": true,
+        "proxy_pickle_preserves_images": false,
+        "ordinary_refinement_uses_this_pickle_path_verified": false,
+        "reference": "docs/topostitch-periodic.md#w68--inspect-source-seam-angles-and-proxy-persistence",
+        "angular_only_manager_forwards_cell_context": false,
+        "subset_reindex_preserves_images": true,
+        "cedar_parallelity_bridge_is_angle_support": false
+      }
+    },
+    "contract": "docs/construct-registration.md#shared-periodic-connectivity-intent-pine-topostitch-and-cedar"
+  },
+  "pure_representative_workflow_candidate": {
+    "state": "PLANNED_NOT_IMPLEMENTED",
+    "agreed_owners": [
+      "Pine/TopoStitch",
+      "Cedar"
+    ],
+    "native_computational_frame": "one source frame for the entire native process",
+    "derived_views": "explicit boundaries with complete atom/operator/tensor identity and immutable checkpoint lineage",
+    "scientific_statistics_owner": "computational model",
+    "refined_child_requires_fresh_binding": true,
+    "silent_preference_rebase": false,
+    "external_edits_require_checked_inverse_mapping": true,
+    "changed_inventory_names_or_intent_require_fresh_qualification": true,
+    "in_engine_facade": "defer unless a concrete supported workflow requires one",
+    "standalone_recut_refinement_qualified": false,
+    "physical_gaps_or_missing_links_repaired": false,
+    "runtime_authority": false,
+    "contract": "docs/topostitch-periodic.md#next-implementation-contract",
+    "saved_preview_frame_binding": {
+      "implemented": true,
+      "api": "nasolve.topostitch_recut_bundle.load_relabel_reference_frame",
+      "expected_receipt_digest_required": true,
+      "context": "exact preview receipt bytes; not native-policy/checkpoint identity",
+      "all_present_source_atoms_included": true,
+      "labels": "canonical JSON atom-identity objects in source record order",
+      "unchanged_context_images": "identity",
+      "compiled_coordinates_checked_against_replayed_preview": true,
+      "changed_child_rebinding": false,
+      "external_edit_import": false,
+      "runtime_authority": false
+    },
+    "source_validity_distinct_from_representation_preservation": true,
+    "special_position_preservation_diagnostic": {
+      "human_update": 83,
+      "reference": "docs/topostitch-periodic.md#w83--preserve-the-labelled-scattering-object-at-special-positions",
+      "native_version": "Phenix2.2.1-6174",
+      "cases": "C2/R3:H/P4; five synthetic scatterers, three complete orders",
+      "fresh_native_target_symmetry_tables": true,
+      "labelled_multiplicity_occupancies_and_adp_flags_preserved": true,
+      "source_scientific_validity_approved": false,
+      "serialization_or_refinement_qualified": false
+    }
+  },
+  "explicit_sticky_end_refinement_plan": {
+    "human_update": 122,
+    "date": "2026-11-17",
+    "status": "PLANNED_NOT_IMPLEMENTED",
+    "runtime_authority": false,
+    "reference": "docs/topostitch.md#explicit-sticky-end-enforcement-during-refinement-planned-w122",
+    "human_option": "Enforce sticky-end contacts during refinement",
+    "default_enabled": false,
+    "placement": "After durable saved-request/preflight/admission and continuation integration; first qualify declared canonical contacts, before automatic inference or large-bend repair.",
+    "owner": "Existing AutoRefine/Doctor execution and ancestry owners, with Pine/TopoStitch intent and NARestraints/Cedar geometry.",
+    "modes_in_order": [
+      "Canonical declared A-T/G-C full H-bond distance/angle and plane/parallelity recipe",
+      "Separately qualified explicitly requested plane-only mismatch hypothesis"
+    ],
+    "selection": "Declared or reviewed exact contact scheme first; inference/campaign transfer requires existing explicit permission policy.",
+    "initial_controls": [
+      "8D93 canonical sticky-end contacts",
+      "Independent 5W6W/DOHU case",
+      "7R96 user-proposed mismatch case after sequence/contact inventory and plane-only qualification",
+      "Healthy, displaced, wrong partner/image/register, missing-atom and duplicate-native controls"
+    ],
+    "scientific_gate": "Matched enabled/disabled refinement with healthy geometry and contacts preserved; fixed observations/Free-R and budgets when diffraction data exist. Plane-only is not H-bond, stacking or covalent-closure validation.",
+    "cli_and_runtime_schema_finalized": false,
+    "implementation_started": false,
+    "new_native_runs": false
+  },
+  "native_preparation_execution_contract": {
+    "human_update": 201,
+    "date": "2026-11-21",
+    "status": "PLANNED_CURRENT_ORDINARY_POLICY_CANNOT_REPRESENT_ROLE",
+    "runtime_authority": false,
+    "implemented": false,
+    "default_enabled": false,
+    "schema_finalized": false,
+    "reference": "docs/topostitch.md#versioned-parent-preparation-execution-contract-w201",
+    "named_opt_in_route": "topostitch-bound-parent-preparation-v1",
+    "proposed_execution_policy": "round-local-parent-geometry-execution-v10",
+    "current_policy_audited": "round-local-parallelity-execution-v3",
+    "current_cedar_commit": "ed4fa6d736aada7e2202671854b407622d2e059f",
+    "ordinary_owner": "nasolve.refinement_parallelity",
+    "required_bindings": [
+      {
+        "role": "geometry_parent",
+        "source": "Exact selected/current parent through W173 and existing Cedar preparation/source context; separate from original counted recipe model."
+      },
+      {
+        "role": "diffraction_candidate",
+        "source": "Exact admitted preview bytes in ordinary model input; W174 joins current request and ordered restraints/phases/generated parameters."
+      },
+      {
+        "role": "motion",
+        "source": "Existing preview/checkpoint/endpoint audit with full-precision points, raw PDB index basis, complete movable/fixed scope and explicit parent/candidate roles even for byte-identical neutral control."
+      },
+      {
+        "role": "chemical_intent",
+        "source": "Existing Cedar current source topology, phosphate intent, literal/compiled NA policy, reader controls, effective definitions and checked preparation; none inferred from stretched child distances."
+      },
+      {
+        "role": "diffraction",
+        "source": "Exact original observation/Free and phase references; runtime candidate F-model unchanged across geometry interpretation. A separately requested parent-model diffraction state must have its own evidence, never relabel candidate evidence."
+      },
+      {
+        "role": "native_builder",
+        "source": "Maintained source-qualified live builder and collector bridge; stable owning manager, one actual interpretation and supported policy/profile."
+      },
+      {
+        "role": "lifetime",
+        "source": "Actual outer retained-input/process scope, not a cold receipt; retain inputs through all consumers and stop children before release."
+      }
+    ],
+    "proposed_new_request_field": "parent_preparation",
+    "native_command_input_rule": "Keep candidate as sole model argument. Geometry-only parent is a separately typed frozen reference, never an untyped extra PDB argument.",
+    "transition": [
+      "Verify exact current parent/preview/request and retained inputs before launch.",
+      "Build candidate diffraction, verify its role and source scattering state.",
+      "Interpret bound parent exactly once under the owning manager using the qualified builder.",
+      "Require parent chemical/native proof before W200 transfers candidate PDB-decimal coordinates in freshly mapped native order.",
+      "Require retained complete chemistry, exact fixed coordinates and unchanged candidate diffraction before closing preparation.",
+      "Only then enter separately admitted refinement; preflight is not refinement permission."
+    ],
+    "failure": "Preserve first failure, restore only owned temporary bindings/settings, expose no usable result, stop owned child and discard manager/context; no same-process rollback/retry. Unknown children keep lifetime charges.",
+    "shared_changes_requiring_owner_agreement": [
+      "refinement_parallelity.prepare_execution",
+      "refinement_parallelity.read_execution_request",
+      "refinement_parallelity._code/_expected_code and new-policy frozen helper set",
+      "new-policy entry/phase consumer and maintained Cedar live native builder"
+    ],
+    "historical_policy_rule": "Old fields, helper bytes, defaults and readers remain unchanged; old readers must refuse the new route rather than silently ignore it.",
+    "unrepresentable_now": [
+      "Current ordinary v3 has no geometry-only parent role; extra field/unknown policy refuses and an input sidecar absent from the native command refuses before allocation.",
+      "Current counted original_model is original pair provenance, not a general immediate-parent geometry reference.",
+      "Real ordinary X11_22 ancestry does not supply the independently checked source pair/stack and chemistry authority of the canonical diagnostic.",
+      "A W200 callback contract alone is not a maintained live Phenix builder, native source qualification or whole-session lifetime proof."
+    ],
+    "next_gate": "W209 remaining: Cedar owns the versioned ordinary request carrying authenticated geometry-parent/source and admitted motion, preserving earlier policies/helper bytes. C516 now qualifies early native ordering with exact W208 success/failure parity; do not repeat that native panel. Willow supplies the same bound-input/builder/mapping namespace and evidence. No new amplitude or optimization sweep.",
+    "live_collector_qualification": {
+      "human_update": 202,
+      "reference": "docs/topostitch-periodic.md#w202--qualify-typed-controls-and-the-maintained-live-collector",
+      "cedar_commit": "d09962f378c0aeae7125fa515f08fa66e2269809",
+      "owner": "nasolve.cif_native_validation",
+      "functions": [
+        "collect_live_atoms",
+        "collect_live_geometry"
+      ],
+      "policy_id": "cif-live-geometry-inventory-v1",
+      "module_sha256": "2e8df0a5a3e06e08e45dff701fe41c8a6d463bd2fccbd78d54255223e66644c1",
+      "status": "INSTALLED_NATIVE_DIAGNOSTIC_CHECKED",
+      "reader_policy": "cif-captured-reader-control-handoff-v1",
+      "explicit_change": "W200 NCS=True becomes authenticated source NCS=False; sorting/CDL/nucleotide-CDL remain False. Retained planes now carry their typed compiler source role.",
+      "source_capture_is_compiled_capture": false,
+      "complete_capture": false,
+      "complete_chemical_qualification": false,
+      "ordinary_dispatcher_implemented": false,
+      "private_builder_still_required": false,
+      "runtime_authority": false,
+      "scientific_acceptance": false,
+      "private_builder_superseded_by_human_update": 208,
+      "qualification_note": "Original W202 evidence remains historical; W208 supplies the maintained builder. Explicit worker observation readers and shared entry/dispatch still need their declared qualification."
+    },
+    "source_input_binding": {
+      "human_update": 203,
+      "code_commit": "bf12b2adbe65d8a357b54572786b33a9e0f17b3d",
+      "owner": "nasolve.topostitch_native_preparation",
+      "function": "bind_native_preparation_inputs",
+      "result_type": "NativePreparationInputs",
+      "fields": [
+        "parent_bytes",
+        "source_report_json",
+        "compiled_restraint_phils",
+        "interpretation_control_phils",
+        "reader_controls",
+        "reader_policy"
+      ],
+      "properties": [
+        "report_sha256",
+        "model_sha256",
+        "runtime_authority",
+        "chemical_admission"
+      ],
+      "digest_convention": "report_sha256 hashes canonical complete report JSON, not the raw source file; model/PHIL bytes remain exact.",
+      "evidence_owner": "Explicit trusted Cedar compiler/control readers; never load code from an artifact.",
+      "input_role_rule": "Ordered compiled restraint PHIL bytes and original control PHIL bytes remain separate, with all four False controls.",
+      "native_service_owner": "Cedar",
+      "native_service_implemented": true,
+      "existing_w200_builder_protocol_changed": false,
+      "snapshot_only": true,
+      "runtime_authority": false,
+      "chemical_admission": false,
+      "reference": "docs/topostitch-preview.md#bind-typed-native-preparation-inputs-w203",
+      "optional_source_observation": {
+        "human_update": 206,
+        "code_commit": "8cbab5c6a6ddd7a775ecb3c93b147ff766f84822",
+        "argument": "include_source_native=True",
+        "field": "source_native_json",
+        "default": null,
+        "role": "literal_na_input_directory:native/native_validation.json",
+        "validation": "Unique role, declared anchor, confined non-aliased path, exact size/hash, repeated path/byte/report snapshot",
+        "consumer": "Existing C510 source_native_json keyword; Cedar revalidates at use",
+        "source_chemistry_required_rule": "Explicitly require non-None bytes; C510 None opts out of comparison",
+        "runtime_authority": false,
+        "reference": "docs/topostitch-preview.md#bind-the-original-native-observation-w206"
+      }
+    },
+    "concrete_service_success_cases": [
+      "Exactly one observed process_pdb_files call consumes bound parent bytes for geometry on the original manager.",
+      "Requested/interpreted controls equal the four bound source settings; current compiled intent and original source evidence retain distinct roles.",
+      "Capture actual processed object; C507 selection/atom order agrees, W200 maps the fresh order and transfers exact candidate decimals.",
+      "Required chemical proof, source scattering/crystal/ADPs and candidate diffraction survive before/after transfer; final result only after context closure."
+    ],
+    "concrete_service_failure_cases": [
+      "Missing source/compiled chemical authority refuses before transfer; a geometry collector MATCH is insufficient.",
+      "Wrong manager/model-input identity, unsupported native source or unexpected service call shape refuses.",
+      "Zero/repeated/nested service calls, changed controls, stale source roles, mutated fixed context or changed candidate diffraction invalidates the preparation.",
+      "Any native/service/verifier failure preserves the first error, restores only owned bindings, stops the owned child and discards manager; no rollback/retry."
+    ],
+    "native_service_composition": {
+      "human_update": 204,
+      "status": "INSTALLED_DIAGNOSTIC_CHECKED",
+      "reference": "docs/topostitch-periodic.md#w204--compose-the-installed-cedar-parent-service",
+      "owner": "nasolve.cif_native_parent",
+      "factory": "load_native_parent_service",
+      "factory_order": "Before outer model-process hook",
+      "method": "interpret(model, bound_inputs, expected_report_sha256=..., process_options=...)",
+      "process_options": "Exact pending finalize_model keyword dictionary",
+      "result_fields": [
+        "processed",
+        "native_result",
+        "receipt"
+      ],
+      "service_module_sha256": "f967ccc8e4d539dbf2f51b2ac17c6d5bbc68e017f297fb6090cb95ee75eec13f",
+      "native_version": "Phenix 2.2.1-6174",
+      "cold_checks": 99,
+      "dry_runs": 1,
+      "injected_preparation_failures": 1,
+      "refinements": 0,
+      "source_chemical_admission": false,
+      "ordinary_dispatcher_implemented": false,
+      "runtime_authority": false,
+      "scientific_acceptance": false,
+      "cedar_code_commit": "a78931eb1962e731a7873c5acf49e67b4e241aca"
+    },
+    "source_chemistry_transfer": {
+      "human_update": 205,
+      "reference": "docs/topostitch-periodic.md#w205--join-source-chemistry-to-candidate-transfer",
+      "status": "INSTALLED_DIAGNOSTIC_CHECKED",
+      "owner": "nasolve.cif_native_parent_chemistry",
+      "service_argument": "source_native_json",
+      "source_role": "Exact bytes at native/native_validation.json bound by the original typed report, not a newly produced parent capture.",
+      "service_module_sha256": "9a39ac073e58549573d0e49a1643efceed1139051a3ea3596f1f14c3ce4e8195",
+      "chemistry_module_sha256": "9ff7d08d0482d067237c7813bf9b5ea06bc4d50cba7de3b47bc591649f97e545",
+      "result": "receipt.source_chemistry.status == MATCH before transfer; exact retained prepared geometry/scattering/diffraction afterward",
+      "site_count": 42,
+      "retained_term_count": 3451,
+      "families": 8,
+      "formal_charge_readback": "Incomplete at all 42 sites, explicitly retained",
+      "native_interpretations": 1,
+      "source_rejections_before_interpretation": 1,
+      "cold_checks": 72,
+      "refinements": 0,
+      "ordinary_runtime_authority": false,
+      "scientific_acceptance": false,
+      "cedar_code_commit": "6842107c122ce15e5042e92687730c7b23c04020"
+    },
+    "lifetime_receiving_audit": {
+      "date": "2026-11-21",
+      "human_update": 206,
+      "ordinary_inputs": "Keep normal immutable round inputs and existing AutoRefine/process ownership for the first opt-in route.",
+      "counted_scope": "refinement_counted.refinement_command retains a counted prepared view; cif_counted_refinement owns native counted scope. Neither is a generic input session grant.",
+      "alder_scope": "metal.child_session.run_audited_child and budget settlement consume metal-specific frozen-state review/failure evidence; never substitute Willow receipts or copied grants.",
+      "future_archive_scope": "Compressed/budgeted non-metal sessions need a separate typed contract and owner composition; not an implicit prerequisite for ordinary immutable inputs.",
+      "shared_owner_agreement": "Rowan and Hazel consulted; no new lifetime engine or generic quota claim."
+    },
+    "maintained_builder": {
+      "human_update": 208,
+      "code_commit": "86dd2ef5654a9cd7d90497acc1e3b192bc172bc4",
+      "api": "topostitch_native_preparation.SourceBoundParentBuilder",
+      "service": "Cedar C512 native parent interpretation with original source comparison",
+      "inputs": [
+        "bound_inputs with non-None source_native_json",
+        "exact candidate bytes and expected source report digest",
+        "same pending native model and actual process_options",
+        "trusted atom/geometry/protected-state/candidate-diffraction readers and coordinate writer"
+      ],
+      "output": "Completed native interpretation and detached observation evidence only after builder success; use W200 completion independently.",
+      "native_result": "Actual native return belongs to original same manager interpretation; no second interpretation.",
+      "ownership": {
+        "stage_order_and_mapping": "W200",
+        "chemistry_and_native_geometry": "Cedar",
+        "state_comparison": "Willow builder",
+        "source_qualification_and_binding_cleanup": "enclosing worker",
+        "input_and_process_lifetime": "existing outer execution owner",
+        "shared_early_entry_and_dispatch": "Cedar"
+      },
+      "ordinary_runtime_enabled": false,
+      "reference": "docs/topostitch-preview.md#maintained-source-bound-parent-builder-w208"
+    },
+    "Cedar_early_entry_handoff": {
+      "owner": "Rowan/Cedar",
+      "update": "C516",
+      "code_commit": "7ed50ffab8ecfcd232a50abfda41c45e9cf545ce",
+      "native_version": "Phenix2.2.1-6174",
+      "source_receipt": {
+        "anchor": "NASolve",
+        "path": "branch-artifacts/cedar/c516-source-parent-entry/science.json",
+        "sha256": "9875ea33c09a24b193c419238399b3f7dae564d24972cbec84343e0d1dae1eb0",
+        "size": 2352
+      },
+      "prior_W208_record_hashes_verified": true,
+      "independent_Willow_native_repeat": false,
+      "ordinary_dispatch": false,
+      "scientific_acceptance": false,
+      "remaining": "Versioned ordinary request/source/motion input roles"
+    }
+  },
+  "larger_displacement_stress_plan": {
+    "status": "PLANNED_NOT_RUN",
+    "requested_date": "2026-11-21",
+    "requested_by": "investigator",
+    "targets": [
+      {
+        "metric": "declared_segment_centroid_displacement",
+        "target_angstrom": 10
+      },
+      {
+        "metric": "displacement_from_declared_helix_centerline",
+        "target_angstrom": 5
+      }
+    ],
+    "prerequisites": [
+      "Declare atom/pair selection, weights, source and target centroid, and physical coordinate frame before generating coordinates.",
+      "Define and qualify a local helix centerline before claiming a radial displacement; P-P span is not an axis radius.",
+      "Record maximum atom displacement, RMS displacement, centroid displacement and centerline offset separately.",
+      "Retain fixed flanks/protected junctions; predeclare any expanded editable window, matched controls and bounded recovery protocol.",
+      "Local geometry and supported diffraction both matter; no acceptance solely from Rfree or arbitrary per-step limits."
+    ],
+    "current_evidence": "W207 maximum individual atom displacement4.96 A does not establish either requested stress target.",
+    "W207_metric_distinction": {
+      "definition": "Unweighted arithmetic mean of explicitly selected present PDB atoms; serialized Cartesian coordinates in the unchanged crystal frame. No alignment, mass weighting or helix-axis fit.",
+      "whole_movable_region_centroid_displacement_angstrom": 0.25302167499848144,
+      "largest_pair_centroid_displacement_angstrom": 0.8846597066384732,
+      "max_atom_displacement_angstrom": 4.961844213596392,
+      "helix_centerline_displacement": "NOT_MEASURED",
+      "evidence": {
+        "anchor": "NASolve",
+        "path": "branch-artifacts/willow/w207-fixed-flank-recovery/displacement-metrics.json",
+        "sha256": "b19a54600e52c992138f04b505ced3e30ad0fffa82b8026fec59a6674b71463d",
+        "size": 6887
+      }
+    }
+  },
+  "current_scope_reference": "docs/development-handoff.md#current-development-edge",
+  "audited_queue_reference": "docs/topostitch-roadmap.json"
+}

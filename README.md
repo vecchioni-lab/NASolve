@@ -21,9 +21,11 @@ catalogue establishes its recorded identity and roles. Evidence that a
 particular sugar, base or backbone keeps its geometry during refinement is
 reported separately for each supported case. [Chemistry capability table](docs/cif-doctor.md#current-capability-boundary).
 
-The installed commands, their inputs, and which steps change a model are
-indexed in the [current behavior JSON](docs/current-behavior.json). The
-[documentation map](docs/README.md) links the methods, evidence and development queue.
+The public release commands, their inputs, and which steps change a model are
+indexed in the [current behavior JSON](docs/current-behavior.json). This Willow
+branch also provides the [experimental preview and recut commands](#experimental-topostitch-inspection-and-previews)
+described below. The [documentation map](docs/README.md) links methods, evidence
+and the development queue.
 
 ## Quick start
 
@@ -366,6 +368,14 @@ For each dataset, AutoMR:
 7. reports the best TFZ and retains both the raw and selected MR outputs.
 
 NASolve does not edit the original dataset or search model.
+
+## Optional paired-phosphate measurements
+
+For an explicitly assigned region, the offline
+[paired-phosphate reader](docs/topostitch-preview.md#measure-declared-paired-phosphates-w191)
+reports P–P separation and missing atoms from a byte-pinned model. It preserves
+modified component identities and never infers pairing or changes coordinates.
+This measurement is separate from helix-axis radius and twist.
 
 ## Backbone and terminal-phosphate chemistry
 
@@ -1375,6 +1385,129 @@ Project-specific scientific choices remain frozen in versioned inputs while the
 pipeline retains common validation, provenance, non-overwrite behavior, and
 external-tool isolation. Numerical acceptance and model/map inspection remain
 separate outcomes.
+
+## Shared interactive inspection — approved direction
+
+NASolve's user-reviewed W143 prototype is the visual direction for a shared
+**in-app 3D model/density inspector**, available throughout MR, PostMR, AutoSol,
+refinement, Doctor and campaign review as integration proceeds. It supports
+interactive inspection without launching Coot: rotate the model, compare actual
+coordinates in a fixed frame, inspect density and tune contours/contrast with
+minimal controls. Hazel's residue/metal views remain complementary. The current
+prototype is local; general stage/checkpoint integration is planned. See the
+[shared inspector contract](docs/architecture.md#shared-in-app-modeldensity-inspector)
+and [GUI placement](docs/gui.md#shared-dynamic-modeldensity-inspector).
+
+## Experimental TopoStitch inspection and previews
+
+The `willow` branch adds `nasolve-topostitch-preview`, `nasolve-topostitch-fit`,
+`nasolve-topostitch-cut-preview` and `nasolve-topostitch-view` alongside the
+read-only inspector shared with the 0.2.0 release. See the
+[current scope and integration gates](docs/topostitch.md). Explicit whole-asym
+CIF exports remain diagnostics, and the opt-in `native-phosphate` route is bounded
+local receiving through compatible Cedar owners, not automatic sticky-end repair.
+
+TopoStitch's read-only backend can inspect explicitly assigned canonical DNA
+ends and propose nearby crystallographic images. It does not yet discover ends
+from an arbitrary model or repair/refine automatically. Install the optional dependency and use
+an explicit [end-assignment manifest](docs/topostitch-periodic.md):
+
+```bash
+python -m pip install ".[topology]"
+nasolve-topostitch-inspect model.pdb ends.json --radius 20 --periodic
+```
+
+Add `--contacts` to include observed canonical base-pair distances and angles
+against the installed NARestraints role mappings and recipes. These measurements
+do not approve a connection or apply restraints. Add `--pairings` to list
+compatible one-partner choices, including leaving ends unconnected. Independent
+groups are kept separate to avoid expanding every whole-crystal combination.
+For a particular combination, add `--periodic --audit-scheme 0 3`, using indices
+from the same model, assignments and radius. This checks atom-image coincidences
+across the proposed edges and counts their reciprocal partners. Two individually
+distinct edges can still reuse one physical end under different labels. Ambiguous
+copies remain review findings; a scoped pass does not choose or approve a scheme.
+[Multi-edge audit and limits](docs/topostitch-periodic.md#explicit-multi-edge-image-audit-w321).
+
+For logical construct-site definitions, use `--registration registration.json`
+with a checksum-bound logical manifest; explicit copy mappings handle renamed
+chains and residue numbering without guessing missing sites. A discovery
+manifest can derive those ends from declared chemical strand routes and a complete
+duplex-core pairing inventory; unknown cuts and incomplete pairing stay unresolved.
+Add `--windows` with that manifest to preview whole-pair movement scopes with fixed
+inner anchors. This proposes which sites could move; it does not move them.
+
+The command prints a review-only JSON report and writes no files. Omit
+`--periodic` for same-frame screening without Gemmi. See the [backend scope and
+limitations](docs/topostitch-periodic.md) before interpreting a candidate as a
+connection; no existing campaign recipe enables construction or selection.
+
+A separate [bend-preview command](docs/topostitch-preview.md) can now materialize
+one explicitly selected window and terminal transform in a new folder:
+
+```bash
+nasolve-topostitch-preview model.pdb discovery.json \
+  --registration registration.json --trial trial.json --out new-preview
+```
+
+The trial declares its exact input checksums, window, motion and displacement/
+backbone-change limits. Source and fixed anchors stay unchanged; selected ANISOU
+tensors rotate with the atoms. A saved candidate is unreviewed and unrefined,
+with no campaign adoption or claim that its geometry improved. An optional
+`nasolve-topostitch-fit` command (`.[topology-fit]`) can propose a bounded terminal
+motion for one explicitly chosen pairing/window. It reports convergence and
+serialized geometry changes; it neither writes nor approves a model. See the
+[placement request and outcomes](docs/topostitch-preview.md#bounded-placement-for-one-chosen-pairing).
+
+To inspect an actual saved candidate, generate a standalone read-only view:
+
+```bash
+nasolve-topostitch-view new-preview --out connection.html
+```
+
+Open the HTML in a browser to rotate, compare and inspect the original and
+candidate. Add an explicit candidate index, radius and `--periodic` to include a
+symmetry mate; see [viewer scope and controls](docs/topostitch-preview.md#offline-originalcandidate-view).
+Viewing does not select, refine or approve the model.
+
+For an explicit ASU-representative proposal, save a separate verified preview:
+
+```bash
+nasolve-topostitch-cut-preview model.pdb --discovery discovery.json \
+  --registration registration.json --proposal proposal.json --out new-cut-preview
+```
+
+The [proposal contract](docs/topostitch-periodic.md#w56--freeze-and-replay-an-explicit-representative-proposal)
+binds the chosen images to the exact registered source. The new folder contains
+unchanged input snapshots and a recomputable JSON preview. It writes no replacement
+ASU, creates no chemical link and remains unreviewed. Inspect that proposal with
+the same offline viewer:
+
+```bash
+nasolve-topostitch-view new-cut-preview --out cut.html
+```
+
+Switch Original / Proposed / Overlay, inspect atoms and exact graph-edge images,
+and optionally show the unit cell. Declared boundaries and missing anchors remain
+visible. Add `--compare another-cut` for alternatives on the same exact model
+and declared graph, and `--preference review.json` to reopen a saved comparison
+preference. No bend-search options are needed for these packets.
+
+To inspect a cut already refreshed onto a registered refinement child, supply
+its run, exact parent cut and the refresh digest recorded by its producer:
+
+```bash
+nasolve-topostitch-view child-preview --run /path/to/run_001 \
+  --parent-preview parent-cut --refresh-sha256 "$REFRESH_SHA256" \
+  --compare alternative-child-cut --preference review.json --out child-cuts.html
+```
+
+Omit `--compare` and `--preference` for one cut. The view identifies the **viewed
+refined child**, **current model at creation**, and parent. It verifies saved
+history and both cut packets before writing HTML. A changed run context or review
+binding requires a fresh explicit refresh/review; the command does not select
+or approve a model. Use the run's recorded dependency environment for historical
+checked preparations. [Refined-child inspection contract](docs/topostitch-preview.md#installed-refined-child-cut-inspection-w319).
 
 ## Problems and reproducibility
 

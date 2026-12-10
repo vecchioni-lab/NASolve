@@ -13,6 +13,10 @@ needed; put implementation names, schemas and exact commands in supporting detai
 Use the same language for the maintained roadmap. Keep precise scientific limits:
 "Phenix can read these restraints" does not mean "this model refined correctly."
 
+Round external scientific reports to useful precision: for example, 46.3° or
+46.26° rather than a calculator-length torsion. Preserve full precision in machine
+evidence and numerical constraints; decimal places alone do not establish accuracy.
+
 Keep one current queue and a short current handoff. Replace superseded status
 instead of adding another milestone diary. Link immutable Git history or the
 existing evidence ledger for older results; do not duplicate those records.
@@ -42,6 +46,14 @@ they do not replace the maintained queue, handoff or machine-readable receipts.
 For new ChimeraX scripts, use a grey background, silhouettes, soft lighting,
 an orthographic camera and thin nucleic-acid ring fills. Set the camera with
 `run(session, "camera ortho")` before framing or saving the figure.
+Scientific custom renderers and the established interactive inspection style
+remain welcome. Low-text reports may combine those views with actual ChimeraX
+exports and optional comparison scripts; ChimeraX is not a required renderer.
+Export new report PNGs with `transparentBackground true`, keeping grey for the
+live viewer. Let the report supply its background colour; verify the PNG alpha
+channel rather than assuming the save option succeeded.
+Keep shared frames/scales explicit when comparing models, whichever renderer is
+used.
 
 ## Documentation roles
 
@@ -374,6 +386,39 @@ references; never force deletion to make housekeeping appear complete.
 Keep current branch, integration target, tested commit and remaining gates in
 the existing development handoff. Public code, documentation and PR descriptions
 use professional language; private collaboration jokes remain in private notes.
+## Visual inspection preference
+
+For every newly generated ChimeraX script, use the user's shared defaults:
+**grey background, silhouettes enabled, soft lighting, orthographic camera, and
+thin nucleic-acid ring fills**. Apply these explicitly
+so the result does not depend on the viewer's previous session settings:
+
+```python
+from chimerax.core.commands import run
+run(session, "set bgColor gray")
+run(session, "graphics silhouettes true")
+run(session, "lighting soft")
+run(session, "camera ortho")
+run(session, "style nucleic ringFill thin")
+```
+
+Apply the nucleic style after loading the models. A different ring-fill style is
+allowed when it serves a clear scientific or readability purpose; state that reason.
+Colors, other representations, framing and remaining presentation choices are task-specific.
+Use these defaults for new or deliberately refreshed scripts; preserve immutable
+historical evidence. The ChimeraX command for the requested soft graphics preset
+is `lighting soft`. For report exports, use `save figure.png transparentBackground true`
+with the desired size/supersampling, and verify background alpha is zero. This
+does not change the live grey background or justify replacing frozen historical
+figures. Rowan, Hazel and Linden share this presentation convention.
+
+Use focused 2D density illustrations alongside the 3D inspector when they make
+the scientific change clearer. The user particularly values a clean red/green
+density slice with a phosphate's before/after positions. Keep the map stationary
+when comparing positions, label source, units and normalization, and distinguish
+model-assisted density from independent truth. Use restrained color and useful
+depth cues rather than decoration. Show residual distortion and ambiguous results
+as clearly as recovery; choose 2D for a local interaction and 3D for backbone motion.
 
 ## Command available from any directory
 

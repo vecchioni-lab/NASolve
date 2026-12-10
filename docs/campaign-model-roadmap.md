@@ -63,6 +63,221 @@ frozen into dataset target intent with dataset overrides retaining higher
 precedence. This binding still does not establish search-model compatibility or
 cross-dataset model reuse; broader family/model orchestration remains separate.
 
+## Three-orientation asymmetric-triangle check (W93; planned)
+
+Simon requested an opt-in campaign check, tentatively `-checkasym` (spelling and
+runtime schema are not implemented). Start strictly **after PostMR and the first
+refinement**, from one usable placed, sequence-labelled triangle checkpoint;
+compare Orientation 1/2/3: nominal 0, 120 and 240 degree rotations about a
+**molecular approximate threefold axis** through a registered pivot. This is not
+an assumed crystallographic operation: the public better-resolved control
+[7U3O](https://www.rcsb.org/structure/7U3O) is P1 at 3.31 Angstrom. Infer/validate
+the pivot and axis from labelled junction/arm correspondence; unequal shapes may
+need fitted cyclic placements instead of literal exact 120-degree symmetry.
+Preserve sequence labels, strand polarity and arm identity with each rotated
+model. A base relabelling alone is not equivalent when shapes differ.
+
+Keep observations, unit cell, indexing/origin and Free-R assignments stationary.
+Rotate the molecular coordinates in the crystal Cartesian frame about the pivot,
+not the cell origin, and retain exact transforms. Reconstruct a whole motif from
+registered ASU pieces if needed before rotation and choose a valid representative
+cut afterward. A Pine representative recut leaves the physical crystal unchanged;
+this proposed sequence/shape reorientation deliberately tests a different model.
+Exact crystallographic duplicates must collapse, but a cyclic sequence permutation
+is not a duplicate just because its unlabeled scaffold is similar.
+
+Use three independent immutable siblings from the same source, each with its own
+sequence preparation, local placement adjustment, bending/relaxation and matched
+refinement. Do not inherit the first candidate's optimized bend. An unrestricted
+MR search on three merely pre-rotated input files can recover the same placement
+three times. **Do not rerun MR in these siblings.** Retain the placed hypotheses
+through bounded local adjustment and matched refinement, then classify converged
+duplicates. Resolve independent ASU copies/NCS relationships before deciding
+whether to rotate the whole assembly or individual motifs; do not silently turn
+three tests into an unbounded 3^N search.
+
+The data frame stays fixed, but model-derived maps must be recomputed per sibling
+under matched coefficient/phase/scaling rules. A map phased by the first model is
+not independent truth for all three. Freeze resolution/anisotropic selection,
+reflection identities, Free-R membership, chemistry, occupancies/ADP policy and
+compute budgets before comparison. Validate existing Free-R flags once; if absent,
+create one shared audited assignment before branching. Use working-set evidence
+for optimization, then one small predeclared Free-R comparison; avoid repeated
+Rfree-guided parameter tuning. A tiny delta is not an automatic winner, especially
+with a small/correlated test set. Calibrate uncertainty/repeatability on controls.
+
+Campaign desk should show three sibling solutions in a common crystal frame,
+arm/sequence labels, their actual per-branch bend, contacts/clashes, Rwork/Rfree,
+reflection/test counts, common resolution/mask, local map evidence and all failure
+states. Report **favored**, **indistinguishable**, **same final placement** or
+**failed/incomparable**. A failed run is not evidence that its orientation is false.
+Retain all alternatives for human selection; strong support can justify a ranked
+recommendation, not an unconditional correctness claim. Export the matched table
+and provenance for a paper, including all tested alternatives.
+
+Pipeline order: existing shared native-policy guard first; S04/S05 geometry and
+S06 density/matched-refinement qualification; then this bounded campaign branch
+using existing campaign/checkpoint/sequence owners and S07/S08 review. An isolated
+comparison can precede broad automatic connection inference but must not claim
+S08 completion. No AI/agent runtime dependency is needed. Read-only inventory of
+three user-supplied MegaAsym datasets is complete; local anchored hashes and
+unresolved model mapping stay in ignored workspace evidence. Two top-level
+AlphaFold-labelled models are present. Simon confirmed the available three
+examples suffice: the absent third local AlphaFold model is optional follow-up,
+not a prerequisite. Bind the actual selected examples and their sequence/motif
+mapping before execution. No solve is launched by this planning update. User-authorized future copies
+must preserve originals and checksums. Use 7U3O as a blinded known-answer control,
+including degraded-resolution and true symmetry-equivalent controls, before the
+unresolved data; deposited answers must not guide blind fitting.
+
+### Physical nick as a register control (2 December clarification; planned)
+
+This extends the existing W93 three-orientation feature, not a separate arm-swap
+workflow. Simon requests a test of whether the **physical nick** distinguishes
+nearly threefold cyclic registers. Rotate the whole chemically defined molecule:
+all real strands, sequences, nick locations, terminal phosphates and chemical
+identities travel with their atoms. Do not relabel atoms, reassign sequences,
+move a nick by recutting, or independently exchange helical parts to create these
+three starts. NAPrep remains upstream of the placed-model comparison.
+
+Use one proper rigid rotation about the registered motif axis, together with an
+explicit position/origin adjustment **within the measured unit cell**, for each
+cyclic start. Keep the observed data and crystal setting fixed. Record rotation,
+pivot, translation and source-to-candidate identities; reconstruct a chemically
+whole motif first if its ASU representation is split. Resolve the transformed
+model's crystal-image contacts in that fixed cell rather than blindly attaching
+old image operators to new contacts. This does not invent a covalent bond across
+a physical nick.
+
+Create the baseline and two other cyclic starts as three immutable siblings of
+the same post-first-refinement parent. Use identical observations, native
+settings/restraints and original Free-R membership, with matched opportunities
+for placement adjustment, bending and local relaxation. Assess nick-local density
+and sugar-phosphate geometry, sticky-end and crossover contacts, packing, complete
+geometry and global fit. Permit indistinguishable outcomes; a visually similar
+outline or the lowest Rfree alone cannot promote a candidate without supported
+chemical and map interpretation. Retain all attempted solutions and failures.
+
+**9ZYW is the nominated upstream-qualified control**, pending binding of the
+exact NAPrep source/search evidence before this test. Rowan reports that an
+earlier one-body rigid refinement gave the wrong register the lowest Rfree.
+In separate-parts trials, two outlines had plausible joins but labelled sugar
+RMSDs of 28–29 Å; systematic reassignment gave 112 sugars at 2.10/2.66 Å, while
+the highest fixed-coordinate work CC still preferred an incorrect assignment.
+These are owner-reported starting-pose/assignment controls. Neither independently
+swapped parts nor that earlier rigid fit demonstrates the required **whole-model,
+three-orientation matched refinement**. Treat them as controls for false confidence,
+not completed acceptance or a blind outcome. Bind their source receipts and
+reference-use policy before reusing the reported figures.
+
+**Crystal-frame controls (Rowan, 2 December; saved upstream evidence).** Keep
+W93/B08 linked to the [W381 image plan](topostitch.md#independent-leg-assembly-handoff-planned).
+A global 0.271 c shift in P6₅ preserves calculated amplitudes to numerical precision;
+it cannot by itself identify a physical nick. In 8–8–9 RJS_04-05, the saved
+space-group/lattice/polar-origin comparison remains at 39.98 Å labelled RMSD.
+The separate proper transformation `(y, x, −z)`, with one common c adjustment,
+gives 3.14 Å over 126 C1′ sites. A **true setting change** must re-express hkl and
+Free-R assignments together; rotating only the coordinates against fixed hkl is
+a **different placement hypothesis**. Preserve strand/nick labels in either case.
+The shell-normalised work-CC near-tie (0.365/0.364) leaves that choice unresolved.
+
+The separate 8–8–9 RJS_04-06 collection gives the frozen search model TFZ 14.7,
+held-out shell-normalised CC 0.567 versus 0.018 after displacement, and positive
+tracks in all three single-helix omit maps. That supports an overall placement,
+not a unique nick or screw hand: its P6₁ alternative is within one LLG unit.
+For both 8–9–9 collections, 004 has mean I/σ 4.05 and 5.11 despite extinction in
+P6₅, but only one and two unmerged observations support those measurements.
+Reinspect the spots before changing the group. **Space-group support, geometric
+recovery, loop closure and nick/register assignment are separate decisions.**
+These controls do not complete the three-sibling refinement benchmark.
+
+**Search prior, not an assignment:** Simon reports similar overall packing for
+sequence-symmetric P6₃ and asymmetric P6₁/P6₅ triangles, with both screw hands
+observed in the lab. A symmetric neighbour can seed MR; when a junction bends,
+a short duplex may be more useful than a complete motif. Preserve strand/nick
+identities and require data-supported symmetry plus a common-image contact test
+after search. This neither makes the arms equivalent nor establishes connectivity.
+The source is the same checkout's `packing-context.html`, pinned in B08.
+
+Local source: `ScienceCheckouts:Rowan/2026-12-02_899-search-model/own-diffraction.html`
+and its linked archives; B08 pins the source bytes. Willow checked all 32 payload
+hashes in `additional-collections.zip`, without repeating a native calculation.
+
+No execution, CLI activation or ordinary-refinement change is authorized by this
+queue entry. It remains behind the geometric/native and matched-refinement gates
+above. The maintained machine queue is benchmark B08 in the TopoStitch roadmap;
+keep its status planned until the exact three-sibling experiment is qualified.
+
+The existing B08 physical-nick/register queue now also has the
+[W393 saved refined-contact diagnostic](topostitch-periodic.md#w393--read-declared-sticky-contacts-on-three-refined-registers).
+It reuses historical two-base end declarations, ranks the three saved placements
+differently from Rfree, and leaves two sticky edges open even in the smallest
+aggregate-distance result. This does not select a register or establish nick
+causality. Authoritative overhang/interior-pair roles and local-map review remain
+prerequisites; no new MR or refinement run was made.
+
+## NASolve publication demonstrations
+
+**Requested by Simon, 2026-11-16; downstream planning, not completed results.**
+The final NASolve demonstration should combine the following cases. This is the
+shared publication shortlist; subsystem ledgers retain implementation and exact
+validation authority. Audit this list when selecting final datasets and again
+before preparing figures, so planned capabilities do not become reported results.
+
+| ID | Demonstration | Scientific question and required comparison | Current planning state |
+| --- | --- | --- | --- |
+| PUB01 | **A2T7 rotation** | Can the post-MR/first-refinement three-orientation comparison distinguish the correct sequence/shape placement? Retain all 0/120/240-degree hypotheses, independent bending/refinement, matched observations/Free-R and explicit favored/indistinguishable/failed results. Follow the orientation protocol above; no re-MR of rotated siblings. | Planned. Bind the exact A2T7 dataset, sequence, model, axis and motif correspondence before execution; do not equate this label with another deposited or MegaAsym example by guesswork. |
+| PUB02 | **ASU recuts combined with bending** | Demonstrate how Pine/TopoStitch chooses a useful representation across the periodic crystal and repairs physical misalignment. Prove the pure recut's coordinate/scattering equivalence separately, then assess bending against density, contacts, geometry and matched refinement. Show the original, proposed and completed states with immutable lineage in Campaign desk. | Planned; depends on the [TopoStitch/Pine milestones](topostitch-roadmap.md), including physical geometry, density/refinement and graphical review. A representation change alone is not physical improvement. |
+| PUB03 | **Standard test data, including DOHU** | Establish the ordinary end-to-end baseline across the existing test panel, with reproducible inputs, stage/checkpoint outcomes and final crystallographic evidence. | Existing test evidence must be reconciled into a frozen final panel; DOHU is explicitly requested and the other members remain to be selected. |
+| PUB04 | **Metal data** | Demonstrate metal-aware chemistry/coordination and the supporting crystallographic evidence alongside the ordinary workflow. Keep component geometry, metal-site/occupancy hypotheses and evidence for the actual metal distinct. | Hazel supplied the seven-case shortlist below on 2026-11-16. These are known-positive examples with separate readiness gates; no current case is claimed as a publication-ready blind automated solve. |
+| PUB05 | **Maximally fragmented ASU refinement** | Compare a readable ASU, predeclared 2-or-3-nucleotide blocks and one whole nucleotide per distinct symmetry/lattice image. Prove the same periodic structure before matched refinement; compare common-frame geometry, maps and R statistics. Distinguish preserved computational-frame operation from direct all-seam native refinement. | Planned, not run; requested 2026-11-25. B11 follows scoped P03 mixed-image output, P04 complete chemistry and P05 restart gates, with P06 comparative audit. Later [Hg-image and LNA extensions](topostitch.md#chemistry-extensions-hg-and-lna-planned) test Alder/Cedar chemistry. Metal recovery is deferred until Alder supports a nonzero-f″ case and qualified B/occupancy/f″ recovery/identifiability; query Hazel then. Fixed-zero-f″ FT_Hg is not selected; LNA readiness pending. [Protocol and figure plan](topostitch.md#maximally-fragmented-asu-refinement-stress-test-planned); no invented nicks, independent fragment TLS groups or displacement-recovery claim. |
+
+### Metal-case shortlist
+
+Hazel checked the local `examples/TestSets/Metals/` inventory and current metal
+ledgers on 2026-11-16. These are logical dataset identifiers; bind the exact
+observations, sequences, models and checksummed dataset anchors when freezing
+the final demonstration. **F means 2-thio-dT (component DF), not fluorine.**
+
+| Dataset ID | Demonstration role | Existing evidence and remaining gate |
+| --- | --- | --- |
+| **FT_Hg** | Single-Hg F:T coordination baseline and geometry/occupancy/anomalous-response comparison. | Fresh MR-to-refinement/f″ rehearsal exists. DF effective bond-order/chemistry discrepancies and the geometry/R trade-off remain; qualify source chemistry and rerun matched controls. |
+| **FF_AuAg** | Mixed Au/Ag identity, alternative site counts/occupancies and ambiguous extra-site adjudication. | Fresh rehearsal exists. Four AutoSol sites do not establish four metals or their identities; compare fewer-site/alternate-occupancy recipes with matched maps/f″ and qualified DF chemistry. |
+| **7CCA_Ag4** | Unresolved four-Ag cluster versus a single density proxy; explicit cluster topology and aggregate response. | Proxy/four-site diagnostic branches and map inspection exist, but no accepted cluster solve. Poor Rfree/mixed-sign f″ and a reference-versus-data wavelength/cell mismatch remain to resolve. |
+| **7CCA_Ag6** | Nonplanar six-Ag cluster and aggregate counting when individual atoms are unresolved. | Reference inventory/geometry is inspected; no qualified end-to-end metal solve. Expected wavelength-dependent response is calculated, not a recovered fitted f″ result. |
+| **FF_3Ag** | Three-metal F:F pair versus fewer-site or alternative geometry hypotheses. | Reflections and three-Ag reference are inventoried; qualified source chemistry and a matched fresh end-to-end demonstration remain pending. |
+| **iCiU_Ag** | Covalent iodine anchors alongside free Ag, preserving background anomalous scatterers. | Two-I/one-Ag reference is inventoried; the full qualified pipeline remains pending. Preserve iodine in the model/scattering context when assessing the Ag site. |
+| **PP_Hg** | Two-Hg PDU:PDU slip geometry, competing donor assignments and explicit ambiguous outcomes. | Metal-free PDU refinement/inspection exists. Component preparation advanced in Cedar C333; C334 retains terminal-angle REVIEW. No qualified two-Hg slip geometry or Hg occupancy/f″ result is established. |
+
+The metal methods/evidence owners are Alder's
+[metal screen](https://github.com/vecchioni-lab/NASolve/blob/9a1b2ceb9cceb667fcc6c7daf09914aa3782a53c/docs/metal-screen.md)
+and [anomalous doctor](https://github.com/vecchioni-lab/NASolve/blob/9a1b2ceb9cceb667fcc6c7daf09914aa3782a53c/docs/metal-anomalous-doctor.md)
+at the inspected `9a1b2ce` snapshot. The newer PDU component evidence is Cedar
+[C333](https://github.com/vecchioni-lab/NASolve/commit/340bda128612836c2c8558f76ff62913fd4b2e60)
+and [C334](https://github.com/vecchioni-lab/NASolve/commit/a79a5db0012eb53941bf1dc1d1101af9d305cce1),
+which supersede the older component-preparation status without establishing Hg
+inference. These cross-branch receipts are not a tested combined build.
+
+Suggested figure progression is single metal → mixed identity/ambiguous sites →
+covalent-heavy-atom control → unresolved clusters; FF_3Ag and PP_Hg add count and
+geometry challenges. Final membership should follow qualified outcomes and
+retain informative failures/ambiguity. Use held-out solved coordinates for
+comparison rather than solution seeds. Qualify component chemistry first;
+retain the metal contracts' B/occupancy/f″ calibration, actual wavelength,
+original FreeR_flag, phase/stage provenance and competing recipes. Cluster
+aggregate response is not automatically an integer atom count. These positive
+examples need matched no-metal/incorrect-recipe controls before supporting
+specificity or a reliable no-metal decision.
+
+For each selected case, retain the dataset/model/sequence binding, software and
+native-tool versions, numbered runs and checkpoints, the tested alternatives,
+Rwork/Rfree with resolution and reflection/test counts, and the relevant local
+map/geometry evidence and human interpretation. Use the same audited Free-R
+assignment for matched alternatives; no repeated Rfree-guided tuning. Record
+negative/ambiguous outcomes as well as improvements. Local numerical recovery
+controls such as W98 are development evidence, not substitutes for these final
+scientific demonstrations. This note starts no jobs and publishes no datasets.
+
 ## Three scientific state layers
 
 For sequence and chemistry, NASolve should reason in three layers.
@@ -716,6 +931,73 @@ solved C ----/
 A successful upstream artifact may be shared only when scientifically compatible. Immutable run/checkpoint lineage remains mandatory.
 
 ## NAPrep handoff and collection hierarchy
+
+### Pilot readiness audit — 1 December 2026
+
+**Recommendation:** start a small, varied pilot on published main
+`bbe2cc60b2ba37ff136a155fa3aa27879f85058d`. No Pine/Willow integration is a
+prerequisite. Pine has no commits ahead of that main. Willow's deformation and
+ASU-cut work remains experimental; its offline density inspector is a possible
+later inspection-only extraction, not an import or automated-repair requirement.
+This is a source/history audit, not a new campaign, native-capacity test or merge.
+
+Published main already freezes prepared nonstandard PDB models and explicit
+chain-labelled targets in schema-2 campaigns, runs one selected candidate per
+dataset sequentially, and resumes verified checkpoints while isolating blockers.
+Existing nonstandard/mixed-route tests exercise frozen inputs and relocation with
+simulated external tools. They do not establish 200-dataset native throughput.
+
+Before preparing the full collection, check one actual NAPrep export against
+these executable boundaries:
+
+- Use real direct-child dataset directories. Each currently needs a reflection
+  MTZ, matching `Data_1*.cif` and literal `summary.html`. A STARANISO PDF alone
+  is not accepted. Nested processing groups and parent-model inheritance are
+  planned; inputs escaping their dataset anchor through symlinks are refused.
+- Explicitly choose one dataset-contained PDB, set `mode = nonstandard` for a
+  non-W construct, and supply the independent design target through `[sequences]`
+  or a chain-labelled FASTA/text file. Coordinate mmCIF and sequence-free trust
+  mode remain planned. Preserve original AlphaFold output, conversion mapping,
+  provider/version and confidence provenance upstream; no automatic confidence/
+  B-field treatment was found in the reviewed runtime.
+- Review chain IDs, full target coverage, lengths, chemistry and termini. Current
+  preflight checks supplied chain targets against the model; `DISCOVERED` is not
+  proof of complete construct coverage or a solved structure. Chain splitting,
+  unusual cuts and multiplicity must not be silently inferred.
+- Nonstandard mode bypasses the W-specific H3/R3/P1 assessment. Phaser defaults
+  to **one copy of the supplied ensemble** and model RMSD 1 Å. This is not
+  general space-group/copy-count inference. Review the intended search unit and
+  symmetry for each unusual case before execution.
+- The published sticky-end inspector compares declared ends and crystal images
+  without moving atoms. Model-bound end/registration declarations are required;
+  neither automatic stitching nor operational Scout registration follows from
+  importing a design. Keep those difficult cases as explicit review outcomes.
+
+Sources at the audited main revision:
+[discovery/model/sequence input](https://github.com/vecchioni-lab/NASolve/blob/bbe2cc60b2ba37ff136a155fa3aa27879f85058d/src/nasolve/automr_input.py),
+[campaign freezing](https://github.com/vecchioni-lab/NASolve/blob/bbe2cc60b2ba37ff136a155fa3aa27879f85058d/src/nasolve/campaigns.py),
+[preflight](https://github.com/vecchioni-lab/NASolve/blob/bbe2cc60b2ba37ff136a155fa3aa27879f85058d/src/nasolve/automr.py),
+[Phaser copy policy](https://github.com/vecchioni-lab/NASolve/blob/bbe2cc60b2ba37ff136a155fa3aa27879f85058d/src/nasolve/phaser.py),
+[inspector](https://github.com/vecchioni-lab/NASolve/blob/bbe2cc60b2ba37ff136a155fa3aa27879f85058d/src/nasolve/topostitch_inspect.py),
+and [simulated campaign controls](https://github.com/vecchioni-lab/NASolve/blob/bbe2cc60b2ba37ff136a155fa3aa27879f85058d/tests/test_campaign_pipeline.py).
+
+**Prior work, not a ready merge:** Ginkgo commit
+[`f3cfa902`](https://github.com/vecchioni-lab/NASolve/commit/f3cfa902f51fff28b11a5c2274ed414a47c5cc17)
+already makes CIF/summary optional and reads symmetry/wavelength from MTZ headers.
+It is absent from main/Pine/Willow. Its recorded validation used simulated Phenix
+and reported 589 tests with four pre-existing failures. If companion metadata
+blocks the pilot, review/rebase this existing work against current frozen-input,
+report and AutoSol consumers; do not reimplement it or assume it is qualified now.
+
+No actual NAPrep repository/export was available in this audit. The stable optional
+handoff below remains planned. Request one representative export, preserve
+`design → sample → collection → processing` identities and original observations/
+Free-R, and translate explicitly to the supported dataset inputs. Do not treat
+arbitrary NAPrep JSON as a NASolve manifest. A few pilot members should cover a
+known W control, an AlphaFold/nonstandard model, unusual symmetry and an end/cut
+review case. Inventory the full collection separately; measure pilot storage,
+runtime and inspection burden before launching the remaining datasets.
+
 
 NAPrep is a separate upstream design/data-management package, analogous in
 separation to NARestraints. It may reconcile laboratory experiment-facing

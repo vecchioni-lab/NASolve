@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>TopoStitch · Connection preview</title>
+<style>
+:root{color-scheme:light;--ink:#23302f;--muted:#657570;--line:#dbe3de;--paper:#f4f7f3;--source:#177f7b;--mate:#8655ad;--review:#825a12}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}select{max-width:100%;padding:6px;border:1px solid var(--line);border-radius:5px;background:white} [hidden]{display:none!important}button{cursor:pointer;border:1px solid var(--line);border-radius:7px;padding:7px 12px;background:white;color:var(--ink)}button:hover{background:#edf3ee}button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #245e99;outline-offset:3px}header{padding:18px 26px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}h1{font-size:23px;font-weight:620;letter-spacing:-.03em;margin:2px 0 0}h2{font-size:14px;margin:0 0 12px;font-weight:650}p{margin:6px 0 12px}.badge{display:inline-block;background:#fff1cf;color:var(--review);border:1px solid #ead39f;border-radius:20px;padding:6px 12px;font-size:12px;white-space:nowrap}.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;height:calc(100vh - 92px);min-height:550px}.view{min-width:0;position:relative;display:flex;flex-direction:column}.toolbar{padding:14px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:18px;border-bottom:1px solid var(--line);background:#f9fbf8}.segmented{display:flex;gap:0}.segmented button{border-radius:0;border-right:0}.segmented button:first-child{border-radius:7px 0 0 7px}.segmented button:last-child{border-radius:0 7px 7px 0;border-right:1px solid var(--line)}.segmented button[aria-pressed="true"]{background:var(--ink);color:white;border-color:var(--ink)}label{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:12px}.stage{position:relative;flex:1;min-height:350px;overflow:hidden}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}.key{position:absolute;top:16px;left:20px;display:flex;flex-wrap:wrap;gap:15px;font-size:12px;color:var(--muted);pointer-events:none}.key span{display:inline-flex;align-items:center;gap:6px}.swatch{width:10px;height:10px;border-radius:50%;background:var(--source)}.mate{background:var(--mate)}.original{background:transparent;border:2px solid #8b9993}.controls{position:absolute;right:16px;bottom:16px;display:flex;gap:6px}.hint{padding:10px 20px;color:var(--muted);font-size:11px;border-top:1px solid var(--line)}aside{background:white;border-left:1px solid var(--line);padding:22px;overflow:auto}.section{padding:0 0 20px;margin:0 0 20px;border-bottom:1px solid var(--line)}.muted{color:var(--muted)}.tiny{font-size:11px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:13px 10px}.metric strong{display:block;font-size:21px;font-weight:550;font-variant-numeric:tabular-nums;letter-spacing:-.04em}.metric span{font-size:11px;color:var(--muted)}.selection{border:1px solid var(--line);border-radius:8px;padding:12px;background:#f8faf7;min-height:110px}.selection h3{margin:0 0 7px;font-size:14px}.selection dl{margin:0;display:grid;grid-template-columns:65px 1fr;gap:4px;font-size:11px}.selection dt{color:var(--muted)}.selection dd{margin:0;font-variant-numeric:tabular-nums}.statusline{font-size:12px;color:var(--muted);margin-bottom:14px}.warning{padding:10px;border-left:3px solid #bb8221;background:#fff6de;font-size:12px;margin-bottom:12px}table{border-collapse:collapse;width:100%;font-size:11px;font-variant-numeric:tabular-nums}td,th{text-align:right;border-bottom:1px solid #edf0ed;padding:6px 3px}td:first-child,th:first-child{text-align:left}th{font-weight:500;color:var(--muted)}details{font-size:11px;overflow-wrap:anywhere}summary{cursor:pointer;color:var(--muted);padding:4px 0}pre{white-space:pre-wrap;font:10px/1.6 ui-monospace,monospace;color:var(--muted)}#tooltip{position:absolute;display:none;background:#24342e;color:white;padding:5px 8px;border-radius:5px;font-size:11px;pointer-events:none;white-space:nowrap;z-index:2}#error{display:none;padding:24px;color:#8b2a25}#connection{font-weight:550;font-size:15px;overflow-wrap:anywhere}.footnote{color:var(--muted);font-size:11px}
+@media(max-width:850px){.layout{grid-template-columns:1fr;height:auto;min-height:0}.view{height:65vh;min-height:450px}aside{border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:20px}.section{margin:0}.toolbar{gap:12px}.badge{white-space:normal}header{padding:15px 20px}}@media(max-width:520px){aside{display:block}.section{margin-bottom:20px}header{align-items:flex-start}h1{font-size:20px}.toolbar{padding:12px}.hint{font-size:10px}.key{left:12px;gap:9px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">TopoStitch</div><h1 id="view-title">Connection preview</h1></div><span class="badge" id="view-badge">! Unrefined · Needs review</span></header>
+<div id="error" role="alert"></div>
+<main class="layout">
+<section class="view" aria-label="Original and candidate comparison">
+<div class="toolbar"><label id="cut-control" hidden>Inspect cut <select id="cut-picker" aria-label="Explicit cut to inspect"></select></label><div class="segmented" aria-label="Coordinate view"><button data-mode="before" aria-pressed="false">Original</button><button data-mode="after" aria-pressed="false" id="after-mode-label">Candidate</button><button data-mode="overlay" aria-pressed="true">Overlay</button></div><label><input id="show-atoms" type="checkbox">All atoms</label><label><input id="show-contacts" type="checkbox" checked><span id="edges-label">Contacts</span></label><label><input id="show-rings" type="checkbox" checked>Bases</label><label id="cell-control" hidden><input id="show-cell" type="checkbox">Unit cell</label></div>
+<div class="stage"><canvas tabindex="0" aria-label="Rotatable molecular preview. Arrow keys rotate; plus and minus zoom; Home resets."></canvas><div class="key"><span><i class="swatch"></i><span id="first-key">First end</span></span><span id="mate-key"><i class="swatch mate"></i><span id="second-key">Other end / mate</span></span><span><i class="swatch original"></i>Original overlay</span></div><div class="controls"><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="reset">Reset view</button></div><div id="tooltip" role="tooltip"></div></div>
+<div class="hint" id="view-hint">Drag to rotate · Shift-drag to pan · Scroll to zoom · Click an O3′ point to inspect. Solid lines show declared O3′ traces; dashed lines show proposed base contacts.</div>
+</section>
+<aside aria-label="Connection and geometry details">
+<section class="section"><h2 id="proposal-heading">Proposed connection</h2><p id="connection"></p><p class="footnote" id="comparison-summary" hidden></p><p class="statusline" id="workflow-label">Candidate built · Refinement not run<br>Human review not recorded</p><div id="warnings"></div><p class="footnote" id="view-scope">This view shows the actual saved candidate. Viewing it does not select or approve a model.</p></section>
+<section class="section" id="preference-section" hidden><h2>Save a preference</h2><p class="footnote" id="saved-preference"></p><label for="preference-choice">Your choice</label><select id="preference-choice"><option value="">Choose after inspecting</option><option value="prefer_cut">Prefer the displayed cut</option><option value="keep_original">Keep the original representation</option><option value="needs_revision">Needs revision</option></select><p><label for="preference-comment">Note (optional)</label><textarea id="preference-comment" maxlength="2000" rows="3" style="width:100%;font:inherit"></textarea></p><button id="save-preference" disabled>Download preference</button><p class="footnote" id="preference-status" role="status">This saves a note for later review. It does not change the model or approve chemistry.</p></section>
+<section class="section"><h2>What changed</h2><div class="metrics"><div class="metric"><strong id="moved-count"></strong><span id="moved-label">moved atoms in view</span></div><div class="metric"><strong id="max-move"></strong><span id="shift-label">largest move / Å</span></div><div class="metric"><strong id="bond-change"></strong><span id="third-metric-label">largest link change / Å</span></div><div class="metric"><strong id="angle-change"></strong><span id="fourth-metric-label">largest angle change / °</span></div></div><p id="torsion" class="tiny muted"></p><p class="footnote" id="metric-note">Changes are relative to the original. They are not an ideal-geometry verdict.</p></section>
+<section class="section" id="ends-section" hidden><h2>Strand ends and display seams</h2><p class="footnote" id="ends-summary"></p><label for="end-picker">Inspect a declared endpoint</label><select id="end-picker"></select><p id="end-detail" class="footnote"></p><button id="focus-end" disabled>Focus endpoint</button><p class="footnote">A strand end is supplied chemical intent. A display seam connects a declared backbone edge to another crystal image. A representation boundary is not a declared nick.</p><p class="footnote"><strong>Nick identity and physical-copy assignment are not determined here.</strong> End declarations and image positions do not establish chemical closure or terminal phosphate chemistry.</p></section>
+<section class="section" id="protected-section" hidden><h2>Declared protection</h2><p class="footnote">Amber outlines mark protected sites. Existing bend windows cannot include these sites.</p><div id="protected-spans"></div><p class="footnote"><strong>Cut clearance: not assessed.</strong> Site flags do not certify modification clearance on both cut sides or protection of a whole metal-bearing helix.</p></section>
+<section class="section" id="periodic-section" hidden><h2>Declared graph edges</h2><label for="edge-picker">Inspect an edge</label><select id="edge-picker"><option value="">Choose an edge</option></select><p><button id="focus-edge" disabled>Focus edge</button></p><div class="selection" id="edge-detail">Choose an edge to see its exact partner image.</div><p class="footnote">Solid: declared backbone. Dashed: pairing. Dotted: stacking. Purple dashed: symmetry correspondence. Endpoints are O3′ anchors; lines do not create bonds.</p></section>
+<section class="section"><h2>Inspect a point</h2><div class="selection" id="selection"><p class="muted tiny">Click a backbone point, or turn on All atoms for atomic detail.</p></div></section>
+<section class="section" id="contacts-section"><h2>Proposed contact distances</h2><table><thead><tr><th>Atom pair</th><th>Original</th><th>Candidate</th></tr></thead><tbody id="contact-rows"></tbody></table><p class="footnote">Distances in Å. Dashed contacts are hypotheses, not new covalent bonds.</p></section>
+<section class="section" id="native-links-section" hidden><h2>Existing links across the cut</h2><p class="footnote" id="native-links-summary"></p><pre id="native-links-detail"></pre><p class="footnote">These bonds were interpreted in the source. A proposed image relation does not enable bond or angle restraints.</p></section>
+<section class="section" id="backbone-intent-section" hidden><h2>Backbone intent</h2><p class="footnote" id="backbone-intent-summary"></p><pre id="backbone-intent-detail"></pre><p class="footnote">Continuation preserves existing P/OP1/OP2 even with an unresolved partner. A chemical boundary has separate terminal-phosphate intent. No atoms or restraints are changed.</p></section>
+<section class="section" id="assembly-section" hidden><h2>Assembly images</h2><p class="footnote" id="assembly-summary"></p><div id="assembly-operators"></div><details><summary>Complete assembly evidence</summary><pre id="assembly-evidence"></pre></details><p class="footnote">The supplied matrix and its matched crystal image remain separate. Mixed paths need more than one image correction. Inspection does not approve an assembly, change its molecule count or write a model.</p></section>
+<section class="section" id="tls-section" hidden><h2>Original TLS groups</h2><p class="footnote" id="tls-summary"></p><div id="tls-groups"></div><details><summary>Complete TLS evidence</summary><pre id="tls-evidence"></pre></details><p class="footnote">Mixed images remain one original group needing review. No new refinement groups, atom displacement parameters or model coordinates are written. Raw S conventions remain unresolved.</p></section>
+<details id="boundary-section" hidden><summary>Declared boundaries and coverage</summary><pre id="boundaries"></pre></details>
+<details><summary>Symmetry, scope and provenance</summary><pre id="provenance"></pre></details>
+</aside></main>
+<script id="scene" type="application/json">__SCENE_JSON__</script>
+<script id="preference" type="application/json">__PREFERENCE_JSON__</script>
+<script>
+(()=>{'use strict';
+const payload=JSON.parse(document.getElementById('scene').textContent);
+const comparison=payload.kind==='topostitch-representative-comparison-view';
+const choices=comparison&&Array.isArray(payload.alternatives)?payload.alternatives:[];
+let scene=comparison?choices[0]?.scene:payload;
+if(!scene||(comparison&&(payload.schema_version!==1||choices.length<2||choices.length>8||choices.some(c=>c.scene?.kind!=='topostitch-representative-view'||c.scene.schema_version!==1)))){document.getElementById('error').textContent='This comparison requires compatible representative previews.';document.getElementById('error').style.display='block';document.querySelector('main').style.display='none';return;}
+const representative=scene.kind==='topostitch-representative-view';
+if(scene.schema_version!==1||(!representative&&scene.kind!=='topostitch-preview-view')){document.getElementById('error').textContent='This view requires a compatible NASolve viewer.';document.getElementById('error').style.display='block';document.querySelector('main').style.display='none';return;}
+let atoms=scene.atoms,edges=scene.periodic_edges??[];
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),stage=document.querySelector('.stage'),tooltip=document.getElementById('tooltip');
+let mode='overlay',yaw=-.55,pitch=.25,zoom=1,pan=[0,0],selected=null,drag=null,points=[],width=0,height=0;
+const palette={source:'#177f7b',target:'#8655ad'};
+const scenePoints=s=>s.atoms.flatMap(a=>[a.before,a.after]).concat((s.periodic_edges??[]).flatMap(e=>e.before_points?[...e.before_points,...e.after_points]:[]));
+const all=comparison?choices.flatMap(c=>scenePoints(c.scene)):scenePoints(scene);
+let activeEdge=null;
+let center=[0,1,2].map(k=>(Math.min(...all.map(p=>p[k]))+Math.max(...all.map(p=>p[k])))/2);
+let radius=Math.max(1,...all.map(p=>Math.hypot(...p.map((v,k)=>v-center[k]))));
+const showAtoms=document.getElementById('show-atoms'),showContacts=document.getElementById('show-contacts'),showRings=document.getElementById('show-rings');
+const text=(id,value)=>{document.getElementById(id).textContent=value;};
+const backbone=a=>a.atom_name.replaceAll('*',"'")=="O3'";
+const siteName=a=>a.label+' '+a.atom_name.replaceAll("'",'′');
+// boundary-display:start
+function boundaryDisplay(source){
+const nodes=new Map(source.nodes.map(n=>[n.logical_site,n]));
+const ends=[];
+for(const route of source.declared_routes){
+for(const [polarity,site,kind] of [['5′',route.sites[0],route.five_prime_boundary],['3′',route.sites[route.sites.length-1],route.three_prime_boundary]]){
+const node=nodes.get(site),points=node?source.atoms.filter(a=>a.node_id===node.node_id).flatMap(a=>[a.before,a.after]):[];
+ends.push({strand:route.strand_id,site,polarity,kind,points});}}
+const backbone=source.periodic_edges.filter(e=>e.kind==='covalent_backbone');
+return {ends,beforeSeams:backbone.filter(e=>e.before_operator_xyz!=='x,y,z').length,afterSeams:backbone.filter(e=>e.after_operator_xyz!=='x,y,z').length};
+}
+function populateBoundaries(){
+const section=document.getElementById('ends-section'),picker=document.getElementById('end-picker'),detail=document.getElementById('end-detail'),focus=document.getElementById('focus-end'),summary=document.getElementById('ends-summary');
+section.hidden=!representative;picker.replaceChildren();picker.value='';detail.textContent='Choose an endpoint to inspect its declaration.';summary.textContent='';focus.disabled=true;focus.onclick=null;picker.onchange=null;if(!representative)return;
+const report=boundaryDisplay(scene),counts={chemical:0,representation:0,unknown:0};
+for(const end of report.ends)counts[Object.hasOwn(counts,end.kind)?end.kind:'unknown']++;
+summary.textContent=counts.chemical+' declared strand ends · '+counts.representation+' representation boundaries · '+counts.unknown+' unknown. Proposed display: '+report.afterSeams+' backbone edges use another image (original: '+report.beforeSeams+').';
+const blank=document.createElement('option');blank.value='';blank.textContent='Choose an endpoint';picker.append(blank);
+for(const [i,end] of report.ends.entries()){
+const option=document.createElement('option');option.value=String(i);
+const label=end.kind==='chemical'?'Declared '+end.polarity+' strand end':end.kind==='representation'?end.polarity+' representation boundary':end.polarity+' end unresolved';
+option.textContent=end.strand+' · '+end.site+' · '+label;picker.append(option);}
+picker.onchange=()=>{
+const end=picker.value===''?null:report.ends[Number(picker.value)];focus.disabled=!end?.points.length;focus.onclick=end?.points.length?()=>fit(end.points):null;
+if(!end){detail.textContent='Choose an endpoint to inspect its declaration.';return;}
+const intent=end.kind==='chemical'?'Declared strand end; its terminal chemistry is not assigned by this view.':end.kind==='representation'?'Representation boundary; no physical strand end is declared here.':'End identity is unresolved.';
+detail.textContent=end.site+' · '+end.polarity+' · '+intent+(end.points.length?' Focus shows its original and proposed representatives.':' No coordinates for this endpoint.');
+};
+}
+// boundary-display:end
+// protected-display:start
+function protectedDisplay(source){
+const nodes=new Map(source.nodes.map(n=>[n.logical_site,n]));
+const spans=[],seen=new Set();
+function append(strand,sites){
+if(!sites.length)return;
+const ids=new Set(sites.map(site=>nodes.get(site).node_id));
+spans.push({strand,sites:sites.slice(),points:source.atoms.filter(a=>ids.has(a.node_id)).flatMap(a=>[a.before,a.after])});
+for(const site of sites)seen.add(site);
+}
+for(const route of source.declared_routes){let sites=[];
+for(const site of route.sites){if(nodes.get(site)?.protected===true)sites.push(site);else{append(route.strand_id,sites);sites=[];}}
+append(route.strand_id,sites);}
+for(const node of source.nodes)if(node.protected===true&&!seen.has(node.logical_site))append(null,[node.logical_site]);
+return spans;
+}
+function populateProtected(){
+const section=document.getElementById('protected-section'),list=document.getElementById('protected-spans');
+section.hidden=!representative;list.replaceChildren();if(!representative)return;
+const spans=protectedDisplay(scene);
+if(!spans.length){list.textContent='No protected sites declared. This does not establish that a cut is safe.';return;}
+for(const span of spans){const row=document.createElement('div'),label=document.createElement('p');
+label.textContent=(span.strand??'Not assigned to a declared route')+' · '+span.sites.join(' → ');row.append(label);
+const button=document.createElement('button');button.type='button';button.textContent=span.points.length?'Focus protected span':'No coordinates for this span';button.disabled=!span.points.length;
+button.addEventListener('click',()=>fit(span.points));row.append(button);list.append(row);}
+}
+// protected-display:end
+function populate(){
+populateProtected();
+populateBoundaries();
+document.getElementById('warnings').replaceChildren();document.getElementById('contact-rows').replaceChildren();
+document.getElementById('backbone-intent-section').hidden=true;text('backbone-intent-summary','');text('backbone-intent-detail','');
+document.getElementById('native-links-section').hidden=true;text('native-links-summary','');text('native-links-detail','');
+if(representative){
+text('view-title','ASU representative preview');document.title='TopoStitch · ASU representative preview';text('view-badge','Proposed cut · Needs review');text('after-mode-label','Proposed');text('edges-label','Graph edges');text('first-key','Unchanged representatives');text('second-key','Proposed representatives');text('proposal-heading','Proposed representation');text('workflow-label','Preview built · No edited model written · Human review not recorded');text('view-scope','All present source atoms are retained. Viewing this proposal does not edit the model, declare a bond or record approval.');text('view-hint','Drag to rotate · Shift-drag to pan · Scroll to zoom · Click an atom or choose a graph edge to inspect its exact symmetry image.');text('moved-label','atoms assigned new images');text('shift-label','largest image shift / Å');text('third-metric-label','declared graph nodes');text('fourth-metric-label','declared graph edges');text('metric-note','Image shifts change representation, not the physical structure. Edges connect display anchors, not inferred chemical bonds.');
+for(const id of ['periodic-section','cell-control','boundary-section'])document.getElementById(id).hidden=false;
+text('boundaries',scene.declared_routes.map(r=>r.strand_id+' · '+r.sites[0]+'…'+r.sites[r.sites.length-1]+'\n5′: '+r.five_prime_boundary+' · 3′: '+r.three_prime_boundary).join('\n\n')+'\n\nProtected: '+(scene.nodes.filter(n=>n.protected).map(n=>n.logical_site).join(', ')||'None declared')+'\nDo not connect: '+(scene.nodes.filter(n=>n.do_not_connect).map(n=>n.logical_site).join(', ')||'None declared')+'\nUnresolved sites: '+(scene.nodes.filter(n=>n.issues.length).map(n=>n.logical_site).join(', ')||'None reported')+'\nOther registered copies: '+(scene.graph_scope.other_registered_copies.join(', ')||'None reported')+(scene.forest_selection?'\n\nChosen graph edges: '+scene.forest_selection.selected_edge_ids.join(', ')+'\nFixed representatives: '+scene.forest_selection.anchor_node_ids.map(id=>scene.nodes.find(n=>n.node_id===id)?.logical_site??String(id)).join(', '):''));
+}
+if(representative&&scene.verified_export){
+text('view-title','Saved ASU export');document.title='TopoStitch · Saved ASU export';text('view-badge','Saved CIF verified · Needs review');text('workflow-label','Export verified · Refinement not run here · Human review not recorded');text('view-scope','Drawing uses saved preview coordinates and labels. The full-precision CIF and all declared backbone links have been verified separately. Viewing does not select or approve the model.');
+}
+if(representative&&scene.verified_checkpoint_refresh){const refresh=scene.verified_checkpoint_refresh;
+const alternative=refresh.cut_relation==='alternative_same_child';
+text('view-title','Cut on refined model');document.title='TopoStitch · Cut on refined model';text('view-badge',alternative?'Alternative cut · Needs review':'Cut retained · Needs review');text('workflow-label','Viewed: '+refresh.child_checkpoint_id+' · Current at creation: '+(refresh.current_checkpoint_id===null?'none selected':(refresh.current_checkpoint_id??'not recorded'))+' · Parent: '+refresh.parent_checkpoint_id+' · Maximum atom movement '+refresh.max_atom_shift_angstrom.toFixed(3)+' Å · Fresh review required');text('view-scope',(alternative?'This alternative uses the same verified refined model and declared graph; its chosen images are not inherited from the parent cut. ':'Declared connections and chosen images are retained on the refined coordinates. ')+'Review is not inherited; current model selection is unchanged. Image shifts below are representation changes, not refinement movement.');
+}
+if(representative&&scene.native_links){const native=scene.native_links;document.getElementById('native-links-section').hidden=false;text('native-links-summary',native.links.length+' source interresidue links · '+native.proposed_seam_count+' cross this cut · '+native.source_symmetry_links_unqualified.length+' source symmetry entries remain unqualified');text('native-links-detail',native.links.filter(r=>r.status==='PROPOSED_SYMMETRY_SEAM').map(r=>r.source_link.endpoints.map(k=>k[0]+' '+k[2].replaceAll("'",'′')).join(' → ')+'\nPartner image: '+r.proposed_target_operator_xyz+'\nSource / image distance: '+r.before_distance_angstrom.toFixed(3)+' / '+r.after_image_distance_angstrom.toFixed(3)+' Å'+(r.declared_backbone_edge_ids.length?'':'\nOutside the declared backbone graph')+(r.phosphate_inventory?'\nPhosphate atoms retained: '+r.phosphate_inventory.present_source_atoms.join(', ')+(r.phosphate_inventory.missing_source_atoms.length?'\nAbsent in source: '+r.phosphate_inventory.missing_source_atoms.join(', '):''):'')).join('\n\n')||'No existing identity source link crosses this proposed cut.');}
+if(representative&&scene.backbone_intent){
+const intent=scene.backbone_intent;
+document.getElementById('backbone-intent-section').hidden=false;
+text('backbone-intent-summary',intent.sites.filter(r=>r.incoming_state==='DECLARED_CONTINUATION').length+' declared continuations · '+intent.unresolved_continuation_count+' unresolved partners · '+intent.proposed_route_seam_count+' route links cross this cut');
+const descriptions={DECLARED_CONTINUATION:'Continuing backbone',DECLARED_CHEMICAL_BOUNDARY:'Chemical boundary; terminal phosphate unspecified',UNKNOWN_BOUNDARY:'Boundary unknown',OUTSIDE_DECLARED_ROUTES:'Outside declared routes'};
+text('backbone-intent-detail',intent.sites.map(r=>{
+const partner=r.incoming_partner;
+let detail=r.copy_id+'/'+r.logical_site+' · '+descriptions[r.incoming_state];
+if(partner)detail+='\nIncoming O3′: '+partner.copy_id+'/'+partner.logical_site+' → P; target image '+partner.after_target_operator_xyz+(partner.coordinate_endpoints_resolved?'':'\nAtomic endpoints unresolved');
+else if(r.partner_resolution==='UNRESOLVED')detail+='\nIncoming partner unresolved; continuation retained';
+const present=Object.values(r.phosphate_inventory).flat().map(a=>a.atom_name);
+detail+='\nPresent phosphate atoms: '+(present.join(', ')||'None observed');
+if(r.issues.length)detail+='\nReview: '+r.issues.map(issue=>issue==='EXISTING_OP3_CONFLICTS_WITH_DECLARED_CONTINUATION'?'OP3 conflicts with the declared continuation':issue.replace('MISSING_','Missing ').replace('AMBIGUOUS_','Ambiguous ')).join(', ');
+if(r.mapping_issues.length)detail+='\nMapping: '+r.mapping_issues.join(', ');
+return detail;
+}).join('\n\n'));
+}
+document.getElementById('assembly-section').hidden=!scene.original_cif_assemblies;
+document.getElementById('assembly-operators').replaceChildren();
+if(scene.original_cif_assemblies){
+const assembly=scene.original_cif_assemblies;
+const mixed=assembly.mixed_image_path_numbers;
+text('assembly-summary',Object.values(assembly.namespaces).reduce((n,ns)=>n+ns.generators.length,0)+' original generator rows · '+(mixed.length?'mixed-image paths '+mixed.join(', '):'no mixed-image paths'));
+for(const [namespace,ns] of Object.entries(assembly.namespaces)){
+for(const operator of ns.operators){
+const detail=document.createElement('details'),summary=document.createElement('summary'),body=document.createElement('pre');
+const matches=operator.symmetry_matches,match=matches.length===1?matches[0]:null,row=operator.raw_fields;
+const qualified=operator.status==='MATCH_WITHIN_DECLARED_BOUNDS';
+summary.textContent=(namespace==='curated'?'Curated':'Depositor')+' operator '+(row.id??'?')+' → '+(qualified?'crystal '+(match.declared_operation_ids.join(', ')||'image'):'needs review');
+const matrix=[1,2,3].map(i=>[1,2,3].map(j=>row['matrix['+i+']['+j+']']??'?').join('  ')+'  |  '+(row['vector['+i+']']??'?')).join('\n');
+body.textContent='Supplied Cartesian matrix (translation in Å)\n'+matrix;
+if(match)body.textContent+='\n\nMatched fractional image: '+match.operator_xyz+'\nWhole-cell shift from group representative: '+match.lattice_shift.join(', ')+'\nLargest rounding difference at source atoms: '+match.maximum_source_position_error_angstrom.toExponential(3)+' Å';
+if(operator.issues.length)body.textContent+='\nReview: '+operator.issues.join('; ');
+const affected=ns.generators.filter(g=>g.raw_fields.oper_expression===row.id);
+body.textContent+='\n\n'+affected.map(g=>'Generator row '+g.source_row_number+': '+g.member_atom_ids.length+' source atoms; '+g.partitions.length+' image/asym partitions\n'+(g.maximum_position_transport_error_angstrom===null?'Unresolved: '+g.issues.join('; '):'Largest original-position transport error: '+g.maximum_position_transport_error_angstrom.toExponential(3)+' Å')).join('\n\n');
+detail.append(summary,body);document.getElementById('assembly-operators').append(detail);
+}
+}
+text('assembly-evidence',JSON.stringify(assembly,null,2));
+}
+document.getElementById('tls-section').hidden=!scene.original_cif_tls;
+document.getElementById('tls-groups').replaceChildren();
+if(scene.original_cif_tls){
+const tls=scene.original_cif_tls;
+text('tls-summary',tls.groups.length+' original groups · '+tls.mixed_group_count+' mixed images · '+tls.uniform_group_count+' uniform images');
+for(const group of tls.groups){
+const detail=document.createElement('details'),summary=document.createElement('summary'),body=document.createElement('pre');
+summary.textContent='TLS '+group.tls_id+' · '+group.member_atom_ids.length+' atoms · '+group.status.replaceAll('_',' ').toLowerCase();
+body.textContent=Object.entries(group.member_images).map(([image,ids])=>'Image '+image+' · '+ids.length+' atoms\nOriginal CIF atom IDs: '+ids.join(', ')).join('\n\n')+'\n\nS convention: '+group.parameter_convention_status+(group.issues.length?'\nReview: '+group.issues.join('; '):'');
+detail.append(summary,body);document.getElementById('tls-groups').append(detail);
+}
+text('tls-evidence',JSON.stringify(tls,null,2));
+}
+const candidate=scene.selected_candidate;
+const roles=['source','target'].map(role=>[...new Set(atoms.filter(a=>a.instance===role&&a.scope!=='fixed').map(a=>a.label))]);
+text('connection',representative?scene.nodes.length+' sites · '+scene.component_count+' graph components':candidate?roles.map(v=>v.length?v[0]+'…'+v[v.length-1]:'—').join(' ↔ '):'Selected backbone window');
+if(!representative&&!candidate)document.getElementById('mate-key').style.display='none';
+for(const warning of scene.warnings){const node=document.createElement('div');node.className='warning';node.textContent=warning;document.getElementById('warnings').append(node);}
+text('moved-count',atoms.filter(a=>representative?a.scope==='representative':a.displacement_angstrom>0).length);
+text('max-move',scene.max_atom_displacement_angstrom.toFixed(3));
+text('bond-change',representative?scene.nodes.length:scene.backbone_audit.max_bond_change_angstrom.toFixed(3));
+text('angle-change',representative?edges.length:scene.backbone_audit.max_angle_change_degrees.toFixed(2));
+if(scene.backbone_audit?.max_torsion_change_degrees!==undefined)text('torsion','Largest torsion change: '+scene.backbone_audit.max_torsion_change_degrees.toFixed(2)+'°');
+for(const row of scene.contacts){const tr=document.createElement('tr');for(const value of [row.atoms.map(i=>siteName(atoms[i])).join(' ↔ '),row.before_angstrom.toFixed(2),row.after_angstrom.toFixed(2)]){const td=document.createElement('td');td.textContent=value;tr.append(td);}document.getElementById('contact-rows').append(tr);}
+if(!scene.contacts.length)document.getElementById('contacts-section').style.display='none';
+text('provenance',JSON.stringify({space_group:scene.crystal?.space_group??null,cell:scene.crystal?.cell_parameters??null,image:representative?'Per-node proposal and per-edge partner images':candidate?.target_image?.operator_xyz??'Identity / no mate chosen',source_image_review:scene.source_image_assessment,candidate_image_review:scene.candidate_image_assessment,scope:scene.scope,verified_export:scene.verified_export,verified_checkpoint_refresh:scene.verified_checkpoint_refresh,source_sha256:scene.source_model_sha256,candidate_sha256:scene.candidate_model_sha256,preview_sha256:scene.preview_receipt_sha256,representative_preview_sha256:scene.representative_preview_sha256,proposal_sha256:scene.proposal_sha256,registered_graph_sha256:scene.registered_graph_sha256,source_orbit_issues:scene.source_orbit_issues,original_cif_sha256:scene.original_cif_tls?.original_model_sha256,tls_observation_sha256:scene.original_cif_tls?.report_sha256,assembly_observation_sha256:scene.original_cif_assemblies?.report_sha256,backbone_intent_sha256:scene.backbone_intent?.report_sha256,native_link_observation_sha256:scene.native_links?.report_sha256,native_source_capture_sha256:scene.native_links?.native_receipt_sha256},null,2));
+}
+populate();
+function project(p){let [x,y,z]=p.map((v,i)=>v-center[i]);const X=Math.cos(yaw)*x+Math.sin(yaw)*z,Z=-Math.sin(yaw)*x+Math.cos(yaw)*z,Y=Math.cos(pitch)*y-Math.sin(pitch)*Z,depth=Math.sin(pitch)*y+Math.cos(pitch)*Z;const scale=.39*Math.min(width,height)*zoom/radius;return [width/2+pan[0]+X*scale,height/2+pan[1]-Y*scale,depth];}
+function line(ids,coords,color,dash,alpha=1,lineWidth=1.7,close=false){if(!ids.length)return;ctx.beginPath();ids.forEach((id,i)=>{const p=project(atoms[id][coords]);if(i)ctx.lineTo(p[0],p[1]);else ctx.moveTo(p[0],p[1]);});if(close)ctx.closePath();ctx.strokeStyle=color;ctx.lineWidth=lineWidth;ctx.globalAlpha=alpha;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;}
+function pointLine(vertices,color,dash,alpha=1,lineWidth=1.5){ctx.beginPath();vertices.forEach((p,i)=>{const q=project(p);if(i)ctx.lineTo(q[0],q[1]);else ctx.moveTo(q[0],q[1]);});ctx.strokeStyle=color;ctx.lineWidth=lineWidth;ctx.globalAlpha=alpha;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;}
+const edgeStyles={covalent_backbone:['#177f7b',[]],base_pairing:['#b17b25',[5,4]],stacking:['#657570',[2,4]],symmetry_correspondence:['#8655ad',[8,3,2,3]]};
+function layer(coords,ghost){const alpha=ghost ? 0.28 : 1;
+if(showRings.checked)for(const ring of scene.base_rings)line(ring,coords,ghost?'#6f7c75':palette[atoms[ring[0]].instance],[],alpha*.45,1,true);
+for(const trace of scene.traces)line(trace,coords,ghost?'#87968e':palette[atoms[trace[0]].instance],ghost?[3,3]:[],alpha,ghost?1.2:2.2);
+if(showContacts.checked)for(const contact of scene.contacts)line(contact.atoms,coords,'#b17b25',[4,4],ghost ? 0.2 : 0.85,1.2);
+if(showContacts.checked)for(const edge of edges){const vertices=edge[coords+'_points'];if(!vertices)continue;const [color,dash]=edgeStyles[edge.kind];pointLine(vertices,activeEdge===edge?'#172b22':color,dash,ghost ? .20 : activeEdge&&activeEdge!==edge ? .25 : .85,activeEdge===edge?3:1.4);const tip=project(vertices[1]);ctx.beginPath();ctx.arc(tip[0],tip[1],3,0,Math.PI*2);ctx.strokeStyle=color;ctx.globalAlpha=ghost ? .2 : .7;ctx.stroke();ctx.globalAlpha=1;}
+const visible=atoms.map((a,i)=>({a,i,p:project(a[coords])})).filter(o=>showAtoms.checked||backbone(o.a)).sort((a,b)=>a.p[2]-b.p[2]);
+for(const {a,i,p} of visible){const size=backbone(a)?4:2.3;ctx.beginPath();ctx.arc(p[0],p[1],size,0,Math.PI*2);ctx.globalAlpha=alpha;ctx.fillStyle=ghost?'#a5b0a8':palette[a.instance];if(!ghost)ctx.fill();ctx.strokeStyle=ghost?'#7e8c84':'#fff';ctx.lineWidth=ghost?1:1.1;ctx.stroke();ctx.globalAlpha=1;if(!ghost&&a.protected){ctx.beginPath();ctx.arc(p[0],p[1],size+3,0,Math.PI*2);ctx.strokeStyle='#a66b17';ctx.lineWidth=2;ctx.stroke();}if(!ghost)points.push({i,x:p[0],y:p[1],depth:p[2]});if(i===selected&&!ghost){ctx.beginPath();ctx.arc(p[0],p[1],size+4,0,Math.PI*2);ctx.strokeStyle='#253b32';ctx.lineWidth=1.7;ctx.stroke();}}
+}
+function draw(){ctx.clearRect(0,0,width,height);ctx.fillStyle='#f4f7f3';ctx.fillRect(0,0,width,height);points=[];if(representative&&document.getElementById('show-cell').checked)for(const ids of scene.cell_edges)pointLine(ids.map(i=>scene.cell_corners[i]),'#9aa69f',[2,3],.55,1);if(mode==='overlay')layer('before',true);layer(mode==='before'?'before':'after',false);}
+function resize(){const rect=stage.getBoundingClientRect(),dpr=window.devicePixelRatio||1;width=rect.width;height=rect.height;canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);canvas.style.width=width+'px';canvas.style.height=height+'px';ctx.setTransform(dpr,0,0,dpr,0,0);draw();}
+function inspect(index){selected=index;const a=atoms[index],box=document.getElementById('selection');box.replaceChildren();const h=document.createElement('h3');h.textContent=siteName(a)+' · '+a.residue_code;box.append(h);const dl=document.createElement('dl');const fields=representative?[['Logical site',a.logical_site===null?'Unregistered context':a.copy_id+'/'+a.logical_site],['Coordinate',a.label+(a.altloc?' / alt '+a.altloc:'')],['Image',a.representative_operator_xyz],['Intent',[a.protected?'Protected site':'',a.do_not_connect?'Do not connect':''].filter(Boolean).join('; ')||'No local protection flag'],['Mapping',a.mapping_issues.length?a.mapping_issues.join(', '):'No reported mapping issue'],['Original',a.before.map(v=>v.toFixed(3)).join(', ')],['Proposed',a.after.map(v=>v.toFixed(3)).join(', ')],['Image shift',a.displacement_angstrom.toFixed(3)+' Å']]:[['Scope',a.scope==='fixed'?'Fixed anchor':a.scope==='movable'?'Editable window':'Other end'],['Image',a.instance==='target'?'Selected mate':'First end'],['Original',a.before.map(v=>v.toFixed(3)).join(', ')],['Candidate',a.after.map(v=>v.toFixed(3)).join(', ')],['Move',a.displacement_angstrom.toFixed(3)+' Å']];for(const [label,value] of fields){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;dl.append(dt,dd);}box.append(dl);draw();}
+function nearest(x,y){let found=null,best=100;for(const p of points){const d=(p.x-x)**2+(p.y-y)**2;if(d<best){best=d;found=p;}}return found;}
+function mouse(e){const r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];}
+canvas.addEventListener('pointerdown',e=>{const p=mouse(e);drag={start:p,last:p,moved:0,pan:e.shiftKey};canvas.setPointerCapture(e.pointerId);canvas.style.cursor='grabbing';tooltip.style.display='none';});
+canvas.addEventListener('pointermove',e=>{const p=mouse(e);if(drag){const dx=p[0]-drag.last[0],dy=p[1]-drag.last[1];drag.moved+=Math.hypot(dx,dy);if(drag.pan){pan[0]+=dx;pan[1]+=dy;}else{yaw+=dx*.008;pitch=Math.max(-1.5,Math.min(1.5,pitch+dy*.008));}drag.last=p;draw();}else{const hit=nearest(...p);tooltip.style.display=hit?'block':'none';if(hit){tooltip.textContent=siteName(atoms[hit.i]);tooltip.style.left=Math.min(width-130,p[0]+12)+'px';tooltip.style.top=Math.max(4,p[1]-30)+'px';}}});
+canvas.addEventListener('pointerup',e=>{if(drag&&drag.moved<4){const hit=nearest(...mouse(e));if(hit)inspect(hit.i);}drag=null;canvas.style.cursor='grab';});
+canvas.addEventListener('pointercancel',()=>{drag=null;canvas.style.cursor='grab';});canvas.addEventListener('pointerleave',()=>{tooltip.style.display='none';});
+function zoomBy(amount){zoom=Math.min(8,Math.max(.25,zoom*amount));draw();}
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoomBy(Math.exp(-e.deltaY*.001));},{passive:false});
+function fit(vertices){center=[0,1,2].map(k=>(Math.min(...vertices.map(p=>p[k]))+Math.max(...vertices.map(p=>p[k])))/2);radius=Math.max(1,...vertices.map(p=>Math.hypot(...p.map((v,k)=>v-center[k]))));zoom=1;pan=[0,0];draw();}
+function reset(){yaw=-.55;pitch=.25;fit(representative&&document.getElementById('show-cell').checked?all.concat(scene.cell_corners):all);}
+function populateEdges(){const picker=document.getElementById('edge-picker');picker.replaceChildren();const blank=document.createElement('option');blank.value='';blank.textContent='Choose an edge';picker.append(blank);picker.value='';for(const edge of edges){const option=document.createElement('option');option.value=String(edge.edge_id);option.textContent=edge.edge_id+' · '+edge.kind.replaceAll('_',' ')+' · '+edge.source_label+' → '+edge.target_label+(edge.kind==='covalent_backbone'&&edge.after_operator_xyz!=='x,y,z'?' [display seam]':'');picker.append(option);}}
+if(representative){const picker=document.getElementById('edge-picker');populateEdges();
+picker.addEventListener('change',()=>{activeEdge=edges.find(e=>String(e.edge_id)===picker.value)??null;const box=document.getElementById('edge-detail');box.replaceChildren();document.getElementById('focus-edge').disabled=!activeEdge?.before_points;if(activeEdge){const edge=activeEdge,dl=document.createElement('dl');const fields=[['Relation',edge.kind.replaceAll('_',' ')],['Representation',edge.kind==='covalent_backbone'?(edge.after_operator_xyz!=='x,y,z'?'Display seam; not a new nick':'Within displayed image; not proof of closure'):'Non-backbone relation'],['From',edge.source_label],['To',edge.target_label],['Original image',edge.before_operator_xyz],['Proposed image',edge.after_operator_xyz],['Original O3′ spacing',edge.before_points?edge.before_anchor_distance_angstrom.toFixed(3)+' Å':'Anchor unavailable'],['Proposed O3′ spacing',edge.after_points?edge.after_anchor_distance_angstrom.toFixed(3)+' Å':'Anchor unavailable'],['Display',edge.before_points?'Exact partner-image endpoints':'Missing anchors at nodes '+edge.missing_node_ids.join(', ')]];for(const [label,value] of fields){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;dl.append(dt,dd);}box.append(dl);}else box.textContent='Choose an edge to see its exact partner image.';draw();});
+document.getElementById('focus-edge').addEventListener('click',()=>{if(activeEdge?.before_points)fit([...activeEdge.before_points,...activeEdge.after_points]);});document.getElementById('show-cell').addEventListener('change',reset);}
+
+if(comparison){const picker=document.getElementById('cut-picker');document.getElementById('cut-control').hidden=false;document.getElementById('comparison-summary').hidden=false;
+for(const choice of choices){const option=document.createElement('option');option.value=String(choice.cut_id);option.textContent='Cut '+choice.cut_id;picker.append(option);}
+picker.value=String(choices[0].cut_id);
+const updateSummary=()=>text('comparison-summary','Viewing Cut '+picker.value+' of '+choices.length+'. Inspection only; no cut selected or approved.');updateSummary();
+picker.addEventListener('change',()=>{const choice=choices.find(c=>String(c.cut_id)===picker.value);if(!choice)return;
+scene=choice.scene;atoms=scene.atoms;edges=scene.periodic_edges;activeEdge=null;selected=null;drag=null;tooltip.style.display='none';
+text('selection','Click a backbone point, or turn on All atoms for atomic detail.');text('edge-detail','Choose an edge to see its exact partner image.');document.getElementById('focus-edge').disabled=true;
+populate();populateEdges();updateSummary();document.getElementById('preference-choice').value='';document.getElementById('save-preference').disabled=true;draw();});}
+
+if(comparison){document.getElementById('preference-section').hidden=false;const decision=document.getElementById('preference-choice'),save=document.getElementById('save-preference'),note=document.getElementById('preference-comment');
+const previous=JSON.parse(document.getElementById('preference').textContent||'null');
+if(previous){const chosen=choices.find(c=>c.scene.preview_receipt_sha256===previous.preferred_preview_receipt_sha256);text('saved-preference','Saved preference: '+(previous.decision==='prefer_cut'?'Prefer Cut '+chosen.cut_id:previous.decision==='keep_original'?'Keep original':'Needs revision')+(previous.comment?' — '+previous.comment:'')+'. No model selected or scientific approval recorded.');}
+decision.addEventListener('change',()=>{save.disabled=!['prefer_cut','keep_original','needs_revision'].includes(decision.value);});
+save.addEventListener('click',()=>{if(save.disabled)return;const request={schema_version:1,kind:'topostitch-cut-preference',comparison_sha256:payload.comparison_sha256,source_model_sha256:payload.source_model_sha256,registered_graph_sha256:payload.registered_graph_sha256,decision:decision.value,preferred_preview_receipt_sha256:decision.value==='prefer_cut'?scene.preview_receipt_sha256:null,comment:note.value};
+const blob=new Blob([JSON.stringify(request,null,2)+'\n'],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='topostitch-cut-preference.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);text('preference-status','Preference download requested. The model and current selection are unchanged.');});}
+
+canvas.addEventListener('keydown',e=>{let handled=true;if(e.key==='ArrowLeft')yaw-=.12;else if(e.key==='ArrowRight')yaw+=.12;else if(e.key==='ArrowUp')pitch-=.12;else if(e.key==='ArrowDown')pitch+=.12;else if(e.key==='+'||e.key==='=')zoomBy(1.2);else if(e.key==='-')zoomBy(1/1.2);else if(e.key==='Home')reset();else handled=false;if(handled){e.preventDefault();draw();}});
+for(const button of document.querySelectorAll('[data-mode]'))button.addEventListener('click',()=>{mode=button.dataset.mode;for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(b===button));draw();});
+for(const control of [showAtoms,showContacts,showRings])control.addEventListener('change',draw);
+document.getElementById('zoom-in').addEventListener('click',()=>zoomBy(1.25));document.getElementById('zoom-out').addEventListener('click',()=>zoomBy(.8));document.getElementById('reset').addEventListener('click',reset);
+new ResizeObserver(resize).observe(stage);resize();
+})();
+</script>
+</body>
+</html>
