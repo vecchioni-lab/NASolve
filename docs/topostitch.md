@@ -294,16 +294,81 @@ distinguishes source construction, native accommodation, named-order recovery
 and independent same-target audit; it never creates a covalent sticky link or
 removes a real nick. [Methods and limits](topostitch-periodic.md#w528--recover-named-phosphate-frames-and-audit-the-written-endpoint).
 
-### Smallest useful product increment
+### Prepare an explicit paired-end alternative (W529)
 
-Promote the qualified private **preparation receiver** around existing owners: consume an
-explicit physical end/window request and emit the unchanged parent, template,
-finite reopened candidate and a machine-readable inspection/refusal report.
-Do not require an agent to supply chain literals, manually choose images or edit
-coordinates between these stages. The first version may require a scientist to
-review the partner/window; general routing and density-guided bend localization
-remain separate capabilities. Keep this under S03–S05 rather than opening a
-second competing feature plan.
+`nasolve-topostitch-prepare` makes a finite construction from a reviewed partner
+image, ordered paired window and canonical duplex template. It preserves the
+unchanged parent beside the alternative. The construction reuses the qualified
+W525 two-flank transport; it does not choose a connection or start Phenix.
+
+Install the existing `topology-fit` extra. Supply an explicit schema-1 request
+and named input root; explicit paths remain supported:
+
+```bash
+nasolve-topostitch-prepare paired --request request.json --anchor DATA=/path/to/inputs --out prepared-001
+nasolve-topostitch-prepare inspect prepared-001
+```
+
+The `paired` command creates a new directory only. `inspect` reconstructs the
+result from its frozen inputs without reading the original root, changing files,
+running native tools or selecting a checkpoint. A successful construction is
+`PREPARED_REVIEW_REQUIRED`, with `chemical_admission=false`. A finite construction
+refusal retains its inputs and unchanged parent, with no candidate. Missing or
+unverifiable inputs refuse before a directory is created. Existing or interrupted
+directories are never overwritten. Exit status is zero for prepared review and
+two for refusal or unavailable optional dependencies.
+
+**Inputs and method.** Request and reviewed authority both declare
+`schema_version: 1` and `strategy: tapered-paired-template-v1`. Their kinds are
+`topostitch-paired-template-request` and `reviewed-paired-construction-input`.
+The authority is a pinned record of the caller's reviewed intent, not an
+independent chemistry certification. Every referenced input uses
+`{anchor, path, sha256}`; `path` is relative to the explicitly supplied anchor.
+
+| Field | Contract |
+| --- | --- |
+| `source`, `template` | Exact PDB bytes and hashes; complete isotropic canonical DNA, with original identity, occupancy and B retained. |
+| `windows` | Ordered complete template pairs, one explicit source-site/image map per template site, exact first/last paired flanks, anchor atom names and pivot atom. Pair ordinal supplies the taper weights. |
+| `terminal_inventory` | Explicit real OH/phosphate state at named sites. Remove only template phosphates absent at declared real OH ends; preserve real phosphates, including at held source sites mapped to template termini. |
+| `protected_sites` | Source sites that cannot be written. Held outer sites cannot alias any inner destination, even in another window. Repeated physical destinations and unqualified self-image incidence refuse. |
+| `movement_screen` | Caller-declared `original_source_cap` with positive `cap_A`, or explicit `report_only`; optional nonempty `reason` retains provenance. No cleanup allowance or physical default is inferred. |
+| Authority frame and provenance | Exact source cell/space group, `routing_scope: explicit-distinct-end-occurrences`, and checked provenance references. Request scientific fields must agree exactly. |
+
+Two proper flank fits place the connected template. Existing `TaperedMotion`
+applies one shared transform to both members of each pair. The receiver restores
+the exact outer records and inverse-maps only the permitted inner atoms. It
+reports fit residuals, pair-rigidity error before outer restoration/PDB rounding,
+written/held atom identities, temporary atom differences and total source motion.
+The twice-template-span arithmetic guard is distinct from a physical movement cap.
+
+The schema-1 `preparation.json` records relative run-context references and hashes
+for `request.json`, deduplicated frozen inputs, the unchanged parent and optional
+`candidate.pdb`. Inspection checks that closure and replays both coordinates and
+report; simply rehashing a changed candidate cannot promote it. The pure API is
+`topostitch_paired_template.construct_paired_template`; persistence belongs to
+`topostitch_paired_prepare`, separate from the existing read-only Cedar checkpoint
+preparation gate.
+
+**Evidence and limits.** The public arithmetic reproduces the saved 899 and
+3T18 constructions byte for byte (158 and 948 changed atoms), retaining W525's
+held/write-alias and wrong-image controls. A built wheel reproduces both and
+reopens their frozen artifacts after relocation with original-root reads denied;
+inspection leaves every artifact byte unchanged. These are saved construction
+replays, not new native repairs. Supported scope excludes modified/partial chemistry,
+alternate conformers, anisotropic records and general self-image incidence.
+Preparation does not admit a complete native graph, establish neighbour packing,
+repair adjoining sugar geometry or demonstrate diffraction benefit. Those checks,
+bounded recovery and ordinary unselected REVIEW receiving remain separate gates.
+The unchanged model and unsuccessful alternatives stay available.
+
+### Next receiving increment
+
+The installed preparation receiver now consumes explicit reviewed windows.
+The next adapter should obtain those windows from the existing physical-end and
+protected-pair owners, then hand a frozen alternative to full-context inspection
+and bounded native recovery. No structure-specific chain literals or silent
+image choices belong in that adapter. General routing and density-guided bend
+localization remain separate capabilities under S03–S05.
 
 Before exposing execution, prove the following on saved controls:
 
@@ -349,14 +414,13 @@ one repaired interface must not orphan other required ends.
 | Native execution and durable result | Existing masked trial and last-accepted owner. External-timeout persistence needs a durable checkpoint improvement before unattended campaigns; the first W507 execution exposed this gap. |
 | Review and data comparison | S05 finite chemistry/packing readback, then S06 matched ordinary parent/candidate with fixed observations, original Free membership and restraint policy. Return an unselected REVIEW child through existing lineage; never pick a candidate using Free R. |
 
-The smallest engineering increment is a thin **prepare → inspect → execute →
-review** receiver around these owners, not another force engine. Preparation
-should emit the template-to-physical mapping, temporary atom difference,
-restored graph, exact fixed/mobile sets, both movement origins and explicit
-refusal reasons without launching native work. A later execute call consumes
-that immutable request. It returns the retained seed and unresolved chemistry
-even when the next step is refused. The current private scripts have explicit
-W507 sites and images; they are reproducible evidence, not this generic product.
+The full receiving sequence remains **prepare → inspect → execute → review**.
+W529 supplies preparation and cold inspection from explicit reviewed input.
+It emits the physical map, temporary atom difference, exact held/write sets,
+source displacement and refusal; complete graph admission and a separately
+declared stage allowance belong to the later native receiver. That receiver must
+retain the seed and unresolved chemistry if execution is refused. Existing W507
+and W520 private native scripts are evidence, not an unattended recovery product.
 
 Qualify that receiver first on the existing canonical nicked case and a second
 independently chosen end. Required controls include a wrong or missing partner

@@ -30,6 +30,11 @@ centre nicks survive. Six intended A:T contacts still measure 3.915–3.989 Å
 and the Probe contacts need review. On 1,909 original working families the
 fixed-scale squared residual improved from 0.21550 to 0.19294. Ordinary
 diffraction with the original test membership and selection remain open.
+The fixed-coordinate Phenix intake confirms the written bonds and native
+planes. The counted force reader stops before sticky-pair provider selection.
+Its three complete exclusion shells alone require 139,899 items against the
+100,000-item policy. Ordinary Rwork and Rfree remain unmeasured. See
+`NASolve:branch-artifacts/cedar/2026-12-10-w528-ordinary-intake/`.
 [Intact-crossover search](campaign-model-roadmap.md#place-the-intact-3t17-crossover-in-3t18) ·
 [W528 geometry and work evidence](topostitch-periodic.md#w528--recover-named-phosphate-frames-and-audit-the-written-endpoint)
 
@@ -37,9 +42,12 @@ diffraction with the original test membership and selection remain open.
 cuts before moving a model. Gathering into one image and recutting preserve
 the crystal coordinates. The 899 paired-end construction adapts a six-pair
 template between held flanks and restores both authentic 5′ hydroxyls before
-recovery. The explicit preparation replay has controls on 899 and 3T18.
+recovery. The installed `nasolve-topostitch-prepare paired` and `inspect`
+commands reproduce the frozen 899 and 3T18 constructions byte for byte.
+Both replays retain refusals and reopen after relocation.
 Full periodic receiving, general routing and ordinary refinement are separate
 qualification steps. [Installed tools and role](topostitch.md#installed-commands-and-limits) ·
+[W529 preparation contract](topostitch.md#prepare-an-explicit-paired-end-alternative-w529) ·
 [Paired-end method and alternatives](topostitch.md#paired-end-construction-with-restored-nicks) ·
 [Open roadmap](topostitch-roadmap.md)
 
@@ -52,6 +60,12 @@ first fifty. The second fifty recorded 34 qualifications and 16 reviews.
 Fourteen members of the original local panel plus DU have five-cycle returns.
 Use the saved chemistry and failure cases before extending the panel. SJO and
 URX remain open in Q07 and PDU is held in Q06.
+Fresh QiC ReadySet quarantines the altered C38 and S6G sugar restraints.
+Both source-preserving dictionaries qualify in isolation, and Phenix reads
+the two linked sites with four intact local bonds and authentic phosphate
+names. Whole checked preparation still requires support for the C38 source
+spelling and the two crystal continuations. See
+`NASolve:branch-artifacts/cedar/2026-12-10-four-branch-rehearsal-002/`.
 [C666 methods and current problem list](cif-catalogue-gauntlet.md) ·
 [Completion queue and support boundaries](cif-doctor-completion-queue.md#pipeline-position)
 
@@ -98,8 +112,14 @@ Use the exact rehearsal receipt for the current revision, loaded dependency
 versions, installed checks and full-suite status. A final shared integration
 requires the unfiltered suite on its own tree and the matching scientific
 receipts. [Testing cadence](collaboration.md#testing-cadence-and-development-profiles)
+The four-branch candidate `162e148a` with the Cedar ReadySet fixture fixes
+passed 15,719 tests with 18 skips before the W529 addition. The chemistry
+admission rule was unchanged by those fixture fixes.
 
 The pre-rehearsal handoffs remain at the Birch `f09c2189`, Cedar `a07e81f9`
-and Willow `528d0189` parent revisions. See the subsystem evidence and
+and Willow `528d0189` parent revisions. The W529 methods expansion follows the
+W513 donor-X placement, target threading and recut, paired construction,
+recovery, and audit. The separate W518 search retains its own evidence.
+See the subsystem evidence and
 [history index](history/README.md) for dated measurements, native refusals
 and earlier decisions.

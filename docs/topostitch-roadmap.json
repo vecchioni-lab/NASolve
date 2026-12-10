@@ -1458,7 +1458,7 @@
         "Show actual before/after coordinates, moved/fixed sites, mates, geometry and matched refinement deltas. Test stale evidence, interruption, relocation and explicit keep/reject/use decisions.",
         "For final B09 review, show source, proposed and refined geotest coordinates with the intended periodic mates and per-member pass/review/failure evidence."
       ],
-      "next_action": "Integrate the explicit preparation/inspection request with existing immutable REVIEW child lineage only after source, chemistry, image and timeout policies are qualified. W528 remains unselected; residual base-pair packing and ordinary crystallographic receiving are open. No current human UI choice blocks this engineering.",
+      "next_action": "Integrate the explicit preparation/inspection request with existing immutable REVIEW child lineage only after source, chemistry, image and timeout policies are qualified. W528 remains unselected; residual base-pair packing and ordinary crystallographic receiving are open. No current human UI choice blocks this engineering. Evening presentation task: replace the methods Figure 1 with a source-bound MR input \u2192 placement \u2192 target threading/physical-image gathering \u2192 middle and paired-end construction \u2192 Phenix recovery \u2192 audit overview, with matching lettered detail graphics. Preserve the current PDF and keep W513 donor placement distinct from the independent W518 target search; no new scientific run.",
       "evidence": [
         "E_SOFTWARE",
         "E_VIEW",
