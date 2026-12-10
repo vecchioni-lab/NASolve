@@ -6,8 +6,10 @@ explains the full path; the [audited roadmap](topostitch-roadmap.md) owns open g
 
 **Paired-end method:** [construction, restored nicks, automatic receiving and
 retained alternatives](topostitch.md#paired-end-construction-with-restored-nicks).
-W507 demonstrates a useful recovered paired seed; W509 separates that success
-from remaining chemical/diffraction validation and the planned general receiver.
+W507 demonstrates a useful recovered paired seed. The installed
+[W529 preparation and inspection command](topostitch.md#prepare-an-explicit-paired-end-alternative-w529)
+reproduces saved 899/3T18 constructions from explicit reviewed windows. Automatic
+routing, native recovery and ordinary diffraction receiving remain separate.
 
 **Latest 3T18 finishing:** [all-atom accommodation and independent chemical audit](topostitch-periodic.md#w528--recover-named-phosphate-frames-and-audit-the-written-endpoint)
 recover the covalent backbone while retaining the bend and real ends. Residual
