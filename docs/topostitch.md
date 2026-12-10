@@ -276,9 +276,17 @@ worktree: 8 passed; `git diff --check` passed. This is not a new full-suite pass
 No public code, schema, dependencies or migration change; scientific files stay
 private. The existing full-suite revisions remain in the current handoff.
 
+**W525 explicit-request prototype.** A private generic preparation receiver now
+reproduces both the 899 and 3T18 saved constructions byte for byte, with atom-order/
+chain-label controls and independent refusal tests. A held-versus-written alias
+found during review is rejected across all windows. Its relocated replay kit
+runs with original-root reads denied. This is preparation only, not an installed
+NASolve command, new scientific repair or native execution policy.
+[Exact scope and controls](topostitch-periodic.md#w525--replay-paired-preparation-from-explicit-generic-requests).
+
 ### Smallest useful product increment
 
-Build the **preparation receiver first** around the existing owners: consume an
+Promote the qualified private **preparation receiver** around existing owners: consume an
 explicit physical end/window request and emit the unchanged parent, template,
 finite reopened candidate and a machine-readable inspection/refusal report.
 Do not require an agent to supply chain literals, manually choose images or edit

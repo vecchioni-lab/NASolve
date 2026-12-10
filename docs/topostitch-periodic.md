@@ -30124,3 +30124,68 @@ W523/W524 validation: `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src
 (0.13 s); roadmap generation and `git diff --check` passed. Focused docs checks
 only; prior full-suite revision unchanged. Private native execution and browser
 checks are described above, not substituted for an unfiltered suite.
+
+
+## W525 — replay paired preparation from explicit generic requests
+
+**10 December; no new physical candidate or native trajectory.** The private
+`paired_prepare_private.py` consumes explicit reviewed source/template hashes,
+physical residue/image maps, ordered complete pairs, fixed outer pairs, actual
+terminal inventories, protected sites and a separately declared movement screen.
+It uses existing TaperedMotion; the runtime contains no 899/3T18 chain literals,
+sequence, pair count or partner-selection branch. The request adapters preserve
+historical source authority; they do not discover a new route or window.
+
+The same executable reproduces **both saved written models byte for byte**:
+
+- W507 transport-001 899: 158 changed atoms, 6 excluded temporary atoms;
+  `68c250a195e417c8d67136ec4a5338e546e3a1273fd9151fc08654349b954373`.
+- W520 target 3T18: 948 changed atoms across six interfaces, 36 excluded temporary
+  atoms; `a778d4660da57fc1bdcd11d01da37c800fd89d4f63f8b8bc687bc059ee2837ad`.
+
+The899 template's outer 5′OH sites map to internal real residues bearing P/OP1/OP2;
+those held atoms must remain even though absent from the template. Conversely,
+only the explicitly declared actual 5′OH ends lose temporary template atoms.
+The899 historical transport had no numeric physical construction cap: report it
+without silently borrowing the later 11.25 Å native envelope. 3T18 retains 14.4 Å.
+Neither construction arithmetic guard is a chemical acceptance limit.
+
+Independent negative review by Hazel found a real held/write alias: one synthetic
+map made physical A2 both a held outer and a movable inner site. The earlier
+receiver accepted it, moving 22 outer-declared atoms. The fixed receiver refuses
+any global outer/inner physical-site intersection before fitting, as well as
+repeated physical residues within a window. Retain the failing-before receipt
+and exact reproducer. All six tested negative cases now refuse: changed selected
+image, conflicting simultaneous windows, wrong terminal chemistry, protected
+inner site, within-window held/write alias and cross-window held/write alias.
+Both positive byte-for-byte replays pass under the corrected receiver SHA256
+`959349fbc0d3a2c88efb53cdb930a18b54aa35ccde7d0f70d98a6fd0d9efd1ff`.
+
+Five numerical controls also pass: source/template atom-order changes and chain
+renaming on both real cases, plus an identity four-pair construction retaining
+real 5′phosphates. This confirms representation independence and pair-ordinal
+weights, not a new four-pair scientific repair. Real measured examples remain
+canonical six-pair controls; self-image capacity, modifications and general
+routing remain unqualified.
+
+A self-contained local replay kit copies only consumed inputs and the pinned
+transport owner. Both candidates replay after relocation with access to original
+NASolve/Willow roots explicitly denied by the Python file-access audit. The
+original directories were not deleted. This qualifies the preparation packet,
+not portability of the historical native runs or an installed NASolve release.
+The kit's README gives one command per explicit request. No reflection data,
+optimization or output selection is performed by preparation.
+
+Private packet: `NASolve:branch-artifacts/willow/w525-generic-paired-preparation/`;
+`replay-kit/` contains source/template/request/authority files and the numerical
+runtime. Independent source inventory and negative rechecks are under
+`NASolve:branch-artifacts/Alder/2026-12-10_w525-899-inventory/` and
+`2026-12-10_w525-negative-recheck/`. All scientific artifacts remain excluded
+from Git. Public change is documentation/roadmap, no runtime/schema migration.
+
+W525 documentation validation: `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src
+/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/bin/python -m
+pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py`: 8 passed in 0.13 s.
+Roadmap synchronization and `git diff --check` pass. The initial constructor
+interpreter lacked pytest; validation used the existing documented test environment.
+This is a focused documentation check, not a new full-suite or release pass.

@@ -234,7 +234,8 @@
         "E_DONOR_REGISTER_REPAIR_STICKY_SCOPE",
         "E_ORDINARY_DONOR_X_SEARCH",
         "E_LITERAL_TARGET_X_SEARCH",
-        "E_TARGET_END_NETWORK"
+        "E_TARGET_END_NETWORK",
+        "E_PAIRED_PREPARATION_REPLAY"
       ],
       "last_audit": {
         "date": "2026-12-09",
@@ -358,7 +359,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "Package the recorded W507/W520 paired-template, two-flank fit and equal-per-pair tapered transport as an explicit-request preparation receiver. Reproduce both saved constructions, restore exact anchors and real terminal inventory, and report all source/stage/packing limits. Keep partner/window choice explicit before generalizing; no density-guided bend-location claim. See docs/topostitch.md#exact-paired-frame-construction-recipe.",
+      "next_action": "Review W525 private prepare\u2192inspect receiver for eventual installed integration. Preserve explicit source/chemistry/image/window authority, global held/write exclusion and the899/3T18 positive/negative replays. Broader self-image incidence, arbitrary modified chemistry and real variable-size windows need their own controls; native recovery and density-driven choice are separate.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -626,7 +627,8 @@
         "E_LITERAL_TARGET_X_SEARCH",
         "E_TARGET_PAIRED_ENDS",
         "E_TARGET_COMBINED_CONTEXT",
-        "E_TARGET_COMBINED_NATIVE"
+        "E_TARGET_COMBINED_NATIVE",
+        "E_PAIRED_PREPARATION_REPLAY"
       ],
       "last_audit": {
         "date": "2026-12-10",
@@ -1082,7 +1084,8 @@
         "E_TARGET_END_RECEIVER",
         "E_TARGET_END_SINGLE",
         "E_TARGET_COMBINED_CONTEXT",
-        "E_TARGET_COMBINED_NATIVE"
+        "E_TARGET_COMBINED_NATIVE",
+        "E_PAIRED_PREPARATION_REPLAY"
       ],
       "last_audit": {
         "date": "2026-12-10",
@@ -17957,6 +17960,22 @@
           "sha256": "d46683e373524d2dae185e77ed8fc1d5741472773a7b75b4580221349b4629e2"
         }
       ]
+    },
+    "E_PAIRED_PREPARATION_REPLAY": {
+      "kind": "Generic private paired-template preparation replay",
+      "date": "2026-12-10",
+      "human_update": 525,
+      "code_commit": "47081c1922cc97b2864e35384ce279748eb4ae0f",
+      "reference": "docs/topostitch-periodic.md#w525--replay-paired-preparation-from-explicit-generic-requests",
+      "result": "One receiver reproduces saved899 and3T18 candidates byte-for-byte; source/template reorder and rename controls pass, plus a4pair identity arithmetic control. Independent6negative cases refuse after fixing held/write aliasing. Relocated replay passes with original-root reads denied.",
+      "limitation": "Private explicit-request preparation only. Routing/physical incidence, full chemistry, density choice, recovery and ordinary adoption remain separate; only canonical six-pair real controls qualified.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w525-generic-paired-preparation/manifest.json",
+          "sha256": "42e550ac39868017a850118d777aa722c3b34bb134784e2b4f1a925d8551af5b"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -18534,8 +18553,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 524,
-    "next": 525,
+    "current": 525,
+    "next": 526,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -21489,6 +21508,12 @@
         "title": "Receive the combined target in native geometry",
         "state": "RECORDED",
         "code_commit": "007278e2595474056f140700f39aa88deb6128a6"
+      },
+      {
+        "number": 525,
+        "title": "Replay paired preparation from explicit generic requests",
+        "state": "RECORDED",
+        "code_commit": "47081c1922cc97b2864e35384ce279748eb4ae0f"
       }
     ]
   },

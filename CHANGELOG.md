@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- Record a private generic paired-preparation replay on saved 899/3T18 controls,
+  including held/write alias refusal, representation checks and relocated
+  execution. No public runtime or schema change.
+
 - Record exact target middle/end composition and one bounded full-cell native
   geometry cycle, including the over-cap return, independent reach checks and
   unresolved held/mobile chemistry. Update the rotatable science handoff and

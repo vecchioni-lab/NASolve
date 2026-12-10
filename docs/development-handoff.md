@@ -63,6 +63,12 @@ mobile phosphate enclosures and held end-base contacts near 2.21 Å remain
 unacceptable/unresolved. [Composition](topostitch-periodic.md#w523--compose-the-target-middle-and-six-paired-ends) ·
 [Native result](topostitch-periodic.md#w524--receive-the-combined-target-in-native-geometry).
 
+W525 qualifies a private generic preparation command on both saved 899 and 3T18
+requests: byte-identical output, six independent refusal controls, representation
+checks and relocated replay with original-root reads denied. The scientific
+mask/chemistry decisions remain explicit; this is not an installed automatic
+repair command. [Replay contract](topostitch-periodic.md#w525--replay-paired-preparation-from-explicit-generic-requests).
+
 Next receiving decision: diagnose those distinct held and mobile residuals
 before another trajectory. Generalize preparation separately using the saved
 899 and 3T18 input contracts; neither six-pair examples nor arithmetic replay
