@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- Expand the source-bound geometry methods to a complete MR-to-recovery workflow
+  with matching molecular insets, editable sources and a detached six-page
+  rendering check. Link the evening checkout and installed preparation evidence;
+  preserve prior scientific controls and unresolved ordinary receiving.
+
 - Add explicit canonical paired-template preparation and read-only inspection
   through `nasolve-topostitch-prepare`. Reuse existing transport/image owners,
   retain real terminal inventories and unchanged inputs, reject held/write

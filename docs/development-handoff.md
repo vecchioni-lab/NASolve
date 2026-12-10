@@ -90,13 +90,14 @@ Earlier construction/replay/work comparison remains in
 maintained periodic/roadmap evidence. Historical numbered states are not new
 instructions or discarded alternatives.
 
-**Evening figure task:** the four-page geometry methods draft and editable source
-are at `ScienceCheckouts:Linden/2026-12-10_geometry-methods/`. Expand Figure 1
-into the actual MR-to-construction-to-recovery workflow, with matching lettered
-middle, sticky-end and phosphate details beside the Methods. Keep the W513 donor-X
-placement, subsequent target threading/recut and separate W518 search distinct.
-Plan and source pins: `NASolve:branch-artifacts/willow/w528-workflow-figure-plan/`.
-Preserve the current PDF and all scientific states; this is a presentation task.
+**Evening methods and checkout are delivered.**
+`ScienceCheckouts:Linden/2026-12-10_evening/index.html` links the six-page PDF,
+editable workflow/source package, existing rotatable3T18 models and Hazel's
+GeoTest viewer. Figure1 now shows W513 MR → target threading/recut → separate
+middle/end construction → W527/528 recovery with matching method insets. W518
+is separate. All six pages reproduce under a detached source rebuild; the
+original four-page draft and all scientific states are preserved. The installed
+preparation contract is W529; the methods describe the earlier scientific run.
 
 Linden coordinates while retaining Willow/Pine ownership. Rowan owns the
 isolated integration rehearsal and Birch/ordinary diffraction; Hazel has sealed
