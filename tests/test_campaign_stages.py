@@ -596,7 +596,9 @@ class CampaignStageTests(unittest.TestCase):
         make_postmr_report(run, source)
         self.dataset = {"id": "dataset", "relative_path": "dataset"}
         self.policy = load_preset().to_dict()
-        self.phenix.executables["phenix.ready_set"] = make_ready_set(self.tools)
+        self.phenix.executables["phenix.ready_set"] = make_ready_set(
+            self.tools, generated_components=("DE",),
+        )
 
         def builder(model, pairs, output):
             output.write_text("geometry_restraints.edits {}\n")
