@@ -117,9 +117,11 @@ passed 15,719 tests with 18 skips before the W529 addition. The chemistry
 admission rule was unchanged by those fixture fixes.
 
 The pre-rehearsal handoffs remain at the Birch `f09c2189`, Cedar `a07e81f9`
-and Willow `528d0189` parent revisions. The W529 methods expansion follows the
+and Willow `528d0189` parent revisions. The six-page methods report and
+interactive molecular views are available in
+`ScienceCheckouts:Linden/2026-12-10_evening/index.html`. Figure 1 follows the
 W513 donor-X placement, target threading and recut, paired construction,
-recovery, and audit. The separate W518 search retains its own evidence.
+recovery and audit. The separate W518 search retains its own evidence.
 See the subsystem evidence and
 [history index](history/README.md) for dated measurements, native refusals
 and earlier decisions.

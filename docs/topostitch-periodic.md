@@ -30347,3 +30347,66 @@ averaging. Private science stays outside Git. A crystallographic representation,
 remaining paired-base packing and matched ordinary diffraction with original
 Free membership are the next receiving gates. Automatic source-reference
 selection and general modified/self-image chemistry remain unqualified.
+
+
+## W529 — install explicit paired-template preparation and cold inspection
+
+**Question.** Can a scientist reopen the successful paired-end construction
+without an embedded agent editing coordinates? Prior-work review found W525
+already qualified the private two-flank arithmetic and the held/write-alias
+refusal. The missing piece was an installed source-bound caller, not another
+native experiment or force engine.
+
+**Before → after.** The additive `nasolve-topostitch-prepare paired` command now
+consumes explicit reviewed canonical windows and template/physical image maps.
+It freezes the unchanged parent, template, request and provenance, writes a new
+alternative, and returns `PREPARED_REVIEW_REQUIRED`. The separate `inspect`
+command reconstructs the artifact without original-root access or writes.
+Construction refusals retain their frozen inputs and no candidate; unverifiable
+inputs refuse before output. Existing commands and frozen worker policies are
+unchanged. [Algorithm, schema and CLI](topostitch.md#prepare-an-explicit-paired-end-alternative-w529).
+
+| Control | Measured result |
+| --- | --- |
+| Saved 899 / 3T18 inputs | Exact historical PDB bytes reproduced;158 /948 changed atoms |
+| Wrong image, conflicting writes, wrong OH, protected inner, within/across-window alias | All six independent historical controls still refuse |
+| Actual wheel |413 installed payloads match; both commands receive/replay the two saved constructions |
+| Detached inspection | Build source and first output paths removed; original NASolve/Willow reads denied;24 saved artifact files unchanged |
+| Focused source checks |358 passed,1 existing missing-owner test skipped because Cedar is installed;50 separate API/documentation checks passed |
+
+There are67 new regressions; the initial caller/core tests failed before the new
+modules existed. Pair rigidity is measured before exact outer restoration and
+PDB rounding. The explicit `report_only`899 movement policy remains distinct
+from its later native envelope. Real held phosphates absent at template termini
+are retained. No historical source, mask, cap or scientific candidate was changed.
+
+Source revision `d7b7fcf09d8f41abe3980706fbbf438597084942`; exact test commands,
+dependencies, wheel and relocation records are in
+`NASolve:branch-artifacts/willow/w529-installed-paired-preparation/validation.json`.
+Qualification manifest SHA256 `a3ba6265f4fefba02fdea4d07cfd1f9f6727354afc15a113c68639aeb7932754`.
+Independent review:
+`NASolve:branch-artifacts/Alder/2026-12-10_w529-independent-check-002/`.
+Generated scientific files remain private and excluded from Git.
+
+The smoke/workflow development attempt stopped after475 passes,27 subtests and
+8 process-permission failures. All8 exact selectors pass with process listing
+and owned-child signals available; no source change was made. Both receipts
+remain separate, and this is not a completed profile. Rowan's exact combined-tree
+unfiltered gate owns integration. The preceding green
+`162e148a15075e6a9441f47e5fb9dba2052e1b6d` run contains Willow528d0189, not W529.
+
+**Next.** S03–S07 remain partial. Supply reviewed windows through existing end
+owners, then admit complete native chemistry and neighbour context with explicit
+source/stage limits and durable retained states. Modified chemistry, general
+self-image incidence, automatic routing, ordinary REVIEW and diffraction are
+separate gates. W528's139,899-entry neighbour snapshot exceeds the ordinary
+100,000-item policy budget before optimization; retain that refusal and every
+force rather than treating an R value as mandatory. Pair/packing limitations
+also remain. No new native run or original-Free read was performed by W529.
+
+The evening checkout and six-page methods workflow are at
+`ScienceCheckouts:Linden/2026-12-10_evening/index.html`. Figure1 connects the
+actual W513 MR ancestry, target threading/recut, middle/end construction and
+W527/528 accommodation. The editable source cold-rebuild reproduces all six
+rendered pages; W518 remains a separate search. This presentation does not add
+scientific acceptance or change the sealed coordinate evidence.
