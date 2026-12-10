@@ -136,7 +136,7 @@ def test_ordinary_postmr_passes_cached_numerics_to_readyset_and_preserves_source
     import nasolve.postmr as postmr
     import nasolve.cif_postmr_cache as cache
     from tests.test_postmr import postmr_model_text,make_data_root
-    from tests.helpers import make_postmr_report,make_ready_set
+    from tests.helpers import ccd_text, make_postmr_report, make_ready_set
     source=tmp_path/'source.pdb';source.write_text(postmr_model_text())
     run=tmp_path/'run';make_postmr_report(run,source)
     data=make_data_root(tmp_path);raw=(data/'ligands/DE.cif').read_bytes()
@@ -146,7 +146,9 @@ def test_ordinary_postmr_passes_cached_numerics_to_readyset_and_preserves_source
     actual_read=cache.read_postmr_dictionaries;injected={}
     def stage(*args,**kwargs):
         report=original(*args,**kwargs);folder=Path(args[2]);candidate=folder/'DE/fixture_numerics.cif'
-        candidate.write_bytes(raw+b'# EXPLICIT_CACHE_INTEGRATION_FIXTURE\n');injected['folder']=folder;injected['candidate']=candidate;calls.append(args)
+        candidate.write_text(ccd_text('DE', parameterized=True)
+                             + '# EXPLICIT_CACHE_INTEGRATION_FIXTURE\n')
+        injected['folder']=folder;injected['candidate']=candidate;calls.append(args)
         return report
     def read(folder):
         loaded=actual_read(folder)

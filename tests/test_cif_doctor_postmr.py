@@ -14,7 +14,7 @@ from nasolve.postmr import (
 )
 from nasolve.run_context import resolve_artifact_path
 
-from .helpers import make_postmr_report
+from .helpers import ccd_text, make_postmr_report
 from .test_phosphate import phosphate, without_extra
 from .test_postmr import make_data_root, postmr_model_text
 
@@ -68,9 +68,13 @@ def _run_fixture(tmp_path, monkeypatch, *, mutate=False):
 
         monkeypatch.setattr("nasolve.postmr._run_coot", coot)
 
-        def restore(source, output, actions, parent_models, dictionaries, *, displacement_reference):
+        def restore(
+            source, output, actions, parent_models, dictionaries, *,
+            displacement_reference, initialize_replacement_base_b,
+        ):
             assert displacement_reference == run / "PostMR/Model/mr_solution.pdb"
             assert displacement_reference.read_bytes() == original.read_bytes()
+            assert initialize_replacement_base_b is True
             shutil.copyfile(source, output)
             return {}
 
@@ -85,7 +89,7 @@ def _run_fixture(tmp_path, monkeypatch, *, mutate=False):
         assert all(item["anchor"] == "run" for item in payload["inputs"])
         prepared = Path(command[1])
         (cwd / "prepared_model.updated.pdb").write_bytes(prepared.read_bytes())
-        (cwd / "prepared_model.ligands.cif").write_text("data_ligands\n")
+        (cwd / "prepared_model.ligands.cif").write_text(ccd_text("DE", parameterized=True))
         return SimpleNamespace(returncode=0, stdout="mocked ReadySet")
 
     monkeypatch.setattr("nasolve.postmr.subprocess.run", readyset)
