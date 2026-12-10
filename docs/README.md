@@ -65,7 +65,11 @@ The [latest 3T18 chemistry audit](topostitch-periodic.md#w528--recover-named-pho
 records covalent backbone and phosphate recovery. Paired-base packing and
 ordinary diffraction remain under review.
 
-The [paired-end method](topostitch.md#paired-end-construction-with-restored-nicks) covers construction, restored nicks and the proposed general preparation route.
+The [paired-end method](topostitch.md#paired-end-construction-with-restored-nicks)
+covers construction and restored nicks. The installed
+[W529 preparation and inspection command](topostitch.md#prepare-an-explicit-paired-end-alternative-w529)
+reproduces saved 899/3T18 constructions from explicit reviewed windows. Automatic
+routing, native recovery and ordinary diffraction receiving remain separate.
 
 | Control | What the evidence establishes | What remains |
 | --- | --- | --- |

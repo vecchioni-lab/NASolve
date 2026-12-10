@@ -8,6 +8,12 @@ repository history.
 
 ## [Unreleased]
 
+- Reconcile Birch, Pine, Cedar and Willow for main review on the fully tested
+  joint runtime, retaining the final installed preparation evidence and current
+  scientific receiving limits. Carry the final documentation corrections
+  separately from the exact full-suite revision; no runtime or schema change
+  follows from this reconciliation.
+
 - Expand the source-bound geometry methods to a complete MR-to-recovery workflow
   with matching molecular insets, editable sources and a detached six-page
   rendering check. Link the evening checkout and installed preparation evidence;
