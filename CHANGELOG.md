@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- Record a matched fixed-coordinate working-data comparison of target middle/end
+  constructions and the retained over-cap return, with family balancing, common
+  scales, independent checks and the compact rotatable checkout. No public runtime
+  or schema change.
+
 - Record a private generic paired-preparation replay on saved 899/3T18 controls,
   including held/write alias refusal, representation checks and relocated
   execution. No public runtime or schema change.

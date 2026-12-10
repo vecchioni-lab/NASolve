@@ -30189,3 +30189,66 @@ pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py`: 8 passed in 0.1
 Roadmap synchronization and `git diff --check` pass. The initial constructor
 interpreter lacked pytest; validation used the existing documented test environment.
 This is a focused documentation check, not a new full-suite or release pass.
+
+
+## W526 — compare the combined construction on one working scale
+
+**10 December; no new candidate, native recovery or selected model.** Five exact
+written states retain the same 7,584 atoms, identities, B20/Q1 and actual two-layer
+P1 frame: W523 unchanged, middle-only, ends-only, combined; W524's returned but
+over-cap diagnostic. No superposition, ASU averaging or nick reassignment.
+
+The existing Birch primitive observation owner supplies 10,337 correlated
+P1 equivalents of 1,909 original measured work families. Four original resolution
+bands and the frozen 1,532/377 work-family partition are reused. Fit four amplitude
+scales once to the unchanged model's scale subset, with each family carrying one
+total weight (row weight 1/multiplicity); apply unchanged to all five states.
+This balances multiplicity, not measurement variance. SIGF is authenticated and
+preserved but does not weight this score. Each equivalent prediction is scored
+separately, retaining disagreement within a family; no family-amplitude averaging.
+
+| Frozen state | All-work squared residual | Other-work squared residual | All-work absolute residual |
+| --- | ---: | ---: | ---: |
+| Unchanged | 0.21550 | 0.20567 | 0.50244 |
+| Middle only | 0.20762 | 0.20802 | 0.49401 |
+| Ends only | 0.22304 | 0.20472 | 0.50916 |
+| Combined | 0.21240 | 0.20072 | 0.50301 |
+| Native return, over cap | 0.20630 | 0.19525 | 0.49508 |
+
+The combined construction improves the predeclared primary all-work squared
+residual by 1.4%, and the diagnostic native return by 4.3%, relative to unchanged.
+Ends alone worsen that primary measure. The middle-only and secondary absolute
+comparisons differ; do not choose a new metric or claim a held-out winner.
+The 377 other families have been explored previously and are still working data.
+All 143 original test-bin families are excluded with no amplitude read. Direct
+atomic factors omit bulk solvent and candidate-specific scale/B fits, so these
+numbers are not ordinary Rwork/Rfree or adoption evidence. W524's cap refusal,
+held contacts and remaining phosphate defects are unchanged.
+
+Two metadata-only adapter refusals are retained: a family-indexed monitor array
+was initially compared with expanded rows; a provenance JSON was initially asked
+for a test-index field it did not contain. Both stopped before factor calculation
+or scale fitting. The corrected adapter explicitly pins the existing W459
+work-selection receipt and independently verifies original/expanded membership,
+all F/SIGF, cell and five model inventories before scoring. One completed
+Phenix 2.2.1-6174 Python/CCTBX calculation takes 8.5 seconds on one CPU, without
+optimization. Independent Gemmi sample factors agree within 1.3e-8 relative to
+sample maximum; common-origin amplitudes and split-atom factor sums agree within
+5e-15. Hazel independently verifies all 1,909 orbits, their 10,337 unique HKLs,
+family weights, 1,532/377 assignments and absence of all 143 test families, without
+repeating factors. No substantive bookkeeping issue remains in that scope.
+
+Evidence: `NASolve:branch-artifacts/willow/w526-combined-work-readback/`, with
+completed `readback-003/` and preserved earlier refusals. The compact rotatable
+checkout is `ScienceCheckouts:Linden/2026-12-10_paired-construction/index.html`;
+it retains W524 geometry, W525 reusable private preparation and this comparison.
+Chrome offline checks pass all 27 region/state/layer combinations, drag/reset,
+13 local links and 390-pixel layout; transparent actual molecular exports remain.
+An initial sandbox browser launch and mobile-table overflow were corrected;
+no scientific model changed. All generated scientific artifacts remain outside
+Git. No public API, schema, compatibility or dependency change.
+
+W526 documentation validation: existing repository test environment,
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -m pytest -q
+-p no:cacheprovider tests/test_topostitch_roadmap.py`: 8 passed in 0.07 s;
+roadmap synchronization and `git diff --check` passed. No new full-suite pass.

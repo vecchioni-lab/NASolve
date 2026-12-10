@@ -69,13 +69,23 @@ checks and relocated replay with original-root reads denied. The scientific
 mask/chemistry decisions remain explicit; this is not an installed automatic
 repair command. [Replay contract](topostitch-periodic.md#w525--replay-paired-preparation-from-explicit-generic-requests).
 
-Next receiving decision: diagnose those distinct held and mobile residuals
-before another trajectory. Generalize preparation separately using the saved
-899 and 3T18 input contracts; neither six-pair examples nor arithmetic replay
-qualify self-image routing, arbitrary chemistry or automatic adoption.
+W526 checks five frozen states on one parent-fitted work scale: primary squared
+residual unchanged 0.21550 → combined 0.21240 → over-cap return 0.20630;
+ends-only worsens to 0.22304. All 1,909 original work families, correlated P1
+expansion, 143 original test families excluded. This is fixed-coordinate direct
+atomic-factor evidence, not ordinary Rwork/Rfree or an independent validation;
+secondary metrics and remaining chemical defects stay visible.
+[Working comparison](topostitch-periodic.md#w526--compare-the-combined-construction-on-one-working-scale).
+
+Next receiving decision: allow a chemically complete local sugar/backbone mask
+for the diagnosed held gaps, separately address six mobile phosphate enclosures,
+and decide whether the close held end bases require paired-core motion. Another
+identical mask cannot repair its invariant defects. Keep W525 private preparation
+promotion separate; six-pair controls do not qualify general routing, modified
+chemistry, self-image incidence or automatic adoption.
 Simon temporarily assigned Linden combined receiving while Rowan holds work;
 Hazel owns independent geometry/method checks. Native jobs are parked at W524.
-Diffraction remains separate and no Free observations were used.
+Ordinary diffraction refinement remains separate; W526 used working amplitudes only. No Free amplitudes were used.
 
 Earlier donor W513–517, literal target-X W518 and 899 W507 are immutable
 controls, with distinct sequences, nicks and receiving scopes. Their records

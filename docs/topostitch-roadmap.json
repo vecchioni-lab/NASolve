@@ -1085,7 +1085,8 @@
         "E_TARGET_END_SINGLE",
         "E_TARGET_COMBINED_CONTEXT",
         "E_TARGET_COMBINED_NATIVE",
-        "E_PAIRED_PREPARATION_REPLAY"
+        "E_PAIRED_PREPARATION_REPLAY",
+        "E_COMBINED_WORK_ONLY"
       ],
       "last_audit": {
         "date": "2026-12-10",
@@ -1407,7 +1408,8 @@
         "E_3T18_MEASURED_TARGET_DUPLEX",
         "E_3T18_MEASURED_GRAPH_ADMISSION",
         "E_3T18_MEASURED_FIXED_BASE_RECOVERY",
-        "E_END_REPAIR_FIXED_WORK"
+        "E_END_REPAIR_FIXED_WORK",
+        "E_COMBINED_WORK_ONLY"
       ],
       "last_audit": {
         "date": "2026-12-09",
@@ -1474,7 +1476,8 @@
         "E_LOCAL_CLOSURE_FIXED_MAP",
         "E_WILLOW_PINE_DOC_AUDIT",
         "E_ORDINARY_PARENT_AND_PROTECTED_CUT_INTAKE",
-        "E_PAIRED_END_METHOD_AUTOMATIC_BOUNDARY"
+        "E_PAIRED_END_METHOD_AUTOMATIC_BOUNDARY",
+        "E_COMBINED_WORK_ONLY"
       ],
       "last_audit": {
         "date": "2026-12-09",
@@ -17976,6 +17979,22 @@
           "sha256": "42e550ac39868017a850118d777aa722c3b34bb134784e2b4f1a925d8551af5b"
         }
       ]
+    },
+    "E_COMBINED_WORK_ONLY": {
+      "kind": "Five frozen full-P1 states on one parent working scale",
+      "date": "2026-12-10",
+      "human_update": 526,
+      "code_commit": "b84dd97220ac0bf66c5afadd047399779e4c37a2",
+      "reference": "docs/topostitch-periodic.md#w526--compare-the-combined-construction-on-one-working-scale",
+      "result": "Family-balanced squared work residual: original .21550, middle .20762, ends .22304, combined .21240, over-cap return .20630. Same atom/B/Q inventory and four frozen parent scales; 1909 original work families, 1532/377 partition, 143 original test families excluded. Independent factor and family checks pass.",
+      "limitation": "Descriptive fixed-coordinate atomic-factor comparison, not ordinary refinement or independent validation. Correlated P1 equivalents are not new observations; secondary absolute residual rankings differ. Over-cap return remains refused and no model is selected.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w526-combined-work-readback/manifest.json",
+          "sha256": "4428955cc13f5753cfa30423a7b07440ef5ff69bc962ac46b484ed19138ed68c"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -18553,8 +18572,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 525,
-    "next": 526,
+    "current": 526,
+    "next": 527,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -21514,6 +21533,12 @@
         "title": "Replay paired preparation from explicit generic requests",
         "state": "RECORDED",
         "code_commit": "47081c1922cc97b2864e35384ce279748eb4ae0f"
+      },
+      {
+        "number": 526,
+        "title": "Compare combined construction on one working scale",
+        "state": "RECORDED",
+        "code_commit": "b84dd97220ac0bf66c5afadd047399779e4c37a2"
       }
     ]
   },
