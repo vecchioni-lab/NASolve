@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- Record the target 3T18 complete sticky-end network, paired construction and
+  exact physical P1 admission, retaining driver-size and bounded-runtime limits.
+  Reconcile the current Willow/Pine handoff and middle/end composition scope.
+  Documentation/private evidence only; no public runtime or schema change.
+
 - Record one target-sequenced junction-X work-only search and its exact physical
   copy/nick limitations, retaining all ranks and the donor comparison.
   Documentation/evidence only; no public runtime or schema change.

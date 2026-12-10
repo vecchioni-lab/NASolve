@@ -233,7 +233,8 @@
         "E_END_MOTION_NETWORK_LIBRARY",
         "E_DONOR_REGISTER_REPAIR_STICKY_SCOPE",
         "E_ORDINARY_DONOR_X_SEARCH",
-        "E_LITERAL_TARGET_X_SEARCH"
+        "E_LITERAL_TARGET_X_SEARCH",
+        "E_TARGET_END_NETWORK"
       ],
       "last_audit": {
         "date": "2026-12-09",
@@ -622,7 +623,8 @@
         "E_DONOR_NATIVE_CONTEXT_BOUNDARY",
         "E_DONOR_P1_NATIVE_ADMISSION",
         "E_DONOR_SEAM_FIXED_BASE_RECOVERY",
-        "E_LITERAL_TARGET_X_SEARCH"
+        "E_LITERAL_TARGET_X_SEARCH",
+        "E_TARGET_PAIRED_ENDS"
       ],
       "last_audit": {
         "date": "2026-12-09",
@@ -1074,7 +1076,9 @@
         "E_DONOR_MID_DUPLEX_FINITE",
         "E_DONOR_NATIVE_CONTEXT_BOUNDARY",
         "E_DONOR_P1_NATIVE_ADMISSION",
-        "E_DONOR_SEAM_FIXED_BASE_RECOVERY"
+        "E_DONOR_SEAM_FIXED_BASE_RECOVERY",
+        "E_TARGET_END_RECEIVER",
+        "E_TARGET_END_SINGLE"
       ],
       "last_audit": {
         "date": "2026-12-09",
@@ -17853,6 +17857,70 @@
           "sha256": "39154e53ac7d39b1086b868c8e604fd9d62e7d338072b1db41ab3c696afe508e"
         }
       ]
+    },
+    "E_TARGET_END_NETWORK": {
+      "kind": "Bind the complete target 3T18 end network",
+      "date": "2026-12-10",
+      "human_update": 519,
+      "code_commit": "59aea7d2445c2cccde22927163d7d8bb593ce339",
+      "reference": "docs/topostitch-periodic.md#w519--bind-the-complete-target-3t18-end-network",
+      "result": "Two actual P1 molecules; 12 ends, 18 eligible image edges and 125 complete matchings. Chosen geometry hypothesis covers all ends once.",
+      "limitation": "Geometry-only partner choice; no working-data discrimination or universal routing proof.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w519-target-sticky-network/manifest.json",
+          "sha256": "6c2071e9c91b2269bc275d59da45d7f6bc631ef4d20bc9d0d2f99565e6779efa"
+        }
+      ]
+    },
+    "E_TARGET_PAIRED_ENDS": {
+      "kind": "Construct the six target sticky ends",
+      "date": "2026-12-10",
+      "human_update": 520,
+      "code_commit": "59aea7d2445c2cccde22927163d7d8bb593ce339",
+      "reference": "docs/topostitch-periodic.md#w520--construct-the-six-target-sticky-ends",
+      "result": "Six paired constructions: 30 contacts 2.792\u20132.893 A; actual nicks restored, 10.245 A maximum move inside the declared 14.4 A source envelope.",
+      "limitation": "Backbone strain, 12 local enclosure failures and new short contacts remain. Construction is not chemical acceptance.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w520-target-paired-ends/manifest.json",
+          "sha256": "d68f7a09bc89ec442497ca2ed8f189533a41ee8bf871aa750e6097d1b31a0ee1"
+        }
+      ]
+    },
+    "E_TARGET_END_RECEIVER": {
+      "kind": "Qualify the full target end receiver",
+      "date": "2026-12-10",
+      "human_update": 521,
+      "code_commit": "59aea7d2445c2cccde22927163d7d8bb593ce339",
+      "reference": "docs/topostitch-periodic.md#w521--qualify-the-full-target-end-receiver",
+      "result": "Exact 358-bond target graph admitted after verified atom-order permutation; 428 static checks. Full recovery refused 3564 variables before optimization.",
+      "limitation": "Existing driver permits at most 1200 variables; no limit widened or public receiver added.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w521-target-sticky-recovery/manifest.json",
+          "sha256": "826d9569b157071eb33e85b9af4b1da5a8b5452411844cf102a33e6b41c21feb"
+        }
+      ]
+    },
+    "E_TARGET_END_SINGLE": {
+      "kind": "Test one target sticky interface",
+      "date": "2026-12-10",
+      "human_update": 522,
+      "code_commit": "59aea7d2445c2cccde22927163d7d8bb593ce339",
+      "reference": "docs/topostitch-periodic.md#w522--test-one-target-sticky-interface",
+      "result": "One 198-atom interface passes 388 preflight and 7600 independent mapping checks. 900-second budget ended during derivative qualification, without a completed optimizer result or adopted state.",
+      "limitation": "Held middle strain persists. End and middle masks are disjoint, but combined chemistry and diffraction remain untested. No restart or promotion of derivative snapshots.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w522-one-target-sticky-interface/manifest.json",
+          "sha256": "fc42683991d63ce859c1269e7c5f82de7522f316958a2de374e1257237720af9"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -18430,8 +18498,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 518,
-    "next": 519,
+    "current": 522,
+    "next": 523,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -21349,6 +21417,30 @@
         "title": "Search one literal target-sequenced junction X",
         "state": "RECORDED",
         "code_commit": "39b22285152bd6f4c458bc9decd7f730bed052bd"
+      },
+      {
+        "number": 519,
+        "title": "Bind the complete target 3T18 end network",
+        "state": "RECORDED",
+        "code_commit": "59aea7d2445c2cccde22927163d7d8bb593ce339"
+      },
+      {
+        "number": 520,
+        "title": "Construct the six target sticky ends",
+        "state": "RECORDED",
+        "code_commit": "59aea7d2445c2cccde22927163d7d8bb593ce339"
+      },
+      {
+        "number": 521,
+        "title": "Qualify the full target end receiver",
+        "state": "RECORDED",
+        "code_commit": "59aea7d2445c2cccde22927163d7d8bb593ce339"
+      },
+      {
+        "number": 522,
+        "title": "Test one target sticky interface",
+        "state": "RECORDED",
+        "code_commit": "59aea7d2445c2cccde22927163d7d8bb593ce339"
       }
     ]
   },

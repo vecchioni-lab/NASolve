@@ -1,6 +1,6 @@
 # TopoStitch: periodic DNA connections, recutting and repair
 
-Current scope, **9 December 2026**: Willow provides explicit end/image inspection,
+Current scope, **10 December 2026**: Willow provides explicit end/image inspection,
 source-bound paired-window proposals, saved cut views and qualified local native
 receiving components. Private 889/899 and 3T18 experiments show what those owners
 can construct or refuse; they do not yet provide general automatic repair,
@@ -42,6 +42,8 @@ and keep the modified/metal controls in their owning queues.
 ![Current end-repair path](figures/willow-pine-timeline.svg)
 
 The figure follows the scientific handoff rather than elapsed development time.
+W519–522 add a target 3T18 network and paired construction to S03/S04, with a
+measured S05 receiving limit; they do not advance the diffraction/adoption gates.
 The prior timeline remains in the recorded Git history. Evidence at each stage
 does not close the downstream acceptance gate.
 
@@ -97,6 +99,15 @@ paired end survives after its real nicks are restored. It is a useful seed,
 with recorded remaining strain, rather than a fully qualified chemical or
 diffraction endpoint. The method is currently an authenticated private caller
 of existing components; a general installed automatic trial is still planned.
+
+The target-sequenced 3T18 transfer (W519–522) now binds all twelve physical ends
+in two actual P1 molecules and constructs six paired interfaces with restored
+nicks. It does not yet qualify native recovery: the full trial exceeded the
+existing variable limit, and the separately bounded one-interface call stopped
+during exhaustive derivative checks. Its mask is disjoint from the middle
+repair, with exact per-atom composition authority. Keep this construction and
+receiving limit separate from W507's successful native demonstration.
+[Target network and bounded receiver](topostitch-periodic.md#w519--bind-the-complete-target-3t18-end-network).
 
 ### How the demonstrated method works
 

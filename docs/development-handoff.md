@@ -1,6 +1,6 @@
 # NASolve development handoff — Willow / Pine
 
-Updated **9 December 2026**. Willow owns physical-end inspection, bounded
+Updated **10 December 2026**. Willow owns physical-end inspection, bounded
 motion, local receiving and the four-case repair library. Birch owns design/donor MR, the common crystal frame, diffraction and fixed
 model phases; Pine owns reversible recuts. Rowan coordinates shared integration;
 Cedar owns chemistry/force/checkpoint authority; Alder owns metal hypotheses. Keep their
@@ -30,61 +30,36 @@ cannot create a physical nick or repair a gap.
 
 ## Next bounded checkpoint
 
-W518 completes the final literal target-sequenced ordinary-X search from
-Hazel's unrelaxed source-frame body. TopTFZ8.8/LLG73,7.41/2.16Å duplex gaps;
-all four ranks retained. Three literal physical copies are not equivalent:
-repeating this X is not exact full-triangle scattering. No repair/adoption.
-[Source, nick, copy limits and native results](topostitch-periodic.md#w518--search-one-literal-target-sequenced-junction-x).
-All jobs parked; donor W513 and W516/517 remain separate immutable controls.
+W519–522 bind the fully target-sequenced placed 3T18 to two actual seven-strand
+P1 molecules. A complete six-interface geometry hypothesis uses every physical
+end once. The 899-style template brings all thirty sticky contacts to
+2.792–2.893 Å with real nicks restored, while leaving local backbone strain.
+[Network](topostitch-periodic.md#w519--bind-the-complete-target-3t18-end-network) ·
+[Construction](topostitch-periodic.md#w520--construct-the-six-target-sticky-ends).
 
-W516 now admits the actual measured donor14/31/51 graph in two physical P1
-molecules:358 bonds and all adjoining angle/torsion terms, real centre5′OH nicks,
-734 independent checks. W517's one fixed-base local cycle closes the two main
-seams to1.619/1.604Å with positive phosphate enclosures and no local short
-contacts. Bases/C1′, pairing and planes stay fixed. It exceeds both declared
-movement limits (2.997/4.112Å vs2/3.4Å), so the returned and ASU-projected states
-remain unselected, over-budget evidence. Held exterior clashes and six other
-outside-enclosure phosphates remain. No retry or ordinary refinement.
-[Donor admission](topostitch-periodic.md#w516--admit-the-actual-donor-p1-graph) ·
-[Recovery and refusal](topostitch-periodic.md#w517--recover-the-donor-seam-with-bases-held).
+The complete native graph is admitted: 358 bonds and adjoining angles/torsions,
+fourteen true OH ends, periodic context and explicit pair/stack terms. The full
+trial exceeds the existing driver's variable limit. A separate one-interface
+control passes 388 static checks and 7,600 independent mapping assertions;
+its 900-second budget ends during derivative checking before a completed
+optimizer result. No endpoint is promoted from diagnostic samples and no
+retry is started. [Receiver](topostitch-periodic.md#w521--qualify-the-full-target-end-receiver) ·
+[Bounded stop](topostitch-periodic.md#w522--test-one-target-sticky-interface).
 
-Parked. Next decision must justify the required movement and exterior scope,
-and address inequivalent physical copies before adopting a representative ASU.
-The earlier W514 finite construction and W515 input refusal remain evidence;
-W516 supersedes only the missing donor covalent-admission requirement.
+Next receiving decision: budget a verified full-cell derivative/cleanup call,
+or qualify a smaller faithful local receiver. Preserve both source envelopes,
+all physical neighbours and the unchanged parent. Hazel's middle mask is
+provably disjoint (3,930 expanded atoms versus 198 end movers); Rowan owns any
+combined native geometry and diffraction. Composition must use the exact W519
+per-row transformations, never ASU averaging. All owned jobs are parked.
 
-W513 completes the separate ordinary donor slot16 X search: top TFZ9.2,
-8.88/3.75Å duplex seams,36.8° axis mismatch and packing costs. All four ranks
-retained; no refinement/adoption. [Exact cut, nick and measured limits](topostitch-periodic.md#w513--ordinary-measured-junction-x-work-only-search).
-
-W512 records Simon's acceptance of W511 as a useful placed17bp donor scaffold.
-Next construction: sequence-correct6/17/6→5/18/6 paired reassignment (short
-strands14→13nt, centre51→54nt; total186nt unchanged), then899-like paired
-accommodation and native regularization with real ends and periodic context.
-The source-restored, unsearched sticky ends remain9.02–13.48Å apart with
-47.1/71.2° plane mismatch. This is a later coupled check, not a reason to discard
-the scaffold. [Plan, source bindings and limits](topostitch-periodic.md#w512--retain-the-donor-scaffold-and-check-restored-sticky-ends). No new repair/refinement; native jobs parked. The ordinary measured-X search is now recorded atW513.
-
-The short W510 transfer to 3T18 is parked: the local graft repairs selected
-phosphate geometry but introduces larger neighbouring gaps/crowding and exceeds
-the retained source allowance. No native run; [finite result and scope](topostitch-periodic.md#w510--test-a-paired-junction-template-on-the-placed-3t18-duplex).
-
-
-W509 records W507 as a successful paired-end construction surviving native
-recovery with the real nicks restored. The [method and automatic-trial contract](topostitch.md#paired-end-construction-with-restored-nicks)
-reuse existing owners. Next engineering gate: an explicit source-bound
-end/window request with preparation/readback and durable timeout retention,
-followed by ordinary unselected REVIEW receiving. Automatic partner choice,
-chemical completion and diffraction benefit remain separate gates. Keep W505,
-the rigid/adapted templates and 889 controls; literal native ligation/reopening
-is untested. All native jobs and the separate Coot pull are parked.
-
-The [single audited roadmap](topostitch-roadmap.md) owns acceptance and ordering:
-S03 routing → S04 paired motion → S05 local recovery → S06 diffraction →
-S07 ordinary review. Local chemical results are linked to S05 and work-data
-results to S06 without erasing their earlier S04 evidence. The
-[descriptor and editable figure](topostitch.md) show implemented components,
-qualified private experiments and missing integration separately.
+Earlier donor W513–517, literal target-X W518 and 899 W507 are immutable
+controls, with distinct sequences, nicks and receiving scopes. Their records
+remain in the [periodic evidence](topostitch-periodic.md) and audited roadmap;
+they are not current instructions. The [paired-end method](topostitch.md#paired-end-construction-with-restored-nicks)
+is a qualified private construction/caller, not yet a general automatic repair
+or adoption command. S03 routing → S04 motion → S05 chemistry → S06 diffraction
+→ S07 ordinary review remains the staged acceptance path.
 
 ## Latest movement, refinement and stopping decisions
 

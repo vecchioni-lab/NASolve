@@ -29844,3 +29844,177 @@ W518 documentation validation: `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src
 (0.12s). `git diff --check` passed. Focused checks only; prior full-suite
 qualification unchanged. Complete native search and installed verification,
 not a dry run. Private generated inputs/returns deliberately excluded from Git.
+
+
+## W519 — bind the complete target 3t18 end network
+
+The fully target-sequenced placed parent has 186 sites and 3,792 atoms, SHA256
+195965236f967c96daddbe416307eb067d48a74408376a63a7af727798e7e27a.
+This is not the earlier 17-pair donor. Preserve its physical seven-strand graph,
+179 directed links and G54/G1 nick. The second actual molecule uses x−y,x,z+½;
+P1 translations then define the neighbours. The complete cell has 7,584 atoms,
+358 links and fourteen true 5′OH ends. The per-row mapping is reversible.
+
+The installed end inspector finds 18 compatible image edges within 35 Å.
+Enumerating capacity-one complete assignments gives 125 matchings. The lowest
+sum of five-contact mean-square deviations from 2.8 Å is 183.7624 Å²;
+the runner-up is 1321.1321 Å². This is a geometry-selected hypothesis, not an
+experimental routing proof. It assigns A–K (1,1,0), B–J (1,1,−1), C–M (0,1,0),
+D–L (0,1,−1), E–I (0,0,0), F–H (0,0,−1). No end is left unused or used twice.
+Self-image candidates are allowed by the reader; the CA/TG complementarity
+excludes same-type partners in this particular network.
+
+Five contacts at each interface span about 5.99–10.85 Å; partner-plane
+mismatches are 69.2°/44.7°. These mismatches do not by themselves prescribe a
+bend elsewhere. No reflection, deposited target, refinement or adoption.
+See plan.json, installed-inspector.json and network.json. This advances S03.
+
+Private manifest `branch-artifacts/willow/w519-target-sticky-network/manifest.json`, SHA256 `6c2071e9c91b2269bc275d59da45d7f6bc631ef4d20bc9d0d2f99565e6779efa`. Documentation and private evidence only; no public runtime/schema/dependency change or migration.
+
+
+## W520 — construct the six target sticky ends
+
+Use W519's exact network and full P1 parent. One installed Birch f9217cb9/Coot
+1.3.3 execution builds the canonical TCTGCG / CGCAGA six-pair template. Fit the
+two outer C1′/O4′/C2′ paired frames, distribute their relative transform through
+existing tapered pair transport, restore the actual outer residues exactly,
+and invert each declared neighbour image. Temporary P/OP1/OP2 groups at all
+twelve outer 5′OH ends are removed before interpretation; the two centre ends
+also remain open. No temporary native covalent bond is introduced.
+
+All thirty sticky contacts become 2.792–2.893 Å; paired planes are approximately
+14.4°/14.7°. Forty-eight inner residues (948 atoms) change. The finite maximum
+move is 10.245 Å against a predeclared 14.4 Å construction envelope measured
+from the original placed source. That envelope is three measured terminal-pair
+steps, rounded upward; it is a scope allowance, not a chemical target or a new
+general default. The separate cleanup allowance is 2 Å from the written seed.
+
+The construction is strained: affected real links span 1.297–4.216 Å, twelve
+local phosphorus sites lie outside their oxygen enclosure, and new short
+attachment contacts appear. All sugar signs and named phosphate orders are
+retained. Exhaustive translated contact counts fall from 160 to 10 directed
+rows; within-cell raw counts rise from 508 to 565. These screens exclude only
+same-residue and actual O3′–P bonded pairs, so they are not clashscores.
+The 492 held middle contact rows remain unchanged. This is S04 construction,
+not chemical recovery, diffraction benefit or adoption.
+
+Private manifest `branch-artifacts/willow/w520-target-paired-ends/manifest.json`, SHA256 `d68f7a09bc89ec442497ca2ed8f189533a41ee8bf871aa750e6097d1b31a0ee1`. Documentation and private evidence only; no public runtime/schema/dependency change or migration.
+
+
+## W521 — qualify the full target end receiver
+
+Private reuse of W507's native pair/mask owner admits the actual target P1 graph:
+358 named bonds, 1,432 adjoining angles, 1,074 torsions and fourteen true OH ends.
+The recognition cutoff 9.06 Å admits existing long middle links; it changes
+neither their ideal lengths nor the held mask. Thirty-six pair bundles and
+48 within-strand stacking terms are active, with no artificial nick force.
+
+The first static interpretation refused native atom order. A separate exact
+permutation records all 7,584 identities, unchanged coordinates/B/Q and the
+reordered original source. Native roundtrip error is below 6e−14 Å; coordinates
+were not rebound to a new movement origin. The ordered static check passes
+428 assertions with periodic neighbour forces on the movers.
+
+The one bounded recovery then refuses before optimization: 1,188 movable atoms
+require 3,564 Cartesian variables, exceeding the existing audited driver's
+1,200-variable limit. No optimizer advance occurred and the source remains
+unchanged. The failed request, initial order refusal and exact reordered packet
+remain separate. No public runtime or guard was changed. W522 is a separately
+predeclared one-interface experiment using the same existing driver.
+
+Recipe preparation used the existing NARestraints 1.2.0 overlay and qualified
+Python environment; the first attempt lacked openpyxl in Phenix's interpreter
+and never started native work. Phenix 2.2.1-6174 executed the static probes and
+the size-refused call. See ordered-002/preflight-001/result.json and
+ordered-002/recovery-001/result.json; the latter is not a chemical failure.
+
+Private manifest `branch-artifacts/willow/w521-target-sticky-recovery/manifest.json`, SHA256 `826d9569b157071eb33e85b9af4b1da5a8b5452411844cf102a33e6b41c21feb`. Documentation and private evidence only; no public runtime/schema/dependency change or migration.
+
+
+## W522 — test one target sticky interface
+
+This is a separately predeclared A–K interface, K translated by x+1,y+1,z.
+Start from the original full P1 parent and import only this paired construction;
+all other five interfaces and the middle remain original. Seed SHA256
+36be8f004d91932d93f95bc2771ea9c9fbd29ce8b93815320224ac583eb53bb2.
+The exact 198-atom mask includes complete inner A1–3, K1–3, F31, J13 and only
+backbone atoms of A4, K4, F30, J12. All outer bases/C1′ remain fixed.
+Six pair bundles (16 distance terms) and eight physical within-strand stack
+terms are present; no artificial force or covalent bond joins either nick.
+
+Phenix 2.2.1-6174 passes 388 static assertions, including the full 358-link
+physical graph, all adjoining angles/torsions, fourteen true 5′OH ends and
+periodic neighbour forces. A separate CCTBX calculation passes 7,600 source,
+image, inventory and mask assertions. The exact expanded middle mask has
+3,930 atoms and zero overlap with the end mask. Composition uses W519's exact
+per-row transforms; it must not average the inequivalent physical copies.
+
+One recovery was allowed: one CPU, 900 seconds, 50 iterations/150 calls,
+10,000 evaluations, no restart. Both the 2 Å seed-relative cleanup cap and
+14.4 Å original-source envelope are enforced before every score. The process
+reached at least 2,252 scored derivative probes but did not return the initial
+complete 2,378-call derivative gate or an optimizer result. The three required
+full checks alone require at least 7,134 evaluations. No diagnostic perturbation
+is an accepted step or a chemical endpoint. The original written seed remains
+the retained candidate; no optimized model was emitted or adopted.
+
+The automatic 900-second stop raised a sandbox killpg permission error.
+An immediate privileged check found both the exact owned PID and its whole
+process group already absent; no extra signal was needed. The incomplete
+native result, last derivative snapshot and independent stopped receipt remain
+visible. No retry, relaxed derivative check, mask change or wider cap followed.
+
+## Written construction readback
+
+Five sticky contacts improve from 5.992–10.853 to 2.792–2.893 Å, with paired-plane
+mismatch 69.18°/44.72° → 14.41°/14.65°. The two real nicks remain noncovalent:
+image J13 O3′–A1 O5′ is 2.016 Å; F31 O3′–image K1 O5′ is 3.675 Å. Their sugar
+attachments remain 1.419–1.423 Å and adjoining angles about 109.2–110.8°.
+These open-end separations are observations, not O3′–P bond targets.
+
+The finite seed still needs local chemical accommodation: affected real bonds
+span 1.298–4.216 Å and two local phosphates fall outside their oxygen enclosure.
+Sugar hands and named oxygen orders are unchanged. All other original atoms
+are exact. Maximum original displacement is 10.243 Å, within the new construction
+envelope. Held middle strain and competing neighbours remain in the readback.
+This is a useful paired construction and a qualified static receiver, not a
+successful native recovery, diffraction result or complete 3T18 solution.
+
+## Review and next gate
+
+Open checkout/index.html for Rowan/Hazel's rotator, exact ChimeraX atom scenes,
+shared camera and transparent canvas exports. Offline Chrome checked six
+model/layer combinations, rotation/reset/zoom, camera preservation, atom/image
+distance picking and mobile layout. The native graphical image-export instance
+stayed idle and was stopped; the headless scene extraction completed. No model
+coordinates changed for display.
+
+Next: budget the verified full-cell derivative/cleanup path based on the actual
+cost, or qualify a faithful smaller receiver. The size limit (W521), runtime
+limit (W522), source strain and eventual chemical outcome are different gates.
+Rowan owns any combined middle/end native treatment and ordinary diffraction.
+No public runtime/schema changes; generated models and private receipts stay
+outside Git. W507's successful 899 result remains a distinct control.
+
+Private manifest `branch-artifacts/willow/w522-one-target-sticky-interface/manifest.json`, SHA256 `fc42683991d63ce859c1269e7c5f82de7522f316958a2de374e1257237720af9`. Documentation and private evidence only; no public runtime/schema/dependency change or migration.
+
+
+Validation for W519–522: `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src
+/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/bin/python -m
+pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py` from the Willow
+worktree: **8 passed**. `git diff --check` passed. All **115** private file/runner
+hashes in the four manifests were independently read back. Offline Chrome
+passed six model/layer combinations, shared-camera rotation/reset/zoom, distance
+picking, mobile layout and transparent canvas verification. These are focused
+checks, not a new full-suite pass. Last full Willow revision remains
+`42a0d43f40ce24fef28c75f8625c34be8f08c5d4` (15,083 passed, 18 skipped,
+330 subtests); combined rehearsal `8c3aff885cec8d6c19aa4102a75369dada59552f`
+remains separate (15,487/18/330).
+
+Changed files are the current handoff, descriptor, periodic evidence, roadmap
+JSON/render and Unreleased changelog. No public schemas, dependencies or
+compatibility behavior changed; no migration. Generated models, observation
+records, scenes and native outputs remain deliberately excluded from Git.
+The exact commands above identify the tested historical environment; artifact
+operation uses the declared NASolve anchors and pinned hashes. Full relocation
+of this private experiment has not been qualified.
