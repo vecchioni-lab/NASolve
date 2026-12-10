@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- Record all-atom 3T18 finishing, source-qualified named phosphate-oxygen recovery,
+  independent same-target chemical audit and fixed-work readback. Preserve prior
+  cap refusals, remaining pair/packing defects and the rotatable checkout. Update
+  the short handoff and open receiving gates; no public runtime or schema change.
+
 - Record a matched fixed-coordinate working-data comparison of target middle/end
   constructions and the retained over-cap return, with family balancing, common
   scales, independent checks and the compact rotatable checkout. No public runtime

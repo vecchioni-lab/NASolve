@@ -2,7 +2,7 @@
 
 Updated **10 December 2026**. Willow owns physical-end inspection, bounded
 motion, local receiving and the four-case repair library. Birch owns design/donor MR, the common crystal frame, diffraction and fixed
-model phases; Pine owns reversible recuts. Rowan coordinates shared integration;
+model phases; Pine owns reversible recuts. Linden currently coordinates; Rowan owns the isolated integration rehearsal;
 Cedar owns chemistry/force/checkpoint authority; Alder owns metal hypotheses. Keep their
 current experiments and native jobs separate.
 
@@ -28,72 +28,54 @@ cannot create a physical nick or repair a gap.
 [899 original-end return](topostitch-periodic.md#w505--allow-the-original-899-ends-to-accommodate-with-the-arms-held) ·
 [paired construction and restored nicks](topostitch-periodic.md#w507--construct-a-paired-end-and-relax-the-restored-nicks).
 
-## Next bounded checkpoint
+## Current checkpoint and next gate
 
-W519–522 bind the fully target-sequenced placed 3T18 to two actual seven-strand
-P1 molecules. A complete six-interface geometry hypothesis uses every physical
-end once. The 899-style template brings all thirty sticky contacts to
-2.792–2.893 Å with real nicks restored, while leaving local backbone strain.
-[Network](topostitch-periodic.md#w519--bind-the-complete-target-3t18-end-network) ·
-[Construction](topostitch-periodic.md#w520--construct-the-six-target-sticky-ends).
+**W527–528 are sealed; all native jobs are parked.** The target-sequenced 3T18
+middle and six paired ends now admit full-model chemical accommodation with
+the actual 358-link/two-molecule graph, fourteen OH ends and two centre nicks.
+All atoms may move while pair/stack restraints preserve the secondary structure.
 
-The complete native graph is admitted: 358 bonds and adjoining angles/torsions,
-fourteen true OH ends, periodic context and explicit pair/stack terms. The full
-trial exceeds the existing driver's variable limit. A separate one-interface
-control passes 388 static checks and 7,600 independent mapping assertions;
-its 900-second budget ends during derivative checking before a completed
-optimizer result. No endpoint is promoted from diagnostic samples and no
-retry is started. [Receiver](topostitch-periodic.md#w521--qualify-the-full-target-end-receiver) ·
-[Bounded stop](topostitch-periodic.md#w522--test-one-target-sticky-interface).
+| Saved stage | Covalent bond / angle outliers >4 native widths | P outside enclosure | Scope |
+| --- | ---: | ---: | --- |
+| W524 first backbone return | 60 / 192 | 6 | Old 2 Å cap refusal retained |
+| W527 all-atom finish | 0 / 36 | 6 | One 300-iteration geometry cycle |
+| W528 named-oxygen repair + accommodation | 0 / 0 | 0 | Twelve OP replacements; one 100-iteration cycle |
 
-The [automation attribution and exact pair-frame recipe](topostitch.md#which-parts-were-automatic-and-which-were-investigator-choices) now distinguish deterministic machinery, investigator choices and the smallest generic preparation receiver. No new experiment is needed to recover the construction method.
+Final 358 links span 1.604–1.615 Å; all sugar hands/named phosphate orders survive.
+Maximum total motion from W524 is 2.613 Å under the separately declared 3.5 Å
+endpoint allowance. The source-defined arm turn survives at 38.7°. No native
+target/sigma changes explain the result. [Finishing](topostitch-periodic.md#w527--finish-the-connected-model-with-restrained-mobile-bases) ·
+[Phosphate construction and audit](topostitch-periodic.md#w528--recover-named-phosphate-frames-and-audit-the-written-endpoint).
 
-W523 composes Hazel's middle and all six paired ends in the exact two-layer
-P1 frame: 3,930 middle atoms + 948 end atoms, disjoint; 2,706 records held.
-Hazel independently verifies the images, all crossovers and both centre nicks.
+**This remains an unselected connected model.** Six intended A:T contacts are
+3.915–3.989 Å; other pairs are compressed. Probe 55.16/543 is not a packing pass;
+zero raw contacts below 2.2 Å is a different observation. Twelve small published
+DNA-angle excursions remain. No official OneDep report or deposition occurred.
 
-W524 then uses the existing full native geometry engine with 1,732 canonical
-pair/stack terms. One 100-iteration cycle closes the six middle seams to
-1.607–1.608 Å; the 274 links touching mobile atoms span 1.591–1.653 Å.
-Phosphorus outside enclosure falls 42→6, internal/translated short-contact
-screen counts 361/10→6/0. Sticky bases stay fixed. The return is **over-cap**:
-24 atoms exceed the separately declared 2 Å cleanup allowance (maximum 2.531 Å).
-No interpolation or adoption. Twenty-four long bonds remain wholly held; six
-mobile phosphate enclosures and held end-base contacts near 2.21 Å remain
-unacceptable/unresolved. [Composition](topostitch-periodic.md#w523--compose-the-target-middle-and-six-paired-ends) ·
-[Native result](topostitch-periodic.md#w524--receive-the-combined-target-in-native-geometry).
+Fixed original-work scales improve all-work squared residual from .21550
+(unchanged) to .19383 (W527) and .19294 (W528). The other 377 working families slightly worsens in
+the last step; those families are previously explored working data. No original
+test amplitudes, candidate scaling or ordinary diffraction refinement were used.
+The two physical P1 molecules have not been averaged or declared a new space group.
 
-W525 qualifies a private generic preparation command on both saved 899 and 3T18
-requests: byte-identical output, six independent refusal controls, representation
-checks and relocated replay with original-root reads denied. The scientific
-mask/chemistry decisions remain explicit; this is not an installed automatic
-repair command. [Replay contract](topostitch-periodic.md#w525--replay-paired-preparation-from-explicit-generic-requests).
+Next: review residual paired-base packing and qualify a crystallographic
+representation plus a genuinely matched ordinary refinement with original
+observations/Free membership. Keep private W525 preparation promotion separate:
+its saved 899/3T18 replay and refusal controls do not qualify automatic routing,
+modified chemistry, self-image incidence or adoption.
 
-W526 checks five frozen states on one parent-fitted work scale: primary squared
-residual unchanged 0.21550 → combined 0.21240 → over-cap return 0.20630;
-ends-only worsens to 0.22304. All 1,909 original work families, correlated P1
-expansion, 143 original test families excluded. This is fixed-coordinate direct
-atomic-factor evidence, not ordinary Rwork/Rfree or an independent validation;
-secondary metrics and remaining chemical defects stay visible.
-[Working comparison](topostitch-periodic.md#w526--compare-the-combined-construction-on-one-working-scale).
+Current scientist report:
+`ScienceCheckouts:Linden/2026-12-10_finishing-audit/index.html`.
+Earlier construction/replay/work comparison remains in
+`ScienceCheckouts:Linden/2026-12-10_paired-construction/index.html` and the
+maintained periodic/roadmap evidence. Historical numbered states are not new
+instructions or discarded alternatives.
 
-Next receiving decision: allow a chemically complete local sugar/backbone mask
-for the diagnosed held gaps, separately address six mobile phosphate enclosures,
-and decide whether the close held end bases require paired-core motion. Another
-identical mask cannot repair its invariant defects. Keep W525 private preparation
-promotion separate; six-pair controls do not qualify general routing, modified
-chemistry, self-image incidence or automatic adoption.
-Simon temporarily assigned Linden combined receiving while Rowan holds work;
-Hazel owns independent geometry/method checks. Native jobs are parked at W524.
-Ordinary diffraction refinement remains separate; W526 used working amplitudes only. No Free amplitudes were used.
-
-Earlier donor W513–517, literal target-X W518 and 899 W507 are immutable
-controls, with distinct sequences, nicks and receiving scopes. Their records
-remain in the [periodic evidence](topostitch-periodic.md) and audited roadmap;
-they are not current instructions. The [paired-end method](topostitch.md#paired-end-construction-with-restored-nicks)
-is a qualified private construction/caller, not yet a general automatic repair
-or adoption command. S03 routing → S04 motion → S05 chemistry → S06 diffraction
-→ S07 ordinary review remains the staged acceptance path.
+Linden coordinates while retaining Willow/Pine ownership. Rowan owns the
+isolated integration rehearsal and Birch/ordinary diffraction; Hazel has sealed
+the independent chemical audit and can review a concrete joint candidate.
+Integration/release still requires its own exact-tree full suite; focused
+scientific/document checks here do not replace that gate.
 
 ## Latest movement, refinement and stopping decisions
 

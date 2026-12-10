@@ -877,7 +877,8 @@
         "W484: Twenty sequence-exact measured pairs versus matched drawing,820atoms each;four actual work-only ranks each; measuredrank2 agrees withW459rank3 at2.45A sugar RMS.120/186sites,all six crossovers incomplete;source3.956A gap retained.10696checks.",
         "W485: Target-sequenced measured arm:14Coot base rebuilds,1265matched atoms,676backbone atoms held. One actual search,4ranks; leading5.23/2.41A crossings but63between-arm clashes and15stretched physical links.28076checks; no adoption.",
         "W486: Nine held-sugar grafts fail a necessary span bound. Actual native default admits334/358 links; private graph-audited6.08A recognition admits358 bonds,1432angles,1074torsions with no extra covalence. Zero optimization.",
-        "W487: One full-periodic fixed-base200-iteration cycle closes358 bonds and clears132 screened contacts; written4.448A exceeds declared3.83A allowance. All558 single-molecule sugar signs survive, but3P enclosures and6named orders fail. No adoption."
+        "W487: One full-periodic fixed-base200-iteration cycle closes358 bonds and clears132 screened contacts; written4.448A exceeds declared3.83A allowance. All558 single-molecule sugar signs survive, but3P enclosures and6named orders fail. No adoption.",
+        "W527/W528 demonstrate all-atom secondary-structure-preserving finishing and a source-qualified named-oxygen seed; zero severe covalent bond/angle outliers does not clear residual pairing/packing."
       ],
       "acceptance": [
         "Audit and, where qualified, relax all affected backbone/sugar geometry, chirality, stacking, planes and periodic clashes; retain unchanged/protected regions and intended contacts.",
@@ -885,7 +886,7 @@
         "For advertised explicit sticky-end enforcement modes, qualify exact-image contact geometry and native/additive coverage; independently validate any plane-only mismatch recipe without inventing canonical H-bonds, stacking or covalent closure.",
         "Follow the S04 refinement_handoff_plan: temporary strained pairing/backbone geometry can be a usable construction result. Check technical entry and preserve the imposed bend with explicit anchors, then assess geometry and diffraction after a bounded existing NASolve/Phenix recovery. No guaranteed rescue, silent scientific promotion or weakening of hard source/chemistry guards."
       ],
-      "next_action": "Preserve W524 over-cap return and W523 seed separately. Before another native call, account for held broken-link families, fixed end-base contacts and six mobile invalid phosphate enclosures using exact mask/graph and independently grounded chemistry; do not repeat the same mask or silently enlarge its2Acleanup budget. In parallel qualify the thin prepare\u2192inspect paired-template receiver on saved899/3T18 controls. Diffraction and ordinary REVIEW remain separate.",
+      "next_action": "Preserve W524 cap refusal and W527/W528 separately. Covalent finishing is demonstrated on this canonical two-molecule context, with correct phosphate frames. Next inspect the six long and other compressed base-pair contacts with their native force/packing context; no identical trajectory or threshold change. Keep generic preparation promotion distinct from chemical and ordinary acceptance.",
       "evidence": [
         "E_NATIVE_8D93",
         "E_TIGHTER_NATIVE",
@@ -1086,7 +1087,9 @@
         "E_TARGET_COMBINED_CONTEXT",
         "E_TARGET_COMBINED_NATIVE",
         "E_PAIRED_PREPARATION_REPLAY",
-        "E_COMBINED_WORK_ONLY"
+        "E_COMBINED_WORK_ONLY",
+        "E_FULL_MODEL_FINISH",
+        "E_PHOSPHATE_FINISH"
       ],
       "last_audit": {
         "date": "2026-12-10",
@@ -1229,7 +1232,7 @@
         "Follow the S04 refinement_handoff_plan: temporary strained pairing/backbone geometry can be a usable construction result. Check technical entry and preserve the imposed bend with explicit anchors, then assess geometry and diffraction after a bounded existing NASolve/Phenix recovery. No guaranteed rescue, silent scientific promotion or weakening of hard source/chemistry guards.",
         "For inferred routes, bind density to actual model/data/frame and distinguish work-only adaptive evidence from display maps containing test observations. Compare matched recovered siblings; low R alone cannot accept lost atoms, wrong sequence or unsupported connectivity."
       ],
-      "next_action": "W503 closes the saved889 fixed-parent-scale comparison. For the next eligible candidate bind its actual coordinates, full original observations/work membership, phase and scale policy to a genuine ordinary parent. Compare matched siblings and local chemistry; keep original Free assignments out of proposal choice. No trajectory or map-colour tuning without a new question.",
+      "next_action": "W526\u2013528 retain fixed original-work family scoring with common parent scales. Next qualify the complete chemical model and its crystallographic representation for genuine matched ordinary refinement with original observations/Free membership. Do not average physical copies, call fixed-factor scores Rwork, or choose candidates on test amplitudes.",
       "evidence": [
         "E_MR_LOCAL",
         "E_PUBLIC_REFERENCE",
@@ -1409,7 +1412,9 @@
         "E_3T18_MEASURED_GRAPH_ADMISSION",
         "E_3T18_MEASURED_FIXED_BASE_RECOVERY",
         "E_END_REPAIR_FIXED_WORK",
-        "E_COMBINED_WORK_ONLY"
+        "E_COMBINED_WORK_ONLY",
+        "E_FULL_MODEL_FINISH",
+        "E_PHOSPHATE_FINISH"
       ],
       "last_audit": {
         "date": "2026-12-09",
@@ -1453,7 +1458,7 @@
         "Show actual before/after coordinates, moved/fixed sites, mates, geometry and matched refinement deltas. Test stale evidence, interruption, relocation and explicit keep/reject/use decisions.",
         "For final B09 review, show source, proposed and refined geotest coordinates with the intended periodic mates and per-member pass/review/failure evidence."
       ],
-      "next_action": "Integrate an explicit prepare/inspect/execute/review paired-end request with existing immutable child lineage only after its source/mask/chemistry and timeout checkpoint are qualified. Keep generic routing and scientific acceptance separate; no current human UI choice blocks this engineering.",
+      "next_action": "Integrate the explicit preparation/inspection request with existing immutable REVIEW child lineage only after source, chemistry, image and timeout policies are qualified. W528 remains unselected; residual base-pair packing and ordinary crystallographic receiving are open. No current human UI choice blocks this engineering.",
       "evidence": [
         "E_SOFTWARE",
         "E_VIEW",
@@ -1477,7 +1482,9 @@
         "E_WILLOW_PINE_DOC_AUDIT",
         "E_ORDINARY_PARENT_AND_PROTECTED_CUT_INTAKE",
         "E_PAIRED_END_METHOD_AUTOMATIC_BOUNDARY",
-        "E_COMBINED_WORK_ONLY"
+        "E_COMBINED_WORK_ONLY",
+        "E_FULL_MODEL_FINISH",
+        "E_PHOSPHATE_FINISH"
       ],
       "last_audit": {
         "date": "2026-12-09",
@@ -17995,6 +18002,38 @@
           "sha256": "4428955cc13f5753cfa30423a7b07440ef5ff69bc962ac46b484ed19138ed68c"
         }
       ]
+    },
+    "E_FULL_MODEL_FINISH": {
+      "kind": "Finish the connected target with restrained mobile bases",
+      "date": "2026-12-10",
+      "human_update": 527,
+      "code_commit": "9547930efbd7094f57ecf5bbf103e683c32299dc",
+      "reference": "docs/topostitch-periodic.md#w527--finish-the-connected-model-with-restrained-mobile-bases",
+      "result": "One 300-iteration all-atom native cycle closes all 358 links to 1.601\u20131.615 \u00c5 and removes 60 severe bond outliers. Six phosphate configurations retain 36 severe angle outliers. Same-scale all-work squared residual .193834; arm turn 38.5\u00b0.",
+      "limitation": "Separately declared 3.5 \u00c5 endpoint allowance from retained W524; old 2 \u00c5 refusal remains. Independent local audit and fixed-work comparison, not ordinary diffraction, official OneDep or deposition acceptance.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w527-full-model-finishing/manifest.json",
+          "sha256": "6bc108d6679256f154b9df18ae06d5f0ca61d1d68a03df239d201001b4a21752"
+        }
+      ]
+    },
+    "E_PHOSPHATE_FINISH": {
+      "kind": "Recover six phosphate frames and audit the written endpoint",
+      "date": "2026-12-10",
+      "human_update": 528,
+      "code_commit": "9547930efbd7094f57ecf5bbf103e683c32299dc",
+      "reference": "docs/topostitch-periodic.md#w528--recover-named-phosphate-frames-and-audit-the-written-endpoint",
+      "result": "Twelve named OP replacements plus one 100-iteration same-force cycle gives zero covalent bond/angle outliers beyond four/five native widths, all 358 links 1.604\u20131.615 \u00c5, all P enclosed and retained sugar hands/nicks. Fixed all-work squared residual .192942.",
+      "limitation": "Full model remains REVIEW: six long pair contacts 3.915\u20133.989 \u00c5, other compressed pairs, Probe 55.16/543 and 12 small published-DNA angle excursions. The other 377 working families slightly worsen. No test-amplitude use, ordinary refinement, automatic reference selection or adoption.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w528-six-phosphate-frames/manifest.json",
+          "sha256": "8451a9da059a75535968d80695b955f6031a72e82b367515e5b5d1702b0e410d"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -18572,8 +18611,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 526,
-    "next": 527,
+    "current": 528,
+    "next": 529,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -21539,6 +21578,18 @@
         "title": "Compare combined construction on one working scale",
         "state": "RECORDED",
         "code_commit": "b84dd97220ac0bf66c5afadd047399779e4c37a2"
+      },
+      {
+        "number": 527,
+        "title": "Finish the connected target with restrained mobile bases",
+        "state": "RECORDED",
+        "code_commit": "9547930efbd7094f57ecf5bbf103e683c32299dc"
+      },
+      {
+        "number": 528,
+        "title": "Recover six phosphate frames and audit the written endpoint",
+        "state": "RECORDED",
+        "code_commit": "9547930efbd7094f57ecf5bbf103e683c32299dc"
       }
     ]
   },

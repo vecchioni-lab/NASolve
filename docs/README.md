@@ -1,6 +1,6 @@
 # NASolve documentation map
 
-Updated **9 December 2026**, Willow. Start with the [short handoff](development-handoff.md)
+Updated **10 December 2026**, Willow. Start with the [short handoff](development-handoff.md)
 for current ownership, evidence and the next bounded task. The [TopoStitch descriptor](topostitch.md)
 explains the full path; the [audited roadmap](topostitch-roadmap.md) owns open gates.
 
@@ -8,6 +8,11 @@ explains the full path; the [audited roadmap](topostitch-roadmap.md) owns open g
 retained alternatives](topostitch.md#paired-end-construction-with-restored-nicks).
 W507 demonstrates a useful recovered paired seed; W509 separates that success
 from remaining chemical/diffraction validation and the planned general receiver.
+
+**Latest 3T18 finishing:** [all-atom accommodation and independent chemical audit](topostitch-periodic.md#w528--recover-named-phosphate-frames-and-audit-the-written-endpoint)
+recover the covalent backbone while retaining the bend and real ends. Residual
+paired-base packing and ordinary diffraction remain open; this is not deposition
+acceptance or an automatic repair command.
 
 ## Current end-repair library
 
