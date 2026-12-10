@@ -1,10 +1,61 @@
 # NASolve development handoff
 
-Cedar update, 1 December 2026. Six of the eight Q07 substitutions have now completed five ordinary Phenix diffraction cycles together. SJO and the carbon-bridged uridine URX remain open.
+Six of the eight Q07 substitutions completed five ordinary Phenix diffraction
+cycles together in Cedar’s recorded trial. SJO and the carbon-bridged uridine
+URX remain open.
 Q06 keeps the PDU B:4 site under review. The aim is for a scientist to use a supported modified nucleotide without hand-editing a CIF. Coot builds the
 residue, NARestraints supplies the intended pairs and stacks, and Cedar checks what
 ReadySet and Phenix actually use. The [completion queue](cif-doctor-completion-queue.md#pipeline-position) owns the work order. The [capability table](cif-doctor.md#current-capability-boundary) owns the support
 claims.
+
+Queued 4 December for the FANA paper. Start the mixed FANA/DNA repairs from the existing placements and true experimental flags, with the known DNA metal-pair context protected. The drawing benchmark and unsolved all-FANA search can proceed independently on Birch. [Experimental FANA/DNA crystals](cif-doctor-completion-queue.md#experimental-fanadna-crystals)
+
+Measured 3T17 reached both locked crystals through MR, Coot rethreading, protected recutting and matched refinement. In 5LNA, tighter hydrogen-bond distance widths explained most of the A6 O4–F28 N6 opening from 2.02 to 2.40 Å. NARestraints 1.2.0 now defaults to native contacts on eligible pairs. On the six-site W scaffold, ordinary AutoRefine inherited all 50 pair distances, 92 adjoining angles and 57 pair/stack planes. The native default and explicit opt-out gave Rfree 0.2252 and 0.2247. Both left the locked A4 sugar–base angle near 125° against 108.95°. Stronger geometry weighting improved B5 and left A4 at 122.95°. Next carry one chosen pair recipe through checked PostMR with registered crystal-image phosphate links. [Six-site restart and matched models](cif-doctor-completion-queue.md#restarting-the-six-site-pair-restraints). [Measured 3T17 to locked DNA](cif-doctor-completion-queue.md#mutate-the-measured-3t17-parent-to-locked-dna)
+
+## C666 — DU-like restraint recovery and two fixed cohorts, 9 December
+
+The repaired first fifty retain **44 isolated qualifications, five review cases
+and PDU held**. The second fifty are now fully accounted for across explicit
+checkpoints: **34 qualified and 16 review**. No third cohort was opened.
+These are dictionary qualifications; the six earlier W construction/ReadySet
+checks remain six, and linked refinement/OneDep acceptance is still separate.
+
+31M's literal backtick atom name now passes the bounded control writer without
+renaming. Two fresh Phenix reads retained all 75 atoms and passed every existing
+native check. The old blocked attempt is unchanged. The other 37 second-cohort
+entries ran once in a frozen continuation with the same sources/workbook.
+Four new regressions failed before the repair; **212 focused tests passed**.
+No full suite or main integration.
+
+Completed evidence occupies **41.5 MiB compressed**
+(8,397 verified members); completed expanded work is pruned.
+The old blocked 31M evidence stays intact. Source/policy families needing repair
+are in the [current problem list](cif-catalogue-gauntlet.md#open-problem-list).
+PDU stays Q06. Hazel owns C666, Rowan coordinates Cedar. Read the saved failure
+before another attempt; do not repeat the completed panels.
+Report: `ScienceCheckouts:Hazel/2026-12-09_du-recovery/cycles-002.html`.
+
+Fresh ordinary Cedar construction now initializes a verified replacement DNA
+base from the complete host nucleotide's median B, preserving exact scaffold B,
+XYZ, Q and chemical targets. The automatic DU five-cycle return has **0/17
+base/sugar bond and 0/24 angle findings**, with all sugar hands and flanks intact.
+The separate protonated-phosphate discrepancy and actual OneDep acceptance remain.
+
+The original fixed panel is now **14/20 completed plus DU**, six unrun. Six of
+those fourteen use a separately labelled wider local placement assay; ordinary
+construction refusals are retained. All fifteen returns satisfy their active
+bond/angle screen and preserve 58 source-hand triples. Independent references
+still flag UFT's ring bond and ATL/TLN's locked-ring angle definitions; five
+completed entries lack an exact installed comparison. Both neighbours remain
+clean across 660 bonds/945 angles. Read the saved numerical disagreements before
+changing targets. UCL/TAF stay Q13, URX/T49/125 Q07, PDU Q06.
+
+**131 focused tests pass.** The chemistry profile has six pre-existing furanose
+fixture failures after eleven sandbox process failures clear with permission;
+no full pass or main integration. Exact source hashes, commands, test logs and
+native plans are saved with the panel. [Method, original denominator and next
+acceptance](cif-catalogue-gauntlet.md#automatic-starting-b-and-the-original-twenty-member-local-panel).
+Report: `ScienceCheckouts:Hazel/2026-12-09_du-recovery/automatic-b-panel/report.html`.
 
 ## Where to resume
 
@@ -20,11 +71,11 @@ The six-site W model contains LCC–2MG, UY1–AS, 5MC and 6MZ. The returned coo
 
 NASolve 0.2.0 is tagged at `c9127dda`. C651 carried 2MG, 5MC, 6MZ, UY1 and the D:4 phosphorothioate through molecular replacement, checked preparation and five Phenix cycles. The five-site trial has its own selected checkpoint. The earlier four-site control remains available for comparison. Both use the diffraction from the original unmodified DNA crystal.
 
-The sulfur retained its requested side and both strand bonds. All 19 monitored sugar configurations, 38 backbone links and 125 Free-R assignments survived. The D:4 sugar still crowds the next phosphate. ReadySet stopped while combining dictionaries with different component-list columns. The independently checked fallback supplied all 19 refinement files. C652 preserved the source’s DNA linking classification. ReadySet then wrote every component and Phenix accepted its combined output. The corrected and fallback routes returned byte-identical 860-atom models after fitting and again after five diffraction cycles. A separate ordinary run on released NARestraints 1.1.4 took D:4 alone from molecular replacement through one diffraction cycle with both links and the sulfur hand intact. The mixed test used the NARestraints 1.1.5 candidate for UY1. Current public 1.1.4 has an older UY1 pairing assignment. SJO on the original eight-site card still has two short methyl contacts. Correct phosphate-oxygen names restored the restraints on both flanks, but moving the flanking sugars and then the paired base retained both methyl clashes. Preserve the distinct source, host-position and Phenix oxygen names before another fit. [Q07 measurements and limits](cif-doctor-completion-queue.md#q07--one-mixed-scaffold-ordinary-acceptance-run).
+The sulfur retained its requested side and both strand bonds. All 19 monitored sugar configurations, 38 backbone links and 125 Free-R assignments survived. The D:4 sugar still crowds the next phosphate. ReadySet stopped while combining dictionaries with different component-list columns. The independently checked fallback supplied all 19 refinement files. C652 preserved the source’s DNA linking classification. ReadySet then wrote every component and Phenix accepted its combined output. The corrected and fallback routes returned byte-identical 860-atom models after fitting and again after five diffraction cycles. A separate ordinary run on released NARestraints 1.1.4 took D:4 alone from molecular replacement through one diffraction cycle with both links and the sulfur hand intact. The mixed test used the NARestraints 1.1.5 candidate for UY1. NARestraints 1.1.4 used the earlier UY1 pairing assignment. SJO on the original eight-site card still has two short methyl contacts. Correct phosphate-oxygen names restored the restraints on both flanks, but moving the flanking sugars and then the paired base retained both methyl clashes. Preserve the distinct source, host-position and Phenix oxygen names before another fit. [Q07 measurements and limits](cif-doctor-completion-queue.md#q07--one-mixed-scaffold-ordinary-acceptance-run).
 
 The earlier LCC–2MG two-site control also favored the rebuilt phosphate for clearance. Blind forecasts on other locked sugars gave mixed results. The existing `cif-doctor build-phosphate-arm` command offers the measured five-atom alternative. [Independent structures and two-site controls](cif-doctor-completion-queue.md#q07--one-mixed-scaffold-ordinary-acceptance-run).
 
-Next assess how much the neighboring backbone must move to accept URX at A:11 opposite 6MZ. With the paired base fixed and the sugar held rigid, a full turn around its glycosidic bond brings O3′ no closer than 2.20 Å to the following phosphate. The target is 1.60 Å. The same calculation allows 1.60 Å at both real URX sites in 3OZ4. Distinguish the saturated methyl bridge from the chemically different exomethylene control before testing changes to the flank. The real-crystal working maps left phosphate orientation ambiguous when truncated to the host resolution. [URX controls and remaining test](cif-doctor-completion-queue.md#q07--one-mixed-scaffold-ordinary-acceptance-run).
+C665 showed why rotating URX and the two phosphate arms cannot close both sides of A:11. With the A:11 base and the flanking sugar frames fixed, the incoming and outgoing backbone links require different sugar rotations for all three tested URX conformations. The original W thymidine and both native 3OZ4 URX sites have a shared rotation range. Next test movement of the paired bases or adjoining sugar frames and check both strands. The optional carbon-bridge inspection distinguishes URX from its exomethylene control. [URX controls and remaining test](cif-doctor-completion-queue.md#q07--one-mixed-scaffold-ordinary-acceptance-run).
 
 The six-entry public archive pilot found one short methyl bond that ordinary Phenix repaired and one fluorinated sugar whose density supported restraint review. Neither case established a diffraction advantage for adding a bespoke restraint. [Q14 pilot and proposed follow-up](cif-doctor-completion-queue.md#q14--recover-missing-challenges-and-calibrate-scientific-findings).
 
@@ -194,7 +245,7 @@ transferable handoff still needs an installed combined-source check. [Integratio
 
 ## Validation and release
 
-The six-site runtime at `199f49d8cf971c309cc0fd2051a3da418ff65ec4` passed unfiltered regression on 1 December. The run completed 13,551 tests and 321 subtests with two opt-in native Phenix test modules skipped in 56 minutes 45 seconds. It used the released NARestraints 1.1.4. The six-site diffraction experiment used the reviewed 1.1.5 candidate for the UY1 pairing assignment. Independent integration trials ran the ordered sugar handoff on Pine and Willow and three registered-source checks on Alder. The branch overlaps identified on those trials were confined to documentation and one shared function docstring. [Six-site scientific evidence](cif-doctor-completion-queue.md#q07--one-mixed-scaffold-ordinary-acceptance-run).
+The 7 December unfiltered regression at `70ce85721bf5050c4e48cbeba5d3f3c78c73d5f6` passed 13,565 tests and 321 subtests against the NARestraints review wheel. Two opt-in native modules skipped. The [5LNA controls and validation](cif-doctor-completion-queue.md#native-hydrogen-bonds-angles-and-planes-in-5lna) record the exact builds and separate Phenix runs. With released NARestraints 1.1.4, the six-site runtime at `199f49d8` passed 13,551 tests and 321 subtests on 1 December. The six-site diffraction experiment used the reviewed 1.1.5 candidate for the UY1 pairing assignment. Independent integration trials ran the ordered sugar handoff on Pine and Willow and three registered-source checks on Alder. The branch overlaps identified on those trials were confined to documentation and one shared function docstring. [Six-site scientific evidence](cif-doctor-completion-queue.md#q07--one-mixed-scaffold-ordinary-acceptance-run).
 
 For NASolve 0.2.0, the current release interfaces are indexed in the
 [workflow guide](current-behavior.json). A retained metal-site checkpoint exposed

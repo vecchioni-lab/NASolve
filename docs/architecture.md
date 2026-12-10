@@ -1324,6 +1324,28 @@ Full linked ReadySet reproduction, mapped-SMILES graphs, native stereo and
 scientific qualification remain open. All production/default resource and curated-ligand
 precedence rules remain fixed.
 
+C666 extends this source-bound qualification without changing the declared
+molecule. A separate hydroxyl-ribose permission pins both installed RNA pucker
+tables and requires independent default/literal reads from both seeds; it does
+not reuse the methyl-ether permission or relabel historical single-table receipts.
+A separately versioned neutral C4S thiophene rule recognizes only a complete
+source-declared ring with unchanged divalent sulfur, H, charge and single-bridge
+substituents. Existing source selection dispatches that family. The developer
+catalogue screen can separately select reviewed prepared identities, preserving
+both catalogue and prepared codes; its default remains literal source selection.
+Isolated results never confer linked-site or diffraction acceptance. See the
+[C666 method and current coverage](cif-catalogue-gauntlet.md).
+Qualification preflight serializes both coordinate seeds, verifies pinned table
+bytes and rechecks source bytes before creating an output. A rejected input
+therefore creates no new qualification owner or native job. Historical partial
+attempts keep their original ownership status; preflight is not atom renaming,
+chemical qualification or permission to retry unknown work.
+Control serialization also preserves a literal backtick inside the bounded
+four-column atom-name field. It is not converted to a prime or another atom
+name. Exact native atom identity and the existing numerical/chemical checks
+remain mandatory. Previously accepted control bytes are unchanged; controls
+containing backticks require the updated reader.
+
 Explicit source-preserving generation shares the campaign live-process runner
 for its help/build invocations (C156). Immutable per-phase UUID/job, owned-process
 and verified-stop records distinguish retained partial work from known inactivity;

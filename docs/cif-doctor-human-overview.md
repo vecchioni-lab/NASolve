@@ -957,6 +957,26 @@ neither report changes the original checks or claims chemical approval. Explicit
 hydrogen-bond membership, convergence, full qualification, production integration
 and adoption remain separate.
 
+In the 5LNA A6/F28 comparison, the native hydrogen bond and a numerically
+matched explicit edit produced the same forces and coordinates. The native
+record carried the correct hydrogen-bond type. Both written coordinate files
+needed the pairing declaration on restart to restore the two distances and
+four angles. Standalone native relative-plane derivatives were inaccurate
+in the tested Phenix build. Cedar's existing checked plane forces agreed
+with independent coordinate displacements. [Base-pair controls, models and
+software](cif-doctor-completion-queue.md#native-hydrogen-bonds-angles-and-planes-in-5lna).
+
+In NARestraints 1.2.0 the standalone default uses native contacts and their
+two adjoining angles for eligible pairs. Cedar carried a mixture of ten
+native and nine explicit pairs from one ordinary Phenix cycle to the next
+on the six-modification scaffold. One initially open pair crossed the native
+distance cutoff. Reusing the saved recipe kept its three explicit contacts.
+Regenerating from the later coordinates gave a different choice. On restart,
+inspect the actual hydrogen-bond distances and adjoining angles in the new
+Phenix geometry report. A native plane can survive even when a contact drops
+out. Explicit caller-supplied pair chemistry retains precedence.
+[Matched checkpoint and fixed-coordinate readbacks](cif-doctor-completion-queue.md#restarting-the-six-site-pair-restraints).
+
 The accepted project policy makes NARestraints' pair selections, stacking
 relationships, mapped base planes and recipe targets authoritative over Phenix's
 automatic secondary-structure guesses.
@@ -968,6 +988,15 @@ terms. Run continuity can rescue weak pairing geometry; chemistry, overlap and
 achieved-geometry checks remain necessary. The diagnostic compiler is
 implemented and passes both returned native membership checks; geometry
 qualification remains open.
+
+An edits-only NARestraints file can turn off automatic nucleic-acid pairing
+while a second input supplies the scaffold. In the W-frame control, Phenix
+kept all 36 active scaffold distances, 72 adjoining angles and 17 pair planes
+in either file order. Checked PostMR now accepts that empty discovery-control
+block and retains the supplied edits. The existing explicit recipe compiler
+still requires declared relationships. Native hydrogen-bond targets and
+weights use the separate native policy.
+On 5LNA, keeping the native hydrogen bonds and angles while varying the paired-plane width from 0.027 to 0.0335 on the original plane atoms gave median aromatic ring tilts of 5.22° and 6.29°. The complete native plane definition gave 6.25°. See the [input composition and plane measurements](cif-doctor-completion-queue.md#native-hydrogen-bonds-angles-and-planes-in-5lna).
 
 Stacking reuses the existing NARestraints base-class plane mapping and
 neighbour builder. Its canonical native declarations and explicit modified-base

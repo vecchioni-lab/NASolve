@@ -31,6 +31,13 @@ class ResidueAliasTests(unittest.TestCase):
         self.assertEqual(resolve_ligand("iC", VALID).ligand_code, "C38")
         self.assertEqual(resolve_ligand("iU", VALID).ligand_code, "5IU")
 
+    def test_db_placeholder_uses_reviewed_deoxy_isoguanine_identity(self):
+        valid={'DB','IGU','IG'}
+        result=resolve_ligand('DB',valid)
+        self.assertEqual((result.token,result.ligand_code,result.used_alias),('DB','IGU',True))
+        self.assertEqual(resolve_ligand('B',valid).ligand_code,'IGU')
+        self.assertEqual(resolve_ligand('rB',valid).ligand_code,'IG')
+
     def test_ordered_pair(self):
         first, second = resolve_pair("D:T", VALID)
         self.assertEqual((first.ligand_code, second.ligand_code), ("1AP", "DT"))

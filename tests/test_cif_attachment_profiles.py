@@ -9,9 +9,9 @@ from nasolve.cli import main
 from .test_cif_catalogue import workbook, row, source, snapshot
 
 
-def inspect(path, code, book):
+def inspect(path, code, book, **options):
     from nasolve.cif_attachment_profiles import inspect_attachment_profile
-    return inspect_attachment_profile(path, code, workbook=book)
+    return inspect_attachment_profile(path, code, workbook=book, **options)
 
 
 def pna(path, *, charge=1, copies=1, cap=False, rename=False):
@@ -252,13 +252,15 @@ def test_text_summary_and_missing_input(tmp_path, capsys):
     assert 'CIF Doctor:' in capsys.readouterr().err
 
 
-@pytest.mark.parametrize('code', ['PDU', 'ATL'])
+@pytest.mark.parametrize('code', ['PDU', 'ATL', 'URX', 'UVX'])
 def test_entire_furanose_rename_and_false_labels_do_not_choose_profile(tmp_path, code):
     from Bio.PDB.mmcifio import MMCIFIO
     from nasolve.cif_linked_preparation import component_values
     path = source(tmp_path / 'ccd', code)
     book = workbook(tmp_path, [('thymine', row(code))])
-    expected = inspect(path, code, book)
+    options = {'carbon_bridges': True} if code in {'URX', 'UVX'} else {}
+    expected = inspect(path, code, book, **options)
+    assert expected['matched_profile']
     values = component_values(path, code)
     names = {atom: f'R{i:03}' for i, atom in enumerate(values['_chem_comp_atom.atom_id'])}
     for key, column in values.items():
@@ -272,10 +274,74 @@ def test_entire_furanose_rename_and_false_labels_do_not_choose_profile(tmp_path,
     values['data_'] = 'Z99'
     writer = MMCIFIO(); writer.set_dict(values); writer.save(str(path))
     book = workbook(tmp_path, [('thymine', row('Z99', N1=names['N1'], C5=names['C5'], **{'Sugar Type': 'PNA'}))])
-    report = inspect(path, 'Z99', book)
+    report = inspect(path, 'Z99', book, **options)
     assert report['matched_profile'] == expected['matched_profile']
     assert report['bindings'] == {role: names[atom] for role, atom in expected['bindings'].items()}
     assert report['source_type_declaration'] == 'NON-POLYMER'
+
+
+@pytest.mark.parametrize(('code', 'order', 'stereo', 'hydrogens'), [
+    ('URX', 'SINGLE', 'R', 3), ('UVX', 'DOUBLE', 'N', 2),
+])
+def test_carbon_bridge_source_and_qualified_construction_are_distinct(tmp_path, capsys, code, order, stereo, hydrogens):
+    path = source(tmp_path / 'ccd', code)
+    book = workbook(tmp_path, [('thymine', row(code))])
+    before = snapshot(tmp_path)
+    original = inspect(path, code, book)
+    assert original['topology_status'] == 'NO_MATCH' and len(original['profile_searches']) == 3
+    args = ['cif-doctor', 'profile', str(path), '--code', code, '--workbook', str(book), '--carbon-bridges']
+    with patch('subprocess.Popen', side_effect=AssertionError('Read-only chemistry must not launch a program')):
+        assert main(args + ['--json']) == 2
+        report = json.loads(capsys.readouterr().out)
+        assert main(args) == 2
+    assert 'Carbon bridge' in capsys.readouterr().out
+    assert report['policy_id'] != original['policy_id'] and report['topology_status'] == 'MATCH'
+    assert report['profile_searches'][:3] == original['profile_searches']
+    bridge = report['carbon_bridge']
+    assert bridge['path'] == ["C2'", "C6'", "C8'", "C4'"]
+    assert (bridge['branch_atom'], bridge['branch_order'], bridge['branch_center_stereo']) == ("C7'", order, stereo)
+    assert len(bridge['branch_hydrogens']) == hydrogens
+    assert report['bindings']['base'] == 'N1' and report['ports']['alcohol']['atom_id'] == "O3'"
+    assert report['native_execution'] == 'NOT_RUN' and not report['automatic_adoption']
+    assert report['permitted_delta'] == 'NOT_ASSIGNED' and report['transformations'] == []
+    assert original == inspect(path, code, book) and snapshot(tmp_path) == before
+
+
+def test_carbon_bridge_requires_both_single_backbone_bonds_and_reads_the_declared_hand(tmp_path):
+    from nasolve.cif_linked_preparation import component_values, _render
+
+    code = 'URX'
+    path = source(tmp_path / 'ccd', code)
+    book = workbook(tmp_path, [('thymine', row(code))])
+    values = component_values(path, code)
+    center = values['_chem_comp_atom.atom_id'].index("C6'")
+    values['_chem_comp_atom.pdbx_stereo_config'][center] = 'S'
+    path.write_text(_render(values, code))
+    assert inspect(path, code, book, carbon_bridges=True)['carbon_bridge']['branch_center_stereo'] == 'S'
+    ends = zip(values['_chem_comp_bond.atom_id_1'], values['_chem_comp_bond.atom_id_2'], strict=True)
+    i, = [i for i, atoms in enumerate(ends) if set(atoms) == {"C8'", "C6'"}]
+    values['_chem_comp_bond.value_order'][i] = 'DOUB'
+    path.write_text(_render(values, code))
+    report = inspect(path, code, book, carbon_bridges=True)
+    assert report['topology_status'] == 'NO_MATCH' and 'carbon_bridge' not in report
+    assert report['ports'] == {} and not report['automatic_adoption']
+
+
+@pytest.mark.parametrize('code', ['PDU', 'ATL', 'Z99'])
+def test_carbon_bridge_inspection_preserves_known_sugar_and_pna_cores(tmp_path, code):
+    if code == 'Z99':
+        path = tmp_path / 'source.cif'
+        names = pna(path)
+        book = workbook(tmp_path, [('adenine', row(code, N1=names['BN'], C5=names['BC']))])
+    else:
+        path = source(tmp_path / 'ccd', code)
+        book = workbook(tmp_path, [('thymine', row(code))])
+    legacy = inspect(path, code, book)
+    expanded = inspect(path, code, book, carbon_bridges=True)
+    assert expanded['topology_status'] == legacy['topology_status'] == 'MATCH'
+    assert expanded['matched_profile'] == legacy['matched_profile']
+    assert expanded['ports'] == legacy['ports'] and expanded['bindings'] == legacy['bindings']
+    assert 'carbon_bridge' not in expanded
 
 
 def test_truncated_unique_search_never_claims_unique_match(tmp_path):

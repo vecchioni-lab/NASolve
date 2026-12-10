@@ -29,6 +29,7 @@ RESIDUE_ALIASES: dict[str, str] = {
     "iC": "C38",
     "iU": "5IU",
     "B": "IGU",
+    "DB": "IGU",  # Reviewed NARestraints deoxy-isoguanine placeholder.
     "rB": "IG",
     "P": "DP",
     "rP": "50L",

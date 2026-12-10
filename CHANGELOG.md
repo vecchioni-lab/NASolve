@@ -51,7 +51,9 @@ repository history.
 - On Birch, `nasolve premr parts --naprep-handoff` and `--parent-pdb` extract duplex search models from a complete canonical DNA parent. The drawing distinguishes identical sequence copies, reports ambiguous assignments and permits explicit `--strand-copy` choices. Parent-derived libraries retain their input coordinates and can be verified after relocation. Earlier Coot-built libraries remain usable.
 
 - On Birch, `nasolve premr prepare --paired-core FIRST LAST` searches the explicitly paired middle of one drawn duplex using the complete declared asymmetric-unit scattering mass. `premr pose --project-arm` carries the full arm into the scored core's position, checks its common atoms, and can measure the projected crossover phosphates. The search packet preserves both models and the physical ends.
+
 - On Birch, `nasolve premr repeat` identifies a representative canonical duplex from a threefold design before reading any diffraction data. `prepare --asu-repeat` explicitly models one such repeat per asymmetric unit while preserving the complete physical strands, real centre ends, indexed work reflections and every corresponding site. Existing complete-target and partial-body searches keep their earlier composition.
+
 - `nasolve premr pose --repeat-orbits` follows all drawn crossovers through the same three crystal images of a placement. It measures their O3′–P distances and surrounding phosphate angles and identifies template neighbors crossing a physical strand boundary. Reopening a parts-based packet now rechecks the actual atom inventory at its physical sites.
 
 - PreMR reads an opt-in NAPrep triangle handoff and reports equivalent centre-strand nick registers when a threefold relabelling preserves the canonical strands and all drawn pairs. It records any conventional numbering origin separately from an explicit physical start.
@@ -69,7 +71,86 @@ repository history.
 - `nasolve premr layout` reads the pairing export from NAPrep and checks the physical 5′ origin of each strand. A duplex library and its Phaser trial can now carry the original drawing register through relocation. Hand-written layouts remain supported.
 
 - On Birch, the PreMR command is `nasolve premr`. The original `nasolve pre-mr` spelling also works.
+
 - On the Birch development branch, prepare a portable Phaser trial from a NAPrep AlphaFold handoff, supplied PDBs or independently constructed canonical DNA duplexes. The full ASU composition and the searched nucleotides are recorded separately. Reviewed crossings retain their physical strand and phosphate identities. Reopening a packet also checks its design and axis labels against the original records.
+
+- Fresh ordinary PostMR initializes a source-verified replacement DNA base with
+  its complete, fully occupied canonical host nucleotide's median isotropic B.
+  Restored sugar/phosphate B values, XYZ, Q and chemical targets stay unchanged.
+  The starting estimate and any refusal are recorded in coordinate restoration;
+  historical low-level construction defaults and frozen outputs remain unchanged.
+  C666's automatic DU control clears the four earlier ring-bond flags. Fourteen
+  of the original twenty substitutions complete local five-cycle tests; six of
+  those use a separately labelled wider diagnostic placement. Reference
+  disagreements, construction holds and actual OneDep acceptance remain distinct.
+
+- Record the C666 linked DU refinement and starting-B discriminator. The local
+  host-median control clears four ring-bond findings without numerical restraint
+  edits; at that earlier checkpoint automatic construction integration and OneDep acceptance remained open.
+  No runtime, schema or compatibility behavior changes in this evidence update.
+
+- Isolated control PDBs preserve literal backticks in four-column atom names.
+  The source and dictionary names remain unchanged. A retained 31M candidate
+  passes two independent native reads with all 75 atom identities preserved;
+  the old failed attempt remains immutable. Unsupported name widths and
+  characters still refuse (C666).
+
+- Checked source-preserving preparation now has a separately versioned hydroxyl
+  RNA permission for the native 2′-endo or 3′-endo choice. Independent default
+  and literal-dictionary reads must explain every change from both coordinate
+  seeds. Historical single-table and methyl-ether recipes retain their identities.
+
+- Source-declared neutral C4S thiophene rings can qualify their complete aromatic
+  representation while retaining source hydrogens, charge, valence and substituents.
+  This closes 18Q's isolated dictionary refusal; linked construction remains separate.
+
+- `DB` is an explicit input alias for the reviewed deoxy-isoguanine identity IGU.
+  The developer catalogue diagnostic adds opt-in `plan --reviewed-preparation`,
+  recording DB → IGU and the existing 1WA → DP / 1W5 → DZ preparation policies
+  separately from literal-source results. Old plans and raw dictionary bytes are
+  unchanged. New policy-bearing passes require a new pass ID (C666).
+
+- Isolated qualification now validates control-coordinate serialization and
+  pinned RNA table bytes before creating its output directory. Invalid inputs
+  refuse without leaving a new ownerless job; old incomplete attempts remain
+  unchanged and do not acquire a success claim (C666).
+
+- Native dictionary qualification now classifies torsions by restraint uncertainty,
+  matching Phenix: positive-weight period-zero terms remain active dihedrals;
+  zero-uncertainty terms remain constants. Exact target/weight/collection checks
+  are preserved. A separately paired native IG check now qualifies without
+  changing source chemistry or numerical targets (C666).
+
+- Source-preserving preparation can use a complete source model-coordinate
+  family when ideal coordinates are wholly unknown and explicitly declared
+  absent. Partial and nonfinite preferred families still refuse. Connected-order
+  recovery now accounts for the different printed precisions of native failed
+  bond lengths while retaining unique-bond and exact-source checks. The catalogue
+  diagnostic selects existing source-eligible RNA pucker qualifications and
+  records owner/milestone exceptions without executing or counting them as passes.
+
+- Source-only curated components now receive the same generated-restraint
+  admission checks as other source-only inputs, closing the DF/5IU exemption
+  for DU-like sugar stereochemistry conflicts. Explicit numerical inputs retain
+  their precedence. Added a bounded, restartable developer catalogue diagnostic
+  with verified evidence compression; full catalogue execution remains held.
+
+- Verified NARestraints 1.2.0’s standalone native pair default and explicit
+  opt-out with Cedar. The six-site scaffold carried all 50 pair distances,
+  92 adjoining angles and 57 pair/stack planes into a second ordinary
+  AutoRefine cycle. A matched all-edits run exposed the same strained
+  locked-cytosine angle. The existing geometry-conservative recipe improved
+  the 6MZ bond and left that angle strained. All three models are available
+  in the local science checkout.
+
+- Checked PostMR now accepts an explicit pair-edit file that turns off
+  automatic nucleic-acid pairing alongside a separately declared scaffold.
+  It preserves the original files and their geometric restraints on replay.
+
+- `nasolve cif-doctor profile --carbon-bridges` identifies branched
+  2′,4′ carbon-bridged sugars from the source bonds. It reports the terminal
+  bond order and declared hand. A locked-sugar request for such a component
+  explains why its placement still needs qualification.
 
 - Reopening a whole-sugar preparation now reports both NumPy versions when
   the coordinates and all other recorded measurements reproduce exactly and

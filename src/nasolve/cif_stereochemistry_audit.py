@@ -66,6 +66,20 @@ def reader_stereo_inventory(source, code):
         'stereochemistry_inferred':False,'automatic_adoption':False}
 
 
+def explicitly_absent_ideal_coordinates(v):
+    """Recognize a declared absent CCD family, never a partly populated seed.
+
+    Missing ideal columns containing only CIF unknown/inapplicable tokens can
+    coexist with a complete model family. The source's explicit missing flag is
+    required; malformed/nonfinite/partially specified coordinates still refuse.
+    """
+    keys = ['_chem_comp_atom.pdbx_model_cartn_'+x+'_ideal' for x in 'xyz']
+    count = len(v.get('_chem_comp_atom.atom_id', []))
+    return (v.get('_chem_comp.pdbx_ideal_coordinates_missing_flag') == ['Y']
+            and count > 0 and all(k in v and len(v[k]) == count for k in keys)
+            and all(value in {'?', '.'} for k in keys for value in v[k]))
+
+
 def _coordinates(v, *, source):
     a='_chem_comp_atom.'
     families=[('SOURCE_IDEAL',[a+'pdbx_model_cartn_'+x+'_ideal' for x in 'xyz']),
@@ -73,6 +87,8 @@ def _coordinates(v, *, source):
               ('RESTRAINT_CARTESIAN',[a+x for x in 'xyz'])]
     if not source:families=families[2:]+families[:2]
     for label,keys in families:
+        if label == 'SOURCE_IDEAL' and explicitly_absent_ideal_coordinates(v):
+            continue
         if all(k in v for k in keys):
             result={atom:[_number(v[k][i]) for k in keys] for i,atom in enumerate(v[a+'atom_id'])}
             # Do not mix coordinate families or silently fill unknown values.

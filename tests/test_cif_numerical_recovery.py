@@ -161,3 +161,28 @@ def test_existing_seed_precedence_and_receipt_bytes_ignore_extra_model_family(tm
     assert a.read_bytes()==b.read_bytes()
     assert first['coordinate_origin']==second['coordinate_origin']
     assert first['coordinate_input_fields']==second['coordinate_input_fields']
+
+
+@pytest.mark.parametrize('defect',[None,'missing_flag','partial_ideal','partial_family','nonfinite','partial_model'])
+def test_explicitly_absent_ideal_family_can_use_complete_model_seed(tmp_path,defect):
+    from nasolve.cif_numerical_recovery import prepare_graph_generation_source
+    from nasolve.cif_triple_bond_audit import component_control_model_bytes
+    values=source_values('Q17')
+    values['_chem_comp.pdbx_ideal_coordinates_missing_flag']=['Y']
+    for axis in 'xyz':
+        values['_chem_comp_atom.model_Cartn_'+axis]=values['_chem_comp_atom.pdbx_model_Cartn_'+axis+'_ideal']
+        values['_chem_comp_atom.pdbx_model_Cartn_'+axis+'_ideal']=['?']*4
+    if defect=='missing_flag':values.pop('_chem_comp.pdbx_ideal_coordinates_missing_flag')
+    if defect=='partial_ideal':values['_chem_comp_atom.pdbx_model_Cartn_x_ideal'][0]='1.0'
+    if defect=='partial_family':values.pop('_chem_comp_atom.pdbx_model_Cartn_z_ideal')
+    if defect=='nonfinite':values['_chem_comp_atom.pdbx_model_Cartn_x_ideal'][0]='nan'
+    if defect=='partial_model':values['_chem_comp_atom.model_Cartn_z'][0]='?'
+    source=write(tmp_path/'source.cif',values);before=source.read_bytes();out=tmp_path/'graph.cif'
+    if defect:
+        with pytest.raises(ValueError):prepare_graph_generation_source(source,'Q17',out)
+    else:
+        report=prepare_graph_generation_source(source,'Q17',out)
+        assert report['coordinate_origin']=='SOURCE_MODEL_COORDINATES_NOT_INDEPENDENT_IDEAL'
+        payload,receipt=component_control_model_bytes(source,'Q17')
+        assert receipt['coordinate_origin']=='SOURCE_MODEL' and payload.count(b'HETATM')==4
+    assert source.read_bytes()==before

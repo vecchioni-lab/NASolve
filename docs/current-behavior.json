@@ -228,6 +228,15 @@
       "result": "Surveys the supplied NARestraints workbook and component-source directory. Consult the chemistry capability table for evidence of construction or refinement.",
       "guide": "docs/cif-doctor.md#current-capability-boundary"
     },
+    "carbon_bridge_source": {
+      "mode": "inspection",
+      "availability": "Cedar source checkout after v0.2.0",
+      "argv": ["nasolve", "cif-doctor", "profile", "SOURCE.cif", "--code", "CODE", "--workbook", "WORKBOOK.xlsx", "--carbon-bridges", "--json"],
+      "guide": "docs/cif-doctor.md#source-attachment-topology-and-ports-c106",
+      "result": "Two additional carbon atoms join ring C2′ and C4′. For a uniquely matched branched core, read the path, terminal carbon bond order, source hand and explicit terminal hydrogens. Site-specific construction and native refinement require separate qualification.",
+      "policy": "cif-source-attachment-topology-carbon-bridges-v1",
+      "outputs": ["matched_profile", "bindings", "carbon_bridge"]
+    },
     "oxygen_phosphate_source_roles": {
       "mode": "inspection",
       "availability": "source checkout after v0.2.0",

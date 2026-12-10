@@ -77,3 +77,25 @@ def test_active_torsion_period_is_not_silently_truncated(tmp_path,period,accepte
     g=n['geometry'];proxy=g['proxy_details']['const_dihedral'].pop();proxy.update(weight=.01,periodicity=period)
     g['proxy_counts']['const_dihedral']=0;g['proxy_details']['dihedral']=[proxy];g['proxy_counts']['dihedral']=1
     assert qualify_candidate_native(s,c,m,'Q17',n)['native_usable'] is accepted
+
+
+@pytest.mark.parametrize('defect,accepted',[(None,True),('constant_collection',False),('target',False),('weight',False)])
+def test_positive_esd_zero_period_torsion_is_an_active_dihedral(tmp_path,defect,accepted):
+    """Phenix routes by ESD, not periodicity; zero period can have positive weight."""
+    from nasolve.cif_candidate_usability import qualify_candidate_native
+    from nasolve.cif_stereochemistry_audit import _values
+    s,c,m,n=constant_case(tmp_path)
+    v=_values(c,'Q17');v['_chem_comp_tor.value_angle_esd']=['10']
+    write(s,v);write(c,v)
+    n['monomer_mappings']['rows'][0]['metadata']['effective_definition']['torsions'][0]['value_angle_esd']='10'
+    g=n['geometry'];proxy=g['proxy_details']['const_dihedral'].pop();proxy['weight']=.01
+    g['proxy_counts']['const_dihedral']=0
+    g['proxy_details']['dihedral']=[proxy];g['proxy_counts']['dihedral']=1
+    if defect=='constant_collection':
+        g['proxy_details']['dihedral']=[];g['proxy_counts']['dihedral']=0
+        g['proxy_details']['const_dihedral']=[proxy];g['proxy_counts']['const_dihedral']=1
+    if defect=='target':proxy['angle_ideal']+=1
+    if defect=='weight':proxy['weight']*=2
+    q=qualify_candidate_native(s,c,m,'Q17',n)
+    assert q['checks']['exact_active_torsions'] is accepted
+    assert q['native_usable'] is accepted

@@ -199,7 +199,9 @@ def _check_native_targets(source,candidate,model,code,native,*,bond_representati
         checks['exact_active_angles']=matching('angle','_chem_comp_angle',3,'angle_ideal','value_angle','value_angle_esd')
         from .dictionary_compatibility import normalize_torsion_block
         normalized,_=normalize_torsion_block(targets)
-        torsions=Counter(('const_dihedral' if int(r['period'])==0 else 'dihedral',
+        # Phenix routes zero-ESD declarations to its constant registry. A
+        # positive-weight torsion remains active even when its period is zero.
+        torsions=Counter(('const_dihedral' if _torsion_weight(r)==0 else 'dihedral',
             _torsion_signature(tuple(r['atom_id_'+str(i)] for i in range(1,5)),r['value_angle'],r['period'],r.get('alt_value_angle')),
             format(_torsion_weight(r),'.10g'))
             for r in _rows(normalized,'_chem_comp_tor'))

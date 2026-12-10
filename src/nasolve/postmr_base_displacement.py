@@ -2,6 +2,7 @@
 from collections import Counter
 from dataclasses import dataclass, replace
 from math import isfinite
+from statistics import median
 
 from .cif_base_displacement import _site_lines
 from .cif_stereochemistry_audit import _graph, _stereo, _values
@@ -194,3 +195,83 @@ def verify_starting_values(canonical, decisions, dictionaries, site_dictionaries
                           and line[12:16].strip() in graph["fragment_atoms"])
         if fields(expected) != fields(after):
             raise ValueError("Returned base occupancy, element or B factor differs from construction")
+
+
+def initialize_replacement_base(restored, host, geometry, action, dictionary):
+    """Estimate only a freshly constructed DNA base's B from its complete host.
+
+    This transfers a local starting scale, not atom equivalence, chemistry or
+    numerical restraint targets. Exact restored scaffold B values stay intact.
+    """
+    from .junction_population_reference import _BASE_ATOMS, _BACKBONE
+
+    record = dict(policy_id="postmr-fresh-base-host-median-isotropic-b-v1",
+                  scope="STARTING_BASE_ISOTROPIC_B_ONLY", site=action.site,
+                  source_model_sha256=host.source_sha256,
+                  target_dictionary_sha256=geometry["source_sha256"])
+    try:
+        if (geometry.get("status") != "GRAPH_FRAGMENT_RESTORED"
+                or geometry.get("host_displacement", {}).get("status") != "TRANSFERRED"
+                or action.before not in {"DA", "DC", "DG", "DT"}):
+            raise ValueError("Require a graph-restored base on its verified canonical DNA scaffold")
+        key = tuple(action.site.split(":"))
+        if host.original is None or host.raw is None:
+            raise ValueError("Require an unambiguous single host and construction model")
+        original = _site_lines(host.original.get(key, []), action.site)
+        raw = _site_lines(host.raw.get(key, []), action.site)
+        target = _site_lines(restored, action.site)
+        # Only phosphate aliases already supported by the restoration owner.
+        def canonical(atoms):
+            result = {canonical_name(n): row for n,row in atoms.items()}
+            if len(result) != len(atoms):
+                raise ValueError("Ambiguous phosphate aliases")
+            return result
+        original, raw, target = map(canonical, (original, raw, target))
+        required = set(_BACKBONE) | set(_BASE_ATOMS[action.before[-1]].split())
+        phosphate = {"P", "OP1", "OP2"}
+        if not original.keys() & phosphate:
+            required -= phosphate  # A complete free 5′ hydroxyl is also usable.
+        if "OP3" in original:
+            required.add("OP3")
+        if original.keys() != required:
+            raise ValueError("The host heavy-atom nucleotide is incomplete or has extra atoms")
+        values = []
+        for name, (_, line) in original.items():
+            b = float(line[60:66])
+            if (line[17:20].strip() != action.before or line[76:78].strip().upper() != name[0]
+                    or float(line[54:60]) != 1 or not isfinite(b) or b <= 0):
+                raise ValueError("Require full occupancy and finite positive host isotropic B values")
+            values.append(b)
+        graph = source_graph_fragment(dictionary, action.after)
+        if graph["source_sha256"] != geometry["source_sha256"] or graph["fragment_atoms"] != geometry["fragment_atoms"]:
+            raise ValueError("The construction source changed before B initialization")
+        members = set(geometry["fragment_atoms"])
+        expected = members | set(geometry["scaffold_atoms"])
+        if not members or target.keys() != expected or raw.keys() != expected:
+            raise ValueError("The constructed nucleotide differs from its proven source inventory")
+        seeds = set()
+        for name, (_, line) in target.items():
+            if (line[17:20].strip() != action.after
+                    or line[76:78].strip().upper() != graph["elements"][name]
+                    or float(line[54:60]) != 1):
+                raise ValueError("Require source-typed, fully occupied replacement atoms")
+            if name in members:
+                old = raw[name][1]
+                b = float(line[60:66])
+                if not isfinite(b) or b < 0 or line[60:66] != old[60:66]:
+                    raise ValueError("The fresh base's initial displacement has already changed")
+                seeds.add(b)
+        if len(seeds) != 1:
+            raise ValueError("The fresh base already has atom-specific displacement values")
+        field = f"{median(values):6.2f}"
+        if len(field) != 6:
+            raise ValueError("The host median does not fit the PDB B field")
+    except (ValueError, KeyError) as exc:
+        return restored, dict(record, status="RETAINED_SEED", reason=str(exc))
+    result = list(restored)
+    for name in members:
+        i, line = target[name]
+        result[i] = line[:60] + field + line[66:]
+    return result, dict(record, status="HOST_RESIDUE_MEDIAN", atoms=sorted(members),
+                        host_atoms=len(original), starting_b=float(field), constructed_b=seeds.pop(),
+                        minimum_host_b=min(values), maximum_host_b=max(values))

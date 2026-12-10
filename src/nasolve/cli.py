@@ -476,6 +476,8 @@ def build_parser() -> argparse.ArgumentParser:
     cif_profile.add_argument("dictionary", type=Path, help="explicit source component dictionary")
     cif_profile.add_argument("--code", required=True, help="exact component and NARestraints code")
     cif_profile.add_argument("--workbook", required=True, type=Path, help="explicit NARestraints Ligands.xlsx")
+    cif_profile.add_argument("--carbon-bridges", action="store_true",
+                             help="identify a branched 2′,4′ carbon bridge and its terminal bond order")
     cif_profile.add_argument("--check-at-pair", action="store_true",
                              help="compare canonical pairing contacts to adenine with the source ring chemistry")
     cif_profile.add_argument("--explain-base-roles", action="store_true",
@@ -1892,11 +1894,16 @@ def _cif_profile(args: argparse.Namespace) -> int:
 
     try:
         report = inspect_attachment_profile(args.dictionary, args.code, workbook=args.workbook,
-                                            explain_base_roles=args.explain_base_roles, check_at_pair=args.check_at_pair)
+                                            explain_base_roles=args.explain_base_roles, check_at_pair=args.check_at_pair,
+                                            carbon_bridges=args.carbon_bridges)
         if args.json:
             print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False))
         else:
             print(f"Source topology: {report['topology_status']}; profile: {report['matched_profile'] or 'unassigned'}")
+            if bridge := report.get("carbon_bridge"):
+                print("Carbon bridge", "–".join(bridge["path"]),
+                      f"with a {bridge['branch_order'].lower()} bond to {bridge['branch_atom']}.",
+                      "Source configuration at the branch centre", bridge["branch_center_stereo"])
             for name, port in report["ports"].items():
                 print(f"  {name}: {port['atom_id']} ({port['element']}); declared charge={port['formal_charge']}")
             if report["review_reasons"]:
