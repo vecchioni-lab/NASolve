@@ -46,6 +46,8 @@ optimizer result. No endpoint is promoted from diagnostic samples and no
 retry is started. [Receiver](topostitch-periodic.md#w521--qualify-the-full-target-end-receiver) ·
 [Bounded stop](topostitch-periodic.md#w522--test-one-target-sticky-interface).
 
+The [automation attribution and exact pair-frame recipe](topostitch.md#which-parts-were-automatic-and-which-were-investigator-choices) now distinguish deterministic machinery, investigator choices and the smallest generic preparation receiver. No new experiment is needed to recover the construction method.
+
 Next receiving decision: budget a verified full-cell derivative/cleanup call,
 or qualify a smaller faithful local receiver. Preserve both source envelopes,
 all physical neighbours and the unchanged parent. Hazel's middle mask is

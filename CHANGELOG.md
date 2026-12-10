@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- Document which paired-end steps are deterministic machinery versus investigator
+  choices, the exact pair-frame transport recipe, and the smallest generic
+  preparation receiver with saved-control acceptance checks. Documentation only;
+  no new experiment, runtime behavior or schema.
+
 - Record the target 3T18 complete sticky-end network, paired construction and
   exact physical P1 admission, retaining driver-size and bounded-runtime limits.
   Reconcile the current Willow/Pine handoff and middle/end composition scope.

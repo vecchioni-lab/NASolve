@@ -175,6 +175,144 @@ manifest SHA-256 `d32b355a397576bb29d0dfee1c75cd06e7bb0eb7638c0edcb59f8b5f1e31ed
 The four-state molecular viewer is
 `ScienceCheckouts:Linden/2026-12-09-899-restored-nicks/index.html`.
 
+### Which parts were automatic, and which were investigator choices?
+
+The W520/W522 picture is the output of deterministic coordinate construction,
+not manually dragged atoms and not a successful Phenix-minimized return.
+Linden chose the experimental scope and assembled private callers around
+existing owners. Once the source, physical mapping, window and bounds were
+frozen, the scripts calculated every coordinate. No visual adjustment,
+deposited target fit or diffraction optimization produced the shown bend.
+
+| Part | What actually supplied it | What still needs a general NASolve receiver |
+| --- | --- | --- |
+| Physical strands, true nicks and two actual crystal layers | Drawing/source authority and the confirmed placement convention; a private caller materialized and verified them. | Receive an authenticated physical model/graph and image map rather than hard-coded chains. |
+| Partner candidates | Existing periodic end inspector enumerated nearby compatible images. | Retain its identity, protection and ambiguity checks in an opt-in routing request. |
+| Complete end assignment | A small private script enumerated all 125 complete matchings and chose the lowest declared geometric contact score. | General orbit capacity, self-image incidence and unresolved/tied alternatives; the tested matching script assumes two distinct end IDs and must not be reused unchanged for self-partners. |
+| Six-pair window and held flanks | Investigator choice: two sticky pairs, two flanking pairs on each side; exact outer atoms held. | Start with an explicit reviewed window; later compare eligible window sizes without changing route or protected sites. |
+| Sequence-correct paired template | Installed Birch `premr parts` and Coot, supplied with the typed antiparallel sequence mapping. | Use the declared sequence/chemistry, not the literal TCTGCG/CGCAGA example. |
+| Fits and smoothly changing pair motions | Private two-frame fitting adapter plus existing `TaperedMotion`/`CoordinateMask`. | Package the fit, weights, inverse images and written-state checks as a reusable preparation operation. |
+| Temporary chemistry removal | Scripted restoration of the actual source inventory before native interpretation. | Verify the atom difference against each real end's declared chemistry; 5′OH is not universal. |
+| Recovery | Existing native graph, pair/stack, mask, derivative and retained-state owners. | Preflight variable/evaluation/time cost and persist accepted state durably on external interruption. W522 timed out before completing its initial derivative gate. |
+
+The scientific judgment was mainly **which construction to try and what to
+hold**, plus the geometry-only routing metric, local window, source/stage
+movement allowances and stopping budget. The successful coordinate arithmetic
+is already explicit and repeatable. The present implementation is a scripted
+experiment assembled from reusable components, not yet one automatic installed
+repair command.
+
+### Exact paired-frame construction recipe
+
+Use a canonical template with `m` complete ordered pairs and an explicit map
+from every template residue to a physical residue and crystal image. Fit a
+proper rigid transform at each flank using C1′, O4′ and C2′ on both paired
+residues: six labelled atoms per flank, equal weight, no reflection. Retain both
+fit residuals. In W520 the six-pair template has four inner pairs and two outer
+anchor pairs; the eight inner residues are replaced while the four outer
+residues retain their actual coordinates.
+
+Let `T0` and `T1` be the two template-to-flank transforms, and `Δ = T1 ∘ T0⁻¹`.
+Write `R` for Δ's proper rotation. Let `c` be the first paired C1′ midpoint after
+T0, and `d = Δ(c) − c`. For pair index `j = 0 … m−1`, assign **every atom of both
+bases and their sugars/backbones the same weight** `w = j/(m−1)`. A template
+point `x` first becomes `y = T0(x)`, then:
+
+```text
+y(w) = c + exp(w log R) (y − c) + w d
+```
+
+This is rotation-vector interpolation and linearly weighted pivot displacement,
+as implemented by `TaperedMotion`; it is not an elastic equilibrium calculation
+or an optimized choice of bend location. The antiparallel strand gets reversed
+residue weights so that paired residues share exactly the same motion. For six
+pairs the weights are 0, 0.2, 0.4, 0.6, 0.8 and 1. A shared rigid transform
+preserves all distances and relative plane geometry *inside each complete pair*
+before the outer source atoms are restored. Pair orientation changes gradually
+along the template; adjacent stacking and backbone lengths need not be ideal.
+This is why the bases participate together in the visible bend without claiming
+that all planes or chemistry are already correct.
+
+Restore the exact original outer residues, reverse each gathering image, and
+write only the allowed inner physical atoms. Drop only temporary atoms absent
+from the authenticated real terminal inventory. Preserve all other atom fields,
+physical identities and held coordinates. Check the actual written model, not
+just the unrounded interpolation. Fitting an ideal template to nonideal flanks
+and then restoring their exact atoms can strain the adjoining links; retain that
+cost rather than hiding it by moving the anchors.
+
+The source-bound executable receipt is
+`NASolve:branch-artifacts/willow/runners/w520_transport.py`, pinned by the W520
+manifest linked in the [construction record](topostitch-periodic.md#w520--construct-the-six-target-sticky-ends).
+`w520_prepare.py` binds the sequences/window; `w519_match.py` records the limited
+network enumeration. W522 then imports just one interface into the unchanged
+parent. W507 is the distinct successful native-recovery control. No new native
+run was performed for this method attribution.
+
+```mermaid
+flowchart LR
+  A[Reviewed physical ends, images and window] --> B[Birch paired template]
+  B --> C[Two labelled flank fits]
+  C --> D[Same weighted transform for both members of each pair]
+  D --> E[Restore exact outer atoms and real end chemistry]
+  E --> F[Written geometry and full neighbour screen]
+  F --> G[Budgeted native recovery: separate gate]
+```
+
+**Independent saved-state replay, 10 December 2026.** A separate matrix-exponential
+implementation of the equation above, without calling `TaperedMotion`, reproduced
+W520's entire written P1 construction byte for byte: all 7,584 atom records,
+36 rigid complete pairs and 36 excluded temporary atoms. It recomputed the first
+labelled fit and used the pinned relative transforms and physical maps; this
+checks the documented transport recipe, not independent scientific selection.
+No optimizer, new candidate, diffraction or deposited target was used.
+Receipt `NASolve:branch-artifacts/willow/paired-end-method-attribution/formula-replay.json`,
+SHA256 `72996ceec086b8d101191bb3baa3ffdceb3667bb7f88f883beb0e0747bbcc41a`; runner
+`NASolve:branch-artifacts/willow/runners/paired_end_recipe_replay.py`.
+
+Documentation validation: `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src
+/Users/svecchio/Documents/Amsterdam/_Wind/GitHub/NASolve/.venv/bin/python -m
+pytest -q -p no:cacheprovider tests/test_topostitch_roadmap.py` from the Willow
+worktree: 8 passed; `git diff --check` passed. This is not a new full-suite pass.
+No public code, schema, dependencies or migration change; scientific files stay
+private. The existing full-suite revisions remain in the current handoff.
+
+### Smallest useful product increment
+
+Build the **preparation receiver first** around the existing owners: consume an
+explicit physical end/window request and emit the unchanged parent, template,
+finite reopened candidate and a machine-readable inspection/refusal report.
+Do not require an agent to supply chain literals, manually choose images or edit
+coordinates between these stages. The first version may require a scientist to
+review the partner/window; general routing and density-guided bend localization
+remain separate capabilities. Keep this under S03–S05 rather than opening a
+second competing feature plan.
+
+Before exposing execution, prove the following on saved controls:
+
+- Reproduce the W507 and W520 written constructions from their frozen inputs,
+  including the different sequences/images and exact restored end chemistry.
+- Preserve pair rigidity before anchor restoration, exact fixed atoms and
+  reversible image mapping; atom ordering or a common coordinate-frame change
+  must not change the physical answer after inverse readback.
+- Refuse an ambiguous pair map, wrong image, protected-window crossing, undeclared
+  modification, duplicate physical atom or incompatible simultaneous windows.
+  Self-image partners need their own physical-incidence control, not a shortcut
+  in the current distinct-end matching script.
+- Verify all neighbouring images, both nick attachments, all real links,
+  phosphate enclosure/named order and sugar hands on the written candidate.
+  Record strain as an outcome and preserve the unchanged-parent alternative.
+- Estimate the full derivative workload before launch; retain a verified accepted
+  checkpoint or the original seed on variable/time/evaluation exhaustion. Do not
+  widen the 1,200-variable guard, skip derivative qualification or silently raise
+  the 900-second budget to make the example pass.
+
+Only then qualify ordinary unselected REVIEW receiving and matched diffraction.
+The current construction used no density to choose its distribution; future
+work-map/geometry comparisons must evaluate declared alternatives and retain
+ambiguous or unsuccessful results. Its 14.4 Å construction envelope and 2 Å
+cleanup allowance are this experiment's explicit bounds, not product defaults.
+
 ### Automatic trial: concrete receiving contract
 
 An opt-in **try paired-end repair** action can reuse these mechanics once a
