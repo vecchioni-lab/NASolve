@@ -30252,3 +30252,98 @@ W526 documentation validation: existing repository test environment,
 `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -m pytest -q
 -p no:cacheprovider tests/test_topostitch_roadmap.py`: 8 passed in 0.07 s;
 roadmap synchronization and `git diff --check` passed. No new full-suite pass.
+
+
+## W527 — finish the connected model with restrained mobile bases
+
+**10 December; one private native trajectory, no ordinary diffraction.** The
+retained W524 cap-refused return is the explicit source of a separately authorized
+finishing trial. Release all 7,584 atoms in the actual two-molecule P1 context;
+retain 358 physical links, fourteen real OH ends and both centre nicks. Keep
+1,732 intramolecular pair/stack terms, add 24 declared end-stack planes and the
+existing image-aware recipe for twelve sticky pairs (102 terms). No false
+covalent sticky link or changed native exclusion is introduced.
+
+The existing Phenix geometry engine receives the additive value, complete
+Cartesian derivative and exact restraint count through its extension hook.
+The corrected plane kernel, exact graph/520 planes, no duplicate physical pair
+terms and six directional derivatives pass before optimization. One CPU,
+300 iterations, 309 seconds under Phenix 2.2.1-6174. The separately declared
+3.5 Å endpoint review allowance is measured from W524, not its earlier source;
+maximum 2.622 Å passes. W524's 2 Å refusal remains unchanged. This allowance is
+checked on the returned endpoint, not enforced by the native line search.
+
+All 358 O3′–P links become 1.601–1.615 Å. Sticky contacts span 2.788–3.135 Å,
+all sugar hands and actual OH inventories survive; source-defined arm turn
+36.3→38.5°. Independent same-target covalent outliers beyond four native widths
+fall 60→0 bonds and 192→36 angles. All severe remaining angles belong to six
+nearplanar phosphate groups, including the O3′–P–O5′ bridge. Twelve named oxygen
+positions require a better starting geometry; bond lengths alone miss this.
+Published DNA ranges, native restraint widths and raw Probe scores are kept
+separate. No target/sigma changes explain the covalent gain.
+
+Fixed W526 parent scales on 1,909 original work families give all-work squared
+residual .193834, other-work .181986 and absolute .487954. No test amplitudes,
+new scale fit, diffraction optimization or experimental symmetry reassignment.
+Technical pre-optimization refusals (roundoff check, overbroad residue-number
+check and missing display hook) are retained separately; only one trajectory ran.
+
+Evidence: `NASolve:branch-artifacts/willow/w527-full-model-finishing/` and
+`NASolve:branch-artifacts/Alder/2026-12-10_deposition-audit/`. These are private
+models/receipts; public runtime, schema, defaults and compatibility are unchanged.
+
+## W528 — recover named phosphate frames and audit the written endpoint
+
+**10 December; one finite construction and one 100-iteration accommodation.**
+Use existing Cedar `carry_named_oxygens` on the pinned canonical Coot DC→DG
+A5→A6 step. It carries the two named P–OP vectors through the proper frame of
+the actual donor O3′, P and acceptor O5′. Damaged target OP atoms do not enter
+alignment. The source supplies OP lengths/order and a 120.016° OP1–P–OP2 angle;
+its 97.073° bridge angle is measured, not imposed or described as ideal.
+
+Exactly twelve OP coordinates change at G/N4,22,40. All other 7,572 atom records,
+the 358 backbone distances and chemical inventories remain exact. Six phosphorus
+atoms now lie inside their oxygen tetrahedra with retained named order; no new
+raw screened contact. Independent reconstruction matches at written precision.
+The target bridge remains about 90.2° before accommodation, so this finite seed
+alone is not complete angle recovery.
+
+The same full native forces and mobile selection run once for 100 iterations
+(128 seconds, one CPU), without a restart, reflection or weight fit. Total
+movement remains bounded by the original W527 3.5 Å allowance from W524:
+maximum 2.613 Å, not a reset at the oxygen seed. All 358 links finish at
+1.604–1.615 Å; all phosphates enclose P, all 1,116 sugar signs and named orders
+survive, and fourteen OH ends/two centre nicks stay open. Independent native
+and frozen-baseline targets give **zero covalent bonds/angles beyond four or
+five native widths**, with no target/sigma changes. Arm turn is 38.7°.
+
+Full-model status remains **REVIEW_REQUIRED**. Six intended A:T pair contacts
+are 3.915–3.989 Å (separate pair-edit terms); other intended pair contacts are
+compressed, including D20 O4···G54 N6 at 2.370 Å. Raw supplied-model Probe is
+55.16 with 543 listed contacts despite zero raw internal/translated contacts
+below 2.2 Å. These are different definitions, not contradictory acceptance
+tests. Twelve published-DNA angle excursions remain by roughly 0.30–0.86°;
+report their scale without inventing a new hard threshold. Chirality/planarity
+outliers are zero. The native bridge recovers to 99.985–100.069°.
+
+Common-scale all-work squared residual improves .193834→.192942 and absolute
+.487954→.486454; the 377 previously explored other-work families slightly worsen
+.181986→.182340. Keep all metrics and the original 143 excluded test families;
+this is descriptive direct atomic-factor evidence, not Rwork/Rfree or validation.
+
+Evidence: `NASolve:branch-artifacts/willow/w528-six-phosphate-frames/`;
+independent final `Alder/2026-12-10_deposition-audit/accommodated-manifest-v2.json`.
+The compact rotatable report is
+`ScienceCheckouts:Linden/2026-12-10_finishing-audit/index.html`: whole triangle,
+middle, sticky neighbour and labelled phosphate, three saved states, transparent
+exports and editable methods SVG. Offline Chrome checks pass 36 combinations,
+drag/reset and 390-pixel layout; all 81 delivered files and 17 local links match.
+Existing Cedar oxygen-order tests pass 15/15 with its verified Gemmi overlay;
+the everyday environment's earlier Gemmi skip is retained, not called a pass.
+
+No actual OneDep submission/official report, ordinary refinement, new public
+runtime or artifact schema, dependency migration, model selection or ASU
+averaging. Private science stays outside Git. A crystallographic representation,
+remaining paired-base packing and matched ordinary diffraction with original
+Free membership are the next receiving gates. Automatic source-reference
+selection and general modified/self-image chemistry remain unqualified.

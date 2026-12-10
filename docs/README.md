@@ -61,6 +61,10 @@ The subsystem guides hold the supported scopes and methods.
 
 ## Current end-repair library
 
+The [latest 3T18 chemistry audit](topostitch-periodic.md#w528--recover-named-phosphate-frames-and-audit-the-written-endpoint)
+records covalent backbone and phosphate recovery. Paired-base packing and
+ordinary diffraction remain under review.
+
 The [paired-end method](topostitch.md#paired-end-construction-with-restored-nicks) covers construction, restored nicks and the proposed general preparation route.
 
 | Control | What the evidence establishes | What remains |

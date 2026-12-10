@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- Record all-atom 3T18 finishing, source-qualified named phosphate-oxygen recovery,
+  independent same-target chemical audit and fixed-work readback. Preserve prior
+  cap refusals, remaining pair/packing defects and the rotatable checkout. Update
+  the short handoff and open receiving gates; no public runtime or schema change.
+
 - Birch `premr placed-phases` accepts an already placed coordinate mmCIF, preserving its Cartesian and occupancy precision for working-map coefficients. The same crystal-frame, molecular-copy and original Free R checks apply.
 
 - Birch `premr checkpoint-geometry --sugar-attachments` measures the two adjoining sugar bonds and the C3′–C5′ span at each drawn or traced crossover. The optional version-4 report retains values from both the placed duplex and the named checkpoint in their registered crystal images.

@@ -22,11 +22,16 @@ neighbour images. Keep the two physical centre nicks open in the full cell.
 The first combined geometry return closed the middle seams to 1.607–1.608 Å,
 preserved the sticky pairs, and exceeded its 2 Å cleanup allowance at 24 atoms.
 A later full-cell geometry cycle closed all 358 joins to 1.601–1.615 Å. Use
-the Willow audit for the remaining phosphate and packing checks. The fixed
-working-data comparison used 1,909 original working families and four
-parent-fitted scales. The subsequent ordinary diffraction and adoption review
-remain open. [Intact-crossover search](campaign-model-roadmap.md#place-the-intact-3t17-crossover-in-3t18) ·
-[Periodic geometry and work evidence](topostitch-periodic.md#w526--compare-the-combined-construction-on-one-working-scale)
+the W528 named-oxygen construction to reopen the six phosphate repairs.
+After one accommodation cycle all 358 links measure 1.604–1.615 Å, all
+phosphates enclose their P, and the independent audit records zero covalent
+bond or angle outliers beyond four native widths. All 14 real 5′ OHs and both
+centre nicks survive. Six intended A:T contacts still measure 3.915–3.989 Å
+and the Probe contacts need review. On 1,909 original working families the
+fixed-scale squared residual improved from 0.21550 to 0.19294. Ordinary
+diffraction with the original test membership and selection remain open.
+[Intact-crossover search](campaign-model-roadmap.md#place-the-intact-3t17-crossover-in-3t18) ·
+[W528 geometry and work evidence](topostitch-periodic.md#w528--recover-named-phosphate-frames-and-audit-the-written-endpoint)
 
 **Pine and Willow.** Inspect physical arms, real ends, neighbours and alternate
 cuts before moving a model. Gathering into one image and recutting preserve
@@ -95,6 +100,6 @@ requires the unfiltered suite on its own tree and the matching scientific
 receipts. [Testing cadence](collaboration.md#testing-cadence-and-development-profiles)
 
 The pre-rehearsal handoffs remain at the Birch `f09c2189`, Cedar `a07e81f9`
-and Willow `9547930e` parent revisions. See the subsystem evidence and
+and Willow `528d0189` parent revisions. See the subsystem evidence and
 [history index](history/README.md) for dated measurements, native refusals
 and earlier decisions.

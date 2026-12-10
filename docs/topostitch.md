@@ -284,6 +284,16 @@ runs with original-root reads denied. This is preparation only, not an installed
 NASolve command, new scientific repair or native execution policy.
 [Exact scope and controls](topostitch-periodic.md#w525--replay-paired-preparation-from-explicit-generic-requests).
 
+**W527–528 finishing boundary.** On the composed canonical 3T18 model, existing
+native all-atom geometry with explicit pairing/stacking closes the real backbone
+while retaining the bend. A source-qualified transfer of twelve named phosphate
+oxygens followed by the same forces clears the remaining severe covalent angles.
+This is a private receiving example, not a general automatic repair command:
+paired-base packing, ordinary diffraction and adoption remain open. The method
+distinguishes source construction, native accommodation, named-order recovery
+and independent same-target audit; it never creates a covalent sticky link or
+removes a real nick. [Methods and limits](topostitch-periodic.md#w528--recover-named-phosphate-frames-and-audit-the-written-endpoint).
+
 ### Smallest useful product increment
 
 Promote the qualified private **preparation receiver** around existing owners: consume an
