@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- Queue a source-bound MR-to-recovery workflow figure with linked methods insets
+  and the editable geometry methods draft. Presentation planning only; no new
+  experiment, scientific selection, runtime or schema change.
+
 - Record all-atom 3T18 finishing, source-qualified named phosphate-oxygen recovery,
   independent same-target chemical audit and fixed-work readback. Preserve prior
   cap refusals, remaining pair/packing defects and the rotatable checkout. Update
