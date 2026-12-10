@@ -30,6 +30,25 @@ cannot create a physical nick or repair a gap.
 
 ## Current checkpoint and next gate
 
+**W529 preparation is now installed and qualified on saved controls.** The new
+`nasolve-topostitch-prepare paired` / `inspect` entry points reproduce the frozen
+899 and 3T18 constructions byte for byte, including real end chemistry. The
+unchanged parent and construction refusals remain inspectable after relocation
+with original-root reads denied. Hazel independently retained all six W525
+semantic refusals. This is the thin caller identified by prior-work review;
+no native experiment was repeated and no router, force engine or adoption rule
+was added. [Public contract](topostitch.md#prepare-an-explicit-paired-end-alternative-w529).
+
+Focused source and installed gates are distinct from the final combined full
+suite. Rowan owns that refreshed gate, Cedar's source-only delivery findings and
+W528's ordinary receiver. The latter presently stops at the complete-neighbour
+snapshot budget before optimization; no ordinary Rwork/Rfree exists on this
+lineage. Preserve all forces and the refusal rather than raising the budget or
+omitting context. Stable-feature integration into main remains an explicit next
+milestone; keep the exact tested tree and retire completed worktrees only after
+integration and evidence checks.
+
+
 **W527–528 are sealed; all native jobs are parked.** The target-sequenced 3T18
 middle and six paired ends now admit full-model chemical accommodation with
 the actual 358-link/two-molecule graph, fourteen OH ends and two centre nicks.

@@ -1388,6 +1388,12 @@ and [GUI placement](docs/gui.md#shared-dynamic-modeldensity-inspector).
 
 ## Experimental TopoStitch inspection and previews
 
+For an explicitly reviewed canonical paired-end window, the additive
+[`nasolve-topostitch-prepare paired` / `inspect` commands](docs/topostitch.md#prepare-an-explicit-paired-end-alternative-w529)
+construct and reopen a source-bound alternative. They preserve real end
+chemistry and the unchanged parent; connection choice, native recovery and
+scientific adoption remain separate.
+
 The `willow` branch adds `nasolve-topostitch-preview`, `nasolve-topostitch-fit`,
 `nasolve-topostitch-cut-preview` and `nasolve-topostitch-view` alongside the
 read-only inspector shared with the 0.2.0 release. See the

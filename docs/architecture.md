@@ -2,6 +2,15 @@
 
 NASolve orchestrates external crystallographic programs; it does not reimplement them.
 
+The additive paired-template preparation command uses existing `TaperedMotion`,
+coordinate/image and run-context owners. A pure explicit-window constructor is
+separate from the immutable prepare/inspect receiver; the latter snapshots all
+anchored inputs and replays the written alternative after relocation. Its
+schema-1 artifact retains the unchanged parent and construction refusals. No
+partner inference, native graph admission, execution or checkpoint selection is
+enabled. Existing Cedar preparation and ordinary defaults remain unchanged.
+See the [paired preparation contract](topostitch.md#prepare-an-explicit-paired-end-alternative-w529).
+
 The additive `PartitionedMotion` arithmetic composes disjoint, source-bound rigid
 cores and flexible Cartesian atoms through the existing `TaperedMotion` and
 `CoordinateMask` owners. It preserves exact fixed atoms, cap checks and complete

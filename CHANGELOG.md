@@ -8,6 +8,14 @@ repository history.
 
 ## [Unreleased]
 
+- Add explicit canonical paired-template preparation and read-only inspection
+  through `nasolve-topostitch-prepare`. Reuse existing transport/image owners,
+  retain real terminal inventories and unchanged inputs, reject held/write
+  contradictions, and freeze a schema-1 artifact for exact relocated replay.
+  Saved 899/3T18 constructions are qualification controls; this does not add
+  automatic routing, native recovery or scientific adoption. Existing commands
+  and worker policies are unchanged; no migration is required.
+
 - Queue a source-bound MR-to-recovery workflow figure with linked methods insets
   and the editable geometry methods draft. Presentation planning only; no new
   experiment, scientific selection, runtime or schema change.
