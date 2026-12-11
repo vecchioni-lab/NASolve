@@ -16,6 +16,8 @@ repository history.
   The guide includes a complete review, refusal and detached inspection. Existing
   paired construction, schema-1 preparations and native policies are unchanged;
   no automatic routing, chemical acceptance or refinement is added.
+  Record W541’s independent installed authoring/relocation/refusal evidence in
+  the maintained roadmap, keeping the scientific milestones partial.
 
 - Bring the released Birch/Pine/Cedar/Willow main baseline into Willow without
   changing its tested runtime, retaining the newer scientific handoff and the

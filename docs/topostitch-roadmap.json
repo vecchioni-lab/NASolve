@@ -4,7 +4,7 @@
   "updated": "2026-12-11",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
-  "audited_code_commit": "eba841118e965ac7c89717368c0a5a37db7a98d8",
+  "audited_code_commit": "0768766c9c53a89d218e6322dc8e14616f47bb6b",
   "runtime_authority": false,
   "finish_lines": {
     "explicit_stitch": "One explicitly chosen canonical connection can be placed, locally qualified, compared against a matched refinement control and inspected as an immutable unselected child (S01, S03-S07). Final altered-arm end-to-end demonstration: pass the frozen geotest panel (B09), including X11_18 in P4_3 and X11_22, after the general geometry/refinement gates.",
@@ -357,7 +357,8 @@
         "W503: Matched saved889 models preserve fixed-parent-scale work agreement; final local chemical step ties cleanup, with all original test observations excluded.",
         "W504: Seven899 paired-cap fits preserve other ends but collide with held paired context; a distinct original-end flexible control remains possible.",
         "W505: Original899 end accommodation improves planes and packing but remains open at its unchanged source cap; finite retained and refused states are separate.",
-        "W529: explicit canonical paired-template preparation and frozen inspectable alternatives; saved899/3T18 replay and semantic refusal controls, not general native recovery."
+        "W529: explicit canonical paired-template preparation and frozen inspectable alternatives; saved899/3T18 replay and semantic refusal controls, not general native recovery.",
+        "W541 closes the explicit input-authoring gap: installed example/request commands freeze caller-reviewed source, template, crystal images, real ends and bounds for the unchanged paired constructor. Independent command-only relocation and refusal checks pass; scientific acceptance remains separate."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -636,14 +637,15 @@
         "E_TARGET_COMBINED_CONTEXT",
         "E_TARGET_COMBINED_NATIVE",
         "E_PAIRED_PREPARATION_REPLAY",
-        "E_INSTALLED_PAIRED_PREPARATION"
+        "E_INSTALLED_PAIRED_PREPARATION",
+        "E_PAIRED_INPUT_CLI"
       ],
       "last_audit": {
-        "date": "2026-12-10",
-        "code_commit": "d7b7fcf09d8f41abe3980706fbbf438597084942",
-        "human_update": 529,
-        "reviewer": "Linden; independent boundary review by Hazel",
-        "scope": "Installed explicit paired preparation only; milestone acceptance and remaining native/diffraction gates unchanged"
+        "date": "2026-12-11",
+        "code_commit": "0768766c9c53a89d218e6322dc8e14616f47bb6b",
+        "human_update": 541,
+        "reviewer": "Linden; independent installed CLI review by Hazel",
+        "scope": "Explicit reviewed input authoring, installed arithmetic example and portable prepare/inspect/refusal. No native/scientific closure; milestone remains partial."
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -1488,14 +1490,15 @@
         "W237 reuses the installed density inspector on the real saved source map and W235 coordinates:14coldchecks,18atoms/31meshes, no candidate map or refinement. Mixed map support stays descriptive; Free-R-containing maps never become a search score.",
         "W410 reads a genuine ordinary canonical 5LNA REVIEW child through installed owners without selecting it. This is parent/input qualification only, not a locked-model handoff or native restart.",
         "W530 binds the exact 899 retained repair to original observations and recompiles its local image terms; 3T18 complete static exclusion/provider planning passes. Ordinary/live-force admission and adoption remain separate.",
-        "W531–533: source-bound 899 paired-end native diffraction, 20-atom phosphate recovery and matched continuation verify the first interface and local covalent benefit on original 1,881/88 observations. Whole-model REVIEW and ordinary-root limits remain."
+        "W531–533: source-bound 899 paired-end native diffraction, 20-atom phosphate recovery and matched continuation verify the first interface and local covalent benefit on original 1,881/88 observations. Whole-model REVIEW and ordinary-root limits remain.",
+        "W541 closes the explicit input-authoring gap: installed example/request commands freeze caller-reviewed source, template, crystal images, real ends and bounds for the unchanged paired constructor. Independent command-only relocation and refusal checks pass; scientific acceptance remains separate."
       ],
       "acceptance": [
         "Create immutable children with exact model/CIF/PHIL inputs, preserve current selection, and reuse existing Coot/model-tree paths; viewing never selects or approves.",
         "Show actual before/after coordinates, moved/fixed sites, mates, geometry and matched refinement deltas. Test stale evidence, interruption, relocation and explicit keep/reject/use decisions.",
         "For final B09 review, show source, proposed and refined geotest coordinates with the intended periodic mates and per-member pass/review/failure evidence."
       ],
-      "next_action": "Use the 11 December illustrated checkout and PDF with actual W531–533 model/map/chemistry comparisons, W535 refusal and distinct 3T18 working limits. Publish no ordinary lineage before source-bound prepared-root admission. Installed W529 preparation is available; automatic routing, recovery and adoption remain separately gated.",
+      "next_action": "Use the installed W541 input guide with W529 preparation/inspection; preserve the unchanged parent and refusals. The separately qualified prepared-source REVIEW preflight does not automatically receive a paired candidate or create ordinary AutoRefine ancestry. Full native recovery, working-density coupling, ordinary dispatch and adoption remain separately gated.",
       "evidence": [
         "E_SOFTWARE",
         "E_VIEW",
@@ -1528,14 +1531,15 @@
         "E_899_PHOSPHATE_DIFFRACTION",
         "E_DEC11_3T18_COMPLETE_FORCE_LIMITS",
         "E_899_SECOND_CONSTRUCTION",
-        "E_899_SECOND_RECOVERY"
+        "E_899_SECOND_RECOVERY",
+        "E_PAIRED_INPUT_CLI"
       ],
       "last_audit": {
         "date": "2026-12-11",
-        "code_commit": "eba841118e965ac7c89717368c0a5a37db7a98d8",
-        "human_update": 535,
-        "reviewer": "Linden; independent chemistry Hazel; complete-force/receiving Rowan",
-        "scope": "Sealed W531–535 matched diffraction, local correction and a second-interface cap refusal; exact written-model audits and unchanged target references. S05/S06/S07 remain partial."
+        "code_commit": "0768766c9c53a89d218e6322dc8e14616f47bb6b",
+        "human_update": 541,
+        "reviewer": "Linden; independent installed CLI review by Hazel",
+        "scope": "Explicit reviewed input authoring, installed arithmetic example and portable prepare/inspect/refusal. No native/scientific closure; milestone remains partial."
       }
     },
     {
@@ -18311,6 +18315,27 @@
           "sha256": "78760a5677756ce65e581825576d46992a3f6ac8b3659ae560ba1786df678c61"
         }
       ]
+    },
+    "E_PAIRED_INPUT_CLI": {
+      "kind": "Scientist-authored paired preparation through installed commands",
+      "date": "2026-12-11",
+      "human_update": 541,
+      "code_commit": "0768766c9c53a89d218e6322dc8e14616f47bb6b",
+      "reference": "docs/topostitch-paired-inputs.md",
+      "result": "Unmocked regression fails before the adapter; 87 affected tests pass. All 445 branch package files match. Independent 13-command public export/bind/construct/relocation/refusal audit passes without private generators.",
+      "limitation": "Explicit reviewed canonical inputs only. Synthetic example is arithmetic-only; no automatic partner inference, native recovery, ordinary refinement or scientific acceptance. Interrupted broader sandbox profile and eight green permission replays retained; unified full gate is separate.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w541-paired-cli-inputs/manifest.json",
+          "sha256": "eade8ef55f86e04ca1daeb3096922dae78bc1ca92b104b5dc42be1688d9978c8"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-11_w541-public-cli-review/manifest.json",
+          "sha256": "2f64e6a0b8ae3db1a23d9fa834e7cc25bdec34be7fc8278cbc41353019df6b91"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -18888,8 +18913,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 540,
-    "next": 541,
+    "current": 541,
+    "next": 542,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -21939,6 +21964,12 @@
         "title": "Place the archived AF-derived shape on current work",
         "state": "RECORDED",
         "code_commit": "36394f0a63755a839ab010b4777a39ff891251fa"
+      },
+      {
+        "number": 541,
+        "title": "Author paired-end requests through installed commands",
+        "state": "RECORDED",
+        "code_commit": "0768766c9c53a89d218e6322dc8e14616f47bb6b"
       }
     ]
   },

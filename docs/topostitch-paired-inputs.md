@@ -200,3 +200,16 @@ pipeline. Native graph/forces, surrounding packing, bounded accommodation,
 ordinary REVIEW intake, working density and deposition validation remain
 separately qualified steps. Private research examples do not silently enable
 those steps in this CLI.
+
+
+## Qualified command path (W541)
+
+At source `0768766c`, 87 affected tests pass and all 445 branch package files
+match source, wheel and isolated installation. An independent 13-command check
+uses only public installed scripts and exported files: input relocation before
+construction, output relocation afterward, wrong-image and held/write refusals,
+missing-field errors and overwrite protection all pass. The new unmocked CLI
+regression fails on the previous command set. The example remains arithmetic-only;
+these results do not qualify scientific repair or ordinary refinement. The
+[roadmap evidence](topostitch-roadmap.md#e_paired_input_cli) retains exact pins and
+the separate combined-release gate.

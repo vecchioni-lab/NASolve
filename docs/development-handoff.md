@@ -18,10 +18,12 @@ request and map provenance. No new model construction or refinement is active.
 The CLI audit found a concrete W529 gap: users had public `paired`/`inspect`
 commands but no complete request-authoring path. Linden owns the thin
 `example`/`request` input adapter and [complete guide](topostitch-paired-inputs.md),
-reusing the unchanged constructor. The new unmocked regression fails on the
-old command set; installed example → bind → prepare → refusal/reopen and final
-combined full-suite qualification remain the release gates. Hazel independently
-reviews that user path; Rowan owns the separate full-force receiver.
+reusing the unchanged constructor. W541 now passes 87 affected tests, 445 exact
+source/wheel/installed package files, and Hazel’s 13-command public input,
+relocation and refusal audit. The new unmocked regression fails on the old
+command set. The interrupted broad sandbox profile and all eight successful
+process-permission replays remain recorded, without a profile-pass claim.
+Rowan’s exact combined full-suite/installed gate is still the integration gate.
 
 Prior work already carries W533 through direct counted Phenix refinement. The
 missing product step is truthful external-source admission, not another force
