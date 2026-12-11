@@ -30,7 +30,10 @@ cat > pairs.json <<'JSON'
 JSON
 ```
 
-Each pair compiles through the installed canonical NARestraints recipe.
+Each pair compiles through the installed canonical NARestraints recipe. Review
+the background PHIL and the supplemental pairs together so each intended
+interaction occurs once. The preflight reports the active terms for that declared
+policy.
 For a previously saved image-pair recipe, pass `--pair-recipe recipe.json`
 and `--pair-model recipe-source.pdb` in place of `--pair-spec pairs.json`.
 The command checks the recipe against that exact source model and rebinds it
@@ -77,9 +80,12 @@ Corrected coordinates, data or restraints belong to a fresh `prepare` directory.
 
 ## Evidence and limits
 
-The first live check uses the corrected 899 study return with its original
-measured P6 table, P6₅ refinement interpretation and all original test flags.
-Its native force readback and exact CLI transcripts belong to the local scientific
-evidence archive. The command covers complete canonical 5′-hydroxyl DNA in one
+The installed command received the corrected 899 study return with its original
+measured P6 table and P6₅ refinement interpretation. It retained 1,881 working
+and 88 original test observations and recorded ten measured systematic-absence
+omissions, including one original test observation. One Phenix 2.2.1-6174
+zero-cycle preflight verified 119 backbone joins and recorded 7,951 native terms
+and 51 active image additions. The bundle reopened after relocation. The native
+force readback and command transcripts are in the local scientific evidence archive. The command covers complete canonical 5′-hydroxyl DNA in one
 written native geometry frame. Modified residues, terminal phosphates, fragmented
 ASUs, and a change of reciprocal rotation setting require other qualified workflows.
