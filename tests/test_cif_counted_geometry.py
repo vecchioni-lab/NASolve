@@ -4,12 +4,14 @@ from types import SimpleNamespace as NS
 import pytest
 
 from nasolve import cif_counted_contribution as counted
+from nasolve import cif_live_nonbonded_compact_policy as compact_policy
 from nasolve.topostitch_recipe import recipe_digest
 from tests.test_topostitch_pair_geometry import fixture
 
 
-@pytest.fixture
-def case(monkeypatch):
+@pytest.fixture(params=[counted.policy, compact_policy], ids=["legacy", "compact"])
+def case(monkeypatch, request):
+    policy_owner = request.param
     attribution, declarations, observed, selection = fixture()
     sites = [[1., 2., 3.], [4., 5., 6.]]
     attribution['points_sha256'] = observed['native_state']['force_sites_sha256'] = recipe_digest(sites)
@@ -40,6 +42,10 @@ def case(monkeypatch):
     contribution = Contribution()
     geometry = object(); manager = NS(geometry=geometry)
     model = NS(restraints_manager=manager, get_xray_structure=lambda: xrs)
+    def observe(_model, *, policy_owner, expected_policy_owner_sha256, **options):
+        assert policy_owner is request.param and expected_policy_owner_sha256 == 'a'*64
+        assert options['state_owner'] is counted.state_owner
+        return deepcopy(observed)
     class Owner:
         def __init__(self):
             self._closed = True; self._entered = True; self._poisoned = False; self._call = None; self.calls = 15
@@ -49,14 +55,17 @@ def case(monkeypatch):
             self._factory = NS(NativePairRecipe=Recipe); self._api = {'gr': gr}; self._recipe_flex = flex
             self._report_digest = recipe_digest(contribution.binding_report())
             self._context = observed['context']; self._baseline = {}; self._identities = ['a', 'b']
-            self._helper_sources = NS(expected={'cif_live_nonbonded_policy':'a'*64,'cif_refinement_output':'b'*64})
-            self._observer = NS(observe_native_pair_terms=lambda *a, **kw: deepcopy(observed))
+            self._policy_owner = policy_owner
+            self._helper_sources = NS(expected={policy_owner.__name__.rsplit('.',1)[-1]:'a'*64,
+                                                'cif_refinement_output':'b'*64})
+            self._observer = NS(observe_native_pair_terms=observe)
             self._kernel = NS(statistics=lambda: dict(policy_id='native-parallelity-kernel-adapter-v1',
                 successful_calls=kernel_count[0],gradient_calls=0,energy_only_calls=kernel_count[0],maximum_proxy_count=14))
         def statistics(self): return dict(closed=self._closed, poisoned=self._poisoned, successful_calls=self.calls)
         def _native_files(self): events.append('source check')
         def _bindings(self, *, idle): assert idle; events.append('idle bindings')
         def _state(self): return {'sites':deepcopy(sites)}
+        _observation_options = counted.CountedContributionOwner._observation_options
     monkeypatch.setattr(counted, 'CountedContributionOwner', Owner)
     owner = Owner()
     return NS(owner=owner, prepared=prepared, change=change, observed=observed, recipe=recipe,

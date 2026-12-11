@@ -8,6 +8,12 @@ repository history.
 
 ## [Unreleased]
 
+- Add an explicit counted coordinate-refinement protocol for complete packed
+  covalent exclusion shells. The new worker preserves each excluded atom pair
+  and crystal image, checks the same native force owners, and requires the
+  ordinary verified preparation and final pair observations. Earlier workers
+  keep their exact payloads and retain their existing snapshot limits.
+
 - Expand the source-bound geometry methods to a complete MR-to-recovery workflow
   with matching molecular insets, editable sources and a detached six-page
   rendering check. Link the evening checkout and installed preparation evidence;

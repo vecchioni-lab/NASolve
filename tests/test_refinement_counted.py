@@ -62,7 +62,7 @@ def observed_case(tmp_path, *, policy=execution.V5_POLICY_ID, execution_case=Non
             seed=1,fix_wxc=1.,wc=1.,strategy=['individual_sites'],individual=['all'],target='ml',
             scattering_table='n_gaussian',place_ions=None),
         prepared_sha256=saved._digest(prepared),recipe_sha256=request['counted_intent']['current_recipe_sha256'])
-    if policy==execution.V8_POLICY_ID:
+    if policy in execution._LONG_COUNTED_POLICIES:
         observation['scope'].update(policy_id='prepared-counted-refinement-cycle-v2',iterations=100)
     (phase/'counted.json').write_text(json.dumps(observation))
     return run,reference,root,prepared

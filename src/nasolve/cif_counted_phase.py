@@ -43,14 +43,17 @@ def run_phase(root, request, phase, arguments, *, admission=None, prepared_path=
     need(_digest(packet)==intent['current_recipe_sha256'],'Counted recipe changed')
     pins={Path(name).stem:row['sha256'] for name,row in request['code'].items() if name.endswith('.py')}
     factory_sources={name:pins[name] for name in counted._factory_modules(factory)}
-    helper_sources={name:pins[name] for name in counted.HELPER_MODULES}
+    execution_policy = request['policy_id']
+    compact = execution_policy == 'round-local-counted-execution-v15'
+    nonbonded_policy = counted.COMPACT_NONBONDED_POLICY if compact else counted.policy.POLICY_ID
+    helper_sources={name:pins[name] for name in counted.helper_modules(nonbonded_policy)}
     sites=[{k:row[k] for k in ('site','component')} for row in request.get('chemistry_projections',[])]
     folder=root/phase
-    longer=request['policy_id']=='round-local-counted-execution-v8'
+    longer=compact or execution_policy=='round-local-counted-execution-v8'
     scope_options={'scope_policy':lifetime.LONG_POLICY_ID} if longer else {}
-    capture_geometry=request['policy_id'] in ('round-local-counted-execution-v7','round-local-counted-execution-v8')
+    capture_geometry=longer or execution_policy=='round-local-counted-execution-v7'
     output_options = ({'capture_written_model': True}
-        if request['policy_id'] in ('round-local-counted-execution-v6','round-local-counted-execution-v7','round-local-counted-execution-v8') else {})
+        if capture_geometry or execution_policy=='round-local-counted-execution-v6' else {})
     if phase=='preflight':
         refined=runtime.run_compatible_refinement(arguments,evidence_directory=folder,chemistry_sites=sites,**output_options)
         # Successful native preflight and subsequent preparation refusal are
@@ -60,7 +63,7 @@ def run_phase(root, request, phase, arguments, *, admission=None, prepared_path=
             prepared=counted.observe_prepared_pair_contribution(refined.model,
                 factory_module=factory,factory_sources=factory_sources,helper_sources=helper_sources,
                 packet=packet,model_bytes=model_bytes,expected_recipe_sha256=intent['current_recipe_sha256'],
-                counted_baseline=True)
+                counted_baseline=True,nonbonded_policy_id=nonbonded_policy)
         except (ValueError,RuntimeError) as exc:
             _write(folder/'counted.json',dict(policy_id=POLICY_ID,status='REFUSED',
                 error=dict(type=type(exc).__name__,message=str(exc))))
@@ -78,7 +81,7 @@ def run_phase(root, request, phase, arguments, *, admission=None, prepared_path=
         factory_module=factory,factory_sources=factory_sources,helper_sources=helper_sources,
         packet=packet,model_bytes=model_bytes,expected_recipe_sha256=intent['current_recipe_sha256'],
         prepared=prepared,expected_prepared_sha256=admission['prepared_sha256'],
-        capture_pair_geometry=capture_geometry,**scope_options)
+        capture_pair_geometry=capture_geometry,nonbonded_policy_id=nonbonded_policy,**scope_options)
     primary=None
     try:
         with owner:

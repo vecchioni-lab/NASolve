@@ -48,11 +48,7 @@ def capture_closed_pair_geometry(owner, *, prepared, expected_prepared_sha256):
 
     unchanged_bindings()
     before = owner._state()
-    options = dict(frozen_context=owner._context, frozen_policy=owner._baseline,
-        policy_owner=counted.policy,
-        expected_policy_owner_sha256=owner._helper_sources.expected['cif_live_nonbonded_policy'],
-        state_owner=counted.state_owner,
-        expected_state_owner_sha256=owner._helper_sources.expected['cif_refinement_output'])
+    options = owner._observation_options()
     observed = owner._observer.observe_native_pair_terms(model, **options)
     original = prepared['native_observation']
     # Only coordinates/native atom state may have moved. Retain the complete

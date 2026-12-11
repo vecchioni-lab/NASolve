@@ -30,11 +30,13 @@ centre nicks survive. Six intended A:T contacts still measure 3.915–3.989 Å
 and the Probe contacts need review. On 1,909 original working families the
 fixed-scale squared residual improved from 0.21550 to 0.19294. Ordinary
 diffraction with the original test membership and selection remain open.
-The fixed-coordinate Phenix intake confirms the written bonds and native
-planes. The counted force reader stops before sticky-pair provider selection.
-Its three complete exclusion shells alone require 139,899 items against the
-100,000-item policy. Ordinary Rwork and Rfree remain unmeasured. See
-`NASolve:branch-artifacts/cedar/2026-12-10-w528-ordinary-intake/`.
+The earlier counted force reader refused W528 at its 100,000-item ceiling.
+The opt-in compact worker now verifies all 39,048 exclusion image occurrences
+and activates all 102 sticky-end terms in a fixed-coordinate Phenix check.
+Ordinary refinement still needs a data/geometry representation and a checked
+parent. The repaired molecules are independent in the P1 cell while the
+original observations are merged in P6₃. See the
+[compact force methods](architecture.md#counted-refinement-with-compact-exclusion-shells).
 [Intact-crossover search](campaign-model-roadmap.md#place-the-intact-3t17-crossover-in-3t18) ·
 [W528 geometry and work evidence](topostitch-periodic.md#w528--recover-named-phosphate-frames-and-audit-the-written-endpoint)
 

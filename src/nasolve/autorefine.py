@@ -1745,17 +1745,17 @@ def execute_autorefine(
     existing initialization behavior. Later saves still use the registry guard.
     """
     from .refinement_parallelity import (
-        V6_POLICY_ID, V7_POLICY_ID, V8_POLICY_ID, V9_POLICY_ID, V13_POLICY_ID, V14_POLICY_ID, require_runtime_continuation,
+        V6_POLICY_ID, V7_POLICY_ID, V8_POLICY_ID, V9_POLICY_ID, V13_POLICY_ID, V14_POLICY_ID, V15_POLICY_ID, require_runtime_continuation,
         validate_declared_site_choice, validate_runtime_choice,
     )
-    from .refinement_counted import LONG_CONTROL_PROTOCOL, control_iteration_cap
+    from .refinement_counted import COMPACT_CONTROL_PROTOCOL, LONG_CONTROL_PROTOCOL, control_iteration_cap
     if type(counted_pair_geometry) is not bool or (counted_pair_geometry and counted_protocol is None):
         raise AutoRefineError('Final pair geometry requires an explicit counted control')
     counted_policy = V7_POLICY_ID if counted_pair_geometry else V6_POLICY_ID
-    if counted_protocol == LONG_CONTROL_PROTOCOL:
+    if counted_protocol in (LONG_CONTROL_PROTOCOL, COMPACT_CONTROL_PROTOCOL):
         if not counted_pair_geometry:
             raise AutoRefineError('Longer counted control requires final pair geometry capture')
-        counted_policy = V8_POLICY_ID
+        counted_policy = V15_POLICY_ID if counted_protocol == COMPACT_CONTROL_PROTOCOL else V8_POLICY_ID
     phosphate_intent = None
     backbone_trial = None
     backbone_reference = None

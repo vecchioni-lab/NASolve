@@ -5294,6 +5294,46 @@ evidence. Code/regression qualification is not native or structural acceptance.
 The candidate has not yet completed that matched native experiment; larger bends,
 automatic stitching and density-based selection remain separate roadmap gates.
 
+### Counted refinement with compact exclusion shells
+
+Large explicit crystal models can exhaust the earlier counted worker's
+exclusion snapshot even when Phenix knows all the covalent neighbours. The
+experimental Python protocol
+`execute_autorefine(..., counted_protocol="counted-xyz-fixed-unit-100-compact-v1",
+counted_pair_geometry=True)` selects the explicit v15 worker. Its schema-2
+nonbonded observation stores atom-row offsets, ordered partner indices, image
+offsets and indices into an exact rational-operator table. This preserves
+empty rows, repeated image occurrences and the original image representations.
+The representation is bounded by 32 shells, 90,000 partners, 90,000 image
+occurrences and 4,096 distinct operators, in addition to the existing
+assignment, primitive and byte checks.
+
+**Methods.** The Phenix preflight reads the complete shells and the native
+bonded and pair-restraint inventories against the original model order.
+The controller binds the snapshot to the native observation and the pinned
+worker source. A fresh native refinement process reconstructs the same initial
+force context, rechecks the complete exclusion graph and uses the frozen
+provider choice. The counted owner checks the native energy, additions, gradient
+buffer and normalization. It restores native bindings before observing the
+written endpoint and final paired geometry. The one-process, all-site XYZ
+macrocycle retains the fixed unit weights, seed 1 and configured 100-iteration
+ceiling of the longer control.
+
+The exact 3T18 W528 control qualified 7,584 atoms, 358 backbone links and
+39,048 exclusion-image occurrences. The observed native count was 96,323,
+with 102 explicitly added sticky-end terms. Target and gradients agreed with
+an independent recomposition of native and sticky forces. This establishes
+fixed-coordinate Phenix force ownership. The W528 experimental observations
+are merged in P6₃ and the chemically defined input is an explicit two-molecule
+P1 model. Diffraction admission, original Free-R and deposition review require
+their own complete model and observation binding. Private force evidence is
+anchored at `NASolve:branch-artifacts/cedar/2026-12-11-w528-compact-live/`.
+
+The default remains the ordinary v3 worker. Historical v5–v8 workers reproduce
+their saved payload with `data/refinement-runtime-v8-sources.json`; older runs
+require no migration. A compact observation requires v15 and a v15 continuation
+retains that worker. The opt-in adds no input route or symmetry transformation.
+
 ## Explicit imide proton-loss sources (C409)
 
 `cif_declared_proton_loss.derive_imide_anion_source(source, code, *, component,

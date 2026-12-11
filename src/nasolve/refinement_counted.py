@@ -19,13 +19,14 @@ OBSERVATION_POLICY = 'counted-phase-observation-v1'
 
 AUTOREFINE_CONTROL_PROTOCOL = 'counted-xyz-fixed-unit-v1'
 LONG_CONTROL_PROTOCOL = 'counted-xyz-fixed-unit-100-v1'
+COMPACT_CONTROL_PROTOCOL = 'counted-xyz-fixed-unit-100-compact-v1'
 
 
 def control_iteration_cap(protocol):
     """An explicit maximum, never a promise of that many native iterations."""
-    _need(isinstance(protocol,str) and protocol in (AUTOREFINE_CONTROL_PROTOCOL, LONG_CONTROL_PROTOCOL),
+    _need(isinstance(protocol,str) and protocol in (AUTOREFINE_CONTROL_PROTOCOL, LONG_CONTROL_PROTOCOL, COMPACT_CONTROL_PROTOCOL),
           'Unknown counted refinement protocol')
-    return 100 if protocol == LONG_CONTROL_PROTOCOL else 10
+    return 100 if protocol in (LONG_CONTROL_PROTOCOL, COMPACT_CONTROL_PROTOCOL) else 10
 
 
 def validate_autorefine_control(protocol, pair_request, *, enabled, macro_cycles,
@@ -142,8 +143,8 @@ def _require_policy_continuation(inherited, policy):
           'Counted descendant lost its native written-model proof')
     _need(inherited['policy_id'] not in execution._PAIR_GEOMETRY_POLICIES or policy in execution._PAIR_GEOMETRY_POLICIES,
           'Counted descendant lost its requested final pair geometry capture')
-    _need(inherited['policy_id'] != execution.V8_POLICY_ID or policy == execution.V8_POLICY_ID,
-          'Counted descendant lost its explicit longer-control scope')
+    _need(inherited['policy_id'] not in execution._LONG_COUNTED_POLICIES or policy == inherited['policy_id'],
+          'Counted descendant lost its explicit longer-control scope or worker policy')
 
 
 def _inherited_request(run, registry, selected, *, include_selected):
@@ -263,15 +264,34 @@ def _prepared(value, expected, request):
     _need(isinstance(context,dict) and context.get('recipe_sha256')==recipe
           and context.get('source_model_sha256')==model and isinstance(frozen,dict)
           and frozen.get('context')==context,'Prepared provider context differs from the request')
+    _require_nonbonded_snapshot(value['frozen_policy'], observation, request)
     _need(observation.get('terms_sha256')==_digest(observation.get('terms'))
           and frozen.get('native_sha256')==observation['terms_sha256']
           and frozen.get('additive_sha256')==_digest(selection.get('additive')),
           'Prepared provider inventory digest differs')
 
 
+def _require_nonbonded_snapshot(snapshot, observation, request):
+    from . import cif_live_nonbonded_compact_policy as compact
+    from .refinement_parallelity import V15_POLICY_ID
+
+    is_compact = type(snapshot) is dict and snapshot.get('policy_id') == compact.POLICY_ID
+    _need(is_compact == (request['policy_id'] == V15_POLICY_ID),
+          'Prepared nonbonded snapshot differs from the requested worker policy')
+    if not is_compact:
+        return
+    for _ in compact._validated_shell_rows(snapshot):
+        pass
+    source = request['code']['code/_nasolve_refinement/cif_live_nonbonded_compact_policy.py']
+    _need(observation.get('policy_owner_sha256') == source['sha256']
+          and observation['context'].get('native_exclusion_policy_sha256') == snapshot['policy_sha256'],
+          'Prepared nonbonded snapshot differs from its worker or provider context')
+
+
 def _scope(value, *, runtime_policy=None):
     # Bind the saved scope to its explicitly selected execution policy.
-    longer = runtime_policy == 'round-local-counted-execution-v8'
+    from .refinement_parallelity import _LONG_COUNTED_POLICIES
+    longer = runtime_policy in _LONG_COUNTED_POLICIES
     scope_policy = 'prepared-counted-refinement-cycle-v2' if longer else 'prepared-counted-refinement-cycle-v1'
     _need(isinstance(value,dict) and set(value)=={'policy_id','cycles','iterations','nproc','seed',
           'fix_wxc','wc','strategy','individual','target','scattering_table','place_ions'}

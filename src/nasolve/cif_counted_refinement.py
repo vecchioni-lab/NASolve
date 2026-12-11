@@ -112,7 +112,7 @@ class PreparedCountedRefinement:
     """
     def __init__(self, *, expected_scope, factory_module, factory_sources, helper_sources,
                  packet, model_bytes, expected_recipe_sha256, prepared, expected_prepared_sha256, capture_pair_geometry=False,
-                 scope_policy=POLICY_ID):
+                 scope_policy=POLICY_ID, nonbonded_policy_id=counted.policy.POLICY_ID):
         counted._need(type(capture_pair_geometry) is bool, 'Require explicit geometry capture choice')
         counted._need(scope_policy in (POLICY_ID,LONG_POLICY_ID), 'Unknown counted refinement scope')
         counted._need(scope_policy!=LONG_POLICY_ID or capture_pair_geometry,
@@ -123,7 +123,8 @@ class PreparedCountedRefinement:
         self._options=dict(factory_module=factory_module,
             **counted._detached(dict(factory_sources=factory_sources,helper_sources=helper_sources,
                 packet=packet,expected_recipe_sha256=expected_recipe_sha256,
-                prepared=prepared,expected_prepared_sha256=expected_prepared_sha256)),
+                prepared=prepared,expected_prepared_sha256=expected_prepared_sha256,
+                nonbonded_policy_id=nonbonded_policy_id)),
             model_bytes=bytes(model_bytes))
         self._record=dict(policy_id=scope_policy,status='NEW',driver_entries=0,
             binding_restored=True,owner=None,runtime_authority=False,scientific_acceptance=False)
