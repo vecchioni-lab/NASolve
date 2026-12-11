@@ -54,6 +54,29 @@ def test_native_representation_requires_whole_authorized_system_and_exact_state(
     assert source.read_bytes()==before
 
 
+def _expire_after_candidate_launch(patch, timeout_seconds):
+    """Advance only the synthetic deadline after the owned child is recorded."""
+    from time import monotonic, sleep
+    from types import SimpleNamespace
+
+    from nasolve import campaign_process, cif_generation_process, cif_source_candidate
+
+    offset = 0
+    write = cif_generation_process.write_record
+
+    def publish(path, value, **kwargs):
+        nonlocal offset
+        record = write(path, value, **kwargs)
+        if path.name == "process.json" and path.parent.name == "candidate":
+            offset = timeout_seconds + 1
+        return record
+
+    clock = SimpleNamespace(monotonic=lambda: monotonic() + offset, sleep=sleep)
+    for module in (campaign_process, cif_generation_process, cif_source_candidate):
+        patch.setattr(module, "time", clock)
+    patch.setattr(cif_generation_process, "write_record", publish)
+
+
 def fake_generation(tmp_path,mode="none",opt_in=True,source_name="source.cif", *,
                     pair_factory=source_pair, policy=POLICY, ring_atoms=None, aromatic_count=10, edge_value=1,
                     multiple_planes=False, request_owned=False):
@@ -102,7 +125,7 @@ def post_process(molecule,options):
  shutil.copyfile(os.environ['CANDIDATE_FIXTURE'],'candidate.cif')
  AFTER
  return molecule
-""".replace("==10", "=="+str(aromatic_count)).replace("BEFORE",{"timeout":"import time;time.sleep(4)","process_failure":"raise SystemExit(7)",
+""".replace("==10", "=="+str(aromatic_count)).replace("BEFORE",{"timeout":"from threading import Event\n Event().wait()","process_failure":"raise SystemExit(7)",
         "partial_candidate_failure":"from pathlib import Path;Path('candidate.cif').write_text('incomplete CIF');raise SystemExit(7)",
         "partial_result_failure":"from pathlib import Path;Path('candidate_result.json').write_text('{');raise SystemExit(7)"}.get(mode,"pass")).replace("AFTER",{"finished_charge":"molecule[0].charge=1","finished_edge":"molecule.bonds[0].order="+str(edge_value),"exception_after":"raise RuntimeError('FAKE AFTER OUTPUT')"}.get(mode,"pass")))
     elbow=program(tmp_path,help_text=HELP+'  --opt_steps=COUNT  Step count\n'+('  --multiple_planes  Local planes\n' if multiple_planes else ''));selected=root/'bin/phenix.elbow';selected.write_bytes(elbow.read_bytes());selected.chmod(0o755)
@@ -115,8 +138,15 @@ def post_process(molecule,options):
             p=root/row['path'];p.parent.mkdir(parents=True,exist_ok=True);p.write_text('# SYNTHETIC API LOCATOR\n')
             row.update(sha256=sha256(p.read_bytes()).hexdigest(),size=p.stat().st_size)
         generate_source_candidate=generate_source_candidate_attempt
-    r=generate_source_candidate(root,python,selected,api,source,'Q17',out,environment={**os.environ,'CANDIDATE_FIXTURE':str(fixture)},expected_dialect='CHEMICAL_COMPONENTS_CIF',prior_sources=pins,phenix_version='FAKE',single_block_steps=12,timeout_seconds=0.5 if mode=='timeout' else 10,**options)
+    timeout_seconds = 10
+    with pytest.MonkeyPatch.context() as patch:
+        if mode == "timeout":
+            _expire_after_candidate_launch(patch, timeout_seconds)
+        r=generate_source_candidate(root,python,selected,api,source,'Q17',out,environment={**os.environ,'CANDIDATE_FIXTURE':str(fixture)},expected_dialect='CHEMICAL_COMPONENTS_CIF',prior_sources=pins,phenix_version='FAKE',single_block_steps=12,timeout_seconds=timeout_seconds,**options)
     if request_owned:out=out/"attempts/attempt-0001/generation";r=r["generation"]
+    if mode == "timeout":
+        assert (out / "execution/candidate/process.json").is_file()
+        assert r["execution"]["status"] == "TIMED_OUT" and type(r["execution"]["returncode"]) is int
     return out,r
 
 
