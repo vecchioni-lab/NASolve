@@ -100,6 +100,11 @@ def test_declared_edge_survives_an_unmeasurable_endpoint(tmp_path, capsys, kind)
     assert report["distance_A"] is None and report["phosphate_atoms"] is None
     assert report["printed_geometry"]["geometry_sha256"] == file_sha256(geo)
     assert report["scientific_approval"] == "NOT_ASSESSED"
+    assert invoke(model, reg, disc, edges, "--geometry", geo, "--all-phosphate-angles", "--json") == 2
+    extended = json.loads(capsys.readouterr().out)
+    six = extended.pop("all_phosphate_angles")
+    assert extended == report and six["native_status"] == "UNASSESSED"
+    assert six["coordinate_count"] == (0 if kind == "missing mapping" else 1)
 
 
 @pytest.mark.parametrize("damage", ["chemical terminus", "changed model", "wrong ID", "manual endpoints"])
@@ -143,6 +148,13 @@ def test_registered_continuation_reopens_the_exact_checkpoint_after_relocation(t
     reading=json.loads(capsys.readouterr().out)
     assert reading["checkpoint"]["id"]=="refine-001" and reading["distance_A"]==pytest.approx(3)
     assert reading["registered_continuation"]["measurement_status"]=="MEASURED"
+    args = (actual, moved/reg.name, moved/disc.name, moved/edges.name, "--checkpoint", "refine-001")
+    assert invoke(*args, "--all-phosphate-angles", "--json") == 2
+    extra = json.loads(capsys.readouterr().out)
+    six = extra.pop("all_phosphate_angles")
+    assert extra == reading and six["coordinate_count"] == 3 and six["native_count"] == 0
+    assert six["angles"]["OP1-P-O5'"]["coordinate_degrees"] == pytest.approx(90)
+    assert six["angles"]["OP1-P-OP2"]["native_status"] == "NOT_RECORDED"
     assert _snapshot(moved)==before and not original.exists()
 
 
@@ -186,13 +198,25 @@ def test_numbered_restart_carries_its_ancestors_image_after_relocation(tmp_path,
     from nasolve.cif_phosphate_continuation import RegisteredContinuation
     from nasolve import refinement_phosphate
     fit = {"parent": "postmr", "starting_model_sha256": parent_hash}
-    def stored_registration(root, selected):
+    def stored_registration(root, selected, *, identifier=None):
         assert root == actual and selected["id"] == "refine-001"
+        assert identifier in {None, 9}
         return "postmr", RegisteredContinuation(9, *args[1:]), fit
     monkeypatch.setattr(refinement_phosphate, "saved_refinement", stored_registration)
     saved_args = ["cif-doctor", "phosphate-image", str(actual), "--checkpoint", "first-refinement", "--saved-continuation", "--json"]
     assert main(saved_args) == 0
     assert json.loads(capsys.readouterr().out) == dict(observed, numbered_refinement=fit)
+    assert main([*saved_args, "--all-phosphate-angles"]) == 2
+    saved = json.loads(capsys.readouterr().out)
+    six = saved.pop("all_phosphate_angles")
+    assert saved == dict(observed, numbered_refinement=fit)
+    assert six["coordinate_count"] == 3 and six["native_status"] == "NOT_SUPPLIED"
+    member = [word for word in saved_args if word != "--saved-continuation"]
+    assert main([*member, "--saved-continuation-id", "9", "--all-phosphate-angles"]) == 2
+    assert json.loads(capsys.readouterr().out) == dict(saved, all_phosphate_angles=six)
+    assert invoke(*args, "--checkpoint", "first-refinement", "--registration-checkpoint", "postmr",
+                  "--all-phosphate-angles", "--json") == 2
+    assert json.loads(capsys.readouterr().out) == dict(observed, all_phosphate_angles=six)
     assert main([*saved_args, "--o3", "B:2"]) == 1
     assert "supplies its own" in capsys.readouterr().err
     assert _snapshot(moved) == before

@@ -586,7 +586,7 @@ def execute_refine_doctor(
     destination = _next_doctor_directory(run)
     try:
         plan = build_reflection_plan(
-            report, observations, mtz_dump_executable, environment, phase_file=None
+            report, observations, mtz_dump_executable, environment, phase_file=None, run_directory=run
         )
     except AutoRefineError as exc:
         raise RefineDoctorError(str(exc)) from exc

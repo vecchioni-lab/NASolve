@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- Bring the released Birch/Pine/Cedar/Willow main baseline into Willow without
+  changing its tested runtime, retaining the newer scientific handoff and the
+  standing CLI-usability merge gate. Main PR #32 preserves the qualified
+  preparation scope; further receiver and CLI-input work stays separately gated.
+
 - Establish non-agentic CLI usability as a standing main-merge gate in agent
   instructions, collaboration policy and the PR checklist. Require a documented
   input-to-result command path, inspection/reopening and actionable refusals;

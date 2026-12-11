@@ -19,6 +19,7 @@ from .cif_stereochemistry_audit import _graph, _stereo
 from .component_records import resolve_component_record, role_signature
 
 POLICY_ID = "cif-source-attachment-topology-v1"
+CARBON_BRIDGE_POLICY_ID = "cif-source-attachment-topology-carbon-bridges-v1"
 MAX_HEAVY_ATOMS = 128
 MAX_SEARCH_STEPS = 20000
 MAX_EMBEDDINGS = 64
@@ -45,12 +46,15 @@ _SUGAR_EDGES = tuple((a, b, "SINGLE") for a, b in (
     ("ring_c3", "three_o"),
 ))
 _SUGAR_PORTS = (("phosphate", "phosphate", "phosphate"), ("alcohol", "three_o", "alcohol"))
+_BRIDGED_SUGAR_NODES = tuple(
+    (role, elements, 4, 4) if role == "ring_c4" else
+    (role, elements, 3, 3) if role == "ring_c2" else (role, elements, lo, hi)
+    for role, elements, lo, hi in _SUGAR_NODES
+)
 PROFILES = (
     _Profile("unbridged-furanose-phosphate-v1", _SUGAR_NODES, _SUGAR_EDGES, _SUGAR_PORTS),
     _Profile("two-o-four-c-methylene-furanose-phosphate-v1",
-             tuple((role, element, 4, 4) if role == "ring_c4" else
-                   (role, element, 3, 3) if role == "ring_c2" else (role, element, lo, hi)
-                   for role, element, lo, hi in _SUGAR_NODES)
+             _BRIDGED_SUGAR_NODES
              + (("bridge_c", ('C',), 2, 2), ("bridge_o", ('O',), 2, 2)),
              _SUGAR_EDGES + (("ring_c4", "bridge_c", "SINGLE"),
                              ("bridge_c", "bridge_o", "SINGLE"),
@@ -69,6 +73,24 @@ PROFILES = (
         ("backbone_n", "middle_c", "SINGLE"), ("middle_c", "amino_c", "SINGLE"),
         ("amino_c", "amine_n", "SINGLE"),
     ), (("amine", "amine_n", "amine"), ("carboxyl", "carboxyl_c", "carboxyl"))),
+)
+
+# Both bridge cores run from ring C2 through two carbon atoms to ring C4.
+# The carbon next to C2 also bonds to a terminal carbon. Its bond order
+# distinguishes the saturated branch from an exocyclic alkene.
+_CARBON_BRIDGE_PROFILES = tuple(
+    _Profile(identifier, _BRIDGED_SUGAR_NODES + (
+        ("bridge_center", ("C",), 3, 3), ("bridge_c4_side", ("C",), 2, 2),
+        ("branch_carbon", ("C",), 1, 1)),
+        _SUGAR_EDGES + (("ring_c2", "bridge_center", "SINGLE"),
+                        ("bridge_center", "bridge_c4_side", "SINGLE"),
+                        ("bridge_c4_side", "ring_c4", "SINGLE"),
+                        ("bridge_center", "branch_carbon", order)),
+        _SUGAR_PORTS)
+    for identifier, order in (
+        ("two-four-carbon-bridge-single-branch-furanose-phosphate-v1", "SINGLE"),
+        ("two-four-carbon-bridge-double-branch-furanose-phosphate-v1", "DOUBLE"),
+    )
 )
 
 
@@ -125,11 +147,11 @@ def _embeddings(profile, elements, bonds, neighbors, base_atoms, *, allow_role_o
             "search_complete": not limited}
 
 
-def _review_base_roles(elements, bonds, neighbors, roles, declared_attachment):
+def _review_base_roles(elements, bonds, neighbors, roles, declared_attachment, profiles):
     """Explain mapped sugar atoms on an otherwise recognizable furanose."""
     base_atoms = set(roles.values())
     searches = [_embeddings(p, elements, bonds, neighbors, base_atoms, allow_role_overlap=True)
-                for p in PROFILES if p.ports == _SUGAR_PORTS]
+                for p in profiles if p.ports == _SUGAR_PORTS]
     result = {"status": "NO_MATCH", "search_steps": {s["profile"]: s["search_steps"] for s in searches}}
     if not all(s["search_complete"] for s in searches):
         return {**result, "status": "SEARCH_LIMIT"}
@@ -148,7 +170,8 @@ def _review_base_roles(elements, bonds, neighbors, roles, declared_attachment):
     return result
 
 
-def inspect_attachment_profile(source, code, *, workbook, explain_base_roles=False, check_at_pair=False):
+def inspect_attachment_profile(source, code, *, workbook, explain_base_roles=False, check_at_pair=False,
+                               carbon_bridges=False):
     """Bind a unique topology and source-state ports without preparing a model.
 
     Exact source and workbook anchors are explicit. This adds no family label,
@@ -161,8 +184,10 @@ def inspect_attachment_profile(source, code, *, workbook, explain_base_roles=Fal
     records, locations = _workbook_records(workbook)
     assessment = assess_dictionaries([source], stage="source")
     selected = [c for c in assessment["components"] if c["component_id"] == code]
+    profiles = PROFILES + _CARBON_BRIDGE_PROFILES if carbon_bridges else PROFILES
     report = {
-        "schema_version": 1, "policy_id": POLICY_ID, "status": "REVIEW", "component": code,
+        "schema_version": 1, "policy_id": CARBON_BRIDGE_POLICY_ID if carbon_bridges else POLICY_ID,
+        "status": "REVIEW", "component": code,
         "source": {"anchor": "source_directory", "path": source.name, **_digest(original)},
         "workbook": {"anchor": "workbook_directory", "path": workbook.name, **_digest(workbook_bytes)},
         "loader": {"module": "restraints.residue_library", "openpyxl_version": openpyxl.__version__,
@@ -217,7 +242,7 @@ def inspect_attachment_profile(source, code, *, workbook, explain_base_roles=Fal
         elif sum(e not in {"H", "D"} for e in elements.values()) > MAX_HEAVY_ATOMS:
             report["review_reasons"].append("SOURCE_SIZE_LIMIT")
         else:
-            searches = [_embeddings(profile, elements, bonds, neighbors, base_atoms) for profile in PROFILES]
+            searches = [_embeddings(profile, elements, bonds, neighbors, base_atoms) for profile in profiles]
             report["profile_searches"] = searches
             matches = [(r["profile"], m) for r in searches for m in r["matches"]]
             complete = all(r["search_complete"] for r in searches)
@@ -225,7 +250,7 @@ def inspect_attachment_profile(source, code, *, workbook, explain_base_roles=Fal
                                          else "MATCH" if matches else "NO_MATCH")
             if report["topology_status"] == "MATCH":
                 identifier, binding = matches[0]
-                profile = next(p for p in PROFILES if p.identifier == identifier)
+                profile = next(p for p in profiles if p.identifier == identifier)
                 if record.get("Backbone attachment atom") is not None:
                     # Every supported profile has one edge from the ring into its backbone.
                     backbone_role, = [
@@ -244,6 +269,14 @@ def inspect_attachment_profile(source, code, *, workbook, explain_base_roles=Fal
                         report["topology_status"] = "DECLARED_ATTACHMENT_CONFLICT"
             if report["topology_status"] == "MATCH":
                 report.update(matched_profile=identifier, bindings=binding)
+                if "bridge_center" in binding:
+                    center, branch = binding["bridge_center"], binding["branch_carbon"]
+                    report["carbon_bridge"] = {
+                        "path": [binding[r] for r in ("ring_c2", "bridge_center", "bridge_c4_side", "ring_c4")],
+                        "branch_atom": branch, "branch_order": bonds[tuple(sorted((center, branch)))],
+                        "branch_center_stereo": markers[center],
+                        "branch_hydrogens": sorted(a for a in neighbors[branch] if elements[a] in {"H", "D"}),
+                    }
                 inventory = {a["atom_id"]: a for a in selected[0]["inventory"]["atoms"]}
                 def atom_evidence(atom):
                     return {"atom_id": atom, "element": elements[atom],
@@ -276,7 +309,7 @@ def inspect_attachment_profile(source, code, *, workbook, explain_base_roles=Fal
                 report["review_reasons"].append("TOPOLOGY_" + report["topology_status"])
                 if explain_base_roles and report["topology_status"] == "NO_MATCH":
                     report["base_role_review"] = _review_base_roles(
-                        elements, bonds, neighbors, roles, record.get("Glycosidic atom"))
+                        elements, bonds, neighbors, roles, record.get("Glycosidic atom"), profiles)
     if (source.read_bytes() != original or workbook.read_bytes() != workbook_bytes
             or assessment["input_integrity"] != "UNCHANGED"
             or assessment["inputs"][0]["sha256"] != sha256(original).hexdigest()):

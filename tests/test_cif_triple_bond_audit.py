@@ -108,3 +108,34 @@ def test_separate_control_pdb_preserves_seed_identity_without_editing_source(tmp
     assert r['experimental_model_used'] is False and src.read_bytes()==before
     with pytest.raises(ValueError):write_component_control_model(src,'Q17',src)
     with pytest.raises(ValueError):write_component_control_model(src,'Q17',output)
+
+
+@pytest.mark.parametrize('code',['Q17','Q1'])
+@pytest.mark.parametrize('label',['H5`','H1``'])
+def test_control_pdb_preserves_literal_backtick_atom_names(tmp_path,code,label):
+    from nasolve.cif_triple_bond_audit import write_component_control_model
+    from Bio.PDB import PDBParser
+    folder=tmp_path/'inputs';folder.mkdir();src,v=fixture(folder,code)
+    for key in v:
+        if key.split('.')[-1].startswith('atom_id'):
+            v[key]=[label if atom=='R' else atom for atom in v[key]]
+    v['_chem_comp_atom.type_symbol'][-1]='H'
+    src.write_text(_emit(v));before=src.read_bytes();output=tmp_path/'control/model.pdb'
+    write_component_control_model(src,code,output)
+    atoms=list(PDBParser(QUIET=True).get_structure('control',output).get_atoms())
+    assert [a.name for a in atoms]==v['_chem_comp_atom.atom_id']
+    assert atoms[-1].element=='H'
+    assert output.read_text().splitlines()[3][12:16].strip()==label
+    assert src.read_bytes()==before
+
+
+@pytest.mark.parametrize('label',['H1234','H 5','H\t5','H′5','H/5'])
+def test_control_pdb_name_extension_keeps_format_refusals(tmp_path,label):
+    from nasolve.cif_triple_bond_audit import write_component_control_model
+    folder=tmp_path/'inputs';folder.mkdir();src,v=fixture(folder)
+    for key in v:
+        if key.split('.')[-1].startswith('atom_id'):
+            v[key]=[label if atom=='R' else atom for atom in v[key]]
+    src.write_text(_emit(v));output=tmp_path/'control/model.pdb'
+    with pytest.raises(ValueError):write_component_control_model(src,'Q17',output)
+    assert not output.exists()

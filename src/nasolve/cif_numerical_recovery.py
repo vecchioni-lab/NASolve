@@ -165,7 +165,8 @@ def prepare_graph_generation_source(source, code, output):
     count = len(values[atom+'atom_id'])
     ideal = [atom+'pdbx_model_cartn_'+a+'_ideal' for a in 'xyz'];declared = [atom+a for a in 'xyz']
     model = [atom+'model_cartn_'+a for a in 'xyz']
-    if any(k in values for k in ideal):
+    from .cif_stereochemistry_audit import explicitly_absent_ideal_coordinates
+    if any(k in values for k in ideal) and not explicitly_absent_ideal_coordinates(values):
         keys = ideal;origin = 'SOURCE_IDEAL_COORDINATES'
     elif any(k in values for k in declared):
         # Preserve all historically accepted seed bytes and precedence. A partial

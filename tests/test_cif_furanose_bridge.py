@@ -30,6 +30,29 @@ def seed(placement,out,**kw):
     return prepare_furanose_bridge_seed(placement,out,endpoint_weight=1000.,max_base_displacement=2.,**kw)
 
 
+def test_seed_identifies_a_version_only_replay_difference(tmp_path, monkeypatch):
+    import numpy
+    from nasolve import cif_furanose_bridge as bridge
+
+    output = tmp_path / 'seed'
+    seed(control(tmp_path), output)
+    recorded = numpy.__version__
+    monkeypatch.setattr(numpy, '__version__', 'other-test-version')
+    with pytest.raises(ValueError) as err:
+        bridge.read_furanose_bridge_seed(output)
+    assert f'NumPy {recorded}' in str(err.value)
+    assert 'other-test-version' in str(err.value) and 'coordinates match' in str(err.value)
+
+    derive = bridge._seed
+    def other_result(*args, **kwargs):
+        report, model = derive(*args, **kwargs)
+        return {**report, 'changed_geometry': True}, model
+    monkeypatch.setattr(bridge, '_seed', other_result)
+    with pytest.raises(ValueError, match='Stored seed differs from fresh derivation') as err:
+        bridge.read_furanose_bridge_seed(output)
+    assert 'coordinates match' not in str(err.value)
+
+
 def test_source_phosphate_arm_roles_survive_renaming_but_refuse_a_ring_or_double_bond(tmp_path):
     from nasolve.cif_attachment_profiles import inspect_attachment_profile
     from nasolve.cif_furanose_bridge import phosphate_arm_rotors
@@ -191,6 +214,52 @@ def test_source_equivalent_base_can_inherit_nonuniform_starting_b(tmp_path,occup
     assert result['base_displacement']['status']==('MATCHED_HOST_BASE' if transfers else 'RETAINED_SEED')
     assert result['source_hands']==read_furanose_bridge_seed(original)['source_hands']
     assert not result['automatic_adoption']
+
+
+@pytest.mark.parametrize('bridged,partial,expected', [
+    (True, False, 'HOST_RESIDUE_MEDIAN'),
+    (True, True, 'RETAINED_SEED'),
+    (False, False, 'MATCHED_HOST_BASE'),
+])
+def test_starting_displacement_uses_a_complete_site_only_when_base_transfer_fails(tmp_path, bridged, partial, expected):
+    from statistics import median
+    from nasolve.cif_furanose_bridge import read_furanose_bridge_seed
+
+    donor = []
+    def host_b_values(lines):
+        for index, line in enumerate(lines):
+            if line.startswith('ATOM  ') and line[21:26] == 'A  11':
+                occupancy = 0.5 if partial and not donor else 1.0
+                donor.append(180.0 + index)
+                lines[index] = line[:54] + f'{occupancy:6.2f}{donor[-1]:6.2f}' + line[66:]
+
+    placement = control(tmp_path, bridged=bridged, edit_frame=host_b_values)
+    legacy, fresh = tmp_path/'legacy', tmp_path/'fresh'
+    old = seed(placement, legacy, inherit_equivalent_base_b=True)
+    result = seed(placement, fresh, inherit_equivalent_base_b=True, fallback_to_host_median=True)
+    assert read_furanose_bridge_seed(legacy) == old
+    assert read_furanose_bridge_seed(fresh.rename(tmp_path/'relocated')) == result
+    assert old['policy_id'].endswith('-v2') and result['policy_id'].endswith('-v4')
+    assert result['base_displacement'] == old['base_displacement']
+    before = (legacy/'model.pdb').read_text().splitlines()
+    after = (tmp_path/'relocated/model.pdb').read_text().splitlines()
+    assert len(before) == len(after)
+    if expected == 'MATCHED_HOST_BASE':
+        assert result['base_displacement']['status'] == expected
+        assert 'site_displacement' not in result and after == before
+    else:
+        assert result['site_displacement']['status'] == expected
+        assert result['base_displacement']['status'] == 'RETAINED_SEED'
+        if expected == 'RETAINED_SEED':
+            assert after == before
+        else:
+            assert result['site_displacement']['starting_b'] == median(donor)
+            assert result['site_displacement']['host_atoms'] == len(donor)
+            for old_line, new_line in zip(before, after, strict=True):
+                if new_line.startswith(('ATOM  ', 'HETATM')) and new_line[21:26] == 'A  11':
+                    assert new_line == old_line[:60] + f'{median(donor):6.2f}' + old_line[66:]
+                else:
+                    assert new_line == old_line
 
 
 @pytest.mark.parametrize('defect',[None,'missing_role','element','bond_order','charge','hydrogen','isotope','chirality','anisotropic'])

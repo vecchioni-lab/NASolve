@@ -4,6 +4,10 @@ from math import dist, isfinite, sqrt
 from pathlib import Path
 
 from .cif_phosphate_angles import printed_phosphate_angles
+from .cif_phosphate_oxygen_order import with_oxygen_order_reference
+from .cif_phosphate_six_angles import (
+    LOCAL_OXYGENS, OXYGEN_PAIRS, PHOSPHATE_TRIPLETS, SUGAR_TRIPLETS, phosphate_angle_scope, read_six_angles,
+)
 from .refinement_contact_geometry import _contacts
 from .refinement_link_geometry import _model_labels, _printed_rows
 from .topostitch_contacts import _angle
@@ -53,20 +57,23 @@ class PhosphateEndpointUnavailable(ValueError):
 
 def inspect_phosphate_image(model, *, phosphate=None, o3=None, o3_image=None, nearest_image=False, geometry=None,
                             native_receipt=None, registered=None, duplex_partners=None, partner_images=None,
-                            na_val_2026=False):
+                            na_val_2026=False, oxygen_order_reference=None, all_phosphate_angles=False):
     """Inspect a manual pair or resolve an explicit registered continuation on this model."""
     if registered is not None:
         from .cif_phosphate_continuation import inspect_registered_continuation
         if any(value is not None for value in (phosphate, o3, o3_image)) or nearest_image:
             raise ValueError("A registered continuation supplies both endpoints and the image")
-        result = inspect_registered_continuation(model, registered, geometry=geometry, native_receipt=native_receipt)
+        result = inspect_registered_continuation(model, registered, geometry=geometry, native_receipt=native_receipt,
+                                                 all_phosphate_angles=all_phosphate_angles)
     else:
         if not phosphate or not o3:
             raise ValueError("Manual phosphate inspection requires both --phosphate and --o3")
         result = _inspect_coordinates(model, phosphate=phosphate, o3=o3, o3_image=o3_image, nearest_image=nearest_image,
-                                      geometry=geometry, native_receipt=native_receipt)
+                                      geometry=geometry, native_receipt=native_receipt,
+                                      all_phosphate_angles=all_phosphate_angles)
     result = with_duplex_direction(model, result, duplex_partners, partner_images)
-    return with_population_reference(model, result, na_val_2026)
+    result = with_population_reference(model, result, na_val_2026)
+    return with_oxygen_order_reference(model, result, oxygen_order_reference)
 
 
 def with_population_reference(model, inspection, requested):
@@ -85,7 +92,8 @@ def with_duplex_direction(model, inspection, partners, images):
     return dict(inspection, duplex_direction=inspect_duplex_direction(model, inspection, partners, images))
 
 
-def _inspect_coordinates(model, *, phosphate, o3, o3_image=None, nearest_image=False, geometry=None, native_receipt=None):
+def _inspect_coordinates(model, *, phosphate, o3, o3_image=None, nearest_image=False, geometry=None, native_receipt=None,
+                         measure_oxygen_order=False, all_phosphate_angles=False):
     """Compare coordinates and optional printed terms without assigning a partner.
 
     Apply the full image (including its cell translation) to O3' and its C3'.
@@ -94,6 +102,8 @@ def _inspect_coordinates(model, *, phosphate, o3, o3_image=None, nearest_image=F
     """
     if (o3_image is not None) == nearest_image:
         raise ValueError("Choose either one explicit O3' image or the nearest-image comparison")
+    if measure_oxygen_order and nearest_image:
+        raise ValueError("Named oxygen order requires an explicitly declared donor image")
     model = Path(model)
     try:
         raw, labels = _model_labels(model)
@@ -106,17 +116,28 @@ def _inspect_coordinates(model, *, phosphate, o3, o3_image=None, nearest_image=F
     fields = {phosphate: {"P", "OP1", "OP2", "OP3", "O5'"}}
     fields.setdefault(o3, set()).update(("O3'", "C3'"))
     atoms = {}
+    if measure_oxygen_order:
+        from .cif_doctor import _rounding_halfwidth
+        from .cif_phosphate_oxygen_order import measure_named_oxygens
+        precision_atoms = {(phosphate, name) for name in ("P", "O5'", "OP1", "OP2")}
+        precision_atoms.add((o3, "O3'"))
+        halfwidths = {}
     for line in raw.decode("ascii").splitlines():
         if line[:6] not in {"ATOM  ", "HETATM"}:
             continue
         identity, xyz = labels[line[12:27]]
         site, _, name = identity
-        if name not in fields.get(site, ()):
+        if name not in fields.get(site, ()) and not (site == phosphate and (measure_oxygen_order or all_phosphate_angles)):
             continue
         occupancy = float(line[54:60])
         if not isfinite(occupancy) or not 0 <= occupancy <= 1:
             raise ValueError(f"Invalid occupancy for {site} {name}")
         atoms[site, name] = (identity, xyz, line[76:78].strip().upper(), occupancy)
+        if measure_oxygen_order and (site, name) in precision_atoms:
+            widths = tuple(_rounding_halfwidth(line[i:i+8].strip()) for i in (30, 38, 46))
+            if min(widths) <= 0:
+                raise ValueError(f"Unknown coordinate precision for {site} {name}")
+            halfwidths[site, name] = widths
 
     def point(site, name, element, *, apply_image=False, required=False):
         atom = atoms.get((site, name))
@@ -130,10 +151,10 @@ def _inspect_coordinates(model, *, phosphate, o3, o3_image=None, nearest_image=F
             return _cartesian(op.apply_to_xyz(_fractional(atom[1], cell, gemmi)), cell, gemmi)
         return atom[1]
 
-    p = point(phosphate, "P", "P", required=True)
+    p = point(phosphate, "P", "P", required=not all_phosphate_angles)
     observations = {}
-    if nearest_image:
-        moving = point(o3, "O3'", "O", required=True)
+    moving = point(o3, "O3'", "O", required=not all_phosphate_angles)
+    if nearest_image and p is not None and moving is not None:
         closest = closest_atom_images(p, moving, cell, spacegroup, gemmi)
         gap = closest[1]["distance_A"] - closest[0]["distance_A"]
         allowance = PDB_IMAGE_SEPARATION_A
@@ -141,11 +162,17 @@ def _inspect_coordinates(model, *, phosphate, o3, o3_image=None, nearest_image=F
             op = _operator(closest[0]["image"]["operator_xyz"], gemmi, members)
         observations["image_ranking"] = dict(status="SEPARATED" if op is not None else "AMBIGUOUS_AT_PDB_PRECISION",
             closest_two=closest, separation_A=gap, pdb_rounding_allowance_A=allowance)
-    oxygen = point(o3, "O3'", "O", apply_image=True, required=True)
+    oxygen = point(o3, "O3'", "O", apply_image=True)
     p_atom, o_atom = (phosphate, "P", "P", False), (o3, "O3'", "O", True)
     triplets = {"C3'-O3'-P": ((o3, "C3'", "C", True), o_atom, p_atom)}
-    for name in ("OP1", "OP2", "O5'"):
+    for name in LOCAL_OXYGENS:
         triplets["O3'-P-" + name] = (o_atom, p_atom, (phosphate, name, "O", False))
+    original_angles = tuple(triplets)
+    if all_phosphate_angles:
+        triplets["P-O5'-C5'"] = (p_atom, (phosphate, "O5'", "O", False), (phosphate, "C5'", "C", False))
+        for left, right in OXYGEN_PAIRS:
+            if left != "O3'":
+                triplets[f"{left}-P-{right}"] = ((phosphate, left, "O", False), p_atom, (phosphate, right, "O", False))
     angles = {}
     samples = {}
     for name, triplet in triplets.items():
@@ -159,23 +186,49 @@ def _inspect_coordinates(model, *, phosphate, o3, o3_image=None, nearest_image=F
     for name in ("P", "OP1", "OP2", "OP3", "O5'"):
         atom = atoms.get((phosphate, name))
         phosphate_atoms[name] = dict(element=atom[2], occupancy=atom[3]) if atom else None
-    ends = atoms[phosphate, "P"][0], atoms[o3, "O3'"][0]
-    distance = dist(p, oxygen) if oxygen is not None else None
+    ends = tuple(atoms[key][0] if key in atoms else None for key in ((phosphate, "P"), (o3, "O3'")))
+    distance = dist(p, oxygen) if p is not None and oxygen is not None else None
     printed = None
+    angle_table = None
+    sugar_tables = None
     if geometry is not None:
         geometry = Path(geometry)
         data = geometry.read_bytes()
-        if op is None:
+        resolved = op is not None and distance is not None
+        text = data.decode("utf-8") if resolved or all_phosphate_angles else None
+        if not resolved:
             printed = dict(status="UNASSESSED", reason="Comparing printed terms requires one resolved O3' image")
+            if op is not None:
+                printed["reason"] = "Comparing printed terms requires occupied P and O3' endpoints"
         else:
-            text = data.decode("utf-8")
             images = (op, _inverse(op, gemmi.Op("x,y,z")))
             printed = {kind: _printed_evidence(kind, text, labels, ends, images, gemmi, members, distance)
                        for kind in ("bonds", "nonbonded")}
-            printed["angles"] = printed_phosphate_angles(text, labels, samples, op, gemmi, members)
+        if resolved or all_phosphate_angles:
+            groups = {"original": (original_angles, False)}
+            if all_phosphate_angles:
+                groups["phosphate"] = ({"-".join(t) for t in PHOSPHATE_TRIPLETS}, True)
+                sugar_names = ["-".join(t) for t in SUGAR_TRIPLETS]
+                groups.update({name: ({name}, True) for name in sugar_names})
+            if not resolved:
+                # The local sugar arm and three central angles do not depend on the donor image.
+                samples = {k: v for k, v in samples.items() if not any(v["image_atoms"])}
+            tables = printed_phosphate_angles(text, labels, samples, op or gemmi.Op("x,y,z"), gemmi, members, groups)
+            if resolved:
+                printed["angles"] = tables["original"]
+            if all_phosphate_angles:
+                angle_table = tables["phosphate"]
+                sugar_tables = {name: tables[name] for name in sugar_names}
         printed["geometry_sha256"] = sha256(data).hexdigest()
         if geometry.read_bytes() != data:
             raise ValueError("Printed geometry changed during inspection")
+    if all_phosphate_angles:
+        image = op.triplet() if op is not None else None
+        reason, missing = phosphate_angle_scope(phosphate, o3, atoms, p, image)
+        observations["all_phosphate_angles"] = read_six_angles(angles, angle_table, image, sugar_tables=sugar_tables,
+                                                               reason=reason, missing=missing)
+    if measure_oxygen_order:
+        observations["named_oxygen_order"] = measure_named_oxygens(phosphate, o3, atoms, halfwidths, point, op, cell)
     if native_receipt is not None:
         from .cif_phosphate_reference import read_phosphate_references
         observations["native_reference_links"] = read_phosphate_references(native_receipt, raw, phosphate=phosphate, o3=o3,
@@ -183,7 +236,8 @@ def _inspect_coordinates(model, *, phosphate, o3, o3_image=None, nearest_image=F
     if model.read_bytes() != raw:
         raise ValueError("Model changed during phosphate inspection")
     return dict(policy_id="phosphate-image-observation-v1", model_sha256=sha256(raw).hexdigest(),
-                phosphate=list(ends[0]), o3=list(ends[1]), o3_image=op.triplet() if op is not None else None,
+                phosphate=list(ends[0]) if p is not None else None, o3=list(ends[1]) if moving is not None else None,
+                o3_image=op.triplet() if op is not None else None,
                 cell=list(cell.parameters), space_group=group, phosphate_atoms=phosphate_atoms,
-                distance_A=distance, coordinate_angles_degrees=angles, printed_geometry=printed,
+                distance_A=distance, coordinate_angles_degrees={key: angles[key] for key in original_angles}, printed_geometry=printed,
                 scientific_approval="NOT_ASSESSED", **observations)

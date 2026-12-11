@@ -1,6 +1,6 @@
 # CIF Doctor completion queue
 
-Updated 30 November 2026, after the five-site diffraction run. Use this queue to choose the next experiment, the [handoff](development-handoff.md)
+Updated 1 December 2026, after the six-site five-cycle return and the URX transfer check. Use this queue to choose the next experiment, the [handoff](development-handoff.md)
 to resume it, and the [capability table](cif-doctor.md#current-capability-boundary) for supported chemistry. The [historical index](history/README.md#november-26-cedar-roadmap-audit) preserves the exact earlier
 queue, measurements and decisions.
 
@@ -11,7 +11,7 @@ selected after ReadySet, and what Phenix actually refines. The ordinary checked 
 delivers the chosen model and restraints. The main scientific gap is deciding when a
 corrected chemical definition gives acceptable geometry in the returned structure. In the
 PDU controls, switching the diffraction score reversed the local pull on the methyl tip.
-Five substitutions from one mutation card have completed ordinary five-cycle refinement against the unmodified host data. The D:4 phosphorothioate retained its sulfur side and both backbone links. A contact with the D:5 phosphate persists. ReadySet now writes the complete five-component dictionary using the linking class from the chemical source. The selected ReadySet route and the checked fallback returned identical coordinates after five cycles. SJO's original phosphate names lose the native angles and torsions at both strand junctions. Mapping the two retained oxygens restores those forces and changes the sugar restraints. Its local placement and sugar geometry remain under review. Preserve the prior four-site control. [Original blueprint](https://github.com/vecchioni-lab/NASolve/blob/ef83f1b3741f8de2ad074114183ec243ab9b3d2a/docs/cif-restraint-audit-methods.md).
+Six substitutions from one mutation card have completed ordinary five-cycle refinement against the unmodified host data. The D:4 phosphorothioate retained its sulfur side and both backbone links. A contact with the D:5 phosphate persists. ReadySet now writes the complete five-component dictionary using the linking class from the chemical source. The selected ReadySet route and the checked fallback returned identical coordinates after five cycles. SJO's original phosphate names lose the native angles and torsions at both strand junctions. Mapping the two retained oxygens restores those forces and changes the sugar restraints. Its local placement and sugar geometry remain under review. Preserve the prior four-site control. [Original blueprint](https://github.com/vecchioni-lab/NASolve/blob/ef83f1b3741f8de2ad074114183ec243ab9b3d2a/docs/cif-restraint-audit-methods.md).
 
 | Job | In laboratory terms | What still closes it |
 | --- | --- | --- |
@@ -48,7 +48,7 @@ Five substitutions from one mutation card have completed ordinary five-cycle ref
    verified starting values during ordinary construction. Two sites passed a fresh
    five-cycle run with three of 50 pair distances still outside three widths.
    Resolve the linked OP2 chemistry separately before promoting the panel.
-   C618–C619 completed ordinary three-site construction with and without a saved 6MZ dictionary and checked the five-cycle return. C624 placed the fourth substitution with a different sugar attachment. Five cycles retained its pairing edge, both phosphate links and appropriate ring geometry. C637–C640 repeated ordinary construction from a cold start, fitted the fourth sugar, checked the effective restraints, and carried the fitted checkpoint through ordinary diffraction refinement. C641 automated acquisition of the fitted candidate’s native reading. C642 combined the stages in ordinary checked PostMR and reproduced the exact refinement inputs. C645–C650 measured the fifth sulfur site, bound its two link definitions and checked the active forces before and after refinement. A source-built sulfur model completed five diagnostic cycles beside its unchanged DA control. C651 carries the same declaration through ordinary construction and checkpoint inspection. A real five-site card produced the expected model and restraint set. Check its local sugar fit and five-cycle diffraction return before extending the panel. The four pseudouridine attachment corrections ship in NARestraints 1.1.4. Record what was constructed, what Phenix kept after
+   C618–C619 completed ordinary three-site construction with and without a saved 6MZ dictionary and checked the five-cycle return. C624 placed the fourth substitution with a different sugar attachment. Five cycles retained its pairing edge, both phosphate links and appropriate ring geometry. C637–C640 repeated ordinary construction from a cold start, fitted the fourth sugar, checked the effective restraints, and carried the fitted checkpoint through ordinary diffraction refinement. C641 automated acquisition of the fitted candidate’s native reading. C642 combined the stages in ordinary checked PostMR and reproduced the exact refinement inputs. C645–C650 measured the fifth sulfur site, bound its two link definitions and checked the active forces before and after refinement. A source-built sulfur model completed five diagnostic cycles beside its unchanged DA control. C651 carried the same declaration through ordinary construction and five diffraction cycles. The corrected ReadySet and checked fallback routes returned the same five-site coordinates. SJO remains an open addition to the original panel. Six-site refinement retained LCC and its partner. Rebuilding five atoms of the following phosphate improved the local clearance through matched five-cycle runs. Both starts remain available. At the remaining URX site, a rigid carbon-bridged sugar cannot close the outgoing strand bond with the base and following phosphate fixed. The source profile now distinguishes its saturated branch from the UVX double bond. Test bounded flank motion. The four pseudouridine attachment corrections ship in NARestraints 1.1.4. Record what was constructed, what Phenix kept after
    refinement, and which sites require review. The known 13-change scaffold and the
    unfamiliar panel answer different questions. [Mixed-scaffold criteria](#q07--one-mixed-scaffold-ordinary-acceptance-run).
 3. **Join the branches on a returned molecule.** Willow/Pine owns strand identity, residue
@@ -556,6 +556,36 @@ report-only findings into unreviewed universal gates.
 
 ### Q06 — Qualify the actual refinement consumer
 
+**Measured 7 December 2026.** The native Phenix A:T hydrogen bonds and
+adjoining angles opened the short 5LNA contact from 2.018 to 2.405 Å across
+matched three-cycle refinements. Most of the opening followed the tighter
+distance widths. Ordinary pairing edits and native hydrogen bonds removed
+the same three local steric contacts. The reviewed NARestraints option now
+generates the declared native pairs. The six-site ordinary AutoRefine restart
+retained the chosen recipe, all 50 pair distances, all 92 adjoining angles
+and all 57 pair/stack planes. Its two sulfur links belong to the same ASU.
+The remaining combined check is to choose one coherent recipe during checked
+PostMR and reopen it with the original dictionaries and registered
+crystal-image phosphate continuations. The original 5LNA manual checkpoint
+supplies the exact observed MTZ from that native experiment. Its 1,265-atom
+canonical model also matches the Coot construction. The image registration
+uses a later protected cut, and the five-lock input has 1,275 atoms. Both
+coordinate sources still need their own ordinary lineage. The historical
+parent also carries 73 explicit pair bonds, 124 angles and 86 relative
+planes under the original atom labels, with automatic secondary structure
+disabled. A manual child inherits that file. Choose the pair recipe before
+starting the recut refinement so both policies are not applied together.
+The read-only comparison is at
+`NASolve:branch-artifacts/cedar/2026-12-07-native-base-pairs/geometry-weight/five-lock-lineage/manifest.json`.
+AutoRefine appends extra restraints to the inherited set.
+[Six-site restart and matched opt-out](#restarting-the-six-site-pair-restraints). On public 1BNA, the current PostMR builder honored
+an explicit A:T geometry choice exactly once. A test-only blanket switch
+to native pairs bypassed the explicit-recipe hook, and the existing
+once-only check correctly refused the output. The future option needs to
+retain explicit user choices and the source-bound chemistry of working
+aliases.
+[5LNA geometry, controls and software](#native-hydrogen-bonds-angles-and-planes-in-5lna).
+
 The [next comparison](#the-next-small-steps) uses the completed C586–C589 observations. The dated entries below preserve the scope of individual controls. [PDU chemistry and cycle-by-cycle evidence](backbone-chemistry.md#when-the-b4-tip-left-the-ring-plane).
 
 #### Crystal phosphates after an asymmetric-unit recut
@@ -633,6 +663,14 @@ inherited outlier can be distinguished from one introduced by the move.
 The first control is the saved 5LNA OneDep return. Recover its three long sugar
 bonds and three angles (two thymine N3–C4–O4 angles and one O5′–C5′–C4′ angle)
 across four ordinary residues. The corrected A112 sugar angle should clear.
+The installed deposition reader reproduced all six historical 5LNA findings.
+The revised file cleared all six against the reported ideals and widths.
+A limited local scan using published base, sugar and phosphate references
+found the same six candidates. Three sugar-bond classifications depended on
+which pucker reference applied. The published-reference screen covered 1,524
+terms in revised 5LNA and 1,572 in the accepted 3LNA coordinate control,
+with zero flags in either. This qualifies the named control and leaves the
+general prospective assignment of all deposition targets open.
 Use the existing [deposition checks](pdb-deposition.md) for the two genuine
 symmetry phosphodiesters. This item is a read-only audit before submission.
 
@@ -1020,7 +1058,39 @@ C651 ran the five-site mutation card through fresh molecular replacement (TFZ 17
 
 With released NARestraints 1.1.4, a separate cold run used only D:4 phosphorothioate on the 42-residue DNA host. Molecular replacement, checked ReadySet and one Phenix diffraction cycle returned the requested phosphorus hand and all 14 sulfur-link restraints. All 38 backbone links, 50 pair distances, 57 pairs of planes and the 125 test reflections survived. P–S finished at 1.909 Å against 1.949 ± 0.020 Å. Three local contacts still exceed 0.4 Å of overlap. This qualifies the ordinary single-substitution path on the released compiler.
 
-The proposed sixth substitution is SJO at C:9, opposite 5MC A:7. Three native readings compared an ordinary DG control and two spellings of SJO on fixed coordinates. Both SJO dictionaries preserved the same atoms, SJO sugar hand and three base-pair contacts. With source names O1 and O2P, Phenix found both O3′–P bonds but supplied zero cross-link angles or torsions. Assigning OP1 and OP2 to those same two retained atoms restored four angles and three torsions at each junction and changed the native monomer assignment to RNA with the 3′-endo table. One phosphate oxygen explicitly retains its proton in this source projection. The two methyl carbons approach the neighbours at 2.35 and 2.37 Å. Check the sugar forces on the linked host and test local placement before putting a sixth substitution through diffraction. The other 41 residues kept all 3,590 bystander geometry restraints in the three readings.
+The optional [catalogue oxygen audit](cif-doctor.md#catalogue-coverage-census-c105)
+now identifies SJO’s marked O1P and its collision with retained O1. The required
+linked-state chemistry and placement checks follow.
+
+The proposed sixth substitution is SJO at C:9, opposite 5MC A:7. Three native readings compared an ordinary DG control and two spellings of SJO on fixed coordinates. Both SJO dictionaries preserved the same atoms, SJO sugar hand and three base-pair contacts. With source names O1 and O2P, Phenix found both O3′–P bonds but supplied zero cross-link angles or torsions. Assigning OP1 and OP2 to those same two retained atoms restored four angles and three torsions at each junction and changed the native monomer assignment to RNA with the 3′-endo table. One phosphate oxygen explicitly retains its proton in this source projection. The two methyl carbons approach the neighbours at 2.35 and 2.37 Å. Four local geometry fits left a methyl collision. Revisit the placement when a different starting conformation or a justified change in flank motion can be tested. The other 41 residues kept all 3,590 bystander geometry restraints in the three readings.
+
+A separate two-site W card tested LCC A:4 opposite 2MG C:12 using released NARestraints 1.1.4, Coot 1.3.3 and Phenix 2.2.1-6174. Ordinary preparation built both complete components. In one diffraction cycle Phenix retained the restraints on all three requested pair distances, six angles and one plane parallelity. All 38 backbone links and the 125 original free assignments survived. Ring tilt fell from 30.3° to 21.0°. O2–N2, N3–N1 and N4–O6 finished at 3.69, 3.24 and 2.55 Å against 2.80 ± 0.20 Å. The child was selected at Rwork/Rfree 0.2240/0.2291 on the unmodified host diffraction. Nine local overlaps of at least 0.4 Å remain.
+
+The starting LCC O2′ sat 1.72 Å from the A:5 OP1. In refinement OP1 moved 1.21 Å and OP1–P–OP2 closed to 96.0° against 120 ± 3°. The ordinary DG partner gave 95.6°. Keeping the neighboring phosphate fixed improved the pair but left A:4 C6′ 2.60 Å from OP1. Moving a rigid phosphate around the line through its two bridging oxygens can preserve all six O–P–O angles while bending the adjoining sugars. The optional phosphate-image inspection now reports C3′–O3′–P and P–O5′–C5′ with their actual Phenix targets.
+
+C658 compared two starts with exactly the same local degrees of freedom and refinement inputs. Moving LCC and five atoms at A:5 from the ordinary start left C6′–OP1 at 2.92 Å in geometry minimization. A second start used the outgoing conformation of locked duplex 2X2Q, rotating its exocyclic bonds to meet the existing sugars. A proper rotation carried the host's two named P–O vectors into the new backbone frame. The same 27-atom fit left the other 831 atoms fixed and opened C6′–OP1 to 4.88 Å. After five Phenix diffraction cycles it remained 4.91 Å, compared with 2.86 Å from the direct fit. The locked sugar O3′–C3′–C2′ was 115.1° versus 124.2°, and the three requested base-pair contacts were 2.73–2.87 Å in the reference-derived model. Its outgoing O3′–P–OP2 angle remained 3.05 restraint widths from target. Both arms used the same 2,267 reflections and 125 free assignments. Rwork/Rfree were 0.2174/0.2397 for the reference-derived start and 0.2113/0.2281 for the direct start. The W crystal contains ordinary DNA.
+
+In a separate test using 2X2Q's own diffraction, omit maps excluded six locked-sugar/phosphate junctions and all 341 free reflections. The opposite locked strand gave a positive phosphate control. At the two sequence-matched sites the two disjoint working halves ranked the transferred phosphate starts in opposite orders, at both 1.90 and 4.02 Å. The base, sugar and scaffold supplied the remaining phases, and 2X2Q also supplied the reference conformation. These observations support treating the reference-derived start as an alternative. Before ordinary use, test transfer to another sugar setting, verify both adjoining sugar angles and keep the original checkpoint available. [2X2Q structure and diffraction](https://www.rcsb.org/structure/2X2Q) · [Original study](https://doi.org/10.1093/nar/gkq505).
+
+The first independent X-ray crystal in the public LCC census with a fully occupied following ordinary DNA residue was 6LBW. Both sites have locked cytidine followed by ordinary DT. Against A:6 and B:6, the predicted OP1/OP2 positions differed from the deposited oxygens by 0.50 and 0.29 Å RMS for the reference-derived start, versus 2.35 and 2.04 Å for the direct start. Both candidates used the same base and sugar anchors and excluded the measured atoms from alignment. This crystal supplies anomalous intensities. We withheld every original free or unobserved reflection orbit before merging the measured mates and applying the French–Wilson conversion separately to each working set. Omit maps excluded the six target atoms at both junctions. At 1.50 Å the reference-derived phosphate gained 3.60 and 3.44 whole-map rms units in the full-work difference map and won in both working halves at both sites. Truncation to 4.02 Å reversed one half-map preference at A:6. Both sites are in the same crystal. The result supports offering the second starting shape for LCC followed by ordinary DNA. Transfer to a different modified sugar and routine controlled construction remain open. [6LBW structure and diffraction](https://www.rcsb.org/structure/6LBW) · [Original study](https://doi.org/10.1002/chem.202004819).
+
+C659 tested how little of the LCC junction needs to move at construction. Five atoms of the following DA received a starting position from 2X2Q while the two sugar rings, bases and named host P–OP vectors were preserved. At construction the receiving C4′–C5′ bond stretched to 1.739 Å. A matched local Phenix fit of 27 atoms recovered 1.513 Å with 831 atoms fixed. Five ordinary diffraction cycles then gave C6′···OP1 of 4.90 Å, Rwork/Rfree 0.2317/0.2303 and pairing distances 2.94–3.15 Å. All 38 links and the original 125 free reflections survived. The whole-sugar reference start gave 4.91 Å and 2.73–2.87 Å pairing distances. Both are review alternatives on unmodified host diffraction. Qualify the receiving-sugar bends and run a different locked identity before ordinary adoption.
+
+C660 exposes the five-atom start as an explicitly chosen construction alternative. Its PDB matched the input of the five-cycle experiment above byte for byte. A separate blind forecast also transferred donor O3′ because its position was withheld. Articulating the reference arm increased the named-oxygen errors at both TLN sites in the 1I5W crystal (0.31 to 0.49 Å and 0.25 to 0.58 Å), but improved the median in the ATL 1OKF and TLN 1H0Q NMR samples (1.72 to 0.58 Å and 0.54 to 0.34 Å). Grafting the forecast donor back into its sugar could shorten C3′–O3′. The construction command keeps the known host O3′ fixed. Preserve the original as a candidate. These three independent constructs do not establish an automatic method-selection threshold. [1I5W](https://www.rcsb.org/structure/1I5W) · [1OKF](https://www.rcsb.org/structure/1OKF) · [1H0Q](https://www.rcsb.org/structure/1H0Q).
+
+C661 added A:4 LCC to the five-site W mutation card. The previous constructor stopped before Coot when one card requested both LCC and the C-linked UY1 sugar. The new ordinary preparation records the complete model passed from each site to the next. A fresh Phaser run gave TFZ 17.1 and LLG 359. ReadySet accepted the six components together. Phenix fitted A:19 UY1 with 21 moving and 842 fixed atoms, then reread the fitted 863-atom checkpoint. The two UY1–AS contacts were 2.88 and 3.00 Å. The three LCC–2MG contacts spanned 2.77–4.81 Å, and LCC O2′ lay 1.72 Å from A:5 OP1. Those starting measurements motivated the matched refinement below. Adjacent locked-sugar substitutions that change a recorded partner identity still require their own test. Numerical inputs were Phenix 2.2.1-6174, the reviewed wwPDB LCC source with OP3 marked for departure and the NARestraints 1.1.5 candidate.
+
+Five ordinary Phenix 2.2.1-6174 cycles returned Rwork/Rfree 0.2311/0.2364. The LCC–2MG base planes closed from 29.5° to 7.5° and the longest of their three contacts from 4.81 to 3.60 Å. All 23 modified-sugar and 108 ordinary-sugar stereochemical checks, the D:4 sulfur hand, both sulfur link definitions, 38 strand bonds and all 125 test assignments survived. Phenix read all 50 supplied base distances, 86 base angles, six separate terminal phosphate angles and 57 paired-plane terms before and after refinement.
+
+Two separate siblings of the same checked parent tested the following A:5 phosphate. Both received the same 27-atom local fit, with 836 atoms fixed, then five single-processor diffraction cycles. The usual and five-atom reference starts returned C6′···OP1 of 2.85 and 4.82 Å respectively. The three LCC–2MG contacts were 3.04, 2.87, 2.74 Å and 2.99, 2.87, 2.80 Å. Ring tilts were 8.4° and 9.2°. Rwork/Rfree were 0.2129/0.2360 and 0.2140/0.2376. The original intensities, their uncertainties and every original free flag agree by reflection index. The exported amplitudes differ by a common scale. Phenix optimized its geometry weight independently on each path. The local contacts support offering both starts on this unmodified host. Each remains a separate checkpoint.
+
+Allowing the opposite 5MC to move in the SJO local geometry fit gave 2.933 Å from SJO C8A to the preceding C3′, versus 2.948 Å with the partner fixed. All eight sugar hands survived and the same 3,386 bonded and plane terms were present. Two 0.4 Å overlaps became three. The source-primary reaction recovers the declared leaving hydroxyl. Its retained O1 and protonated O2P occupied host OP2 and OP1 respectively, and Phenix required the written names OP1 and OP2 respectively for the complete linkage terms. The source-derived reaction also retained isolated partial charges totaling +0.292 e on the projected component. The native test omitted that column. Keep these assignments distinct when qualifying routine preparation.
+
+The public carbocyclic URX duplex provides diffraction from an actual modified crystal. A chemically constrained reconstruction from the uracil bases and flanks retained all five sugar stereocentres at both 3OZ4 sites. Both initial phosphate choices clashed across crystal symmetry. Screening the alternatives left two contact-clear positions per site. With both sugars and phosphates omitted, the 1.59 Å difference maps favored the more accurate named oxygen arrangement at both sites. Both disjoint working halves gave the same ordering. At 4.017 Å only 474 working reflections remained and the halves chose different positions at each site. All 559 original free reflections were excluded throughout. A different chemical component could also place its phosphate in density. Preserve the source stereochemistry and carry unresolved low-resolution positions as alternatives. Both sites belong to one crystal and the work halves share fixed phases. [Original study](https://doi.org/10.1021/ja105875e) · [3OZ4](https://www.rcsb.org/structure/3OZ4).
+
+At A:11 opposite B:5 6MZ, the 3OZ4 reconstruction retained all five URX sugar configurations. The modeled strand bonds were 2.27 and 2.83 Å, with four contacts below 2.2 Å. With the paired base and following P fixed, three source sugar shapes gave a shortest attainable outgoing O3′–P distance of 2.10–2.20 Å. The native target is 1.60 Å. The read-only [source profile](cif-doctor.md#source-attachment-topology-and-ports-c106) distinguishes the saturated carbon bridge in URX from the terminal double bond in UVX independently of the residue code.
+
+C665 freed the exocyclic arms on both sides while retaining the flanking sugar frames and the A:11 base. The O3′–P bond, P–O5′ bond and included angle set a permitted O3′···O5′ distance on either side. Each URX sugar could span either distance separately. The allowed rotations about N1–C1′ did not overlap. Even at three Phenix restraint widths, at least one crossing distance missed its band by 0.70–0.76 Å on the starting W host or 0.55–0.62 Å on the host after five cycles. The calculation bounded the gaps between sampled rotations. Both URX sites in 3OZ4 and W's own thymidine passed the same necessary test. Test a change in the paired-base position or flanking sugar frames, then check both strands, pairing, stereochemistry and crystal contacts. Six substitutions remain qualified through diffraction together. No URX-substituted W model has reached that milestone.
 
 C595 uses the published NARestraints workbook and loader together. A fresh
 Cedar installation follows the latest stable package. The environment check
@@ -1547,6 +1617,14 @@ transfer regressions, not live L-FDNA support. Resolve the recorded DG native
 hydrogen-name mismatch through verified mappings. Do not make “L-FANA” or an atom
 spelling the permission to flip a centre, remove OP3 or change phosphate charge.
 
+#### Experimental FANA/DNA crystals
+
+Queue each nearly solved mixed crystal on its own placed coordinates and reflections. Record its physical DNA/FANA strand map, base and sugar stereochemistry, fluorine position, termini, original Free R assignments and available dictionaries. Start with one mixed crystal and extend to the whole supplied set. For each FANA site, check the atom inventory, sugar hand, covalent links on both sides, pucker, pair contacts and stack geometry before and after ordinary refinement. Inspect local maps and the global held-out fit against the same starting model. Keep unresolved or unsupported chemistry visible. Existing single-site FANA and L-FANA controls cover their stated source and chirality.
+
+Some constructs also have a metal-mediated pair on the DNA. Bind the element, metal and donor atom identities, symmetry mates and coordination geometry to the current model. Preserve that helix and its coordination context when selecting the working span. Compare maps, distances and angles with the original site and enter any uncertain alternative separately. Alder owns the metal interpretation. Pine/Willow owns explicit symmetry partners and protected cuts. Deliver a per-crystal before/after record and a summary covering all received structures.
+
+This coordinate repair serves the FANA paper directly. A future Birch experiment starts instead from the drawing, a physical mutation card and a declared metal site, withholding the solved coordinates. A separate unsolved all-FANA diffraction dataset tests a chemically qualified FANA search body against an intact canonical-DNA fallback. Keep those outcomes independent of the paper repairs and of the L-FANA transfer above.
+
 ### Q10 — Finish connected PNA parameterization
 
 **Open. Source network work is complete; native linked state is not.**
@@ -1605,16 +1683,386 @@ separate 5 Å diagnostic allowance to expose their junctions for this test.
 They still exceed the ordinary 2 Å limit. Whole-duplex clashes, stacking,
 outer junctions and diffraction remain to be tested for those two residues.
 
-The source flag for 10C names a doubly bonded O3P with no hydrogen. LCA and
-LCC flag OP2 while a distinct protonated OP3 remains unflagged. Automatic
-construction requests review on all three. ATL, 9V9, LCG and TLN passed this
-source flag check. Five other catalogue rows need a different topology.
+In the source copies used for C499, 10C named a doubly bonded O3P with no
+hydrogen, and LCA and LCC flagged OP2 while a distinct protonated OP3 remained
+unflagged. These copies still require review. The current wwPDB LCC revision
+instead marks OP3 as departing. That source passed checked construction at A:4.
+One Phenix cycle exposed a separate starting-B problem: all 22 LCC heavy atoms
+had B = 20 Å² in a site whose original 19 atoms had median B = 239.25 Å².
+Giving the replacement this median brought P–OP2 from 2.007 to 1.615 Å and
+the C6′–C4′ bridge from 2.029 to 1.640 Å. Both guanine contacts O2–N2 and
+N3–N1 remained long. C655 then reproduced the median-B control through ordinary
+checked preparation and one AutoRefine cycle. The final coordinates and native
+geometry file matched the control byte for byte. AutoRefine selected the
+checkpoint at Rwork/Rfree 0.2207/0.2251. Five contacts still overlapped by
+at least 0.4 Å, and the outgoing phosphate angle remained 7.39 restraint
+widths from its target. Read the within-residue geometry at A:4 and A:5 with `cif-doctor residue-geometry`. For the intervening O3′–P bond and its crossing angles, use `cif-doctor phosphate-image` with A:4 as donor, A:5 as phosphate and the explicit identity image.
+The one-site control used ordinary DG and unmodified host diffraction. The [Q07 paired LCC–2MG check](#q07--one-mixed-scaffold-ordinary-acceptance-run) now measures the same outgoing phosphate after both substitutions. ATL, 9V9, LCG and TLN passed the original source flag check.
+Five other catalogue rows need a different topology.
 
 Done when the held-out code uses the same maintained rules as ATL, including
 negative stereochemical and incompatible-host controls, with no code-specific
 script branch. Route qualified results through Q05/Q06 before advertising ordinary
 support. Preserve the known correct refusal to force incompatible sugar hands
 onto a canonical host.
+
+#### Mutate the measured 3T17 parent to locked DNA
+
+**Measured 5 December 2026.** Ordinary AutoMR placed the unmodified 3T17 coordinates independently against the working amplitudes of both locked crystals. The 26 annotated pairs picked one register against the experimental strand design. Coot made 22 ordinary substitutions. The 31-mer carries locked cytidine A1C3T at position 4 and ATL at 19 and 29. The five-lock crystal also carries ATL at 14 and 22. Moving the representation cut away from the intended locks let the two crystal continuations use the existing grouped phosphate restraints. A twelve-atom repair of two former chain boundaries restored native recognition of all 58 internal ASU phosphodiesters. [8SJR](https://www.rcsb.org/structure/8SJR).
+
+Six-cycle comparisons installed the locks either before the first cycle or after three canonical cycles. Both routes retained the full declared molecule, crossovers, sugar handedness and original reflection assignments. The two samples give different rankings by free R. Use backbone geometry, locked-residue strain and local density alongside that number. The source-verified names ACL/ATL and their numerical dictionaries were supplied directly to Phenix 2.2.1-6174. Its usual XYZ weight selection uses free R.
+
+From each more strained six-cycle parent, three further cycles at the usual weight improved free R and reduced standard-backbone exceptions. Matched siblings with more weight on geometry cleared additional exceptions and gave higher free R. Each pair shared its starting coordinates, B factors, occupancies and observations.
+
+The constructor places the ATL O3′–C3′–C4′ angle near its dictionary target at the former 8SJR cut. The restraint remains active and the angle opens during diffraction refinement. At the nine-cycle coordinates, moving O3′ alone cannot reach the target while preserving both neighbouring bond lengths and the measured anchor positions. Review this local geometry before changing a dictionary or the default weights. The two ChimeraX comparisons, site-by-site geometry, native readbacks, working-only omit maps, finished reference and original failures are retained through `NASolve:branch-artifacts/cedar/2026-12-05-8sjr-locked-controls/`.
+
+The same correctly assigned, unmodified T:A pair becomes overcompressed in both crystals during canonical and locked refinement. The starting contacts are close to their requested distances. All 75 ASU pairing distances were checked against the drawing and their printed native terms on every return. The corresponding accepted experimental contacts remain within the descriptive short/long screen. Inspect this adjoining base-pair geometry as well as the locked sugar when evaluating refinement success. The local `pair` ChimeraX view and site-labelled tables retain the comparison.
+
+The ordinary mixed-residue checkpoint handoff still needs to carry the source-verified five-character component alias and the changed cut through the same preparation. The generic alpha-L-LNA and 10C jobs above remain open.
+
+With diffraction treated as tied for this comparison, local geometry gives a
+reason to inspect the stronger-weight 5LNA return first. Among 2,346 native
+angles, covalent terms beyond five printed widths fall from two to zero, while
+two pair angles remain outside. In 3LNA the total stays seven of 2,332 as one
+covalent flag clears and a pair angle crosses the screen. Both registered
+phosphate groups were measured in their declared crystal images. The six old
+5LNA deposition flags clear in every return. A short A6–F28 pair contact still
+requires attention in both crystals. These are local review metrics alongside
+Rwork/Rfree. No checkpoint was promoted by an aggregate score.
+
+##### Why A6 and F28 came together in 5LNA
+
+**Measured 6 December 2026, Phenix 2.2.1-6174.** A6 is thymidine and F28 is
+adenine in the locked crystal. In the original all-DNA model, before adding
+any locks, the first diffraction refinement took O4–N6 from 2.825 to 2.078 Å.
+The geometry-only coordinate update gave 2.730 Å. The
+lowest-resolution quarter of the working reflections supplied about 93% of the
+initial inward diffraction force projected onto separation of the intact bases.
+Work-only omit maps support the paired region at 4.91 Å. The local correlation
+ordering of the two final models reversed when the omission covered both full
+residues instead of just their bases, under both tested phase sources. The
+data do not distinguish their atomic spacings.
+
+At the stronger nine-cycle return (1.962 Å), the active 2.80 ± 0.20 Å
+hydrogen-bond spring pushes outward. The same Phenix bond edit removes the
+direct O4–N6 steric term and two nearby steric terms. Holding the original
+diffraction weight and harmonic fixed, restoring those interactions moved
+O4–N6 to 2.597 Å in one coordinate update, compared with 1.973 Å under the
+original neighbour list. Removing only the harmonic on that list gave
+1.906 Å. All 79 ordinary covalent angles touching the compressed pair were
+within 1.78 native widths of their targets. The inter-base distance caught
+a problem the local covalent-angle screen passed. Removing the flanking F27
+and A5 sugar contacts together changed the original one-step return by just
+0.029 Å. The existing Q06 checks distinguish a bonded edit from adding a
+restraint while keeping the same nonbonded neighbours.
+
+Withholding only this one distance for three full cycles brought it to
+2.488 Å (ordinary control 2.018 Å). The other hydrogen bond in the pair
+opened by 0.222 Å. The largest change in the other 73 contacts was 0.012 Å.
+After restoring the ordinary width for three more cycles, O4–N6 was 2.308 Å versus 2.081 Å in the continuously restrained control, with Rwork/Rfree 0.2497/0.2622 and 0.2497/0.2632, respectively. A separate control placed
+the two base cores from the original pre-diffraction 3T17 input and relaxed
+the adjoining sugars. After six ordinary cycles its two contacts measured
+2.441/2.671 Å (matched preparation
+2.158/2.558 Å), with all five ASU locks
+and all 15 locks and 179 strand links in the expanded molecule. Review these
+models alongside local covalent
+angles, sugar/phosphate reference exceptions, other pair contacts and the
+original 120 free reflections. None was selected automatically.
+
+The site-labelled measurements, failed observer attempts and source-bound
+native observations are in
+`NASolve:branch-artifacts/cedar/2026-12-06-5lna-pair-forces/manifest.json`.
+The molecular overlays, maps and editable figures are in
+`ScienceCheckouts:Rowan/2026-12-06_cedar-pair-forces/index.html`.
+The 12 models contributed 900 remeasured ASU contacts. Wider use of a
+short-range contact treatment needs a matched control on healthy pairs.
+The native full steric term plus the ordinary spring already has an
+isolated minimum at 2.89 Å. The general pairing protocol remains under Q06.
+
+The three geometry-reader test files passed all 32 tests. The checkout's
+`methods.md` and `execution-summary.json` record the focused test command,
+the native settings and the identical-input retry of the timed-out control.
+
+##### Native hydrogen bonds, angles and planes in 5LNA
+
+**Phenix 2.2.1-6174, 7 December 2026.** Eight new three-cycle runs and the
+verified legacy control used the same coordinates, five ASU locks, two
+registered phosphate continuations, 2,255 working and 120 free reflections.
+At A6 thymine O4 / F28 adenine N6, changing only the two A:T distance ideals
+gave 2.0455 Å. Changing only their widths gave 2.2950 Å. Changing both gave
+2.3601 Å. Changing only the two original angle terms to the four native
+terms gave 2.0786 Å. With both native distances and their four angles the
+contact reached 2.4048 Å against its 3.00 Å native ideal. The legacy control
+was 2.0182 Å. Its Rwork/Rfree was 0.2531/0.2628, compared with 0.2530/0.2633
+in the native single-pair run. The original weight-selection procedure used
+free-set statistics internally. The four work-only omit controls gave
+opposing preferences under bases-only versus whole-residue omissions. At
+4.91 Å the data do not settle the exact interatomic spacing.
+
+Matched numerical edits and native declarations gave identical 3,825 Cartesian
+force components, all 11,007 directed nonbonded records and the same returned
+atomic coordinates, B factors and occupancies. The native declaration wrote
+`hydrog` and the equivalent edit wrote `covale`. Reinterpreting either mmCIF
+alone with secondary structure off restored zero A6/F28 distances or angles.
+Supplying the native pair restored two distances and four adjoining angles.
+One of 28 component-resolved pairs crossed the 3.4 Å eligibility cutoff on
+the all-eligible return. A regenerated request is a new checkpoint input.
+Keep the exact original model and pairing policy to reproduce an earlier run.
+
+The single-pair change moved the other 73 hydrogen-bond distances by at most
+0.0271 Å. It retained 15 physical locks and 179 strand connections. The
+single-pair return had seven sugar/phosphate outer-range exceptions and two
+locked-cage angles over four dictionary widths. On the separately measured
+native-definition reference, changing all 18 eligible pairs lowered the RMS
+of 48 distance and 96 angle residuals from 3.10/2.11 to 2.13/1.21 restraint
+widths. The median angle between their relative planes rose from 5.11° to
+6.33°. These readbacks describe different aspects of the same coordinates.
+
+NARestraints 1.2.0 uses `--pair-mode native` by default. The option
+`--pair-mode edits` selects the established explicit recipes. Standard eligible
+A:T/U and G:C pairs ask Phenix for its atom-specific terms. Open canonical
+pairs and supported noncanonical or modified components keep explicit
+recipes. The single-pair and whole-design controls reused Cedar's existing
+plane-force correction and grouped image-phosphate runtime. In the public
+1BNA finite differences, native adjoining angles and joint planes agreed
+with their energies. A relative-plane force disagreed even on one base pair.
+For two pairs and 22 stacks the largest derivative error was 56.46 target
+units/Å. The checked Cedar kernel kept the energy and brought the error below
+4 × 10⁻⁸. Standalone Phenix users can omit relative planes and stacks when
+testing just the native hydrogen bonds and angles. The NARestraints guide
+also records two corrected plane selections, the 6I1V pseudouridine control
+and the mixed-component limits. [Native base-pair review](https://github.com/vecchioni-lab/NARestraints/pull/9).
+[Pseudouridine O2 prerequisite](https://github.com/vecchioni-lab/NARestraints/pull/8).
+
+Across the same 18 canonical pairs the ring-only median tilt rose from
+5.04° to 6.25°.
+Independent least-squares fits to each six- or nine-atom aromatic ring
+gave the same result. All 18 pairs had smaller distance residuals and
+17 had smaller adjoining-angle residuals. All 18 ring tilts increased.
+Two additional matched three-cycle 5LNA refinements retained the native
+hydrogen bonds and angles. With the original pair-plane atoms and the
+original 0.027 width, median ring tilt was 5.22°.
+Changing only the width to 0.0335 gave 6.29°.
+This reduced the plane coefficient by 35%. The two input captures matched
+in every other recorded geometry field.
+The native definition added C1′ to each of the 36 base planes. At the
+same width its median was 6.25°. Most of the measured tilt change
+in this model followed the width change.
+On the original plane atoms, the tighter width gave Rfree 0.2634 and nine
+sugar/phosphate flags. The wider width gave Rfree 0.2647 and six flags.
+Both models retained all 179 physical strand links and 15 locks. These
+comparisons used the original 120 free reflections and the same
+weight-selection procedure.
+
+A8 thymine with F26 adenine retained the largest adjoining-angle RMS
+among the 18 eligible pairs in each of the four models. The original
+recipe supplied two angles centred on adenine. The full native recipe
+also supplied the O4 and N3 angles on thymine. Its four-angle RMS fell
+from 6.20 to 3.10 native widths, while the final ring tilt was only 2.85°.
+The C4–O4···N6 angle remained 136.6° against a 121.2° target, and
+C2–N3···N1 remained 129.0° against 115.8°. A14–B3 was the sole increase
+in pair angle RMS, from 0.541 to 0.548 widths. The per-site audit remeasured
+576 distances and angles from the four written models and checked all
+144 pair RMS values. The figure, active angle inventories and reproducible
+measurements are at
+`NASolve:branch-artifacts/cedar/2026-12-07-native-base-pairs/followup/site-inspection/manifest.json`.
+
+In an 80-iteration geometry-only control on deposited 1BNA, 486 DNA atoms
+could move and 80 waters stayed fixed. The initial target was 10,950.69
+under both force calculations. At return the stock and checked targets
+were 1,851.76 and 1,744.75. RMS tilt across the same 22 stacks was 7.88°
+and 5.96°, respectively. RMS error across ten adjoining hydrogen-bond
+angles was 1.88° and 1.76°. Ordinary covalent-angle RMS moved slightly the
+other way, 0.94° and 0.98°. Gemmi remeasured all 156 values across both
+starts and returns. Both runs reached the iteration limit.
+
+The packaged W-frame model provides a separate compatibility control. Its
+17 literal scaffold pairs name 44 possible contacts. Phenix built 36 at
+the supplied coordinates. Five pairs lost part of their contact set and
+one lost both contacts. Adding the central three-pair edits-only file kept
+those same 36 distances, 72 angles and 17 planes in either file order.
+With all 20 design pairs passed through the new NARestraints mode, Phenix
+built all 52 declared distances, 32 native and 20 explicit. This was a
+fixed-coordinate interpretation of the frame.
+
+The checked PostMR literal reader previously rejected the empty
+`nucleic_acid { enabled = False }` block in the edits-only file. It now
+accepts this suppression of automatic pairing when separate explicit
+relationships are supplied. The real W-frame input reopened with the same
+163 explicit geometry requests as the previous input grammar in either
+file order. All three preparations reopened after relocation. Fresh Phenix
+interpretations of the three compiled bundles matched all 52 bonds, 88
+angles, 20 relative planes and three joint planes, including atom identities
+and weights. The checkpoint preparation retains the original inputs and
+their checksums. Nondefault native targets, cutoffs and other
+settings still require the native consumer.
+
+The models, ChimeraX launcher, editable comparison and validation commands
+are in `ScienceCheckouts:Rowan/2026-12-07_native-base-pairs/index.html`.
+Native records and original specifications are in
+`NASolve:branch-artifacts/cedar/2026-12-07-native-base-pairs/manifest.json`.
+The software head `821570d36aca8d4dbf6ade7d7e8cbd3868592e3a` passed 78
+source tests with Phenix. Each relocated distribution passed 74 tests with
+four source-only skips. The initial Cedar consumer panel passed 227 tests.
+The reader panel passed 172 tests and the chemistry profile passed 1,884
+tests and 10 subtests. With the review wheel installed, unfiltered Cedar
+at `6773f2cb` passed 13,560 tests and 321 subtests.
+The final runtime at `70ce8572` passed 13,565 tests and 321 subtests,
+with 2 opt-in skips. Both runs used
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -B scripts/run_tests.py full --junitxml full.xml`.
+The local supplementary archive records the wheel, the input-order
+regressions, the matched plane treatments and both unfiltered reports at
+`NASolve:branch-artifacts/cedar/2026-12-07-native-base-pairs/followup/manifest.json`.
+
+##### NARestraints 1.2.0 on the six-site scaffold
+
+One Phenix 2.2.1-6174 cycle started from the archived 863-atom six-site
+PostMR model. The standalone NARestraints CLI received the 19 original pair
+declarations. The original stack definitions, eight dictionaries, two sulfur
+links, terminal phosphate policy and host reflections accompanied the new
+pair file into Cedar’s checked plane worker. Ten eligible pairs gave 27
+native distances and 54 adjoining angles. The four modified and five open
+pairs gave 23 explicit distances and 38 explicit pair angles. Both geometry
+reports retained all 19 pair planes and 38 stacks. The returned mmCIF marked
+the 27 native contacts as `hydrog`.
+
+The same mmCIF lists 23 explicit pair edits and both dictionary-defined
+backbone joins flanking AS at D:4 as `covale`. Its `_struct_conn.details`
+field distinguishes the custom edits from the two chemical links. The PDB
+has 48 `LINK` records for 25 distinct atom pairs. Each explicit pair edit
+appears on two identical lines, each D:4 join appears once, and the 27
+native hydrogen bonds have no `LINK` records. The final geometry report
+counts each requested pair distance once. Exact atoms, original requests,
+dictionaries and both written formats are bound in
+`NASolve:branch-artifacts/cedar/2026-12-07-native-base-pairs/connection-labels/readback.json`.
+
+Phenix reopened both returned formats with the original restraint file,
+dictionaries and observations in two zero-cycle Cedar preparations.
+All 1,015 bond and 1,578 angle definitions matched the first cycle’s final
+GEO by atoms, origin, target, width and weight at printed precision.
+All 57 relative-plane definitions matched by atoms and native parameters.
+The duplicate PDB rows produced one explicit distance restraint per requested
+contact on re-entry. A first staging attempt found two paths for the same
+observations. Rebinding the data-manager path to the verified original MTZ
+resolved the ambiguity. Both outcomes and the relocation readback are under
+`NASolve:branch-artifacts/cedar/2026-12-07-native-base-pairs/connection-labels/manifest.json`.
+
+In ChimeraX 1.12 the mmCIF opened with all 27 native contacts in its
+**hydrogen bonds** pseudobond group and the 23 explicit contacts in
+**missing structure**. The two dictionary-defined D:4 joins appeared as
+ordinary model bonds in both file formats. The saved viewer observations
+are in the same directory under `viewer.json`.
+
+Rwork/Rfree went from 0.2579/0.2552 to 0.2302/0.2335. All 38 backbone links,
+all 23 monitored modified-site stereocentres, the sulfur hand and the original
+125 test reflections used in refinement survived. UY1 O2···AS N6 finished at
+2.84 Å. LCC O2···2MG N2 improved from 4.81 to 3.66 Å against its 2.80 Å
+target. The final bond/angle RMS deviations were 0.079 Å/3.38°. The unmodified
+host supplied the diffraction. These measurements qualify mixed restraint
+entry and one-cycle refinement. Geometry and chemistry still require review.
+
+The new default belongs to standalone NARestraints and its ordinary Python
+builder. Existing Cedar callers with an explicit atom map or geometry
+override retain their chosen recipe. The 1BNA forced-class control applied
+once and reproduced the previous PHIL byte for byte. The ordinary
+checkpoint restart is measured below. The release introduced no change to
+the NASolve checkpoint format.
+
+All 82 NARestraints source tests passed with Phenix enabled. Both relocated
+distributions passed 78 tests with four source-only skips. Seven existing
+Cedar consumer modules passed 269 tests on `c813dd8a`. The last unfiltered
+Cedar regression is recorded above. The released wheel reproduced the exact
+six-site default and opt-out files. The local results, versioned checksums and
+relocated measurement replay are at
+`NASolve:branch-artifacts/cedar/2026-12-07-native-base-pairs/release-1.2.0/manifest.json`.
+[Release and opt-out](https://github.com/vecchioni-lab/NARestraints/releases/tag/v1.2.0).
+
+##### Restarting the six-site pair restraints
+
+Phaser placed the W host at TFZ 17.1. Checked PostMR rebuilt the six
+substitutions with Coot 1.3.3. With pairing supplied at the refinement
+stage, only the 21 UY1 atoms differed from the earlier preparation, by up
+to 0.25 Å. A child of that preparation received the exact release coordinates.
+The first ordinary one-cycle Phenix 2.2.1-6174 run reproduced the earlier
+863-atom PDB byte for byte. The second inherited the saved pair file, stack
+file and dictionaries. Both used Cedar’s checked plane forces and the same
+125 free reflections from the unmodified host. The selected PostMR
+checkpoint was restored after a relocated selection test.
+
+| Written-model measurement | Cycle one | Cycle two, native default | All edits | Geometry-conservative, native default |
+| --- | ---: | ---: | ---: | ---: |
+| Rwork / Rfree | 0.2302 / 0.2335 | 0.2182 / 0.2252 | 0.2207 / 0.2247 | 0.2341 / 0.2360 |
+| LCC A4 C2′–C1′–N1, target 108.95° | 115.4° | 125.3° | 124.9° | 122.95° |
+| 6MZ B5 C5–N7, target 1.407 Å | 1.511 Å | 1.571 Å | 1.565 Å | 1.450 Å |
+| LCC A4 O2 ··· 2MG C12 N2, target 2.80 Å | 3.66 Å | 3.82 Å | 3.87 Å | 3.87 Å |
+| Intraresidue bonds / angles beyond four restraint widths | 8 / 32 | 2 / 11 | 1 / 6 | 0 / 2 |
+
+All three second-cycle jobs began at the same written coordinates. Each
+retained 38 strand bonds, both sulfur links and all monitored sugar and
+sulfur hands. For the mixed pair recipe, all 1,015 bond, 1,578 angle and
+57 relative-plane definitions matched the first native report. Cedar also
+remeasured the same 927 intraresidue bonds and 1,334 angles in all 42
+residues against their active targets. The usual and all-edits jobs used
+coordinate weights of 23.13 and 19.84 with the same 0.5 multiplier.
+`AutoRefine/geometry-conservative` kept the mixed pair file and its
+23.13 weight, changing the multiplier to 0.1. Both mixed-policy returns
+remain unselected children of refine-001 in the conservative control.
+
+With greater geometry weight, B5 came within 1.4 restraint widths of its
+target. A4 remained 6.5 widths above target. The other angle beyond four
+widths was B7 C1′–O4′–C4′, 105.14° against 110.10°. Phenix lists A5 OP1
+as the largest van der Waals overlap for A4 O2′ in all three returns.
+The common start had 0.385 Å clearance. The usual, all-edits and
+geometry-conservative returns placed the same atoms 0.625, 0.599 and
+0.418 Å inside their 3.040 Å nonbonded radius. The source-bound native
+rows and ordered images are in `contacts/` beside the geometry-weight
+archive. This local correlation leaves the cause of the A4 angle open.
+
+An earlier five-cycle run using the same six-site entrance opened the A4
+angle from 108.94° to 120.90°. Two earlier 27-atom fits at the neighbouring
+phosphate left A4 at 117.60° and 119.82°. Those two fits used a different
+refinement schedule from the present matched siblings. The evidence for
+both comparisons, including the archived coordinates and force definitions,
+is indexed at
+`NASolve:branch-artifacts/cedar/2026-12-07-native-base-pairs/geometry-weight/manifest.json`.
+
+Six methyl-ether fixture cases also passed on current Cedar using
+NARestraints 1.2.0. On Willow, those six failed with the older 1.1.3
+catalogue reader and passed with 1.2.0 under the same Python and numerical
+dependencies. On identical UY1 workbook and component bytes, 1.1.3 read N1
+as the glycosidic attachment in place of the declared C5. The later reader
+honours C5, which matches the C1′–C5 component bond. This reader change
+was present in NARestraints 1.1.4, before the native pair default. Exact
+versions, molecular inputs and the original refusal are indexed at
+`NASolve:branch-artifacts/cedar/2026-12-07-native-base-pairs/ordinary-optout/uy1-dependency/manifest.json`.
+
+Cytosine A17 N4 ··· guanine D6 O6 shortened from 3.42 to 3.29 to 3.02 Å.
+The saved recipe kept all three explicit pair distances and six adjoining
+angles. Fresh NARestraints generation on the three successive models would
+choose 10, 11 and 13 native pairs. Two fixed-coordinate Phenix preparations
+checked the regenerated 11-pair file. On the matching cycle-one model it
+gave A17–D6 three native distances and six angles. On the earlier, more
+open model it gave two distances and four angles while retaining the pair
+plane. On a separate copy Cedar refused a changed frozen pair file before
+another refinement round began.
+
+The archive with the ordinary runs, selection and independent readbacks is
+`NASolve:branch-artifacts/cedar/2026-12-07-native-base-pairs/ordinary-restart/manifest.json`.
+The matched opt-out adds a separate manual child with the exact cycle-one
+coordinates and the original chemistry. Its full run can be reassembled
+from that archive and
+`NASolve:branch-artifacts/cedar/2026-12-07-native-base-pairs/ordinary-optout/manifest.json`.
+The three returned mmCIFs and the common-frame figure are linked from
+`ScienceCheckouts:Rowan/2026-12-07_native-base-pairs/pair-optout/index.html`.
+A fresh Cedar installation fetched the published NARestraints 1.2.0 source
+and regenerated both six-site pair files byte for byte. The installed Doctor
+command reproduced all 2,261 intraresidue bond and angle comparisons. With
+the topology extra it also reproduced all 42 sugar-pucker readings on each
+model. The commands and input checksums are in
+`NASolve:branch-artifacts/cedar/2026-12-07-native-base-pairs/geometry-weight/installed-client/manifest.json`.
+The continuation instructions are in the [NARestraints Phenix guide](https://github.com/vecchioni-lab/NARestraints/blob/main/docs/phenix-base-pairs.md).
+
+The prior OneDep repairs started from placed, already modified coordinates. Birch separately tested a 5LNA search from the drawing, mutation card and ideal duplexes, including ordinary MR. [Design-first benchmark](https://github.com/vecchioni-lab/NASolve/blob/birch/docs/campaign-model-roadmap.md#design-first-triangle-search-bodies-and-the-locked-3t17-control).
 
 ### Q12 — Resolve catalogue mappings and maintain support coverage
 
@@ -1657,6 +2105,26 @@ record and run equivalent aliases once. Conflicting entries keep their separate 
   refinement behavior on a control scaffold; its diffraction data cannot establish that the
   experimental crystal contained the substitution. Retain compact per-row evidence and
   representative exceptions using the existing receipt and replay machinery.
+
+**C666 isolated coverage checkpoint:** first fifty: 44 qualified dictionary
+routes, five review cases and PDU held. DB → IGU and existing 1WA → DP / 1W5 → DZ
+routes remain explicit. The second fifty are now accounted for across recorded
+checkpoints: 34 qualified, 16 review. Literal backtick atom-name transport
+qualifies 31M in two native reads; its old failed attempt stays unchanged.
+This is isolated coverage, not the construction/refinement census above. Keep
+pairing-role questions distinct from dictionary representation. No third cohort.
+[Current problem list and acceptance](cif-catalogue-gauntlet.md#open-problem-list).
+The later C666 local DU control completed five cycles with just A8/A9/A10
+mobile. One host-median B initialization cleared four ring-bond findings while
+retaining the unchanged numerical dictionary, three sugar hands and both links.
+Fresh ordinary construction now applies the bounded correction to the new base
+while preserving exact scaffold B. Fourteen of the fixed twenty plus DU completed
+five local cycles; six use a wider diagnostic placement and retain ordinary
+refusals. Active restraints and source hand survive, but UFT's ring target and
+ATL/TLN's locked-ring comparison definitions need distinct review. Five completed
+cases have no exact comparison entry. Six unrun cases remain assigned to Q06,
+Q07 or Q13; no cohort denominator changes. Keep actual OneDep validation separate.
+[Automatic B, fixed-panel accounting and next acceptance](cif-catalogue-gauntlet.md#automatic-starting-b-and-the-original-twenty-member-local-panel).
 
 ### Q13 — Close chemical-state and attachment-policy gaps
 
@@ -1791,6 +2259,33 @@ never let a whitelist waive unrelated chemistry checks. Ask for scientific inten
 only after available evidence and proven usable fallbacks cannot settle it.
 
 ### Q14 — Recover missing challenges and calibrate scientific findings
+
+**Explicit follow-through: chemistry-family numerical references (C666 audit,
+9 December).** Extend C332/C333's existing source-aware discovery and repair
+route, rather than add residue-code exceptions or another executor. First qualify
+uracil-base targets across changed sugars using full typed ring/substituent,
+H/charge/tautomer and attachment correspondence. Separately select appropriate
+locked/bridged-sugar comparison references; a mismatched validation target must
+not trigger an unqualified coordinate/dictionary correction. Keep target widths
+and provenance explicit, and unsupported or competing references in review.
+
+Acceptance: renamed-code/atom positive controls; changed chemistry/bridge negative
+controls; valid unusual geometry left alone; bounded native three-residue/five-cycle
+checks; source/active/reference values shown separately. Reuse Q03/Q04 for repair,
+Q06 for returned geometry, Q11 for locked-sugar transfer, Q12 for fixed-cohort
+accounting and Q13 for chemical state. Automatic numerical ring transfer and general
+prospective deposition reference assignment are still open; existing C333 delivery
+is already implemented for its narrow bond family. [Audit, existing evidence and
+scope](cif-catalogue-gauntlet.md#automatic-starting-b-and-the-original-twenty-member-local-panel).
+
+**C666 — 9 December source-restraint repair/cohort checkpoint:** first fifty:
+44 qualified / five review / PDU held. Second fifty: 34 qualified / 16 review,
+with all 37 previously unrun entries completed. The latest atom-name repair
+preserves the source label and all native chemistry checks; two 31M native reads
+and 212 focused tests pass. PDU stays Q06. The six earlier linked construction
+observations remain six. No new refinement, OneDep, full-library or third-cohort
+run. Use the retained exception receipts to choose a family repair rather than
+repeating the completed panels. [Methods and acceptance](cif-catalogue-gauntlet.md).
 
 The first archive pilot covered 57 modified sites in six entries from five
 studies. The chemistry-only screen nominated two sites. Both exact measurements

@@ -1,4 +1,4 @@
-# NASolve development handoff — Willow / Pine
+# NASolve development handoff
 
 Updated **11 December 2026**. Linden coordinates and owns Willow/Pine end
 construction; Rowan owns the complete-force receiver and diffraction bridge;
@@ -166,6 +166,16 @@ fixed-glycosidic-axis reach limit remain evidence, not candidates to repeat.
    `NASolve:branch-artifacts/Alder/geotest-queue.json`.
 
 ## Software and retained scientific evidence
+
+The released main commit is `f174027a9637ea9376a624841af8771472ca496c`.
+Birch's maintained [search/template guide](pre-mr-models.md) covers drawing,
+measured-donor and physical-strand workflows. Cedar's [completion queue](cif-doctor-completion-queue.md#pipeline-position)
+retains the source-preserving chemistry and whole-crystal continuation limits:
+QiC's C38/S6G raw sugar restraints remain quarantined; isolated and linked
+source-preserving delivery does not qualify its missing crystal continuations.
+Alder's [metal scope](metal-restraint-builder.md) remains separate. Preserve the
+combined worker-source policies, replacement-base B initialization and explicit
+secondary-site exclusions when integrating the next receiver.
 
 Stable preparation release candidate `94625036e12432ab98c14e2316a9f9d0625b4376`
 passed 15,786 tests, 330 subtests, 18 skips, with installed/relocation gates.

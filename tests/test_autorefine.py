@@ -325,6 +325,23 @@ class AutoRefineTests(unittest.TestCase):
                     self.assertNotIn('name = "FreeR_flag"', arrays[1])
                     self.assertNotIn(f'name = "{labels}"', arrays[1])
 
+    def test_compare_start_without_searching_weights(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            run = make_refine_run(root)
+            result = execute_autorefine(
+                run, make_refine(root), make_mtz_dump(root),
+                phenix_version="2.2.1-6174", environment={"PATH": "/usr/bin:/bin"},
+                macro_cycles=1, optimize_weights=False, auto_select_success=False,
+            )
+            params = (result.round_directory / "autorefine.params").read_text()
+            self.assertIn("optimize_xyz_weight = False", params)
+            self.assertIn("optimize_adp_weight = False", params)
+            payload = json.loads(result.report_path.read_bytes())
+            self.assertFalse(payload["refinement"]["weights"]["optimize_xyz"])
+            self.assertFalse(payload["refinement"]["weights"]["optimize_adp"])
+            self.assertFalse(payload["selected_as_current"])
+
     def test_geometry_conservative_recipe_reduces_xray_weight_scale(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

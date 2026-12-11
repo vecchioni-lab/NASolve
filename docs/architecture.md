@@ -1361,6 +1361,28 @@ Full linked ReadySet reproduction, mapped-SMILES graphs, native stereo and
 scientific qualification remain open. All production/default resource and curated-ligand
 precedence rules remain fixed.
 
+C666 extends this source-bound qualification without changing the declared
+molecule. A separate hydroxyl-ribose permission pins both installed RNA pucker
+tables and requires independent default/literal reads from both seeds; it does
+not reuse the methyl-ether permission or relabel historical single-table receipts.
+A separately versioned neutral C4S thiophene rule recognizes only a complete
+source-declared ring with unchanged divalent sulfur, H, charge and single-bridge
+substituents. Existing source selection dispatches that family. The developer
+catalogue screen can separately select reviewed prepared identities, preserving
+both catalogue and prepared codes; its default remains literal source selection.
+Isolated results never confer linked-site or diffraction acceptance. See the
+[C666 method and current coverage](cif-catalogue-gauntlet.md).
+Qualification preflight serializes both coordinate seeds, verifies pinned table
+bytes and rechecks source bytes before creating an output. A rejected input
+therefore creates no new qualification owner or native job. Historical partial
+attempts keep their original ownership status; preflight is not atom renaming,
+chemical qualification or permission to retry unknown work.
+Control serialization also preserves a literal backtick inside the bounded
+four-column atom-name field. It is not converted to a prime or another atom
+name. Exact native atom identity and the existing numerical/chemical checks
+remain mandatory. Previously accepted control bytes are unchanged; controls
+containing backticks require the updated reader.
+
 Explicit source-preserving generation shares the campaign live-process runner
 for its help/build invocations (C156). Immutable per-phase UUID/job, owned-process
 and verified-stop records distinguish retained partial work from known inactivity;
@@ -2339,10 +2361,7 @@ stage or policy. Likewise, interactive CLI transitions
 (inspection, yes/no confirmation, continuation from review, Doctor inspection
 and checkpoint selection) must map to equivalent backend actions in the GUI.
 
-Model generation is not part of NASolve's runtime contract. A separate optional
-NAPrep package may manage design/data records and externally generated model
-candidates (including AlphaFold outputs), but NASolve consumes only the frozen
-handoff and then owns the downstream crystallographic/campaign decision tree.
+NAPrep owns prediction-provider requests and verified returned structures. NASolve accepts frozen handoffs and also has an optional PreMR setup for local crystallographic search-model construction. Its first constructor makes independent canonical duplexes from a reviewed strand register. The Phaser search uses the complete ASU composition. Whole-model standard-frame AutoMR and campaign selection retain their existing gates. [Pre-MR setup](pre-mr-models.md).
 
 ## Next development priorities
 

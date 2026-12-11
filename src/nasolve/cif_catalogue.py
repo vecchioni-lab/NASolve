@@ -70,7 +70,7 @@ def _workbook_records(path):
     return records, locations
 
 
-def _source(root, code, *, sulfur_phosphates=False):
+def _source(root, code, *, sulfur_phosphates=False, oxygen_phosphates=False):
     if not re.fullmatch(r"[A-Z0-9]{1,5}", code):
         return {"status": "INVALID_CODE", "graph_status": "NOT_ASSESSED"}, None
     relative = f"{code[0].lower()}/data_{code}.cif"
@@ -137,10 +137,14 @@ def _source(root, code, *, sulfur_phosphates=False):
         centers = [p for p in sorted(atoms) if atoms[p]["element"] == "P"
                    and any(atoms[n]["element"] == "S" for n in neighbors[p])]
         result["declarations"]["sulfur_phosphates"] = source_sulfur_phosphates(values, centers)
+    if oxygen_phosphates:
+        from .cif_oxygen_phosphate import source_oxygen_phosphates
+        centers = [p["atom_id"] for p in result["declarations"]["phosphorus_atoms"]]
+        result["declarations"]["oxygen_phosphates"] = source_oxygen_phosphates(values, centers)
     return result, (atoms, neighbors)
 
 
-def audit_catalogue(workbook, ccd_root, *, sulfur_phosphates=False):
+def audit_catalogue(workbook, ccd_root, *, sulfur_phosphates=False, oxygen_phosphates=False):
     """Census every loader record and exact code; write nothing and call no SDK.
 
     Both anchors must be supplied explicitly on every invocation. The output is
@@ -179,7 +183,7 @@ def audit_catalogue(workbook, ccd_root, *, sulfur_phosphates=False):
                 for field in sorted(set().union(*(sig[section] for sig in signatures)))
                 if len({json.dumps(sig[section].get(field), sort_keys=True) for sig in signatures}) > 1
             ]
-        source, graph = _source(root, code, sulfur_phosphates=sulfur_phosphates)
+        source, graph = _source(root, code, sulfur_phosphates=sulfur_phosphates, oxygen_phosphates=oxygen_phosphates)
         row["source"] = source
         row["mapped_roles"] = {"status": "NOT_ASSESSED"}
         if selected is not None and graph is not None:
@@ -244,6 +248,9 @@ def audit_catalogue(workbook, ccd_root, *, sulfur_phosphates=False):
             **({"sulfur_phosphate_centers": count(center["status"] for item in components
                 for center in item["source"].get("declarations", {}).get("sulfur_phosphates", []))}
                if sulfur_phosphates else {}),
+            **({"oxygen_phosphate_centers": count(center["status"] for item in components
+                for center in item["source"].get("declarations", {}).get("oxygen_phosphates", []))}
+               if oxygen_phosphates else {}),
             "records_by_sheet": count(loc["sheet"] for loc in locations),
             "sugar_labels": labels("Sugar Type"), "phosphate_labels": labels("Phosphate"),
             "record_resolution": count(c["record_resolution"] for c in components),

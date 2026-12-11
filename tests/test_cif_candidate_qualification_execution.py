@@ -174,13 +174,13 @@ def test_invalid_limits_fail_without_output(case,options):
 @pytest.mark.parametrize('boundary',['preflight','preparation','first_native','second_native','derivation','publication'])
 def test_one_allowance_withholds_late_work(case,monkeypatch,boundary):
     m,args,calls,native=case;clock=[0.];monkeypatch.setattr(m,'monotonic',lambda:clock[0])
-    verify=m.verify_current_consumer;build=m.write_component_control_model;capture=m.inspect_native_bundle;derive=m._derive;inv=m._inventory
+    verify=m.verify_current_consumer;build=m.component_control_model_bytes;capture=m.inspect_native_bundle;derive=m._derive;inv=m._inventory
     if boundary=='preflight':
         def check(*a):clock[0]=21.;return True
         monkeypatch.setattr(m,'verify_current_consumer',check)
     elif boundary=='preparation':
         def model(*a):result=build(*a);clock[0]=21.;return result
-        monkeypatch.setattr(m,'write_component_control_model',model)
+        monkeypatch.setattr(m,'component_control_model_bytes',model)
     elif boundary in {'first_native','second_native'}:
         def run(*a,**k):
             result=capture(*a,**k)
@@ -196,7 +196,7 @@ def test_one_allowance_withholds_late_work(case,monkeypatch,boundary):
     with pytest.raises(m.CandidateQualificationBudgetExceeded):m.execute_candidate_qualification(*args,total_timeout_seconds=20)
     assert not (args[-1]/m.REPORT).exists()
     assert len(calls)=={'preflight':0,'preparation':0,'first_native':1,'second_native':2,'derivation':2,'publication':2}[boundary]
-    if boundary=='preflight':assert not args[-1].exists()
+    if boundary in {'preflight','preparation'}:assert not args[-1].exists()
     else:
         from nasolve.cif_candidate_qualification import inspect_candidate_qualification_processes
         assert inspect_candidate_qualification_processes(args[-1])['state']=='STOPPED'
@@ -423,3 +423,42 @@ def test_failed_native_seed_is_not_misreported_as_lost_ownership(case, monkeypat
     for row in state['phases'].values():
         assert row['state'] == 'STOPPED'
         assert (args[-1]/row['job']['cwd']['path']/'native_receipt.json').is_file()
+
+
+@pytest.mark.parametrize("bad_seed", ["source", "candidate"])
+def test_unrepresentable_seed_refuses_before_creating_qualification_owner(case,monkeypatch,bad_seed):
+    from nasolve import cif_triple_bond_audit as control
+    m,args,calls,native=case
+    original=control.component_control_model_bytes
+    def checked(path,code):
+        if Path(path).parent.name==bad_seed:
+            raise ValueError('Unrepresentable isolated control atom')
+        return original(path,code)
+    monkeypatch.setattr(control,'component_control_model_bytes',checked)
+    monkeypatch.setattr(m,'component_control_model_bytes',checked)
+    with pytest.raises(ValueError,match='Unrepresentable isolated control atom'):
+        m.execute_candidate_qualification(*args)
+    assert not calls
+    assert not args[-1].exists(), 'Input rejection must not leave an ownerless qualification directory'
+
+
+def test_changed_literal_table_refuses_before_creating_output(case):
+    m,args,calls,native=case
+    table=args[-2].root/'table.cif';table.write_bytes(b'changed table')
+    pin=dict(anchor='phenix_installation',path='lib/python/site-packages/chem_data/geostd/rna_dna/mod_rna2p.cif',size=14,sha256='a'*64)
+    with pytest.raises(ValueError):
+        m.execute_candidate_qualification(*args,_literal_rna_basis='b'*64,_literal_rna_table=(table,pin))
+    assert not calls and not args[-1].exists()
+
+
+def test_source_change_during_model_preflight_refuses_without_output(case,monkeypatch):
+    m,args,calls,native=case;build=m.component_control_model_bytes
+    def change(path,code):
+        result=build(path,code)
+        if Path(path)==args[1]:
+            args[0].write_bytes(args[0].read_bytes()+b'\n# changed during preflight\n')
+        return result
+    monkeypatch.setattr(m,'component_control_model_bytes',change)
+    with pytest.raises(ValueError,match='inputs changed during preflight'):
+        m.execute_candidate_qualification(*args)
+    assert not calls and not args[-1].exists()

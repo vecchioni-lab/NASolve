@@ -648,7 +648,7 @@ def select_checkpoint(run_directory: Path, checkpoint: str) -> CheckpointRecord:
     item = resolve_checkpoint(registry, checkpoint)
     if item.get("usable") is not True or item.get("status") not in REUSABLE_STATUSES:
         raise CheckpointError(f"Checkpoint {item.get('id')} is not reusable")
-    _ref_path(item.get("model"), "model", run)
+    _starting_model_path(item, run)
     registry["current"] = item["id"]
     save_registry(run, registry)
     return checkpoint_record(item, run)
@@ -663,6 +663,48 @@ def _valid_bookmark(name: str) -> str:
             "Checkpoint name may contain letters, numbers, spaces, '.', '_' and '-'"
         )
     return normalized
+
+
+def _manual_pdb_bytes(path: Path, reference=None) -> bytes:
+    """Verify the file that the ordinary, fixed-column checkpoint readers consume."""
+    from .phosphate import _atoms
+
+    data = path.read_bytes()
+    expected = reference.get("sha256") if isinstance(reference, Mapping) else None
+    if isinstance(expected, str) and hashlib.sha256(data).hexdigest() != expected.casefold():
+        raise CheckpointError(f"Checkpoint model changed after it was frozen: {path}")
+    try:
+        lines = data.decode("utf-8").splitlines()
+    except UnicodeDecodeError as exc:
+        raise CheckpointError("Manual model must contain fixed-column PDB coordinates") from exc
+    first = next((line.strip() for line in lines if line.strip() and not line.lstrip().startswith("#")), "")
+    if first.lstrip("\ufeff").casefold().startswith("data_"):
+        raise CheckpointError(
+            "The ordinary manual checkpoint requires PDB coordinates. The supplied file is CIF. "
+            "Keep coordinate mmCIF with long residue IDs and its restraint dictionaries separately."
+        )
+    atoms = _atoms(lines)
+    if not atoms:
+        raise CheckpointError("Manual model contains no PDB ATOM or HETATM coordinate records")
+    for atom in atoms:
+        if len(atom.line) < 54 or not atom.name or not atom.resid or not atom.line[17:20].strip():
+            raise CheckpointError(f"Incomplete PDB atom record on line {atom.index + 1}")
+        try:
+            # Use the same fixed columns and finite-coordinate check as the phosphate audit.
+            _ = atom.xyz
+        except PhosphateError as exc:
+            raise CheckpointError(f"Invalid PDB coordinates on line {atom.index + 1}: {exc}") from exc
+    return data
+
+
+def _starting_model_path(item: Mapping[str, object], run: Path | None) -> Path:
+    """Keep old history readable and verify a saved manual model before reuse."""
+    reference = item.get("model")
+    manual = item.get("kind") == "manual"
+    path = _ref_path(reference, "model", run, verify_checksum=not manual)
+    if manual:
+        _manual_pdb_bytes(path, reference)
+    return path
 
 
 def add_checkpoint(
@@ -692,6 +734,7 @@ def add_checkpoint(
     source_model = model.expanduser().resolve()
     if not source_model.is_file():
         raise CheckpointError(f"Manual checkpoint model does not exist: {source_model}")
+    model_data = _manual_pdb_bytes(source_model)
     try:
         _, frozen_report = _run_and_report(run)
         model_audit = validate_model_phosphate_policy(source_model, frozen_report, run=run)
@@ -704,7 +747,6 @@ def add_checkpoint(
             raise CheckpointError(
                 f"Manual checkpoint reflections do not exist: {source_reflections}"
             )
-    model_data = source_model.read_bytes()
     if hashlib.sha256(model_data).hexdigest() != model_audit["input_sha256"]:
         raise CheckpointError("Manual model changed during phosphate validation or import")
     checkpoint_id = next_checkpoint_id(registry, "manual")
@@ -764,7 +806,7 @@ def _inherited_paths(
     verify_phase_checksum: bool,
 ) -> dict[str, object]:
     run = run_directory.expanduser().resolve() if run_directory is not None else None
-    model = _ref_path(item.get("model"), "model", run)
+    model = _starting_model_path(item, run)
     observations = _ref_path(item.get("observations"), "observations", run)
     phase = _ref_path(
         item.get("phases"),

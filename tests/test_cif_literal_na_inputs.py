@@ -333,6 +333,52 @@ def test_source_literal_mode_replays_after_originals_disappear(tmp_path):
     assert inventory(moved)==before
 
 
+@pytest.mark.parametrize("overlay_first", [True, False])
+def test_edits_only_file_preserves_separately_declared_scaffold(tmp_path, overlay_first):
+    from nasolve.cif_literal_na_inputs import prepare_source_literal_na_inputs, read_literal_na_inputs
+
+    model, original, _, sources = source_literal_case(tmp_path)
+    original_text = original.read_text()
+    split = original_text.index("refinement {\n geometry_restraints.edits {")
+    scaffold = tmp_path / "scaffold.eff"
+    scaffold.write_text(original_text[:split])
+    edits = original_text[split:]
+    overlay = tmp_path / "pair-edits.eff"
+    overlay.write_text(
+        "refinement {\n pdb_interpretation {\n secondary_structure {\n"
+        " nucleic_acid {\n enabled = False\n }\n enabled = True\n }\n }\n}\n" + edits
+    )
+    files = [overlay, scaffold] if overlay_first else [scaffold, overlay]
+    reference = prepare_source_literal_na_inputs(model, [original], sources, tmp_path / "reference")
+    destination = tmp_path / "with-overlay"
+    result = prepare_source_literal_na_inputs(model, files, sources, destination)
+
+    assert result["compilation"]["compiled_requests"] == reference["compilation"]["compiled_requests"]
+    assert result["restraint_context"]["requests"] == reference["restraint_context"]["requests"]
+    retained = result["compilation"]["retained_phils"][files.index(overlay)]
+    assert (destination / "compiled" / retained).read_text().endswith(edits)
+    for source, ref in zip(files, result["original_phils"], strict=True):
+        assert (destination / ref["path"]).read_bytes() == source.read_bytes()
+    assert read_literal_na_inputs(destination) == result
+
+
+@pytest.mark.parametrize("fields", [
+    "enabled = True",
+    "enabled = False\n hbond_distance_cutoff = 4.0",
+    "enabled = False\n base_pair {\n base1 = chain Z and resid 1\n"
+    " base2 = chain Z and resid 2\n saenger_class = 20\n }",
+])
+def test_edits_only_exception_refuses_other_secondary_structure_settings(tmp_path, fields):
+    from nasolve.cif_na_policy import _literal_declarations
+
+    _, scaffold, _, _ = source_literal_case(tmp_path)
+    overlay = tmp_path / "controls.eff"
+    overlay.write_text("refinement {\n pdb_interpretation {\n secondary_structure {\n"
+                       " nucleic_acid {\n " + fields + "\n }\n }\n }\n}\n")
+    with pytest.raises(ValueError, match="Unsupported secondary-structure scope"):
+        _literal_declarations([overlay, scaffold])
+
+
 @pytest.mark.parametrize('defect',['missing_source','extra_source','element','role','modifier','recipe','scope'])
 def test_source_literal_mode_refuses_unbound_roles_and_intent_before_writing(tmp_path,defect):
     from nasolve.cif_literal_na_inputs import prepare_source_literal_na_inputs

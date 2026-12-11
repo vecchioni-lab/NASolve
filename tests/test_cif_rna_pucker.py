@@ -310,7 +310,7 @@ def test_only_legacy_pairs_fall_back_to_the_selected_installation(tmp_path,monke
 
 
 @pytest.mark.parametrize("defect",["none","foreign-table","other-consumer","missing-seed","same-native","other-source","different-default","wrong-site-control"])
-@pytest.mark.parametrize("by_seed", [False, True])
+@pytest.mark.parametrize("by_seed", [False, True, "hydroxyl"])
 def test_stored_rna_proof_requires_two_independent_reads_in_each_condition(defect, by_seed):
     from hashlib import sha256
     from nasolve.cif_dictionary_store import _digest
@@ -337,6 +337,8 @@ def test_stored_rna_proof_requires_two_independent_reads_in_each_condition(defec
     args=dict(code="XYZ",source_sha256=h("source"),candidate_sha256=h("candidate"),consumer=consumer,table=pin)
     if by_seed:
         from nasolve.cif_rna_pucker import ETHER_PUCKER_PERMISSION, ETHER_PAIRED_USABILITY, OBSERVED_POLICY_ID
+        if by_seed == "hydroxyl":
+            from nasolve.cif_rna_pucker import HYDROXYL_PUCKER_PERMISSION as ETHER_PUCKER_PERMISSION, HYDROXYL_PAIRED_USABILITY as ETHER_PAIRED_USABILITY
         pins={"rna2p":pin, "rna3p":dict(pin,sha256=h("three"),path=pin["path"].replace("2p","3p"))}
         args["table"]={"policy_id":ETHER_PUCKER_PERMISSION,"tables":pins}
         counts=review.pop("matched_rows")
@@ -541,3 +543,38 @@ def test_linked_pucker_checks_definition_and_active_forces_separately(tmp_path,d
     active=_heavy_proxy_checks(native,projection,"ZZZ",site,minimum_plane_atoms=4,projected_values=values)
     assert all(active.values()) is (defect in {"none","force-only"})
     assert active["exact-heavy-planes"] is (defect!="ring-force")
+
+
+def test_observed_hydroxyl_permission_preserves_old_recipes_and_chemical_scope(tmp_path):
+    from nasolve import cif_rna_pucker as p
+    from nasolve.cif_dictionary_store import _current_qualification, same_qualification_permissions
+    from nasolve.cif_stereochemistry_audit import _values
+    from tests.test_cif_phenix_configuration import sdk_at
+    from tests.test_postmr_ribose_transport import local_component
+    from pathlib import Path
+    sdk, library = sdk_at(tmp_path/'sdk')
+    for modifier in ('rna2p', 'rna3p'):
+        table=library/'chem_data/geostd/rna_dna'/('mod_'+modifier+'.cif')
+        table.parent.mkdir(parents=True, exist_ok=True);table.write_text('data_mod_'+modifier+'\n')
+    tables=p.available_hydroxyl_tables(sdk.root);permission=p.pucker_reference_permission(tables)
+    ether=p.pucker_reference_permission(p.available_methyl_ether_tables(sdk.root))
+    old=permission['tables']['rna2p'];reaction={'contexts':[]}
+    assert permission['policy_id']==p.HYDROXYL_PUCKER_PERMISSION
+    assert p.select_reaction_pucker(reaction,sdk.root)['rna_pucker_table']==tables
+    assert p.select_reaction_pucker({'rna_pucker_table':tables},sdk.root,retained_recipe={'rna_pucker_table':permission})['rna_pucker_table']==tables
+    assert p.select_reaction_pucker(reaction,sdk.root,retained_recipe={'rna_pucker_table':permission})['rna_pucker_table']==tables
+    assert p.select_reaction_pucker(reaction,sdk.root,retained_recipe={'rna_pucker_table':old})['rna_pucker_table']['pin']==old
+    assert p.select_reaction_pucker(reaction,sdk.root,retained_recipe={})==reaction
+    assert p.require_pucker_source(_values(local_component(tmp_path),'RXG'),permission) is None
+    methyl=_values(Path(__file__).parent/'fixtures/public_ccd/UY1.cif','UY1')
+    with pytest.raises(ValueError):p.require_pucker_source(methyl,permission)
+    assert p.require_pucker_source(methyl,ether)
+    from nasolve.cif_purine_representation import POLICY_ID as representation
+    recipe={'bond_representation_policy':representation, 'rna_pucker_table':permission}
+    assert _current_qualification(recipe,p.HYDROXYL_PAIRED_USABILITY)
+    assert not _current_qualification(recipe,p.ETHER_PAIRED_USABILITY)
+    assert not same_qualification_permissions(recipe,dict(recipe,rna_pucker_table=old))
+    assert not same_qualification_permissions(recipe,dict(recipe,rna_pucker_table=ether))
+    forged=dict(permission,policy_id='unknown')
+    with pytest.raises(ValueError):p.permitted_pucker_tables(forged)
+    with pytest.raises(ValueError):p.permitted_pucker_tables(dict(permission,tables={'rna2p':old}))

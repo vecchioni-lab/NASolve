@@ -148,7 +148,14 @@ def _literal_declarations(phils):
             if set(n['fields'])-{'enabled'} or n['fields'].get('enabled','True')!='True':raise ValueError('Unsupported SS control')
             ranges.append((n['start'],n['end']))
             for na in n['children']:
-                if _path(na)!=SS+'.nucleic_acid' or na['fields']:raise ValueError('Unsupported secondary-structure scope')
+                if _path(na) != SS + '.nucleic_acid':
+                    raise ValueError('Unsupported secondary-structure scope')
+                if na['fields']:
+                    # An edits-only NARestraints file disables automatic pairing.
+                    # Other input files can still declare the scaffold explicitly.
+                    if na['fields'] == {'enabled': 'False'} and not na['children']:
+                        continue
+                    raise ValueError('Unsupported secondary-structure scope')
                 for declaration in na['children']:
                     kind=_path(declaration).removeprefix(SS+'.nucleic_acid.')
                     allowed={'base1','base2'}|({'saenger_class'} if kind=='base_pair' else set())

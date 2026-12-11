@@ -170,6 +170,13 @@ successful refinement. Preserve interrupted work and use the saved attempt's
 [continuation/publication commands](docs/cif-doctor.md#ordinary-postmr-with-checked-preparation-c224);
 do not rerun construction over a partial PostMR directory.
 
+For internal locked sugars on the mutation card, give each site with
+`--locked-sugar-site CHAIN:NUMBER` in construction order. A card can also
+carry one C-linked sugar through local fitting with
+`--dictionary-input-policy source-preserving-v2`. The chemistry guide shows
+how to select a reviewed component dictionary when the installed one marks
+the wrong phosphate oxygen for removal. [Mixed-sugar preparation](docs/cif-doctor.md#source-preserving-dictionary-input-in-ordinary-commands-c276).
+
 If PostMR reports an anomalous heavy-atom candidate, run the conditional
 MR-SAD layer:
 
@@ -1141,7 +1148,10 @@ phase, dictionary, and restraint references. Successful compatible results
 become current automatically. `nasolve checkpoints add` can assign a bookmark
 to the current node or import a manual Coot model as a review child;
 `checkpoints use` selects a reusable branch deliberately. The model advances
-between rounds, but map-coefficient/refinement MTZ outputs can never replace
+between rounds. The manual-model slot reads fixed-column PDB coordinates and
+checks every atom position. Keep a coordinate mmCIF with a long component ID
+and its separate numerical dictionaries for the mixed-chemistry workflow.
+Map-coefficient/refinement MTZ outputs can never replace
 the authoritative STARANISO observations or regenerate the Free-R set.
 
 For deposition, take both CIFs from the reviewed round. The [OneDep preparation guide](docs/pdb-deposition.md)
@@ -1354,6 +1364,8 @@ for interruption handling, explicit retries and live-test commands, and
 [campaign planning](docs/campaign-planning.md) for preset and input integrity.
 
 ## Project presets and model providers
+
+PreMR can prepare and run numbered Phaser searches from a returned AlphaFold model, a measured neighbour trimmed and resequenced to the target, an explicit PDB, or independent duplexes. The composition comes from the physical target strands even when only one arm is searched. PreMR can exclude the original Free R set, report where each labelled input duplex sits, and carry a chosen whole-model rank into PostMR and AutoRefine with its original test flags. For a design with three identical arms, a chosen finite threefold placement can also be exported for inspection as the physical strands, with a record of each crossover and real end. When a crossover moves to the next duplex site, trace the physical strands and rebuild the affected bases with the core `nasolve premr stitch-register` and `stitch-model` commands. [Resequence a junction](docs/pre-mr-models.md#resequence-a-moved-crossover) · [Choose a PreMR model](docs/pre-mr-models.md) · [Search a protected slice and trace its crystal junctions](docs/pre-mr-models.md#use-a-duplex-or-a-protected-crossover-slice-in-ordinary-automr) · [Export a finite repeat](docs/pre-mr-models.md#inspect-one-placed-repeat-as-a-physical-molecule).
 
 The versioned `5w6w` planning preset describes the standard W workflow.
 Prepared nonstandard members explicitly override the W AutoMR layer while using

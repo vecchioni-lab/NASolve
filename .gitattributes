@@ -12,3 +12,5 @@
 /tests/fixtures/public_ccd/G.cif -text whitespace=-blank-at-eol
 /tests/fixtures/public_ccd/2MG.cif -text whitespace=-blank-at-eol
 /tests/fixtures/public_ccd/UY1.cif -text whitespace=-blank-at-eol
+/tests/fixtures/public_ccd/URX.cif -text whitespace=-blank-at-eol
+/tests/fixtures/public_ccd/UVX.cif -text whitespace=-blank-at-eol

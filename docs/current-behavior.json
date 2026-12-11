@@ -3,6 +3,34 @@
   "schema_version": 1,
   "nasolve_version": "0.2.0",
   "usage": "Commands are argument lists. Replace uppercase input names with your own paths or identifiers. Guide paths are relative to the repository root.",
+  "planned_controls": {
+    "double_crossover_from_drawing": {
+      "state": "planned",
+      "plan": "docs/campaign-model-roadmap.md#a-double-crossover-search-model-from-a-drawing",
+      "motif_choices": ["DX", "DXL"],
+      "first_control": "Asymmetric DXL, Figure 1a,d on page 3, doi:10.1002/adom.71863",
+      "input": "Two physical 16-nt strands, two 6-bp segments, 2-nt sticky ends and declared D- or L-DNA",
+      "readouts": ["strand routing and physical ends", "crossover phosphodiesters and stacking", "sugar handedness", "placement and refinement on matching diffraction data"]
+    },
+    "design_driven_triangle_slicing": {
+      "state": "repeat_and_finite_molecule_export_implemented_locked_refinements_observed",
+      "plan": "docs/campaign-model-roadmap.md#design-first-triangle-search-bodies-and-the-locked-3t17-control",
+      "source": "Design strands, pair register, physical ends and modification card before crystal setting",
+      "checked": ["Seven-strand threefold design and physical-centre site map", "Explicit one-repeat ASU composition and work-only Phaser search", "One finite generator for every crossover and adjoining phosphate angles", "Template neighbors that cross physical strands or the single nick"],
+      "experimental_observation": "Nine locks in the drawing-built 3LNA model survived one matched working-data refinement. The frozen drawing-assigned AlphaFold arm transferred to separate 5LNA work data. All fifteen locks and six crossover phosphates survived refinement. The 5LNA candidate is 1.20 Å from the submitted structure over 186 sugars; its original Free R is 0.2822 and the matched canonical model scores 0.2706. Earlier straight-arm controls left open crossovers at every written rank.",
+      "drawing_only_5lna": {
+        "search": "A canonical crossover slice built from the paper drawing placed in ordinary AutoMR. Both symmetry phosphodiesters passed into an ordinary canonical review checkpoint.",
+        "matched_three_cycles": {"canonical": {"rwork": 0.3731, "rfree": 0.3412}, "five_locks_native_mmcif": {"rwork": 0.3856, "rfree": 0.3577}},
+        "scope": "2,255 original working and 120 test reflections. The direct mixed mmCIF return retained 20 monitored cage configurations per ASU. Mean omit density supports the nucleotide positions at 4.91 Å. Two intended base contacts remain shorter than 2.2 Å.",
+        "guide": "docs/pre-mr-models.md#what-reaches-ordinary-refinement-and-how-well-do-the-locks-fit"
+      },
+      "next": "Qualify ordinary mixed-model intake of the long locked component ID and resolve local pair and sugar geometry on the observed data. Cedar Q11 owns the separate unmodified-coordinate-start control.",
+      "controls": ["2T7 / 8D93 equivalent centre-nick registers", "9Y3B distinct end interfaces", "3T17 paper drawing and mutation card through ideal duplex fragments to refined 3LNA, then 5LNA"],
+      "design_to_solution": {"owner": "NAPrep and NASolve PreMR", "start": "paper drawing, verified target sequences, mutation card and ideal duplexes", "placement": "MR using the original working reflections, with Pine slicing or assembly as needed", "finish": "refined locked structure assessed against local maps, target geometry and original withheld reflections", "deposited_target_coordinates": "final retrospective comparison only"},
+      "coordinate_start_control": {"owner": "Cedar Q11", "start": "unmodified 3T17 coordinates from 8SJR plus target sequence and mutation card", "finish": "locked-site construction and survival after refinement on the target data"},
+      "readouts": ["Physical site and chemistry mapping after expansion", "Original work and Free R set after placement", "Modified-site geometry after refinement"]
+    }
+  },
   "install": {
     "python": ">=3.10",
     "check_argv": ["nasolve", "check", "--offline"],
@@ -16,6 +44,156 @@
     "entry_points": ["nasolve", "nasolve-topostitch-inspect"]
   },
   "workflows": {
+    "pre_mr_predicted_parts": {
+      "mode": "preparation",
+      "availability": "Birch development branch",
+      "argv": ["nasolve", "premr", "parts", "--target-sequences", "TARGET.txt", "--layout", "LAYOUT.json", "--naprep-handoff", "PREDICTION_FOLDER", "--out", "predicted-parts"],
+      "result": "Assigns identical canonical DNA copies by the drawn pairing at fixed physical ends. Accepts a checked NAPrep handoff or --parent-pdb. Tied assignments require --strand-copy. Retains the coordinate parent and its source for verification after relocation.",
+      "guide": "docs/pre-mr-models.md#assign-predicted-strand-copies-from-the-drawing"
+    },
+    "pre_mr_paired_core": {
+      "mode": "preparation",
+      "availability": "Birch development branch",
+      "argv": ["nasolve", "premr", "prepare", "--parts", "PARTS", "--body", "BODY_ID", "--paired-core", "9", "25", "--work-mtz", "WORK.mtz", "--out", "core-trial"],
+      "result": "Scores only paired physical axis positions and their drawn partners. Preserves the whole parent, its chemical ends and the declared asymmetric-unit scattering mass. Use --asu-repeat in place of --body for a declared one-repeat ASU.",
+      "guide": "docs/pre-mr-models.md#search-just-the-paired-middle-of-a-duplex"
+    },
+    "pre_mr_projected_arm": {
+      "mode": "inspection",
+      "availability": "Birch development branch",
+      "argv": ["nasolve", "premr", "pose", "core-trial", "--run", "1", "--rank", "1", "--project-arm", "projected-arm.pdb", "--out", "core-placement.json"],
+      "result": "Applies the verified scored-core movement to the complete arm and remeasures the shared atoms. With --repeat-orbits the report traces the projected crossover phosphates in one common crystal frame.",
+      "guide": "docs/pre-mr-models.md#search-just-the-paired-middle-of-a-duplex"
+    },
+    "pre_mr_design_repeat": {
+      "mode": "preparation",
+      "availability": "Birch development branch",
+      "argv": ["nasolve", "premr", "repeat", "--parts", "PARTS", "--centre", "G", "--out", "design-repeat.json"],
+      "result": "Checks every physical nucleotide across three canonical duplex arms and selects a representative before reading diffraction data.",
+      "guide": "docs/pre-mr-models.md#choose-a-repeat-from-the-drawing"
+    },
+    "pre_mr_repeat_asu": {
+      "mode": "preparation",
+      "availability": "Birch development branch",
+      "argv": ["nasolve", "premr", "prepare", "--parts", "PARTS", "--asu-repeat", "design-repeat.json", "--observed-mtz", "OBSERVED.mtz", "--free-label", "FreeR_flag", "--test-flag-value", "0", "--out", "repeat-trial"],
+      "result": "Supplies one verified arm as the ASU scattering hypothesis in a setting compatible with a finite threefold molecule. The test flag shown is an example.",
+      "guide": "docs/pre-mr-models.md#choose-a-repeat-from-the-drawing"
+    },
+    "pre_mr_protected_slice": {
+      "mode": "construction",
+      "availability": "Birch development branch",
+      "argv": ["nasolve", "premr", "slice", "--parts", "PARTS", "--centre", "G", "--mutation-card", "physical.txt", "--out", "duplex"],
+      "result": "Writes one canonical AutoMR body and its complete correspondence to the three physical repeats. An optional crossover cut needs shared source coordinates and clear flanks and partners. A declared whole duplex can stay intact.",
+      "guide": "docs/pre-mr-models.md#use-a-duplex-or-a-protected-crossover-slice-in-ordinary-automr"
+    },
+    "capture_checkpoint_native": {
+      "mode": "inspection",
+      "availability": "Birch development branch",
+      "manual_model_input": "Ordinary manual checkpoint import, selection and reuse verify fixed-column PDB coordinates. Keep coordinate mmCIF with long component IDs and numerical dictionaries as separate inputs for a chemistry-aware path.",
+      "argv": ["nasolve", "checkpoints", "capture-native", "RUN", "--from", "CHECKPOINT", "--out", "native-reading", "--json"],
+      "result": "Reads the explicitly named checkpoint's inherited model and restraints with Phenix. capture.json binds the native receipt in its output directory. The run, selection and coordinates are preserved. Actual link-force validation belongs to the subsequent refinement.",
+      "guide": "docs/pre-mr-models.md#use-a-duplex-or-a-protected-crossover-slice-in-ordinary-automr"
+    },
+    "pre_mr_placed_junctions": {
+      "mode": "inspection",
+      "availability": "Birch development branch",
+      "argv": ["nasolve", "premr", "junctions", "--slice", "duplex", "--parts", "PARTS", "--mutation-card", "physical.txt", "--automr-run", "DATASET/AutoMR/run_001", "--work-mtz", "work.mtz", "--out", "images"],
+      "result": "Verifies the actual ordinary Phaser placement, work amplitudes and drawn strand register. mixed_template_adjacencies lists within-chain model steps that cross physical ends or other nonconsecutive positions in a copy. A chosen finite operator can produce Pine registrations for fully repeated measurable continuations. Native bond forces require separate qualification.",
+      "guide": "docs/pre-mr-models.md#use-a-duplex-or-a-protected-crossover-slice-in-ordinary-automr"
+    },
+
+    "pre_mr_repeat_crossings": {
+      "mode": "inspection",
+      "availability": "Birch development branch",
+      "argv": ["nasolve", "premr", "pose", "repeat-trial", "--run", "1", "--rank", "1", "--repeat-orbits", "--out", "crossings-rank-1.json"],
+      "result": "Measures every drawn O3′–P crossover and its phosphate geometry in one finite set of three crystal images. Records close template neighbors from different strands or across the centre nick.",
+      "guide": "docs/pre-mr-models.md#follow-the-strands-across-three-crystal-images"
+    },
+    "pre_mr_expand_repeat": {
+      "mode": "inspection",
+      "availability": "Birch development branch",
+      "argv": ["nasolve", "premr", "expand-repeat", "repeat-trial", "--run", "1", "--rank", "1", "--generator=-y,x-y,z", "--out", "inspected-triangle"],
+      "result": "Writes molecule.cif and assembly.json for one measured finite generator. Preserves the declared canonical strand sequences, 5′ hydroxyls and measured crossover distances; the inspection model has no assigned crystal lattice.",
+      "guide": "docs/pre-mr-models.md#inspect-one-placed-repeat-as-a-physical-molecule"
+    },
+    "pre_mr_original_flags": {
+      "mode": "preparation",
+      "availability": "Birch development branch",
+      "argv": ["nasolve", "premr", "prepare", "--naprep-handoff", "PREDICTION_FOLDER", "--observed-mtz", "OBSERVED.mtz", "--free-label", "FreeR_flag", "--test-flag-value", "0", "--out", "NEW_TRIAL"],
+      "result": "Selects work observations from measured mean amplitudes using the original flag column and the test value supplied for this experiment. Retains the work data, selected crystal frame, source fingerprint and original bin counts. The example's test value is zero.",
+      "guide": "docs/pre-mr-models.md#use-the-original-free-r-flags"
+    },
+    "pre_mr_ranked_search": {
+      "mode": "experimental execution",
+      "availability": "Birch development branch",
+      "argv": ["nasolve", "premr", "run", "PREPARED_TRIAL"],
+      "result": "Runs Phaser in a fresh numbered directory. Keeps ranked coordinates, maps, scores and any additional printed orientations. An explicit SINGLE solution footer binds its unnumbered model, map and transform to rank 1. Earlier numbered runs can be rechecked in place.",
+      "guide": "docs/pre-mr-models.md#keep-alternative-phaser-orientations"
+    },
+    "pre_mr_ranked_readback": {
+      "mode": "inspection",
+      "availability": "Birch development branch",
+      "argv": ["nasolve", "premr", "verify", "PREPARED_TRIAL", "--run", "1"],
+      "result": "Rechecks that each retained model, map, score and transformation belongs to its original search and rank. Returns the recorded scientific or review status.",
+      "guide": "docs/pre-mr-models.md#keep-alternative-phaser-orientations"
+    },
+    "pre_mr_placement_pose": {
+      "mode": "inspection",
+      "availability": "Birch development branch",
+      "argv": ["nasolve", "premr", "pose", "PREPARED_TRIAL", "--run", "1", "--rank", "1", "--out", "chosen-pose.json"],
+      "result": "Measures each named input body against the written model in its map frame. Retains original work-set evidence and as-written endpoint positions for declared inter-body strand crossings. Ordinary downstream refinement requires a separate solve checkpoint.",
+      "guide": "docs/pre-mr-models.md#measure-a-written-placement"
+    },
+    "pre_mr_chosen_rank_handoff": {
+      "mode": "explicit selection",
+      "availability": "Birch development branch",
+      "argv": ["nasolve", "premr", "handoff", "PREPARED_TRIAL", "--run", "1", "--rank", "2", "--dataset", "DATASET"],
+      "result": "Creates a fresh ordinary AutoMR run for the chosen complete canonical DNA placement. Local model and map checksums, original merged amplitudes, test column, test value and indexed work membership travel into PostMR and AutoRefine. A separate complete assembly is required for independent duplexes.",
+      "receipt_schema": "nasolve.pre-mr-handoff/1",
+      "guide": "docs/pre-mr-models.md#refine-a-chosen-whole-model-rank"
+    },
+    "pre_mr_template_library": {
+      "mode": "inspection",
+      "availability": "Birch development branch",
+      "argv": ["nasolve", "premr", "templates", "TEMPLATE_COLLECTION", "--like", "TARGET_DRAWING", "--json"],
+      "result": "Lists measured neighbours in a curated local topology using the 5′ to 3′ drawing intervals. The target, recorded aliases and explicit exclusions stay outside the donor list. The command uses collection metadata only.",
+      "guide": "docs/pre-mr-models.md#look-up-a-local-triangle-template"
+    },
+    "pre_mr_measured_scaffold": {
+      "mode": "preparation",
+      "availability": "Birch development branch",
+      "argv": ["nasolve", "premr", "scaffold", "--target-sequences", "TARGET.txt", "--template", "NEIGHBOUR.cif", "--span", "A=X:4-8", "--five-prime", "hydroxyl", "--out", "NEW_MODEL"],
+      "result": "Trim and resequence a measured span per physical D-DNA strand. Record hydroxyl ends, retained atoms, internal links and the geometry of each substituted base attachment.",
+      "guide": "docs/pre-mr-models.md#build-from-a-measured-neighbour"
+    },
+    "pre_mr_layout": {
+      "mode": "preparation",
+      "availability": "Birch development branch",
+      "argv": ["nasolve", "premr", "layout", "--drawing", "PAIRS.json", "--target-sequences", "TARGET.txt", "--axis", "A", "--five-prime", "hydroxyl", "--out", "NEW_LAYOUT"],
+      "result": "Maps a NAPrep pair register to physical strands. An explicit triangle handoff also records three equivalent canonical centre starts when the sequences and complete drawn pair graph support the rotational mapping.",
+      "guide": "docs/pre-mr-models.md#read-the-register-from-a-drawing"
+    },
+    "pre_mr_parts": {
+      "mode": "construction",
+      "availability": "Birch development branch",
+      "argv": ["nasolve", "premr", "parts", "--target-sequences", "TARGET.txt", "--layout", "LAYOUT.json", "--out", "NEW_PARTS"],
+      "result": "Coot constructs independent canonical DNA duplexes with physical termini, reversed partner register and named inter-body strand crossings.",
+      "guide": "docs/pre-mr-models.md#build-separate-duplexes"
+    },
+    "pre_mr_search": {
+      "mode": "preparation",
+      "availability": "Birch development branch",
+      "argv": ["nasolve", "premr", "prepare", "--naprep-handoff", "PREDICTION_FOLDER", "--work-mtz", "WORK.mtz", "--out", "NEW_TRIAL"],
+      "result": "Prepares an unplaced search against reviewed work amplitudes using the whole target composition. Other inputs include a measured-scaffold library, separate duplex search bodies or explicit PDBs.",
+      "guide": "docs/pre-mr-models.md#make-a-search-packet"
+    },
+    "pre_mr_verify": {
+      "mode": "inspection",
+      "availability": "Birch development branch",
+      "argv": ["nasolve", "premr", "verify", "PREPARED_TRIAL"],
+      "result": "Rechecks the complete target, coordinates, work reflections, Phaser parameters and preparation records after relocation. For a search prepared from flagged data, add --observed-mtz ORIGINAL.mtz to repeat the original work/free selection.",
+      "guide": "docs/pre-mr-models.md#make-a-search-packet"
+    },
     "molecular_replacement": {
       "mode": "standard",
       "argv": ["nasolve", "automr", "DATASET", "--execute"],
@@ -32,13 +210,41 @@
       "mode": "opt_in",
       "argv": ["nasolve", "postmr", "RUN", "--checked-preparation"],
       "result": "Checks the effective dictionaries and matching model and restraints. A qualified preparation can become a review checkpoint. Scientific support depends on the component, backbone and site.",
+      "locked_sugar_starting_b": "For whole-residue construction on a mapped base frame, transfer exactly matched base B values first. If chemistry or mapping prevents transfer, try the median isotropic B of the complete, fully occupied original residue. Record the outcome in the seed. Historical v1–v3 seeds replay their original policies.",
       "guide": "docs/cif-doctor.md#current-capability-boundary"
+    },
+    "mixed_sugar_construction": {
+      "mode": "opt_in",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve", "postmr", "RUN", "--checked-preparation", "--locked-sugar-site", "A:4", "--dictionary-input-policy", "source-preserving-v2", "--data-root", "RESOURCES"],
+      "guide": "docs/cif-doctor.md#source-preserving-dictionary-input-in-ordinary-commands-c276",
+      "result": "Builds each named locked site in order. One qualified C-linked sugar may follow with a local fit. Each sugar takes the preceding whole model and records its own source and backbone partners. Any declared phosphorothioate is placed afterward.",
+      "source": "The resource root supplies ligands/CODE.cif and any required restraint templates. The mixed W test selected the reviewed LCC source and the NARestraints 1.1.5 candidate for UY1.",
+      "compatibility": "Single-sugar construction records retain their old format. Multiple sugar steps use schema 3 and require a reader that understands ordered substitutions."
     },
     "modified_residue_catalogue": {
       "mode": "inspection",
       "argv": ["nasolve", "cif-doctor", "catalogue", "--workbook", "WORKBOOK.xlsx", "--ccd-root", "CCD_DIRECTORY", "--json"],
       "result": "Surveys the supplied NARestraints workbook and component-source directory. Consult the chemistry capability table for evidence of construction or refinement.",
       "guide": "docs/cif-doctor.md#current-capability-boundary"
+    },
+    "carbon_bridge_source": {
+      "mode": "inspection",
+      "availability": "Cedar source checkout after v0.2.0",
+      "argv": ["nasolve", "cif-doctor", "profile", "SOURCE.cif", "--code", "CODE", "--workbook", "WORKBOOK.xlsx", "--carbon-bridges", "--json"],
+      "guide": "docs/cif-doctor.md#source-attachment-topology-and-ports-c106",
+      "result": "Two additional carbon atoms join ring C2′ and C4′. For a uniquely matched branched core, read the path, terminal carbon bond order, source hand and explicit terminal hydrogens. Site-specific construction and native refinement require separate qualification.",
+      "policy": "cif-source-attachment-topology-carbon-bridges-v1",
+      "outputs": ["matched_profile", "bindings", "carbon_bridge"]
+    },
+    "oxygen_phosphate_source_roles": {
+      "mode": "inspection",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve", "cif-doctor", "catalogue", "--workbook", "WORKBOOK.xlsx", "--ccd-root", "CCD_DIRECTORY", "--oxygen-phosphates", "--json"],
+      "guide": "docs/cif-doctor.md#catalogue-coverage-census-c105",
+      "result": "Reads each source hash, local primary atoms, charges, bonds, leaving flags and conflicting alternate IDs. One carbon-linked phosphate with a single marked neutral O–H or O–D can identify the two retained oxygens. Multiple phosphorus atoms, sulfur substitution, P–O–P or unresolved declarations require review.",
+      "outputs": ["components[].source.declarations.oxygen_phosphates", "summary.oxygen_phosphate_centers"],
+      "effect": "Read-only isolated-source finding. Product charge, native atom names, linkage geometry and model construction require separate evidence."
     },
     "sulfur_link_measurement": {
       "mode": "inspection",
@@ -104,8 +310,27 @@
       "result": "Compares declared overhangs and crystal images. Candidates, contacts and alternative pairings are observations for review. Coordinates and topology stay as supplied.",
       "guide": "README.md#inspect-a-sticky-end-or-a-phosphate-across-symmetry"
     },
+    "all_phosphate_angles": {
+      "mode": "inspection",
+      "argv": ["nasolve", "cif-doctor", "phosphate-image", "RUN", "--checkpoint", "refine-001", "--phosphate", "A:5", "--o3", "A:4", "--o3-image=x,y,z", "--all-phosphate-angles", "--json"],
+      "result": "Measures the six O–P–O angles from donor O3′ in its selected crystal image and literal O5′, OP1 and OP2 at P. The optional all_phosphate_angles record reports coordinate and native coverage. Its sugar_linkage_angles record gives independent coverage for C3′–O3′–P and P–O5′–C5′. A unique matching printed Phenix row supplies the target, sigma, weight and signed PDB deviation in sigma units. Zero-weight target matches are counted separately. Exit 2 signals incomplete coordinate or supplied GEO coverage at the phosphorus center. Available on a written PDB, a named checkpoint, or a registered or saved continuation.",
+      "guide": "docs/cif-doctor.md#inspecting-a-phosphate-at-a-crystal-boundary"
+    },
+    "named_phosphate_oxygen_order": {
+      "mode": "inspection",
+      "argv": ["nasolve", "cif-doctor", "phosphate-image", "CANDIDATE.pdb", "--phosphate", "A:4", "--o3", "A:3", "--o3-image=x,y,z", "--compare-oxygen-order", "REFERENCE.pdb", "B:8", "B:7", "--reference-o3-image=x,y,z", "--json"],
+      "result": "Compares named OP1 and OP2 order at two declared crystal images with coordinate rounding bounds. For two measurable junctions, reference_in_candidate_frame gives both reference P–O vectors carried into the candidate’s O3′–P–O5′ frame, each named oxygen displacement and their RMS in Å. Exit 2 flags an unassessed order comparison. Absolute phosphorus stereochemistry and protonation require separate evidence.",
+      "guide": "docs/cif-doctor.md#inspecting-a-phosphate-at-a-crystal-boundary"
+    },
+    "reference_phosphate_arm": {
+      "mode": "opt_in",
+      "argv": ["nasolve", "cif-doctor", "build-phosphate-arm", "HOST.pdb", "--phosphate", "A:5", "--o3", "A:4", "--o3-image=x,y,z", "--reference", "2X2Q.cif.gz", "A:70", "A:69", "--reference-o3-image=x,y,z", "--output", "arm-alternative"],
+      "result": "Writes seed.pdb and construction.json in a new directory. The donor O3′ and both sugar rings stay fixed. Five atoms on an ordinary receiving nucleotide can move. OP1 and OP2 keep the host assignments. Local Phenix fitting and comparison with the parent are separate steps. The seed is unselected.",
+      "guide": "docs/cif-doctor.md#building-a-phosphate-start-beside-a-modified-sugar"
+    },
     "crystal_phosphate_refinement": {
       "mode": "opt_in",
+      "native_bond": "New V13 single-link and V14 grouped workers verify one full crystal bond or an exact reciprocal half-energy pair with both endpoint gradients and four bonded-neighbour exclusions. Historical workers remain pinned.",
       "argv": ["nasolve", "autorefine", "RUN", "--from", "PARENT", "--registration-checkpoint", "REGISTERED_ID", "--registered-continuations", "1", "2", "--registration", "REGISTRATION.json", "--discovery-input", "DISCOVERY.json", "--backbone-continuations", "LINKS.json", "--native-receipt", "RECEIPT.json"],
       "result": "Fits the declared O3′–P bonds and their crossing angles and torsions using chemically matching intact links. A later round requires a fresh native chemistry receipt for the written parent.",
       "guide": "docs/cif-doctor.md#carrying-crystal-phosphates-through-a-numbered-refinement"

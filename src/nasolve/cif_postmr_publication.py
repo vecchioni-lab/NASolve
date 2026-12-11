@@ -378,6 +378,7 @@ def _publish_checked_preparation(run_directory, *, attempt_number, sugar_fit=Non
 def _check_new_mutation_intent(run, report, request, exact, *, fitted_site=None):
     from .curated_ligands import CURATED_LIGANDS
     from .postmr import build_mutation_plan
+    from .postmr_furanose import construction_sugars, pending_sugar
     verified = exact['construction_inputs']
     construction = verified['report']
     original = request/'inputs/construction'/construction['inputs']['reference_model']['path']
@@ -385,11 +386,16 @@ def _check_new_mutation_intent(run, report, request, exact, *, fitted_site=None)
     if 'phosphorothioates' in verified:
         choices['sulfur_targets'] = {site: code for code, row in verified['phosphorothioates'].items()
                                      for site in row['hands']}
-    if 'furanose_substitution' in verified:
-        sugar = verified['furanose_substitution']
-        _need(not sugar.get('unfitted_pairing_edge_seed') or (fitted_site is not None and fitted_site == sugar['context']['site']),
+    sugars = construction_sugars(verified)
+    if sugars:
+        pending = pending_sugar(verified)
+        _need(not pending or fitted_site == pending['context']['site'],
               'The C-linked sugar is a construction seed. Its local fit must be bound before checkpoint publication.')
-        choices['furanose_target'] = (sugar['context']['site'], sugar['code'])
+        targets = {s['context']['site']: s['code'] for s in sugars}
+        if len(sugars) == 1:
+            choices['furanose_target'] = next(iter(targets.items()))
+        else:
+            choices['furanose_targets'] = targets
     sources = {}
     for code, projection in verified.get('projection_sources', {}).items():
         rows = [r for r in construction['controls']['actions'] if r['after'] == code]

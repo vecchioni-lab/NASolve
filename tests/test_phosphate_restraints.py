@@ -150,3 +150,58 @@ def test_phosphate_start_preserves_isotropic_b_and_its_scattering_mode():
     assert not _matching_displacement(source, SimpleNamespace(uij=(1.,)*6,b=35.), scatterer, None)
     scatterer.u_iso_or_equiv = lambda cell: 35.01/(8*pi**2)
     assert not _matching_displacement(source, source, scatterer, None)
+
+
+@pytest.mark.parametrize("records, accepted", [
+    (["single"], True),
+    (["forward", "reverse"], True),
+    (["reverse", "forward"], True),
+    (["forward"], False),
+    (["reverse", "reverse"], False),
+    (["single", "reverse"], False),
+    (["single", "single"], False),
+    (["forward", "reverse", "forward"], False),
+    (["forward", "wrong-image"], False),
+    (["forward", "wrong-weight"], False),
+    (["forward", "wrong-origin"], False),
+])
+def test_one_physical_crystal_bond_includes_both_native_endpoint_gradients(monkeypatch, records, accepted):
+    import sys
+    import gemmi
+    from nasolve import cif_phosphate_restraints as owner
+
+    monkeypatch.setitem(sys.modules, "cctbx", SimpleNamespace(sgtbx=SimpleNamespace(rt_mx=gemmi.Op)))
+    monkeypatch.setitem(sys.modules, "cctbx.geometry_restraints.linking_class", SimpleNamespace(
+        linking_class=lambda: SimpleNamespace(get_origin_id=lambda name: 4)))
+    obs = inspection()
+    p, o = tuple(obs["phosphate"]), tuple(obs["o3"])
+    labels = [p, o, (*o[:2], "C3'"), *((*p[:2], atom) for atom in ("OP1", "OP2", "O5'"))]
+    monkeypatch.setattr(owner, "_labels", lambda hierarchy: labels)
+    image = gemmi.Op(obs["o3_image"])
+    shells = [[{} for _ in labels] for _ in range(2)]
+    shells[0][0][1] = [image]
+    for left, right in [(0, 2), (3, 1), (4, 1), (5, 1)]:
+        shells[1][left][right] = [image]
+    proxies = []
+    for case in records:
+        forward = case in ("forward", "single")
+        proxies.append(SimpleNamespace(
+            i_seq=0 if forward else 1, j_seq=1 if forward else 0,
+            op=image if forward or case == "wrong-image" else image.inverse(),
+            j_sym=0 if case == "single" else 1,
+            distance_ideal=1.607, weight=2500. if case != "wrong-weight" else 1250.,
+            origin_id=4 if case != "wrong-origin" else 0, top_out=False, slack=0., limit=-1.))
+    mappings = SimpleNamespace(get_rt_mx_ji=lambda pair: pair.op)
+    bonds = SimpleNamespace(simple=[], asu=proxies, asu_mappings=lambda: mappings)
+    neighbors = SimpleNamespace(simple=[], asu=[])
+    geometry = SimpleNamespace(shell_sym_tables=shells, pair_proxies=lambda sites_cart: SimpleNamespace(
+        bond_proxies=bonds, nonbonded_proxies=neighbors))
+    model = SimpleNamespace(get_hierarchy=lambda: None, restraints_manager=SimpleNamespace(geometry=geometry),
+                            get_xray_structure=lambda: SimpleNamespace(sites_cart=lambda: ()))
+    terms = [{"kind": "bond_simple", "parameters": {"distance_ideal": 1.607, "weight": 2500., "limit": -1.}}]
+    if accepted:
+        assert owner.verify_phosphate_bond(model, obs, terms) == {
+            "bonds": 1, "second_shell_pairs": 4, "remaining_nonbonded": 0}
+    else:
+        with pytest.raises(ValueError):
+            owner.verify_phosphate_bond(model, obs, terms)

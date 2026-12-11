@@ -23,12 +23,15 @@ SULFUR_POLICY_ID = 'postmr-internal-phosphorothioate-construction-lineage-v1'
 RECORD_PATH = 'PostMR/Coot/construction.json'
 
 
+def _artifact_reference(relative, data):
+    return dict(anchor='run', path=relative, sha256=sha256(data).hexdigest(), size=len(data))
+
+
 def _reference(path, root):
     path = Path(path).absolute()
     relative = path.relative_to(root).as_posix()
     _need(_safe(relative) and relative.startswith('PostMR/'), 'Construction artifact must be run-local')
-    data = _read(path)
-    return dict(anchor='run', path=relative, sha256=sha256(data).hexdigest(), size=len(data))
+    return _artifact_reference(relative, _read(path))
 
 
 def _resolve(reference, root):
@@ -212,36 +215,83 @@ def _prepared_phosphate_frame(coot, original, controls, temp):
     return scaffold
 
 
-def _furanose_closure(root, references, record):
-    from tempfile import TemporaryDirectory
-    from .postmr import FURANOSE_METHOD, residue_name
-    from .postmr_furanose import DIRECTORY, read_substitution
-    from .cif_component_runtime import _tree
+_FURANOSE_ROLES = {'snapshot': 'snapshot/resolution.json', 'seed': 'seed/receipt.json'}
 
-    expected = {'snapshot': 'snapshot/resolution.json', 'seed': 'seed/receipt.json'}
-    _need(isinstance(references,dict) and set(references) == set(expected), 'Incomplete furanose construction references')
-    for key, path in expected.items():
-        _need(_resolve(references[key], root) == root/DIRECTORY/path, 'Wrong furanose construction role')
-    saved = read_substitution(root/DIRECTORY)
+
+def _furanose_actions(controls):
+    from .postmr import FURANOSE_METHOD
+    return {a['site']: a for a in controls['actions'] if a['method'] == FURANOSE_METHOD}
+
+
+def _furanose_directories(root, count):
+    from .postmr_furanose import DIRECTORY, substitution_paths
+    group = root/substitution_paths(2)[0].parent
+    if count < 2:
+        _need(not group.exists() and not group.is_symlink(), 'Undeclared numbered furanose stages')
+        return substitution_paths(1) if count else ()
+    directories = substitution_paths(count)
+    legacy = root/DIRECTORY
+    _need(not legacy.exists() and not legacy.is_symlink() and not group.is_symlink() and group.is_dir()
+          and set(group.iterdir()) == {root/d for d in directories}
+          and all((root/d).is_dir() and not (root/d).is_symlink() for d in directories),
+          'Missing or unexpected furanose stages')
+    return directories
+
+
+def _check_furanose_sites(sites, actions):
+    _need(isinstance(sites, list) and all(isinstance(s, str) for s in sites)
+          and len(sites) == len(actions) and set(sites) == set(actions),
+          'Furanose construction must declare each requested site exactly once')
+
+
+def _furanose_closure(root, record, directories):
+    from tempfile import TemporaryDirectory
+    from .cif_component_runtime import _tree
+    from .postmr import residue_name
+    from .postmr_furanose import pending_sugar, read_substitution
+
     controls = record['controls']
-    actions = [a for a in controls['actions'] if a['method'] == FURANOSE_METHOD]
-    site, code = saved['context']['site'], saved['code']
-    product = (record['phosphorothioate_substitution']['parent'] if 'phosphorothioate_substitution' in record
-               else record['outputs']['prepared'])
-    _need(len(actions) == 1 and actions[0]['site'] == site and actions[0]['after'] == code
-          and actions[0]['parent_code'] is None and actions[0]['deposition_code'] is None
-          and site not in controls['allow_op3_sites'] and site not in controls['passthrough_sites']
-          and actions[0]['before'] == residue_name(saved['host_frame'], site)
-          and _read(saved['snapshot']['source']) == _read(_resolve(record['inputs']['dictionaries'][code], root))
-          and _read(saved['model']) == _read(_resolve(product, root)),
-          'Furanose construction differs from the requested action, source or prepared model')
+    actions = _furanose_actions(controls)
+    if len(directories) > 1:
+        steps = record['furanose_substitutions']
+        _need(isinstance(steps, list) and all(isinstance(s, dict) and set(s) == {'site', *_FURANOSE_ROLES}
+                                              for s in steps), 'Incomplete furanose construction references')
+        _check_furanose_sites([s['site'] for s in steps], actions)
+    else:
+        references = record['furanose_substitution']
+        _need(isinstance(references, dict) and set(references) == set(_FURANOSE_ROLES),
+              'Incomplete furanose construction references')
+        steps = [dict(references, site=next(iter(actions)))]
     coot = _resolve(record['outputs']['after_coot'], root)
     original = _resolve(record['inputs']['reference_model'], root)
     with TemporaryDirectory(prefix='postmr-furanose-frame-') as temporary:
-        temp = Path(temporary).resolve(strict=True)
-        _need(_read(_prepared_phosphate_frame(coot, original, controls, temp)) == _read(saved['host_frame']),
-              'Furanose frame differs from the recorded Coot model and phosphate intent')
-    return saved, {DIRECTORY+'/'+n:data for n,data in _tree(root/DIRECTORY).items()}
+        previous = _read(_prepared_phosphate_frame(coot, original, controls, Path(temporary).resolve(strict=True)))
+    seeds, files = [], {}
+    for directory, step in zip(directories, steps, strict=True):
+        members = _tree(root/directory)
+        for role, filename in _FURANOSE_ROLES.items():
+            _need(filename in members and step[role] == _artifact_reference((directory/filename).as_posix(), members[filename]),
+                  'Wrong furanose construction role or changed receipt')
+        files.update({(directory/n).as_posix(): data for n, data in members.items()})
+        saved = read_substitution(root/directory)
+        site, code = step['site'], saved['code']
+        action = actions[site]
+        _need(saved['context']['site'] == site and action['after'] == code
+              and action['parent_code'] is None and action['deposition_code'] is None
+              and site not in controls['allow_op3_sites'] and site not in controls['passthrough_sites']
+              and action['before'] == residue_name(saved['host_frame'], site)
+              and _read(saved['snapshot']['source']) == _read(_resolve(record['inputs']['dictionaries'][code], root)),
+              f'Furanose construction at {site} differs from the requested action or source')
+        _need(_read(saved['host_frame']) == previous,
+              (f'Furanose frame at {site} differs from the preceding whole model' if seeds else
+               'Furanose frame differs from the recorded Coot model and phosphate intent'))
+        seeds.append(saved)
+        previous = _read(saved['model'])
+    pending_sugar({'furanose_substitutions': seeds})
+    product = (record['phosphorothioate_substitution']['parent'] if 'phosphorothioate_substitution' in record
+               else record['outputs']['prepared'])
+    _need(previous == _read(_resolve(product, root)), 'Final furanose seed differs from the prepared or pre-sulfur model')
+    return seeds, files
 
 
 def finish_postmr_construction(run, started, prepared_model, construction):
@@ -293,13 +343,21 @@ def finish_postmr_construction(run, started, prepared_model, construction):
         from .postmr_phosphorothioate import PARENT_PATH
         record['phosphorothioate_substitution'] = {**construction['phosphorothioate_substitution'],
                                                   'parent': _reference(root/PARENT_PATH, root)}
-    if any(a['method'] == 'base-anchored-furanose' for a in started['controls']['actions']):
-        from .postmr_furanose import DIRECTORY
-        record['furanose_substitution'] = {
-            'snapshot': _reference(root/DIRECTORY/'snapshot/resolution.json', root),
-            'seed': _reference(root/DIRECTORY/'seed/receipt.json', root)}
+    actions = _furanose_actions(started['controls'])
+    directories = _furanose_directories(root, len(actions))
+    if 'furanose_sites' in construction or len(actions) > 1:
+        _check_furanose_sites(construction.get('furanose_sites'), actions)
+    if actions:
+        sites = construction.get('furanose_sites', list(actions))
+        steps = [{role: _reference(root/directory/filename, root) for role, filename in _FURANOSE_ROLES.items()}
+                 for directory in directories]
+        if len(actions) == 1:
+            record['furanose_substitution'], = steps
+        else:
+            record['schema_version'] = 3
+            record['furanose_substitutions'] = [dict(site=site, **step) for site, step in zip(sites, steps, strict=True)]
         record['policy_id'] = FURANOSE_POLICY_ID
-        _furanose_closure(root, record['furanose_substitution'], record)
+        _furanose_closure(root, record, directories)
     else:
         _need(not (root/'PostMR/Coot/furanose').exists(), 'Furanose construction cannot be silently omitted')
     if 'phosphorothioate_substitution' in record:
@@ -308,7 +366,7 @@ def finish_postmr_construction(run, started, prepared_model, construction):
                  if 'base_displacement' in item}
     if decisions:
         _need('canonical_parent_input' in record, 'Base displacement requires the canonical input')
-        record.update(schema_version=2, base_displacement=decisions)
+        record.update(schema_version=max(2, record['schema_version']), base_displacement=decisions)
         _verify_base_displacement(root, record, saved)
     write_record(path,record)
     return read_postmr_construction(root)['report']
@@ -334,7 +392,9 @@ def read_postmr_construction(run):
     canonical = 'canonical_parent_input' in r
     site_choices = 'site_dictionaries' in r
     projections = 'construction_projections' in r
-    furanose = 'furanose_substitution' in r
+    single_sugar = 'furanose_substitution' in r
+    multiple_sugars = 'furanose_substitutions' in r
+    furanose = single_sugar or multiple_sugars
     sulfur = 'phosphorothioate_substitution' in r
     fields = {'schema_version','policy_id','status','scientific_qualification','native_interpretation',
               'automatic_adoption','inputs','outputs','controls','evidence','record_sha256'}
@@ -343,10 +403,11 @@ def read_postmr_construction(run):
     if base_displacement: fields.add('base_displacement')
     if site_choices: fields.add('site_dictionaries')
     if projections: fields.add('construction_projections')
-    if furanose: fields.add('furanose_substitution')
+    if single_sugar: fields.add('furanose_substitution')
+    if multiple_sugars: fields.add('furanose_substitutions')
     if sulfur: fields.add('phosphorothioate_substitution')
-    _need(set(r)==fields
-          and type(r['schema_version']) is int and r['schema_version']==(2 if base_displacement else 1)
+    _need(set(r)==fields and not (single_sugar and multiple_sugars)
+          and type(r['schema_version']) is int and r['schema_version']==(3 if multiple_sugars else 2 if base_displacement else 1)
           and (not base_displacement or canonical)
           and r['policy_id']==(SULFUR_POLICY_ID if sulfur else FURANOSE_POLICY_ID if furanose else PROJECTION_POLICY_ID if projections else
                                SITE_DICTIONARY_POLICY_ID if site_choices else
@@ -355,8 +416,10 @@ def read_postmr_construction(run):
           and r['scientific_qualification']=='NOT_ASSESSED' and r['native_interpretation']=='NOT_RUN'
           and r['automatic_adoption'] is False, 'Invalid construction lineage claims')
     _, reference = _inputs(root,r['inputs']); _controls(r['controls'],r['inputs']['dictionaries'])
-    _need(furanose == any(a['method'] == 'base-anchored-furanose' for a in r['controls']['actions']),
+    sugar_count = len(_furanose_actions(r['controls']))
+    _need(single_sugar == (sugar_count == 1) and multiple_sugars == (sugar_count > 1),
           'Furanose evidence and construction action must agree')
+    directories = _furanose_directories(root, sugar_count)
     _need(sulfur == any(a['method'] == 'source-placed-phosphorothioate' for a in r['controls']['actions']),
           'Phosphorothioate evidence and construction action must agree')
     _need(isinstance(r['outputs'],dict) and set(r['outputs'])=={'after_coot','prepared'}, 'Invalid construction output inventory')
@@ -386,13 +449,13 @@ def read_postmr_construction(run):
             r['inputs'], r['controls'], r.get('site_dictionaries'))
         files.update(projection_files)
     if furanose:
-        substitution, members = _furanose_closure(root, r['furanose_substitution'], r)
+        substitutions, members = _furanose_closure(root, r, directories)
         files.update(members)
     if sulfur:
         from .postmr_phosphorothioate import read_substitutions
         authorities, members = read_substitutions(root, r, coot=root/r['outputs']['after_coot']['path'],
             original=reference, prepared=root/r['outputs']['prepared']['path'],
-            sugar_model=substitution['model'] if furanose else None)
+            sugar_model=substitutions[-1]['model'] if furanose else None)
         files.update(members)
     # Check declared identities with the ordinary caller's existing parser. This
     # is a model/action join, not a second chemistry or geometry validator.
@@ -407,9 +470,11 @@ def read_postmr_construction(run):
     except PostMRPreparationError as exc:
         raise ValueError('Invalid construction model/action identity: '+str(exc)) from exc
     _need(all(_read(root/name)==data for name,data in files.items()), 'Construction lineage changed during readback')
+    _furanose_directories(root, sugar_count)
     return dict(report=r,files=files,model=root/r['outputs']['prepared']['path'],
                 dictionaries={c:root/ref['path'] for c,ref in r['inputs']['dictionaries'].items()},
                 **({'site_dictionary_paths': selected} if site_choices else {}),
                 **({'projection_contexts': projection_contexts, 'projection_sources': projection_sources} if projections else {}),
-                **({'furanose_substitution': substitution} if furanose else {}),
+                **({'furanose_substitution': substitutions[0]} if single_sugar else {}),
+                **({'furanose_substitutions': substitutions} if multiple_sugars else {}),
                 **({'phosphorothioates': authorities} if sulfur else {}))

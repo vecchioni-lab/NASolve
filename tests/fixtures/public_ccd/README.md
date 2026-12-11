@@ -48,3 +48,10 @@ The public UY1 monomer provides the C-linked, 2′-O-methylpseudouridine ring fo
 
 The public 2MG dictionary supplies the N2-methylguanosine graph for the starting
 B-factor check. It was retrieved on 27 November 2026. [2MG](https://files.rcsb.org/ligands/download/2MG.cif), SHA-256 `4350fd6d8e69e76ecf5484979c305acc965d51389c9be1aa4029b8c76e748b37`.
+
+The URX and UVX source dictionaries distinguish a saturated, methyl-bearing
+carbon bridge from a terminal carbon–carbon double bond at the same position.
+Both are public CCD downloads retrieved on 30 November 2026.
+
+- URX, 9,521 bytes, SHA-256 `4e3826e95225009996aa57a46cc3246d7443ba318992de93789b4dce54f56425`. [URX](https://files.rcsb.org/ligands/download/URX.cif).
+- UVX, 9,284 bytes, SHA-256 `71881f86e682d8d2021f5ddb90ea7e363c8e05874122be61a1b1924c87e9881d`. [UVX](https://files.rcsb.org/ligands/download/UVX.cif).

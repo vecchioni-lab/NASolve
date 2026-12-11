@@ -1,7 +1,9 @@
 # NASolve documentation map
 
-Updated **11 December 2026**, Willow. Start with the [short handoff](development-handoff.md)
-for current ownership, evidence and the next bounded task. The [TopoStitch descriptor](topostitch.md)
+Updated **11 December 2026**, unified NASolve. Start with the [user guide](../README.md)
+for installed commands and the [current behavior JSON](current-behavior.json) for
+command contracts. The [short handoff](development-handoff.md) records ownership,
+evidence and the next bounded task. The [TopoStitch descriptor](topostitch.md)
 explains the full path; the [audited roadmap](topostitch-roadmap.md) owns open gates.
 
 **Paired-end method:** [construction, restored nicks, automatic receiving and

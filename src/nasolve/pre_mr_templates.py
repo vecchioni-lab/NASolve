@@ -1,0 +1,123 @@
+"""Read a local, drawing-indexed collection of measured MR templates."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+from pathlib import Path
+import re
+
+
+def add_template_arguments(parser):
+    parser.add_argument("library", type=Path, help="local collection directory containing index.json")
+    parser.add_argument("--like", help="find neighbours of this drawing or PDB entry and exclude it")
+    parser.add_argument("--exclude", action="append", default=[], help="withhold another design, entry or recorded alias")
+    parser.add_argument("--check-cards", action="store_true", help="verify the SHA-256 of each returned card")
+    parser.add_argument("--json", action="store_true", help="emit the matches as JSON")
+
+
+def _checked_row(row, root):
+    if not isinstance(row, dict):
+        raise ValueError("Each template must be an object.")
+    strings = ("name", "entry", "topology")
+    if any(not isinstance(row.get(k), str) or not row[k].strip() for k in strings):
+        raise ValueError("Each template needs a design name, coordinate entry and topology.")
+    aliases = row.get("equivalent_entries")
+    if not isinstance(aliases, list) or any(not isinstance(v, str) or not v.strip() for v in aliases):
+        raise ValueError("Supply the equivalent coordinate entries as a list.")
+    spans = row.get("partition_bp")
+    if not isinstance(spans, list) or len(spans) != 3 or any(type(v) is not int or v < 1 for v in spans):
+        raise ValueError("Supply three positive, ordered paired lengths along the 5′ to 3′ arm.")
+    if type(row.get("axis_nt")) is not int or row["axis_nt"] < sum(spans):
+        raise ValueError("The entire arm must contain all three paired intervals.")
+    limit = row.get("resolution_A")
+    if type(limit) not in (float, int) or not math.isfinite(limit) or limit <= 0:
+        raise ValueError("Supply the positive diffraction resolution of the donor.")
+    ref = row.get("card")
+    if not isinstance(ref, dict) or not isinstance(ref.get("relative_path"), str):
+        raise ValueError("Each template must identify its local design card.")
+    path = Path(ref["relative_path"])
+    if not path.parts or path.is_absolute() or ".." in path.parts or not (root / path).resolve().is_relative_to(root):
+        raise ValueError("A template card must be inside its collection.")
+    if not isinstance(ref.get("sha256"), str) or not re.fullmatch(r"[0-9a-f]{64}", ref["sha256"]):
+        raise ValueError("Each design card needs a SHA-256 digest.")
+    return {key.casefold() for key in (row["name"], row["entry"], *aliases)}
+
+
+def find_templates(library, *, like=None, exclude=(), check_cards=False):
+    """Compare directed arm lengths within a curated topology, using index metadata alone."""
+    root = Path(library).resolve()
+    index = json.loads((root / "index.json").read_text(encoding="utf-8"))
+    if not isinstance(index, dict) or index.get("schema") != "nasolve.mr-template-library/1":
+        raise ValueError("Supply a local NASolve MR template library, version 1.")
+    rows = index.get("templates")
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("The template library needs at least one design.")
+    names = {}
+    for row in rows:
+        keys = _checked_row(row, root)
+        if keys & names.keys():
+            raise ValueError("A design, entry or alias identifies more than one card.")
+        names.update((key, row) for key in keys)
+
+    def lookup(key):
+        if key.casefold() not in names:
+            raise ValueError(f"Unknown template name, entry or alias: {key}")
+        return names[key.casefold()]
+
+    target = lookup(like) if like is not None else None
+    withheld = {lookup(key)["name"] for key in exclude}
+    if target is not None:
+        withheld.add(target["name"])
+    matches = []
+    for row in rows:
+        if row["name"] in withheld or (target is not None and row["topology"] != target["topology"]):
+            continue
+        record = dict(row)
+        if target is not None:
+            left, middle, right = row["partition_bp"]
+            tl, tm, tr = target["partition_bp"]
+            record["differences_bp"] = [abs(row["axis_nt"] - target["axis_nt"]),
+                                        abs(middle - tm), abs(left - tl) + abs(right - tr)]
+        if check_cards:
+            ref = row["card"]
+            raw = (root / ref["relative_path"]).read_bytes()
+            if hashlib.sha256(raw).hexdigest() != ref["sha256"]:
+                raise ValueError(f"Changed design card digest for {row['name']}.")
+        matches.append(record)
+    if target is not None:
+        matches.sort(key=lambda r: (r["differences_bp"], r["resolution_A"], r["name"]))
+        previous = None
+        rank = 0
+        for row in matches:
+            if row["differences_bp"] != previous:
+                rank += 1
+                previous = row["differences_bp"]
+            row["drawing_rank"] = rank
+    return matches
+
+
+def report_templates(args):
+    rows = find_templates(args.library, like=args.like, exclude=args.exclude, check_cards=args.check_cards)
+    if args.json:
+        print(json.dumps(rows, indent=2, ensure_ascii=False))
+    else:
+        for row in rows:
+            spans = "/".join(map(str, row["partition_bp"]))
+            differences = (f"  rank {row['drawing_rank']}  Δ " + "/".join(map(str, row["differences_bp"]))
+                           if args.like else "")
+            print(f"{row['name']}  {row['entry']}  {spans} bp  {row['resolution_A']:g} Å"
+                  f"{differences}  {row['card']['relative_path']}")
+        if args.like:
+            print("Δ gives the differences in arm length, middle paired length and the two ordered flanks combined.")
+    return 0
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    add_template_arguments(parser)
+    try:
+        report_templates(parser.parse_args())
+    except (ValueError, OSError) as error:
+        parser.exit(2, f"{error}\n")
