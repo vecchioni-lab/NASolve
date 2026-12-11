@@ -114,19 +114,20 @@ fixed-glycosidic-axis reach limit remain evidence, not candidates to repeat.
    Reuse 889, 899, 2T7→7R96, 2T3, 3T16 unbent and base-2T8/8DAG bend controls.
    Leave 9Y3B until the sticky mechanisms are assessed. Check prior source/consumer
    evidence before new runs; no second construction or symmetry engine is needed.
-5. **New X11-12, bounded trial complete — not solved:** Hazel tested
-   P6₁/P6₅/P6₃ with the authenticated new processing in
-   `examples/GeoTest/X11_12`. Leading P6₁ TFZ5.1/LLG27 nearly ties P6₅
-   5.1/26. One three-cycle direct XYZ/individual-ADP diagnostic ends at
-   Rwork/Rfree .2692/.5670; original 48 test rows remain, with exactly five
-   measured P6₁ systematic absences excluded from work. The 101-link/real-end
-   graph survives and screened clashes clear, but the end network remains
-   disconnected. Saved scale-bin means show no exp(40) saturation. This is
-   neither a solved structure nor an ordinary AutoRefine parent. All jobs are
-   stopped; first resolve the weak placement/source-design/lattice mismatch
-   before planning another run. Exact evidence:
-   `NASolve:branch-artifacts/Alder/2026-12-11_x11-12-solve/report.md`;
-   maintained state: `NASolve:branch-artifacts/Alder/geotest-queue.json`.
+5. **X11-12 matched P6₁/P6₅ trial complete — neither solved:** Hazel’s
+   separately requested P6₅ rank-two continuation uses the same three-cycle
+   XYZ/individual-ADP settings. P6₁ ends at .2692/.5670; P6₅ at .2766/.4920.
+   Both retain 1,279 work/48 original test rows after the same five measured
+   screw-axis absences, the 101-link/real-end graph and unsaturated saved scale
+   bins. P6₅ has lower observed Rfree but still lacks a connected end network;
+   this comparison follows P6₁ test exposure and does not establish the hand.
+   Exact reports are under the NASolve anchor at
+   `branch-artifacts/Alder/2026-12-11_x11-12-solve/report.md` and
+   `branch-artifacts/Alder/2026-12-11_x11-12-p65-comparison/report.md`.
+   Both native runs are stopped. Simon separately authorized two 21-bp duplexes
+   plus one 12-bp duplex for a fragment-MR test; Hazel owns prior-work and
+   construction/input qualification before any new search. The maintained
+   state is `NASolve:branch-artifacts/Alder/geotest-queue.json`.
 
 ## Software and retained scientific evidence
 
