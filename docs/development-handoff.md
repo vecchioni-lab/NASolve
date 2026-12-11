@@ -17,10 +17,12 @@ request and map provenance. No new model construction or refinement is active.
 
 The installed W541 path now exports a complete synthetic example, binds reviewed
 inputs, prepares a candidate, records refusals and reopens the artifacts after
-relocation. Its [paired input guide](topostitch-paired-inputs.md) shows the
-commands and the caller's explicit physical choices. Hazel's independent
-installed check exercised all of those steps. The constructor and its earlier
-saved 899/3T18 replays keep their established scope.
+relocation. The [paired input guide](topostitch-paired-inputs.md) explains the
+scientist's explicit physical choices. W541 passes 87 affected tests and 445 exact
+package-file checks. Hazel independently exercised the path in 13 public
+commands. The earlier broad sandbox profile is recorded as interrupted, with
+all eight process-permission failures passing their authorized replays. The
+constructor and its saved 899/3T18 replays retain their established scope.
 
 The separate [prepared-source review CLI](prepared-source-review.md) now
 binds the frozen corrected W533 source, original reflection assignments and
@@ -31,6 +33,13 @@ the final full-suite and installed checks. Ordinary AutoRefine continues to use
 its existing checked parent. W533 density with all 88 retained test reflections
 serves descriptive inspection. Density-guided repair needs a separately bound
 work-only map. The normalization-enabled fixed-coordinate control stays queued.
+
+The first combined full run recorded one synthetic timeout failure. The
+subsecond fixture budget expired during process reservation before the
+worker started. The fixture now advances its clock only after the actual
+child identity is saved. Chemistry, process deadlines and cold readers
+retain their established behavior. The original full run and its partial
+synthetic attempt are archived with the release evidence.
 
 <a id="read-this-first-current-development-edge"></a>
 <a id="current-development-edge"></a>

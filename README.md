@@ -276,7 +276,9 @@ Useful opt-in variants are:
 The [prepared-source review commands](docs/prepared-source-review.md) freeze an
 already placed canonical DNA model, its original reflection assignments and its
 reviewed restraints. Run an explicit zero-cycle Phenix preflight and reopen
-the resulting review directory after relocation.
+the resulting review directory after relocation. Open its frozen
+`inputs/model.pdb` directly in Coot. The checkpoint commands below apply
+to ordinary PostMR and AutoRefine runs.
 
 ### Inspect the prepared model in Coot
 
