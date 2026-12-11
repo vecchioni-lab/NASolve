@@ -42,7 +42,11 @@ and keep the modified/metal controls in their owning queues.
 ![Current end-repair path](figures/willow-pine-timeline.svg)
 
 The figure follows the scientific handoff rather than elapsed development time.
-W519–524 retain the original target 3T18 construction and cap refusal. W527/528 subsequently recover its covalent geometry; paired-base/packing defects remain. W531–533 now demonstrate 899 recovery through diffraction with a complete physical policy. W534/535 transfer the installed constructor to a second 899 interface and retain the bounded recovery refusal and fixed-attachment limit. W536–538 separate the nearly unchanged P6₅ placement, a fixed-coordinate scale benefit and a matched P6₁ control with unresolved end gaps. No test-driven adoption or definitive symmetry assignment follows. Ordinary parent publication and full-model scientific adoption remain open; S05/S06 are partial.
+W519–524 retain the original target 3T18 construction and cap refusal. W527/528 subsequently recover its covalent geometry; paired-base/packing defects remain. W531–533 now demonstrate 899 recovery through diffraction with a complete physical policy. W534/535 transfer the installed constructor to a second 899 interface and retain the bounded recovery refusal and fixed-attachment limit. W536–538 separate the nearly unchanged P6₅ placement, a fixed-coordinate scale benefit and a matched P6₁ control with unresolved end gaps. W539 adds a strong manual-donor MR peak, a whole repaired-model carry and four
+matched direct Phenix controls with saturated scaling explicitly unqualified.
+W540 retains an archived AF-derived MR signal with severe periodic overlap and
+an unresolved end gap. Neither supplies adoption or replaces full-force intake.
+No test-driven adoption or definitive symmetry assignment follows. Ordinary parent publication and full-model scientific adoption remain open; S05/S06 are partial.
 The prior timeline remains in the recorded Git history. Evidence at each stage
 does not close the downstream acceptance gate.
 

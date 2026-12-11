@@ -8,6 +8,15 @@ repository history.
 
 ## [Unreleased]
 
+- Record W539 solved-donor MR, the whole repaired-model carry and four matched
+  direct Phenix controls, preserving original 9N evidence, source nick/terminal
+  differences and the native scaling limitation. Record W540's archived
+  AF-derived work-only search without raw-prediction or refinement claims.
+  Update the current handoff, roadmap, editable pipeline caption and local
+  three-page PDF/rotator; keep 3T18 active and the newly authorized X11-12
+  run with Hazel. Documentation
+  only; no runtime/schema change, scientific adoption or private-data commit.
+
 - Record W536–538 corrected-899 re-MR, fixed-coordinate scaling with frozen
   original-test predictions, and the matched P6₁/P6₅ comparison. Preserve all
   ranks, the saturated scale result, prior test exposure and unresolved

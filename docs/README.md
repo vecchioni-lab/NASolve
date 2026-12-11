@@ -20,6 +20,13 @@ now separates a modest work/original-test scaling gain from unresolved shape and
 processing. The matched fixed-body comparison favors P6₅; it does not prove the
 space group or clear the two-lattice processing concern.
 
+**Latest donor controls:** [W539 solved-donor and whole-carry comparison](topostitch-periodic.md#w539--compare-solved-donors-and-carry-the-repaired-whole-model)
+and [W540 archived AF-derived MR](topostitch-periodic.md#w540--place-the-archived-af-derived-shape-on-current-working-data)
+retain stronger donor likelihood, incomplete interfaces and a native scale-cap
+limit. The original 9N solution reports .1781/.1917; current 8N is a different
+crystal. Hazel now owns the separately authorized new X11-12 placement/refinement;
+its new P6₃ processing and original flags remain explicitly bound.
+
 **Latest 3T18 finishing:** [all-atom accommodation and independent chemical audit](topostitch-periodic.md#w528--recover-named-phosphate-frames-and-audit-the-written-endpoint)
 recover the covalent backbone while retaining the bend and real ends. Residual
 paired-base packing and ordinary diffraction remain open; this is not deposition

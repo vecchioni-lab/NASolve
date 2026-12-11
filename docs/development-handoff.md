@@ -9,6 +9,23 @@ unselected. Current priorities come from the [audited roadmap](topostitch-roadma
 <a id="current-development-edge"></a>
 ## Current scientific and product edge
 
+**Latest W539/540: donor shape and numerical conditioning are now distinct.**
+Archived manual 899-9N reports .1781/.1917 at 5.85 Å in its own refinement.
+In current 8N data (6.39 Å), manual MR gives TFZ19.9/LLG472; a2T7 is correctly
+identified as 7U3O and gives 5.3/21. A whole repaired-W533 carry preserves target
+chemistry but does not improve the matched current-model result. Four direct
+covalent-only Phenix controls are complete; current/manual/carried scale factors
+reach the native cap, so their reported R values are not physically qualified
+scaling or deposition evidence. These controls do not inherit the earlier
+counted pair/stack forces or create ordinary AutoRefine ancestry.
+
+The separately authenticated archived AF-derived shape gives TFZ11.2/LLG79
+on current work, but its primary has 97 external short contacts and an intended
+18.94–20.93 Å gap. All four ranks remain; no AF refinement/Free read occurred.
+The provider CIF is not separately authenticated. All donor/return graphs and
+true nick/terminal differences are retained. [Donor/carry comparison](topostitch-periodic.md#w539--compare-solved-donors-and-carry-the-repaired-whole-model) ·
+[AF-derived follow-through](topostitch-periodic.md#w540--place-the-archived-af-derived-shape-on-current-working-data).
+
 **899 now has genuine matched diffraction returns.** The prepared first sticky
 interface survives Phenix refinement. A source-qualified correction of its one
 remaining phosphate cage also survives an equally matched continuation; further
@@ -70,8 +87,11 @@ fixed-glycosidic-axis reach limit remain evidence, not candidates to repeat.
 
 ## Next bounded work and automation
 
-1. **899 ordinary intake and scaling:** retain the covalently repaired W533 P6₅
-   reference unselected. Current checkpoint/import commands require genuine
+1. **899 numerical conditioning and intake:** reuse the existing Phenix scale
+   owner for one work-only normalization-enabled fixed-XYZ/B/Q control against
+   W537's answered normalization-disabled result. Preserve original units and
+   freeze predictions before test reveal; do not retry saturated fits on Free.
+   Retain the covalently repaired W533 P6₅ reference unselected. Current checkpoint/import commands require genuine
    AutoMR/PostMR ancestry; add a prepared-model REVIEW root preserving its actual
    external origin, full forces and original observations. Qualify a separately
    named fixed-XYZ group-B/overall-scale phase before weight searches. Current
@@ -94,6 +114,14 @@ fixed-glycosidic-axis reach limit remain evidence, not candidates to repeat.
    Reuse 889, 899, 2T7→7R96, 2T3, 3T16 unbent and base-2T8/8DAG bend controls.
    Leave 9Y3B until the sticky mechanisms are assessed. Check prior source/consumer
    evidence before new runs; no second construction or symmetry engine is needed.
+5. **New X11-12, active after user authorization:** Hazel owns
+   `examples/GeoTest/X11_12`; Simon already moved older files into `old`.
+   New processing is P6₃ versus old P6; 2,103 common literal indices retain
+   their flag bins. Qualify actual model/flag convention, then use the existing
+   Phaser setting choice and any admitted refinement. This is separate from
+   sealed W539/540. State and inputs are in
+   `NASolve:branch-artifacts/Alder/geotest-queue.json` and
+   `branch-artifacts/Alder/2026-12-11_x11-12-metadata/` under NASolve.
 
 ## Software and retained scientific evidence
 
@@ -114,7 +142,9 @@ Today's four-page refinement addendum and model/density viewers are
 `ScienceCheckouts:Linden/2026-12-11_refinement/index.html`; the older methods PDF
 remains linked beside it. The three-page research addendum and common-frame rotator
 are `ScienceCheckouts:Linden/2026-12-11_899-diagnosis/index.html`. All W531–538
-native jobs are stopped. Rowan's current report is
+native jobs are stopped. W539/540 add the local donor-control PDF and before/after
+rotator at `ScienceCheckouts:Linden/2026-12-11_899-donor-control/index.html`;
+their native jobs are also stopped and no model is adopted. Rowan's current report is
 `ScienceCheckouts:Rowan/2026-12-11_3t18-diffraction/index.html`.
 
 Exact private receipts are linked in the maintained periodic ledger. W507's

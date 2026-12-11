@@ -30867,3 +30867,120 @@ and common-frame rotator are
 No runtime/schema change, scientific adoption, OneDep claim or private-data
 commit follows; focused documentation validation is separate from full software
 and native scientific qualification.
+
+
+## W539 — compare solved donors and carry the repaired whole model
+
+Prior W536–538 separated corrected-body placement, fixed-coordinate scaling
+and hand choice. No current-8N search of the exact historical manual donor or
+the intended augmented a2T7 source existed in the reviewed evidence. Reuse the
+installed Birch/Phaser owners, exact 1,881 work rows and P6₅-only setting.
+Rank 1 is primary prospectively; four outputs are requested and every actual
+return remains. No reference-guided per-arm/end fit or Free rank selection.
+
+The exact Refine_79 PDB/parameters identify 899-9N. Its saved original
+Rwork/Rfree is .1781/.1917 at 5.85 Å, 2,331 observations/135 test; this is an
+archived record, not a fresh reproduction. Current 8N reaches 6.39 Å. The
+manual DNA body has 126 nt/2,562 atoms; one standalone Mg is excluded for the
+installed search-body contract. Source sequence, B/Q and real central nick
+remain. The requested a2T7 is public **7U3O**, not 7UR0/7URO or ordinary 8D93.
+Its complete P1 identity assembly has 126 nt/2,565 DNA atoms, six outer OHs
+and a true centre 5′ phosphate. Its seven-strand partition differs from 899;
+do not inherit the manual 126-C1 correspondence or a guessed 57-pair policy.
+
+One 180-second/CPU1 search per donor completes. Manual ranks: TFZ/LLG19.9/472
+and10.2/172 (two actual returns); a2T7:5.3/21,5.6/20,4.7/19,4.8/18. All source
+shapes/identities and original work values survive; native B changes remain
+recorded. Raw MR uses each donor's historical B values, so it is not a pure
+shape-only comparison.
+
+The prospectively declared whole carry composes the saved 126-C1 proper
+W533-to-manual fit with the verified native donor pose. It preserves all 8N
+atoms/BQ, 119 links, seven OHs and the actual G26/G1 nick. No cell-metric
+scaling, reflection, local alignment or donor chemistry transfer occurs.
+Allowed whole-P6₅ displacement is .8702 Å sugar RMS, while donor shape mismatch
+remains3.414 Å. Its12 external raw short contacts include .6866 Å; this is
+explicitly admitted only as an all-mobile, strained placement diagnostic.
+
+Four matched direct stock Phenix 2.2.1-6174 controls use commonB139.97/Q1,
+original1,881/88 flags, n-Gaussian ML scattering, stock covalent forces, native
+bulk/overall scaling, one XYZ macrocycle/100-iteration ceiling and unit weights.
+No ADP/Q/weight optimization, pair/stack edits or outlier deletion. The initial
+output-prefix parser refusal is retained before any native launch. Every seed
+and written return passes exact119-link/adjoining-term/no-extra and terminal
+inventory admission. The ordinary reader refuses the external noncanonical
+parent; this direct diagnostic does not inherit counted-image-force ancestry.
+
+| Start | Native Rwork | Native Rfree | Numerical qualification |
+| --- | ---: | ---: | --- |
+| Current repaired W533 | .4986 | .4993 | Scale cap reached |
+| Manual 899-9N donor | .3068 | .3712 | Scale cap reached |
+| a2T7 / 7U3O | .5791 | .6525 | No saturation indicated by positive bin means |
+| Carried repaired W533 | .5098 | .5070 | Scale cap reached |
+
+Saved factors reproduce the reported R values and original measurement/flag
+roles after native unit normalization. The printed manual tensor reconstructs
+1,846 work/83 test scale factors at exp(40); current/carried expose saturated
+bin means without exact per-row counts. Their exported F-model zeros are
+21/1,26/3,17/0 respectively (work/test). The stock normalizer also sees the full
+flagged array. These are genuine native readbacks, not qualified physical
+scales or fresh work-only-conditioned validation. No new model is adopted.
+
+All written models preserve119 enclosed/named phosphates and378 sugar hands.
+Raw periodic/internal<2.2 Å screens clear, not a full Probe/OneDep audit.
+The current first interface loosens2.873–3.121→2.983–3.352 Å without pair forces;
+the carried interface stays3.492–4.575 Å and two other gaps remain. Whole
+relocation alone does not improve this matched diagnostic. The manual body is
+a stronger reference lead, but its own network is imperfect and the9N nick
+must not silently replace the target8N nick.
+
+Private coordinator evidence: `NASolve:branch-artifacts/willow/w539-899-reference-placement/manifest.json`,
+SHA-256 `9c7f235e168c5373c3009917a4d9dd1f721890c67e16ee60f1d961b4d601df56`.
+Native95-file packet: `branch-artifacts/birch/2026-12-11-899-donor-xyz/`,
+manifest`b3249f6dd396d6712cdf8b0435c3956a66f7a6609f7d1f2eb6d53735e1eca71e`.
+Independent source/carry/four-return evidence is under Alder's dated
+`donor-source-qualification`, `w539-carry-review` and `four-donor-returns` roots.
+The local checkout is `ScienceCheckouts:Linden/2026-12-11_899-donor-control/index.html`.
+
+Next: one separately frozen normalization-enabled, work-only fixed-model
+control using the existing Phenix owner against W537's answered disabled
+control; preserve units and freeze test predictions. Then legitimate prepared
+REVIEW roots with complete forces/observations. Keep3T18's six paired-contact
+defects and physical-P1/coherent-P6₃ representation boundary active.
+
+## W540 — place the archived AF-derived shape on current working data
+
+The earlier AlphaFold comparison used9N data (2,196work/135test); the current
+8N test is new. The authenticated archive retains an unrefined AF-derived MR
+body carried only through one proper display operation. The original provider
+CIF is not independently authenticated. All126nt/2,562 atoms, exact8N sequence,
+sevenOHs and openG26/G1 nick remain. SevenTER separators are inserted at actual
+author-chain boundaries after an immutable preparation refusal. The old
+Phaser-shifted B302.81 is explicitly reset to139.97/Q1 before pose erasure,
+matching W536 scattering at input.
+
+One existing P6₅-only Phaser search uses the same1,881work rows, one body/RMS1,
+CPU1/180s/four outputs and finishes17.40s. TFZ/LLG:11.2/79,5.0/21,4.5/21,4.8/17.
+All actual ranks remain. NativeB values120.91/121.03/120.98/120.81 and all proper
+transforms are recorded. The immutable request inherited a stale Refine_79
+register sentence; qualification.json explicitly corrects it to the actual
+zero-offset AF registration without altering any source/search. No new
+refinement, Free score, rank selection or prediction service was used.
+
+Independent actual-P6₅ image enumeration finds97/51/14/128 unique external
+contacts<2.2 Å. Primary interfaces1↔6=1.434–1.798 Å,2↔3=18.94–20.93 Å,
+4↔5=.8493–3.108 Å; nearest external contact is .2540 Å. No rank closes the full
+network. All119 enclosed/named phosphates and378 sugar hands survive; join
+lengths~1.377–1.692 Å are inherited source strain. Proper rigid transform and
+reciprocal/expanded-image checks pass. This is a useful working MR signal,
+not chemical recovery or physical/deposition acceptance.
+
+Private summary: `NASolve:branch-artifacts/willow/w540-899-af-control/manifest.json`,
+SHA-256`78760a5677756ce65e581825576d46992a3f6ac8b3659ae560ba1786df678c61`.
+Native packet: `branch-artifacts/birch/2026-12-11-899-af-donor-002/`, manifest
+`ff27533048256f019d1b7c4d5efa870bd3ff8a84ac1e5b732cf3f7825a3bbec8`.
+Independent all-rank geometry: `branch-artifacts/Alder/2026-12-11_w540-rank-geometry/`.
+The W539 checkout includes a separate W540 appendix. New X11-12 processing is
+queued at Simon's request; actual registered path is `examples/GeoTest/X11_12`,
+with old files already under`old`. Do not move them or repeat the old run as new.
+No product code/schema or scientific adoption changes follow these controls.
