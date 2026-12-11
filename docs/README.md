@@ -24,8 +24,9 @@ space group or clear the two-lattice processing concern.
 and [W540 archived AF-derived MR](topostitch-periodic.md#w540--place-the-archived-af-derived-shape-on-current-working-data)
 retain stronger donor likelihood, incomplete interfaces and a native scale-cap
 limit. The original 9N solution reports .1781/.1917; current 8N is a different
-crystal. Hazel now owns the separately authorized new X11-12 placement/refinement;
-its new P6₃ processing and original flags remain explicitly bound.
+crystal. Hazel’s separately authorized X11-12 trial is complete: weak P6₁/P6₅ MR
+evidence and direct Rwork/Rfree .2692/.5670 leave it unsolved. Original flags,
+setting-dependent absences and remaining end gaps stay explicit in the handoff.
 
 **Latest 3T18 finishing:** [all-atom accommodation and independent chemical audit](topostitch-periodic.md#w528--recover-named-phosphate-frames-and-audit-the-written-endpoint)
 recover the covalent backbone while retaining the bend and real ends. Residual

@@ -114,14 +114,19 @@ fixed-glycosidic-axis reach limit remain evidence, not candidates to repeat.
    Reuse 889, 899, 2T7→7R96, 2T3, 3T16 unbent and base-2T8/8DAG bend controls.
    Leave 9Y3B until the sticky mechanisms are assessed. Check prior source/consumer
    evidence before new runs; no second construction or symmetry engine is needed.
-5. **New X11-12, active after user authorization:** Hazel owns
-   `examples/GeoTest/X11_12`; Simon already moved older files into `old`.
-   New processing is P6₃ versus old P6; 2,103 common literal indices retain
-   their flag bins. Qualify actual model/flag convention, then use the existing
-   Phaser setting choice and any admitted refinement. This is separate from
-   sealed W539/540. State and inputs are in
-   `NASolve:branch-artifacts/Alder/geotest-queue.json` and
-   `branch-artifacts/Alder/2026-12-11_x11-12-metadata/` under NASolve.
+5. **New X11-12, bounded trial complete — not solved:** Hazel tested
+   P6₁/P6₅/P6₃ with the authenticated new processing in
+   `examples/GeoTest/X11_12`. Leading P6₁ TFZ5.1/LLG27 nearly ties P6₅
+   5.1/26. One three-cycle direct XYZ/individual-ADP diagnostic ends at
+   Rwork/Rfree .2692/.5670; original 48 test rows remain, with exactly five
+   measured P6₁ systematic absences excluded from work. The 101-link/real-end
+   graph survives and screened clashes clear, but the end network remains
+   disconnected. Saved scale-bin means show no exp(40) saturation. This is
+   neither a solved structure nor an ordinary AutoRefine parent. All jobs are
+   stopped; first resolve the weak placement/source-design/lattice mismatch
+   before planning another run. Exact evidence:
+   `NASolve:branch-artifacts/Alder/2026-12-11_x11-12-solve/report.md`;
+   maintained state: `NASolve:branch-artifacts/Alder/geotest-queue.json`.
 
 ## Software and retained scientific evidence
 

@@ -13,8 +13,8 @@ repository history.
   differences and the native scaling limitation. Record W540's archived
   AF-derived work-only search without raw-prediction or refinement claims.
   Update the current handoff, roadmap, editable pipeline caption and local
-  three-page PDF/rotator; keep 3T18 active and the newly authorized X11-12
-  run with Hazel. Documentation
+  three-page PDF/rotator; keep 3T18 active and record Hazel’s bounded X11-12
+  MR/refinement as complete but unsolved, with original flags retained. Documentation
   only; no runtime/schema change, scientific adoption or private-data commit.
 
 - Record W536–538 corrected-899 re-MR, fixed-coordinate scaling with frozen
