@@ -27,12 +27,14 @@ V11_POLICY_ID = 'round-local-registered-phosphate-execution-v11'
 V12_POLICY_ID = 'round-local-registered-phosphate-set-execution-v12'
 V13_POLICY_ID = 'round-local-registered-phosphate-execution-v13'
 V14_POLICY_ID = 'round-local-registered-phosphate-set-execution-v14'
+V15_POLICY_ID = 'round-local-counted-execution-v15'
 GROUPED_PHOSPHATE_POLICIES = (V12_POLICY_ID, V14_POLICY_ID)
 PHOSPHATE_POLICIES = (V10_POLICY_ID, V11_POLICY_ID, V12_POLICY_ID, V13_POLICY_ID, V14_POLICY_ID)
 DECLARED_SITE_POLICIES = (V9_POLICY_ID, *PHOSPHATE_POLICIES)
-_COUNTED_POLICIES = (V5_POLICY_ID, V6_POLICY_ID, V7_POLICY_ID, V8_POLICY_ID)
-_WRITTEN_POLICIES = (V6_POLICY_ID, V7_POLICY_ID, V8_POLICY_ID, *PHOSPHATE_POLICIES)
-_PAIR_GEOMETRY_POLICIES = (V7_POLICY_ID, V8_POLICY_ID)
+_LONG_COUNTED_POLICIES = (V8_POLICY_ID, V15_POLICY_ID)
+_COUNTED_POLICIES = (V5_POLICY_ID, V6_POLICY_ID, V7_POLICY_ID, *_LONG_COUNTED_POLICIES)
+_WRITTEN_POLICIES = (V6_POLICY_ID, V7_POLICY_ID, *_LONG_COUNTED_POLICIES, *PHOSPHATE_POLICIES)
+_PAIR_GEOMETRY_POLICIES = (V7_POLICY_ID, *_LONG_COUNTED_POLICIES)
 POLICY_ID = V3_POLICY_ID  # Ordinary requests keep their existing default.
 ADMISSION_REFUSAL_POLICY_ID = 'preflight-admission-refusal-v1'
 # Filled from the qualified C297 checkpoint; historical readers keep these exact
@@ -89,12 +91,19 @@ _SOURCES[V13_POLICY_ID] = {**_SOURCES[V11_POLICY_ID],
     'cif_phosphate_restraints.py': '099b5c411ba9803696eb085b80e2a34fbc066b1e7386fcfe09ba858f319db347'}
 _SOURCES[V14_POLICY_ID] = {**_SOURCES[V12_POLICY_ID],
     'cif_phosphate_restraints.py': _SOURCES[V13_POLICY_ID]['cif_phosphate_restraints.py']}
+_SOURCES[V15_POLICY_ID] = {**_V8_SOURCE_DIGESTS,
+    'cif_counted_contribution.py': '6f491bd899d7405e5d7676e34fa6e5caa571f6bfd166f93afe7beded39c768a7',
+    'cif_counted_geometry.py': '4b9ab36d35b5d89f8eddc21aeacdcab30114fe76e41b137c133a6b8aaee85f1e',
+    'cif_counted_phase.py': 'f1779694f6c8200fbc645788f69f55e3258993872ef2d151979ce41eca342de6',
+    'cif_counted_refinement.py': '99f603308768133a73bc76ddef226856eef3cc60124e74007dbc0d91fde4c51f',
+    'cif_live_nonbonded_compact_policy.py': 'c3a4a1df80ab90d59bc3c781ca4e2b1a0cea5a398ae1af385694db3e3c5fe21f'}
 _RUNTIME_POLICIES = {LEGACY_POLICY_ID:'explicit-native-parallelity-refinement-v1',
                      V2_POLICY_ID:'explicit-native-parallelity-refinement-v2',
                      V3_POLICY_ID:'explicit-native-parallelity-refinement-v3',
                      V4_POLICY_ID:'explicit-native-parallelity-refinement-v4',
                      V5_POLICY_ID:'explicit-native-parallelity-refinement-v4',
                      V6_POLICY_ID:'explicit-native-parallelity-refinement-v4', V7_POLICY_ID:'explicit-native-parallelity-refinement-v4', V8_POLICY_ID:'explicit-native-parallelity-refinement-v4'}
+_RUNTIME_POLICIES[V15_POLICY_ID] = _RUNTIME_POLICIES[V8_POLICY_ID]
 _RUNTIME_POLICIES[V9_POLICY_ID] = _RUNTIME_POLICIES[V3_POLICY_ID]
 _RUNTIME_POLICIES[V10_POLICY_ID] = _RUNTIME_POLICIES[V8_POLICY_ID]
 _RUNTIME_POLICIES[V11_POLICY_ID] = _RUNTIME_POLICIES[V10_POLICY_ID]
@@ -169,6 +178,7 @@ run_phase(root,request,phase,arguments,admission=admission,prepared_path=prepare
 '''
 
 _ENTRIES = {LEGACY_POLICY_ID:_V2_ENTRY, V2_POLICY_ID:_V2_ENTRY, V3_POLICY_ID:_ENTRY, V4_POLICY_ID:_ENTRY, V5_POLICY_ID:_COUNTED_ENTRY, V6_POLICY_ID:_COUNTED_ENTRY, V7_POLICY_ID:_COUNTED_ENTRY, V8_POLICY_ID:_COUNTED_ENTRY}
+_ENTRIES[V15_POLICY_ID] = _COUNTED_ENTRY
 _ENTRIES[V9_POLICY_ID] = _ENTRY
 _ENTRIES[V10_POLICY_ID] = b'''from pathlib import Path
 import hashlib, json, sys
@@ -236,6 +246,13 @@ def _code(policy=None):
         _need(isinstance(legacy,dict) and set(legacy)=={'cif_counted_phase.py','cif_counted_refinement.py'}
               and all(isinstance(value,str) for value in legacy.values()), 'Invalid frozen v7 helper source set')
         frozen.update(legacy)
+    if policy in (V5_POLICY_ID, V6_POLICY_ID, V7_POLICY_ID, V8_POLICY_ID):
+        legacy=json.loads((package/'data/refinement-runtime-v8-sources.json').read_text())
+        _need(type(legacy) is dict and set(legacy)=={
+            'cif_counted_contribution.py','cif_counted_geometry.py','cif_counted_phase.py','cif_counted_refinement.py'}
+            and all(type(source) is str for source in legacy.values()), 'Invalid frozen v8 counted source set')
+        for name, source in legacy.items():
+            frozen.setdefault(name, source)
     if policy in PHOSPHATE_POLICIES:
         # These workers predate workbook selection in ordinary preparation.
         name = "cif_explicit_na_policy.py"
@@ -561,7 +578,7 @@ def _phase(run, root, phase, code, request, *, require_complete):
               'compiled_binding_sha256','provider_selection_sha256','recipe_sha256','scope_sha256'}
               and counted['policy_id']=='counted-phase-observation-v1','Missing counted phase outcome')
         lifetime=counted['lifetime'];owner=lifetime.get('owner') if isinstance(lifetime,dict) else None
-        scope_policy=('prepared-counted-refinement-cycle-v2' if request['policy_id']==V8_POLICY_ID
+        scope_policy=('prepared-counted-refinement-cycle-v2' if request['policy_id'] in _LONG_COUNTED_POLICIES
                       else 'prepared-counted-refinement-cycle-v1')
         _need(isinstance(lifetime,dict) and lifetime.get('policy_id')==scope_policy
               and lifetime.get('status')=='COMPLETE' and lifetime.get('binding_restored') is True

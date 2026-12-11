@@ -8,11 +8,84 @@ repository history.
 
 ## [Unreleased]
 
+- Add the opt-in prepared-source review CLI for a complete placed canonical DNA
+  model. It freezes the measured original observations and Free R assignments,
+  ordered PHIL and reviewed image pairs, reopens the bundle after relocation
+  and verifies the native O3′–P graph with a zero-cycle Phenix preflight.
+  Existing checkpoint types and worker payloads retain their existing readers.
+
+- Add an explicit counted coordinate-refinement protocol for complete packed
+  covalent exclusion shells. The new worker preserves each excluded atom pair
+  and crystal image, checks the same native force owners, and requires the
+  ordinary verified preparation and final pair observations. Earlier workers
+  keep their exact payloads and retain their existing snapshot limits.
+
 - Reconcile Birch, Pine, Cedar and Willow for main review on the fully tested
   joint runtime, retaining the final installed preparation evidence and current
   scientific receiving limits. Carry the final documentation corrections
   separately from the exact full-suite revision; no runtime or schema change
   follows from this reconciliation.
+
+- Add a complete scientist-facing input path for paired preparation:
+  `nasolve-topostitch-prepare example` exports an installed synthetic arithmetic
+  bundle, and `request` binds explicit source/template files and one reviewed
+  intent record into the existing request/authority format. Exact input bytes,
+  hashes, real-end/image choices and exclusive outputs survive relocation.
+  The guide includes a complete review, refusal and detached inspection. Existing
+  paired construction, schema-1 preparations and native policies are unchanged;
+  no automatic routing, chemical acceptance or refinement is added.
+  Record W541’s independent installed authoring/relocation/refusal evidence in
+  the maintained roadmap, keeping the scientific milestones partial.
+
+- Bring the released Birch/Pine/Cedar/Willow main baseline into Willow without
+  changing its tested runtime, retaining the newer scientific handoff and the
+  standing CLI-usability merge gate. Main PR #32 preserves the qualified
+  preparation scope; further receiver and CLI-input work stays separately gated.
+
+- Establish non-agentic CLI usability as a standing main-merge gate in agent
+  instructions, collaboration policy and the PR checklist. Require a documented
+  input-to-result command path, inspection/reopening and actionable refusals;
+  distinguish private research glue from supported product behavior. No runtime,
+  artifact-schema or scientific model change.
+
+- Prioritize the qualified unified-main integration before further chemistry or
+  geometry experiments. Scope the separate prepared-source REVIEW receiver to
+  binding, relocated reopening and zero-cycle preflight; retain genuine prior
+  lineage and distinguish descriptive test-containing maps from future work-only
+  steering. Keep normalization and X11 follow-ups queued. Planning/documentation
+  only; no runtime/schema change or new scientific result.
+
+- Record W539 solved-donor MR, the whole repaired-model carry and four matched
+  direct Phenix controls, preserving original 9N evidence, source nick/terminal
+  differences and the native scaling limitation. Record W540's archived
+  AF-derived work-only search without raw-prediction or refinement claims.
+  Update the current handoff, roadmap, editable pipeline caption and local
+  three-page PDF/rotator; keep 3T18 active and record Hazel’s bounded X11-12
+  MR/refinement and matched P6₅ continuation as complete but unsolved, with
+  original flags and prior test exposure retained. Record the fragment-search
+  timeout as computationally incomplete and park further science at user request. Documentation
+  only; no runtime/schema change, scientific adoption or private-data commit.
+
+- Record W536–538 corrected-899 re-MR, fixed-coordinate scaling with frozen
+  original-test predictions, and the matched P6₁/P6₅ comparison. Preserve all
+  ranks, the saturated scale result, prior test exposure and unresolved
+  processing/shape limits. Update the current queue, evidence ledger, editable
+  pipeline caption and three-page local research checkout. Documentation only;
+  no public runtime/schema change, model adoption or private-data commit.
+
+- Record matched 899 native diffraction, source-qualified local phosphate recovery
+  and its successful matched continuation, preserving original observations and
+  explicit external-source lineage. Reassess 3T18 complete-force/paired-motion
+  limits, installed second-interface construction, its bounded refusal and
+  fixed-attachment audit, and next ordinary-root/ADP gates. Update the current
+  handoff and editable pipeline figure; private models
+  remain excluded, with no public runtime/schema or scientific adoption change.
+
+- Record W530 static AutoRefine intake for the frozen 3T18 and 899 repairs,
+  preserving original flags and the remaining live-force/checkpoint gates.
+  Clarify NASolve construction and Phenix geometry minimization versus later
+  diffraction refinement in a seven-page methods PDF and editable workflow.
+  No public runtime or scientific model changes.
 
 - Expand the source-bound geometry methods to a complete MR-to-recovery workflow
   with matching molecular insets, editable sources and a detached six-page
@@ -35,188 +108,6 @@ repository history.
   independent same-target chemical audit and fixed-work readback. Preserve prior
   cap refusals, remaining pair/packing defects and the rotatable checkout. Update
   the short handoff and open receiving gates; no public runtime or schema change.
-
-- Birch `premr placed-phases` accepts an already placed coordinate mmCIF, preserving its Cartesian and occupancy precision for working-map coefficients. The same crystal-frame, molecular-copy and original Free R checks apply.
-
-- Birch `premr checkpoint-geometry --sugar-attachments` measures the two adjoining sugar bonds and the C3′–C5′ span at each drawn or traced crossover. The optional version-4 report retains values from both the placed duplex and the named checkpoint in their registered crystal images.
-
-- Birch can look up local molecular-replacement templates by the arrangement of their three paired intervals. The lookup retains tied donors, excludes the target and its recorded aliases, and reads the drawing index with the coordinate files closed. The illustrated local library groups tertiary-chirality, augmented, shifted-junction, blunt and laboratory designs. Each motif has symmetric and asymmetric tabs, with drawings, crystal structures and source sequences where available. The original 2T5 and 3T15 crystals are identified as open.
-
-- The campaign roadmap scopes a measured-template library keyed to the target drawing. The PreMR guide now points directly to fixed-coordinate work phases from an already placed asymmetric unit.
-
-- The PreMR guide now describes how to compare measured and drawing-derived duplexes, verify all intended strand links after placement, and check a proposed arm bend at matched refinement weights.
-
-- `premr checkpoint-geometry --stitch-register DIR --offset N` now measures both the original and the proposed physical crossover sites at a named checkpoint. The optional phosphate readback follows each site into its declared crystal image.
-
-- PostMR can omit secondary-structure restraints at named nucleotide sites when preparing a full-model recipe. The report lists the omitted pairs and stacks, so matched register trials can use identical restraints on their shared relationships.
-
-- Birch can test a reciprocal DNA crossover one residue earlier or later. `premr stitch-register` traces the experimental 5′→3′ sequences and lists every changed partner. `premr stitch-model` rebuilds the changed bases with Coot, checks their atom identities and sugar hands, and measures each physical strand link in the written molecule.
-
-- `premr pose` can recover a multi-body Phaser placement when native output renames whole PDB chains. Version-4 pose reports retain the unique source-to-written chain mapping and both rigid-placement checks. For new comparisons, `premr prepare --search-order auto|input-first` binds the chosen initial-order policy and reports Phaser's actual stages, including later permutations. Existing default packets keep their parameters and unchanged-label pose versions.
-
-- Birch can apply an explicit bend to drawing-defined duplex slots before MR and compare the physical seams at every written rank with `premr junctions --all-ranks`. The bent slice retains its source register and original movement allowance. `premr placed-phases` calculates working-map coefficients at a supplied placement. `premr checkpoint-geometry --phosphate-enclosure` checks the four named oxygens around the crossover phosphorus in its physical crystal image.
-
-- `nasolve premr search-shape` exports the shape of a named checkpoint in the original single-body search frame. It restores the submitted scattering fields and records the source rank, checkpoint and coordinate round trip so a new, unrestricted MR search can test the shape.
-
-- Birch can carry one written, drawing-derived threefold placement into PostMR with the original observations and physical strand register. `premr checkpoint-geometry` follows those same physical links in a named checkpoint and reports crossover angles. AutoRefine accepts `--no-weight-search` for matched comparison rounds.
-
-- Birch can trace a drawn strand across crystal images for any written rank of a numbered PreMR search. `nasolve premr junctions --packet PACKET --run N --rank R` checks the submitted slice, returned coordinates, map and work amplitudes before measuring the physical joins. Its review report records the native rank and search history. The ordinary AutoMR form remains available.
-
-- Manual checkpoint import and reuse now verify fixed-column PDB atom records and finite coordinates. This catches a restraint dictionary, a coordinate mmCIF or an empty model before ordinary refinement. Historical entries remain accessible for review.
-
-- `nasolve checkpoints capture-native` reads a named checkpoint with Phenix and records the exact model, ordered dictionaries and restraint inputs behind its native receipt. This supplies the starting chemistry for registered crystal-bond refinement.
-
-- The PreMR junction report traces ordinary within-chain steps across their three physical copies. It identifies a model bond that crosses the declared ends of a linear strand in one copy and preserves the original crystal placement.
-
-- Birch can write a drawing-derived search duplex or a crossover slice that clears protected nucleotides on both strands. After ordinary one-body Phaser placement, `nasolve premr junctions` verifies the working amplitudes and measures the designed crossings in a common crystal image. A chosen finite operator produces Pine inputs for complete three-copy connections.
-
-- Registered crystal-phosphate refinement recognises both CCTBX representations of a complete symmetry bond. A single full contribution or two reciprocal half-contributions must provide the expected energy, both endpoint forces and the same four neighbour exclusions. New single-link and grouped rounds use versioned workers. Earlier rounds retain their original verification code.
-
-- On Birch, `nasolve premr expand-repeat` writes one chosen finite triangle placement as an inspection mmCIF with the design's physical strands and 5′ ends. Its companion report traces the source rank and measures every intended backbone link in the written coordinates. `pose --repeat-orbits` prints the generator and the full range of crossover distances for each choice.
-
-- PreMR recognises the explicit single-solution footer from Phaser 2.9.0. A search with one unnumbered native model and map can be verified as rank 1. Reopening an older run can recover its placement directly from the original evidence and reports the earlier verdict.
-
-- On Birch, `nasolve premr parts --naprep-handoff` and `--parent-pdb` extract duplex search models from a complete canonical DNA parent. The drawing distinguishes identical sequence copies, reports ambiguous assignments and permits explicit `--strand-copy` choices. Parent-derived libraries retain their input coordinates and can be verified after relocation. Earlier Coot-built libraries remain usable.
-
-- On Birch, `nasolve premr prepare --paired-core FIRST LAST` searches the explicitly paired middle of one drawn duplex using the complete declared asymmetric-unit scattering mass. `premr pose --project-arm` carries the full arm into the scored core's position, checks its common atoms, and can measure the projected crossover phosphates. The search packet preserves both models and the physical ends.
-
-- On Birch, `nasolve premr repeat` identifies a representative canonical duplex from a threefold design before reading any diffraction data. `prepare --asu-repeat` explicitly models one such repeat per asymmetric unit while preserving the complete physical strands, real centre ends, indexed work reflections and every corresponding site. Existing complete-target and partial-body searches keep their earlier composition.
-
-- `nasolve premr pose --repeat-orbits` follows all drawn crossovers through the same three crystal images of a placement. It measures their O3′–P distances and surrounding phosphate angles and identifies template neighbors crossing a physical strand boundary. Reopening a parts-based packet now rechecks the actual atom inventory at its physical sites.
-
-- PreMR reads an opt-in NAPrep triangle handoff and reports equivalent centre-strand nick registers when a threefold relabelling preserves the canonical strands and all drawn pairs. It records any conventional numbering origin separately from an explicit physical start.
-
-- On Birch, `nasolve premr handoff` carries a deliberately selected whole-model Phaser rank into a fresh ordinary run. It checks the physical strands, original observations and test indices. PostMR, AutoRefine and Refine Doctor retain the selected model and original Free R convention after relocation. Earlier work-only searches can be matched to the complete indexed work data without another Phaser search.
-
-- On Birch, `premr pose PACKET --run N --rank K` measures the rigid placement of each named input body in a written Phaser model. Duplex libraries retain the physical strand labels and O3′–P crossover positions. The ranked reader now follows continued score lines and records Phaser’s declared limit on individually printed alternatives. Existing numbered searches can be rechecked in place.
-
-- On Birch, `premr prepare --observed-mtz` selects molecular-replacement data using the experiment's original Free R flags. A relocated packet can be checked again against that file through `premr verify --observed-mtz`.
-
-- On Birch, `nasolve premr run` retains each placed Phaser model with its own map, score and crystal frame in a numbered search. `prepare --keep-placements N` requests alternatives. `verify PACKET --run N` rechecks them after relocation, including the distinction between written models and additional scored orientations.
-
-- On Birch, `nasolve premr scaffold` trims a measured canonical DNA neighbour and changes its bases to the physical target sequences. `premr prepare --scaffold` carries the source mmCIF into the search so the retained atoms, strand connections and substituted sugar–base bonds can be checked after relocation.
-
-- `nasolve premr layout` reads the pairing export from NAPrep and checks the physical 5′ origin of each strand. A duplex library and its Phaser trial can now carry the original drawing register through relocation. Hand-written layouts remain supported.
-
-- On Birch, the PreMR command is `nasolve premr`. The original `nasolve pre-mr` spelling also works.
-
-- On the Birch development branch, prepare a portable Phaser trial from a NAPrep AlphaFold handoff, supplied PDBs or independently constructed canonical DNA duplexes. The full ASU composition and the searched nucleotides are recorded separately. Reviewed crossings retain their physical strand and phosphate identities. Reopening a packet also checks its design and axis labels against the original records.
-
-- Fresh ordinary PostMR initializes a source-verified replacement DNA base with
-  its complete, fully occupied canonical host nucleotide's median isotropic B.
-  Restored sugar/phosphate B values, XYZ, Q and chemical targets stay unchanged.
-  The starting estimate and any refusal are recorded in coordinate restoration;
-  historical low-level construction defaults and frozen outputs remain unchanged.
-  C666's automatic DU control clears the four earlier ring-bond flags. Fourteen
-  of the original twenty substitutions complete local five-cycle tests; six of
-  those use a separately labelled wider diagnostic placement. Reference
-  disagreements, construction holds and actual OneDep acceptance remain distinct.
-
-- Record the C666 linked DU refinement and starting-B discriminator. The local
-  host-median control clears four ring-bond findings without numerical restraint
-  edits; at that earlier checkpoint automatic construction integration and OneDep acceptance remained open.
-  No runtime, schema or compatibility behavior changes in this evidence update.
-
-- Isolated control PDBs preserve literal backticks in four-column atom names.
-  The source and dictionary names remain unchanged. A retained 31M candidate
-  passes two independent native reads with all 75 atom identities preserved;
-  the old failed attempt remains immutable. Unsupported name widths and
-  characters still refuse (C666).
-
-- Checked source-preserving preparation now has a separately versioned hydroxyl
-  RNA permission for the native 2′-endo or 3′-endo choice. Independent default
-  and literal-dictionary reads must explain every change from both coordinate
-  seeds. Historical single-table and methyl-ether recipes retain their identities.
-
-- Source-declared neutral C4S thiophene rings can qualify their complete aromatic
-  representation while retaining source hydrogens, charge, valence and substituents.
-  This closes 18Q's isolated dictionary refusal; linked construction remains separate.
-
-- `DB` is an explicit input alias for the reviewed deoxy-isoguanine identity IGU.
-  The developer catalogue diagnostic adds opt-in `plan --reviewed-preparation`,
-  recording DB → IGU and the existing 1WA → DP / 1W5 → DZ preparation policies
-  separately from literal-source results. Old plans and raw dictionary bytes are
-  unchanged. New policy-bearing passes require a new pass ID (C666).
-
-- Isolated qualification now validates control-coordinate serialization and
-  pinned RNA table bytes before creating its output directory. Invalid inputs
-  refuse without leaving a new ownerless job; old incomplete attempts remain
-  unchanged and do not acquire a success claim (C666).
-
-- Native dictionary qualification now classifies torsions by restraint uncertainty,
-  matching Phenix: positive-weight period-zero terms remain active dihedrals;
-  zero-uncertainty terms remain constants. Exact target/weight/collection checks
-  are preserved. A separately paired native IG check now qualifies without
-  changing source chemistry or numerical targets (C666).
-
-- Source-preserving preparation can use a complete source model-coordinate
-  family when ideal coordinates are wholly unknown and explicitly declared
-  absent. Partial and nonfinite preferred families still refuse. Connected-order
-  recovery now accounts for the different printed precisions of native failed
-  bond lengths while retaining unique-bond and exact-source checks. The catalogue
-  diagnostic selects existing source-eligible RNA pucker qualifications and
-  records owner/milestone exceptions without executing or counting them as passes.
-
-- Source-only curated components now receive the same generated-restraint
-  admission checks as other source-only inputs, closing the DF/5IU exemption
-  for DU-like sugar stereochemistry conflicts. Explicit numerical inputs retain
-  their precedence. Added a bounded, restartable developer catalogue diagnostic
-  with verified evidence compression; full catalogue execution remains held.
-
-- Verified NARestraints 1.2.0’s standalone native pair default and explicit
-  opt-out with Cedar. The six-site scaffold carried all 50 pair distances,
-  92 adjoining angles and 57 pair/stack planes into a second ordinary
-  AutoRefine cycle. A matched all-edits run exposed the same strained
-  locked-cytosine angle. The existing geometry-conservative recipe improved
-  the 6MZ bond and left that angle strained. All three models are available
-  in the local science checkout.
-
-- Checked PostMR now accepts an explicit pair-edit file that turns off
-  automatic nucleic-acid pairing alongside a separately declared scaffold.
-  It preserves the original files and their geometric restraints on replay.
-
-- `nasolve cif-doctor profile --carbon-bridges` identifies branched
-  2′,4′ carbon-bridged sugars from the source bonds. It reports the terminal
-  bond order and declared hand. A locked-sugar request for such a component
-  explains why its placement still needs qualification.
-
-- Reopening a whole-sugar preparation now reports both NumPy versions when
-  the coordinates and all other recorded measurements reproduce exactly and
-  only the library version differs.
-
-- Checked PostMR can construct several internal sugars in order on a single
-  mutation card. Repeat `--locked-sugar-site` for locked sites. Source-selected
-  preparation can also fit one C-linked sugar after those sites. Each build
-  records the whole model it received and passed on. A site-specific sulfur
-  declaration follows the sugar steps. Fresh PostMR commands accept a local
-  chemical resource directory through `--data-root`.
-
-- `cif-doctor build-phosphate-arm` can build a five-atom starting alternative
-  for a phosphate next to a modified sugar. The original model supplies OP1
-  and OP2. A measured junction supplies the starting backbone conformation.
-  The output records both inputs and the bonds and angles for local fitting.
-
-- Comparing two phosphate oxygen orders now reports how far OP1 and OP2
-  differ after aligning the local O3′–P–O5′ backbone directions.
-
-- `cif-doctor phosphate-image --all-phosphate-angles` measures all six
-  O–P–O angles at a named ordinary phosphate, including beside modified
-  residues. A supplied Phenix GEO or a checkpoint's final GEO gives the
-  printed targets, widths and weights for the rows that match the written
-  positions and crystal image. The same inspection reports C3′–O3′–P and
-  P–O5′–C5′ separately, so strain where the phosphate meets either sugar is
-  visible. Missing evidence is reported for each angle.
-
-- Checked PostMR now initializes a newly constructed locked sugar from the
-  original site's median isotropic B when exact base-atom transfer is
-  unavailable. The median requires a complete, fully occupied host and a
-  complete replacement. The seed records the decision and can be reopened
-  alongside earlier construction records.
-
-- `nasolve cif-doctor catalogue --oxygen-phosphates` reads the carbon-linked,
-  departing and retained oxygens of an isolated phosphate from the selected
-  source’s primary atom IDs, bonds, formal charges, hydrogens and leaving
-  flags. It reports colliding alternate names and unresolved chemistry.
 
 - Record a matched fixed-coordinate working-data comparison of target middle/end
   constructions and the retained over-cap return, with family balancing, common
@@ -419,6 +310,7 @@ repository history.
   ordinary follow-through now records cleared contacts and recovered links, while
   the gapped control retains the better diffraction fit; no model is promoted.
 
+
 - Scientific checkout figures now default to transparent ChimeraX PNG exports,
   allowing the report to set its background while retaining the grey live-view
   convention. Historical images and scientific coordinates are preserved.
@@ -490,6 +382,7 @@ repository history.
   replay without embedded-agent steering. No new run is implied.
   The planned 3T18 control also includes an ideal straight 31-bp search seed
   and a shorter placement control, separating MR capture from bend recovery.
+
 
 - Willow records a fixed-end bend-profile search and matched backbone recovery,
   with the same working observations, withheld test indices and original caps.
@@ -607,6 +500,7 @@ repository history.
   readable without changing their refinements; the combined full suite passes
   15,083 tests (18 scoped skips). No wider motion admission.
 
+
 - An explicit mixed-coordinate ray can now stop at one declared scalar change
   using a bounded Brent root solve. Missing brackets, exhausted measurement
   budgets or changed measurements return no endpoint. This is finite placement
@@ -674,10 +568,6 @@ repository history.
 - The deposition-link and sulfur-link readers accept either spelling of the
   connection's alternate-conformer field. Conflicting identifiers now produce
   an explicit input error.
-- CIF Doctor can compare the written order of OP1 and OP2 at two explicitly
-  named phosphate junctions. Each model supplies its own O3′ crystal image.
-  The read-only report includes both signed determinants and their coordinate
-  rounding bounds, with ambiguous or unsupported junctions marked for review.
 
 - Willow's read-only inspector can audit an explicitly proposed set of periodic
   connections with `--audit-scheme`. It combines the existing all-atom orbit

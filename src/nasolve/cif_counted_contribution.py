@@ -36,6 +36,27 @@ _PROFILE_SHA256 = {
 }
 HELPER_MODULES = ('cif_live_nonbonded_policy', 'cif_parallelity_correction',
                   'cif_parallelity_kernel', 'cif_refinement_output', 'cif_gradient_audit')
+COMPACT_NONBONDED_POLICY = 'cif-live-nonbonded-compact-v2'
+
+
+def _policy_owner(policy_id):
+    if policy_id == policy.POLICY_ID:
+        return policy, policy._Reader
+    _need(policy_id == COMPACT_NONBONDED_POLICY, 'Unknown counted nonbonded policy')
+    from . import cif_live_nonbonded_compact_policy as compact
+    _need(compact.POLICY_ID == COMPACT_NONBONDED_POLICY and compact.legacy is policy,
+          'Changed compact nonbonded policy owner')
+    return compact, compact.CompactReader
+
+
+def helper_modules(nonbonded_policy_id):
+    owner, _ = _policy_owner(nonbonded_policy_id)
+    return HELPER_MODULES if owner is policy else (*HELPER_MODULES, owner.__name__.rsplit('.', 1)[-1])
+
+
+def _helper_owners(nonbonded_policy_id):
+    return {name: importlib.import_module('.'+name, __package__)
+            for name in helper_modules(nonbonded_policy_id)}
 
 
 def _need(value, message):
@@ -296,7 +317,8 @@ def _counted_baseline(model, api):
 
 
 def observe_prepared_pair_contribution(model, *, factory_module, factory_sources,
-        helper_sources, packet, model_bytes, expected_recipe_sha256, counted_baseline=False):
+        helper_sources, packet, model_bytes, expected_recipe_sha256, counted_baseline=False,
+        nonbonded_policy_id=policy.POLICY_ID):
     """Read one prepared model and make its initial existing provider selection.
 
     The enclosing execution owner must supply the actual returned preflight model
@@ -318,8 +340,9 @@ def observe_prepared_pair_contribution(model, *, factory_module, factory_sources
     _need(type(model) is api['Model'] and type(manager) is api['Restraints']
           and type(geo) is api['Geometry'], 'Unsupported prepared native owners')
     modules=_factory_modules(factory_module);factory_guard=_Sources(modules,factory_sources)
-    helpers={m.__name__.rsplit('.',1)[-1]:m for m in (policy,correction,kernel_owner,state_owner,gradient_owner)}
-    helper_guard=_Sources(helpers,helper_sources)
+    policy_owner, _ = _policy_owner(nonbonded_policy_id)
+    policy_name = policy_owner.__name__.rsplit('.', 1)[-1]
+    helper_guard = _Sources(_helper_owners(nonbonded_policy_id), helper_sources)
     packet=_detached(packet)
     compiled=factory_module.NativePairRecipe(packet,model_bytes,
         expected_recipe_sha256=expected_recipe_sha256,correction=correction)
@@ -328,14 +351,14 @@ def observe_prepared_pair_contribution(model, *, factory_module, factory_sources
     coverage=modules['topostitch_pair_coverage'];observer=modules['topostitch_native_coverage']
     declared=coverage.describe_compiled_pair_terms(compiled,packet,
         expected_binding_sha256=_digest(binding))
-    baseline=policy.snapshot_live_nonbonded_policy(geo,
+    baseline=policy_owner.snapshot_live_nonbonded_policy(geo,
         flags=api['types']['flags'](default=True),normalization=False)
     context=dict(source_model_sha256=declared['source_model_sha256'],
         recipe_sha256=declared['recipe_sha256'],atom_labels=declared['atom_labels'],
         crystal_sha256=_digest(baseline['policy']['symmetry']),
         native_exclusion_policy_sha256=baseline['policy_sha256'])
-    options=dict(frozen_context=context,frozen_policy=baseline,policy_owner=policy,
-        expected_policy_owner_sha256=helper_sources['cif_live_nonbonded_policy'],
+    options=dict(frozen_context=context,frozen_policy=baseline,policy_owner=policy_owner,
+        expected_policy_owner_sha256=helper_sources[policy_name],
         state_owner=state_owner,expected_state_owner_sha256=helper_sources['cif_refinement_output'])
     counted=_counted_baseline(model,api) if counted_baseline else None
     observed=observer.observe_native_pair_terms(model,**options)
@@ -358,7 +381,7 @@ def observe_prepared_pair_contribution(model, *, factory_module, factory_sources
 
 def owner_from_prepared_pair_contribution(model, *, factory_module, factory_sources,
         helper_sources, packet, model_bytes, expected_recipe_sha256,
-        prepared, expected_prepared_sha256):
+        prepared, expected_prepared_sha256, nonbonded_policy_id=policy.POLICY_ID):
     """Reconstruct one unentered owner from an exact stronger prepared record.
 
     Reuse the frozen provider choice, never the initial planner. Fresh native
@@ -386,15 +409,13 @@ def owner_from_prepared_pair_contribution(model, *, factory_module, factory_sour
         expected_binding_sha256=_digest(prepared['compiled_binding']),provider_selection=selection,
         expected_provider_selection_sha256=_digest(selection))
     owner=CountedContributionOwner(model,factory_module=factory_module,factory_sources=factory_sources,
-        helper_sources=helper_sources,factory_arguments=arguments,frozen_policy=prepared['frozen_policy'])
+        helper_sources=helper_sources,factory_arguments=arguments,frozen_policy=prepared['frozen_policy'],
+        nonbonded_policy_id=nonbonded_policy_id)
     try:
         state=owner._state()
         _need(_digest(_counted_baseline(model,owner._api))==_digest(baseline),
               'Prepared counted baseline differs from actual native model')
-        observed=owner._observer.observe_native_pair_terms(model,
-            frozen_context=owner._context,frozen_policy=owner._baseline,policy_owner=policy,
-            expected_policy_owner_sha256=helper_sources['cif_live_nonbonded_policy'],
-            state_owner=state_owner,expected_state_owner_sha256=helper_sources['cif_refinement_output'])
+        observed=owner._observer.observe_native_pair_terms(model, **owner._observation_options())
         _need(_digest(observed)==_digest(prepared['native_observation']),
               'Prepared native observation differs from actual initial state')
         _need(_digest(owner._recipe.binding_report())==arguments['expected_binding_sha256']
@@ -419,7 +440,7 @@ class CountedContributionOwner:
     Single-owner process access is required; observations are not a thread lock.
     """
     def __init__(self, model, *, factory_module, factory_sources, helper_sources,
-                 factory_arguments, frozen_policy):
+                 factory_arguments, frozen_policy, nonbonded_policy_id=policy.POLICY_ID):
         self._api = _native_api(); api=self._api
         self._native_files()
         self._model=model; self._manager=model.restraints_manager; self._geo=self._manager.geometry
@@ -431,13 +452,17 @@ class CountedContributionOwner:
         wrapped=type(self._kernel_binding) is FunctionType
         _need(wrapped or type(self._kernel_binding) is kernel_owner.ParallelityKernel,
               'Require the existing owned parallelity correction')
-        helper_modules={m.__name__.rsplit('.',1)[-1]:m for m in (policy,correction,kernel_owner,state_owner,gradient_owner)}
-        if wrapped:helper_modules['cif_refinement_runtime']=importlib.import_module(__package__+'.cif_refinement_runtime')
-        self._helper_sources=_Sources(helper_modules,helper_sources)
+        self._nonbonded_policy_id = nonbonded_policy_id
+        self._policy_owner, self._policy_reader = _policy_owner(nonbonded_policy_id)
+        helpers = _helper_owners(nonbonded_policy_id)
+        if wrapped:helpers['cif_refinement_runtime']=importlib.import_module(__package__+'.cif_refinement_runtime')
+        self._helper_sources=_Sources(helpers,helper_sources)
         self._observer=modules['topostitch_native_coverage']; self._factory=factory_module
         self._baseline=_detached(frozen_policy)
         options=dict(flags=api['types']['flags'](default=True),normalization=False,compute_gradients=False)
-        observed=policy.require_live_nonbonded_policy(self._geo,self._baseline,**options)
+        _need(type(self._baseline) is dict and self._baseline.get('policy_id') == nonbonded_policy_id,
+              'Counted nonbonded snapshot belongs to a different policy')
+        observed=self._policy_owner.require_live_nonbonded_policy(self._geo,self._baseline,**options)
         self._fixed={k:v for k,v in observed['policy'].items() if k!='invocation'}
         self._normalization=policy._boolean(self._manager.normalization)
         self._context=_detached(factory_arguments['provider_selection']['frozen']['context'])
@@ -478,6 +503,12 @@ class CountedContributionOwner:
         self._contribution.revalidate(terms,current_context=self._context)
         _need(self._state()==state, 'Model changed during contribution admission')
         self._bindings(idle=True)
+
+    def _observation_options(self):
+        policy_name = self._policy_owner.__name__.rsplit('.', 1)[-1]
+        return dict(frozen_context=self._context, frozen_policy=self._baseline,
+            policy_owner=self._policy_owner, expected_policy_owner_sha256=self._helper_sources.expected[policy_name],
+            state_owner=state_owner, expected_state_owner_sha256=self._helper_sources.expected['cif_refinement_output'])
 
     def _native_files(self):
         # Large native binaries are checked at admission/entry/exit, not on every
@@ -540,7 +571,9 @@ class CountedContributionOwner:
 
     def _check(self):
         self._bindings()
-        _need(policy._Reader(policy._native_types()).fixed_inputs(self._geo)==self._fixed,
+        owner, reader = _policy_owner(self._nonbonded_policy_id)
+        _need(owner is self._policy_owner and reader is self._policy_reader
+              and reader(policy._native_types()).fixed_inputs(self._geo)==self._fixed,
               'Fixed counted native policy changed')
         _need(all(getattr(self._contribution,n).__func__ is fn and n not in vars(self._contribution)
                   for n,fn in self._contribution_methods.items()), 'Contribution instance methods changed')

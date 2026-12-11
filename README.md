@@ -271,6 +271,15 @@ Useful opt-in variants are:
 ./nasolve postmr "$RUN" --modified-pairs-only
 ```
 
+### Review an externally prepared DNA model
+
+The [prepared-source review commands](docs/prepared-source-review.md) freeze an
+already placed canonical DNA model, its original reflection assignments and its
+reviewed restraints. Run an explicit zero-cycle Phenix preflight and reopen
+the resulting review directory after relocation. Open its frozen
+`inputs/model.pdb` directly in Coot. The checkpoint commands below apply
+to ordinary PostMR and AutoRefine runs.
+
 ### Inspect the prepared model in Coot
 
 Open the selected current checkpoint in the active workspace, an explicit run,
@@ -1399,6 +1408,12 @@ prototype is local; general stage/checkpoint integration is planned. See the
 and [GUI placement](docs/gui.md#shared-dynamic-modeldensity-inspector).
 
 ## Experimental TopoStitch inspection and previews
+
+The [complete paired-input CLI guide](docs/topostitch-paired-inputs.md) starts
+with an installed arithmetic example and shows how to bind a scientist's explicit
+source, template and reviewed choices without private scripts or manual hashes.
+It includes a refusal and detached reopening; it does not infer partners or
+enable native repair.
 
 For an explicitly reviewed canonical paired-end window, the additive
 [`nasolve-topostitch-prepare paired` / `inspect` commands](docs/topostitch.md#prepare-an-explicit-paired-end-alternative-w529)

@@ -1,80 +1,48 @@
 # NASolve documentation map
 
-Updated **10 December 2026** for the joint development rehearsal. Start with the
-[user guide](../README.md) for a first solve, the
-[current behavior JSON](current-behavior.json) for command contracts and the
-[development handoff](development-handoff.md) for the current validation edge.
-The subsystem guides hold the supported scopes and methods.
+Updated **11 December 2026**, unified NASolve. Start with the [user guide](../README.md)
+for installed commands and the [current behavior JSON](current-behavior.json) for
+command contracts. The [short handoff](development-handoff.md) records ownership,
+evidence and the next bounded task. The [TopoStitch descriptor](topostitch.md)
+explains the full path; the [audited roadmap](topostitch-roadmap.md) owns open gates.
 
-## Model preparation and refinement
-
-- **PreMR setup on Birch.** Prepare and inspect Phaser placements from a whole AlphaFold return, a drawing-assigned arm from that return, a resequenced neighbour, or individual duplexes. Inspect a finite repeat as the physical molecule or carry a chosen whole-model rank into ordinary refinement with the original test set. The shared PreMR commands rethread physical strands when a crossover moves one base and measure each proposed register in a returned checkpoint. [Resequencing a moved crossover](pre-mr-models.md#resequence-a-moved-crossover) · [Choosing the model and search parts](pre-mr-models.md) · [Using an intact duplex or protected crossover in ordinary AutoMR](pre-mr-models.md#use-a-duplex-or-a-protected-crossover-slice-in-ordinary-automr) · [Exporting the physical strands](pre-mr-models.md#inspect-one-placed-repeat-as-a-physical-molecule).
-
-- **CIF Doctor.** The checked PostMR route constructs the model through Coot and
-  NARestraints, checks ReadySet's effective dictionaries and gives ordinary
-  refinement the chosen model and restraints. Supported-route preparation,
-  failure recovery and handoff have passed their Q04/Q05 controls. Q06 now asks
-  which chemical features survive in the returned model. Two PDU replays locate
-  the bend in cycle three. The known mixed scaffold has completed native
-  refinement. A separate diversity test carried six of eight specified substitutions
-  through five Phenix cycles on a single card. Its locked cytidine and partner
-  admit two phosphate starts for inspection. The experiment used the unmodified
-  host crystal. Held-out chemistry, automatic use across the catalogue and native
-  100-dataset capacity remain open. [Current handoff](development-handoff.md) ·
-  [Work order](cif-doctor-completion-queue.md#pipeline-position) ·
-  [Support by chemistry](cif-doctor.md#current-capability-boundary).
-- **C666 source-restraint audit.** The first fifty retain 44 isolated
-  qualifications, five review cases and PDU held. The second fifty are accounted
-  for: 34 qualified, 16 review. A literal atom-name fix clears 31M without
-  changing chemistry. Linked construction/refinement remain separate gates.
-  [Current results, problem list and cohort method](cif-catalogue-gauntlet.md).
-  [Linked DU follow-through](cif-catalogue-gauntlet.md#linked-du-follow-through)
-  now includes automatic fresh-base B initialization and five-cycle tests of
-  14/20 original substitutions plus DU. UFT and locked-sugar reference conflicts,
-  six construction/chemistry holds and actual OneDep acceptance remain explicit.
-  [Automatic B and fixed-panel evidence](cif-catalogue-gauntlet.md#automatic-starting-b-and-the-original-twenty-member-local-panel).
-- **Captured reader settings.** Cedar can carry four reviewed Phenix settings
-  separately from geometric restraints. Consult the scope for the particular
-  parent and consumer before transferring a canonical result to a modified or
-  metal-containing site. [Explicit captured settings](cif-doctor.md#explicit-captured-control-handoff-w186).
-- **Whole-model restraints:** the [full-model recipe](full-model-restraints.md)
-  implements `restraint_scope = all`. The L-3GBI control passes mirror/round-trip,
-  MR and ordinary PostMR native membership. Chemical-state/refinement and symmetry
-  end-pair qualification remain separate.
-- **Modified pairs:** [native validation](native-modified-pair-live-validation.md)
-  owns the 42-target preflight/Phaser/PostMR evidence and remaining pair-matrix
-  cases, including the separate source-native P2 and geometry-diverse P5 work.
-- **Campaign orchestration:** the [full-auto checkpoint](full-auto-patch-handoff.md)
-  preserves completed GeoTest execution evidence; orchestration success does not
-  settle its scientific reviews. [Campaign contracts](campaigns.md) define runtime.
-- **NASolve 0.2.0** brings the Cedar checkpoint through Pine to main. The
-  [worked examples](../README.md#inspect-a-sticky-end-or-a-phosphate-across-symmetry)
-  cover inspection of complementary ends and an explicitly declared crystal
-  phosphate. Cedar continues the chemistry programme from this shared baseline.
-  Willow and Alder keep their own development milestones.
-- **Future inputs:** ChemDraw-derived chemical references/restraint bundles remain
-  planned. Exact packaged chemical references and explicit DNA source composition
-  are implemented; explicit ordinary DY target/per-site construction is connected. Automatic
-  selection and pairing rules remain separate. Drawing-to-model construction is outside CIF Doctor. Sticky-end repair,
-  blind AlphaFold prerequisites, Scout/Topo and the metal GUI retain their separate
-  scopes and do not enlarge this chemistry checkpoint.
-
-## Current end-repair library
-
-The [latest 3T18 chemistry audit](topostitch-periodic.md#w528--recover-named-phosphate-frames-and-audit-the-written-endpoint)
-records covalent backbone and phosphate recovery. Paired-base packing and
-ordinary diffraction remain under review.
-
-The [paired-end method](topostitch.md#paired-end-construction-with-restored-nicks)
-covers construction and restored nicks. The installed
+**Paired-end method:** [construction, restored nicks, automatic receiving and
+retained alternatives](topostitch.md#paired-end-construction-with-restored-nicks).
+W507 demonstrates a useful recovered paired seed. The installed
 [W529 preparation and inspection command](topostitch.md#prepare-an-explicit-paired-end-alternative-w529)
 reproduces saved 899/3T18 constructions from explicit reviewed windows. Automatic
-routing, native recovery and ordinary diffraction receiving remain separate.
+routing and ordinary publication remain separate; source-bound native recovery
+and matched diffraction controls are now recorded below.
+
+**Latest 899 refinement:** [paired-end diffraction and matched phosphate correction](topostitch-periodic.md#w533--test-the-phosphate-repair-through-matched-diffraction)
+preserve the first paired interface and recover its remaining cage; the complete
+model remains REVIEW. Full ordinary ancestry and deposition qualification are open.
+[Fixed-model scale and matched-hand diagnosis](topostitch-periodic.md#w538--compare-the-two-screw-hands-on-identical-working-data)
+now separates a modest work/original-test scaling gain from unresolved shape and
+processing. The matched fixed-body comparison favors P6₅; it does not prove the
+space group or clear the two-lattice processing concern.
+
+**Latest donor controls:** [W539 solved-donor and whole-carry comparison](topostitch-periodic.md#w539--compare-solved-donors-and-carry-the-repaired-whole-model)
+and [W540 archived AF-derived MR](topostitch-periodic.md#w540--place-the-archived-af-derived-shape-on-current-working-data)
+retain stronger donor likelihood, incomplete interfaces and a native scale-cap
+limit. The original 9N solution reports .1781/.1917; current 8N is a different
+crystal. Hazel’s X11-12 P6₁/P6₅ comparison is complete: direct Rwork/Rfree
+.2692/.5670 and .2766/.4920 leave both unsolved. Original flags, matched
+absence handling, prior test exposure and end gaps remain explicit; the
+21/21/12-bp fragment search stopped incomplete at its ten-minute cap.
+All science is parked; the next computational comparison uses existing pruning.
+
+**Latest 3T18 finishing:** [all-atom accommodation and independent chemical audit](topostitch-periodic.md#w528--recover-named-phosphate-frames-and-audit-the-written-endpoint)
+recover the covalent backbone while retaining the bend and real ends. Residual
+paired-base packing and ordinary diffraction remain open; this is not deposition
+acceptance or an automatic repair command.
+
+## Current end-repair library
 
 | Control | What the evidence establishes | What remains |
 | --- | --- | --- |
 | 889 | A paired sticky cap survives bounded native cleanup; a finite sugar/attachment step improves local chemistry while preserving fixed-scale work agreement. | Residual sugar strain and held contacts; ordinary matched refinement and general receiving. |
-| 899 | Original-end control and new connected-template/reopened-native comparison retain both real nicks; final contacts 2.71–2.87 Å. | Separate remaining local strain, eventual diffraction, and an unqualified native ligate/refine/reopen route. |
+| 899 | First-interface/F21 repair survives matched diffraction; fixed-coordinate scaling improves the original-test residual. Matched fixed-body MR favors P6₅ over P6₁. | Other interfaces, high global R, processing/shape ambiguity, full prepared-model ancestry and deposition review. The 2↔3 recovery remains refused. |
 | 2T7 → 7R96 | Source-defined end views and frame mismatch on a partial duplex placement. | Physical partner/register qualification before a large bend. |
 | 2T3 → 7SPL | The shared source card resolves the apparent sequence discrepancy; original partial MR and image ambiguity remain. | A declared collective-rise/declutter construction with full physical coverage. |
 
