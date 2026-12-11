@@ -8,6 +8,12 @@ repository history.
 
 ## [Unreleased]
 
+- Record W530 static AutoRefine intake for the frozen 3T18 and 899 repairs,
+  preserving original flags and the remaining live-force/checkpoint gates.
+  Clarify NASolve construction and Phenix geometry minimization versus later
+  diffraction refinement in a seven-page methods PDF and editable workflow.
+  No public runtime or scientific model changes.
+
 - Expand the source-bound geometry methods to a complete MR-to-recovery workflow
   with matching molecular insets, editable sources and a detached six-page
   rendering check. Link the evening checkout and installed preparation evidence;

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "topostitch-development-roadmap",
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
   "audited_code_commit": "fb4dc9814a480748c98b50ad75232962e374db24",
@@ -1455,14 +1455,15 @@
         "Cedar C516 owns validation/finalization/one pending process ordering. Owner-qualified actual success and post-parent failure match W208 model/restraints/source chemistry/mappings and all three diffraction snapshots;3 early hooks+2 observers restore, processes stop. Zero refinement; ordinary dispatcher remains false.",
         "W214 binds a genuine canonical PostMR root but finds no independently declared motion. W215 explicitly binds dictionary-only native source with225/225focused tests and19real-source checks; no dummy restraint or ordinary execution authority.",
         "W237 reuses the installed density inspector on the real saved source map and W235 coordinates:14coldchecks,18atoms/31meshes, no candidate map or refinement. Mixed map support stays descriptive; Free-R-containing maps never become a search score.",
-        "W410 reads a genuine ordinary canonical 5LNA REVIEW child through installed owners without selecting it. This is parent/input qualification only, not a locked-model handoff or native restart."
+        "W410 reads a genuine ordinary canonical 5LNA REVIEW child through installed owners without selecting it. This is parent/input qualification only, not a locked-model handoff or native restart.",
+        "W530 binds the exact 899 retained repair to original observations and recompiles its local image terms; 3T18 complete static exclusion/provider planning passes. Ordinary/live-force admission and adoption remain separate."
       ],
       "acceptance": [
         "Create immutable children with exact model/CIF/PHIL inputs, preserve current selection, and reuse existing Coot/model-tree paths; viewing never selects or approves.",
         "Show actual before/after coordinates, moved/fixed sites, mates, geometry and matched refinement deltas. Test stale evidence, interruption, relocation and explicit keep/reject/use decisions.",
         "For final B09 review, show source, proposed and refined geotest coordinates with the intended periodic mates and per-member pass/review/failure evidence."
       ],
-      "next_action": "Integrate the explicit preparation/inspection request with existing immutable REVIEW child lineage only after source, chemistry, image and timeout policies are qualified. W528 remains unselected; residual base-pair packing and ordinary crystallographic receiving are open. No current human UI choice blocks this engineering. Evening presentation task: replace the methods Figure 1 with a source-bound MR input \u2192 placement \u2192 target threading/physical-image gathering \u2192 middle and paired-end construction \u2192 Phenix recovery \u2192 audit overview, with matching lettered detail graphics. Preserve the current PDF and keep W513 donor placement distinct from the independent W518 target search; no new scientific run.",
+      "next_action": "Qualify the versioned live force receiver and genuine ordinary parents from W530, preserving full chemistry, original observations/Free and REVIEW lineage. The seven-page NASolve/Phenix methods interface is delivered; do not repeat construction or treat static planning as refinement.",
       "evidence": [
         "E_SOFTWARE",
         "E_VIEW",
@@ -1488,14 +1489,15 @@
         "E_PAIRED_END_METHOD_AUTOMATIC_BOUNDARY",
         "E_COMBINED_WORK_ONLY",
         "E_FULL_MODEL_FINISH",
-        "E_PHOSPHATE_FINISH"
+        "E_PHOSPHATE_FINISH",
+        "E_REPAIRED_ORDINARY_STATIC_INTAKE"
       ],
       "last_audit": {
-        "date": "2026-12-09",
-        "code_commit": "2f4a097e75d14334bcce749f65c12349dbeda339",
-        "human_update": 509,
-        "reviewer": "Linden; coordinated with Rowan",
-        "scope": "Method/automatic receiving audit after W507 and preserving documentation reconciliation; acceptance unchanged"
+        "date": "2026-12-11",
+        "code_commit": "eba841118e965ac7c89717368c0a5a37db7a98d8",
+        "human_update": 530,
+        "reviewer": "Linden; coordinated with Rowan and Hazel",
+        "scope": "Static model/data/force receiving and source-bound methods interface; ordinary refinement remains pending."
       }
     },
     {
@@ -18054,6 +18056,22 @@
           "sha256": "a3ba6265f4fefba02fdea4d07cfd1f9f6727354afc15a113c68639aeb7932754"
         }
       ]
+    },
+    "E_REPAIRED_ORDINARY_STATIC_INTAKE": {
+      "kind": "Static ordinary receiving and preserved observations",
+      "date": "2026-12-11",
+      "human_update": 530,
+      "code_commit": "eba841118e965ac7c89717368c0a5a37db7a98d8",
+      "reference": "docs/topostitch-periodic.md#w530--bind-repaired-models-for-ordinary-refinement-intake",
+      "result": "3T18 lossless full exclusion snapshot and source-order native read admit static planning of 102 sticky terms; 8 controls. 899 retained model binds 1,881 work/88 original test observations with exact rows/flags; existing rebind/native compiler preserves 51 local terms. Independent endpoint reconstruction passes.",
+      "limitation": "No live counted-worker admission, ordinary parent, optimization, diffraction/Free score or adoption. 899 complete pair/stack policy and 3T18 original-data representation remain open.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w530-autorefine-intake/manifest.json",
+          "sha256": "a87192f0b022eb7fb3d0f242797a9593770a77e726a47596be1260763064f5b9"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -18631,8 +18649,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 529,
-    "next": 530,
+    "current": 530,
+    "next": 531,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -21616,6 +21634,12 @@
         "title": "Install explicit paired-template preparation and cold inspection",
         "state": "RECORDED",
         "code_commit": "d7b7fcf09d8f41abe3980706fbbf438597084942"
+      },
+      {
+        "number": 530,
+        "title": "Bind repaired models for ordinary refinement intake",
+        "state": "RECORDED",
+        "code_commit": "eba841118e965ac7c89717368c0a5a37db7a98d8"
       }
     ]
   },

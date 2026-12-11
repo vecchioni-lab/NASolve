@@ -105,6 +105,23 @@ the independent chemical audit and can review a concrete joint candidate.
 Integration/release still requires its own exact-tree full suite; focused
 scientific/document checks here do not replace that gate.
 
+## 11 December receiving checkpoint
+
+W530 advances the exact frozen models without a new refinement. The 3T18
+complete exclusion inventory and all 102 sticky terms now pass private static
+provider planning with explicit source atom order; a versioned live worker and
+ordinary parent/data admission remain open. The 899 retained repair now binds to
+1,881 work/88 original test observations with unchanged flags, and all 51 local
+pair terms compile against that exact model. Its ordinary parent and complete
+secondary-structure policy remain required. Neither has new Rwork/Rfree.
+[Source-bound W530 evidence and limits](topostitch-periodic.md#w530--bind-repaired-models-for-ordinary-refinement-intake).
+
+The delivered seven-page methods PDF separates NASolve construction/control,
+Phenix geometry-only recovery, and later diffraction-aware Phenix refinement
+through AutoRefine. Its editable workflow names the actual Python interfaces
+and retains the open admission gate. See the existing evening checkout,
+`methods/phenix-interface-v3/`; no new scientific result or coordinate change.
+
 ## Latest movement, refinement and stopping decisions
 
 - W507 successfully retains the paired seed; its numerical status is `FAILED`

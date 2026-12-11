@@ -30410,3 +30410,59 @@ actual W513 MR ancestry, target threading/recut, middle/end construction and
 W527/528 accommodation. The editable source cold-rebuild reproduces all six
 rendered pages; W518 remains a separate search. This presentation does not add
 scientific acceptance or change the sealed coordinate evidence.
+
+
+## W530 — bind repaired models for ordinary refinement intake
+
+**Question.** Can the frozen 3T18 W528 and 899 W507 endpoints advance toward
+AutoRefine without repeating construction or changing the original observations?
+Prior-work review found the existing recipe rebind/compiler, PreMR handoff,
+manual REVIEW import and complete native provider owners. The missing pieces
+are receiving records and live force admission, not another geometry engine.
+
+**3T18 static result.** A separately versioned private compact snapshot retains
+22,752 exclusion rows and 39,048 partner/image entries. Phenix 2.2.1-6174 with
+`pdb_interpretation.sort_atoms=False` preserves all 7,584 written atoms, 358
+backbone links and 520 native parallelity terms. The existing provider planner
+reads 23,722 native terms twice consistently and selects all 102 original image
+pair terms. Independent named comparison preserves exclusions and force settings
+across the archived 676-position permutation. Eight focused controls pass.
+Original v8 size/default-order refusals remain; the product worker is unchanged.
+This is static planning, not an installed active-force or diffraction result.
+
+**899 intake result.** The exact W507 retained endpoint (5e552a56…5cffe5) and
+unchanged MR control bind to the authenticated 899-8N_RJS_04-09 observations:
+1,881 work and 88 original test rows. All retained indices, amplitudes, sigmas
+and original integer flag bins reread exactly. The same archived screw policy
+excludes ten axial rows (including one original test row); their identities and
+the complete original processed MTZ are retained. P65 remains the work-selected
+hypothesis. Existing `rebind_pair_recipe` changes only the source checksum;
+fresh native compilation retains all 51 local terms and 114 image references.
+No callback, force evaluation or optimization occurs. Hazel reconstructs the
+retained PDB byte for byte and verifies both original movement origins.
+
+**Receiving boundary.** 3T18 needs a versioned live counted worker/admission and
+an authentic ordinary parent with qualified P63 observation treatment for its
+separately moved physical copies. 899 needs its genuine ordinary parent/REVIEW
+intake and complete secondary-structure/stack policy; the local six-pair recipe
+alone is not that policy. Imperfect starting geometry is not itself a prohibition
+on a correctly bound refinement. Neither model has new ordinary Rwork/Rfree.
+No coordinate, cap, chemistry, public runtime/schema, selection or Free-score
+change; all failed trials remain. The full-suite baseline remains the exact
+94625036 combined tree, with documentation-only review head eba84111.
+
+Private evidence: `NASolve:branch-artifacts/willow/w530-autorefine-intake/`
+(manifest a87192f0b022eb7fb3d0f242797a9593770a77e726a47596be1260763064f5b9),
+Rowan's `cedar/2026-12-11-w528-compact-static/` and Hazel's
+`Alder/2026-12-11_w507-receiving-inventory/`. Scientific files remain outside Git.
+
+**Methods presentation delivered.** The seven-page methods PDF and editable
+workflow distinguish NASolve/Coot coordinate construction, explicit images,
+identities, endpoint movement guards and added NativePairRecipe energies/gradients
+from Phenix geometry interpretation/minimization. W527/W528 call
+`mmtbx.command_line.geometry_minimization.run`; the NASolve extension supplies
+image-aware terms through `energies_sites`. Later `nasolve autorefine` /
+`phenix.refine` adds diffraction only after the ordinary receiving gate. The
+figure preserves that pending status and the existing scientific limitations.
+The reading copy is `ScienceCheckouts:Linden/2026-12-10_evening/`, versioned
+`methods/phenix-interface-v3/`; previous PDFs and coordinate evidence are retained.
