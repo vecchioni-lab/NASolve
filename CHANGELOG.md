@@ -15,7 +15,8 @@ repository history.
   Update the current handoff, roadmap, editable pipeline caption and local
   three-page PDF/rotator; keep 3T18 active and record Hazel’s bounded X11-12
   MR/refinement and matched P6₅ continuation as complete but unsolved, with
-  original flags and prior test exposure retained. Documentation
+  original flags and prior test exposure retained. Record the fragment-search
+  timeout as computationally incomplete and park further science at user request. Documentation
   only; no runtime/schema change, scientific adoption or private-data commit.
 
 - Record W536–538 corrected-899 re-MR, fixed-coordinate scaling with frozen

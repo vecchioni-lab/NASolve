@@ -27,7 +27,8 @@ limit. The original 9N solution reports .1781/.1917; current 8N is a different
 crystal. Hazel’s X11-12 P6₁/P6₅ comparison is complete: direct Rwork/Rfree
 .2692/.5670 and .2766/.4920 leave both unsolved. Original flags, matched
 absence handling, prior test exposure and end gaps remain explicit; the
-separately requested 21/21/12-bp fragment test stays with Hazel.
+21/21/12-bp fragment search stopped incomplete at its ten-minute cap.
+All science is parked; the next computational comparison uses existing pruning.
 
 **Latest 3T18 finishing:** [all-atom accommodation and independent chemical audit](topostitch-periodic.md#w528--recover-named-phosphate-frames-and-audit-the-written-endpoint)
 recover the covalent backbone while retaining the bend and real ends. Residual

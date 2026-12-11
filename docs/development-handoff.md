@@ -124,10 +124,16 @@ fixed-glycosidic-axis reach limit remain evidence, not candidates to repeat.
    Exact reports are under the NASolve anchor at
    `branch-artifacts/Alder/2026-12-11_x11-12-solve/report.md` and
    `branch-artifacts/Alder/2026-12-11_x11-12-p65-comparison/report.md`.
-   Both native runs are stopped. Simon separately authorized two 21-bp duplexes
-   plus one 12-bp duplex for a fragment-MR test; Hazel owns prior-work and
-   construction/input qualification before any new search. The maintained
-   state is `NASolve:branch-artifacts/Alder/geotest-queue.json`.
+   The separate two-21-bp plus one-12-bp ideal-duplex search reached its
+   600-second cap during third-body rotation, without a complete model/maps.
+   Partial two-body records remain in
+   `NASolve:branch-artifacts/Alder/2026-12-11_x11-12-fragment-mr/report.md`.
+   Four-result mode disables two existing pruning steps; a later declared
+   ordinary-pruning comparison is the next computational test, not a repeat
+   of a demonstrated geometric failure. These 54-pair probes are distinct from
+   the target's 48 pairs plus 12 unpaired nucleotides. All science is parked at
+   Simon's request; no follow-up is running. The maintained state is
+   `NASolve:branch-artifacts/Alder/geotest-queue.json`.
 
 ## Software and retained scientific evidence
 
