@@ -30984,3 +30984,93 @@ The W539 checkout includes a separate W540 appendix. New X11-12 processing is
 queued at Simon's request; actual registered path is `examples/GeoTest/X11_12`,
 with old files already under`old`. Do not move them or repeat the old run as new.
 No product code/schema or scientific adoption changes follow these controls.
+
+
+## W542 — test working-observation normalization at a fixed 899 model
+
+After the unified CLI release, one bounded control tests whether the numerical
+units of the working amplitudes explain W537's remaining disagreement. It uses
+the exact corrected W533 model, all 1,881 original working observations and the
+existing Phenix 2.2.1-6174 slow bulk-solvent/scale procedure. XYZ, atomic B/Q,
+atomic factors, raw mask factors, indices and F/SIGF values remain fixed. The
+88 retained test identities and ten declared screw-absence identities are
+excluded; no test amplitude is opened. W537's normalization-disabled result is
+reused, not refitted.
+
+**Methods.** A fresh unscaled manager starts with unit overall/anisotropic scales,
+zero mask contribution and zero partial factors. Native conditional
+`apply_scale_k1_to_f_obs` divides both F and SIGF by its own work-derived scalar;
+the existing slow procedure then performs its grid/sub-minimization sequence.
+This is one native procedure with a 25-iteration limit in the declared settings,
+not a claim of 25 realized steps or global convergence. Native final isotropic,
+anisotropic, solvent and overall factors are captured, and the prediction is
+restored to original amplitude units exactly once. Independent reconstruction
+checks the actual native formulas, including the anisotropic upper exponent
+limit, tensor symmetry, normalized/original residual agreement and unchanged
+atomic/raw mask factors. Native log labels do not create a Free set in this
+all-working manager.
+
+| Fixed-model measurement | W537 normalization disabled | W542 normalization enabled |
+| --- | ---: | ---: |
+| Working amplitude residual | .5070 | .5070 |
+| Working squared residual | .3989 | .3989 |
+| Saturated anisotropic scale rows | 0 | 0 |
+| Selected solvent contribution | 0 | 0 |
+
+The actual normalization factor is .004444 (full precision in the receipt).
+The one 2.643-second native procedure reproduces the earlier original-unit
+complex predictions within 4.333×10⁻¹⁶ relative error; the residual difference
+is 1.110×10⁻¹⁶. All 35 execution checks pass. Hazel independently reproduces
+the saved-array arithmetic without importing native modules, calculating
+factors or reading test amplitudes. Returned `k_sol=0` describes this fitted
+solution; it does not establish absence of solvent. The unsaturated tensor
+and numerical equivalence do not validate the model or its physical anisotropy.
+Normalization alone does not improve the fixed-model agreement, so this exact
+control is closed without a new test reveal or a retry.
+
+**Inspection product.** A separate frozen-map step uses the existing native
+non-ML map coefficient owner to form
+`(Fo − |Fmodel|) exp(i arg(Fmodel))` from the saved original-unit prediction.
+All 1,881 working coefficients are retained. No scale fit, factor calculation,
+reflection filling, sharpening or coordinate change occurs. The explicit MTZ
+columns are `WORKFOFC`/`PHIWORKFOFC`: this is plain **Fo−Fc**, not an ML-weighted
+`mFo−DFc` map or independent experimental phases. Its complex formula agrees
+within 1.379×10⁻¹⁶; the MTZ float32 round-trip error is 5.157×10⁻⁸.
+
+A portable loader verifies the exact model/map hashes and successfully opens
+them in a separate Coot 1.3.3 GUI session using explicit columns, no extra
+weights and the difference-map flag. Actual model/map IDs are valid and no
+refinement map is selected. The contour is three of **that Coot map's own
+sigma**; Coot's FFT grid/normalization differs from the producer and the older
+ML maps. These sigmas are not a common scale. The first sandbox GUI startup
+refused before the loader; the identical desktop-access launch succeeded.
+Existing sessions were not modified. No density interpretation or chemical
+graph admission follows from display success. The older W533 no-fill ML maps
+retain all 88 test coefficients and stay separate from work-only steering.
+
+**Release and remaining scope.** PR #33 main
+`55810696dff2de280d365bcd8565f67557a2464e` has exactly the full-tested
+`e8d3a63a242756badf86b3e539d2a8550a4b3584` tree: 15,847 tests plus 330
+subtests passed, 18 skipped; 442 installed checks, 448 package files and all
+13 launchable worker policies pass. Both installed CLI paths, refusals and
+relocation checks are qualified. The prepared-source CLI performs zero-cycle
+interpretation and remains distinct from ordinary external-root refinement.
+W542 changes no product code, schema, model coordinates or acceptance status.
+The current queue still requires a complete-force refinement child, separately
+qualified group-B/weight policies, all-covalent invariant-residual receiving,
+the other 899 interfaces and the 3T18 P1/P6₃ return. See the editable
+[pipeline figure](figures/willow-pine-timeline.svg) and maintained handoff.
+
+Private evidence is retained under the declared NASolve anchor:
+
+- `branch-artifacts/willow/2026-12-11-899-work-conditioning/manifest.json`,
+  SHA-256 `dcedbef1473f22854506b8f1c7c6d87e88a0f545f19e5fe98025c2a9d4ab581e`.
+- Its separate `work-map-001/manifest.json`,
+  SHA-256 `9f73ba2730a62c8e50b2043f92dc40107a7c749b0b760434e4fa49280842b5c7`.
+- `branch-artifacts/Alder/2026-12-11_w542-saved-array-review/` and
+  `branch-artifacts/Alder/2026-12-11_w542-coot-display/` hold independent arithmetic
+  and actual display receipts, the portable launcher and retained technical refusals.
+- `branch-artifacts/cedar/2026-12-11-unified-cli-gate/` holds the exact release,
+  full/installed evidence, first red fixture result and publication receipt.
+
+Scientific arrays, coordinates and maps remain private and are not committed.

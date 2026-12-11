@@ -14,6 +14,18 @@ reproduces saved 899/3T18 constructions from explicit reviewed windows. Automati
 routing and ordinary publication remain separate; source-bound native recovery
 and matched diffraction controls are now recorded below.
 
+**Unified CLI release:** [PR #33](https://github.com/vecchioni-lab/NASolve/pull/33)
+joins the qualified compact worker, [paired-input authoring](topostitch-paired-inputs.md)
+and [prepared-source review](prepared-source-review.md) on main. Both installed
+command-only paths pass; external review remains a zero-cycle preflight, not
+ordinary AutoRefine dispatch or automatic transfer of a paired candidate.
+
+**Latest fixed-model result:** [W542 normalization and work-only map](topostitch-periodic.md#w542--test-working-observation-normalization-at-a-fixed-899-model)
+reproduces the earlier unsaturated .5070 working residual. Normalization alone
+adds no fit improvement. Its frozen prediction supplies a plain Fo−Fc map with
+1,881 working coefficients and no test observations, loaded explicitly in Coot.
+Coordinates and original flags are unchanged; model-derived phases remain a limit.
+
 **Latest 899 refinement:** [paired-end diffraction and matched phosphate correction](topostitch-periodic.md#w533--test-the-phosphate-repair-through-matched-diffraction)
 preserve the first paired interface and recover its remaining cage; the complete
 model remains REVIEW. Full ordinary ancestry and deposition qualification are open.
@@ -30,7 +42,7 @@ crystal. Hazel’s X11-12 P6₁/P6₅ comparison is complete: direct Rwork/Rfree
 .2692/.5670 and .2766/.4920 leave both unsolved. Original flags, matched
 absence handling, prior test exposure and end gaps remain explicit; the
 21/21/12-bp fragment search stopped incomplete at its ten-minute cap.
-All science is parked; the next computational comparison uses existing pruning.
+X11 follow-ups remain queued; the next computational comparison uses existing pruning.
 
 **Latest 3T18 finishing:** [all-atom accommodation and independent chemical audit](topostitch-periodic.md#w528--recover-named-phosphate-frames-and-audit-the-written-endpoint)
 recover the covalent backbone while retaining the bend and real ends. Residual
