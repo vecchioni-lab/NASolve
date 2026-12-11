@@ -2,6 +2,15 @@
 
 NASolve orchestrates external crystallographic programs; it does not reimplement them.
 
+The additive [prepared-source review](prepared-source-review.md) binds an
+explicit external canonical DNA model, measured original and effective
+reflections, ordered PHIL and image-pair intent in its own schema-1 bundle.
+Its cold reader rechecks the model and measured observations and resolves
+local checksummed references. A fresh numbered preflight uses the existing
+compact counted execution, then reads its native O3′–P graph and records
+the complete native inventory. This entry point performs zero refinement
+cycles and creates a review record outside the ordinary registry.
+
 The additive paired-template preparation command uses existing `TaperedMotion`,
 coordinate/image and run-context owners. A pure explicit-window constructor is
 separate from the immutable prepare/inspect receiver; the latter snapshots all

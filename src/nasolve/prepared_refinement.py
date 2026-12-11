@@ -1,0 +1,443 @@
+"""Bind an external canonical DNA model for a review-only Phenix preflight."""
+
+from __future__ import annotations
+
+import argparse
+from collections import Counter, defaultdict
+from fractions import Fraction
+import json
+import math
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+
+from .campaign_records import path_in, read_record, write_record
+from .model_assessment import file_sha256
+from .pre_mr_reflections import OriginalFlags, _mean_columns, _measured_rows
+from .run_context import RUN_ANCHOR, artifact_reference, resolve_artifact_path
+
+KIND = "nasolve.prepared-source-review"
+PREFLIGHT_KIND = "nasolve.prepared-source-review-preflight"
+ROOT_RECORD = "prepared-source.json"
+CHECKPOINT = "refine-001"
+IDENTITY_ROTATION = [1, 0, 0, 0, 1, 0, 0, 0, 1]
+
+
+def _require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def _reference(path, root):
+    return {**artifact_reference(path, root), "sha256": file_sha256(path)}
+
+
+def _file(root, reference):
+    _require(isinstance(reference, dict) and reference.get("anchor") == RUN_ANCHOR
+             and isinstance(reference.get("sha256"), str), "Expected a checksum-bound local file")
+    path = resolve_artifact_path(reference, root)
+    _require(path is not None and path == path_in(root, reference["relative_path"]),
+             "A frozen prepared-source file is missing, redirected or changed")
+    return path
+
+
+def _copy(path, destination):
+    source = Path(path).expanduser().resolve(strict=True)
+    _require(source.is_file(), f"Expected a file: {source}")
+    shutil.copyfile(source, destination)
+    return destination
+
+
+def _measure_model(model):
+    from .pre_mr_scaffold import _link, _read_product, _validated_residue
+    from .topostitch_recipe import model_atom_rows
+
+    rows = model_atom_rows(model.read_bytes())
+    residues = defaultdict(dict)
+    for row in rows:
+        chain, number, code = row["chain"], row["residue_number"], row["residue_code"]
+        _require(chain and not row["altloc"] and not row["insertion_code"]
+                 and code in ("DA", "DC", "DG", "DT"),
+                 "Use a canonical DNA PDB with explicit chain IDs and no alternate sites")
+        _require(residues[chain].setdefault(number, code) == code,
+                 f"Inconsistent residue at {chain}:{number}")
+    _require(bool(residues), "The model contains no DNA strands")
+    for chain, sites in residues.items():
+        _require(list(sites) == list(range(1, len(sites) + 1)),
+                 f"Number strand {chain} consecutively from its real 5′ end")
+    strands = {chain: "".join(code[-1] for code in sites.values()) for chain, sites in residues.items()}
+    atoms = _read_product(model, strands)
+    links = []
+    for chain, seq in strands.items():
+        for position, base in enumerate(seq, 1):
+            _validated_residue("D" + base, atoms[chain, position], position)
+            if position > 1:
+                _link(atoms[chain, position - 1], atoms[chain, position], f"{chain}:{position}")
+                links.append([chain, position - 1, position])
+    return {"atoms": len(rows), "strand_lengths": {c: len(s) for c, s in strands.items()},
+            "five_prime_hydroxyls": [[chain, 1] for chain in strands], "backbone_links": links}
+
+
+def _measure_data(model, original, observations, flags):
+    import gemmi
+
+    def read(path):
+        table = gemmi.read_mtz_file(str(path))
+        f, sig = _mean_columns(table, flags.amplitude, flags.sigma)
+        _require(table.column_labels().count(flags.flag_label) == 1, "Expected one original Free R column")
+        indicator = table.column_with_label(flags.flag_label)
+        _require(indicator.type == "I", "Original Free R flags must be integral")
+        rows = {}
+        for index, hkl, (amplitude, sigma) in _measured_rows(table, f, sig):
+            flag = float(indicator.array[index])
+            _require(flag.is_integer() and 0 <= flag < 2**31, f"Invalid Free R flag at {hkl}")
+            rows[hkl] = (amplitude, sigma, int(flag))
+        return table, rows
+
+    def rotations(group):
+        return {tuple(value for row in op.rot for value in row) for op in group.operations().sym_ops}
+
+    source, raw = read(original)
+    effective, selected = read(observations)
+    placed = gemmi.read_structure(str(model))
+    group = gemmi.find_spacegroup_by_name(placed.spacegroup_hm)
+    _require(group == effective.spacegroup and placed.cell.is_similar(effective.cell, 1e-4, 0.01),
+             "The PDB needs the same written crystal frame as the refinement observations")
+    _require(source.cell.is_similar(effective.cell, 1e-6, 1e-4)
+             and rotations(source.spacegroup) == rotations(effective.spacegroup),
+             "The original and refinement observations need the same cell and reciprocal rotation setting")
+    _require(all(raw.get(hkl) == values for hkl, values in selected.items()),
+             "A refinement observation differs in HKL, amplitude, sigma or original Free R flag")
+    omitted = sorted(raw.keys() - selected.keys())
+    operations = effective.spacegroup.operations()
+    _require(all(operations.is_systematically_absent(hkl) for hkl in omitted)
+             and not any(operations.is_systematically_absent(hkl) for hkl in selected),
+             "The refinement table may omit only measured absences of its declared screw group")
+    counts = Counter(row[2] for row in selected.values())
+    test = counts[flags.test_value]
+    work = len(selected) - test
+    _require(work > 0 and test > 0, "The declared test value needs both working and original test reflections")
+    return {"original_group": source.spacegroup.xhm(), "refinement_group": effective.spacegroup.xhm(),
+            "work": work, "test": test, "original_flag_bins": {str(k): v for k, v in sorted(Counter(r[2] for r in raw.values()).items())},
+            "refinement_flag_bins": {str(k): v for k, v in sorted(counts.items())},
+            "omitted_absences": [{"hkl": list(hkl), "original_flag": raw[hkl][2]} for hkl in omitted]}
+
+
+def _declared_recipe(model, pair_spec):
+    from .topostitch_coordinates import ResidueSite
+    from .topostitch_recipe import PairImage, prepare_pair_recipe
+
+    rows = json.loads(pair_spec.read_text())
+    _require(isinstance(rows, list) and len(rows) > 0, "Give a nonempty array of declared image pairs")
+    pairs = []
+    for item in rows:
+        _require(isinstance(item, dict) and set(item) == {"id", "source", "target", "image"},
+                 "Each pair needs id, source, target and image")
+        for site in (item["source"], item["target"]):
+            _require(isinstance(site, list) and len(site) == 2
+                     and isinstance(site[0], str) and type(site[1]) is int,
+                     "Name each physical site as [chain, residue_number]")
+        pairs.append(PairImage(item["id"], ResidueSite(*item["source"]),
+                               ResidueSite(*item["target"]), item["image"]))
+    return prepare_pair_recipe(model, pairs, expected_sha256=file_sha256(model))
+
+
+def _intent(model, recipe, source):
+    from .refinement_counted import prepare_intent
+
+    intent = prepare_intent(recipe, source, model)
+    return file_sha256(recipe), json.loads(intent["current-recipe.json"])
+
+
+def _require_standalone_restraints(restraints):
+    for path in restraints:
+        if path.suffix in {".phil", ".eff"}:
+            _require(all(line.lstrip().split()[:1] != ["include"]
+                         for line in path.read_text().splitlines()),
+                     "Supply standalone PHIL restraints with included declarations expanded")
+
+
+def _evidence(model, original, observations, flags, recipe, source):
+    chemistry = _measure_model(model)
+    data = _measure_data(model, original, observations, flags)
+    recipe_sha, rebound = _intent(model, recipe, source)
+    from .topostitch_recipe import recipe_digest
+    evidence = {"chemistry": chemistry, "observations": data, "source_recipe_sha256": recipe_sha,
+                "current_recipe_sha256": recipe_digest(rebound)}
+    return evidence
+
+
+def prepare(output, *, model, observations, original_observations, flags, restraints, source_label,
+            source_records=(), pair_spec=None, pair_recipe=None, pair_model=None):
+    """Freeze an explicit source only after readback of its coordinate and reflection inputs."""
+    root = Path(output).expanduser().absolute()
+    _require(not root.exists() and not root.is_symlink(), f"Prepared-source directory already exists: {root}")
+    _require(bool(source_label.strip()) and bool(restraints), "Give a source label and ordered Phenix restraints")
+    _require((pair_spec is not None and pair_recipe is None and pair_model is None)
+             or (pair_spec is None and pair_recipe is not None and pair_model is not None),
+             "Supply a pair specification or a recipe with its exact source model")
+    with tempfile.TemporaryDirectory(prefix=".prepared-source-", dir=root.parent) as temp:
+        stage = Path(temp)
+        inputs = stage / "inputs"
+        inputs.mkdir()
+        model_path = _copy(model, inputs / "model.pdb")
+        obs = _copy(observations, inputs / "observations.mtz")
+        original = _copy(original_observations, inputs / "original-observations.mtz")
+        restraint_paths = []
+        for i, restraint in enumerate(restraints, 1):
+            suffix = Path(restraint).suffix.lower()
+            _require(suffix in {".phil", ".eff", ".cif"}, "Use ordered .phil, .eff or .cif restraint files")
+            restraint_paths.append(_copy(restraint, inputs / f"restraints-{i:03d}{suffix}"))
+        _require_standalone_restraints(restraint_paths)
+        sources = [_copy(path, inputs / f"source-record-{i:03d}{Path(path).suffix or '.txt'}")
+                   for i, path in enumerate(source_records, 1)]
+        recipe = inputs / "pairs.json"
+        spec = None
+        if pair_spec is not None:
+            spec = _copy(pair_spec, inputs / "declared-pairs.json")
+            generated = _declared_recipe(model_path, spec)
+            recipe.write_text(json.dumps(generated, sort_keys=True, allow_nan=False, indent=2) + "\n")
+            recipe_model = model_path
+        else:
+            _copy(pair_recipe, recipe)
+            recipe_model = _copy(pair_model, inputs / "pair-source.pdb")
+        evidence = _evidence(model_path, original, obs, flags, recipe, recipe_model)
+        refs = {"model": _reference(model_path, stage), "original_observations": _reference(original, stage),
+                "observations": _reference(obs, stage), "pair_recipe": _reference(recipe, stage),
+                "pair_model": _reference(recipe_model, stage),
+                "pair_spec": _reference(spec, stage) if spec is not None else None,
+                "restraints": [_reference(path, stage) for path in restraint_paths],
+                "source_records": [_reference(path, stage) for path in sources]}
+        write_record(stage / ROOT_RECORD, {"schema_version": 1, "kind": KIND, "status": "PREPARED_REVIEW",
+                     "source_label": source_label.strip(), "files": refs,
+                     "flags": {"amplitude": flags.amplitude, "sigma": flags.sigma,
+                               "flag_label": flags.flag_label, "test_value": flags.test_value},
+                     "evidence": evidence})
+        root.mkdir()
+        inputs.rename(root / "inputs")
+        (stage / ROOT_RECORD).rename(root / ROOT_RECORD)
+    return _read(root)[0]
+
+
+def _read(root):
+    record = read_record(path_in(root, ROOT_RECORD))
+    _require(record.get("kind") == KIND and record.get("schema_version") == 1
+             and record.get("status") == "PREPARED_REVIEW", "Unsupported prepared-source root")
+    refs = record["files"]
+    _require(isinstance(refs, dict) and set(refs) == {"model", "original_observations", "observations",
+             "pair_recipe", "pair_model", "pair_spec", "restraints", "source_records"}
+             and isinstance(refs["restraints"], list) and bool(refs["restraints"])
+             and isinstance(refs["source_records"], list), "Incomplete prepared-source input inventory")
+    paths = {}
+    for role, reference in refs.items():
+        if isinstance(reference, list):
+            paths[role] = [_file(root, item) for item in reference]
+        elif reference is not None:
+            paths[role] = _file(root, reference)
+    _require_standalone_restraints(paths["restraints"])
+    if "pair_spec" in paths:
+        generated = _declared_recipe(paths["model"], paths["pair_spec"])
+        _require(paths["pair_model"] == paths["model"]
+                 and json.loads(paths["pair_recipe"].read_text()) == generated,
+                 "Saved pair recipe differs from its reviewed declaration")
+    flags = OriginalFlags(**record["flags"])
+    evidence = _evidence(paths["model"], paths["original_observations"], paths["observations"],
+                         flags, paths["pair_recipe"], paths["pair_model"])
+    _require(evidence == record["evidence"], "Saved prepared-source evidence or pair intent changed")
+    return record, paths, flags
+
+
+def _native_inventory(attempt, admission, chemistry):
+    from .cif_runtime_evidence import expanded_runtime_evidence
+
+    archived = _file(attempt, admission["prepared_archive"])
+    with expanded_runtime_evidence(archived, admission["prepared_archive"]["sha256"]) as view:
+        prepared = json.loads((view / "evidence/prepared.json").read_text())
+    observation = prepared["native_observation"]
+    links = set()
+    for term in observation["terms"]:
+        if term["kind"] != "bond":
+            continue
+        images = term["atoms"]
+        left, right = (json.loads(row["atom"]) for row in images)
+        if {left["atom_name"], right["atom_name"]} != {"O3'", "P"}:
+            continue
+        donor, acceptor = (left, right) if left["atom_name"] == "O3'" else (right, left)
+        _require(donor["chain"] == acceptor["chain"]
+                 and all(row["rotation"] == IDENTITY_ROTATION
+                         and all(Fraction(t) == 0 for t in row["translation"]) for row in images),
+                 "Phenix interpreted an unexpected cross-strand or image backbone O3′–P")
+        edge = (donor["chain"], donor["residue_number"], acceptor["residue_number"])
+        _require(edge not in links, "Phenix returned a repeated O3′–P backbone term")
+        links.add(edge)
+    _require(links == {tuple(edge) for edge in chemistry["backbone_links"]},
+             "The Phenix O3′–P graph differs from the frozen prepared model")
+    return {"backbone_links": len(links), "native_terms": len(observation["terms"]),
+            "native_term_sha256": observation["terms_sha256"],
+            "image_terms": len(prepared["provider_selection"]["additive"])}
+
+
+def _attempt_path(root, number):
+    _require(type(number) is int and number > 0, "Use a positive preflight attempt number")
+    return path_in(root, f"preflight_{number:03d}")
+
+
+def inspect(directory, *, attempt_number=None):
+    """Reopen the frozen source and optional native preflight without starting a tool."""
+    root = Path(directory).resolve(strict=True)
+    record, paths, _ = _read(root)
+    if attempt_number is None:
+        return record
+
+    from . import refinement_parallelity as execution
+    from .refinement_counted import read_admission
+
+    attempt = _attempt_path(root, attempt_number)
+    report = read_record(path_in(attempt, "preflight.json"))
+    _require(report.get("kind") == PREFLIGHT_KIND and report.get("schema_version") == 1
+             and report.get("attempt") == attempt_number
+             and report.get("source_receipt_sha256") == record["record_sha256"],
+             "The native preflight does not belong to this prepared source")
+    _file(attempt, report["log"])
+    runtime = path_in(attempt, execution._root(CHECKPOINT))
+    _require(not (runtime / "refine").exists() and not (runtime / "refinement-launch.json").exists(),
+             "A prepared-source preflight must contain zero refinement launches")
+    if report["request"] is not None:
+        request = execution.read_execution_request(attempt, report["request"], checkpoint=CHECKPOINT)
+        expected_inputs = [paths["observations"], paths["model"], *paths["restraints"],
+                           attempt / "AutoRefine/round_001/autorefine.params"]
+        _require(request["parent"] == "prepared-source" and request["policy_id"] == execution.V15_POLICY_ID
+                 and request["counted_intent"]["current_recipe_sha256"]
+                 == record["evidence"]["current_recipe_sha256"]
+                 and [resolve_artifact_path(ref, attempt) for ref in request["inputs"]] == expected_inputs,
+                 "The native request does not use the frozen source and ordered restraints")
+    if report["status"] == "PREFLIGHT_ADMITTED_REVIEW":
+        admission = read_admission(attempt, report["request"], report["admission"], checkpoint=CHECKPOINT)
+        _require(report["native_inventory"] == _native_inventory(attempt, admission, record["evidence"]["chemistry"]),
+                 "The saved native inventory changed")
+    else:
+        _require(report["status"] == "PREFLIGHT_REFUSED", "Unsupported prepared-source preflight outcome")
+    return {"prepared_source": record, "preflight": report}
+
+
+def preflight(directory, *, phenix_root=None, attempt_number=1, timeout=600):
+    """Run the existing native model-only read exactly once in a fresh attempt."""
+    from . import refinement_parallelity as execution
+    from .autorefine import (ReflectionPlan, build_refine_command, reflection_selector_policy,
+                             write_recipe_parameters)
+    from .cif_generation import _terminate_owned_group
+    from .config import load_config
+    from .phenix_runtime import discover_phenix
+    from .refinement_counted import COMPACT_CONTROL_PROTOCOL, read_admission, seal_admission
+
+    _require(math.isfinite(timeout) and timeout > 0, "Use a finite positive preflight timeout")
+    root = Path(directory).resolve(strict=True)
+    record, paths, flags = _read(root)
+    phenix = discover_phenix(load_config(), explicit=phenix_root)
+    _require("phenix.python" in phenix.executables, "This preflight requires phenix.python")
+    attempt = _attempt_path(root, attempt_number)
+    attempt.mkdir()
+    round_dir = attempt / "AutoRefine/round_001"
+    round_dir.mkdir(parents=True)
+    parameters = round_dir / "autorefine.params"
+    plan = ReflectionPlan((flags.amplitude, flags.sigma), flags.flag_label, flags.test_value,
+                          False, (), None, False, False, None)
+    _, rebound = _intent(paths["model"], paths["pair_recipe"], paths["pair_model"])
+    write_recipe_parameters(parameters, selector_policy=reflection_selector_policy(phenix.version),
+                            observations=paths["observations"], reflection_plan=plan, macro_cycles=1,
+                            processor_count=1, anomalous_atom_selections=(), real_space_sites=False,
+                            adp_mode="none", refine_occupancies=False, anomalous_mode="off",
+                            refine_coordinates=True, optimize_weights=False,
+                            counted_protocol=COMPACT_CONTROL_PROTOCOL, counted_crystal=rebound["crystal"])
+    command = build_refine_command(phenix.executables["phenix.refine"], paths["model"],
+                                   paths["observations"], paths["restraints"], parameters, plan,
+                                   counted_protocol=COMPACT_CONTROL_PROTOCOL)
+    log = attempt / "launcher.log"
+    request = admission_ref = native_inventory = returncode = error = pid = None
+    started = time.monotonic()
+    with log.open("xb") as stream:
+        try:
+            request, command, _ = execution.prepare_execution(
+                attempt, checkpoint=CHECKPOINT, parent="prepared-source", inputs=[
+                    paths["observations"], paths["model"], *paths["restraints"], parameters],
+                command=command, python_executable=phenix.executables["phenix.python"], macro_cycles=1,
+                runtime_policy=execution.V15_POLICY_ID,
+                counted_pair_request={"recipe": paths["pair_recipe"], "source_model": paths["pair_model"]})
+            process = subprocess.Popen(command, cwd=round_dir, env=phenix.environment, stdout=stream,
+                                       stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
+                                       start_new_session=sys.platform != "win32")
+            pid = process.pid
+            try:
+                returncode = process.wait(timeout=timeout)
+            except BaseException:
+                _terminate_owned_group(process)
+                returncode = process.returncode
+                raise
+            _require(returncode == 0, f"Phenix preflight stopped with exit code {returncode}")
+            admission_ref = seal_admission(attempt, request, checkpoint=CHECKPOINT, preflight_returncode=0)
+            admission = read_admission(attempt, request, admission_ref, checkpoint=CHECKPOINT)
+            native_inventory = _native_inventory(attempt, admission, record["evidence"]["chemistry"])
+        except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired) as exc:
+            error = str(exc)
+    write_record(attempt / "preflight.json", {"kind": PREFLIGHT_KIND, "schema_version": 1,
+                 "attempt": attempt_number, "source_receipt_sha256": record["record_sha256"],
+                 "status": "PREFLIGHT_REFUSED" if error is not None else "PREFLIGHT_ADMITTED_REVIEW",
+                 "phenix_version": phenix.version, "timeout_seconds": timeout, "returncode": returncode,
+                 "pid": pid, "elapsed_seconds": time.monotonic() - started,
+                 "request": request, "admission": admission_ref, "log": _reference(log, attempt),
+                 "native_inventory": native_inventory, "error": error})
+    return inspect(root, attempt_number=attempt_number)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    build = commands.add_parser("prepare", help="freeze a reviewed external DNA model and original data")
+    build.add_argument("directory", type=Path)
+    for name in ("model", "observations", "original-observations"):
+        build.add_argument("--" + name, type=Path, required=True)
+    build.add_argument("--restraint", type=Path, action="append", required=True)
+    build.add_argument("--source-label", required=True)
+    build.add_argument("--source-record", type=Path, action="append", default=[])
+    build.add_argument("--amplitude", default="F")
+    build.add_argument("--sigma", default="SIGF")
+    build.add_argument("--free-label", default="FreeR_flag")
+    build.add_argument("--test-value", type=int, required=True)
+    pair = build.add_mutually_exclusive_group(required=True)
+    pair.add_argument("--pair-spec", type=Path, help="JSON array of explicitly reviewed pairs and images")
+    pair.add_argument("--pair-recipe", type=Path, help="Existing canonical image-pair recipe")
+    build.add_argument("--pair-model", type=Path, help="Exact model bound by an existing recipe")
+    read = commands.add_parser("inspect", help="reopen and check a relocated preparation")
+    read.add_argument("directory", type=Path)
+    read.add_argument("--attempt", type=int)
+    run = commands.add_parser("preflight", help="read the native Phenix forces without optimizing")
+    run.add_argument("directory", type=Path)
+    run.add_argument("--attempt", type=int, default=1)
+    run.add_argument("--phenix-root", type=Path)
+    run.add_argument("--timeout", type=float, default=600)
+
+    args = parser.parse_args(argv)
+    try:
+        if args.command == "prepare":
+            result = prepare(args.directory, model=args.model, observations=args.observations,
+                             original_observations=args.original_observations,
+                             flags=OriginalFlags(args.amplitude, args.sigma, args.free_label, args.test_value),
+                             restraints=args.restraint, source_label=args.source_label, source_records=args.source_record,
+                             pair_spec=args.pair_spec, pair_recipe=args.pair_recipe, pair_model=args.pair_model)
+        elif args.command == "preflight":
+            result = preflight(args.directory, phenix_root=args.phenix_root,
+                               attempt_number=args.attempt, timeout=args.timeout)
+        else:
+            result = inspect(args.directory, attempt_number=args.attempt)
+        print(json.dumps(result, sort_keys=True, indent=2, allow_nan=False))
+        return 2 if result.get("preflight", {}).get("status") == "PREFLIGHT_REFUSED" else 0
+    except (OSError, ValueError, RuntimeError, KeyError, ImportError) as exc:
+        print(f"Prepared-source review refused: {exc}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

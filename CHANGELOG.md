@@ -8,6 +8,12 @@ repository history.
 
 ## [Unreleased]
 
+- Add the opt-in prepared-source review CLI for a complete placed canonical DNA
+  model. It freezes the measured original observations and Free R assignments,
+  ordered PHIL and reviewed image pairs, reopens the bundle after relocation
+  and verifies the native O3′–P graph with a zero-cycle Phenix preflight.
+  Existing checkpoint types and worker payloads retain their existing readers.
+
 - Add an explicit counted coordinate-refinement protocol for complete packed
   covalent exclusion shells. The new worker preserves each excluded atom pair
   and crystal image, checks the same native force owners, and requires the

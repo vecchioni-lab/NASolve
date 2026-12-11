@@ -271,6 +271,13 @@ Useful opt-in variants are:
 ./nasolve postmr "$RUN" --modified-pairs-only
 ```
 
+### Review an externally prepared DNA model
+
+The [prepared-source review commands](docs/prepared-source-review.md) freeze an
+already placed canonical DNA model, its original reflection assignments and its
+reviewed restraints. Run an explicit zero-cycle Phenix preflight and reopen
+the resulting review directory after relocation.
+
 ### Inspect the prepared model in Coot
 
 Open the selected current checkpoint in the active workspace, an explicit run,
