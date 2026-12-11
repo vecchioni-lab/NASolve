@@ -171,6 +171,18 @@ fixed-glycosidic-axis reach limit remain evidence, not candidates to repeat.
    follow-up is running. The maintained state is
    `NASolve:branch-artifacts/Alder/geotest-queue.json`.
 
+7. **Report-style CLI teaching examples, after this push:** Simon requests a
+   manageable deposited case with its matching dataset, such as 3T16 or 7R96,
+   through the installed workflow with pasteable commands, expected outputs,
+   3D/density checkpoints and plain-language interpretation. Choose by actual
+   end-to-end readiness; 3T16 currently has partial placement evidence and the
+   cited 7R96 bend/work control is not an ordinary solve. Qualify the normal
+   route first, then add optional Pine/repair chapters when the public handoffs
+   are supported. No tutorial run has started. The maintained
+   [walkthrough plan and acceptance criteria](campaign-model-roadmap.md#report-style-cli-walkthroughs-queued)
+   require a fresh non-agentic installed replay, exact public input/flag
+   provenance and no private glue.
+
 ## Software and retained scientific evidence
 
 The released main commit is `55810696dff2de280d365bcd8565f67557a2464e`.

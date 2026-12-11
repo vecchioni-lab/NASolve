@@ -232,6 +232,51 @@ before preparing figures, so planned capabilities do not become reported results
 | PUB04 | **Metal data** | Demonstrate metal-aware chemistry/coordination and the supporting crystallographic evidence alongside the ordinary workflow. Keep component geometry, metal-site/occupancy hypotheses and evidence for the actual metal distinct. | Hazel supplied the seven-case shortlist below on 2026-11-16. These are known-positive examples with separate readiness gates; no current case is claimed as a publication-ready blind automated solve. |
 | PUB05 | **Maximally fragmented ASU refinement** | Compare a readable ASU, predeclared 2-or-3-nucleotide blocks and one whole nucleotide per distinct symmetry/lattice image. Prove the same periodic structure before matched refinement; compare common-frame geometry, maps and R statistics. Distinguish preserved computational-frame operation from direct all-seam native refinement. | Planned, not run; requested 2026-11-25. B11 follows scoped P03 mixed-image output, P04 complete chemistry and P05 restart gates, with P06 comparative audit. Later [Hg-image and LNA extensions](topostitch.md#chemistry-extensions-hg-and-lna-planned) test Alder/Cedar chemistry. Metal recovery is deferred until Alder supports a nonzero-f″ case and qualified B/occupancy/f″ recovery/identifiability; query Hazel then. Fixed-zero-f″ FT_Hg is not selected; LNA readiness pending. [Protocol and figure plan](topostitch.md#maximally-fragmented-asu-refinement-stress-test-planned); no invented nicks, independent fragment TLS groups or displacement-recovery claim. |
 
+### Report-style CLI walkthroughs (queued)
+
+**Requested by Simon, 11 December 2026, after the unified release push.** Build
+a small teaching series beyond the README, using the evening report's laboratory
+explanations, pasteable commands, annotated outputs and linked 3D/density views.
+Start with one manageable deposited structure and its matching experimental
+dataset. This is queued documentation and qualification work; no new solve or
+tutorial run has started.
+
+**First-case candidates: 3T16 or 7R96.** Review existing evidence before choosing.
+The registered 3T16 measured-donor experiment currently ends at partial placement;
+its full preparation/refinement comparison remains open. The 7R96 data and
+reference are already inventoried, but W418/419's reference-guided bend and
+work-only scores are not an ordinary end-to-end solve. Neither becomes an easy
+teaching example solely from its name. Prefer the case that completes a modest,
+repeatable installed workflow without agent-only glue or unresolved major repair.
+Reuse [template/transfer evidence](#select-measured-mr-templates-from-a-drawing)
+and [7R96 observation authority](topostitch-periodic.md#w419--compare-the-bent-seed-with-rigid-controls-on-working-amplitudes).
+
+The first walkthrough should cover input acquisition and installation, design or
+related-library search model, MR, supported PostMR/chemistry preparation,
+refinement, and inspection of density, geometry and original Free-R results.
+Each stop explains **what the user has, the command to run, what should appear,
+what to inspect and how to proceed or understand a refusal**. State expected
+runtime and numerical variability rather than promising identical R values.
+Declare the search model and the role of the deposited solution: a known-solution
+replay must not be described as an independent solve, and a held reference must
+stay closed until the declared comparison.
+
+Later chapters can introduce Pine image/ASU inspection and a bounded topology or
+geometry repair using installed pieces where they are needed. Do not force an
+unnecessary repair into the introductory example. A prepared-source zero-cycle
+review is not yet an ordinary refinement child; any chapter crossing that
+boundary waits for the actual public receiving/execution path to qualify.
+
+Acceptance requires a fresh installed, command-only replay by someone without
+chat context or private runners; documented Phenix/Coot dependencies; exact
+public model/data provenance and original flags; complete input-authoring steps;
+inspectable immutable outputs and at least one actionable refusal. Reopen any
+claimed portable artifacts after relocation with their original location
+unavailable. Keep the editable report/graphics beside the commands and show a
+clear supported path through the installed components, with optional advanced
+chapters separated. The [standing CLI gate](collaboration.md#cli-usability-before-merging-to-main)
+applies. The first case, results and publication scope are still to be selected.
+
 ### Metal-case shortlist
 
 Hazel checked the local `examples/TestSets/Metals/` inventory and current metal
