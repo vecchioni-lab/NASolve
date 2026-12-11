@@ -8,6 +8,13 @@ repository history.
 
 ## [Unreleased]
 
+- Record the qualified unified main release and W542 fixed-model conditioning
+  result. Work-only observation normalization reproduces the prior unsaturated
+  scale solution; a separately frozen plain Fo−Fc map has explicit Coot loading
+  and test-exclusion provenance. Update the current queue and editable pipeline
+  figure. This is documentation and private scientific evidence only: product
+  runtime, schemas, worker policies and model coordinates are unchanged.
+
 - Add the opt-in prepared-source review CLI for a complete placed canonical DNA
   model. It freezes the measured original observations and Free R assignments,
   ordered PHIL and reviewed image pairs, reopens the bundle after relocation

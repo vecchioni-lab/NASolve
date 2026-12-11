@@ -5,41 +5,35 @@ construction; Rowan owns the complete-force receiver and diffraction bridge;
 Hazel independently audits actual written geometry. Scientific models remain
 unselected. Current priorities come from the [audited roadmap](topostitch-roadmap.md).
 
-**Evening release priority (11 December, through 23:00 London):** merge the
-qualified unified NASolve baseline before opening new chemistry or geometry.
-Stable PR #32 merged at `f174027a9637ea9376a624841af8771472ca496c` as the
-new CLI requirement reached the team. Its tested runtime is unchanged. The
-installed, non-agentic user journey is now under explicit audit; no further
-feature merge proceeds until that gate passes. The opt-in v15 worker and new
-prepared-source receiver remain a separately tested integration. Linden
-coordinates the current queue and report; Hazel checks the frozen receiving
-request and map provenance. No new model construction or refinement is active.
+**Unified release complete:** [PR #33](https://github.com/vecchioni-lab/NASolve/pull/33)
+merged at `55810696dff2de280d365bcd8565f67557a2464e`. Its tree is exactly the
+tested `e8d3a63a242756badf86b3e539d2a8550a4b3584`: 15,847 tests plus 330
+subtests passed, 18 skipped; 442 installed checks, both public CLI journeys,
+448 package files and 13 launchable worker policies passed. The standing
+[non-agentic CLI gate](collaboration.md#cli-usability-before-merging-to-main)
+applies to subsequent merges. The first synthetic timeout refusal and its
+fixture-only correction remain in the release evidence; production timing
+and chemistry were unchanged.
 
-The installed W541 path now exports a complete synthetic example, binds reviewed
-inputs, prepares a candidate, records refusals and reopens the artifacts after
-relocation. The [paired input guide](topostitch-paired-inputs.md) explains the
-scientist's explicit physical choices. W541 passes 87 affected tests and 445 exact
-package-file checks. Hazel independently exercised the path in 13 public
-commands. The earlier broad sandbox profile is recorded as interrupted, with
-all eight process-permission failures passing their authorized replays. The
-constructor and its saved 899/3T18 replays retain their established scope.
+The [paired input guide](topostitch-paired-inputs.md) now covers installed
+example → reviewed request → paired preparation → relocated inspection.
+The separate [prepared-source review CLI](prepared-source-review.md) binds a
+complete supported model, original observations and explicit forces. On W533,
+zero-cycle Phenix interpretation verified 119 backbone links and recorded
+7,951 native definitions plus 51 image additions, with cold relocation checks.
+These remain separate REVIEW paths: no automatic candidate transfer or ordinary
+AutoRefine checkpoint/dispatch is implied.
 
-The separate [prepared-source review CLI](prepared-source-review.md) now
-binds the frozen corrected W533 source, original reflection assignments and
-full restraint policy. Its installed zero-cycle Phenix run verified all 119
-backbone joins and preserved the 7,951 native definitions and 51 active image
-terms. The exact bundle reopened after relocation. The combined tree still needs
-the final full-suite and installed checks. Ordinary AutoRefine continues to use
-its existing checked parent. W533 density with all 88 retained test reflections
-serves descriptive inspection. Density-guided repair needs a separately bound
-work-only map. The normalization-enabled fixed-coordinate control stays queued.
-
-The first combined full run recorded one synthetic timeout failure. The
-subsecond fixture budget expired during process reservation before the
-worker started. The fixture now advances its clock only after the actual
-child identity is saved. Chemistry, process deadlines and cold readers
-retain their established behavior. The original full run and its partial
-synthetic attempt are archived with the release evidence.
+**W542 closes the normalization control:** with all 899 coordinates/B/Q fixed,
+one work-only native scale procedure reproduces W537's unsaturated result to
+numerical precision (amplitude residual **.5070**, squared residual **.3989**).
+No test amplitudes were read and no scale hit the numerical cap. A plain
+work-only Fo−Fc map now uses those frozen predictions and model-derived phases;
+its explicit columns loaded in a separate Coot 1.3.3 session. Earlier W533
+ML maps still contain the 88 test reflections and remain descriptive inspection.
+[Method, evidence and limits](topostitch-periodic.md#w542--test-working-observation-normalization-at-a-fixed-899-model).
+Linden is closing the report; all numerical jobs are complete. User-facing Coot
+windows remain open. The evening allowance ends at 23:30 London.
 
 <a id="read-this-first-current-development-edge"></a>
 <a id="current-development-edge"></a>
@@ -123,21 +117,19 @@ fixed-glycosidic-axis reach limit remain evidence, not candidates to repeat.
 
 ## Next bounded work and automation
 
-1. **Unified release and receiving:** apply the
-   [standing CLI gate](collaboration.md#cli-usability-before-merging-to-main).
-   W541 supplies the documented paired-input path. The separate prepared-source
-   review CLI binds, reopens and verifies the external coordinates, original
-   observations and physical forces in Phenix. Run the full and installed gates
-   on the exact combined tree before integration. Ordinary registry dispatch
-   remains a separate step.
-2. **899 conditioning after that checkpoint:** reuse the existing Phenix scale
-   owner for one work-only normalization-enabled fixed-XYZ/B/Q control against
-   W537's answered normalization-disabled result. Preserve original units and
-   freeze predictions before test reveal; do not retry saturated fits on Free.
-   Retain the covalently repaired W533 P6₅ reference unselected. Qualify a separately
-   named fixed-XYZ group-B/overall-scale phase before weight searches. Current
-   counted qualification is fixed-weight XYZ only; individual ADPs remain
-   unsupported by the sparse independent observations. Preserve prior test exposure.
+1. **Ordinary receiving after the released preflight:** retain the distinct
+   external REVIEW root and source lineage. Qualify a documented execution and
+   written-child path through existing owners, with the exact complete force
+   policy and original observation assignments. Do not manufacture an AutoMR/
+   PostMR parent or drop counted ancestry to use ordinary defaults.
+2. **899 broader refinement and density:** normalization alone is answered by
+   W542 and need not be repeated. Retain W533 unselected; qualify a separately
+   named complete-force, fixed-XYZ group-B/overall-scale phase before weight
+   searches. Current counted qualification is fixed-weight XYZ only; individual
+   ADPs remain unsupported by the sparse independent observations. Use the new
+   work-only map as model-dependent residual evidence, with native geometry,
+   packing and the full end network. Preserve prior test exposure and do not
+   tune a new repair against the old test-inclusive maps.
 3. **Processing sensitivity:** authenticate a second measured table from the
    same sweep before a fixed-pose/common-index comparison. The retained summary
    alone is insufficient; keep the five strong l=3 families and original flags.
@@ -173,7 +165,7 @@ fixed-glycosidic-axis reach limit remain evidence, not candidates to repeat.
    ordinary-pruning comparison is the next computational test, not a repeat
    of a demonstrated geometric failure. These 54-pair probes are distinct from
    the target's 48 pairs plus 12 unpaired nucleotides. X11 follow-ups remain queued
-   while the unified release proceeds. The additional whole-Birch-to-two-duplex
+   after the unified release. The additional whole-Birch-to-two-duplex
    proposal requires two authenticated placements from one coherent solution and
    one whole proper fit, with no independent arm fitting or Free tuning. No X11
    follow-up is running. The maintained state is
@@ -181,7 +173,7 @@ fixed-glycosidic-axis reach limit remain evidence, not candidates to repeat.
 
 ## Software and retained scientific evidence
 
-The released main commit is `f174027a9637ea9376a624841af8771472ca496c`.
+The released main commit is `55810696dff2de280d365bcd8565f67557a2464e`.
 Birch's maintained [search/template guide](pre-mr-models.md) covers drawing,
 measured-donor and physical-strand workflows. Cedar's [completion queue](cif-doctor-completion-queue.md#pipeline-position)
 retains the source-preserving chemistry and whole-crystal continuation limits:
@@ -191,12 +183,12 @@ Alder's [metal scope](metal-restraint-builder.md) remains separate. Preserve the
 combined worker-source policies, replacement-base B initialization and explicit
 secondary-site exclusions when integrating the next receiver.
 
-Stable preparation release candidate `94625036e12432ab98c14e2316a9f9d0625b4376`
-passed 15,786 tests, 330 subtests, 18 skips, with installed/relocation gates.
-Rowan's separate compact-worker candidate has 15,832 tests, 330 subtests, 18 skips
-and 418 relocated installed checks; its exact 899 v15 replay is byte-identical
-to W531 v8. Stable PR #32 and the opt-in worker follow their own integration
-review. Documentation/scientific readback here is not a new full-suite claim.
+The final unified release supersedes the separately qualified preparation and
+compact-worker candidates while preserving their evidence. Full/installed and
+publication receipts are under
+`NASolve:branch-artifacts/cedar/2026-12-11-unified-cli-gate/`.
+This W542 documentation follow-up changes no product runtime, schema or worker.
+The exact last full-tested runtime is the release tree above.
 
 W529 `nasolve-topostitch-prepare paired` / `inspect` remains preparation only.
 The seven-page NASolve/Phenix methods PDF and editable workflow live in
