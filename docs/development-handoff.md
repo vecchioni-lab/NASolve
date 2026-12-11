@@ -38,6 +38,20 @@ OneDep validation are distinct. [W531](topostitch-periodic.md#w531--refine-the-8
 [W532](topostitch-periodic.md#w532--repair-the-surviving-899-phosphate-cage) ·
 [W533](topostitch-periodic.md#w533--test-the-phosphate-repair-through-matched-diffraction).
 
+**899 global-fit diagnosis is now separate from local repair.** A single
+corrected-shape P6₅ re-search returns near the present pose; a matched P6₁ search
+has weaker leading likelihood (51 versus 63), worse common-scale work
+(.5530 versus .5372) and large intended end gaps in all four ranks. This favors
+P6₅ for the tested body/data, not a definitive symmetry or integration verdict.
+At fixed W533 coordinates/B/Q, the unsaturated native scale procedure improves
+work .5387→.5070 and the original-test residual .4685→.4397. The tensor/scale
+were frozen before test amplitudes; the 88 flags were already exposed in prior
+refinement. This is **not** a new ordinary Rwork/Rfree. The saturated alternative
+and first formula refusal remain. The autoPROC report records two orientations
+28.5° apart on final P6 indexing but lacks complete overlap handling; raw images are unavailable
+locally. The only authenticated manual reference is a different 899-9N crystal.
+[Matched hand and processing evidence](topostitch-periodic.md#w538--compare-the-two-screw-hands-on-identical-working-data).
+
 **3T18 has complete active forces and a small working-data refinement diagnostic.**
 Rowan's opt-in compact v15 worker preserves all 39,048 exclusion images and all
 102 sticky additions; W528 has 96,425 actual terms. An eight-step joint
@@ -56,27 +70,30 @@ fixed-glycosidic-axis reach limit remain evidence, not candidates to repeat.
 
 ## Next bounded work and automation
 
-1. **899 second interface:** installed W529 prepares 2↔3 and preserves 1↔6.
-   W535's single recovery clears raw contacts and encloses P, but remains
-   CAP_REFUSAL (B1 O5′: 5.231 Å versus 3.58 Å). Four template glycosidic bonds
-   are held outside native targets, although broader NA-Val intervals include
-   them. Reuse the existing movable/boundary/fixed classifier and add complete
-   native covalent residual coverage before a new scope; a complete receiving
-   gate is not yet implemented. Do not repeat or silently enlarge this trial. Keep W533 as the corrected first-interface reference. The 4↔5
-   interface remains separate. [W534/535 evidence](topostitch-periodic.md#w535--recover-the-second-backbone-and-retain-the-refusal).
-2. **Ordinary REVIEW root:** current checkpoint/import commands require genuine
-   AutoMR/PostMR ancestry. A source-bound prepared-model root must explicitly
-   retain the actual external origin, complete forces and original observations;
-   do not fabricate lineage or drop image terms to enter ordinary defaults.
-3. **Fuller refinement:** current counted qualification is fixed-weight XYZ only.
-   Qualify a separately named group-ADP or fixed-coordinate B phase with all image
-   forces before weight searches. Individual ADPs are unsupported by 899's sparse
-   independent observations. 3T18's distinct physical P1 copies and P6₃ scattering
-   remain a separate representation contract.
-4. **Transfer and review:** W529 construction is installed; native recovery,
-   routing and adoption are separate. Reuse the end library (889, 899, 2T7→7R96,
-   2T3), 3T16 unbent and base-2T8/8DAG bend controls. Leave 9Y3B until the sticky
-   mechanisms are assessed. Check prior source/consumer evidence before new runs.
+1. **899 ordinary intake and scaling:** retain the covalently repaired W533 P6₅
+   reference unselected. Current checkpoint/import commands require genuine
+   AutoMR/PostMR ancestry; add a prepared-model REVIEW root preserving its actual
+   external origin, full forces and original observations. Qualify a separately
+   named fixed-XYZ group-B/overall-scale phase before weight searches. Current
+   counted qualification is fixed-weight XYZ only; individual ADPs remain
+   unsupported by the sparse independent observations. Preserve prior test exposure.
+2. **Processing sensitivity:** authenticate a second measured table from the
+   same sweep before a fixed-pose/common-index comparison. The retained summary
+   alone is insufficient; keep the five strong l=3 families and original flags.
+   Raw spot/overlap tests await the New York archive (RJS-004, slot 9, dataset 3).
+   No extra hand search or reflection deletion follows from the current result.
+3. **899 remaining interfaces:** installed W529 prepares 2↔3 and preserves 1↔6.
+   W535 remains CAP_REFUSAL (B1 O5′ 5.231 Å versus 3.58 Å), with four held
+   template glycosidic bonds outside native targets but inside broader NA-Val
+   intervals. Reuse the existing membership classifier and add complete native
+   covalent residual coverage before a new scope; that gate is not implemented.
+   Then consider coupled source/work-defined motion with intact rings, pair/stack
+   context and periodic packing. The 4↔5 interface stays separate.
+4. **Transfer and review:** 3T18 still needs a legitimate physical-P1 / coherent-P6₃
+   ordinary representation; its intact-nucleoside proposal remains unselected.
+   Reuse 889, 899, 2T7→7R96, 2T3, 3T16 unbent and base-2T8/8DAG bend controls.
+   Leave 9Y3B until the sticky mechanisms are assessed. Check prior source/consumer
+   evidence before new runs; no second construction or symmetry engine is needed.
 
 ## Software and retained scientific evidence
 
@@ -95,7 +112,9 @@ Phenix geometry minimization; this afternoon adds actual 899 diffraction
 controls without retroactively converting the earlier 3T18 work score to Rwork.
 Today's four-page refinement addendum and model/density viewers are
 `ScienceCheckouts:Linden/2026-12-11_refinement/index.html`; the older methods PDF
-remains linked beside it. All W531–535 native jobs are stopped. Rowan's current report is
+remains linked beside it. The three-page research addendum and common-frame rotator
+are `ScienceCheckouts:Linden/2026-12-11_899-diagnosis/index.html`. All W531–538
+native jobs are stopped. Rowan's current report is
 `ScienceCheckouts:Rowan/2026-12-11_3t18-diffraction/index.html`.
 
 Exact private receipts are linked in the maintained periodic ledger. W507's

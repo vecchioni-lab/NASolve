@@ -15,6 +15,10 @@ and matched diffraction controls are now recorded below.
 **Latest 899 refinement:** [paired-end diffraction and matched phosphate correction](topostitch-periodic.md#w533--test-the-phosphate-repair-through-matched-diffraction)
 preserve the first paired interface and recover its remaining cage; the complete
 model remains REVIEW. Full ordinary ancestry and deposition qualification are open.
+[Fixed-model scale and matched-hand diagnosis](topostitch-periodic.md#w538--compare-the-two-screw-hands-on-identical-working-data)
+now separates a modest work/original-test scaling gain from unresolved shape and
+processing. The matched fixed-body comparison favors P6₅; it does not prove the
+space group or clear the two-lattice processing concern.
 
 **Latest 3T18 finishing:** [all-atom accommodation and independent chemical audit](topostitch-periodic.md#w528--recover-named-phosphate-frames-and-audit-the-written-endpoint)
 recover the covalent backbone while retaining the bend and real ends. Residual
@@ -26,7 +30,7 @@ acceptance or an automatic repair command.
 | Control | What the evidence establishes | What remains |
 | --- | --- | --- |
 | 889 | A paired sticky cap survives bounded native cleanup; a finite sugar/attachment step improves local chemistry while preserving fixed-scale work agreement. | Residual sugar strain and held contacts; ordinary matched refinement and general receiving. |
-| 899 | The paired interface survives matched diffraction; source-qualified F21 repair survives continuation with no native covalent bond/angle outliers. | Other interfaces, high global R, full prepared-model ancestry/recipe and deposition review. The new 2↔3 construction is unselected. |
+| 899 | First-interface/F21 repair survives matched diffraction; fixed-coordinate scaling improves the original-test residual. Matched fixed-body MR favors P6₅ over P6₁. | Other interfaces, high global R, processing/shape ambiguity, full prepared-model ancestry and deposition review. The 2↔3 recovery remains refused. |
 | 2T7 → 7R96 | Source-defined end views and frame mismatch on a partial duplex placement. | Physical partner/register qualification before a large bend. |
 | 2T3 → 7SPL | The shared source card resolves the apparent sequence discrepancy; original partial MR and image ambiguity remain. | A declared collective-rise/declutter construction with full physical coverage. |
 

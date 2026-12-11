@@ -8,6 +8,13 @@ repository history.
 
 ## [Unreleased]
 
+- Record W536–538 corrected-899 re-MR, fixed-coordinate scaling with frozen
+  original-test predictions, and the matched P6₁/P6₅ comparison. Preserve all
+  ranks, the saturated scale result, prior test exposure and unresolved
+  processing/shape limits. Update the current queue, evidence ledger, editable
+  pipeline caption and three-page local research checkout. Documentation only;
+  no public runtime/schema change, model adoption or private-data commit.
+
 - Record matched 899 native diffraction, source-qualified local phosphate recovery
   and its successful matched continuation, preserving original observations and
   explicit external-source lineage. Reassess 3T18 complete-force/paired-motion

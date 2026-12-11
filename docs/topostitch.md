@@ -31,7 +31,7 @@ metal-bearing helices and the full periodic scattering object.
 | S03: complete routing | Four-case end network, reciprocal images and self-image controls (W491). | Establish physical capacity/register and choose among density-supported alternatives without stranding required ends. |
 | S04: paired motion | Nine-pair bend, terminal/interior profiles and retained crossover controls. | Choose where and how much to move from source geometry and working data; preserve all neighbouring connections. |
 | S05: chemical recovery | 889 paired cap and local sugar repair; 899 source-qualified F21 correction survives matched diffraction (W531–533); 3T18 complete covalent recovery retains pair/packing defects. | Qualified full-context receiving with actual stopping, strain, phosphate order and competing-contact outcomes. |
-| S06: diffraction | Bound work gradients and fixed-scale comparisons; W531/533 genuine matched native 899 diffraction and a separate coherent 3T18 work diagnostic. | Match a genuine ordinary parent and observation/phase/scale policy; useful local chemistry need not improve every data metric. |
+| S06: diffraction | Bound work gradients; W531/533 native 899 diffraction; W536–538 separate rigid placement, scaling and processing/hand evidence; coherent 3T18 work diagnostic. | Match a genuine ordinary parent and observation/phase/scale policy; useful local chemistry need not improve every data metric. |
 | S07/P05: scientist review | Reopen immutable children/cuts and retain disposable source-bound preferences; combined installation/browser checks. | Persist one real edit/recover/refine REVIEW child, make the physical nick and display seam understandable, and qualify adoption separately. |
 
 The current repair library is 889, 899, 2T7→7R96 and 2T3→7SPL. These are
@@ -42,7 +42,7 @@ and keep the modified/metal controls in their owning queues.
 ![Current end-repair path](figures/willow-pine-timeline.svg)
 
 The figure follows the scientific handoff rather than elapsed development time.
-W519–524 retain the original target 3T18 construction and cap refusal. W527/528 subsequently recover its covalent geometry; paired-base/packing defects remain. W531–533 now demonstrate 899 recovery through diffraction with a complete physical policy. W534/535 transfer the installed constructor to a second 899 interface and retain the bounded recovery refusal and fixed-attachment limit. Ordinary parent publication and full-model scientific adoption remain open; S05/S06 are partial.
+W519–524 retain the original target 3T18 construction and cap refusal. W527/528 subsequently recover its covalent geometry; paired-base/packing defects remain. W531–533 now demonstrate 899 recovery through diffraction with a complete physical policy. W534/535 transfer the installed constructor to a second 899 interface and retain the bounded recovery refusal and fixed-attachment limit. W536–538 separate the nearly unchanged P6₅ placement, a fixed-coordinate scale benefit and a matched P6₁ control with unresolved end gaps. No test-driven adoption or definitive symmetry assignment follows. Ordinary parent publication and full-model scientific adoption remain open; S05/S06 are partial.
 The prior timeline remains in the recorded Git history. Evidence at each stage
 does not close the downstream acceptance gate.
 

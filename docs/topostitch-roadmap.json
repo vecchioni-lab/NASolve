@@ -102,7 +102,8 @@
         "Improving serialized fits repeat the exact selected-image coincidence audit; ambiguous moved candidates are withheld without re-searching partner indices.",
         "W47 binds exact forward/reciprocal incidence to fresh selected source/transformed atom audits. Periodic fitting requires one partner in that scope; screw/centering/translation and ambiguity controls pass. Complete molecular/global identity remains open.",
         "W50 extends the same bounded orbit engine to all present ATOM/HETATM records, retaining unregistered content and occupancy/identity ambiguity. Two exact public-derived sources have no coordinate-orbit coincidences; physical molecular identity remains open.",
-        "W321 combines selected-end atom-orbit evidence and reciprocal incidence across one explicit multi-edge proposal. It detects cross-edge aliases without merging identities or accepting a connection; the no-connection alternative and uncertainty remain explicit."
+        "W321 combines selected-end atom-orbit evidence and reciprocal incidence across one explicit multi-edge proposal. It detects cross-edge aliases without merging identities or accepting a connection; the no-connection alternative and uncertainty remain explicit.",
+        "W536/W538 apply existing whole-image, reciprocal and complete-tip readers to all corrected-model P65/P61 returns; close label matchings remain distinct from usable physical interfaces."
       ],
       "acceptance": [
         "Qualify selected atom/site orbits and coincident/special-position cases; do not infer identity from endpoint centers or duplicate labels.",
@@ -115,14 +116,16 @@
         "E_POST_IMAGE",
         "E_SINGLE_EDGE_CAPACITY",
         "E_PRESENT_MODEL_ORBITS",
-        "E_EXPLICIT_SCHEME_CAPACITY"
+        "E_EXPLICIT_SCHEME_CAPACITY",
+        "E_899_CORRECTED_REMR",
+        "E_899_MATCHED_SCREW_HANDS"
       ],
       "last_audit": {
-        "date": "2026-11-28",
-        "human_update": 321,
-        "code_commit": "cacad3ab6c7dd341d4e467bd436903f510bd1e59",
-        "reviewer": "Linden",
-        "scope": "Explicit selected-coordinate scheme audit qualified; physical molecular equivalence, missing-atom completeness and connection acceptance remain open. No milestone closure"
+        "date": "2026-12-11",
+        "code_commit": "22b63c1555b66c31e5f377196383df2046ced543",
+        "human_update": 538,
+        "reviewer": "Linden; independent actual-group network Hazel",
+        "scope": "Existing image engine reused with actual P61 and P65 operations; no arbitrary MR conjugation or molecular-capacity acceptance. F02 remains PARTIAL."
       }
     },
     {
@@ -1232,7 +1235,10 @@
         "W485: Target-sequenced measured arm:14Coot base rebuilds,1265matched atoms,676backbone atoms held. One actual search,4ranks; leading5.23/2.41A crossings but63between-arm clashes and15stretched physical links.28076checks; no adoption.",
         "W486: Nine held-sugar grafts fail a necessary span bound. Actual native default admits334/358 links; private graph-audited6.08A recognition admits358 bonds,1432angles,1074torsions with no extra covalence. Zero optimization.",
         "W487: One full-periodic fixed-base200-iteration cycle closes358 bonds and clears132 screened contacts; written4.448A exceeds declared3.83A allowance. All558 single-molecule sugar signs survive, but3P enclosures and6named orders fail. No adoption.",
-        "W531–533: source-bound 899 paired-end native diffraction, 20-atom phosphate recovery and matched continuation verify the first interface and local covalent benefit on original 1,881/88 observations. Whole-model REVIEW and ordinary-root limits remain."
+        "W531–533: source-bound 899 paired-end native diffraction, 20-atom phosphate recovery and matched continuation verify the first interface and local covalent benefit on original 1,881/88 observations. Whole-model REVIEW and ordinary-root limits remain.",
+        "One P65 search returns a leading pose only 0.3287 Å from W533 with work .5388→.5372; all four ranks and actual image-network costs retained.",
+        "At fixed W533 XYZ/B/Q the unsaturated native procedure changes work .5387→.5070 and frozen original-test residual .4685→.4397; independent arithmetic replays exactly.",
+        "Matched P61 search retains four ranks; leading LLG 51 / work .5530 versus P65 63/.5372. Actual P61 network gaps remain 12–32 Å; conditional fixed-body evidence favors P65."
       ],
       "acceptance": [
         "Use identical observations, Free-R flags, phase policy, refinement budget and unrelated restraints for candidate and no-repair siblings; report contacts, geometry, maps, Rwork/Rfree and tradeoffs.",
@@ -1245,7 +1251,7 @@
         "Follow the S04 refinement_handoff_plan: temporary strained pairing/backbone geometry can be a usable construction result. Check technical entry and preserve the imposed bend with explicit anchors, then assess geometry and diffraction after a bounded existing NASolve/Phenix recovery. No guaranteed rescue, silent scientific promotion or weakening of hard source/chemistry guards.",
         "For inferred routes, bind density to actual model/data/frame and distinguish work-only adaptive evidence from display maps containing test observations. Compare matched recovered siblings; low R alone cannot accept lost atoms, wrong sequence or unsupported connectivity."
       ],
-      "next_action": "899 direct matched native XYZ is demonstrated. Add an authentic prepared-model REVIEW root and qualify a separately named full-force group-B phase before weight searches. Preserve original flags, complete image forces and all siblings. 3T18 still requires a legitimate physical-P1 / coherent-P63 ordinary representation.",
+      "next_action": "Keep W533 covalently repaired P65 unselected. Add an authentic prepared-model REVIEW root and separately qualify complete-force fixed-XYZ group-B/overall scaling before weight searches. Authenticate any second same-sweep processing table before a new common-index comparison; no repeated Free-guided fit. 3T18 physical-P1/coherent-P63 representation remains separate.",
       "evidence": [
         "E_MR_LOCAL",
         "E_PUBLIC_REFERENCE",
@@ -1433,14 +1439,17 @@
         "E_899_PHOSPHATE_DIFFRACTION",
         "E_DEC11_3T18_COMPLETE_FORCE_LIMITS",
         "E_899_SECOND_CONSTRUCTION",
-        "E_899_SECOND_RECOVERY"
+        "E_899_SECOND_RECOVERY",
+        "E_899_CORRECTED_REMR",
+        "E_899_FIXED_SCALE_DIAGNOSIS",
+        "E_899_MATCHED_SCREW_HANDS"
       ],
       "last_audit": {
         "date": "2026-12-11",
-        "code_commit": "eba841118e965ac7c89717368c0a5a37db7a98d8",
-        "human_update": 535,
-        "reviewer": "Linden; independent chemistry Hazel; complete-force/receiving Rowan",
-        "scope": "Sealed W531–535 matched diffraction, local correction and a second-interface cap refusal; exact written-model audits and unchanged target references. S05/S06/S07 remain partial."
+        "code_commit": "22b63c1555b66c31e5f377196383df2046ced543",
+        "human_update": 538,
+        "reviewer": "Linden; independent native/data Rowan and geometry/arithmetic Hazel",
+        "scope": "W536-538 separate corrected-shape placement, fixed-coordinate scale benefit and matched P61/P65 evidence; all original refusals/test exposure retained. S06 stays PARTIAL."
       }
     },
     {
@@ -18210,6 +18219,59 @@
           "sha256": "362a39547444b9688f9a61aaffdbaf62584f469f9efd9770757f7866f6fda105"
         }
       ]
+    },
+    "E_899_CORRECTED_REMR": {
+      "kind": "Re-search the corrected 899 shape and retain all ranks",
+      "date": "2026-12-11",
+      "human_update": 536,
+      "code_commit": "22b63c1555b66c31e5f377196383df2046ced543",
+      "reference": "docs/topostitch-periodic.md#w536--re-search-the-corrected-899-model-without-changing-its-shape",
+      "result": "One P65 search returns a leading pose only 0.3287 Å from W533 with work .5388→.5372; all four ranks and actual image-network costs retained.",
+      "limitation": "Two interface gaps and three new D/E short contacts remain. No Free score or rank adoption.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w536-899-corrected-remr/manifest.json",
+          "sha256": "6e458f647dd4f616e09bb34751ae3e1c490ae91e8473324b7f8d123addd496fd"
+        }
+      ]
+    },
+    "E_899_FIXED_SCALE_DIAGNOSIS": {
+      "kind": "Separate fixed-model scales from atomic recovery",
+      "date": "2026-12-11",
+      "human_update": 537,
+      "code_commit": "22b63c1555b66c31e5f377196383df2046ced543",
+      "reference": "docs/topostitch-periodic.md#w537--separate-fixed-model-scaling-from-atomic-refinement",
+      "result": "At fixed W533 XYZ/B/Q the unsaturated native procedure changes work .5387→.5070 and frozen original-test residual .4685→.4397; independent arithmetic replays exactly.",
+      "limitation": "The alternate tensor saturates; original 88 test flags have prior exposure. This is not a new ordinary Rwork/Rfree, solvent absence or model acceptance.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w537-899-fixed-scattering/manifest.json",
+          "sha256": "c51dcdc89793c4d438b2ca5bdd19a45778e92d128b7a49284b8c87b64eccb1c7"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w537-899-fixed-scattering/manifest-v2.json",
+          "sha256": "818144a04e4ad60153655cf258471cad0ac40e801137063433bab7255dd8f318"
+        }
+      ]
+    },
+    "E_899_MATCHED_SCREW_HANDS": {
+      "kind": "Compare both screw hands on identical original work",
+      "date": "2026-12-11",
+      "human_update": 538,
+      "code_commit": "22b63c1555b66c31e5f377196383df2046ced543",
+      "reference": "docs/topostitch-periodic.md#w538--compare-the-two-screw-hands-on-identical-working-data",
+      "result": "Matched P61 search retains four ranks; leading LLG 51 / work .5530 versus P65 63/.5372. Actual P61 network gaps remain 12–32 Å; conditional fixed-body evidence favors P65.",
+      "limitation": "The autoPROC two-lattice handling and sparse axial evidence remain unresolved. No definitive SG decision, raw reintegration, Free selection or new shape adoption.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/w538-899-hand-comparison/manifest-v3.json",
+          "sha256": "7211c0ed3e6e944e9a13d4eb8b10a94fc542a923177044674d7824e7da2225dd"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -18787,8 +18849,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 535,
-    "next": 536,
+    "current": 538,
+    "next": 539,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -21808,6 +21870,24 @@
         "title": "Retain second-interface backbone recovery and its invariant limits",
         "state": "RECORDED",
         "code_commit": "eba841118e965ac7c89717368c0a5a37db7a98d8"
+      },
+      {
+        "number": 536,
+        "title": "Re-search the corrected 899 shape and retain all ranks",
+        "state": "RECORDED",
+        "code_commit": "22b63c1555b66c31e5f377196383df2046ced543"
+      },
+      {
+        "number": 537,
+        "title": "Separate fixed-model scales from atomic recovery",
+        "state": "RECORDED",
+        "code_commit": "22b63c1555b66c31e5f377196383df2046ced543"
+      },
+      {
+        "number": 538,
+        "title": "Compare both screw hands on identical original work",
+        "state": "RECORDED",
+        "code_commit": "22b63c1555b66c31e5f377196383df2046ced543"
       }
     ]
   },
