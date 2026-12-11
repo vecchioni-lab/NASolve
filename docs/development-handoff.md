@@ -110,13 +110,26 @@ tests and 321 passing subtests. The later C666 starting-B change records 131
 focused passes and six reproduced methyl-ether fixture failures under the
 older daily environment. [Cedar validation record](cif-catalogue-gauntlet.md#focused-validation)
 
-Use the exact rehearsal receipt for the current revision, loaded dependency
-versions, installed checks and full-suite status. A final shared integration
-requires the unfiltered suite on its own tree and the matching scientific
-receipts. [Testing cadence](collaboration.md#testing-cadence-and-development-profiles)
-The four-branch candidate `162e148a` with the Cedar ReadySet fixture fixes
-passed 15,719 tests with 18 skips before the W529 addition. The chemistry
-admission rule was unchanged by those fixture fixes.
+The four-branch candidate `94625036e12432ab98c14e2316a9f9d0625b4376`
+(tree `3e3772ca90b58fe1af60da8c91f197e4a73e4475`) passed the unfiltered suite:
+**15,786 tests, 330 passing subtests and 18 skips**. Its installed check passed
+376 tests and 31 subtests, matched all 443 package files and 12 worker policies,
+and reopened 24 saved artifact files after relocation with their original roots
+blocked. The qualified environment uses NARestraints 1.2.0 and the topology-fit
+dependencies. The preceding fixture-only corrections left the production
+chemistry gate intact.
+
+The review branch `codex/integrate-preparation-2026-12-10` carries that exact
+production, test and configuration tree plus the final documentation corrections
+from Willow `94033c32`. Documentation checks cover that separate delta; this is
+not a second full-suite run. The source bundle, commands, environment evidence,
+installed replay and cold restoration are bound by
+`NASolve:branch-artifacts/cedar/2026-12-10-four-branch-rehearsal-003/manifest.json`
+(SHA-256 `e1600ab138fc7eaa05894a92e1d7de759c247f0046a50d54c111232108e5ffbe`).
+Main remains the published baseline until normal review and integration.
+The release scope is guarded preparation and inspection, with the QiC context
+and W528 ordinary-receiving limits above retained.
+[Testing cadence](collaboration.md#testing-cadence-and-development-profiles).
 
 The pre-rehearsal handoffs remain at the Birch `f09c2189`, Cedar `a07e81f9`
 and Willow `528d0189` parent revisions. The six-page methods report and
