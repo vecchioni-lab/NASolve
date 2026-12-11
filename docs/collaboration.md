@@ -257,6 +257,40 @@ output is refused. Keep machine timings and generated reports outside Git and
 scientific runs. Do not shorten timeout/process-ownership tests or discard
 historical replay tests merely to make a faster development loop.
 
+## CLI usability before merging to main
+
+A scientist using the installed CLI and shipped documentation must be able to
+use each user-facing feature without an agent. This is a main-merge gate,
+separate from unit tests, native scientific qualification and model acceptance.
+The coordinator and reviewer must verify the affected user journey before
+merging, including when several branches are being unified.
+
+- Start from documented user inputs. Explain how to obtain or create every
+  required request, mapping, restraint or reviewed-intent record; provide complete
+  examples and explicit scientific choices. A private runner, remembered chat
+  context or hand-edited internal registry is not a supported input step.
+- Exercise the installed public commands from input preparation through the
+  promised result. Include inspection and reopening for persistent artifacts,
+  and a representative refusal with an actionable explanation. Use the same
+  named commands and options that the scientist will receive.
+- Record the exact installed revision, dependencies, commands, input provenance,
+  outputs and remaining limits. For portability claims, reopen after relocation
+  with the original source location unavailable. A script that imports private
+  Python helpers does not establish CLI usability.
+- Keep scientific judgment explicit: a user may choose partners, images, bounds
+  or a candidate for review. The guide must show how to express those choices;
+  documentation must not imply automatic inference, native execution or
+  deposition readiness where only preparation is implemented.
+- Internal helpers satisfy this gate through the public workflow they support;
+  they do not each need a new command. Documentation-only changes need relevant
+  command/link checks rather than an invented scientific rerun.
+
+If the promised workflow still requires agent-only glue or undocumented setup,
+hold that feature outside main until the missing user path is delivered and
+checked. Preserve useful research evidence and refusals without presenting them
+as supported product behavior. The PR handoff must state which command-only
+journey passed and which capabilities remain experimental or unavailable.
+
 ## Diagnostic evidence and student workflow
 
 CIF Doctor diagnostic review receipts are developer-facing evidence. They do

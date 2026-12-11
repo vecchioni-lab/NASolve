@@ -1,6 +1,6 @@
 # TopoStitch: periodic DNA connections, recutting and repair
 
-Current scope, **10 December 2026**: Willow provides explicit end/image inspection,
+Current scope, **11 December 2026**: Willow provides explicit end/image inspection,
 source-bound paired-window proposals, saved cut views and qualified local native
 receiving components. Private 889/899 and 3T18 experiments show what those owners
 can construct or refuse; they do not yet provide general automatic repair,
@@ -30,8 +30,8 @@ metal-bearing helices and the full periodic scattering object.
 | --- | --- | --- |
 | S03: complete routing | Four-case end network, reciprocal images and self-image controls (W491). | Establish physical capacity/register and choose among density-supported alternatives without stranding required ends. |
 | S04: paired motion | Nine-pair bend, terminal/interior profiles and retained crossover controls. | Choose where and how much to move from source geometry and working data; preserve all neighbouring connections. |
-| S05: chemical recovery | 889 paired cap and local sugar repair (W497–502); 899 two-frame construction (W504) and original-end control (W505); connected-template/reopened-native comparison (W507). | Qualified full-context receiving with actual stopping, strain, phosphate order and competing-contact outcomes. |
-| S06: diffraction | Bound work gradients, scale-sensitive map controls and matched ordinary siblings; W503 fixed-scale end comparison. | Match a genuine ordinary parent and observation/phase/scale policy; useful local chemistry need not improve every data metric. |
+| S05: chemical recovery | 889 paired cap and local sugar repair; 899 source-qualified F21 correction survives matched diffraction (W531–533); 3T18 complete covalent recovery retains pair/packing defects. | Qualified full-context receiving with actual stopping, strain, phosphate order and competing-contact outcomes. |
+| S06: diffraction | Bound work gradients; W531/533 native 899 diffraction; W536–538 separate rigid placement, scaling and processing/hand evidence; coherent 3T18 work diagnostic. | Match a genuine ordinary parent and observation/phase/scale policy; useful local chemistry need not improve every data metric. |
 | S07/P05: scientist review | Reopen immutable children/cuts and retain disposable source-bound preferences; combined installation/browser checks. | Persist one real edit/recover/refine REVIEW child, make the physical nick and display seam understandable, and qualify adoption separately. |
 
 The current repair library is 889, 899, 2T7→7R96 and 2T3→7SPL. These are
@@ -42,7 +42,11 @@ and keep the modified/metal controls in their owning queues.
 ![Current end-repair path](figures/willow-pine-timeline.svg)
 
 The figure follows the scientific handoff rather than elapsed development time.
-W519–524 add a target 3T18 network, paired construction and exact middle/end composition. One full native geometry cycle repairs the mobile middle seams, but its over-cap return, held broken links and residual phosphate/end packing remain explicit. S05 is partial; diffraction/adoption gates are unchanged.
+W519–524 retain the original target 3T18 construction and cap refusal. W527/528 subsequently recover its covalent geometry; paired-base/packing defects remain. W531–533 now demonstrate 899 recovery through diffraction with a complete physical policy. W534/535 transfer the installed constructor to a second 899 interface and retain the bounded recovery refusal and fixed-attachment limit. W536–538 separate the nearly unchanged P6₅ placement, a fixed-coordinate scale benefit and a matched P6₁ control with unresolved end gaps. W539 adds a strong manual-donor MR peak, a whole repaired-model carry and four
+matched direct Phenix controls with saturated scaling explicitly unqualified.
+W540 retains an archived AF-derived MR signal with severe periodic overlap and
+an unresolved end gap. Neither supplies adoption or replaces full-force intake.
+No test-driven adoption or definitive symmetry assignment follows. Ordinary parent publication and full-model scientific adoption remain open; S05/S06 are partial.
 The prior timeline remains in the recorded Git history. Evidence at each stage
 does not close the downstream acceptance gate.
 
@@ -50,6 +54,7 @@ does not close the downstream acceptance gate.
 
 | Installed command | Present behavior |
 | --- | --- |
+| `nasolve-topostitch-prepare example` / `request` / `paired` / `inspect` | Export the installed arithmetic example, bind explicit reviewed source/template inputs, then construct and replay a canonical paired alternative; real ends and unchanged parent retained, with no native job or adoption. |
 | `nasolve-topostitch-inspect` | Describe verified ends, periodic images, canonical contacts and declared-topology windows; print a review report. |
 | `nasolve-topostitch-fit` | Propose bounded canonical-pair motion; explicit `native-phosphate` uses compatible Cedar owners for bounded six-atom receiving. Neither route establishes scientific acceptance or selects a checkpoint. |
 | `nasolve-topostitch-preview` | Inspect explicit scope with `--inspect-window`, or write a separate candidate with `--out`, fixed anchors, transformed ANISOU and serialized-backbone checks. |
@@ -96,17 +101,18 @@ accommodate the adjoining backbone while maintaining relative pairing and
 stacking. W507 is a successful construction-and-recovery demonstration: the
 paired end survives after its real nicks are restored. It is a useful seed,
 with recorded remaining strain, rather than a fully qualified chemical or
-diffraction endpoint. The method is currently an authenticated private caller
-of existing components; a general installed automatic trial is still planned.
+diffraction endpoint. W529 now supplies an installed explicit preparation/inspection caller. General
+automatic partner selection, complete native recovery and adoption remain separate;
+W531–533 qualify one source-bound chemical/diffraction follow-through.
 
-The target-sequenced 3T18 transfer (W519–522) now binds all twelve physical ends
+The target-sequenced 3T18 transfer (W519–522) binds all twelve physical ends
 in two actual P1 molecules and constructs six paired interfaces with restored
-nicks. It does not yet qualify native recovery: the full trial exceeded the
-existing variable limit, and the separately bounded one-interface call stopped
-during exhaustive derivative checks. Its mask is disjoint from the middle
-repair, with exact per-atom composition authority. Keep this construction and
-receiving limit separate from W507's successful native demonstration.
-[Target network and bounded receiver](topostitch-periodic.md#w519--bind-the-complete-target-3t18-end-network).
+nicks. Its original variable-limit and derivative-window stops remain historical
+controls. W527/528 now provide a complete native covalent recovery, and Rowan's
+versioned live receiver carries every image force; paired packing and ordinary
+P1/P6₃ representation remain open. The middle/end masks and exact composition
+stay distinct. [Target network](topostitch-periodic.md#w519--bind-the-complete-target-3t18-end-network) ·
+[Current chemical/diffraction results](development-handoff.md).
 
 ### How the demonstrated method works
 
@@ -301,8 +307,14 @@ image, ordered paired window and canonical duplex template. It preserves the
 unchanged parent beside the alternative. The construction reuses the qualified
 W525 two-flank transport; it does not choose a connection or start Phenix.
 
-Install the existing `topology-fit` extra. Supply an explicit schema-1 request
-and named input root; explicit paths remain supported:
+Install the existing `topology-fit` extra. The [complete CLI input guide](topostitch-paired-inputs.md)
+starts with an installed arithmetic example, explains the real source/template
+producer and every reviewed choice, and exercises a refusal and detached replay.
+Use `nasolve-topostitch-prepare request` to bind exact source/template files and
+one reviewed-intent JSON into the existing schema-1 request/authority, without
+manually calculating hashes or duplicating the scientific fields. The binder
+does not infer choices or certify chemistry. Existing explicit requests and
+named input roots remain supported:
 
 ```bash
 nasolve-topostitch-prepare paired --request request.json --anchor DATA=/path/to/inputs --out prepared-001

@@ -1,142 +1,289 @@
 # NASolve development handoff
 
-10 December 2026. Follow the [user guide](../README.md) for normal operation,
-the [documentation map](README.md) for subsystem guides, and the owning
-science receipts for measured claims.
+Updated **11 December 2026**. Linden coordinates and owns Willow/Pine end
+construction; Rowan owns the complete-force receiver and diffraction bridge;
+Hazel independently audits actual written geometry. Scientific models remain
+unselected. Current priorities come from the [audited roadmap](topostitch-roadmap.md).
 
-## Where to resume
+**Evening release priority (11 December, through 23:00 London):** merge the
+qualified unified NASolve baseline before opening new chemistry or geometry.
+Stable PR #32 merged at `f174027a9637ea9376a624841af8771472ca496c` as the
+new CLI requirement reached the team. Its tested runtime is unchanged. The
+installed, non-agentic user journey is now under explicit audit; no further
+feature merge proceeds until that gate passes. The opt-in v15 worker and new
+prepared-source receiver remain a separately tested integration. Linden
+coordinates the current queue and report; Hazel checks the frozen receiving
+request and map provenance. No new model construction or refinement is active.
 
-**Birch.** Start a search from the target drawing and a straight duplex or a
-compatible measured donor. The design library groups 39 motifs and 100 public
-structures and identifies the open 2T5 and 3T15 assemblies. Compare the closed
-and untreated donor controls on the same working data. The straight duplex
-placed 3T13, while a measured 3T17-derived duplex placed 3T16. The untreated
-measured 2T7 duplex was the better search at base 2T8, 8DAG in P6₃.
-[Search and template guide](pre-mr-models.md) ·
-[Matched transfer results](campaign-model-roadmap.md#select-measured-mr-templates-from-a-drawing)
+The installed W541 path now exports a complete synthetic example, binds reviewed
+inputs, prepares a candidate, records refusals and reopens the artifacts after
+relocation. Its [paired input guide](topostitch-paired-inputs.md) shows the
+commands and the caller's explicit physical choices. Hazel's independent
+installed check exercised all of those steps. The constructor and its earlier
+saved 899/3T18 replays keep their established scope.
 
-**3T18.** The measured 3T17 crossover anchors the target build. Cut in the
-duplex, rebuild the target 18-pair register, smooth the middle between the
-placed crossover frames and construct the sticky pairs in the measured
-neighbour images. Keep the two physical centre nicks open in the full cell.
-The first combined geometry return closed the middle seams to 1.607–1.608 Å,
-preserved the sticky pairs, and exceeded its 2 Å cleanup allowance at 24 atoms.
-A later full-cell geometry cycle closed all 358 joins to 1.601–1.615 Å. Use
-the W528 named-oxygen construction to reopen the six phosphate repairs.
-After one accommodation cycle all 358 links measure 1.604–1.615 Å, all
-phosphates enclose their P, and the independent audit records zero covalent
-bond or angle outliers beyond four native widths. All 14 real 5′ OHs and both
-centre nicks survive. Six intended A:T contacts still measure 3.915–3.989 Å
-and the Probe contacts need review. On 1,909 original working families the
-fixed-scale squared residual improved from 0.21550 to 0.19294. Ordinary
-diffraction with the original test membership and selection remain open.
-The earlier counted force reader refused W528 at its 100,000-item ceiling.
-The opt-in compact worker now verifies all 39,048 exclusion image occurrences
-and activates all 102 sticky-end terms in a fixed-coordinate Phenix check.
-Ordinary refinement still needs a data/geometry representation and a checked
-parent. The repaired molecules are independent in the P1 cell while the
-original observations are merged in P6₃. See the
-[compact force methods](architecture.md#counted-refinement-with-compact-exclusion-shells).
-[Intact-crossover search](campaign-model-roadmap.md#place-the-intact-3t17-crossover-in-3t18) ·
-[W528 geometry and work evidence](topostitch-periodic.md#w528--recover-named-phosphate-frames-and-audit-the-written-endpoint)
+The separate [prepared-source review CLI](prepared-source-review.md) now
+binds the frozen corrected W533 source, original reflection assignments and
+full restraint policy. Its installed zero-cycle Phenix run verified all 119
+backbone joins and preserved the 7,951 native definitions and 51 active image
+terms. The exact bundle reopened after relocation. The combined tree still needs
+the final full-suite and installed checks. Ordinary AutoRefine continues to use
+its existing checked parent. W533 density with all 88 retained test reflections
+serves descriptive inspection. Density-guided repair needs a separately bound
+work-only map. The normalization-enabled fixed-coordinate control stays queued.
 
-**Pine and Willow.** Inspect physical arms, real ends, neighbours and alternate
-cuts before moving a model. Gathering into one image and recutting preserve
-the crystal coordinates. The 899 paired-end construction adapts a six-pair
-template between held flanks and restores both authentic 5′ hydroxyls before
-recovery. The installed `nasolve-topostitch-prepare paired` and `inspect`
-commands reproduce the frozen 899 and 3T18 constructions byte for byte.
-Both replays retain refusals and reopen after relocation.
-Full periodic receiving, general routing and ordinary refinement are separate
-qualification steps. [Installed tools and role](topostitch.md#installed-commands-and-limits) ·
-[W529 preparation contract](topostitch.md#prepare-an-explicit-paired-end-alternative-w529) ·
-[Paired-end method and alternatives](topostitch.md#paired-end-construction-with-restored-nicks) ·
-[Open roadmap](topostitch-roadmap.md)
+<a id="read-this-first-current-development-edge"></a>
+<a id="current-development-edge"></a>
+## Current scientific and product edge
 
-**Cedar.** Fresh ordinary PostMR uses the complete host nucleotide to initialize
-B for verified replacement DNA bases. The local five-cycle DU test retained
-the base and sugar geometry against the independent Coot reference.
-Phosphate-state review and actual deposition validation remain open.
-C666 records 44 isolated qualifications, five review cases and PDU held in the
-first fifty. The second fifty recorded 34 qualifications and 16 reviews.
-Fourteen members of the original local panel plus DU have five-cycle returns.
-Use the saved chemistry and failure cases before extending the panel. SJO and
-URX remain open in Q07 and PDU is held in Q06.
-Fresh QiC ReadySet quarantines the altered C38 and S6G sugar restraints.
-Both source-preserving dictionaries qualify in isolation, and Phenix reads
-the two linked sites with four intact local bonds and authentic phosphate
-names. Whole checked preparation still requires support for the C38 source
-spelling and the two crystal continuations. See
-`NASolve:branch-artifacts/cedar/2026-12-10-four-branch-rehearsal-002/`.
-[C666 methods and current problem list](cif-catalogue-gauntlet.md) ·
-[Completion queue and support boundaries](cif-doctor-completion-queue.md#pipeline-position)
+**Latest W539/540: donor shape and numerical conditioning are now distinct.**
+Archived manual 899-9N reports .1781/.1917 at 5.85 Å in its own refinement.
+In current 8N data (6.39 Å), manual MR gives TFZ19.9/LLG472; a2T7 is correctly
+identified as 7U3O and gives 5.3/21. A whole repaired-W533 carry preserves target
+chemistry but does not improve the matched current-model result. Four direct
+covalent-only Phenix controls are complete; current/manual/carried scale factors
+reach the native cap, so their reported R values are not physically qualified
+scaling or deposition evidence. These controls do not inherit the earlier
+counted pair/stack forces or create ordinary AutoRefine ancestry.
 
-## What already works
+The separately authenticated archived AF-derived shape gives TFZ11.2/LLG79
+on current work, but its primary has 97 external short contacts and an intended
+18.94–20.93 Å gap. All four ranks remain; no AF refinement/Free read occurred.
+The provider CIF is not separately authenticated. All donor/return graphs and
+true nick/terminal differences are retained. [Donor/carry comparison](topostitch-periodic.md#w539--compare-solved-donors-and-carry-the-repaired-whole-model) ·
+[AF-derived follow-through](topostitch-periodic.md#w540--place-the-archived-af-derived-shape-on-current-working-data).
 
-- PreMR can prepare a drawing-based search, inspect alternative written Phaser
-  placements, export physical strands, test a shifted crossover register and
-  generate working phases from an already placed PDB or coordinate mmCIF.
-  [PreMR commands and examples](pre-mr-models.md)
-- The checked PostMR route retains sources, verifies the numerical dictionaries
-  given to Phenix and keeps the chosen preparation with its lineage.
-  The qualified full-model restraint route supports explicit secondary-site
-  exclusions. [CIF Doctor support](cif-doctor.md#current-capability-boundary) ·
-  [Full-model restraints](full-model-restraints.md)
-- The protected drawing-based 5LNA cut reached ordinary AutoMR and refinement,
-  with both registered bonds recovered. The matched five-lock comparison used
-  direct native mmCIF with its recorded dictionaries. Routine mixed-model
-  preparation for the long component ID remains separate.
-  [5LNA methods and scope](pre-mr-models.md#use-a-duplex-or-a-protected-crossover-slice-in-ordinary-automr)
+**899 now has genuine matched diffraction returns.** The prepared first sticky
+interface survives Phenix refinement. A source-qualified correction of its one
+remaining phosphate cage also survives an equally matched continuation; further
+refinement of the uncorrected sibling retains that defect.
 
-## Boundaries with Willow/Pine and Alder
+| Exact 899 return | Rwork / Rfree | Covalent bonds / angles >4 native widths | P outside |
+| --- | --- | ---: | ---: |
+| W531 original MR start, refined | .5383 / .4884 | 0 / 8 | 0 |
+| W531 paired-end start, refined | .5419 / .4735 | 0 / 3 | 1 |
+| W533 uncorrected, continued | .5398 / .4717 | 0 / 3 | 1 |
+| W533 corrected, continued | .5386 / .4689 | 0 / 0 | 0 |
 
-Keep the physical strand graph, authentic nicks and original Free-R membership
-through search, recut and refinement. The scoped Birch phosphate reader and
-Willow motion tools have independent recorded worker sources. Retain both when
-building an installed package. Alder’s metal donor geometry and anomalous
-validation have their own recorded controls. The mixed FANA/DNA comparison
-should reopen the existing metal-bearing placements with their original flags.
-[Registered-backbone contracts](backbone-chemistry.md) ·
-[Mixed FANA/DNA experiments](cif-doctor-completion-queue.md#experimental-fanadna-crystals) ·
-[Metal scope](metal-restraint-builder.md)
+W532 constructs only the two named F21 oxygens from the healthy same-site
+original reference, then lets Phenix move 20 sugar/backbone atoms with bases
+held. W533 confirms the bridge reaches 103.90° and all 119 phosphates remain
+enclosed. All 119 links, seven actual OH ends, sugar hands and original atom/B/Q
+inventories survive. Sticky contacts remain 2.87–3.12 Å. The exact corrected
+return has no NA-Val bond/angle outer-interval excursions, but retains 48 Probe
+contacts. High global R values, the other interfaces and full deposition
+qualification remain open. No model is selected on the small Rfree difference.
 
-## Validation and release
+These are complete native **one-cycle XYZ controls**, using existing counted v8
+execution, 53 background pairs/113 stacks and six local pairs (51 additions).
+All 1,881 work/88 original test reflections survive. No ordinary AutoMR/PostMR
+history was invented. Native widths, independent population intervals and actual
+OneDep validation are distinct. [W531](topostitch-periodic.md#w531--refine-the-899-paired-end-in-a-complete-physical-context) ·
+[W532](topostitch-periodic.md#w532--repair-the-surviving-899-phosphate-cage) ·
+[W533](topostitch-periodic.md#w533--test-the-phosphate-repair-through-matched-diffraction).
 
-The published main baseline for this rehearsal is `bbe2cc60`. Pine
-`f7d8bc44` is in its ancestry. Historical combined revision `8c3aff88`
-passed 15,487 tests, with 18 skips and 330 passing subtests, under the topology
-fitting dependencies. Cedar’s historical full pass `70ce8572` recorded 13,565
-tests and 321 passing subtests. The later C666 starting-B change records 131
-focused passes and six reproduced methyl-ether fixture failures under the
-older daily environment. [Cedar validation record](cif-catalogue-gauntlet.md#focused-validation)
+**899 global-fit diagnosis is now separate from local repair.** A single
+corrected-shape P6₅ re-search returns near the present pose; a matched P6₁ search
+has weaker leading likelihood (51 versus 63), worse common-scale work
+(.5530 versus .5372) and large intended end gaps in all four ranks. This favors
+P6₅ for the tested body/data, not a definitive symmetry or integration verdict.
+At fixed W533 coordinates/B/Q, the unsaturated native scale procedure improves
+work .5387→.5070 and the original-test residual .4685→.4397. The tensor/scale
+were frozen before test amplitudes; the 88 flags were already exposed in prior
+refinement. This is **not** a new ordinary Rwork/Rfree. The saturated alternative
+and first formula refusal remain. The autoPROC report records two orientations
+28.5° apart on final P6 indexing but lacks complete overlap handling; raw images are unavailable
+locally. The only authenticated manual reference is a different 899-9N crystal.
+[Matched hand and processing evidence](topostitch-periodic.md#w538--compare-the-two-screw-hands-on-identical-working-data).
 
-The four-branch candidate `94625036e12432ab98c14e2316a9f9d0625b4376`
-(tree `3e3772ca90b58fe1af60da8c91f197e4a73e4475`) passed the unfiltered suite:
-**15,786 tests, 330 passing subtests and 18 skips**. Its installed check passed
-376 tests and 31 subtests, matched all 443 package files and 12 worker policies,
-and reopened 24 saved artifact files after relocation with their original roots
-blocked. The qualified environment uses NARestraints 1.2.0 and the topology-fit
-dependencies. The preceding fixture-only corrections left the production
-chemistry gate intact.
+**3T18 has complete active forces and a small working-data refinement diagnostic.**
+Rowan's opt-in compact v15 worker preserves all 39,048 exclusion images and all
+102 sticky additions; W528 has 96,425 actual terms. An eight-step joint
+P1-geometry/coherent-P6₃-scattering trial changes atoms by at most 0.0135 Å and
+slightly lowers work and geometry losses. It is not ordinary Rwork/Rfree.
+The 358-link physical model retains zero native covalent bond/angle outliers,
+but six long A:T contacts and Probe 55.16/543 remain.
 
-The review branch `codex/integrate-preparation-2026-12-10` carries that exact
-production, test and configuration tree plus the final documentation corrections
-from Willow `94033c32`. Documentation checks cover that separate delta; this is
-not a second full-suite run. The source bundle, commands, environment evidence,
-installed replay and cold restoration are bound by
-`NASolve:branch-artifacts/cedar/2026-12-10-four-branch-rehearsal-003/manifest.json`
-(SHA-256 `e1600ab138fc7eaa05894a92e1d7de759c247f0046a50d54c111232108e5ffbe`).
-Main remains the published baseline until normal review and integration.
-The release scope is guarded preparation and inspection, with the QiC context
-and W528 ordinary-receiving limits above retained.
-[Testing cadence](collaboration.md#testing-cadence-and-development-profiles).
+A separate intact D19/G1 nucleoside move shortens one contact 3.989→3.582 Å,
+but worsens its companion and some planes/stacks. Complete physical target
+increases .174823→.175697, chiefly packing and parallelity; working agreement
+is effectively tied. Keep it as a mechanically verified, unselected alternative,
+not a successful final repair. The earlier linear/ring-distorting refusal and
+fixed-glycosidic-axis reach limit remain evidence, not candidates to repeat.
+[Current 3T18 readback](topostitch-periodic.md#dec11--complete-3t18-forces-and-retain-the-paired-motion-limits).
 
-The pre-rehearsal handoffs remain at the Birch `f09c2189`, Cedar `a07e81f9`
-and Willow `528d0189` parent revisions. The six-page methods report and
-interactive molecular views are available in
-`ScienceCheckouts:Linden/2026-12-10_evening/index.html`. Figure 1 follows the
-W513 donor-X placement, target threading and recut, paired construction,
-recovery and audit. The separate W518 search retains its own evidence.
-See the subsystem evidence and
-[history index](history/README.md) for dated measurements, native refusals
-and earlier decisions.
+## Next bounded work and automation
+
+1. **Unified release and receiving:** apply the
+   [standing CLI gate](collaboration.md#cli-usability-before-merging-to-main).
+   W541 supplies the documented paired-input path. The separate prepared-source
+   review CLI binds, reopens and verifies the external coordinates, original
+   observations and physical forces in Phenix. Run the full and installed gates
+   on the exact combined tree before integration. Ordinary registry dispatch
+   remains a separate step.
+2. **899 conditioning after that checkpoint:** reuse the existing Phenix scale
+   owner for one work-only normalization-enabled fixed-XYZ/B/Q control against
+   W537's answered normalization-disabled result. Preserve original units and
+   freeze predictions before test reveal; do not retry saturated fits on Free.
+   Retain the covalently repaired W533 P6₅ reference unselected. Qualify a separately
+   named fixed-XYZ group-B/overall-scale phase before weight searches. Current
+   counted qualification is fixed-weight XYZ only; individual ADPs remain
+   unsupported by the sparse independent observations. Preserve prior test exposure.
+3. **Processing sensitivity:** authenticate a second measured table from the
+   same sweep before a fixed-pose/common-index comparison. The retained summary
+   alone is insufficient; keep the five strong l=3 families and original flags.
+   Raw spot/overlap tests await the New York archive (RJS-004, slot 9, dataset 3).
+   No extra hand search or reflection deletion follows from the current result.
+4. **899 remaining interfaces:** installed W529 prepares 2↔3 and preserves 1↔6.
+   W535 remains CAP_REFUSAL (B1 O5′ 5.231 Å versus 3.58 Å), with four held
+   template glycosidic bonds outside native targets but inside broader NA-Val
+   intervals. Reuse the existing membership classifier and add complete native
+   covalent residual coverage before a new scope; that gate is not implemented.
+   Then consider coupled source/work-defined motion with intact rings, pair/stack
+   context and periodic packing. The 4↔5 interface stays separate.
+5. **Transfer and review:** 3T18 still needs a legitimate physical-P1 / coherent-P6₃
+   ordinary representation; its intact-nucleoside proposal remains unselected.
+   Reuse 889, 899, 2T7→7R96, 2T3, 3T16 unbent and base-2T8/8DAG bend controls.
+   Leave 9Y3B until the sticky mechanisms are assessed. Check prior source/consumer
+   evidence before new runs; no second construction or symmetry engine is needed.
+6. **X11-12 matched P6₁/P6₅ trial complete — neither solved:** Hazel’s
+   separately requested P6₅ rank-two continuation uses the same three-cycle
+   XYZ/individual-ADP settings. P6₁ ends at .2692/.5670; P6₅ at .2766/.4920.
+   Both retain 1,279 work/48 original test rows after the same five measured
+   screw-axis absences, the 101-link/real-end graph and unsaturated saved scale
+   bins. P6₅ has lower observed Rfree but still lacks a connected end network;
+   this comparison follows P6₁ test exposure and does not establish the hand.
+   Exact reports are under the NASolve anchor at
+   `branch-artifacts/Alder/2026-12-11_x11-12-solve/report.md` and
+   `branch-artifacts/Alder/2026-12-11_x11-12-p65-comparison/report.md`.
+   The separate two-21-bp plus one-12-bp ideal-duplex search reached its
+   600-second cap during third-body rotation, without a complete model/maps.
+   Partial two-body records remain in
+   `NASolve:branch-artifacts/Alder/2026-12-11_x11-12-fragment-mr/report.md`.
+   Four-result mode disables two existing pruning steps; a later declared
+   ordinary-pruning comparison is the next computational test, not a repeat
+   of a demonstrated geometric failure. These 54-pair probes are distinct from
+   the target's 48 pairs plus 12 unpaired nucleotides. X11 follow-ups remain queued
+   while the unified release proceeds. The additional whole-Birch-to-two-duplex
+   proposal requires two authenticated placements from one coherent solution and
+   one whole proper fit, with no independent arm fitting or Free tuning. No X11
+   follow-up is running. The maintained state is
+   `NASolve:branch-artifacts/Alder/geotest-queue.json`.
+
+## Software and retained scientific evidence
+
+The released main commit is `f174027a9637ea9376a624841af8771472ca496c`.
+Birch's maintained [search/template guide](pre-mr-models.md) covers drawing,
+measured-donor and physical-strand workflows. Cedar's [completion queue](cif-doctor-completion-queue.md#pipeline-position)
+retains the source-preserving chemistry and whole-crystal continuation limits:
+QiC's C38/S6G raw sugar restraints remain quarantined; isolated and linked
+source-preserving delivery does not qualify its missing crystal continuations.
+Alder's [metal scope](metal-restraint-builder.md) remains separate. Preserve the
+combined worker-source policies, replacement-base B initialization and explicit
+secondary-site exclusions when integrating the next receiver.
+
+Stable preparation release candidate `94625036e12432ab98c14e2316a9f9d0625b4376`
+passed 15,786 tests, 330 subtests, 18 skips, with installed/relocation gates.
+Rowan's separate compact-worker candidate has 15,832 tests, 330 subtests, 18 skips
+and 418 relocated installed checks; its exact 899 v15 replay is byte-identical
+to W531 v8. Stable PR #32 and the opt-in worker follow their own integration
+review. Documentation/scientific readback here is not a new full-suite claim.
+
+W529 `nasolve-topostitch-prepare paired` / `inspect` remains preparation only.
+The seven-page NASolve/Phenix methods PDF and editable workflow live in
+`ScienceCheckouts:Linden/2026-12-10_evening/methods/phenix-interface-v3/`.
+It distinguishes NASolve construction and image-aware energies/gradients from
+Phenix geometry minimization; this afternoon adds actual 899 diffraction
+controls without retroactively converting the earlier 3T18 work score to Rwork.
+Today's four-page refinement addendum and model/density viewers are
+`ScienceCheckouts:Linden/2026-12-11_refinement/index.html`; the older methods PDF
+remains linked beside it. The three-page research addendum and common-frame rotator
+are `ScienceCheckouts:Linden/2026-12-11_899-diagnosis/index.html`. All W531–538
+native jobs are stopped. W539/540 add the local donor-control PDF and before/after
+rotator at `ScienceCheckouts:Linden/2026-12-11_899-donor-control/index.html`;
+their native jobs are also stopped and no model is adopted. Rowan's current report is
+`ScienceCheckouts:Rowan/2026-12-11_3t18-diffraction/index.html`.
+
+Exact private receipts are linked in the maintained periodic ledger. W507's
+failed bounded trial and retained accepted optimizer state, W524's cap refusal,
+W527/528 finishing, every alternative and all original data/Free assignments
+remain immutable. No official OneDep submission, deposition or upload occurred.
+
+## Pine, GUI and Alder handoff
+
+Explicit end/image inspection, paired-window arithmetic, common-image gathering,
+saved cut previews and read-only child inspection exist. Native local recovery
+components are qualified only in their recorded contexts. A general automatic
+router/repair/adopt command remains open.
+
+The W414/W417 offline browser controls passed cut switching, protected/end
+focus, disposable preference export/reopen and mobile layout. Human recognition
+of a real nick versus a display seam, unresolved physical-copy nick phase and
+the persistent edit/recover/refine loop remain separate. No new human UI choice
+blocks today's engineering; use an actual two-cut example for that later review.
+
+Pine may gather a whole interacting section, bend/recover under explicit
+authority and re-split through its inverse mapping. Coordinate/ADP transport,
+complete orbit occupancy and all physical connections must survive. A protected
+metal-bearing helix stays intact; local span display is not modification-clear
+cut authorization. Metal B/Q/f′/f″ recovery still requires Alder's admitted
+nonzero-f″ parent and genuine ordinary child.
+
+<a id="validation-and-compatibility"></a>
+<a id="validation-and-scientific-interpretation"></a>
+## Evidence and checkout locations
+
+Use repository anchors, not filename search. **NASolve** anchors ignored
+`branch-artifacts/willow/`; **ScienceCheckouts** anchors the sibling workspace.
+Private models, observations and runs are not committed or authorized for upload.
+
+- Current end views: `ScienceCheckouts:Linden/2026-12-09-end-views/index.html`.
+- Frame/network measurements: `ScienceCheckouts:Linden/2026-12-09-end-metrics/index.html`.
+- 889 chemistry/work: `ScienceCheckouts:Linden/2026-12-09-889-joint-step/index.html`
+  and `Linden/2026-12-09-889-work-fit/index.html`.
+- 899 controls: `ScienceCheckouts:Linden/2026-12-09-899-two-sided-ends/index.html`
+  and `Linden/2026-12-09-899-local-accommodation-rotatable/index.html`;
+  new construction: `Linden/2026-12-09-899-restored-nicks/index.html`.
+- Exact methods, immutable manifests, refusals and earlier 3T18/7R96 trials:
+  [periodic evidence](topostitch-periodic.md), [API contracts](topostitch-preview.md)
+  and [roadmap evidence](topostitch-roadmap.json).
+
+Last full Willow integration is W337 / `42a0d43f40ce24fef28c75f8625c34be8f08c5d4`:
+15,083 passed, 18 skipped, 330 subtests. The separate combined Birch/Willow/Cedar
+rehearsal `8c3aff885cec8d6c19aa4102a75369dada59552f` passed 15,487 / 18 / 330,
+as authenticated in [W417](topostitch-periodic.md#w417--distinguish-supplied-strand-ends-from-display-seams).
+Neither is a new full-suite pass on today's revision. Reuse them; run the
+unfiltered suite for the eventual changed integration target.
+
+W507 used Phenix 2.2.1-6174 with 149 preflight,
+154 native and 18 written checks, plus all 594 derivatives at two
+differences at source/full/written states. Its actual stopped outcome is retained.
+W505 used the same version: 144 preflight / 149 native / 13 written checks,
+all 288 derivatives at two differences at three coordinate states. Its actual
+budget refusal and retained model are both qualified records. W509 authenticates the sealed packet and method without a native rerun.
+Documentation-only validation uses `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -m pytest -q
+-p no:cacheprovider tests/test_topostitch_roadmap.py`, the roadmap `--check`,
+history/links checks and `git diff --check`; a focused pass is not a full pass.
+
+## Remaining demonstrations and work discipline
+
+9Y3B is the later mixed blunt/sticky transfer after the present repair lessons.
+Base 2T8 is **8DAG in P6₃**, distinct from 7R96 and the cubic hypothesis.
+Keep the 3T18/4T28 drawing-led bend controls, asymmetric 899 distributed motion,
+three whole-triangle register siblings, LNA and metal cases in their existing
+benchmark gates. No new experiment follows merely from a queued idea.
+
+<a id="generalizer-milestones-and-interruption-boundary"></a>
+<a id="restraint-doctor-and-subsequent-roadmap"></a>
+<a id="roadmap-after-the-combined-geometry-test"></a>
+<a id="optional-geotest-side-trial"></a>
+<a id="c111-sticky-end-symmetry-evidence"></a>
+Earlier cross-branch links resolve here for continuity: use the
+[Cedar completion queue](cif-doctor-completion-queue.md), the
+[construct-registration contract](construct-registration.md), or the
+[historical source inventory](history/willow-2026-12-09-reassessment.json).
+The previous long handoff and every milestone remain in Git at their recorded
+source revision. Historical “Next” paragraphs are evidence-time notes; the
+current roadmap is the action queue. Follow [collaboration](collaboration.md)
+and [AGENTS.md](../AGENTS.md), preserve unrelated work, and stop at the declared
+scientific/compute boundary.
