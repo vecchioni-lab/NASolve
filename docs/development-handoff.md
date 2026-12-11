@@ -15,6 +15,14 @@ prepared-source receiver remain a separately tested integration. Linden
 coordinates the current queue and report; Hazel checks the frozen receiving
 request and map provenance. No new model construction or refinement is active.
 
+The CLI audit found a concrete W529 gap: users had public `paired`/`inspect`
+commands but no complete request-authoring path. Linden owns the thin
+`example`/`request` input adapter and [complete guide](topostitch-paired-inputs.md),
+reusing the unchanged constructor. The new unmocked regression fails on the
+old command set; installed example → bind → prepare → refusal/reopen and final
+combined full-suite qualification remain the release gates. Hazel independently
+reviews that user path; Rowan owns the separate full-force receiver.
+
 Prior work already carries W533 through direct counted Phenix refinement. The
 missing product step is truthful external-source admission, not another force
 compiler or MR search. The bounded receiver will bind, reopen and preflight a

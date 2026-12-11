@@ -54,7 +54,7 @@ does not close the downstream acceptance gate.
 
 | Installed command | Present behavior |
 | --- | --- |
-| `nasolve-topostitch-prepare paired` / `inspect` | Construct and replay an explicit canonical paired alternative from reviewed physical images, preserving real ends and unchanged parent; no native job or adoption. |
+| `nasolve-topostitch-prepare example` / `request` / `paired` / `inspect` | Export the installed arithmetic example, bind explicit reviewed source/template inputs, then construct and replay a canonical paired alternative; real ends and unchanged parent retained, with no native job or adoption. |
 | `nasolve-topostitch-inspect` | Describe verified ends, periodic images, canonical contacts and declared-topology windows; print a review report. |
 | `nasolve-topostitch-fit` | Propose bounded canonical-pair motion; explicit `native-phosphate` uses compatible Cedar owners for bounded six-atom receiving. Neither route establishes scientific acceptance or selects a checkpoint. |
 | `nasolve-topostitch-preview` | Inspect explicit scope with `--inspect-window`, or write a separate candidate with `--out`, fixed anchors, transformed ANISOU and serialized-backbone checks. |
@@ -307,8 +307,14 @@ image, ordered paired window and canonical duplex template. It preserves the
 unchanged parent beside the alternative. The construction reuses the qualified
 W525 two-flank transport; it does not choose a connection or start Phenix.
 
-Install the existing `topology-fit` extra. Supply an explicit schema-1 request
-and named input root; explicit paths remain supported:
+Install the existing `topology-fit` extra. The [complete CLI input guide](topostitch-paired-inputs.md)
+starts with an installed arithmetic example, explains the real source/template
+producer and every reviewed choice, and exercises a refusal and detached replay.
+Use `nasolve-topostitch-prepare request` to bind exact source/template files and
+one reviewed-intent JSON into the existing schema-1 request/authority, without
+manually calculating hashes or duplicating the scientific fields. The binder
+does not infer choices or certify chemistry. Existing explicit requests and
+named input roots remain supported:
 
 ```bash
 nasolve-topostitch-prepare paired --request request.json --anchor DATA=/path/to/inputs --out prepared-001

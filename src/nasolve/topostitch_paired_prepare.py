@@ -227,6 +227,13 @@ def main(argv=None):
     parser = argparse.ArgumentParser(prog='nasolve-topostitch-prepare',
         description='Prepare a reviewed paired-template alternative; no native refinement or selection.')
     commands = parser.add_subparsers(dest='command', required=True)
+    example = commands.add_parser('example', help='Export the installed arithmetic-only input example')
+    example.add_argument('--out', type=Path, required=True)
+    request = commands.add_parser('request', help='Bind source/template files and explicit reviewed choices')
+    request.add_argument('--source', type=Path, required=True)
+    request.add_argument('--template', type=Path, required=True)
+    request.add_argument('--review', type=Path, required=True)
+    request.add_argument('--out', type=Path, required=True)
     prepare = commands.add_parser('paired', help='Freeze one explicit paired-template construction')
     prepare.add_argument('--request', type=Path, required=True)
     prepare.add_argument('--anchor', action='append', required=True, metavar='NAME=PATH')
@@ -235,7 +242,13 @@ def main(argv=None):
     inspect.add_argument('directory', type=Path)
     args = parser.parse_args(argv)
     try:
-        if args.command == 'inspect':
+        if args.command == 'example':
+            from .topostitch_paired_input import export_paired_example
+            report = export_paired_example(output_directory=args.out)
+        elif args.command == 'request':
+            from .topostitch_paired_input import bind_paired_inputs
+            report = bind_paired_inputs(args.source, args.template, args.review, output_directory=args.out)
+        elif args.command == 'inspect':
             report = load_paired_preparation(args.directory)
         else:
             anchors = {}
@@ -249,7 +262,7 @@ def main(argv=None):
         print(f'Paired preparation refused: {exc}', file=sys.stderr)
         return 2
     print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False))
-    return 0 if report['status'] == 'PREPARED_REVIEW_REQUIRED' else 2
+    return 0 if report['status'] in {'PREPARED_REVIEW_REQUIRED', 'INPUTS_BOUND_REVIEW_REQUIRED', 'EXAMPLE_EXPORTED'} else 2
 
 
 if __name__ == '__main__':

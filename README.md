@@ -1400,6 +1400,12 @@ and [GUI placement](docs/gui.md#shared-dynamic-modeldensity-inspector).
 
 ## Experimental TopoStitch inspection and previews
 
+The [complete paired-input CLI guide](docs/topostitch-paired-inputs.md) starts
+with an installed arithmetic example and shows how to bind a scientist's explicit
+source, template and reviewed choices without private scripts or manual hashes.
+It includes a refusal and detached reopening; it does not infer partners or
+enable native repair.
+
 For an explicitly reviewed canonical paired-end window, the additive
 [`nasolve-topostitch-prepare paired` / `inspect` commands](docs/topostitch.md#prepare-an-explicit-paired-end-alternative-w529)
 construct and reopen a source-bound alternative. They preserve real end

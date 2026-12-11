@@ -8,6 +8,15 @@ repository history.
 
 ## [Unreleased]
 
+- Add a complete scientist-facing input path for paired preparation:
+  `nasolve-topostitch-prepare example` exports an installed synthetic arithmetic
+  bundle, and `request` binds explicit source/template files and one reviewed
+  intent record into the existing request/authority format. Exact input bytes,
+  hashes, real-end/image choices and exclusive outputs survive relocation.
+  The guide includes a complete review, refusal and detached inspection. Existing
+  paired construction, schema-1 preparations and native policies are unchanged;
+  no automatic routing, chemical acceptance or refinement is added.
+
 - Bring the released Birch/Pine/Cedar/Willow main baseline into Willow without
   changing its tested runtime, retaining the newer scientific handoff and the
   standing CLI-usability merge gate. Main PR #32 preserves the qualified
