@@ -8,6 +8,14 @@ repository history.
 
 ## [Unreleased]
 
+- Record matched 899 native diffraction, source-qualified local phosphate recovery
+  and its successful matched continuation, preserving original observations and
+  explicit external-source lineage. Reassess 3T18 complete-force/paired-motion
+  limits, installed second-interface construction, its bounded refusal and
+  fixed-attachment audit, and next ordinary-root/ADP gates. Update the current
+  handoff and editable pipeline figure; private models
+  remain excluded, with no public runtime/schema or scientific adoption change.
+
 - Record W530 static AutoRefine intake for the frozen 3T18 and 899 repairs,
   preserving original flags and the remaining live-force/checkpoint gates.
   Clarify NASolve construction and Phenix geometry minimization versus later

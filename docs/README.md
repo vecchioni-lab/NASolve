@@ -1,6 +1,6 @@
 # NASolve documentation map
 
-Updated **10 December 2026**, Willow. Start with the [short handoff](development-handoff.md)
+Updated **11 December 2026**, Willow. Start with the [short handoff](development-handoff.md)
 for current ownership, evidence and the next bounded task. The [TopoStitch descriptor](topostitch.md)
 explains the full path; the [audited roadmap](topostitch-roadmap.md) owns open gates.
 
@@ -9,7 +9,12 @@ retained alternatives](topostitch.md#paired-end-construction-with-restored-nicks
 W507 demonstrates a useful recovered paired seed. The installed
 [W529 preparation and inspection command](topostitch.md#prepare-an-explicit-paired-end-alternative-w529)
 reproduces saved 899/3T18 constructions from explicit reviewed windows. Automatic
-routing, native recovery and ordinary diffraction receiving remain separate.
+routing and ordinary publication remain separate; source-bound native recovery
+and matched diffraction controls are now recorded below.
+
+**Latest 899 refinement:** [paired-end diffraction and matched phosphate correction](topostitch-periodic.md#w533--test-the-phosphate-repair-through-matched-diffraction)
+preserve the first paired interface and recover its remaining cage; the complete
+model remains REVIEW. Full ordinary ancestry and deposition qualification are open.
 
 **Latest 3T18 finishing:** [all-atom accommodation and independent chemical audit](topostitch-periodic.md#w528--recover-named-phosphate-frames-and-audit-the-written-endpoint)
 recover the covalent backbone while retaining the bend and real ends. Residual
@@ -21,7 +26,7 @@ acceptance or an automatic repair command.
 | Control | What the evidence establishes | What remains |
 | --- | --- | --- |
 | 889 | A paired sticky cap survives bounded native cleanup; a finite sugar/attachment step improves local chemistry while preserving fixed-scale work agreement. | Residual sugar strain and held contacts; ordinary matched refinement and general receiving. |
-| 899 | Original-end control and new connected-template/reopened-native comparison retain both real nicks; final contacts 2.71–2.87 Å. | Separate remaining local strain, eventual diffraction, and an unqualified native ligate/refine/reopen route. |
+| 899 | The paired interface survives matched diffraction; source-qualified F21 repair survives continuation with no native covalent bond/angle outliers. | Other interfaces, high global R, full prepared-model ancestry/recipe and deposition review. The new 2↔3 construction is unselected. |
 | 2T7 → 7R96 | Source-defined end views and frame mismatch on a partial duplex placement. | Physical partner/register qualification before a large bend. |
 | 2T3 → 7SPL | The shared source card resolves the apparent sequence discrepancy; original partial MR and image ambiguity remain. | A declared collective-rise/declutter construction with full physical coverage. |
 

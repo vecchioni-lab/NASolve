@@ -30466,3 +30466,256 @@ image-aware terms through `energies_sites`. Later `nasolve autorefine` /
 figure preserves that pending status and the existing scientific limitations.
 The reading copy is `ScienceCheckouts:Linden/2026-12-10_evening/`, versioned
 `methods/phenix-interface-v3/`; previous PDFs and coordinate evidence are retained.
+
+## W531 — refine the 899 paired end in a complete physical context
+
+Prior-work review found that W507 retained a useful paired seed from a failed
+bounded trial. W530 bound its original observations, but not a full native
+pair/stack policy. W531 supplies that missing comparison through existing
+Cedar, NARestraints and Phenix owners. Of 57 drawn pairs, four overlap the six
+local pairs: the background therefore contains 53, with 59 distinct pair
+occurrences overall. The 113 same-axis strand steps exclude six crossovers.
+Native admission checks all 119 directed links, 476 adjoining angles, 357
+torsions, seven actual 5′OH ends and the P65 neighbours.
+
+Two frozen starts receive the same one-cycle, 100-iteration-ceiling fixed-unit XYZ
+Phenix 2.2.1-6174 recipe: fixed B/Q, one CPU, 900 seconds and no retry. Both
+native phases complete. Sticky contacts are 4.279–8.361 Å from the original MR
+start and 2.819–2.919 Å from the paired start. Native Rwork/Rfree are
+.5383/.4884 and .5419/.4735 respectively. All 1,881 work and 88 original test
+observations survive; saved final factors reproduce the native values. Standard
+native ML test use and historical exposure remain explicit.
+
+The paired return retains an outside F21 phosphate and three angles beyond
+five native restraint widths. Original and immediate-source motion are measured
+separately; the W507 failed guard remains unchanged. The complete policy has
+538 native background requests and 51 additive local terms. These are genuine
+lower-level v8 native executions without invented AutoMR/PostMR ancestry. The
+141-file packet cold-reopens with original-root reads and process starts denied.
+Exact commands, versions, models, maps, validation and independent audit:
+`NASolve:branch-artifacts/willow/w531-899-ordinary-preparation/README.md`.
+No public source/schema change, selected model or deposition is implied.
+
+## W532 — repair the surviving 899 phosphate cage
+
+The healthy F20 DG→F21 DA site in the original MR model supplies an explicit
+same-site reference for Cedar's `carry_named_oxygens`. Proper O3′/P/O5′ frame
+transport changes only the two named OP coordinates. Labels are not exchanged;
+the actual bridge remains fixed, and its 90.65° angle cannot be corrected by
+moving OP1/OP2 alone. This is a model-derived reference, not independent data.
+
+One Phenix geometry-minimization cycle then releases 20 sugar/phosphate atoms
+at F20/F21. All 2,542 other atoms, bases/C1′ and the first paired interface stay
+exact. Full ring, glycosidic, boundary and periodic constraints remain active.
+F21 is the true 3′ end: its O3′ may move, but no false continuation is added.
+The new 2 Å allowance is measured from W531, including the oxygen construction;
+it is an endpoint test, not a line-search guarantee. Maximum written movement
+is 0.692 Å. The cage closes, with zero covalent bond or angle outliers beyond
+four or five native widths against unchanged targets. All 119 enclosures and
+378 sugar hands survive; pair geometry is exactly unchanged. No diffraction
+or R value is inherited by this geometry-only result.
+
+Independent NA-Val finds two remaining angle excursions at held E2/E3 sites;
+Probe stays 17.80 with 71 listed contacts. Graph, force and directional-gradient
+checks preceded recovery. The private caller reuses W528's energies-sites
+extension and Phenix minimizer; it is not a new public repair command. Exact
+plan, seed, one-cycle return, 125 force calls and independent audit:
+`NASolve:branch-artifacts/willow/w532-899-phosphate-recovery/` and
+`NASolve:branch-artifacts/Alder/2026-12-11_w532-return-audit/`.
+
+## W533 — test the phosphate repair through matched diffraction
+
+The W531 paired return and its W532 corrected child were frozen before another
+matched native XYZ cycle. Both preserve identical full force definitions, source
+atom order, all 1,881 work/88 original test rows and original flags. No Rfree
+reading selected the construction or a subsequent candidate. The matched
+100-iteration ceiling gives 65 actual iterations for the uncorrected continuation
+and 100 for the corrected sibling (67/103 function evaluations); W531 used
+100 iterations in both starts.
+
+| Continued model | Rwork / Rfree | Covalent bond / angle outliers >4 widths | Outside P | F21 bridge |
+| --- | --- | ---: | ---: | ---: |
+| Original W531 paired return | .5398 / .4717 | 0 / 3 | 1 | 94.45° |
+| W532 corrected sibling | .5386 / .4689 | 0 / 0 | 0 | 103.90° |
+
+The correction survives diffraction while its equally continued control retains
+the same defect. All six corrected P angles lie within 0.30 native widths.
+Independent NA-Val finds no outer-interval exceptions among 1,596 bond and
+2,695 angle dimensions; no native target or sigma changed. Both 119-link models
+preserve true ends, sugar hands, named order and atom/B/Q inventory. Corrected
+sticky contacts remain 2.873–3.121 Å, but are not uniformly shorter than the
+control. Probe 12.03/48 and a clear raw periodic 2.2 Å screen are distinct from
+OneDep clearance. High global R, other interfaces, a genuine prepared-model
+root and a full refinement recipe remain open. All models stay REVIEW.
+
+All 147 archived native/method files pass exact relocation with original-root
+opens and process starts denied. The readback uses saved factors only. A missing
+openpyxl import under stock Phenix Python is retained; the unchanged reader
+then passes in the qualified integration environment without a native rerun.
+Exact commands, source pins, motions, density provenance and paired comparison:
+`NASolve:branch-artifacts/willow/w533-899-phosphate-diffraction/README.md`.
+Independent audit:
+`NASolve:branch-artifacts/Alder/2026-12-11_w533-return-audit/report.md`.
+No public runtime/schema change or migration; scientific files remain private.
+
+## Dec11 — complete 3T18 forces and retain the paired-motion limits
+
+Rowan's separately versioned compact v15 worker preserves all 22,752 exclusion
+rows, 39,048 exact partner images and 102 sticky additions. The actual 7,584-atom
+P1 geometry carries 358 links and 96,425 terms. Native target/gradient checks
+pass. Source full-suite 15,832 plus 330 subtests/18 skips and 418 relocated
+installed checks are separate from scientific model acceptance. The exact 899
+v15 native control reproduces the v8 PDB and counted calls.
+
+One eight-step work-coupled diagnostic uses 1,909 original working families,
+1,532 fitting/377 previously explored monitor families and a fixed scalar.
+Coherent six-operation P6₃ scattering remains distinct from physical two-molecule
+P1 chemistry. Maximum movement is 0.01345 Å; work and geometry decrease slightly,
+but all six long pair contacts remain. No ordinary Rwork/Rfree or original test
+reveal is claimed.
+
+A separate intact D19/G1 nucleoside move shortens one contact 3.989→3.582 Å
+within a 0.60 Å stage, preserving all 358 enclosures, 984 originally held atoms
+and the entire second molecule. Its companion distance and some planes worsen.
+A complete fixed-coordinate native read raises physical target .17482286→.17569691
+at the fixed 96,425 denominator: packing +95.14 and parallelity +16.32 outweigh
+bond/angle −29.08. Work is effectively tied. Both live lists contain 67,175
+nonbonded entries, with 34 exchanged each way. This is a feasible partial motion,
+not an accepted repair or a proof of global impossibility. The distorted-ring
+linear refusal and fixed-glycosidic-axis bound remain separate controls.
+
+Exact Rowan packets under `NASolve:branch-artifacts/cedar/` are
+`2026-12-11-w528-compact-live/`, `2026-12-11-w528-rigid-window/` and
+`2026-12-11-w528-rigid-window-native/`. Hazel's independent finite audit is
+`NASolve:branch-artifacts/Alder/2026-12-11_rigid-window-audit/`.
+
+The smallest ordinary bridge is an explicitly versioned prepared-model REVIEW
+root with its real source/execution lineage, full chemistry/forces and original
+data. Existing checkpoint import requires a real PostMR parent. Current counted
+scope is fixed-unit XYZ; group-B/B-only, weight search and wider strategies
+need separate qualification. Read-only source/installed review:
+`NASolve:branch-artifacts/cedar/2026-12-11-899-ordinary-root-review/README.md`.
+Do not omit sticky forces or create phantom AutoMR history to bypass these limits.
+
+
+## W534 — transfer installed paired construction to a second interface
+
+Prior work already supplies the constructor (W507/W525/W529), the 899 physical
+end network (W488/W491/W504) and the corrected first-interface parent (W533).
+The new question is whether the same installed command can prepare the distinct
+2↔3 interface without overwriting the successful 1↔6 interface. No new MR,
+deposited target, Free-based source choice or duplicate constructor is needed.
+
+The reviewed source map binds the six-pair TCGAGC/GCTCGA template through
+`x-y+1,x+1,z-1/6`, restores the real B1/C1 5′OHs, preserves internal phosphates
+at the template's outer ends and retains both true nicks. The exercised Birch
+parts owner uses Coot 1.3.3 once. Installed W529 `paired` / `inspect` produce
+158 changed and 2,404 exact held atom records, with identical B/Q and identities.
+The first interface remains exact. The second contacts improve from
+9.842–18.522 Å to 2.792–2.893 Å, but the 15.260 Å source motion is **report-only**.
+Five phosphates are outside enclosure, A13's named volume is reversed and
+33 unique raw short contacts remain. It is a finite construction, not recovery.
+
+The smaller receiving mask has 114 sugar/backbone atoms; all bases/C1′ and
+the first interface are held. Initial read-only screening finds no both-held
+raw contact, fully held defective O3′–P link or necessary contour-length
+obstruction. W535 subsequently corrects the scope of that finding: it did not
+cover every invariant covalent attachment. The source maps, known neighbouring
+D4/B5 obstacles, fixed-link results and the later correction remain separate.
+
+Exact private evidence: `NASolve:branch-artifacts/willow/w534-899-second-interface/`
+contains `plan.json`, `request.json`, `authority.json`, the actual installed
+preparation, template/coordinate readbacks and `completed-checkpoint-001.json`.
+Its 35 archived source/method/output files reopen by checksum; that is a
+readback archive, not a portable native-rerun claim. Independent source, reach
+and receiving receipts are under `Alder/2026-12-11_899-interface23-*` and
+`Alder/2026-12-11_w534-repair-limits/` in the same artifact anchor.
+
+## W535 — recover the second backbone and retain the refusal
+
+The one bounded follow-through reuses W528/W532 named-oxygen transport and the
+existing Phenix `geometry_minimization.run` owner. Five healthy same-site W533
+references replace only ten OP coordinates in the actual O3′/P/O5′ frames.
+The 114-atom sugar/backbone mask retains every base/C1′ and the first interface;
+all 2,448 held written records stay exact. Actual 119 links, 476 adjoining
+angles, 357 torsions, 538 background requests, 51 first-interface additions and
+P6₅ neighbours pass fixed-coordinate admission and six derivative checks.
+The new second-interface base geometry is **held**, not claimed as new forces.
+
+A private 4 Å recognition distance admits the known long sequential links;
+exact named membership and absence of extra covalence are mandatory. This is
+not a product/default change. One Phenix 2.2.1-6174 geometry macrocycle,
+a 100-iteration ceiling, one CPU, 600-second owner budget and 123 force calls follows.
+No data, fitted weights, retry, interpolation or successor diffraction is used.
+
+**The return is CAP_REFUSAL.** Only B1 O5′ exceeds the independently declared
+3.58 Å stage allowance: 5.231 Å from W534, including oxygen construction.
+The allowance was fixed from one canonical paired-step rise before the seed;
+it is an endpoint check, not a line-search guard. W534's larger source motion
+is not reset or retrospectively accepted. Total maximum from the original MR
+model is 15.209 Å; from immediate W533 it is 15.260 Å.
+
+| Same frozen native targets | Bonds >4 / >5 widths | Angles >4 / >5 widths |
+| --- | ---: | ---: |
+| Healthy W533 | 0 / 0 | 0 / 0 |
+| Finite W534 | 12 / 12 | 27 / 26 |
+| Named-oxygen seed | 12 / 12 | 19 / 18 |
+| Refused native return | 4 / 4 | 26 / 19 |
+
+All 119 phosphates enclose P in their healthy named order, all 378 sugar signs
+and seven OHs survive, and all 35 unique raw short contacts clear. Both
+interfaces remain fixed, including the new 14.65°/14.42° pair-plane angles.
+Probe still reports 24.32/97 on the supplied ASU; NA-Val has zero bond and
+18 angle interval exceptions. No raw cutoff replaces complete packing review.
+
+The four fixed C1′–N1 bonds at A13/B21/C1/C2 trace to template lengths near
+1.555 Å versus active native 1.468±.014 Å. They exceed six native widths,
+yet lie within the broader published DC/DT NA-Val intervals. Keep that
+reference disagreement explicit: this is not unanimous chemical invalidity
+or an actual OneDep result. Because both endpoint atoms are held, this mask
+cannot clear those native residuals. The earlier receiving check's scope is
+corrected; a clean held O3′–P/clash screen never established complete chemistry.
+Prior-work review confirms an existing membership classifier, not a complete
+native covalent receiving gate. C131's
+[`review_selected_environment`](../src/nasolve/cif_selected_environment.py)
+classifies captured terms as selected-only, boundary or fixed-only; its native
+covalent residuals remain unassessed and its public wrapper needs additional
+nonbonded/gradient evidence. W46's
+[`NativeTermObserver`](../src/nasolve/topostitch_native_terms.py) validates
+per-term and family sums for dihedral/planarity, not all bonds/angles. W523
+established a private fixed-distance/reach principle, not full coverage.
+
+The smallest next adapter reuses
+[`topostitch_native_coverage`](../src/nasolve/topostitch_native_coverage.py)
+for complete simple/ASU bond and angle endpoints, operators, active parameters
+and origins, together with the C131 membership rule. Before derivative or
+optimizer work, measure actual native proxies in their cell/image frame and
+verify row counts and unnormalized family sums. Join chemical roles from the
+physical ledger and edits, not origin IDs alone. Freeze atom order, movable
+identities and targets; retain unsupported rows as incomplete evidence. Report
+which declared repair defects cannot change, separating inherited defects from
+construction-created ones and native widths from NA-Val population intervals.
+This adapter is **planned**, not implemented; no new motion algorithm or repeated
+W535 experiment is justified by the review. The prior selected-environment
+contract is in [CIF Doctor](cif-doctor.md#selected-environment-review-c131).
+
+The independent native-start replay also preserves a numerical distinction:
+the parsed seed archive differs from Phenix's reconstructed start by up to
+2.84×10⁻¹⁴ Å. All held atoms match the actual native-start frame exactly;
+the written held records are byte-identical. No tolerance replaces that check.
+
+Exact private evidence:
+`NASolve:branch-artifacts/willow/w535-899-second-backbone/`
+contains the immutable seed/plan, one native receipt, refused endpoint,
+`original-motion-001.json`, 61-file readback archive and
+`completed-checkpoint-001.json`. Hazel's 33-file independent receipt is
+`NASolve:branch-artifacts/Alder/2026-12-11_w535-return-audit/manifest-final.json`
+(SHA-256 `2c09e7ec409b05ae6541b7637ef8b73faac4af17b3377543cdfd83dea2e60ecd`).
+The report and `receiving-scope-correction.md` retain the prior narrower result.
+
+The four-page refinement addendum and rotatable model/density comparisons are
+`ScienceCheckouts:Linden/2026-12-11_refinement/index.html` and its `methods/`
+folder, beside links to the earlier seven-page construction/Phenix method.
+No scientific adoption, public runtime/schema change, actual OneDep submission
+or private-data commit follows. Documentation validation is separate from the
+already recorded stable and compact-worker full-suite gates.

@@ -1,147 +1,107 @@
 # NASolve development handoff — Willow / Pine
 
-Updated **10 December 2026**. Willow owns physical-end inspection, bounded
-motion, local receiving and the four-case repair library. Birch owns design/donor MR, the common crystal frame, diffraction and fixed
-model phases; Pine owns reversible recuts. Linden currently coordinates; Rowan owns the isolated integration rehearsal;
-Cedar owns chemistry/force/checkpoint authority; Alder owns metal hypotheses. Keep their
-current experiments and native jobs separate.
+Updated **11 December 2026**. Linden coordinates and owns Willow/Pine end
+construction; Rowan owns the complete-force receiver and diffraction bridge;
+Hazel independently audits actual written geometry. Scientific models remain
+unselected. Current priorities come from the [audited roadmap](topostitch-roadmap.md).
 
 <a id="read-this-first-current-development-edge"></a>
 <a id="current-development-edge"></a>
 ## Current scientific and product edge
 
-Construct a useful connection or bend, then let existing NASolve/NARestraints/
-Phenix owners recover allowed chemistry and test diffraction. A strained but
-consistent input may be useful; short bonds or a lower target alone are not
-scientific acceptance. Pine gathering/recutting changes representation and
-cannot create a physical nick or repair a gap.
+**899 now has genuine matched diffraction returns.** The prepared first sticky
+interface survives Phenix refinement. A source-qualified correction of its one
+remaining phosphate cage also survives an equally matched continuation; further
+refinement of the uncorrected sibling retains that defect.
 
-| Current control | Established result | Remaining question |
-| --- | --- | --- |
-| **889, W492–503** | A paired sticky cap survives bounded cleanup; one finite chemical step improves the donor angle to 98.7°. Fixed-parent-scale work residual improves 0.51336→0.50546 from original MR; the final step is tied with its preceding cleanup. | Residual sugar/attachment strain and neighbouring contacts; ordinary receiving and general transfer. |
-| **899, W504–507** | Rigid caps and flexible original-end controls are retained. A connected six-pair template is reopened before bounded native recovery; final sticky contacts 2.71–2.87 Å. | Remaining phosphate, sugar, packing and pair/stack costs are explicit; no diffraction or adoption. Temporary native ligation/reopening is not qualified. |
-| **2T7 → 7R96, W488–491** | Partial-duplex placement, explicit images and end-frame observations are retained. | Qualify the physical partner/register before using this as a large-bend control. |
-| **2T3 → 7SPL** | The shared source card resolves the apparent paper/deposit sequence discrepancy; six source crossovers are approximately 1.61 Å. | The historical partial MR result is unchanged; 116/119 source backbone distances are measurable and one reaches 4.29 Å. A complete physical model precedes collective rise/declutter repair. |
+| Exact 899 return | Rwork / Rfree | Covalent bonds / angles >4 native widths | P outside |
+| --- | --- | ---: | ---: |
+| W531 original MR start, refined | .5383 / .4884 | 0 / 8 | 0 |
+| W531 paired-end start, refined | .5419 / .4735 | 0 / 3 | 1 |
+| W533 uncorrected, continued | .5398 / .4717 | 0 / 3 | 1 |
+| W533 corrected, continued | .5386 / .4689 | 0 / 0 | 0 |
 
-[End/frame and whole-network controls](topostitch-periodic.md#w491--distinguish-end-mismatch-repair-motion-and-complete-routing) ·
-[889 fixed-scale comparison](topostitch-periodic.md#w503--check-the-local-end-repair-against-one-frozen-working-scale) ·
-[899 original-end return](topostitch-periodic.md#w505--allow-the-original-899-ends-to-accommodate-with-the-arms-held) ·
-[paired construction and restored nicks](topostitch-periodic.md#w507--construct-a-paired-end-and-relax-the-restored-nicks).
+W532 constructs only the two named F21 oxygens from the healthy same-site
+original reference, then lets Phenix move 20 sugar/backbone atoms with bases
+held. W533 confirms the bridge reaches 103.90° and all 119 phosphates remain
+enclosed. All 119 links, seven actual OH ends, sugar hands and original atom/B/Q
+inventories survive. Sticky contacts remain 2.87–3.12 Å. The exact corrected
+return has no NA-Val bond/angle outer-interval excursions, but retains 48 Probe
+contacts. High global R values, the other interfaces and full deposition
+qualification remain open. No model is selected on the small Rfree difference.
 
-## Current checkpoint and next gate
+These are complete native **one-cycle XYZ controls**, using existing counted v8
+execution, 53 background pairs/113 stacks and six local pairs (51 additions).
+All 1,881 work/88 original test reflections survive. No ordinary AutoMR/PostMR
+history was invented. Native widths, independent population intervals and actual
+OneDep validation are distinct. [W531](topostitch-periodic.md#w531--refine-the-899-paired-end-in-a-complete-physical-context) ·
+[W532](topostitch-periodic.md#w532--repair-the-surviving-899-phosphate-cage) ·
+[W533](topostitch-periodic.md#w533--test-the-phosphate-repair-through-matched-diffraction).
 
-**W529 preparation is now installed and qualified on saved controls.** The new
-`nasolve-topostitch-prepare paired` / `inspect` entry points reproduce the frozen
-899 and 3T18 constructions byte for byte, including real end chemistry. The
-unchanged parent and construction refusals remain inspectable after relocation
-with original-root reads denied. Hazel independently retained all six W525
-semantic refusals. This is the thin caller identified by prior-work review;
-no native experiment was repeated and no router, force engine or adoption rule
-was added. [Public contract](topostitch.md#prepare-an-explicit-paired-end-alternative-w529).
+**3T18 has complete active forces and a small working-data refinement diagnostic.**
+Rowan's opt-in compact v15 worker preserves all 39,048 exclusion images and all
+102 sticky additions; W528 has 96,425 actual terms. An eight-step joint
+P1-geometry/coherent-P6₃-scattering trial changes atoms by at most 0.0135 Å and
+slightly lowers work and geometry losses. It is not ordinary Rwork/Rfree.
+The 358-link physical model retains zero native covalent bond/angle outliers,
+but six long A:T contacts and Probe 55.16/543 remain.
 
-Focused source and installed gates are distinct from the final combined full
-suite. Rowan owns that refreshed gate, Cedar's source-only delivery findings and
-W528's ordinary receiver. The latter presently stops at the complete-neighbour
-snapshot budget before optimization; no ordinary Rwork/Rfree exists on this
-lineage. Preserve all forces and the refusal rather than raising the budget or
-omitting context. Stable-feature integration into main remains an explicit next
-milestone; keep the exact tested tree and retire completed worktrees only after
-integration and evidence checks.
+A separate intact D19/G1 nucleoside move shortens one contact 3.989→3.582 Å,
+but worsens its companion and some planes/stacks. Complete physical target
+increases .174823→.175697, chiefly packing and parallelity; working agreement
+is effectively tied. Keep it as a mechanically verified, unselected alternative,
+not a successful final repair. The earlier linear/ring-distorting refusal and
+fixed-glycosidic-axis reach limit remain evidence, not candidates to repeat.
+[Current 3T18 readback](topostitch-periodic.md#dec11--complete-3t18-forces-and-retain-the-paired-motion-limits).
 
+## Next bounded work and automation
 
-**W527–528 are sealed; all native jobs are parked.** The target-sequenced 3T18
-middle and six paired ends now admit full-model chemical accommodation with
-the actual 358-link/two-molecule graph, fourteen OH ends and two centre nicks.
-All atoms may move while pair/stack restraints preserve the secondary structure.
+1. **899 second interface:** installed W529 prepares 2↔3 and preserves 1↔6.
+   W535's single recovery clears raw contacts and encloses P, but remains
+   CAP_REFUSAL (B1 O5′: 5.231 Å versus 3.58 Å). Four template glycosidic bonds
+   are held outside native targets, although broader NA-Val intervals include
+   them. Reuse the existing movable/boundary/fixed classifier and add complete
+   native covalent residual coverage before a new scope; a complete receiving
+   gate is not yet implemented. Do not repeat or silently enlarge this trial. Keep W533 as the corrected first-interface reference. The 4↔5
+   interface remains separate. [W534/535 evidence](topostitch-periodic.md#w535--recover-the-second-backbone-and-retain-the-refusal).
+2. **Ordinary REVIEW root:** current checkpoint/import commands require genuine
+   AutoMR/PostMR ancestry. A source-bound prepared-model root must explicitly
+   retain the actual external origin, complete forces and original observations;
+   do not fabricate lineage or drop image terms to enter ordinary defaults.
+3. **Fuller refinement:** current counted qualification is fixed-weight XYZ only.
+   Qualify a separately named group-ADP or fixed-coordinate B phase with all image
+   forces before weight searches. Individual ADPs are unsupported by 899's sparse
+   independent observations. 3T18's distinct physical P1 copies and P6₃ scattering
+   remain a separate representation contract.
+4. **Transfer and review:** W529 construction is installed; native recovery,
+   routing and adoption are separate. Reuse the end library (889, 899, 2T7→7R96,
+   2T3), 3T16 unbent and base-2T8/8DAG bend controls. Leave 9Y3B until the sticky
+   mechanisms are assessed. Check prior source/consumer evidence before new runs.
 
-| Saved stage | Covalent bond / angle outliers >4 native widths | P outside enclosure | Scope |
-| --- | ---: | ---: | --- |
-| W524 first backbone return | 60 / 192 | 6 | Old 2 Å cap refusal retained |
-| W527 all-atom finish | 0 / 36 | 6 | One 300-iteration geometry cycle |
-| W528 named-oxygen repair + accommodation | 0 / 0 | 0 | Twelve OP replacements; one 100-iteration cycle |
+## Software and retained scientific evidence
 
-Final 358 links span 1.604–1.615 Å; all sugar hands/named phosphate orders survive.
-Maximum total motion from W524 is 2.613 Å under the separately declared 3.5 Å
-endpoint allowance. The source-defined arm turn survives at 38.7°. No native
-target/sigma changes explain the result. [Finishing](topostitch-periodic.md#w527--finish-the-connected-model-with-restrained-mobile-bases) ·
-[Phosphate construction and audit](topostitch-periodic.md#w528--recover-named-phosphate-frames-and-audit-the-written-endpoint).
+Stable preparation release candidate `94625036e12432ab98c14e2316a9f9d0625b4376`
+passed 15,786 tests, 330 subtests, 18 skips, with installed/relocation gates.
+Rowan's separate compact-worker candidate has 15,832 tests, 330 subtests, 18 skips
+and 418 relocated installed checks; its exact 899 v15 replay is byte-identical
+to W531 v8. Stable PR #32 and the opt-in worker follow their own integration
+review. Documentation/scientific readback here is not a new full-suite claim.
 
-**This remains an unselected connected model.** Six intended A:T contacts are
-3.915–3.989 Å; other pairs are compressed. Probe 55.16/543 is not a packing pass;
-zero raw contacts below 2.2 Å is a different observation. Twelve small published
-DNA-angle excursions remain. No official OneDep report or deposition occurred.
+W529 `nasolve-topostitch-prepare paired` / `inspect` remains preparation only.
+The seven-page NASolve/Phenix methods PDF and editable workflow live in
+`ScienceCheckouts:Linden/2026-12-10_evening/methods/phenix-interface-v3/`.
+It distinguishes NASolve construction and image-aware energies/gradients from
+Phenix geometry minimization; this afternoon adds actual 899 diffraction
+controls without retroactively converting the earlier 3T18 work score to Rwork.
+Today's four-page refinement addendum and model/density viewers are
+`ScienceCheckouts:Linden/2026-12-11_refinement/index.html`; the older methods PDF
+remains linked beside it. All W531–535 native jobs are stopped. Rowan's current report is
+`ScienceCheckouts:Rowan/2026-12-11_3t18-diffraction/index.html`.
 
-Fixed original-work scales improve all-work squared residual from .21550
-(unchanged) to .19383 (W527) and .19294 (W528). The other 377 working families slightly worsens in
-the last step; those families are previously explored working data. No original
-test amplitudes, candidate scaling or ordinary diffraction refinement were used.
-The two physical P1 molecules have not been averaged or declared a new space group.
-
-Next: review residual paired-base packing and qualify a crystallographic
-representation plus a genuinely matched ordinary refinement with original
-observations/Free membership. Keep private W525 preparation promotion separate:
-its saved 899/3T18 replay and refusal controls do not qualify automatic routing,
-modified chemistry, self-image incidence or adoption.
-
-Current scientist report:
-`ScienceCheckouts:Linden/2026-12-10_finishing-audit/index.html`.
-Earlier construction/replay/work comparison remains in
-`ScienceCheckouts:Linden/2026-12-10_paired-construction/index.html` and the
-maintained periodic/roadmap evidence. Historical numbered states are not new
-instructions or discarded alternatives.
-
-**Evening methods and checkout are delivered.**
-`ScienceCheckouts:Linden/2026-12-10_evening/index.html` links the six-page PDF,
-editable workflow/source package, existing rotatable3T18 models and Hazel's
-GeoTest viewer. Figure1 now shows W513 MR → target threading/recut → separate
-middle/end construction → W527/528 recovery with matching method insets. W518
-is separate. All six pages reproduce under a detached source rebuild; the
-original four-page draft and all scientific states are preserved. The installed
-preparation contract is W529; the methods describe the earlier scientific run.
-
-Linden coordinates while retaining Willow/Pine ownership. Rowan owns the
-isolated integration rehearsal and Birch/ordinary diffraction; Hazel has sealed
-the independent chemical audit and can review a concrete joint candidate.
-Integration/release still requires its own exact-tree full suite; focused
-scientific/document checks here do not replace that gate.
-
-## 11 December receiving checkpoint
-
-W530 advances the exact frozen models without a new refinement. The 3T18
-complete exclusion inventory and all 102 sticky terms now pass private static
-provider planning with explicit source atom order; a versioned live worker and
-ordinary parent/data admission remain open. The 899 retained repair now binds to
-1,881 work/88 original test observations with unchanged flags, and all 51 local
-pair terms compile against that exact model. Its ordinary parent and complete
-secondary-structure policy remain required. Neither has new Rwork/Rfree.
-[Source-bound W530 evidence and limits](topostitch-periodic.md#w530--bind-repaired-models-for-ordinary-refinement-intake).
-
-The delivered seven-page methods PDF separates NASolve construction/control,
-Phenix geometry-only recovery, and later diffraction-aware Phenix refinement
-through AutoRefine. Its editable workflow names the actual Python interfaces
-and retains the open admission gate. See the existing evening checkout,
-`methods/phenix-interface-v3/`; no new scientific result or coordinate change.
-
-## Latest movement, refinement and stopping decisions
-
-- W507 successfully retains the paired seed; its numerical status is `FAILED`
-  because the next step exceeds the 2 Å cleanup cap, after 26 accepted steps.
-  Both real 5′OH nicks and all 119 physical links are interpreted explicitly.
-  Final links span 1.552–1.622 Å;
-  one phosphorus atom remains outside its enclosure and four
-  internal short contacts remain. Both attachments and held paired flanks are
-  measured. One execution-only retry followed a timeout; masks/caps were unchanged.
-
-- W505 retains its 3.6955 Å fully scored state separately from the 3.7680 Å
-  request refused before scoring. 62 accepted steps; all 119 links, phosphate
-  enclosure/order, 378 sugar signs, other four ends and 2,466 held atoms checked.
-  Native work is stopped. No 899 diffraction result is claimed.
-- W502 retains the accepted finite 889 chemical step and the exact-receipt
-  refusal preceding it. W503 scores all saved siblings on one authenticated
-  working set/parent scale; no test observations enter that comparison.
-- Preserve every actual source, original movement allowance, accepted state,
-  failed request, model/image/chemical identity and native version. Saved
-  near-equivalent arrays do not inherit exact scored-pose receipts.
+Exact private receipts are linked in the maintained periodic ledger. W507's
+failed bounded trial and retained accepted optimizer state, W524's cap refusal,
+W527/528 finishing, every alternative and all original data/Free assignments
+remain immutable. No official OneDep submission, deposition or upload occurred.
 
 ## Pine, GUI and Alder handoff
 
