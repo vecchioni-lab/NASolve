@@ -2,6 +2,31 @@
 
 NASolve orchestrates external crystallographic programs; it does not reimplement them.
 
+The additive paired-template preparation command uses existing `TaperedMotion`,
+coordinate/image and run-context owners. A pure explicit-window constructor is
+separate from the immutable prepare/inspect receiver; the latter snapshots all
+anchored inputs and replays the written alternative after relocation. Its
+schema-1 artifact retains the unchanged parent and construction refusals. No
+partner inference, native graph admission, execution or checkpoint selection is
+enabled. Existing Cedar preparation and ordinary defaults remain unchanged.
+See the [paired preparation contract](topostitch.md#prepare-an-explicit-paired-end-alternative-w529).
+
+The additive `PartitionedMotion` arithmetic composes disjoint, source-bound rigid
+cores and flexible Cartesian atoms through the existing `TaperedMotion` and
+`CoordinateMask` owners. It preserves exact fixed atoms, cap checks and complete
+gradient ordering in one ASU frame. Chemistry, image-force accumulation and native
+admission remain separate; existing six-parameter native interfaces refuse this
+new type. See [mixed motion](topostitch-preview.md#compose-rigid-cores-with-flexible-backbone-coordinates-w331).
+
+The separate experimental `topostitch_trial.recover_joined_motion` driver
+composes an explicit `JoinCorrectedMotion` with caller-owned proposal, finite
+qualification and full native scoring callbacks. It retains immutable accepted
+states, exact submitted/scored coordinate checks and bounded callback attempts.
+An optional finite per-atom step limit uses the last accepted coordinates after
+correction, while the motion owner retains stage/original caps;
+it neither admits a native manager nor implements an optimizer. Ordinary native
+interfaces remain unchanged. See the [recovery contract](topostitch-preview.md#retain-the-last-accepted-joined-model-w364).
+
 A grouped crystal-phosphate preflight can lend its live Phenix model to a trusted, synchronous Python observation. Use a fresh diagnostic round. Verify its original v12 request and input files and keep the frozen worker dependencies, including the original NA restraint reader. Stage the observed phase separately and record its fingerprint. After ordinary Phenix setup, the parallelity and writer hooks have returned and the registered phosphate forces are still active. The observer receives the model, detached bond and reflection evidence, and a callable that reports joint and per-connection full-gradient counts. Returning requires unchanged atom identities, coordinates, displacement, occupancies, scattering state, crystal frame, geometry manager, image proxies and phosphate bond exclusions. The diagnostic returns its evidence after hook restoration without issuing a refinement preflight receipt. Ordinary v12 execution retains its original frozen phase.
 
 Explicit ordinary `observe_declared_sites=True` uses graph-valid projections from
@@ -228,6 +253,18 @@ revalidates them offline. Existing attribution, fallback, ReadySet and v4 limits
 remain authoritative; no CLI/default activation or new executor. See the
 [discovery contract](cif-doctor.md#source-aware-bond-target-discovery-c332) and
 [request binding](cif-doctor.md#automatic-bond-discovery-in-fresh-preparation-c333).
+
+## Qualified worker transport across Willow integration
+
+Cedar's counted v5–v8 and registered-phosphate v10–v12 workers retain the
+transport helper qualified with their original policy. The packaged
+`data/refinement-runtime-transport-sources.json` freezes that exact source,
+whose SHA-256 is `8a641d8f067b594e8ea446156b0252583a0d6178c967148a6b86214f9f8cfbfc`.
+`refinement_parallelity._code` validates it against the unchanged policy digest
+before creating a round. The public `topostitch_transport` module can therefore
+retain Willow's displacement summaries without altering a native worker or
+invalidating saved requests. No policy identifier, request schema, force kernel
+or scientific qualification changes. W318 records the combined-package checks.
 
 ## Captured reader settings at prepared intake
 
@@ -1324,6 +1361,28 @@ Full linked ReadySet reproduction, mapped-SMILES graphs, native stereo and
 scientific qualification remain open. All production/default resource and curated-ligand
 precedence rules remain fixed.
 
+C666 extends this source-bound qualification without changing the declared
+molecule. A separate hydroxyl-ribose permission pins both installed RNA pucker
+tables and requires independent default/literal reads from both seeds; it does
+not reuse the methyl-ether permission or relabel historical single-table receipts.
+A separately versioned neutral C4S thiophene rule recognizes only a complete
+source-declared ring with unchanged divalent sulfur, H, charge and single-bridge
+substituents. Existing source selection dispatches that family. The developer
+catalogue screen can separately select reviewed prepared identities, preserving
+both catalogue and prepared codes; its default remains literal source selection.
+Isolated results never confer linked-site or diffraction acceptance. See the
+[C666 method and current coverage](cif-catalogue-gauntlet.md).
+Qualification preflight serializes both coordinate seeds, verifies pinned table
+bytes and rechecks source bytes before creating an output. A rejected input
+therefore creates no new qualification owner or native job. Historical partial
+attempts keep their original ownership status; preflight is not atom renaming,
+chemical qualification or permission to retry unknown work.
+Control serialization also preserves a literal backtick inside the bounded
+four-column atom-name field. It is not converted to a prime or another atom
+name. Exact native atom identity and the existing numerical/chemical checks
+remain mandatory. Previously accepted control bytes are unchanged; controls
+containing backticks require the updated reader.
+
 Explicit source-preserving generation shares the campaign live-process runner
 for its help/build invocations (C156). Immutable per-phase UUID/job, owned-process
 and verified-stop records distinguish retained partial work from known inactivity;
@@ -1951,6 +2010,69 @@ selection are described below; richer diagnostic-driven restraint/data
 alternatives remain future work in `campaigns.md`. Immediate implementation
 state is tracked in `development-handoff.md`.
 
+## Shared in-app model/density inspector
+
+**User-approved visual direction, general integration planned (W143).** Reuse
+Linden's rotatable backbone-density inspector across NASolve, including MR,
+PostMR, AutoSol, refinement/Doctor comparisons, Pine topology proposals and
+campaign review. Scientists should be able to inspect a model and its available
+maps dynamically in the application without opening Coot. The user reviewed the
+W143 Slate/contour/dropoff design and explicitly requested this wider role.
+
+Use one reusable display component and the existing stage/checkpoint view
+resolver, source/frame checks and native map owners. Carry the declared model,
+map source, inherited-map status, symmetry image and camera/frame into the view.
+With no qualified map, show the model and explain map availability. Compare
+original, proposed and refined states at true scale, with explicit fixed-map or
+matched-map selection. Preserve Hazel's complementary local residue/metal views.
+Keep controls quiet: rotation, atom inspection, selectable contour target,
+independent contour levels, contrast and optional off-atom residual fading.
+
+Viewing or changing display settings never selects a checkpoint, edits atoms,
+classifies density as noise or grants scientific approval. Existing coordinate
+editing/refinement owners keep those responsibilities. The local prototype and
+human visual approval do not establish a deployed cross-stage viewer; integration
+and source/frame/relocation checks remain on S07's queue. See the
+[display contract](topostitch.md#density-presentation-local-chemistry-and-continuous-backbones-w143)
+and [GUI integration](gui.md#shared-dynamic-modeldensity-inspector).
+
+The first packaged presentation slice is `density_inspection_html(scene,
+*, title, subtitle, source_note, frame_note, model_labels=..., map_labels=None)` in
+`nasolve.density_inspection`; `write_density_inspection` writes a new file
+exclusively after validation. It reuses W143’s offline WebGL presentation and
+the package resource `data/density-inspection.html`. No network or native
+process is used. This is an installed two-state renderer, not yet a stage/CLI
+adapter or a proof of the supplied scene’s scientific provenance.
+
+The existing `local-backbone-density-display` schema-1 scene uses `native` and
+`full` as two legacy storage slots; they do not imply refinement policies or
+quality. Human model and map-source labels are supplied separately. Optional
+`map_labels` can name a fixed relaxed-control map while the coordinate labels
+describe a displaced start and refined endpoint. Omission preserves the existing
+model-label default. These labels are presentation, not producer/frame proof;
+map selection remains independent of model selection. Each atom has a unique key,
+label, element and two XYZ triples; explicit bond indices and precomputed
+triangle meshes remain unchanged. Movement is measured from the supplied
+coordinates, without alignment or magnification. A map slot is either explicitly
+unavailable or includes all 31 saved contour choices (ordinary 1–6σ and signed
+difference 1.5–6σ, step 0.5). Empty meshes at an available level are distinct from
+an unavailable map. Optional signed samples require the corresponding saved
+map. Atom, mesh and JSON bounds reject oversized or malformed scenes before I/O.
+Both coordinate states and all mesh vertices must fit a 40 Å radius about the
+shared center (at most 10,000 Å absolute center coordinates), leaving a margin
+inside the unchanged ±50 Å depth clip even for the largest 0.23 Å drawn atom.
+Declared extents are at most 80 Å per axis and must enclose the geometry, with a
+0.25 Å display-crop allowance for the legacy half-voxel box rounding. This is
+not a crystallographic frame tolerance. The actual 1.1 Å band-plane loop is
+preflighted and capped at one million total iterations across all saved meshes.
+
+Source/frame notes are escaped plain text from the calling workflow. The renderer
+does not authenticate them, resolve references, infer chemical connectivity or
+label a model/map pair scientifically matched just because their UI slots agree.
+W146 snapshots, W147 coefficient descriptions, producer/frame assessment and the
+existing native mesh owner must be joined separately before general cross-stage
+operation. Old graph/cut viewers, W143 pages and current commands remain unchanged.
+
 ## Stage-aware Coot views
 
 Explicit `show RUN --preparation-attempt N` resolves the named ordinary checked
@@ -1986,6 +2108,54 @@ label states they were not recalculated for the manual coordinates. Raw HL-only
 phase data are never substituted for a density map. Declared sources and their
 checksums take precedence; ambiguity, corruption, or a missing declared map is
 an error. Legacy AutoSol runs retain bounded discovery within their own stage.
+
+The shared `resolve_view_profile` backend also returns `map_origin`: an immutable
+`MapOrigin(stage, checkpoint_id, inherited_through)` describing the existing
+selection route. The map's refinement checkpoint is separate from the inspected
+model's `checkpoint_id`. For example, manual-002 → manual-001 → refine-001 has
+origin `autorefine`, owner `refine-001`, and consuming checkpoints
+`("manual-002", "manual-001")`. A PostMR checkpoint consuming Phaser or AutoSol
+maps appears in the route; it is not labelled as their producing checkpoint.
+Standalone stage views have no invented checkpoint ID. The keyword-only field
+defaults to `None` for previously constructed profiles.
+
+This metadata reuses the same map selection, ancestry, observation and checksum
+checks. It does not resolve an additional ancestor model or strengthen existing
+Coot admission. It identifies where the view obtained the map, **not** the exact
+XYZ/ADPs that generated its coefficients, coefficient-generation policy, or
+coordinate-frame equivalence. A stricter future inspection projection must bind
+those facts independently and retain unknown evidence. No checkpoint/launch JSON
+schema or display behavior changes in W145.
+
+`model_inspection.inspect_model_map(run, **selection)` is a read-only consumer
+of that resolver. It forwards selection options unchanged and returns a
+`model-map-inspection` schema-1 projection: selected view identity, map origin,
+and measured references for the model, primary map, extra models, dictionaries
+and anomalous-map candidates. This adds no run or checkpoint schema. Both the
+selected profile and measured files are rechecked before return; a concurrent
+selection/artifact change fails instead of mixing them.
+
+All snapshot hashes are labelled **measured at inspection**, even when the
+resolver also checked an earlier producer-supplied checksum. The projection does
+not infer that earlier evidence from a newly computed hash. Generation and frame
+evidence remain `not_assessed`; map candidates are not proof of usable columns.
+References reuse checkpoint/run-context logic. Explicit external files remain
+usable and yield `contains_external_paths`, not an anchored-relocation claim.
+The function writes nothing, launches no tools and never selects a checkpoint.
+It is neither a filesystem lock nor an approval record: a later renderer/action
+must revalidate file references again. A broader producer/frame interpretation
+and cross-stage rendering remain separate work.
+
+`map_coefficients.select_complex_array(arrays, labels)` reuses the native map
+preview's exact ordered-list label match and exactly-one-complex-array refusal.
+It returns the original array; the existing iotbx caller retains file reading.
+`describe_complex_array(array)` records labels, cell, symmetry operators and
+reflection count as a schema-1 `map-coefficient-header` description. Neither
+helper examines coefficient values, performs FFT/sampling or infers generation
+policy or model/frame correspondence. Callers bind bytes and reader version,
+and revalidate before use. The dependency-free module supports native bare
+Python as well as package imports; worker extraction must record its helper hash
+and preserve cached old results and numerical paths.
 
 Every view retains ordinary `--auto` map loading and adds a run-local Python
 startup script. In Coot, `valid_labels` checks the exact `ANOM`/`PHANOM` pair.
@@ -2191,10 +2361,7 @@ stage or policy. Likewise, interactive CLI transitions
 (inspection, yes/no confirmation, continuation from review, Doctor inspection
 and checkpoint selection) must map to equivalent backend actions in the GUI.
 
-Model generation is not part of NASolve's runtime contract. A separate optional
-NAPrep package may manage design/data records and externally generated model
-candidates (including AlphaFold outputs), but NASolve consumes only the frozen
-handoff and then owns the downstream crystallographic/campaign decision tree.
+NAPrep owns prediction-provider requests and verified returned structures. NASolve accepts frozen handoffs and also has an optional PreMR setup for local crystallographic search-model construction. Its first constructor makes independent canonical duplexes from a reviewed strand register. The Phaser search uses the complete ASU composition. Whole-model standard-frame AutoMR and campaign selection retain their existing gates. [Pre-MR setup](pre-mr-models.md).
 
 ## Next development priorities
 
@@ -5158,3 +5325,513 @@ consume the derived source unchanged. The recorded DF/DT controls preserve all
 coordinate seeds. Phenix's monomer API still omits formal charge, so that native
 field remains unassessed even though the source and generated CIF declare it.
 Linked site aliases, actual Hg coordination and refinement require separate gates.
+## Isolated TopoStitch backend
+
+Current branch capabilities and unresolved integration gates are summarized in
+[the Willow/Pine handoff](development-handoff.md#current-development-edge) and
+tracked in [one roadmap](topostitch-roadmap.md). The dated implementation notes
+below retain their recorded scope; they are not separate current action queues.
+Willow/Pine owns topology, representation and bounded motion; Cedar owns prepared
+chemistry and native execution; Alder owns protected metal/parameter authority.
+Reuse their existing contracts rather than forking parsers, symmetry calculations,
+map readers or atom-protection logic. A source-bound proposal or preserved image
+is not a chemical or execution grant.
+
+The planned [cluster accommodation contract](topostitch.md#cluster-accommodation-bounded-helix-opening-and-closing-w167-planned)
+coordinates Alder's intact-cluster placement/metal hypotheses, Willow's bounded
+DNA opening/closing and Cedar's source chemistry/native exclusions. It reuses
+the shared preparation/execution owners; it is not an implemented width mode
+or a qualification inferred from the signed-bend controls.
+
+The [pre-deformation chemistry contract](topostitch.md#preserve-chemistry-before-a-bend-w175-integration-contract)
+reuses prepared-model topology, literal restraint provenance and native-capture
+owners. Their authenticated join into ordinary motion is pending; matching native
+inventories cannot create missing source authority. Cedar's W186 explicit
+`cif-captured-reader-control-handoff-v1` policy carries authenticated reader
+settings separately from geometry through preparation and native dispatch;
+Willow consumes the owning branch rather than copying those readers.
+W187 distinguishes an ordinary canonical root (available) from checked chemical
+preparation and original compiled pair intent (absent in that example). A legacy
+absolute-only run report is not a declared anchored reference; initialize through
+its supported exact dataset suffix before testing relocation of the schema-2 root.
+See [W186/W187 evidence](topostitch-periodic.md#w186--carry-captured-reader-controls-through-ordinary-preparation).
+The W188 [native-window inspector](topostitch-preview.md#inspect-native-support-for-a-preparation-window-w188)
+composes that parent with a fixed-coordinate capture and explicit source-order atom
+selection. It reports within/boundary/outside support without replacing the existing
+native geometry reader or granting force, chemistry, pair-assignment or motion authority.
+
+W198's `topostitch_endpoint.map_native_endpoint` shares W188's complete
+source/native bijection and Cedar's strict `_native_atoms` reader. An existing
+trusted endpoint-audit digest binds source/candidate bytes, full-precision points,
+mask and bound before mapping. The immutable in-memory result carries explicit
+parent/candidate role, raw-PDB source index basis and observed native coordinates
+beside reordered parent/candidate/full-precision coordinates and movable/fixed
+indices. It neither applies coordinates nor replaces the native chemistry,
+crystal/ADP, process or retained-input lifetime owners. A recorded permutation
+cannot authorize use against a different live model. No execution schema changes.
+
+W200's opt-in `topostitch_native_preparation.NativeEndpointPreparation` owns
+one candidate→parent→candidate stage sequence over that mapping. The caller
+supplies a trusted, source-qualified builder with a stable live manager and
+mandatory before-transfer/closure verification. Native interpretation, topology,
+crystal/ADPs and diffraction proof stay with the builder's existing Cedar owners;
+process/input lifetime and binding cleanup stay outside this context. Results
+exist only after successful closure; any failure poisons the context and requires
+discarding the manager. No native/counted execution policy is changed.
+
+W208 supplies `SourceBoundParentBuilder` for that protocol. It requires W206's
+original native bytes and composes the Cedar C512 service with explicit qualified
+atom/geometry/protected-state/candidate-diffraction readers and a site writer.
+Source MATCH precedes transfer; protected state, topology/targets and candidate
+F-model are checked through closure. The builder owns no source parser, native
+binding, input lease, process, force or dispatch policy. Both W200 completion and
+builder evidence are required; the outer worker discards any failed manager.
+The installed success/failure qualification and minimal receiver interface are
+[documented here](topostitch-preview.md#maintained-source-bound-parent-builder-w208).
+Cedar retains shared early-entry/dispatch ownership; C516 now qualifies native
+ordering with W208 success/failure parity. The versioned ordinary source/motion
+request remains open; no ordinary route is enabled.
+
+W190 optionally binds the existing ordinary model-context derivation to the exact
+canonical PostMR source and frozen plan. Derived source connectivity is separate
+from checked preparation and experimental topology; the opt-in result enters the
+parent context digest. Defaults and missing pair/stack authority remain unchanged.
+
+The shared `helical_geometry` reader (W191) measures exact assigned paired P atoms
+without a chemistry or motion dependency. Source/region hashes, logical identities,
+missing-site reasons and declared breaks are preserved. Its identity-image PDB
+scope supplies P–P spans only; half-span, local-axis radii and twist have distinct
+meaning and qualification. W193 adds an explicit `helical_twist` adapter using
+canonical ring fits and an exact C1′/pair-normal convention through optional Gemmi.
+It preserves independent missing quantities and caller-declared fit limits;
+modified frames and axes remain unmeasured. W194 composes these readers through
+`helical_comparison`, requiring explicit pair and strand correspondence between
+two named states. It binds both model/region snapshots, retains unmatched pairs
+and compares only matching directed adjacency; there is no alignment or inferred
+physical equivalence. W195 adds explicit contiguous step-weight summaries to
+`helical_twist`; unavailable coverage and ambiguous angle branches never produce
+a mean. These reporting layers do not control repair or acceptance.
+W196 returns to the existing preview/replay owner with schema-3 registered
+interior windows, two fixed paired flanks and explicit per-pair weights. It reuses
+coordinate rendering, full-precision motion and extended backbone audits; neither
+a new force owner nor automatic repair is introduced.
+W230 optionally adds same-strand ring placement descriptors from those same
+frames: acute plane angle, ring-centroid distance, unsigned normal spacing and
+lateral displacement. Independent strand availability and breaks are retained.
+Default reports stay exact; no overlap, contact score, force or motion authority
+is inferred. These descriptors supplement signed twist and within-pair geometry. W233
+carries them through the existing explicit named-state comparison, retaining
+directed adjacency and independent strand/metric availability. It adds no
+coordinate alignment or inferred physical correspondence.
+W391 adds an opt-in frame-turn summary in that same reader. It reuses exact
+reader-owned oriented normals and continuous-step availability, separating
+endpoint/summed normal turning from first/last origin-chord turning. No axes,
+force targets or topology are inferred; missing steps and inconsistent interior
+orientation refuse the summary. Default reports and ordinary refinement are
+unchanged. [Measurement contract](topostitch-preview.md#distinguish-frame-turning-from-helical-twist-w391).
+See the [shared plan](helical-geometry-plan.json).
+
+The pairing owner supplies exact forward/reciprocal edge incidence to selected
+atom-image audits. These bind one-partner capacity only within their recorded
+coordinate scope; nontrivial lattice translations, ambiguity and unresolved
+molecular/global identity remain explicit. Periodic fitting consumes this scoped
+precondition without selecting a connection or creating chemical bonds.
+
+W321's opt-in explicit-scheme observer composes that reciprocal incidence with
+the existing whole-model atom-orbit reader. It retains evidence for all chosen
+end scopes together, exposing cross-edge aliases that separate edge checks can
+miss. Counts outside the selected scope remain visible. No end equivalence is
+inferred, and no connection, chemistry, movement or checkpoint is authorized.
+[Method and descriptive schema](topostitch-periodic.md#explicit-multi-edge-image-audit-w321).
+
+TopoStitch currently has five additive entry points, outside the campaign/PostMR
+CLI. `nasolve-topostitch-inspect` composes verified coordinate/periodic
+observations, NARestraints contacts, factorized pairing alternatives, existing
+Pine registration mapping and declared-topology end/window proposals. It writes
+no files. `nasolve-topostitch-preview` applies one explicit terminal transform
+with a paired-step taper to a new candidate, preserving fixed anchors and
+rotating selected ANISOU tensors. It audits serialized backbone changes against
+caller limits; this is not atomistic closure or refinement qualification.
+`nasolve-topostitch-fit` optionally proposes that terminal motion through a finite
+single-window least-squares search, with explicit pairing/image, scales, bounds
+and total residual-call budget. Continuous optimization is followed by the same
+serialized preview audit. That geometric route writes no models and has no density/R-factor target.
+W240 adds the explicit `native-phosphate` subcommand on the same entry point.
+It freezes a registered continuation request, authenticates native reference input,
+then composes Cedar's existing phosphate runtime and process/refinement owners.
+One preflight precedes one bounded coordinate-only fit: six atoms by default, or
+the explicitly admitted coupled-sugar scope (W296), optionally including complete
+canonical endpoint bases with opposite partners held (W297). Actual inventory,
+fixed context, thermal state and observations are verified before returning a
+source-frame review candidate. No campaign/checkpoint promotion, whole-ASU writer,
+new chemistry kernel or automatic connection inference is introduced. Standalone
+Willow needs explicit compatible Cedar modules. The schema and limitations are
+[documented in the preview guide](topostitch-preview.md#refine-one-registered-phosphate-connection-w240).
+The coupled-sugar admission helper binds complete canonical endpoint rings, fixed
+base attachments/outer phosphates and source-relative sugar hands. Its observer
+compares actual live proxy definitions before/after refinement, preserves the
+original planes and records existing Cedar pucker/geometry measurements. This
+scope is unphased; full packing acceptance and a wider paired window remain gates.
+It does not create a second geometry kernel or a new campaign executor. For
+W297's new scope only, raw directed packing is captured after runtime restoration,
+with two disclosed extra evaluations per phase and fixed-policy/model/data checks.
+It is not a full-capture reviewer or the active refinement objective; temporary
+image angle/torsion terms have already been released. See the
+[endpoint-base contract](topostitch-preview.md#release-the-two-endpoint-bases-w297).
+W250 adds an optional source-bound phase/fixed-scattering observer in
+`topostitch_phased`. Dedicated pinned phase and atom-keyed scattering inputs are
+checked at the initialized native-driver boundary, in actual coordinate-target
+evaluations, and on return. The existing phosphate executor also supports an
+explicit preflight-only stop. Legacy ML requests and global AutoRefine defaults
+are unchanged; no new force, phase inference or optimizer is introduced. See the
+[phased admission contract](topostitch-preview.md#admit-experimental-phases-and-fixed-scattering-w250).
+W252 omits optional native next-run defaults only on this phased route, avoiding
+lossy selector/scattering formatting. Frozen requests and original inputs remain
+the replay authority; native writer/return guards remain active. Failure receipts
+retain admitted target-call counts separately from successful completion.
+The independent `refinement_weight_observation` reader (W242) records printed
+per-cycle XYZ weights from checksum-pinned complete logs, with explicit rounding
+and no-authority limits. It imports no native runtime and controls no weighting.
+Cedar retains fixed-protocol parameter/lifetime qualification; observed equal
+printed values cannot establish equal native objectives.
+
+`nasolve-topostitch-cut-preview` freezes explicit representative-image or chosen-
+forest proposals through the existing graph owner. Schema-2 requests can resolve
+explicitly declared representation-boundary partners; chemical/unknown boundaries,
+competing partners and do-not-connect sites refuse. This writes a review packet,
+not a replacement ASU or native restraint. Its read-only `--describe-graph` mode
+exposes node/link IDs and optional request MATCH/MISMATCH through those same
+owners; graph identity is not cut validation, and no stale request is rewritten.
+
+`nasolve-topostitch-view` verifies/replays frozen bend and representative previews
+and writes one standalone HTML view. Representative comparisons share one camera,
+expose optional source-native links/backbone intent, and save/reopen preferences
+bound to the exact ordered comparison. Bend views can show an explicit exact mate.
+Its schema-1 display scene has no scientific authority; it owns no checkpoint,
+model editing, refinement or approval. The canvas/scene adapter is a read-only
+component for later Pine/Campaign desk integration, not a second state store.
+`topostitch_transport` shares proper Cartesian image transforms and accumulated
+ASU gradient pullback with the native diagnostic. It supplies numerical plumbing;
+Cedar's policies, chemistry and native trial lifecycle are separate owners.
+Its immutable `ReferenceFrame` binds a complete one-to-one source/image inventory,
+transports points and gradients, and preserves that correspondence through explicit
+full permutations. Partial selection refuses. The caller authenticates the context
+and crystal operations; the arithmetic core does not own native manager selection,
+reconstruction, chemistry or activation.
+`topostitch_packing` compares Cedar-reviewed directed native neighbors by exact
+bounded rational image identity, retaining multiplicity and collateral changes.
+Its developer wrapper authenticates captures through Cedar; no second native
+worker, neighbor finder, optimizer or approval lifecycle is introduced.
+Its optional Gemmi-backed `reframe_native_packing` API describes the same captured
+contacts in complete chosen atom images using exact `g_i h g_j^-1` operations.
+Source proxy kinds, directed rows and multiplicity remain provenance; this output
+is not a replacement native pair table. Coordinate/distance checks and source
+digests guard the report while Cedar retains authentication and native review.
+The same `topostitch_transport` core rotates symmetric Cartesian tensors as
+`R U R^T` and transports complete tensor inventories through `ReferenceFrame`'s
+source labels, context and full permutation. The existing bend-preview ANISOU
+writer reuses the rotation while retaining its scaling/rounding policy. Fractional
+`U_star`, ADP presence/flags and physical displacement validation remain caller-owned;
+this arithmetic does not enable model export or refinement.
+`topostitch_recut_bundle.observe_relabel_native_packing` binds that report to a
+saved preview through the same immutable capture/packet context as native links.
+It checks complete native-to-preview atom correspondence, source cell/coordinates
+and proposed positions. Link/view defaults and existing report fields stay exact;
+neither API returns a replacement native pair table or writes a model.
+`topostitch_recut_bundle.load_relabel_reference_frame` replays an explicitly
+pinned saved preview and returns the existing immutable numerical `ReferenceFrame`.
+Its context is the exact preview receipt byte digest; source labels are canonical
+JSON atom identities in record order, including unchanged context atoms. Compiled
+positions must reproduce the saved observation. This is a preview binding, not a
+native policy/checkpoint identity or permission to import edits or rebase a cut.
+`topostitch_recut_bundle.observe_relabel_serialization` reuses that frame and
+existing Gemmi scattering readers to inspect a separately SHA-pinned PDB/mmCIF.
+It verifies a complete identity permutation, thermal inventory and parsed crystal,
+then reports explicit coordinate/U precision and externally declared link geometry.
+Parsed coordinate annotations remain separate; no writer, native policy, renamed
+polymer mapping or scientific acceptance is introduced. See the
+[W248 readback contract](topostitch-preview.md#inspect-a-serialized-recut-against-its-saved-source-w248).
+
+`topostitch_cif_source.load_relabel_cif_source` separately binds the original
+coordinate mmCIF to that working preview through explicit aliases and declared
+working-file precision. Raw original double XYZ/U and all original document
+bytes define an immutable source context; attached definitions/category layouts
+are retained. No writer or annotation/path coverage approval is supplied. See the
+[W256 original-source contract](topostitch-preview.md#bind-an-original-mmcif-to-a-saved-working-recut-w256).
+`topostitch_cif_source.observe_relabel_cif_paths` composes that binding with the
+saved declared graph to project local paths and explicit image boundaries onto
+complete original site labels. Unregistered source context and original boundary
+intent remain explicit; path numbering does not write new CIF chains. Complete
+annotation transport and Cedar-owned sequence/chemistry checks remain separate.
+`topostitch_cif_annotations.observe_relabel_cif_connections` now observes all
+original connection rows through that exact lineage, retaining unresolved values
+and applying `g h^-1` to explicit endpoints. Cedar's SHA-pinned public image
+code decoder owns operation lookup; Willow owns complete atom identity and
+physical endpoint invariance. No annotation or model file is written. See the
+[W258 contract](topostitch-preview.md#preserve-original-connection-endpoints-through-a-recut-w258).
+
+`topostitch_cif_polymer.observe_relabel_cif_polymer` adds the original five-table
+entity/asym/sequence inventory and partitions every source atom without confusing
+missing coordinates with conflicting labels. It preserves unmodeled positions,
+alternative monomers and unregistered polymer context; Cedar's separately pinned
+public sequence inspection supplies evidence, not whole-file approval. Shared
+entity identity remains independent of geometric path segmentation. Author-number
+and canonical-text semantics, output labels and a writer remain separate gates.
+See the [W259 contract](topostitch-preview.md#account-for-declared-polymer-positions-and-original-coordinates-w259).
+The optional `observe_relabel_cif_sequence_text` composition adds original literal
+and canonical text evidence through the existing sequence tokenizer. Modified
+canonical letters require explicit source parent metadata; unresolved alternatives
+or multi-parent expansions cannot be flattened by positional string indexing.
+It does not change W259 or assign output entities. See the
+[W260 contract](topostitch-preview.md#compare-original-literal-and-canonical-sequence-text-w260).
+`topostitch_cif_fragments.observe_relabel_cif_fragments` composes the original
+coverage, saved graph/path and established construct-registration owners to carry
+source/copy/logical/author/image lineage through visible fragments. A supplied
+registration is neutral evidence; re-use of the ASU target cannot become an oligo
+declaration. Missing target mappings and unmodeled source positions stay distinct.
+No graph, registration schema or writer changes. See the
+[W261 contract](topostitch-preview.md#carry-original-identity-through-visible-fragments-w261).
+W262 optionally binds an actual sequence-family target by exact digest and rebuilds
+its existing registration through the public owner; it adds no registration schema
+or physical-copy inference. Supplied ASU targets stay neutral. The report retains
+all target codes without making output chemical-entity or terminus decisions.
+The same module's W263 reference-range observer projects original entity positions
+through the saved fragments while retaining alignment/reference/discrepancy links.
+Source author numbering has a separate narrow qualification; no external database
+alignment, fragment entity policy or writer is inferred from matching endpoints.
+`topostitch_cif_tls` composes fragment image membership with original TLS ranges
+and the established proper Cartesian image owner. It carries one uniform group's
+origin/T/L/S without normalizing S or touching deposited total atom ADPs. Mixed
+images stay unresolved; shared original motion and independent refinable groups
+must not be conflated. Native raw/default convention is qualified separately.
+The existing `topostitch_view` command accepts optional explicit original-CIF
+bindings for a single representative scene. It recomputes the TLS observer and
+renders original group/image member IDs; it never trusts a saved report as input
+or derives independent refinement groups from image partitions. The binding JSON
+contains checksums/aliases/bounds only; paths remain explicit CLI arguments.
+`topostitch_cif_assembly` composes original fragment/source identity with assembly
+references. It compares supplied Cartesian matrices to proper crystal operations
+without replacing them; curated/depositor namespaces and unqualified expressions
+remain separate. Raw H G⁻¹ endpoint checks do not assign output asym/entity IDs,
+transport total ADPs or activate a native assembly/refinement policy.
+With explicit `--assembly-bounds`, the same ordinary recut viewer recomputes this
+observer and adds `original_cif_assemblies` to one source-bound scene. It separates
+supplied matrices from exact image matches and displays unresolved evidence.
+The ASU canvas and default/TLS-only behavior stay unchanged; no expanded assembly
+or writer is introduced.
+Its optional instance observer reuses the original source frame and exact graph
+composition. It counts generator/atom occurrences without deduplication, compares
+finite unwrapped image multisets and transports deposited Cartesian U independently
+of TLS. It reports unresolved assemblies and bounded expansion; output labels,
+physical identity and materialization remain outside this observation.
+
+
+
+`topostitch_recipe` freezes complete canonical NARestraints selections for explicit
+atom images; `topostitch_native_recipe` binds them to unmodified PDB atom order
+and evaluates unnormalized additive pair energies/ASU gradients. The new schema-1
+packet contains hashes and identities, not a model path or runtime authority.
+The optional `NativePairRecipe.evaluate_terms` accepts frozen ordered declarations
+and their digest, the original packet and compiled binding digest. W105 rechecks
+live proxy definitions/references before every selected evaluation, including an
+empty subset. Existing proxy containers are filtered locally and use the same
+kernel/correction/pullback path as complete evaluation. The caller still owns
+current native coverage, policy and runtime lifetime; this method installs nothing.
+Virtual L/R labels are internal selection scaffolding, not ordinary refinement
+PHIL for the source model.
+`topostitch_native_coverage.observe_native_pair_terms` reads the actual native
+manager's four pair-related families and checks exact atom order, crystal and
+Cedar exclusion policy before/after. It requires a trusted checksum-bound Cedar
+policy owner and a frozen context; it retains general-position and callback-free
+limits. Exact fractional group membership is independent of native denominator
+representation, while exported images preserve lattice offsets. Source/recipe
+provenance, active forces and frozen runtime lifetime remain upstream obligations.
+
+`topostitch_pair_coverage.describe_compiled_pair_terms` optionally exports the
+already-constructed `NativePairRecipe` as exact atom/image declarations. Its
+original packet and binding digest remain required; live proxy parameters,
+membership and Cartesian references must reproduce the bound recipe. The
+existing compiler and native workers are unchanged. This adapter reads requested
+terms, not the actual manager's existing inventory or active force policy.
+
+`topostitch_pair_coverage.select_pair_providers` optionally plans term-level
+ownership from frozen requested/native inventories and current context. It uses
+exact support/parameter matching, preserves unrequested native terms and selects
+only missing requested supports. Duplicate/conflicting native coverage refuses;
+no pair-purpose or naming heuristic is used. Its detached additions and completed
+W104 binding must be retained and reviewed, not regenerated to accept drift.
+It does not filter native evaluators, activate callbacks or authorize chemistry.
+
+`topostitch_pair_coverage.review_pair_coverage` compares caller-authenticated,
+frozen requested/native/additive term declarations with explicit providers. It
+retains exact fractional images, checks complete score parameters and refuses
+missing, duplicated, stale or mismatched coverage. The existing packing owner
+supplies rational relative-image arithmetic. It neither captures native managers
+nor qualifies exclusions, actual force activity, normalization or lifecycle;
+Cedar and the frozen refinement owner must establish those separately. Cedar still owns native correction/policy machinery;
+this component neither attaches callbacks nor supplies a complete masked native
+objective. See W37 in the preview guide for the developer API and evidence.
+
+`CoordinateMask` supplies explicit reduced-coordinate arithmetic with exact
+fixed anchors. `NativeMaskedObjective` composes Cedar's existing native evaluator,
+the complete pair binding and an explicit tether under bounded displacement and
+evaluation budgets. Native construction/authentication stays with its caller;
+static-definition checks are not a complete nonbonded-policy or lifecycle proof.
+This direct evaluator installs no callback and runs no optimizer or refinement.
+
+`TaperedMotion` adds an immutable six-parameter numerical map over that exact
+`CoordinateMask`: rotation-vector degrees and translation Angstrom, an explicit
+pivot, and one frozen weight per source atom. Positive weights must match the
+movable mask exactly; every displacement and gradient query enforces its bound.
+Zero motion preserves exact source coordinates. Preview and fitting retain the
+same shared rotation kernel and existing output behavior.
+`NativeMaskedObjective.evaluate_motion` calls the unchanged Cartesian evaluator
+once, retains its Cartesian gradient and components, and returns the analytical
+six-parameter gradient. It refuses a different reference, mask order or bound.
+This is not the existing 3N optimizer protocol; it adds no optimizer, native
+policy, model writer or tensor/diffraction handling. Callers own residue/pair
+weights and provenance. Chemical, live-neighbor-policy and endpoint qualification
+remain separate requirements.
+
+`topostitch_preview.load_bend_motion(directory, expected_receipt_sha256=...)`
+compiles `(TaperedMotion, parameters)` from the existing replayed preview. It maps
+logical weights through the pinned registration, retains all source atoms in
+order, checks the unrounded bound and exact saved coordinate fields, and rechecks
+the frozen files. Its optional `source_model_sha256` binding is checked by the
+native motion view before evaluation, even if different model bytes have identical
+coordinates. Existing numerical callers may omit the digest. No new saved schema
+or native policy is introduced; other parameter values still need backbone,
+packing, tensor and scientific qualification through their existing owners.
+
+`topostitch_checkpoint.load_checkpoint_bend_motion` composes the existing
+checkpoint resolver, saved-preview loader and strict endpoint auditor. A saved
+schema-2 parent and complete anchored model/data/ordered-restraint/phase inputs
+are bound to the exact selected ID and preview. Repeated input reads and a context
+digest detect drift; the executor still owns locking, frozen consumed inputs,
+chemical admission and the retained-manager lifecycle. Its W174 execution join additionally matches Cedar-validated frozen child
+requests, with explicit parent/candidate model roles and ordered input provenance.
+Standalone Willow requires explicitly supplied trusted Cedar readers; the shared
+readers and launch owners are not copied. Neither adapter writes a registry or
+checkpoint or adds a CLI/default. See the
+[checkpoint binding API](topostitch-preview.md#bind-a-motion-to-a-saved-checkpoint-w173).
+
+`topostitch_trial` reuses installed scitbx for explicit bounded diagnostic trials,
+with complete initial/full-precision/rounded derivative gates and retained capped
+outcomes. `run_native_masked_trial(..., initial_displacements=...)` optionally
+accepts an explicit diagnostic start in the original mask order. It freezes and
+bounds that vector, checks the remaining objective budget and independently audits
+the start. It does not rebase source/tether, count the seed as an accepted step or
+adopt a failed parent. Explicit starts add an `initialization` observation; default
+zero-start reports and native stopping/error settings remain unchanged. Callers
+own parent-point authentication and must preserve its original outcome.
+When an atomic objective call raises, W254 retains a compact `failed_proposal`
+observation: pre-call displacement/mask digests, optional bound source-model hash
+and the first exceeding move in mask order. It does not store another coordinate
+array or evaluate the proposal again. The original failure and accepted endpoint
+remain separate; no movement/optimizer policy or collective-trial change follows.
+`topostitch_captured_job.run_captured_objective` owns their package-level
+orchestration; the developer CLI is a thin caller. Cedar still authenticates the
+captured model/dictionaries/ordered PHIL, composes native observation layers and
+owns process execution/cleanup. Default package calls use installed Cedar owners;
+explicit trusted source loading is a developer compatibility route. An injected
+owned runner is passed through unchanged. Uncertain ownership errors escape after
+evidence is retained. No campaign state, checkpoint selection or acceptance owner
+is added. Source and endpoint scientific qualification remain separate gates.
+An explicit checksum-bound endpoint mode composes source/full-precision/rounded
+native ASU observations with Cedar's existing pure environment reviewers and the
+packing comparator. It labels fixed-manager evaluation separately from ordinary
+model reinterpretation and retains actual binary displacement coordinates.
+Individual native pair kernels additionally supply read-only term measurements
+and residuals, checked against their complete containers. Source/endpoint reports
+retain selected/core pair changes even when cleanup disables their objective
+weight. Compact endpoint JSON preserves the complete existing review tables;
+this adds diagnostic fields only, without a second chemistry or acceptance owner.
+`topostitch_native_terms` likewise composes maintained Cedar torsion/plane kernels
+for live identity-only proxies. It verifies otherwise uncaptured policy fields,
+original single-proxy and full-container target/gradient agreement, then reports
+individual endpoint changes by coordinate dependence. Unsupported categories stay
+explicitly deferred; it adds neither a chemical acceptance nor a new optimizer.
+The same module's `NativeAngleSnapshot` freezes live angle metadata and reconstructs
+its own private proxies after reload. Evaluation always supplies the unit cell and
+requires the frozen ordered atom labels. This read-only angle-family observer is
+not attached to a native manager and cannot be added to an existing angle objective
+without double counting. Ordinary refinement and complete seam policy remain open.
+
+Preview folders freeze exact inputs and source/candidate PDBs under checksummed
+run-relative references; replay verifies the result after relocation. They are
+not numbered NASolve checkpoints, do not change registration or chemistry, and
+have no campaign selection authority. Cedar construction/native audit remains
+a separate interface to qualify. See [preview usage and limits](topostitch-preview.md)
+and the [periodic inspector contract](topostitch-periodic.md).
+
+
+The optional v2 `observe_native_pair_terms` observation reuses Cedar's frozen
+output-state readers to bind hierarchy, scattering, original fractional and actual
+force coordinates separately. Legacy v1 output remains the default. It checks
+ordered atom/crystal consistency and state drift without synchronizing ADPs,
+activating callbacks or modifying refinement. See the [W112 contract](topostitch-periodic.md#w112--bind-both-hierarchy-and-scattering-coordinates).
+
+`NativePairContribution` composes the existing fresh compiler, frozen W108 selection,
+W104 coverage reviewer and W109 subset evaluator. It returns a finite numerical
+contribution and a versioned supported count without installing anything. Cedar
+owns actual-manager admission, native buffer lifetime and repeated coverage checks;
+`CONTRIBUTION_SOURCE_MODULES` supplies helper names to its existing frozen loader.
+See the [factory contract](topostitch-periodic.md#w113--freeze-the-selected-pair-contribution-factory).
+
+
+W114 qualifies this factory through the separate Cedar counted owner using exact
+source/wheel pins: actual-model accumulation, stale hierarchy during coordinate
+movement, select-all fresh binding and restart. No ordinary driver is activated.
+Native reporting copies drop instance admission and use native-family residual
+decomposition; added-pair evidence must remain explicit. C369 qualifies the
+existing usage wrapper separately; W115 qualifies read-only
+prepared assembly through the actual zero-cycle return. A direct source/native
+crystal join remains mandatory: MTZ/PDB representation precision does not permit
+silently changing the recipe frame. Working-frame choice must precede immutable
+admission. The optimizer, reporting consumers and final writer remain the next
+active integration boundary.
+See the [direct-owner receipt and next gate](topostitch-periodic.md#w114--qualify-the-shared-counted-owner-lifetime).
+
+
+W116 exercises the prepared observations through one diagnostic ordinary
+coordinate-refinement cycle using the existing counted owner, process owner and
+frozen v3 runtime. It seals selection after preflight, checks the actual prepared
+model at module-level `driver.run`, observes fixed effective weights and includes
+the final writer in that lifetime. Zero additions preserve complete native
+endpoints exactly; full coverage changes the requested objective. This is not
+production admission or a new runtime version. Broader phases, automatic weights,
+competing-hook recovery and exclusion policy remain separately qualified scopes.
+See the [bounded lifecycle receipt](topostitch-periodic.md#w116--qualify-one-bounded-ordinary-refinement-cycle).
+
+W117 cancels identical validated full symmetry images directly in the coverage
+canonicalizer. Distinct images retain exact matrix/rational arithmetic and full
+lattice shifts. This stateless optimization changes no validation, schema,
+provider selection, ownership, tolerance or physical objective. Native old/new
+results and mutation refusals are qualified separately from refinement speed.
+
+
+W118 `topostitch_recipe.rebind_pair_recipe` takes the existing packet, original
+and destination PDB bytes, and explicit packet/destination digests. It changes
+only the source-model binding after exact identity, chemistry and conventional
+frame checks. Frozen chemistry/images survive coordinate and displacement changes;
+new naming, occupancy, chemistry, internal chain breaks and recuts are outside its
+scope. It uses the existing optional Gemmi parser, not NARestraints regeneration.
+Parent lineage, actual prepared state, fresh provider selection and native
+compilation remain separate mandatory owners; rebinding grants no runtime authority.
+
+
+W119 qualifies the actual ordinary preflight-to-driver boundary with C375's
+explicit stronger prepared record (broad bonded signature and outer normalization
+as well as pair/native state). Consumption reuses the sealed provider choice;
+legacy C371 four-field records cannot supply this stronger authority. The diagnostic
+stops before optimization and retains that native failure status. Durable request,
+admission, phase outcome and descendant retention remain existing-controller work.
+
+
+W120 carries the stronger sealed state through one complete fixed-weight ordinary
+cycle and final writer, reproducing the old full-recipe endpoint exactly. This
+qualifies the diagnostic lifetime at W118/C375 pins. Cedar C377 subsequently owns
+that bounded module-level lifetime in `PreparedCountedRefinement`, around unchanged
+v4. W121 qualifies the W118/C377 joined installed package; its native evidence is
+C377's separate installed composition. Durable execution-policy integration and
+broader protocols remain open; no runtime default changes.

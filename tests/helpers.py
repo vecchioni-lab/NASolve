@@ -1,5 +1,6 @@
 import stat
 import json
+import shlex
 import tempfile
 from contextlib import contextmanager
 from pathlib import Path
@@ -112,12 +113,44 @@ def make_phaser(
     return executable
 
 
-def make_ready_set(root: Path) -> Path:
+def ccd_text(code: str, *, parameterized: bool = False) -> str:
+    """Toy component with optional numerical targets for parser and routing tests."""
+    if parameterized:
+        return (
+            f"data_comp_{code}\n"
+            f"_chem_comp.id {code}\n"
+            "loop_\n_chem_comp_atom.comp_id\n"
+            "_chem_comp_atom.atom_id\n_chem_comp_atom.type_energy\n"
+            f"{code} C1 C\n{code} N1 N\n#\n"
+            "loop_\n_chem_comp_bond.comp_id\n"
+            "_chem_comp_bond.atom_id_1\n_chem_comp_bond.atom_id_2\n"
+            "_chem_comp_bond.value_dist\n_chem_comp_bond.value_dist_esd\n"
+            f"{code} C1 N1 1.42 0.02\n#\n"
+        )
+    return (
+        f"data_comp_{code}\n"
+        f"_chem_comp.id {code}\n"
+        "loop_\n_chem_comp_atom.comp_id\n"
+        "_chem_comp_atom.atom_id\n_chem_comp_atom.type_symbol\n"
+        f"{code} C1 C\n{code} N1 N\n#\n"
+        "loop_\n_chem_comp_bond.comp_id\n"
+        "_chem_comp_bond.atom_id_1\n_chem_comp_bond.atom_id_2\n"
+        f"{code} C1 N1\n#\n"
+    )
+
+
+def make_ready_set(
+    root: Path, *, generated_components: tuple[str, ...] = (),
+) -> Path:
+    """Copy fixture coordinates and emit only the declared toy numerical components."""
     executable = root / "phenix.ready_set"
+    generated = "data_ligands\n" + "".join(
+        ccd_text(code, parameterized=True) for code in generated_components
+    )
     executable.write_text(
         "#!/bin/sh\n"
         "cp \"$1\" prepared_model.updated.pdb\n"
-        "printf 'data_ligands\\n' > prepared_model.ligands.cif\n"
+        f"printf '%s' {shlex.quote(generated)} > prepared_model.ligands.cif\n"
         "printf 'ready_set {}\\n' > prepared_model.eff\n"
         "echo 'Build ligand and use user provided restraints'\n"
     )

@@ -74,6 +74,37 @@ in this repository.
   Follow [new ideas and active work](docs/collaboration.md#new-ideas-and-active-work).
   This policy applies across NASolve, not only Cedar or CIF Doctor.
 
+## Ongoing collaboration
+
+- Keep completed, appropriately validated patches committed and pushed to the
+  active feature branch. Do not force-push or merge other branches implicitly.
+- Check current related branch changes for interface and shared-file conflicts,
+  especially Cedar, before touching shared mechanics. Record unresolved overlap;
+  a clean textual merge alone does not establish runtime compatibility.
+- Update existing human guides and agent-readable contracts with behavior and
+  remaining limits. Prefer one current source of truth over new handoff diaries.
+- Avoid unused scaffolding, redundant tests and abandoned scratch directories.
+  Remove only task-owned disposable material; preserve others' work and scientific
+  evidence. Keep tests that protect distinct behavior or demonstrated failures.
+- Challenge assumptions when evidence disagrees; explain the consequence and
+  recommend a concrete alternative rather than silently following a mistake.
+
+### TopoStitch milestone audits
+
+For TopoStitch and Pine ASU-slicing work, read `docs/topostitch-roadmap.json`
+(the status source) and its generated human view before choosing new work.
+At each substantial validated slice, native result, changed assumption, blocker
+or handoff, update the affected delivered scope, evidence, status and next action.
+Run `python scripts/audit_topostitch_roadmap.py --write` after an audited ledger
+edit and `--check` before pushing. The script checks consistency, not scientific
+truth; never mark a job complete merely because code exists or tests pass.
+Use the ledger's W-number for human progress updates and handoffs. Start at the
+recorded `human_updates.next` for a new substantial audited update; never renumber
+older entries or increment for a small correction. Keep full Git commits in the
+machine ledger, and do not treat a numbered update as scientific acceptance.
+Reuse existing Pine, NARestraints, Cedar and campaign owners before adding another
+helper. Keep old caveats and failed evidence; Git retains superseded queue states.
+
 ## Required validation
 
 - Add a regression test that fails before the change and passes afterward.
@@ -83,6 +114,9 @@ in this repository.
   cross-cutting runtime, schema/provenance, dependency or test-selection changes.
   Record scope, command, result and the last full-tested revision. Follow the
   [testing cadence](docs/collaboration.md#testing-cadence-and-development-profiles).
+- Verify installation after each substantial code patch, including affected
+  entry points and optional dependencies. Documentation-only changes need relevant
+  checks, not artificial tests.
 - For external-tool changes, record the exact Phenix/Coot version and whether
   the check was a dry-run or a complete execution.
 - For portability changes, test from a relocated temporary checkout after the

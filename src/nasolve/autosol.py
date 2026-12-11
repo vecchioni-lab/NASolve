@@ -16,6 +16,7 @@ from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Mapping, Sequence
 
 from .model_assessment import file_sha256
+from .phaser import recorded_phaser_model
 from .run_context import artifact_reference, resolve_artifact_path
 
 
@@ -261,17 +262,10 @@ def _sequence_source(
 
 
 def _original_phaser_model(run: Path, report: Mapping[str, object]) -> Path:
-    execution = report.get("execution")
-    if isinstance(execution, Mapping):
-        phaser = execution.get("phaser")
-        if isinstance(phaser, Mapping) and isinstance(phaser.get("solution_pdb"), str):
-            model = resolve_artifact_path(phaser["solution_pdb"], run)
-            if model is not None:
-                return model
-    fallback = run / "Phaser" / "mr_solution.pdb"
-    if fallback.is_file():
-        return fallback.resolve()
-    raise AutoSolPreparationError("The original Phaser MR model is missing")
+    model = recorded_phaser_model(run, report)
+    if model is None:
+        raise AutoSolPreparationError("The original Phaser MR model is missing or differs from its recorded placement")
+    return model
 
 
 def _required_path(

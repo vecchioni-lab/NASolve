@@ -14,6 +14,73 @@ Coot remains the external atomic modeler. Phenix/NARestraints remain external
 scientific engines. The NASolve GUI orchestrates, visualizes, audits and branches
 the same backend operations that remain available from the CLI.
 
+## Verified-child inspection integration boundary
+
+W319 delivers the installed `nasolve-topostitch-view` caller for a verified
+refined child: `--run`, `--parent-preview` and `--refresh-sha256` bind the saved
+lineage; optional `--compare` and `--preference` reopen exact alternatives and a
+saved note. The view distinguishes **Viewed**, **Current at creation** and
+**Parent**. It does not select a checkpoint or confer approval. Source and relocated
+installation were qualified on the same saved child; see [W319](topostitch-periodic.md#w319--reopen-cuts-of-the-refined-child-through-the-installed-command).
+
+W324 adds authenticated read-only observation of supported checked histories
+(schemas 2–5). Motion/restart callers still require schema 2; inspection does not
+grant chemistry or execution authority. W337 subsequently qualified the shared
+main integration. These owners exist; do not build a second history reader.
+See [W324](topostitch-periodic.md#w324--observe-checked-history-without-admitting-motion)
+and [W337](topostitch-periodic.md#w337--qualify-published-main-and-older-refinement-readers).
+
+The persistent workbench and its complete edit/adopt/refine operation lifecycle
+remain unimplemented. Actual browser rotate/switch/download/reopen evidence also
+remains open: W317 stopped at the browser's local-file policy refusal. Installed
+replay checks are not human interaction evidence. Preserve `ViewProfile.map_origin`
+and `ViewProfile.preparation_attempt` as distinct concepts when composing owners.
+
+### Human input versus independent engineering
+
+The Campaign desk, scientific hierarchy, model lineage, progressive disclosure
+and separate viewed/current checkpoint are already agreed. No additional shell
+or styling decision is needed from Simon before engineering can proceed.
+Developers can connect the installed inspector to the shared workbench, expose
+receipt-backed states, and implement failure/re-entry behavior independently.
+
+The next useful human check is a specific task: open two cuts of the same refined
+child, distinguish its **physical nick** from an **ASU representation seam**, choose
+“prefer cut”, “keep original” or “needs revision”, save/reopen that exact preference,
+and confirm that the current model did not change. This is a future usability
+qualification, not a pending authorization or a request to perform it now.
+Ambiguous physical connectivity still needs construct intent from the scientist;
+a saved viewing preference cannot supply that chemistry. Automatic sticky-end
+repair and data-recovery adoption remain separate scientific gates.
+
+[W409 audit and illustrated integration timeline](topostitch-periodic.md#w409--bind-a-locked-duplex-assembly-to-existing-motion-owners).
+
+For the duplex-first route, show protected modified spans and whole protected
+metal-bearing helices, both cut flanks, and the reason a proposed cut is unavailable.
+These are planned views of the source-bound policy, not an implemented clearance
+checker. Keep the current simpler protected-site flags visibly distinct. Junction
+repair precedes optional recutting; the view must not imply that changing an ASU
+seam closes a physical gap. [W410 owner/gap audit](topostitch-periodic.md#w410--read-a-genuine-parent-and-separate-cut-protection-from-link-admission).
+
+### Declared protected spans in the installed inspector — W411
+
+The existing offline representative view now exposes **Declared protection**
+without requiring an atom click or opening the provenance drawer. Protected
+logical sites are grouped only when consecutive in a declared physical route;
+route gaps and unassigned sites remain distinct. Amber outlines mark protected
+atoms. “Focus protected span” frames their existing before/after coordinates;
+missing-coordinate spans remain listed with a disabled focus control.
+
+The panel explains the actual existing restriction: these sites cannot be part
+of a bend window. **Cut clearance: not assessed** remains explicit. A protection
+flag does not identify the chemical reason, certify both cut flanks or authorize
+cutting a metal-bearing helix. The view does not prohibit an ASU relabel merely
+because it displays protected sites; Rowan's physical cut planner remains separate.
+Changing the inspected cut rebuilds the panel from that cut's verified scene.
+No new scene or preference schema, authority field, model mutation or selection
+is introduced. JavaScript grouping/focus/reset behavior and installed rendering
+are tested; real browser interaction and human usability remain unqualified.
+
 ## Why a GUI now
 
 The GUI is not justified by wanting buttons. It is justified by information
@@ -102,6 +169,25 @@ operations should not create detached NASolve windows. Coot remains the
 external coordinate editor. The planned metal-restraint builder is an explicit
 optional small-window exception, sharing its backend and state with the docked
 workspace rather than creating a second application.
+
+## Shared dynamic model/density inspector
+
+The user-approved W143 inspector is the intended common 3D inspection experience
+throughout NASolve. Place it in the central workspace for a selected stage,
+checkpoint, proposed edit or campaign comparison; routine visual review should
+not require launching Coot. Reuse the same component across MR/PostMR/AutoSol,
+refinement/Doctor, Pine/TopoStitch and campaign views. Support the continuous
+backbone rendering alongside Hazel's residue/metal view, choosing the depiction
+that suits the scientific question. Preserve the quiet Slate-first design,
+true-scale model motion, real contours, map-target/contrast controls and optional
+residual distance fade.
+
+This is an approved integration direction, not a claim of deployed GUI support.
+Resolve all models/maps through the existing owners and expose source/inherited
+map meaning. Display changes are reversible preferences; scientific selection
+and review decisions remain explicit backend operations. The
+[shared architecture contract](architecture.md#shared-in-app-modeldensity-inspector)
+defines the ownership and validation boundary.
 
 ## Metal-coordination recipe workspace
 
@@ -758,6 +844,95 @@ It reuses:
 Topo-specific content adds the periodic molecular graph, tile/junction/repeat
 semantics, surgery preview and local geometry diagnostics. It does not create a
 separate application or history system.
+
+### TopoStitch proposals, execution and review in Campaign desk
+
+The chosen minimal campaign view is **Campaign desk**. TopoStitch should reuse
+its dataset rows, Needs Attention queue, Inspector, model tree and comparison
+view. It is one tool for recut and repair, not a second campaign application.
+See [the design](topostitch.md) and [coordinate report](topostitch-coordinates.md).
+An initial [offline source/candidate view](topostitch-preview.md#offline-originalcandidate-view)
+is implemented as a verified scene adapter and packaged standalone canvas. It
+shows actual frozen coordinates and an explicitly chosen mate, allows rotation
+and point inspection, and keeps execution/refinement/review states separate.
+The same component now inspects explicit ASU cuts with a shared camera and can
+save/reopen a source-bound preference (prefer cut, keep original, needs revision).
+These are review inputs, not authenticated approval or model/checkpoint selection.
+See the [periodic guide](topostitch-periodic.md#w65--save-and-reopen-a-source-bound-cut-preference).
+Actual browser rendering/download validation is pending. The component does not
+choose the future GUI shell or implement materialization/campaign integration. The
+[periodic inspector](topostitch-periodic.md) supplies exact mate operators and
+observed transformed end frames for preview, plus image-distinctness/capacity
+warnings. These are proposal observations, never completed repairs. The GUI
+should consume the backend functions rather than parse terminal output.
+Optional contact observations expose measured recipe deviations without a
+pass/fail threshold. Optional pairing alternatives expose independent groups of
+competing choices, including leaving a group unconnected; do not flatten their
+Cartesian product into a huge list or present the highest contact count as best.
+Window proposals distinguish movable sites from fixed inner anchors and record
+junction/routing stops. Display them as logical scope until coordinate mapping
+and geometry feasibility have actually been checked. The separate
+[bend-preview receipt](topostitch-preview.md) can supply a real source/candidate
+comparison for an explicitly requested transform, including moved sites, fixed
+anchors, measured backbone changes and exact anchored artifacts. Its state is
+CANDIDATE_BUILT / NOT_ATTEMPTED refinement / UNREVIEWED; it is not a repaired result.
+
+Keep three questions separate in the UI: **What is proposed? What actually ran?
+Has a person reviewed this exact result?** Do not use one green status for all
+three. The inspector emits proposals/observations and NOT_ATTEMPTED execution;
+the explicit preview writer additionally emits an actual candidate. Neither
+provides scientific acceptance, native refinement or campaign adoption. Frame
+availability or a built candidate is not a completed stitch or valid geometry.
+
+A compact campaign row should show “Connection proposed”, “Needs assignment” or
+“No candidate in searched scope” as appropriate. Expand it to see:
+
+- the named ends, explicit/caller-declared versus inferred/borrowed evidence,
+  actual source model and competing candidates;
+- current coordinates with a dashed proposed connection; full-frame and
+  symmetry details on demand rather than cluttering the default view;
+- search scope, unassessed ends and why they could not be assessed;
+- later, a concrete operation preview and the residues it would affect.
+
+Once an execution receipt exists, offer a real source/child comparison with
+actual moved/rebuilt residues, retained nicks, relevant symmetry mates,
+geometry changes and matched Rwork/Rfree deltas. Show bond/angle RMSDs, the
+all-atom clashscore and changed local contacts alongside them, with explicit
+before/control/candidate context. The W34 reference pilot demonstrates mixed
+tradeoffs; neither a tiny Rfree change nor a lower global clashscore warrants
+one green "improved" badge. Distinguish operation-complete,
+refinement-complete and human-reviewed; a failed attempt may have an artifact
+but is not a recommended repair. Selecting or viewing a child does not approve
+it. “Use candidate” and “Reject pairing” have different meanings: one chooses
+an actual model; the other changes intended connection decisions in a new
+record, not a failed geometry trial's history.
+
+For later curvature alternatives, show bend location/width and the regions held
+fixed by density support, alongside source, proposed and post-refinement shapes.
+Keep localized, distributed and distally shifted variants in one bounded trial
+lineage with their map provenance and matched statistics; viewing a variant does
+not select it. Report the number of attempted variants with the Rfree comparison.
+
+The later backbone-density diagnostic should identify the affected segment and
+show negative-patch extent, nearby positive support and ordinary map fit against
+the exact inspected model/map. Distinguish “not measured,” “review suggested” and
+calibrated evidence; a red patch alone is not a failed backbone or a repair order.
+Surface occupancy/ADP and map-processing uncertainty. Detection thresholds need
+scientist calibration before campaign automation; do not invent a GUI threshold.
+
+Enable actions only when supported by backend capabilities and exact receipts.
+The first adapter has no Apply/Refine/Approve API; do not simulate those actions
+in frontend state. Future actions must bind the proposal hash, source checkpoint
+and model hash. A stale source or changed mapping requires recomputation/review,
+not application to whichever model happens to be current. Resolve the model
+through anchored run/checkpoint context, never a filename search or a hash alone.
+
+Campaign-level “Find and repair sticky ends” freezes authorization once; it does
+not create per-member popups. Group related review items while preserving each
+member's own evidence and outcome. Batch decisions require explicit compatible
+scope. Manual/automatic decisions and failed attempts remain in the same lineage
+and activity history. Numerical success and donor review never silently become
+approval of a recipient model.
 
 ## Design-level campaign grouping
 

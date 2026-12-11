@@ -418,3 +418,108 @@ def inspect_model_orbit_identity(model_path, *, expected_sha256,
     if Path(model_path).read_bytes() != data:
         raise ValueError('Source model changed during orbit observation')
     return report
+
+
+def _scheme_indices(candidate_indices):
+    if (not isinstance(candidate_indices, (list, tuple))
+            or any(type(i) is not int or i < 0 for i in candidate_indices)
+            or len(set(candidate_indices)) != len(candidate_indices)):
+        raise ValueError('candidate_indices must be distinct nonnegative integers')
+    return sorted(candidate_indices)
+
+
+def _attach_scheme_audit(model_path, assignments, report, *, candidate_indices,
+                         coincidence_tolerance_angstrom=.01, max_atom_tests=2_000_000):
+    """Compose fresh screen, W50 atom orbits and W47 incidence; no new identity rule."""
+    from .topostitch_coordinates import ResidueSite
+    from .topostitch_pairings import _fingerprint, _periodic_incidence
+    indices = _scheme_indices(candidate_indices)
+    _validate_options(coincidence_tolerance_angstrom, max_atom_tests)
+    screen = report['periodic_screening']
+    if any(i >= len(screen['candidates']) for i in indices):
+        raise ValueError('candidate_indices must select existing periodic candidates')
+    data = Path(model_path).read_bytes()
+    if sha256(data).hexdigest() != report['source_model_sha256']:
+        raise ValueError('Source model checksum changed during scheme audit')
+    orbit = inspect_model_orbit_identity(model_path, expected_sha256=report['source_model_sha256'],
+        coincidence_tolerance_angstrom=coincidence_tolerance_angstrom, max_atom_tests=max_atom_tests)
+    gemmi, _, _ = _crystal(screen['inputs']['cell_parameters'], screen['inputs']['space_group'])
+    edges = [screen['candidates'][i] for i in indices]
+    names = sorted({name for edge in edges for name in edge['ends']})
+    by_id = {a.end_id: a for a in assignments}
+    scopes = {}
+    for name in names:
+        end = by_id[name]
+        sites = set(end.overhang_sites + end.terminal_pair + end.inner_pair)
+        scopes[name] = [a['source_atom_index'] for a in orbit['atoms']
+                       if ResidueSite(**{k: a['identity'][k] for k in
+                           ('chain', 'residue_number', 'insertion_code')}) in sites]
+    selected = set().union(*(set(rows) for rows in scopes.values())) if scopes else set()
+    contacts = [row for row in orbit['orbit_contacts']
+                if row['source_atom_index'] in selected and row['target_atom_index'] in selected]
+    issues = [row for row in orbit['issues'] if row['source_atom_index'] in selected]
+    if contacts:
+        issues.append({'code': 'SELECTED_ATOM_ORBITS_REQUIRE_REVIEW'})
+    if any(not rows for rows in scopes.values()):
+        issues.append({'code': 'EMPTY_SELECTED_ATOM_SCOPE'})
+    neighbors = {name: {} for name in names}
+    for edge in edges:
+        op = gemmi.Op(edge['target_image']['operator_xyz'])
+        for row in _periodic_incidence(edge['ends'], op, gemmi):
+            for neighbor in row['neighbors']:
+                key = (neighbor['end_id'], _op_key(gemmi.Op(neighbor['image']['operator_xyz'])))
+                item = neighbors[row['end_id']].setdefault(key, {**neighbor, 'candidate_indices': []})
+                item['candidate_indices'].append(edge['candidate_index'])
+    incidence = [{'end_id': name, 'neighbors': [neighbors[name][key] for key in sorted(neighbors[name])],
+                  'partner_count': len(neighbors[name])} for name in names]
+    status = ('NO_CONNECTIONS_PROPOSED' if not edges else
+              'CAPACITY_REVIEW_REQUIRED' if issues else
+              'ONE_PARTNER_IN_SELECTED_SCOPE' if all(row['partner_count'] == 1 for row in incidence)
+              else 'MULTIPLE_PARTNERS_IN_SELECTED_SCOPE')
+    inputs = dict(source_model_sha256=report['source_model_sha256'],
+                  assignments_sha256=report['coordinate_assessment']['assignments_sha256'],
+                  periodic_screen_input_sha256=screen['input_sha256'], candidate_indices=indices,
+                  model_orbit_report_sha256=orbit['report_sha256'])
+    result = dict(schema_version=1, kind='topostitch-scheme-image-identity',
+        algorithm='explicit-scheme-present-atom-incidence-v1', inputs=inputs, input_sha256=_fingerprint(inputs),
+        source_model_sha256=report['source_model_sha256'], source_bytes_verified=True,
+        candidate_indices=indices, selected_edges=edges, end_atom_indices=scopes,
+        atoms=[a for a in orbit['atoms'] if a['source_atom_index'] in selected],
+        orbit_contacts=contacts, issues=issues, incidence=incidence, assessment=status,
+        outside_scope_orbit_contact_count=len(orbit['orbit_contacts'])-len(contacts),
+        outside_scope_issue_count=sum(row['source_atom_index'] not in selected for row in orbit['issues']),
+        one_partner_in_selected_scope=status == 'ONE_PARTNER_IN_SELECTED_SCOPE',
+        orbit_observation_policy=orbit['inputs'], whole_model_atom_tests=orbit['atom_tests'],
+        atom_scope='Present overhang, terminal-pair and inner-pair atoms at the explicitly chosen ends',
+        lattice_translations_preserved=True, identities_merged=False,
+        physical_identity_validated=False, full_molecular_identity_validated=False,
+        geometry_validated=False, runtime_authority=False, connection_accepted=False, changes=[],
+        limitations=[
+            'Explicit proposed edge set only; no selection, ranking or enumeration of physical schemes',
+            'Capacity is conditional on present selected atoms and the recorded coincidence tolerance',
+            'Special positions, coincident labels and selected occupancy/identity ambiguity require review',
+            'Whole-model orbit search supplies evidence; findings outside the selected atom scope are not assessed here',
+            'Shared supporting frame atoms do not merge end identities; overhang ownership stays with the coordinate adapter',
+            'Missing atoms, complete molecular equivalence, packing, chemistry and diffraction remain unqualified'])
+    result['report_sha256'] = _fingerprint(result)
+    if Path(model_path).read_bytes() != data:
+        raise ValueError('Source model changed during scheme audit')
+    report['scheme_image_identity'] = result
+    return report
+
+
+def inspect_periodic_scheme_identity(model_path, assignments, *, expected_sha256,
+        max_distance_angstrom, candidate_indices, coincidence_tolerance_angstrom=.01,
+        max_atom_tests=2_000_000, max_pairs=100_000, max_image_tests=100_000):
+    """Observe capacity of explicitly indexed edges in a freshly verified screen.
+
+    Empty selection describes the no-connection proposal. Coincidence findings
+    never merge labels or infer physical equivalence; every outcome is read-only.
+    """
+    indices = _scheme_indices(candidate_indices)
+    _validate_options(coincidence_tolerance_angstrom, max_atom_tests)
+    assignments = tuple(assignments)
+    report = inspect_periodic_end_assignments(model_path, assignments, expected_sha256=expected_sha256,
+        max_distance_angstrom=max_distance_angstrom, max_pairs=max_pairs, max_image_tests=max_image_tests)
+    return _attach_scheme_audit(model_path, assignments, report, candidate_indices=indices,
+        coincidence_tolerance_angstrom=coincidence_tolerance_angstrom, max_atom_tests=max_atom_tests)

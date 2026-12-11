@@ -12,7 +12,10 @@ from tests.test_postmr import make_data_root,postmr_model_text
 def setup(tmp_path):
     source=tmp_path/'source.pdb';source.write_text(postmr_model_text());run=tmp_path/'run';report=make_postmr_report(run,source)
     value=json.loads(report.read_text());value['frame']=None;value['post_mr_plan']={'sequences':{},'standard_pair':None,'mutations':{}};report.write_text(json.dumps(value))
-    ready=make_ready_set(tmp_path);sdk=PhenixInstallation(tmp_path,None,'TEST',{'phenix.ready_set':ready},{'PATH':'/usr/bin:/bin'},'explicit')
+    ready = make_ready_set(tmp_path, generated_components=("DE",))
+    sdk = PhenixInstallation(
+        tmp_path, None, 'TEST', {'phenix.ready_set': ready}, {'PATH': '/usr/bin:/bin'}, 'explicit',
+    )
     return run,ready,sdk,make_data_root(tmp_path)
 
 

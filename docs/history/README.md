@@ -5,6 +5,21 @@ are not current instructions: branch names, commands, test counts, paths and
 next steps may be obsolete. Start with the [current handoff](../development-handoff.md),
 then the relevant contract from the [documentation map](../README.md).
 
+## December 9 Willow/Pine reassessment
+
+The long Willow handoff, dated documentation-map front and pipeline figure
+are superseded by the current four-case end-repair path. Their exact originals
+remain in Git at `99bbee4e7bdb256745fd94f9bb06cf2a99f992e5` and their original repository paths. The
+[source inventory](willow-2026-12-09-reassessment.json) records every Git blob,
+SHA-256, size and line count. For example:
+
+`git show 99bbee4e7bdb256745fd94f9bb06cf2a99f992e5:docs/development-handoff.md`
+
+All numbered experiments, failures, scientific inputs and evidence-ledger
+entries retain their identities and locations. Existing roadmap statuses and
+acceptance criteria are preserved. This consolidation changes navigation and
+current priorities, not scientific results or runtime authority.
+
 ## November 26 Cedar roadmap audit
 
 The current handoff and queue were consolidated after C589. Git retains both full documents at `9308b960125ae4073b4435070305bbc9189733e4`. The original scientific guides, evidence ledgers and numbered runs retain their own locations.

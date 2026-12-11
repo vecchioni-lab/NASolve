@@ -311,28 +311,35 @@ def verify_phosphate_bond(model, inspection, terms):
     for kind, collection in (("bond", pairs.bond_proxies), ("nonbonded", pairs.nonbonded_proxies)):
         if collection is None:
             raise ValueError("The native phosphate neighbour lists are unavailable")
-        def observe(i, j, op, proxy):
+        def observe(i, j, op, proxy, half_residual=False):
             key = pair_in_frame(i, j, op)
             if kind == "nonbonded" and key is not None:
                 raise ValueError("A registered phosphate bonded neighbour still has nonbonded repulsion")
             if kind == "bond" and {i,j} == {p,o}:
                 if key != (p,o):
                     raise ValueError("An additional bond joins different copies of the phosphate endpoints")
-                found.append(proxy)
+                found.append((i, j, half_residual, proxy))
         for proxy in collection.simple:
             observe(*proxy.i_seqs, proxy.rt_mx_ji or identity, proxy)
         for proxy in collection.asu:
             if (proxy.i_seq,proxy.j_seq) in wanted or (proxy.j_seq,proxy.i_seq) in wanted:
-                observe(proxy.i_seq, proxy.j_seq, collection.asu_mappings().get_rt_mx_ji(pair=proxy), proxy)
+                observe(proxy.i_seq, proxy.j_seq, collection.asu_mappings().get_rt_mx_ji(pair=proxy),
+                        proxy, half_residual=proxy.j_sym != 0)
     bond, = (t["parameters"] for t in terms if t["kind"] == "bond_simple")
-    if len(found) != 1:
-        raise ValueError("Require exactly one native bond across the registered crystal image")
-    proxy = found[0]
+    # CCTBX bond.h accumulates a full residual and both endpoint gradients for
+    # j_sym == 0. Otherwise each directed ASU proxy contributes half the
+    # residual and its first endpoint's gradient. Both directions are needed.
+    single = len(found) == 1 and not found[0][2]
+    reciprocal = (len(found) == 2 and all(half for _, _, half, _ in found)
+                  and {(i, j) for i, j, _, _ in found} == {(p, o), (o, p)})
+    if not (single or reciprocal):
+        raise ValueError("Require one complete native bond across the registered crystal image")
     # The PHIL writer travels through sigma, and Phenix reconstructs the weight.
     from math import isclose
-    if (proxy.origin_id != linking_class().get_origin_id("edits") or proxy.slack != 0
-            or proxy.top_out is not False or proxy.limit != bond["limit"]
-            or not isclose(proxy.weight, bond["weight"], rel_tol=1e-12)
-            or proxy.distance_ideal != bond["distance_ideal"]):
-        raise ValueError("The installed phosphate bond differs from the live source force")
-    return {"bonds": len(found), "second_shell_pairs": len(wanted)-1, "remaining_nonbonded": 0}
+    for _, _, _, proxy in found:
+        if (proxy.origin_id != linking_class().get_origin_id("edits") or proxy.slack != 0
+                or proxy.top_out is not False or proxy.limit != bond["limit"]
+                or not isclose(proxy.weight, bond["weight"], rel_tol=1e-12)
+                or proxy.distance_ideal != bond["distance_ideal"]):
+            raise ValueError("The installed phosphate bond differs from the live source force")
+    return {"bonds": 1, "second_shell_pairs": len(wanted)-1, "remaining_nonbonded": 0}

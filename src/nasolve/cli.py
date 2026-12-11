@@ -67,6 +67,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="nasolve", description="Guarded nucleic-acid structure solution")
     parser.add_argument("--phenix-root", help="one-run Phenix root, phenix_env.sh, or executable override")
     subparsers = parser.add_subparsers(dest="command", required=True)
+    from .pre_mr import add_pre_mr_parser
+    add_pre_mr_parser(subparsers)
     configure = subparsers.add_parser("configure", help="save external-tool configuration")
     configure_sub = configure.add_subparsers(dest="configure_target", required=True)
     phenix = configure_sub.add_parser("phenix", help="discover, validate, and remember Phenix")
@@ -189,6 +191,9 @@ def build_parser() -> argparse.ArgumentParser:
                         help="choose the Phenix input recipe (v1 uses one fixed representation, v2 selects a representation for each source)")
     postmr.add_argument("--automatic-plane-support", action="store_true",
                         help="request bounded source-checked support for missing planes; requires --checked-preparation")
+    secondary_site_help = "omit pairs and stacks touching this written model site in the full-model recipe; repeat for further sites"
+    postmr.add_argument("--exclude-secondary-site", action="append", metavar="CHAIN:RESIDUE",
+                        help=secondary_site_help)
     postmr.add_argument("--restraint-scope", choices=("all",),
                         help="use NARestraints for model-derived pairs and all chain-order stacks")
     postmr.add_argument(
@@ -245,6 +250,10 @@ def build_parser() -> argparse.ArgumentParser:
         help="number of refinement macrocycles (default: 5)",
     )
     autorefine.add_argument(
+        "--no-weight-search", action="store_true",
+        help="disable Phenix's XYZ and ADP weight searches for this round, including when comparing starting models",
+    )
+    autorefine.add_argument(
         "--checked-plane-forces", action="store_true",
         help="explicit native plane-force correction for this round (qualified Phenix build required)",
     )
@@ -295,6 +304,8 @@ def build_parser() -> argparse.ArgumentParser:
     checked.add_argument("--coot", help="one-run Coot executable override")
     checked.add_argument("--allow-mr-review", action="store_true", help="explicitly allow a recorded MR_REVIEW result")
     checked.add_argument("--modified-pairs-only", action="store_true", help="restrain only pairs containing a modified nucleotide")
+    checked.add_argument("--exclude-secondary-site", action="append", metavar="CHAIN:RESIDUE",
+                         help=secondary_site_help)
     checked.add_argument("--restraint-scope", choices=("all",), help="restrain all model-derived pairs and chain-order stacks")
     checked.add_argument("--allow-unreviewed-backbone", action="store_true", help="allow the declared experimental backbone passthrough")
     checked.add_argument("--dictionary-input-policy", choices=(ORDINARY_INPUT_POLICY, SOURCE_SELECTED_INPUT_POLICY),
@@ -465,6 +476,8 @@ def build_parser() -> argparse.ArgumentParser:
     cif_profile.add_argument("dictionary", type=Path, help="explicit source component dictionary")
     cif_profile.add_argument("--code", required=True, help="exact component and NARestraints code")
     cif_profile.add_argument("--workbook", required=True, type=Path, help="explicit NARestraints Ligands.xlsx")
+    cif_profile.add_argument("--carbon-bridges", action="store_true",
+                             help="identify a branched 2′,4′ carbon bridge and its terminal bond order")
     cif_profile.add_argument("--check-at-pair", action="store_true",
                              help="compare canonical pairing contacts to adenine with the source ring chemistry")
     cif_profile.add_argument("--explain-base-roles", action="store_true",
@@ -537,6 +550,11 @@ def build_parser() -> argparse.ArgumentParser:
     checkpoint_sub = checkpoints.add_subparsers(dest="checkpoint_action", required=True)
     checkpoint_list = checkpoint_sub.add_parser("list", help="list the checkpoint tree")
     checkpoint_list.add_argument("run", nargs="?", type=Path)
+    capture = checkpoint_sub.add_parser("capture-native", help="read a checkpoint's linked geometry with the configured Phenix")
+    capture.add_argument("run", nargs="?", type=Path)
+    capture.add_argument("--from", dest="from_checkpoint", required=True, help="explicit checkpoint ID or bookmark")
+    capture.add_argument("--out", type=Path, required=True, help="new evidence directory outside the numbered run")
+    capture.add_argument("--json", action="store_true", help="print the portable receipt path and input hashes")
     checkpoint_add = checkpoint_sub.add_parser(
         "add", help="bookmark the current checkpoint or import a manual model"
     )
@@ -1119,6 +1137,8 @@ def _postmr(args: argparse.Namespace) -> int:
             allow_mr_review=args.allow_mr_review,
             modified_pairs_only=args.modified_pairs_only,
             restraint_scope=args.restraint_scope,
+            **({"exclude_secondary_sites": tuple(args.exclude_secondary_site)}
+               if getattr(args, "exclude_secondary_site", None) else {}),
             allow_unreviewed_backbone=args.allow_unreviewed_backbone,
             checked_preparation=getattr(args, "checked_preparation", False),
             **source_options,
@@ -1315,6 +1335,8 @@ def _autorefine(args: argparse.Namespace) -> int:
                                    phenix_python_executable=python_executable)
             if phosphate is not None:
                 runtime_options["phosphate_request"] = phosphate
+        if args.no_weight_search:
+            runtime_options["optimize_weights"] = False
         result = execute_autorefine(
             run,
             phenix.executables["phenix.refine"],
@@ -1652,6 +1674,20 @@ def _checkpoints(args: argparse.Namespace) -> int:
             explicit_run = args.run
             checkpoint = None
         run = _workspace_run(explicit_run, config)
+        if args.checkpoint_action == "capture-native":
+            from .campaigns import CampaignError
+            from .checkpoint_native import capture_checkpoint_native
+            try:
+                installation = discover_phenix(config, explicit=args.phenix_root)
+                result = capture_checkpoint_native(run, args.from_checkpoint, args.out, installation)
+            except (OSError, ValueError, PhenixDiscoveryError, CampaignError) as exc:
+                raise CheckpointError(str(exc)) from exc
+            if args.json:
+                print(json.dumps(result, indent=2, allow_nan=False))
+            else:
+                print(f"Phenix interpretation of {result['checkpoint']}: {result['native_status']}")
+                print(f"Native receipt: {args.out / result['receipt']['relative_path']}")
+            return 0 if result["native_status"] == "REVIEW" else 2
         if args.checkpoint_action == "list":
             records, current, bookmarks = list_checkpoints(run)
             names_by_id: dict[str, list[str]] = {}
@@ -1858,11 +1894,16 @@ def _cif_profile(args: argparse.Namespace) -> int:
 
     try:
         report = inspect_attachment_profile(args.dictionary, args.code, workbook=args.workbook,
-                                            explain_base_roles=args.explain_base_roles, check_at_pair=args.check_at_pair)
+                                            explain_base_roles=args.explain_base_roles, check_at_pair=args.check_at_pair,
+                                            carbon_bridges=args.carbon_bridges)
         if args.json:
             print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False))
         else:
             print(f"Source topology: {report['topology_status']}; profile: {report['matched_profile'] or 'unassigned'}")
+            if bridge := report.get("carbon_bridge"):
+                print("Carbon bridge", "–".join(bridge["path"]),
+                      f"with a {bridge['branch_order'].lower()} bond to {bridge['branch_atom']}.",
+                      "Source configuration at the branch centre", bridge["branch_center_stereo"])
             for name, port in report["ports"].items():
                 print(f"  {name}: {port['atom_id']} ({port['element']}); declared charge={port['formal_charge']}")
             if report["review_reasons"]:
@@ -2244,6 +2285,8 @@ def _cif_checked_preparation(args: argparse.Namespace) -> int:
                     **_postmr_source_options(args),
                     coot_executable=coot.executable if coot else None,
                     allow_mr_review=args.allow_mr_review, restraint_scope=args.restraint_scope,
+                    **({"exclude_secondary_sites": tuple(args.exclude_secondary_site)}
+                       if getattr(args, "exclude_secondary_site", None) else {}),
                     modified_pairs_only=args.modified_pairs_only,
                     allow_unreviewed_backbone=args.allow_unreviewed_backbone,
                     **({"automatic_plane_support":True} if args.automatic_plane_support else {}),
@@ -2899,6 +2942,9 @@ def main(argv: list[str] | None = None) -> int:
         return _campaign(args)
     if args.command == "check":
         return _check(args.phenix_root, offline=args.offline)
+    if args.command == "premr":
+        from .pre_mr import pre_mr_command
+        return pre_mr_command(args)
     if args.command == "automr":
         return _automr(args)
     if args.command == "postmr":

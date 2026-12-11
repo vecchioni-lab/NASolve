@@ -189,3 +189,62 @@ def test_invalid_frozen_scope_is_not_ignored(tmp_path,value):
     with pytest.raises(PostMRPreparationError,match='restraint scope'):
         prepare_postmr(run,Path('/missing'))
     assert not (run/'PostMR').exists()
+
+
+def test_excluded_secondary_site_removes_its_pair_and_stacks(tmp_path):
+    from nasolve.full_model_restraints import prepare_full_model_restraints
+    from nasolve.cif_explicit_na_policy import read_explicit_na_policy
+    model, data = fixture(tmp_path)
+    old = prepare_full_model_restraints(model, tmp_path / 'old', data_root=data)
+    site = old['retained_pairs'][4]['sites'][0]
+    result = prepare_full_model_restraints(model, tmp_path / 'new', data_root=data,
+                                          exclude_secondary_sites=(site,))
+    old_terms = read_explicit_na_policy(tmp_path / 'old/compiled')
+    terms = read_explicit_na_policy(tmp_path / 'new/compiled')
+    assert result['omitted_relationships']['sites'] == [site]
+    assert [p for p in old['retained_pairs'] if site not in p['sites']] == result['retained_pairs']
+    assert result['omitted_relationships']['pairs'] == [p['sites'] for p in old['retained_pairs'] if site in p['sites']]
+    assert terms['stacks'] == [edge for edge in old_terms['stacks'] if site not in edge]
+    assert result['omitted_relationships']['stacks'] == [edge for edge in old_terms['stacks'] if site in edge]
+    assert site in result['unrestrained_relationship_sites']
+    assert old['model_sha256'] == result['model_sha256']
+    assert 'omitted_relationships' not in old
+
+
+@pytest.mark.parametrize('value', [('A:109','A:109'), ('Z:999',), 'A:109'])
+def test_invalid_secondary_site_exclusion_refuses_before_compilation(tmp_path, value):
+    from nasolve.full_model_restraints import prepare_full_model_restraints
+    model, data = fixture(tmp_path)
+    with pytest.raises(ValueError, match='secondary'):
+        prepare_full_model_restraints(model, tmp_path / 'out', data_root=data,
+                                     exclude_secondary_sites=value)
+    assert not (tmp_path / 'out').exists()
+
+
+def test_secondary_site_exclusion_requires_full_model_recipe(tmp_path):
+    from nasolve.postmr import prepare_postmr, PostMRPreparationError
+    from .helpers import make_postmr_report, model_text
+    model = tmp_path / 'model.pdb'
+    model.write_text(model_text())
+    run = tmp_path / 'run'
+    make_postmr_report(run, model)
+    with pytest.raises(PostMRPreparationError, match='restraint_scope'):
+        prepare_postmr(run, Path('/missing'), exclude_secondary_sites=('A:1',))
+    assert not (run / 'PostMR').exists()
+
+
+def test_cli_retains_multiple_secondary_exclusions():
+    from nasolve.cli import build_parser
+    args = build_parser().parse_args(['postmr', 'run', '--exclude-secondary-site', 'A:1',
+                                      '--exclude-secondary-site', 'B:2'])
+    assert args.exclude_secondary_site == ['A:1', 'B:2']
+
+def test_excluded_all_pairs_stops_before_compilation(tmp_path):
+    from nasolve.cif_explicit_na_policy import _model
+    from nasolve.full_model_restraints import prepare_full_model_restraints
+    model, data = fixture(tmp_path)
+    sites = tuple(_model(model)[2])
+    with pytest.raises(ValueError, match='No retained base pairs'):
+        prepare_full_model_restraints(model, tmp_path / 'out', data_root=data,
+                                     exclude_secondary_sites=sites)
+    assert not (tmp_path / 'out').exists()

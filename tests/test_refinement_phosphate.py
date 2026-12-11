@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 
-@pytest.mark.parametrize("version", (10, 11, 12))
+@pytest.mark.parametrize("version", (10, 11, 12, 13, 14))
 def test_registered_phosphate_worker_keeps_its_original_base_restraint_reader(version):
     from hashlib import sha256
     from nasolve import refinement_parallelity as runtime
@@ -14,6 +14,19 @@ def test_registered_phosphate_worker_keeps_its_original_base_restraint_reader(ve
     name = "code/_nasolve_refinement/cif_explicit_na_policy.py"
     assert sha256(worker[name]).hexdigest() == "b01612596352d24886eb4d3bd257b7246004623f3d794253ed029129b736f6c5"
     assert {n:sha256(data).hexdigest() for n,data in worker.items()} == runtime._expected_code(policy)
+
+
+@pytest.mark.parametrize("old,new", [(11, 13), (12, 14)])
+def test_crystal_bond_update_preserves_historical_workers_and_all_other_frozen_inputs(old, new):
+    from hashlib import sha256
+    from nasolve import refinement_parallelity as runtime
+
+    prev = runtime._code(getattr(runtime, f"V{old}_POLICY_ID"))
+    current = runtime._code(getattr(runtime, f"V{new}_POLICY_ID"))
+    name = "code/_nasolve_refinement/cif_phosphate_restraints.py"
+    assert sha256(prev[name]).hexdigest() == "95521b5732958d619ec8751a9e949707992d713a0dea8c845546dd21ee8d5d39"
+    assert prev.keys() == current.keys()
+    assert [k for k in prev if prev[k] != current[k]] == [name]
 
 
 def test_registered_phosphate_replay_uses_physical_precision_only_for_coordinate_angles():
@@ -203,12 +216,15 @@ def frozen_round(tmp_path, policy=None, *, group=False):
     return original, run, stage, paths, reference, dry, fit
 
 
-def test_numbered_set_preserves_each_image_and_rejects_truncated_or_reordered_evidence(tmp_path):
+@pytest.mark.parametrize("version", (12, 14))
+def test_numbered_set_preserves_each_image_and_rejects_truncated_or_reordered_evidence(tmp_path, version):
     from copy import deepcopy
-    from nasolve.refinement_parallelity import V12_POLICY_ID, read_execution_request
+    from nasolve import refinement_parallelity as runtime
+    from nasolve.refinement_parallelity import read_execution_request
     from nasolve.refinement_phosphate import read_intent
 
-    original, run, stage, _, ref, dry, fit = frozen_round(tmp_path, V12_POLICY_ID, group=True)
+    policy = getattr(runtime, f"V{version}_POLICY_ID")
+    original, run, stage, _, ref, dry, fit = frozen_round(tmp_path, policy, group=True)
     folder = stage / "parallelity_runtime"
     bond = folder / "phosphate/image-bond.phil"
     assert fit.count(str(bond)) == dry.count(str(bond)) == 1

@@ -276,6 +276,14 @@ On the corrected ReadySet return the two crystal gaps were still 3.340 and
 dictionary and six restraint files. A control with the extra D:7 O3′–B:1 P
 bond was refused.
 
+To interpret the model and restraints already present at a named checkpoint,
+run `nasolve checkpoints capture-native RUN --from postmr --out native-reading`.
+Pass the printed native receipt to AutoRefine. The reading includes the
+checkpoint's inherited files. If a trial introduces additional restraint
+files, its native evidence must also include those exact files. The
+[drawing-to-refinement example](pre-mr-models.md#what-reaches-ordinary-refinement-and-how-well-do-the-locks-fit)
+shows the two-link case on measured data.
+
 If Coot and ReadySet both ran in this run and its `postmr` checkpoint contains
 the reviewed ReadySet model, register on the original Coot coordinates and fit
 the ReadySet coordinates in one step.

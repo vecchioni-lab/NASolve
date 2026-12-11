@@ -108,8 +108,8 @@ def test_missing_generated_component_cannot_borrow_another_code_numerics(tmp_pat
 
 
 @pytest.mark.parametrize("source", [{"VWX": {"parameterized": True}},
-                                   {"1AP": {"parameterized": False}}])
-def test_trusted_numeric_inputs_and_curated_precedence_do_not_adopt_bad_generated_rows(tmp_path, source):
+                                   {"1AP": {"parameterized": True}}])
+def test_parameterized_inputs_preserve_precedence_even_for_curated_names(tmp_path, source):
     code = next(iter(source))
     generated = _dictionary(tmp_path, code=code, target="0", coincident=True)
     before = generated.read_bytes()
@@ -226,6 +226,18 @@ def test_generated_plane_conflicting_with_source_hand_is_caught_before_refinemen
     assert conflict in new["findings"]
     assert all(f["code"] != conflict["code"] for f in compare_dictionaries([source],[effective])["findings"])
     assert [p.read_bytes() for p in (source, effective)] == inputs
+
+
+@pytest.mark.parametrize("code", ["5IU", "DF", "DU", "RENAMED_COMPONENT"])
+@pytest.mark.parametrize("variant", [None, "aromatic-bond"])
+def test_source_only_curated_names_cannot_exempt_stereochemistry_conflicts(tmp_path, code, variant):
+    from nasolve.cif_doctor import assess_dictionaries
+    source, effective = _source_plane_case(tmp_path, code=code, variant=variant)
+    before = source.read_bytes(), effective.read_bytes()
+    with pytest.raises(PostMRPreparationError):
+        _require_generic_parameterization({code: {"parameterized": False}}, effective,
+            tmp_path / "ready_set.log", source_components=assess_dictionaries([source])["components"])
+    assert (source.read_bytes(), effective.read_bytes()) == before
 
 
 @pytest.mark.parametrize("hand,variant", [("R","two-heavy-neighbors"),("R","missing-centre"),

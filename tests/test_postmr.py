@@ -452,7 +452,7 @@ class PostMRTests(unittest.TestCase):
 
             result = prepare_postmr(
                 run,
-                make_ready_set(root),
+                make_ready_set(root, generated_components=("DE",)),
                 data_root=make_data_root(root),
                 modified_pairs_only=True,
                 modified_pair_builder=fake_modified_builder,
@@ -496,7 +496,7 @@ class PostMRTests(unittest.TestCase):
 
             result = prepare_postmr(
                 run,
-                make_ready_set(root),
+                make_ready_set(root, generated_components=("DE",)),
                 data_root=make_data_root(root),
                 modified_pairs_only=True,
                 modified_pair_builder=no_pairs,
@@ -532,7 +532,7 @@ class PostMRTests(unittest.TestCase):
 
             result = prepare_postmr(
                 run,
-                make_ready_set(root),
+                make_ready_set(root, generated_components=("DE",)),
                 data_root=make_data_root(root),
                 modified_pairs_only=True,
                 modified_pair_builder=one_pair,
@@ -643,7 +643,7 @@ class PostMRTests(unittest.TestCase):
 
             result = prepare_postmr(
                 run,
-                make_ready_set(root),
+                make_ready_set(root, generated_components=("DE",)),
                 data_root=make_data_root(root),
                 narestraints_builder=fake_builder,
             )
@@ -684,7 +684,7 @@ class PostMRTests(unittest.TestCase):
 
             result = prepare_postmr(
                 run,
-                make_ready_set(root),
+                make_ready_set(root, generated_components=("DE",)),
                 data_root=make_data_root(root),
                 narestraints_builder=fake_builder,
             )

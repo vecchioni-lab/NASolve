@@ -702,6 +702,8 @@ class CootViewTests(unittest.TestCase):
             self.assertEqual(list(outside.iterdir()), [])
 
 
+
+
 class MapOriginTests(unittest.TestCase):
     def test_map_origin_names_selected_stage_without_claiming_a_producer_model(self):
         with tempfile.TemporaryDirectory() as directory:

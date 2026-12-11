@@ -186,6 +186,9 @@ class CLITests(unittest.TestCase):
             ) as execute,
         ):
             self.assertEqual(main(["autorefine", "run_001"]), 2)
+            self.assertNotIn("optimize_weights", execute.call_args.kwargs)
+            self.assertEqual(main(["autorefine", "run_001", "--no-weight-search"]), 2)
+            self.assertIs(execute.call_args.kwargs["optimize_weights"], False)
 
         self.assertEqual(execute.call_args.kwargs["phenix_version"], installation.version)
 

@@ -316,6 +316,9 @@ class CampaignPipelineTests(unittest.TestCase):
         self.assertTrue(plan["datasets"][0]["effective_config"]["exact_pair_model"])
         shutil.rmtree(frames.parent)
         observations = (dataset / "staraniso-alldata.mtz").read_bytes()
+        self.installation.executables["phenix.ready_set"] = make_ready_set(
+            self.tools, generated_components=("C38", "S6G"),
+        )
         self.installation.executables["phenix.autosol"] = make_autosol(self.tools, (1, 2, 3))
         dump = make_mtz_dump(self.tools)
         with dump.open("a") as handle:

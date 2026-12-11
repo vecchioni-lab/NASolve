@@ -240,6 +240,35 @@ def test_site_only_plan_resolves_the_two_chemical_sources_and_reuses_the_exact_c
     assert not (tmp_path/'never-started').exists()
 
 
+def test_mixed_card_explains_a_carbon_bridge_before_starting_any_sugar_construction(tmp_path, monkeypatch):
+    from pathlib import Path
+    from restraints import residue_library
+    from nasolve import curated_ligands
+    from nasolve.postmr_furanose import MODEL_BASE_POLICY_ID, plan_sugar_sources
+    from tests.test_cif_catalogue import PUBLIC, row, workbook
+    from tests.test_cif_phenix_configuration import configure, sdk_at
+
+    library = tmp_path / 'chemical-inputs'
+    (library / 'ligands').mkdir(parents=True)
+    for code in ('URX', 'DG'):
+        (library / 'ligands' / (code + '.cif')).write_bytes((PUBLIC / (code + '.cif')).read_bytes())
+    package = tmp_path / 'package'
+    (package / 'data').mkdir(parents=True)
+    workbook(package / 'data', [('thymine', row('URX'))])
+    reader = package / 'residue_library.py'
+    reader.write_bytes(Path(residue_library.__file__).read_bytes())
+    monkeypatch.setattr(residue_library, '__file__', str(reader))
+    monkeypatch.setattr(curated_ligands, '_registered_record', lambda code: {'Ligand code': code})
+    sdk, _ = sdk_at(tmp_path / 'sdk')
+    cfg = configure(sdk)
+    store = tmp_path / 'store'
+    with patch('subprocess.Popen', side_effect=AssertionError('An unqualified bridge cannot launch a native tool')):
+        with pytest.raises(ValueError, match='carbon bridge.*qualified'):
+            plan_sugar_sources('A:11', 'URX', 'DG', cfg, sdk, store, library, {},
+                               placement_policy=MODEL_BASE_POLICY_ID)
+    assert not store.exists()
+
+
 def test_complete_request_binds_the_same_workbook_reaction_and_qualified_component(tmp_path, case):
     from nasolve.cif_acquisition_sources import freeze_acquisition_sources
     from nasolve.cif_model_context import derive_prepared_model_context

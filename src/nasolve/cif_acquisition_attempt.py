@@ -336,12 +336,12 @@ def acquire_dictionary_attempt(source,code,store_root,request_directory,*,source
                 if 'rna_pucker_table' not in options['recipe']:
                     raise
             remaining(1)
-            from .cif_rna_pucker import (observed_ether_permission, paired_acquisition_qualification,
+            from .cif_rna_pucker import (observed_pucker_permission, paired_acquisition_qualification,
                                          verify_installed_pucker_permission, verify_literal_pucker)
             pin=options['recipe']['rna_pucker_table']
             verify_installed_pucker_permission(phenix.root, pin)
             literal=out.with_name('literal')
-            extra = {'include_observed_states': True} if observed_ether_permission(pin) else {}
+            extra = {'include_observed_states': True} if observed_pucker_permission(pin) else {}
             verify_literal_pucker(out,literal,phenix,_attempt_identity=owner,_remaining_seconds=remaining,**extra)
             remaining()
             return paired_acquisition_qualification(out,literal,pin)

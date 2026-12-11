@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from tests.helpers import make_postmr_report, make_ready_set, pdb_record
+from tests.helpers import ccd_text, make_postmr_report, make_ready_set, pdb_record
 from tests.test_postmr import make_data_root
 
 
@@ -46,8 +46,8 @@ def _ordinary_run(tmp_path, monkeypatch, codes, *, numerical_fixture=False):
             report = acquire(*args, **kwargs)
             folder = Path(args[2])
             candidate = folder / 'DE' / 'explicit_numerical_fixture.cif'
-            candidate.write_bytes((data / 'ligands/DE.cif').read_bytes()
-                                  + b'# EXPLICIT_NUMERICAL_INTEGRATION_FIXTURE\n')
+            candidate.write_text(ccd_text('DE', parameterized=True)
+                                 + '# EXPLICIT_NUMERICAL_INTEGRATION_FIXTURE\n')
             injected.update(folder=folder, candidate=candidate)
             return report
         def selected(folder):
@@ -65,8 +65,11 @@ def _ordinary_run(tmp_path, monkeypatch, codes, *, numerical_fixture=False):
     monkeypatch.setattr(postmr.subprocess, 'run', observed)
     def builder(_model, _pairs, output):
         output.write_text('geometry_restraints.edits {}\n')
-    result = postmr.prepare_postmr(run, make_ready_set(tmp_path), data_root=data,
-                                   narestraints_builder=builder)
+    generated = tuple(code for code in codes if code != 'DE' or not numerical_fixture)
+    result = postmr.prepare_postmr(
+        run, make_ready_set(tmp_path, generated_components=generated), data_root=data,
+        narestraints_builder=builder,
+    )
     assert source.read_bytes() == before
     assert result.status == 'POSTMR_READY'
     ready = [cmd for cmd in commands if cmd[0] == str((tmp_path / 'phenix.ready_set').resolve())]
@@ -175,7 +178,8 @@ def _ordinary_construction_source_case(tmp_path, monkeypatch, change):
     def builder(_model, _pairs, output):
         output.write_text('geometry_restraints.edits {}\n')
     def execute():
-        return postmr.prepare_postmr(run, make_ready_set(tmp_path), data_root=data,
+        return postmr.prepare_postmr(
+            run, make_ready_set(tmp_path, generated_components=('DE',)), data_root=data,
             coot_executable=tmp_path / 'controlled-coot', narestraints_builder=builder)
     return execute, run, data, model, selected, original_bytes, snapshot, observed, ready_calls
 

@@ -1,13 +1,13 @@
 {
   "id": "regional-helical-geometry",
-  "status": "PLANNED_WITH_PUBLIC_COORDINATE_PILOT",
+  "status": "PARTIAL_DECLARED_REGIONAL_TWIST_SUMMARIES",
   "required_before": "NASolve completion",
   "delivery": "Q15 reporting with a Q16 integration check",
   "scope": "One offline, read-only analysis shared by Cedar, Willow and Alder. Support an explicit model or checkpoint and comparisons between named model states. An optional post-processing hook can call the same calculation.",
   "milestones": [
     {
       "id": "H1",
-      "status": "open",
+      "status": "partial",
       "name": "Identify the same pairs in each model",
       "acceptance": [
         "Read a declared region in strand order, including flanking pairs, with both strand identities, model, residue number, insertion code, alternate conformer and crystal image. Reuse construct registration or require explicit assignments. Preserve breaks and missing pairs.",
@@ -17,19 +17,19 @@
     },
     {
       "id": "H2",
-      "status": "open",
+      "status": "partial",
       "name": "Qualify simple step twist and the two width measurements",
       "acceptance": [
-        "Measure signed simple base-pair-step twist (degrees) from consecutive oriented C1′–C1′ directions with the two base-pair normals brought into a common frame. Keep strand order, handedness, normal convention and ring-atom choice explicit.",
-        "For each declared pair report the distance between its two P atoms in Å (the mmDNA diameter). If useful also report half that distance as a derived half-span.",
-        "For each antiparallel step use conventional base-pair frames to obtain its local screw axis. Record the position, unit direction and exact phosphate on each strand. The radii are the two perpendicular point-to-axis distances in Å. For an ordinary uninterrupted step i→i+1 the crossing phosphate belongs to i+1 on strand I and i on strand II. Resolve both physical anchors explicitly at junctions.",
+        "Measure signed simple base-pair-step twist (degrees) from consecutive oriented C1\u2032\u2013C1\u2032 directions with the two base-pair normals brought into a common frame. Keep strand order, handedness, normal convention and ring-atom choice explicit.",
+        "For each declared pair report the distance between its two P atoms in \u00c5 (the mmDNA diameter). If useful also report half that distance as a derived half-span.",
+        "For each antiparallel step use conventional base-pair frames to obtain its local screw axis. Record the position, unit direction and exact phosphate on each strand. The radii are the two perpendicular point-to-axis distances in \u00c5. For an ordinary uninterrupted step i\u2192i+1 the crossing phosphate belongs to i+1 on strand I and i on strand II. Resolve both physical anchors explicitly at junctions.",
         "Report absent phosphates, poorly determined axes, unavailable sugar anchors and ambiguous mappings per quantity, including the reason. One missing radius does not invalidate an independently measured twist or opposite-strand radius. Leave genuinely phosphate-free backbones unmeasured for that quantity.",
         "Compare against public tables for canonical and modified sites, both signs and bent, off-center and degenerate controls. Verify invariance under a rigid movement of the whole model. Resolve or bound the 7SDG twist discrepancy with the exact pair list, images, input coordinates, mapping and Web 3DNA output before claiming equivalence for it."
       ]
     },
     {
       "id": "H3",
-      "status": "open",
+      "status": "partial",
       "name": "Report regions and changes across checkpoints",
       "acceptance": [
         "Retain every step with its weight. Modified-site twist is the mean of the two flanking steps. For the published seven-pair edge average six full steps. For the junction-inclusive example add the two bordering half-steps and divide by seven effective steps. Use the actual declared weights for other regions.",
@@ -120,5 +120,104 @@
       "path": "runners/c444_helical_geometry.py",
       "sha256": "819d10848019dc3e150bf1a82d17352dad1073fd4ad7176d4091c27894e43dde"
     }
+  },
+  "implementation": {
+    "human_update": "W391",
+    "owner": "Linden / Willow; shared with Cedar and Alder",
+    "code_commit": "6f910ed6083dd71ba7b2f19c372822e9c1aa85ec",
+    "module": "nasolve.helical_geometry + nasolve.helical_twist + nasolve.helical_comparison",
+    "guide": "docs/topostitch-preview.md#distinguish-frame-turning-from-helical-twist-w391",
+    "report_schema": 1,
+    "delivered": [
+      "Exact single-model PDB and identity-image site/component/conformer binding",
+      "Caller-ordered logical pairs with flanks/breaks; no inferred correspondence",
+      "Per-pair P\u2013P span and optional half-span with explicit missing/ambiguity reasons",
+      "67 focused source and67 relocated installed checks; exact7SDF/C444 span agreement",
+      "Canonical DA/DC/DG/DT ring frames with exact atom provenance and explicit fit limit",
+      "Signed simple-step twist using author normal convention; independent missing quantities",
+      "96 focused source and 96 fresh relocated installed checks; all 13 current-reference public steps match at printed precision; default W191 report unchanged without Gemmi",
+      "Explicit named-state pair correspondence with exact independent sources, unmatched rows, visible chemistry/role changes and directed adjacency",
+      "Candidate-minus-reference P-span/half-span and wrap-safe simple-twist deltas, without inferred physical equivalence",
+      "113 focused source and 113 relocated installed checks; five exact saved 5W6W comparisons, 35 independent P-span delta checks; no new native run",
+      "Declared contiguous regional step weights, full raw coverage, signed mean and guarded signed bp/turn",
+      "136 focused source and 136 relocated installed checks; twelve saved-state summaries and prior generator values reproduce",
+      "Optional per-strand ring-plane angle, centroid separation, normal spacing and lateral offset from existing canonical frames; independent missing/break coverage,116source/116relocated installed tests and96saved-model checks each with exact parity",
+      "Opt-in stacking changes through existing named-state correspondence: directed adjacency and independent strand/metric availability;125source/125installed,254cold checks per context with exact saved-report parity",
+      "Opt-in continuous frame turns separate endpoint/summed pair-normal turning from origin-chord turning;143source/143relocated installed tests,33saved-model checks per context, default reports unchanged. No axis or chemical acceptance."
+    ],
+    "remaining": [
+      "Other crystal images, mmCIF and registered cross-state correspondence",
+      "Modified base-frame mapping/fit quality",
+      "Local-axis per-strand radii and historical 7SDG publication-input discrepancy",
+      "Publication table export and modified-site regional qualification",
+      "Ring overlap, stacking energetics and calibrated scientific acceptance; centroid offset alone is not overlap"
+    ],
+    "native_execution": false,
+    "runtime_authority": false,
+    "methods": [
+      "declared-pair-phosphate-span-v1",
+      "declared-canonical-simple-step-twist-v1",
+      "declared-helical-state-comparison-v1",
+      "declared-weighted-simple-twist-v1",
+      "declared-ring-stacking-v1",
+      "continuous-pair-frame-turns-v1"
+    ],
+    "next_solving_gate": "Use the explicit internal stacking descriptors at placement/recovery checkpoints. Declare a source-qualified coupled movement window without silently releasing junctions; do not duplicate the frame/force engine."
+  },
+  "simple_twist_reference_qualification": {
+    "human_update": "W192",
+    "status": "CURRENT_REFERENCE_CONTROL_MATCH_IMPLEMENTED_W193",
+    "method_source_url": "https://github.com/x3dna-dssr/x3dna-v2.4/blob/43eafa8407be1a8292e38ca995ab16adfbeffcac/src/analyze.c#L237-L247",
+    "reference_version": "3DNA v2.4.10-2026nov01",
+    "source_commit": "43eafa8407be1a8292e38ca995ab16adfbeffcac",
+    "required_convention": "Orient each pair normal along the next-pair origin displacement before C1-prime frame construction and midpoint untilting. Keep strand direction and missing/degenerate origins explicit.",
+    "public_control": "1XVK deposited biological assembly, MODEL1 A1..8 : MODEL2 A8..1, author blank/A/1 conformer policy",
+    "original_pilot_matches": 4,
+    "corrected_current_reference_matches": 7,
+    "historical_web_table_matches": 6,
+    "historical_table_limit": "Step5 prints25.70 in old webpage but25.71 in exact current reference; corrected calculation25.705047. Preserve both.",
+    "7SDG_control": "Exact declared A9..15/B7..1 matches all6 current reference simple-step values. Local mean30.35568 (~30.36 printed) versus recordedSI32.08 remains a provenance/assignment discrepancy; no fitted correction.",
+    "evidence": {
+      "anchor": "NASolve",
+      "relative_path": "branch-artifacts/willow/w192-simple-twist/review.json",
+      "sha256": "942a92f77583f3d3a7b5589c79a077ade121a1a820a33786c695ad98ceec26c1"
+    },
+    "production_change": false,
+    "next": "W193 implements canonical frames and twist; preserve historical evidence and qualify cross-state correspondence, modified-ring mapping and local-axis radii separately."
+  },
+  "planned_model_generation": {
+    "status": "PLANNING_ONLY_NOT_IMPLEMENTED",
+    "requested": "2026-11-21",
+    "guide": "docs/topostitch-preview.md#regional-helicity-model-building-planned",
+    "scheduling": "Late-stage extension after intact-duplex placement and supported backbone repair. Current source-chemistry and ordinary execution/lifetime integration stay ahead of this feature. Existing H1-H3 read-only APIs retain their scope.",
+    "purpose": "Generate sequence-registered MR regions with user-declared regional helicity using shared pair-frame/bending geometry; density is optional downstream evidence, not required to generate a candidate.",
+    "convention": "Declare signed handedness and the exact twist definition. For an ideal straight right-handed helix 9 bp/turn corresponds to 40 degrees per step, and 11 to 360/11 degrees. Conventional step Twist, local helical/screw-axis Twist and the current simple-step reporter differ in general; do not treat the read-only reporter as an inverse builder.",
+    "inputs": [
+      "Exact sequence and ordered paired sites/images, source model or canonical template and explicit step membership/weights",
+      "Regional mean target versus a uniform per-step profile, transition extent and tolerances",
+      "Fixed/free endpoint positions and orientations, protected junctions and allowed editable flanks",
+      "Separate rise, roll, tilt, shift, slide and starting backbone conformation; bp/turn alone does not specify DNA form"
+    ],
+    "procedure": [
+      "Reuse registered pair frames and step transforms, retaining intact base pairs and the declared stacking geometry. Account for accumulated twist when expressing bend direction in local frames.",
+      "Blend regional transitions within explicitly editable flanks, reconstruct or regularize sugars/phosphates through Cedar/NARestraints and preserve sequence, connectivity, chirality and component identity.",
+      "Audit requested and achieved twist with matched conventions, step coverage and endpoint residuals after regularization; write an immutable candidate with provenance. Do not silently sacrifice geometry to hit an exact mean."
+    ],
+    "constraints": [
+      "Start with canonical DNA and one anchored/free endpoint; qualify two-ended closure separately. Fixed positions and orientations can make accumulated twist incompatible. Expand only through allowed flanks, stop at protected junctions and refuse incompatible requests.",
+      "A region of N pairs has N-1 internal steps. Explicit border weights are different from silently adding a step. Preserve local variation when the user requested only a regional mean.",
+      "Periodic/covalently closed loops require explicit closure and topology constraints; modified and metal-coupled regions require separate Cedar/Alder qualification.",
+      "Candidate generation establishes geometry, not experimental correctness. Later MR/refinement uses bounded predeclared candidates and existing campaign review, without repeated Free-R-guided tuning. No AI runtime dependency."
+    ],
+    "qualification_gates": [
+      "Straight canonical 9 and 11 bp/turn controls; independently measured convention-matched reference and identity/no-op controls",
+      "Two-region transition, both strand directions, rigid-motion invariance and explicit missing-step behavior",
+      "Backbone bonds/angles, sugar chirality/pucker, stacking, clashes and endpoint closure after regularization; disclose achieved profile",
+      "Deliberately incompatible fixed-end request refuses; larger or modified cases advance only after canonical geometry is qualified"
+    ],
+    "sources": [
+      "https://doi.org/10.1093/nar/gkg680",
+      "https://doi.org/10.1093/nar/gkp287"
+    ]
   }
 }

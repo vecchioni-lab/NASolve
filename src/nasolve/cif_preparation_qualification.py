@@ -46,13 +46,13 @@ def bind_preparation_qualification(source: Path, candidate: Path, code: str,
     if not isinstance(q, dict):
         raise ValueError('Require isolated native qualification evidence')
     checks = q.get('checks')
-    from .cif_rna_pucker import ETHER_PAIRED_USABILITY, PAIRED_USABILITY, require_pucker_source, validate_paired_qualification
-    paired = q.get('policy_id') in (PAIRED_USABILITY, ETHER_PAIRED_USABILITY)
+    from .cif_rna_pucker import OBSERVED_PAIRED_POLICIES, PAIRED_USABILITY, require_pucker_source, validate_paired_qualification
+    paired = q.get('policy_id') in (PAIRED_USABILITY, *OBSERVED_PAIRED_POLICIES)
     expected_checks = REQUIRED_NATIVE_CHECKS
     if paired:
         validate_paired_qualification(q,source_sha256=sha256(payloads[0]).hexdigest(),
                                      candidate_sha256=sha256(payloads[1]).hexdigest(),code=code)
-        if q['policy_id'] == ETHER_PAIRED_USABILITY:
+        if q['policy_id'] in OBSERVED_PAIRED_POLICIES:
             from .cif_stereochemistry_audit import _values
             require_pucker_source(_values(paths[0], code), q['paired_rna']['pucker_permission'])
         expected_checks = REQUIRED_NATIVE_CHECKS | {'no_native_pucker_overlay'}

@@ -1,0 +1,72 @@
+{
+  "kind": "Willow-document-reassessment-source",
+  "date": "2026-12-09",
+  "source_commit": "99bbee4e7bdb256745fd94f9bb06cf2a99f992e5",
+  "files": [
+    {
+      "path": "docs/development-handoff.md",
+      "sha256": "7030681315a45d587c3bb0198663d44cce43b8b77b577b8bfb7b68aa15d2f509",
+      "git_blob": "84178a1619490bba900d8613828c09e9530e87dd",
+      "bytes": 56310,
+      "lines": 782
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "ec9a98de32b1a32bcb5ff19bea38f41ca8464ac9ad1bee58e7c342da8324d3f8",
+      "git_blob": "8bf2100a85ca821c6303534692f17ff514136cae",
+      "bytes": 27127,
+      "lines": 351
+    },
+    {
+      "path": "docs/topostitch.md",
+      "sha256": "ccab22f5d1bbdc18803340434375f7235bb672420e863e1cd1a8b744ba3377f7",
+      "git_blob": "148c38ea4efa6d1b71ffc1cc45ddf97ceb0527e6",
+      "bytes": 227448,
+      "lines": 3261
+    },
+    {
+      "path": "docs/topostitch-roadmap.json",
+      "sha256": "69feed8253f47dcae4a9b9caf53ddca3f29f3768912e37f9144d1badc647b764",
+      "git_blob": "c01531efc337f2560861b2e7035e8a31f1b57f3a",
+      "bytes": 1384383,
+      "lines": 21649
+    },
+    {
+      "path": "docs/topostitch-roadmap.md",
+      "sha256": "9b12ffad527d9e09d7e70eb8a19b6cc984416475cd2633d2246dd2346f0f3fd3",
+      "git_blob": "0d050c2987c79255b1b534c839682d5231efce40",
+      "bytes": 718061,
+      "lines": 3827
+    },
+    {
+      "path": "docs/figures/willow-pine-timeline.svg",
+      "sha256": "d633f12da034a300b87cdacb2214c9ae5b3e62d57da630ad5a20206a98f41d93",
+      "git_blob": "f2ac1fc93b7f5a01f4fdca08358363f726a92fd8",
+      "bytes": 25289,
+      "lines": 473
+    },
+    {
+      "path": "docs/history/README.md",
+      "sha256": "f4df318be50d538498f12c0d5120663f6706a259091f6710751bd65366bbf84f",
+      "git_blob": "4fb5620c104ec6e678103b503bd26e28380fe8af",
+      "bytes": 10698,
+      "lines": 114
+    },
+    {
+      "path": "docs/topostitch-periodic.md",
+      "sha256": "0aa29b844e044c12cea486b25ed63f3b05306b932bab737240ae54099c6c854b",
+      "git_blob": "cca39286da505a3ba33ccc763e87afc89fb80780",
+      "bytes": 1915683,
+      "lines": 29227
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "eed485e666a31f3b18985bc0a5020bbba509669d0a5ad1a18aeb92c961d9c14b",
+      "git_blob": "fe694f30567ffed42c0015845f294e7ddb03e0dc",
+      "bytes": 612649,
+      "lines": 9717
+    }
+  ],
+  "earlier_unapplied_draft_commit": "24179f0833be3cfef1ec450720f5cfc66e5c41a3",
+  "interpretation": "Retrieve exact earlier documents with git show SOURCE_COMMIT:ORIGINAL_PATH. All experiment identities and evidence remain in the existing ledger. Historical Next paragraphs are evidence, not current instructions."
+}

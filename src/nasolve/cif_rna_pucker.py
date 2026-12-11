@@ -22,6 +22,9 @@ OBSERVED_POLICY_ID = "observed-phenix-rna-pucker-by-seed-v1"
 PAIRED_USABILITY = "cif-isolated-native-and-literal-rna-usability-v1"
 ETHER_PUCKER_PERMISSION = "source-ribose-methyl-ether-observed-puckers-v1"
 ETHER_PAIRED_USABILITY = "cif-isolated-methyl-ether-native-and-literal-puckers-v1"
+HYDROXYL_PUCKER_PERMISSION = "source-ribose-hydroxyl-observed-puckers-v1"
+HYDROXYL_PAIRED_USABILITY = "cif-isolated-hydroxyl-native-and-literal-puckers-v1"
+OBSERVED_PAIRED_POLICIES = (ETHER_PAIRED_USABILITY, HYDROXYL_PAIRED_USABILITY)
 _TERMS = (
     ("bonds", "bond", 2, ("type", "value_dist", "value_dist_esd")),
     ("angles", "angle", 3, ("value_angle", "value_angle_esd")),
@@ -114,13 +117,22 @@ def available_pucker_pin(installation_root):
 
 
 def available_methyl_ether_tables(installation_root):
-    """Select the two observed-state tables from one installed Phenix library."""
+    """Retain the explicit methyl-ether permission and its two tables."""
+    return _available_observed_tables(installation_root, ETHER_PUCKER_PERMISSION)
+
+
+def available_hydroxyl_tables(installation_root):
+    """Select both observed states for a source-declared ribose hydroxyl."""
+    return _available_observed_tables(installation_root, HYDROXYL_PUCKER_PERMISSION)
+
+
+def _available_observed_tables(installation_root, policy):
     root = Path(installation_root).resolve(strict=True)
     library = _library(root)
     paths = {m: library/_table_resource(m) for m in ("rna2p", "rna3p")}
     if any(not p.is_file() for p in paths.values()):
         return None
-    return {"policy_id": ETHER_PUCKER_PERMISSION,
+    return {"policy_id": policy,
             "tables": {m: {"path": p, "pin": _pin(p, root, source=True)} for m, p in paths.items()}}
 
 
@@ -136,9 +148,22 @@ def observed_ether_permission(permission):
     return isinstance(permission, dict) and permission.get("policy_id") == ETHER_PUCKER_PERMISSION
 
 
+def observed_pucker_permission(permission):
+    return isinstance(permission, dict) and permission.get("policy_id") in (ETHER_PUCKER_PERMISSION, HYDROXYL_PUCKER_PERMISSION)
+
+
+def paired_usability_policy(permission):
+    permitted_pucker_tables(permission)
+    if observed_ether_permission(permission):
+        return ETHER_PAIRED_USABILITY
+    if observed_pucker_permission(permission):
+        return HYDROXYL_PAIRED_USABILITY
+    return PAIRED_USABILITY
+
+
 def permitted_pucker_tables(permission):
-    """Validate the original single table or the explicit two-table methyl-ether recipe."""
-    if not observed_ether_permission(permission):
+    """Validate the old single table or a chemistry-specific two-table recipe."""
+    if not observed_pucker_permission(permission):
         validate_table_pin(permission)
         return {"rna2p": permission}
     pins = permission.get("tables")
@@ -163,7 +188,7 @@ def literal_tables_match(mode, permission):
     if set(mode) == {"default_review_sha256", "table"}:
         return mode["table"] == allowed["rna2p"]
     observed = mode.get("tables")
-    return (observed_ether_permission(permission) and set(mode) == {"default_review_sha256", "tables"}
+    return (observed_pucker_permission(permission) and set(mode) == {"default_review_sha256", "tables"}
             and isinstance(observed, dict) and bool(observed) and observed.keys() <= allowed.keys()
             and all(pin == allowed[m] for m, pin in observed.items()))
 
@@ -177,18 +202,18 @@ def table_bytes(path,pin, *, modifier="rna2p"):
 
 
 def group_pucker_tables(template, entries):
-    """Retain the original single-table representation or the two named ether tables."""
-    if observed_ether_permission(template):
-        return {"policy_id": ETHER_PUCKER_PERMISSION, "tables": entries}
+    """Retain the original shape and exact chemical permission."""
+    if observed_pucker_permission(template):
+        return {"policy_id": template["policy_id"], "tables": entries}
     return entries["rna2p"]
 
 
 def pucker_references(reference):
     """Read table names and fingerprints before joining any stored path."""
-    if observed_ether_permission(reference):
+    if observed_pucker_permission(reference):
         tables = reference.get("tables")
         _need(set(reference) == {"policy_id", "tables"} and isinstance(tables, dict)
-              and set(tables) == {"rna2p", "rna3p"}, "Invalid methyl-ether pucker references")
+              and set(tables) == {"rna2p", "rna3p"}, "Invalid observed-pucker references")
     else:
         tables = {"rna2p": reference}
     for modifier, entry in tables.items():
@@ -206,10 +231,12 @@ def select_reaction_pucker(reaction, installation, *, retained_recipe=None):
     reference = reaction.get("rna_pucker_table")
     if retained_recipe is not None:
         previous = retained_recipe.get("rna_pucker_table")
-        if reference is not None and not observed_ether_permission(previous):
+        if reference is not None and not observed_pucker_permission(previous):
             return None  # This older ether had no source-selected site reaction.
         if previous is None:
             return reaction  # Historical hydroxyls can carry the reaction without a pucker table.
+    if reference is None and (retained_recipe is None or observed_pucker_permission(previous)):
+        reference = available_hydroxyl_tables(installation)
     if reference is None:
         pin = available_pucker_pin(installation)
         if pin is not None:
@@ -476,9 +503,8 @@ def paired_acquisition_qualification(default,literal,pin):
     review,strict=_read_pair(default,literal)
     p,paths,_,_=_inputs(Path(literal))
     require_pucker_source(_values(paths[0],p["component"]), pin)
-    if observed_ether_permission(pin):
-        policy = ETHER_PAIRED_USABILITY
-    else:
+    policy = paired_usability_policy(pin)
+    if not observed_pucker_permission(pin):
         _need(review["policy_id"] == "paired-isolated-rna-pucker-v1",
               "This acquisition requires the same authorized rna2p table in both coordinate seeds")
         policy = PAIRED_USABILITY
@@ -487,7 +513,7 @@ def paired_acquisition_qualification(default,literal,pin):
         "default":review["default_review"],"literal_report":review["literal_report"],
         "literal_seeds":[{"seed":s,"native_receipt":r} for s,r in zip(review["literal_seeds"],strict["native_receipts"])],
         "consumer_sha256":_digest(p["consumer"])})
-    if policy == ETHER_PAIRED_USABILITY:
+    if policy in OBSERVED_PAIRED_POLICIES:
         q["paired_rna"]["pucker_permission"] = deepcopy(pin)
     return q
 
@@ -496,13 +522,15 @@ def validate_paired_qualification(q,*,source_sha256,candidate_sha256,code,consum
     """Bind the compact snapshot to both seeds, both conditions and the numerical table."""
     pair=q.get("paired_rna")
     required = {"default", "literal_report", "literal_seeds", "consumer_sha256"}
-    ether = q.get("policy_id") == ETHER_PAIRED_USABILITY
-    _need(isinstance(pair, dict) and set(pair) == (required | {"pucker_permission"} if ether else required),
+    observed = q.get("policy_id") in OBSERVED_PAIRED_POLICIES
+    _need(isinstance(pair, dict) and set(pair) == (required | {"pucker_permission"} if observed else required),
           "Require both independent RNA readouts")
-    if ether:
+    if observed:
         recorded_permission = pair["pucker_permission"]
-        _need(observed_ether_permission(recorded_permission) and (table is None or table == recorded_permission),
-              "Methyl-ether readout differs from the requested pucker permission")
+        _need(observed_pucker_permission(recorded_permission)
+              and paired_usability_policy(recorded_permission) == q["policy_id"]
+              and (table is None or table == recorded_permission),
+              "Readout differs from the requested chemical pucker permission")
         table = recorded_permission
     review=pair["default"]
     _need(isinstance(review,dict) and review.get("component")==code and review.get("scope")=="ISOLATED_COMPONENT_ONLY"
@@ -511,10 +539,10 @@ def validate_paired_qualification(q,*,source_sha256,candidate_sha256,code,consum
     by_seed = review.get("policy_id") == OBSERVED_POLICY_ID
     if by_seed:
         recorded = review.get("tables")
-        _need(ether
+        _need(observed
               and review.get("status") == "SEED_TARGETS_EXPLAINED" and isinstance(recorded, dict)
               and isinstance(review.get("seeds"), list) and all(isinstance(s, dict) for s in review["seeds"]),
-              "Stored per-seed sugar result requires explicit methyl-ether permission")
+              "Stored per-seed sugar result requires explicit observed-state permission")
         modifiers = [s.get("modifier") for s in review["seeds"]]
         _need(all(m in ("rna2p", "rna3p") for m in modifiers) and set(modifiers) == set(recorded)
               and type(review.get("same_covalent_proxies")) is bool

@@ -224,3 +224,88 @@ def test_window_planner_accepts_earlier_discovery_report_without_free_site_exten
     report['input_sha256']=hashlib.sha256(json.dumps(report['inputs'],sort_keys=True,separators=(',',':')).encode()).hexdigest()
     end,=plan_editable_windows(report,max_base_pairs=5)['ends']
     assert [w['base_pair_count'] for w in end['windows']]==[3,4,5]
+
+
+def interior_core(*, protected=(), free=(), split=False, reversed_input=False):
+    routes=[BackboneStrand('a',tuple(f'A:{i}' for i in range(1,8)),'unknown','unknown')]
+    routes+=([BackboneStrand('b-left',tuple(f'B:{i}' for i in range(1,4)),'unknown','representation'),
+              BackboneStrand('b-right',tuple(f'B:{i}' for i in range(4,8)),'representation','unknown')]
+             if split else [BackboneStrand('b',tuple(f'B:{i}' for i in range(1,8)),'unknown','unknown')])
+    pairs=[(f'A:{i}',f'B:{8-i}') for i in range(1,8)]
+    if reversed_input:
+        routes.reverse();pairs=[pair[::-1] for pair in reversed(pairs)]
+    return discover_logical_end_assignments(routes,pairs,copy_id='copy_1',
+        protected_sites=protected,do_not_connect_sites=free,pairing_inventory_complete=False)[1]
+
+
+def test_interior_windows_slide_without_inventing_terminal_authority():
+    from nasolve.topostitch_discovery import enumerate_interior_pair_windows,plan_editable_windows
+    report=interior_core()
+    assert not report['logical_assignments'] and not report['coverage_complete']
+    assert plan_editable_windows(report,max_base_pairs=5)['planning_status']=='NO_EDITABLE_WINDOWS'
+    expected=tuple(tuple((f'A:{i}',f'B:{8-i}')for i in range(start,start+5))for start in(1,2,3))
+    windows=enumerate_interior_pair_windows(report,base_pair_count=5)
+    assert tuple(w.ordered_pairs for w in windows)==expected
+    assert tuple(w.movable_pairs for w in windows)==tuple(w[1:-1]for w in expected)
+    assert tuple(w.fixed_pairs for w in windows)==tuple((w[0],w[-1])for w in expected)
+    assert enumerate_interior_pair_windows(interior_core(reversed_input=True),base_pair_count=5)==windows
+    assert not report['logical_assignments']  # Pure planning never creates an end.
+
+
+@pytest.mark.parametrize('options',[{'protected':('A:1',)},{'free':('B:7',)}])
+def test_interior_windows_exclude_protected_and_free_sites_even_in_fixed_flanks(options):
+    from nasolve.topostitch_discovery import enumerate_interior_pair_windows
+    windows=enumerate_interior_pair_windows(interior_core(**options),base_pair_count=5)
+    assert len(windows)==2
+    assert all('A:1'not in {s for p in w.ordered_pairs for s in p}and'B:7'not in {s for p in w.ordered_pairs for s in p}for w in windows)
+    assert not enumerate_interior_pair_windows(interior_core(protected=('A:4',)),base_pair_count=5)
+
+
+def test_interior_windows_do_not_bridge_representative_routes_or_missing_pairs():
+    from nasolve.topostitch_discovery import enumerate_interior_pair_windows
+    assert not enumerate_interior_pair_windows(interior_core(split=True),base_pair_count=5)
+    values=interior_core()['inputs']
+    _,missing=discover_logical_end_assignments([BackboneStrand(**r)for r in values['strands']],
+        [p for p in values['duplex_pairs']if'A:4'not in p],copy_id='copy_1')
+    assert not enumerate_interior_pair_windows(missing,base_pair_count=5)
+    windows=enumerate_interior_pair_windows(missing,base_pair_count=3)
+    assert len(windows)==2 and all('A:4'not in {s for p in w.ordered_pairs for s in p}for w in windows)
+
+
+def test_interior_windows_replay_discovery_before_using_its_routes():
+    from nasolve.topostitch_discovery import enumerate_interior_pair_windows
+    report=interior_core();report['inputs']['protected_sites'].append('A:4')
+    with pytest.raises(ValueError,match='fingerprint'):
+        enumerate_interior_pair_windows(report,base_pair_count=5)
+    report=interior_core();report['coverage_complete']=True
+    with pytest.raises(ValueError,match='inconsistent'):
+        enumerate_interior_pair_windows(report,base_pair_count=5)
+
+
+@pytest.mark.parametrize('size,anchors',[(True,1),(5,True),(2,1),(5,0),(5,3),(3.0,1)])
+def test_interior_window_sizes_require_fixed_flanks_and_a_mobile_pair(size,anchors):
+    from nasolve.topostitch_discovery import enumerate_interior_pair_windows
+    with pytest.raises(ValueError,match='fixed flanks'):
+        enumerate_interior_pair_windows(interior_core(),base_pair_count=size,fixed_anchor_pairs=anchors)
+
+
+def test_interior_windows_follow_declared_chemical_order_not_label_sort_order():
+    from nasolve.topostitch_discovery import enumerate_interior_pair_windows
+    a=('A:10','A:2','A:77','A:x','A:1');b=('B:z','B:2','B:10','B:1','B:q')
+    _,report=discover_logical_end_assignments([BackboneStrand('a',a,'unknown','unknown'),
+        BackboneStrand('b',b,'unknown','unknown')],list(zip(a,reversed(b))),copy_id='copy_1')
+    assert enumerate_interior_pair_windows(report,base_pair_count=5)[0].ordered_pairs==tuple(zip(a,reversed(b)))
+    assert enumerate_interior_pair_windows(report,base_pair_count=7)==()
+
+
+def test_interior_window_retains_existing_schema3_admission_rules():
+    from nasolve.topostitch_discovery import enumerate_interior_pair_windows
+    from nasolve.topostitch_preview import _interior_window
+    report=interior_core();before=repr(report)
+    for plan in enumerate_interior_pair_windows(report,base_pair_count=5):
+        pairs=plan.ordered_pairs
+        window=_interior_window(report,dict(ordered_pairs=[list(p)for p in pairs],
+            pair_weights=[0,.5,1,.5,0],max_window_pairs=5,fixed_anchor_pairs=1,origin_pair_index=2))
+        assert window['movable_pairs']==[list(p)for p in pairs[1:-1]]
+        assert window['fixed_pairs']==[list(pairs[0]),list(pairs[-1])]
+    assert repr(report)==before

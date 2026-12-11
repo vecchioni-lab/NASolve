@@ -477,3 +477,43 @@ source-bound literal translation at that same boundary, preserving declared inte
 without inventing a native capture. Final native proof stays downstream. No new
 owner, automatic-adoption arrow, refinement or chemistry-family claim is implied;
 the editable overview's stage structure remains unchanged.
+
+
+## Willow/Pine milestone timeline — W411
+
+[`willow-pine-timeline.svg`](willow-pine-timeline.svg) is an editable, text-based
+vector overview of established capabilities and the next integration gates.
+[`build_willow_pine_timeline.py`](build_willow_pine_timeline.py) is its editable
+layout source (matplotlib is a documentation tool, not a runtime dependency).
+From the repository root:
+
+```sh
+MPLCONFIGDIR=/tmp/willow-timeline-mpl python3 docs/figures/build_willow_pine_timeline.py --png /tmp/willow-pine-timeline.png
+```
+
+The generator reads the maintained roadmap and links each scientific milestone
+to its existing evidence. The first Pine card is a standing design distinction,
+not a claim that the contract originated on 18 November. The figure summarizes
+installed inspection, bounded native observations and experimental motion tools;
+it does not declare the whole repair/GUI pipeline complete. The large-bend example
+uses explicit artificial endpoints and geometry recovery, without diffraction.
+The locked 5LNA intake is an unchanged source model, not a new successful motion.
+W410 adds an independently supplied canonical ordinary-parent read; it is not a
+lineage conversion of that locked assembly.
+
+Keep the caption and figure synchronized with the roadmap. The roadmap JSON is
+the status authority; dates are recorded history, not a release schedule. Raster
+previews belong in the local science checkout. SVG text and card groups can be
+edited in a vector editor; retain the generator as the reproducible master.
+
+W411 adds the installed protected-span display to the current card. It does not
+close physical cut-clearance or human interaction acceptance.
+
+W413 shows both the installed reader's v14 refusal and successful read-only
+composition with the pinned newer Birch owner. This does not qualify an upstream
+merge, chemical admission or another native run; the inspector remains W411.
+
+W414 advances the current Pine card to same-placement cut inspection. Its
+central-nick phase remains unresolved; recutting preserves the original gaps
+and does not demonstrate a new placement or chemical repair. W413's two reader
+outcomes remain in the linked evidence and local science checkout.

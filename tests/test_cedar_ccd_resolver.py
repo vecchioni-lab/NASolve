@@ -22,31 +22,7 @@ from nasolve.postmr import (
     _require_generic_parameterization,
 )
 
-
-def ccd_text(code: str, *, parameterized: bool = False) -> str:
-    """Small, parseable CCD-shaped graph with optional numerical targets."""
-    if parameterized:
-        return (
-            f"data_comp_{code}\n"
-            f"_chem_comp.id {code}\n"
-            "loop_\n_chem_comp_atom.comp_id\n"
-            "_chem_comp_atom.atom_id\n_chem_comp_atom.type_energy\n"
-            f"{code} C1 C\n{code} N1 N\n#\n"
-            "loop_\n_chem_comp_bond.comp_id\n"
-            "_chem_comp_bond.atom_id_1\n_chem_comp_bond.atom_id_2\n"
-            "_chem_comp_bond.value_dist\n_chem_comp_bond.value_dist_esd\n"
-            f"{code} C1 N1 1.42 0.02\n#\n"
-        )
-    return (
-        f"data_comp_{code}\n"
-        f"_chem_comp.id {code}\n"
-        "loop_\n_chem_comp_atom.comp_id\n"
-        "_chem_comp_atom.atom_id\n_chem_comp_atom.type_symbol\n"
-        f"{code} C1 C\n{code} N1 N\n#\n"
-        "loop_\n_chem_comp_bond.comp_id\n"
-        "_chem_comp_bond.atom_id_1\n_chem_comp_bond.atom_id_2\n"
-        f"{code} C1 N1\n#\n"
-    )
+from .helpers import ccd_text
 
 
 class CedarCCDResolverTests(unittest.TestCase):
@@ -264,12 +240,24 @@ class GenericParameterizationTests(unittest.TestCase):
                     Path(tmp) / "readyset.log",
                 )
 
-    def test_parameterized_inputs_and_curated_chemistry_are_unchanged(self) -> None:
+    def test_parameterized_inputs_keep_precedence_for_curated_and_generic_codes(self) -> None:
         _require_generic_parameterization(
-            {"IGU": {"parameterized": True}, "1AP": {"parameterized": False}},
+            {"IGU": {"parameterized": True}, "1AP": {"parameterized": True}},
             None,
             Path("/tmp/readyset.log"),
         )
+
+    def test_curated_source_only_requires_generated_numerics(self) -> None:
+        sources = {"IGU": {"parameterized": True}, "1AP": {"parameterized": False}}
+        with tempfile.TemporaryDirectory() as tmp:
+            log = Path(tmp) / "readyset.log"
+            with self.assertRaisesRegex(
+                PostMRPreparationError, "parameterized ligand restraints for 1AP"
+            ):
+                _require_generic_parameterization(sources, None, log)
+            generated = Path(tmp) / "generated.cif"
+            generated.write_text(ccd_text("1AP", parameterized=True))
+            _require_generic_parameterization(sources, generated, log)
 
 
 if __name__ == "__main__":

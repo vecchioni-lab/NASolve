@@ -10,7 +10,7 @@ from .cif_doctor import _bridges, _comparison_inventory
 from .cif_purine_representation import FIVE_RING_POLICY_ID, _charges, _orders
 
 
-def five_ring_bond_representation(source, generated, legacy):
+def five_ring_bond_representation(source, generated, legacy, *, sulfur=False):
     result = deepcopy(legacy)
     result.update(policy_id=FIVE_RING_POLICY_ID, equivalent_fused_systems=[])
     if result["status"] in {"EXACT", "SOURCE_DECLARED_EQUIVALENT"} or not result["connectivity_unchanged"]:
@@ -57,7 +57,9 @@ def five_ring_bond_representation(source, generated, legacy):
         remaining -= edges
         if (len(atoms) != 5 or len(edges) != 5
                 or any(sum(n in edge for edge in edges) != 2 for n in atoms)
-                or any(elements[n] not in {"C", "N"} or charges[n] != 0 or not stereo[n] <= {"N"} for n in atoms)):
+                or any(elements[n] not in ({"C", "S"} if sulfur else {"C", "N"}) or charges[n] != 0 or not stereo[n] <= {"N"} for n in atoms)):
+            continue
+        if sulfur and sum(elements[n] == "S" for n in atoms) != 1:
             continue
         side_edges = {edge for edge in left if set(edge) & atoms} - edges
         if any(frozenset(edge) not in bridges or _orders(left[edge]) != {"SINGLE"}
@@ -72,14 +74,14 @@ def five_ring_bond_representation(source, generated, legacy):
                 valid &= degree == 3 and double_count == 1
             elif double_count == 0:
                 donors.append(atom)
-                valid &= degree == 3
+                valid &= degree == (2 if sulfur else 3)
             else:
                 valid &= degree == 2 and double_count == 1
         if not valid or len(donors) != 1:
             continue
         covered |= edges
-        result["equivalent_rings"].append({"family": "neutral-five-membered-cn-single-bridge-substituents",
-            "atoms": sorted(atoms), "source_pyrrolic_nitrogen": donors[0], "bonds": [
+        result["equivalent_rings"].append({"family": "neutral-thiophene-single-bridge-substituents" if sulfur else "neutral-five-membered-cn-single-bridge-substituents",
+            "atoms": sorted(atoms), ("source_divalent_sulfur" if sulfur else "source_pyrrolic_nitrogen"): donors[0], "bonds": [
                 {"atoms": list(edge), "source_order": next(iter(_orders(left[edge]))),
                  "generated_order": "AROMATIC", "source_aromatic_declaration": "Y"} for edge in sorted(edges)]})
     result["unresolved_bonds"] = [list(edge) for edge in sorted(changed - covered)]

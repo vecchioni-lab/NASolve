@@ -789,6 +789,11 @@ not a permanent truth. A tile record may be:
 A declared tile always remains visible as experimental intent even if the
 observed crystal suggests another organization.
 
+The Willow W48 [declared graph prototype](topostitch-periodic.md#w48--declared-periodic-graph-for-pine)
+now preserves one registered discovery copy's routes and typed image loops.
+Missing sites and excluded copies/coordinates remain explicit. This is not yet a
+complete recut-ready graph, physical orbit quotient or tile inference engine.
+
 ### Full-strand input and tile reconstruction
 
 When the user can provide the actual complete strand list, that strand inventory
@@ -1025,6 +1030,16 @@ checkpoint graph; it does not become a replacement atomic modeler.
 
 ### Topo Surgeon / Topo Doctor
 
+**Naming update, 2026-11-13:** the selected umbrella tool name is
+[TopoStitch](topostitch.md), covering recut, connection inference and bounded
+geometry repair. The earlier names in this section are historical design labels.
+The [Pine ASU-slicing roadmap](topostitch-roadmap.md#roadmap-b--pine-asu-slicing-and-required-gui)
+owns its current milestones and required graphical workflow; the existing live
+checks below remain the acceptance bank. Recutting, physical deformation and
+chemistry changes retain distinct semantics.
+The new contract permits explicitly authorized campaign-local hypothesis reuse;
+it does not relax the separate requirement for global reviewed-recipe promotion.
+
 Topo Net surgery will sometimes produce locally awkward coordinate geometry,
 especially after mutation, reslicing or chain reconstruction from imperfect MR
 models. These failures are not all equivalent and should not be hidden inside a
@@ -1139,6 +1154,63 @@ partners from proximity, preserve whole-domain geometry during large motions,
 and evaluate periodic clashes and maps before accepting a child. Bond addition
 must be audited for changes to native nonbonded exclusions; a plausible visual
 closure or ordinary plane restraint is insufficient evidence.
+### Shared periodic connectivity intent: Pine, TopoStitch and Cedar
+
+Pine owns editable connectivity intent across symmetry images and unit cells,
+not only connections visible inside the asymmetric-unit file. TopoStitch is the
+front-end interface for inspecting and editing that intent and proposing repairs
+or representation cuts. Cedar owns chemistry preparation and reports whether the
+resolved intent can actually be enforced by the selected native restraint route.
+These are shared responsibilities, not separate competing topology registries.
+
+Keep three facts separate: **declared chemical continuation**, **resolved partner
+and exact image**, and **qualified native enforcement**. Observed proximity is
+evidence for review, not a substitute for the user's declared chemistry. An
+unresolved image does not turn an intended continuation into a free terminus.
+The intended record must retain logical copy/site/atom identities, edge kind and
+direction, true terminus/nick versus representation seam, exact relative operator
+and lattice translation when resolved, uncertainty, and the provenance/revision
+of user choices. Its coordinate realization is bound to exact model,
+registration, cell and setting; transferring logical intent to another dataset
+must resolve recipient images again.
+
+Reslicing must transform those image assignments and preserve prior choices and
+logical identities, or explicitly flag unresolved mappings. It must not reset a
+choice because chain labels or ASU representatives changed. GUI editing creates
+a new provenance-bearing revision; prior immutable runs and decisions remain
+available. Show declared intent, geometric evidence and enforcement support as
+separate user-visible states. The persistent editable record and GUI are still
+planned; W48–W50 provide read-only graph/image observations, not that authority.
+
+**Phosphate intent (user clarification, 2026-11-14):** when a site is declared
+to continue covalently through symmetry, retain P, OP1 and OP2; do not add
+terminal OP3 or dephosphorylate it because the partner is absent from the literal
+ASU neighborhood. A separately declared true terminal phosphate is different.
+Keep the bond in Pine's semantic record. Recording intent does not itself edit
+atoms or activate forces, and a bond alone can leave wrong angles or clashes.
+
+**Current explicit enforcement:** Cedar's qualified registered-phosphate route
+now carries the declared bond, surrounding angles/torsions and corresponding
+exclusions through ordinary native preflight/refinement. W300 demonstrates a
+genuine child retaining two connections, and W304 retains the later comparison.
+Use the [two-connection chemistry contract](backbone-chemistry.md#two-crossovers-in-the-pdupdu-test-scaffold)
+and [ordinary registered-phosphate workflow](cif-doctor.md#carrying-crystal-phosphates-through-a-numbered-refinement).
+This is opt-in, source/identity/image-bound support; it neither infers new
+connections nor establishes general successful geometry or automatic adoption.
+
+W68 remains evidence about the stock interfaces it tested: proxy pickling lost
+image operators, ordinary angle edits could not carry them, and the tested
+manager omitted unit-cell context. Its [angle/lifecycle audit](topostitch-periodic.md#w68--inspect-source-seam-angles-and-proxy-persistence)
+does not qualify those mechanisms. The later explicit native route supplies its
+own qualified complete force/lifecycle handling; do not replace it with a bare
+bond edit or claim that the historical proxy failure has disappeared.
+
+The implemented W66 read-only projection now exposes these distinctions from a
+verified representative packet through `observe_relabel_backbone_intent` and
+`nasolve-topostitch-view --backbone-intent`. It preserves directed route images,
+unresolved representation boundaries and existing phosphate inventory; separate
+terminal-phosphate consent remains unknown. It adds no persistent topology owner,
+chemical edge or native enforcement. See the [observation contract](topostitch-periodic.md#w66--observe-declared-backbone-intent-across-a-cut).
 
 ### Materialization, Coot repair and Phenix enforcement
 
@@ -1158,13 +1230,12 @@ intended connection becomes geometrically sensible, verify that unrelated
 coordinates are preserved, and re-run Phenix geometry interpretation after
 every repair.
 
-Likewise, NASolve must not automatically force a symmetry-spanning covalent bond
-yet. Phenix supports custom bonds to symmetry copies, but the full
-symmetry-spanning phosphate angle geometry must be validated separately. A
-bond-distance restraint without trustworthy O3-prime-P-O angle control may
-still permit a locally wrong phosphate orientation or clash. Until a dedicated
-live experiment demonstrates safe behavior, symmetry-bond enforcement remains
-experimental-only and visibly provenance-tagged.
+Automatic connection inference and adoption remain separate gates. An explicit
+registered-phosphate request must retain the exact construct partners, images,
+source chemistry, complete local force policy and genuine checkpoint ancestry.
+The supported ordinary route above replaces the earlier future-only enforcement
+plan; a distance-only edit is still insufficient. A recut or geometric nearest
+neighbor must not silently activate that request or change the model's chemistry.
 
 ### Blind topology-surgery validation
 

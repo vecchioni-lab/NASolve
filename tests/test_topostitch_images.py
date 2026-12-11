@@ -350,3 +350,182 @@ def test_model_orbits_recheck_source_bytes_before_returning(tmp_path, monkeypatc
         result=original(*args);path.write_bytes(path.read_bytes()+b'REMARK drift\n');return result
     monkeypatch.setattr(module,'_orbit_contacts',change)
     with pytest.raises(ValueError, match='changed during'):model_orbits(path)
+
+
+def _scheme_inputs(tmp_path, *, offset=(30., 0., 0.)):
+    """Two synthetic edge pairs; second pair can alias the first through a cell."""
+    from dataclasses import replace
+    from .test_topostitch_coordinates import two_end_fixture
+    from .test_topostitch_periodic import cryst1
+    from nasolve.topostitch_periodic import inspect_periodic_end_assignments
+    text, assignments = two_end_fixture()
+    chains = dict(zip('ABCD', 'EFGH'))
+    copied = []
+    for line in text.splitlines():
+        if line.startswith('ATOM'):
+            xyz = [float(line[a:b]) + d for (a, b), d in zip(((30, 38), (38, 46), (46, 54)), offset)]
+            copied.append(line[:21] + chains[line[21]] + line[22:30]
+                          + ''.join(f'{v:8.3f}' for v in xyz) + line[54:])
+    def sites(values):
+        return tuple(replace(s, chain=chains[s.chain]) for s in values)
+    assignments += [replace(e, end_id=e.end_id+'-copy', overhang_sites=sites(e.overhang_sites),
+                            terminal_pair=sites(e.terminal_pair), inner_pair=sites(e.inner_pair))
+                    for e in assignments[:]]
+    model = tmp_path/'scheme.pdb'
+    model.write_text(cryst1((30, 30, 30, 90, 90, 90)) + text.replace('END\n', '')
+                     + 'TER\n' + '\n'.join(copied) + '\nEND\n')
+    options = dict(expected_sha256=hashlib.sha256(model.read_bytes()).hexdigest(), max_distance_angstrom=15)
+    screen = inspect_periodic_end_assignments(model, assignments, **options)['periodic_screening']
+    indices = [c['candidate_index'] for c in screen['candidates']
+               if c['ends'] in [['end1', 'end2'], ['end1-copy', 'end2-copy']]
+               and c['target_image']['operator_xyz'] == 'x,y,z']
+    assert len(indices) == 2
+    return model, assignments, options, screen, indices
+
+
+def _scheme(model, assignments, options, indices, **kwargs):
+    from nasolve.topostitch_images import inspect_periodic_scheme_identity
+    return inspect_periodic_scheme_identity(model, assignments, candidate_indices=indices,
+                                            **options, **kwargs)['scheme_image_identity']
+
+
+def test_scheme_sees_alias_between_individually_distinct_edges(tmp_path):
+    pytest.importorskip('gemmi')
+    from nasolve.topostitch_pairings import describe_pairing_alternatives
+    model, assignments, options, screen, indices = _scheme_inputs(tmp_path)
+    for index in indices:
+        single = inspect_periodic_image_identity(model, assignments, candidate_index=index, **options)
+        assert single['selected_image_identity']['single_edge_capacity']['one_partner_in_selected_scope']
+    alternatives = describe_pairing_alternatives(screen)
+    assert any(a['candidate_indices'] == indices for c in alternatives['components'] for a in c['alternatives'])
+    report = _scheme(model, assignments, options, indices)
+    assert report['assessment'] == 'CAPACITY_REVIEW_REQUIRED'
+    assert report['orbit_contacts'] and not report['one_partner_in_selected_scope']
+    assert any(c['target_image']['lattice_translation'] == [-1, 0, 0] for c in report['orbit_contacts'])
+    assert all(row['partner_count'] == 1 for row in report['incidence'])
+    assert not report['physical_identity_validated'] and not report['connection_accepted']
+
+
+def test_scheme_distinct_control_and_no_connection_are_not_adoption(tmp_path):
+    pytest.importorskip('gemmi')
+    model, assignments, options, _, indices = _scheme_inputs(tmp_path, offset=(0., 8., 0.))
+    before = model.read_bytes()
+    report = _scheme(model, assignments, options, indices)
+    assert report['assessment'] == 'ONE_PARTNER_IN_SELECTED_SCOPE'
+    assert report['one_partner_in_selected_scope'] and not report['orbit_contacts']
+    assert not report['runtime_authority'] and not report['full_molecular_identity_validated']
+    assert report['candidate_indices'] == indices and model.read_bytes() == before
+    empty = _scheme(model, assignments, options, [])
+    assert empty['assessment'] == 'NO_CONNECTIONS_PROPOSED'
+    assert not empty['one_partner_in_selected_scope'] and empty['incidence'] == []
+
+
+def test_scheme_combines_reciprocal_incidence_and_detects_two_partners(tmp_path):
+    pytest.importorskip('gemmi')
+    model, assignments, options, screen, _ = _scheme_inputs(tmp_path, offset=(0., 8., 0.))
+    indices = [c['candidate_index'] for c in screen['candidates'] if c['ends'][0] == 'end1']
+    assert len(indices) == 2
+    report = _scheme(model, assignments, options, indices)
+    assert report['assessment'] == 'MULTIPLE_PARTNERS_IN_SELECTED_SCOPE'
+    assert next(r for r in report['incidence'] if r['end_id'] == 'end1')['partner_count'] == 2
+    assert not report['one_partner_in_selected_scope']
+
+
+@pytest.mark.parametrize('indices', [[True], [-1], [0, 0], [999], '0'])
+def test_scheme_rejects_invalid_or_duplicate_indices(tmp_path, indices):
+    pytest.importorskip('gemmi')
+    model, assignments, options, _, _ = _scheme_inputs(tmp_path)
+    with pytest.raises(ValueError, match='candidate'):
+        _scheme(model, assignments, options, indices)
+
+
+def test_scheme_preserves_occupancy_review_and_global_budget(tmp_path):
+    pytest.importorskip('gemmi')
+    model, assignments, options, _, indices = _scheme_inputs(tmp_path, offset=(0., 8., 0.))
+    model.write_text(model.read_text().replace('  1.00', '  0.50', 1))
+    options['expected_sha256'] = hashlib.sha256(model.read_bytes()).hexdigest()
+    report = _scheme(model, assignments, options, indices)
+    assert report['assessment'] == 'CAPACITY_REVIEW_REQUIRED'
+    assert any(r['code'] == 'PARTIAL_OCCUPANCY' for r in report['issues'])
+    with pytest.raises(ValueError, match='budget'):
+        _scheme(model, assignments, options, indices, max_atom_tests=1)
+
+
+def test_scheme_relocation_and_source_drift(tmp_path, monkeypatch):
+    pytest.importorskip('gemmi')
+    import nasolve.topostitch_images as module
+    old = tmp_path/'old'; old.mkdir()
+    model, assignments, options, _, indices = _scheme_inputs(old, offset=(0., 8., 0.))
+    first = _scheme(model, assignments, options, indices)
+    new = tmp_path/'new'; old.rename(new); model = new/model.name
+    assert not old.exists() and _scheme(model, assignments, options, indices) == first
+    assert str(tmp_path) not in json.dumps(first, allow_nan=False)
+    original = module.inspect_model_orbit_identity
+    def changed(*args, **kwargs):
+        report = original(*args, **kwargs)
+        model.write_bytes(model.read_bytes()+b'REMARK drift\n')
+        return report
+    monkeypatch.setattr(module, 'inspect_model_orbit_identity', changed)
+    with pytest.raises(ValueError, match='changed during'):
+        _scheme(model, assignments, options, indices)
+
+
+def test_scheme_cli_is_opt_in_and_no_write(tmp_path, capsys):
+    pytest.importorskip('gemmi')
+    from dataclasses import asdict
+    model, assignments, options, _, indices = _scheme_inputs(tmp_path)
+    manifest = tmp_path/'ends.json'
+    manifest.write_text(json.dumps(dict(schema_version=1, kind='topostitch-end-assignments',
+        model_sha256=options['expected_sha256'], ends=[asdict(e) for e in assignments])))
+    before = {p.name: p.read_bytes() for p in tmp_path.iterdir()}
+    argv = [str(model), str(manifest), '--radius', '15', '--periodic']
+    assert main(argv) == 0
+    assert 'scheme_image_identity' not in json.loads(capsys.readouterr().out)
+    assert main(argv + ['--audit-scheme', *map(str, indices)]) == 0
+    assert json.loads(capsys.readouterr().out)['scheme_image_identity']['assessment'] == 'CAPACITY_REVIEW_REQUIRED'
+    assert before == {p.name: p.read_bytes() for p in tmp_path.iterdir()}
+    with pytest.raises(SystemExit) as exc:
+        main(argv + ['--audit-scheme', '999'])
+    assert exc.value.code == 2 and capsys.readouterr().out == ''
+
+
+
+def test_scheme_retains_full_reciprocal_translation(tmp_path):
+    pytest.importorskip('gemmi')
+    model, assignments, options, screen, _ = _scheme_inputs(tmp_path)
+    edge = next(c for c in screen['candidates'] if c['ends'] == ['end1', 'end2-copy'])
+    report = _scheme(model, assignments, options, [edge['candidate_index']])
+    images = [n['image']['operator_xyz'] for row in report['incidence'] for n in row['neighbors']]
+    assert images == ['x-1,y,z', 'x+1,y,z']
+
+
+def test_scheme_reports_unselected_evidence_without_claiming_packing(tmp_path):
+    pytest.importorskip('gemmi')
+    from .helpers import pdb_record
+    model, assignments, options, _, indices = _scheme_inputs(tmp_path, offset=(0., 8., 0.))
+    # Coincident partial-occupancy water is not one of the declared end atoms.
+    first = next(l for l in model.read_text().splitlines() if l.startswith('ATOM'))
+    xyz = [float(first[a:b]) for a,b in ((30,38),(38,46),(46,54))]
+    water = pdb_record('HETATM', 999, 'O', 'HOH', 'W', 1, x=xyz[0], y=xyz[1], z=xyz[2], occupancy=.5)
+    model.write_text(model.read_text().replace('END\n',water+'END\n'))
+    options['expected_sha256'] = hashlib.sha256(model.read_bytes()).hexdigest()
+    report = _scheme(model, assignments, options, indices)
+    assert report['assessment'] == 'ONE_PARTNER_IN_SELECTED_SCOPE'
+    assert report['outside_scope_orbit_contact_count'] >= 1
+    assert report['outside_scope_issue_count'] == 1
+    assert not report['physical_identity_validated'] and not report['geometry_validated']
+
+
+def test_scheme_cli_requires_periodic_and_composes_with_old_audit(tmp_path, capsys):
+    pytest.importorskip('gemmi')
+    model, manifest, _ = inputs(tmp_path)
+    args = [str(model), str(manifest), '--radius', '15', '--audit-scheme', '0']
+    with pytest.raises(SystemExit) as exc:
+        main(args)
+    assert exc.value.code == 2
+    error = capsys.readouterr()
+    assert error.out == '' and 'requires --periodic' in error.err
+    assert main(args + ['--periodic', '--pairings', '--audit-image', '0']) == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report['selected_image_identity'] and report['pairing_alternatives']
+    assert report['scheme_image_identity']['candidate_indices'] == [0]

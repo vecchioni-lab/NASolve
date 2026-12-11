@@ -29,6 +29,7 @@ from .checkpoints import (
     resolve_checkpoint,
 )
 from .model_assessment import file_sha256
+from .phaser import has_imported_placement
 from .run_context import artifact_reference, resolve_artifact_path
 
 if TYPE_CHECKING:
@@ -243,13 +244,27 @@ def build_reflection_plan(
     mtz_dump_executable: Path,
     environment: Mapping[str, str] | None = None,
     phase_file: Path | None = None,
+    *,
+    run_directory: Path | None = None,
 ) -> ReflectionPlan:
     """Select observations without ever regenerating Free-R flags."""
     dump = _run_mtz_dump(observations, mtz_dump_executable, environment)
-    free_r = _free_r_label(dump)
+    imported = None
+    if has_imported_placement(report):
+        from .pre_mr_handoff import received_selection
+
+        try:
+            imported = received_selection(report, run_directory, observations)
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            raise AutoRefineError(f"Could not verify the PreMR observation and Free R selection: {exc}") from exc
+    free_r = imported.flag_label if imported else _free_r_label(dump)
     candidates = _anomalous_candidates(report)
     anomalous_labels = _first_label_set(dump, (ANOMALOUS_F_LABELS,))
-    mean_labels = _first_label_set(dump, MEAN_LABEL_SETS)
+    mean_labels = _first_label_set(dump, ((imported.amplitude, imported.sigma),) if imported else MEAN_LABEL_SETS)
+    if imported and (not _has_label(dump, free_r) or mean_labels is None):
+        raise AutoRefineError("Phenix did not identify the original PreMR amplitude, sigma and Free R columns.")
+    if imported and candidates and anomalous_labels is not None:
+        raise AutoRefineError("The PreMR transfer verified mean amplitudes. Anomalous refinement requires a separately verified reflection selection.")
     if not candidates:
         if mean_labels is None:
             raise AutoRefineError("No supported mean observation labels were found")
@@ -286,7 +301,7 @@ def build_reflection_plan(
     return ReflectionPlan(
         observation_labels=selected,
         free_r_label=free_r,
-        free_r_test_value=0,
+        free_r_test_value=imported.test_value if imported else 0,
         anomalous=anomalous,
         phase_labels=phases,
         phase_file=phase_file,
@@ -328,6 +343,7 @@ def write_recipe_parameters(
     refine_occupancies: bool = True,
     anomalous_mode: str = "refine",
     refine_coordinates: bool = True,
+    optimize_weights: bool = True,
     xyz_wxc_scale: float = 0.5,
     anomalous_groups: Mapping[str, Mapping[str, object]] | None = None,
     counted_protocol: str | None = None,
@@ -339,6 +355,8 @@ def write_recipe_parameters(
             counted_cap = control_iteration_cap(counted_protocol)
         except ValueError as exc:
             raise AutoRefineError(str(exc)) from exc
+    if not isinstance(optimize_weights, bool):
+        raise AutoRefineError("The weight-search choice must be true or false")
     if macro_cycles < 1:
         raise AutoRefineError("AutoRefine requires at least one macrocycle")
     if adp_mode not in {"group", "individual", "none"}:
@@ -485,8 +503,8 @@ def write_recipe_parameters(
     lines.extend([
         "  }",
         "  target_weights {",
-        f"    optimize_xyz_weight = {False if counted_protocol is not None else refine_coordinates}",
-        f"    optimize_adp_weight = {adp_mode != 'none'}",
+        f"    optimize_xyz_weight = {optimize_weights and counted_protocol is None and refine_coordinates}",
+        f"    optimize_adp_weight = {optimize_weights and adp_mode != 'none'}",
         f"    wxc_scale = {xyz_wxc_scale:g}",
         *([
             "    fix_wxc = 1.0",
@@ -570,6 +588,15 @@ _BONDS_ANGLES = re.compile(
     r"bonds?\s*[=:]\s*([0-9]*\.?[0-9]+).*?"
     r"angles?\s*[=:]\s*([0-9]*\.?[0-9]+)",
     re.I,
+)
+# Phenix 2.2 final PDBs report RMSD, maximum deviation and RMSZ on separate
+# BOND/ANGLE rows. Require the named summary so maxima or restraint ideals
+# cannot be mistaken for RMSDs. Existing combined log summaries retain priority.
+_PDB_GEOMETRY_RMSD = re.compile(
+    r"^REMARK[ \t]+3[ \t]+DEVIATIONS FROM IDEAL VALUES[^\r\n]*\bRMSD\b[^\r\n]*\r?\n"
+    r"REMARK[ \t]+3[ \t]+BONDS?[ \t]*:[ \t]*([0-9]*\.?[0-9]+)(?=[ \t])[^\r\n]*\r?\n"
+    r"REMARK[ \t]+3[ \t]+ANGLES?[ \t]*:[ \t]*([0-9]*\.?[0-9]+)(?=[ \t\r\n]|$)",
+    re.M | re.I,
 )
 _CLASHSCORE = re.compile(r"clashscore\s*[=:]\s*([0-9]*\.?[0-9]+)", re.I)
 _ANOMALOUS_GROUP = re.compile(
@@ -1281,6 +1308,10 @@ def parse_refinement_statistics(log_text: str, model_text: str = "") -> dict[str
     clash_values = [float(value) for value in _CLASHSCORE.findall(log_text + "\n" + model_text)]
     final = series[-1] if series else None
     final_geometry = _reported_geometry(log_text)
+    if final_geometry == (None, None):
+        pdb_geometry = _PDB_GEOMETRY_RMSD.findall(model_text)
+        if pdb_geometry:
+            final_geometry = tuple(float(value) for value in pdb_geometry[-1])
     diagnostics: list[str] = []
     for line in log_text.splitlines():
         stripped = line.strip()
@@ -1695,6 +1726,7 @@ def execute_autorefine(
     anomalous_groups: Mapping[str, Mapping[str, object]] | None = None,
     extra_restraints: Sequence[Path] = (),
     terminal_geometry_protection: Mapping[str, object] | None = None,
+    optimize_weights: bool = True,
     auto_select_success: bool = True,
     correct_native_parallelity: bool = False,
     phenix_python_executable: Path | None = None,
@@ -1713,7 +1745,7 @@ def execute_autorefine(
     existing initialization behavior. Later saves still use the registry guard.
     """
     from .refinement_parallelity import (
-        V6_POLICY_ID, V7_POLICY_ID, V8_POLICY_ID, V9_POLICY_ID, V11_POLICY_ID, V12_POLICY_ID, require_runtime_continuation,
+        V6_POLICY_ID, V7_POLICY_ID, V8_POLICY_ID, V9_POLICY_ID, V13_POLICY_ID, V14_POLICY_ID, require_runtime_continuation,
         validate_declared_site_choice, validate_runtime_choice,
     )
     from .refinement_counted import LONG_CONTROL_PROTOCOL, control_iteration_cap
@@ -1875,7 +1907,7 @@ def execute_autorefine(
         try:
             phosphate_intent = prepare_intent(run, registry, parent, phosphate_request, phenix_version=phenix_version,
                                              python_executable=phenix_python_executable)
-            runtime_options = {"runtime_policy": V12_POLICY_ID if "inspections" in phosphate_intent else V11_POLICY_ID}
+            runtime_options = {"runtime_policy": V14_POLICY_ID if "inspections" in phosphate_intent else V13_POLICY_ID}
             validate_runtime_choice(correct_native_parallelity, phenix_python_executable, **runtime_options)
             if phosphate_request.prepared_backbone_source is not None:
                 from .refinement_prepared_backbone import prepare_trial
@@ -1937,6 +1969,7 @@ def execute_autorefine(
         mtz_dump_executable,
         environment,
         phase_file,
+        run_directory=run,
     )
     selections = anomalous_selections(report) if plan.anomalous else ()
 
@@ -2057,6 +2090,7 @@ def execute_autorefine(
         anomalous_mode=anomalous_mode,
         refine_coordinates=refine_coordinates,
         xyz_wxc_scale=xyz_wxc_scale,
+        optimize_weights=optimize_weights,
         anomalous_groups=anomalous_groups,
         **({'counted_protocol': counted_protocol, 'counted_crystal': counted_crystal}
            if counted_protocol is not None else {}),
@@ -2571,9 +2605,9 @@ def execute_autorefine(
             "refine_occupancies": refine_occupancies,
             "refine_coordinates": refine_coordinates,
             "weights": {
-                "optimize_xyz": False if counted_protocol is not None else refine_coordinates,
+                "optimize_xyz": optimize_weights and counted_protocol is None and refine_coordinates,
                 **({"fix_wxc": 1.0, "wc": 1.0} if counted_protocol is not None else {}),
-                "optimize_adp": adp_mode != "none",
+                "optimize_adp": optimize_weights and adp_mode != "none",
                 "wxc_scale": xyz_wxc_scale,
             },
             "ordered_solvent": False,

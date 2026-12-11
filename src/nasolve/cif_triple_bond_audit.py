@@ -148,8 +148,10 @@ def component_control_model_bytes(source,code):
     if (not re.fullmatch(r'[A-Z0-9]{1,3}',code) or len(xyz)!=len(elements) or len(elements)>99999):
         raise ValueError('Require a fresh output and complete representable component coordinates')
     lines=[]
+    # A literal backtick is an atom-name character, not a prime alias.
+    # Preserve it in its fixed-width PDB field; never reinterpret or rename it.
     for i,(name,element) in enumerate(elements.items(),1):
-        if not re.fullmatch(r"[A-Za-z0-9'*]+",name) or len(name)>4 or len(element)>2 or any(not math.isfinite(x) or abs(x)>=999 for x in xyz[name]):raise ValueError('Unrepresentable isolated control atom')
+        if not re.fullmatch(r"[A-Za-z0-9'*`]+",name) or len(name)>4 or len(element)>2 or any(not math.isfinite(x) or abs(x)>=999 for x in xyz[name]):raise ValueError('Unrepresentable isolated control atom')
         x,y,z=xyz[name];lines.append(f'HETATM{i:5d} {name:>4s} {code:>3s} A   1    {x:8.3f}{y:8.3f}{z:8.3f}  1.00 20.00          {element:>2s}\n')
     payload=(''.join(lines)+'END\n').encode()
     if source.read_bytes()!=original:raise ValueError('Component control source changed')

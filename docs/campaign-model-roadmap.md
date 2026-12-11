@@ -63,6 +63,221 @@ frozen into dataset target intent with dataset overrides retaining higher
 precedence. This binding still does not establish search-model compatibility or
 cross-dataset model reuse; broader family/model orchestration remains separate.
 
+## Three-orientation asymmetric-triangle check (W93; planned)
+
+Simon requested an opt-in campaign check, tentatively `-checkasym` (spelling and
+runtime schema are not implemented). Start strictly **after PostMR and the first
+refinement**, from one usable placed, sequence-labelled triangle checkpoint;
+compare Orientation 1/2/3: nominal 0, 120 and 240 degree rotations about a
+**molecular approximate threefold axis** through a registered pivot. This is not
+an assumed crystallographic operation: the public better-resolved control
+[7U3O](https://www.rcsb.org/structure/7U3O) is P1 at 3.31 Angstrom. Infer/validate
+the pivot and axis from labelled junction/arm correspondence; unequal shapes may
+need fitted cyclic placements instead of literal exact 120-degree symmetry.
+Preserve sequence labels, strand polarity and arm identity with each rotated
+model. A base relabelling alone is not equivalent when shapes differ.
+
+Keep observations, unit cell, indexing/origin and Free-R assignments stationary.
+Rotate the molecular coordinates in the crystal Cartesian frame about the pivot,
+not the cell origin, and retain exact transforms. Reconstruct a whole motif from
+registered ASU pieces if needed before rotation and choose a valid representative
+cut afterward. A Pine representative recut leaves the physical crystal unchanged;
+this proposed sequence/shape reorientation deliberately tests a different model.
+Exact crystallographic duplicates must collapse, but a cyclic sequence permutation
+is not a duplicate just because its unlabeled scaffold is similar.
+
+Use three independent immutable siblings from the same source, each with its own
+sequence preparation, local placement adjustment, bending/relaxation and matched
+refinement. Do not inherit the first candidate's optimized bend. An unrestricted
+MR search on three merely pre-rotated input files can recover the same placement
+three times. **Do not rerun MR in these siblings.** Retain the placed hypotheses
+through bounded local adjustment and matched refinement, then classify converged
+duplicates. Resolve independent ASU copies/NCS relationships before deciding
+whether to rotate the whole assembly or individual motifs; do not silently turn
+three tests into an unbounded 3^N search.
+
+The data frame stays fixed, but model-derived maps must be recomputed per sibling
+under matched coefficient/phase/scaling rules. A map phased by the first model is
+not independent truth for all three. Freeze resolution/anisotropic selection,
+reflection identities, Free-R membership, chemistry, occupancies/ADP policy and
+compute budgets before comparison. Validate existing Free-R flags once; if absent,
+create one shared audited assignment before branching. Use working-set evidence
+for optimization, then one small predeclared Free-R comparison; avoid repeated
+Rfree-guided parameter tuning. A tiny delta is not an automatic winner, especially
+with a small/correlated test set. Calibrate uncertainty/repeatability on controls.
+
+Campaign desk should show three sibling solutions in a common crystal frame,
+arm/sequence labels, their actual per-branch bend, contacts/clashes, Rwork/Rfree,
+reflection/test counts, common resolution/mask, local map evidence and all failure
+states. Report **favored**, **indistinguishable**, **same final placement** or
+**failed/incomparable**. A failed run is not evidence that its orientation is false.
+Retain all alternatives for human selection; strong support can justify a ranked
+recommendation, not an unconditional correctness claim. Export the matched table
+and provenance for a paper, including all tested alternatives.
+
+Pipeline order: existing shared native-policy guard first; S04/S05 geometry and
+S06 density/matched-refinement qualification; then this bounded campaign branch
+using existing campaign/checkpoint/sequence owners and S07/S08 review. An isolated
+comparison can precede broad automatic connection inference but must not claim
+S08 completion. No AI/agent runtime dependency is needed. Read-only inventory of
+three user-supplied MegaAsym datasets is complete; local anchored hashes and
+unresolved model mapping stay in ignored workspace evidence. Two top-level
+AlphaFold-labelled models are present. Simon confirmed the available three
+examples suffice: the absent third local AlphaFold model is optional follow-up,
+not a prerequisite. Bind the actual selected examples and their sequence/motif
+mapping before execution. No solve is launched by this planning update. User-authorized future copies
+must preserve originals and checksums. Use 7U3O as a blinded known-answer control,
+including degraded-resolution and true symmetry-equivalent controls, before the
+unresolved data; deposited answers must not guide blind fitting.
+
+### Physical nick as a register control (2 December clarification; planned)
+
+This extends the existing W93 three-orientation feature, not a separate arm-swap
+workflow. Simon requests a test of whether the **physical nick** distinguishes
+nearly threefold cyclic registers. Rotate the whole chemically defined molecule:
+all real strands, sequences, nick locations, terminal phosphates and chemical
+identities travel with their atoms. Do not relabel atoms, reassign sequences,
+move a nick by recutting, or independently exchange helical parts to create these
+three starts. NAPrep remains upstream of the placed-model comparison.
+
+Use one proper rigid rotation about the registered motif axis, together with an
+explicit position/origin adjustment **within the measured unit cell**, for each
+cyclic start. Keep the observed data and crystal setting fixed. Record rotation,
+pivot, translation and source-to-candidate identities; reconstruct a chemically
+whole motif first if its ASU representation is split. Resolve the transformed
+model's crystal-image contacts in that fixed cell rather than blindly attaching
+old image operators to new contacts. This does not invent a covalent bond across
+a physical nick.
+
+Create the baseline and two other cyclic starts as three immutable siblings of
+the same post-first-refinement parent. Use identical observations, native
+settings/restraints and original Free-R membership, with matched opportunities
+for placement adjustment, bending and local relaxation. Assess nick-local density
+and sugar-phosphate geometry, sticky-end and crossover contacts, packing, complete
+geometry and global fit. Permit indistinguishable outcomes; a visually similar
+outline or the lowest Rfree alone cannot promote a candidate without supported
+chemical and map interpretation. Retain all attempted solutions and failures.
+
+**9ZYW is the nominated upstream-qualified control**, pending binding of the
+exact NAPrep source/search evidence before this test. Rowan reports that an
+earlier one-body rigid refinement gave the wrong register the lowest Rfree.
+In separate-parts trials, two outlines had plausible joins but labelled sugar
+RMSDs of 28–29 Å; systematic reassignment gave 112 sugars at 2.10/2.66 Å, while
+the highest fixed-coordinate work CC still preferred an incorrect assignment.
+These are owner-reported starting-pose/assignment controls. Neither independently
+swapped parts nor that earlier rigid fit demonstrates the required **whole-model,
+three-orientation matched refinement**. Treat them as controls for false confidence,
+not completed acceptance or a blind outcome. Bind their source receipts and
+reference-use policy before reusing the reported figures.
+
+**Crystal-frame controls (Rowan, 2 December; saved upstream evidence).** Keep
+W93/B08 linked to the [W381 image plan](topostitch.md#independent-leg-assembly-handoff-planned).
+A global 0.271 c shift in P6₅ preserves calculated amplitudes to numerical precision;
+it cannot by itself identify a physical nick. In 8–8–9 RJS_04-05, the saved
+space-group/lattice/polar-origin comparison remains at 39.98 Å labelled RMSD.
+The separate proper transformation `(y, x, −z)`, with one common c adjustment,
+gives 3.14 Å over 126 C1′ sites. A **true setting change** must re-express hkl and
+Free-R assignments together; rotating only the coordinates against fixed hkl is
+a **different placement hypothesis**. Preserve strand/nick labels in either case.
+The shell-normalised work-CC near-tie (0.365/0.364) leaves that choice unresolved.
+
+The separate 8–8–9 RJS_04-06 collection gives the frozen search model TFZ 14.7,
+held-out shell-normalised CC 0.567 versus 0.018 after displacement, and positive
+tracks in all three single-helix omit maps. That supports an overall placement,
+not a unique nick or screw hand: its P6₁ alternative is within one LLG unit.
+For both 8–9–9 collections, 004 has mean I/σ 4.05 and 5.11 despite extinction in
+P6₅, but only one and two unmerged observations support those measurements.
+Reinspect the spots before changing the group. **Space-group support, geometric
+recovery, loop closure and nick/register assignment are separate decisions.**
+These controls do not complete the three-sibling refinement benchmark.
+
+**Search prior, not an assignment:** Simon reports similar overall packing for
+sequence-symmetric P6₃ and asymmetric P6₁/P6₅ triangles, with both screw hands
+observed in the lab. A symmetric neighbour can seed MR; when a junction bends,
+a short duplex may be more useful than a complete motif. Preserve strand/nick
+identities and require data-supported symmetry plus a common-image contact test
+after search. This neither makes the arms equivalent nor establishes connectivity.
+The source is the same checkout's `packing-context.html`, pinned in B08.
+
+Local source: `ScienceCheckouts:Rowan/2026-12-02_899-search-model/own-diffraction.html`
+and its linked archives; B08 pins the source bytes. Willow checked all 32 payload
+hashes in `additional-collections.zip`, without repeating a native calculation.
+
+No execution, CLI activation or ordinary-refinement change is authorized by this
+queue entry. It remains behind the geometric/native and matched-refinement gates
+above. The maintained machine queue is benchmark B08 in the TopoStitch roadmap;
+keep its status planned until the exact three-sibling experiment is qualified.
+
+The existing B08 physical-nick/register queue now also has the
+[W393 saved refined-contact diagnostic](topostitch-periodic.md#w393--read-declared-sticky-contacts-on-three-refined-registers).
+It reuses historical two-base end declarations, ranks the three saved placements
+differently from Rfree, and leaves two sticky edges open even in the smallest
+aggregate-distance result. This does not select a register or establish nick
+causality. Authoritative overhang/interior-pair roles and local-map review remain
+prerequisites; no new MR or refinement run was made.
+
+## NASolve publication demonstrations
+
+**Requested by Simon, 2026-11-16; downstream planning, not completed results.**
+The final NASolve demonstration should combine the following cases. This is the
+shared publication shortlist; subsystem ledgers retain implementation and exact
+validation authority. Audit this list when selecting final datasets and again
+before preparing figures, so planned capabilities do not become reported results.
+
+| ID | Demonstration | Scientific question and required comparison | Current planning state |
+| --- | --- | --- | --- |
+| PUB01 | **A2T7 rotation** | Can the post-MR/first-refinement three-orientation comparison distinguish the correct sequence/shape placement? Retain all 0/120/240-degree hypotheses, independent bending/refinement, matched observations/Free-R and explicit favored/indistinguishable/failed results. Follow the orientation protocol above; no re-MR of rotated siblings. | Planned. Bind the exact A2T7 dataset, sequence, model, axis and motif correspondence before execution; do not equate this label with another deposited or MegaAsym example by guesswork. |
+| PUB02 | **ASU recuts combined with bending** | Demonstrate how Pine/TopoStitch chooses a useful representation across the periodic crystal and repairs physical misalignment. Prove the pure recut's coordinate/scattering equivalence separately, then assess bending against density, contacts, geometry and matched refinement. Show the original, proposed and completed states with immutable lineage in Campaign desk. | Development example: the [3T18 workflow and same-target geometry audit](topostitch-periodic.md#w528--recover-named-phosphate-frames-and-audit-the-written-endpoint), with an illustrated MR-to-recovery methods figure, and [W529 installed preparation](topostitch-periodic.md#w529--install-explicit-paired-template-preparation-and-cold-inspection). Retain as exemplary method figures; paired-base packing, ordinary diffraction and final publication qualification remain open under the [TopoStitch/Pine milestones](topostitch-roadmap.md). A representation change alone is not physical improvement. |
+| PUB03 | **Standard test data, including DOHU** | Establish the ordinary end-to-end baseline across the existing test panel, with reproducible inputs, stage/checkpoint outcomes and final crystallographic evidence. | Existing test evidence must be reconciled into a frozen final panel; DOHU is explicitly requested and the other members remain to be selected. |
+| PUB04 | **Metal data** | Demonstrate metal-aware chemistry/coordination and the supporting crystallographic evidence alongside the ordinary workflow. Keep component geometry, metal-site/occupancy hypotheses and evidence for the actual metal distinct. | Hazel supplied the seven-case shortlist below on 2026-11-16. These are known-positive examples with separate readiness gates; no current case is claimed as a publication-ready blind automated solve. |
+| PUB05 | **Maximally fragmented ASU refinement** | Compare a readable ASU, predeclared 2-or-3-nucleotide blocks and one whole nucleotide per distinct symmetry/lattice image. Prove the same periodic structure before matched refinement; compare common-frame geometry, maps and R statistics. Distinguish preserved computational-frame operation from direct all-seam native refinement. | Planned, not run; requested 2026-11-25. B11 follows scoped P03 mixed-image output, P04 complete chemistry and P05 restart gates, with P06 comparative audit. Later [Hg-image and LNA extensions](topostitch.md#chemistry-extensions-hg-and-lna-planned) test Alder/Cedar chemistry. Metal recovery is deferred until Alder supports a nonzero-f″ case and qualified B/occupancy/f″ recovery/identifiability; query Hazel then. Fixed-zero-f″ FT_Hg is not selected; LNA readiness pending. [Protocol and figure plan](topostitch.md#maximally-fragmented-asu-refinement-stress-test-planned); no invented nicks, independent fragment TLS groups or displacement-recovery claim. |
+
+### Metal-case shortlist
+
+Hazel checked the local `examples/TestSets/Metals/` inventory and current metal
+ledgers on 2026-11-16. These are logical dataset identifiers; bind the exact
+observations, sequences, models and checksummed dataset anchors when freezing
+the final demonstration. **F means 2-thio-dT (component DF), not fluorine.**
+
+| Dataset ID | Demonstration role | Existing evidence and remaining gate |
+| --- | --- | --- |
+| **FT_Hg** | Single-Hg F:T coordination baseline and geometry/occupancy/anomalous-response comparison. | Fresh MR-to-refinement/f″ rehearsal exists. DF effective bond-order/chemistry discrepancies and the geometry/R trade-off remain; qualify source chemistry and rerun matched controls. |
+| **FF_AuAg** | Mixed Au/Ag identity, alternative site counts/occupancies and ambiguous extra-site adjudication. | Fresh rehearsal exists. Four AutoSol sites do not establish four metals or their identities; compare fewer-site/alternate-occupancy recipes with matched maps/f″ and qualified DF chemistry. |
+| **7CCA_Ag4** | Unresolved four-Ag cluster versus a single density proxy; explicit cluster topology and aggregate response. | Proxy/four-site diagnostic branches and map inspection exist, but no accepted cluster solve. Poor Rfree/mixed-sign f″ and a reference-versus-data wavelength/cell mismatch remain to resolve. |
+| **7CCA_Ag6** | Nonplanar six-Ag cluster and aggregate counting when individual atoms are unresolved. | Reference inventory/geometry is inspected; no qualified end-to-end metal solve. Expected wavelength-dependent response is calculated, not a recovered fitted f″ result. |
+| **FF_3Ag** | Three-metal F:F pair versus fewer-site or alternative geometry hypotheses. | Reflections and three-Ag reference are inventoried; qualified source chemistry and a matched fresh end-to-end demonstration remain pending. |
+| **iCiU_Ag** | Covalent iodine anchors alongside free Ag, preserving background anomalous scatterers. | Two-I/one-Ag reference is inventoried; the full qualified pipeline remains pending. Preserve iodine in the model/scattering context when assessing the Ag site. |
+| **PP_Hg** | Two-Hg PDU:PDU slip geometry, competing donor assignments and explicit ambiguous outcomes. | Metal-free PDU refinement/inspection exists. Component preparation advanced in Cedar C333; C334 retains terminal-angle REVIEW. No qualified two-Hg slip geometry or Hg occupancy/f″ result is established. |
+
+The metal methods/evidence owners are Alder's
+[metal screen](https://github.com/vecchioni-lab/NASolve/blob/9a1b2ceb9cceb667fcc6c7daf09914aa3782a53c/docs/metal-screen.md)
+and [anomalous doctor](https://github.com/vecchioni-lab/NASolve/blob/9a1b2ceb9cceb667fcc6c7daf09914aa3782a53c/docs/metal-anomalous-doctor.md)
+at the inspected `9a1b2ce` snapshot. The newer PDU component evidence is Cedar
+[C333](https://github.com/vecchioni-lab/NASolve/commit/340bda128612836c2c8558f76ff62913fd4b2e60)
+and [C334](https://github.com/vecchioni-lab/NASolve/commit/a79a5db0012eb53941bf1dc1d1101af9d305cce1),
+which supersede the older component-preparation status without establishing Hg
+inference. These cross-branch receipts are not a tested combined build.
+
+Suggested figure progression is single metal → mixed identity/ambiguous sites →
+covalent-heavy-atom control → unresolved clusters; FF_3Ag and PP_Hg add count and
+geometry challenges. Final membership should follow qualified outcomes and
+retain informative failures/ambiguity. Use held-out solved coordinates for
+comparison rather than solution seeds. Qualify component chemistry first;
+retain the metal contracts' B/occupancy/f″ calibration, actual wavelength,
+original FreeR_flag, phase/stage provenance and competing recipes. Cluster
+aggregate response is not automatically an integer atom count. These positive
+examples need matched no-metal/incorrect-recipe controls before supporting
+specificity or a reliable no-metal decision.
+
+For each selected case, retain the dataset/model/sequence binding, software and
+native-tool versions, numbered runs and checkpoints, the tested alternatives,
+Rwork/Rfree with resolution and reflection/test counts, and the relevant local
+map/geometry evidence and human interpretation. Use the same audited Free-R
+assignment for matched alternatives; no repeated Rfree-guided tuning. Record
+negative/ambiguous outcomes as well as improvements. Local numerical recovery
+controls such as W98 are development evidence, not substitutes for these final
+scientific demonstrations. This note starts no jobs and publishes no datasets.
+
 ## Three scientific state layers
 
 For sequence and chemistry, NASolve should reason in three layers.
@@ -336,15 +551,101 @@ Provider classes include:
 - model generated or transformed from a reviewed crystallographic template; and
 - model promoted from a solved sibling dataset by Campaign Doctor.
 
-NASolve does **not** invoke AlphaFold. Design/model-generation workflows belong
-upstream in NAPrep or another provider tool. NASolve consumes the resulting
-candidate coordinates plus their provenance.
+The 3T18 one-base register controls retain all seven physical sequences. Three matched cycles give the same Rwork for the original and later stitch. The shifted model has lower Rfree on 99 test reflections and more local geometry outliers. Keep both in review and measure the proposed crossover in its actual crystal image. The reusable crossover trace, base reconstruction and checkpoint measurements belong in the common NASolve package. Pine and Willow can call the installed PreMR commands with their physical strands and register packet. [Register controls](pre-mr-models.md#resequence-a-moved-crossover).
+
+NAPrep prepares AlphaFold inputs and verifies returned predictions. NASolve consumes the handoff and owns local construction or selection for diffraction. Birch reads the drawing register, resolves physical 5′ ends, builds duplexes, and can trim and resequence a fully measured canonical DNA neighbour. Whole-model searches on matched work reflections recovered the known strand register below rank one. Five-cycle refinement of a separate model assembled from duplexes retained six crossover bonds, while a substantial discrepancy remained within the duplexes. Birch keeps alternatives with their parent model and maps, derives a work set from original Free R flags, and measures individual body placements and their declared crossing endpoints in the written crystal image. The chosen whole-model rank now enters a fresh ordinary run with the original measured amplitudes and test-bin convention. In 9ZYW the two prediction ranks and three measured-neighbour ranks each received one matched refinement. The lowest Rfree marked the correct register in the prediction pair; the measured-neighbour trio gave its lowest Rfree to a different arm. Willow’s three controlled whole-model rotations and assessment of the physical nick remain a separate milestone. A separate coupled motion needs to retain the physical joins. Pine/Willow owns the independent review of contacts, register and crystal images after placement. Terminal extension needs its own measured-parent and end-chemistry controls. The available routes also work on linear strands and duplexes. [Model preparation and ownership](pre-mr-models.md).
 
 Every provider must record the source model, any supplied sequence, provider
 version or identity, transformation, checksums, and the exact model submitted
 to Phaser. Missing independent sequence evidence must remain explicit.
 
 Different datasets in one campaign may use different providers.
+
+For a duplex-like arm, retain measured-neighbour and drawing-derived placement alternatives through the same working-data comparison. When a chemically accounted bend improves that fit, carry the repaired unperturbed control through the same ordinary treatment. Qualification of an automatic fallback still needs a transfer dataset, a verified physical route and a retained unresolved outcome when data or chemistry cannot distinguish the candidates. [Source choice and bend checks](pre-mr-models.md#choosing-a-duplex-and-testing-a-bend).
+
+### Select measured MR templates from a drawing
+
+**Current collection and transfer evidence.** Birch now reads the local 18-card tertiary-chirality collection. 3T17 and 2T7 can serve as measured donors for other targets. A straight, drawing-built duplex stays in each first comparison. In the 3T13 and 3T16 tests both target structures were excluded during selection and their coordinate files stayed closed until all 23 returned placements were frozen. At 3T13, straight-duplex rank 3 traced 168 sugars at 2.92 Å RMS in the crystal frame. The largest of six crossover gaps was 6.42 Å. At 3T16, rank 2 from the 3T17 donor reached 2.30 Å with a 7.18 Å gap. The closest drawing-only rank was 26.14 Å. These are partial placements. Those initial searches measured placement alone. Later 3T13 experiments compared matched complete and partial refinements. The 3T16 refinement comparison remains open. [Joining and recutting measured donors](pre-mr-models.md#join-and-recut-a-measured-donor-before-mr). The family shares ancestry. Add a separate DXL test after the triangle panel. [Library and lookup](pre-mr-models.md#look-up-a-local-triangle-template) · [DXL drawing](#a-double-crossover-search-model-from-a-drawing)
+
+In the related base 2T8 control (8DAG), the drawing and both measured donors supplied the same 19 target pairs. The 2T7 donor placed 114 sugars within 3.22 Å RMS at rank 2. The closest straight-duplex rank was 9.17 Å away. The strongest native 2T6 rank was 43.11 Å away and its worst crossover gap was 41.73 Å. All 11 returned poses were frozen before this comparison. Prior curation had exposed 8DAG, so 2T8 is a known-reference control. The five deposited reflection blocks use three different test-bin labels; excluding the union left 880 measured work amplitudes. These comparisons concern the placed duplex. A subsequent 40-placement 2T8 comparison included donor twisting and prejoining. Ordinary refinement of these 2T8 siblings remains open.
+
+In the 3T18 development experiment, the measured 20-pair stem with two four-pair wings and the equal-mass 28-pair duplex gave stem-axis discrepancies of 1.03° and 3.99° against 8SJS after the placements were frozen. The long duplex gave the lower squared working amplitude residual. The winged drawing-only model was much less accurate. Wing orientation therefore needs its own matched control before reuse elsewhere.
+
+**Queued junction construction.** Start with both covalently closed, target-sequenced Birch crossover frames. Overlay the measured duplex, then compare the two labelled terminal pair frames after anchoring only one end. Separate axial phase, tilt, transverse displacement and rise. If the endpoints permit it, distribute deformation across complete internal base pairs while retaining both true crossover tetrahedra. Recut the same long duplex and wing, and compare against the untreated measured donor. A single rigid overlay and an unchanged cut would leave the search shape unchanged. A distinct local Coot pull followed by release and the existing pairing/stacking refinement could test a manually steered join. Both constructions await a separately bound experiment.
+
+**Proposed experiment.** Can a target drawing identify a solved neighbour whose measured arm shape improves molecular replacement? In the 3T18 development case, 3T17 supplied the shape of a duplex whose bases were rebuilt for 3T18. On the same working data the measured rank 1 and drawing rank 3 gave squared amplitude residuals of 0.184 and 0.294. Their 186 labelled C1′ sites lay 3.69 and 6.65 Å RMS from deposited 3T18 in the crystal frame. The latter measurement is retrospective. The donor was already known to the investigators. [Measured and drawing-derived duplexes](pre-mr-models.md#choosing-a-duplex-and-testing-a-bend) · [3T17](https://www.rcsb.org/structure/8SJR) · [3T18](https://www.rcsb.org/structure/8SJS)
+
+#### Place the intact 3T17 crossover in 3T18
+
+**Measured crossover probe, 3T17 → 3T18.** The ordinary 62-nt donor X preserved the measured 1.61 Å crossover bonds. Rank one placed their two representative midpoints 1.60 and 0.93 Å from deposited 3T18 in one crystal-frame comparison on 60 conserved rod sugars. The two strands at the mid-duplex cut were 8.88 and 3.75 Å apart. A paired stitch and one geometry-only Phenix cycle closed them to 1.619 and 1.604 Å with every base and C1′ fixed. The complete-cell working amplitude residual improved from 0.5007 to 0.4880. The largest atom shift exceeded both declared limits and one held exterior contact remained at 0.73 Å. This is local closure of the **17-pair donor**.
+
+**Transfer to the 18-pair target.** Keeping the junctions and actual centre nick fixed gave three sequence-optimal partial registers with identical scattering over 176 nt. A separate complete construction redistributed the donor frames over all 87 target pairs and rebuilt 52 bases. All six crossovers remained at 1.614–1.615 Å, while backbone joins elsewhere spanned 0.71–5.85 Å. A fresh search of one physical target X gave a 26.1° mismatch at the duplex cut and 7.41 / 2.16 Å strand gaps, compared with 36.8° for the donor. The two top MR orientations differ by only 1.44°. At the same scale on all 1,909 working reflections, the searched donor and target Xs gave amplitude residuals of 0.5006 and 0.5076. The three physical target Xs differ around the true nick. A single search body represents one of those geometries.
+
+**Next repair.** Keep the measured crossover chemically intact while allowing the adjoining duplex frames to move in the crystal. Compare that construction with the untreated X using both strand attachments, true centre-strand nick, paired-base geometry and neighbouring molecules. The fixed endpoints of target D20–25 already span 23.38 Å over five steps. They require at least one 4.68 Å pair-centre separation along any connecting path. A new whole-triangle diffraction comparison needs a target-register model with credible backbone and packing. The local rotatable report, source models and complete measurement record are indexed under `NASolve:branch-artifacts/birch/2026-12-09-ordinary-donor-x`. [Cut and place a protected crossover](pre-mr-models.md#use-a-duplex-or-a-protected-crossover-slice-in-ordinary-automr)
+
+**Local test at the centre-strand nick.** The D8–25 span measures 53.81 Å in the intact target rebuild and 55.15 Å in deposited 3T18. The midpoint of the two pairs flanking the real G54/G1 nick lies 8.38 Å closer to D8 along the rebuilt arm. Try allowing these two pairs and the adjoining sugars to redistribute the duplex length while the crossovers stay intact. Use the measured donor, target drawing and working data to construct the trial. Reserve the deposited separation for retrospective comparison.
+
+**Crystallographer’s assessment.** Simon regards this as a successful placement experiment. Using a measured neighbouring duplex to establish the orientation and then accommodating the arms follows the approach he used to solve 3T18 by hand. The target crossover gives a credible anchor for repair. The target backbone and its packing still need testing.
+
+**Which model to reopen.** Open `ScienceCheckouts:Rowan/2026-12-09_ordinary-donor-x/index.html`. **Ordinary X → After Phenix** follows the 17-pair 3T17 donor. **Target sequence → 186 nt · whole** shows all 87 target pairs. One position per arm moves from the short strand to the centre, changing 6/17/6 to 5/18/6 while the rods stay at 31 nt. **186 nt · X pieces** shows the target in the donor X placements. **Fresh X search** shows the placement from searching one rebuilt target X. The deposit overlays use crystal symmetry and a common polar origin. The 6.31 Å reference supplies a retrospective comparison.
+
+**How to read the residual.** The donor’s 0.5007 → 0.4880 is the change in the working amplitude R factor with the same four resolution-shell scales, B = 20 Å² and occupancy 1. Phenix moved the backbone using geometry alone. All 143 original test reflections remained outside this comparison. A matched target refinement is still needed to measure Rfree.
+
+**Where to resume.** In the whole target, G53→G54 is a 5.85 Å covalent join beside the intended G54/G1 break. At nine of ten joins across D20–25 and G49–54, the two sugar anchors are farther apart than the four reference bonds can reach. Give the nick-flanking pairs and their attached sugars room to move, then inspect both strand attachments, base pairing, phosphate geometry and crystal neighbours. For the external sticky ends, Linden’s 899 trial built both partners together, restored both real 5′ hydroxyls before Phenix and retained five pairing contacts at 2.71–2.87 Å. Transfer that approach after the 899 and related end tests. Its performance on the 3T18 ends remains open. The crossover measurements and exact models are indexed in `NASolve:branch-artifacts/birch/2026-12-09-ordinary-donor-x/README.md`. The end-repair control is in `ScienceCheckouts:Linden/2026-12-09-899-restored-nicks/index.html`.
+
+#### Comparing measured templates
+
+1. **Choose donors from the drawing.** Pair each solved entry with its drawing, physical 5′→3′ strands, crossover partners, true nicks and the crystal images needed to reconstruct the molecule. Compare the order and direction of crossings along corresponding arms, the base-pair counts between them, then the lengths out to the sticky ends. Preserve alternate arm assignments when the drawing permits them. Record handedness when known and allow a locally compatible duplex to contribute even if the whole donor differs. Sequence identity can wait during retrieval. Sugar chemistry, missing residues, lattice packing and sequence-dependent bending affect how much measured shape will transfer. Keep a small set of geometrically distinct donors and show the reasons for their ranking. [Drawing-campaign controls](#asymmetric-drawing-campaign-and-fana-controls)
+
+2. **Compare shapes from the same parent.** Keep the drawing-built duplex as a control. Thread the target sequences onto the mapped sites and rebuild changed bases. From each chosen measured parent, compare a long duplex, a crossover X and a long duplex bearing short wings. A 24-bp duplex with two 4-bp wings is one proposed test where the drawing supports it. The wings might distinguish helix roll or polarity while preserving the long duplex signal. Errors in their angle could instead worsen placement. Count each included atom once and keep the same whole-target scattering composition. Try the intact triangle when its arm assignments and junction geometry can be carried through to the target. A Pine cut changes the search boundary. Moving a physical crossover also changes pairing partners. In the measured 3T18 construction, a donor short-strand site became centre-strand G30 in the target. Use Birch’s existing strand trace and Coot base reconstruction for a supported one-base change, and account explicitly for any missing or extra paired sites. Preserve the target’s true ends throughout. [Resequence a moved crossover](pre-mr-models.md#resequence-a-moved-crossover)
+
+3. **Let the target crystal test the placement.** Remove the donor’s crystal pose. Search in the target cell or, for a coherent whole molecule, determine its orientation and position using target symmetry and working diffraction, then trim to one scattering ASU in place. Freeze the donor list, cuts, search budget and progression criteria before scoring. Compare written ranks by work fit, unique physical coverage and packing. Assess support for an omitted wing or neighbouring arm using the same omission and map treatment. Freeze a shortlist on working data. Give those models matched restrained refinement and compare them on the same original Free R set. Record junction geometry and sticky-end agreement separately. Several close junctions can merit refinement at 6.31 Å. Restraints can restore good bond lengths in different registers, so retain a tie when paired test residuals, partner geometry and map evidence cannot distinguish them. [Fixed-coordinate model phases](pre-mr-models.md#phase-a-triangle-that-is-already-placed) · [Matched register checks](pre-mr-models.md#resequence-a-moved-crossover)
+
+**Transfer and distribution.** First test whether a frozen ranking retrieves a useful neighbour on another target, withholding its coordinates and all models derived from them until retrospective assessment. Compare against the drawing-only route at the same total search budget. Record failures and ties as well as successes. A subsequent family-withheld test measures how the method behaves without a close relative. F234 is a possible asymmetric challenge with two-, three- and four-turn edges in P1 at 7.24 Å. Judge any proposed change against its drawing and original diffraction. If no placement survives, record unresolved MR and consider independent phasing, including anomalous data from a suitable heavy-atom derivative. A distributable starting library could pair public, redistribution-cleared structures with reviewed design descriptions and citations. Private structures and drawings remain local. [F234 deposition](https://www.rcsb.org/structure/7U41)
+
+A fixed-orientation test of every written placement measured how far one shared translation can bring all six crossover partners together. For the straight 3T13 rank 4, two slides of 3.46 and 2.24 Å put both symmetry-unique O3′–P distances at 1.61 Å. The fixed-scale working amplitude residual worsened from 0.4486 to 0.4908 and 0.4794 on the same 1,012 working reflections. The number of intramolecular contacts below 2.2 Å rose from 15 to 51 and 42, and every crossover phosphorus remained outside its four oxygens. This gives a direct reason to test local backbone repair with the supported arm held. The 84 original test indices stayed withheld. See the local Rowan checkout `2026-12-09_placed-duplex-translations/3t13` for both rotatable junctions and the study of all 34 placements.
+
+#### Curate variants under each parent design
+
+**Available in the local collection.** The original 18 drawings sit alongside 28 augmented records, 67 junction-shift designs, 26 blunt-end designs and 10 MegaAsym records. Use the symmetric and asymmetric tabs to distinguish molecular designs. The 2T8 parent keeps the base 8DAG and the distinct 4/7 Mg and Ca crystal forms 9NPV and 9OSM. In the augmented study, 7U43 and 7U45 are the measured hybrids H334 and H344. The linker-only attempts and the two unsuccessful H234 hybrid preparations have their own records. Base 2T5 (8SZ5) and 3T15 (8SJP) are open in the crystal and can still supply duplex fragments. [Augmented architectures](https://doi.org/10.1002/adma.202206876) · [Topology-based lattice engineering](https://doi.org/10.26434/chemrxiv-2025-r17k1/v2) · [Local Birch Design Library](pre-mr-models.md#look-up-a-local-triangle-template)
+
+**Next curation pass.** Trace each newly proposed donor through its full paper strand register, ends, physical crossovers, and common crystal images. Attach further variants to their parent, distinguish aliases from independent crystal forms, and record which parts each preparation can donate. For an asymmetric model this includes the assignment of all three arms. Keep closure specific to the accession. A retrospective structure can reveal a useful duplex even when the full triangle remains unresolved. Freeze the transfer test with the target and all target-derived models excluded before searching.
+
+### Design-first triangle search bodies and the locked 3T17 control
+
+When a long duplex has credible support and its crossing appears displaced, compare a spatial move with a literal change of crossover register. The latter now has an experimental-strand trace, Coot reconstruction and local coordinate checks. In 3T18, held duplexes place different bases opposite one another after a one-step shift. The later stitch can reconnect in periodic geometry and enter ordinary refinement, while the earlier trial reverses named phosphate oxygens. Retain competing sequence-compatible models on another dataset when its working density supports them. Compare matched returns on the original Free R membership and inspect sugar attachments, base contacts and phosphate order before selecting a register. [Trace the strands and resequence them](pre-mr-models.md#resequence-a-moved-crossover).
+
+The 3T18 development control now exercises three alternatives through Birch. Compare straight and explicitly pre-bent drawing slices at every written MR rank, calculate work-only model phases at an independently oriented ASU, or pass a placed molecule and a local bridge into matched ordinary refinement. Use the same work observations and scattering composition to compare searches. Keep the original Free R assignments for refinement. Rank placements using the measured diffraction and assess physical strand continuity, phosphate geometry and packing separately. A junction-centred cut or shorter duplex can also supply a complementary placement when the labelled overlap agrees and adds new physical sites in one crystal frame. For disjoint bodies compare the actual joint-placement register, packing and coverage. Use the native search-stage record to identify duplicated placements when Phaser permutes the submitted order. These outcomes are dataset-specific. A general work-map-guided bend or fragment-assembly policy still needs a control with independently located arm directions, followed by a second design and matched recovery. [Search and bridge controls](pre-mr-models.md#try-a-bend-before-searching)
+
+**End-to-end benchmark from the paper drawing and mutation card to a refined locked triangle.** NAPrep reads the Figure 1 design and the verified experimental strands. PreMR starts with ideal duplex fragments built from sequence alone. Use the drawn pairing and junctions to choose search fragments, place them by molecular replacement, and use Pine's slicing or assembly where needed. Cedar supplies the locked-residue chemistry during construction and refinement. The final model must account for the intended strands, crossovers and physical ends, support the placement on the target diffraction data, and retain the requested locked sugars, base pairs, stacks and phosphate geometry through ordinary Phenix refinement. Assess local maps, geometry and the original Free R set together. Reserve the solved target coordinates for the final comparison. Start with 3LNA, then repeat with 5LNA. The historical Cedar work repaired already placed 3LNA and 5LNA coordinates through OneDep. Their original deposition files already contain ACL/A1C3T and ATL. No end-to-end search from unmodified 3T17 was demonstrated in that work. [Historical repair evidence](pdb-deposition.md#what-the-locked-dna-depositions-established).
+
+**First completed stages.** The published drawing and target polymer declarations gave 186 physical sites, 87 Watson–Crick pairs and six covalent crossings between arms. Coot built the canonical duplexes. Before consulting the historical target coordinates, Birch searched one 62-site arm and measured all six crossings through one finite threefold generator. None of the three written ideal-arm ranks connected the strands. A separate trial could bring all six distances near a phosphodiester bond length while introducing severe inter-arm clashes. The historical structure independently supports the drawn topology. The private checkout keeps the coordinate-free searches, subsequent known-shape controls and original Free R indices distinct. [Current commands and limitations](pre-mr-models.md#follow-the-strands-across-three-crystal-images).
+
+1. NAPrep exports the whole physical design and records the optional triangle mode. Verify the target oligos, real ends, interfaces and modification card. Figure 1 gives the design vocabulary. The archived supplement’s sequence table on page 3 lists the parent 14-, 31- and 51-nt oligos. In 8SJR, C and A followed by D match the two shorter oligos exactly. The 51-mer matches three copies of B at three equally good starts 17 nucleotides apart. The canonical sequences of the original locked targets differ from the parent at 3 sites on the 14-mer, 11 on the 31-mer and 8 per centre repeat even at the best corresponding phase. Use the experimental oligos and the modification card to build these targets. For a coordinate-free replay, the original polymer sequence declarations already identify the locked sites on the 31-mer. Their physical numbering is 4, 19 and 29 for 3LNA, with sites 14 and 22 added in 5LNA. Site 4 is ACL/A1C3T and the others are ATL. This assignment was extracted without reading atom positions. The local checkout at `ScienceCheckouts:Rowan/2026-12-03-ranked-refinement/locked-strand-intent.json` records the original chain addresses and source hashes. An independently supplied order provides a separate design-input control. The easier coordinate-start test belongs to [Cedar Q11](https://github.com/vecchioni-lab/NASolve/blob/cedar/docs/cif-doctor-completion-queue.md#mutate-the-measured-3t17-parent-to-locked-dna). Only that test takes 8SJR coordinates as input. Compare the target’s canonical bases as well as its locked sites. [Engineering tertiary chirality](https://doi.org/10.1073/pnas.2321992121) · [8SJR](https://www.rcsb.org/structure/8SJR).
+2. Infer repeated regions from the design **before** supplying a crystal setting. Preserve the full strand graph. Apply Pine's reviewed cut to a distinct search PDB, binding every retained position and continuation to the parent and each intended copy. A representation boundary carries its internal phosphate chemistry. Re-expand the slice to verify site ownership, strand identity, crossover geometry and the mutation register. Reuse Pine and Willow’s planned blind [8D93/3GBI cut benchmark](construct-registration.md#blind-topology-surgery-validation) and [8D93](https://www.rcsb.org/structure/8D93) to test a sequence-symmetric centre with one physical nick whose crystal image can be unresolved. Retain all equivalent labels. A deliberately distinguished strand or modification supplies the negative control. The drawing can list three unique oligos with copy counts or seven physical strands. Explicitly expand the former before evaluating the current seven-strand handoff. Keep the identity of each physical copy. Willow B01 assessed real 8D93 phosphate geometry with native Phenix, B02 covered MR preflight, and B04 retains the blind recut and its same-crystal scattering check. [Willow benchmark register](https://github.com/vecchioni-lab/NASolve/blob/c0cfe1b288e0fda963573de1ee8e677451199ffc/docs/topostitch-roadmap.md#benchmark-register).
+3. Vary the assumed lattice for the same drawing. The proposed repeat and mapping must stay identical. The diffraction setting governs placements, crystal mates and scattering per asymmetric unit. In 8SJR the 62 modelled sites generate a 186-site triangle under three deposited assembly operations. 9Y3B has two blunt interfaces and one sticky interface in C222₁. Its seven-strand deposited assembly uses the identity operator. Check its own drawing before treating search cores as interchangeable; preserve each interface and place as many independent bodies as the experiment requires. [9Y3B](https://www.rcsb.org/structure/9Y3B).
+4. Carry the modification card by physical site to the chosen representation. Include separate Coot construction and Cedar/NARestraints/ReadySet checks for each locked cage, glycosidic attachment, base pair/stack and both flanking phosphodiesters. Compare a canonical-body-then-mutate control with the modified starting body when supported. Inspect both sides of each symmetry cut, including OP1/OP2 and the absence of OP3 on continuous phosphodiesters.
+5. Search work reflections from each original experiment, preserve every Free R assignment and compare viable orientations with matched refinement. Keep the deposited LNA coordinates out of construction, selection and restraint tuning. At the end, compare them in one consistent crystal frame and assess each locked site, phosphate junction and the held-out fit. Score construction, placement and survival after refinement separately. The representative and paired-core searches and the whole-arm crossover measurements are implemented. In a separate local construction test, the explicitly rebuilt canonical molecule retained all six crossovers through a geometry-only Phenix cycle. The whole canonical molecule also retained all six crossovers in a local working-data diffraction cycle with the true strand ends. Comparing the returned models in the original R3 setting favoured the duplex orientation previously selected on working data. Birch has now carried all nine specified locks through a local geometry and working-diffraction cycle, checked both flanking links at each site and scored frozen coordinates on the original test set. The predicted-arm route separately distinguishes a strong but disconnected placement from a drawing-consistent one. Transfer to 5LNA has now been observed using the registered canonical prediction arm, the fifteen-lock mutation card and the second crystal’s original work and Free R flags. The six initially compressed or extended crossover bonds survived repair and one diffraction macrocycle. The refined candidate agrees with the observed 9ZS1 sugar trace to 1.20 Å. A separate 5LNA model built from the drawing and ideal duplexes retained all 179 phosphodiesters and fifteen locks after one diffraction cycle. Its sugar trace remained 5.16 Å from 9ZS1 in one rigid fit. Independent arm fits point to a whole-duplex rotation and would open all six crossovers. A coupled construction using the 5LNA working data to choose the arm rotation kept all six crossing bonds and improved the retrospective whole-molecule sugar fit to 3.52 Å. Its working diffraction residual changed little and 24 intended pair contacts remained longer than 3.6 Å. Ordinary AutoMR subsequently placed a balanced drawing-built crossover slice on the 5LNA working data. A more distant cut from the locks missed the crystal placement. Two explicit symmetry phosphodiesters remained active through three further ordinary canonical cycles. The next comparison asks whether the five actual locks retain their chemistry and gain local density through the same receiving path. Keep the original Free R flags and inspect both pair contacts and junctions. [Search and native refinement evidence](pre-mr-models.md#use-a-duplex-or-a-protected-crossover-slice-in-ordinary-automr). The chosen finite orbit can now be exported as explicitly numbered physical strands. The mmCIF keeps the measured coordinates and the report records the crossover gaps and removal of any extra phosphate at a physical 5′ hydroxyl. [Physical repeat export](pre-mr-models.md#inspect-one-placed-repeat-as-a-physical-molecule). More distant goals include recovering off-site 3LNA pairs and integrating joint placement into ordinary refinement. [5LNA comparison](pre-mr-models.md#can-the-registered-arm-transfer-to-the-independent-5lna-crystal). [Canonical diffraction controls](pre-mr-models.md#can-a-drawing-built-triangle-fit-the-working-diffraction-data) · [Locked model and Free R evidence](pre-mr-models.md#refining-the-drawing-built-locked-3t17-model).
+
+**5LNA diffraction checkpoint, 4 December.** A drawing-derived crossover slice places in ordinary AutoMR. An installed run carried its two registered image bonds through an ordinary canonical refinement. A separately checked mixed mmCIF kept the five target locks per repeat through three diffraction cycles. For ordinary mixed-coordinate intake, use the 1,275-atom coordinate block, both ordered restraint dictionaries and the same experimentally flagged observations. Check the 62 target-site identities, including A1C3T in full, before and after native preparation. Require independent readback of the five cage-bearing residues, both actual symmetry bond forces and neighbouring contacts. Keep a dictionary-only file as the negative import control. Once this succeeds, run the matched three-cycle comparison and inspect the remaining local contacts and maps. The held reference is an assessment input. [Matched models, omit density and limitations](pre-mr-models.md#what-reaches-ordinary-refinement-and-how-well-do-the-locks-fit)
+
+### Asymmetric drawing campaign and FANA controls
+
+**Queue agreed 4 December 2026.** Finish the current locked-triangle handoff first. The following three experiments have different inputs and completion criteria. Record each in the lab experiment index by source drawing or crystal, physical card, model parent, exact program revision, settings, outcome and next unresolved question. Keep a failed attempt and its unmodified parent retrievable.
+
+1. **Mixed FANA/DNA structures for the paper.** Inventory every nearly solved structure with its own placed model, measured reflections, original Free R assignments and refinement dictionaries. Mark each FANA sugar and each DNA metal pair on the actual strands. Start the repair in checked PostMR/Cedar. Verify fluorine attachment and sugar hand, incoming and outgoing phosphodiesters, neighbouring pair planes, stacking, close contacts and local density against the original. Alder owns the declared coordination model and donor geometry when present. Pine owns image placement and the protection of the metal-bearing duplex. Use the starting coordinate model and coordination geometry as a control and record justified changes. Deliver before/after coordinates, maps and fit per crystal. The paper can use this route independently of the drawing benchmark. [Cedar FANA queue](cif-doctor-completion-queue.md#experimental-fanadna-crystals)
+2. **Design-first searches and the unsolved all-FANA dataset.** After a mixed crystal has a checked result, withhold that result and build siblings from its drawing, explicit FANA mutation card and any independently documented metal/donor assignment. Compare an intact canonical search body with one carrying supported shape-changing chemistry. Include a safe junction slice only where its physical flanks and paired neighbours permit it. Preserve which atoms, including a metal, actually contributed to each search. The all-FANA crystal is a separate blind test. Use its own sequence, sugar configuration, termini, diffraction data and Free R flags. A measured relevant duplex or a chemically qualified FANA duplex can seed the search. A single fluorinated substitution on a DNA host does not establish the geometry of an all-FANA helix. If the chemistry-aware model fails, reuse the frozen canonical body, restore the target chemistry after placement and run matched downstream recovery. Keep every result, including a partial placement or an unsolved crystal.
+3. **Asymmetric 2026 drawing campaign, initially without diffraction.** NAPrep reads the private deck once and exports one register or a specific review reason for every motif. Use an independently checked subset spanning the 7U3O a2T7 reference geometry, several interjunction spacings, a nick/register variant and at least one ambiguous or incompatible control, where present. Hold the subset and its expected outcomes fixed before running the program. Birch enumerates compatible templates, including previously qualified library models and 7U3O where the geometry fits. Compare strand routing, handedness, arm correspondence, direction and ordered interjunction spacings first. Rank otherwise compatible bodies by differences in outer arm and overhang lengths, geometry at the crossovers and any supported bend or twist. Keep ties visible and record the geometric reasons for ranking. An identical sequence or an unordered list of three arm lengths cannot establish that the strands cross in the same places. Apply base substitutions after registration with the existing sequence-editing owner. Route unsupported terminal extension, a mismatched junction or uncertain topology to the parts builder or to review.
+
+   Run the subset from a clean installation using only the deck, declared chemistry, documented overrides and the pinned template library. Verify strand counts/directions, nick and ends, pair register, crossover inventory, atom coverage, lengths, angles, stacking, handedness and clashes on the coordinates actually written. Check reuse on a same-spacing sequence variant and rejection of a wrong-spacing or swapped-arm control. Then process the full deck, accounting for every motif as built, reused, ambiguous, unsupported or failed. Preserve per-design reasons, template identity and transformation, and rerun after relocation. Manual coordinate fixes and ad hoc agent judgments go into a review queue. Without diffraction the deliverables are model files, quality reports and campaign coverage. Add a separate placement/refinement outcome only when a design has an independently identified measured crystal.
+
+**Ownership.** NAPrep owns drawing interpretation, physical-strand and pairing provenance, prediction jobs and explicit review. Birch owns model provision and the canonical versus modified search experiment. The ordinary AutoMR data path owns Phaser placement. Cedar and PostMR own supported site construction, restraints and checked recovery. Pine/Willow owns crystal images, protected cuts and covalent continuation. Alder owns the metal-site hypothesis and its coordination checks. [Choosing PreMR or PostMR](pre-mr-models.md#choose-the-search-model-and-the-chemistry-stage)
+
+### A double-crossover search model from a drawing
+
+Planned after the triangle checkpoint. Offer DX and double-crossover-like (DXL) as explicit motif choices at the NAPrep-to-PreMR handoff. The first control is the asymmetric DXL in Figure 1a,d of *Chiroptical Imaging of Enantiomeric DNA Crystals* (page 3). Each of its two 16-nt strands contributes to two six-base-pair duplex segments and has two-nucleotide sticky ends. The panels specify the strand directions and the L- and D-DNA forms. [Published drawing](https://doi.org/10.1002/adom.71863).
+
+Trace each continuous strand through the drawing. Build the paired segments with the specified sugar hand, place them together at the drawn crossovers and preserve the real termini and sticky ends. Check both crossover phosphodiesters, base pairs, stacking and handedness before searching. Test placement on the matching diffraction data with the original Free R set held out, then compare to the solved model. A conventional DX drawing needs its own routing control. The published DXL figure can serve as a reference by link.
 
 ### Planned coordinate mmCIF and trusted-model input
 
@@ -630,6 +931,73 @@ solved C ----/
 A successful upstream artifact may be shared only when scientifically compatible. Immutable run/checkpoint lineage remains mandatory.
 
 ## NAPrep handoff and collection hierarchy
+
+### Pilot readiness audit — 1 December 2026
+
+**Recommendation:** start a small, varied pilot on published main
+`bbe2cc60b2ba37ff136a155fa3aa27879f85058d`. No Pine/Willow integration is a
+prerequisite. Pine has no commits ahead of that main. Willow's deformation and
+ASU-cut work remains experimental; its offline density inspector is a possible
+later inspection-only extraction, not an import or automated-repair requirement.
+This is a source/history audit, not a new campaign, native-capacity test or merge.
+
+Published main already freezes prepared nonstandard PDB models and explicit
+chain-labelled targets in schema-2 campaigns, runs one selected candidate per
+dataset sequentially, and resumes verified checkpoints while isolating blockers.
+Existing nonstandard/mixed-route tests exercise frozen inputs and relocation with
+simulated external tools. They do not establish 200-dataset native throughput.
+
+Before preparing the full collection, check one actual NAPrep export against
+these executable boundaries:
+
+- Use real direct-child dataset directories. Each currently needs a reflection
+  MTZ, matching `Data_1*.cif` and literal `summary.html`. A STARANISO PDF alone
+  is not accepted. Nested processing groups and parent-model inheritance are
+  planned; inputs escaping their dataset anchor through symlinks are refused.
+- Explicitly choose one dataset-contained PDB, set `mode = nonstandard` for a
+  non-W construct, and supply the independent design target through `[sequences]`
+  or a chain-labelled FASTA/text file. Coordinate mmCIF and sequence-free trust
+  mode remain planned. Preserve original AlphaFold output, conversion mapping,
+  provider/version and confidence provenance upstream; no automatic confidence/
+  B-field treatment was found in the reviewed runtime.
+- Review chain IDs, full target coverage, lengths, chemistry and termini. Current
+  preflight checks supplied chain targets against the model; `DISCOVERED` is not
+  proof of complete construct coverage or a solved structure. Chain splitting,
+  unusual cuts and multiplicity must not be silently inferred.
+- Nonstandard mode bypasses the W-specific H3/R3/P1 assessment. Phaser defaults
+  to **one copy of the supplied ensemble** and model RMSD 1 Å. This is not
+  general space-group/copy-count inference. Review the intended search unit and
+  symmetry for each unusual case before execution.
+- The published sticky-end inspector compares declared ends and crystal images
+  without moving atoms. Model-bound end/registration declarations are required;
+  neither automatic stitching nor operational Scout registration follows from
+  importing a design. Keep those difficult cases as explicit review outcomes.
+
+Sources at the audited main revision:
+[discovery/model/sequence input](https://github.com/vecchioni-lab/NASolve/blob/bbe2cc60b2ba37ff136a155fa3aa27879f85058d/src/nasolve/automr_input.py),
+[campaign freezing](https://github.com/vecchioni-lab/NASolve/blob/bbe2cc60b2ba37ff136a155fa3aa27879f85058d/src/nasolve/campaigns.py),
+[preflight](https://github.com/vecchioni-lab/NASolve/blob/bbe2cc60b2ba37ff136a155fa3aa27879f85058d/src/nasolve/automr.py),
+[Phaser copy policy](https://github.com/vecchioni-lab/NASolve/blob/bbe2cc60b2ba37ff136a155fa3aa27879f85058d/src/nasolve/phaser.py),
+[inspector](https://github.com/vecchioni-lab/NASolve/blob/bbe2cc60b2ba37ff136a155fa3aa27879f85058d/src/nasolve/topostitch_inspect.py),
+and [simulated campaign controls](https://github.com/vecchioni-lab/NASolve/blob/bbe2cc60b2ba37ff136a155fa3aa27879f85058d/tests/test_campaign_pipeline.py).
+
+**Prior work, not a ready merge:** Ginkgo commit
+[`f3cfa902`](https://github.com/vecchioni-lab/NASolve/commit/f3cfa902f51fff28b11a5c2274ed414a47c5cc17)
+already makes CIF/summary optional and reads symmetry/wavelength from MTZ headers.
+It is absent from main/Pine/Willow. Its recorded validation used simulated Phenix
+and reported 589 tests with four pre-existing failures. If companion metadata
+blocks the pilot, review/rebase this existing work against current frozen-input,
+report and AutoSol consumers; do not reimplement it or assume it is qualified now.
+
+No actual NAPrep repository/export was available in this audit. The stable optional
+handoff below remains planned. Request one representative export, preserve
+`design → sample → collection → processing` identities and original observations/
+Free-R, and translate explicitly to the supported dataset inputs. Do not treat
+arbitrary NAPrep JSON as a NASolve manifest. A few pilot members should cover a
+known W control, an AlphaFold/nonstandard model, unusual symmetry and an end/cut
+review case. Inventory the full collection separately; measure pilot storage,
+runtime and inspection burden before launching the remaining datasets.
+
 
 NAPrep is a separate upstream design/data-management package, analogous in
 separation to NARestraints. It may reconcile laboratory experiment-facing

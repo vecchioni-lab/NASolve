@@ -16,10 +16,11 @@ THIOXO_POLICY_ID = "cif-source-declared-neutral-6-thioxo-purine-aromatic-v1"
 
 FIVE_RING_POLICY_ID = "cif-source-declared-neutral-five-membered-cn-aromatic-v1"
 CYCLE_LOCAL_POLICY_ID = "cif-source-declared-cycle-local-neutral-cn-aromatic-v1"
+THIOPHENE_POLICY_ID = "cif-source-declared-neutral-thiophene-aromatic-v1"
 
 
 def validate_policy(policy):
-    if policy not in (None, EXACT_POLICY_ID, POLICY_ID, OXO_POLICY_ID, THIOXO_POLICY_ID, FIVE_RING_POLICY_ID, CYCLE_LOCAL_POLICY_ID):
+    if policy not in (None, EXACT_POLICY_ID, POLICY_ID, OXO_POLICY_ID, THIOXO_POLICY_ID, FIVE_RING_POLICY_ID, CYCLE_LOCAL_POLICY_ID, THIOPHENE_POLICY_ID):
         raise ValueError("Unsupported bond representation policy: " + repr(policy))
 
 
@@ -172,9 +173,9 @@ def assess_bond_representation(source, generated, legacy, policy):
         return dict(legacy, policy_id=policy, equivalent_rings=[], equivalent_fused_systems=[],
                     unresolved_bonds=[list(edge) for edge in sorted(unresolved)],
                     status="EXACT" if legacy["status"] == "EXACT" else "UNSUPPORTED_DIFFERENCE")
-    if policy in (FIVE_RING_POLICY_ID, CYCLE_LOCAL_POLICY_ID):
+    if policy in (FIVE_RING_POLICY_ID, CYCLE_LOCAL_POLICY_ID, THIOPHENE_POLICY_ID):
         from .cif_five_ring_representation import five_ring_bond_representation
-        result = five_ring_bond_representation(source, generated, legacy)
+        result = five_ring_bond_representation(source, generated, legacy, sulfur=policy == THIOPHENE_POLICY_ID)
         result['policy_id'] = policy
         return result
     if policy in (OXO_POLICY_ID, THIOXO_POLICY_ID):

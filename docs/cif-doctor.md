@@ -51,6 +51,25 @@ every row, printed sigma, weight, bond slack, site coverage and file hashes.
 The ranking uses the unadjusted difference from the target. A zero weight or
 positive slack can reduce the force a discrepancy actually produces.
 
+When two refinements fit the diffraction comparably, read their local geometry
+beside Rwork and Rfree. Compare covalent angles, modified-sugar stereochemistry,
+base-pair contacts and the intended crystal links. Keep the atom labels, target,
+reference width and number of terms examined with each count. A base-pair angle
+and a covalent sugar angle have different chemical meanings even at the same
+number of restraint widths. The all-site residue command covers within-residue
+terms. For a registered crystal junction use its declared partner and image.
+The printed proxy can describe a distant asymmetric-unit copy of the same atom.
+The [locked-DNA control](cif-doctor-completion-queue.md#mutate-the-measured-3t17-parent-to-locked-dna)
+used these measurements alongside the existing independent standard-DNA ranges.
+
+In 5LNA the A6 thymine O4–F28 adenine N6 distance edit excluded three
+short-range interactions. Restoring those interactions in isolation opened
+the contact. Phenix's native hydrogen bond excluded the same three. In
+matched three-cycle refinements, changing only the two A:T distance widths
+opened O4–N6 from 2.018 to 2.295 Å. The native distance and angle definitions
+together gave 2.405 Å. [Neighbour-list control](cif-doctor-completion-queue.md#why-a6-and-f28-came-together-in-5lna).
+[Matched hydrogen-bond, angle and plane controls](cif-doctor-completion-queue.md#native-hydrogen-bonds-angles-and-planes-in-5lna).
+
 To see which dimensions moved toward or away from their targets, supply the
 starting PDB and its own matching GEO, or two explicit checkpoints from one run.
 
@@ -538,6 +557,16 @@ seven orientation terms. One native worker applies all requested forces
 together. Preflight and refinement independently verify the applied terms,
 the four bonded-neighbour exclusions per link, and the work/free identities.
 Read the new checkpoint's coordinates and maps before selecting it.
+
+Phenix 2.2.1-6174 can store one O3′–P bond as a single full contribution or as two
+reciprocal contributions across the same crystal image. In the second form each
+record supplies half the energy and the force at its first atom. NASolve checks
+both directions, operators, source weights, ideal lengths and exclusions. An
+incomplete pair, a duplicate direction or an additional image fails the check.
+On a canonical 62-nucleotide triangle slice, both forms occurred in the same
+refinement. Isolating each bond reproduced its energy and the six Cartesian
+derivatives at the two endpoints. New single and grouped rounds use workers
+V13 and V14. Saved V10–V12 rounds are read against their original worker bytes.
 
 For a later child on the same branch, `--native-receipt` by itself carries
 the complete stored set forward. To change which bonds are present, start
@@ -6763,6 +6792,19 @@ installed the force. Exit 0 means the requested comparison matched. Exit 2
 means it needs review. Exit 1 means an input could not be used.
 
 ### Source attachment topology and ports (C106)
+
+`nasolve cif-doctor profile SOURCE.cif --code CODE --workbook Ligands.xlsx --carbon-bridges`
+examines a sugar whose ring C2′ and C4′ are connected through two additional
+carbon atoms. A terminal carbon branches from the bridge atom closest to C2′.
+Cedar reads the bonds, counts heavy neighbors and uses the workbook to locate
+the base. The output gives the four-atom bridge path, the terminal bond order,
+the declared stereochemistry at the branch, and its terminal hydrogens. The
+URX source declares a single bond, an R centre and three terminal hydrogens.
+The related UVX source declares a double bond and two terminal hydrogens.
+Renaming every atom preserves each result. The original profile policy still
+reopens earlier records. Checked PostMR explains when these bridges need a
+qualified placement. Their bond geometry, pairing and fit to the flanking
+strands must be tested on a particular scaffold. [Mixed-scaffold measurements](cif-doctor-completion-queue.md#q07--one-mixed-scaffold-ordinary-acceptance-run).
 
 Use `--check-at-pair` to inspect a proposed canonical pair to adenine. Cedar
 looks for a neutral six-membered dioxopyrimidine with one ring double bond,
