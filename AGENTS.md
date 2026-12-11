@@ -107,6 +107,13 @@ helper. Keep old caveats and failed evidence; Git retains superseded queue state
 
 ## Required validation
 
+- Before merging to main, verify that a non-agentic scientist can use each
+  affected user-facing feature through the installed CLI and shipped docs,
+  including creating its inputs, inspecting/reopening outputs and understanding
+  refusals. Private runners or remembered setup do not pass this gate. Internal
+  helpers qualify through the public workflow they support. Follow
+  [CLI usability before main](docs/collaboration.md#cli-usability-before-merging-to-main)
+  and record the command-only evidence in the handoff/PR.
 - Add a regression test that fails before the change and passes afterward.
 - During development, run the affected tests and the relevant focused profile
   with `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src`. A focused pass is not a full pass.

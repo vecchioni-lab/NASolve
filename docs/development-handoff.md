@@ -5,6 +5,28 @@ construction; Rowan owns the complete-force receiver and diffraction bridge;
 Hazel independently audits actual written geometry. Scientific models remain
 unselected. Current priorities come from the [audited roadmap](topostitch-roadmap.md).
 
+**Evening release priority (11 December, through 23:00 London):** merge the
+qualified unified NASolve baseline before opening new chemistry or geometry.
+Stable PR #32 merged at `f174027a9637ea9376a624841af8771472ca496c` as the
+new CLI requirement reached the team. Its tested runtime is unchanged. The
+installed, non-agentic user journey is now under explicit audit; no further
+feature merge proceeds until that gate passes. The opt-in v15 worker and new
+prepared-source receiver remain a separately tested integration. Linden
+coordinates the current queue and report; Hazel checks the frozen receiving
+request and map provenance. No new model construction or refinement is active.
+
+Prior work already carries W533 through direct counted Phenix refinement. The
+missing product step is truthful external-source admission, not another force
+compiler or MR search. The bounded receiver will bind, reopen and preflight a
+versioned **prepared-source REVIEW** artifact using the existing execution owner;
+it must not impersonate AutoMR/PostMR ancestry or claim ordinary dispatch.
+Its prepare/inspect/preflight commands and input derivation must be documented
+and exercised without private Python glue before it is eligible for main.
+Existing W533 no-fill density includes all 88 original test reflections and is
+for descriptive inspection. Density-guided construction requires a separately
+bound work-only map. The normalization-enabled fixed-coordinate control stays
+queued until the release checkpoint; no PDF is requested tonight.
+
 <a id="read-this-first-current-development-edge"></a>
 <a id="current-development-edge"></a>
 ## Current scientific and product edge
@@ -87,34 +109,39 @@ fixed-glycosidic-axis reach limit remain evidence, not candidates to repeat.
 
 ## Next bounded work and automation
 
-1. **899 numerical conditioning and intake:** reuse the existing Phenix scale
+1. **Unified release and receiving:** complete the merged PR #32 CLI usability
+   audit against the [standing main gate](collaboration.md#cli-usability-before-merging-to-main)
+   and fix any missing documented input/command path. On the qualified v15
+   baseline, add the separate prepared-source REVIEW bind/reopen/preflight slice,
+   preserving external origin, full forces and original observations; test the
+   combined tree before integration. Existing AutoMR/PostMR and counted ancestry
+   stay unchanged. Ordinary registry dispatch is a later explicit gate.
+2. **899 conditioning after that checkpoint:** reuse the existing Phenix scale
    owner for one work-only normalization-enabled fixed-XYZ/B/Q control against
    W537's answered normalization-disabled result. Preserve original units and
    freeze predictions before test reveal; do not retry saturated fits on Free.
-   Retain the covalently repaired W533 P6₅ reference unselected. Current checkpoint/import commands require genuine
-   AutoMR/PostMR ancestry; add a prepared-model REVIEW root preserving its actual
-   external origin, full forces and original observations. Qualify a separately
+   Retain the covalently repaired W533 P6₅ reference unselected. Qualify a separately
    named fixed-XYZ group-B/overall-scale phase before weight searches. Current
    counted qualification is fixed-weight XYZ only; individual ADPs remain
    unsupported by the sparse independent observations. Preserve prior test exposure.
-2. **Processing sensitivity:** authenticate a second measured table from the
+3. **Processing sensitivity:** authenticate a second measured table from the
    same sweep before a fixed-pose/common-index comparison. The retained summary
    alone is insufficient; keep the five strong l=3 families and original flags.
    Raw spot/overlap tests await the New York archive (RJS-004, slot 9, dataset 3).
    No extra hand search or reflection deletion follows from the current result.
-3. **899 remaining interfaces:** installed W529 prepares 2↔3 and preserves 1↔6.
+4. **899 remaining interfaces:** installed W529 prepares 2↔3 and preserves 1↔6.
    W535 remains CAP_REFUSAL (B1 O5′ 5.231 Å versus 3.58 Å), with four held
    template glycosidic bonds outside native targets but inside broader NA-Val
    intervals. Reuse the existing membership classifier and add complete native
    covalent residual coverage before a new scope; that gate is not implemented.
    Then consider coupled source/work-defined motion with intact rings, pair/stack
    context and periodic packing. The 4↔5 interface stays separate.
-4. **Transfer and review:** 3T18 still needs a legitimate physical-P1 / coherent-P6₃
+5. **Transfer and review:** 3T18 still needs a legitimate physical-P1 / coherent-P6₃
    ordinary representation; its intact-nucleoside proposal remains unselected.
    Reuse 889, 899, 2T7→7R96, 2T3, 3T16 unbent and base-2T8/8DAG bend controls.
    Leave 9Y3B until the sticky mechanisms are assessed. Check prior source/consumer
    evidence before new runs; no second construction or symmetry engine is needed.
-5. **X11-12 matched P6₁/P6₅ trial complete — neither solved:** Hazel’s
+6. **X11-12 matched P6₁/P6₅ trial complete — neither solved:** Hazel’s
    separately requested P6₅ rank-two continuation uses the same three-cycle
    XYZ/individual-ADP settings. P6₁ ends at .2692/.5670; P6₅ at .2766/.4920.
    Both retain 1,279 work/48 original test rows after the same five measured
@@ -131,8 +158,11 @@ fixed-glycosidic-axis reach limit remain evidence, not candidates to repeat.
    Four-result mode disables two existing pruning steps; a later declared
    ordinary-pruning comparison is the next computational test, not a repeat
    of a demonstrated geometric failure. These 54-pair probes are distinct from
-   the target's 48 pairs plus 12 unpaired nucleotides. All science is parked at
-   Simon's request; no follow-up is running. The maintained state is
+   the target's 48 pairs plus 12 unpaired nucleotides. X11 follow-ups remain queued
+   while the unified release proceeds. The additional whole-Birch-to-two-duplex
+   proposal requires two authenticated placements from one coherent solution and
+   one whole proper fit, with no independent arm fitting or Free tuning. No X11
+   follow-up is running. The maintained state is
    `NASolve:branch-artifacts/Alder/geotest-queue.json`.
 
 ## Software and retained scientific evidence

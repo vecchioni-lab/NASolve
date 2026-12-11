@@ -8,6 +8,19 @@ repository history.
 
 ## [Unreleased]
 
+- Establish non-agentic CLI usability as a standing main-merge gate in agent
+  instructions, collaboration policy and the PR checklist. Require a documented
+  input-to-result command path, inspection/reopening and actionable refusals;
+  distinguish private research glue from supported product behavior. No runtime,
+  artifact-schema or scientific model change.
+
+- Prioritize the qualified unified-main integration before further chemistry or
+  geometry experiments. Scope the separate prepared-source REVIEW receiver to
+  binding, relocated reopening and zero-cycle preflight; retain genuine prior
+  lineage and distinguish descriptive test-containing maps from future work-only
+  steering. Keep normalization and X11 follow-ups queued. Planning/documentation
+  only; no runtime/schema change or new scientific result.
+
 - Record W539 solved-donor MR, the whole repaired-model carry and four matched
   direct Phenix controls, preserving original 9N evidence, source nick/terminal
   differences and the native scaling limitation. Record W540's archived
