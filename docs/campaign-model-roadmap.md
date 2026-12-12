@@ -277,6 +277,14 @@ clear supported path through the installed components, with optional advanced
 chapters separated. The [standing CLI gate](collaboration.md#cli-usability-before-merging-to-main)
 applies. The first case, results and publication scope are still to be selected.
 
+**Maintenance gate, clarified 12 December 2026:** once released, these walkthroughs
+must stay in step with the README, GitHub landing-page links and documentation.
+Every affected feature merge must update and test their installed commands,
+expected outputs, rendered figures, links and viewer/reopening steps for new and
+returning users. Record the checked release and walkthrough versions under the
+[documentation stability gate](collaboration.md#documentation-and-walkthrough-stability).
+Keep sealed historical results separate from the maintained teaching version.
+
 ### Metal-case shortlist
 
 Hazel checked the local `examples/TestSets/Metals/` inventory and current metal

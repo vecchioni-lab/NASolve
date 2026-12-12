@@ -22,8 +22,8 @@ particular sugar, base or backbone keeps its geometry during refinement is
 reported separately for each supported case. [Chemistry capability table](docs/cif-doctor.md#current-capability-boundary).
 
 The public release commands, their inputs, and which steps change a model are
-indexed in the [current behavior JSON](docs/current-behavior.json). This Willow
-branch also provides the [experimental preview and recut commands](#experimental-topostitch-inspection-and-previews)
+indexed in the [current behavior JSON](docs/current-behavior.json). NASolve
+also provides the [experimental preview and recut commands](#experimental-topostitch-inspection-and-previews)
 described below. The [documentation map](docs/README.md) links methods, evidence
 and the development queue.
 
