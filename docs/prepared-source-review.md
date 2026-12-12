@@ -100,9 +100,11 @@ A new native admission in `refinement_001/` must match the selected native
 terms, compiled image terms, providers and counted scope. The admitted attempt
 runs one all-atom XYZ macrocycle with a 100-iteration ceiling, fixed unit
 weights and fixed B and occupancies. It uses one process and the existing
-counted v15 restraints, with bulk-solvent and overall scaling disabled. Both
-native stages share the `--timeout` budget in seconds. The process owner stops
-its group on timeout and verifies cleanup.
+counted v15 restraints. It sets `main.bulk_solvent_and_scale=False`, so the
+separate bulk-solvent and anisotropic scale optimization is disabled. The
+reported residuals follow Phenix's internal scalar treatment. Both native
+stages share the `--timeout` budget in seconds. The process owner stops its
+group on timeout and verifies cleanup.
 
 `REFINEMENT_WRITTEN_REVIEW` binds the Phenix PDB to the native writer evidence.
 The command checks the ordered atom identities, fixed B/Q, crystal frame and
