@@ -8,6 +8,13 @@ repository history.
 
 ## [Unreleased]
 
+- Add a numbered prepared-source REVIEW refinement after a selected zero-cycle
+  Phenix preflight. A fresh local v15 admission must match the original
+  force policy before one fixed-weight XYZ cycle. Bind the native writer's PDB
+  and the exact measured/exported reflection assignments. Retain successful
+  and refused attempts for offline inspection after relocation. Existing
+  prepared sources, preflights and ordinary checkpoint readers retain their formats.
+
 - Record the qualified unified main release and W542 fixed-model conditioning
   result. Work-only observation normalization reproduces the prior unsaturated
   scale solution; a separately frozen plain Fo−Fc map has explicit Coot loading

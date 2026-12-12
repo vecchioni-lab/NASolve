@@ -1,4 +1,4 @@
-"""Bind an external canonical DNA model for a review-only Phenix preflight."""
+"""Receive and refine an external canonical DNA model for review in Phenix."""
 
 from __future__ import annotations
 
@@ -21,6 +21,7 @@ from .run_context import RUN_ANCHOR, artifact_reference, resolve_artifact_path
 
 KIND = "nasolve.prepared-source-review"
 PREFLIGHT_KIND = "nasolve.prepared-source-review-preflight"
+REFINEMENT_KIND = "nasolve.prepared-source-review-refinement"
 ROOT_RECORD = "prepared-source.json"
 CHECKPOINT = "refine-001"
 IDENTITY_ROTATION = [1, 0, 0, 0, 1, 0, 0, 0, 1]
@@ -81,27 +82,30 @@ def _measure_model(model):
             "five_prime_hydroxyls": [[chain, 1] for chain in strands], "backbone_links": links}
 
 
-def _measure_data(model, original, observations, flags):
+def _reflection_table(path, flags):
     import gemmi
 
-    def read(path):
-        table = gemmi.read_mtz_file(str(path))
-        f, sig = _mean_columns(table, flags.amplitude, flags.sigma)
-        _require(table.column_labels().count(flags.flag_label) == 1, "Expected one original Free R column")
-        indicator = table.column_with_label(flags.flag_label)
-        _require(indicator.type == "I", "Original Free R flags must be integral")
-        rows = {}
-        for index, hkl, (amplitude, sigma) in _measured_rows(table, f, sig):
-            flag = float(indicator.array[index])
-            _require(flag.is_integer() and 0 <= flag < 2**31, f"Invalid Free R flag at {hkl}")
-            rows[hkl] = (amplitude, sigma, int(flag))
-        return table, rows
+    table = gemmi.read_mtz_file(str(path))
+    f, sig = _mean_columns(table, flags.amplitude, flags.sigma)
+    _require(table.column_labels().count(flags.flag_label) == 1, "Expected one original Free R column")
+    indicator = table.column_with_label(flags.flag_label)
+    _require(indicator.type == "I", "Original Free R flags must be integral")
+    rows = {}
+    for index, hkl, (amplitude, sigma) in _measured_rows(table, f, sig):
+        flag = float(indicator.array[index])
+        _require(flag.is_integer() and 0 <= flag < 2**31, f"Invalid Free R flag at {hkl}")
+        rows[hkl] = (amplitude, sigma, int(flag))
+    return table, rows
+
+
+def _measure_data(model, original, observations, flags):
+    import gemmi
 
     def rotations(group):
         return {tuple(value for row in op.rot for value in row) for op in group.operations().sym_ops}
 
-    source, raw = read(original)
-    effective, selected = read(observations)
+    source, raw = _reflection_table(original, flags)
+    effective, selected = _reflection_table(observations, flags)
     placed = gemmi.read_structure(str(model))
     group = gemmi.find_spacegroup_by_name(placed.spacegroup_hm)
     _require(group == effective.spacegroup and placed.cell.is_similar(effective.cell, 1e-4, 0.01),
@@ -280,67 +284,81 @@ def _native_inventory(attempt, admission, chemistry):
             "image_terms": len(prepared["provider_selection"]["additive"])}
 
 
-def _attempt_path(root, number):
-    _require(type(number) is int and number > 0, "Use a positive preflight attempt number")
-    return path_in(root, f"preflight_{number:03d}")
+def _attempt_path(root, number, phase="preflight"):
+    _require(type(number) is int and number > 0, f"Use a positive {phase} attempt number")
+    return path_in(root, f"{phase}_{number:03d}")
 
 
-def inspect(directory, *, attempt_number=None):
-    """Reopen the frozen source and optional native preflight without starting a tool."""
-    root = Path(directory).resolve(strict=True)
-    record, paths, _ = _read(root)
-    if attempt_number is None:
-        return record
+def _native_request(attempt, reference, source, paths):
+    from . import refinement_parallelity as execution
 
+    request = execution.read_execution_request(attempt, reference, checkpoint=CHECKPOINT)
+    expected_inputs = [paths["observations"], paths["model"], *paths["restraints"],
+                       attempt / "AutoRefine/round_001/autorefine.params"]
+    _require(request["parent"] == "prepared-source" and request["policy_id"] == execution.V15_POLICY_ID
+             and request["counted_intent"]["current_recipe_sha256"]
+             == source["evidence"]["current_recipe_sha256"]
+             and [resolve_artifact_path(ref, attempt) for ref in request["inputs"]] == expected_inputs,
+             "The native request does not use the frozen source and ordered restraints")
+    return request
+
+
+def _inspect_preflight(root, source, paths, number):
     from . import refinement_parallelity as execution
     from .refinement_counted import read_admission
 
-    attempt = _attempt_path(root, attempt_number)
+    attempt = _attempt_path(root, number)
     report = read_record(path_in(attempt, "preflight.json"))
     _require(report.get("kind") == PREFLIGHT_KIND and report.get("schema_version") == 1
-             and report.get("attempt") == attempt_number
-             and report.get("source_receipt_sha256") == record["record_sha256"],
+             and report.get("attempt") == number
+             and report.get("source_receipt_sha256") == source["record_sha256"],
              "The native preflight does not belong to this prepared source")
     _file(attempt, report["log"])
     runtime = path_in(attempt, execution._root(CHECKPOINT))
     _require(not (runtime / "refine").exists() and not (runtime / "refinement-launch.json").exists(),
              "A prepared-source preflight must contain zero refinement launches")
     if report["request"] is not None:
-        request = execution.read_execution_request(attempt, report["request"], checkpoint=CHECKPOINT)
-        expected_inputs = [paths["observations"], paths["model"], *paths["restraints"],
-                           attempt / "AutoRefine/round_001/autorefine.params"]
-        _require(request["parent"] == "prepared-source" and request["policy_id"] == execution.V15_POLICY_ID
-                 and request["counted_intent"]["current_recipe_sha256"]
-                 == record["evidence"]["current_recipe_sha256"]
-                 and [resolve_artifact_path(ref, attempt) for ref in request["inputs"]] == expected_inputs,
-                 "The native request does not use the frozen source and ordered restraints")
+        _native_request(attempt, report["request"], source, paths)
+    admission = None
     if report["status"] == "PREFLIGHT_ADMITTED_REVIEW":
         admission = read_admission(attempt, report["request"], report["admission"], checkpoint=CHECKPOINT)
-        _require(report["native_inventory"] == _native_inventory(attempt, admission, record["evidence"]["chemistry"]),
+        _require(report["native_inventory"] == _native_inventory(attempt, admission, source["evidence"]["chemistry"]),
                  "The saved native inventory changed")
     else:
         _require(report["status"] == "PREFLIGHT_REFUSED", "Unsupported prepared-source preflight outcome")
-    return {"prepared_source": record, "preflight": report}
+    return report, admission
 
 
-def preflight(directory, *, phenix_root=None, attempt_number=1, timeout=600):
-    """Run the existing native model-only read exactly once in a fresh attempt."""
+def inspect(directory, *, attempt_number=None, refinement_number=None):
+    """Reopen the frozen source and optional native attempt without starting a tool."""
+    root = Path(directory).resolve(strict=True)
+    source, paths, flags = _read(root)
+    _require(attempt_number is None or refinement_number is None, "Inspect one native attempt at a time")
+    if refinement_number is not None:
+        report = _inspect_refinement(root, source, paths, flags, refinement_number)
+        return {"prepared_source": source, "refinement": report}
+    if attempt_number is not None:
+        report, _ = _inspect_preflight(root, source, paths, attempt_number)
+        return {"prepared_source": source, "preflight": report}
+    return source
+
+
+def _discover_native(phenix_root):
+    from .config import load_config
+    from .phenix_runtime import discover_phenix
+
+    phenix = discover_phenix(load_config(), explicit=phenix_root)
+    _require("phenix.python" in phenix.executables, "Prepared-source review requires phenix.python")
+    return phenix
+
+
+def _prepare_native_attempt(attempt, paths, flags, phenix):
     from . import refinement_parallelity as execution
     from .autorefine import (ReflectionPlan, build_refine_command, reflection_selector_policy,
                              write_recipe_parameters)
-    from .cif_generation import _terminate_owned_group
-    from .config import load_config
-    from .phenix_runtime import discover_phenix
-    from .refinement_counted import COMPACT_CONTROL_PROTOCOL, read_admission, seal_admission
+    from .refinement_counted import COMPACT_CONTROL_PROTOCOL
 
-    _require(math.isfinite(timeout) and timeout > 0, "Use a finite positive preflight timeout")
-    root = Path(directory).resolve(strict=True)
-    record, paths, flags = _read(root)
-    phenix = discover_phenix(load_config(), explicit=phenix_root)
-    _require("phenix.python" in phenix.executables, "This preflight requires phenix.python")
-    attempt = _attempt_path(root, attempt_number)
-    attempt.mkdir()
-    round_dir = attempt / "AutoRefine/round_001"
+    round_dir = path_in(attempt, "AutoRefine/round_001")
     round_dir.mkdir(parents=True)
     parameters = round_dir / "autorefine.params"
     plan = ReflectionPlan((flags.amplitude, flags.sigma), flags.flag_label, flags.test_value,
@@ -355,17 +373,32 @@ def preflight(directory, *, phenix_root=None, attempt_number=1, timeout=600):
     command = build_refine_command(phenix.executables["phenix.refine"], paths["model"],
                                    paths["observations"], paths["restraints"], parameters, plan,
                                    counted_protocol=COMPACT_CONTROL_PROTOCOL)
+    return execution.prepare_execution(
+        attempt, checkpoint=CHECKPOINT, parent="prepared-source",
+        inputs=[paths["observations"], paths["model"], *paths["restraints"], parameters],
+        command=command, python_executable=phenix.executables["phenix.python"], macro_cycles=1,
+        runtime_policy=execution.V15_POLICY_ID,
+        counted_pair_request={"recipe": paths["pair_recipe"], "source_model": paths["pair_model"]})
+
+
+def preflight(directory, *, phenix_root=None, attempt_number=1, timeout=600):
+    """Run the existing native model-only read exactly once in a fresh attempt."""
+    from .cif_generation import _terminate_owned_group
+    from .refinement_counted import read_admission, seal_admission
+
+    _require(math.isfinite(timeout) and timeout > 0, "Use a finite positive preflight timeout")
+    root = Path(directory).resolve(strict=True)
+    record, paths, flags = _read(root)
+    phenix = _discover_native(phenix_root)
+    attempt = _attempt_path(root, attempt_number)
+    attempt.mkdir()
+    round_dir = path_in(attempt, "AutoRefine/round_001")
     log = attempt / "launcher.log"
     request = admission_ref = native_inventory = returncode = error = pid = None
     started = time.monotonic()
     with log.open("xb") as stream:
         try:
-            request, command, _ = execution.prepare_execution(
-                attempt, checkpoint=CHECKPOINT, parent="prepared-source", inputs=[
-                    paths["observations"], paths["model"], *paths["restraints"], parameters],
-                command=command, python_executable=phenix.executables["phenix.python"], macro_cycles=1,
-                runtime_policy=execution.V15_POLICY_ID,
-                counted_pair_request={"recipe": paths["pair_recipe"], "source_model": paths["pair_model"]})
+            request, command, _ = _prepare_native_attempt(attempt, paths, flags, phenix)
             process = subprocess.Popen(command, cwd=round_dir, env=phenix.environment, stdout=stream,
                                        stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
                                        start_new_session=sys.platform != "win32")
@@ -392,6 +425,171 @@ def preflight(directory, *, phenix_root=None, attempt_number=1, timeout=600):
     return inspect(root, attempt_number=attempt_number)
 
 
+def _reference_preflight(root, source, paths, number):
+    report, admission = _inspect_preflight(root, source, paths, number)
+    _require(report["status"] == "PREFLIGHT_ADMITTED_REVIEW",
+             "Select an admitted zero-cycle preflight before starting refinement")
+    receipt = _reference(path_in(_attempt_path(root, number), "preflight.json"), root)
+    return receipt, report["native_inventory"], admission
+
+
+def _same_force_policy(inventory, admission, reference):
+    _, prior_inventory, prior_admission = reference
+    _require(inventory == prior_inventory and all(admission[key] == prior_admission[key]
+             for key in ("scope", "compiled_binding_sha256", "provider_selection_sha256")),
+             "Fresh native admission differs from the selected preflight force policy")
+
+
+def _written_child(attempt, source, paths, flags):
+    import gemmi
+    from . import refinement_parallelity as execution
+    from .topostitch_recipe import model_atom_rows
+
+    native = json.loads(path_in(attempt, execution._root(CHECKPOINT) + "/refine/result.json").read_text())
+    model = path_in(attempt, "AutoRefine/round_001/refined_001.pdb")
+    mtz = path_in(attempt, "AutoRefine/round_001/refined_001.mtz")
+    written = native["written_model"]
+    model_bytes = model.read_bytes()
+    _require(written["sha256"] == file_sha256(model) and written["size"] == len(model_bytes),
+             "Refined PDB differs from the completed native writer evidence")
+    source_bytes = paths["model"].read_bytes()
+    _require(model_atom_rows(model_bytes) == model_atom_rows(source_bytes),
+             "Refined PDB changed the frozen atom identities or order")
+
+    def bq(data):
+        return [(float(line[54:60]), float(line[60:66]))
+                for line in data.splitlines() if line.startswith((b"ATOM  ", b"HETATM"))]
+
+    _require(bq(model_bytes) == bq(source_bytes), "Fixed-B/Q refinement changed atomic B or occupancy")
+    _require(_measure_model(model) == source["evidence"]["chemistry"],
+             "Refined PDB changed the frozen strand and backbone inventory")
+    effective, expected = _reflection_table(paths["observations"], flags)
+    placed = gemmi.read_structure(str(model))
+    _require(gemmi.find_spacegroup_by_name(placed.spacegroup_hm) == effective.spacegroup
+             and placed.cell.is_similar(effective.cell, 1e-4, 0.01),
+             "Refined PDB changed the written crystal frame")
+    for suffix in ("", "-filtered"):
+        native_flags = OriginalFlags("F-obs" + suffix, "SIGF-obs" + suffix, "R-free-flags", flags.test_value)
+        output, rows = _reflection_table(mtz, native_flags)
+        _require(output.spacegroup == effective.spacegroup
+                 and output.cell.is_similar(effective.cell, 1e-6, 1e-4) and rows == expected,
+                 "Written Phenix observations differ in crystal frame, membership, F/SIGF or original Free R flags")
+    data = source["evidence"]["observations"]
+    return {"model": _reference(model, attempt), "native_mtz": _reference(mtz, attempt),
+            "work": data["work"], "test": data["test"]}
+
+
+def _trial_diagnostics(attempt):
+    from . import refinement_parallelity as execution
+
+    runtime = execution._root(CHECKPOINT)
+    names = ("preflight.log", "preflight-process.json", "refine.log", "refine-process.json",
+             runtime + "/preflight/result.json", runtime + "/refinement-launch.json",
+             runtime + "/refine/result.json")
+    return [_reference(path, attempt) for name in names if (path := path_in(attempt, name)).is_file()]
+
+
+def _inspect_refinement(root, source, paths, flags, number):
+    from . import refinement_parallelity as execution
+    from .refinement_counted import read_admission
+
+    attempt = _attempt_path(root, number, "refinement")
+    report = read_record(path_in(attempt, "refinement.json"))
+    _require(report.get("kind") == REFINEMENT_KIND and report.get("schema_version") == 1
+             and report.get("attempt") == number
+             and report.get("source_receipt_sha256") == source["record_sha256"],
+             "The refinement does not belong to this prepared source")
+    prior = _reference_preflight(root, source, paths, report["reference_preflight"])
+    _require(report["reference_preflight_receipt"] == prior[0], "The selected preflight receipt changed")
+    _require(report["diagnostics"] == _trial_diagnostics(attempt), "Saved refinement diagnostics changed")
+    if report["request"] is not None:
+        _native_request(attempt, report["request"], source, paths)
+    successful = report["status"] == "REFINEMENT_WRITTEN_REVIEW"
+    if report["execution"] is not None:
+        stopped = execution.validate_execution(attempt, report["execution"], checkpoint=CHECKPOINT,
+                                               parent="prepared-source", usable=successful)
+        _require(stopped["request"] == report["request"]
+                 and stopped.get("counted_admission") == report["admission"],
+                 "Refinement execution differs from the recorded request or force admission")
+    if successful:
+        _require(report["execution"] is not None and report["error"] is None,
+                 "Written child lacks a completed counted execution")
+        admission = read_admission(attempt, report["request"], report["admission"], checkpoint=CHECKPOINT)
+        inventory = _native_inventory(attempt, admission, source["evidence"]["chemistry"])
+        _same_force_policy(inventory, admission, prior)
+        _require(report["native_inventory"] == inventory and report["child"] == _written_child(attempt, source, paths, flags),
+                 "Written child or native force inventory changed")
+    else:
+        _require(report["status"] == "REFINEMENT_REFUSED" and report["child"] is None
+                 and isinstance(report["error"], dict), "Unsupported prepared-source refinement outcome")
+    return report
+
+
+def _run_trial_phase(attempt, phase, command, phenix, deadline):
+    from .campaign_process import run_owned_command
+
+    remaining = deadline - time.monotonic()
+    _require(remaining > 0, "Prepared-source refinement exhausted its total native time budget")
+    return run_owned_command(command, log_path=attempt / f"{phase}.log",
+                             cwd=path_in(attempt, "AutoRefine/round_001"),
+                             environment=phenix.environment, timeout_seconds=remaining,
+                             on_process=lambda identity: write_record(attempt / f"{phase}-process.json", identity))
+
+
+def refine(directory, *, reference_preflight, phenix_root=None, attempt_number=1, timeout=780):
+    """Run a fresh counted XYZ cycle and bind the native written child for review."""
+    from . import refinement_parallelity as execution
+    from .campaign_process import CampaignProcessError
+    from .refinement_counted import read_admission, refinement_command, seal_admission
+
+    _require(math.isfinite(timeout) and timeout > 0, "Use a finite positive refinement timeout")
+    started = time.monotonic()
+    deadline = started + timeout
+    root = Path(directory).resolve(strict=True)
+    source, paths, flags = _read(root)
+    prior = _reference_preflight(root, source, paths, reference_preflight)
+    phenix = _discover_native(phenix_root)
+    attempt = _attempt_path(root, attempt_number, "refinement")
+    attempt.mkdir()
+    request = admission_ref = native_inventory = execution_ref = child = error = None
+    phase = "prepare"
+    try:
+        request, preflight_command, _ = _prepare_native_attempt(attempt, paths, flags, phenix)
+        phase = "preflight"
+        code = _run_trial_phase(attempt, phase, preflight_command, phenix, deadline)
+        _require(code == 0, f"Phenix preflight stopped with exit code {code}")
+        phase = "admission"
+        admission_ref = seal_admission(attempt, request, checkpoint=CHECKPOINT, preflight_returncode=0)
+        admission = read_admission(attempt, request, admission_ref, checkpoint=CHECKPOINT)
+        native_inventory = _native_inventory(attempt, admission, source["evidence"]["chemistry"])
+        _native_request(attempt, request, source, paths)
+        _same_force_policy(native_inventory, admission, prior)
+        phase = "refine"
+        with refinement_command(attempt, request, admission_ref, checkpoint=CHECKPOINT,
+                                python_executable=phenix.executables["phenix.python"]) as command:
+            code = _run_trial_phase(attempt, phase, command, phenix, deadline)
+        execution_ref = execution.finish_execution(attempt, request, checkpoint=CHECKPOINT,
+            preflight_returncode=0, refinement_returncode=code, counted_admission=admission_ref)
+        _require(code == 0, f"Phenix refinement stopped with exit code {code}")
+        phase = "write"
+        child = _written_child(attempt, source, paths, flags)
+    except (OSError, ValueError, RuntimeError, KeyError, CampaignProcessError,
+            subprocess.TimeoutExpired, KeyboardInterrupt) as exc:
+        error = {"phase": phase, "type": type(exc).__name__,
+                 "message": str(exc) or "Prepared-source refinement interrupted",
+                 "process_stop_verified": getattr(exc, "stopped_verified", None)}
+    write_record(attempt / "refinement.json", {"kind": REFINEMENT_KIND, "schema_version": 1,
+                 "attempt": attempt_number, "source_receipt_sha256": source["record_sha256"],
+                 "status": "REFINEMENT_WRITTEN_REVIEW" if child is not None else "REFINEMENT_REFUSED",
+                 "reference_preflight": reference_preflight, "reference_preflight_receipt": prior[0],
+                 "phenix_version": phenix.version,
+                 "timeout_seconds": timeout, "elapsed_seconds": time.monotonic() - started,
+                 "request": request, "admission": admission_ref, "execution": execution_ref,
+                 "native_inventory": native_inventory, "diagnostics": _trial_diagnostics(attempt),
+                 "child": child, "error": error})
+    return inspect(root, refinement_number=attempt_number)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -412,12 +610,20 @@ def main(argv=None):
     build.add_argument("--pair-model", type=Path, help="Exact model bound by an existing recipe")
     read = commands.add_parser("inspect", help="reopen and check a relocated preparation")
     read.add_argument("directory", type=Path)
-    read.add_argument("--attempt", type=int)
+    inspect_attempt = read.add_mutually_exclusive_group()
+    inspect_attempt.add_argument("--attempt", type=int, help="Numbered zero-cycle preflight")
+    inspect_attempt.add_argument("--refinement", type=int, help="Numbered prepared-source refinement")
     run = commands.add_parser("preflight", help="read the native Phenix forces without optimizing")
     run.add_argument("directory", type=Path)
     run.add_argument("--attempt", type=int, default=1)
     run.add_argument("--phenix-root", type=Path)
     run.add_argument("--timeout", type=float, default=600)
+    trial = commands.add_parser("refine", help="Run one fixed-weight XYZ cycle and retain a REVIEW child")
+    trial.add_argument("directory", type=Path)
+    trial.add_argument("--preflight", type=int, required=True, help="Admitted zero-cycle force inventory to match")
+    trial.add_argument("--attempt", type=int, default=1)
+    trial.add_argument("--phenix-root", type=Path)
+    trial.add_argument("--timeout", type=float, default=780, help="Combined preflight and refinement time budget in seconds")
 
     args = parser.parse_args(argv)
     try:
@@ -430,10 +636,15 @@ def main(argv=None):
         elif args.command == "preflight":
             result = preflight(args.directory, phenix_root=args.phenix_root,
                                attempt_number=args.attempt, timeout=args.timeout)
+        elif args.command == "refine":
+            result = refine(args.directory, reference_preflight=args.preflight, phenix_root=args.phenix_root,
+                            attempt_number=args.attempt, timeout=args.timeout)
         else:
-            result = inspect(args.directory, attempt_number=args.attempt)
+            result = inspect(args.directory, attempt_number=args.attempt, refinement_number=args.refinement)
         print(json.dumps(result, sort_keys=True, indent=2, allow_nan=False))
-        return 2 if result.get("preflight", {}).get("status") == "PREFLIGHT_REFUSED" else 0
+        refused = (result.get("preflight", {}).get("status") == "PREFLIGHT_REFUSED"
+                   or result.get("refinement", {}).get("status") == "REFINEMENT_REFUSED")
+        return 2 if refused else 0
     except (OSError, ValueError, RuntimeError, KeyError, ImportError) as exc:
         print(f"Prepared-source review refused: {exc}", file=sys.stderr)
         return 2

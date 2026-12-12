@@ -128,3 +128,168 @@ def test_prepare_refuses_unbound_phil_includes(tmp_path, inputs, capsys):
     assert prepared_refinement.main(["prepare", str(root), *inputs["arguments"]]) == 2
     assert "included declarations expanded" in capsys.readouterr().err
     assert not root.exists()
+
+
+def test_prepared_source_exposes_a_separate_refinement_and_inspection_command(tmp_path, inputs, capsys):
+    root = tmp_path / "review"
+    assert prepared_refinement.main(["prepare", str(root), *inputs["arguments"]]) == 0
+    capsys.readouterr()
+    with pytest.raises(SystemExit) as finished:
+        prepared_refinement.main(["refine", "--help"])
+    assert finished.value.code == 0
+    assert "--timeout" in capsys.readouterr().out
+    assert prepared_refinement.main(["inspect", str(root), "--refinement", "1"]) == 2
+    assert "refinement.json" in capsys.readouterr().err
+    assert not (root / "refinement_001").exists()
+
+
+@pytest.mark.parametrize("failure", [None, "force", "writer", "flags", "timeout"])
+def test_numbered_refinement_reopens_without_relaunch(tmp_path, inputs, capsys, monkeypatch, failure):
+    """Exercise the public handoff across the existing native owner's boundary."""
+    from contextlib import contextmanager
+    import subprocess
+    from types import SimpleNamespace
+
+    import gemmi
+    import numpy as np
+
+    from nasolve import campaign_process, refinement_counted, refinement_parallelity
+    from nasolve.campaign_records import read_record, write_record
+    from nasolve.run_context import artifact_reference
+
+    root = tmp_path / "review"
+    assert prepared_refinement.main(["prepare", str(root), *inputs["arguments"]]) == 0
+    source_bytes = (root / "prepared-source.json").read_bytes()
+    evidence = json.loads(capsys.readouterr().out)["evidence"]
+    phases = []
+    budgets = []
+
+    def prepare_execution(attempt, *, checkpoint, parent, inputs, runtime_policy, **kwargs):
+        assert checkpoint == prepared_refinement.CHECKPOINT
+        assert kwargs["macro_cycles"] == 1
+        request = attempt / "request.json"
+        write_record(request, {"parent": parent, "policy_id": runtime_policy,
+                    "inputs": [artifact_reference(path, attempt) for path in inputs],
+                    "counted_intent": {"current_recipe_sha256": evidence["current_recipe_sha256"]}})
+        return prepared_refinement._reference(request, attempt), ["preflight"], ["refine"]
+
+    def read_request(attempt, reference, *, checkpoint):
+        return read_record(prepared_refinement._file(attempt, reference))
+
+    def seal_admission(attempt, request, *, checkpoint, preflight_returncode):
+        assert preflight_returncode == 0
+        path = attempt / "admission.json"
+        write_record(path, {"scope": {"cycles": 1}, "compiled_binding_sha256": "compiled",
+                            "provider_selection_sha256": "providers"})
+        return prepared_refinement._reference(path, attempt)
+
+    def read_admission(attempt, request, admission, *, checkpoint):
+        return read_record(prepared_refinement._file(attempt, admission))
+
+    def inventory(attempt, admission, chemistry):
+        changed = failure == "force" and attempt.name.startswith("refinement_")
+        return {"backbone_links": 2, "native_terms": 99,
+                "native_term_sha256": "changed" if changed else "native", "image_terms": 7}
+
+    @contextmanager
+    def refinement_command(attempt, request, admission, **options):
+        yield ["refine"]
+
+    def finish_execution(attempt, request, *, checkpoint, preflight_returncode,
+                         refinement_returncode, counted_admission):
+        assert preflight_returncode == refinement_returncode == 0
+        path = attempt / "execution.json"
+        write_record(path, {"request": request, "counted_admission": counted_admission})
+        return prepared_refinement._reference(path, attempt)
+
+    def validate_execution(attempt, execution, **options):
+        assert options["parent"] == "prepared-source"
+        return read_record(prepared_refinement._file(attempt, execution))
+
+    def native_process(command, *, cwd, log_path, timeout_seconds, on_process, **options):
+        phases.append(command[0])
+        budgets.append(timeout_seconds)
+        log_path.write_text("native process fixture\n")
+        on_process({"pid": 12345})
+        if command[0] == "preflight":
+            return 0
+        if failure == "timeout":
+            error = subprocess.TimeoutExpired(command, timeout_seconds)
+            error.stopped_verified = True
+            raise error
+        written_model = cwd / "refined_001.pdb"
+        shutil.copyfile(root / "inputs/model.pdb", written_model)
+        table = gemmi.read_mtz_file(str(root / "inputs/observations.mtz"))
+        for before, after in (("F", "F-obs"), ("SIGF", "SIGF-obs"), ("FreeR_flag", "R-free-flags")):
+            table.column_with_label(before).label = after
+        for label, kind in (("F-obs-filtered", "F"), ("SIGF-obs-filtered", "Q")):
+            table.add_column(label, kind)
+        rows = [(*row, row[3], row[4]) for row in inputs["rows"]]
+        if failure == "flags":
+            rows[1] = (*rows[1][:5], 2, *rows[1][6:])
+        table.set_data(np.asarray(rows, dtype=np.float32))
+        table.write_to_file(str(cwd / "refined_001.mtz"))
+        native = cwd / "parallelity_runtime/refine"
+        native.mkdir(parents=True)
+        digest = "wrong" if failure == "writer" else prepared_refinement.file_sha256(written_model)
+        (native / "result.json").write_text(json.dumps(
+            {"written_model": {"sha256": digest, "size": written_model.stat().st_size}}))
+        return 0
+
+    phenix = SimpleNamespace(version="2.2.1-6174", environment={},
+                             executables={"phenix.python": Path("python"), "phenix.refine": Path("phenix.refine")})
+    monkeypatch.setattr(prepared_refinement, "_discover_native", lambda _: phenix)
+    monkeypatch.setattr(refinement_parallelity, "prepare_execution", prepare_execution)
+    monkeypatch.setattr(refinement_parallelity, "read_execution_request", read_request)
+    monkeypatch.setattr(refinement_parallelity, "finish_execution", finish_execution)
+    monkeypatch.setattr(refinement_parallelity, "validate_execution", validate_execution)
+    monkeypatch.setattr(refinement_counted, "seal_admission", seal_admission)
+    monkeypatch.setattr(refinement_counted, "read_admission", read_admission)
+    monkeypatch.setattr(refinement_counted, "refinement_command", refinement_command)
+    monkeypatch.setattr(prepared_refinement, "_native_inventory", inventory)
+    monkeypatch.setattr(campaign_process, "run_owned_command", native_process)
+    monkeypatch.setattr(subprocess, "Popen", lambda *args, **kwargs: SimpleNamespace(pid=12344, wait=lambda **kw: 0))
+
+    assert prepared_refinement.main(["preflight", str(root)]) == 0
+    prior = json.loads(capsys.readouterr().out)["preflight"]
+    preflight_file = root / "preflight_001/preflight.json"
+    preflight_bytes = preflight_file.read_bytes()
+    assert prior["status"] == "PREFLIGHT_ADMITTED_REVIEW"
+
+    expected_status = 0 if failure is None else 2
+    command = ["refine", str(root), "--preflight", "1", "--timeout", "10"]
+    assert prepared_refinement.main(command) == expected_status
+    refined = json.loads(capsys.readouterr().out)["refinement"]
+    assert phases == (["preflight"] if failure == "force" else ["preflight", "refine"])
+    assert all(0 < budget < 10 for budget in budgets)
+    if len(budgets) == 2:
+        assert budgets[1] < budgets[0]
+    if failure is None:
+        assert refined["status"] == "REFINEMENT_WRITTEN_REVIEW"
+        assert (refined["child"]["work"], refined["child"]["test"]) == (2, 1)
+        assert refined["execution"] is not None
+    else:
+        assert refined["status"] == "REFINEMENT_REFUSED"
+        assert refined["child"] is None
+        assert refined["error"]["phase"] == {
+            "force": "admission", "writer": "write", "flags": "write", "timeout": "refine",
+        }[failure]
+        if failure == "timeout":
+            assert refined["error"]["process_stop_verified"] is True
+    assert prepared_refinement.main(command) == 2
+    assert "File exists" in capsys.readouterr().err
+    assert (root / "prepared-source.json").read_bytes() == source_bytes
+    assert preflight_file.read_bytes() == preflight_bytes
+    assert not (root / "preflight_001/AutoRefine/round_001/parallelity_runtime/refine").exists()
+
+    shutil.rmtree(inputs["source"])
+    detached = root.rename(tmp_path / "relocated")
+    assert prepared_refinement.main(["inspect", str(detached), "--refinement", "1"]) == expected_status
+    assert json.loads(capsys.readouterr().out)["refinement"] == refined
+    if failure is None:
+        model = detached / "refinement_001" / refined["child"]["model"]["relative_path"]
+        with model.open("a") as handle:
+            handle.write("REMARK changed writer bytes\n")
+        assert prepared_refinement.main(["inspect", str(detached), "--refinement", "1"]) == 2
+        assert "native writer evidence" in capsys.readouterr().err
+    assert phases == (["preflight"] if failure == "force" else ["preflight", "refine"])

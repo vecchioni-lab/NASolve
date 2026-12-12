@@ -4,12 +4,14 @@ Use this workflow when you already have a repaired DNA placement and measured
 diffraction data. It keeps a portable review copy of the coordinates, original
 reflection assignments and declared restraints. A zero-cycle Phenix preflight
 checks the native backbone graph and records the complete active force inventory.
-Ordinary AutoMR, PostMR and AutoRefine use their existing checkpoint entry points.
+After inspecting an admitted preflight, you can run one bounded coordinate
+refinement and retain the verified written result for REVIEW. Ordinary AutoMR,
+PostMR and AutoRefine use their existing checkpoint entry points.
 
 ## Supply the inputs
 
 From a NASolve checkout, install the topology extra with `python3 -m pip install '.[topology]'`.
-Phenix is needed for `preflight`. The installed command's other stages work offline.
+Phenix is needed for `preflight` and `refine`. Preparation and inspection work offline.
 
 | Input | What to supply |
 | --- | --- |
@@ -65,8 +67,8 @@ to this bundle's own inputs and new preflight.
 `preflight` uses the compact counted worker with the supplied ordered restraint
 files and original flags. It reads the native forces while holding XYZ, B and Q.
 `PREFLIGHT_ADMITTED_REVIEW` records the matched O3′–P graph, native term inventory
-and active image additions. This is a zero-cycle model interpretation. Refinement,
-map calculation and checkpoint selection belong to subsequent workflows.
+and active image additions after zero cycles of model interpretation.
+Choose this admitted preflight explicitly when requesting a refinement.
 
 To move the review, move the whole directory and repeat `inspect` with the new
 path. `inspect` rechecks the local bytes, reflection and strand evidence, and any
@@ -77,6 +79,41 @@ review root. A native refusal retains the attempt, diagnostic and launcher log.
 An interrupted attempt leaves its files available for investigation. After a
 correctable preflight failure, use a fresh `--attempt 2` on the same source.
 Corrected coordinates, data or restraints belong to a fresh `prepare` directory.
+
+## Run and reopen a coordinate refinement
+
+After checking the declared restraints and the force inventory, select the
+admitted preflight by number. Use a fresh refinement attempt number.
+
+```bash
+nasolve-prepared-review refine prep-001 --preflight 1 --attempt 1 \
+  --phenix-root /path/to/phenix --timeout 780
+nasolve-prepared-review inspect prep-001 --refinement 1
+```
+
+A new native admission in `refinement_001/` must match the selected native
+terms, compiled image terms, providers and counted scope. The admitted attempt
+runs one all-atom XYZ macrocycle with a 100-iteration ceiling, fixed unit
+weights and fixed B and occupancies. It uses one process and the existing
+counted v15 restraints, with bulk-solvent and overall scaling disabled. Both
+native stages share the `--timeout` budget in seconds. The process owner stops
+its group on timeout and verifies cleanup.
+
+`REFINEMENT_WRITTEN_REVIEW` binds the Phenix PDB to the native writer evidence.
+The command checks the ordered atom identities, fixed B/Q, crystal frame and
+strand/backbone inventory. It verifies the measured HKL, F/SIGF and original
+integer Free R flags in both the unfiltered and filtered columns of the native
+output MTZ. The MTZ can also contain calculated rows and maps. Those maps use
+the native refinement's retained test observations and serve as descriptive
+inspection products. The JSON report points to the PDB and native MTZ
+relative to the numbered attempt. The written result remains a REVIEW alternative.
+
+A stopped refusal writes `REFINEMENT_REFUSED` with the failed stage, preserved
+diagnostics and an empty child field. `inspect --refinement` reports that refusal
+offline. Inspect the process and logs after an incomplete or unverified stop
+before considering a fresh numbered attempt. The original source and selected
+preflight remain intact. Move the entire folder to inspect either result
+offline or to start a new attempt with a fresh local admission.
 
 ## Evidence and limits
 
