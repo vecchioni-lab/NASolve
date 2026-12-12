@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "kind": "topostitch-development-roadmap",
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
-  "audited_code_commit": "55810696dff2de280d365bcd8565f67557a2464e",
+  "audited_code_commit": "fb2757626f126e05596e4c21e4a98a0b8e44afb9",
   "runtime_authority": false,
   "finish_lines": {
     "explicit_stitch": "One explicitly chosen canonical connection can be placed, locally qualified, compared against a matched refinement control and inspected as an immutable unselected child (S01, S03-S07). Final altered-arm end-to-end demonstration: pass the frozen geotest panel (B09), including X11_18 in P4_3 and X11_22, after the general geometry/refinement gates.",
@@ -1246,7 +1246,8 @@
         "Matched P61 search retains four ranks; leading LLG 51 / work .5530 versus P65 63/.5372. Actual P61 network gaps remain 12–32 Å; conditional fixed-body evidence favors P65.",
         "Manual donor gives19.9/472; four direct Phenix controls retain original flags/graphs but expose saturated scaling. Whole repaired-model relocation does not improve its matched sibling.",
         "One current8N P65 search yields11.2/79; all four ranks and actual networks retained. Primary has97 external short contacts and18.94–20.93Å intended gap.",
-        "W542 fixes W533 XYZ/B/Q and uses1881 original working rows only. Native observation normalization reproduces the prior unsaturated scale solution to numerical precision (.5070 amplitude/.3989 squared residual); no original test read, coordinate change or acceptance. Frozen plain work-only Fo-Fc coefficients and explicit Coot display are recorded."
+        "W542 fixes W533 XYZ/B/Q and uses1881 original working rows only. Native observation normalization reproduces the prior unsaturated scale solution to numerical precision (.5070 amplitude/.3989 squared residual); no original test read, coordinate change or acceptance. Frozen plain work-only Fo-Fc coefficients and explicit Coot display are recorded.",
+        "W543 completes the installed prepared-source execution and portable written REVIEW child on corrected 899, retaining 119 links, 7,951 native definitions, 51 additions, original 1,881/88 flags and the repaired first interface. Prior root/preflight remains unchanged; broader policies, ordinary adoption and the full network stay open."
       ],
       "acceptance": [
         "Use identical observations, Free-R flags, phase policy, refinement budget and unrelated restraints for candidate and no-repair siblings; report contacts, geometry, maps, Rwork/Rfree and tradeoffs.",
@@ -1259,7 +1260,7 @@
         "Follow the S04 refinement_handoff_plan: temporary strained pairing/backbone geometry can be a usable construction result. Check technical entry and preserve the imposed bend with explicit anchors, then assess geometry and diffraction after a bounded existing NASolve/Phenix recovery. No guaranteed rescue, silent scientific promotion or weakening of hard source/chemistry guards.",
         "For inferred routes, bind density to actual model/data/frame and distinguish work-only adaptive evidence from display maps containing test observations. Compare matched recovered siblings; low R alone cannot accept lost atoms, wrong sequence or unsupported connectivity."
       ],
-      "next_action": "Do not repeat the answered normalization control. Qualify execution and a written child from the distinct prepared-source REVIEW root, then qualify a complete-force fixed-XYZ group-B/overall-scale phase before weight searches. Use model-bound work-only density with complete geometry/packing and retain original test exposure; 3T18 P1 geometry/P63 scattering remains distinct.",
+      "next_action": "Do not repeat the answered normalization control. Qualify a complete-force fixed-XYZ group-B/scale phase before weight searches. Use model-bound work-only density with full geometry and periodic packing; retain original test exposure and keep the 3T18 P1/P63 representation separate.",
       "evidence": [
         "E_MR_LOCAL",
         "E_PUBLIC_REFERENCE",
@@ -1453,14 +1454,15 @@
         "E_899_MATCHED_SCREW_HANDS",
         "E_899_REFERENCE_DONOR_CARRY",
         "E_899_ARCHIVED_AF_MR",
-        "E_WORK_NORMALIZATION_899"
+        "E_WORK_NORMALIZATION_899",
+        "E_PREPARED_SOURCE_WRITTEN_CHILD"
       ],
       "last_audit": {
-        "date": "2026-12-11",
-        "code_commit": "55810696dff2de280d365bcd8565f67557a2464e",
-        "human_update": 542,
-        "reviewer": "Linden; release and installed gate Rowan; independent arithmetic/display Hazel",
-        "scope": "Exact unified main release plus one fixed-model work-only conditioning control and frozen plain difference map. No new coordinate optimization or scientific acceptance; milestone remains partial."
+        "date": "2026-12-12",
+        "code_commit": "fb2757626f126e05596e4c21e4a98a0b8e44afb9",
+        "human_update": 543,
+        "reviewer": "Linden; installed/native gate Rowan; independent written geometry Hazel",
+        "scope": "One installed fixed-policy XYZ child and detached readback, with preserved local repair and explicit saved-map provenance. Exact-candidate full and installed gates pass; milestone stays partial."
       }
     },
     {
@@ -1494,14 +1496,15 @@
         "W530 binds the exact 899 retained repair to original observations and recompiles its local image terms; 3T18 complete static exclusion/provider planning passes. Ordinary/live-force admission and adoption remain separate.",
         "W531–533: source-bound 899 paired-end native diffraction, 20-atom phosphate recovery and matched continuation verify the first interface and local covalent benefit on original 1,881/88 observations. Whole-model REVIEW and ordinary-root limits remain.",
         "W541 closes the explicit input-authoring gap: installed example/request commands freeze caller-reviewed source, template, crystal images, real ends and bounds for the unchanged paired constructor. Independent command-only relocation and refusal checks pass; scientific acceptance remains separate.",
-        "Unified PR33 is on main with exact full/installed gates and both command-only journeys. The distinct prepared-source REVIEW CLI binds complete supported model/data/forces and cold-reopens the actual119-link/7951-definition/51-addition zero-cycle W533 preflight. W542 plain work-only map has a portable explicit-column Coot loader."
+        "Unified PR33 is on main with exact full/installed gates and both command-only journeys. The distinct prepared-source REVIEW CLI binds complete supported model/data/forces and cold-reopens the actual119-link/7951-definition/51-addition zero-cycle W533 preflight. W542 plain work-only map has a portable explicit-column Coot loader.",
+        "W543 completes the installed prepared-source execution and portable written REVIEW child on corrected 899, retaining 119 links, 7,951 native definitions, 51 additions, original 1,881/88 flags and the repaired first interface. Prior root/preflight remains unchanged; broader policies, ordinary adoption and the full network stay open."
       ],
       "acceptance": [
         "Create immutable children with exact model/CIF/PHIL inputs, preserve current selection, and reuse existing Coot/model-tree paths; viewing never selects or approves.",
         "Show actual before/after coordinates, moved/fixed sites, mates, geometry and matched refinement deltas. Test stale evidence, interruption, relocation and explicit keep/reject/use decisions.",
         "For final B09 review, show source, proposed and refined geotest coordinates with the intended periodic mates and per-member pass/review/failure evidence."
       ],
-      "next_action": "Use the released explicit-input and prepared-source REVIEW CLI paths. Qualify the separately versioned external-root execution and written-child path through existing owners, without invented AutoMR/PostMR ancestry, automatic paired transfer or dropped counted forces. Broader refinement, ordinary adoption and general density-guided repair remain gated.",
+      "next_action": "Use the qualified installed prepared-source execution and relocated REVIEW child. Keep each attempt rooted in its frozen source, requiring new preparation/admission for child continuation. Ordinary adoption, automatic paired transfer, broader policies and general density-guided repair remain gated.",
       "evidence": [
         "E_SOFTWARE",
         "E_VIEW",
@@ -1537,14 +1540,15 @@
         "E_899_SECOND_RECOVERY",
         "E_PAIRED_INPUT_CLI",
         "E_UNIFIED_CLI_RELEASE",
-        "E_WORK_NORMALIZATION_899"
+        "E_WORK_NORMALIZATION_899",
+        "E_PREPARED_SOURCE_WRITTEN_CHILD"
       ],
       "last_audit": {
-        "date": "2026-12-11",
-        "code_commit": "55810696dff2de280d365bcd8565f67557a2464e",
-        "human_update": 542,
-        "reviewer": "Linden; release and installed gate Rowan; independent arithmetic/display Hazel",
-        "scope": "Exact unified main release plus one fixed-model work-only conditioning control and frozen plain difference map. No new coordinate optimization or scientific acceptance; milestone remains partial."
+        "date": "2026-12-12",
+        "code_commit": "fb2757626f126e05596e4c21e4a98a0b8e44afb9",
+        "human_update": 543,
+        "reviewer": "Linden; installed/native gate Rowan; independent written geometry Hazel",
+        "scope": "One installed fixed-policy XYZ child and detached readback, with preserved local repair and explicit saved-map provenance. Exact-candidate full and installed gates pass; milestone stays partial."
       }
     },
     {
@@ -18393,6 +18397,47 @@
           "sha256": "7ceea2502cd7f078ef4dd9d8837e3e0250360a9dc797601b801e1420bfe67645"
         }
       ]
+    },
+    "E_PREPARED_SOURCE_WRITTEN_CHILD": {
+      "kind": "Installed prepared-source Phenix execution and portable REVIEW child",
+      "date": "2026-12-12",
+      "human_update": 543,
+      "code_commit": "fb2757626f126e05596e4c21e4a98a0b8e44afb9",
+      "reference": "docs/topostitch-periodic.md#w543--return-a-prepared-model-to-phenix-through-the-installed-cli",
+      "result": "One installed bounded XYZ cycle returns REVIEW with native Rwork/Rfree .5361/.4679; 119 links, 7,951 native definitions, 51 additions and 1,881/88 original observations retained. All 49 prior files unchanged; 111 archive members and relocated cold CLI inspection verify. Independent coordinate audit retains repaired F21 and the first interface. Saved source/child ML density uses the same physical window. Exact-candidate full suite passes 15,853 tests plus 330 subtests, 18 skips; installed 448-file/13-worker checks and command/refusal/relocation path pass.",
+      "limitation": "Software qualification does not confer scientific acceptance. No ordinary PostMR ancestry, automatic paired transfer, broader ADP/weight policy or deposition acceptance. Two interfaces remain open; no new full bond/angle or Probe audit. ML display includes 88 test rows/model phases and separate own-map sigma; browser interaction unverified due local-file policy.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-12-prepared-source-child/review-result.zip",
+          "sha256": "8b0d8bc4bbd4aa2ce942a7a8f30105be02f35778d45e02d06abdd02416e4a6fe"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-12_prepared-child-return-audit/manifest.json",
+          "sha256": "27cfc0e911910f965f10906fc61bb5fe6109d49eb08ed44368fa546094427cb7"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-12-morning-push/density-001/receipt.json",
+          "sha256": "c6ba51a526bd1178d718016069ca7eeddb09006e1e1f6faa516dee23883b417c"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-12-prepared-source-child/exact-main/full-start.json",
+          "sha256": "5fec85e7654310a6940583d9dc4290f62e6e449d658d14aebe31bfa87f7b4af8"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-12-prepared-source-child/exact-main/full.xml",
+          "sha256": "11983675b13bd51affdfa3a199a9f43943d2b19bce9fd261a599566409e807f8"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-12-prepared-source-child/exact-main/full-finish.json",
+          "sha256": "fe6f722c81780fe049ef1ba0b66e839ca0d506ed3f76d2af6f61909e84001199"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -18970,8 +19015,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 542,
-    "next": 543,
+    "current": 543,
+    "next": 544,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -22033,6 +22078,12 @@
         "title": "Test working-observation normalization at a fixed 899 model",
         "state": "RECORDED",
         "code_commit": "55810696dff2de280d365bcd8565f67557a2464e"
+      },
+      {
+        "number": 543,
+        "title": "Return a prepared model to Phenix through the installed CLI",
+        "state": "RECORDED",
+        "code_commit": "fb2757626f126e05596e4c21e4a98a0b8e44afb9"
       }
     ]
   },

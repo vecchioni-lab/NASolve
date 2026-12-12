@@ -5,7 +5,26 @@ construction; Rowan owns the complete-force receiver and diffraction bridge;
 Hazel independently audits actual written geometry. Scientific models remain
 unselected. Current priorities come from the [audited roadmap](topostitch-roadmap.md).
 
-**Unified release complete:** [PR #33](https://github.com/vecchioni-lab/NASolve/pull/33)
+**12 December prepared-child delivery:** the installed implementation at
+`fb2757626f126e05596e4c21e4a98a0b8e44afb9` completed one bounded Phenix XYZ
+cycle from the exact prepared W533 source and wrote a portable REVIEW child.
+Native Rwork/Rfree is **.5361/.4679**, with 1,881 work/88 original test rows,
+119 links, 7,951 native definitions and 51 image additions preserved. All 49
+original root/preflight files are unchanged; all 111 archive members and the
+relocated cold inspection verify. Hazel independently confirms the repaired
+phosphate and first interface survive; the other two interfaces remain open.
+The source and child have a saved-ML density comparison, explicitly including
+the 88 test rows. Browser interaction is unverified because local-file access
+was blocked. No further scientific run is needed for this checkpoint.
+
+The exact-candidate full suite passed **15,853 tests plus 330 subtests**, with
+18 skips. The installed CLI, relocation, refusal and 448-file/13-worker checks
+pass; documentation follow-ups leave the tested runtime unchanged. All native
+and full-suite workers have stopped. [W543 evidence and limits](
+topostitch-periodic.md#w543--return-a-prepared-model-to-phenix-through-the-installed-cli).
+Current report/evidence: `NASolve:branch-artifacts/willow/2026-12-12-morning-push/`.
+
+**Prior unified release:** [PR #33](https://github.com/vecchioni-lab/NASolve/pull/33)
 merged at `55810696dff2de280d365bcd8565f67557a2464e`. Its tree is exactly the
 tested `e8d3a63a242756badf86b3e539d2a8550a4b3584`: 15,847 tests plus 330
 subtests passed, 18 skipped; 442 installed checks, both public CLI journeys,
@@ -35,8 +54,9 @@ ML maps still contain the 88 test reflections and remain descriptive inspection.
 The evening report is published at
 `ScienceCheckouts:Linden/2026-12-11_evening-unified/index.html`. All numerical jobs
 had completed at checkout; the separate work-map Coot session and prior display
-windows were intentionally left open. The 12 December work here records the
-walkthrough maintenance policy and starts no new scientific run.
+windows were intentionally left open. [PR #35](https://github.com/vecchioni-lab/NASolve/pull/35)
+publishes the walkthrough maintenance policy on main `107c68cb`; its eight-file
+documentation delta leaves the qualified runtime unchanged.
 
 <a id="read-this-first-current-development-edge"></a>
 <a id="current-development-edge"></a>
@@ -120,11 +140,12 @@ fixed-glycosidic-axis reach limit remain evidence, not candidates to repeat.
 
 ## Next bounded work and automation
 
-1. **Ordinary receiving after the released preflight:** retain the distinct
-   external REVIEW root and source lineage. Qualify a documented execution and
-   written-child path through existing owners, with the exact complete force
-   policy and original observation assignments. Do not manufacture an AutoMR/
-   PostMR parent or drop counted ancestry to use ordinary defaults.
+1. **Use the qualified prepared-child path:** retain the distinct external
+   REVIEW root and source lineage. W543 completes the installed execution and
+   written-child check with the exact force policy and original observations;
+   its full software gate passes on the exact runtime above. Each attempt starts from its frozen
+   prepared source. Continuation from a written child needs a new source record
+   and fresh preflight; ordinary AutoMR/PostMR ancestry is still not inferred.
 2. **899 broader refinement and density:** normalization alone is answered by
    W542 and need not be repeated. Retain W533 unselected; qualify a separately
    named complete-force, fixed-XYZ group-B/overall-scale phase before weight
