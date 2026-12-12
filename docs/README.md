@@ -29,6 +29,12 @@ The follow-up [numbered REVIEW refinement](prepared-source-review.md#run-and-reo
 uses an admitted prepared-source preflight. Ordinary AutoRefine dispatch and
 automatic transfer of a paired candidate have separate receiving contracts.
 
+**Density-path diagnostic:** [W544 phase and phosphorus-path controls](topostitch-periodic.md#w544--test-density-support-before-reconstructing-a-phosphate-path)
+retain an ambiguous first interval and a conditional F3 direction. Three private
+3D views preserve the exact work-only map and path comparisons; no atomic model
+or new refinement follows from the diagnostic. A single complete-atom test is
+separately in preparation, with chemistry and refinement-survival gates.
+
 **Latest fixed-model result:** [W542 normalization and work-only map](topostitch-periodic.md#w542--test-working-observation-normalization-at-a-fixed-899-model)
 reproduces the earlier unsaturated .5070 working residual. Normalization alone
 adds no fit improvement. Its frozen prediction supplies a plain Fo−Fc map with

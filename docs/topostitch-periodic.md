@@ -31151,3 +31151,120 @@ Private evidence under the declared NASolve anchor:
 
 Coordinates, observations and display payloads remain private and excluded
 from Git. This record documents a usable receiving step, not a solved dataset.
+
+## W544 — test density support before reconstructing a phosphate path
+
+This private diagnostic asks whether a density feature can constrain an actual
+899 phosphorus path without mistaking model-derived phases for independent
+evidence. It uses corrected W533 coordinates and the frozen W542 work-only
+scattering policy. It does not move the molecular model, implement a released
+detector, or establish the cause of the high Rfree. The separate W543 installed
+refinement child and its test-inclusive ML maps remain unchanged.
+
+**Prior work and role.** W165 already specifies the detector concept. W155/W160
+and W170 show that position, displacement parameters and density height are not
+uniquely related; W449 changes phosphate residual signs by scaling alone.
+Those controls are retained rather than repeated. This experiment therefore
+freezes the 1,881 work observations, W542 scale, B/Q and crystallographic frame,
+excludes original test amplitudes, and varies the explicitly declared phases
+and scattering groups. The eventual role is a candidate-screening step before
+complete-geometry reconstruction and matched refinement, not a substitute for
+either gate.
+
+**Detection and numerical checks.** The existing private periodic sampler
+measures all 119 source P sites plus the ten phosphorus occurrences in the
+existing image-resolved display. Radius 2/3 Å and spacing 0.5/0.25 Å panels show
+that positive maxima touch the sampling boundary in 387 of 476 source panels.
+An apparent centroid direction is therefore often not a localized destination.
+Grid interpolation differs by up to 0.225 source sigma between equivalent
+crystal images; exact Fourier sampling restores agreement to approximately
+8e-15 sigma. Display bands, silhouettes, clipping and fading can also change
+apparent overlap during camera rotation without changing the density.
+
+**Fixed path family.** The actual identity-image A2/A3/A4 phosphorus sites
+define a quadratic through three points. Thirteen alternatives displace only
+its middle control point by zero or ±0.5/±1 Å along the premeasured residual
+gradient and two orthogonal directions. Forty-one frozen nodes and chord-length
+trapezoid weights define each path score. A2/A4 positions are imposed, not
+experimentally certified; endpoint tangents can turn by about 18°. These are
+phosphorus-centre curves, not the O3′–P–O5′ covalent chain. Independent algebra
+reproduces all nodes and verifies no stall or reversal along the end-to-end
+chord; this does not establish chemical closure or density quadrature accuracy.
+
+**Phase sensitivity.** With identical observed amplitudes, compare ordinary
+Fo maps from full W533 phases and phases omitting ten A3 sugar/phosphate atoms.
+A3 C1′/base and both complete flanks remain. The −1 Å lateral curve wins both
+arc and middle-point rankings, at the boundary of the tested family. Its
+middle-point density nevertheless changes from 1.684 to 0.03350 in a common
+full-Fo sigma. Frozen W542 Fo−Fc favours a different, gradient-aligned curve.
+
+The following single control omits all 61 atoms of A2–A4, with one direct
+retained-atom check of the complex-factor subtraction. Only source, −1 Å
+lateral and +1 Å opposite paths are retained. Their ordinary-Fo means are
+−0.2044/−0.09516/−0.2320 and middle points −0.6643/−0.5079/−0.6000 in the same
+reference units. The lateral path still has the highest average. The regional
+signed residual's middle point instead prefers the opposite direction
+(0.1530 versus 0.1032 lateral). Below-mean omit density does not prove an atom
+is absent; it demonstrates the insufficiency of this phase-dependent feature
+for a new site assignment.
+
+**Phosphorus-only scattering probes.** The empty region is compared with three
+source P scatterers and with three P scatterers having only the middle site
+changed to the previously selected lateral position. B=139.97 Å², Q=1, the two
+endpoint P positions and the number of added atoms are identical. Fifty-eight
+other regional atoms remain omitted. Every state-specific residual is measured
+at both identical Cartesian A3 probe positions; it is not used to select the
+original path. Both add-backs make both A3 readings slightly negative. Alternate
+minus source changes the whole-work absolute residual by −1.626e-5 and the
+normalized squared residual by +3.396e-6: the tiny preferences disagree. These
+are incomplete-model, fixed-scale scattering comparisons, not new refinement
+Rwork/Rfree values. No atomic reconstruction follows from this result.
+
+**Secondary contrast.** A saved-output review identifies F3 as the only one
+of the ten displayed sites whose positive maximum stays interior in all four
+sampling panels, although 16 of 119 source P sites share that property. A3's
+maximum follows the boundary; F3's stays about 1.12–1.15 Å from its source P.
+One separately frozen whole-F2–F4 omission tests the seven previously fixed
+F3 points. In full-to-omit Fo the centre/forward values change from
+2.289/2.457 to 0.2271/0.3048 in common reference units. The forward point beats
+the strongest omitted-map lateral by 0.06396 Fo units and 0.05088 residual
+units, although full Fo prefers a lateral point. All seven omitted signed
+readings remain broadly positive (0.9643–1.416), also consistent with missing
+non-P scattering. This data-informed comparison is not a replacement for
+A2–A4 or an independently known positive control.
+
+The more persistent F3 direction motivates only a five-curve, one-dimensional
+readback of the saved coefficients. Midpoint shifts are −0.5, 0, +0.5, +1 and
++1.5 Å along the already chosen gradient, with identical F2/F4 source endpoints.
+At +1.5 Å the P-centre path lengthens from 12.927 to 13.402 Å and endpoint
+tangents turn 24.41°/20.64°; these are geometric costs, not verified covalent
+feasibility. No new direction, factor calculation or molecular model is needed.
+All 820 saved point values and 20 weighted means are independently checked.
+The +0.5 Å path leads full/omitted Fo and full signed arc averages, while the
+omitted signed arc favours source and the omitted-map midpoints favour +1 Å.
+The omitted-Fo mean difference between +0.5 and +1 Å is only 0.0012 reference
+sigma. This is an interior directional cue along the tested axis, not a unique
+position or uncertainty estimate. It can motivate one explicitly hypothetical
+complete-atom construction; it does not remove chemical or refinement gates.
+
+**Presentation and validation.** Private 3D views retain the exact 240 reference
+atoms, 266 bonds and crystal frame. The first view switches Fo phases while
+retaining the same signed residual. The regional view switches both Fo and
+the signed residual; omitted atoms remain drawn as reference coordinates.
+Fo maps share their full-model reference sigma; residuals share the W542
+reference sigma. Exact Fourier readings, saved-array arithmetic, input hashes,
+image relations, source/grids and decoded payloads are independently checked.
+Browser interaction remains unverified because local-file preview was blocked.
+No public runtime/schema, original observations, topology or coordinate model
+is changed. Focused documentation checks suffice for this local evidence
+update; a new full suite or main merge is not part of W544.
+
+The editable explanatory figure and report use the established private
+ScienceCheckouts workflow. Complete force/geometry admission and written-endpoint
+refinement survival remain required before adopting any later density-guided
+repair. Current group-B/scale, 3T18, X11 and deposited-example walkthrough queues
+remain separate.
+
+![Schematic of the primary density-path controls](figures/topostitch-density-path-w544.svg)
+
+The figure is schematic. Exact curves, map coefficients and the full report remain private at `ScienceCheckouts:Linden/2026-12-12_density-path/`; the checksum-bound diagnostic is `NASolve:branch-artifacts/willow/2026-12-12-density-path/scientific-checkpoint.json`. W545 is the separate proposed full-atom follow-up, not part of this completed diagnostic.

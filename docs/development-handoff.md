@@ -10,6 +10,22 @@ integrations. Batch stable work toward main about weekly, running the full
 suite on that final candidate alongside the CLI and documentation gates.
 Routine branch pushes and local integration do not require another full suite.
 
+**Density diagnostic W544 is complete:** the fixed W542/W533 work-only
+comparisons do not identify a new A2–A4 phosphorus site. F3 retains a small
+forward cue after regional omission, with different point/path measures
+preferring different distances. All original curves and elemental-P controls
+remain in the [recorded diagnostic](topostitch-periodic.md#w544--test-density-support-before-reconstructing-a-phosphate-path).
+No atomic model or new Rfree follows from W544; the report has three private
+3D views and explicit model-phase/test-exposure limitations.
+
+**Current bounded test W545:** Rowan is preparing one +0.5 Å F3 hypothesis
+through the existing complete-geometry owner; Hazel audits the exact seed,
+27 mobile/2,535 held scope and full written chemistry. The construction has
+an explicit 1 Å endpoint bound from W533, including its seed. Only a candidate
+that clears those gates may enter a fresh installed XYZ cycle against the
+existing unchanged W543 control. No repeated seed/cap search or baseline rerun.
+Linden maintains the report and queue. Group-B/scale, 3T18 and X11 remain queued.
+
 **12 December prepared-child delivery:** the installed implementation at
 `fb2757626f126e05596e4c21e4a98a0b8e44afb9` completed one bounded Phenix XYZ
 cycle from the exact prepared W533 source and wrote a portable REVIEW child.

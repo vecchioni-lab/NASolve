@@ -1247,7 +1247,8 @@
         "Manual donor gives19.9/472; four direct Phenix controls retain original flags/graphs but expose saturated scaling. Whole repaired-model relocation does not improve its matched sibling.",
         "One current8N P65 search yields11.2/79; all four ranks and actual networks retained. Primary has97 external short contacts and18.94–20.93Å intended gap.",
         "W542 fixes W533 XYZ/B/Q and uses1881 original working rows only. Native observation normalization reproduces the prior unsaturated scale solution to numerical precision (.5070 amplitude/.3989 squared residual); no original test read, coordinate change or acceptance. Frozen plain work-only Fo-Fc coefficients and explicit Coot display are recorded.",
-        "W543 completes the installed prepared-source execution and portable written REVIEW child on corrected 899, retaining 119 links, 7,951 native definitions, 51 additions, original 1,881/88 flags and the repaired first interface. Prior root/preflight remains unchanged; broader policies, ordinary adoption and the full network stay open."
+        "W543 completes the installed prepared-source execution and portable written REVIEW child on corrected 899, retaining 119 links, 7,951 native definitions, 51 additions, original 1,881/88 flags and the repaired first interface. Prior root/preflight remains unchanged; broader policies, ordinary adoption and the full network stay open.",
+        "W544 retains all119-P support, phase-omission, regional elemental-P and exact path controls on1881 fixed work rows. Primary A2-A4 remains ambiguous; secondary F3 supplies only a conditional interior direction. No atomic model or new refinement is inferred; three source-bound viewers and independent arithmetic checks are retained."
       ],
       "acceptance": [
         "Use identical observations, Free-R flags, phase policy, refinement budget and unrelated restraints for candidate and no-repair siblings; report contacts, geometry, maps, Rwork/Rfree and tradeoffs.",
@@ -1260,7 +1261,7 @@
         "Follow the S04 refinement_handoff_plan: temporary strained pairing/backbone geometry can be a usable construction result. Check technical entry and preserve the imposed bend with explicit anchors, then assess geometry and diffraction after a bounded existing NASolve/Phenix recovery. No guaranteed rescue, silent scientific promotion or weakening of hard source/chemistry guards.",
         "For inferred routes, bind density to actual model/data/frame and distinguish work-only adaptive evidence from display maps containing test observations. Compare matched recovered siblings; low R alone cannot accept lost atoms, wrong sequence or unsupported connectivity."
       ],
-      "next_action": "Do not repeat the answered normalization control. Qualify a complete-force fixed-XYZ group-B/scale phase before weight searches. Use model-bound work-only density with full geometry and periodic packing; retain original test exposure and keep the 3T18 P1/P63 representation separate.",
+      "next_action": "W545: test one predeclared +0.5 A F3 complete-atom hypothesis using the existing local geometry owner, 27 mobile/2535 held atoms and a 1 A construction endpoint bound from W533. Freeze and independently audit seed, complete force/chemistry and actual endpoint before a fresh installed XYZ child; use existing W543 as unchanged procedural control. No repeated cap/seed search or Free-based tuning. Then return to separately qualified complete-force fixed-XYZ group-B/scale and original 3T18/X11 queues.",
       "evidence": [
         "E_MR_LOCAL",
         "E_PUBLIC_REFERENCE",
@@ -1455,14 +1456,15 @@
         "E_899_REFERENCE_DONOR_CARRY",
         "E_899_ARCHIVED_AF_MR",
         "E_WORK_NORMALIZATION_899",
-        "E_PREPARED_SOURCE_WRITTEN_CHILD"
+        "E_PREPARED_SOURCE_WRITTEN_CHILD",
+        "E_DENSITY_PATH_PHASE_CONTROL"
       ],
       "last_audit": {
         "date": "2026-12-12",
-        "code_commit": "fb2757626f126e05596e4c21e4a98a0b8e44afb9",
-        "human_update": 543,
-        "reviewer": "Linden; installed/native gate Rowan; independent written geometry Hazel",
-        "scope": "One installed fixed-policy XYZ child and detached readback, with preserved local repair and explicit saved-map provenance. Exact-candidate full and installed gates pass; milestone stays partial."
+        "code_commit": "1daaeb4bb17741bf1f0c1fbcf9336cceaa944c6a",
+        "human_update": 544,
+        "reviewer": "Linden; fixed scattering and phase controls Rowan; independent geometry and saved-array review Hazel",
+        "scope": "Completed private density diagnostic with no molecular-model change or new Rfree. S06 remains partial; one separate full-atom hypothesis is in preparation."
       }
     },
     {
@@ -18438,6 +18440,37 @@
           "sha256": "fe6f722c81780fe049ef1ba0b66e839ca0d506ed3f76d2af6f61909e84001199"
         }
       ]
+    },
+    "E_DENSITY_PATH_PHASE_CONTROL": {
+      "kind": "Private working-data density-path and omission diagnostic",
+      "date": "2026-12-12",
+      "human_update": 544,
+      "code_commit": "1daaeb4bb17741bf1f0c1fbcf9336cceaa944c6a",
+      "reference": "docs/topostitch-periodic.md#w544--test-density-support-before-reconstructing-a-phosphate-path",
+      "result": "All 119 source P sites and exact Fourier controls retain broad/phase-dependent support. A2-A4 regional omission and matched elemental-P addbacks do not localize a site. F3 retains a forward cue: +0.5 A leads full/omit Fo and full signed curve means, while omit signed curve mean leads at source and omitted-map midpoints lead at +1 A. All 13 primary and five secondary curves, original work membership and independent saved-array checks are retained. Three private 3D views and the report are published locally.",
+      "limitation": "No atomic coordinates, topology, force policy or refinement changed; no new Rfree or phosphorus identity established. Working-data-informed selection and historical test exposure remain explicit. Model-derived phases, endpoint assumptions and map-dependent rankings limit inference; browser interaction remains unverified. Private arithmetic is not a released detector. The proposed complete-atom F3 trial is separate W545.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-12-density-path/scientific-checkpoint.json",
+          "sha256": "c5e113e93e6ddb22db7fb0b758b7968e795b87916dc2ac80bf659db30487cacb"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-12-density-path/publication.json",
+          "sha256": "84d9a39bbef6c8c31d66e7366dd8b66ba9ff7e42fee04fda0d26fd8260db591a"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-12-density-path/report-final-001/manifest.json",
+          "sha256": "c6f9506ca4813b516edeefdd158a2ca817e792a632d0b484a5f19ceaefde8d84"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-12_density-path-review/F3-frozen-scores-review-001.json",
+          "sha256": "d85d094672d3c0a7e65679882c6daee4deda5864319397c29c5c60103e4c1009"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -18979,11 +19012,11 @@
     },
     {
       "scope": "Calibrated negative backbone difference-density detection",
-      "trigger": "S06 after exact map/model/data binding and matched-refinement baselines; read-only patch evidence and scientist-calibrated false-positive controls first, S07/campaign review next, direct coordinate fitting later. Retain nearby positive support, ordinary map fit, spatial correlation, occupancy/ADP and processing uncertainty."
+      "trigger": "W544 provides source-bound 119-P and omission controls, but no calibrated detector or phosphate identity. Retain positive/negative context, phase sensitivity, spatial correlation, occupancy/ADP and processing uncertainty. Known-positive/negative specificity remains required before an automatic trigger."
     },
     {
       "scope": "Direct density-guided fitting",
-      "trigger": "After frozen map/data identity and matched-refinement baselines exist; ordinary data validation is already required in S06."
+      "trigger": "W545 is a single explicit complete-atom hypothesis after W544, not a general map optimizer. Require frozen model/data/forces, complete covalent and periodic admission, a matched unchanged refinement and written-endpoint survival. Ordinary data validation remains part of S06."
     },
     {
       "scope": "Broad emergent topology and global reusable recipe promotion",
@@ -19015,8 +19048,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 543,
-    "next": 544,
+    "current": 545,
+    "next": 546,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -22084,6 +22117,18 @@
         "title": "Return a prepared model to Phenix through the installed CLI",
         "state": "RECORDED",
         "code_commit": "fb2757626f126e05596e4c21e4a98a0b8e44afb9"
+      },
+      {
+        "number": 544,
+        "title": "Test density support before reconstructing a phosphate path",
+        "state": "RECORDED",
+        "code_commit": "1daaeb4bb17741bf1f0c1fbcf9336cceaa944c6a"
+      },
+      {
+        "number": 545,
+        "title": "Test one complete-atom F3 hypothesis through repair and refinement",
+        "state": "IN_PROGRESS",
+        "code_commit": null
       }
     ]
   },

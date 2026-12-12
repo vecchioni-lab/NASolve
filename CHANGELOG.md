@@ -8,6 +8,12 @@ repository history.
 
 ## [Unreleased]
 
+- Record W544's private density-path, phase-omission and phosphorus-only
+  scattering controls, independent arithmetic and three source-bound 3D views.
+  Preserve the ambiguous first interval and conditional F3 direction; queue one
+  separate complete-atom hypothesis with full chemistry/refinement gates.
+  No runtime, schema, molecular model or new Rfree changes in this diagnostic.
+
 - Reserve the full test suite for final main-integration candidates, with stable
   work normally batched about weekly. Keep focused interface checks during
   development and retain installed CLI/documentation gates before main.

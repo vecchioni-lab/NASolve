@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="550" viewBox="0 0 1160 550" role="img" aria-labelledby="title desc">
+<title id="title">A density-supported direction is not yet a phosphate position</title>
+<desc id="desc">Three stages: compare thirteen geometric paths, remove the middle sugar and phosphate from phases, then test a broader omission before any model rebuilding. The favored lateral direction persists after the local omission but its middle-point density drops sharply.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#82938b"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#213c43}.title{font-size:25px;font-weight:bold}.head{font-size:18px;font-weight:bold}.body{font-size:16px}.small{font-size:14px;fill:#59716f}.metric{font-size:27px;font-weight:bold;fill:#087a6c}.tag{font-size:12px;font-weight:bold;letter-spacing:1.1px;fill:#5c756f}.box{fill:white;stroke:#d1ded5;stroke-width:1.5}</style>
+<rect width="1160" height="550" rx="12" fill="#f5f5ee"/>
+<text x="30" y="43" class="title">Find a direction. Challenge its phases. Rebuild only if it holds.</text>
+<text x="30" y="70" class="small">899 / fixed W533 coordinates / 1,881 working observations / no test amplitudes</text>
+
+<rect x="30" y="95" width="330" height="344" rx="12" class="box"/>
+<rect x="415" y="95" width="330" height="344" rx="12" class="box"/>
+<rect x="800" y="95" width="330" height="344" rx="12" class="box"/>
+<path d="M370 251h34" fill="none" stroke="#82938b" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M755 251h34" fill="none" stroke="#82938b" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="50" y="125" class="tag">1  GEOMETRIC PROBES</text>
+<text x="50" y="155" class="head">Thirteen fixed-endpoint paths</text>
+<path d="M64 248Q194 159 326 248" fill="none" stroke="#9aa8ac" stroke-width="3"/>
+<path d="M64 248Q194 213 326 248" fill="none" stroke="#c58d2f" stroke-width="4"/>
+<circle cx="64" cy="248" r="7" fill="#213c43"/>
+<circle cx="326" cy="248" r="7" fill="#213c43"/>
+<circle cx="194" cy="204" r="6" fill="#9aa8ac"/><circle cx="194" cy="231" r="7" fill="#c58d2f"/>
+<text x="52" y="277" class="small">A2</text>
+<text x="182" y="277" class="small">A3</text>
+<text x="312" y="277" class="small">A4</text>
+<text x="50" y="307" class="body">Same imposed A2/A4 positions.</text>
+<text x="50" y="332" class="body">Only the middle of the curve changes.</text>
+<text x="50" y="366" class="body">Lateral −1 Å leads both Fo rankings.</text>
+<text x="50" y="391" class="small">The best tested step is at the boundary.</text>
+<text x="50" y="415" class="small">Schematic; exact curves are in the 3D view.</text>
+<text x="435" y="125" class="tag">2  LOCAL PHASE CHALLENGE</text>
+<text x="435" y="155" class="head">Omit ten A3 atoms from phases</text>
+<text x="435" y="196" class="small">Favored midpoint, common Fo σ</text>
+<text x="435" y="240" class="metric">1.684  →  0.0335</text>
+<text x="435" y="273" class="small">Full phases              A3 omitted</text>
+<text x="435" y="307" class="body">The direction persists; peak support</text>
+<text x="435" y="332" class="body">depends strongly on local phases.</text>
+<text x="435" y="366" class="body">Fo−Fc favors a different direction.</text>
+<text x="435" y="391" class="small">Model-derived phases remain in both.</text>
+<text x="435" y="415" class="small">No atoms moved and no scale was refitted.</text>
+<text x="820" y="125" class="tag">3  STRONGER CONTROL</text>
+<text x="820" y="155" class="head">Remove complete A2–A4</text>
+<text x="820" y="196" class="body">One frozen omit map, three paths.</text>
+<text x="820" y="231" class="body">Then compare scattering models:</text>
+<text x="835" y="263" class="body">•  empty region</text>
+<text x="835" y="290" class="body">•  three source phosphorus atoms</text>
+<text x="835" y="317" class="body">•  same count, alternate middle P</text>
+<text x="820" y="366" class="body">Same work data, scale and P B/Q.</text>
+<text x="820" y="391" class="small">Protocol shown; result is reported separately.</text>
+<text x="820" y="415" class="small">No chemical model is inferred from a dot.</text>
+<text x="30" y="476" class="body">A phosphorus-centre curve is a search aid, not the O3′–P–O5′ chain. Its endpoints are not experimentally certified.</text>
+<text x="30" y="505" class="small">Any later reconstruction must retain rings, real nicks, all attachments and periodic packing, then survive matched refinement.</text>
+</svg>
