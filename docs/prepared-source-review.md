@@ -84,6 +84,11 @@ Corrected coordinates, data or restraints belong to a fresh `prepare` directory.
 
 After checking the declared restraints and the force inventory, select the
 admitted preflight by number. Use a fresh refinement attempt number.
+`--attempt` numbers independent refinements of the coordinates frozen by
+`prepare`. To start from a written child, use it as `--model` in a new
+`prepare` directory with the original observations and reviewed restraints
+for that model. Retain the previous refinement receipt with `--source-record`
+and run a fresh preflight.
 
 ```bash
 nasolve-prepared-review refine prep-001 --preflight 1 --attempt 1 \
