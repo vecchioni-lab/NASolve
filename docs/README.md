@@ -1,10 +1,16 @@
 # NASolve documentation map
 
-Updated **11 December 2026**, unified NASolve. Start with the [user guide](../README.md)
+Updated **12 December 2026**, unified NASolve. Start with the [user guide](../README.md)
 for installed commands and the [current behavior JSON](current-behavior.json) for
 command contracts. The [short handoff](development-handoff.md) records ownership,
 evidence and the next bounded task. The [TopoStitch descriptor](topostitch.md)
 explains the full path; the [audited roadmap](topostitch-roadmap.md) owns open gates.
+
+The [report-style walkthrough series](campaign-model-roadmap.md#report-style-cli-walkthroughs-queued)
+is planned for new and returning CLI users; its first deposited example remains
+to be qualified. The [documentation stability gate](collaboration.md#documentation-and-walkthrough-stability)
+requires the README/GitHub entry points, guides and affected walkthrough reports
+to be updated and tested together before a feature reaches main.
 
 **Paired-end method:** [construction, restored nicks, automatic receiving and
 retained alternatives](topostitch.md#paired-end-construction-with-restored-nicks).
