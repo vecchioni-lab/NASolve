@@ -114,7 +114,7 @@ retain implementation details. Historical dated “Next” paragraphs are not li
   orphan-work audit and explicitly deferred extensions.
 - [Development test profiles](collaboration.md#testing-cadence-and-development-profiles):
   focused smoke/chemistry/workflow checks, retained delivery compatibility and
-  the unfiltered full integration gate.
+  the unfiltered full gate for roughly weekly main integrations.
 - [Changelog](../CHANGELOG.md): changes by implementation date; it does not
   independently authorize experimental chemistry or validate a live run.
 - [CIF Doctor human/manuscript overview](cif-doctor-human-overview.md): purpose,

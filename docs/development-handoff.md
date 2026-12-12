@@ -5,6 +5,11 @@ construction; Rowan owns the complete-force receiver and diffraction bridge;
 Hazel independently audits actual written geometry. Scientific models remain
 unselected. Current priorities come from the [audited roadmap](topostitch-roadmap.md).
 
+**Development cadence:** use affected tests and focused profiles between main
+integrations. Batch stable work toward main about weekly, running the full
+suite on that final candidate alongside the CLI and documentation gates.
+Routine branch pushes and local integration do not require another full suite.
+
 **12 December prepared-child delivery:** the installed implementation at
 `fb2757626f126e05596e4c21e4a98a0b8e44afb9` completed one bounded Phenix XYZ
 cycle from the exact prepared W533 source and wrote a portable REVIEW child.

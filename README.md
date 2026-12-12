@@ -450,7 +450,8 @@ For development and testing, install the test dependencies and run a focused pro
 .venv/bin/python scripts/run_tests.py chemistry workflow
 ```
 
-Use `scripts/run_tests.py full` for the unfiltered pre-merge regression. See
+Use `scripts/run_tests.py full` for the final main-integration candidate,
+normally batched about weekly; use focused checks during development. See
 [testing cadence and profiles](docs/collaboration.md#testing-cadence-and-development-profiles)
 for scope, custom focused tests and when a broader run is required.
 

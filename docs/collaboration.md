@@ -242,13 +242,21 @@ profile files are errors. Existing plain `python -m pytest` remains unfiltered.
 For individual tests or custom filtering, use pytest directly with the documented
 environment rather than calling that result a named full pass.
 
-Run **full regression before merging a branch or releasing**, and when changes
-cross shared runtime boundaries, change schemas/provenance, alter dependencies,
-or change test discovery/selection. A new external-tool or scientific workflow
-also needs its appropriate native evidence; pytest cannot replace that evidence.
-A green full baseline may be carried through several focused development commits,
-but is invalidated as a merge gate by subsequent source/test/configuration changes.
-Rerun the full gate on the final combined state before integration.
+Reserve **full regression for a main integration/release candidate**. Aim to
+batch stable work into main about once a week; this is a working cadence, not
+an automatic calendar merge. Routine development, feature-branch pushes and
+local branch integration use the affected tests and focused profiles. Changes
+to shared runtime, schemas/provenance, dependencies or test selection require
+covering those interfaces in the focused checks, not an additional full suite
+by themselves. Run an extra full suite only when explicitly requested.
+
+Run the full gate on the final combined source/test/configuration state before
+main integration. A prior full baseline may support several focused development
+commits, but does not qualify changed runtime/tests/configuration for main.
+Keep the installed CLI and documentation/walkthrough gates at that integration.
+A new external-tool or scientific workflow still needs its appropriate native
+evidence; pytest cannot replace it. Documentation-only updates retain their
+proportionate checks and may reuse an unchanged runtime's full-test evidence.
 
 Record each handoff's exact scope, command, result, revision and remaining full
 or native gates. Do not describe a focused branch push as fully validated. For

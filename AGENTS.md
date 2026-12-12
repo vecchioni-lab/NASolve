@@ -125,8 +125,11 @@ helper. Keep old caveats and failed evidence; Git retains superseded queue state
 - Add a regression test that fails before the change and passes afterward.
 - During development, run the affected tests and the relevant focused profile
   with `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src`. A focused pass is not a full pass.
-  Run the unfiltered full suite before branch integration/release, and for
-  cross-cutting runtime, schema/provenance, dependency or test-selection changes.
+  Reserve the unfiltered full suite for preparing a main integration/release,
+  normally batched about once a week. Routine branch pushes, local integration
+  and cross-cutting changes alone do not trigger a full run; broaden the focused
+  checks to cover affected interfaces. Run the full gate on the final main
+  candidate, unless an additional full run is explicitly requested.
   Record scope, command, result and the last full-tested revision. Follow the
   [testing cadence](docs/collaboration.md#testing-cadence-and-development-profiles).
 - Verify installation after each substantial code patch, including affected

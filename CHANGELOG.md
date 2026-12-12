@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- Reserve the full test suite for final main-integration candidates, with stable
+  work normally batched about weekly. Keep focused interface checks during
+  development and retain installed CLI/documentation gates before main.
+  This changes collaboration policy only, not runtime or scientific behavior.
+
 - Add a numbered prepared-source REVIEW refinement after a selected zero-cycle
   Phenix preflight. A fresh local v15 admission must match the original
   force policy before one fixed-weight XYZ cycle. Bind the native writer's PDB
