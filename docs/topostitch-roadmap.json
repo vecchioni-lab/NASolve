@@ -1249,7 +1249,8 @@
         "W542 fixes W533 XYZ/B/Q and uses1881 original working rows only. Native observation normalization reproduces the prior unsaturated scale solution to numerical precision (.5070 amplitude/.3989 squared residual); no original test read, coordinate change or acceptance. Frozen plain work-only Fo-Fc coefficients and explicit Coot display are recorded.",
         "W543 completes the installed prepared-source execution and portable written REVIEW child on corrected 899, retaining 119 links, 7,951 native definitions, 51 additions, original 1,881/88 flags and the repaired first interface. Prior root/preflight remains unchanged; broader policies, ordinary adoption and the full network stay open.",
         "W544 retains all119-P support, phase-omission, regional elemental-P and exact path controls on1881 fixed work rows. Primary A2-A4 remains ambiguous; secondary F3 supplies only a conditional interior direction. No atomic model or new refinement is inferred; three source-bound viewers and independent arithmetic checks are retained.",
-        "W545 carries one density-informed complete-atom F3 hypothesis through bounded local geometry and the released prepared-source XYZ child. Partial directional survival and cleared sugar strain are verified; native R changes remain small and mixed. Old-map readback, original flags, actual written geometry and two fixed-density views remain linked; no model adopted."
+        "W545 carries one density-informed complete-atom F3 hypothesis through bounded local geometry and the released prepared-source XYZ child. Partial directional survival and cleared sugar strain are verified; native R changes remain small and mixed. Old-map readback, original flags, actual written geometry and two fixed-density views remain linked; no model adopted.",
+        "W546–W554 compare two fully rebuilt 8N structures and the unchanged repaired model in the released prepared-source path. The complete 9N donor shape retains a large native R improvement with the target nick. Work-only tests quantify scale, hand, conditional disorder, whole-body placement and a collective deformation. A locally paired A/F graft retains a strained F-side sugar attachment. One matched Phenix XYZ cycle gave native Rwork/Rfree 0.3361/0.3520 versus 0.3784/0.3565 from the same coordinates with isotropic B. All 2,562 fixed tensors survived native interpretation and writing. The two children differ by 0.119 Å RMS at C1′. The original 119 joins and seven 5′ hydroxyls were preserved."
       ],
       "acceptance": [
         "Use identical observations, Free-R flags, phase policy, refinement budget and unrelated restraints for candidate and no-repair siblings; report contacts, geometry, maps, Rwork/Rfree and tradeoffs.",
@@ -1262,7 +1263,7 @@
         "Follow the S04 refinement_handoff_plan: temporary strained pairing/backbone geometry can be a usable construction result. Check technical entry and preserve the imposed bend with explicit anchors, then assess geometry and diffraction after a bounded existing NASolve/Phenix recovery. No guaranteed rescue, silent scientific promotion or weakening of hard source/chemistry guards.",
         "For inferred routes, bind density to actual model/data/frame and distinguish work-only adaptive evidence from display maps containing test observations. Compare matched recovered siblings; low R alone cannot accept lost atoms, wrong sequence or unsupported connectivity."
       ],
-      "next_action": "Keep W545 as a completed local feasibility/survival observation, not R recovery. Before broader density-guided construction, review existing full-geometry/work-data and paired sugar/base-frame owners and freeze a new working-data proposal/control scope; do not tune against the small W545 Rfree change. Separately qualify complete-force fixed-XYZ group-B/scale, then weights. Preserve 3T18 and X11 queues and the user-facing walkthrough/merge gates.",
+      "next_action": "Use the direct donor-shaped target as the reference for an A/F repair that can move F-side sugar and base frames together. Qualify target covalency, all three periodic interfaces and packing before matched data refinement. Preserve the work-trained scale history and prior test exposure. Raw orientation/overlap, actual grouped-ADP refinement, 3T18, X11 and the user walkthroughs retain distinct queues.",
       "evidence": [
         "E_MR_LOCAL",
         "E_PUBLIC_REFERENCE",
@@ -1459,14 +1460,23 @@
         "E_WORK_NORMALIZATION_899",
         "E_PREPARED_SOURCE_WRITTEN_CHILD",
         "E_DENSITY_PATH_PHASE_CONTROL",
-        "E_DENSITY_GUIDED_F3_SURVIVAL"
+        "E_DENSITY_GUIDED_F3_SURVIVAL",
+        "E_899_DONOR_SHAPE",
+        "E_899_DIRECTIONAL_SCALE",
+        "E_899_DONOR_FOUR_GROUPS",
+        "E_899_TWIN_WORK",
+        "E_899_TWO_SEAM_GRAFT",
+        "E_899_DISORDER_GROUPS",
+        "E_899_RIGID_TRANSLATION",
+        "E_899_COLLECTIVE_BEND",
+        "E_899_FIXED_ANISOU_XYZ"
       ],
       "last_audit": {
         "date": "2026-12-12",
         "code_commit": "1daaeb4bb17741bf1f0c1fbcf9336cceaa944c6a",
-        "human_update": 545,
-        "reviewer": "Linden; native execution Rowan; independent chemistry/packing/displacement and saved-array review Hazel",
-        "scope": "One completed private hypothesis with a released installed XYZ child; local persistence but no global recovery or model adoption. S06 remains partial."
+        "human_update": 554,
+        "reviewer": "Linden, Rowan and Hazel",
+        "scope": "Private complete-atom models on 899-8N. Measured improvement and remaining chemistry are recorded with all matched controls. S06 remains partial."
       }
     },
     {
@@ -18509,6 +18519,387 @@
           "sha256": "0a29a72c6ae536324a145d0317c94bc689667d548b211def08e447a76670b4b2"
         }
       ]
+    },
+    "E_899_DONOR_SHAPE": {
+      "kind": "Private 899-8N structural experiment",
+      "date": "2026-12-12",
+      "human_update": 546,
+      "code_commit": "1daaeb4bb17741bf1f0c1fbcf9336cceaa944c6a",
+      "reference": "docs/topostitch-periodic.md#899-8n-donor-transfer-and-matched-refinements",
+      "result": "At fixed isotropic B the matched released Phenix XYZ results are 0.3784/0.3565 for the direct transfer, 0.5319/0.4762 for 18 sugar landmarks and 0.5361/0.4679 for the unchanged repair. The full shape advantage persists across all six working shells. All 119 real joins, 378 checked sugar signs and seven 5′ hydroxyls survive.",
+      "limitation": "Direct retains incomplete sticky interfaces and 66 supplied-ASU Probe overlaps. Both models are exploratory prepared-source children. The 88 original test reflections have earlier exposure.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-12-899-donor-fixed-work/matched-XYZ-manifest.json",
+          "sha256": "1b3524cae13829344ea81382b1182f1e95e893fc90ef790ba6e79abbb93ccd57",
+          "bytes": 3663
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-12-899-donor-fixed-work/matched-XYZ.md",
+          "sha256": "77dfaa6ff7bf40fae6b59eda90a9d2e4fd7ae887deed6ecd4c886f523c3d0514",
+          "bytes": 5419
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-12-899-donor-fixed-work/manifest.json",
+          "sha256": "9f696ff0c0cfd4a762deb6a3d408e5701fb102e0ebf66d10b61e3c40384de3a7",
+          "bytes": 5554
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-12-899-donor-fixed-work/target-work-001/run-001/result.json",
+          "sha256": "7a48a36b9a2aff3c00d6943a58fc72fccdc7d09826e4eb26407a9073851cea7d",
+          "bytes": 8528
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-12_899-donor-shape-review/three-XYZ-geometry-comparison.json",
+          "sha256": "cf5a9f7b256aeb85971e159b49b950a54e3c65e267bc9eddc46bd2d33a277a43",
+          "bytes": 7600
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-12-899-donor-shape/direct-001/construction.json",
+          "sha256": "1b0aa1a2a56721f9d53af7f3ca6a582f9b92d0e07a5c4447fc6de57d7aee784a",
+          "bytes": 25865
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-12-899-donor-shape/sparse-001/construction.json",
+          "sha256": "6f8a11cbf5cfb7f6bdcfa15b3987471de7e2d9b0bec24c462a0acd4ee2efaad6",
+          "bytes": 118302
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-12-899-donor-shape/direct-free-001/native-001/receipt.json",
+          "sha256": "ecd34ab69978ab2d3fcff5c71e20d71d242aa4475765c70a8f1589b08b72f408",
+          "bytes": 183197
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-12_899-donor-shape-review/direct-free-admission.json",
+          "sha256": "bd1aeb507fbc930eec9f3d4a4f44d557670acf4c59c9159c2fe5ba10b7456b26",
+          "bytes": 1939
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-12-899-donor-shape/attribution-001/run-001/result.json",
+          "sha256": "46448b49487776b9ce5d9a67c4007ee3c6b4b07fa2a2e5f49fb9812d9f320220",
+          "bytes": 35176
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-12-899-donor-shape/repeat-measurements-001/readback-001/result.json",
+          "sha256": "e1846f7a9a4f5bf8b724072b8bc1bdd303bf1051f97ec6bd2457f44d72423c2d",
+          "bytes": 29467
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-12_899-donor-shape-review/repeat-and-group-summary-review.json",
+          "sha256": "20a63641160e4ed9919deae200d19569f8a3ac4aa448b12c22c7f4e357ad9376",
+          "bytes": 4004
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-12-899-donor-shape/maps-001/run-001/result.json",
+          "sha256": "a9ed10f1133583e147e731b0b7ccf8f1e77eda848c67dd3274ea412b06157b48",
+          "bytes": 2880
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-12_899-donor-shape-review/W546-density-view-payloads.json",
+          "sha256": "71b8a24585c6ae0d6dc09791191709aed7a082ba43b5a03d9000cde06dd3b97e",
+          "bytes": 1907
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-12_899-donor-shape-review/W546-corrected-view-readouts.json",
+          "sha256": "cb23b9484ca1778fc8761876f09f2d1b178ce1a1cac1fc47008c07fc7c6d3dc3",
+          "bytes": 709
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-12-899-donor-shape/report-003/density/control-checks.json",
+          "sha256": "1b288aa9517bd43905eb94826b48509c136eb9a66056ea93ef96db2c290b1790",
+          "bytes": 790
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-12-899-donor-shape/report-003/viewer-checks.json",
+          "sha256": "1d3f083dd648c1e9af0cde29f54f389a11062f4c2788a26ae72df1438cb149b5",
+          "bytes": 1769
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-12-899-donor-shape/coot-001/display.json",
+          "sha256": "dc602fe0fceb5a34f7bcafcbcf51e85677cab55ee875c4e65ddeedd7b17ed232",
+          "bytes": 1014
+        }
+      ]
+    },
+    "E_899_DIRECTIONAL_SCALE": {
+      "kind": "Private 899-8N structural experiment",
+      "date": "2026-12-12",
+      "human_update": 547,
+      "code_commit": "1daaeb4bb17741bf1f0c1fbcf9336cceaa944c6a",
+      "reference": "docs/topostitch-periodic.md#899-8n-donor-transfer-and-matched-refinements",
+      "result": "Nine work-trained forecasts were fixed before scoring the original test reflections. Basal/axial scaling gives direct 0.3518/0.3205, sparse 0.5050/0.4514 and unchanged 0.5084/0.4423. Adding solvent gives direct 0.3464/0.3261.",
+      "limitation": "These are fixed-coordinate amplitude residuals with a work-trained scalar. All axial-only basal parameters reached zero, and all solvent fits hit two upper bounds. The original test set is historical.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-12-899-bounded-scale/manifest.json",
+          "sha256": "f3274bcbee54cbbd9d21c8d475ee8cf39a5caa0840ef4b0f64f5edfa1f581ea6",
+          "bytes": 4332
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-12-899-bounded-scale/nine-predictions-frozen.json",
+          "sha256": "8607e923fb4ace01b1bf692816fcd9110c3df21549a722523440b2f281e85587",
+          "bytes": 1252
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-12-899-bounded-scale/test-readback.json",
+          "sha256": "29607af256926e088dabf03cae2ed511d42b7cc06509250775100d955cfd0016",
+          "bytes": 4376
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-12_899-donor-shape-review/W547-frozen-prediction-replay.json",
+          "sha256": "cae49b669f7b28d4284c5e7f37069110e6b76fdc810872a7945daf32d559046e",
+          "bytes": 8510
+        }
+      ]
+    },
+    "E_899_DONOR_FOUR_GROUPS": {
+      "kind": "Private 899-8N structural experiment",
+      "date": "2026-12-12",
+      "human_update": 548,
+      "code_commit": "1daaeb4bb17741bf1f0c1fbcf9336cceaa944c6a",
+      "reference": "docs/topostitch-periodic.md#899-8n-donor-transfer-and-matched-refinements",
+      "result": "With identical 1,881 work inputs, P6₅ gave TFZ 19.9/LLG 472 and no short external contacts. P6₁ gave 12.9/232, 79 unique external contacts below 2.2 Å and a closest distance of 0.440 Å. P6₃ and P6 gave no written placement.",
+      "limitation": "The matched subset excludes the same ten original measured axial absences in each setting. The second lattice orientation and raw detector evidence remain processing questions.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/birch/2026-12-12-899-refine79-settings-002/manifest.json",
+          "sha256": "cdeb9ce6fe3008a35600320b9d08abf75c4d483501211759c1253e2152a14f9b",
+          "bytes": 16921
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-12_899-donor-shape-review/Refine79-P61-rank1.json",
+          "sha256": "2947f914ed63d18b2dee59845554b6be4a3f485778eb9f3fd3a0a88baeff4b05",
+          "bytes": 29126
+        }
+      ]
+    },
+    "E_899_TWIN_WORK": {
+      "kind": "Private 899-8N structural experiment",
+      "date": "2026-12-12",
+      "human_update": 549,
+      "code_commit": "1daaeb4bb17741bf1f0c1fbcf9336cceaa944c6a",
+      "reference": "docs/topostitch-periodic.md#899-8n-donor-transfer-and-matched-refinements",
+      "result": "Five held-work splits by symmetry and twin orbits favor a small conditional mixture under k,h,−l. At fitted fraction 0.0383 on full work, pooled work-fold amplitude R shifts 0.3531 to 0.3484. Larger fixed fractions worsen the squared objective.",
+      "limitation": "The intensity-only estimates disagree, and the 28.5° orientation is not linked to this exact reciprocal operation. The work-calibrated mixture is model dependent.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-12-899-twin-sensitivity/manifest.json",
+          "sha256": "28c73bf178b4ca31e6726983c092c1c528463f7bcbf6d5224c17fa08a3bda353",
+          "bytes": 1670
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-12_899-donor-shape-review/W549-twin-arithmetic.json",
+          "sha256": "0bf7c5d28930d256825b61e92b8e25e2ef1c007138d56c5f5b37b4b095d528e5",
+          "bytes": 2403
+        }
+      ]
+    },
+    "E_899_TWO_SEAM_GRAFT": {
+      "kind": "Private 899-8N structural experiment",
+      "date": "2026-12-12",
+      "human_update": 550,
+      "code_commit": "1daaeb4bb17741bf1f0c1fbcf9336cceaa944c6a",
+      "reference": "docs/topostitch-periodic.md#899-8n-donor-transfer-and-matched-refinements",
+      "result": "A single four-residue graft and 40-atom geometry cycle retain all five desired contacts at 2.87–3.12 Å. The A seam recovers. The F3 O5′–C5′ bond remains 4.76 standard deviations above target and three F-side angles exceed four widths. Geometry review stopped progression to diffraction.",
+      "limitation": "The fixed-base 40-atom scope leaves a 12.35° F2/F3 stacking tilt. Coupled base/sugar movement is a separate prospective experiment. No W550 work score or XYZ refinement was performed.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-12-w550-two-seams/manifest.json",
+          "sha256": "9b25fa7a62c9023a6990a54acd3f022a4ccd6f2cb103aba5aff0fea8d59517da",
+          "bytes": 11433
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-12_899-donor-shape-review/W550-local-disposition.json",
+          "sha256": "307e0b8e2bcd0c8bc424961fdde5e73c12bc083e9defd5460bc84f2d210adcf7",
+          "bytes": 6123
+        }
+      ]
+    },
+    "E_899_DISORDER_GROUPS": {
+      "kind": "Private 899-8N structural experiment",
+      "date": "2026-12-12",
+      "human_update": 551,
+      "code_commit": "1daaeb4bb17741bf1f0c1fbcf9336cceaa944c6a",
+      "reference": "docs/topostitch-periodic.md#899-8n-donor-transfer-and-matched-refinements",
+      "result": "Across held working rows, direct common/arm/chemical partitions give amplitude R 0.3531/0.3527/0.3496, with a small conditional amplitude benefit for base/sugar/phosphate groups.",
+      "limitation": "The squared-error difference for the chemical grouping includes zero. Observed working rows informed the coordinates, basal estimates reach bounds, and these are calculated effective group coefficients.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-12-899-group-b-work/manifest.json",
+          "sha256": "76b785977c13225b4d09bf16ffe8cc808e6ca59d98b5b70b01cb02e0ee4883a9",
+          "bytes": 1880
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-12_899-donor-shape-review/W551-group-B-saved-arithmetic.json",
+          "sha256": "7cc8df1fb39242e3c4b1bc512373eb39ce360e493e3b91880f2177ff9e9630fe",
+          "bytes": 5322
+        }
+      ]
+    },
+    "E_899_RIGID_TRANSLATION": {
+      "kind": "Private 899-8N structural experiment",
+      "date": "2026-12-12",
+      "human_update": 552,
+      "code_commit": "1daaeb4bb17741bf1f0c1fbcf9336cceaa944c6a",
+      "reference": "docs/topostitch-periodic.md#899-8n-donor-transfer-and-matched-refinements",
+      "result": "The best basal translation has magnitude 0.0556 Å. Pooled held-work amplitude R shifts 0.3531 to 0.3524. The conditional intervals for both amplitude and squared residual changes include zero.",
+      "limitation": "The model and orientation were fixed, and the search was restricted to ±2 Å along both basal axes. Translation along the polar axis changes the origin-dependent phase.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-12-899-rigid-translation/manifest.json",
+          "sha256": "2106bbb98fee677b3f989d29f69678892fa448cc078f92055b043130eaabc2cb",
+          "bytes": 4380
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-12_899-donor-shape-review/W552-rigid-translation-replay.json",
+          "sha256": "5b3887ee10bafa77945a9cac6c2f9e1069e15c296ac54d788837d52cafe11b8c",
+          "bytes": 2397
+        }
+      ]
+    },
+    "E_899_COLLECTIVE_BEND": {
+      "kind": "Private 899-8N structural experiment",
+      "date": "2026-12-12",
+      "human_update": 553,
+      "code_commit": "1daaeb4bb17741bf1f0c1fbcf9336cceaa944c6a",
+      "reference": "docs/topostitch-periodic.md#899-8n-donor-transfer-and-matched-refinements",
+      "result": "Seven frozen whole-nucleotide deformations were evaluated. The original direct model led on all work. Five-fold selection slightly worsened pooled amplitude R from 0.3531 to 0.3539. All nonzero states damaged covalent joins.",
+      "limitation": "Only one observed deformation axis was tested. Each nucleotide was held internally rigid. The prospective continuation criteria were unmet.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-12-899-collective-shape/manifest.json",
+          "sha256": "85606c1e401b5716a3189e12d34533f446e036c77accc8debba85afd88981900",
+          "bytes": 5629
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-12_899-donor-shape-review/W553-saved-shape-scores.json",
+          "sha256": "a69c9535ab339d32d64e37fcc4ec3162332d598e05dc4bd7e1f712b6efb8c604",
+          "bytes": 1731
+        }
+      ]
+    },
+    "E_899_FIXED_ANISOU_XYZ": {
+      "kind": "Private 899-8N structural experiment",
+      "date": "2026-12-12",
+      "human_update": 554,
+      "code_commit": "1daaeb4bb17741bf1f0c1fbcf9336cceaa944c6a",
+      "reference": "docs/topostitch-periodic.md#899-8n-donor-transfer-and-matched-refinements",
+      "result": "One matched Phenix XYZ cycle gave native Rwork/Rfree 0.3361/0.3520 versus 0.3784/0.3565 from the same coordinates with isotropic B. All 2,562 fixed tensors survived native interpretation and writing. The two children differ by 0.119 Å RMS at C1′. The original 119 joins and seven 5′ hydroxyls were preserved.",
+      "limitation": "The effective tensor came from a work-only fit and has a near-zero basal component. The historical 88-test improvement is 0.0045. A/F presents the wrong thymine edge and all three end networks are incomplete. The 0.3205 figure belongs to the separate fixed-coordinate forecast.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-12-w554-anisotropic-xyz/manifest.json",
+          "sha256": "d3daf7c820ed40759d8bc59b13a08c693f10147b76cc3cd2d360b87973d16026",
+          "bytes": 53563
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-12-w554-anisotropic-xyz/checkpoint.json",
+          "sha256": "04975c57e5df2f5c51fb837e001f33a1ff288066672279b0ca2d43569ed2efcb",
+          "bytes": 3601
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-12-w554-anisotropic-xyz/plan.json",
+          "sha256": "947e12f218582b3325d9320c8e313f9b9f679db74bae0e45b59a6b475f739014",
+          "bytes": 4740
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-12-w554-anisotropic-xyz/work-replay-001/result.json",
+          "sha256": "3e7e80376c9049091bc91e4372c5edd00c39b7ff8b281171a77945642265800d",
+          "bytes": 1269
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-12-w554-anisotropic-xyz/xyz-001/cold-manifest.json",
+          "sha256": "bc7f4952d3f8214210b6f72058fff42b965839b71260ef71ec5d7c0b5cf0effe",
+          "bytes": 25883
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-12-w554-anisotropic-xyz/xyz-001/native-statistics.json",
+          "sha256": "15c584a03f9d69d2d30da3c02f1b089f00ebd4cb9ffbef54109bdedb99d1fe20",
+          "bytes": 3910
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-12_899-donor-shape-review/W554-written-ADPs.json",
+          "sha256": "3e939b31bbc4a8365a5518a316c05358cd67aef70c204eb394a761eb8b05b36c",
+          "bytes": 1718
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-12_899-donor-shape-review/W554-written-geometry.json",
+          "sha256": "8522ef2116583e254feef53d8a7abd88bb93d8808bb6fc5b1cae8726c783258b",
+          "bytes": 122501
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-12_899-donor-shape-review/W554-written-ASU-Probe/receipt.json",
+          "sha256": "eb487f759aa7b6cef6639feea1cac40b698f3fd2c338be2fdc14ad0f858366dc",
+          "bytes": 295
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-12-899-donor-shape/tensor-work-001/plan.json",
+          "sha256": "632cc83c3d74ba27f27a1c2b0717be955f89bd3c2ad076d2b50defdd4cedf4d0",
+          "bytes": 2246
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-12-899-donor-shape/tensor-work-001/result.json",
+          "sha256": "4fb65634d0404ad1b29d0f7ef20cca4ab01f552f20e74f06c6deb9e4518a3547",
+          "bytes": 5182
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-12-899-donor-shape/report-003/tensor/view-receipt.json",
+          "sha256": "b989b08cd6084b5f526bd2e5bcbff5f0892332a9fadf3e2023153cf160f8d754",
+          "bytes": 1638
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-12-899-donor-shape/report-003/tensor/control-checks.json",
+          "sha256": "ccff9536e505b29fccf59d52ad6faef78b41a3d3161a9c829ee07b0126a45126",
+          "bytes": 661
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -19086,8 +19477,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 545,
-    "next": 546,
+    "current": 554,
+    "next": 555,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -22165,6 +22556,60 @@
       {
         "number": 545,
         "title": "Test one complete-atom F3 hypothesis through repair and refinement",
+        "state": "RECORDED",
+        "code_commit": "1daaeb4bb17741bf1f0c1fbcf9336cceaa944c6a"
+      },
+      {
+        "number": 546,
+        "title": "Transfer the placed 9N shape onto the complete 8N strands",
+        "state": "RECORDED",
+        "code_commit": "1daaeb4bb17741bf1f0c1fbcf9336cceaa944c6a"
+      },
+      {
+        "number": 547,
+        "title": "Test directional attenuation on three fixed written 8N models",
+        "state": "RECORDED",
+        "code_commit": "1daaeb4bb17741bf1f0c1fbcf9336cceaa944c6a"
+      },
+      {
+        "number": 548,
+        "title": "Compare four forced settings with the same placed-donor search model",
+        "state": "RECORDED",
+        "code_commit": "1daaeb4bb17741bf1f0c1fbcf9336cceaa944c6a"
+      },
+      {
+        "number": 549,
+        "title": "Test the reported reciprocal twin law on the working intensities",
+        "state": "RECORDED",
+        "code_commit": "1daaeb4bb17741bf1f0c1fbcf9336cceaa944c6a"
+      },
+      {
+        "number": 550,
+        "title": "Test a two-seam graft of four paired A/F nucleotides",
+        "state": "RECORDED",
+        "code_commit": "1daaeb4bb17741bf1f0c1fbcf9336cceaa944c6a"
+      },
+      {
+        "number": 551,
+        "title": "Compare effective attenuation by arm or chemical group",
+        "state": "RECORDED",
+        "code_commit": "1daaeb4bb17741bf1f0c1fbcf9336cceaa944c6a"
+      },
+      {
+        "number": 552,
+        "title": "Measure a local whole-body displacement in P6₅",
+        "state": "RECORDED",
+        "code_commit": "1daaeb4bb17741bf1f0c1fbcf9336cceaa944c6a"
+      },
+      {
+        "number": 553,
+        "title": "Test a predeclared collective bend between the complete target shapes",
+        "state": "RECORDED",
+        "code_commit": "1daaeb4bb17741bf1f0c1fbcf9336cceaa944c6a"
+      },
+      {
+        "number": 554,
+        "title": "Refine the donor-shaped 8N model with fixed directional atomic scattering",
         "state": "RECORDED",
         "code_commit": "1daaeb4bb17741bf1f0c1fbcf9336cceaa944c6a"
       }

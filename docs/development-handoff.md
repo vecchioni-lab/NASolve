@@ -10,6 +10,8 @@ integrations. Batch stable work toward main about weekly, running the full
 suite on that final candidate alongside the CLI and documentation gates.
 Routine branch pushes and local integration do not require another full suite.
 
+**Current 899 result.** The complete 9N donor shape rebuilt with the 8N nick gave native fixed-isotropic-B Rwork/Rfree 0.3784/0.3565, versus 0.5319/0.4762 from 18 landmarks and 0.5361/0.4679 for the unchanged repair. The phased density and packing still leave three incomplete end interfaces. The donor strongly prefers P6₅ in the matched comparison. A separate work-trained directional scale on fixed coordinates gave 0.3518/0.3205 on the original, previously inspected test assignment. One matched Phenix XYZ cycle gave native Rwork/Rfree 0.3361/0.3520 versus 0.3784/0.3565 from the same coordinates with isotropic B. All 2,562 fixed tensors survived native interpretation and writing. The two children differ by 0.119 Å RMS at C1′. The original 119 joins and seven 5′ hydroxyls were preserved. The first A/F graft preserved five contacts but retained F-side covalent strain, so its diffraction step stayed closed. In the A1 thymine frame, the F2 adenine differs by 93.29° between the earlier 8N repair and the donor-shaped child. Preserve the adjacent A2/F1 G:C pair while testing whether the F2/F3 sugars and bases can accommodate the intended A1/F2 edge. [Experiments and limits](topostitch-periodic.md#899-8n-donor-transfer-and-matched-refinements)
+
 **Density diagnostic W544 is complete:** the fixed W542/W533 work-only
 comparisons do not identify a new A2–A4 phosphorus site. F3 retains a small
 forward cue after regional omission, with different point/path measures
@@ -170,14 +172,7 @@ fixed-glycosidic-axis reach limit remain evidence, not candidates to repeat.
    its full software gate passes on the exact runtime above. Each attempt starts from its frozen
    prepared source. Continuation from a written child needs a new source record
    and fresh preflight; ordinary AutoMR/PostMR ancestry is still not inferred.
-2. **899 broader refinement and density:** normalization alone is answered by
-   W542 and need not be repeated. Retain W533 unselected; qualify a separately
-   named complete-force, fixed-XYZ group-B/overall-scale phase before weight
-   searches. Current counted qualification is fixed-weight XYZ only; individual
-   ADPs remain unsupported by the sparse independent observations. Use the new
-   work-only map as model-dependent residual evidence, with native geometry,
-   packing and the full end network. Preserve prior test exposure and do not
-   tune a new repair against the old test-inclusive maps.
+2. **899 refinement and density.** Keep the fixed-coordinate directional and chemical-group comparisons distinct from the actual prepared-source XYZ children. Any future freely estimated group ADPs or weight search needs its own qualified scattering and force policy. Keep the 88 historical test reflections out of proposal generation. The two regional work-only omit maps are available for the G9–G10 join and the A/F crystal contact.
 3. **Processing sensitivity:** authenticate a second measured table from the
    same sweep before a fixed-pose/common-index comparison. The retained summary
    alone is insufficient; keep the five strong l=3 families and original flags.

@@ -29,6 +29,8 @@ The follow-up [numbered REVIEW refinement](prepared-source-review.md#run-and-reo
 uses an admitted prepared-source preflight. Ordinary AutoRefine dispatch and
 automatic transfer of a paired candidate have separate receiving contracts.
 
+The [899-8N donor-shape comparison](topostitch-periodic.md#899-8n-donor-transfer-and-matched-refinements) records complete matched refinement, the separate directional attenuation tests, local packing limits and the source of the work-only views.
+
 **Density-path diagnostic:** [W544 phase and phosphorus-path controls](topostitch-periodic.md#w544--test-density-support-before-reconstructing-a-phosphate-path)
 retain an ambiguous first interval and a conditional F3 direction. Three private
 3D views preserve the exact work-only map and path comparisons; no atomic model
@@ -37,7 +39,7 @@ or new refinement follows from that diagnostic. The separate
 now shows partial F3 directional survival and cleared sugar strain through
 the released XYZ path, with small mixed R changes and no model adoption.
 
-**Latest fixed-model result:** [W542 normalization and work-only map](topostitch-periodic.md#w542--test-working-observation-normalization-at-a-fixed-899-model)
+**Earlier fixed-model normalization:** [W542 normalization and work-only map](topostitch-periodic.md#w542--test-working-observation-normalization-at-a-fixed-899-model)
 reproduces the earlier unsaturated .5070 working residual. Normalization alone
 adds no fit improvement. Its frozen prediction supplies a plain Fo−Fc map with
 1,881 working coefficients and no test observations, loaded explicitly in Coot.

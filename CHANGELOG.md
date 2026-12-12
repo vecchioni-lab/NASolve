@@ -8,6 +8,8 @@ repository history.
 
 ## [Unreleased]
 
+- Record the private 899-8N donor-shape reconstructions, matched Phenix XYZ children, directional scattering controls, four forced Phaser settings and the locally paired A/F graft that retained F-side strain. Keep the native and fixed-coordinate results, map provenance and remaining interface costs distinct.
+
 - Record W545's private density-informed complete-atom construction and one
   matched installed XYZ refinement, including partial phosphate-shift survival,
   cleared sugar strain, small mixed R changes and two fixed-density comparisons.
