@@ -8,6 +8,12 @@ repository history.
 
 ## [Unreleased]
 
+- Record W545's private density-informed complete-atom construction and one
+  matched installed XYZ refinement, including partial phosphate-shift survival,
+  cleared sugar strain, small mixed R changes and two fixed-density comparisons.
+  Preserve remaining packing/network limits and no-adoption status. This is
+  scientific evidence and documentation, not a new runtime or density optimizer.
+
 - Record W544's private density-path, phase-omission and phosphorus-only
   scattering controls, independent arithmetic and three source-bound 3D views.
   Preserve the ambiguous first interval and conditional F3 direction; queue one

@@ -31268,3 +31268,52 @@ remain separate.
 ![Schematic of the primary density-path controls](figures/topostitch-density-path-w544.svg)
 
 The figure is schematic. Exact curves, map coefficients and the full report remain private at `ScienceCheckouts:Linden/2026-12-12_density-path/`; the checksum-bound diagnostic is `NASolve:branch-artifacts/willow/2026-12-12-density-path/scientific-checkpoint.json`. W545 is the separate proposed full-atom follow-up, not part of this completed diagnostic.
+
+## W545 — carry one density-informed phosphate hypothesis through refinement
+
+W545 tests the conditional F3 direction from W544 as a complete-atom hypothesis.
+A proper inverse crystal-image transform moves F3 P/OP1/OP2 by 0.5 Å. One
+complete-geometry minimization then permits 27 F2–F4 sugar/backbone atoms to
+accommodate while 2,535 other atoms remain fixed. Its raw and written endpoints
+stay within the new 1 Å construction bound from W533. The native covalent
+limits pass, but one independent F2 sugar-angle interval exception and an
+exchanged hydrogen clash accompany the explicit diagnostic receiving decision.
+
+A fresh installed prepared-source REVIEW root, zero-cycle preflight and one
+released XYZ cycle retain the original observation/flag membership, 119 real
+links, 7,951 native definitions and 51 image additions. The existing W543
+unchanged-source child supplies the matched control. Both use fixed B/Q and
+effective unit weights with `main.bulk_solvent_and_scale=False`; this disables
+a separate bulk/anisotropic optimization, not all internal scalar handling.
+The construction bound is not imposed on the subsequent full XYZ refinement.
+
+F3 retains **+0.2851 Å** along the proposed direction with **0.2604 Å** orthogonal
+motion, versus **−0.1042 Å** and **0.1421 Å** in W543. The F2 sugar angle clears
+to **115.1°** (control **114.2°**). Both children have zero frozen native
+covalent outliers above four widths and zero independent bond/angle interval
+exceptions. All P enclosures/orders, sugar signs and real ends survive; the
+periodic/internal raw short-contact screens are clear. ASU Probe gives 40
+overlaps versus 41, with a new local contact and two lost contacts rather than
+uniform packing improvement.
+
+Native **Rwork/Rfree = 0.5364/0.4671**, versus **0.5361/0.4679** for W543. This
+small mixed change is not recovery toward the approximately 0.32 whole-model
+benchmark. The other weak interfaces remain open. No model is adopted.
+
+The separate fixed-map readback samples the four written stages in the same
+W533 full/region-omit Fo and signed residual coefficients, using the actual
+three-P quadratic and 41-node chord-length trapezoid weights. The final W545 trace reads
+higher than W543 in all four saved-map averages and at F3. These maps helped
+generate the proposal and retain source-derived phases, so this is conditional
+local persistence, not independent validation or a new endpoint map.
+
+The private report and two 3D comparisons are at
+`ScienceCheckouts:Linden/2026-12-12_f3-survival/`. Their exact W544 meshes stay
+fixed while the displayed written coordinates change; stale source-only
+atom samples are removed. Browser interaction remains unverified. Scientific
+evidence is anchored under
+`NASolve:branch-artifacts/willow/2026-12-12-f3-construction/` and the matched
+Cedar/Alder records. The local construction is a private experiment; the
+receiving/refinement commands are released. This is neither a general density
+optimizer nor ordinary AutoMR/PostMR integration. No full suite or main merge
+was performed for this experiment.

@@ -1248,7 +1248,8 @@
         "One current8N P65 search yields11.2/79; all four ranks and actual networks retained. Primary has97 external short contacts and18.94–20.93Å intended gap.",
         "W542 fixes W533 XYZ/B/Q and uses1881 original working rows only. Native observation normalization reproduces the prior unsaturated scale solution to numerical precision (.5070 amplitude/.3989 squared residual); no original test read, coordinate change or acceptance. Frozen plain work-only Fo-Fc coefficients and explicit Coot display are recorded.",
         "W543 completes the installed prepared-source execution and portable written REVIEW child on corrected 899, retaining 119 links, 7,951 native definitions, 51 additions, original 1,881/88 flags and the repaired first interface. Prior root/preflight remains unchanged; broader policies, ordinary adoption and the full network stay open.",
-        "W544 retains all119-P support, phase-omission, regional elemental-P and exact path controls on1881 fixed work rows. Primary A2-A4 remains ambiguous; secondary F3 supplies only a conditional interior direction. No atomic model or new refinement is inferred; three source-bound viewers and independent arithmetic checks are retained."
+        "W544 retains all119-P support, phase-omission, regional elemental-P and exact path controls on1881 fixed work rows. Primary A2-A4 remains ambiguous; secondary F3 supplies only a conditional interior direction. No atomic model or new refinement is inferred; three source-bound viewers and independent arithmetic checks are retained.",
+        "W545 carries one density-informed complete-atom F3 hypothesis through bounded local geometry and the released prepared-source XYZ child. Partial directional survival and cleared sugar strain are verified; native R changes remain small and mixed. Old-map readback, original flags, actual written geometry and two fixed-density views remain linked; no model adopted."
       ],
       "acceptance": [
         "Use identical observations, Free-R flags, phase policy, refinement budget and unrelated restraints for candidate and no-repair siblings; report contacts, geometry, maps, Rwork/Rfree and tradeoffs.",
@@ -1261,7 +1262,7 @@
         "Follow the S04 refinement_handoff_plan: temporary strained pairing/backbone geometry can be a usable construction result. Check technical entry and preserve the imposed bend with explicit anchors, then assess geometry and diffraction after a bounded existing NASolve/Phenix recovery. No guaranteed rescue, silent scientific promotion or weakening of hard source/chemistry guards.",
         "For inferred routes, bind density to actual model/data/frame and distinguish work-only adaptive evidence from display maps containing test observations. Compare matched recovered siblings; low R alone cannot accept lost atoms, wrong sequence or unsupported connectivity."
       ],
-      "next_action": "W545: test one predeclared +0.5 A F3 complete-atom hypothesis using the existing local geometry owner, 27 mobile/2535 held atoms and a 1 A construction endpoint bound from W533. Freeze and independently audit seed, complete force/chemistry and actual endpoint before a fresh installed XYZ child; use existing W543 as unchanged procedural control. No repeated cap/seed search or Free-based tuning. Then return to separately qualified complete-force fixed-XYZ group-B/scale and original 3T18/X11 queues.",
+      "next_action": "Keep W545 as a completed local feasibility/survival observation, not R recovery. Before broader density-guided construction, review existing full-geometry/work-data and paired sugar/base-frame owners and freeze a new working-data proposal/control scope; do not tune against the small W545 Rfree change. Separately qualify complete-force fixed-XYZ group-B/scale, then weights. Preserve 3T18 and X11 queues and the user-facing walkthrough/merge gates.",
       "evidence": [
         "E_MR_LOCAL",
         "E_PUBLIC_REFERENCE",
@@ -1457,14 +1458,15 @@
         "E_899_ARCHIVED_AF_MR",
         "E_WORK_NORMALIZATION_899",
         "E_PREPARED_SOURCE_WRITTEN_CHILD",
-        "E_DENSITY_PATH_PHASE_CONTROL"
+        "E_DENSITY_PATH_PHASE_CONTROL",
+        "E_DENSITY_GUIDED_F3_SURVIVAL"
       ],
       "last_audit": {
         "date": "2026-12-12",
         "code_commit": "1daaeb4bb17741bf1f0c1fbcf9336cceaa944c6a",
-        "human_update": 544,
-        "reviewer": "Linden; fixed scattering and phase controls Rowan; independent geometry and saved-array review Hazel",
-        "scope": "Completed private density diagnostic with no molecular-model change or new Rfree. S06 remains partial; one separate full-atom hypothesis is in preparation."
+        "human_update": 545,
+        "reviewer": "Linden; native execution Rowan; independent chemistry/packing/displacement and saved-array review Hazel",
+        "scope": "One completed private hypothesis with a released installed XYZ child; local persistence but no global recovery or model adoption. S06 remains partial."
       }
     },
     {
@@ -18471,6 +18473,42 @@
           "sha256": "d85d094672d3c0a7e65679882c6daee4deda5864319397c29c5c60103e4c1009"
         }
       ]
+    },
+    "E_DENSITY_GUIDED_F3_SURVIVAL": {
+      "kind": "Private complete-atom density-guided hypothesis and matched installed XYZ refinement",
+      "date": "2026-12-12",
+      "human_update": 545,
+      "code_commit": "1daaeb4bb17741bf1f0c1fbcf9336cceaa944c6a",
+      "reference": "docs/topostitch-periodic.md#w545--carry-one-density-informed-phosphate-hypothesis-through-refinement",
+      "result": "One +0.5 A F3 hypothesis passed a bounded complete-geometry trial with 27 mobile and 2,535 held atoms, with one independent sugar-angle exception explicitly carried into a fresh released prepared-source XYZ child. F3 retains +0.2851 A along the direction and 0.2604 A orthogonal; the F2 angle clears to 115.1 degrees. Both final children have zero frozen native covalent outliers above four widths and zero independent interval exceptions. W545 Rwork/Rfree .5364/.4671 vs W543 .5361/.4679 is small and mixed. All four old-map curve/point readbacks favor W545 over W543 conditionally. Two fixed-map viewers and the local report are sealed.",
+      "limitation": "No adopted model or global R recovery. One new local hydrogen clash remains among 40 vs 41 ASU overlaps; weak end networks persist. Saved maps retain W533 phases and informed proposal selection. Earlier test exposure remains; no new independent validation. Private local construction is not a released density optimizer; prepared-source execution is distinct from ordinary PostMR ancestry. Browser interaction unverified.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-12-f3-construction/scientific-checkpoint.json",
+          "sha256": "a64d61eeec78c4048f655156131130a761b11d9fcf6a95336ceea6ff0b9384c5"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-12-f3-construction/publication.json",
+          "sha256": "cca5257ab3ad0963ddae13a374d25d4f7f31ecd54c0978548236f0bc8fb8729d"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-12-w545-f3-atomic/diffraction-001/cold-manifest.json",
+          "sha256": "bdda2a898cfbc92cbac0456a7fa4f9560ed3eebf0930f111d18977adcb38e566"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-12_density-path-review/W545-XYZ-matched-receipt.json",
+          "sha256": "2e775400df5023eeea9b77b81c50e90762b0f6a71709fd831ee8258fd6f138ba"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-12-f3-construction/fixed-map-001/result.json",
+          "sha256": "0a29a72c6ae536324a145d0317c94bc689667d548b211def08e447a76670b4b2"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -19016,7 +19054,7 @@
     },
     {
       "scope": "Direct density-guided fitting",
-      "trigger": "W545 is a single explicit complete-atom hypothesis after W544, not a general map optimizer. Require frozen model/data/forces, complete covalent and periodic admission, a matched unchanged refinement and written-endpoint survival. Ordinary data validation remains part of S06."
+      "trigger": "W545 establishes one conditional full-atom construction and partial survival through the released XYZ path, with small mixed R. It does not implement a general map optimizer. A broader proposal must retain full covalent/periodic forces, work-only generation and a frozen matched control, without selecting on repeated Free reads."
     },
     {
       "scope": "Broad emergent topology and global reusable recipe promotion",
@@ -22127,8 +22165,8 @@
       {
         "number": 545,
         "title": "Test one complete-atom F3 hypothesis through repair and refinement",
-        "state": "IN_PROGRESS",
-        "code_commit": null
+        "state": "RECORDED",
+        "code_commit": "1daaeb4bb17741bf1f0c1fbcf9336cceaa944c6a"
       }
     ]
   },

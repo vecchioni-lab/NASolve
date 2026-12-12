@@ -18,13 +18,16 @@ remain in the [recorded diagnostic](topostitch-periodic.md#w544--test-density-su
 No atomic model or new Rfree follows from W544; the report has three private
 3D views and explicit model-phase/test-exposure limitations.
 
-**Current bounded test W545:** Rowan is preparing one +0.5 Å F3 hypothesis
-through the existing complete-geometry owner; Hazel audits the exact seed,
-27 mobile/2,535 held scope and full written chemistry. The construction has
-an explicit 1 Å endpoint bound from W533, including its seed. Only a candidate
-that clears those gates may enter a fresh installed XYZ cycle against the
-existing unchanged W543 control. No repeated seed/cap search or baseline rerun.
-Linden maintains the report and queue. Group-B/scale, 3T18 and X11 remain queued.
+**W545 is complete:** one density-informed F3 hypothesis passed local
+construction and the released installed XYZ path. F3 retains +0.285 Å along
+the proposed direction with 0.260 Å orthogonal motion; the new sugar-angle
+strain clears. Native Rwork/Rfree .5364/.4671 versus W543 .5361/.4679 is a small,
+mixed change. No model is adopted and weak end interfaces remain. The
+[recorded comparison](topostitch-periodic.md#w545--carry-one-density-informed-phosphate-hypothesis-through-refinement)
+keeps actual written models, fixed old-map readings, original flags and two
+private 3D views. All numerical jobs are stopped. Broader density-guided
+proposals need their own working-data/control scope; group-B/scale, 3T18,
+X11 and the user walkthroughs remain queued.
 
 **12 December prepared-child delivery:** the installed implementation at
 `fb2757626f126e05596e4c21e4a98a0b8e44afb9` completed one bounded Phenix XYZ
