@@ -114,6 +114,14 @@ helper. Keep old caveats and failed evidence; Git retains superseded queue state
   helpers qualify through the public workflow they support. Follow
   [CLI usability before main](docs/collaboration.md#cli-usability-before-merging-to-main)
   and record the command-only evidence in the handoff/PR.
+- Treat the root README/GitHub landing page, documentation guides/index and
+  maintained walkthrough reports as part of the same main-merge gate. Update
+  affected instructions, examples, figures and links together; verify the
+  installed command path, rendered report/viewer steps and returning-user
+  reopening or migration where affected. Record the exact tested revision and
+  scope; hold the affected feature if a required user path is stale or untested.
+  Preserve immutable historical reports. Follow
+  [documentation and walkthrough stability](docs/collaboration.md#documentation-and-walkthrough-stability).
 - Add a regression test that fails before the change and passes afterward.
 - During development, run the affected tests and the relevant focused profile
   with `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src`. A focused pass is not a full pass.

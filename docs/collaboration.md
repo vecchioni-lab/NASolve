@@ -291,6 +291,42 @@ checked. Preserve useful research evidence and refusals without presenting them
 as supported product behavior. The PR handoff must state which command-only
 journey passed and which capabilities remain experimental or unavailable.
 
+### Documentation and walkthrough stability
+
+The README, GitHub repository landing page (the rendered root README and its
+links), documentation index/guides and maintained walkthrough reports are part
+of the main-merge gate. This applies to new and returning users. Before merging,
+the coordinator and reviewer identify the affected entry points and walkthroughs,
+update them with the feature, and record the following checks in the PR:
+
+- Installation, dependencies, input preparation, command options, output names,
+  status/acceptance language and expected results agree with the candidate
+  release. Keep examples, figures/captions and report links synchronized with
+  those instructions; link completed walkthroughs from the README and docs index.
+- Exercise affected installed command sequences, including inspection/refusals
+  and reopening or migration of supported older results where relevant. Cover
+  both a fresh start and the affected returning-user path. A walkthrough still
+  requiring private helpers is not a supported tutorial.
+- Check local file links and heading anchors, externally hosted input references,
+  rendered report/figure layout, and affected interactive viewer controls,
+  density labels and exports. State which checks were automated and which were
+  actually exercised; source inspection is not a browser-interaction pass.
+- Record the exact release revision, dependency/input pins, tested walkthrough
+  versions, commands and results. Shared command, dependency, artifact or viewer
+  changes require checking every affected walkthrough, not just the new example.
+  Required documentation or user-path failures hold the affected feature out of
+  main until corrected and rechecked; mark a check not applicable only with its
+  reason and evidence.
+
+Keep the validation proportionate to the change. Reuse existing qualified
+scientific receipts when their source, inputs, native policy and consumer remain
+unchanged, with the relevant cold-read, command, link or rendering checks. Repeat
+a scientific/native run when the change invalidates that evidence, not merely
+to revise prose. Preserve immutable historical science reports with their original
+version and limits; update the maintained walkthrough and its current-version
+links instead of rewriting a sealed result. Planned walkthroughs remain labelled
+as planned until their complete promised path passes this gate.
+
 ## Diagnostic evidence and student workflow
 
 CIF Doctor diagnostic review receipts are developer-facing evidence. They do

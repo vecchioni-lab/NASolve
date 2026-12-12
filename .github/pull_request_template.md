@@ -27,6 +27,21 @@ See docs/collaboration.md#cli-usability-before-merging-to-main. -->
 - [ ] The documented input → command → inspect/reopen path has been exercised.
 - [ ] Remaining experimental steps and scientific choices are explicit.
 
+## README, documentation and walkthrough stability — main-merge gate
+
+<!-- Identify affected root README/GitHub landing links, docs guides/index and
+maintained walkthrough reports. Record the exact tested revision, dependencies,
+walkthrough versions and validation scope; distinguish automated checks from
+actual rendering/viewer interaction. Explain any not-applicable item.
+See docs/collaboration.md#documentation-and-walkthrough-stability.
+Do not merge an affected feature with a stale or untested required user path. -->
+
+- [ ] README/GitHub entry points, guides and walkthrough commands/results agree.
+- [ ] Affected fresh-user and returning-user commands/reopening have been checked.
+- [ ] Links, rendered figures/reports and affected viewer/density/export steps pass.
+- [ ] Historical sealed reports are preserved; current walkthrough versions and
+      remaining limitations are explicit.
+
 ## Compatibility and migration
 
 <!-- Explain old-run handling, CLI compatibility, and required user action. -->

@@ -1,6 +1,6 @@
 # NASolve development handoff
 
-Updated **11 December 2026**. Linden coordinates and owns Willow/Pine end
+Updated **12 December 2026**. Linden coordinates and owns Willow/Pine end
 construction; Rowan owns the complete-force receiver and diffraction bridge;
 Hazel independently audits actual written geometry. Scientific models remain
 unselected. Current priorities come from the [audited roadmap](topostitch-roadmap.md).
@@ -32,8 +32,11 @@ work-only Fo−Fc map now uses those frozen predictions and model-derived phases
 its explicit columns loaded in a separate Coot 1.3.3 session. Earlier W533
 ML maps still contain the 88 test reflections and remain descriptive inspection.
 [Method, evidence and limits](topostitch-periodic.md#w542--test-working-observation-normalization-at-a-fixed-899-model).
-Linden is closing the report; all numerical jobs are complete. User-facing Coot
-windows remain open. The evening allowance ends at 23:30 London.
+The evening report is published at
+`ScienceCheckouts:Linden/2026-12-11_evening-unified/index.html`. All numerical jobs
+had completed at checkout; the separate work-map Coot session and prior display
+windows were intentionally left open. The 12 December work here records the
+walkthrough maintenance policy and starts no new scientific run.
 
 <a id="read-this-first-current-development-edge"></a>
 <a id="current-development-edge"></a>
@@ -170,6 +173,22 @@ fixed-glycosidic-axis reach limit remain evidence, not candidates to repeat.
    one whole proper fit, with no independent arm fitting or Free tuning. No X11
    follow-up is running. The maintained state is
    `NASolve:branch-artifacts/Alder/geotest-queue.json`.
+
+7. **Report-style CLI teaching examples, after this push:** Simon requests a
+   manageable deposited case with its matching dataset, such as 3T16 or 7R96,
+   through the installed workflow with pasteable commands, expected outputs,
+   3D/density checkpoints and plain-language interpretation. Choose by actual
+   end-to-end readiness; 3T16 currently has partial placement evidence and the
+   cited 7R96 bend/work control is not an ordinary solve. Qualify the normal
+   route first, then add optional Pine/repair chapters when the public handoffs
+   are supported. No tutorial run has started. The maintained
+   [walkthrough plan and acceptance criteria](campaign-model-roadmap.md#report-style-cli-walkthroughs-queued)
+   require a fresh non-agentic installed replay, exact public input/flag
+   provenance and no private glue. Simon's 12 December postmortem adds an ongoing
+   [documentation stability gate](collaboration.md#documentation-and-walkthrough-stability):
+   before an affected merge, update and test the README/GitHub entry points,
+   guides and maintained walkthrough reports together, including returning-user
+   reopening and relevant viewer steps. Historical sealed reports stay intact.
 
 ## Software and retained scientific evidence
 

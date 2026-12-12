@@ -15,6 +15,18 @@ repository history.
   and refused attempts for offline inspection after relocation. Existing
   prepared sources, preflights and ordinary checkpoint readers retain their formats.
 
+- Extend the main-merge gate to synchronized README/GitHub entry points,
+  documentation and maintained walkthrough reports. Require affected installed
+  command, returning-user, link, rendering and viewer checks with exact revision
+  evidence, while preserving immutable historical reports. Record the gate in
+  agent instructions and the PR checklist; no runtime or schema change.
+
+- Queue report-style CLI walkthroughs beyond the README, beginning with a
+  manageable deposited model and its matching dataset. Record 3T16/7R96 as
+  candidates, their existing evidence limits and the fresh installed replay
+  required before a teaching example is presented as supported. Planning only;
+  no new scientific run, runtime or schema change.
+
 - Record the qualified unified main release and W542 fixed-model conditioning
   result. Work-only observation normalization reproduces the prior unsaturated
   scale solution; a separately frozen plain Fo−Fc map has explicit Coot loading
