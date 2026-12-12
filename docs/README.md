@@ -23,8 +23,11 @@ and matched diffraction controls are now recorded below.
 **Unified CLI release:** [PR #33](https://github.com/vecchioni-lab/NASolve/pull/33)
 joins the qualified compact worker, [paired-input authoring](topostitch-paired-inputs.md)
 and [prepared-source review](prepared-source-review.md) on main. Both installed
-command-only paths pass; external review remains a zero-cycle preflight, not
-ordinary AutoRefine dispatch or automatic transfer of a paired candidate.
+command-only paths pass. The released prepared-source preflight runs zero cycles.
+
+The follow-up [numbered REVIEW refinement](prepared-source-review.md#run-and-reopen-a-coordinate-refinement)
+uses an admitted prepared-source preflight. Ordinary AutoRefine dispatch and
+automatic transfer of a paired candidate have separate receiving contracts.
 
 **Latest fixed-model result:** [W542 normalization and work-only map](topostitch-periodic.md#w542--test-working-observation-normalization-at-a-fixed-899-model)
 reproduces the earlier unsaturated .5070 working residual. Normalization alone

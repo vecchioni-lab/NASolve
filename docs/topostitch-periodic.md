@@ -31074,3 +31074,80 @@ Private evidence is retained under the declared NASolve anchor:
   full/installed evidence, first red fixture result and publication receipt.
 
 Scientific arrays, coordinates and maps remain private and are not committed.
+
+## W543 — return a prepared model to Phenix through the installed CLI
+
+One installed command now carries the exact, explicitly prepared W533 899
+model through a bounded Phenix refinement and exposes its written REVIEW child.
+This is a distinct prepared-source workflow: it neither fabricates an AutoMR/
+PostMR parent nor automatically transfers an unqualified paired construction.
+The [prepared-source guide](prepared-source-review.md) owns the command and
+input contract. The full-tested code is `fb2757626f126e05596e4c21e4a98a0b8e44afb9`;
+the software gate is separate from the completed native experiment.
+
+**Methods.** A fresh local v15 admission must match the selected prior zero-cycle
+record, including the 7,951 ordered native definitions, provider/compiled force
+identities and all 51 image-aware additions. Phenix 2.2.1-6174 then performs one
+all-atom XYZ macrocycle with a 100-iteration ceiling. Atomic B/Q are fixed;
+effective data and geometry weights are one, with
+`bulk_solvent_and_scale=False` and no separate bulk/anisotropic optimization.
+The existing owned-process and writer gates bound admission plus refinement to
+760 seconds, authenticate the written model and preserve both measured MTZ
+columns, all 1,881 work/88 original test observations and their flag bins.
+Native execution took 688.5 seconds; the controller completed in 718.8 seconds.
+
+The command returns `REFINEMENT_WRITTEN_REVIEW`, with native Rwork/Rfree
+**.5361/.4679**. The original test set has prior exposure in this investigation;
+this is not a fresh held-out validation. All 119 backbone links are recognized.
+The original 49
+prepared-root/preflight files remain byte-identical, and all 111 result-archive
+members verify. After moving the whole root away from its original location,
+installed offline inspection returns the identical original and child records.
+Each numbered attempt starts from the frozen prepared source, not the preceding
+attempt's child. Further refinement of the child requires a new source record
+and fresh preflight. The previous zero-cycle receipt remains zero-cycle evidence.
+
+**Independent written geometry.** All 119 phosphates remain enclosed, all 378
+sugar-hand checks and named oxygen orders survive, and all seven true hydroxyl
+ends plus the G26/G1 nick remain. Links measure 1.604–1.616 Å; both raw internal
+and periodic 2.2 Å contact screens are clear. The first interface retains
+2.790–3.049 Å contacts and the repaired F21 cage. The other two interfaces remain
+open at 9.852–18.54 Å and 4.018–9.105 Å. Maximum motion is .8698 Å. This reuses
+the existing coordinate/periodic readers; it is not a new full bond/angle,
+Probe or OneDep audit, and does not select the model for deposition.
+
+**Density inspection.** A local 3D comparison uses the same 240 physical
+atom/image sites, bonds, box and crystal frame as the earlier W533 view. Source
+meshes are unchanged; only the child's saved no-fill 2mFo−DFc and mFo−DFc
+coefficients receive display FFTs and surfaces. No new factors, refinement or
+alignment are used. Both maps retain 88 original test rows and model-derived
+phases, with separate whole-cell sigma; they are descriptive inspection maps,
+not W542's work-only Fo−Fc or independent validation. Browser interaction is
+unverified because the local-file URL policy blocked preview. The edited
+[pipeline figure](figures/willow-pine-timeline.svg) records the new receiving step.
+
+**Validation and remaining scope.** The command regression fails on previous
+main; 327 focused tests and installed 448-file/13-worker checks pass. The exact
+candidate full suite passes 15,853 tests and 330 subtests, with 18 skips and no
+failures/errors. Installed preparation, inspection, original-flag refusal,
+actual refinement, relocated reopening and writer-mismatch refusal are checked.
+The existing standalone zero-cycle command's earlier installed evidence is
+reused; today's refinement performs a fresh native admission. Complete-force group-B/scale
+and weight-search policies, ordinary checkpoint integration, general
+density-guided repair, the two remaining 899 interfaces and 3T18's P1/P6₃
+representation stay separate. No second native trial or new MR was started.
+
+Private evidence under the declared NASolve anchor:
+
+- `branch-artifacts/cedar/2026-12-12-prepared-source-child/review-result.zip`,
+  SHA-256 `8b0d8bc4bbd4aa2ce942a7a8f30105be02f35778d45e02d06abdd02416e4a6fe`.
+- The same root retains `before-native.json`, original/relocated command
+  outputs, native writer/observation records and the standalone source bundle.
+- `branch-artifacts/Alder/2026-12-12_prepared-child-return-audit/manifest.json`,
+  SHA-256 `27cfc0e911910f965f10906fc61bb5fe6109d49eb08ed44368fa546094427cb7`.
+- `branch-artifacts/willow/2026-12-12-morning-push/density-001/receipt.json`
+  binds the source/child coordinates, exact saved map coefficients and display
+  owners. The local report and browser limitation are in the parent folder.
+
+Coordinates, observations and display payloads remain private and excluded
+from Git. This record documents a usable receiving step, not a solved dataset.
