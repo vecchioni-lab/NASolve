@@ -15,6 +15,12 @@ repository history.
   and refused attempts for offline inspection after relocation. Existing
   prepared sources, preflights and ordinary checkpoint readers retain their formats.
 
+- Record W543's installed prepared-source refinement and relocated written
+  REVIEW child, independent geometry readback and source/child saved-ML density
+  comparison. Update the current queue and editable pipeline caption while
+  preserving unresolved interfaces, test-inclusive map provenance and the
+  separate software and scientific acceptance gates. Scientific payloads remain private.
+
 - Extend the main-merge gate to synchronized README/GitHub entry points,
   documentation and maintained walkthrough reports. Require affected installed
   command, returning-user, link, rendering and viewer checks with exact revision
