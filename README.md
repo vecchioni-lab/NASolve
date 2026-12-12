@@ -277,9 +277,10 @@ The [prepared-source review commands](docs/prepared-source-review.md) freeze an
 already placed canonical DNA model, its original reflection assignments and its
 reviewed restraints. Run an explicit zero-cycle Phenix preflight or select an
 admitted preflight for one fixed-weight XYZ refinement with a written REVIEW
-child. Reopen either numbered result after relocation. Open the frozen
-`inputs/model.pdb` directly in Coot. The checkpoint commands below apply
-to ordinary PostMR and AutoRefine runs.
+child. Reopen either numbered result after relocation. Open the source in Coot
+from `inputs/model.pdb`. For a written child, resolve the reported
+`child.model.relative_path` inside its numbered `refinement_NNN/` directory.
+The checkpoint commands below apply to ordinary PostMR and AutoRefine runs.
 
 ### Inspect the prepared model in Coot
 
