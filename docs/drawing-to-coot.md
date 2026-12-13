@@ -28,6 +28,26 @@ compares the verified arms and physical oligos. An eligible row supplies the
 representative size, the three centre occurrences and commands to prepare a
 separate working-data search once experimental ASU content supports that choice.
 
+## Revisit a held crystal when a neighbour becomes available
+
+A completed drawing pass checks for a reviewed model in the local donor library.
+Reopen the same campaign when a neighbour is added. The report names the source
+and recipient, their physical oligo orders and any required rethreading. The
+next search uses the recipient's own working reflections. Every earlier
+placement and its stopping reason remain available.
+
+```sh
+nasolve campaign premr campaign-001 --max-new-searches 0 --birch-library BIRCH
+nasolve campaign premr campaign-001 --max-new-searches 0 --no-private-donors
+nasolve configure private-donors off
+```
+
+The second command pauses both lookup and contribution for that campaign.
+The third pauses them for this user across campaigns, including campaigns
+explicitly enabled for local donors. Use `nasolve configure private-donors status`
+to check the personal setting. Use `on` to allow participating campaigns again.
+Earlier receipts remain private records of work already done. [Library locations, review records and prior trials](pre-mr-models.md#prepare-drawing-based-searches-for-several-crystals)
+
 ## Choose an operation from the written evidence
 
 | Observation | Supported next step |

@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .campaign_process import exclusive_lock
 from .campaign_records import path_in, read_record, write_record
+from .config import load_config
 from .model_assessment import file_sha256
 from .pre_mr import verify_search
 from .private_mr_donors import birch_review, checked_review, design, read_library, shape_sha, store_donor, manual_sources
@@ -50,8 +51,10 @@ def _preference(root, parent_digest, default, requested):
 
 
 def remember_policy(root, plan, requested):
+    """Save only the campaign's choice and apply the current user's privacy preference."""
     default = json.loads(path_in(root,"request.json").read_bytes()).get("private_donors", True)
-    return _preference(root, plan["record_sha256"], default, requested)
+    campaign_enabled = _preference(root, plan["record_sha256"], default, requested)
+    return campaign_enabled and load_config().private_donors
 
 
 def workflow_preference(root, workflow, requested):

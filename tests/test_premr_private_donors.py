@@ -10,6 +10,25 @@ from .test_premr_campaign import launch, prepared
 from .test_pre_mr_placements import install_test_launcher
 
 
+def test_personal_optout_precedes_locations_and_survives_campaign_enable(tmp_path, monkeypatch, capsys):
+    batch = prepared(tmp_path, monkeypatch)
+    install_test_launcher(tmp_path, monkeypatch, "empty")
+    monkeypatch.setenv("NASOLVE_CONFIG_FILE", str(tmp_path / "settings.json"))
+    out = tmp_path / "placement"
+    assert main(["configure", "private-donors", "off"]) == 0
+    with patch("nasolve.premr_private_donors.remember_locations", side_effect=AssertionError("donor access")):
+        assert launch(batch, out, "--private-donors", "--donor-library", str(tmp_path / "catalogue")) == 0
+        capsys.readouterr()
+        assert main(["campaign", "premr", str(out), "--json"]) == 0
+        assert json.loads(capsys.readouterr().out)["private_donors"] == {"enabled": False}
+    assert not (out / "donor-advice").exists()
+    assert not (out / "private-donor-locations.json").exists()
+    assert main(["configure", "private-donors", "on"]) == 0
+    capsys.readouterr()
+    assert main(["campaign", "premr", str(out), "--json"]) == 0
+    assert json.loads(capsys.readouterr().out)["private_donors"]["status"] == "NO_REVIEWED_DONOR"
+
+
 def test_default_and_private_resume_skip_donor_catalogue(tmp_path,monkeypatch,capsys):
     batch=prepared(tmp_path,monkeypatch)
     install_test_launcher(tmp_path,monkeypatch,"empty")

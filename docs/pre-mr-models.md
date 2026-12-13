@@ -241,6 +241,11 @@ The default writable registry lives under the execution directory at `private-li
 
 To disable both contribution and discovery, start or resume the drawing campaign with `--no-private-donors`, or put `"private_donors": false` at the top of its input manifest. The option persists across interruptions and plain resumes. `--private-donors` explicitly reenables it. Switching off applies to subsequent actions. Earlier numbered results and donor receipts keep their original evidence. After moving a shared registry or correcting its location, pass `--donor-library NEWDIR` again.
 
+The personal switch `nasolve configure private-donors off` takes precedence
+over a campaign's choice. `nasolve configure private-donors status` displays
+it. Setting it to `on` allows lookup and contribution again in campaigns
+whose own switch is enabled.
+
 A campaign source becomes eligible after a scientist inspects its independently refined final coordinates. Put those coordinates and `review.json` in `placements/cases/CASE/reviewed-donor/` or pass `--reviewed-donor CASE MODEL REVIEW_JSON`. The report requires the following fields. Supply the `coordinates` entry as a path within that case folder for automatic discovery.
 
 ```json
