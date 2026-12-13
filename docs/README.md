@@ -49,6 +49,7 @@ The [centre-recut receiver](centre-recut-recovery.md)
 accommodates a changed phosphate bridge and rechecks the writer in Phenix.
 The [matched diffraction handoff](centre-recut-diffraction.md) generates
 the drawn forces and compares both connected models over four native cycles.
+The same receiver can [refine an unchanged PostMR rank](centre-recut-diffraction.md#follow-one-accepted-postmr-placement) using only the stacks within each duplex.
 
 **Unified CLI release:** [PR #33](https://github.com/vecchioni-lab/NASolve/pull/33)
 joins the qualified compact worker, [paired-input authoring](topostitch-paired-inputs.md)

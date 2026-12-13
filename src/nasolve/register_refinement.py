@@ -109,21 +109,27 @@ def prepare_pair(construction, recovery, data, *, labels, free_label, test_value
 
 def _packet(root):
     packet = _read(root / "packet.json")
-    if (packet["schema"] != "nasolve.register-diffraction/1" or packet["status"] != "PREPARED_FOR_MATCHED_FOUR_CYCLE"
-            or sorted(packet["roles"]) != sorted(ROLES)):
-        raise ValueError("Require a prepared register diffraction pair")
-    for role in ROLES:
+    pair = packet["schema"] == "nasolve.register-diffraction/1"
+    if pair:
+        roles, status = ROLES, "PREPARED_FOR_MATCHED_FOUR_CYCLE"
+    elif packet["schema"] == "nasolve.register-rank-diffraction/1":
+        roles, status = ("rank",), "PREPARED_FOR_RANK_FOUR_CYCLE"
+    else:
+        raise ValueError("Unsupported register diffraction packet")
+    if packet["status"] != status or set(packet["roles"]) != set(roles):
+        raise ValueError("Prepared register roles do not match the requested diffraction procedure")
+    for role in roles:
         if packet["roles"][role] not in ("model.pdb", "model.cif"):
             raise ValueError(f"Unknown {role} model format")
     required = {"method.phil", "observations.mtz", "restraints/restraints.json"}
-    required.update(f"{role}/{name}" for role in ROLES for name in [packet["roles"][role], "job.json", "forces.phil"])
+    required.update(f"{role}/{name}" for role in roles for name in [packet["roles"][role], "job.json", "forces.phil"])
     if required != set(packet["files"]):
         raise ValueError("Incomplete or unexpected prepared packet inventory")
     for name, digest in packet["files"].items():
         _member(root, name, digest)
     if packet["files"]["method.phil"] != file_sha256(METHOD):
         raise ValueError("The prepared diffraction method differs from the installed receiver")
-    for role in ROLES:
+    for role in roles:
         phil = (root / role / "forces.phil").read_text()
         if not phil.startswith("refinement {\n") or not phil.endswith("}\n"):
             raise ValueError("Unexpected refinement restraint declaration")
@@ -132,7 +138,9 @@ def _packet(root):
             raise ValueError("Role model and prepared file inventory disagree")
     meta = packet["observations"]
     actual, _ = observations(root / "observations.mtz", meta["labels"], meta["free_label"], meta["test_value"])
-    if actual != meta or packet["files"]["recut/" + packet["roles"]["recut"]] != packet["repaired_model_sha256"]:
+    role = "recut" if pair else "rank"
+    expected = packet["repaired_model_sha256"] if pair else packet["seed_model_sha256"]
+    if actual != meta or packet["files"][role + "/" + packet["roles"][role]] != expected:
         raise ValueError("Diffraction or repaired coordinate bindings disagree")
     return packet
 
@@ -205,10 +213,10 @@ def run_pair(packet_file, *, out, phenix, timeout=900):
     _save(out / "run.json", run)
     try:
         for phase in ("preflight", "native"):
-            for role in ROLES:
+            for role in packet["roles"]:
                 run[phase][role] = _launch(out, role, phase, installation, packet, timeout)
                 _save(out / "run.json", run)
-        run["status"] = "BOTH_NATIVE_WRITERS_CLOSED"
+        run["status"] = "RANK_NATIVE_WRITER_CLOSED" if "rank" in packet["roles"] else "BOTH_NATIVE_WRITERS_CLOSED"
     except (OSError, ValueError, KeyError, TypeError, RuntimeError, CampaignProcessError,
             subprocess.TimeoutExpired, KeyboardInterrupt) as exc:
         run["reason"] = str(exc) or "Interrupted"
@@ -218,17 +226,21 @@ def run_pair(packet_file, *, out, phenix, timeout=900):
     return inspect_pair(out, out / "readback")
 
 
-def inspect_pair(run_root, out):
+def inspect_pair(run_root, out, *, ends_from=None):
     root, out = Path(run_root).resolve(), Path(out).resolve()
     if out.exists() or out.is_symlink():
         raise ValueError("Choose a new readback directory")
     run = _read(root / "run.json")
-    if (run["schema"] != "nasolve.register-diffraction-run/1" or run["status"] != "BOTH_NATIVE_WRITERS_CLOSED"
-            or run["packet_sha256"] != file_sha256(root / "packet.json")):
-        raise ValueError("Both written four-cycle endpoints must be closed before comparison")
     packet = _packet(root)
+    pair = packet["schema"] == "nasolve.register-diffraction/1"
+    if ends_from is not None and (pair or file_sha256(ends_from) != packet["construction_sha256"]):
+        raise ValueError("Terminal inspection requires the unchanged rank's original construction.json")
+    closed = "BOTH_NATIVE_WRITERS_CLOSED" if pair else "RANK_NATIVE_WRITER_CLOSED"
+    if (run["schema"] != "nasolve.register-diffraction-run/1" or run["status"] != closed
+            or run["packet_sha256"] != file_sha256(root / "packet.json")):
+        raise ValueError("The required four-cycle writers must be closed before readback")
     for phase in ("preflight", "native"):
-        for role in ROLES:
+        for role in packet["roles"]:
             stage = root / role / phase
             terminal = _read(stage / "terminal.json")
             if terminal != run[phase][role] or not terminal["group_stopped"] or terminal["exit"] != 0:
@@ -242,11 +254,12 @@ def inspect_pair(run_root, out):
             verify_selection((stage / "refined_001.eff").read_text(), packet["observations"])
     meta = packet["observations"]
     _, original = observations(root / "observations.mtz", meta["labels"], meta["free_label"], meta["test_value"])
-    result = {"schema": "nasolve.register-diffraction-comparison/1", "status": "MATCHED_WRITERS_FOR_REVIEW",
+    result = {"schema": "nasolve.register-diffraction-comparison/1" if pair else "nasolve.register-rank-diffraction-result/1",
+              "status": "MATCHED_WRITERS_FOR_REVIEW" if pair else "WRITTEN_RANK_FOR_REVIEW",
               "run_sha256": file_sha256(root / "run.json"), "native_version": run["native_version"], "roles": {}}
     selected = {}
     out.mkdir(parents=True)
-    for role in ROLES:
+    for role in packet["roles"]:
         folder = root / role / "native"
         geom = audit_role(folder, _read(root / role / "job.json"), preflight=False)
         fit, selected[role] = read_factors(folder, original, meta["test_value"], frame=meta)
@@ -255,6 +268,15 @@ def inspect_pair(run_root, out):
             "sha256": file_sha256(out / (role + "-geometry.json"))},
             "writer": {"path": f"{role}/native/refined_001.pdb",
                        "sha256": run["native"][role]["files"]["refined_001.pdb"]}}
+    if not pair:
+        if ends_from is not None:
+            from .register_rank_interfaces import inspect_interfaces
+            terminal_path = out / "terminal-interfaces.json"
+            _save(terminal_path, inspect_interfaces(ends_from, root / "rank" / packet["roles"]["rank"],
+                                                    root / result["roles"]["rank"]["writer"]["path"]))
+            result["terminal_interfaces"] = {"file": terminal_path.name, "sha256": file_sha256(terminal_path)}
+        _save(out / "rank.json", result)
+        return result
     common = sorted(selected["source"].keys() & selected["recut"].keys())
     result["common_native_membership"] = {"working": sum(original[h][2] != meta["test_value"] for h in common),
         "test": sum(original[h][2] == meta["test_value"] for h in common),
@@ -270,24 +292,31 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="action", required=True)
     restraints = sub.add_parser("restraints", help="Compile ordered drawn pairs and shared duplex stacks")
     pair = sub.add_parser("prepare", help="Prepare matched B40 parent and geometry-checked recut inputs")
-    for p in (restraints, pair):
+    rank = sub.add_parser("prepare-rank", help="Prepare one accepted connected PostMR rank with its drawn duplex forces")
+    for p in (restraints, pair, rank):
         p.add_argument("construction", type=Path)
         p.add_argument("--phenix-ready-set", type=Path, help="Locate the installed canonical CCD dictionaries")
         p.add_argument("--data-root", type=Path, help="NASolve data directory containing ligands/CODE.cif")
-        p.add_argument("--omit-pair", nargs=2, action="append", default=[], metavar=("DRAWING_SITE", "PARTNER"))
         p.add_argument("--out", required=True, type=Path)
+    for p in (restraints, pair):
+        p.add_argument("--omit-pair", nargs=2, action="append", default=[], metavar=("DRAWING_SITE", "PARTNER"))
     pair.add_argument("recovery", type=Path)
-    pair.add_argument("--observations", required=True, type=Path)
-    pair.add_argument("--intensities", nargs=2, required=True, metavar=("I", "SIGI"))
-    pair.add_argument("--free-label", required=True)
-    pair.add_argument("--test-flag-value", required=True, type=int)
-    run = sub.add_parser("run", help="Run both native preflights then two matched four-cycle refinements")
+    for p in (pair, rank):
+        p.add_argument("--observations", required=True, type=Path)
+        p.add_argument("--intensities", nargs=2, required=True, metavar=("I", "SIGI"))
+        p.add_argument("--free-label", required=True)
+        p.add_argument("--test-flag-value", required=True, type=int)
+    rank.add_argument("--postmr", required=True, type=Path, help="The selected AutoMR run's PostMR/report.json")
+    rank.add_argument("--processing-mtz", type=Path, help="Common processing MTZ if F and I were supplied separately")
+    run = sub.add_parser("run", help="Check all prepared starts, then refine each for four native cycles")
     run.add_argument("packet", type=Path)
     run.add_argument("--phenix", required=True, type=Path, help="Installed Phenix root, setup script or program")
     run.add_argument("--timeout", type=int, default=900, help="Seconds per native stage")
     run.add_argument("--out", required=True, type=Path)
     read = sub.add_parser("inspect", help="Recheck closed native writers and signed observations")
     read.add_argument("run", type=Path)
+    read.add_argument("--ends-from", type=Path, metavar="CONSTRUCTION",
+                      help="Measure the accepted rank's registered two-base 5′ contacts before and after refinement")
     read.add_argument("--out", required=True, type=Path)
     args = parser.parse_args(argv)
     try:
@@ -299,10 +328,15 @@ def main(argv=None):
             else:
                 prepare_pair(args.construction, args.recovery, args.observations, labels=args.intensities,
                              free_label=args.free_label, test_value=args.test_flag_value, **options)
+        elif args.action == "prepare-rank":
+            from .register_rank_refinement import prepare_rank
+            prepare_rank(args.construction, args.postmr, args.observations, labels=args.intensities,
+                         free_label=args.free_label, test_value=args.test_flag_value, out=args.out,
+                         data_root=args.data_root, ready_set=args.phenix_ready_set, processing=args.processing_mtz)
         elif args.action == "run":
             run_pair(args.packet, out=args.out, phenix=args.phenix, timeout=args.timeout)
         else:
-            inspect_pair(args.run, args.out)
+            inspect_pair(args.run, args.out, ends_from=args.ends_from)
     except (ValueError, OSError, RuntimeError, KeyError, TypeError, ImportError,
             CampaignProcessError, subprocess.TimeoutExpired, KeyboardInterrupt) as exc:
         print(f"Register refinement: {exc}", file=sys.stderr)

@@ -42,6 +42,13 @@ repository history.
   Add `--review-ranks` to check written strand paths and both bases of each
   supported sticky end against a single proper crystal image. Each review
   travels with its numbered search and leaves rank selection to the scientist.
+
+- Allow `nasolve-register-refine prepare-rank` to receive an unchanged accepted
+  PostMR triangle, retain the ordinary preparation, compile stacking within
+  the drawn duplexes and evaluate four cycles on its original intensities.
+  The optional `inspect --ends-from` measures registered two-base termini in
+  their proper crystal images before and after refinement.
+
 - Add `nasolve-register-refine` to generate the drawn DNA force policy in both
   strand numberings and compare a written centre recut with its connected
   parent through four native cycles on original merged intensities and flags.

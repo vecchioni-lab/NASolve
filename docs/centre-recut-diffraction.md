@@ -2,6 +2,22 @@
 
 This workflow tests one physical question. With the same placed DNA duplexes, recorded base relationships and measured crystal data, how does moving one centre-strand nick change the four-cycle diffraction fit? It starts from a [standard constructor packet](fixed-track-register.md) and a [written chemical recovery](centre-recut-recovery.md). Both coordinate starts use occupancy 1 and isotropic B = 40 Å².
 
+## Follow one accepted PostMR placement
+
+An already connected, placed triangle can enter the same four-cycle protocol on its own. For this path the standard constructor describes the **existing** cut and the selected PostMR writer must preserve the accepted rank's atom identities, coordinates, occupancies, displacements and crystal frame. All strands in the present qualification have standard DNA bases and 5′ hydroxyls. The native start resets isotropic B to 40 Å² and preserves every physical site.
+
+```sh
+nasolve-register-refine prepare-rank constructed/construction.json --postmr dataset/AutoMR/run_001/PostMR/report.json --observations original-I.mtz --intensities IMEAN SIGIMEAN --free-label FreeR_flag --test-flag-value 0 --processing-mtz original-processing.mtz --phenix-ready-set /path/to/phenix.ready_set --out placed-rank
+nasolve-register-refine run placed-rank/packet.json --phenix /path/to/phenix --out rank-run
+nasolve-register-refine inspect rank-run --ends-from constructed/construction.json --out reopened-rank
+```
+
+For an imported work-only PreMR rank the receiver replays the original flagged amplitude selection. When amplitudes and intensities were exported separately, supply the processing MTZ containing both products. It must reproduce the registered F/SIGF, proposed I/SIGI and each original integer flag on identical signed indices. A direct AutoMR dataset containing the original I/SIGI and flags can supply the evidence itself. The latter route records its historical search exposure as unknown.
+
+The packet retains the ordinary PostMR base and stack relationships, when available, beside the independently compiled drawing relationships. It takes stacking sites from consecutive residues on a single duplex. A covalent crossover between duplexes contributes its normal backbone restraints. This distinction matters when the PostMR full-model stack list spans every consecutive residue. Both the zero-cycle native intake and the four-cycle writer must reproduce the exact directed graph, all drawn forces and the observation selection. `readback/rank.json` and `readback/rank-geometry.json` give the physical outcome and ordinary native R values for this one placement.
+
+The optional `--ends-from` reads the same drawing register and the two written coordinate models. It identifies terminal two-base 5′ overhangs with two inward pairs and records every sequence-compatible antiparallel partner. For each pair it minimizes the RMS of all canonical hydrogen-bond heavy-atom distances under one shared external crystal image. The result gives each contact distance, the nearest proper operator with unit-cell translation and the range across both bases. It measures the writer in its nearest image and in the original image. Tied images, alternative partners and unsupported terminal layouts are explicit in `terminal-interfaces.json`. Distances provide geometric evidence for a physical interface. This check uses the stored coordinates alone.
+
 ```mermaid
 flowchart LR
   D[Drawing and ordered strands] --> P[Physical pairs and stacks]
