@@ -28,6 +28,25 @@ canonical B-DNA duplex separately. PreMR then writes the original working
 amplitudes to the search packet, with every original test reflection withheld,
 and verifies the packet against the declared observations.
 
+Each prepared row in `batch.json` also records `design_repeat`. For a triangle
+with one drawn centre, NASolve reopens the checked Coot parts and follows their
+ordered bases, pair assignments, duplex sides and slots through all three arms.
+`THREEFOLD_DESIGN` gives the complete and representative nucleotide counts,
+the representative body and the three occurrences of the centre 5′ site in
+both the supplied oligo order and drawing numbering. The physical molecule
+has one centre 5′ end. Separate crystal-content evidence is needed to assign
+one molecular third per asymmetric unit.
+
+The normal batch still prepares the complete target and its declared copy
+count. A positive row includes `repeat_argv` and `prepare_argv` for a separate
+one-repeat preparation in that dataset directory. Supply the row's original
+measured MTZ for `ORIGINAL.mtz`; the command retains its original flag and
+amplitude columns. Use `batch-prepare` for a preparation-only review, or
+`campaign premr ... --max-new-searches 0` to stage a campaign before deciding.
+`NO_THREEFOLD_DESIGN` records the sequence or register difference on a valid
+triangle. `OUTSIDE_TRIANGLE_SCOPE` identifies drawings without one closed
+triangular centre. Older prepared rows may lack this optional field.
+
 ```json
 {
   "schema": "nasolve.premr-drawing-batch/1",

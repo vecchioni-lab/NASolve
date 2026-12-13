@@ -12,6 +12,7 @@ from .pre_mr import prepare_search, verify_search
 from .pre_mr_drawing import parse_starts, write_layout
 from .pre_mr_parts import build_parts, parts_search_inputs
 from .pre_mr_reflections import OriginalFlags
+from .pre_mr_repeat import design_repeat_guidance
 from .topostitch_inspect import _keys, _unique_object
 
 
@@ -75,6 +76,21 @@ def _prepare_row(spec, row, base, root, coot):
     row["stage"] = "parts"
     build_parts(target, layout / "layout.json", parts, coot)
     target, models, origin, sources = parts_search_inputs(parts, target=target)
+
+    row["stage"] = "design_repeat"
+    guidance = design_repeat_guidance(parts)
+    if guidance["status"] == "THREEFOLD_DESIGN":
+        guidance.update(
+            condition="Use the repeat only if independent evidence supports one third per asymmetric unit.",
+            command_base="prepared dataset directory; ORIGINAL.mtz denotes this row's original measured file",
+            repeat_argv=["nasolve", "premr", "repeat", "--parts", "parts", "--centre", guidance["centre"],
+                         "--body", guidance["representative_body"], "--out", "repeat.json"],
+            prepare_argv=["nasolve", "premr", "prepare", "--parts", "parts", "--asu-repeat", "repeat.json",
+                          "--observed-mtz", "ORIGINAL.mtz", "--amplitudes", spec["amplitude"], spec["sigma"],
+                          "--free-label", spec["free_label"], "--test-flag-value", str(spec["test_value"]),
+                          "--out", "repeat-search"],
+        )
+    row["design_repeat"] = guidance
 
     row["stage"] = "search"
     flags = OriginalFlags(spec["amplitude"], spec["sigma"], spec["free_label"], spec["test_value"])

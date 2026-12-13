@@ -399,3 +399,16 @@ def test_unequal_open_strand_cannot_be_used_as_a_repeat(library, tmp_path):
     layout.write_text(json.dumps(card))
     with pytest.raises(ValueError, match="three equivalent arms"):
         describe_repeat(alt, layout, proof, "G")
+
+
+def test_design_guidance_checks_the_materialized_arms_and_keeps_an_untrusted_library_in_review(library):
+    from nasolve.pre_mr_repeat import design_repeat_guidance
+
+    result = design_repeat_guidance(library, centre="G")
+    assert result["status"] == "THREEFOLD_DESIGN"
+    assert (result["repeat_nucleotides"], result["whole_nucleotides"]) == (12, 36)
+    assert [entry["physical_position"] for entry in result["centre_occurrences"]] == [1, 3, 5]
+    changed = library / "body_001.pdb"
+    changed.write_bytes(changed.read_bytes() + b"REMARK changed coordinates file\n")
+    with pytest.raises(ValueError, match="differ from the checked construction"):
+        design_repeat_guidance(library, centre="G")
