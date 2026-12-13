@@ -215,3 +215,19 @@ def test_same_drawing_and_work_with_different_native_search_controls_cannot_supp
     status = json.loads((out / "progress.json").read_bytes())["datasets"]["first crystal"]["duplexes"]
     assert status["status"] == "PRIOR_REVIEW" and "Phaser parameters" in status["next"]
     assert not (out / "cases/first crystal/duplexes/searches").exists()
+
+
+def test_fixed_hand_search_cannot_substitute_for_the_default_campaign(tmp_path, monkeypatch):
+    from nasolve.pre_mr import verify_search
+
+    batch = prepared(tmp_path, monkeypatch)
+    source = batch / "datasets/second/search"
+    group = verify_search(source)["observations"]["space_group"]
+    install_test_launcher(tmp_path, monkeypatch, "empty", tested_groups=((group,),))
+    assert main(["premr", "run", str(source), "--fixed-space-group"]) == 3
+    out = tmp_path / "default-campaign"
+    assert launch(batch, out, "--dataset", "second", "--existing-run", "second", "duplexes",
+                  str(source), "1", "--max-new-searches", "0") == 0
+    action = json.loads((out / "progress.json").read_bytes())["datasets"]["second"]["duplexes"]
+    assert action["status"] == "PRIOR_REVIEW"
+    assert not (out / "cases/second/duplexes/prior").exists()

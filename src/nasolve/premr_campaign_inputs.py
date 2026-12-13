@@ -95,6 +95,8 @@ def stage_prior(target, source, number):
             or left.get("paired_core") != right.get("paired_core")):
         raise ValueError("The submitted models, body order, physical register, composition or Phaser parameters differ.")
     _, native = read_numbered_search(source, number)
+    if native.get("fixed_space_group") is not None:
+        raise ValueError("This campaign uses the default hand search; the proposed numbered run fixed the space group.")
     if native["status"] == "OUTPUT_REVIEW":
         raise ValueError("An unqualified native writer cannot supply an imported result.")
     folder = _run_folder(source, number)

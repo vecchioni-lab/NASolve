@@ -104,6 +104,8 @@ requires an explicit fresh attempt, for example
 `nasolve campaign premr placements-with-whole --retry crystal-B duplexes --timeout 900`.
 A process whose shutdown cannot be verified holds further launches.
 
+An imported numbered run must also match the native hand policy. A standalone `premr run --fixed-space-group` experiment remains available for its own verified handoff. The ordinary drawing campaign searches the native default hands.
+
 The whole-body alternative inherits the **identical signed working
 amplitudes, uncertainty values, original integer flag assignments and target
 order**. The runner tries it at most once in ordinary continuation, when
