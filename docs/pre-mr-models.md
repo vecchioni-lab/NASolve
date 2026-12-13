@@ -49,10 +49,10 @@ and verifies the packet against the declared observations.
 
 ```sh
 nasolve premr batch-prepare collection.json --out prepared
-nasolve premr run prepared/datasets/crystal-A/search --timeout 600
+nasolve campaign premr prepared --out placements --timeout 600
 ```
 
-Run the second command when ready to place that crystal's duplexes. Input
+Run the second command when ready to place the duplexes in each crystal. Input
 paths resolve relative to the original manifest or may be absolute. Specify
 `--coot PATH` to use a particular headless Coot installation. Each row may
 also declare `target_copies` (default one complete target) and
@@ -73,7 +73,67 @@ requires a fresh output directory and preserves prior or interrupted attempts.
 An interrupted batch shows the last completed rows and any pending work.
 Run `premr verify PACKET --observed-mtz ORIGINAL.mtz` to replay the original
 flag selection. The working packet itself verifies after relocation. Each
-subsequent numbered search and rank inspection is an explicit operation.
+numbered search retains its native log, returned models and map coefficients.
+Use `nasolve premr run prepared/datasets/crystal-A/search --timeout 600` for
+one standalone experiment.
+
+### Run and resume a drawing campaign
+
+From the folder containing the manifest above, the first command prepares the
+crystals and the second runs the ordinary Phaser search for each ready row.
+Give `--dataset ID` once per desired row to limit the set. Use
+`--max-new-searches N` to cap new native invocations on this call, including
+any predeclared alternatives. Zero freezes or verifies the experiment without
+starting Phaser. The default native time allowance is 600 seconds per search.
+
+For a physically connected alternative, build a whole search body from the
+**same prepared parts** and declare it before the first search. For instance,
+the manifest's `crystal-B` uses physical centre strand G starting at drawn
+position 3.
+
+```sh
+nasolve premr whole --parts prepared/datasets/crystal-B/parts --centre G --strand-start G=3 --regularize --out whole-B
+nasolve campaign premr prepared --out placements-with-whole --whole-sibling crystal-B whole-B --timeout 600
+nasolve campaign premr placements-with-whole
+```
+
+The second command starts a fresh experiment. The third reconciles its
+numbered attempts and resumes unfinished work. An existing verified
+placement stays in its original numbered search. A timeout or native failure
+requires an explicit fresh attempt, for example
+`nasolve campaign premr placements-with-whole --retry crystal-B duplexes --timeout 900`.
+A process whose shutdown cannot be verified holds further launches.
+
+The whole-body alternative inherits the **identical signed working
+amplitudes, uncertainty values, original integer flag assignments and target
+order**. The runner tries it at most once in ordinary continuation, when
+Phaser reports no placement, a documented last packing table accepts zero
+solutions, or every fully verified written rank has an out-of-range directed
+crossover. The default O3′–P screen is 1.20–2.10 Å in the written crystal
+image. A failed seam can require a different crystal image, a register change
+or a junction rebuild. Inspection decides which applies. A rank with missing
+arms or unresolved coordinates goes to coverage review. A constructor hold
+keeps the model and its geometry decision out of Phaser.
+
+To reuse a native search on initial intake, supply
+`--existing-run ID duplexes PREVIOUS_PACKET NUMBER` (or role `whole`).
+The reader compares the ordered strands, search-model bytes and order,
+original measurement and flag provenance, signed work rows, target copies
+and effective Phaser parameters. A matching, replayable numbered search is
+copied with its real log and written ranks. Different settings, models,
+observations or an unavailable numbered receipt leave that experiment in
+review. Other admitted experiments can proceed.
+
+The execution directory contains `plan.json` (the frozen parent and optional
+sibling inputs), `progress.json` (all attempts, native evidence, per-rank
+geometry and next steps) and portable `cases/ID` directories. Use the
+per-rank `premr pose` command from the execution directory to inspect the
+physical strands. For a chemically complete rank, `premr handoff` takes an
+explicit rank and the original receiving NASolve dataset configured with the
+same search model and measured flags. The campaign assigns no rank. Each
+native score remains tied to its crystal, space-group/search policy and
+actual written coordinates. The ordinary `campaign plan` and `campaign run`
+interfaces remain available for existing dataset trees.
 
 ### Look up a local triangle template
 

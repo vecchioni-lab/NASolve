@@ -323,6 +323,7 @@ def prepare_search(
     free_flags: OriginalFlags | None = None,
     source_files: dict[str, tuple[Path, str]] | None = None,
     paired_range: list[int] | None = None,
+    work_parent: Path | None = None,
 ) -> dict:
     if copies < 1 or not models:
         raise ValueError("Supply positive target copies and at least one search body.")
@@ -337,6 +338,15 @@ def prepare_search(
         source_files = {**source_files, "complete-body.pdb": (models[0], parts_record["selected"][0]["model_sha256"])}
     if out.exists() or out.is_symlink():
         raise ValueError(f"Search packet already exists: {out}")
+    selection = None
+    if work_parent is not None:
+        if any(value is not None for value in (work_mtz, observed_mtz, free_flags)):
+            raise ValueError("A matched sibling takes its working observations from one verified search.")
+        parent = verify_search(work_parent)
+        selection = parent.get("work_selection")
+        if not selection:
+            raise ValueError("The working parent must retain its original Free R selection.")
+        work_mtz = work_parent / parent["work_mtz"]["relative_path"]
     if (work_mtz is None) == (observed_mtz is None) or (observed_mtz is None) != (free_flags is None):
         raise ValueError("Supply either a reviewed work MTZ or a measured MTZ with its original Free R convention.")
     reflections = work_mtz if work_mtz is not None else observed_mtz
@@ -351,7 +361,6 @@ def prepare_search(
     inputs.mkdir()
     target_file = Path(shutil.copyfile(target, inputs / "target.txt"))
     work_file = inputs / "work.mtz"
-    selection = None
     if free_flags is None:
         shutil.copyfile(work_mtz, work_file)
     else:

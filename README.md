@@ -1302,6 +1302,14 @@ solved structure.
 
 ## Plan and run a dataset campaign
 
+For crystals supplied as NAPrep drawing registers, ordered physical strands
+and original flagged MTZs, run `nasolve premr batch-prepare collection.json
+--out prepared`, then `nasolve campaign premr prepared --out placements`.
+The drawing campaign preserves each crystal's working reflections, written
+Phaser ranks and measured crossover gaps. A chemist can inspect a recorded
+rank or resume an incomplete search. [Prepare and run independent drawing
+experiments](docs/pre-mr-models.md#prepare-drawing-based-searches-for-several-crystals)
+
 Validate the built-in project preset and freeze the published example inputs
 without launching scientific stages:
 

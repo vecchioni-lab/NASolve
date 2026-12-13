@@ -92,6 +92,8 @@ def build_parser() -> argparse.ArgumentParser:
     preset_check.add_argument("--json", action="store_true", help="print the structured preset record")
     campaign = subparsers.add_parser("campaign", help="plan, run, and inspect a frozen dataset campaign")
     campaign_sub = campaign.add_subparsers(dest="campaign_action", required=True)
+    from .premr_campaign import add_arguments as add_drawing_search_arguments
+    add_drawing_search_arguments(campaign_sub)
     campaign_plan = campaign_sub.add_parser("plan", help="freeze input and model selection without running stages")
     campaign_plan.add_argument("root", nargs="?", type=Path, default=Path("."), help="parent directory containing datasets")
     campaign_plan.add_argument("--preset", default="5w6w", help="5w6w or a preset TOML file")
@@ -797,6 +799,9 @@ def _preset(args: argparse.Namespace) -> int:
 
 
 def _campaign(args: argparse.Namespace) -> int:
+    if args.campaign_action == "premr":
+        from .premr_campaign import command
+        return command(args)
     from .campaigns import CampaignError, plan_campaign
 
     try:

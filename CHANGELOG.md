@@ -12,6 +12,11 @@ repository history.
   when two physical strand lengths disagree with the drawing. It measures
   alternative crystal images and every drawn pair, and records each base or
   terminal phosphate that needs attention before a new bond can be built.
+- `nasolve campaign premr` now runs and resumes explicit drawing-based
+  searches on each crystal's original working amplitudes. It records every
+  written Phaser rank and its directed crossover measurements, supports
+  verified reuse of an equivalent numbered search, and can test one
+  predeclared connected model after a placement or crossover failure.
 
 - Add `nasolve-register-doctor` to check a placed DNA triangle against its
   NAPrep drawing or NASolve layout and ordered strands. Nick/register
