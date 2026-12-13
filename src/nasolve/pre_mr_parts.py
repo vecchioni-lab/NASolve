@@ -490,6 +490,16 @@ def select_parts(root, chosen, target=None):
     )
 
 
+def parts_search_inputs(folder, chosen=None, target=None):
+    """Select verified bodies and their reconstruction records for an ordinary PreMR packet."""
+    target, models, record = select_parts(folder, chosen, target)
+    files = {"parts.json": record["manifest_sha256"], "layout.json": record["layout_sha256"]}
+    if "drawing_sha256" in record:
+        files["drawing.json"] = record["drawing_sha256"]
+    files.update(record.get("coordinate_inputs", {}))
+    return target, models, record, {name: (folder / name, digest) for name, digest in files.items()}
+
+
 def parts_source(record, raw, bodies):
     """Describe the selected physical axes in search order using the construction record."""
     from .pre_mr_parent import source_files

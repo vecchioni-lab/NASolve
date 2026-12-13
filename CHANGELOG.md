@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- Prepare independent Phaser packets for multiple named crystals with
+  `nasolve premr batch-prepare`. Each row uses its own drawing, ordered DNA
+  strands, original measured amplitudes and Free R flags.
+
 - Show how many directed sticky-end locations the named openings occupy in
   the fixed model frame, retaining every pair of author sites and crystal image.
 
