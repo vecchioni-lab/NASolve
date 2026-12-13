@@ -140,7 +140,7 @@ def build_ledger(model_path, layout_path, chain_map, out, *, model_number=None):
         manifest = {"schema": "nasolve.fixed-track-ledger-import/1",
                     "artifacts": {k: {"path": p.relative_to(stage).as_posix(), "sha256": file_sha256(p)}
                                   for k, p in files.items()},
-                    "model_number": identity["model_number"], "drawing_to_author_chain": dict(chain_map),
+                    "model_number": identity["model_number"], "drawing_to_author_chain": dict(sorted(chain_map.items())),
                     "source_centre_start": ledger["source_centre_start"], "drawing_register": card["drawing"],
                     "sites": len(identity["sites"]), "conserved_edges": identity["conserved_edges"],
                     "strand_ends": ends}

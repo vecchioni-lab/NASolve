@@ -216,3 +216,11 @@ def test_simultaneous_publish_keeps_one_complete_packet(tmp_path):
     assert json.loads((dst / "manifest.json").read_bytes()) == success
     for ref in success["artifacts"].values():
         assert sha256((dst / ref["path"]).read_bytes()).hexdigest() == ref["sha256"]
+
+
+def test_packet_checksums_are_independent_of_chain_option_order(tmp_path):
+    model, layout, mapping, _ = registered_fixture(tmp_path)
+    left, right = tmp_path / "left", tmp_path / "right"
+    build_ledger(model, layout, mapping, left)
+    build_ledger(model, layout, dict(reversed(list(mapping.items()))), right)
+    assert (left / "manifest.json").read_bytes() == (right / "manifest.json").read_bytes()
