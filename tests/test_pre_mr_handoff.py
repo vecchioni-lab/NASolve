@@ -100,6 +100,25 @@ def test_selected_second_rank_through_postmr_and_reflection_reader_after_move(ex
         _original_phaser_model(run, report)
 
 
+def test_fixed_setting_handoff_rechecks_native_log_before_allocating(experiment, tmp_path, monkeypatch):
+    dataset, packet, _, observed = experiment
+    install_test_launcher(tmp_path, monkeypatch, "handoff", tested_groups=(("P 1",),))
+    assert main(["premr", "run", str(packet), "--fixed-space-group"]) == 0
+    moved = packet.rename(tmp_path / "moved-packet")
+    assert main(["premr", "verify", str(moved), "--run", "2", "--observed-mtz", str(observed)]) == 0
+    log = moved / "searches/run_002/launcher.log"
+    original_log = log.read_bytes()
+    handoff = ["premr", "handoff", str(moved), "--run", "2", "--rank", "1", "--dataset", str(dataset)]
+    log.write_bytes(original_log.replace(b"     P 1", b"     P -1", 1))
+    assert main(handoff) == 2
+    assert not (dataset / "AutoMR").exists()
+    log.write_bytes(original_log)
+    assert main(handoff) == 0
+    receipt = json.loads((dataset / "AutoMR/run_001/Phaser/premr-placement.json").read_bytes())
+    assert receipt["pose"]["fixed_space_group"] == {"requested": "P 1", "tested_groups": [["P 1"]], "verified": True}
+    assert (receipt["work_selection"]["flag_label"], receipt["work_selection"]["test_value"]) == ("HELD_BIN", 1)
+
+
 @pytest.mark.parametrize("problem", ["changed-source", "different-strands", "changed-data", "missing-rank"])
 def test_unmatched_request_never_allocates_an_ordinary_run(experiment, problem):
     from nasolve.pre_mr_handoff import handoff_placement

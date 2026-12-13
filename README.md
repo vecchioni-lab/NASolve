@@ -1388,6 +1388,11 @@ for interruption handling, explicit retries and live-test commands, and
 
 PreMR can prepare and run numbered Phaser searches from a returned AlphaFold model, a measured neighbour trimmed and resequenced to the target, an explicit PDB, or independent duplexes. The composition comes from the physical target strands even when only one arm is searched. PreMR can exclude the original Free R set, report where each labelled input duplex sits, and carry a chosen whole-model rank into PostMR and AutoRefine with its original test flags. For a design with three identical arms, a chosen finite threefold placement can also be exported for inspection as the physical strands, with a record of each crossover and real end. When a crossover moves to the next duplex site, trace the physical strands and rebuild the affected bases with the core `nasolve premr stitch-register` and `stitch-model` commands. [Resequence a junction](docs/pre-mr-models.md#resequence-a-moved-crossover) · [Choose a PreMR model](docs/pre-mr-models.md) · [Search a protected slice and trace its crystal junctions](docs/pre-mr-models.md#use-a-duplex-or-a-protected-crossover-slice-in-ordinary-automr) · [Export a finite repeat](docs/pre-mr-models.md#inspect-one-placed-repeat-as-a-physical-molecule).
 
+For a previously established crystal setting, `nasolve premr run --fixed-space-group`
+tests only the setting declared in the verified work MTZ. The numbered run
+records the native setting for subsequent verification and handoff. [Search only
+the declared space group](docs/pre-mr-models.md#search-only-the-declared-space-group).
+
 The versioned `5w6w` planning preset describes the standard W workflow.
 Prepared nonstandard members explicitly override the W AutoMR layer while using
 the selected preset's bounded shared stage policies. For a geometry-diverse real

@@ -42,6 +42,8 @@ def add_pre_mr_parser(subparsers):
     run.add_argument("packet", type=Path)
     run.add_argument("--phenix-root", type=Path, help="use this Phenix installation")
     run.add_argument("--timeout", type=float, metavar="SECONDS", help="optional wall-clock limit for this search")
+    run.add_argument("--fixed-space-group", action="store_true",
+                     help="test only the verified work MTZ's space-group setting, with no alternative hands")
     pose = actions.add_parser("pose", help="measure where each submitted body sits in a written Phaser placement")
     pose.add_argument("packet", type=Path)
     pose.add_argument("--run", type=int, required=True, help="numbered native search")
@@ -833,7 +835,8 @@ def pre_mr_command(args) -> int:
         if args.pre_mr_action == "run":
             from .pre_mr_placements import run_search, print_result
 
-            result = run_search(args.packet, args.phenix_root, args.timeout)
+            result = run_search(args.packet, args.phenix_root, args.timeout,
+                                fixed_space_group=args.fixed_space_group)
             print_result(result, args.packet)
             return 0 if result["status"] == "PLACEMENTS_RECORDED" else 3
         if args.pre_mr_action == "scaffold":

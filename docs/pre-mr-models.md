@@ -364,6 +364,35 @@ In a nearly symmetric crystal a lower-ranked placement can put the physical nick
 
 Use `--phenix-root PATH` to select an installation or `--timeout SECONDS` to bound the run. The native job uses one CPU. An interrupted, failed or time-limited attempt keeps its directory. `premr verify PACKET --run N` rechecks the returned evidence and reproduces its recorded outcome even after moving the packet. A physical nick assignment needs strand identity, packing and matched refinement as well as a search score.
 
+#### Search only the declared space group
+
+If an independently reviewed setting is already declared in your work MTZ,
+ask Phaser to search it without testing alternative hands. Each invocation
+creates a new numbered run. Use the number reported by the first command.
+
+```sh
+nasolve premr run PACKET --fixed-space-group --timeout 300
+nasolve premr verify PACKET --run N --observed-mtz ORIGINAL.mtz
+nasolve premr pose PACKET --run N --rank R --out pose.json
+```
+
+The option takes the setting from the verified work MTZ. It cannot set a new
+space group on the observations or infer a hand from systematic absences.
+Omit it to use the installation's usual Phaser hand policy. For a packet
+prepared from an already selected work MTZ, omit `--observed-mtz` from
+verification unless the packet records original-flag selection.
+
+The fixed request (`nasolve.pre-mr-run/2`) records the group and writes
+the explicit Phaser parameters only inside that numbered run. The result
+(`nasolve.pre-mr-placements/4`) retains the effective native group lists.
+Verification requires each printed search table to name just the requested
+setting and checks the setting of every written rank. Absent or conflicting
+evidence from an otherwise successful job leaves it in `OUTPUT_REVIEW`.
+`premr handoff` repeats the same verification and retains the group evidence
+in its transfer receipt. Follow the [usual chemistry and observation checks
+for handoff](#refine-a-chosen-whole-model-rank) before carrying a model into
+refinement. Previously recorded runs still reopen with their original policy.
+
 #### Measure a written placement
 
 Choose a numbered run and a native rank. The following command writes a small measurement file beside the search packet. The PDB, map and original input bodies stay in the packet.

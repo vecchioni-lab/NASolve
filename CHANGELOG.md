@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- Add `nasolve premr run --fixed-space-group` to search only the verified
+  work MTZ's setting. The numbered request retains the fixed group, and the
+  reader checks actual Phaser search tables and written ranks before handoff.
+
 - The strand assessment now proposes directed transfers of a terminal block
   when two physical strand lengths disagree with the drawing. It measures
   alternative crystal images and every drawn pair, and records each base or
