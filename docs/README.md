@@ -35,6 +35,9 @@ bases and phosphate bridges onto the proposed cyclic assignment.
 The [standard-input constructor](fixed-track-ledger.md#construct-from-standard-inputs)
 accepts an assembled model, the original NAPrep drawing or a NASolve layout,
 and the target oligo order.
+The [strand assessment](register-doctor.md) identifies incomplete paths, sequence
+and end-chemistry discrepancies, and design-supported phosphate cuts. It
+also checks the written geometry return before proposing the next experiment.
 
 **Unified CLI release:** [PR #33](https://github.com/vecchioni-lab/NASolve/pull/33)
 joins the qualified compact worker, [paired-input authoring](topostitch-paired-inputs.md)

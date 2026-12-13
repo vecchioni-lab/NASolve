@@ -161,6 +161,7 @@ def _evaluate_candidate(root, folder, model, ledger_path, order_path, ledger, *,
 def _build_packet(root, model, mtz, ledger_path, hypotheses, options):
     from .fixed_track_gap_density import FixedTrackGapMap
     from .nick_register_report import render_nick_register_report
+    from .register_triage import decide
 
     inputs = {r: _snapshot(root, r, p) for r, p in (("model", model), ("map", mtz), ("ledger", ledger_path))}
     orders = [{"hypothesis": i, "centre_start": start, "input": _snapshot(root, f"order-{i}", path)}
@@ -191,7 +192,6 @@ def _build_packet(root, model, mtz, ledger_path, hypotheses, options):
             candidates.append(row)
             views.append({**row, "preview": preview, "junctions": junctions, "opening_density": density})
     viewer = "index.html"
-    (root/viewer).write_text(render_nick_register_report(scan, views), encoding="utf-8")
     source_refs = {r["path"]: r for r in (*inputs.values(), *(h["input"] for h in orders))}
     members = []
     for file in sorted(p for p in root.rglob("*") if p.is_file()):
@@ -202,6 +202,14 @@ def _build_packet(root, model, mtz, ledger_path, hypotheses, options):
               "inputs": inputs, "hypotheses": orders, "settings": options,
               "scan": "phosphate-screen.json", "phosphorus_distribution": scan["phosphorus_distribution"],
               "candidates": candidates, "viewer": viewer, "files": members}
+    decision_file = root / "repair-decision.json"
+    decision = decide(root, result)
+    _json(decision_file, decision)
+    (root / viewer).write_text(render_nick_register_report(scan, views, decision), encoding="utf-8")
+    result["repair_decision"] = decision_file.name
+    for file in (decision_file, root / viewer):
+        members.append({"path": file.name, "bytes": file.stat().st_size, "sha256": file_sha256(file)})
+    members.sort(key=lambda item: item["path"])
     _json(root/"packet.json", result)
     return result
 

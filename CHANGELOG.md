@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- Add `nasolve-register-doctor` to check a placed DNA triangle against its
+  NAPrep drawing or NASolve layout and ordered strands. Nick/register
+  packets now carry a reversible trial decision and an offline viewer
+  link to the proposed cut. An exact geometry return advances its own trial.
+
 - Show how many directed sticky-end locations the named openings occupy in
   the fixed model frame, retaining every pair of author sites and crystal image.
 

@@ -67,6 +67,11 @@ to reopen elsewhere. `--json` prints this index. A candidate's
 inventory and directed edges on the same source residues. Two identical
 assignments by this measure can have different drawing labels.
 
+The packet also includes `repair-decision.json`. Its trial list ranks the
+chemically distinct assignments and identifies each flagged P that could
+become a permitted 5′ end. The viewer can switch directly to the proposed
+assignment. [Interpret or update the strand assessment](register-doctor.md).
+
 The [junction readback](fixed-track-junctions.md) measures crossovers and
 sticky neighbours. Every opening-density sample uses the **fixed input**
 oxygen and C1′ flanks, including those at a proposed 5′ OH. Both oxygen

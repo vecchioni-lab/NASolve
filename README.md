@@ -1429,6 +1429,16 @@ The command writes the registered drawing and a complete B40 coordinate
 seed for geometry review. It also accepts NASolve duplex layouts.
 [Inputs, symmetry choices and outputs](docs/fixed-track-ledger.md#construct-from-standard-inputs).
 
+Use the strand assessment when the intended intervention is still unclear.
+
+```bash
+nasolve-register-doctor assess placed.cif pair-register.json ordered.fa --axes B D F --map signed.mtz --amplitude FOFCWT --phase PHFOFCWT --out strand-review
+```
+
+It checks the incoming backbone against the drawing, then tests which
+permitted assignment could explain an occupied phosphate at a density trough.
+[Decision guide and recovery workflow](docs/register-doctor.md).
+
 ```bash
 nasolve-nick-register model.pdb refined.mtz slots.json --amplitude FOFCWT --phase PHFOFCWT --hypothesis 1 order-1.fa --hypothesis 10 order-10.fa --out nick-review
 ```

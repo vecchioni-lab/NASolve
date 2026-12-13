@@ -20,6 +20,14 @@ from .pre_mr_parts import _layout
 from .topostitch_inspect import _unique_object
 
 
+class AmbiguousRegister(ValueError):
+    """Several drawing assignments fit the sequence evidence."""
+
+
+class UnmatchedSequence(ValueError):
+    """No one-to-one match exists between the source and the drawing."""
+
+
 def _starts(reference, observed):
     if len(reference) != len(observed):
         return []
@@ -36,7 +44,7 @@ def _start(centre, options, requested, flag):
     if centre in requested:
         return requested[centre]
     if len(options) != 1:
-        raise ValueError(f"Possible 5′ positions on {centre}: {options}. Give {flag} {centre}=POSITION.")
+        raise AmbiguousRegister(f"Possible 5′ positions on {centre}: {options}. Give {flag} {centre}=POSITION.")
     return options[0]
 
 
@@ -66,10 +74,10 @@ def _chain_binding(drawn, centre, inventory, pins, requested_start):
                if all(a in eligible[s] for s, a in zip(strands, order)))
     found = list(islice(matches, 2))
     if not found:
-        raise ValueError("Source sequences or supplied chain assignments do not match all seven design strands")
+        raise UnmatchedSequence("Source sequences or supplied chain assignments do not match all seven design strands")
     if len(found) > 1:
         choices = ", ".join(f"{s}={'/'.join(sorted(eligible[s]))}" for s in strands if len(eligible[s]) > 1)
-        raise ValueError(f"Ambiguous source chain assignment ({choices}). Give --chain DRAWING=AUTHOR for known copies.")
+        raise AmbiguousRegister(f"Ambiguous source chain assignment ({choices}). Give --chain DRAWING=AUTHOR for known copies.")
     mapping, = found
     return mapping, {s: authors[a] for s, a in mapping.items()}, centre_options[mapping[centre]]
 
@@ -186,8 +194,7 @@ def construct_register(model, design, target, *, rod_shift, out, axes=None, cent
     return result
 
 
-def main(argv=None):
-    p = argparse.ArgumentParser(description=__doc__)
+def add_design_arguments(p):
     p.add_argument("model", type=Path, help="Assembled seven-strand canonical DNA PDB or mmCIF")
     p.add_argument("design", type=Path, help="NAPrep drawing pair register or NASolve duplex layout JSON")
     p.add_argument("target", type=Path, help="Physical ordered strands as chain-labelled FASTA or CHAIN=SEQUENCE")
@@ -198,6 +205,11 @@ def main(argv=None):
     p.add_argument("--source-strand-start", action="append", default=[], metavar="CHAIN=POSITION")
     p.add_argument("--strand-start", action="append", default=[], metavar="CHAIN=POSITION", help="Target 5′ end")
     p.add_argument("--accept-issue", action="append", default=[], metavar="CODE", help="Reviewed drawing issue code")
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__)
+    add_design_arguments(p)
     p.add_argument("--rod-shift", type=int, choices=(0, 1, 2), required=True)
     p.add_argument("--model-number", type=int)
     p.add_argument("--out", type=Path, required=True)

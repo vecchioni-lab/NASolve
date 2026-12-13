@@ -10,6 +10,11 @@ cuts and fixed duplex assignments in one local, rotatable packet. Each
 candidate preserves the source-to-target residue correspondence through its
 geometry and sticky-end inspection.
 
+The [strand assessment](register-doctor.md) now connects the drawing,
+ordered material, signed-map comparison and returned geometry. The existing
+full-auto campaign still needs a search model. Automatic construction of
+an arbitrary connected target from independently placed fragments remains open.
+
 The [standard-input constructor](fixed-track-ledger.md#construct-from-standard-inputs)
 now reproduces the earlier 899 recut and cyclic seed from the original
 drawing and ordered material. The registered 3T18 SI construction also

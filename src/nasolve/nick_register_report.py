@@ -81,7 +81,23 @@ def _candidate(candidate, by_author):
                     ("status", "reason", "end_count", "candidate_count", "ambiguous_end_count") if key in sticky})
 
 
-def render_nick_register_report(scan: dict, candidates: list[dict]) -> str:
+def _decision_links(decision, candidates):
+    if decision is None:
+        return ""
+    labels = {"TEST_LOCAL_CENTRE_CUT": "Inspect the proposed centre cut",
+              "COMPARE_ORDERED_CENTRE_CUT": "Inspect the ordered centre cut",
+              "REBUILD_COUPLED_REGISTER": "Inspect the new crossover partners"}
+    next_trial = decision["next"]
+    label = labels.get(next_trial["action"])
+    button = ""
+    if label and next_trial["trial_index"] is not None:
+        trial = decision["trials"][next_trial["trial_index"]]
+        index = next(i for i, row in enumerate(candidates) if row["label"] in trial["labels"])
+        button = f'<button id="inspect-proposed" type="button" data-case="{index}">{label}</button> '
+    return f'<p>{button}<a href="repair-decision.json">Strand assessment and alternative cuts</a></p>'
+
+
+def render_nick_register_report(scan: dict, candidates: list[dict], decision=None) -> str:
     """Show original physical map readings alongside each proposed 5′→3′ path."""
     by_author = defaultdict(list)
     flags = []
@@ -115,5 +131,5 @@ def render_nick_register_report(scan: dict, candidates: list[dict]) -> str:
                          'Shell, sugar and opening probes use periodic trilinear interpolation.</p>')
     grid_reading = '" (grid "+r.gridSigma.toFixed(2)+"σ)"+' if sampling_note else ""
     inserts = {"__FLAG_ROWS__": rows, "__REGISTER_DATA__": encoded, "__P_SAMPLING__": sampling_note,
-               "__GRID_READING__": grid_reading}
-    return re.sub(r"__FLAG_ROWS__|__REGISTER_DATA__|__P_SAMPLING__|__GRID_READING__", lambda m: inserts[m.group()], template)
+               "__GRID_READING__": grid_reading, "__DECISION__": _decision_links(decision, candidates)}
+    return re.sub("|".join(inserts), lambda m: inserts[m.group()], template)

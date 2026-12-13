@@ -29,6 +29,7 @@ th{color:#38544b}.compact{font-size:.85rem}.warn{background:#f5e9db;border-left:
 <h1>Which strand follows this duplex?</h1>
 <p>Trace an ordered strand across the measured sugar positions. The red rings mark negative difference density at the input model’s occupied phosphates.</p>__P_SAMPLING__
 <div class="choose"><label for="assignment">Strand assignment</label><select id="assignment"></select><button id="reset" type="button">Reset view</button></div>
+__DECISION__
 <section class="grid"><div>
 <div class="stage"><canvas id="register-canvas" tabindex="0" aria-label="Rotatable C1 prime trace. Drag or use arrow keys to rotate. Select a sugar to read its model and drawing identities."></canvas>
 <div class="layers"><label><input type="checkbox" id="show-flags" checked> Input phosphate flags</label><label><input type="checkbox" id="show-ends" checked> 5′ ends</label><label><input type="checkbox" id="show-removed"> Removed joins</label></div></div>
@@ -220,6 +221,12 @@ function draw(){
 function reset(){yaw=-.28;pitch=-.24;zoom=1;draw()}
 function zoomBy(v){zoom=Math.min(7,Math.max(.45,zoom*v));draw()}
 el("assignment").onchange=e=>{chosen=Number(e.target.value);showCase()};
+const proposed=el("inspect-proposed");
+if(proposed)proposed.onclick=()=>{
+  chosen=Number(proposed.dataset.case);
+  el("assignment").value=String(chosen);
+  showCase();
+};
 el("site").onchange=e=>setSite(Number(e.target.value));
 el("opening").onchange=drawOpening;
 el("reset").onclick=reset;

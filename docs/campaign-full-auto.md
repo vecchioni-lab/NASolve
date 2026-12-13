@@ -6,6 +6,19 @@ See [live evidence and reporting follow-up](full-auto-patch-handoff.md) for
 exact checkpoints, test results and remaining inspection/merge checks.
 Guarded behavior stays the default; numerical success is not user approval.
 
+## Starting with only a drawing and processed observations
+
+The ordinary campaign checks for an initial search model. In a paired
+899-8N and 899-9N trial, the authentic processed folders and standard
+NAPrep drawing reached `BLOCKED / MODEL_REQUIRED` in both plan and run.
+The separate PreMR commands construct duplex parts and select working data
+for placement. A Phaser rank that places fragments still needs its sequence
+register, physical connections and terminal groups checked. A whole placed
+model can go directly to the strand assessment. The usual full-auto Doctor
+controls refinement escalation. These construction and strand-assessment
+steps currently have explicit CLI entry points.
+[PreMR guide](pre-mr-models.md) · [When to recut a strand](register-doctor.md)
+
 ## Permission to investigate, not automatic approval
 
 A schema-2 preset may explicitly opt into `workflow.mode = "full-auto"`.

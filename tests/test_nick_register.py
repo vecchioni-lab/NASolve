@@ -14,12 +14,14 @@ def digest(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
-def comparison_inputs(tmp_path, *, partial=False, symmetric=False, terminal_phosphate=True, alternative_start=3):
+def comparison_inputs(tmp_path, *, partial=False, symmetric=False, terminal_phosphate=True, alternative_start=3,
+                      source_start=1):
     # Put excess model density at one actual internal P (G3 is author V102)
     # and a resolved terminal P. Keep source and destination names distinct.
     folder = tmp_path / "experiment"
     folder.mkdir()
-    m, l, target = complete_triangle(folder, terminal_phosphate=terminal_phosphate, symmetric=symmetric, as_cif=True)
+    m, l, target = complete_triangle(folder, terminal_phosphate=terminal_phosphate, symmetric=symmetric, as_cif=True,
+                                    centre_start=source_start, source_centre_start=source_start)
     ledger = json.loads(l.read_text())
     model = gemmi.read_structure(str(m))
     model.cell = gemmi.UnitCell(64, 64, 64, 90, 90, 90)
@@ -51,7 +53,7 @@ def comparison_inputs(tmp_path, *, partial=False, symmetric=False, terminal_phos
     table.set_data(gemmi.transform_map_to_f_phi(crystal).prepare_asu_data(dmin=5.5))
     mtz = folder / "signed.mtz"
     table.write_to_file(str(mtz))
-    return m, mtz, l, [(1,target), (alternative_start,alt_order)]
+    return m, mtz, l, [(source_start,target), (alternative_start,alt_order)]
 
 
 def compare(paths, out, **options):
