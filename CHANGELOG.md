@@ -8,6 +8,12 @@ repository history.
 
 ## [Unreleased]
 
+- `nasolve campaign premr` now runs and resumes explicit drawing-based
+  searches on each crystal's original working amplitudes. It records every
+  written Phaser rank and its directed crossover measurements, supports
+  verified reuse of an equivalent numbered search, and can test one
+  predeclared connected model after a placement or crossover failure.
+
 - Add `nasolve-register-doctor` to check a placed DNA triangle against its
   NAPrep drawing or NASolve layout and ordered strands. Nick/register
   packets now carry a reversible trial decision and an offline viewer
