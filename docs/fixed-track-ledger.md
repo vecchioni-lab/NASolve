@@ -60,7 +60,9 @@ coordinate model. The independently supplied oligo order lives under
 `inputs/target/`. `ledger.json` and `identity-preview.json` expose the
 registered sites and source geometry. `seed/seed.json` records the
 source atoms and measured new joins alongside the written model.
-Keep the entire output folder together when moving a case.
+Keep the entire output folder together when moving a case. For an ordered
+single-centre recut on unchanged duplex tracks, [accommodate the new bridge
+and measure the returned model](centre-recut-recovery.md).
 
 The 899 asymmetric control reproduced the prior 126-site ledger and both
 the unshifted centre recut and a 72-base cyclic reassignment byte for

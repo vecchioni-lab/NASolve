@@ -19,6 +19,9 @@ The [standard-input constructor](fixed-track-ledger.md#construct-from-standard-i
 now reproduces the earlier 899 recut and cyclic seed from the original
 drawing and ordered material. The registered 3T18 SI construction also
 replays on its native NASolve layout with the declared repeated copies.
+The [centre-recut receiver](centre-recut-recovery.md) runs a bounded local
+geometry repair on a placed model and returns a checked writer or the observed
+reason for a hold.
 
 Willow's [phosphate nick catcher](nick-catcher.md) ranks modeled phosphates
 in a signed difference map and reports nearby sugar and positive-lobe evidence.

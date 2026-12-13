@@ -1433,6 +1433,8 @@ nasolve-register-construct model.cif pair-register.json ordered.fa --axes B D F 
 The command writes the registered drawing and a complete B40 coordinate
 seed for geometry review. It also accepts NASolve duplex layouts.
 [Inputs, symmetry choices and outputs](docs/fixed-track-ledger.md#construct-from-standard-inputs).
+For a single centre recut, [recover the local backbone in Phenix](docs/centre-recut-recovery.md)
+and read the status of the written model before comparing it with diffraction.
 
 Use the strand assessment when the intended intervention is still unclear.
 

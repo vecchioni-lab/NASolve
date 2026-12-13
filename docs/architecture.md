@@ -20,7 +20,10 @@ The [standard-input constructor](fixed-track-ledger.md#construct-from-standard-i
 replays the source 5′ order and the slot assignment before invoking this
 writer. Its `nasolve.drawn-register-construction/1` packet carries the
 original inputs, author correspondence, source and target cut choices,
-verified identity preview and seed.
+verified identity preview and seed. The opt-in [centre-recut receiver](centre-recut-recovery.md)
+derives the movable backbone window from that seed and remaps a declared force
+policy. Its `nasolve.register-recovery/1` return records the measured native
+graph and ties an accepted writer to a fresh Phenix interpretation.
 
 The additive [prepared-source review](prepared-source-review.md) binds an
 explicit external canonical DNA model, measured original and effective
