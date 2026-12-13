@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- Add `nasolve-register-recover` for geometry-only Phenix recovery of a single
+  centre recut from the standard constructor, with complete native graph and
+  force checks, fixed C1′ sites and a reimported coordinate writer.
+
 - Show how many directed sticky-end locations the named openings occupy in
   the fixed model frame, retaining every pair of author sites and crystal image.
 

@@ -6,7 +6,6 @@ from math import dist, isfinite
 from pathlib import Path
 
 from .cif_stereochemistry_audit import VOLUME_EPSILON, _volume
-from .refinement_link_geometry import _model_labels
 from .topostitch_contacts import _angle
 from .topostitch_images import _cartesian, _fractional
 from .topostitch_periodic import crystal_from_pdb_bytes
@@ -97,6 +96,8 @@ def _terms(reference, family, codes, donor, acceptor):
 def inspect_junction_reference(model, inspection):
     """The r2 atoms belong to the O3′ donor in the declared crystal image."""
     model = Path(model)
+    from .refinement_link_geometry import _model_labels
+
     raw, labels = _model_labels(model)
     model_hash = sha256(raw).hexdigest()
     if model_hash != inspection["model_sha256"]:

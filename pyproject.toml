@@ -25,6 +25,8 @@ nasolve-nick-register = "nasolve.nick_register:main"
 nasolve-nick-catcher = "nasolve.nick_catcher:main"
 nasolve-register-ledger = "nasolve.fixed_track_ledger:main"
 nasolve-register-construct = "nasolve.drawn_register_constructor:main"
+nasolve-register-recover = "nasolve.register_recovery:main"
+
 nasolve-register-preview = "nasolve.fixed_track_register:main"
 nasolve-register-seed = "nasolve.fixed_track_seed:main"
 nasolve-prepared-review = "nasolve.prepared_refinement:main"
