@@ -51,6 +51,14 @@ nasolve premr pose repeat-trial --run 1 --rank 1 --repeat-orbits --out crossings
 
 ## Carry a complete rank into refinement
 
+In the ordered 8N example, three straight duplexes gave TFZ 7.5. Bending
+each registered arm by 35° and running the same Phaser settings on the same
+1,881 working reflections gave TFZ 12.6. All three duplexes were present.
+Even after selecting coherent crystal images, the six intended O3′–P joins
+spanned 41.61–50.41 Å. The closest periodic heavy atoms lay 0.312 Å apart.
+These measurements keep the bent pose on the list of failed connections.
+[Prepare a registered bend and measure its written pose](pre-mr-models.md#bend-one-physical-drawing-arm)
+
 Use the handoff command printed for the chosen rank with its matching processed dataset and actual amplitude and flag labels. `TRIAL` below is the verified native packet for that model. Use the receiving run path printed by the handoff. Ordinary PostMR checks its MR disposition. [PreMR handoff and PostMR](pre-mr-models.md)
 
 ```sh
@@ -94,6 +102,7 @@ Open sticky interfaces also occur in deposited structures. The same geometry rea
 | Case | Observed outcome |
 | --- | --- |
 | 899-8N, ordered centre | The independent duplexes placed far from their crossing partners. The connected fallback retained its covalent graph, but ordinary handoff classified the rank as `MR_FAILED` and PostMR stopped. The centre recut prepared for Coot inspection comes from a separate, donor-informed placement. |
+| 899-8N, measured 9N neighbour | The manually solved 9N DNA placed on 8N working data at TFZ 19.9. All 119 links survived, while six named phosphate oxygen orders and the sticky interfaces required review. The later recipient-specific G10 reconstruction reached Rwork/Rfree .2063/.2531 on a previously inspected test set. |
 | 899-9N, alternative centre order | The whole model reached ordinary PostMR and finished four native cycles. Its bonds survived, while the diffraction fit remained poor and all three sticky interfaces remained open. |
 | 3T16 and 3T18 | Both repeat searches produced written placements. Symmetry expansion retained the within-arm links. Neither finite threefold sense closed all intended crossover bonds. |
 | 17177 manual controls | The pre-Coot drawing and coordinates recovered two translated terminal blocks in a known repair. The reconstructed junction still differed from the saved human trace. In another solve all strand lengths agreed, yet moving a strand's 5′ end left an intended bond absent from the native table. |
