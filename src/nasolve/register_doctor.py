@@ -233,6 +233,13 @@ def main(argv=None):
     seed.add_argument("doctor", type=Path)
     seed.add_argument("--candidate", type=int, help="Candidate ID from terminal-paths.json (default: unique leading route)")
     seed.add_argument("--out", type=Path, required=True)
+    bonds = sub.add_parser("verify-bonds", help="Compare ordered strands with the written native backbone table")
+    bonds.add_argument("model", type=Path)
+    bonds.add_argument("order", type=Path)
+    bonds.add_argument("geometry", type=Path)
+    bonds.add_argument("--chain", action="append", default=[], metavar="DRAWING=AUTHOR")
+    bonds.add_argument("--model-number", type=int)
+    bonds.add_argument("--out", type=Path, help="New JSON evidence file (otherwise stdout)")
     ret = sub.add_parser("followup", help="Reassess a completed register packet and any returned geometry trials")
     ret.add_argument("packet", type=Path)
     ret.add_argument("--recovery", type=Path, action="append", default=[])
@@ -243,8 +250,12 @@ def main(argv=None):
             from .register_path_seed import build_path_seed
             report = build_path_seed(args.doctor, args.candidate, args.out)
             print(f"{report['status']} · {args.out / 'path-seed.json'}")
-        elif args.command == "followup":
-            decision = followup(args.packet, args.recovery)
+        elif args.command in ("verify-bonds", "followup"):
+            if args.command == "verify-bonds":
+                from .register_written_bonds import verify_bonds
+                decision = verify_bonds(args.model, args.order, args.geometry, _assignments(args.chain), args.model_number)
+            else:
+                decision = followup(args.packet, args.recovery)
             payload = json.dumps(decision, indent=2, allow_nan=False) + "\n"
             if args.out is None:
                 print(payload, end="")

@@ -69,6 +69,18 @@ Open `terminal-trial/rethreaded.cif` with `path-seed.json`. The mmCIF places eac
 
 In the 188-site example, the two new P atoms were enclosed, yet one junction had 2.51 and 3.04 Å sugar-to-oxygen bonds. Geometry refinement with 88 nearby sugar and phosphate atoms movable brought those attachments to 1.44 and 1.43 Å. The written model still had a 0.26 Å clash between noncomplementary guanines elsewhere. Its two junction sugars lay 5.10 and 3.61 Å from the consumed human trace. This trial belongs in local and whole-model review before a diffraction run.
 
+## Check what refinement actually bonded
+
+```sh
+nasolve-register-doctor verify-bonds refined.pdb ordered.fa refined_final.geo --out native-bonds.json
+```
+
+Use the coordinate file and geometry table from the same refinement. The command reads PDB or mmCIF coordinates, the linear ordered strands, and every row of the native main bond table. It compares the directed O3′→P atom identities in that table with each intended strand, including adjacent nucleotides separated by a TER in the coordinate file. Supply `--chain DRAWING=AUTHOR` for a known assignment. Unique exact sequences can identify renamed strands. If the lengths and assignments cannot be reconciled, the command still reports which bonds are present along the written author paths and labels the assignment unresolved.
+
+For each expected step the JSON gives the original author addresses, its measured coordinate distance and, when present, its printed distance. User-supplied distances and bonds to crystal images are reported separately. A modern geometry file that identifies its covalent section can confirm the written backbone when the atom identities, order and distances agree. The legacy `Bond restraints` heading establishes membership in the main table but does not identify the origin of each term. Some archival GEO distances also differ from the paired final coordinates. Both facts remain visible. The current reader requires labels representable in Phenix’s fixed-column `pdb=` geometry format, and one occupied backbone conformer per position. A completed review writes a decision with exit 0, including when the model needs repair.
+
+In a 789 refinement two plausible junctions crossed TER boundaries at 1.605 and 1.620 Å. The consuming native bond table omitted both and the final writer opened them to 3.323 and 3.197 Å. In a separate 889 save an A3→A4 join stretched to 2.302 Å, stayed in the bond table and recovered to 1.612 Å. These outcomes give different next actions: repair the missing graph edges in the former, inspect the existing bond and local adjustments in the latter.
+
 ## Where this fits in a solve
 
 Run the assessment after placing the duplexes and again on a candidate reconstruction. It currently handles complete seven-strand canonical DNA triangles with one cyclic centre and seven proposed 5′ OHs on the standard-input path. A partial asymmetric unit, an interior break and a phosphorylated design each require the corresponding preparation or explicit chemistry. The initial backbone check measures the deposited coordinate segments and adjacent distances. A final native geometry file can also describe covalent bonds across segment boundaries, which a coordinate-only check cannot identify.

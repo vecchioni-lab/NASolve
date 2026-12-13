@@ -14,6 +14,8 @@ repository history.
   terminal phosphate that needs attention before a new bond can be built.
   `nasolve-register-doctor path-seed` writes a rethreaded coordinate trial
   with per-site provenance and measures both sugar attachments at each new join.
+  `verify-bonds` checks which directed joins the native geometry table actually
+  contains, including junctions that cross coordinate-file segment boundaries.
 
 - `nasolve campaign premr` now runs and resumes explicit drawing-based
   searches on each crystal's original working amplitudes. It records every

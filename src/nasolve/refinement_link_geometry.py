@@ -79,7 +79,7 @@ def _values(header, line):
     return tokens, image
 
 
-def _printed_rows(text, labels, *, intra_components=()):
+def _printed_rows(text, labels, *, intra_components=(), verify_lengths=True):
     """Read every bond section. Keep intramonomer rows for requested components."""
     sections = {}
     links = []
@@ -119,7 +119,7 @@ def _printed_rows(text, labels, *, intra_components=()):
         _require(count <= expected, "more bonds than declared in the header")
         if image is None and left[0] == right[0] and left[1] not in intra_components:
             continue
-        if image is None:
+        if image is None and verify_lengths:
             model_distance = dist(xyz_left, xyz_right)
             # Each written PDB component can differ by 0.0005 Å per atom.
             _require(_within(model_distance, numbers["model"], extra=sqrt(3)*0.001),
