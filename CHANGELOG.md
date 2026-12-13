@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- Add a personal switch for campaign neighbour discovery.
+  `nasolve configure private-donors off` pauses local donor lookup and
+  contribution across campaigns. Existing configurations default to on.
+
 - Verify standalone runners against their exact embedded source inventories
   so a build with more than 512 package files can still run after relocation.
 

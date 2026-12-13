@@ -504,6 +504,11 @@ needed with:
 ./nasolve configure coot /path/to/coot
 ```
 
+Private neighbour discovery is enabled by default. To pause it for every
+campaign under your NASolve configuration, run `nasolve configure private-donors off`.
+Use `status` to inspect that choice and `on` to allow participating campaigns
+to use local donors again. [Campaign guide](docs/drawing-to-coot.md)
+
 ## Repository layout
 
 When NASolve is used from a source checkout, the repository is organized as:

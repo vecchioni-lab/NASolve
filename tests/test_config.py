@@ -16,6 +16,17 @@ from nasolve.config import (
 
 
 class ConfigTests(unittest.TestCase):
+    def test_private_donor_preference_must_be_a_boolean_and_defaults_on(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "config.json"
+            path.write_text('{"schema_version":1}')
+            self.assertIs(load_config(path).private_donors, True)
+            for value in ("off", 0, None):
+                with self.subTest(value=value):
+                    path.write_text(json.dumps({"private_donors": value}))
+                    with self.assertRaises(ConfigError):
+                        load_config(path)
+
     def test_missing_config_is_empty(self):
         with tempfile.TemporaryDirectory() as directory:
             config = load_config(Path(directory) / "missing.json")

@@ -69,12 +69,14 @@ def build_parser() -> argparse.ArgumentParser:
     subparsers = parser.add_subparsers(dest="command", required=True)
     from .pre_mr import add_pre_mr_parser
     add_pre_mr_parser(subparsers)
-    configure = subparsers.add_parser("configure", help="save external-tool configuration")
+    configure = subparsers.add_parser("configure", help="set tool locations and personal privacy preferences")
     configure_sub = configure.add_subparsers(dest="configure_target", required=True)
     phenix = configure_sub.add_parser("phenix", help="discover, validate, and remember Phenix")
     phenix.add_argument("path", nargs="?", help="Phenix root, phenix_env.sh, or phenix executable")
     coot = configure_sub.add_parser("coot", help="discover, validate, and remember Coot")
     coot.add_argument("path", nargs="?", help="Coot executable or installation directory")
+    donors = configure_sub.add_parser("private-donors", help="allow or pause private neighbour discovery")
+    donors.add_argument("choice", choices=("status", "on", "off"), nargs="?", default="status")
     workspace = subparsers.add_parser(
         "workspace", help="remember or inspect the active dataset/run on this computer"
     )
@@ -994,6 +996,20 @@ def _configure_coot(path: str | None) -> int:
     print(f"Coot {installation.version}: OK")
     print(f"Executable: {installation.executable}")
     print(f"Saved: {saved_at}")
+    return 0
+
+
+def _configure_private_donors(choice: str) -> int:
+    try:
+        config = load_config()
+        if choice != "status" and config.private_donors != (choice == "on"):
+            config.private_donors = choice == "on"
+            save_config(config)
+    except ConfigError as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
+    state = "on" if config.private_donors else "off"
+    print(f"Private donor recovery is {state} for this user.")
     return 0
 
 
@@ -2939,6 +2955,8 @@ def main(argv: list[str] | None = None) -> int:
         return _configure_phenix(args.path)
     if args.command == "configure" and args.configure_target == "coot":
         return _configure_coot(args.path)
+    if args.command == "configure" and args.configure_target == "private-donors":
+        return _configure_private_donors(args.choice)
     if args.command == "workspace":
         return _workspace(args)
     if args.command == "preset":

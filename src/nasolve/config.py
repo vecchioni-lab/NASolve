@@ -43,6 +43,7 @@ class AppConfig:
     phenix: PhenixSettings = field(default_factory=PhenixSettings)
     coot: CootSettings = field(default_factory=CootSettings)
     workspace: WorkspaceSettings = field(default_factory=WorkspaceSettings)
+    private_donors: bool = True
 
 
 def default_config_path(
@@ -76,6 +77,9 @@ def load_config(path: Path | None = None) -> AppConfig:
         phenix_payload = payload.get("phenix", {})
         coot_payload = payload.get("coot", {})
         workspace_payload = payload.get("workspace", {})
+        private_donors = payload.get("private_donors", True)
+        if not isinstance(private_donors, bool):
+            raise TypeError("private_donors must be true or false")
         if not isinstance(phenix_payload, Mapping):
             raise TypeError("phenix configuration must be a JSON object")
         if not isinstance(coot_payload, Mapping):
@@ -96,6 +100,7 @@ def load_config(path: Path | None = None) -> AppConfig:
             raise TypeError("phenix executables must be a string-to-string object")
         return AppConfig(
             schema_version=int(payload.get("schema_version", 1)),
+            private_donors=private_donors,
             phenix=PhenixSettings(
                 root=phenix_payload.get("root"),
                 setup_script=phenix_payload.get("setup_script"),
@@ -123,7 +128,10 @@ def save_config(config: AppConfig, path: Path | None = None) -> Path:
     temporary: Path | None = None
     try:
         config_path.parent.mkdir(parents=True, exist_ok=True)
-        data = json.dumps(asdict(config), indent=2, sort_keys=True) + "\n"
+        payload = asdict(config)
+        if config.private_donors:
+            del payload["private_donors"]
+        data = json.dumps(payload, indent=2, sort_keys=True) + "\n"
         with tempfile.NamedTemporaryFile(
             mode="w", encoding="utf-8", dir=config_path.parent,
             prefix=".nasolve-", suffix=".tmp", delete=False,
