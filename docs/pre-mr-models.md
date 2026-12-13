@@ -158,13 +158,32 @@ keeps the model and its geometry decision out of Phaser.
 Use `--review-ranks` on the search or its saved directory to check the written
 model against the strand order and drawing. For example, `nasolve campaign
 premr placements-with-whole --max-new-searches 0 --review-ranks` reads the
-existing models. Fragmented paths lead to strand review. For an unchanged
-connected register, the review compares every named hydrogen-bond distance
+existing models. The same option works on a raw collection manifest or its
+resumed workflow directory. A preparation interrupted before placement
+produces an empty list of rank reviews.
+
+Fragmented paths lead to strand review. For an unchanged connected register,
+the review visits every occupied nucleotide heavy atom on the **written
+rank**, using its actual author chain, residue number, insertion code and
+atom name. The constructed register supplies the ordered physical strands
+and rods. The `topology-fit` installation extra supplies the spatial
+neighbour search. The review reports interresidue contacts below 2.2 Å within the
+ASU, excluding direct and two-bond covalent neighbours, and directed contacts
+below 2.2 Å to nonidentity crystal images. Reciprocal image contacts appear
+in both directions with their operators. Missing crystal information or an
+unmapped atom inventory requires review. The receipt lists omitted
+hydrogens and non-nucleotide residues, and a model containing non-nucleotide
+residues requires a separate check of those contacts.
+
+In the same report, the review compares every named hydrogen-bond distance
 at both bases of each supported two-base sticky end under one proper crystal
 image. The 40 Å search radius and four reference standard deviations define
 an inspection screen. Multiple assignments can pass it. Missing partners
-lead to crystal-contact review. Each rank keeps its own measurements in
-`rank-reviews/` alongside the campaign. A crystallographer can inspect the
+lead to crystal-contact review. A short-contact or coverage flag keeps the
+rank in review even when the sticky distances pass. Each rank keeps both
+measurements in `rank-reviews/v2/` inside the placement directory
+(`RUN/placements` for a raw-manifest workflow). Earlier v1 receipts keep
+their original paths. A crystallographer can inspect the
 measured alternatives before choosing a model for PostMR.
 
 To reuse a native search on initial intake, supply

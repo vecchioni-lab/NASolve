@@ -40,7 +40,10 @@ repository history.
   verified reuse of an equivalent numbered search, and can test one
   predeclared connected model after a placement or crossover failure.
   Add `--review-ranks` to check written strand paths and both bases of each
-  supported sticky end against a single proper crystal image. Each review
+  supported sticky end against a single proper crystal image. Version 2 also
+  measures nucleotide heavy-atom contacts on the written rank and its crystal
+  images, preserving author atom names and omitted residues. Reviews support
+  raw collection manifests and relocated workflow directories. Each review
   travels with its numbered search and leaves rank selection to the scientist.
 
 - Allow `nasolve-register-refine prepare-rank` to receive an unchanged accepted

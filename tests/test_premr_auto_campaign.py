@@ -74,8 +74,9 @@ def test_interrupted_raw_preparation_keeps_partial_rows_and_never_launches_a_sec
     out = tmp_path / "paused"
     with pytest.raises(KeyboardInterrupt):
         main(["campaign","premr",str(request),"--out",str(out)])
-    assert main(["campaign","premr",str(out),"--max-new-searches","1"]) == 0
+    assert main(["campaign","premr",str(out),"--max-new-searches","1","--review-ranks"]) == 0
     assert premr_manifest_campaign.executed_campaign_root(out) is None
+    assert not (out/".rank-reviews.lock").exists()
     assert calls == [out / "prepared"] and not (out / "placements").exists()
 
 
