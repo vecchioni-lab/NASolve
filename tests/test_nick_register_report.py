@@ -10,6 +10,29 @@ def _payload(page):
     return json.loads(body)
 
 
+def test_named_sticky_segments_group_only_coincident_directed_endpoints():
+    # The first two straddle a six-decimal rounding boundary; the third is
+    # close to the second but more than 1e-6 Å from the first.
+    points = [(0.49e-6, 3), (1.39e-6, 3), (2.19e-6, 3),
+              (3, 0.49e-6), (0.49e-6, 4), (10, 13)]
+    gaps = []
+    for i, (o3, o5) in enumerate(points):
+        gaps.append({"end_pair": [str(i), "X"], "ends": {"O3": {"model": ["A", 4, ""]},
+                     "O5": {"model": ["B", 1, ""]}}, "operator_on_O5": "x,y,z",
+                     "points": {"O3": {"xyz_A": [o3, 0, 0]}, "O5": {"xyz_A": [o5, 0, 0]}},
+                     "O3_O5_A": abs(o5 - o3)})
+    # A v1 packet written before the additive summary can still be displayed.
+    scan = {"threshold_sigma": 3, "sites": [], "unscored_sites": []}
+    case = {"label": "test", "status": "measured", "opening_density": {"sticky_openings": gaps}}
+    page = render_nick_register_report(scan, [case])
+    shown = _payload(page)["candidates"][0]
+    assert shown["stickyLocations"]["opening_indices"] == [[0, 1], [2], [3], [4], [5]]
+    assert shown["stickyLocations"]["tolerance_A"] == 1e-6
+    assert len(shown["openings"]) == 6
+    assert [o["location"] for o in shown["openings"]] == [1, 1, 2, 3, 4, 5]
+    assert 'id="sticky-location-count"' in page
+
+
 def test_author_phosphate_and_proposed_end_share_a_physical_site():
     scan = {"threshold_sigma": 3, "sites": [
         {"chain": "X", "residue_number": 201, "insertion_code": "A", "altloc": "",

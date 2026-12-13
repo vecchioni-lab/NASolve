@@ -9,6 +9,8 @@ from pathlib import PurePosixPath
 import re
 from urllib.parse import unquote, urlsplit
 
+from .fixed_track_gap_density import sticky_opening_locations
+
 
 def _address(site):
     return f"{site[0]} {site[1]}{site[2] if len(site) > 2 else ''}"
@@ -59,17 +61,22 @@ def _candidate(candidate, by_author):
     junctions = candidate.get("junctions") or {}
     sticky = junctions.get("sticky_ends") or {}
     density = candidate.get("opening_density") or {}
+    sticky_gaps = density.get("sticky_openings", [])
+    locations = sticky_opening_locations(sticky_gaps)
+    location_by_row = {i: number for number, group in enumerate(locations["opening_indices"], 1) for i in group}
     openings = []
-    for label, gap in [("Proposed centre opening", density.get("target_centre_opening")),
-                       ("Original centre opening", density.get("source_centre_opening")),
-                       *(("Sticky " + " → ".join(g["end_pair"]), g) for g in density.get("sticky_openings", []))]:
+    for label, gap, location in [("Proposed centre opening", density.get("target_centre_opening"), None),
+                                 ("Original centre opening", density.get("source_centre_opening"), None),
+                                 *(("Sticky " + " → ".join(g["end_pair"]), g, location_by_row[i])
+                                   for i, g in enumerate(sticky_gaps))]:
         if gap:
             openings.append(dict(label=label, up=_address(gap["ends"]["O3"]["model"]),
                                  down=_address(gap["ends"]["O5"]["model"]), op=gap["operator_on_O5"],
-                                 length=gap["O3_O5_A"], points=gap["points"]))
+                                 length=gap["O3_O5_A"], points=gap["points"], location=location))
     return dict(label=candidate["label"], status=candidate["status"], reason=candidate.get("reason"),
                 links=_local_links(candidate.get("links", {})), sites=sites, edges=edges, removed=removed,
-                cut=cut, openings=openings, changed=preview.get("changed_bases"), centre=preview.get("centre"),
+                cut=cut, openings=openings, stickyLocations=locations,
+                changed=preview.get("changed_bases"), centre=preview.get("centre"),
                 start=preview.get("target_centre_start"), sticky={key: sticky[key] for key in
                     ("status", "reason", "end_count", "candidate_count", "ambiguous_end_count") if key in sticky})
 

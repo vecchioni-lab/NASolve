@@ -77,7 +77,16 @@ to the O3′–O5′ chord along the projected sum of both oxygen-to-C1′ flank
 vectors. Either flank alone can define the axis when the sum is degenerate.
 Undefined controls are reported explicitly. The mapped original centre cut
 stays available beside the proposed cut. Sticky candidates use the measured
-forward and reciprocal crystal operations.
+forward and reciprocal crystal operations. The viewer counts named sticky openings
+and the directed O3′→O5′ locations they occupy in this fixed Cartesian frame.
+Rows join the first group in source order for which both oxygen positions agree
+with every member to 0.000001 Å. This allowance accommodates numerical image
+transforms and is 1,000 times finer than three-decimal PDB coordinates. Each
+named row retains its author sites, crystal operation and own density probes.
+Reverse directions and distinct lattice positions can therefore be followed
+separately. The additive `sticky_locations.opening_indices` groups refer to
+zero-based rows of `sticky_openings`. Coincidence describes positions in the
+displayed model and does not determine chemical identity.
 
 Each cyclic seed has status `SEED_FOR_GEOMETRY_REVIEW`. A valid preview with
 unsupported coordinate chemistry records `SEED_UNAVAILABLE` while the remaining

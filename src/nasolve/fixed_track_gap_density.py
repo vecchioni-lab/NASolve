@@ -1,11 +1,30 @@
 """Sample signed density on the measured flanks of proposed centre and sticky-end nicks."""
 from __future__ import annotations
 
+from math import dist
 from pathlib import Path
 
 from .fixed_track_register import _model_residues
 from .model_assessment import file_sha256
 from .nick_catcher import _atoms_by_name, _compatible_atoms, _difference_grid, _read_model
+
+
+def sticky_opening_locations(openings: list[dict]) -> dict:
+    """Group coincident directed oxygen segments after applying each row's image."""
+    # Numerical allowance for crystal-coordinate round trips, in angstroms.
+    # A location is compact at both ends even when successive rows are close.
+    tolerance = 1e-6
+    ends = [(row["points"]["O3"]["xyz_A"], row["points"]["O5"]["xyz_A"]) for row in openings]
+    groups: list[list[int]] = []
+    for index, (o3, o5) in enumerate(ends):
+        for group in groups:
+            if all(dist(o3, ends[i][0]) <= tolerance and dist(o5, ends[i][1]) <= tolerance for i in group):
+                group.append(index)
+                break
+        else:
+            groups.append([index])
+    return {"frame": "fixed_input_model_cartesian", "tolerance_A": tolerance,
+            "named_opening_count": len(openings), "location_count": len(groups), "opening_indices": groups}
 
 
 class FixedTrackGapMap:
@@ -145,4 +164,5 @@ class FixedTrackGapMap:
                 "source_centre_opening": old, "target_centre_opening": target,
                 "sticky_mate_model_sha256": mate_digest if contacts else None,
                 "sticky_status": sticky.get("status", "unassessed"), "sticky_reason": sticky.get("reason"),
-                "sticky_openings": measured, "unmeasured_directions": unavailable}
+                "sticky_openings": measured, "sticky_locations": sticky_opening_locations(measured),
+                "unmeasured_directions": unavailable}

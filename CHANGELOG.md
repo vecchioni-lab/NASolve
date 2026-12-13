@@ -8,6 +8,9 @@ repository history.
 
 ## [Unreleased]
 
+- Show how many directed sticky-end locations the named openings occupy in
+  the fixed model frame, retaining every pair of author sites and crystal image.
+
 - Add `nasolve-register-construct` to build a resequenced coordinate seed
   from an assembled DNA triangle, a NAPrep drawing or NASolve duplex layout,
   and ordered oligos. It checks source chain assignments and both centre cuts.

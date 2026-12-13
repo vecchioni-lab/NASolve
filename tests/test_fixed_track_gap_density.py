@@ -41,6 +41,7 @@ def test_registered_oh_gap_samples_each_oxygen_and_preserves_old_nick(tmp_path):
     oxy = np.asarray([new["points"][name]["xyz_A"] for name in ("O3", "O5")])
     assert new["points"]["midpoint"]["xyz_A"] == pytest.approx(oxy.mean(axis=0))
     assert result["sticky_openings"] == [] and result["sticky_status"] == "unassessed"
+    assert result["sticky_locations"]["opening_indices"] == []
 
 
 def test_periodic_opening_uses_whole_target_image_and_inverse(tmp_path):
@@ -58,7 +59,9 @@ def test_periodic_opening_uses_whole_target_image_and_inverse(tmp_path):
                             "coordinate_assessment": {"assignments": assignments},
                             "periodic_screening": {"candidates": [candidate]}}}}
     mapper = FixedTrackGapMap(model, mtz, scan)
-    a, b = mapper.measure(p, j)["sticky_openings"]
+    measured = mapper.measure(p, j)
+    a, b = measured["sticky_openings"]
+    assert measured["sticky_locations"]["opening_indices"] == [[0], [1]]
     assert a["end_pair"] == ["A", "C"] and b["end_pair"] == ["C", "A"]
     assert a["operator_on_O5"] == "x+1,y,z" and b["operator_on_O5"] == "x-1,y,z"
     assert a["points"]["O5"]["xyz_A"][0] - b["points"]["O5"]["xyz_A"][0] > 350

@@ -39,7 +39,8 @@ th{color:#38544b}.compact{font-size:.85rem}.warn{background:#f5e9db;border-left:
 <h2>Centre opening</h2><p id="cut-readout"></p>
 <h2>Sticky ends</h2><p id="sticky-readout" class="fine"></p></aside></section>
 <section id="opening-section" class="evidence" hidden><h2>Density across a nick</h2>
-<div class="choose"><label for="opening">Physical opening</label><select id="opening"></select></div>
+<div class="choose"><label for="opening">Named opening</label><select id="opening"></select></div>
+<p id="sticky-location-count" class="fine" hidden></p>
 <div class="grid"><div><svg id="probe-plot" role="img" aria-label="Signed difference density at the oxygen ends and midpoint with two-angstrom lateral controls" viewBox="0 0 460 195"></svg>
 <div class="fine">The horizontal axis follows O3′→O5′. Red indicates negative difference density and green indicates positive density. The probes use the supplied input map.</div></div>
 <aside class="panel"><h2 id="opening-size"></h2><p id="opening-ends"></p><p id="opening-controls" class="fine"></p></aside></div></section>
@@ -135,7 +136,12 @@ function showCase(){
   }else setText("cut-readout","No assigned centre seam.");
   el("opening-section").hidden=!c.openings.length;
   el("opening").replaceChildren();
-  c.openings.forEach((o,i)=>option(el("opening"),o.label+" · "+o.up+" → "+o.down+" · "+o.op,i));
+  const loc=c.stickyLocations;
+  el("sticky-location-count").hidden=!loc.named_opening_count;
+  setText("sticky-location-count",loc.named_opening_count+" named sticky openings at "+loc.location_count+
+    " directed locations in this model frame. Coincident locations agree within 0.000001 Å at each oxygen.");
+  c.openings.forEach((o,i)=>option(el("opening"),o.label+(o.location?" · location "+o.location:"")+
+    " · "+o.up+" → "+o.down+" · "+o.op,i));
   if(c.openings.length)drawOpening();
   const g=c.sticky;
   setText("sticky-readout",g.status?[title(g.status),g.end_count==null?"":g.end_count+" physical ends",
