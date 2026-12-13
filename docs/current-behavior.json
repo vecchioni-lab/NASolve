@@ -41,9 +41,15 @@
       "argv": ["python", "-m", "pip", "install", "-e", ".[topology]"],
       "effect": "Use the intended environment’s Python to install Gemmi and register the sticky-end inspector. Keep the recorded provider environment for historical checked runs."
     },
-    "entry_points": ["nasolve", "nasolve-topostitch-inspect", "nasolve-nick-register", "nasolve-nick-catcher", "nasolve-register-ledger", "nasolve-register-preview", "nasolve-register-seed"]
+    "entry_points": ["nasolve", "nasolve-topostitch-inspect", "nasolve-nick-register", "nasolve-nick-catcher", "nasolve-register-plan", "nasolve-register-ledger", "nasolve-register-preview", "nasolve-register-seed"]
   },
   "workflows": {
+    "drawn_register_plan": {
+      "mode": "preparation",
+      "argv": ["nasolve-register-plan", "LAYOUT.json", "ORDER.fa", "--centre", "G", "--reference-start", "G=1"],
+      "result": "Reports distinct fixed-track chemical states, 5′/3′ and crossover changes, explicit missing slots and possible rigid-pose symmetry operations before placement. Retains the unchanged parent.",
+      "guide": "docs/register-plan.md"
+    },
     "fixed_track_ledger": {
       "mode": "preparation",
       "availability": "Willow development branch",

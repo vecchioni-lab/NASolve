@@ -21,6 +21,8 @@ reproduces saved 899/3T18 constructions from explicit reviewed windows. Automati
 routing and ordinary publication remain separate; source-bound native recovery
 and matched diffraction controls are now recorded below.
 
+The [design register plan](register-plan.md) enumerates the possible strand
+assignments and centre cuts before a model or map is available.
 The [nick and register comparison](nick-register.md) follows each suspect
 phosphate through alternative ordered strand assignments in one local viewer.
 Its packet includes the signed map samples, fixed-track previews, junctions
