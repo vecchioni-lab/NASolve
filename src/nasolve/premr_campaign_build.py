@@ -17,10 +17,13 @@ from .premr_campaign_inputs import match_prior, stage_sibling
 
 def freeze_builder(source, case, request, timeout):
     """Preserve the original Coot parts, physical cut and axes before any placements."""
+    setup = verify_search(case / "duplexes")
+    if setup.get("bent_bodies"):
+        raise ValueError("The whole fallback builds from original parts and cannot reproduce the submitted bends.")
     parts = case / "parts"
     copy_parts(source, parts)
     proof = select_parts(parts, None)[2]
-    if proof != verify_search(case / "duplexes")["parts_source"]:
+    if proof != setup["parts_source"]:
         raise ValueError("The candidate Coot parts differ from the prepared search.")
     return {"build_on_fallback": {"parts_manifest_sha256": proof["manifest_sha256"], "axes": request["axes"],
             "starts": parse_starts(request.get("strand_starts", [])), "regularize": True,

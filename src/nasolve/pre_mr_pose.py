@@ -203,6 +203,9 @@ def measure_pose(packet, search, row):
         if parts:
             original = by_search[name]
             result.update(library_body=original["id"], axis=original["axis"], chain_ids=original["chain_ids"])
+            if original["id"] in search.get("bent_bodies", {}):
+                result["bend"] = {**search["bent_bodies"][original["id"]],
+                                  "source_model_sha256": original["model_sha256"]}
             for key in source:
                 chain, position, insertion, _, atom, _ = key
                 if not insertion and atom in ("P", "O3'"):
@@ -262,7 +265,7 @@ def read_written_poses(packet, number, *, rank=None, observed_mtz=None):
 def _pose_report(packet, search, run, number, row, result_ref, setup_ref):
     placement = measure_pose(packet, search, row)
     schema = search["schema"].replace("pre-mr-search/", "pre-mr-pose/")
-    if any("written_chain_ids" in body for body in placement["bodies"]):
+    if "bent_bodies" not in search and any("written_chain_ids" in body for body in placement["bodies"]):
         schema = "nasolve.pre-mr-pose/4"
     return {
         "schema": schema,
@@ -274,6 +277,7 @@ def _pose_report(packet, search, run, number, row, result_ref, setup_ref):
         "strand_lengths": search["strand_lengths"], "target_copies": search["target_copies"],
         **({"asu_repeat": search["asu_repeat"]} if "asu_repeat" in search else {}),
         **({"paired_core": search["paired_core"]} if "paired_core" in search else {}),
+        **({"bent_bodies": search["bent_bodies"]} if "bent_bodies" in search else {}),
         "target_nucleotides": search["target_nucleotides"], "work_mtz": search["work_mtz"],
         "observations": search["observations"], "work_selection": search.get("work_selection"),
         "phenix_version": run["phenix_version"], "phaser_version": run["phaser_version"],

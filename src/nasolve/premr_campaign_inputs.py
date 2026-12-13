@@ -90,6 +90,7 @@ def match_prior(target, source):
     left, right = same_experiment(target, source)
     if (left["bodies"] != right["bodies"] or left["parameters"] != right["parameters"]
             or left.get("parts_source") != right.get("parts_source")
+            or left.get("bent_bodies") != right.get("bent_bodies")
             or left.get("asu_repeat") != right.get("asu_repeat")
             or left.get("paired_core") != right.get("paired_core")):
         raise ValueError("The submitted models, body order, physical register, composition or Phaser parameters differ.")
@@ -170,6 +171,10 @@ def stage_sibling(case_root, source, *, keep_in_place=False):
         return {**evidence, "status": status,
                 "reason": f"The whole constructor reported {receipt['status']}. "
                           + (reason or f"Inspect {evidence['construction_directory']}/whole.json.")}
+    if left.get("bent_bodies"):
+        return {**evidence, "status": "CONSTRUCTION_REVIEW",
+                "reason": "This whole constructor uses the original arm coordinates. The primary search used "
+                          "registered bent arms."}
     if left["target_copies"] != 1 or receipt["parts_proof"] != left["parts_source"]:
         return {**evidence, "status": "CONSTRUCTION_REVIEW",
                 "reason": "The released geometry requires the same original parts, physical order and one target copy."}

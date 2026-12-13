@@ -568,6 +568,19 @@ nasolve premr inspect-bend-body --parts PARTS --bend BENT-ARM
 
 `model.pdb` retains the source atom order, chemical components, occupancies, B values, TER boundaries and phosphate inventory. A zero turn writes an exact copy. The portable `body-bend.json` stores the physical and model addresses, pairs, ends, cut crossover ports and the measured O3′–P distances on all within-body links before and after the bend. Reopening verifies the parts library, regenerates the proposed motion and compares both written files byte-for-byte.
 
+To search with that arm and its original partners, name the physical body and its complete bend directory during preparation. This example uses `FreeR_flag=0` as the test convention. Supply the labels and original flag convention from your collection.
+
+```sh
+nasolve premr prepare --parts PARTS --bent-body body_001 BENT-ARM --observed-mtz OBSERVED.mtz --amplitudes F SIGF --free-label FreeR_flag --test-flag-value 0 --out CURVED
+nasolve premr verify CURVED --observed-mtz OBSERVED.mtz
+nasolve premr run CURVED
+nasolve premr pose CURVED --run 1 --rank 1 --out CURVED-RANK-1.json
+```
+
+Repeat `--bent-body BODY_ID DIRECTORY` for each intentionally changed arm. The ID comes from the source library even if `--body` defines a different submission order. Each unnamed arm keeps its original PDB. Search packet version 5 carries the linear strand order, duplex layout, original model of each changed arm and its bend receipt. Verification reapplies the recorded motion and compares the submitted coordinates and physical correspondence byte for byte. The numbered pose measures O3′–P crossover distances between partners present in the written rank. A missing partner leaves that distance unmeasured.
+
+This option uses the complete selected arms and the declared target copy count. Paired-core searches and one-repeat ASU searches use their existing commands. A whole molecule built from the original straight arms is a separate shape control. Omit `--bent-body` to prepare a straight control in the ordinary search format.
+
 This proposal accepts canonical DNA arms with a uniquely assigned, continuous paired interval. The operator selects each inequivalent arm independently. A bend can stretch a link between successive rigid sections. Its inclusion in a search, packing after placement and any chemical repair require their own evidence. The physical-arm path uses the supplied canonical parts and reads no reflection data. The following slice and mutation-protection workflow remains available when the drawing supports a threefold register.
 
 #### Try a bend before searching
