@@ -1,0 +1,64 @@
+refinement {
+  main {
+    number_of_macro_cycles = 4
+    max_number_of_iterations = 25
+    target = "auto"
+    scattering_table = n_gaussian
+    nproc = 4
+    simulated_annealing = False
+    simulated_annealing_torsion = False
+    bulk_solvent_and_scale = True
+    real_space_refinement = local
+    apply_overall_isotropic_scale_to_adp = True
+    random_seed = 1
+    update_ss = off
+    place_ions = False
+  }
+  refine {
+    strategy = *individual_sites *individual_sites_real_space *group_adp *tls
+    sites.individual = all
+    adp {
+      group_adp_refinement_mode = one_adp_group_per_residue
+      group = all
+      tls = all
+    }
+  }
+  target_weights {
+    fix_wxc = 1
+    wc = 1
+    optimize_xyz_weight = False
+    force_optimize_weights = False
+    optimize_adp_weight = True
+    wxc_scale = 0.5
+    wxu_scale = 1.0
+  }
+  bulk_solvent_and_scale {
+    mode = fast
+    apply_back_trace = True
+    bulk_solvent = True
+    anisotropic_scaling = True
+    symmetry_constraints_on_b_cart = True
+  }
+  mask {
+    use_asu_masks = True
+    solvent_radius = 1.1
+    shrink_truncation_radius = 0.9
+    grid_step_factor = 4.0
+    n_radial_shells = 1
+  }
+  output {
+    write_final_geo_file = True
+    write_model_cif_file = True
+    write_reflection_cif_file = True
+    export_final_f_model = True
+  }
+  pdb_interpretation.sort_atoms = False
+}
+data_manager.fmodel.xray_data {
+  outliers_rejection = True
+  french_wilson_scale = True
+  twin_law = None
+  r_free_flags.required = True
+  r_free_flags.generate = False
+  force_anomalous_flag_to_be_equal_to = False
+}

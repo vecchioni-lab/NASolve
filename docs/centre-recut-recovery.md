@@ -10,6 +10,8 @@ nasolve-register-recover recut/construction.json \
   --phenix-python /path/to/phenix.python --out centre-recovery
 ```
 
+Generate both inputs directly from the constructor with `nasolve-register-refine restraints`. The [matched diffraction handoff](centre-recut-diffraction.md) gives the complete preparation and the optional four-cycle comparison.
+
 The input PHIL selects atoms in the written seed’s linear residue numbering. The force policy carries the original drawing-site `atom_identities` and `compiled_requests` produced by the NASolve explicit nucleic-acid force compiler. Each request gives full named atom membership with its target and weight. Add `--omit-pair CHAIN:POS CHAIN:POS` for each drawing-site pair whose terms were intentionally omitted from the PHIL. The program lists how many terms each declaration removes and checks every retained term inside Phenix. Presently the receiver supports harmonic distances, angles and two-plane parallelities. The packet carries its own model, design, oligo order, site register and fingerprints. Keep that folder intact. [Constructor input formats](fixed-track-ledger.md#construct-from-standard-inputs)
 
 ## What moves and what gets measured

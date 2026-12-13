@@ -21,6 +21,8 @@ The [standard-input constructor](fixed-track-ledger.md#construct-from-standard-i
 now reproduces the earlier 899 recut and cyclic seed from the original
 drawing and ordered material. The registered 3T18 SI construction also
 replays on its native NASolve layout with the declared repeated copies.
+The [matched diffraction comparison](centre-recut-diffraction.md) now generates the two physical numbering schemes’ DNA restraints from the construction and receives a verified recut for ordinary four-cycle refinement.
+
 The [centre-recut receiver](centre-recut-recovery.md) runs a bounded local
 geometry repair on a placed model and returns a checked writer or the observed
 reason for a hold.

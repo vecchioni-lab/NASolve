@@ -17,6 +17,9 @@ repository history.
   written Phaser rank and its directed crossover measurements, supports
   verified reuse of an equivalent numbered search, and can test one
   predeclared connected model after a placement or crossover failure.
+- Add `nasolve-register-refine` to generate the drawn DNA force policy in both
+  strand numberings and compare a written centre recut with its connected
+  parent through four native cycles on original merged intensities and flags.
 
 - Add `nasolve-register-doctor` to check a placed DNA triangle against its
   NAPrep drawing or NASolve layout and ordered strands. Nick/register
