@@ -43,6 +43,40 @@ def test_plain_model_comparison_is_offline_and_preserves_inputs_and_coordinates(
     assert out.read_text() == page
 
 
+def test_strand_display_uses_the_supplied_chain_and_state_specific_ends():
+    data = scene()
+    data['strand_display'] = {
+        'chains': {'Z': {'label': 'Centre', 'colour': '#F4CB55'}},
+        'atom_chains': ['Z', 'Z'],
+        'ends': {'native': [], 'full': [{'atom': 1, 'end': '5', 'site': 'Z9'}]},
+    }
+    page = density_inspection_html(data, **NOTES)
+    assert unpack(page)['strand_display'] == data['strand_display']
+    assert 'drawStrandEnds' in page and 'strand-legend' in page
+    assert 'strand_display' not in unpack(density_inspection_html(scene(), **NOTES))
+
+
+@pytest.mark.parametrize('change', [
+    lambda d: d.update(atom_chains=['Z']),
+    lambda d: d.update(atom_chains=['Z', 'A']),
+    lambda d: d['chains']['Z'].update(colour='url(bad)'),
+    lambda d: d['ends'].pop('full'),
+    lambda d: d['ends']['native'].append({'atom': 2, 'end': '5', 'site': 'Z9'}),
+    lambda d: d['ends']['native'].append({'atom': 0, 'end': '4', 'site': 'Z9'}),
+])
+def test_inconsistent_strand_assignments_are_refused_before_writing(tmp_path, change):
+    data = scene()
+    display = data['strand_display'] = {
+        'chains': {'Z': {'label': 'Centre', 'colour': '#F4CB55'}},
+        'atom_chains': ['Z', 'Z'], 'ends': {'native': [], 'full': []},
+    }
+    change(display)
+    target = tmp_path/'bad-strands.html'
+    with pytest.raises(ValueError, match='[Ss]trand'):
+        write_density_inspection(data, target, **NOTES)
+    assert not target.exists()
+
+
 def test_labels_and_notes_cannot_execute_html_or_replace_template_tokens():
     attack = '</script><script>alert(1)</script> __PACKED_SCENE__ &'
     data = scene(); data['atoms'][0]['label'] = attack

@@ -53,6 +53,35 @@ def _text(value, name, limit=8000):
     return value
 
 
+def _validate_strands(display, atom_count):
+    _require(isinstance(display, dict), 'Invalid strand display')
+    chains = display.get('chains')
+    _require(isinstance(chains, dict) and 0 < len(chains) <= atom_count, 'Invalid strand palette')
+    for key, entry in chains.items():
+        _text(key, 'Strand ID', 80)
+        _require(isinstance(entry, dict), 'Invalid strand entry')
+        _text(entry.get('label'), 'Strand label', 80)
+        colour = entry.get('colour')
+        _require(isinstance(colour, str) and re.fullmatch(r'#[0-9a-fA-F]{6}', colour),
+                 'Strand colour must be a six-digit hex colour')
+    ids = display.get('atom_chains')
+    _require(isinstance(ids, list) and len(ids) == atom_count and
+             all(isinstance(key, str) and key in chains for key in ids) and set(ids) == set(chains),
+             'Supply one known strand per atom and only the visible strands')
+    ends = display.get('ends')
+    _require(isinstance(ends, dict) and set(ends) == set(_STATES), 'Supply strand ends for both states')
+    for marks in ends.values():
+        _require(isinstance(marks, list) and len(marks) <= atom_count, 'Invalid strand ends')
+        seen = set()
+        for mark in marks:
+            _require(isinstance(mark, dict) and mark.get('end') in ('5', '3'), 'Invalid strand end')
+            index = mark.get('atom')
+            _require(type(index) is int and 0 <= index < atom_count and index not in seen,
+                     'Strand end must reference a unique display atom in its state')
+            _text(mark.get('site'), 'Strand end site', 80)
+            seen.add(index)
+
+
 def _display_scene(scene):
     """Copy JSON data and reject unsafe or incomplete display geometry."""
     try:
@@ -71,6 +100,8 @@ def _display_scene(scene):
     atoms = data.get('atoms')
     _require(isinstance(atoms, list) and 1 <= len(atoms) <= 500,
              'Display requires 1–500 atoms')
+    if 'strand_display' in data:
+        _validate_strands(data['strand_display'], len(atoms))
     identities = set()
     for atom in atoms:
         _require(isinstance(atom, dict), 'Invalid display atom')

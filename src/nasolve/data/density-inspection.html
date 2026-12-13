@@ -7,6 +7,12 @@
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,sans-serif}main{max-width:1280px;margin:auto;padding:24px 30px}h1{font-size:29px;letter-spacing:-.03em;margin:2px 0 4px;font-weight:550}p{margin:0}.eyebrow{color:var(--muted);font-size:12px;letter-spacing:.1em;text-transform:uppercase}.sub{color:var(--muted);font-size:14px}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px 25px;margin:22px 0 12px}.control{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.label{font-size:12px;color:var(--muted)}button,select{font:inherit;font-size:13px;color:var(--ink);background:#30373e;border:1px solid #4e5961;border-radius:6px;padding:7px 11px;cursor:pointer}button[aria-pressed=true]{background:#e0e6df;color:#27332e;border-color:#e0e6df}button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--blue);outline-offset:3px}.joined{display:flex;gap:5px}label{display:flex;align-items:center;gap:5px;font-size:13px}input[type=range]{width:112px;accent-color:#b8c9c1}input[type=checkbox]{accent-color:#acbfb3}.swatch{display:inline-block;width:18px;height:2px;background:currentColor}.layers{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:8px 0}.layers label{color:var(--muted)}.blue{color:var(--blue)}.red{color:var(--red)}.green{color:var(--green)}.stage{position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}canvas{display:block;width:100%;height:clamp(350px,65vh,640px);touch-action:none;cursor:grab}.overlay{position:absolute;top:16px;left:12px;color:var(--muted);font-size:12px;pointer-events:none}.help{position:absolute;bottom:12px;left:12px;color:var(--muted);font-size:12px;pointer-events:none}.reset{position:absolute;bottom:10px;right:12px}.readout{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:13px 0 20px}.selected{font-size:14px}.note{font-size:12px;color:var(--muted);max-width:900px}details{font-size:12px;color:var(--muted);margin-top:14px}summary{cursor:pointer}details p{margin:8px 0}#error{color:#f1b5b5;padding:15px;display:none}.scale{font-size:12px;font-variant-numeric:tabular-nums}#map-note{font-size:12px;color:var(--muted)}#cut-value{min-width:30px;font-variant-numeric:tabular-nums}footer{color:var(--muted);font-size:11px;margin-top:18px}@media(max-width:650px){main{padding:18px 14px}h1{font-size:25px}.controls{gap:12px}.control{gap:6px}canvas{height:430px}.layers{gap:10px}.help{max-width:220px}}
 body[data-theme=paper]{color-scheme:light;--paper:#f9f8f2;--ink:#293936;--muted:#61706d;--line:#d9ded5;--blue:#527f98;--red:#b76c71;--green:#638d72}
 body[data-theme=paper] button,body[data-theme=paper] select{background:#f3f3eb;color:var(--ink);border-color:#cdd5cb}body[data-theme=paper] button[aria-pressed=true]{background:#344640;color:#f7f8f2;border-color:#344640}body[data-theme=paper] input[type=range]{accent-color:#607f72}.themes{float:right;display:flex;gap:4px}.themes button{padding:5px 10px;font-size:12px}.view-options{margin:0;position:relative}.view-options>summary{font-size:12px}.view-options[open]{flex-basis:100%}.view-options .options{display:flex;flex-wrap:wrap;align-items:center;gap:20px;padding:10px 0 4px}.contour-control input{width:100px}#sigma-value{min-width:30px;font-variant-numeric:tabular-nums}
+/* Strand colours and true terminal atoms */
+.strand-legend{position:absolute;z-index:2;top:8px;left:8px;max-width:calc(100% - 16px);display:flex;align-items:center;flex-wrap:wrap;gap:3px 12px;padding:4px 8px;border:1px solid #74847b70;border-radius:5px;background:#182128ed;color:#f3f4ed;font:600 12px/1.4 system-ui,sans-serif;pointer-events:none}
+.strand-legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.strand-legend i{width:12px;height:5px;border-radius:2px}.strand-legend small{font:400 11px/1.4 system-ui,sans-serif;color:#cad3cf}
+.has-strands>.overlay{top:auto;bottom:34px}.strand-ends{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+.strand-ends text{font:650 12px system-ui,sans-serif;fill:#fff;stroke:#17252d;stroke-width:3.5px;stroke-linejoin:round;paint-order:stroke}
+/* End strand styles */
 </style></head><body data-theme="slate"><main>
 <div class="themes" aria-label="Background"><button id="paper" aria-pressed="false">Paper</button><button id="slate" aria-pressed="true">Slate</button></div>
 <div class="eyebrow">NASolve · model and density inspection</div><h1>__TITLE__</h1>
@@ -63,7 +69,102 @@ function triangle(out,a,b,c,colour,distances=[[0,0],[0,0],[0,0]]){const n=unit(c
 function buffer(data){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);return {buffer:b,count:data.length/11};}
 function sphere(out,p,r,colour){const at=(i,j)=>{const t=Math.PI*i/10,f=2*Math.PI*j/16;return [Math.sin(t)*Math.cos(f),Math.cos(t),Math.sin(t)*Math.sin(f)];};for(let i=0;i<10;i++)for(let j=0;j<16;j++){const q=[at(i,j),at(i+1,j),at(i+1,j+1),at(i,j+1)];for(const ids of [[0,1,2],[0,2,3]])for(const k of ids)vertex(out,add(p,mul(q[k],r)),q[k],colour);}}
 function cylinder(out,a,b,r,colour){const t=unit(sub(b,a)),u=unit(cross(t,Math.abs(t[0])<.8?[1,0,0]:[0,1,0])),v=cross(t,u);for(let i=0;i<10;i++){const n0=add(mul(u,Math.cos(i*Math.PI/5)),mul(v,Math.sin(i*Math.PI/5))),n1=add(mul(u,Math.cos((i+1)*Math.PI/5)),mul(v,Math.sin((i+1)*Math.PI/5)));const q=[add(a,mul(n0,r)),add(b,mul(n0,r)),add(b,mul(n1,r)),add(a,mul(n1,r))];for(const ids of [[0,1,2],[0,2,3]])for(const k of ids)vertex(out,q[k],k<2?n0:n1,colour);}}
-const models={};for(const theme of ['paper','slate']){models[theme]={};for(const name of ['native','full']){const out=[],light=theme==='paper';for(const b of D.bonds)cylinder(out,D.atoms[b.indices[0]][name],D.atoms[b.indices[1]][name],.075,light?[.40,.48,.47]:[.73,.78,.77]);for(const a of D.atoms)sphere(out,a[name],a.element==='P'?.23:.16,light?(a.element==='P'?[.79,.61,.35]:a.element==='O'?[.55,.48,.45]:[.45,.53,.51]):(a.element==='P'?[.91,.77,.51]:a.element==='O'?[.88,.82,.80]:[.84,.88,.86]));models[theme][name]=buffer(out);}}
+// Strand display uses caller-supplied identities and complete-model ends.
+const strands=D.strand_display;
+const atomColours=strands?.atom_chains.map(id=>strands.chains[id].colour.slice(1).match(/../g).map(x=>parseInt(x,16)/255));
+const models={};
+for(const theme of ['paper','slate']){
+  const paper=theme==='paper';
+  models[theme]={};
+  for(const name of ['native','full']){
+    const out=[];
+    for(const {indices:[i,j]} of D.bonds){
+      const a=D.atoms[i][name],b=D.atoms[j][name];
+      if(strands && strands.atom_chains[i]!==strands.atom_chains[j]){
+        const mid=mul(add(a,b),.5);
+        cylinder(out,a,mid,.075,atomColours[i]);
+        cylinder(out,mid,b,.075,atomColours[j]);
+      }else{
+        cylinder(out,a,b,.075,atomColours?.[i]??(paper?[.40,.48,.47]:[.73,.78,.77]));
+      }
+    }
+    D.atoms.forEach((atom,i)=>{
+      const p=atom.element==='P',o=atom.element==='O';
+      const neutral=paper?(p?[.79,.61,.35]:o?[.55,.48,.45]:[.45,.53,.51]):(p?[.91,.77,.51]:o?[.88,.82,.80]:[.84,.88,.86]);
+      sphere(out,atom[name],p ? .23 : .16,atomColours?.[i]??neutral);
+    });
+    models[theme][name]=buffer(out);
+  }
+}
+const endLayer=document.createElementNS('http://www.w3.org/2000/svg','svg');
+const strandKey=document.createElement('div');
+const endNote=document.createElement('small');
+let labelledState,terminalLabels=[];
+if(strands){
+  strandKey.className='strand-legend';
+  strandKey.setAttribute('aria-label','Strand colours');
+  for(const entry of Object.values(strands.chains)){
+    const item=document.createElement('span'),swatch=document.createElement('i');
+    swatch.style.background=entry.colour;
+    item.append(swatch,document.createTextNode(entry.label));
+    strandKey.append(item);
+  }
+  strandKey.append(endNote);
+  endLayer.classList.add('strand-ends');
+  endLayer.setAttribute('aria-label','5′ and 3′ ends at their modelled atoms');
+  const stage=canvas.closest('.stage');
+  stage.classList.add('has-strands');
+  stage.append(endLayer,strandKey);
+}
+function svgChild(parent,name,attributes){
+  const node=document.createElementNS('http://www.w3.org/2000/svg',name);
+  for(const [key,value] of Object.entries(attributes))node.setAttribute(key,value);
+  parent.append(node);return node;
+}
+function drawStrandEnds(){
+  if(!strands)return;
+  if(labelledState!==model){
+    labelledState=model;
+    endLayer.replaceChildren();
+    terminalLabels=strands.ends[model].map(mark=>{
+      const colour=strands.chains[strands.atom_chains[mark.atom]].colour;
+      const group=svgChild(endLayer,'g',{'data-atom':mark.atom,'data-end':mark.end});
+      const line=svgChild(group,'line',{stroke:colour,'stroke-width':1.5});
+      const tip=mark.end==='5' ? svgChild(group,'circle',{r:4.5}) : svgChild(group,'rect',{x:-4,y:-4,width:8,height:8});
+      tip.setAttribute('fill','none');tip.setAttribute('stroke',colour);tip.setAttribute('stroke-width','2');
+      const text=svgChild(group,'text',{});
+      text.textContent=mark.end+'′ '+mark.site;
+      return {mark,group,line,tip,text,length:text.getComputedTextLength()};
+    });
+    endNote.textContent=terminalLabels.length?'':'No labelled ends in this view';
+    endNote.hidden=Boolean(terminalLabels.length);
+  }
+  const occupied=[[strandKey.offsetLeft,strandKey.offsetTop,strandKey.offsetWidth,strandKey.offsetHeight]];
+  for(const {mark,group,line,tip,text,length} of terminalLabels){
+    const p=transform(D.atoms[mark.atom][model]);
+    const x=width*(1+p[0]*scale/aspect)/2,y=height*(1-p[1]*scale)/2;
+    if(x<0||x>width||y<0||y>height){group.style.display='none';continue;}
+    group.style.display='';
+    const sign=mark.end==='5'?1:-1;
+    let best,least=Infinity;
+    for(const [side,dy] of [[sign,-19],[-sign,20],[sign,23],[-sign,-24],[sign,-40],[-sign,40]]){
+      const left=Math.max(5,Math.min(width-length-5,side>0?x+13:x-13-length));
+      const top=Math.max(4,Math.min(height-19,y+dy-11));
+      const score=occupied.reduce((sum,[ox,oy,ow,oh])=>sum+
+        Math.max(0,Math.min(left+length+3,ox+ow)-Math.max(left-3,ox))*
+        Math.max(0,Math.min(top+16,oy+oh)-Math.max(top-2,oy)),0);
+      if(score<least){best=[left,top];least=score;}
+      if(score===0)break;
+    }
+    const [left,top]=best;
+    occupied.push([left,top,length,16]);
+    tip.setAttribute('transform','translate('+x+' '+y+')');
+    line.setAttribute('x1',x);line.setAttribute('y1',y);
+    line.setAttribute('x2',Math.max(left,Math.min(left+length,x)));line.setAttribute('y2',top+7);
+    text.setAttribute('x',left);text.setAttribute('y',top+12);
+  }
+}
+// End strand display
 const colour=layer=>layer.type==='2mFo-DFc'?[.46,.66,.79]:layer.level<0?[.84,.54,.56]:[.53,.75,.61];
 function makeLayer(layer){const v=[];for(let i=0;i<layer.vertices.length;i+=3)v.push(layer.vertices.slice(i,i+3));const distances=v.map(p=>['native','full'].map(name=>{let best=Infinity;for(const a of D.atoms)best=Math.min(best,Math.hypot(...sub(p,a[name])));return best;}));const faces=[],edges=new Map(),fill=[],bands=[],co=colour(layer);
  for(let i=0;i<layer.triangles.length;i+=3){const ids=layer.triangles.slice(i,i+3),q=ids.map(j=>v[j]),normal=unit(cross(sub(q[1],q[0]),sub(q[2],q[0]))),face=faces.length;faces.push(normal);triangle(fill,...q,co,ids.map(j=>distances[j]));
@@ -83,6 +184,7 @@ function draw(){rotation=matrix();scale=Math.min(1.8/(D.extent[0]/aspect),1.8/D.
  gl.depthMask(false);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);const cut=Number($('cut').value),clip=cut===0?1000:radius*(1-2*cut/100);const view=[rotation[2],rotation[5],rotation[8]];
  for(const l of activeLayers()){if(!visible(l.source))continue;const signed=l.source.type==='mFo-DFc'?1:0;if($('style').value==='shell')drawBuffer(l.fill,gl.TRIANGLES,.045,0,clip,signed);drawBuffer(l.bands,gl.LINES,$('style').value==='shell'?.18:.36,0,clip,signed);const signs=l.faces.map(n=>dot(n,view)>0),lines=[];for(const e of l.edges)if(e.faces.length===1||signs[e.faces[0]]!==signs[e.faces[1]]){vertex(lines,l.vertices[e.a],[0,0,0],l.colour,l.distances[e.a]);vertex(lines,l.vertices[e.b],[0,0,0],l.colour,l.distances[e.b]);}gl.bindBuffer(gl.ARRAY_BUFFER,l.silhouette.buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(lines),gl.DYNAMIC_DRAW);l.silhouette.count=lines.length/11;drawBuffer(l.silhouette,gl.LINES,.67,0,clip,signed);}
  gl.depthMask(true);const a=D.atoms[selected];$('scope').textContent=D.display_labels[model]+' · '+(D.layers[map].length?(cut?`front density clipped ${cut}%`:'full local density envelope'):'coordinates only');$('cut-value').textContent=cut+'%';const sample=D.atom_samples[map]?.['mFo-DFc']?.[selected];$('selected').textContent=a.label+' · movement '+a.movement_A.toFixed(3)+' Å'+(model===map&&Number.isFinite(sample)?' · supplied mFo−DFc sample '+sample.toFixed(2)+'σ':' · no sample for this model/map selection');$('scale').textContent='1 Å = '+(scale*height/2).toFixed(0)+' screen px';const hasMap=D.layers[map].length>0;$('map-note').textContent=hasMap?'Map held fixed: '+D.display_map_labels[map]+'. Correspondence is described below.':'No saved density for this map selection';for(const id of ['sigma','contour-map','ordinary','negative','positive'])$(id).disabled=!hasMap;
+ drawStrandEnds();
  const sigma=Number($('sigma').value);$('sigma-value').textContent=sigma.toFixed(1)+'σ';$('ordinary-label').textContent='2mFo−DFc +'+contourLevels.ordinary.toFixed(1)+'σ';$('negative-label').textContent='mFo−DFc −'+contourLevels.difference.toFixed(1)+'σ';$('positive-label').textContent='mFo−DFc +'+contourLevels.difference.toFixed(1)+'σ';$('contrast-value').textContent=Number($('contrast').value).toFixed(1)+'×';const error=gl.getError();if(error!==gl.NO_ERROR)throw Error('WebGL rendering error '+error);
 }
 function resize(){const r=canvas.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);width=r.width;height=r.height;aspect=width/height;canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);draw();}

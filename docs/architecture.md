@@ -2093,6 +2093,17 @@ Declared extents are at most 80 Å per axis and must enclose the geometry, with 
 not a crystallographic frame tolerance. The actual 1.1 Å band-plane loop is
 preflighted and capped at one million total iterations across all saved meshes.
 
+For a strand-coloured view, the caller can supply the optional scene field
+`strand_display`. Its `chains` table maps each visible strand ID to a
+`label` and six-digit hex `colour`. The `atom_chains` array gives the ID at
+each atom index. At a covalent bond between different IDs each half takes
+its own atom's colour. The legend uses the same palette in both model states
+and both backgrounds. The `ends.native` and `ends.full` lists contain
+`{atom, end, site}` records. The end is `"5"` or `"3"`. Supply only observed
+terminal atoms from the full model and its declared connectivity. An empty
+list gives an unmarked local view. Each label follows the supplied atom as
+the camera turns. Scenes without this field retain the element-based display.
+
 Source/frame notes are escaped plain text from the calling workflow. The renderer
 does not authenticate them, resolve references, infer chemical connectivity or
 label a model/map pair scientifically matched just because their UI slots agree.

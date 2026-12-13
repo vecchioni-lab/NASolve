@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- The offline density viewer can colour atoms and bonds by strand and label
+  the 5′ and 3′ ends at their supplied atoms during rotation. Each model state
+  can identify its own termini when comparing alternative nicks.
+
 - Add optional direct Fourier sampling at occupied P atoms to
   `nasolve-nick-catcher` and `nasolve-nick-register`. Choosing
   `--p-sampling fourier` reports the grid and direct readings together and
