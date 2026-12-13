@@ -134,14 +134,21 @@ def add_pre_mr_parser(subparsers):
     bend.add_argument("--slice", type=Path, required=True, help="original intact duplex slice")
     bend.add_argument("--parts", type=Path, required=True, help="source drawing parts used to construct the slice")
     bend.add_argument("--mutation-card", type=Path, help="physical card supplied to the original slice")
-    bend.add_argument("--turn", type=float, required=True, help="signed total rotation in degrees across the duplex")
-    bend.add_argument("--azimuth", type=float, required=True,
-                      help="bend-axis azimuth from the held pair's projected side A to side B direction")
-    bend.add_argument("--max-shift", type=float, required=True, help="maximum movement of any atom in angstroms")
-    bend.add_argument("--window", type=int, nargs=2, action="append", metavar=("FIRST", "LAST"), default=[],
-                      help="paired drawing slots over which to apply a share of the turn (default entire duplex)")
-    bend.add_argument("--anchor-slot", type=int, help="paired drawing slot to hold (default middle pair)")
-    bend.add_argument("--out", type=Path, required=True, help="new slice folder with proposed coordinates and physical register")
+    physical_bend = actions.add_parser("bend-body", help="bend one entire physical arm from a checked parts library")
+    physical_bend.add_argument("--parts", required=True, type=Path, help="original physical duplex library")
+    physical_bend.add_argument("--body", required=True, help="one explicit physical body ID from parts.json")
+    for choice in (bend, physical_bend):
+        choice.add_argument("--turn", type=float, required=True, help="signed total rotation in degrees across the duplex")
+        choice.add_argument("--azimuth", type=float, required=True,
+                          help="bend-axis azimuth from the held pair's projected side A to side B direction")
+        choice.add_argument("--max-shift", type=float, required=True, help="maximum movement of any atom in angstroms")
+        choice.add_argument("--window", type=int, nargs=2, action="append", metavar=("FIRST", "LAST"), default=[],
+                          help="paired drawing slots over which to apply a share of the turn (default entire duplex)")
+        choice.add_argument("--anchor-slot", type=int, help="paired drawing slot to hold (default middle pair)")
+        choice.add_argument("--out", type=Path, required=True, help="new slice folder with proposed coordinates and physical register")
+    reopen_bend = actions.add_parser("inspect-bend-body", help="replay a physical-arm bend from its registered inputs")
+    reopen_bend.add_argument("--parts", required=True, type=Path)
+    reopen_bend.add_argument("--bend", required=True, type=Path, help="directory containing body-bend.json and model.pdb")
     phase = actions.add_parser("placed-phases", help="phase the measured working amplitudes with a model already in the crystal")
     phase.add_argument("--asu-model", required=True, type=Path, help="one placed asymmetric unit in PDB or coordinate mmCIF with its crystal frame")
     phase.add_argument("--observed-mtz", required=True, type=Path, help="merged mean X-ray amplitudes with original Free R flags")
@@ -685,12 +692,21 @@ def pre_mr_command(args) -> int:
             print(f"Rebuilt {len(result['base_substitutions'])} bases and measured {result['physical_links']} "
                   f"physical strand links. {args.out / 'model.pdb'}")
             return 0
-        if args.pre_mr_action == "bend":
-            from .pre_mr_bend import bend_slice
-            bend_slice(args.slice, args.parts, args.out, mutation_card=args.mutation_card,
-                       turn_degrees=args.turn, azimuth_degrees=args.azimuth, max_shift_A=args.max_shift,
-                       windows=args.window, anchor_slot=args.anchor_slot)
+        if args.pre_mr_action in ("bend", "bend-body"):
+            motion = dict(turn_degrees=args.turn, azimuth_degrees=args.azimuth, max_shift_A=args.max_shift,
+                          windows=args.window, anchor_slot=args.anchor_slot)
+            if args.pre_mr_action == "bend":
+                from .pre_mr_bend import bend_slice
+                bend_slice(args.slice, args.parts, args.out, mutation_card=args.mutation_card, **motion)
+            else:
+                from .pre_mr_physical_arm import build_physical_bend
+                build_physical_bend(args.parts, args.body, args.out, **motion)
             print(f"Prepared a duplex search body with a {args.turn:g}° turn. {args.out / 'model.pdb'}")
+            return 0
+        if args.pre_mr_action == "inspect-bend-body":
+            from .pre_mr_physical_arm import inspect_physical_bend
+            report = inspect_physical_bend(args.parts, args.bend)
+            print(f"Reproduced {report['heavy_atoms']} physical duplex atoms at {args.bend}")
             return 0
         if args.pre_mr_action == "search-shape":
             from .pre_mr_search_shape import export_search_shape

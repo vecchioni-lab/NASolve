@@ -538,6 +538,19 @@ nasolve premr search-shape DATASET/AutoMR/run_NNN --checkpoint manual-002 --out 
 
 The command writes `model.pdb` and `shape.json`. It verifies the original input, written Phaser rank, checkpoint and reflection selection, matches atoms by identity, and applies the inverse of the recorded proper rotation and translation. The output uses the original atom order, B factors, occupancies, and scattering records. Reapplying the transform to the written coordinates must reproduce the checkpoint within PDB rounding. Give this body to `premr prepare --model SECOND_BODY/model.pdb` with the original composition and data and inspect every returned placement. For a model whose orientation and position are already supported, keep its coordinates to calculate phases or enter refinement directly. A repeat search asks whether the shape can recover that placement independently of the starting transform.
 
+#### Bend one physical drawing arm
+
+In an asymmetric triangle, each search arm can have a different sequence, centre-strand interval, end chemistry or length. Choose its explicit body ID in the checked `parts.json`. The target strands and reviewed pair runs assign each residue on that arm to its duplex side and axial slot. The command carries every atom on both sides of a paired slot in one rigid section. Terminal overhangs travel with their adjacent paired section. The middle pair is held by default. For each step the original displacement between sugar midpoints turns by the mean rotation of its neighbours. The turn, azimuth, optional windows and movement limit follow the same conventions as the intact-slice bend below.
+
+```bash
+nasolve premr bend-body --parts PARTS --body body_001 --turn 35 --azimuth 270 --max-shift 20 --out BENT-ARM
+nasolve premr inspect-bend-body --parts PARTS --bend BENT-ARM
+```
+
+`model.pdb` retains the source atom order, chemical components, occupancies, B values, TER boundaries and phosphate inventory. A zero turn writes an exact copy. The portable `body-bend.json` stores the physical and model addresses, pairs, ends, cut crossover ports and the measured O3′–P distances on all within-body links before and after the bend. Reopening verifies the parts library, regenerates the proposed motion and compares both written files byte-for-byte.
+
+This proposal accepts canonical DNA arms with a uniquely assigned, continuous paired interval. The operator selects each inequivalent arm independently. A bend can stretch a link between successive rigid sections. Its inclusion in a search, packing after placement and any chemical repair require their own evidence. The physical-arm path uses the supplied canonical parts and reads no reflection data. The following slice and mutation-protection workflow remains available when the drawing supports a threefold register.
+
 #### Try a bend before searching
 
 Start with a reviewed, intact duplex slice from a drawing. Keep the straight body as the control. Specify a total turn, its azimuth around the source helix, and the maximum allowed atom movement in Å. With no windows the change in angle is shared equally between consecutive paired slots. Repeating `--window FIRST LAST` divides the turn equally among those intervals and then among their steps. The endpoints are inclusive drawing slots. Adjacent windows can meet at a pair. The middle pair is held by default and `--anchor-slot` can name another paired slot.
