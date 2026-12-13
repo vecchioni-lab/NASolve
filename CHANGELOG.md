@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- Add `nasolve-register-construct` to build a resequenced coordinate seed
+  from an assembled DNA triangle, a NAPrep drawing or NASolve duplex layout,
+  and ordered oligos. It checks source chain assignments and both centre cuts.
+
 - The offline density viewer can colour atoms and bonds by strand and label
   the 5′ and 3′ ends at their supplied atoms during rotation. Each model state
   can identify its own termini when comparing alternative nicks.

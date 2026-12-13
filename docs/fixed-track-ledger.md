@@ -1,5 +1,77 @@
 # Put a reviewed triangle drawing on an assembled model
 
+## Construct from standard inputs
+
+Given an assembled seven-strand canonical DNA model with seven 5′ hydroxyls,
+`nasolve-register-construct` builds one declared cyclic assignment. Supply
+the physical target oligos as chain-labelled FASTA or `CHAIN = SEQUENCE`
+and install the NASolve topology extra. The NAPrep pair register supplies
+the drawn pairings. Give the directed duplex axes in cyclic order.
+
+```bash
+nasolve-register-construct placed.cif pair-register.json ordered.txt \
+  --axes B D F --rod-shift 0 --out ordered-recut
+```
+
+The command also reads the two standard NASolve layouts. A reviewed
+`nasolve.duplex-layout/2` carries its original `drawing.json` and its
+fingerprinted `target.txt` in the same folder. A physical
+`nasolve.duplex-layout/1` numbers each strand from the 5′ end of the exact
+sequence file named by its fingerprint. Declare the centre strand for
+this format. If the proposed order differs, supply that original file
+with `--layout-order`.
+
+```bash
+nasolve-register-construct placed.pdb layout.json new-order.fa \
+  --layout-order layout-order.fa --centre G --rod-shift 1 --out cyclic-recut
+```
+
+**Choosing a cut.** The program reads each observed strand in 5′→3′
+coordinate-file order, preserving author IDs, numbering and insertion
+codes. It finds the one-to-one assignments compatible with all seven
+sequences, allowing a cyclic change of start only on the declared centre.
+Outer sequences retain their direction. If sequences occur several
+times, specify known copies with `--chain DRAWING=AUTHOR`. The message
+lists the compatible author chains. Repeating centre sequences can match
+multiple 5′ positions. Select the intended representative with
+`--source-strand-start G=POSITION` and `--strand-start G=POSITION`.
+The packet records the other sequence-compatible positions. The original
+drawing's reviewed issue codes use the existing `--accept-issue CODE`
+convention. `--model-number N` selects a model in a coordinate ensemble.
+
+**Following the atoms.** Directly paired positions and their tethered
+overhangs define the two tracks of each duplex. The constructor first
+replays zero shift in the observed model order. It checks the base and
+5′ inventory at every site, the source directed joins and its centre
+seam. It then calls the [same seed writer](fixed-track-register.md#construct-the-coordinate-seed)
+that accepts a hand-reviewed ledger. Shift zero keeps the arms in their
+source assignment. Shifts one and two move the target assignment onto
+the corresponding cyclic tracks. The original C1′ coordinates, the
+target order and the written phosphate transfers are checked. Each new
+bridge still needs inspection of its carbon–oxygen attachments and local
+geometry. Raw disconnected MR fragments need an upstream assembly and
+physical track assignment. Signs in difference density and refinement
+statistics are independent evidence for choosing among constructed seeds.
+
+**Reopening the result.** `construction.json` lists the source and target
+centre starts, author-chain correspondence and relative paths and SHA-256
+fingerprints. `model-order.fa` records the residues observed in the
+coordinate model. The independently supplied oligo order lives under
+`inputs/target/`. `ledger.json` and `identity-preview.json` expose the
+registered sites and source geometry. `seed/seed.json` records the
+source atoms and measured new joins alongside the written model.
+Keep the entire output folder together when moving a case.
+
+The 899 asymmetric control reproduced the prior 126-site ledger and both
+the unshifted centre recut and a 72-base cyclic reassignment byte for
+byte. The separate 3T18 SI-constructed model reproduced 186 sites and
+179 joins from its physical NASolve layout. The repeated outer sequences
+and three compatible centre starts required their registered assignments.
+These are construction checks on specified inputs. Selecting an
+experimental register requires independent evidence.
+
+## Build the ledger alone
+
 Use the physical strand order and the original drawing to assign every nucleotide to a duplex, face and slot. Supply the seven author chains explicitly. This is the step between a reviewed NAPrep layout and a fixed-track recut preview.
 
 ```bash

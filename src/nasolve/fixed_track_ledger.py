@@ -34,35 +34,35 @@ def _write_json(path, content):
     path.write_text(json.dumps(content, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
 
 
-def _make_ledger(model, layout, target, mapping, model_number):
+def _author_inventory(model, model_number):
     try:
         import gemmi
     except ImportError as exc:
         raise RuntimeError("Install NASolve[topology] to import a fixed-track ledger") from exc
 
-    card = json.loads(layout.read_bytes(), object_pairs_hook=_unique_object)
-    if not isinstance(card, dict) or card.get("schema") != LAYOUT_SCHEMA:
-        raise ValueError(f"A reviewed {LAYOUT_SCHEMA} with its original drawing and physical target is required")
-    drawing = json.loads(attached_drawing(layout, card), object_pairs_hook=_unique_object)
-    physical_sequences, plans = _layout(target, layout, card)
-    starts = card["drawing"]["starts"]
-    if len(physical_sequences) != 7 or len(plans) != 3 or len(starts) != 1:
-        raise ValueError("Expected seven physical strands, three directed duplex axes and one closed drawing strand")
-    if set(mapping) != set(physical_sequences):
-        raise ValueError("Give one explicit author-chain assignment for each of the seven named drawing strands")
-    if any(not isinstance(author, str) or not author.strip() for author in mapping.values()):
-        raise ValueError("Give a nonempty author chain for each drawing strand")
-    if len(set(mapping.values())) != 7:
-        raise ValueError("Each drawing strand requires a distinct author chain")
-    centre, = starts
-    drawn = {row["chain"]: row["sequence"] for row in drawing["strands"]}
-    paths = _drawing_paths(drawn, centre, starts[centre])
     _, selected = _read_model(model, model_number, gemmi)
     by_chain = defaultdict(list)
     # Preserve the observed 5′→3′ file order, including insertion codes and numbering gaps.
     residues = _model_residues(selected, gemmi)
     for author_site in residues:
         by_chain[author_site[0]].append(author_site)
+    return residues, by_chain
+
+
+def _drawing_tracks(plans, paths):
+    return {paths[site["strand"]][site["position"] - 1]: [plan["axis"], site["side"], site["slot"]]
+            for plan in plans for site in plan["sites"]}
+
+
+def _bind_ledger(model, axes, centre, source_start, drawn, tracks, mapping, inventory):
+    if set(mapping) != set(drawn):
+        raise ValueError("Give one explicit author-chain assignment for each of the seven named drawing strands")
+    if any(not isinstance(author, str) or not author.strip() for author in mapping.values()):
+        raise ValueError("Give a nonempty author chain for each drawing strand")
+    if len(set(mapping.values())) != 7:
+        raise ValueError("Each drawing strand requires a distinct author chain")
+    paths = _drawing_paths(drawn, centre, source_start)
+    residues, by_chain = inventory
     if set(by_chain) != set(mapping.values()):
         raise ValueError("Author-chain assignments must cover every nucleotide chain in the selected model")
     for chain, author in mapping.items():
@@ -72,16 +72,31 @@ def _make_ledger(model, layout, target, mapping, model_number):
         if any(_name(atom) in {"P", "OP1", "OP2", "OP3"} for atom in first_residue):
             raise ValueError(f"First author site on {author} carries phosphate atoms; this layout requires 5′ OH")
 
-    track = {(site["strand"], site["position"]): [plan["axis"], site["side"], site["slot"]]
-             for plan in plans for site in plan["sites"]}
     sites = []
     for chain, path in sorted(paths.items()):
         for position, drawing_site in enumerate(path, 1):
-            sites.append({"drawing": list(drawing_site), "track": track[chain, position],
+            sites.append({"drawing": list(drawing_site), "track": tracks[drawing_site],
                           "model": list(by_chain[mapping[chain]][position - 1])})
     return {"schema": "nasolve.fixed-track-ledger/1", "model_sha256": file_sha256(model),
-            "rods": card["axes"], "centre": centre, "source_centre_start": starts[centre],
-            "drawing_sequences": drawn, "five_prime": dict.fromkeys(drawn, "OH"), "sites": sites}, card
+            "rods": axes, "centre": centre, "source_centre_start": source_start,
+            "drawing_sequences": drawn, "five_prime": dict.fromkeys(drawn, "OH"), "sites": sites}
+
+
+def _make_ledger(model, layout, target, mapping, model_number):
+    card = json.loads(layout.read_bytes(), object_pairs_hook=_unique_object)
+    if not isinstance(card, dict) or card.get("schema") != LAYOUT_SCHEMA:
+        raise ValueError(f"A reviewed {LAYOUT_SCHEMA} with its original drawing and physical target is required")
+    drawing = json.loads(attached_drawing(layout, card), object_pairs_hook=_unique_object)
+    physical_sequences, plans = _layout(target, layout, card)
+    starts = card["drawing"]["starts"]
+    if len(physical_sequences) != 7 or len(plans) != 3 or len(starts) != 1:
+        raise ValueError("Expected seven physical strands, three directed duplex axes and one closed drawing strand")
+    centre, = starts
+    drawn = {row["chain"]: row["sequence"] for row in drawing["strands"]}
+    paths = _drawing_paths(drawn, centre, starts[centre])
+    ledger = _bind_ledger(model, card["axes"], centre, starts[centre], drawn, _drawing_tracks(plans, paths),
+                          mapping, _author_inventory(model, model_number))
+    return ledger, card
 
 
 def _verify_identity(ledger, preview):

@@ -16,6 +16,12 @@ the old and proposed directed joins in the supplied frame. The optional
 [seed writer](fixed-track-register.md#construct-the-coordinate-seed) materializes a cyclic
 assignment from canonical DNA, preserving C1′ and tracing the sources of all changed atoms.
 
+The [standard-input constructor](fixed-track-ledger.md#construct-from-standard-inputs)
+replays the source 5′ order and the slot assignment before invoking this
+writer. Its `nasolve.drawn-register-construction/1` packet carries the
+original inputs, author correspondence, source and target cut choices,
+verified identity preview and seed.
+
 The additive [prepared-source review](prepared-source-review.md) binds an
 explicit external canonical DNA model, measured original and effective
 reflections, ordered PHIL and image-pair intent in its own schema-1 bundle.

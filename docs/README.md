@@ -32,6 +32,9 @@ difference map across all modeled nucleotide phosphorus sites. The
 5′ cut and duplex assignment against the ordered strands and author coordinates.
 Its [coordinate seed](fixed-track-register.md#construct-the-coordinate-seed) carries measured
 bases and phosphate bridges onto the proposed cyclic assignment.
+The [standard-input constructor](fixed-track-ledger.md#construct-from-standard-inputs)
+accepts an assembled model, the original NAPrep drawing or a NASolve layout,
+and the target oligo order.
 
 **Unified CLI release:** [PR #33](https://github.com/vecchioni-lab/NASolve/pull/33)
 joins the qualified compact worker, [paired-input authoring](topostitch-paired-inputs.md)

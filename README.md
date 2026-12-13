@@ -1418,6 +1418,17 @@ offline viewer. Install the existing `topology` extra and use the model,
 its map, and its registered drawing slots. For a reviewed NAPrep layout with
 seven 5′ OH groups, [make the ledger from known author chains](docs/fixed-track-ledger.md).
 
+To construct one specified recut directly from an assembled model, the
+original drawing and the target order, run
+
+```bash
+nasolve-register-construct model.cif pair-register.json ordered.fa --axes B D F --rod-shift 0 --out recut
+```
+
+The command writes the registered drawing and a complete B40 coordinate
+seed for geometry review. It also accepts NASolve duplex layouts.
+[Inputs, symmetry choices and outputs](docs/fixed-track-ledger.md#construct-from-standard-inputs).
+
 ```bash
 nasolve-nick-register model.pdb refined.mtz slots.json --amplitude FOFCWT --phase PHFOFCWT --hypothesis 1 order-1.fa --hypothesis 10 order-10.fa --out nick-review
 ```

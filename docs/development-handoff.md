@@ -10,6 +10,11 @@ cuts and fixed duplex assignments in one local, rotatable packet. Each
 candidate preserves the source-to-target residue correspondence through its
 geometry and sticky-end inspection.
 
+The [standard-input constructor](fixed-track-ledger.md#construct-from-standard-inputs)
+now reproduces the earlier 899 recut and cyclic seed from the original
+drawing and ordered material. The registered 3T18 SI construction also
+replays on its native NASolve layout with the declared repeated copies.
+
 Willow's [phosphate nick catcher](nick-catcher.md) ranks modeled phosphates
 in a signed difference map and reports nearby sugar and positive-lobe evidence.
 The [fixed-track preview](fixed-track-register.md) follows these candidates
