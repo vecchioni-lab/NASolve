@@ -16,6 +16,7 @@ button,select{cursor:pointer}select{max-width:100%}:focus-visible{outline:3px so
 .layers{border-top:1px solid #596b6a;padding:.68rem .85rem}.layers label{cursor:pointer}.layers input{accent-color:#e8b25f}
 .key::before{content:"";display:inline-block;width:.88rem;height:.19rem;vertical-align:.24rem;margin-right:.3rem;background:var(--swatch)}
 .panel{padding:.9rem 1rem .8rem;border-left:3px solid #719786;background:#efefe5}.panel h2{font-size:1.35rem}
+#probe-plot{width:100%;height:auto;max-height:270px;display:block;background:#f1f1e9;border-radius:4px}
 #site-detail,#group-description{min-height:3em}.fine,small{color:#496158;font-size:.88rem}.mark{color:#843a31;font-weight:600}
 .evidence{border-top:1px solid #bfc9be;margin-top:1.25rem;padding-top:1.15rem}.records{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1rem}.links a{display:inline-block;margin:0 .9rem .35rem 0}
 table{border-collapse:collapse;width:100%;font-size:.92rem}td,th{border-bottom:1px solid #d8dcd0;text-align:left;padding:.34rem .4rem;vertical-align:top}
@@ -37,6 +38,11 @@ th{color:#38544b}.compact{font-size:.85rem}.warn{background:#f5e9db;border-left:
 <p id="site-detail" aria-live="polite"></p><p id="group-description" class="fine"></p>
 <h2>Centre opening</h2><p id="cut-readout"></p>
 <h2>Sticky ends</h2><p id="sticky-readout" class="fine"></p></aside></section>
+<section id="opening-section" class="evidence" hidden><h2>Density across a nick</h2>
+<div class="choose"><label for="opening">Physical opening</label><select id="opening"></select></div>
+<div class="grid"><div><svg id="probe-plot" role="img" aria-label="Signed difference density at the oxygen ends and midpoint with two-angstrom lateral controls" viewBox="0 0 460 195"></svg>
+<div class="fine">The horizontal axis follows O3′→O5′. Red indicates negative difference density and green indicates positive density. The probes use the supplied input map.</div></div>
+<aside class="panel"><h2 id="opening-size"></h2><p id="opening-ends"></p><p id="opening-controls" class="fine"></p></aside></div></section>
 <section class="evidence" aria-label="Assignment measurements"><h2>What the assignment changes</h2><p id="counts"></p><p id="reason" class="warn" hidden></p>
 <div id="links" class="links"></div>
 <div class="records"><div><h2>Directed crossovers</h2><table><thead><tr><th>Upstream → downstream</th><th>Route</th><th>O3′–O5′</th></tr></thead><tbody id="crossovers"></tbody></table><p class="fine">Distances use the input oxygen coordinates on each proposed connection. Click either sugar to examine its new sequence assignment.</p></div>
@@ -72,6 +78,37 @@ function describe(){
 function setSite(i){selected=i;describe();draw()}
 function addLink(parent,name,href){const e=document.createElement("a");e.textContent=name;e.href=href;parent.append(e)}
 function siteLink(cell,c,i){const b=document.createElement("button");b.type="button";b.className="compact";b.textContent=c.sites[i].author;b.onclick=()=>setSite(i);cell.append(b)}
+function drawOpening(){
+  const o=current()?.openings[Number(el("opening").value)];
+  if(!o)return;
+  const plot=el("probe-plot");plot.replaceChildren();
+  const svg=(tag,attrs,caption)=>{
+    const n=document.createElementNS("http://www.w3.org/2000/svg",tag);
+    Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));
+    if(caption!==undefined)n.textContent=caption;
+    plot.append(n);
+  };
+  const p=o.points, middle=230, base=99, units=Math.min(240/Math.max(o.length,1),26);
+  const left=middle-o.length*units/2,right=middle+o.length*units/2;
+  svg("line",{x1:left,y1:base,x2:right,y2:base,stroke:"#9caca4","stroke-width":2});
+  if(p.lateral_plus_2A)svg("line",{x1:middle,y1:base-2*units,x2:middle,y2:base+2*units,stroke:"#aab2a1","stroke-dasharray":"3 3"});
+  const textStyle={"font-family":"system-ui, sans-serif","font-size":13,fill:"#253c34"};
+  function probe(key,x,y,tx,ty,anchor,label){
+    const v=p[key];if(!v)return;
+    svg("circle",{cx:x,cy:y,r:5,fill:v.sigma<0?"#ae4a45":"#39745c",stroke:"#fff","stroke-width":1.2});
+    svg("text",{...textStyle,x:tx,y:ty,"text-anchor":anchor},label+" "+v.sigma.toFixed(2)+"σ");
+  }
+  probe("O3",left,base,left-10,base+4,"end","O3′");
+  probe("O5",right,base,right+10,base+4,"start","O5′");
+  probe("midpoint",middle,base,middle+9,base-10,"start","Mid");
+  probe("lateral_plus_2A",middle,base-2*units,middle,base-2*units-12,"middle","+2 Å");
+  probe("lateral_minus_2A",middle,base+2*units,middle,base+2*units+20,"middle","−2 Å");
+  setText("opening-size",o.length.toFixed(2)+" Å across the opening");
+  setText("opening-ends",o.up+" O3′ → "+o.down+" O5′. Crystal operation on the second flank: "+o.op+".");
+  setText("opening-controls","Upstream and downstream C1′: "+p.upstream_C1.sigma.toFixed(2)+"σ / "+
+    p.downstream_C1.sigma.toFixed(2)+"σ. "+(p.source_P?"The input P at the downstream sugar reads "+
+    p.source_P.sigma.toFixed(2)+"σ.":"The input has no occupied P at the downstream sugar."));
+}
 function showCase(){
   const c=current(), picker=el("site");
   picker.replaceChildren();el("links").replaceChildren();el("crossovers").replaceChildren();
@@ -96,6 +133,10 @@ function showCase(){
     setText("cut-readout",a.author+" O3′ → "+b.author+" O5′. The ordered 5′ site is "+
       b.target+" ("+b.end+").");
   }else setText("cut-readout","No assigned centre seam.");
+  el("opening-section").hidden=!c.openings.length;
+  el("opening").replaceChildren();
+  c.openings.forEach((o,i)=>option(el("opening"),o.label+" · "+o.up+" → "+o.down+" · "+o.op,i));
+  if(c.openings.length)drawOpening();
   const g=c.sticky;
   setText("sticky-readout",g.status?[title(g.status),g.end_count==null?"":g.end_count+" physical ends",
     g.candidate_count==null?"":g.candidate_count+" mate candidates",
@@ -174,6 +215,7 @@ function reset(){yaw=-.28;pitch=-.24;zoom=1;draw()}
 function zoomBy(v){zoom=Math.min(7,Math.max(.45,zoom*v));draw()}
 el("assignment").onchange=e=>{chosen=Number(e.target.value);showCase()};
 el("site").onchange=e=>setSite(Number(e.target.value));
+el("opening").onchange=drawOpening;
 el("reset").onclick=reset;
 ["show-flags","show-ends","show-removed"].forEach(id=>el(id).onchange=draw);
 canvas.onpointerdown=e=>{
