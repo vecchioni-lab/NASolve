@@ -55,6 +55,31 @@ each recipient keeps its original run. The ordinary report is read-only.
 Use `nasolve campaign run ROOT --no-private-donors` to pause it for that
 campaign. [Ordinary campaign decisions](campaign-execution.md)
 
+### Compare the duplexes before transferring a bend
+
+Read each helical strand from 5′ to 3′. Record its full length in nucleotides,
+the paired bases before, between and after the crossovers, and the terminal
+overhangs. Compare corresponding arms in the full molecule. A crystallographic
+threefold can generate three copies of one measured arm. In P1, report the
+three arms individually. Keep the molecular repeat, crystal setting and number
+of molecules in the asymmetric unit as separate observations. When comparing
+cell dimensions, express both cells in a common setting.
+
+| Design or structure | Helical strand length | Paired tracts along the helix |
+| --- | --- | --- |
+| 3T16, 3T17, 3T18 | 31 nt on each arm | 7/16/6, 6/17/6 and 5/18/6 respectively |
+| A2T7 in P1 (7U3O) | 21/21/21 nt | 6/7/6 on each arm |
+| 9ZYW in P1 | 20/21/22 nt | 5/7/6, 6/7/6 and 6/7/7 respectively |
+
+Each row includes a two-nucleotide 5′ overhang in the helical strand length.
+For example, the 31-mer in 3T17 contributes 29 internal pairs. Moving one
+pair across the crossover gives the 3T18 register while preserving the length.
+Compare the measured duplex curves over the same registered sites and with
+the same fitting window. If only a segment corresponds, use it as a partial
+shape hypothesis and build the remaining sites from the recipient drawing.
+The current Birch shortlist flags rethreading for review. Comparing arm sizes,
+crossover positions and bends is an operator step. [Measured donor examples](pre-mr-models.md#choosing-a-duplex-and-testing-a-bend)
+
 ## Choose an operation from the written evidence
 
 | Observation | Supported next step |

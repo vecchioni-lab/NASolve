@@ -8,6 +8,9 @@ repository history.
 
 ## [Unreleased]
 
+- Document how to compare a Birch donor's symmetry, helical strand lengths,
+  crossover positions and measured bend before transferring its shape.
+
 - Add a personal switch for campaign neighbour discovery.
   `nasolve configure private-donors off` pauses local donor lookup and
   contribution across campaigns. Existing configurations default to on.
