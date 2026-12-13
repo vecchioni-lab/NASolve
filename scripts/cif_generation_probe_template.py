@@ -44,7 +44,8 @@ def _runtime_members():
     members = {}
     with zipfile.ZipFile(io.BytesIO(payload)) as archive:
         infos = archive.infolist()
-        if len(infos) > 512 or sum(info.file_size for info in infos) > 32 * 1024 * 1024:
+        if (len(infos) != len(BUNDLE["runtime_files"])
+                or sum(info.file_size for info in infos) > 32 * 1024 * 1024):
             raise ValueError("Runtime archive exceeds bounds")
         for info in infos:
             name = info.filename

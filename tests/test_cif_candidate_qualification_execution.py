@@ -275,7 +275,12 @@ def test_native_failure_preserves_partial_evidence_without_success(case,monkeypa
             if failure=='interrupt':raise KeyboardInterrupt('operator interruption')
             # A real owned worker must be killed and its partial output retained.
             work=args[-1]/'native/000/partial';work.mkdir(parents=True)
-            k['_process_runner']([sys.executable,'-c',"import time;from pathlib import Path;Path('partial').write_text('keep');time.sleep(30)"],cwd=work,log_path=work/'native.log',environment=dict(os.environ),timeout_seconds=.2)
+            # Include interpreter startup under parallel test load in the fixture budget.
+            worker = "import time\nwith open('partial', 'w') as output: output.write('keep')\ntime.sleep(30)"
+            k['_process_runner'](
+                [sys.executable, '-I', '-S', '-c', worker], cwd=work,
+                log_path=work/'native.log', environment=dict(os.environ), timeout_seconds=2,
+            )
         monkeypatch.setattr(m,'inspect_native_bundle',run)
     error=KeyboardInterrupt if failure=='interrupt' else subprocess.TimeoutExpired if failure=='timeout' else OSError
     with pytest.raises(error):m.execute_candidate_qualification(*args)

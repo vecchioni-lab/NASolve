@@ -220,6 +220,29 @@ def test_runtime_structure_and_manifest_are_checked_even_with_matching_archive_h
         template._runtime_members()
 
 
+@pytest.mark.parametrize("template_name", [
+    "synthetic_dna_shuttle_template.py",
+    "cif_native_probe_template.py",
+    "mixed_endpoint_probe_template.py",
+])
+def test_runtime_accepts_every_member_of_a_larger_frozen_manifest(template_name):
+    template = _module(ROOT / "scripts" / template_name, "frozen_runtime_template")
+    files = {f"src/nasolve/source{index}.py": b"# source\n" for index in range(513)}
+    archive_bytes = io.BytesIO()
+    with zipfile.ZipFile(archive_bytes, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        for name, data in files.items():
+            archive.writestr(name, data)
+    payload = archive_bytes.getvalue()
+    template.RUNTIME_BASE64 = base64.b64encode(payload).decode("ascii")
+    template.BUNDLE = {
+        "runtime_archive_sha256": _sha(payload),
+        "runtime_files": {
+            name: {"sha256": _sha(data), "size": len(data)} for name, data in files.items()
+        },
+    }
+    assert template._runtime_members() == files
+
+
 def test_builder_refuses_overwriting_an_existing_delivery(tmp_path):
     builder = _module(ROOT / "scripts/build_synthetic_dna_shuttle.py", "synthetic_shuttle_builder")
     output = tmp_path / "existing.py"

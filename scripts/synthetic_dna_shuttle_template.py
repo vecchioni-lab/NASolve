@@ -36,7 +36,8 @@ def _runtime_members() -> dict[str, bytes]:
     result = {}
     with zipfile.ZipFile(io.BytesIO(payload)) as handle:
         infos = handle.infolist()
-        if len(infos) > 512 or sum(item.file_size for item in infos) > 32 * 1024 * 1024:
+        if (len(infos) != len(BUNDLE["runtime_files"])
+                or sum(item.file_size for item in infos) > 32 * 1024 * 1024):
             raise ValueError("Runtime archive exceeds bounds")
         for item in infos:
             name = item.filename

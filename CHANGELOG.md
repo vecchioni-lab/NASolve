@@ -8,6 +8,9 @@ repository history.
 
 ## [Unreleased]
 
+- Verify standalone runners against their exact embedded source inventories
+  so a build with more than 512 package files can still run after relocation.
+
 - Keep `nasolve campaign premr --json` machine-readable during a fresh
   connected-model build. Restraint writer messages go to standard error.
 
