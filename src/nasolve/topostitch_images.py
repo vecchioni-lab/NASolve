@@ -112,13 +112,15 @@ def _orbit_contacts(points, cell, group, gemmi, tolerance, budget):
     return contacts
 
 
-def closest_atom_images(fixed_xyz, moving_xyz, cell, group, gemmi, *, max_image_tests=100_000):
-    """Find the closest two full operators for named atoms, including lattice translations.
+def closest_atom_images(fixed_xyz, moving_xyz, cell, group, gemmi, *, max_image_tests=100_000, target_distance_A=0.0):
+    """Find the two full operators nearest the requested atom separation.
 
-    Two actual copies give an upper bound for the second-nearest distance. The
+    Two actual copies bound the error of the second-best match to that separation. The
     final search includes every translation within that radius under each group
     operation. Distinct operators can place an atom at the same coordinates.
     """
+    if not math.isfinite(target_distance_A) or target_distance_A < 0:
+        raise ValueError("The requested separation must be finite and nonnegative")
     fixed = _fractional(fixed_xyz, cell, gemmi)
     moving = _fractional(moving_xyz, cell, gemmi)
     transformed = [(op, op.apply_to_xyz(moving)) for op in group.operations()]
@@ -139,7 +141,7 @@ def closest_atom_images(fixed_xyz, moving_xyz, cell, group, gemmi, *, max_image_
         for delta in (-1, 0, 1):
             shift[short_axis] = centre + delta
             seed_distances.append(distance(image, shift))
-    radius = nsmallest(2, seed_distances)[1]
+    radius = target_distance_A + nsmallest(2, (abs(d - target_distance_A) for d in seed_distances))[1]
     bounds = _fractional_bounds(cell, radius)
 
     def within_radius():
@@ -154,7 +156,7 @@ def closest_atom_images(fixed_xyz, moving_xyz, cell, group, gemmi, *, max_image_
                     full = op.translated([n * op.DEN for n in shift])
                     yield separation, _op_key(full), full
 
-    closest = nsmallest(2, within_radius(), key=lambda row: row[:2])
+    closest = nsmallest(2, within_radius(), key=lambda row: (abs(row[0] - target_distance_A), row[0], row[1]))
     if len(closest) != 2:
         raise ValueError("The image search did not recover its two bounding copies")
     return [dict(distance_A=d, image=_image_record(op, gemmi)) for d, _, op in closest]

@@ -10,6 +10,8 @@ cuts and fixed duplex assignments in one local, rotatable packet. Each
 candidate preserves the source-to-target residue correspondence through its
 geometry and sticky-end inspection.
 
+The [terminal transfer check](register-doctor.md#when-two-strand-lengths-disagree) enumerates a displaced terminal block and one possible companion recut from the measured crystal and drawing.
+
 The [strand assessment](register-doctor.md) now connects the drawing,
 ordered material, signed-map comparison and returned geometry. The existing
 full-auto campaign still needs a search model. Automatic construction of

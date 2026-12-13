@@ -21,7 +21,9 @@ from .nick_catcher import _name
 from .nick_register import _snapshot, compare_nick_registers
 from .phosphate import _MIN_PO, _MAX_PO
 from .pre_mr_drawing import parse_starts
+from .register_paths import bind_path_chains, ordered_pairs, physical_pairs, propose_paths
 from .register_triage import followup
+from .topostitch_inspect import _unique_object
 
 
 def _atom(residue, name):
@@ -62,22 +64,43 @@ def _backbone(inventory):
 
 
 def _assess(stage, model, design, target, *, axes, centre, layout_order, pins, source_starts,
-            target_starts, accepted, model_number, mtz, amplitude, phase, dataset_id, p_sampling, include_reversed):
+            target_starts, accepted, model_number, mtz, amplitude, phase, dataset_id, p_sampling, include_reversed, max_path_comparisons):
     refs = {role: _snapshot(stage, role, source) for role, source in
             (("model", model), ("design", design), ("target", target))}
-    drawn, centre, axes, _ = _design_tracks(stage, Path(design), refs, axes, centre, layout_order, accepted, target_starts)
-    if len(drawn) != 7 or len(axes) != 3:
-        raise ValueError("Expected seven strands and three directed duplex axes")
     observed, ordered = (stage / refs[k]["path"] for k in ("model", "target"))
     target_sequences = read_sequence_file(ordered)
+    inventory = _author_inventory(observed, model_number)
+    measured = _backbone(inventory)
+    lengths = {s: len(seq) for s, seq in target_sequences.items()}
+    binding = bind_path_chains(target_sequences, inventory[1], pins)
+    unequal_lengths = Counter(p["length"] for p in measured["parts"]) != Counter(lengths.values())
+    if binding and pins:
+        unequal_lengths |= any(len(inventory[1][binding[s]]) != lengths[s] for s in pins)
+    card = json.loads((stage / refs["design"]["path"]).read_bytes(), object_pairs_hook=_unique_object)
+    literal = (isinstance(card, dict) and card.get("schema") == "nasolve.duplex-layout/1"
+               and unequal_lengths and measured["site_count"] == sum(lengths.values())
+               and layout_order is None and not accepted and not target_starts and not source_starts)
+    if literal:
+        # Literal physical pair ordinals remain investigable when an order and
+        # drawing disagree on a letter. This path cannot emit a chemical seed.
+        if not centre or centre not in lengths or centre in card.get("axes", []):
+            raise ValueError("Give the non-axis centre strand of the physical layout")
+        if axes and list(axes) != card.get("axes"):
+            raise ValueError("The given duplex axes disagree with the supplied layout")
+        axes = card.get("axes")
+        physical = physical_pairs(card, target_sequences, refs["target"]["sha256"])
+        drawn, tracks = target_sequences, {}
+    else:
+        drawn, centre, axes, tracks = _design_tracks(stage, Path(design), refs, axes, centre, layout_order,
+                                                    accepted, target_starts)
+        physical = None
+    if len(drawn) != 7 or len(axes) != 3:
+        raise ValueError("Expected seven strands and three directed duplex axes")
     if target_sequences.keys() != drawn.keys() or any(target_sequences[c] != drawn[c] for c in drawn if c != centre):
         raise ValueError("The ordered outer strands must match the drawing from their 5′ ends")
     starts = _starts(drawn[centre], target_sequences[centre])
     if not starts:
         raise ValueError("The ordered centre must match a rotation of the design")
-    inventory = _author_inventory(observed, model_number)
-    measured = _backbone(inventory)
-    lengths = {chain: len(seq) for chain, seq in drawn.items()}
     expected = sum(lengths.values())
     report = {"schema": "nasolve.register-doctor/1", "parent": refs["model"], "inputs": refs,
               "design": {"target_site_count": expected, "target_join_count": expected-len(drawn),
@@ -93,9 +116,35 @@ def _assess(stage, model, design, target, *, axes, centre, layout_order, pins, s
         return {**report, "action": "CHECK_ASU_COVERAGE"}
     if measured["noncanonical"]:
         return {**report, "action": "REVIEW_COMPONENT_CHEMISTRY"}
-    if (measured["broken_steps"] or
-            Counter(p["length"] for p in measured["parts"]) != Counter(lengths.values())):
-        return {**report, "action": "REVIEW_BACKBONE_PATHS"}
+    if measured["broken_steps"] or unequal_lengths:
+        if measured["broken_steps"] or len(measured["parts"]) != len(drawn):
+            return {**report, "action": "REVIEW_BACKBONE_PATHS",
+                    "path_review": {"status": "REVIEW_INTERRUPTED_PATHS"}}
+        if physical is None:
+            try:
+                start = _start(centre, starts, target_starts, "--strand-start")
+            except AmbiguousRegister as exc:
+                return {**report, "action": "REVIEW_BACKBONE_PATHS",
+                        "path_review": {"status": "NEED_CENTRE_START", "reason": str(exc)}}
+            physical = ordered_pairs(tracks, centre, start, len(drawn[centre]))
+        try:
+            path_report = propose_paths(observed, model_number, inventory, measured, target_sequences,
+                                        physical, binding, pins, refs["model"]["sha256"], max_path_comparisons)
+        except ValueError as exc:
+            return {**report, "action": "REVIEW_BACKBONE_PATHS",
+                    "path_review": {"status": "REVIEW_SOURCE_GEOMETRY", "reason": str(exc)}}
+        if path_report["status"] != "PROPOSED_PATHS":
+            return {**report, "action": "REVIEW_BACKBONE_PATHS", "path_review": path_report}
+        member = stage / "terminal-paths.json"
+        _write_json(member, path_report)
+        return {**report, "action": "REVIEW_TERMINAL_TRANSFERS",
+                "path_review": {"path": member.name, "sha256": file_sha256(member),
+                                "status": path_report["status"], "candidate_count": len(path_report["candidates"]),
+                                "assessment_options": {"axes": axes, "centre": centre, "chain_map": pins,
+                                    "source_starts": source_starts, "target_starts": target_starts,
+                                    "accepted": list(accepted), "model_number": model_number,
+                                    "max_path_comparisons": max_path_comparisons}}}
+
     if any(p["five_prime_atoms"] or not p["five_prime_O5_present"] for p in measured["parts"]):
         return {**report, "action": "REVIEW_TERMINAL_CHEMISTRY"}
     try:
@@ -141,7 +190,9 @@ def _assess(stage, model, design, target, *, axes, centre, layout_order, pins, s
 
 def assess(model, design, target, *, axes=None, centre=None, out, layout_order=None, chain_map=None,
            source_starts=None, target_starts=None, accepted=(), model_number=None, mtz=None, amplitude=None,
-           phase=None, dataset_id=None, p_sampling="grid", include_reversed=False):
+           phase=None, dataset_id=None, p_sampling="grid", include_reversed=False, max_path_comparisons=5_000_000):
+    if type(max_path_comparisons) is not int or max_path_comparisons < 1:
+        raise ValueError("The path comparison budget must be a positive integer")
     if bool(mtz) != bool(amplitude and phase) or (mtz is None and (amplitude or phase or dataset_id is not None)):
         raise ValueError("Supply a signed map and both its amplitude and phase labels together")
     out = Path(out)
@@ -155,7 +206,7 @@ def assess(model, design, target, *, axes=None, centre=None, out, layout_order=N
                          pins=dict(chain_map or {}), source_starts=dict(source_starts or {}),
                          target_starts=dict(target_starts or {}), accepted=accepted, model_number=model_number,
                          mtz=mtz, amplitude=amplitude, phase=phase, dataset_id=dataset_id,
-                         p_sampling=p_sampling, include_reversed=include_reversed)
+                         p_sampling=p_sampling, include_reversed=include_reversed, max_path_comparisons=max_path_comparisons)
         _write_json(stage / "doctor.json", report)
         if out.exists() or out.is_symlink():
             raise ValueError(f"Destination appeared during assessment: {out}")
@@ -175,6 +226,8 @@ def main(argv=None):
     get.add_argument("--dataset-id", type=int)
     get.add_argument("--p-sampling", choices=("grid", "fourier"), default="grid")
     get.add_argument("--include-reversed", action="store_true")
+    get.add_argument("--max-path-comparisons", type=int, default=5_000_000,
+                     help="Maximum site and drawn-pair comparisons across terminal block proposals")
     get.add_argument("--out", type=Path, required=True)
     ret = sub.add_parser("followup", help="Reassess a completed register packet and any returned geometry trials")
     ret.add_argument("packet", type=Path)
