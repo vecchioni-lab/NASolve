@@ -41,7 +41,7 @@
       "argv": ["python", "-m", "pip", "install", "-e", ".[topology]"],
       "effect": "Use the intended environment’s Python to install Gemmi and register the sticky-end inspector. Keep the recorded provider environment for historical checked runs."
     },
-    "entry_points": ["nasolve", "nasolve-topostitch-inspect", "nasolve-nick-register", "nasolve-nick-catcher", "nasolve-register-plan", "nasolve-register-ledger", "nasolve-register-preview", "nasolve-register-seed"]
+    "entry_points": ["nasolve", "nasolve-topostitch-inspect", "nasolve-nick-register", "nasolve-nick-catcher", "nasolve-register-plan", "nasolve-register-ledger", "nasolve-register-preview", "nasolve-register-seed", "nasolve-register-construct", "nasolve-register-doctor", "nasolve-register-recover"]
   },
   "workflows": {
     "drawn_strand_assessment": {
