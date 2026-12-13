@@ -24,6 +24,7 @@ class FixedTrackGapMap:
         structure, model = _read_model(paths["model"], scan["model_number"], gemmi)
         self.model_number = model.num
         self._model = model
+        self._operators = {op.triplet() for op in structure.find_spacegroup().operations()}
         self._residues = None
         self._atoms = {}
         meta = scan["map"]
@@ -64,6 +65,8 @@ class FixedTrackGapMap:
 
     def _gap(self, first, last, operator):
         np = self.np
+        if self.gemmi.Op(operator).wrap().triplet() not in self._operators:
+            raise ValueError("Opening operator is outside the input space group")
         up = self._flank(first, ("O3'", "C1'"))
         down = self._flank(last, ("O5'", "C1'", "P"), self.gemmi.Op(operator))
         o3, o5 = up["O3'"], down["O5'"]
@@ -108,6 +111,15 @@ class FixedTrackGapMap:
         target = self._gap(linear[centre, sizes[centre]], linear[centre, 1], "x,y,z")
         sticky = (junctions or {}).get("sticky_ends") or {}
         contacts = sticky.get("topostitch") or {}
+        parent_digest = self.sources["model"]["sha256"]
+        seed = (junctions or {}).get("seed")
+        mate_digest = seed["written_model"]["sha256"] if seed else parent_digest
+        if contacts:
+            carrier = sticky.get("carrier") or {}
+            if (contacts.get("source_model_sha256") != carrier.get("carrier_sha256", mate_digest)
+                    or carrier.get("source_sha256", mate_digest) != mate_digest
+                    or contacts.get("contact_assessment", {}).get("authoritative_model_sha256", mate_digest) != mate_digest):
+                raise ValueError("Sticky mate observations are bound to a different coordinate model")
         ends = {e["end_id"]: e for e in contacts.get("coordinate_assessment", {}).get("assignments", [])}
         measured, unavailable, visited = [], [], set()
         for candidate in contacts.get("periodic_screening", {}).get("candidates", []):
@@ -131,5 +143,6 @@ class FixedTrackGapMap:
                 "model_number": self.model_number, "target_rod_to_source_rod": preview["target_rod_to_source_rod"],
                 "target_centre_start": preview["target_centre_start"], "coordinate_source": "fixed_input_model",
                 "source_centre_opening": old, "target_centre_opening": target,
+                "sticky_mate_model_sha256": mate_digest if contacts else None,
                 "sticky_status": sticky.get("status", "unassessed"), "sticky_reason": sticky.get("reason"),
                 "sticky_openings": measured, "unmeasured_directions": unavailable}

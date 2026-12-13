@@ -54,7 +54,8 @@ def test_periodic_opening_uses_whole_target_image_and_inverse(tmp_path):
                  "target_image": {"operator_xyz": "x+1,y,z"}, "reciprocal_image": {"operator_xyz": "x-1,y,z"}}
     j = {"source_model": {"sha256": p["sources"]["model"]["sha256"]}, "target_centre_start": 1,
          "target_rod_to_source_rod": p["target_rod_to_source_rod"], "sticky_ends": {"status": "measured",
-             "topostitch": {"coordinate_assessment": {"assignments": assignments},
+             "topostitch": {"source_model_sha256": p["sources"]["model"]["sha256"],
+                            "coordinate_assessment": {"assignments": assignments},
                             "periodic_screening": {"candidates": [candidate]}}}}
     mapper = FixedTrackGapMap(model, mtz, scan)
     a, b = mapper.measure(p, j)["sticky_openings"]
@@ -75,6 +76,10 @@ def test_periodic_opening_uses_whole_target_image_and_inverse(tmp_path):
     altered["sources"]["model"]["sha256"] = "0"*64
     with pytest.raises(ValueError, match="model"):
         mapper.measure(altered, j)
+    mismatched = copy.deepcopy(j)
+    mismatched["sticky_ends"]["topostitch"]["source_model_sha256"] = "0"*64
+    with pytest.raises(ValueError, match="mate observations"):
+        mapper.measure(p, mismatched)
 
 
 def test_scan_binding_precedes_gap_read(tmp_path):
