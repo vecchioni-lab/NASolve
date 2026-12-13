@@ -240,12 +240,27 @@ def main(argv=None):
     bonds.add_argument("--chain", action="append", default=[], metavar="DRAWING=AUTHOR")
     bonds.add_argument("--model-number", type=int)
     bonds.add_argument("--out", type=Path, help="New JSON evidence file (otherwise stdout)")
+
+    rec = sub.add_parser("path-recover", help="Test the chemistry of the new joins in a terminal-path seed")
+    rec.add_argument("seed", type=Path, metavar="PATH-SEED", help="path-seed.json or its directory")
+    rec.add_argument("--phenix-python", required=True, help="Path to the installed phenix.python")
+    rec.add_argument("--release-local-sugars", action="store_true",
+                     help="If new attachment bonds exceed 4 sigma, retry from the seed with adjacent sugars mobile")
+    rec.add_argument("--timeout", type=float, default=360, help="Total native wall-clock limit in seconds")
+    rec.add_argument("--out", type=Path, required=True, help="New output directory")
     ret = sub.add_parser("followup", help="Reassess a completed register packet and any returned geometry trials")
     ret.add_argument("packet", type=Path)
     ret.add_argument("--recovery", type=Path, action="append", default=[])
     ret.add_argument("--out", type=Path, help="New JSON decision file (otherwise stdout)")
     args = parser.parse_args(argv)
     try:
+        if args.command == "path-recover":
+            from .register_path_recovery import recover_path
+            from .register_recovery import PASS
+            result = recover_path(args.seed, phenix_python=args.phenix_python, out=args.out,
+                                  release_local_sugars=args.release_local_sugars, timeout=args.timeout)
+            print(f"{result['status']} · {result['reason']} · {args.out / 'recovery.json'}")
+            return 0 if result["status"] == PASS else 2
         if args.command == "path-seed":
             from .register_path_seed import build_path_seed
             report = build_path_seed(args.doctor, args.candidate, args.out)

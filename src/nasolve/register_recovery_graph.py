@@ -93,7 +93,7 @@ def check_graph(geometry, cartesian, keys, job):
     return record, bonds, pairs
 
 
-def covalent(geometry, pairs, cartesian, keys):
+def covalent(geometry, pairs, cartesian, keys, *, report_outliers=False):
     result = {}
     for name, proxies, field in [("bond", pairs.bond_proxies.simple, "distance_ideal"),
                                   ("angle", geometry.angle_proxies, "angle_ideal")]:
@@ -115,4 +115,8 @@ def covalent(geometry, pairs, cartesian, keys):
                         "abs_z_gt5": int((abs(z) > 5.).sum()), "worst": {
                             "atoms": [keys[i] for i in ids[worst]], "z": float(z[worst]),
                             "value": float(values[worst]), "target": float(targets[worst]), "sigma": float(sigmas[worst])}}
+        if report_outliers:
+            result[name]["outliers"] = [{"atoms": [keys[i] for i in ids[j]], "z": float(z[j]),
+                                         "value": float(values[j]), "target": float(targets[j]),
+                                         "sigma": float(sigmas[j])} for j in np.flatnonzero(abs(z) > 4.)]
     return result

@@ -141,6 +141,19 @@ def test_named_alternative_rethreads_a_relocated_physical_parent(tmp_path):
     assert "outside_parent_range" in report["new_junction_attachments"][0]
     assert report["parent_sha256"] == result["parent"]["sha256"] and not report["adopted"]
     assert (out / report["written_model"]["path"]).is_file()
+    # The new receiver replays this same moved packet before looking for Phenix.
+    recover = ["path-recover", str(out), "--phenix-python", str(tmp_path / "missing-phenix")]
+    diagnostic = tmp_path / "diagnostic"
+    assert main(recover + ["--out", str(diagnostic)]) == 2
+    assert "executable is unavailable" in json.loads((diagnostic / "recovery.json").read_bytes())["reason"]
+    assert (diagnostic / "source/rethreaded.cif").read_bytes() == (out / "rethreaded.cif").read_bytes()
+    report["written_joins"][0]["named_order"] *= -1
+    (out / "path-seed.json").write_text(json.dumps(report))
+    changed = tmp_path / "changed"
+    assert main(recover + ["--out", str(changed)]) == 2
+    rejection = json.loads((changed / "recovery.json").read_bytes())
+    assert "differs on replay" in rejection["reason"] and not rejection["written_model"]
+    assert not (changed / "process.json").exists()
     assert main(command + ["--candidate", "999999", "--out", str(tmp_path / "bad")]) == 2
     assert not (tmp_path / "bad").exists()
     (reviewing / result["path_review"]["path"]).write_text("{}")

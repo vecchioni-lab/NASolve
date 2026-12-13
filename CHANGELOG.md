@@ -20,6 +20,11 @@ repository history.
   from its staged directory after rechecking its queued Coot parts and the
   recorded owner of any interrupted geometry calculation.
 
+- `nasolve-register-doctor path-recover` tests the local sugar and phosphate
+  attachments of a terminal-transfer seed with stock Phenix monomer geometry.
+  The receipt retains sequence conflicts, distant contacts, held coordinates
+  and the actual graph recognized after reopening each written model.
+
 - The strand assessment now proposes directed transfers of a terminal block
   when two physical strand lengths disagree with the drawing. It measures
   alternative crystal images and every drawn pair, and records each base or
