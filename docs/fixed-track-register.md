@@ -16,6 +16,12 @@ Shift 2 uses the other cyclic assignment. Each position keeps its face and
 slot. The centre start is the one-based drawing address of its new physical
 5′ end. The other six target strands begin at their drawn 5′ ends.
 
+To check a reversed cyclic order use, for example, `--rod-order D B F` in
+place of `--rod-shift`. Specify the physical rod for each target in ledger
+order. The preview labels all three reversed assignments explicitly and
+measures their crossovers on the same physical sites. Each individual strand
+still follows its directed track from 5′ to 3′.
+
 ## Prepare a model-bound ledger
 
 Supply one assembled model of the seven canonical DNA strands (DA, DC, DG,

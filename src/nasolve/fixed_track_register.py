@@ -152,14 +152,16 @@ def _distances(up, down, sites):
             "raw_O3_O5_A": math.dist(o3, o5), "raw_O3_to_existing_P_A": math.dist(o3, p) if p else None}
 
 
-def preview_register(model_path, ledger_path, target_path, *, centre_start, rod_shift, model_number=None):
+def preview_register(model_path, ledger_path, target_path, *, centre_start, rod_shift=None, rod_order=None, model_number=None):
     """Overlay target strands on raw Cartesian model sites. Return a JSON-serializable preview."""
     try:
         import gemmi
     except ImportError as exc:
         raise RuntimeError("Install NASolve[topology] to use the fixed-track register preview") from exc
 
-    if type(rod_shift) is not int or rod_shift not in (0, 1, 2):
+    if (rod_shift is None) == (rod_order is None):
+        raise ValueError("Supply exactly one of rod_shift and rod_order")
+    if rod_shift is not None and (type(rod_shift) is not int or rod_shift not in (0, 1, 2)):
         raise ValueError("rod_shift must be 0, 1 or 2 in the declared cyclic rod order")
     paths = {k: Path(p) for k, p in (("model", model_path), ("ledger", ledger_path), ("target", target_path))}
     sources = {k: {"file_name": p.name, "sha256": file_sha256(p)} for k, p in paths.items()}
@@ -171,7 +173,16 @@ def preview_register(model_path, ledger_path, target_path, *, centre_start, rod_
     _, model = _read_model(paths["model"], model_number, gemmi)
     _read_sites(model, gemmi, ledger, sites, source_paths)
     rods, centre = ledger["rods"], ledger["centre"]
-    rotated = {rod: rods[(i + rod_shift) % 3] for i, rod in enumerate(rods)}
+    cyclic_orders = [rods[i:] + rods[:i] for i in range(3)]
+    if rod_order is None:
+        order = cyclic_orders[rod_shift]
+    else:
+        if (not isinstance(rod_order, (list, tuple)) or len(rod_order) != 3
+                or not all(isinstance(rod, str) for rod in rod_order) or set(rod_order) != set(rods)):
+            raise ValueError("rod_order must be a permutation of the three target rod labels")
+        order = list(rod_order)
+        rod_shift = cyclic_orders.index(order) if order in cyclic_orders else None
+    rotated = dict(zip(rods, order))
     old_edges = {(a, b) for path in source_paths.values() for a, b in zip(path, path[1:])}
     new_edges, lookup = set(), {}
     rows, edges, removed_p, restored_p, five = [], [], [], [], {}
@@ -216,6 +227,7 @@ def preview_register(model_path, ledger_path, target_path, *, centre_start, rod_
         raise ValueError("An input changed while reading this preview")
     return {"schema": "nasolve.fixed-track-preview/1", "sources": sources, "model_number": model.num,
             "rod_shift": rod_shift, "target_rod_to_source_rod": rotated, "centre": centre,
+            "rod_assignment": "reversed_cyclic_order" if rod_shift is None else "declared_cyclic_order",
             "source_centre_start": ledger["source_centre_start"], "target_centre_start": centre_start,
             "target_sequences": target, "sites": rows, "changed_bases": changed, "directed_edges": edges,
             "conserved_edges": len(old_edges & new_edges), "new_edges": added, "removed_edges": removed,
@@ -229,20 +241,24 @@ def main(argv=None):
     p.add_argument("model", type=Path, help="Assembled PDB or mmCIF")
     p.add_argument("ledger", type=Path, help="Model-bound fixed-track drawing ledger JSON")
     p.add_argument("target", type=Path, help="Physical target strands in 5′→3′ order (FASTA or CHAIN=SEQ)")
-    p.add_argument("--rod-shift", type=int, choices=(0, 1, 2), required=True)
+    rods = p.add_mutually_exclusive_group(required=True)
+    rods.add_argument("--rod-shift", type=int, choices=(0, 1, 2))
+    rods.add_argument("--rod-order", nargs=3, metavar=("ROD1", "ROD2", "ROD3"),
+                      help="Physical rods assigned respectively to the three target rods in ledger order")
     p.add_argument("--centre-start", type=int, required=True)
     p.add_argument("--model-number", type=int)
     p.add_argument("--json", action="store_true")
     args = p.parse_args(argv)
     try:
         report = preview_register(args.model, args.ledger, args.target, rod_shift=args.rod_shift,
-                                  centre_start=args.centre_start, model_number=args.model_number)
+                                  centre_start=args.centre_start, rod_order=args.rod_order, model_number=args.model_number)
     except (OSError, ValueError, RuntimeError, ImportError) as exc:
         print(f"Register preview failed: {exc}", file=sys.stderr)
         return 2
     if args.json:
         print(json.dumps(report, indent=2, allow_nan=False))
     else:
+        print(f"Rod assignment  {report['rod_assignment']}  {report['target_rod_to_source_rod']}")
         print(f"{report['changed_bases']} base identities change across {len(report['sites'])} fixed sites")
         print(f"{report['conserved_edges']} conserved joins; {len(report['new_edges'])} added, "
               f"{len(report['removed_edges'])} removed")

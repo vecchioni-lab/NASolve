@@ -217,3 +217,24 @@ def test_terminal_op3_and_legacy_o3p_are_accounted_for(tmp_path):
     refresh()
     with pytest.raises(ValueError, match="internal.*OP3"):
         preview(paths)
+
+
+def test_odd_rod_permutation_keeps_polarity_and_identifies_long_raw_crossovers(tmp_path, capsys):
+    paths = triangle(tmp_path)
+    args = [str(p) for p in paths] + ["--centre-start", "1", "--rod-order", "D", "B", "F", "--json"]
+    assert main(args) == 0
+    odd = json.loads(capsys.readouterr().out)
+    assert odd["rod_assignment"] == "reversed_cyclic_order" and odd["rod_shift"] is None
+    assert odd["target_rod_to_source_rod"] == {"B": "D", "D": "B", "F": "F"}
+    baseline = {tuple(r["source_drawing"]):r for r in preview(paths)["sites"]}
+    assert len(odd["new_edges"]) > 0
+    for row in odd["sites"]:
+        assert row["C1_A"] == baseline[tuple(row["source_drawing"])]["C1_A"]
+        assert row["target_track"][1:] == row["old_track"][1:]
+    assert max(e["raw_O3_O5_A"] for e in odd["new_edges"] if e["crossover"]) > 10
+    with pytest.raises(ValueError, match="permutation"):
+        preview_register(*paths, centre_start=1, rod_order=["B", "B", "D"])
+    with pytest.raises(ValueError, match="exactly one"):
+        preview_register(*paths, centre_start=1, rod_order=["B", "F", "D"], rod_shift=1)
+    even = preview_register(*paths, centre_start=1, rod_order=["D", "F", "B"])
+    assert even == preview(paths, shift=1)
