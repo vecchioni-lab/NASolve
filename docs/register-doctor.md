@@ -76,3 +76,17 @@ Run the assessment after placing the duplexes and again on a candidate reconstru
 A completed 899 control followed the local-cut decision through an actual restored phosphodiester bond while retaining all sugar positions. A separate historical reconstruction on 789 contained seven author chains after manual stitching but still had nine physical segments. The two observations need different interventions. The numerical fit is reviewed alongside the experimental phases, chemical contacts and the written model before the crystallographer decides whether to proceed to deposition.
 
 The full-auto campaign currently needs a search model before its normal MR and refinement stages. A standard drawing can separately supply duplex search parts. A qualifying Phaser placement and a complete, registered strand model are separate handoffs in this workflow. [Full-auto campaign](campaign-full-auto.md) · [Design and constructor inputs](fixed-track-ledger.md#construct-from-standard-inputs) · [Signed phosphate comparison](nick-register.md)
+
+## Test the chemistry of a terminal transfer
+
+Keep the complete directory produced by `path-seed`. Give its receipt and an installed Phenix Python to the recovery command. Choose a new output directory for each trial.
+
+```bash
+nasolve-register-doctor path-recover terminal-trial/path-seed.json \
+  --phenix-python /path/to/phenix.python --release-local-sugars \
+  --timeout 360 --out terminal-geometry
+```
+
+The command replays the source assessment and seed before running Phenix. It uses the crystal cell, canonical DNA, and 5′ hydroxyls recorded by the seed. At each changed join it first moves O3′, P, OP1, OP2 and O5′, with all sugar carbons fixed. One geometry macrocycle permits up to 300 iterations. If a C3′–O3′, O3′–P, P–O5′ or O5′–C5′ bond at a new join still exceeds four native standard deviations, `--release-local-sugars` permits a second trial from the same seed. Its one macrocycle permits up to 400 iterations. Sugar and phosphate atoms of both junction residues and one flanking nucleotide on each side can move. The bases stay fixed. Both trials use stock monomer geometry and nonbonded interactions. They use zero diffraction observations and impose zero drawn pair restraints.
+
+Read `terminal-geometry/recovery.json` first. Each completed stage has a coordinate file, its PHIL and a readback listing the exact movers, fresh native bond graph, phosphate orders, sugar stereochemistry, covalent outliers and short contacts. A measured hold returns exit code 2 and retains the measured model. Consult `reason` and `native.log` for an untested or interrupted trial. The timeout covers both native stages together. A clean geometry result supports chemical review. The command leaves the seed intact and never adopts the trial.
