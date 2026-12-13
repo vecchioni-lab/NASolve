@@ -175,12 +175,17 @@ def phaser_search_parameters(
     single_cpu: bool = False,
     keep_placements: int | None = None,
     search_order: str | None = None,
+    fixed_space_group: str | None = None,
 ) -> str:
     """Render one NA composition and the ordered search for explicitly named bodies."""
     lines = [
         "phaser {",
         "  mode = MR_AUTO",
         f"  hklin = {_phil_string(reflections)}",
+    ]
+    if fixed_space_group is not None:
+        lines.append(f"  crystal_symmetry.space_group = {_phil_string(fixed_space_group)}")
+    lines.extend([
         "  chain_type = dna",
         "  composition {",
         "    chain {",
@@ -190,7 +195,7 @@ def phaser_search_parameters(
         f"      num = {composition_copies}",
         "    }",
         "  }",
-    ]
+    ])
     # The phaser.model shortcut would generate a second anonymous ensemble.
     for name, coordinates, _ in bodies:
         lines.extend([
@@ -214,6 +219,8 @@ def phaser_search_parameters(
         f"  output_dir = {_phil_string(output)}",
         "  keywords {",
     ])
+    if fixed_space_group is not None:
+        lines.append('    sgalternative.select = "none"')
     if search_order is not None and search_order not in SEARCH_ORDER_POLICIES:
         raise ValueError("Choose auto or input-first for the Phaser search order.")
     if search_order == "input-first":

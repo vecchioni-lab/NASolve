@@ -24,9 +24,12 @@ _WRITTEN_COUNT = re.compile(r"\*\* Pdb and/or Mtz files have been written with r
 _PRINT_LIMIT = re.compile(r"Annotation shown below for a maximum of a further (\d+) solutions?", re.I)
 _ANNOTATION_CONTINUATION = re.compile(r"^(?:RFZ|TFZ|PAK|LLG)={1,2}\S+(?:\s|$)")
 _ORDER_ROW = re.compile(r"\*\*\s+#(\d+)\s+(\S+)\s*([+*]?)")
+_DEFAULT_REQUEST = "nasolve.pre-mr-run/1"
+_FIXED_REQUEST = "nasolve.pre-mr-run/2"
 _ORIGINAL_RESULT = "nasolve.pre-mr-placements/1"
 _NUMBERED_RESULT = "nasolve.pre-mr-placements/2"
 _SINGLE_RESULT = "nasolve.pre-mr-placements/3"
+_FIXED_RESULT = "nasolve.pre-mr-placements/4"
 
 
 def _regular(path):
@@ -61,12 +64,13 @@ def _allocate(packet):
             return number, folder
 
 
-def _parameters(record):
+def _parameters(record, *, fixed_space_group=None):
     inputs = Path("../../inputs")
     bodies = [(body["id"], inputs / f"{body['id']}.pdb", 1) for body in record["bodies"]]
     return phaser_search_parameters(inputs / "work.mtz", Path("."), composition_nucleotides(record),
                                     record["target_copies"], bodies, single_cpu=True,
-                                    keep_placements=record.get("keep_placements"), search_order=record.get("search_order"))
+                                    keep_placements=record.get("keep_placements"), search_order=record.get("search_order"),
+                                    fixed_space_group=fixed_space_group)
 
 
 def _search_order_evidence(lines, submitted, policy):
@@ -108,6 +112,36 @@ def _search_order_evidence(lines, submitted, policy):
                         for stage in stages)
     return {"requested": policy, "submitted": submitted, "stages": stages,
             "initial_order_matches_input": initial, "all_reported_orders_match_input": all_match}
+
+
+def _tested_space_groups(lines):
+    """Keep each actual Phaser search table, including any empty table."""
+    groups = []
+    header_indent = None
+    for raw in lines:
+        line = raw.strip()
+        indent = len(raw) - len(raw.lstrip())
+        if line == "Space Group(s) to be tested:":
+            groups.append([])
+            header_indent = indent
+        elif header_indent is not None:
+            if line and indent > header_indent:
+                groups[-1].append(line)
+            else:
+                header_indent = None
+    return groups
+
+
+def _matches_space_group(name, requested, cell):
+    import gemmi
+
+    # Cell angles disambiguate rhombohedral axes. An ambiguous origin in the
+    # printed symbol cannot certify a specific setting.
+    for origin in ("1", "2"):
+        group = gemmi.find_spacegroup_by_name(name, alpha=cell[3], gamma=cell[5], prefer=origin)
+        if group is None or group.xhm() != requested:
+            return False
+    return True
 
 
 def _pose(text):
@@ -309,11 +343,14 @@ def _result(packet, folder, request, search, code, timed_out, work, *, schema=No
     if type(code) is not int or type(timed_out) is not bool:
         raise ValueError("Invalid native return status.")
     launcher_log = _regular(folder / "launcher.log")
+    fixed_group = request.get("fixed_space_group")
     files, annotations, transforms, exit_status, version, total_counts, written_counts, limits, single = _summary(
-        launcher_log, join_wrapped=schema != _ORIGINAL_RESULT, allow_single=schema in (None, _SINGLE_RESULT)
+        launcher_log, join_wrapped=schema != _ORIGINAL_RESULT, allow_single=schema in (None, _SINGLE_RESULT, _FIXED_RESULT)
     )
     if schema is None:
         schema = _SINGLE_RESULT if single else _NUMBERED_RESULT
+        if fixed_group is not None:
+            schema = _FIXED_RESULT
     output_ranks = set(files)
     for path in folder.iterdir():
         if match := _RANK_FILE.fullmatch(path.name):
@@ -336,6 +373,20 @@ def _result(packet, folder, request, search, code, timed_out, work, *, schema=No
         problems.append("The number of ranked outputs disagrees with the native file count.")
     if summary_only and written is None:
         problems.append("Phaser lists ranks without files and did not confirm how many outputs it wrote.")
+    setting = {}
+    if fixed_group is not None:
+        with launcher_log.open(encoding="utf-8", errors="replace") as stream:
+            tested = _tested_space_groups(stream)
+        cell = search["observations"]["cell"]
+        native_match = bool(tested) and all(len(groups) == 1 and _matches_space_group(groups[0], fixed_group, cell)
+                                            for groups in tested)
+        written_match = all(row["map_frame"] and row["map_frame"]["same_input_setting"] for row in rows)
+        if not native_match:
+            problems.append(f"Phaser did not report {fixed_group} as the sole tested setting in every native search table.")
+        if not written_match:
+            problems.append(f"The written ranks do not all verify in the requested setting {fixed_group}.")
+        setting["fixed_space_group"] = {"requested": fixed_group, "tested_groups": tested,
+                                        "verified": native_match and written_match}
     if timed_out:
         status = "TIMED_OUT"
     elif code != 0 or exit_status != "SUCCESS":
@@ -358,7 +409,7 @@ def _result(packet, folder, request, search, code, timed_out, work, *, schema=No
             "native_exit_status": exit_status, "native_solution_count": total, "native_written_count": written,
             **({"unprinted_ranks": unprinted} if unprinted else {}),
             "status": status, "problems": problems, "placements": rows, "summary_only": summary_only, "selected_rank": None,
-            **order}
+            **order, **setting}
 
 
 def _write(path, record):
@@ -369,7 +420,7 @@ def _write(path, record):
     pending.rename(path)
 
 
-def run_search(packet, phenix_root=None, timeout=None):
+def run_search(packet, phenix_root=None, timeout=None, *, fixed_space_group=False):
     from .cif_generation import _terminate_owned_group
     from .phenix_runtime import discover_phenix
 
@@ -379,13 +430,17 @@ def run_search(packet, phenix_root=None, timeout=None):
     setup = _regular(packet / "setup.json")
     digest = file_sha256(setup)
     search = verify_search(packet)
+    fixed_group = search["observations"]["space_group"] if fixed_space_group else None
     work = _work_values(packet, search)
     phenix = discover_phenix(load_config(), explicit=phenix_root)
     number, folder = _allocate(packet)
     parameters = folder / "phaser.eff"
-    parameters.write_text(_parameters(search), encoding="utf-8")
-    request = {"schema": "nasolve.pre-mr-run/1", "run": number, "setup_sha256": digest,
+    submitted_parameters = _parameters(search, fixed_space_group=fixed_group)
+    parameters.write_text(submitted_parameters, encoding="utf-8")
+    request = {"schema": _DEFAULT_REQUEST, "run": number, "setup_sha256": digest,
                "phenix_version": phenix.version, "timeout_seconds": timeout}
+    if fixed_group is not None:
+        request.update(schema=_FIXED_REQUEST, fixed_space_group=fixed_group)
     _write(folder / "request.json", request)
     timed_out = False
     with (folder / "launcher.log").open("xb") as log:
@@ -406,7 +461,7 @@ def run_search(packet, phenix_root=None, timeout=None):
                 _terminate_owned_group(process)
                 raise
     if (file_sha256(setup) != digest or verify_search(packet) != search
-            or parameters.read_text(encoding="utf-8") != _parameters(search)):
+            or parameters.read_text(encoding="utf-8") != submitted_parameters):
         raise ValueError("The submitted search changed while Phaser was running.")
     result = _result(packet, folder, request, search, code, timed_out, work)
     _write(folder / "result.json", result)
@@ -419,14 +474,24 @@ def read_numbered_search(packet, number, *, observed_mtz=None):
     search = verify_search(packet, observed_mtz=observed_mtz)
     folder = _run_folder(packet, number)
     request = json.loads(_regular(folder / "request.json").read_bytes())
-    if (not isinstance(request, dict) or request.get("schema") != "nasolve.pre-mr-run/1"
+    if (not isinstance(request, dict) or request.get("schema") not in (_DEFAULT_REQUEST, _FIXED_REQUEST)
             or type(request.get("run")) is not int or request["run"] != number
             or request.get("setup_sha256") != file_sha256(packet / "setup.json")
-            or not isinstance(request.get("phenix_version"), str)
-            or _regular(folder / "phaser.eff").read_text(encoding="utf-8") != _parameters(search)):
+            or not isinstance(request.get("phenix_version"), str)):
+        raise ValueError("The numbered run disagrees with its verified parent search or parameters.")
+    fixed_group = request.get("fixed_space_group")
+    if request["schema"] == _FIXED_REQUEST:
+        if fixed_group != search["observations"]["space_group"]:
+            raise ValueError("The fixed space group differs from the verified work MTZ's setting.")
+        supported_results = (_FIXED_RESULT,)
+    else:
+        if "fixed_space_group" in request:
+            raise ValueError("The numbered run cannot declare a fixed setting under its default policy.")
+        supported_results = (_ORIGINAL_RESULT, _NUMBERED_RESULT, _SINGLE_RESULT)
+    if _regular(folder / "phaser.eff").read_text(encoding="utf-8") != _parameters(search, fixed_space_group=fixed_group):
         raise ValueError("The numbered run disagrees with its verified parent search or parameters.")
     saved = json.loads(_regular(folder / "result.json").read_bytes())
-    if not isinstance(saved, dict) or saved.get("schema") not in (_ORIGINAL_RESULT, _NUMBERED_RESULT, _SINGLE_RESULT):
+    if not isinstance(saved, dict) or saved.get("schema") not in supported_results:
         raise ValueError("Unrecognised numbered PreMR result.")
     inputs = (packet, folder, request, search, saved.get("return_code"), saved.get("timed_out"),
               _work_values(packet, search))
@@ -450,6 +515,10 @@ def read_result(packet, number, *, observed_mtz=None):
 def print_result(result, packet):
     print(f"PreMR run {result['run']}: {result['status']} ({len(result['placements'])} file ranks, "
           f"{len(result['summary_only'])} additional native summaries).")
+    if "fixed_space_group" in result:
+        group = result["fixed_space_group"]
+        state = "verified" if group["verified"] else "unverified"
+        print(f"  Fixed space group {group['requested']}: {state} in the native evidence.")
     if "search_order" in result:
         order = result["search_order"]
         print(f"  Requested search order: {order['requested']}.")

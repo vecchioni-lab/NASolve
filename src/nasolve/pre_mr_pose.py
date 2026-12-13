@@ -273,6 +273,7 @@ def _pose_report(packet, search, run, number, row, result_ref, setup_ref):
         "tfz": row["tfz"], "llg": row["llg"], "score_kind": row["score_kind"],
         "coordinate_convention": "written Cartesian xyz = rotation @ input Cartesian xyz + translation_A",
         **({"search_order": run["search_order"]} if "search_order" in run else {}),
+        **({"fixed_space_group": run["fixed_space_group"]} if "fixed_space_group" in run else {}),
         **placement,
     }
 
