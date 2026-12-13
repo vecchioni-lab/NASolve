@@ -212,3 +212,28 @@ def test_per_run_space_group_policy_must_match_even_for_identical_prepared_packe
     with pytest.raises(ValueError, match="different effective Phaser parameters"):
         premr_campaign_inputs.stage_prior(prior, prior, 1)
     assert not (prior/"prior").exists()
+
+
+def test_changed_frozen_parts_refuse_before_any_placement_or_geometry(tmp_path, monkeypatch):
+    from .test_premr_campaign import prepared
+
+    batch = prepared(tmp_path, monkeypatch)
+    root = tmp_path/"pending"
+    assert main(["campaign","premr",str(batch),"--out",str(root),"--build-whole-on-fallback",
+                 "--max-new-searches","0"]) == 0
+    p = root/"cases/second/parts/body_001.pdb"
+    with p.open("ab") as out:
+        out.write(b"REMARK altered\n")
+    assert main(["campaign","premr",str(root),"--max-new-searches","0"]) == 2
+    assert not (root/"cases/first crystal/duplexes/searches").exists()
+
+
+def test_recorded_geometry_owner_remains_authoritative_if_its_plan_file_disappears(tmp_path):
+    from nasolve.premr_campaign_build import _incomplete
+
+    native = tmp_path/"native"
+    native.mkdir()
+    (native/"process.json").write_text(json.dumps({"host":"unreachable","pid":991,"pgid":991}))
+    attempt = {}
+    assert _incomplete(tmp_path, attempt) == "VERIFY_NATIVE_OWNER"
+    assert not attempt.get("stopped_verified")

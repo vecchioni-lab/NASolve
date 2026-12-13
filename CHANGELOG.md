@@ -13,7 +13,8 @@ repository history.
   `--build-whole-on-fallback`, a failed duplex placement can trigger one
   connected model built from that crystal's verified parts and physical
   strand order. The workflow retains each numbered attempt and resumes
-  from its staged directory.
+  from its staged directory after rechecking its queued Coot parts and the
+  recorded owner of any interrupted geometry calculation.
 - The strand assessment now proposes directed transfers of a terminal block
   when two physical strand lengths disagree with the drawing. It measures
   alternative crystal images and every drawn pair, and records each base or

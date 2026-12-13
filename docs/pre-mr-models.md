@@ -101,7 +101,9 @@ geometry and additional target copies produce a review with its reason.
 The manifest entry writes the ordinary `batch-prepare` output under
 `drawing-run/prepared/`. Read `drawing-run/placements/progress.json` for
 each native rank and its next action. Run the following command to continue
-from the staged files, including after moving the workflow directory.
+from the staged files, including after moving the workflow directory. Resume
+checks the queued parts against their original search before any new launch
+and checks the recorded owner of an interrupted geometry calculation.
 
 ```sh
 nasolve campaign premr drawing-run

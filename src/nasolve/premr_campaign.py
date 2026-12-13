@@ -256,7 +256,8 @@ def _launch(packet, role, report, timeout, root, save):
 def _verify_role(case, role, spec, record):
     """Reopen the actual writer, including a connected model constructed after the duplex run."""
     if "build_on_fallback" in spec:
-        from .premr_campaign_build import reconcile_builder
+        from .premr_campaign_build import reconcile_builder, verify_builder_source
+        verify_builder_source(case, spec)
         reconcile_builder(case, spec, record)
     effective = {**spec, **record.get("built", {})}
     if "construction_sha256" in effective:

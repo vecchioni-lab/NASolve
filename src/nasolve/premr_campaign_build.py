@@ -27,6 +27,14 @@ def freeze_builder(source, case, request, timeout):
             "timeout_seconds": min(300.0, timeout)}}
 
 
+def verify_builder_source(case, receipt):
+    parts = path_in(case, "parts")
+    if (file_sha256(parts / "parts.json") != receipt["build_on_fallback"]["parts_manifest_sha256"]
+            or select_parts(parts, None)[2] != verify_search(case / "duplexes")["parts_source"]):
+        raise ValueError("The frozen construction parts or their physical register changed.")
+    return parts
+
+
 def _finish(case, receipt, record, construction):
     built = stage_sibling(case, construction, keep_in_place=True)
     if "setup_sha256" in built and "deferred_prior" in receipt:
@@ -46,9 +54,7 @@ def _incomplete(construction, attempt):
     # The public whole builder publishes the requested directory before spawning
     # Phenix. Its native process record belongs to this specific attempt.
     identity = path_in(construction, "native/process.json")
-    if not (construction / "native/plan.json").exists() or attempt.get("stopped_verified"):
-        # regularize_body writes that plan before launching the program.
-        attempt["stopped_verified"] = True
+    if attempt.get("stopped_verified"):
         return "BUILD_INTERRUPTED"
     if identity.is_file():
         process = json.loads(identity.read_bytes())
@@ -56,6 +62,11 @@ def _incomplete(construction, attempt):
         if process_alive(process) is False:
             attempt["stopped_verified"] = True
             return "BUILD_INTERRUPTED"
+        return "VERIFY_NATIVE_OWNER"
+    if not (construction / "native/plan.json").exists():
+        # regularize_body writes its plan before it can launch a new process.
+        attempt["stopped_verified"] = True
+        return "BUILD_INTERRUPTED"
     return "VERIFY_NATIVE_OWNER"
 
 
@@ -85,10 +96,7 @@ def reconcile_builder(case, receipt, record):
 
 def run_builder(case, receipt, record, phenix_root, save, retry_timeout=None):
     recipe = receipt["build_on_fallback"]
-    parts = path_in(case, "parts")
-    if (file_sha256(parts / "parts.json") != recipe["parts_manifest_sha256"] or
-            select_parts(parts, None)[2] != verify_search(case / "duplexes")["parts_source"]):
-        raise ValueError("The frozen construction parts or their physical register changed.")
+    parts = verify_builder_source(case, receipt)
     attempts = record.setdefault("build_attempts", [])
     number = len(attempts) + 1
     relative = f"whole-builds/attempt_{number:03d}"
