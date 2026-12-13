@@ -13,6 +13,11 @@ repository history.
   packets now carry a reversible trial decision and an offline viewer
   link to the proposed cut. An exact geometry return advances its own trial.
 
+- Add `nasolve-register-plan` to compare ordered strands and directed
+  crossovers on fixed duplexes before molecular replacement. It retains
+  distinct physical cuts and reports candidate whole-body symmetry operations
+  when a lattice frame is supplied.
+
 - Show how many directed sticky-end locations the named openings occupy in
   the fixed model frame, retaining every pair of author sites and crystal image.
 

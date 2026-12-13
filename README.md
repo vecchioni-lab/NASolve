@@ -1412,6 +1412,11 @@ and [GUI placement](docs/gui.md#shared-dynamic-modeldensity-inspector).
 
 ### Screen a difference map for a possible phosphate nick
 
+Before placement, use the drawing and the physical 5′→3′ oligo orders to
+identify repeated descriptions of one chemical register, different centre
+cuts, and rod assignments that change bases or crossovers.
+[Plan the registers and whole-body orientation controls](docs/register-plan.md).
+
 To test a suspected phosphate nick against several ordered sequences, keep
 the placed duplexes fixed and compare the candidate centre cuts in one
 offline viewer. Install the existing `topology` extra and use the model,
