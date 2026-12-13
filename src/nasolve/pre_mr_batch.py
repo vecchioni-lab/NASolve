@@ -26,7 +26,9 @@ def _strings(values):
 
 def _request(raw):
     request = json.loads(raw, object_pairs_hook=_unique_object)
-    _keys(request, {"schema", "datasets"})
+    _keys(request, {"schema", "datasets"}, {"private_donors"})
+    if type(request.get("private_donors", True)) is not bool:
+        raise ValueError("private_donors must be true or false.")
     rows = request["datasets"]
     if request["schema"] != "nasolve.premr-drawing-batch/1" or not isinstance(rows, list) or not rows:
         raise ValueError("Supply a nasolve.premr-drawing-batch/1 manifest with at least one dataset.")

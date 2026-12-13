@@ -233,6 +233,37 @@ When `--existing-run ID whole PACKET NUMBER` is supplied for an on-demand
 model, the earlier search stays separate until its physical model, native
 search parameters and original working observations match the new writer.
 
+### Consider a reviewed model from another crystal
+
+After the first drawing search pass, `nasolve campaign premr` checks the local private donor library by default. It lists failed or held crystals first. For each possible starting shape, the advisory gives the source crystal, model checksum, measured nucleotide count in its asymmetric unit, the receiving crystal's cell and original working/free partition, and the sequence or junction checks required before a new search. The recipient's observations always come from its own verified packet. Any later rethreading and Phaser search take a separate, explicit action.
+
+The default writable registry lives under the execution directory at `private-library/`. Set `--donor-library DIR` or `NASOLVE_PRIVATE_DONOR_LIBRARY` to share one across local campaigns. A curated Birch collection supplied as that directory is read-only; contributions then go in the campaign-local registry. Use `--birch-library DIR` or `NASOLVE_BIRCH_LIBRARY` for an additional read-only collection. Its catalogued, hand-built coordinates need the named source anchor from the card, for example `--donor-anchor Manuscripts /path/to/local/manuscripts`. A specific published reference can also be nominated with `--birch-donor COLLECTION NAME`. A shared registry stores reviewed coordinates and source facts. Diffraction arrays and Free flags stay with the original experiments.
+
+To disable both contribution and discovery, start or resume the drawing campaign with `--no-private-donors`, or put `"private_donors": false` at the top of its input manifest. The option persists across interruptions and plain resumes. `--private-donors` explicitly reenables it. Switching off applies to subsequent actions. Earlier numbered results and donor receipts keep their original evidence. After moving a shared registry or correcting its location, pass `--donor-library NEWDIR` again.
+
+A campaign source becomes eligible after a scientist inspects its independently refined final coordinates. Put those coordinates and `review.json` in `placements/cases/CASE/reviewed-donor/` or pass `--reviewed-donor CASE MODEL REVIEW_JSON`. The report requires the following fields. Supply the `coordinates` entry as a path within that case folder for automatic discovery.
+
+```json
+{
+  "schema": "nasolve.private-mr-donor-review/1",
+  "disposition": "REVIEWED_SOLUTION_FOR_LOCAL_MR",
+  "case": "source-crystal",
+  "coordinates": "inspected.cif",
+  "model_sha256": "<inspected-model SHA-256>",
+  "observations_sha256": "<source work_selection.source_sha256>",
+  "target_sha256": "<source ordered-strands SHA-256>",
+  "asu_nucleotides": 126,
+  "reviewer": "<reviewer>",
+  "basis": "<inspected map, register, chemistry and refinement evidence>",
+  "lineage_complete": true,
+  "ancestors": []
+}
+```
+
+List each ancestral model and crystal in `ancestors` with its `model_sha256` and `observations_sha256`. An empty list declares an independent source. A refined whole-molecule checkpoint must match its own cell, space group, measured nucleotide count and ordered DNA. The comparison allows a cyclic change of cut only in an identifiable central strand. It uses directed strand paths, end polarity and the ordered arm cycle to nominate related targets that need rethreading. A published donor with a fractional-molecule asymmetric unit still requires the operator to declare the recipient's measured contents. A changed nick, phosphate convention, junction or end register needs inspection in the rebuilt recipient.
+
+The advisory excludes own-crystal and descendant models, circular lineages, raw ranked placements, and previously attempted donor coordinates. To record an earlier trial outside this execution, use `--previous-donor CASE MODEL TRIAL_RECEIPT`. Only a distinct recipient experiment can test a suggested shape. A conventional AutoMR `SOLVED` checkpoint still needs a source-bound review and explicit handoff to the drawing campaign. Suggestions and exclusions are saved in `donor-advice/`; existing executions can resume without migration.
+
 ### Look up a local triangle template
 
 Open **Birch Design Library** from the laboratory Desktop, ScienceCheckouts, or its first selection in Exemplary Images. The shared entrance is `Models/NASolve-MR-Library/index.html`. Choose a study or enter a motif or PDB name. The collection has 39 motif cards, 149 design and collection records, and 100 deposited coordinate files. Each parent offers symmetric and asymmetric forms. A form without a verified counterpart says so.

@@ -20,6 +20,11 @@ repository history.
   opt-in packet retains each original source arm and replays the submitted
   shape and drawing register after relocation.
 
+- Drawing campaigns now check local, reviewed models from neighbouring crystals
+  after their first search pass. They report compatible donors, required
+  rethreading and previous trials. The persistent `--no-private-donors`
+  switch disables contribution and lookup.
+
 - Keep `nasolve campaign premr --json` machine-readable during a fresh
   connected-model build. Restraint writer messages go to standard error.
 
