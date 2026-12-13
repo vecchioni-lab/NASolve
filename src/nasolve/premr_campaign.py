@@ -41,6 +41,8 @@ def add_arguments(sub):
     p.add_argument("--timeout", type=float, default=600, metavar="SECONDS", help="positive time limit per new native run")
     p.add_argument("--max-new-searches", type=int, help="limit new searches this invocation; 0 only reopens saved evidence")
     p.add_argument("--phenix-root", type=Path, default=argparse.SUPPRESS, help="explicit Phenix installation")
+    from .premr_private_donors import add_options
+    add_options(p)
     p.add_argument("--review-ranks", action="store_true", help="Check written ranks against the drawing and crystal mates")
     p.add_argument("--json", action="store_true", help="print the complete recorded progress")
     return p
@@ -144,6 +146,9 @@ def _start_or_reopen(source, out, args):
             stage = Path(temp) / "execution"
             stage.mkdir()
             plan = _freeze(source, stage, args)
+            # Publish an explicit opt-out atomically with a resumable execution.
+            from .premr_private_donors import remember_policy
+            remember_policy(stage, plan, getattr(args, "private_donors", None))
             datasets = {}
             for case_id, case in plan["cases"].items():
                 datasets[case_id] = {role: {"status": spec.get("status","PENDING"), "attempts": []}
@@ -296,6 +301,9 @@ def _execute_prepared(source, args):
     out.parent.mkdir(parents=True, exist_ok=True)
     with exclusive_lock(out.parent / ("." + out.name + ".premr-campaign.lock")):
         plan = _start_or_reopen(source, out, args)
+        from .premr_private_donors import remember_locations, remember_policy
+        if remember_policy(out, plan, getattr(args, "private_donors", None)):
+            remember_locations(out, args)
         progress = read_record(path_in(out, "progress.json"))
         if (progress.get("plan_sha256") != plan["record_sha256"] or set(progress["datasets"]) != set(plan["cases"])):
             raise ValueError("The campaign progress belongs to a different plan.")
@@ -411,6 +419,11 @@ def command(args):
                 root = executed_campaign_root(args.source, args.out)
                 reviews = [] if root is None else review_ranks(root, report, args.dataset)
                 report = {**report, "rank_reviews": reviews}
+            if report.get("schema") == "nasolve.premr-campaign-progress/1":
+                from .premr_manifest_campaign import executed_campaign_root
+                from .premr_private_donors import advice
+                root = executed_campaign_root(args.source, args.out)
+                report = {**report, "private_donors": advice(root, args)}
     except (CampaignError, OSError, RuntimeError, KeyError, ValueError) as exc:
         print(f"Drawing campaign: {exc}",file=sys.stderr)
         return 2
@@ -420,6 +433,14 @@ def command(args):
         for name, roles in report["datasets"].items():
             for role,row in roles.items():
                 print(f"{name} / {role}: {row['status']} · {row.get('next', '')}")
+        advisory = report.get("private_donors", {})
+        if advisory.get("enabled") is False:
+            print("Private donor lookup is off for this campaign.")
+        if advisory.get("receipt"):
+            print(f"Private donor comparison: {advisory['status']} · {advisory['receipt']}")
+            for case, item in advisory["targets"].items():
+                for donor in item["candidates"]:
+                    print(f"{case}: consider {donor['source']} · {donor['relation']}")
         for item in report.get("rank_reviews", []):
             print(f"{item['case']} / {item['role']} rank {item['rank']}: {item['action']} · {item['receipt']}")
     return 0

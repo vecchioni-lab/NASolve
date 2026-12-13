@@ -76,17 +76,24 @@ def run_manifest_campaign(source, args, execute_prepared):
         if not root.exists():
             if args.retry:
                 raise ValueError("A new campaign has no recorded attempt to retry.")
-            requested = _request(source.read_bytes())
+            request_bytes = source.read_bytes()
+            requested = _request(request_bytes)
+            private_donors = getattr(args, "private_donors", None)
+            if private_donors is None:
+                private_donors = json.loads(request_bytes).get("private_donors", True)
             ids = _choose(args.dataset, [row["id"] for row in requested])
             extras = _extras(args, ids)
             root.mkdir()
             workflow = write_record(ledger, {"schema": SCHEMA, "request_sha256": file_sha256(source),
                 "order": ids, "supplemental_inputs": extras, "build_whole_on_fallback": args.build_whole_on_fallback,
+                "private_donors": private_donors,
                 "initial_timeout": args.timeout, "preparation": "prepared", "execution": "placements"})
         else:
             workflow = read_record(ledger)
             if workflow.get("schema") != SCHEMA or (original and workflow["request_sha256"] != file_sha256(source)):
                 raise ValueError("The workflow belongs to a different drawing manifest.")
+        from .premr_private_donors import workflow_preference
+        intake_privacy = workflow_preference(root, workflow, getattr(args, "private_donors", None))
         prepared = path_in(root, workflow["preparation"])
         placements = path_in(root, workflow["execution"])
         if not prepared.exists():
@@ -116,6 +123,7 @@ def run_manifest_campaign(source, args, execute_prepared):
             raise ValueError("A new alternative requires a fresh workflow.")
         if _extras(args, workflow["order"]) != workflow["supplemental_inputs"]:
             raise ValueError("Repeat the initially declared --whole-sibling and --existing-run sources before the first search.")
+        nested.private_donors = intake_privacy
         nested.dataset = workflow["order"]
         nested.timeout = workflow["initial_timeout"]
         nested.build_whole_on_fallback = workflow["build_whole_on_fallback"]
