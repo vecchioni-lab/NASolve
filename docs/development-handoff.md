@@ -1,9 +1,14 @@
 # NASolve development handoff
 
-Updated **12 December 2026**. Linden coordinates and owns Willow/Pine end
+Updated **13 December 2026**. Linden coordinates and owns Willow/Pine end
 construction; Rowan owns the complete-force receiver and diffraction bridge;
 Hazel independently audits actual written geometry. Scientific models remain
 unselected. Current priorities come from the [audited roadmap](topostitch-roadmap.md).
+
+The [nick/register workflow](nick-register.md) now compares supplied centre
+cuts and fixed duplex assignments in one local, rotatable packet. Each
+candidate preserves the source-to-target residue correspondence through its
+geometry and sticky-end inspection.
 
 Willow's [phosphate nick catcher](nick-catcher.md) ranks modeled phosphates
 in a signed difference map and reports nearby sugar and positive-lobe evidence.

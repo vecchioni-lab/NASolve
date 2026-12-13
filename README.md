@@ -1412,6 +1412,20 @@ and [GUI placement](docs/gui.md#shared-dynamic-modeldensity-inspector).
 
 ### Screen a difference map for a possible phosphate nick
 
+To test a suspected phosphate nick against several ordered sequences, keep
+the placed duplexes fixed and compare the candidate centre cuts in one
+offline viewer. Install the existing `topology` extra and use the model,
+its map, and its registered drawing slots. For a reviewed NAPrep layout with
+seven 5′ OH groups, [make the ledger from known author chains](docs/fixed-track-ledger.md).
+
+```bash
+nasolve-nick-register model.pdb refined.mtz slots.json --amplitude FOFCWT --phase PHFOFCWT --hypothesis 1 order-1.fa --hypothesis 10 order-10.fa --out nick-review
+```
+
+Open `nick-review/index.html` to inspect the same physical phosphate across
+the proposed cuts, with the actual 5′ groups, changed joins and symmetry-related
+ends. [Workflow and packet guide](docs/nick-register.md).
+
 With the topology extra installed, run the following on a model and its
 matching signed difference coefficients.
 

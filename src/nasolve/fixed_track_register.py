@@ -14,6 +14,10 @@ from .pre_mr_drawing import _strands
 from .topostitch_inspect import _keys, _unique_object
 
 
+class UnmatchedTrackSlot(ValueError):
+    """The proposed rod permutation has no physical site for a target slot."""
+
+
 def _drawing_paths(sequences, centre, start):
     if type(start) is not int or not 1 <= start <= len(sequences[centre]):
         raise ValueError("Centre start must be a one-based position in the drawn centre strand")
@@ -191,7 +195,7 @@ def preview_register(model_path, ledger_path, target_path, *, centre_start, rod_
             r, face, slot = sites[d]["track"]
             host_track = (rotated[r], face, slot)
             if host_track not in by_track:
-                raise ValueError(f"No matching fixed slot {host_track} for target drawing {d}")
+                raise UnmatchedTrackSlot(f"No matching fixed slot {host_track} for target drawing {d}")
             host = by_track[host_track]
             lookup[d] = host
             site = sites[host]

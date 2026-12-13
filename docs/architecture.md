@@ -2,6 +2,11 @@
 
 NASolve orchestrates external crystallographic programs; it does not reimplement them.
 
+The [nick and register workflow](nick-register.md) composes one signed map
+scan with the fixed-track previews, canonical seed writer and junction
+inspection. It binds physical source residues to target drawing and linear
+addresses, then publishes checksummed local inputs and readbacks together.
+
 The standalone, read-only [phosphate nick catcher](nick-catcher.md) compares
 nucleotide positions with signed MTZ coefficients using Gemmi. It reports
 whole-cell map samples before a proposed change in strand register. The

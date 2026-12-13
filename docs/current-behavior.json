@@ -41,9 +41,23 @@
       "argv": ["python", "-m", "pip", "install", "-e", ".[topology]"],
       "effect": "Use the intended environment’s Python to install Gemmi and register the sticky-end inspector. Keep the recorded provider environment for historical checked runs."
     },
-    "entry_points": ["nasolve", "nasolve-topostitch-inspect", "nasolve-nick-catcher", "nasolve-register-preview", "nasolve-register-seed"]
+    "entry_points": ["nasolve", "nasolve-topostitch-inspect", "nasolve-nick-register", "nasolve-nick-catcher", "nasolve-register-ledger", "nasolve-register-preview", "nasolve-register-seed"]
   },
   "workflows": {
+    "fixed_track_ledger": {
+      "mode": "preparation",
+      "availability": "Willow development branch",
+      "argv": ["nasolve-register-ledger", "MODEL.cif", "LAYOUT.json", "--chain", "A=A", "--chain", "B=B", "--chain", "C=C", "--chain", "D=D", "--chain", "E=E", "--chain", "F=F", "--chain", "G=G", "--output", "REGISTER_LEDGER"],
+      "result": "Binds a reviewed all-OH NAPrep layout and seven explicit physical chain assignments to one coordinate model.",
+      "guide": "docs/fixed-track-ledger.md"
+    },
+    "nick_register_comparison": {
+      "mode": "preparation",
+      "availability": "Willow development branch",
+      "argv": ["nasolve-nick-register", "MODEL.cif", "MAP.mtz", "SLOTS.json", "--amplitude", "FOFCWT", "--phase", "PHFOFCWT", "--hypothesis", "1", "ORDER.fa", "--out", "NICK_PACKET"],
+      "result": "Compares physical phosphates, directed joins and terminal chemistry across fixed duplex assignments and writes eligible cyclic seeds and an offline viewer.",
+      "guide": "docs/nick-register.md"
+    },
     "fixed_track_register_seed": {
       "mode": "preparation",
       "argv": ["nasolve-register-seed", "MODEL.pdb", "SLOTS.json", "ORDER.fa", "--rod-shift", "0", "--centre-start", "1", "--out", "SEED"],

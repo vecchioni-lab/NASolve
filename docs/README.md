@@ -1,6 +1,6 @@
 # NASolve documentation map
 
-Updated **12 December 2026**, unified NASolve. Start with the [user guide](../README.md)
+Updated **13 December 2026**, unified NASolve. Start with the [user guide](../README.md)
 for installed commands and the [current behavior JSON](current-behavior.json) for
 command contracts. The [short handoff](development-handoff.md) records ownership,
 evidence and the next bounded task. The [TopoStitch descriptor](topostitch.md)
@@ -20,6 +20,11 @@ W507 demonstrates a useful recovered paired seed. The installed
 reproduces saved 899/3T18 constructions from explicit reviewed windows. Automatic
 routing and ordinary publication remain separate; source-bound native recovery
 and matched diffraction controls are now recorded below.
+
+The [nick and register comparison](nick-register.md) follows each suspect
+phosphate through alternative ordered strand assignments in one local viewer.
+Its packet includes the signed map samples, fixed-track previews, junctions
+and any written seeds.
 
 The [phosphate nick catcher](nick-catcher.md) screens a supplied signed
 difference map across all modeled nucleotide phosphorus sites. The

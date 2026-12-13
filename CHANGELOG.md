@@ -8,6 +8,15 @@ repository history.
 
 ## [Unreleased]
 
+- Add `nasolve-register-ledger` to bind a reviewed NAPrep duplex layout
+  and the explicit seven-strand author-chain assignment to its coordinate model.
+
+- Add `nasolve-nick-register` to compare signed phosphate density, ordered
+  centre cuts and duplex assignments in one portable local packet. It records
+  the chemistry at each flagged physical P, the changed crossovers, symmetry
+  neighbours and coordinate seed for every feasible cyclic assignment, with
+  an offline viewer and explicit reasons for incomplete candidates.
+
 - Add `nasolve-register-seed` for explicitly registered canonical DNA. It
   resequences each fixed sugar and transports complete source phosphate
   bridges onto changed cyclic joins. Each true 5′ end retains its declared
