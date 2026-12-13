@@ -2,6 +2,10 @@
 
 NASolve orchestrates external crystallographic programs; it does not reimplement them.
 
+The standalone, read-only [phosphate nick catcher](nick-catcher.md) compares
+nucleotide positions with signed MTZ coefficients using Gemmi. It reports
+whole-cell map samples before a proposed change in strand register.
+
 The additive [prepared-source review](prepared-source-review.md) binds an
 explicit external canonical DNA model, measured original and effective
 reflections, ordered PHIL and image-pair intent in its own schema-1 bundle.

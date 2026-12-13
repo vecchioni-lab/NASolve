@@ -35,15 +35,21 @@
     "python": ">=3.10",
     "check_argv": ["nasolve", "check", "--offline"],
     "dependency": "Latest stable NARestraints from the laboratory GitHub release",
-    "optional_extra": {"topology": "Gemmi for crystal images and coordinate mmCIF inspection"},
+    "optional_extra": {"topology": "Gemmi and NumPy for crystal images, coordinate mmCIF inspection and signed-map phosphate sampling"},
     "upgrade_editable_topology": {
       "working_directory": "repository root after updating the checkout",
       "argv": ["python", "-m", "pip", "install", "-e", ".[topology]"],
       "effect": "Use the intended environment’s Python to install Gemmi and register the sticky-end inspector. Keep the recorded provider environment for historical checked runs."
     },
-    "entry_points": ["nasolve", "nasolve-topostitch-inspect"]
+    "entry_points": ["nasolve", "nasolve-topostitch-inspect", "nasolve-nick-catcher"]
   },
   "workflows": {
+    "phosphate_nick_screen": {
+      "mode": "inspection",
+      "argv": ["nasolve-nick-catcher", "MODEL.pdb", "MAP.mtz", "--amplitude", "FOFCWT", "--phase", "PHFOFCWT", "--json"],
+      "result": "Ranks modeled nucleotide phosphorus sites by their signed density and reports phosphate, sugar and local peak context for evaluating a possible nick.",
+      "guide": "docs/nick-catcher.md"
+    },
     "pre_mr_predicted_parts": {
       "mode": "preparation",
       "availability": "Birch development branch",

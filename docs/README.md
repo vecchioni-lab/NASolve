@@ -14,11 +14,15 @@ to be updated and tested together before a feature reaches main.
 
 **Paired-end method:** [construction, restored nicks, automatic receiving and
 retained alternatives](topostitch.md#paired-end-construction-with-restored-nicks).
+
 W507 demonstrates a useful recovered paired seed. The installed
 [W529 preparation and inspection command](topostitch.md#prepare-an-explicit-paired-end-alternative-w529)
 reproduces saved 899/3T18 constructions from explicit reviewed windows. Automatic
 routing and ordinary publication remain separate; source-bound native recovery
 and matched diffraction controls are now recorded below.
+
+The [phosphate nick catcher](nick-catcher.md) screens a supplied signed
+difference map across all modeled nucleotide phosphorus sites.
 
 **Unified CLI release:** [PR #33](https://github.com/vecchioni-lab/NASolve/pull/33)
 joins the qualified compact worker, [paired-input authoring](topostitch-paired-inputs.md)

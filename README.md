@@ -1410,6 +1410,22 @@ prototype is local; general stage/checkpoint integration is planned. See the
 [shared inspector contract](docs/architecture.md#shared-in-app-modeldensity-inspector)
 and [GUI placement](docs/gui.md#shared-dynamic-modeldensity-inspector).
 
+### Screen a difference map for a possible phosphate nick
+
+With the topology extra installed, run the following on a model and its
+matching signed difference coefficients.
+
+```bash
+nasolve-nick-catcher model.pdb refined.mtz --amplitude FOFCWT --phase PHFOFCWT
+```
+
+The table ranks every occupied nucleotide phosphorus by its signed map value.
+Add `--json` for both nonbridging oxygens, surrounding sugar readings, nearby
+negative and positive peaks, and residues lacking an occupied P. A nearby
+positive lobe can help locate a displaced phosphate. Compare candidate cuts
+with the independently known linear strand and symmetry-related sticky ends.
+[Method and controlled examples](docs/nick-catcher.md).
+
 ## Experimental TopoStitch inspection and previews
 
 The [complete paired-input CLI guide](docs/topostitch-paired-inputs.md) starts
