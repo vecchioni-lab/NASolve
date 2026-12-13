@@ -12,6 +12,14 @@ repository history.
   work MTZ's setting. The numbered request retains the fixed group, and the
   reader checks actual Phaser search tables and written ranks before handoff.
 
+- `nasolve campaign premr collection.json --out RUN` prepares the declared
+  drawing experiments and runs their ordinary work-only searches. With
+  `--build-whole-on-fallback`, a failed duplex placement can trigger one
+  connected model built from that crystal's verified parts and physical
+  strand order. The workflow retains each numbered attempt and resumes
+  from its staged directory after rechecking its queued Coot parts and the
+  recorded owner of any interrupted geometry calculation.
+
 - The strand assessment now proposes directed transfers of a terminal block
   when two physical strand lengths disagree with the drawing. It measures
   alternative crystal images and every drawn pair, and records each base or

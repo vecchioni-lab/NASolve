@@ -20,13 +20,16 @@ from .premr_campaign_ranks import inspect_run
 
 
 ROLES = ("duplexes", "whole")
-RETRYABLE = {"TIMED_OUT", "NATIVE_FAILED", "INTERRUPTED", "LAUNCH_REVIEW"}
+RETRYABLE = {"TIMED_OUT", "NATIVE_FAILED", "INTERRUPTED", "LAUNCH_REVIEW", "BUILD_INTERRUPTED"}
 
 
 def add_arguments(sub):
     p = sub.add_parser("premr", help="search explicit drawing preparations and retain every native rank")
-    p.add_argument("source", type=Path, help="prepared drawing batch, or existing execution directory to resume")
-    p.add_argument("--out", type=Path, help="new execution directory when starting from a prepared batch")
+    p.add_argument("source", type=Path, help="explicit drawing batch manifest, prepared batch, or execution directory")
+    p.add_argument("--out", type=Path, help="new execution directory for the manifest or prepared batch")
+    p.add_argument("--coot", type=Path, help="Coot executable for a new drawing batch preparation")
+    p.add_argument("--build-whole-on-fallback", action="store_true",
+                   help="build one connected alternative from the same parts when the duplex search warrants it")
     p.add_argument("--dataset", action="append", help="exact prepared experiment ID, repeat for several")
     p.add_argument("--whole-sibling", action="append", nargs=2, metavar=("ID","WHOLE_CONSTRUCTION"),
                    help="predeclare a verified whole model built from this row's unchanged parts")
@@ -87,17 +90,29 @@ def _freeze(source, stage, args):
             except (ImportError, KeyError, OSError, RuntimeError, ValueError) as exc:
                 case["roles"]["whole"] = {"reason": str(exc), "status": "CONSTRUCTION_REVIEW",
                     "declared_sha256": _digest_if_present(directory / "whole.json")}
+        elif args.build_whole_on_fallback:
+            from .premr_campaign_build import freeze_builder
+            if setup["target_copies"] == 1:
+                parts = path_in(source, f"datasets/{case_id}/parts")
+                case["roles"]["whole"] = freeze_builder(parts, dest, spec, args.timeout)
+            else:
+                case["roles"]["whole"] = {"status": "CONSTRUCTION_REVIEW",
+                    "reason": "The connected alternative requires one complete target molecule per search."}
         for role in ROLES:
             if (case_id, role) in priors:
                 packet, number = priors.pop((case_id, role))
                 spec = case["roles"].get(role)
-                if spec is None or not spec.get("setup_sha256"):
+                deferred = role == "whole" and spec is not None and "build_on_fallback" in spec
+                if spec is None or (not deferred and not spec.get("setup_sha256")):
                     raise ValueError("A prior run requires a verified role in the same preparation.")
                 directory, number = Path(packet), int(number)
                 if number <= 0:
                     raise ValueError("The prior run number must be positive.")
                 try:
-                    spec["prior"] = stage_prior(dest / role, directory, number)
+                    if deferred:
+                        spec["deferred_prior"] = stage_prior(duplexes, directory, number, deferred=True)
+                    else:
+                        spec["prior"] = stage_prior(dest / role, directory, number)
                 except (KeyError, OSError, RuntimeError, ValueError) as exc:
                     spec.update(status="PRIOR_REVIEW", reason=str(exc),
                         declined_prior={"run": number, "result_sha256":
@@ -110,6 +125,7 @@ def _freeze(source, stage, args):
     return write_record(stage / "plan.json", {
         "schema": "nasolve.premr-campaign/1", "batch_sha256": file_sha256(stage / "batch.json"),
         "request_sha256": file_sha256(stage / "request.json"), "order": ids, "cases": cases,
+        "build_whole_on_fallback": args.build_whole_on_fallback,
     })
 
 
@@ -145,6 +161,8 @@ def _start_or_reopen(source, out, args):
         raise ValueError("The recorded preparation or request changed.")
     if args.out is not None and file_sha256(path_in(source, "batch.json")) != plan["batch_sha256"]:
         raise ValueError("This execution was frozen for a different prepared batch.")
+    if args.build_whole_on_fallback and not plan.get("build_whole_on_fallback"):
+        raise ValueError("Requesting a new connected-model alternative requires a fresh campaign.")
     # Repeating the original command is safe. Any new supplied source must be exactly the
     # prior scientific declaration; extra inputs after seeing ranks need a fresh campaign.
     wholes = _declarations(args.whole_sibling, plan["cases"], roles=False)
@@ -155,7 +173,7 @@ def _start_or_reopen(source, out, args):
             raise ValueError("A different whole construction requires a fresh campaign.")
     for (case_id,role), (directory, number) in _declarations(args.existing_run, plan["cases"], roles=True).items():
         spec = plan["cases"][case_id]["roles"].get(role, {})
-        prior = spec.get("prior") or spec.get("declined_prior", {})
+        prior = spec.get("prior") or spec.get("deferred_prior") or spec.get("declined_prior", {})
         if (prior.get("run") != int(number)
                 or prior.get("setup_sha256") != _digest_if_present(Path(directory) / "setup.json")
                 or prior.get("result_sha256") != _digest_if_present(_run_folder(Path(directory), int(number)) / "result.json")):
@@ -171,9 +189,7 @@ def _verified_report(packet, sample, current, expected, report, role, prior=Fals
         raise ValueError("The frozen numbered native result changed.")
     details = inspect_run(packet, current, number, role)
     sample.update(result_sha256=file_sha256(result_file), status=details["status"], stopped_verified=True)
-    relative = Path("cases") / packet.parent.name / role
-    if prior:
-        relative /= "prior"
+    relative = current.relative_to(packet.parents[2])
     report.update(status=details["status"], result=details, native_packet=str(relative), run=number, selected_rank=None)
     for rank in details["ranks"]:
         common = [str(relative), "--run", str(number), "--rank", str(rank["rank"])]
@@ -238,7 +254,38 @@ def _launch(packet, role, report, timeout, root, save):
     _verified_report(packet, attempt, packet, {}, report, role)
 
 
-def execute(source, args):
+def _verify_role(case, role, spec, record):
+    """Reopen the actual writer, including a connected model constructed after the duplex run."""
+    if "build_on_fallback" in spec:
+        from .premr_campaign_build import reconcile_builder, verify_builder_source
+        verify_builder_source(case, spec)
+        reconcile_builder(case, spec, record)
+    effective = {**spec, **record.get("built", {})}
+    if "construction_sha256" in effective:
+        from .pre_mr_whole import verify_whole
+        construction = path_in(case, effective.get("construction_directory", "construction"))
+        if file_sha256(construction / "whole.json") != effective["construction_sha256"]:
+            raise ValueError("The frozen whole-construction evidence changed.")
+        checked_whole = verify_whole(construction)
+    if effective.get("setup_sha256"):
+        packet = path_in(case, role)
+        if effective["setup_sha256"] != file_sha256(path_in(packet, "setup.json")):
+            raise ValueError("The staged PreMR setup changed.")
+        setup = verify_search(packet)
+        if role == "whole" and checked_whole["search_model"]["sha256"] != setup["bodies"][0]["model"]["sha256"]:
+            raise ValueError("The frozen whole construction and staged search model disagree.")
+        if "prior" in effective and not record["attempts"]:
+            prior = effective["prior"]
+            native = path_in(case, prior.get("case_directory", f"{role}/prior"))
+            if prior["setup_sha256"] != file_sha256(native / "setup.json"):
+                raise ValueError("The prior native inputs changed.")
+            _verified_report(packet, {"run": prior["run"]}, native, prior, record, role, prior=True)
+        else:
+            _resume_attempt(packet, role, record)
+    return effective
+
+
+def _execute_prepared(source, args):
     source = Path(source).expanduser().resolve(strict=True)
     out = (Path(args.out).expanduser() if args.out is not None else source).absolute()
     if out.is_symlink() or (args.out is not None and (out.resolve().is_relative_to(source) or source.is_relative_to(out.resolve()))):
@@ -264,28 +311,7 @@ def execute(source, args):
             records = progress["datasets"][case_id]
             for role, spec in case["roles"].items():
                 record = records[role]
-                if "construction_sha256" in spec:
-                    from .pre_mr_whole import verify_whole
-                    construction = path_in(out, f"cases/{case_id}/construction")
-                    if file_sha256(construction / "whole.json") != spec["construction_sha256"]:
-                        raise ValueError("The frozen whole-construction evidence changed.")
-                    checked_whole = verify_whole(construction)
-                if spec.get("setup_sha256"):
-                    packet = path_in(out, f"cases/{case_id}/{role}")
-                    if spec["setup_sha256"] != file_sha256(path_in(packet, "setup.json")):
-                        raise ValueError("The staged PreMR setup changed.")
-                    setup = verify_search(packet)
-                    if role == "whole":
-                        if checked_whole["search_model"]["sha256"] != setup["bodies"][0]["model"]["sha256"]:
-                            raise ValueError("The frozen whole construction and staged search model disagree.")
-                    if "prior" in spec and not record["attempts"]:
-                        prior = spec["prior"]
-                        native = path_in(packet, "prior")
-                        if prior["setup_sha256"] != file_sha256(native / "setup.json"):
-                            raise ValueError("The prior native inputs changed.")
-                        _verified_report(packet, {"run": prior["run"]}, native, prior, record, role, prior=True)
-                    else:
-                        _resume_attempt(packet, role, record)
+                _verify_role(path_in(out, f"cases/{case_id}"), role, spec, record)
                 if (case_id,role) in retries and record["status"] not in RETRYABLE:
                     raise ValueError(f"No verified stopped failure to retry for {case_id}/{role}.")
         save()
@@ -293,13 +319,15 @@ def execute(source, args):
         blocked = any(r["status"] == "VERIFY_NATIVE_OWNER" for rows in progress["datasets"].values() for r in rows.values())
         for case_id in ids:
             case = plan["cases"][case_id]
+            directory = path_in(out, f"cases/{case_id}")
             for role in ROLES:
                 spec = case["roles"].get(role)
                 if spec is None:
                     continue
                 record = progress["datasets"][case_id][role]
-                if not spec.get("setup_sha256") or spec.get("status") == "PRIOR_REVIEW":
-                    record["next"] = spec.get("reason")
+                effective = {**spec, **record.get("built", {})}
+                if record["status"] in {"PRIOR_REVIEW", "CONSTRUCTION_REVIEW"}:
+                    record["next"] = effective.get("reason") or record.get("next")
                     continue
                 if role == "whole":
                     duplexes = progress["datasets"][case_id]["duplexes"]
@@ -309,6 +337,23 @@ def execute(source, args):
                         record["next"] = "Retain this predeclared sibling until the drawn-duplex outcome warrants it."
                         continue
                 retry = (case_id, role) in retries
+                if "build_on_fallback" in spec and (not record.get("built") or
+                        (retry and record["status"] == "BUILD_INTERRUPTED")):
+                    if not blocked and budget != 0 and (record["status"] == "PENDING" or retry):
+                        from .premr_campaign_build import run_builder
+                        run_builder(directory, spec, record, args.phenix_root, save, args.timeout if retry else None)
+                        effective = _verify_role(directory, role, spec, record)
+                        blocked = record["status"] == "VERIFY_NATIVE_OWNER"
+                        retry = False
+                    if not effective.get("setup_sha256") or record["status"] == "PRIOR_REVIEW":
+                        if record["status"] in {"CONSTRUCTION_REVIEW", "PRIOR_REVIEW"}:
+                            record["next"] = effective.get("reason") or record.get("next")
+                        else:
+                            record["next"] = _next(record, case_id, role, case)
+                        save()
+                        continue
+                if not effective.get("setup_sha256"):
+                    continue
                 if not blocked and budget != 0 and (record["status"] == "PENDING" or retry):
                     _launch(path_in(out, f"cases/{case_id}/{role}"), role, record, args.timeout, args.phenix_root, save)
                     blocked = record["status"] == "VERIFY_NATIVE_OWNER"
@@ -323,6 +368,8 @@ def execute(source, args):
 def _next(record, case, role, frozen):
     status = record["status"]
     if status == "PENDING":
+        if "build_on_fallback" in frozen["roles"].get(role, {}) and not record.get("built"):
+            return "Resume to build and check one connected molecule from this experiment's original Coot duplexes."
         return "Resume this campaign to search its verified original working amplitudes."
     if status == "VERIFY_NATIVE_OWNER":
         return "Inspect the recorded native process and numbered directory; its inactivity is unverified."
@@ -338,6 +385,18 @@ def _next(record, case, role, frozen):
     if status == "PLACEMENTS_RECORDED":
         return "Inspect each written model and map, the strand paths and crystal images before choosing a rank."
     return "Review the native search evidence and supply a compatible physical placement or another documented hypothesis."
+
+
+def execute(source, args):
+    if not math.isfinite(args.timeout) or args.timeout <= 0 or (args.max_new_searches is not None and args.max_new_searches < 0):
+        raise ValueError("Use a positive finite time limit and a nonnegative new search budget.")
+    source = Path(source).expanduser().resolve(strict=True)
+    if source.is_file() or (source / "workflow.json").is_file():
+        from .premr_manifest_campaign import run_manifest_campaign
+        return run_manifest_campaign(source, args, _execute_prepared)
+    if args.coot is not None:
+        raise ValueError("--coot applies when starting from the original drawing manifest.")
+    return _execute_prepared(source, args)
 
 
 def command(args):

@@ -119,7 +119,7 @@ def test_unknown_native_owner_blocks_retry_and_other_experiments(tmp_path, monke
 
 @pytest.mark.parametrize("released", [False, True])
 def test_predeclared_whole_keeps_same_work_and_runs_only_on_trigger(tmp_path, monkeypatch, released):
-    from nasolve import premr_campaign_inputs
+    from nasolve import pre_mr_whole, premr_campaign_inputs
     from nasolve.pre_mr import verify_search
 
     batch = prepared(tmp_path, monkeypatch)
@@ -142,7 +142,7 @@ def test_predeclared_whole_keeps_same_work_and_runs_only_on_trigger(tmp_path, mo
         assert file_sha256(directory / shape.name) == pin
         return receipt
 
-    monkeypatch.setattr("nasolve.pre_mr_whole.verify_whole", from_writer)
+    monkeypatch.setattr(pre_mr_whole, "verify_whole", from_writer)
     monkeypatch.setattr(premr_campaign_inputs, "_whole_model", lambda *_: None)
     install_test_launcher(tmp_path, monkeypatch, "empty")
     out = tmp_path / "placed"

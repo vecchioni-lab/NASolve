@@ -79,14 +79,52 @@ one standalone experiment.
 
 ### Run and resume a drawing campaign
 
-From the folder containing the manifest above, the first command prepares the
-crystals and the second runs the ordinary Phaser search for each ready row.
-Give `--dataset ID` once per desired row to limit the set. Use
-`--max-new-searches N` to cap new native invocations on this call, including
-any predeclared alternatives. Zero freezes or verifies the experiment without
-starting Phaser. The default native time allowance is 600 seconds per search.
+From the folder containing the manifest above, this command prepares the
+original observations and ordered duplex models, searches each ready crystal
+and authorizes one connected alternative if the duplex placement warrants it.
 
-For a physically connected alternative, build a whole search body from the
+```sh
+nasolve campaign premr collection.json --out drawing-run --build-whole-on-fallback --timeout 600
+```
+
+Coot constructs the individual duplexes first. On a qualifying placement,
+packing or crossover failure, the whole-model constructor uses that row's
+original duplexes, ordered centre and directed axes. It places the three rods
+using their crossover geometry. Phenix regularizes the connected molecule
+without diffraction in an isolation cell. The written model must pass the
+constructor's strand, sugar, phosphate and close-contact checks before Phaser
+can search with it. Each whole search uses the same working observations and
+composition as its duplex parent. This option supports one seven-strand
+physical target comprising three duplexes. Ambiguous cuts, unsupported
+geometry and additional target copies produce a review with its reason.
+
+The manifest entry writes the ordinary `batch-prepare` output under
+`drawing-run/prepared/`. Read `drawing-run/placements/progress.json` for
+each native rank and its next action. Run the following command to continue
+from the staged files, including after moving the workflow directory. Resume
+checks the queued parts against their original search before any new launch
+and checks the recorded owner of an interrupted geometry calculation.
+
+```sh
+nasolve campaign premr drawing-run
+```
+
+The two-command preparation and search example above remains available for
+inspecting the work-only MTZ before the first search. Either entry accepts
+`--build-whole-on-fallback`. Omitting it keeps the ordinary duplex search.
+Give `--dataset ID` once per desired row to limit the set. Use
+`--max-new-searches N` to cap new Phaser runs on this call, including the
+alternative. With zero, a new raw manifest still runs Coot to prepare its
+declared rows. The connected geometry and any new Phaser run wait. The default
+native time allowance is 600 seconds per search. The optional isolated
+geometry step has a separate limit of the lesser of 300 seconds and the
+initially declared search timeout. A stopped technical geometry failure can
+be retried explicitly with `--retry ID whole --timeout SECONDS`, up to 300
+seconds for the new geometry attempt. If Coot preparation is interrupted before
+it records a final status, the command reports the last saved rows and
+requests an owner check before starting a fresh preparation directory.
+
+To supply a prebuilt alternative yourself, build a whole search body from the
 **same prepared parts** and declare it before the first search. For instance,
 the manifest's `crystal-B` uses physical centre strand G starting at drawn
 position 3.
@@ -148,6 +186,12 @@ same search model and measured flags. The campaign assigns no rank. Each
 native score remains tied to its crystal, space-group/search policy and
 actual written coordinates. The ordinary `campaign plan` and `campaign run`
 interfaces remain available for existing dataset trees.
+Under the original-manifest entry these paths are relative to
+`drawing-run/placements/`. Each triggered connected-model construction keeps
+its own `cases/ID/whole-builds/attempt_NNN/whole.json` and native evidence.
+When `--existing-run ID whole PACKET NUMBER` is supplied for an on-demand
+model, the earlier search stays separate until its physical model, native
+search parameters and original working observations match the new writer.
 
 ### Look up a local triangle template
 

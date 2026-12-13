@@ -12,7 +12,7 @@ from .model_assessment import file_sha256
 from .pre_mr import prepare_search, verify_search
 from .pre_mr_batch import _request
 from .pre_mr_handoff import _whole_model
-from .pre_mr_placements import _run_folder, read_numbered_search
+from .pre_mr_placements import _parameters, _run_folder, read_numbered_search
 
 
 def read_batch(root):
@@ -85,24 +85,38 @@ def same_experiment(first, second):
     return left, right
 
 
-def stage_prior(target, source, number):
-    """Retain and reproduce the foreign writer as-is; never rewrite its input receipt."""
-    source = Path(source).resolve(strict=True)
+def match_prior(target, source):
+    """Require the current physical hypothesis, observations and native search recipe."""
     left, right = same_experiment(target, source)
     if (left["bodies"] != right["bodies"] or left["parameters"] != right["parameters"]
             or left.get("parts_source") != right.get("parts_source")
             or left.get("asu_repeat") != right.get("asu_repeat")
             or left.get("paired_core") != right.get("paired_core")):
         raise ValueError("The submitted models, body order, physical register, composition or Phaser parameters differ.")
+
+
+def stage_prior(target, source, number, *, deferred=False):
+    """Retain the foreign writer as-is. Deferred geometry must match before its result can be used."""
+    source = Path(source).resolve(strict=True)
+    if deferred:
+        same_experiment(target, source)
+    else:
+        match_prior(target, source)
     _, native = read_numbered_search(source, number)
     if native.get("fixed_space_group") is not None:
         raise ValueError("This campaign uses the default hand search; the proposed numbered run fixed the space group.")
     if native["status"] == "OUTPUT_REVIEW":
         raise ValueError("An unqualified native writer cannot supply an imported result.")
     folder = _run_folder(source, number)
+    # A standalone numbered run can have its own space-group policy. This
+    # campaign requests the ordinary stock policy for each independent row.
+    parameters = path_in(source, native["parameters"]["relative_path"])
+    if parameters.read_text(encoding="utf-8") != _parameters(verify_search(source)):
+        raise ValueError("The numbered run used different effective Phaser parameters from this campaign.")
     refs = [native["request"], native["log"], native["parameters"]]
     for rank in native["placements"]:
         refs.extend(r for r in (rank["model"], rank["map"]) if r)
+    destination = target.parent / "recorded-whole" if deferred else target / "prior"
     with TemporaryDirectory(dir=target, prefix=".import-") as stage:
         original = Path(stage) / "prior"
         copy_packet(source, original)
@@ -119,40 +133,56 @@ def stage_prior(target, source, number):
         proof = {"run": number, "setup_sha256": file_sha256(original / "setup.json"),
                  "result_sha256": file_sha256(copied / "result.json"),
                  "phenix_version": native["phenix_version"], "phaser_version": native["phaser_version"]}
-        original.rename(target / "prior")
+        original.rename(destination)
+    if deferred:
+        proof["case_directory"] = destination.name
     return proof
 
 
-def stage_sibling(case_root, source):
+def stage_sibling(case_root, source, *, keep_in_place=False):
     """The complete alternative must originate from this prepared drawing and parts parent."""
     from .pre_mr_whole import verify_whole
 
     source = Path(source).resolve(strict=True)
     primary = case_root / "duplexes"
     whole = case_root / "whole"
-    construction = case_root / "construction"
+    construction = source if keep_in_place else case_root / "construction"
     receipt = verify_whole(source)
     left = verify_search(primary)
     # Only the constructor's declared evidence travels with the execution.
-    construction.mkdir()
-    for name in [*receipt["files"], "whole.json"]:
-        member = path_in(construction, name)
-        member.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(path_in(source, name), member)
-    if verify_whole(construction) != receipt:
-        raise ValueError("The whole-model construction did not verify after relocation.")
+    if source != construction.resolve():
+        construction.mkdir()
+        for name in [*receipt["files"], "whole.json"]:
+            member = path_in(construction, name)
+            member.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(path_in(source, name), member)
+        if verify_whole(construction) != receipt:
+            raise ValueError("The whole-model construction did not verify after relocation.")
     evidence = {"construction_sha256": file_sha256(construction / "whole.json"),
+                "construction_directory": str(construction.relative_to(case_root)),
                 "construction_status": receipt["status"]}
     if receipt["status"] != "UNPLACED_SEARCH_PRIOR":
-        return {**evidence, "status": "CONSTRUCTION_REVIEW",
-                "reason": f"The whole constructor reported {receipt['status']}. Inspect construction/whole.json."}
+        native = receipt.get("native", {})
+        reason = receipt.get("reason") or native.get("reason")
+        status = "CONSTRUCTION_REVIEW"
+        if keep_in_place and native and native.get("exit_code") != 0:
+            status = "BUILD_INTERRUPTED" if native.get("process_stopped") is True else "VERIFY_NATIVE_OWNER"
+        return {**evidence, "status": status,
+                "reason": f"The whole constructor reported {receipt['status']}. "
+                          + (reason or f"Inspect {evidence['construction_directory']}/whole.json.")}
     if left["target_copies"] != 1 or receipt["parts_proof"] != left["parts_source"]:
         return {**evidence, "status": "CONSTRUCTION_REVIEW",
                 "reason": "The released geometry requires the same original parts, physical order and one target copy."}
     model = path_in(construction, receipt["search_model"]["relative_path"])
     target = primary / "inputs/target.txt"
     _whole_model(model, read_sequence_file(target))
-    prepare_search(target, 1, [model], None, whole, work_parent=primary,
-                   keep_placements=left.get("keep_placements"), search_order=left.get("search_order"))
+    if not whole.is_dir():
+        with TemporaryDirectory(dir=case_root, prefix=".whole-search-") as stage:
+            packet = Path(stage) / "packet"
+            prepare_search(target, 1, [model], None, packet, work_parent=primary,
+                           keep_placements=left.get("keep_placements"), search_order=left.get("search_order"))
+            packet.rename(whole)
     same_experiment(primary, whole)
+    if verify_search(whole)["bodies"][0]["model"]["sha256"] != receipt["search_model"]["sha256"]:
+        raise ValueError("The whole search packet contains a different released model.")
     return {**evidence, "setup_sha256": file_sha256(whole / "setup.json")}
