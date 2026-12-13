@@ -12,6 +12,8 @@ repository history.
   when two physical strand lengths disagree with the drawing. It measures
   alternative crystal images and every drawn pair, and records each base or
   terminal phosphate that needs attention before a new bond can be built.
+  `nasolve-register-doctor path-seed` writes a rethreaded coordinate trial
+  with per-site provenance and measures both sugar attachments at each new join.
 
 - Add `nasolve-register-doctor` to check a placed DNA triangle against its
   NAPrep drawing or NASolve layout and ordered strands. Nick/register

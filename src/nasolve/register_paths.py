@@ -84,7 +84,8 @@ class _CrystalDistances:
         structure, _ = _read_model(model, model_number, gemmi)
         if not structure.cell.is_crystal() or not structure.spacegroup_hm:
             raise ValueError("A measured crystal cell and space group are required for a terminal transfer")
-        self.gemmi, self.cell, self.group = _crystal(list(structure.cell.parameters), structure.spacegroup_hm)
+        self.gemmi, _, self.group = _crystal(list(structure.cell.parameters), structure.spacegroup_hm)
+        self.cell = structure.cell
         self.sites = sites
         # Keep all caches local to this model and this assessment.
         self.pair_error = lru_cache(None)(self._pair_error)
