@@ -41,9 +41,15 @@
       "argv": ["python", "-m", "pip", "install", "-e", ".[topology]"],
       "effect": "Use the intended environment’s Python to install Gemmi and register the sticky-end inspector. Keep the recorded provider environment for historical checked runs."
     },
-    "entry_points": ["nasolve", "nasolve-topostitch-inspect", "nasolve-nick-catcher", "nasolve-register-preview"]
+    "entry_points": ["nasolve", "nasolve-topostitch-inspect", "nasolve-nick-catcher", "nasolve-register-preview", "nasolve-register-seed"]
   },
   "workflows": {
+    "fixed_track_register_seed": {
+      "mode": "preparation",
+      "argv": ["nasolve-register-seed", "MODEL.pdb", "SLOTS.json", "ORDER.fa", "--rod-shift", "0", "--centre-start", "1", "--out", "SEED"],
+      "result": "Builds a canonical seven-strand DNA seed with fixed C1′ coordinates and measured source base/bridge geometry, then verifies the written atom and join inventory.",
+      "guide": "docs/fixed-track-register.md#construct-the-coordinate-seed"
+    },
     "fixed_track_register_preview": {
       "mode": "inspection",
       "argv": ["nasolve-register-preview", "MODEL.pdb", "SLOTS.json", "ORDER.fa", "--rod-shift", "0", "--centre-start", "1", "--json"],

@@ -1436,7 +1436,10 @@ nasolve-register-preview model.pdb slots.json order.fa --rod-shift 0 --centre-st
 
 The preview identifies the physical 5′ ends, changed bases and directed
 joins, with the measured O3′–O5′ and available O3′–P distances.
-[Prepare a fixed-track ledger](docs/fixed-track-register.md).
+To construct the cyclic hypothesis, run `nasolve-register-seed` with the same
+three inputs and options plus `--out FRESH_DIRECTORY`. Its receipt records the
+source of each changed base and bridge and the written C–O attachment lengths.
+[Prepare a fixed-track ledger and construct a seed](docs/fixed-track-register.md).
 
 ## Experimental TopoStitch inspection and previews
 

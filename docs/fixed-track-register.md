@@ -88,3 +88,67 @@ crystal images and terminal pairing contacts still require their own check.
 A new thread through the same duplex tracks can need new atom identities,
 phosphate construction and geometry recovery before any diffraction trial.
 [Phosphate density screen](nick-catcher.md) · [Crystal mate and end inspection](topostitch-periodic.md) · [Executable synthetic examples](../tests/test_fixed_track_register.py).
+
+## Construct the coordinate seed
+
+For a cyclic assignment, the optional writer builds one atom model ready for
+geometry inspection. It takes the same three source files as the preview.
+The output directory must be new.
+
+```bash
+nasolve-register-seed triangle.cif slots.json order.fa --rod-shift 0 --centre-start 10 --out seed-001
+```
+
+The input needs the complete heavy atoms of each canonical DNA sugar and
+base, one occupied conformer per residue, and each modeled internal phosphate
+enclosed by its four named oxygens. The source model supplies every atom
+template used. The writer proves that every C1′ retains its exact source
+Cartesian position and that each written strand follows the ordered sequence.
+
+**Base identity.** Unchanged bases stay on their measured sugars. For a
+substitution, the original residue at that *target drawing address* supplies
+the new base. The C1′→N9 direction and N9→C4 direction define a purine frame.
+Pyrimidines use C1′→N1 and N1→C2. A proper rigid rotation carries the complete
+base from its measured frame onto the assigned host sugar.
+
+**Phosphate and nick.** An open 5′ OH retains O5′. A declared terminal
+phosphate carries the P and named nonbridging oxygens actually observed on
+the same source strand. If its 5′ site changes, O5′, C5′ and C4′ set the new
+frame of that group. This preserves partial terminal oxygen inventories,
+including a source with P, OP1 and OP2.
+
+For each changed internal join, the upstream O3′ and downstream O5′, P, OP1
+and OP2 move together as a rigid group. The two anchor carbons stay fixed.
+
+```mermaid
+flowchart LR
+  A["C3′ upstream"] --- B["O3′"]
+  B --- C["P"]
+  C --- D["O5′"]
+  D --- E["C5′ downstream"]
+  C --- F["OP1"]
+  C --- G["OP2"]
+  classDef moved fill:#d7efe6,stroke:#276750,color:#133c30
+  class B,C,D,F,G moved
+```
+
+Every intact internal source join supplies a candidate. The O3′→O5′ axis
+aligns exactly with the proposed opening. The remaining rotation best aligns
+the two O→C attachment directions. The source and target oxygen midpoints
+coincide. Source selection minimizes the sum of squared C–O length changes
+(in Å) and squared unit-direction differences over the two attachments. Donor
+addresses break equal-score ties. The receipt gives each source identity,
+row-vector rotation and translation, oxygen movement and both **written**
+C–O bond lengths. Large carbon–oxygen distortions flag a seam that still needs
+local geometry accommodation even when the phosphorus cage itself is sound.
+
+The writer uses a fresh uniform isotropic B of 40 Å² and occupancy 1. The
+output contains the seven DNA strands, each numbered from 1 in new 5′ order.
+The `nasolve.fixed-track-seed/1` receipt lists omitted non-nucleotide residues
+and hydrogens, the native source IDs including insertion codes, each target
+sequence, all directed written O3′–P distances and any sugar-hand issues.
+Coordinates use the input's format (`seed.pdb` or `seed.cif`). The reader
+rechecks the cell, fractional frame, exact C1′ values, inventories and named
+oxygen order after writing. The packet closes with `seed.json` and the model's
+SHA-256. Review each attachment, sugar and crystal contact before diffraction
+refinement. [Coordinate regressions](../tests/test_fixed_track_seed.py).

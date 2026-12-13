@@ -7,7 +7,9 @@ nucleotide positions with signed MTZ coefficients using Gemmi. It reports
 whole-cell map samples before a proposed change in strand register. The
 [fixed-track register preview](fixed-track-register.md) binds one-to-one
 author residue and drawing slot assignments to that model and compares
-the old and proposed directed joins in the supplied frame.
+the old and proposed directed joins in the supplied frame. The optional
+[seed writer](fixed-track-register.md#construct-the-coordinate-seed) materializes a cyclic
+assignment from canonical DNA, preserving C1′ and tracing the sources of all changed atoms.
 
 The additive [prepared-source review](prepared-source-review.md) binds an
 explicit external canonical DNA model, measured original and effective

@@ -24,7 +24,9 @@ and matched diffraction controls are now recorded below.
 The [phosphate nick catcher](nick-catcher.md) screens a supplied signed
 difference map across all modeled nucleotide phosphorus sites. The
 [fixed-track register preview](fixed-track-register.md) traces a proposed
-5′ cut and cyclic duplex assignment against the ordered strands and author coordinates.
+5′ cut and duplex assignment against the ordered strands and author coordinates.
+Its [coordinate seed](fixed-track-register.md#construct-the-coordinate-seed) carries measured
+bases and phosphate bridges onto the proposed cyclic assignment.
 
 **Unified CLI release:** [PR #33](https://github.com/vecchioni-lab/NASolve/pull/33)
 joins the qualified compact worker, [paired-input authoring](topostitch-paired-inputs.md)

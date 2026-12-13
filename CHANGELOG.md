@@ -8,6 +8,12 @@ repository history.
 
 ## [Unreleased]
 
+- Add `nasolve-register-seed` for explicitly registered canonical DNA. It
+  resequences each fixed sugar and transports complete source phosphate
+  bridges onto changed cyclic joins. Each true 5′ end retains its declared
+  group and measured terminal oxygen inventory. The seed carries uniform
+  B40/Q1 and a report of its atom sources, written joins and attachment strain.
+
 - Add `nasolve-register-preview` to trace another ordered centre cut and
   cyclic duplex assignment over an explicit model-bound DNA design ledger.
   The read-only table and JSON identify the physical 5′ ends, changed bases
