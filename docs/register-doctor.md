@@ -87,7 +87,7 @@ Run the assessment after placing the duplexes and again on a candidate reconstru
 
 A completed 899 control followed the local-cut decision through an actual restored phosphodiester bond while retaining all sugar positions. A separate historical reconstruction on 789 contained seven author chains after manual stitching but still had nine physical segments. The two observations need different interventions. The numerical fit is reviewed alongside the experimental phases, chemical contacts and the written model before the crystallographer decides whether to proceed to deposition.
 
-The full-auto campaign currently needs a search model before its normal MR and refinement stages. A standard drawing can separately supply duplex search parts. A qualifying Phaser placement and a complete, registered strand model are separate handoffs in this workflow. [Full-auto campaign](campaign-full-auto.md) · [Design and constructor inputs](fixed-track-ledger.md#construct-from-standard-inputs) · [Signed phosphate comparison](nick-register.md)
+The drawing campaign can invoke this assessment for its written ranks with `--review-ranks`. The original manifest supplies the axes, design and ordered material. Later signed-map and recut comparisons take the specific refined model and map selected for inspection. [Drawing-to-Coot walkthrough](drawing-to-coot.md) · [Signed phosphate comparison](nick-register.md)
 
 ## Test the chemistry of a terminal transfer
 

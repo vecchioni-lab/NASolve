@@ -11,13 +11,13 @@ Guarded behavior stays the default; numerical success is not user approval.
 The ordinary campaign checks for an initial search model. In a paired
 899-8N and 899-9N trial, the authentic processed folders and standard
 NAPrep drawing reached `BLOCKED / MODEL_REQUIRED` in both plan and run.
-The separate PreMR commands construct duplex parts and select working data
-for placement. A Phaser rank that places fragments still needs its sequence
-register, physical connections and terminal groups checked. A whole placed
-model can go directly to the strand assessment. The usual full-auto Doctor
-controls refinement escalation. These construction and strand-assessment
-steps currently have explicit CLI entry points.
-[PreMR guide](pre-mr-models.md) · [When to recut a strand](register-doctor.md)
+For a drawing-led campaign, run `nasolve campaign premr collection.json --out
+RUN --build-whole-on-fallback --review-ranks`. This entry builds the search
+parts from each original drawing, uses working reflections for placement,
+tries a connected molecule on specified failures and records each rank's
+physical strand and crystal-contact readout. A selected eligible whole
+rank can enter ordinary PostMR. The usual full-auto Doctor controls
+refinement escalation for dataset campaigns. [Drawing-to-Coot walkthrough](drawing-to-coot.md)
 
 ## Permission to investigate, not automatic approval
 

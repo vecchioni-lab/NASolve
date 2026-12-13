@@ -9,6 +9,7 @@ history. You can open any named checkpoint in Coot.
 | --- | --- |
 | Install NASolve and check Phenix, Coot and NARestraints | [Install](#install) · [Check the runtime](#check-the-runtime) |
 | Solve one dataset, inspect a model or return to an earlier refinement | [Run AutoMR through AutoRefine](#run-automr-through-autorefine) · [Inspect a checkpoint](#inspect-the-prepared-model-in-coot) |
+| Start from a NAPrep drawing, ordered strands and processed crystal data | [From a drawing to a model in Coot](docs/drawing-to-coot.md) |
 | Construct a whole canonical DNA triangle from ordered strands | [Drawing, Coot parts and whole-model geometry](docs/pre-mr-models.md#build-one-unplaced-triangle-from-its-ordered-strands) |
 | Prepare a modified nucleotide or restrain a whole duplex | [Checked chemistry and demonstrated support](docs/cif-doctor.md#current-capability-boundary) · [Whole-model recipe](docs/full-model-restraints.md) |
 | Place or inspect an internal phosphorothioate | [Prepare the mutation and its strand links](docs/cif-doctor.md#prepare-an-internal-phosphorothioate) · [Measure a deposited site](docs/cif-doctor.md#measure-a-declared-phosphorothioate-link) · [Check the forces Phenix used](docs/cif-doctor.md#check-which-link-restraints-phenix-used) |

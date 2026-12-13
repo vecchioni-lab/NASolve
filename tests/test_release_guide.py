@@ -52,3 +52,15 @@ def test_documented_sulfur_link_inspection(tmp_path, capsys):
     site, = json.loads(capsys.readouterr().out)["sites"]
     assert site["status"] == "MEASURED"
     assert len(site["angles_deg"]) == 6
+
+
+def test_drawing_campaign_and_replay_are_discoverable_from_the_user_guide():
+    guide = json.loads((ROOT / "docs/current-behavior.json").read_text())
+    route = guide["workflows"]["drawing_campaign_to_coot"]
+    parser = build_parser()
+    first = parser.parse_args(route["argv"][1:])
+    replay = parser.parse_args(route["reopen_argv"][1:])
+    assert first.build_whole_on_fallback and first.review_ranks
+    assert replay.review_ranks and replay.max_new_searches == 0
+    assert route["guide"] in (ROOT / "README.md").read_text()
+    assert Path(route["guide"]).name in (ROOT / "docs/README.md").read_text()

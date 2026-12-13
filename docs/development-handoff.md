@@ -5,38 +5,20 @@ construction; Rowan owns the complete-force receiver and diffraction bridge;
 Hazel independently audits actual written geometry. Scientific models remain
 unselected. Current priorities come from the [audited roadmap](topostitch-roadmap.md).
 
-The [nick/register workflow](nick-register.md) now compares supplied centre
-cuts and fixed duplex assignments in one local, rotatable packet. Each
-candidate preserves the source-to-target residue correspondence through its
-geometry and sticky-end inspection.
+The [drawing-to-Coot walkthrough](drawing-to-coot.md) is the entry for ordered
+NAPrep designs and processed observations. The drawing campaign builds Coot
+duplexes, conditionally tries a connected molecule on the same working data
+and prints a strand and packing decision. A chosen eligible rank can enter
+ordinary PostMR and the [original-intensity receiver](centre-recut-diffraction.md).
+In the two 899 controls, 8N stopped at the MR disposition and 9N completed
+four cycles with a poor fit and three open interfaces. The earlier ordered
+8N Coot inspection model remains a separate donor-informed result.
 
-The [terminal transfer check](register-doctor.md#when-two-strand-lengths-disagree) enumerates a displaced terminal block and one possible companion recut from the measured crystal and drawing.
-
-The [strand assessment](register-doctor.md) now connects the drawing,
-ordered material, signed-map comparison and returned geometry. The existing
-full-auto campaign still needs a search model. Automatic construction of
-an arbitrary connected target from independently placed fragments remains open.
-
-The [whole-model pre-MR constructor](pre-mr-models.md#build-one-unplaced-triangle-from-its-ordered-strands)
-now joins canonical Coot duplexes from the ordered design. Its checked output
-is one unplaced molecule. Crystal ASU multiplicity remains a search input.
-
-The [standard-input constructor](fixed-track-ledger.md#construct-from-standard-inputs)
-now reproduces the earlier 899 recut and cyclic seed from the original
-drawing and ordered material. The registered 3T18 SI construction also
-replays on its native NASolve layout with the declared repeated copies.
-The [matched diffraction comparison](centre-recut-diffraction.md) now generates the two physical numbering schemes’ DNA restraints from the construction and receives a verified recut for ordinary four-cycle refinement.
-A single accepted PostMR rank can use the same four-cycle method with its own drawing and original measured intensities.
-
-The [centre-recut receiver](centre-recut-recovery.md) runs a bounded local
-geometry repair on a placed model and returns a checked writer or the observed
-reason for a hold.
-
-Willow's [phosphate nick catcher](nick-catcher.md) ranks modeled phosphates
-in a signed difference map and reports nearby sugar and positive-lobe evidence.
-The [fixed-track preview](fixed-track-register.md) follows these candidates
-through the ordered strands. Its [seed writer](fixed-track-register.md#construct-the-coordinate-seed)
-builds the proposed atoms, reports attachment strain and preserves each physical sugar C1′.
+[Strand assessment](register-doctor.md) handles local centre cuts, terminal
+block transfers and written native bond verification. [Repeat preparation](pre-mr-models.md#choose-a-repeat-from-the-drawing)
+keeps the ASU repeat distinct from the complete threefold triangle. These
+workflows retain the alternative models, measured geometry and parent
+needed to revisit an unsuccessful choice.
 
 **Development cadence:** use affected tests and focused profiles between main
 integrations. Batch stable work toward main about weekly, running the full
@@ -205,7 +187,13 @@ fixed-glycosidic-axis reach limit remain evidence, not candidates to repeat.
    its full software gate passes on the exact runtime above. Each attempt starts from its frozen
    prepared source. Continuation from a written child needs a new source record
    and fresh preflight; ordinary AutoMR/PostMR ancestry is still not inferred.
-2. **899 refinement and density.** Keep the fixed-coordinate directional and chemical-group comparisons distinct from the actual prepared-source XYZ children. Any future freely estimated group ADPs or weight search needs its own qualified scattering and force policy. Keep the 88 historical test reflections out of proposal generation. The two regional work-only omit maps are available for the G9–G10 join and the A/F crystal contact.
+2. **899 placement, density and inspection.** Keep the local start-10
+   Coot package ready for Simon. Official OneDep validation awaits his visual
+   review. For the drawing-only route, compare a prospectively specified
+   duplex-shape alternative when the connected pose has open crystal contacts.
+   Require the same original working data, actual written crossover bonds and
+   measured sticky interfaces before interpreting a new placement. Keep the
+   original test reflections out of proposal generation. [Campaign decisions](drawing-to-coot.md)
 3. **Processing sensitivity:** authenticate a second measured table from the
    same sweep before a fixed-pose/common-index comparison. The retained summary
    alone is insufficient; keep the five strong l=3 families and original flags.

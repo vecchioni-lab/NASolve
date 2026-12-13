@@ -6,6 +6,11 @@ command contracts. The [short handoff](development-handoff.md) records ownership
 evidence and the next bounded task. The [TopoStitch descriptor](topostitch.md)
 explains the full path; the [audited roadmap](topostitch-roadmap.md) owns open gates.
 
+[From a NAPrep drawing to a model in Coot](drawing-to-coot.md) follows the
+installed commands from original working data through placement, crystal
+contacts, physical strand assignment and a qualified PostMR refinement.
+The worked 899 and threefold cases show where the route stops.
+
 The [report-style walkthrough series](campaign-model-roadmap.md#report-style-cli-walkthroughs-queued)
 is planned for new and returning CLI users; its first deposited example remains
 to be qualified. The [documentation stability gate](collaboration.md#documentation-and-walkthrough-stability)

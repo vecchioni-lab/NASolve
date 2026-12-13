@@ -44,6 +44,14 @@
     "entry_points": ["nasolve", "nasolve-topostitch-inspect", "nasolve-nick-register", "nasolve-nick-catcher", "nasolve-register-plan", "nasolve-register-ledger", "nasolve-register-preview", "nasolve-register-seed", "nasolve-register-construct", "nasolve-register-doctor", "nasolve-register-recover", "nasolve-register-refine"]
   },
   "workflows": {
+    "drawing_campaign_to_coot": {
+      "mode": "preparation_and_molecular_replacement",
+      "availability": "Willow development branch",
+      "argv": ["nasolve", "campaign", "premr", "COLLECTION.json", "--out", "CAMPAIGN", "--build-whole-on-fallback", "--review-ranks"],
+      "reopen_argv": ["nasolve", "campaign", "premr", "CAMPAIGN", "--max-new-searches", "0", "--review-ranks"],
+      "result": "Searches each crystal's original working data, conditionally constructs one connected alternative and reports the placed paths and crystal contacts for inspection. A selected eligible rank enters PostMR through its explicit handoff.",
+      "guide": "docs/drawing-to-coot.md"
+    },
     "drawn_strand_assessment": {
       "mode": "preparation",
       "availability": "Willow development branch",

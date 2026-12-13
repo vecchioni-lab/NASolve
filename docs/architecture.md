@@ -2,6 +2,14 @@
 
 NASolve orchestrates external crystallographic programs; it does not reimplement them.
 
+The [drawing campaign](drawing-to-coot.md) links NAPrep, the Coot duplex
+builder and the numbered working-data Phaser search. Its fallback consumes
+the same ordered design and working observations. Each written model can be
+assessed against the physical strand paths and crystal interfaces. A
+scientist chooses a complete rank for the ordinary PostMR handoff. The
+unchanged-rank refinement receiver verifies that handoff against the original
+diffraction source and measures the written geometry again after Phenix.
+
 The [whole-body pre-MR constructor](pre-mr-models.md#build-one-unplaced-triangle-from-its-ordered-strands)
 fits three verified canonical duplexes to the physical crossover register.
 Its isolated Phenix minimization receives the declared base pairs and consecutive
