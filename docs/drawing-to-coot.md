@@ -22,6 +22,12 @@ nasolve campaign premr campaign-001 --max-new-searches 0 --review-ranks
 
 This reopens the saved results. For a manifest run, read `campaign-001/placements/progress.json` and the printed rank-review paths relative to `placements/`. Each rank identifies its native packet, model, maps, crossovers and next decision. A geometry hold, unverified process or incomplete model has its own reason. A timeout requires an explicit retry. The ordinary dataset commands `nasolve campaign plan` and `run` still expect an initial search model.
 
+When the crystal may contain one molecular third, use `--max-new-searches 0`
+on the initial command. In `prepared/batch.json`, each row’s `design_repeat`
+compares the verified arms and physical oligos. An eligible row supplies the
+representative size, the three centre occurrences and commands to prepare a
+separate working-data search once experimental ASU content supports that choice.
+
 ## Choose an operation from the written evidence
 
 | Observation | Supported next step |

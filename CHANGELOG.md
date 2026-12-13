@@ -15,6 +15,11 @@ repository history.
   duplex from a verified parts library. Each arm keeps its own drawn register,
   strand breaks and end groups, including arms of different lengths.
 
+- Drawing-batch preparation now records whether one verified duplex recreates
+  the complete three-arm design. Eligible rows give the whole and repeat
+  lengths, the three centre-end occurrences and standalone preparation
+  commands for a separately supported one-repeat ASU hypothesis.
+
 - Add `nasolve premr run --fixed-space-group` to search only the verified
   work MTZ's setting. The numbered request retains the fixed group, and the
   reader checks actual Phaser search tables and written ranks before handoff.

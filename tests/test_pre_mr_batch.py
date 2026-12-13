@@ -52,6 +52,7 @@ def test_distinct_crystals_prepare_only_their_own_work_rows_and_relocate(tmp_pat
     previous = file_sha256(output / "batch.json")
     assert run(request, data, output, coot) == 2
     assert file_sha256(output / "batch.json") == previous
+    assert all(row["design_repeat"]["status"] == "OUTSIDE_TRIANGLE_SCOPE" for row in result["datasets"])
     proofs = []
     for item, spec in zip(result["datasets"], data["datasets"], strict=True):
         packet = output / item["packet"]
@@ -141,3 +142,53 @@ def test_invalid_declarations_are_refused_before_writing_or_building(tmp_path, a
     out = tmp_path / "invalid"
     assert run(request, data, out, request) == 2
     assert not out.exists()
+
+
+def test_batch_reports_twisted_centre_order_without_changing_search_composition(tmp_path, monkeypatch):
+    from .test_pre_mr_drawing import triangle_draw
+
+    request, data = requested(tmp_path)
+    drawing, physical = triangle_draw()
+    write_inputs(request.parent, drawing, physical.replace("G = CTCTCT", "G = TCTCTC"))
+    data["datasets"] = [dict(data["datasets"][0], axes=["B", "D", "F"], strand_starts=["G=4"])]
+    coot = request.parent / "sequence.txt"
+    templates(monkeypatch, coot)
+    folder = tmp_path / "prepared"
+    assert run(request, data, folder, coot) == 0
+    row, = json.loads((folder / "batch.json").read_bytes())["datasets"]
+    summary = row["design_repeat"]
+    assert summary["status"] == "THREEFOLD_DESIGN" and summary["centre"] == "G"
+    assert (summary["whole_nucleotides"], summary["repeat_nucleotides"]) == (24, 8)
+    assert summary["centre_occurrences"] == [
+        {"physical_position": 1, "drawing_position": 4},
+        {"physical_position": 3, "drawing_position": 6},
+        {"physical_position": 5, "drawing_position": 2},
+    ]
+    assert summary["repeat_argv"][0:3] == ["nasolve", "premr", "repeat"]
+    assert summary["prepare_argv"][-6:] == ["--free-label", "FREE", "--test-flag-value", "0", "--out", "repeat-search"]
+    setup = json.loads((folder / row["packet"] / "setup.json").read_bytes())
+    assert setup["target_nucleotides"] == 24 and len(setup["bodies"]) == 3
+    assert "asu_repeat" not in setup and not (folder / row["packet"] / "searches").exists()
+
+
+def test_asymmetric_triangle_still_prepares_and_names_the_design_difference(tmp_path, monkeypatch):
+    from .test_pre_mr_drawing import triangle_draw
+
+    request, data = requested(tmp_path)
+    drawing, physical = triangle_draw()
+    # Change one A:T pair to G:C in one arm, preserving a valid drawing.
+    drawing["strands"][0]["sequence"] = "CC"
+    drawing["strands"][1]["sequence"] = "AGGG"
+    physical = physical.replace("A = CT", "A = CC").replace("B = AGAG", "B = AGGG")
+    write_inputs(request.parent, drawing, physical)
+    data["datasets"] = [dict(data["datasets"][0], axes=["B", "D", "F"], strand_starts=["G=1"])]
+    coot = request.parent / "sequence.txt"
+    templates(monkeypatch, coot)
+    folder = tmp_path / "prepared"
+    assert run(request, data, folder, coot) == 0
+    row, = json.loads((folder / "batch.json").read_bytes())["datasets"]
+    assert row["status"] == "READY_FOR_PHASER"
+    guide = row["design_repeat"]
+    assert guide["status"] == "NO_THREEFOLD_DESIGN" and guide["whole_nucleotides"] == 24
+    assert "strands and drawn pairs" in guide["reason"]
+    assert "repeat_argv" not in guide
