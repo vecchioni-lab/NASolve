@@ -95,7 +95,7 @@ def test_moved_or_changed_manifest_cannot_replace_the_prepared_scientific_reques
 
 
 @pytest.mark.parametrize("same_model", [True, False])
-def test_borrowed_whole_rank_waits_for_matching_actual_constructor_writer(tmp_path, monkeypatch, same_model):
+def test_borrowed_whole_rank_waits_for_matching_actual_constructor_writer(tmp_path, monkeypatch, capsys, same_model):
     from nasolve import pre_mr_whole, premr_campaign_build, premr_campaign_inputs
     from nasolve.pre_mr import prepare_search, verify_search
     from .test_premr_campaign import prepared
@@ -113,6 +113,7 @@ def test_borrowed_whole_rank_waits_for_matching_actual_constructor_writer(tmp_pa
     assert main(["premr","run",str(primary)]) == 3
 
     def constructed(out, **kwargs):
+        print("Using explicit restraints from the caller's atom mappings or pair writer.")
         out.mkdir(parents=True)
         writer = out / shape.name
         writer.write_bytes(original if same_model else b"REMARK DIFFERENT SEARCH MODEL\n"+original)
@@ -130,8 +131,13 @@ def test_borrowed_whole_rank_waits_for_matching_actual_constructor_writer(tmp_pa
             "--existing-run","second","duplexes",str(primary),"1","--existing-run","second","whole",str(earlier),"1"]
     assert main([*args,"--max-new-searches","0"]) == 0
     assert not (out/"cases/second/whole-builds").exists()
-    assert main(["campaign","premr",str(out),"--max-new-searches","1"]) == 0
+    capsys.readouterr()
+    assert main(["campaign","premr",str(out),"--max-new-searches","1","--json"]) == 0
+    streams = capsys.readouterr()
+    current = json.loads(streams.out)
+    assert "Using explicit restraints" in streams.err
     role = json.loads((out/"progress.json").read_bytes())["datasets"]["second"]["whole"]
+    assert current["datasets"]["second"]["whole"] == role
     assert role["trigger"] == "NO_PLACEMENT"
     assert role["status"] == ("NO_PLACEMENT" if same_model else "PRIOR_REVIEW")
     assert not (out/"cases/second/whole/searches").exists() and role["attempts"] == []

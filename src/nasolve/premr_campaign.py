@@ -6,6 +6,7 @@ import json
 import math
 import shutil
 import sys
+from contextlib import redirect_stdout
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -401,13 +402,15 @@ def execute(source, args):
 
 def command(args):
     try:
-        report = execute(args.source, args)
-        if args.review_ranks and "datasets" in report:
-            from .premr_manifest_campaign import executed_campaign_root
-            from .premr_rank_review import review_ranks
-            root = executed_campaign_root(args.source, args.out)
-            reviews = [] if root is None else review_ranks(root, report, args.dataset)
-            report = {**report, "rank_reviews": reviews}
+        # The restraint writer can print progress while constructing a new whole molecule.
+        with redirect_stdout(sys.stderr if args.json else sys.stdout):
+            report = execute(args.source, args)
+            if args.review_ranks and "datasets" in report:
+                from .premr_manifest_campaign import executed_campaign_root
+                from .premr_rank_review import review_ranks
+                root = executed_campaign_root(args.source, args.out)
+                reviews = [] if root is None else review_ranks(root, report, args.dataset)
+                report = {**report, "rank_reviews": reviews}
     except (CampaignError, OSError, RuntimeError, KeyError, ValueError) as exc:
         print(f"Drawing campaign: {exc}",file=sys.stderr)
         return 2
