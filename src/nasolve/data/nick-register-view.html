@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phosphate and register inspection · NASolve</title>
+<style>
+:root{color-scheme:light;font:16px/1.52 "Helvetica Neue",Arial,sans-serif;color:#223c36;background:#f8f7ef}
+*{box-sizing:border-box}body{margin:0}main{max-width:1140px;padding:1.2rem clamp(.9rem,3vw,2.6rem) 4rem;margin:auto}
+header{border-bottom:1px solid #bfc9be;display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;padding-bottom:.65rem}header b{letter-spacing:.025em}
+h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.1}h1{font-size:clamp(2rem,5.5vw,3.8rem);margin:.95rem 0 .5rem}h2{font-size:1.6rem;margin:0 0 .65rem}
+p{margin:.5rem 0 .9rem}a{color:#165c4c}select,button{font:inherit;color:inherit;border:1px solid #849b8f;border-radius:4px;background:#fffef8;padding:.38rem .62rem}
+button,select{cursor:pointer}select{max-width:100%}:focus-visible{outline:3px solid #f0a659;outline-offset:2px}
+.choose{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin:1.1rem 0 .75rem}
+.grid{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(235px,.85fr);gap:1.2rem;align-items:start}
+.stage{border-radius:7px;overflow:hidden;background:#1d2d33;color:#f7f5e9}.stage canvas{background:#1d2d33;display:block;width:100%;height:clamp(300px,39vw,460px);touch-action:none;cursor:grab}.stage canvas:active{cursor:grabbing}
+.legend,.layers{display:flex;gap:.55rem 1.05rem;flex-wrap:wrap;font-size:.84rem}.legend{margin:.6rem 0;color:#3b5248}
+.layers{border-top:1px solid #596b6a;padding:.68rem .85rem}.layers label{cursor:pointer}.layers input{accent-color:#e8b25f}
+.key::before{content:"";display:inline-block;width:.88rem;height:.19rem;vertical-align:.24rem;margin-right:.3rem;background:var(--swatch)}
+.panel{padding:.9rem 1rem .8rem;border-left:3px solid #719786;background:#efefe5}.panel h2{font-size:1.35rem}
+#site-detail,#group-description{min-height:3em}.fine,small{color:#496158;font-size:.88rem}.mark{color:#843a31;font-weight:600}
+.evidence{border-top:1px solid #bfc9be;margin-top:1.25rem;padding-top:1.15rem}.records{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1rem}.links a{display:inline-block;margin:0 .9rem .35rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem}td,th{border-bottom:1px solid #d8dcd0;text-align:left;padding:.34rem .4rem;vertical-align:top}
+th{color:#38544b}.compact{font-size:.85rem}.warn{background:#f5e9db;border-left:3px solid #a8683d;padding:.6rem .85rem}
+[hidden]{display:none!important}noscript{display:block;margin:1rem 0}details{margin:1.15rem 0}summary{cursor:pointer}
+@media(max-width:770px){.grid,.records{grid-template-columns:1fr}.stage canvas{height:335px}.panel{min-height:0}.records{gap:1rem}}
+</style>
+<main>
+<header><b>NASolve / Willow</b><span>Fixed-duplex register inspection</span></header>
+<h1>Which strand follows this duplex?</h1>
+<p>Trace an ordered strand across the measured sugar positions. The red rings mark negative difference density at the input model’s occupied phosphates.</p>
+<div class="choose"><label for="assignment">Strand assignment</label><select id="assignment"></select><button id="reset" type="button">Reset view</button></div>
+<section class="grid"><div>
+<div class="stage"><canvas id="register-canvas" tabindex="0" aria-label="Rotatable C1 prime trace. Drag or use arrow keys to rotate. Select a sugar to read its model and drawing identities."></canvas>
+<div class="layers"><label><input type="checkbox" id="show-flags" checked> Input phosphate flags</label><label><input type="checkbox" id="show-ends" checked> 5′ ends</label><label><input type="checkbox" id="show-removed"> Removed joins</label></div></div>
+<div class="legend"><span class="key" style="--swatch:#318e80">Retained crossover</span><span class="key" style="--swatch:#c4822b">Proposed crossover</span><span class="key" style="--swatch:#8f72a4">Opened centre seam</span></div>
+<div class="fine">Drag to rotate. Scroll or use + and − to zoom. Select a sugar in the view or the site list. Coloured paths follow the target strands in 5′→3′ order.</div></div>
+<aside class="panel"><h2>Physical site</h2><label for="site">Sugar in the input model</label><br><select id="site"></select>
+<p id="site-detail" aria-live="polite"></p><p id="group-description" class="fine"></p>
+<h2>Centre opening</h2><p id="cut-readout"></p>
+<h2>Sticky ends</h2><p id="sticky-readout" class="fine"></p></aside></section>
+<section class="evidence" aria-label="Assignment measurements"><h2>What the assignment changes</h2><p id="counts"></p><p id="reason" class="warn" hidden></p>
+<div id="links" class="links"></div>
+<div class="records"><div><h2>Directed crossovers</h2><table><thead><tr><th>Upstream → downstream</th><th>Route</th><th>O3′–O5′</th></tr></thead><tbody id="crossovers"></tbody></table><p class="fine">Distances use the input oxygen coordinates on each proposed connection. Click either sugar to examine its new sequence assignment.</p></div>
+<div><h2>Flagged input phosphates</h2><table><thead><tr><th>Rank</th><th>Physical P</th><th>Map σ</th></tr></thead><tbody>__FLAG_ROWS__</tbody></table><p id="scan-summary" class="fine"></p></div></div></section>
+<noscript>The ranked input sites are listed above. Enable JavaScript to switch assignments or rotate the model.</noscript>
+</main>
+<script type="application/json" id="register-data">__REGISTER_DATA__</script>
+<script>
+"use strict";
+const packet=JSON.parse(document.getElementById("register-data").textContent);
+const el=id=>document.getElementById(id);
+const canvas=el("register-canvas"), ctx=canvas.getContext("2d");
+const palette=["#93c3ba","#8daed6","#dac08f","#bca8d7","#b3c789","#d39e8b","#9dbecb"];
+const ink={retained:"#71d9c1",new:"#ffc676",rejoined:"#e8b385",removed:"#d59b9b",cut:"#d1a9e8"};
+let chosen=0, selected=-1, projected=[], pressed=null;
+let yaw=-.28, pitch=-.24, zoom=1;
+const current=()=>packet.candidates[chosen];
+function setText(id,value){el(id).textContent=value}
+function title(value){return String(value || "").replaceAll("_"," ").toLowerCase()}
+function option(node,text,value){const o=document.createElement("option");o.textContent=text;o.value=value;node.append(o)}
+function describe(){
+  const c=current(), s=c?.sites[selected];
+  el("site").value=String(selected);
+  if(!s){setText("site-detail","Choose an assignment with a complete physical track.");setText("group-description","");return}
+  setText("site-detail",s.author+" · "+s.old+" → "+s.base+". Source drawing "+s.source+
+    ". Target drawing "+s.target+", ordered position "+s.linear+".");
+  const group=s.end || "internal phosphate";
+  const readings=s.readings.map(r=>"P"+(r.alt?" ("+r.alt+")":"")+" "+r.sigma.toFixed(2)+"σ, rank "+r.rank+
+    (r.shell==null?"":". Peak 2–5 Å from P: "+r.shell.toFixed(2)+"σ"));
+  setText("group-description","Proposed chemistry: "+group+". "+(readings.length?
+    "Input map: "+readings.join(" / ")+".":"The input has no scored P for this conformer."));
+}
+function setSite(i){selected=i;describe();draw()}
+function addLink(parent,name,href){const e=document.createElement("a");e.textContent=name;e.href=href;parent.append(e)}
+function siteLink(cell,c,i){const b=document.createElement("button");b.type="button";b.className="compact";b.textContent=c.sites[i].author;b.onclick=()=>setSite(i);cell.append(b)}
+function showCase(){
+  const c=current(), picker=el("site");
+  picker.replaceChildren();el("links").replaceChildren();el("crossovers").replaceChildren();
+  if(!c){setText("counts","No assignments were supplied.");describe();draw();return}
+  c.sites.forEach((s,i)=>option(picker,s.author+" · target "+s.target,i));
+  const flagSites=new Map();
+  c.sites.forEach((s,i)=>s.readings.filter(r=>r.flag).forEach(r=>flagSites.set(r.rank,i)));
+  selected=flagSites.size?flagSites.get(Math.min(...flagSites.keys())):-1;
+  document.querySelectorAll("[data-rank]").forEach(button=>{
+    const i=flagSites.get(Number(button.dataset.rank));button.disabled=i===undefined;
+    button.onclick=()=>{if(i!==undefined)setSite(i)};
+  });
+  if(selected<0 && c.sites.length)selected=c.cut.length?c.cut[1]:0;
+  const cross=c.edges.filter(e=>e[2]==="new"||e[2]==="retained");
+  const retained=cross.filter(e=>e[2]==="retained").length;
+  setText("counts",c.sites.length?c.sites.length+" sugars on fixed physical sites. "+c.changed+
+    " base identities change. "+retained+" of "+cross.length+" target crossovers retain their original directed partners.":"This assignment has no drawable physical track.");
+  el("reason").hidden=!c.reason;setText("reason",c.reason||"");
+  Object.entries(c.links).forEach(([k,v])=>addLink(el("links"),k,v));
+  if(c.cut.length===2){
+    const [a,b]=c.cut.map(i=>c.sites[i]);
+    setText("cut-readout",a.author+" O3′ → "+b.author+" O5′. The ordered 5′ site is "+
+      b.target+" ("+b.end+").");
+  }else setText("cut-readout","No assigned centre seam.");
+  const g=c.sticky;
+  setText("sticky-readout",g.status?[title(g.status),g.end_count==null?"":g.end_count+" physical ends",
+    g.candidate_count==null?"":g.candidate_count+" mate candidates",
+    g.ambiguous_end_count==null?"":g.ambiguous_end_count+" ends with multiple candidates",g.reason].filter(Boolean).join(" · "):
+    "Periodic end measurements are available when a qualified seed and end ledger are present.");
+  cross.forEach(([a,b,k,d])=>{
+    const tr=document.createElement("tr"), first=tr.insertCell();
+    siteLink(first,c,a);first.append(" → ");siteLink(first,c,b);
+    tr.insertCell().textContent=k==="new"?"Proposed":"Retained";
+    tr.insertCell().textContent=Number(d).toFixed(2)+" Å";el("crossovers").append(tr);
+  });
+  picker.disabled=!c.sites.length;describe();draw();
+}
+function draw(){
+  const w=canvas.clientWidth, h=canvas.clientHeight, dpr=window.devicePixelRatio||1;
+  if(!w || !h || !ctx)return;
+  if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){
+    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+  }
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+  const c=current();projected=[];
+  if(!c?.sites.length){
+    ctx.fillStyle="#dce7df";ctx.textAlign="center";ctx.font="16px sans-serif";
+    ctx.fillText("No complete fixed-track overlay",w/2,h/2);return;
+  }
+  const center=[0,0,0];
+  c.sites.forEach(s=>s.xyz.forEach((x,j)=>center[j]+=x/c.sites.length));
+  const radius=Math.max(1,...c.sites.map(s=>Math.hypot(...s.xyz.map((x,j)=>x-center[j]))));
+  const scale=.43*Math.min(w,h)*zoom/radius;
+  const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+  function point(xyz){
+    const [x,y,z]=xyz.map((v,i)=>v-center[i]);
+    const a=x*cy+z*sy,b=z*cy-x*sy;
+    return {x:w/2+scale*a,y:h/2-scale*(y*cp-b*sp),z:y*sp+b*cp};
+  }
+  projected=c.sites.map(s=>point(s.xyz));
+  function line(a,b,color,width,dash=[],arrow=false){
+    ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);
+    ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);
+    if(!arrow)return;
+    const dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy);if(l<10)return;
+    const ux=dx/l,uy=dy/l,tx=a.x+.7*dx,ty=a.y+.7*dy;
+    ctx.beginPath();ctx.moveTo(tx-5*ux+2.5*uy,ty-5*uy-2.5*ux);
+    ctx.lineTo(tx,ty);ctx.lineTo(tx-5*ux-2.5*uy,ty-5*uy+2.5*ux);ctx.stroke();
+  }
+  function circle(p,r,color,fill=true){
+    ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);
+    if(fill){ctx.fillStyle=color;ctx.fill()}else{ctx.strokeStyle=color;ctx.lineWidth=2;ctx.stroke()}
+  }
+  const strands=[...new Set(c.sites.map(s=>s.strand))].sort();
+  const color=s=>palette[strands.indexOf(s.strand)%palette.length];
+  c.edges.filter(e=>e[2]==="strand").sort((a,b)=>(projected[a[0]].z+projected[a[1]].z)-(projected[b[0]].z+projected[b[1]].z)).forEach(([a,b])=>{
+    line(projected[a],projected[b],color(c.sites[a]),2.1);
+  });
+  if(el("show-removed").checked)c.removed.forEach(([a,b])=>line(projected[a],projected[b],ink.removed,2,[2,4]));
+  c.edges.filter(e=>e[2]!=="strand").forEach(([a,b,k])=>line(projected[a],projected[b],ink[k],2.4,k==="new"?[5,3]:[],true));
+  if(c.cut.length===2)line(projected[c.cut[0]],projected[c.cut[1]],ink.cut,2.3,[3,4]);
+  c.sites.forEach((s,i)=>{
+    const p=projected[i];circle(p,2,color(s));
+    if(s.end && el("show-ends").checked){ctx.strokeStyle=s.end==="5′ phosphate"?"#98cafe":"#fcf2d7";
+      ctx.lineWidth=1.6;ctx.strokeRect(p.x-4,p.y-4,8,8)}
+    if(el("show-flags").checked)s.readings.filter(r=>r.flag).forEach(r=>{
+      const f=point(r.xyz);line(p,f,"#ff9591",1.35);circle(f,5.7,"#ff9893",false);
+    });
+  });
+  if(selected>=0){
+    const p=projected[selected],label=c.sites[selected].author;
+    circle(p,7,"#f6e19c",false);
+    ctx.font="12px sans-serif";ctx.textAlign="left";
+    const x=Math.max(5,Math.min(w-ctx.measureText(label).width-14,p.x+9)),y=Math.max(20,Math.min(h-6,p.y-8));
+    ctx.fillStyle="#18282e";ctx.fillRect(x-3,y-14,ctx.measureText(label).width+8,18);
+    ctx.fillStyle="#fff0b7";ctx.fillText(label,x,y);
+  }
+}
+function reset(){yaw=-.28;pitch=-.24;zoom=1;draw()}
+function zoomBy(v){zoom=Math.min(7,Math.max(.45,zoom*v));draw()}
+el("assignment").onchange=e=>{chosen=Number(e.target.value);showCase()};
+el("site").onchange=e=>setSite(Number(e.target.value));
+el("reset").onclick=reset;
+["show-flags","show-ends","show-removed"].forEach(id=>el(id).onchange=draw);
+canvas.onpointerdown=e=>{
+  canvas.focus();canvas.setPointerCapture(e.pointerId);
+  pressed={x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY};
+};
+canvas.onpointermove=e=>{
+  if(!pressed)return;
+  yaw+=(e.clientX-pressed.x)*.009;pitch+=(e.clientY-pressed.y)*.009;
+  pressed.x=e.clientX;pressed.y=e.clientY;draw();
+};
+canvas.onpointerup=e=>{
+  if(pressed && Math.hypot(e.clientX-pressed.startX,e.clientY-pressed.startY)<5){
+    const box=canvas.getBoundingClientRect(),x=e.clientX-box.left,y=e.clientY-box.top;
+    let best=-1,distance=14;
+    projected.forEach((p,i)=>{const d=Math.hypot(x-p.x,y-p.y);if(d<distance){best=i;distance=d}});
+    if(best>=0)setSite(best);
+  }pressed=null;
+};
+canvas.onpointercancel=()=>{pressed=null};
+canvas.addEventListener("wheel",e=>{e.preventDefault();zoomBy(Math.exp(-.001*e.deltaY))},{passive:false});
+canvas.onkeydown=e=>{
+  const moves={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.12],ArrowDown:[0,.12]};
+  if(moves[e.key]){e.preventDefault();yaw+=moves[e.key][0];pitch+=moves[e.key][1];draw()}
+  else if(e.key==="+"||e.key==="=")zoomBy(1.15);
+  else if(e.key==="-")zoomBy(1/1.15);
+  else if(e.key==="Home"){e.preventDefault();reset()}
+};
+packet.candidates.forEach((c,i)=>option(el("assignment"),c.label+" · "+title(c.status),i));
+setText("scan-summary",packet.flags.length+" of "+packet.occupied+" occupied P conformers meet −"+
+  packet.threshold+"σ. "+packet.unscored+" sites had an absent or unoccupied P.");
+showCase();new ResizeObserver(draw).observe(canvas);
+</script></html>

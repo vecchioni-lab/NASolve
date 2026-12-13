@@ -1,0 +1,92 @@
+"""Render a self-contained review of phosphate density and fixed-track strand assignments."""
+from __future__ import annotations
+
+from collections import defaultdict
+from html import escape
+from importlib.resources import files
+import json
+from pathlib import PurePosixPath
+import re
+from urllib.parse import unquote, urlsplit
+
+
+def _address(site):
+    return f"{site[0]} {site[1]}{site[2] if len(site) > 2 else ''}"
+
+
+def _local_links(links):
+    result = {}
+    for label, path in links.items():
+        if not isinstance(path, str) or not path:
+            continue
+        decoded = unquote(path)
+        if any(ord(c) < 32 for c in decoded) or "\\" in decoded:
+            continue
+        url = urlsplit(decoded)
+        parts = PurePosixPath(url.path).parts
+        if not url.scheme and not url.netloc and parts and parts[0] != "/" and ".." not in parts:
+            result[label] = path
+    return result
+
+
+def _candidate(candidate, by_author):
+    preview = candidate.get("preview") or {}
+    sites = []
+    index = {}
+    for row in preview.get("sites", []):
+        key = tuple(row["model"])
+        index[key] = len(sites)
+        alt = row["altloc"]
+        readings = [p for p in by_author[key] if not p["alt"] or p["alt"] == alt]
+        end = None
+        if row["target_linear"][1] == 1:
+            end = "5′ phosphate" if row["target_phosphate"] else "5′ OH"
+        sites.append(dict(author=_address(key), source=_address(row["source_drawing"]),
+                          target=_address(row["target_drawing"]), linear=_address(row["target_linear"]),
+                          strand=row["target_linear"][0], rod=row["old_track"][0],
+                          old=row["old_base"], base=row["target_base"], alt=alt,
+                          end=end, readings=readings, xyz=row["C1_A"]))
+    edges = []
+    for edge in preview.get("directed_edges", []):
+        a, b = (index[tuple(site)] for site in edge["model_sites"])
+        kind = "retained" if edge["crossover"] else "strand"
+        if not edge["conserved"]:
+            kind = "new" if edge["crossover"] else "rejoined"
+        edges.append([a, b, kind, edge["raw_O3_O5_A"]])
+    removed = [[index[tuple(site)] for site in edge["model_sites"]]
+               for edge in preview.get("removed_edges", [])]
+    cut = [index[tuple(site)] for site in preview.get("centre_cut", {}).get("model_sites", [])]
+    junctions = candidate.get("junctions") or {}
+    sticky = junctions.get("sticky_ends") or {}
+    return dict(label=candidate["label"], status=candidate["status"], reason=candidate.get("reason"),
+                links=_local_links(candidate.get("links", {})), sites=sites, edges=edges, removed=removed,
+                cut=cut, changed=preview.get("changed_bases"), centre=preview.get("centre"),
+                start=preview.get("target_centre_start"), sticky={key: sticky[key] for key in
+                    ("status", "reason", "end_count", "candidate_count", "ambiguous_end_count") if key in sticky})
+
+
+def render_nick_register_report(scan: dict, candidates: list[dict]) -> str:
+    """Show original physical map readings alongside each proposed 5′→3′ path."""
+    by_author = defaultdict(list)
+    flags = []
+    for row in scan["sites"]:
+        key = (row["chain"], row["residue_number"], row["insertion_code"])
+        reading = dict(rank=row["rank"], sigma=row["p_sigma"], flag=row["negative_at_p"],
+                       alt=row["altloc"], xyz=row["p_xyz_A"], author=_address(key),
+                       shell=(row.get("nearby_positive_peak") or {}).get("sigma"))
+        by_author[key].append(reading)
+        if reading["flag"]:
+            flags.append(reading)
+    cases = [_candidate(c, by_author) for c in candidates]
+    data = dict(candidates=cases, flags=flags, threshold=scan["threshold_sigma"],
+                occupied=len(scan["sites"]), unscored=len(scan["unscored_sites"]))
+    encoded = json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+    encoded = encoded.replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
+    template = files("nasolve").joinpath("data", "nick-register-view.html").read_text(encoding="utf-8")
+    rows = "".join(f"<tr><td>{f['rank']}</td><td><button data-rank=\"{int(f['rank'])}\" type=\"button\">"
+                   f"{escape(f['author'])} {escape(f['alt'])}</button></td><td>{f['sigma']:+.2f}</td></tr>"
+                   for f in flags)
+    if not rows:
+        rows = '<tr><td colspan="3">No modelled P crossed the selected contour.</td></tr>'
+    inserts = {"__FLAG_ROWS__": rows, "__REGISTER_DATA__": encoded}
+    return re.sub(r"__FLAG_ROWS__|__REGISTER_DATA__", lambda m: inserts[m.group()], template)
