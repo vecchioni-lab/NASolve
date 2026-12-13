@@ -67,8 +67,8 @@ def _validate_sugars(paths, root, record, seed):
             raise ValueError(f"Source and constructor C1′ positions differ at {key}")
 
 
-def prepare(construction):
-    """Verify the complete constructor packet and derive its single changed physical edge."""
+def prepare(construction, *, unchanged_rank=False):
+    """Verify the complete constructor packet for a centre recut or unchanged rank."""
     construction = Path(construction).resolve()
     root = construction.parent
     record = _read(construction)
@@ -87,11 +87,13 @@ def prepare(construction):
             or any(seed["sources"][k]["sha256"] != refs[k]["sha256"] for k in ("model", "target", "ledger"))):
         raise ValueError("Seed lineage differs from the bound construction")
     centre = record["centre"]
+    count = 0 if unchanged_rank else 1
     if (record["rod_shift"] != 0 or seed["rod_shift"] != 0 or seed["changed_bases"] != 0
             or seed["centre"] != centre or seed["centre_start"] != record["target_centre_start"]
-            or record["source_centre_start"] == record["target_centre_start"]
-            or len(seed["new_bridges"]) != 1 or len(seed["removed_edges"]) != 1):
-        raise ValueError("Recovery requires one centre recut with unchanged arm assignment and base identities")
+            or (record["source_centre_start"] == record["target_centre_start"]) != unchanged_rank
+            or len(seed["new_bridges"]) != count or len(seed["removed_edges"]) != count):
+        expected = "an unchanged cut" if unchanged_rank else "one centre recut"
+        raise ValueError(f"Require {expected} with unchanged arm assignment and base identities")
     sites = seed["target_sequences"]
     inventory = seed["terminal_phosphate_inventory"]
     if (set(inventory) != set(sites) or any(inventory.values())
@@ -104,9 +106,10 @@ def prepare(construction):
     if (len(rows) != len(expected) or {tuple(map(tuple, r["target_edge"])) for r in rows} != expected
             or not all(r["named_order_kept"] for r in rows) or seed["written_sugar_hand_issues"]):
         raise ValueError("Constructor phosphate, link or sugar readback is incomplete")
-    new = seed["new_bridges"][0]["target_edge"]
-    if ([r["target_edge"] for r in rows if not r["conserved"]] != [new] or new[0][0] != centre
-            or any(s[0] != centre for s in seed["removed_edges"][0]["source_drawing"])):
+    new = seed["new_bridges"][0]["target_edge"] if seed["new_bridges"] else None
+    if [r["target_edge"] for r in rows if not r["conserved"]] != ([new] if new else []):
+        raise ValueError("The written graph must match the declared physical cut")
+    if new and (new[0][0] != centre or any(s[0] != centre for s in seed["removed_edges"][0]["source_drawing"])):
         raise ValueError("The constructed and removed edges must be the single physical centre-strand change")
     drawing_to_linear = {tuple(s["target_drawing"]): tuple(s["target_linear"]) for s in seed["sites"]}
     expected_sites = {(c, i) for c, seq in sites.items() for i in range(1, len(seq) + 1)}
