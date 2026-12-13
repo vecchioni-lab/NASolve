@@ -12,6 +12,10 @@ repository history.
   `nasolve configure private-donors off` pauses local donor lookup and
   contribution across campaigns. Existing configurations default to on.
 
+- List verified numerical checkpoints as provisional private templates after
+  an ordinary campaign, with recipient target comparisons in JSON. The local
+  `--no-private-donors` choice persists across resumes.
+
 - Verify standalone runners against their exact embedded source inventories
   so a build with more than 512 package files can still run after relocation.
 

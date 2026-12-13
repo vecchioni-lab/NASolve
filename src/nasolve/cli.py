@@ -117,6 +117,9 @@ def build_parser() -> argparse.ArgumentParser:
             "explicit continuation for AUTOREFINE_REVIEW datasets"
         ),
     )
+    campaign_run.add_argument("--private-donors", action=argparse.BooleanOptionalAction, default=None,
+                              help="list provisional donor checkpoints inside this campaign after completion "
+                                   "(default on; an explicit choice persists on resume)")
     campaign_run.add_argument("--json", action="store_true", help="print structured final status without progress messages")
     campaign_run.add_argument(
         "--no-activate", action="store_true",
@@ -824,6 +827,7 @@ def _campaign(args: argparse.Namespace) -> int:
                     args.root,
                     datasets=tuple(args.dataset) if args.dataset is not None else None,
                     through=args.through,
+                    private_donors=args.private_donors,
                     phenix_root=args.phenix_root,
                     progress=None if args.json else lambda message: print(message, flush=True),
                 )
@@ -865,6 +869,16 @@ def _campaign(args: argparse.Namespace) -> int:
             print(f"Datasets: {counts['total']} planned")
             if execution.get("pause_requested"):
                 print("Pause requested; the active stage will finish before execution stops.")
+        shortlist = result.get("private_donors")
+        if shortlist and shortlist["status"] == "COMPLETE":
+            print(f"Private donor candidates: {len(shortlist['candidates'])} (campaign-local, inspection required)")
+            for candidate in shortlist["candidates"]:
+                print(f"  {candidate['dataset']} / {candidate['source']['checkpoint_id']}: "
+                      f"{candidate['model']['relative_path']}")
+            if shortlist["recipients"] or shortlist["unavailable"]:
+                print("  Use campaign status --json for recipient comparisons and unavailable evidence.")
+        elif shortlist and shortlist["status"] == "DISABLED":
+            print("Private donor discovery disabled for this campaign.")
         if "integrity" in result:
             print(f"Frozen input integrity: {result['integrity']}")
         progress_by_id = {

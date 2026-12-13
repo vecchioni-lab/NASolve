@@ -1,5 +1,31 @@
 # Execute a frozen campaign
 
+## Inspect local donor candidates after a batch
+
+After the planned batch reaches a terminal state, `nasolve campaign run ROOT` lists
+numerically solved members as provisional search templates. For a read-only
+replay, use `nasolve campaign status ROOT --json` and inspect `private_donors`.
+The report identifies the member, latest numbered attempt, relative model path,
+checksum, checkpoint ancestry, stage receipt and inspection warning. The current
+selected checkpoint and its model must still match the final writer’s archived
+registry and artifact inventory. A changed or missing source has a diagnostic.
+
+Recipients with terminal runs use their own frozen reports. For each candidate
+the JSON compares the explicit target residues and sites, reference, frame,
+copy and mirror context where recorded. A missing target gives an unknown
+relation. A previous attempt stays in the execution history. A pending retry
+defers the report until the batch finishes again. Each read derives the
+shortlist from the current records. No private index or coordinate copy is
+written, and this report does not select a donor, publish it to Birch or start MR.
+
+To skip nomination and all donor/recipient comparisons, use
+`nasolve campaign run ROOT --no-private-donors` on the initial run or on resume.
+The choice is saved with the campaign execution state. Later runs and read-only
+status respect it. An explicit `--private-donors` on a run re-enables the local
+report. Existing campaigns without a saved choice use the default, enabled.
+Retain any inspection and prior Free-set exposure warnings when reviewing a
+listed model for another crystal.
+
 ## Opt-in full-auto exception to guarded stops
 
 [Preset schema 2 full auto](campaign-full-auto.md) adds explicitly frozen review
