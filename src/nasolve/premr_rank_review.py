@@ -1,0 +1,139 @@
+"""Inspect the ordered paths and crystal contacts of each written drawing-campaign rank."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import json
+
+from .campaign_process import exclusive_lock
+from .campaign_records import path_in, read_record, write_record
+from .fixed_track_junctions import inspect_register_junctions
+from .model_assessment import file_sha256
+from .pre_mr import verify_search
+from .register_doctor import assess
+
+
+def interface_summary(sticky):
+    """Compare both paired residues under the same candidate mate."""
+    result = {"action": "REVIEW_END_INVENTORY", "radius_A": sticky.get("radius_A"),
+              "candidates": [], "contact_sigma_limit": 4, "selected_mate": None}
+    topo = sticky.get("topostitch")
+    if not topo or sticky.get("status") != "measured" or not sticky.get("candidate_images_match_authoritative_cell"):
+        return result
+    ends = {row["end_id"] for row in topo["periodic_screening"]["ends"]}
+    covered = set()
+    for edge in topo["contact_assessment"]["candidates"]:
+        groups = edge["residue_pairs"]
+        bonds = [b for g in groups for b in g.get("bonds", [])]
+        measured = [b for b in bonds if b.get("authoritative_observed") is not None and
+                    b.get("reference_ideal") is not None and (b.get("reference_sigma") or 0) > 0]
+        values = [b["authoritative_observed"] for b in measured]
+        inside = sum(abs(b["authoritative_observed"] - b["reference_ideal"]) <=
+                     4 * b["reference_sigma"] for b in measured)
+        complete = (len(groups) == 2 and all(g.get("bonds") for g in groups)
+                    and len(measured) == len(bonds) and inside == len(bonds))
+        if complete:
+            covered.update(edge["ends"])
+        result["candidates"].append({"ends": edge["ends"], "operator": edge["target_image"]["operator_xyz"],
+                                     "distance_range_A": [min(values), max(values)] if values else None,
+                                     "measured_bonds": len(values), "within_reference_widths": inside,
+                                     "passes_distance_screen": complete})
+    if sticky.get("complete_end_coverage") and ends:
+        result["action"] = ("INSPECT_END_ASSIGNMENT_AND_DENSITY" if ends == covered else "REVIEW_CRYSTAL_CONTACTS")
+    result["ends_without_passing_candidate"] = sorted(ends - covered)
+    return result
+
+
+def _file(root, ref):
+    path = path_in(root, ref["relative_path"])
+    if not path.is_file() or file_sha256(path) != ref["sha256"]:
+        raise ValueError(f"The placed-rank source file changed: {ref['relative_path']}")
+    return path
+
+
+def _doctor(stage, primary, setup, model, role):
+    sources = setup["sources"]
+    layout = json.loads(_file(primary, sources["layout.json"]).read_bytes())
+    drawing = _file(primary, sources["drawing.json"])
+    target = _file(primary, setup["target"])
+    starts = layout["drawing"]["starts"]
+    kwargs = {"axes": layout["axes"], "target_starts": starts, "accepted": layout["drawing"]["accepted_issues"]}
+    if role == "whole":
+        kwargs["source_starts"] = starts
+    folder = stage / "strand-review"
+    review = assess(model, drawing, target, out=folder, **kwargs)
+    summary = {"action": review["action"], "doctor": "strand-review/doctor.json"}
+    if review["action"] != "MEASURE_DIFFERENCE_MAP" or not review.get("construction"):
+        return summary
+    construction = path_in(folder, review["construction"])
+    if file_sha256(construction) != review["construction_sha256"]:
+        raise ValueError("The newly written identity construction differs from the assessment")
+    refs = json.loads(construction.read_bytes())["artifacts"]
+    preview = json.loads(path_in(construction.parent, refs["identity_preview"]["path"]).read_bytes())
+    if preview["new_edges"] or preview["removed_edges"] or preview["changed_bases"]:
+        return {**summary, "action": "REVIEW_CHANGED_IDENTITY"}
+    seed = path_in(construction.parent, refs["seed_receipt"]["path"]).parent
+    junctions = inspect_register_junctions(model, preview, seed, sticky_radius=40.)
+    write_record(stage / "junctions.json", junctions)
+    sticky = interface_summary(junctions["sticky_ends"])
+    return {**summary, "action": sticky["action"], "register_action": review["action"], "junctions": "junctions.json",
+            "sticky_ends": sticky, "crossovers": junctions["summary"]}
+
+
+def _review_one(folder, case_root, setup, model, source):
+    if folder.exists():
+        record = read_record(path_in(folder, "review.json"))
+        if record.get("schema") != "nasolve.premr-rank-review/1" or record["source"] != source:
+            raise ValueError("The saved rank review belongs to different placement or design evidence")
+        for ref in record["files"]:
+            _file(folder, ref)
+        return record
+    folder.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=folder.parent) as tmp:
+        stage = Path(tmp) / "review"
+        stage.mkdir()
+        details = {"action": source["initial_action"], "reason": "Native placement or pose needs review"}
+        if source["initial_action"] in {"INSPECT_COMPLETE_RANK", "REVIEW_DISCONNECTED_STRANDS",
+                                       "CONSTRUCT_PHYSICAL_STRANDS", "REVIEW_UNMEASURED_CONNECTIONS"}:
+            try:
+                details = _doctor(stage, case_root, setup, model, source["role"])
+            except (OSError, RuntimeError, ValueError) as exc:
+                details = {"action": "REVIEW_RANK_GEOMETRY", "reason": str(exc)}
+        files = [{"relative_path": p.relative_to(stage).as_posix(), "sha256": file_sha256(p)}
+                 for p in sorted(stage.rglob("*")) if p.is_file() and not p.name.startswith(".")]
+        record = write_record(stage / "review.json", {"schema": "nasolve.premr-rank-review/1", "source": source,
+                              "files": files, "selected_rank": None, "diffraction_recomputed": False,
+                              "map_use": "Placement maps retained. No difference-map coefficients used.", **details})
+        stage.rename(folder)
+    return record
+
+
+def review_ranks(root, progress, requested):
+    """Reopen an immutable review or write a fresh one for each numbered placement."""
+    root = Path(root)
+    result = []
+    with exclusive_lock(root / ".rank-reviews.lock"):
+        for case, roles in progress["datasets"].items():
+            if requested and case not in requested:
+                continue
+            for role, state in roles.items():
+                ranks = state.get("result", {}).get("ranks", [])
+                if not ranks:
+                    continue
+                native = path_in(root, state["native_packet"])
+                number = state["run"]
+                primary = path_in(root, f"cases/{case}/duplexes")
+                setup = verify_search(primary)
+                for rank in ranks:
+                    if not rank.get("model"):
+                        continue
+                    model = _file(native, rank["model"])
+                    rel = f"rank-reviews/{case}/{role}/run_{number:03d}/rank_{rank['rank']:03d}"
+                    folder = path_in(root, rel)
+                    source = {"setup_sha256": file_sha256(primary / "setup.json"), "numbered_result_sha256":
+                              file_sha256(path_in(native, f"searches/run_{number:03d}/result.json")),
+                              "model_sha256": rank["model"]["sha256"], "target_sha256": setup["target"]["sha256"],
+                              "initial_action": rank["action"], "case": case, "role": role, "run": number, "rank": rank["rank"]}
+                    record = _review_one(folder, primary, setup, model, source)
+                    result.append({"case": case, "role": role, "run": number, "rank": rank["rank"],
+                                   "action": record["action"], "receipt": rel + "/review.json",
+                                   "sha256": file_sha256(folder / "review.json")})
+    return result

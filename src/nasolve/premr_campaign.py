@@ -37,6 +37,7 @@ def add_arguments(sub):
     p.add_argument("--timeout", type=float, default=600, metavar="SECONDS", help="positive time limit per new native run")
     p.add_argument("--max-new-searches", type=int, help="limit new searches this invocation; 0 only reopens saved evidence")
     p.add_argument("--phenix-root", type=Path, default=argparse.SUPPRESS, help="explicit Phenix installation")
+    p.add_argument("--review-ranks", action="store_true", help="Check written ranks against the drawing and crystal mates")
     p.add_argument("--json", action="store_true", help="print the complete recorded progress")
     return p
 
@@ -342,6 +343,10 @@ def _next(record, case, role, frozen):
 def command(args):
     try:
         report = execute(args.source, args)
+        if args.review_ranks and "datasets" in report:
+            from .premr_rank_review import review_ranks
+            root = args.out if args.out is not None else args.source
+            report = {**report, "rank_reviews": review_ranks(root, report, args.dataset)}
     except (CampaignError, OSError, RuntimeError, KeyError, ValueError) as exc:
         print(f"Drawing campaign: {exc}",file=sys.stderr)
         return 2
@@ -351,4 +356,6 @@ def command(args):
         for name, roles in report["datasets"].items():
             for role,row in roles.items():
                 print(f"{name} / {role}: {row['status']} · {row.get('next', '')}")
+        for item in report.get("rank_reviews", []):
+            print(f"{item['case']} / {item['role']} rank {item['rank']}: {item['action']} · {item['receipt']}")
     return 0

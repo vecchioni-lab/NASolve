@@ -117,6 +117,18 @@ or a junction rebuild. Inspection decides which applies. A rank with missing
 arms or unresolved coordinates goes to coverage review. A constructor hold
 keeps the model and its geometry decision out of Phaser.
 
+Use `--review-ranks` on the search or its saved directory to check the written
+model against the strand order and drawing. For example, `nasolve campaign
+premr placements-with-whole --max-new-searches 0 --review-ranks` reads the
+existing models. Fragmented paths lead to strand review. For an unchanged
+connected register, the review compares every named hydrogen-bond distance
+at both bases of each supported two-base sticky end under one proper crystal
+image. The 40 Å search radius and four reference standard deviations define
+an inspection screen. Multiple assignments can pass it. Missing partners
+lead to crystal-contact review. Each rank keeps its own measurements in
+`rank-reviews/` alongside the campaign. A crystallographer can inspect the
+measured alternatives before choosing a model for PostMR.
+
 To reuse a native search on initial intake, supply
 `--existing-run ID duplexes PREVIOUS_PACKET NUMBER` (or role `whole`).
 The reader compares the ordered strands, search-model bytes and order,

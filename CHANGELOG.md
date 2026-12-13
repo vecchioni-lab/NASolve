@@ -26,6 +26,9 @@ repository history.
   written Phaser rank and its directed crossover measurements, supports
   verified reuse of an equivalent numbered search, and can test one
   predeclared connected model after a placement or crossover failure.
+  Add `--review-ranks` to check written strand paths and both bases of each
+  supported sticky end against a single proper crystal image. Each review
+  travels with its numbered search and leaves rank selection to the scientist.
 - Add `nasolve-register-refine` to generate the drawn DNA force policy in both
   strand numberings and compare a written centre recut with its connected
   parent through four native cycles on original merged intensities and flags.
