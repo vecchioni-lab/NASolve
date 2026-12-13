@@ -229,13 +229,21 @@ def main(argv=None):
     get.add_argument("--max-path-comparisons", type=int, default=5_000_000,
                      help="Maximum site and drawn-pair comparisons across terminal block proposals")
     get.add_argument("--out", type=Path, required=True)
+    seed = sub.add_parser("path-seed", help="Rethread one measured terminal-transfer proposal for local rebuilding")
+    seed.add_argument("doctor", type=Path)
+    seed.add_argument("--candidate", type=int, help="Candidate ID from terminal-paths.json (default: unique leading route)")
+    seed.add_argument("--out", type=Path, required=True)
     ret = sub.add_parser("followup", help="Reassess a completed register packet and any returned geometry trials")
     ret.add_argument("packet", type=Path)
     ret.add_argument("--recovery", type=Path, action="append", default=[])
     ret.add_argument("--out", type=Path, help="New JSON decision file (otherwise stdout)")
     args = parser.parse_args(argv)
     try:
-        if args.command == "followup":
+        if args.command == "path-seed":
+            from .register_path_seed import build_path_seed
+            report = build_path_seed(args.doctor, args.candidate, args.out)
+            print(f"{report['status']} · {args.out / 'path-seed.json'}")
+        elif args.command == "followup":
             decision = followup(args.packet, args.recovery)
             payload = json.dumps(decision, indent=2, allow_nan=False) + "\n"
             if args.out is None:

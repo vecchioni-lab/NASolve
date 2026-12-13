@@ -57,6 +57,18 @@ The leading route includes one original author address and full symmetry operati
 
 In a retrospective 188-site example, the earlier model had all 181 adjacent bonds and residuals of 0.155/0.189. Both five-site moves were still indicated. The historical Coot save agreed on the original address and image at 184 of 185 traceable sugars, including eight of the ten moved sites. One moved site differed and one could not be traced uniquely. A 7.35 Å proposed oxygen span still needed local rebuilding. A second 166-site case had all seven target lengths already. The distinguishing signal there was a circularly shifted centre order. After the human recut the subsequent native refinements still omitted one intended bond.
 
+### Build and compare a proposed transfer
+
+```bash
+nasolve-register-doctor path-seed strand-review/doctor.json --out terminal-trial
+```
+
+The command replays the saved parent, drawing, ordered strands and original candidate enumeration. It uses the unique leading candidate by default. Supply `--candidate ID` from `terminal-paths.json` to write a sibling trial from the same measured parent. A tie requires an explicit ID. Each trial has its own output directory.
+
+Open `terminal-trial/rethreaded.cif` with `path-seed.json`. The mmCIF places each measured sugar in the recorded crystal image, substitutes the ordered bases using measured templates, and reconstructs the phosphate groups at the new joins. All proposed strands have the drawing’s declared 5′ OH, occupancy one and isotropic B of 40 Å². The receipt identifies the source of each carried base and measures the new O3′–P bond plus the C3′–O3′ and C5′–O5′ attachments on either side. It compares each attachment with the observed range in the parent, allowing 0.001 Å for coordinate rounding.
+
+In the 188-site example, the two new P atoms were enclosed, yet one junction had 2.51 and 3.04 Å sugar-to-oxygen bonds. Geometry refinement with 88 nearby sugar and phosphate atoms movable brought those attachments to 1.44 and 1.43 Å. The written model still had a 0.26 Å clash between noncomplementary guanines elsewhere. Its two junction sugars lay 5.10 and 3.61 Å from the consumed human trace. This trial belongs in local and whole-model review before a diffraction run.
+
 ## Where this fits in a solve
 
 Run the assessment after placing the duplexes and again on a candidate reconstruction. It currently handles complete seven-strand canonical DNA triangles with one cyclic centre and seven proposed 5′ OHs on the standard-input path. A partial asymmetric unit, an interior break and a phosphorylated design each require the corresponding preparation or explicit chemistry. The initial backbone check measures the deposited coordinate segments and adjacent distances. A final native geometry file can also describe covalent bonds across segment boundaries, which a coordinate-only check cannot identify.

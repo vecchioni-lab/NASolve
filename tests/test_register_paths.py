@@ -101,3 +101,48 @@ def test_literal_pair_order_conflict_is_visible_in_coordinate_only_search(tmp_pa
     card["pair_runs"] *= 2
     with pytest.raises(ValueError, match="two unique"):
         physical_pairs(card, seq, "test-identity")
+
+
+def test_named_alternative_rethreads_a_relocated_physical_parent(tmp_path):
+    from nasolve.register_doctor import main
+
+    root = tmp_path / "original"
+    root.mkdir()
+    model, drawing, order, ledger, _ = inputs(root, source=1, target=1)
+    st = gemmi.read_structure(str(model))
+    old_ids = {r["drawing"][0]: r["model"][0] for r in json.loads(ledger.read_text())["sites"]}
+    a, b = st[0][old_ids["A"]], st[0][old_ids["B"]]
+    moved = b[-1].clone()
+    shift = a[-1].find_atom("O3'", "*").pos - b[-2].find_atom("O3'", "*").pos
+    for atom in moved:
+        atom.pos += shift
+    del b[-1]
+    moved.seqid, moved.subchain = gemmi.SeqId(321, "C"), a[-1].subchain
+    a.add_residue(moved)
+    st.make_mmcif_document().write_file(str(model))
+    packet = tmp_path / "packet"
+    result = assess(model, drawing, order, axes=["B","D","F"], chain_map=old_ids, out=packet)
+    paths = json.loads((packet / result["path_review"]["path"]).read_text())
+    candidate, = [c for c in paths["candidates"] if c["transfer"]["from"] == ["A","3prime"] and
+                  c["transfer"]["to"] == ["B","3prime"] and c["companion"] is None]
+    root.rename(tmp_path / "sources-moved")
+    reviewing = tmp_path / "moved-assessment"
+    packet.rename(reviewing)
+    out = tmp_path / "trial"
+    command = ["path-seed", str(reviewing / "doctor.json")]
+    assert main(command + ["--candidate", str(candidate["id"]), "--out", str(out)]) == 0
+    report = json.loads((out / "path-seed.json").read_text())
+    assert report["status"] == "COORDINATE_SEED_FOR_LOCAL_REBUILD"
+    assert len(report["sites"]) == 24 and len(report["written_joins"]) == 17
+    assert sum(not j["conserved"] for j in report["written_joins"]) == 1
+    assert len(report["restored_bridges"]) == 1
+    assert report["fixed_C1_count"] == 24
+    assert set(report["parent_attachment_ranges_A"]) == {"C3_O3_A", "C5_O5_A"}
+    assert "outside_parent_range" in report["new_junction_attachments"][0]
+    assert report["parent_sha256"] == result["parent"]["sha256"] and not report["adopted"]
+    assert (out / report["written_model"]["path"]).is_file()
+    assert main(command + ["--candidate", "999999", "--out", str(tmp_path / "bad")]) == 2
+    assert not (tmp_path / "bad").exists()
+    (reviewing / result["path_review"]["path"]).write_text("{}")
+    assert main(command + ["--out", str(tmp_path / "tampered")]) == 2
+    assert not (tmp_path / "tampered").exists()
