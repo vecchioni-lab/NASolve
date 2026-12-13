@@ -1,7 +1,5 @@
 """Execution, recovery and native evidence for explicit drawing batches."""
 import json
-import sys
-from types import SimpleNamespace
 
 import pytest
 
@@ -144,7 +142,7 @@ def test_predeclared_whole_keeps_same_work_and_runs_only_on_trigger(tmp_path, mo
         assert file_sha256(directory / shape.name) == pin
         return receipt
 
-    monkeypatch.setitem(sys.modules, "nasolve.pre_mr_whole", SimpleNamespace(verify_whole=from_writer))
+    monkeypatch.setattr("nasolve.pre_mr_whole.verify_whole", from_writer)
     monkeypatch.setattr(premr_campaign_inputs, "_whole_model", lambda *_: None)
     install_test_launcher(tmp_path, monkeypatch, "empty")
     out = tmp_path / "placed"
