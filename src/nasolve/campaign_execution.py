@@ -42,6 +42,8 @@ def _load_state(root: Path, plan: dict[str, Any]) -> dict[str, Any] | None:
             or [item.get("id") for item in state["datasets"]]
             != [item["id"] for item in plan["datasets"]]):
         raise CampaignError("Execution state does not match the frozen campaign plan")
+    if type(state.get("private_donors_enabled", True)) is not bool:
+        raise CampaignError("Malformed campaign private-donor policy")
     for item in state["datasets"]:
         attempts = item.get("attempts")
         if not isinstance(attempts, list):
@@ -110,7 +112,7 @@ def _recover_completions(root: Path, plan: dict[str, Any], state: dict[str, Any]
 
 
 def _inspect_attempt(root: Path, plan: dict[str, Any], item: dict[str, Any]) -> list[dict[str, str]]:
-    item.update(run=None, checkpoint=None, next_stage="preflight", numerical_success=False,
+    item.update(run=None, checkpoint=None, last_stage_receipt=None, next_stage="preflight", numerical_success=False,
                 inspection_required=False, live_process=False, scientific_warnings=[], preparation_notes=[],
                 provisional=workflow_policy(plan["preset"]["policy"])["mode"] == "full-auto",
                 provisional_selection=None)
@@ -180,6 +182,7 @@ def _inspect_attempt(root: Path, plan: dict[str, Any], item: dict[str, Any]) -> 
                 item["run"] = record["run"]
             return dependencies
         receipt = read_receipt(root, directory, job)
+        item["last_stage_receipt"] = {"stage": stage, "record_sha256": receipt["record_sha256"]}
         finished = directory / "process-finished.json"
         trial_warning = continuation_warning(plan["preset"]["policy"], stage, receipt)
         continuable_review = (
@@ -286,6 +289,14 @@ def _reconcile(root: Path, plan: dict[str, Any], state: dict[str, Any]) -> None:
     _summarize_state(state)
 
 
+def _execution_result(root: Path, plan: dict, state: dict | None) -> dict:
+    result = dict(plan, execution=state)
+    if state is not None:
+        from .campaign_private_donors import private_donor_shortlist
+        result["private_donors"] = private_donor_shortlist(root, state)
+    return result
+
+
 def execution_status(root: Path) -> dict[str, Any]:
     """Read-only integrity and progress, including detached or interrupted jobs."""
     root = root.expanduser().resolve()
@@ -299,7 +310,7 @@ def execution_status(root: Path) -> dict[str, Any]:
             if pause.get("plan_fingerprint") != plan["fingerprint"]:
                 raise CampaignError("Pause request belongs to another campaign plan")
             state["pause_requested"] = True
-    return dict(plan, execution=state)
+    return _execution_result(root, plan, state)
 
 
 def request_pause(root: Path) -> dict[str, Any]:
@@ -369,6 +380,7 @@ def _runnable(item: dict[str, Any], through: str) -> bool:
 def execute_campaign(
     root: Path, *, datasets: tuple[str, ...] | None = None, through: str | None = None,
     phenix_root: str | None = None, progress: Callable[[str], None] | None = None,
+    private_donors: bool | None = None,
 ) -> dict[str, Any]:
     """Execute eligible datasets sequentially, continuing only from verified receipts."""
     if os.name != "posix":
@@ -389,6 +401,11 @@ def execute_campaign(
     path_in(root, EXECUTION).mkdir(parents=True, exist_ok=True)
     with exclusive_lock(path_in(root, EXECUTION + "/campaign.lock")):
         state = _load_state(root, plan) or _new_state(plan)
+        if private_donors is not None:
+            if type(private_donors) is not bool:
+                raise CampaignError("private_donors must be true or false")
+            state["private_donors_enabled"] = private_donors
+            _save(root, state)
         _recover_completions(root, plan, state)
         _reconcile(root, plan, state)
         if any(item.get("live_process") for item in state["datasets"]):
@@ -475,7 +492,7 @@ def execute_campaign(
         if stopped:
             state["state"] = "PAUSED"
         _save(root, state)
-    return dict(plan, execution=state)
+        return _execution_result(root, plan, state)
 
 
 __all__ = ["execute_campaign", "execution_status", "request_pause", "retry_dataset"]

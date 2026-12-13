@@ -107,6 +107,9 @@ class CampaignPipelineTests(unittest.TestCase):
         self.assertEqual(item["status"], "SOLVED", item["diagnostic"])
         self.assertEqual(item["run"], run_relative)
         self.assertEqual(item["checkpoint"], "refine-001")
+        donor, = result["private_donors"]["candidates"]
+        self.assertEqual(donor["source"]["lineage"], ["postmr", "refine-001"])
+        self.assertTrue((self.root / donor["model"]["relative_path"]).is_file())
         self.assertTrue(item["numerical_success"])
         self.assertTrue(item["inspection_required"])
         self.assertEqual(self.jobs, ["preflight", "phaser", "postmr", "autosol", "autorefine"])

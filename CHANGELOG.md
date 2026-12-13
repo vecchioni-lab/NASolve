@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- List verified numerical checkpoints as provisional private templates after
+  an ordinary campaign, with recipient target comparisons in JSON. The local
+  `--no-private-donors` choice persists across resumes.
+
 - Verify standalone runners against their exact embedded source inventories
   so a build with more than 512 package files can still run after relocation.
 
