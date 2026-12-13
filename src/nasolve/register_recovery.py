@@ -265,9 +265,12 @@ def recover(construction, *, geometry_phil, force_policy, phenix_python, out, om
                                  on_process=lambda info: _save(out / "process.json", info))
         result["owned_group_stopped"] = True
         if code:
-            raise ValueError(f"The native process exited {code}; see worker.log")
+            raise ValueError(f"The native process exited {code} (see worker.log)")
+        if (file_sha256(out / job["seed"]) != result["seed_model_sha256"]
+                or file_sha256(out / "geometry.phil") != result["geometry_phil_sha256"]):
+            raise ValueError("A staged input changed during native recovery")
         native = _read(out / "native-return.json")
-        if native["request_sha256"] != result["request_sha256"] or native["status"] not in {PASS, HOLD}:
+        if native["request_sha256"] != result["request_sha256"] or native["status"] not in {PASS, HOLD, UNTESTED}:
             raise ValueError("Unbound or incomplete native return")
         writer, stage = native.get("written_model"), native["stage"]
         if writer:

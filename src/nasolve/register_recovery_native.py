@@ -1,6 +1,7 @@
 """Phenix-Python process for the bounded fixed-track centre repair; no experimental data."""
 from pathlib import Path
 import sys
+import traceback
 
 # Phenix dispatchers can reset PYTHONPATH. Import the sibling installed package.
 if __package__ in (None, ""):
@@ -16,7 +17,7 @@ from scipy.optimize import minimize
 
 from nasolve.cif_parallelity_kernel import ParallelityKernel
 from nasolve.model_assessment import file_sha256
-from nasolve.register_recovery import PASS, HOLD, _read, _save, _check_phil
+from nasolve.register_recovery import PASS, HOLD, UNTESTED, _read, _save, _check_phil
 from nasolve.register_recovery_geometry import (
     ContactFloor, GeometryHold, geometry_groups, measure_bridges, molecule, packing, require,
     volume_penalty, volumes, write_model,
@@ -156,7 +157,7 @@ def minimize_bridge(out, seed, job, native_model, flex):
         _save(receipt, record)
         if not fail or stage == 2:
             return {"status": HOLD if fail else PASS, "stage": "written_geometry",
-                    "reason": "; ".join(fail) if fail else "Written graph, local stereochemistry and crystal packing passed",
+                    "reason": ", ".join(fail) if fail else "Written graph, local stereochemistry and crystal packing passed",
                     "written_model": file_ref, "measurements": {"path": receipt.name, "sha256": file_sha256(receipt)}}
         start = written[move].copy()
 
@@ -259,4 +260,15 @@ def execute(out):
 
 
 if __name__ == "__main__":
-    execute(Path(sys.argv[1]).resolve())
+    destination = Path(sys.argv[1]).resolve()
+    try:
+        execute(destination)
+    except (ImportError, KeyError, OSError, RuntimeError, TypeError, ValueError) as exc:
+        traceback.print_exc()
+        # A missing dependency, invalid force policy or runtime failure is not
+        # evidence about the chemical assignment. Preserve the diagnostic.
+        _save(destination / "native-return.json", {
+            "request_sha256": file_sha256(destination / "request.json"), "status": UNTESTED,
+            "stage": "native_execution" if (destination / "admission.json").is_file() else "native_intake",
+            "reason": str(exc), "written_model": None,
+        })
