@@ -220,6 +220,8 @@ def add_pre_mr_parser(subparsers):
                          help="use one checked triangle repeat as the assumed contents of the asymmetric unit")
     prepare.add_argument("--paired-core", nargs=2, metavar=("FIRST", "LAST"), type=int,
                          help="search just these paired positions on the selected physical axis and their partners")
+    prepare.add_argument("--bent-body", nargs=2, action="append", metavar=("BODY_ID", "BEND_DIRECTORY"),
+                         help="replace a selected full --parts arm with its checked bend-body output (repeat per arm)")
     source.add_argument(
         "--model",
         type=Path,
@@ -308,7 +310,9 @@ def composition_nucleotides(record):
     return record["target_nucleotides"]
 
 
-def _search_schema(paired_core, asu_repeat, search_order=None):
+def _search_schema(paired_core, asu_repeat, search_order=None, *, bent_bodies=False):
+    if bent_bodies:
+        return "nasolve.pre-mr-search/5"
     if search_order is not None:
         return "nasolve.pre-mr-search/4"
     if paired_core:
@@ -335,12 +339,15 @@ def prepare_search(
     source_files: dict[str, tuple[Path, str]] | None = None,
     paired_range: list[int] | None = None,
     work_parent: Path | None = None,
+    bent_bodies: dict | None = None,
 ) -> dict:
     if copies < 1 or not models:
         raise ValueError("Supply positive target copies and at least one search body.")
     if sum(source is not None for source in (parts_record, prediction, scaffold)) > 1:
         raise ValueError("Choose one construction or prediction source for a search packet.")
     one_repeat = bool(source_files and "repeat.json" in source_files)
+    if bent_bodies is not None and (not parts_record or not source_files or one_repeat or paired_range is not None):
+        raise ValueError("Named bends require complete physical --parts arms and their construction source.")
     if one_repeat and (copies != 1 or parts_record is None or len(models) != 1 or "layout.json" not in source_files):
         raise ValueError("A one-repeat ASU needs one representative from the checked parts library.")
     if paired_range is not None:
@@ -428,7 +435,7 @@ def prepare_search(
         encoding="utf-8",
     )
     record = {
-        "schema": _search_schema(core is not None, one_repeat, search_order),
+        "schema": _search_schema(core is not None, one_repeat, search_order, bent_bodies=bent_bodies is not None),
         "status": "UNPLACED",
         "target_nucleotides": target_nt,
         "target_copies": copies,
@@ -447,6 +454,16 @@ def prepare_search(
         record["paired_core"] = core
     if parts_record is not None:
         parent_hashes = [core["parent_sha256"]] if core is not None else [b["model"]["sha256"] for b in bodies]
+        if bent_bodies is not None:
+            from .pre_mr_physical_arm import checked_bend_sources, replay_search_bends
+
+            for name, digest in checked_bend_sources(bent_bodies, parts_record, bodies).items():
+                if frozen_sources.get(name, {}).get("sha256") != digest:
+                    raise ValueError("The bend source changed during search preparation.")
+            submitted = [out / body["model"]["relative_path"] for body in bodies]
+            parents = replay_search_bends(origin, target_file, parts_record, submitted, bent_bodies)
+            parent_hashes = [file_sha256(parent) for parent in parents]
+            record["bent_bodies"] = bent_bodies
         if (record["target"]["sha256"] != parts_record["target_sha256"]
                 or parent_hashes != [b["model_sha256"] for b in parts_record["selected"]]):
             raise ValueError(
@@ -488,7 +505,7 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
         not isinstance(record, dict)
         or ("search_order" in record and record["search_order"] not in SEARCH_ORDER_POLICIES)
         or record.get("schema") != _search_schema("paired_core" in record, "asu_repeat" in record,
-                                                 record.get("search_order"))
+                                                 record.get("search_order"), bent_bodies="bent_bodies" in record)
         or record.get("status") != "UNPLACED"
     ):
         raise ValueError("Expected a completed unplaced NASolve search packet.")
@@ -525,6 +542,10 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
     if not isinstance(bodies, list) or not bodies:
         raise ValueError("The search record has no ordered body list.")
     core = record.get("paired_core")
+    bends = record.get("bent_bodies", {})
+    if "bent_bodies" in record and (not isinstance(bends, dict) or not bends or
+                                    "parts_source" not in record or "asu_repeat" in record or "paired_core" in record):
+        raise ValueError("Bent bodies require registered complete physical arms.")
     if "paired_core" in record and (not isinstance(core, dict) or "parts_source" not in record or len(bodies) != 1):
         raise ValueError("A paired core needs one frozen body and its complete construction source.")
     search = []
@@ -568,8 +589,8 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
             proof.get("target_sha256") != record["target"]["sha256"]
             or len(selected) != len(bodies)
             or any(
-                not isinstance(row, dict) or row.get("model_sha256") != (
-                    core.get("parent_sha256") if core is not None else body["model"]["sha256"])
+                not isinstance(row, dict) or (row.get("id") not in bends and row.get("model_sha256") != (
+                    core.get("parent_sha256") if core is not None else body["model"]["sha256"]))
                 for row, body in zip(selected, bodies)
             )
         ):
@@ -585,6 +606,10 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
             expected_sources.update(checked_source_files(proof["coordinate_inputs"]))
         if core is not None:
             expected_sources["complete-body.pdb"] = core.get("parent_sha256")
+        if bends:
+            from .pre_mr_physical_arm import checked_bend_sources
+
+            expected_sources.update(checked_bend_sources(bends, proof, bodies))
     if "prediction_source" in record:
         proof = record["prediction_source"]
         if (
@@ -624,6 +649,10 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
 
         models = [root / path for _, path, _ in search]
         parents = [origin / "complete-body.pdb"] if core is not None else models
+        if bends:
+            from .pre_mr_physical_arm import replay_search_bends
+
+            parents = replay_search_bends(origin, target, record["parts_source"], models, bends)
         verify_parts_source(record["parts_source"], (origin / "parts.json").read_bytes(),
                             target=target, layout=origin / "layout.json", models=parents)
         if core is not None:
@@ -912,6 +941,9 @@ def pre_mr_command(args) -> int:
         target, models, provenance, prediction, scaffold = args.target_sequences, args.model, None, None, None
         sources = {}
         asu_repeat = None
+        bends = None
+        if args.bent_body and (args.parts is None or args.asu_repeat is not None or args.paired_core is not None):
+            raise ValueError("Use --bent-body with --parts and complete physical arms.")
         if args.asu_repeat is not None:
             from .pre_mr_repeat import read_repeat
 
@@ -923,6 +955,12 @@ def pre_mr_command(args) -> int:
 
             choice = [asu_repeat["selected_body"]] if asu_repeat is not None else args.body
             target, models, provenance, sources = parts_search_inputs(args.parts, choice, target)
+            if args.bent_body:
+                from .pre_mr_physical_arm import search_inputs
+
+                models, bends, extra_sources = search_inputs(args.bent_body, target, args.parts / "layout.json",
+                                                              models, provenance)
+                sources.update(extra_sources)
             if asu_repeat is not None:
                 sources["repeat.json"] = (args.asu_repeat, file_sha256(args.asu_repeat))
         elif args.scaffold is not None:
@@ -975,6 +1013,7 @@ def pre_mr_command(args) -> int:
             search_order=args.search_order,
             source_files=sources,
             paired_range=args.paired_core,
+            bent_bodies=bends,
         )
     except (RuntimeError, OSError, ValueError, subprocess.SubprocessError) as exc:
         print(f"Could not prepare the PreMR search: {exc}", file=sys.stderr)

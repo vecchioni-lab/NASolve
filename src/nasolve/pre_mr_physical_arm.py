@@ -5,7 +5,9 @@ from hashlib import sha256
 import json
 import math
 from pathlib import Path
+import re
 
+from .model_assessment import file_sha256
 from .pre_mr_bend import bend_pairs
 from .pre_mr_parts import _layout, _xyz, select_parts
 from .pre_mr_pose import report_bytes, write_new_outputs
@@ -20,9 +22,14 @@ def plan_physical_bend(parts, body, **motion):
     parts = Path(parts).resolve(strict=True)
     target, paths, manifest = select_parts(parts, [body])
     chosen, = manifest["selected"]
-    strands, plans = _layout(target, parts / "layout.json")
+    return _plan_from_source(target, parts / "layout.json", manifest, chosen, paths[0], motion)
+
+
+def _plan_from_source(target, layout, manifest, chosen, parent, motion):
+    """Replay one physical arm using the same registered source before or after packet relocation."""
+    strands, plans = _layout(target, layout)
     plan, = (r for r in plans if r["axis"] == chosen["axis"])
-    source = paths[0].read_bytes()
+    source = parent.read_bytes()
     if sha256(source).hexdigest() != chosen["model_sha256"]:
         raise ValueError("The registered source body changed during intake")
     if any(line[:6].strip() not in {b"ATOM", b"HETATM", b"TER", b"END"} for line in source.splitlines()):
@@ -51,7 +58,7 @@ def plan_physical_bend(parts, body, **motion):
         links.append({"from": [strand, n], "to": [strand, n + 1],
                       "before_A": math.dist(before[donor], before[acceptor]),
                       "after_A": math.dist(after[donor], after[acceptor])})
-    crossings = [r for r in manifest["strand_crossings"] if body in (r["donor"][0], r["acceptor"][0])]
+    crossings = [r for r in manifest["strand_crossings"] if chosen["id"] in (r["donor"][0], r["acceptor"][0])]
     displacement = {k: math.dist(point, after[k]) for k, point in before.items()}
     c1 = [value for (_, _, name), value in displacement.items() if name == "C1'"]
     report = {"schema": "nasolve.pre-mr-physical-duplex-bend/1", "status": "UNPLACED_SEARCH_BODY",
@@ -78,8 +85,7 @@ def build_physical_bend(parts, body, out, **motion):
     return report
 
 
-def inspect_physical_bend(parts, folder):
-    raw = (folder / "body-bend.json").read_bytes()
+def _read_bend(raw):
     saved = json.loads(raw)
     if not isinstance(saved, dict) or saved.get("schema") != "nasolve.pre-mr-physical-duplex-bend/1":
         raise ValueError("Supply a physical-duplex bend record")
@@ -89,7 +95,77 @@ def inspect_physical_bend(parts, folder):
     body = saved.get("body")
     if not isinstance(body, dict) or not isinstance(body.get("id"), str):
         raise ValueError("The physical body lacks its source ID")
-    expected, coordinates = plan_physical_bend(parts, body["id"], **motion)
-    if raw != report_bytes(expected) or (folder / "model.pdb").read_bytes() != coordinates:
+    return body["id"], motion
+
+
+def verify_bend_files(target, layout, manifest, chosen, parent, receipt, model):
+    """Recompute the saved motion and compare the complete coordinate and correspondence files."""
+    raw = receipt.read_bytes()
+    name, motion = _read_bend(raw)
+    if name != chosen["id"]:
+        raise ValueError("The bend receipt belongs to a different physical arm.")
+    expected, coordinates = _plan_from_source(target, layout, manifest, chosen, parent, motion)
+    if raw != report_bytes(expected) or model.read_bytes() != coordinates:
         raise ValueError("The recorded bend, physical register or written coordinates changed")
     return expected
+
+
+def inspect_physical_bend(parts, folder):
+    receipt = folder / "body-bend.json"
+    name, _ = _read_bend(receipt.read_bytes())
+    target, paths, manifest = select_parts(parts, [name])
+    return verify_bend_files(target, parts / "layout.json", manifest, manifest["selected"][0],
+                             paths[0], receipt, folder / "model.pdb")
+
+
+def search_inputs(replacements, target, layout, models, parts):
+    """Replace named, selected arms in their submitted order after replaying each original bend."""
+    selected = {body["id"]: (index, body) for index, body in enumerate(parts["selected"])}
+    submitted, bends, files = list(models), {}, {}
+    for name, directory in replacements:
+        if name in bends or name not in selected:
+            raise ValueError("Name each bent arm once using a selected physical library body ID.")
+        index, body = selected[name]
+        folder = Path(directory)
+        model, receipt = folder / "model.pdb", folder / "body-bend.json"
+        expected = verify_bend_files(target, layout, parts, body, models[index], receipt, model)
+        bends[name] = {"model_sha256": expected["model_sha256"], "receipt_sha256": file_sha256(receipt)}
+        files[f"parent-{name}.pdb"] = (models[index], body["model_sha256"])
+        files[f"bend-{name}.json"] = (receipt, bends[name]["receipt_sha256"])
+        submitted[index] = model
+    return submitted, bends, files
+
+
+def checked_bend_sources(bends, parts, bodies):
+    """Compute the permitted origin filenames and hashes from the registered complete arms."""
+    if not isinstance(bends, dict) or not bends or not isinstance(parts, dict):
+        raise ValueError("Bent bodies require a nonempty selection of registered physical arms.")
+    expected = {}
+    for body, submitted in zip(parts["selected"], bodies, strict=True):
+        name = body["id"]
+        if name not in bends:
+            continue
+        row = bends[name]
+        if (not re.fullmatch(r"body_[0-9]{3,}", name) or not isinstance(row, dict)
+                or row.keys() != {"model_sha256", "receipt_sha256"}
+                or row["model_sha256"] != submitted["model"]["sha256"]):
+            raise ValueError("The named bend and submitted physical model disagree.")
+        expected[f"parent-{name}.pdb"] = body["model_sha256"]
+        expected[f"bend-{name}.json"] = row["receipt_sha256"]
+    if len(expected) != 2 * len(bends):
+        raise ValueError("The bend references a body outside the selected parts.")
+    return expected
+
+
+def replay_search_bends(origin, target, parts, models, bends):
+    """Verify each submitted bend and return the original models for ordinary strand checks."""
+    parents = []
+    for body, model in zip(parts["selected"], models, strict=True):
+        name = body["id"]
+        parent = model
+        if name in bends:
+            parent = origin / f"parent-{name}.pdb"
+            verify_bend_files(target, origin / "layout.json", parts, body, parent,
+                              origin / f"bend-{name}.json", model)
+        parents.append(parent)
+    return parents

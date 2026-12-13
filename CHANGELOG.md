@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- Carry explicit physical arm bends from `premr prepare --parts --bent-body`
+  through a numbered Phaser search and its crossover measurements. The
+  opt-in packet retains each original source arm and replays the submitted
+  shape and drawing register after relocation.
+
 - Keep `nasolve campaign premr --json` machine-readable during a fresh
   connected-model build. Restraint writer messages go to standard error.
 
