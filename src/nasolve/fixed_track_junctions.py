@@ -223,9 +223,6 @@ def _end_assignments(preview, linear, physical):
             unknown.append({"end_id": c, "reason": "Slots do not establish two 5′ overhang bases and two inward pairs"})
             continue
         a, b = (r["target_linear"] for r in partners[2:])
-        if a[0] != b[0] or a[1] != b[1] + 1:
-            unknown.append({"end_id": c, "reason": "Opposite inner sites do not run consecutively in antiparallel order"})
-            continue
         try:
             assignment = EndAssignment(c, (ResidueSite(c, 1), ResidueSite(c, 2)),
                                        (ResidueSite(c, 3), ResidueSite(*a)), (ResidueSite(c, 4), ResidueSite(*b)),
@@ -353,6 +350,14 @@ def _sticky(path, structure, seed_sha, preview, linear, physical, coords, radius
     assignments, unknown = _end_assignments(preview, linear, physical)
     if not assignments:
         return {**_unassessed(radius, "No physically supported two-base 5′ end manifest"), "unassessed_ends": unknown}
+    evidence = {}
+    for end in assignments:
+        outer, inward = end.terminal_pair[1], end.inner_pair[1]
+        evidence[end.end_id] = {
+            name: [_site(linear[s.chain, s.residue_number], preview["model_number"]) for s in getattr(end, name)]
+            for name in ("overhang_sites", "terminal_pair", "inner_pair")}
+        evidence[end.end_id]["opposite_backbone_consecutive"] = (
+            outer.chain == inward.chain and outer.residue_number == inward.residue_number + 1)
     try:
         with TemporaryDirectory(prefix="nasolve-junction-") as folder:
             carrier, provenance = _carrier(path, structure, Path(folder), seed_sha, gemmi)
@@ -361,7 +366,7 @@ def _sticky(path, structure, seed_sha, preview, linear, physical, coords, radius
             report["contact_assessment"]["authoritative_model_sha256"] = seed_sha
             inner, differences = _authoritative_contacts(report, assignments, structure, coords, radius, gemmi)
     except (OSError, ValueError, RuntimeError, ImportError, UnicodeError) as exc:
-        return {**_unassessed(radius, str(exc)), "unassessed_ends": unknown + [
+        return {**_unassessed(radius, str(exc)), "assignment_evidence": evidence, "unassessed_ends": unknown + [
             {"end_id": e.end_id, "reason": str(exc)} for e in assignments]}
     ends = report["periodic_screening"]["ends"]
     unavailable = [e for e in report["coordinate_assessment"]["ends"] if e["assessment"] != "FRAME_AVAILABLE"]
@@ -371,7 +376,7 @@ def _sticky(path, structure, seed_sha, preview, linear, physical, coords, radius
             "radius_A": radius, "end_count": len(ends), "unassessed_ends": unknown + unavailable,
             "candidate_count": len(report["periodic_screening"]["candidates"]),
             "ambiguous_end_count": sum(e["status"] == "COMPETING_CANDIDATES" for e in ends),
-            "carrier": provenance, "candidate_images_match_authoritative_cell": True,
+            "carrier": provenance, "assignment_evidence": evidence, "candidate_images_match_authoritative_cell": True,
             "max_contact_rounding_error_A": differences["bonds"],
             "max_angle_rounding_error_deg": differences["angles"],
             "intraduplex_pairs": inner, "topostitch": report}

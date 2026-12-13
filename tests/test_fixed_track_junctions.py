@@ -66,13 +66,14 @@ def test_written_seed_retains_true_terminal_phosphate_and_exposes_attachment_str
         inspect_register_junctions(paths[0], pr, out)
 
 
-def _with_sticky_tips(tmp_path, *, unequal=False, **kwargs):
+def _with_sticky_tips(tmp_path, *, unequal=False, split_return=False, **kwargs):
     """Generate three arms, each with two 5′ overhangs and a reciprocal crossing."""
     rods, outer, centre = "BDF", "ACE", "G"
     lengths = (3 if unequal else 2, 2, 2)
     complement = str.maketrans("ACGT", "TGCA")
-    sequences = {c: list("AT....") for c in outer}
-    sequences[centre] = [None] * sum(lengths)
+    last = 5 if split_return else 6
+    sequences = {c: list("AT" + "." * (last - 2)) for c in outer}
+    sequences[centre] = [None] * (sum(lengths) + 3 * split_return)
     slots = {}
     cursor = 0
     for j, rod in enumerate(rods):
@@ -80,8 +81,9 @@ def _with_sticky_tips(tmp_path, *, unequal=False, **kwargs):
         before, after = outer[j], outer[(j + 1) % 3]
         core = ("ACGTACG"[:m + 4])
         sequences[rod] = list("AT" + core)
-        paired = [(before, 6), (before, 5)]
-        paired.extend((centre, cursor + k) for k in range(m, 0, -1))
+        span = m + int(split_return)
+        paired = [(before, last)] if split_return else [(before, last), (before, last - 1)]
+        paired.extend((centre, cursor + k) for k in range(span, 0, -1))
         paired.extend([(after, 4), (after, 3)])
         for i in range(1, m + 7):
             slots[rod, i] = [rod, "A", i]
@@ -89,7 +91,7 @@ def _with_sticky_tips(tmp_path, *, unequal=False, **kwargs):
             slots[c, n] = [rod, "B", i]
             if i <= m + 6:
                 sequences[c][n - 1] = sequences[rod][i - 1].translate(complement)
-        cursor += m
+        cursor += span
     sequences = {c: "".join(s) for c, s in sequences.items()}
     st, m = gemmi.Structure(), gemmi.Model("1")
     st.cell, st.spacegroup_hm = gemmi.UnitCell(31.1234, 38.3456, 49.7654, 82.547, 96.983, 107.574), "P 1"
@@ -203,3 +205,20 @@ def test_source_binding_and_unavailable_donor_reference(tmp_path):
     p["sources"]["model"]["sha256"] = "0" * 64
     with pytest.raises(ValueError, match="SHA-256"):
         inspect_register_junctions(paths[0], p, out)
+
+
+def test_adjacent_inward_pairs_across_registered_return_break(tmp_path, monkeypatch):
+    monkeypatch.setattr(seed_fixtures, "triangle",
+                        lambda folder, **kw: _with_sticky_tips(folder, split_return=True, **kw))
+    paths = seed_fixtures.complete_triangle(tmp_path, as_cif=True)
+    folder = tmp_path / "seed"
+    build_register_seed(*paths, centre_start=1, rod_shift=0, out=folder)
+    ends = inspect_register_junctions(paths[0], preview(paths), folder)["sticky_ends"]
+    assert ends["complete_end_coverage"] and ends["end_count"] == 6
+    evidence = ends["assignment_evidence"]
+    assert {c for c, e in evidence.items() if not e["opposite_backbone_consecutive"]} == set("BDF")
+    for e in evidence.values():
+        outer, inner = (e[k][1] for k in ("terminal_pair", "inner_pair"))
+        assert outer["old_track"][:2] == inner["old_track"][:2]
+        assert abs(outer["old_track"][2] - inner["old_track"][2]) == 1
+        assert outer["author"]["chain"] and inner["author"]["chain"]

@@ -38,9 +38,12 @@ phosphate.
 
 The registered slots give a 5′ two-base tip when the first two nucleotides
 have no opposite site and the next two have antiparallel partners. All four
-positions must occupy consecutive slots on the same directed face. The two
-inward partners must follow consecutive positions on their opposite strand.
-Each end is checked separately, allowing different arm lengths. The declared centre strand supplies the separate nick. A short strand, missing inward pair or unresolved polarity
+positions must occupy consecutive slots on the same directed face. The same slots
+on the opposite face identify both paired bases. If the opposite backbone has a
+nick or switches strands between those slots, their duplex frame remains
+measurable. `assignment_evidence` reports the two original author sites and
+whether that step is consecutive on the target backbone. Each end is checked
+separately, allowing different arm lengths. The declared centre strand supplies the separate nick. A short strand, missing inward pair or unresolved polarity
 appears under `unassessed_ends`.
 
 TopoStitch searches all full two-base reverse complements inside the
