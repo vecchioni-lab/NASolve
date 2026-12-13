@@ -22,7 +22,11 @@ To skip nomination and all donor/recipient comparisons, use
 `nasolve campaign run ROOT --no-private-donors` on the initial run or on resume.
 The choice is saved with the campaign execution state. Later runs and read-only
 status respect it. An explicit `--private-donors` on a run re-enables the local
-report. Existing campaigns without a saved choice use the default, enabled.
+report when the user's personal setting allows it. Existing campaigns without
+a saved choice default to enabled. Use `nasolve configure private-donors off`
+to pause all private neighbour comparisons for this user, including read-only
+status. Use `nasolve configure private-donors on` to allow participating
+campaigns to check their completed batches again.
 Retain any inspection and prior Free-set exposure warnings when reviewing a
 listed model for another crystal.
 

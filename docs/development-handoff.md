@@ -17,6 +17,13 @@ The [physical-arm bend](pre-mr-models.md#bend-one-physical-drawing-arm)
 can enter ordinary search preparation by body ID. The numbered pose retains
 each placed arm’s original register and measures its written crossover endpoints.
 
+After a pass, the drawing campaign checks local reviewed neighbours. The
+ordinary campaign lists selected numerical checkpoints for inspection and
+compares their recorded targets. Both retain failed runs and respect
+`nasolve configure private-donors off` and the campaign's own
+`--no-private-donors` setting. A new recipient refinement still needs its own
+data, molecular register and measured crystal contacts.
+
 [Strand assessment](register-doctor.md) handles local centre cuts, terminal
 block transfers and written native bond verification. [Repeat preparation](pre-mr-models.md#choose-a-repeat-from-the-drawing)
 keeps the ASU repeat distinct from the complete threefold triangle. These

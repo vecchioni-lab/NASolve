@@ -1,5 +1,6 @@
 """Ordinary campaign replay with deterministic workers and a real checkpoint registry."""
 import json
+import os
 import shutil
 import unittest
 from contextlib import redirect_stdout
@@ -102,6 +103,28 @@ class OrdinaryPrivateDonorsTests(unittest.TestCase):
         report = self.invoke()["private_donors"]
         self.assertFalse(report["candidates"])
         self.assertEqual(report["status"], "COMPLETE")
+
+    def test_personal_privacy_wins_over_explicit_campaign_enable_for_run_and_status(self):
+        self.prepare_checkpoint()
+        with patch.dict(os.environ, {"NASOLVE_CONFIG_FILE": str(self.base / "user.json")}):
+            self.assertEqual(cli.main(["configure", "private-donors", "off"]), 0)
+            with patch("nasolve.campaign_private_donors._latest_writer", side_effect=AssertionError("donor lookup")):
+                self.assertEqual(self.invoke("--private-donors")["private_donors"]["status"], "DISABLED")
+                self.assertEqual(execution_status(self.root)["private_donors"]["status"], "DISABLED")
+            self.assertEqual(cli.main(["configure", "private-donors", "on"]), 0)
+            self.assertEqual(len(execution_status(self.root)["private_donors"]["candidates"]), 1)
+            self.invoke("--no-private-donors")
+            self.assertEqual(cli.main(["configure", "private-donors", "on"]), 0)
+            self.assertEqual(execution_status(self.root)["private_donors"]["status"], "DISABLED")
+
+    def test_unreadable_personal_choice_keeps_private_lookup_closed(self):
+        self.prepare_checkpoint()
+        self.invoke()
+        path = self.base / "user.json"
+        path.write_text('{"private_donors": "off"}')
+        with patch.dict(os.environ, {"NASOLVE_CONFIG_FILE": str(path)}), patch(
+                "nasolve.campaign_private_donors._latest_writer", side_effect=AssertionError("donor lookup")):
+            self.assertEqual(cli.main(["campaign", "status", str(self.root), "--json"]), 2)
 
     def test_changed_registry_is_held_even_if_selected_id_is_preserved(self):
         self.prepare_checkpoint()

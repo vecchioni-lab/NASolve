@@ -48,6 +48,13 @@ explicitly enabled for local donors. Use `nasolve configure private-donors statu
 to check the personal setting. Use `on` to allow participating campaigns again.
 Earlier receipts remain private records of work already done. [Library locations, review records and prior trials](pre-mr-models.md#prepare-drawing-based-searches-for-several-crystals)
 
+For an ordinary dataset campaign, `nasolve campaign status ROOT --json` lists
+selected numerical checkpoints and the recipients that still need work after
+the batch finishes. Each proposed source retains its inspection status and
+each recipient keeps its original run. The ordinary report is read-only.
+Use `nasolve campaign run ROOT --no-private-donors` to pause it for that
+campaign. [Ordinary campaign decisions](campaign-execution.md)
+
 ## Choose an operation from the written evidence
 
 | Observation | Supported next step |

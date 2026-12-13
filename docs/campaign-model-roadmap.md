@@ -882,12 +882,13 @@ ranking system.
 
 ## Campaign Doctor: cross-dataset model rescue
 
-Campaign Doctor policy and rescue execution remain future work above the
-existing stage-specific Doctors. Its first two read-only prerequisites are now
-implemented: verified checkpoint-candidate descriptors and descriptive
-donor-checkpoint versus recipient-run comparisons. The future execution layer
-will use those facts under a separate reviewed eligibility policy to generate
-bounded rescue candidates for related unsolved datasets.
+The ordinary campaign now lists current, selected numerical checkpoints and
+compares them with the completed runs of other members. Drawing campaigns
+can check a local Birch collection and register reviewed models after the
+first pass. Both default to private, local discovery and support personal
+and per-campaign opt-outs. A failed experiment keeps its original result.
+The future Campaign Doctor can use these records to choose and execute a
+bounded second round of recipient-specific searches. [Ordinary campaign checks](campaign-execution.md) · [Drawing campaign workflow](drawing-to-coot.md)
 
 Potential reviewed operations include:
 

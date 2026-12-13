@@ -5,6 +5,7 @@ from pathlib import Path
 
 from .campaign_records import job_relative, path_in, read_record, run_path, artifact
 from .campaigns import CampaignError
+from .config import load_config
 from .run_context import resolve_artifact_path
 from .candidate_recipient_comparison import CandidateRecipientComparisonError, _compare_described_to_recipient
 from .checkpoint_candidate import CheckpointCandidateError, describe_checkpoint_candidate
@@ -76,7 +77,7 @@ def private_donor_shortlist(root: Path, state: dict) -> dict:
     report = {"schema": "nasolve.campaign-private-donors/1", "plan_fingerprint": state["plan_fingerprint"],
               "status": "PENDING_BATCH", "candidates": [], "recipients": [], "unavailable": [],
               "donor_eligibility": None, "rescue_authorized": False}
-    if not state.get("private_donors_enabled", True):
+    if not state.get("private_donors_enabled", True) or not load_config().private_donors:
         report["status"] = "DISABLED"
         return report
     if state["state"] not in {"COMPLETE", "COMPLETE_WITH_FLAGS"} or state.get("pause_requested"):

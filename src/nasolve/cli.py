@@ -839,7 +839,7 @@ def _campaign(args: argparse.Namespace) -> int:
                 result = retry_dataset(args.root, args.dataset[0])
             else:
                 result = execution_status(args.root)
-    except CampaignError as exc:
+    except (CampaignError, ConfigError) as exc:
         print(f"Campaign error: {exc}", file=sys.stderr)
         return 2
     activated_view: Path | None = None
