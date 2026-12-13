@@ -26,6 +26,7 @@ reproduces saved 899/3T18 constructions from explicit reviewed windows. Automati
 routing and ordinary publication remain separate; source-bound native recovery
 and matched diffraction controls are now recorded below.
 
+The [physical-arm bend](pre-mr-models.md#bend-one-physical-drawing-arm) keeps each duplex's own register and end groups, including asymmetric designs.
 The [whole-body constructor](pre-mr-models.md#build-one-unplaced-triangle-from-its-ordered-strands)
 turns an ordered triangle drawing into one unplaced seven-strand search
 model and records the steric and covalent tests on its written coordinates.

@@ -13,6 +13,8 @@ ordinary PostMR and the [original-intensity receiver](centre-recut-diffraction.m
 In the two 899 controls, 8N stopped at the MR disposition and 9N completed
 four cycles with a poor fit and three open interfaces. The earlier ordered
 8N Coot inspection model remains a separate donor-informed result.
+The [physical-arm bend](pre-mr-models.md#bend-one-physical-drawing-arm) can now
+prepare and replay an intact curved duplex from each inequivalent registered arm.
 
 [Strand assessment](register-doctor.md) handles local centre cuts, terminal
 block transfers and written native bond verification. [Repeat preparation](pre-mr-models.md#choose-a-repeat-from-the-drawing)

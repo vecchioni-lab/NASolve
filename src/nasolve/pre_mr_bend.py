@@ -44,19 +44,17 @@ def _unit(vector, name):
     return vector / norm
 
 
-def apply_bend(design, source, *, turn_degrees, azimuth_degrees, max_shift_A, windows, anchor_slot):
-    """Rotate complete pairs and carry terminal overhangs with their adjacent pair."""
+def bend_pairs(representatives, model_pairs, source, *, turn_degrees, azimuth_degrees, max_shift_A, windows, anchor_slot):
+    """Move one checked duplex, with a rigid transform shared by each complete pair."""
     try:
         import numpy as np
     except ImportError as exc:
         raise ValueError("Install NumPy to construct a bent search model.") from exc
 
-    if design["schema"] != "nasolve.pre-mr-slice/1" or design["mode"] != "intact_duplex":
-        raise ValueError("Start each bend from the complete, original duplex slice.")
     if not all(type(v) in (float, int) and math.isfinite(v) for v in (turn_degrees, azimuth_degrees, max_shift_A)):
         raise ValueError("Bend, azimuth and movement allowance must be finite numbers.")
-    reps = {r["model_site"]: r for r in design["representatives"]}
-    pairs = {reps[a]["slot"]: (a, b) for a, b in design["model_pairs"]}
+    reps = {r["model_site"]: r for r in representatives}
+    pairs = {reps[a]["slot"]: (a, b) for a, b in model_pairs}
     slots = sorted(pairs)
     if (len(slots) < 2 or slots != list(range(slots[0], slots[-1] + 1))
             or any(reps[b]["slot"] != k for k, (_, b) in pairs.items())):
@@ -116,9 +114,16 @@ def apply_bend(design, source, *, turn_degrees, azimuth_degrees, max_shift_A, wi
     written = np.array([[float(r[i:i+8]) for i in (30, 38, 46)]
                         for r in output.splitlines() if r.startswith((b"ATOM  ", b"HETATM"))])
     allowed.displacements(written.tolist())
-    bend = {"turn_degrees": float(turn_degrees), "azimuth_degrees": float(azimuth_degrees), "windows": windows,
-            "anchor_slot": anchor_slot, "max_shift_A": float(max_shift_A),
-            "source_slice_sha256": sha256(report_bytes(design)).hexdigest(), "source_model_sha256": design["model_sha256"]}
+    return {"turn_degrees": float(turn_degrees), "azimuth_degrees": float(azimuth_degrees), "windows": windows,
+            "anchor_slot": anchor_slot, "max_shift_A": float(max_shift_A)}, output
+
+
+def apply_bend(design, source, **motion):
+    """Preserve the existing symmetric slice register and its replay."""
+    if design["schema"] != "nasolve.pre-mr-slice/1" or design["mode"] != "intact_duplex":
+        raise ValueError("Start each bend from the complete, original duplex slice.")
+    bend, output = bend_pairs(design["representatives"], design["model_pairs"], source, **motion)
+    bend.update(source_slice_sha256=sha256(report_bytes(design)).hexdigest(), source_model_sha256=design["model_sha256"])
     return dict(design, schema="nasolve.pre-mr-slice/2", bend=bend, model_sha256=sha256(output).hexdigest()), output
 
 

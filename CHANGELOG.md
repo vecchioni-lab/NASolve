@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- Add `nasolve premr bend-body` and `inspect-bend-body` for a single physical
+  duplex from a verified parts library. Each arm keeps its own drawn register,
+  strand breaks and end groups, including arms of different lengths.
+
 - Add `nasolve premr run --fixed-space-group` to search only the verified
   work MTZ's setting. The numbered request retains the fixed group, and the
   reader checks actual Phaser search tables and written ranks before handoff.
