@@ -6,6 +6,8 @@ A drawing determines which bases should pair and which phosphates should connect
 
 Export the pair register with NAPrep. Supply the linear oligos for each crystal, including the centre strand in its physical 5′→3′ order. The collection manifest names the three duplex axes, end chemistry, amplitude and uncertainty columns, original Free R column and test value. Use separate rows for competing centre orders when the mounted sample is uncertain. Keep the processed dataset folder for PostMR. [Manifest format and example](pre-mr-models.md#prepare-drawing-based-searches-for-several-crystals)
 
+The observation file supplies the search setting. For the paired 899 test, the laboratory supplied a reviewed P6₅ selection from processing files with P6 headers, preserving signed indices, measurements and original flags on the retained rows. Changing the setting or its allowed reflections is an upstream experimental choice. [Working-reflection selection](pre-mr-models.md#search-only-the-declared-space-group)
+
 ```sh
 naprep pairs PROJECT DESIGN DRAWING.pptx --triangle --out pairs.json
 nasolve campaign premr collection.json --out campaign-001 \
@@ -78,6 +80,8 @@ nasolve-register-doctor verify-bonds refined.cif ordered.fa refined_final.geo --
 ```
 
 The doctor keeps the parent and each tested child. A failed local chemical trial can return the fixed-track comparison to an eligible alternative. Terminal transfers have separate `path-seed` and `path-recover` commands. [Recut decisions and chemical recovery](register-doctor.md)
+
+Open sticky interfaces also occur in deposited structures. The same geometry readback flags two of the three interfaces in 9ZYW and finds compatible contacts at all three in 7U3O. Use that flag together with the measured diffraction fit, crossover distances and density when deciding whether to revisit placement. [Crystal-contact review](pre-mr-models.md#run-and-resume-a-drawing-campaign)
 
 ## What the tested cases establish
 
