@@ -32,9 +32,13 @@ An ordered centre change remains an available comparison even when its phosphate
 
 Each feasible cyclic assignment gets a completely resequenced B40 seed. The packet records the source and target bases, added and removed directed bonds, exact end chemistry and sugar positions. Assignments with identical base, phosphate and bond inventories on the same physical sites count as one trial. The optional `--include-reversed` also previews the three reversed rod assignments on the existing rigid placements. An upside-down rigid-body pose requires its own placement and crystal-packing check.
 
-The decision ranks local supported cuts ahead of changes requiring new crossover partners. It preserves the unchanged coordinates as the common parent of every trial. Use the corresponding construction and its written geometry result for follow-up.
+The decision ranks local supported cuts ahead of changes requiring new crossover partners. It preserves the unchanged coordinates as the common parent of every trial. For a supported single centre recut, pass the constructor output and the target-specific force policy to the Phenix receiver. It measures the returned coordinates and reopens them in a fresh native interpretation. The geometry input and force policy must describe the same ordered target. [Prepare those force inputs and interpret the return](centre-recut-recovery.md).
 
 ```bash
+nasolve-register-recover strand-review/construction/construction.json \
+  --geometry-phil geometry.eff --force-policy policy.json \
+  --phenix-python /path/to/phenix.python --out recovered
+
 nasolve-register-doctor followup strand-review/register-review/packet.json \
   --recovery recovered/recovery.json --out followup.json
 ```

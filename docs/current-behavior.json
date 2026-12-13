@@ -44,6 +44,13 @@
     "entry_points": ["nasolve", "nasolve-topostitch-inspect", "nasolve-nick-register", "nasolve-nick-catcher", "nasolve-register-plan", "nasolve-register-ledger", "nasolve-register-preview", "nasolve-register-seed"]
   },
   "workflows": {
+    "drawn_strand_assessment": {
+      "mode": "preparation",
+      "availability": "Willow development branch",
+      "argv": ["nasolve-register-doctor", "assess", "PLACED.cif", "DRAWING.json", "ORDER.fa", "--axes", "B", "D", "F", "--out", "STRAND_REVIEW"],
+      "result": "Measures the directed backbone, end chemistry and sequence register. A matching signed map enables reversible trials and inspection of crystal contacts.",
+      "guide": "docs/register-doctor.md"
+    },
     "drawn_register_plan": {
       "mode": "preparation",
       "argv": ["nasolve-register-plan", "LAYOUT.json", "ORDER.fa", "--centre", "G", "--reference-start", "G=1"],
