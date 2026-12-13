@@ -11,6 +11,40 @@ from .model_assessment import file_sha256
 _TOKEN = re.compile(r"[A-Za-z_][A-Za-z0-9_()+/\-]*\Z")
 
 
+def selection_phil(meta):
+    """Select this experiment in the modern Phenix data manager."""
+    names = (",".join(meta["labels"]), meta["free_label"])
+    scopes = "".join('    labels {\n      name = "' + n + '"\n    }\n' for n in names)
+    return ('data_manager {\n  miller_array {\n    file = "../../observations.mtz"\n' +
+            scopes + '  }\n  fmodel.xray_data.r_free_flags.test_flag_value = ' +
+            str(meta["test_value"]) + '\n}\n')
+
+
+def verify_selection(eff, meta):
+    """Read the native array identities, types and original test-bin semantics."""
+    flat = re.sub(r"\\\n\s*", " ", eff)
+    arrays = re.findall(r"^  miller_array \{\n(.*?)^  \}", flat, re.M | re.S)
+    names = {",".join(meta["labels"]): "intensity", meta["free_label"]: "integer"}
+    if len(arrays) != 1:
+        raise ValueError("A single selected native X-ray data source was required")
+    supplied = re.findall(r'^    user_selected_labels = "([^"]+)"$', arrays[0], re.M)
+    typed = {}
+    for scope in re.findall(r"^    labels \{\n(.*?)^    \}", arrays[0], re.M | re.S):
+        name = re.search(r'^      name = "([^"]+)"$', scope, re.M)
+        array_type = re.search(r"^      array_type = .*?\*(\w+)", scope, re.M)
+        if name and array_type:
+            typed[name[1]] = array_type[1]
+    if sorted(supplied) != sorted(names) or typed != names:
+        raise ValueError("Phenix selected different observation or flag arrays")
+    data = re.search(r"^    xray_data \{\n(.*?)^    \}", flat, re.M | re.S)
+    flags = re.search(r"^      r_free_flags \{\n(.*?)^      \}", data[1], re.M | re.S) if data else None
+    required = {"required": "True", "ignore_r_free_flags": "False", "generate": "False",
+                "test_flag_value": str(meta["test_value"])}
+    actual = dict(re.findall(r"^        (\w+) = (\S+)$", flags[1], re.M)) if flags else {}
+    if any(actual.get(k) != v for k, v in required.items()):
+        raise ValueError("Phenix changed the declared original test value or flag policy")
+
+
 def _columns(mtz, names, types):
     data = []
     for name, kind in zip(names, types, strict=True):
@@ -81,7 +115,7 @@ def residuals(selected, keys, test_value):
             for role, test in (("work", False), ("free", True))}
 
 
-def read_factors(folder, original, test):
+def read_factors(folder, original, test, *, frame=None):
     """Match each signed row and original flag, replay R, and report native scale saturation."""
     import gemmi
     import numpy as np
@@ -104,6 +138,12 @@ def read_factors(folder, original, test):
     if original != raw:
         raise ValueError("Native writer changed signed measured I, SIGI or an original flag")
     fm = gemmi.read_mtz_file(str(folder / "refined_001_f_model.mtz"))
+    if frame:
+        cell = gemmi.UnitCell(*frame["cell"])
+        group = gemmi.SpaceGroup(frame["space_group"]).operations()
+        if any(not m.spacegroup or m.spacegroup.operations() != group or not cell.is_similar(m.cell, 1e-4, .02)
+               for m in (mtz, fm)):
+            raise ValueError("Native reflection writer changed the measured crystal frame")
     indices = _indices(fm)
     if set(indices) != set(selected):
         raise ValueError("Final F-model export and native selected amplitude membership differ")

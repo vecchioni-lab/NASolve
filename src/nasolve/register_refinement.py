@@ -13,7 +13,7 @@ import sys
 from .campaign_process import CampaignProcessError, run_owned_command
 from .model_assessment import file_sha256
 from .phenix_runtime import installation_from_candidate
-from .register_diffraction_data import observations, read_factors, residuals
+from .register_diffraction_data import observations, read_factors, residuals, selection_phil, verify_selection
 from .register_diffraction_geometry import _force_signature, audit_role
 from .register_recovery import PASS, _check_phil, _member, _policy, _read, _save
 from .register_refinement_policy import build_policies
@@ -21,7 +21,7 @@ from .register_refinement_policy import build_policies
 ROLES = ("source", "recut")
 METHOD = Path(__file__).parent / "data/restraints/register-four-cycle.phil"
 NATIVE_FILES = ("refined_001.pdb", "refined_001.cif", "refined_001_final.geo", "refined_001.mtz",
-                "refined_001_f_model.mtz", "refined_001.log", "refined_001.eff")
+                "refined_001_f_model.mtz", "refined_001.log", "refined_001.eff", "selected-data.phil", "command.json")
 
 
 def _load_repair(construction, recovery, record):
@@ -156,8 +156,9 @@ def _launch(root, role, phase, installation, packet, timeout):
     model = packet["roles"][role]
     data = "../../observations.mtz"
     meta = packet["observations"]
+    (cwd / "selected-data.phil").write_text(selection_phil(meta))
     command = [str(installation.executables["phenix.refine"]), data, "../" + model, "../forces.phil",
-               "../../method.phil", f"xray_data.file_name={data}", "xray_data.labels=" + ",".join(meta["labels"]),
+               "../../method.phil", "selected-data.phil", f"xray_data.file_name={data}", "xray_data.labels=" + ",".join(meta["labels"]),
                f"xray_data.r_free_flags.file_name={data}", "xray_data.r_free_flags.label=" + meta["free_label"],
                f"xray_data.r_free_flags.test_flag_value={meta['test_value']}",
                "xray_data.r_free_flags.generate=False", 'main.target="auto"', "ordered_solvent=False",
@@ -170,11 +171,13 @@ def _launch(root, role, phase, installation, packet, timeout):
         timeout_seconds=timeout, on_process=lambda p: _save(cwd / "process.json", p))
     if code:
         raise ValueError(f"{role} {phase} exited {code}; see {rel}/launcher.log")
+    verify_selection((cwd / "refined_001.eff").read_text(), meta)
     record = {"group_stopped": True, "exit": code}
     if phase == "preflight":
         evidence = audit_role(cwd, _read(cwd.parent / "job.json"), preflight=True)
         _save(cwd / "geometry.json", evidence)
-        names = ["refined_001.geo", "refined_001.eff", "refined_001.log", "after-start-tidy.pdb", "geometry.json"]
+        names = ["refined_001.geo", "refined_001.eff", "refined_001.log", "after-start-tidy.pdb", "geometry.json",
+                 "selected-data.phil", "command.json"]
     else:
         names = NATIVE_FILES
     record["files"] = {name: file_sha256(cwd / name) for name in names}
@@ -234,6 +237,9 @@ def inspect_pair(run_root, out):
                 raise ValueError("Incomplete native writer inventory")
             for name, digest in terminal["files"].items():
                 _member(stage, name, digest)
+            if (stage / "selected-data.phil").read_text() != selection_phil(packet["observations"]):
+                raise ValueError("Native staged original data selection changed")
+            verify_selection((stage / "refined_001.eff").read_text(), packet["observations"])
     meta = packet["observations"]
     _, original = observations(root / "observations.mtz", meta["labels"], meta["free_label"], meta["test_value"])
     result = {"schema": "nasolve.register-diffraction-comparison/1", "status": "MATCHED_WRITERS_FOR_REVIEW",
@@ -243,7 +249,7 @@ def inspect_pair(run_root, out):
     for role in ROLES:
         folder = root / role / "native"
         geom = audit_role(folder, _read(root / role / "job.json"), preflight=False)
-        fit, selected[role] = read_factors(folder, original, meta["test_value"])
+        fit, selected[role] = read_factors(folder, original, meta["test_value"], frame=meta)
         _save(out / (role + "-geometry.json"), geom)
         result["roles"][role] = {"diffraction": fit, "geometry": {"file": role + "-geometry.json",
             "sha256": file_sha256(out / (role + "-geometry.json"))},

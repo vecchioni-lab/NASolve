@@ -41,6 +41,8 @@ Both terminal writers are frozen before the comparison sums R. `readback/compari
 
 Native work and Free values use each run’s processed amplitude array. On the common reflection set the report states whether these arrays agree. Distinct geometries and their refined ADPs and solvent scales all enter the endpoint difference. The method returns both writers for inspection. The publication, sticky-end assignment and physical nick choice remain scientific decisions.
 
+For MTZs with multiple observation products, Phenix receives the named intensity/sigma pair and integer flag column as two typed data-manager selections. Every native stage checks the actual parsed selections and original test value. The final readback checks both reflection writers against the submitted crystal cell and space-group operations and verifies every signed intensity, sigma and flag.
+
 ## Scope and evidence
 
 The qualified geometry path accepts fully occupied canonical DNA with seven hydroxyl-ended strands, one changed centre cut, fixed physical rail assignment, a real crystal cell and a measured written recovery. Multibody placements, alternative arm permutations, modified nucleotides and P at the physical 5′ end have separate requirements. An interrupted native stage keeps its files and reason in `run.json`. Only two terminal four-cycle returns can enter the matched readback.

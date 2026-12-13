@@ -154,7 +154,48 @@ def test_replay_uses_native_filtered_rows_and_keeps_original_flags(tmp_path):
     assert actual["working"] == 2 and actual["test"] == 1
     assert actual["omitted_original_rows"] == [(3, 2, 1)]
     assert actual["numerical_scale_screen"] == "PASS"
+    with pytest.raises(ValueError, match="measured crystal frame"):
+        read_factors(tmp_path, original, 7, frame={"cell": [50, 51, 85, 90, 90, 90], "space_group": "P 1"})
     # Alter one original-bin integer while preserving apparent work/test division.
     original[1,0,-1] = (-1,.5,4)
     with pytest.raises(ValueError, match="original flag"):
         read_factors(tmp_path, original, 7)
+
+
+def test_native_data_manager_selects_named_arrays_even_among_multiple_products():
+    from nasolve.register_diffraction_data import selection_phil, verify_selection
+    meta = {"labels": ["Imeas", "SIGImeas"], "free_label": "Historical", "test_value": 7}
+    assert 'name = "Imeas,SIGImeas"' in selection_phil(meta)
+    assert 'name = "Historical"' in selection_phil(meta)
+    # These are the fully interpreted fields printed after data intake.
+    eff = """data_manager {
+  miller_array {
+    file = "../../observations.mtz"
+    labels {
+      name = "Imeas,SIGImeas"
+      array_type = *intensity
+    }
+    labels {
+      name = "Historical"
+      array_type = *integer
+    }
+    user_selected_labels = "Imeas,SIGImeas"
+    user_selected_labels = "Historical"
+  }
+  fmodel {
+    xray_data {
+      r_free_flags {
+        required = True
+        test_flag_value = 7
+        ignore_r_free_flags = False
+        generate = False
+      }
+    }
+  }
+}
+"""
+    verify_selection(eff, meta)
+    with pytest.raises(ValueError, match="selected"):
+        verify_selection(eff.replace('user_selected_labels = "Historical"', 'user_selected_labels = "NewFlags"'), meta)
+    with pytest.raises(ValueError, match="test value"):
+        verify_selection(eff.replace("test_flag_value = 7", "test_flag_value = 0"), meta)
