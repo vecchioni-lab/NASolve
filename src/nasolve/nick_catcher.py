@@ -241,9 +241,18 @@ def scan_nicks(model_path, mtz_path, *, amplitude, phase, threshold=3.0,
     for role, path in paths.items():
         if file_sha256(path) != sources[role]["sha256"]:
             raise ValueError(f"The supplied {role} changed during inspection")
+    negative = sum(r["negative_at_p"] for r in sites)
+    quantiles = None
+    if sites:
+        values = np.quantile([r["p_sigma"] for r in sites], [0, .25, .5, .75, 1], method="linear")
+        quantiles = dict(zip(("min", "q25", "median", "q75", "max"), values.tolist()))
+    distribution = {"occupied_P_conformers": len(sites), "at_or_below_contour": negative,
+                    "fraction_at_or_below_contour": negative / len(sites) if sites else None,
+                    "quantiles_sigma": quantiles, "method": "equal-weight occupied P conformers, linear quantiles"}
     return {"kind": "phosphate-nick-screen", "schema_version": 1, "sources": sources,
             "gemmi_version": gemmi.__version__, "model_number": model.num, "map": metadata,
-            "threshold_sigma": threshold, "negative_at_P_count": sum(r["negative_at_p"] for r in sites),
+            "threshold_sigma": threshold, "negative_at_P_count": negative,
+            "phosphorus_distribution": distribution,
             "sampling": {"inner_radius_A": 1.5, "positive_shell_A": [2.0, 5.0],
                          "cartesian_step_A": .5, "interpolation": "periodic trilinear",
                          "ranking": "ascending signed whole-cell sigma at the occupied P atom"},
@@ -255,8 +264,12 @@ def _table(report):
     lines = [f"{m['amplitude']}/{m['phase']}  {m['space_group']}  {m['resolution_high_A']:.2f} Å",
              f"{report['negative_at_P_count']} of {len(report['sites'])} modeled P conformers "
              f"at or below −{report['threshold_sigma']:g}σ. {len(report['unscored_sites'])} "
-             "nucleotide conformers without occupied P.",
-             "Rank  Residue              P σ   PO mean σ   Near max σ   At contour"]
+             "nucleotide conformers without occupied P."]
+    q = report["phosphorus_distribution"]["quantiles_sigma"]
+    if q:
+        lines.append(f"Occupied P density (σ)   min {q['min']:.2f}   25% {q['q25']:.2f}   "
+                     f"median {q['median']:.2f}   75% {q['q75']:.2f}   max {q['max']:.2f}")
+    lines.append("Rank  Residue              P σ   PO mean σ   Near max σ   At contour")
     for row in report["sites"]:
         site = f"{row['chain']} {row['residue_number']}{row['insertion_code']} {row['residue']}"
         if row["altloc"]:

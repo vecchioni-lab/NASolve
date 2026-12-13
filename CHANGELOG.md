@@ -16,7 +16,8 @@ repository history.
 - Add `nasolve-nick-catcher` for read-only PDB/mmCIF and signed MTZ inspection.
   It ranks occupied nucleotide phosphorus sites, records oxygen and sugar
   samples, locates neighbouring signed peaks and lists unphosphorylated or
-  zero-occupancy sites. The JSON report binds both input hashes and the map
+  zero-occupancy sites. Model-wide P quantiles and the fraction crossing the
+  contour put each ranked site in context. The JSON report binds both input hashes and the map
   normalization. Synthetic controls cover absent, displaced and intact groups.
 
 - Record the private 899-8N donor-shape reconstructions, matched Phenix XYZ children, directional scattering controls, four forced Phaser settings and the locally paired A/F graft that retained F-side strain. Keep the native and fixed-coordinate results, map provenance and remaining interface costs distinct.

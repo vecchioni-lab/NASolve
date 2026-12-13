@@ -35,6 +35,13 @@ The PO mean averages P and the modeled, occupied OP1/OP2 positions, with
 O1P/O2P accepted as aliases. Each conformer-specific P gets its own rank.
 A shared P gets one rank. Its per-atom context averages alternate oxygen or
 sugar values by occupancy, with each contributing reading retained in JSON.
+The table and JSON give the count at or below the requested contour and the minimum,
+quartiles, median and maximum over all ranked P atoms. Each occupied
+conformer contributes one sample. The JSON also records the fraction crossing
+the contour. A negative median can reveal a phosphate residual shared across
+the model. A site’s biochemical assignment requires independent evidence of
+strand order or terminal chemistry.
+
 Unscored residues are listed with their modeled O5′ and occupancy status.
 A missing P coordinate alone leaves the terminal chemistry unresolved.
 

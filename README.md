@@ -1419,7 +1419,8 @@ matching signed difference coefficients.
 nasolve-nick-catcher model.pdb refined.mtz --amplitude FOFCWT --phase PHFOFCWT
 ```
 
-The table ranks every occupied nucleotide phosphorus by its signed map value.
+The table ranks every occupied nucleotide phosphorus by its signed map value
+and gives the model-wide median and quartiles.
 Add `--json` for both nonbridging oxygens, surrounding sugar readings, nearby
 negative and positive peaks, and residues lacking an occupied P. A nearby
 positive lobe can help locate a displaced phosphate. Compare candidate cuts

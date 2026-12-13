@@ -303,3 +303,28 @@ def test_explicit_pdb_fractional_transform_is_respected(inputs, tmp_path):
         [r["p_sigma"] for r in after["sites"]], abs=.03)
     assert [r["nearby_positive_peak"]["sigma"] for r in before["sites"]] == pytest.approx(
         [r["nearby_positive_peak"]["sigma"] for r in after["sites"]], abs=.03)
+
+
+def test_model_wide_phosphorus_context_includes_all_scored_conformers(inputs, tmp_path, capsys):
+    model, mtz = inputs
+    result = scan(inputs)
+    values = [r["p_sigma"] for r in result["sites"]]
+    dist = result["phosphorus_distribution"]
+    assert dist["occupied_P_conformers"] == 3
+    assert dist["at_or_below_contour"] == 2 and dist["fraction_at_or_below_contour"] == pytest.approx(2 / 3)
+    assert dist["quantiles_sigma"] == pytest.approx({
+        "min": values[0], "q25": (values[0] + values[1]) / 2, "median": values[1],
+        "q75": (values[1] + values[2]) / 2, "max": values[2]})
+    args = [str(model), str(mtz), "--amplitude", "DELF", "--phase", "PHDEL"]
+    assert main(args) == 0
+    assert "median" in capsys.readouterr().out
+    structure = gemmi.read_structure(str(model))
+    for r in structure[0][0]:
+        for a in r:
+            if a.name == "P":
+                a.occ = 0
+    empty = tmp_path / "unoccupied.pdb"
+    structure.write_pdb(str(empty))
+    none = scan((empty, mtz))["phosphorus_distribution"]
+    assert none["occupied_P_conformers"] == none["at_or_below_contour"] == 0
+    assert none["fraction_at_or_below_contour"] is None and none["quantiles_sigma"] is None
