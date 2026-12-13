@@ -18,6 +18,63 @@ A successful drawing-built seed gives AutoMR enough correctly arranged DNA to fi
 | An existing search PDB | Supply `--model MODEL.pdb` and `--target-sequences TARGET.txt`. Repeat `--model` only for bodies to place together. |
 | Several competing hypotheses | Make a separate packet for each using the same work reflections and complete target. This preserves each candidate and its search order. |
 
+### Prepare drawing-based searches for several crystals
+
+`nasolve premr batch-prepare` prepares one independent Phaser packet per named
+experiment. Give each crystal its NAPrep pair register from `naprep pairs`, its
+physically ordered strands, directed duplex axes and original flagged MTZ.
+PreMR maps the complete strand order onto the drawing. Coot builds each
+canonical B-DNA duplex separately. PreMR then writes the original working
+amplitudes to the search packet, with every original test reflection withheld,
+and verifies the packet against the declared observations.
+
+```json
+{
+  "schema": "nasolve.premr-drawing-batch/1",
+  "datasets": [
+    {
+      "id": "crystal-A", "drawing": "design-A/pairs.json", "target": "design-A/order.fa",
+      "observations": "crystal-A/observed.mtz", "axes": ["B", "D", "F"], "five_prime": "hydroxyl",
+      "amplitude": "F", "sigma": "SIGF", "free_label": "FreeR_flag", "test_value": 0
+    },
+    {
+      "id": "crystal-B", "drawing": "design-B/pairs.json", "target": "design-B/order.fa",
+      "observations": "crystal-B/observed.mtz", "axes": ["B", "D", "F"], "five_prime": "hydroxyl",
+      "amplitude": "FP", "sigma": "SIGFP", "free_label": "FREE", "test_value": 1,
+      "strand_starts": ["G=3"]
+    }
+  ]
+}
+```
+
+```sh
+nasolve premr batch-prepare collection.json --out prepared
+nasolve premr run prepared/datasets/crystal-A/search --timeout 600
+```
+
+Run the second command when ready to place that crystal's duplexes. Input
+paths resolve relative to the original manifest or may be absolute. Specify
+`--coot PATH` to use a particular headless Coot installation. Each row may
+also declare `target_copies` (default one complete target) and
+`accepted_issues` (exact drawing issue codes reviewed for that row). Confirm
+the original test value and the physical end chemistry for each preparation.
+As in single-crystal PreMR, target copies set the ASU composition. This
+initial search submits one body per drawn duplex.
+The current ideal-duplex builder accepts canonical DNA with 5′-OH ends.
+Use separate IDs when comparing possible oligo orders for one mount.
+
+PreMR records the supplied input hashes for all experiments before starting
+Coot. `prepared/batch.json` records each named experiment, its source hashes, and
+either its verified relative packet path, body and reflection counts or the
+stage and reason requiring review. One problematic row can leave other
+crystals ready for Phaser. A mixed result exits with status 2. The individual
+layout, parts and search folders retain their ordinary formats. The batch
+requires a fresh output directory and preserves prior or interrupted attempts.
+An interrupted batch shows the last completed rows and any pending work.
+Run `premr verify PACKET --observed-mtz ORIGINAL.mtz` to replay the original
+flag selection. The working packet itself verifies after relocation. Each
+subsequent numbered search and rank inspection is an explicit operation.
+
 ### Look up a local triangle template
 
 Open **Birch Design Library** from the laboratory Desktop, ScienceCheckouts, or its first selection in Exemplary Images. The shared entrance is `Models/NASolve-MR-Library/index.html`. Choose a study or enter a motif or PDB name. The collection has 39 motif cards, 149 design and collection records, and 100 deposited coordinate files. Each parent offers symmetric and asymmetric forms. A form without a verified counterpart says so.

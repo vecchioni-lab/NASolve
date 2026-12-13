@@ -22,6 +22,10 @@ def add_pre_mr_parser(subparsers):
     )
     parser.set_defaults(command="premr")
     actions = parser.add_subparsers(dest="pre_mr_action", required=True)
+    batch = actions.add_parser("batch-prepare", help="prepare independent drawing-based searches for named crystals")
+    batch.add_argument("manifest", type=Path, help="JSON table of drawings, ordered strands and original flagged MTZs")
+    batch.add_argument("--out", type=Path, required=True, help="new batch output directory")
+    batch.add_argument("--coot", type=Path, help="explicit headless Coot executable for canonical duplexes")
     from .pre_mr_templates import add_template_arguments
 
     templates = actions.add_parser("templates", help="list local design cards or find a measured neighbour from a drawing")
@@ -634,6 +638,14 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
 
 def pre_mr_command(args) -> int:
     try:
+        if args.pre_mr_action == "batch-prepare":
+            from .pre_mr_batch import prepare_batch
+
+            report = prepare_batch(args.manifest, args.out, args.coot)
+            for row in report["datasets"]:
+                print(f"{row['id']}: {row['status']} · {row.get('reason') or row['packet']}")
+            print(args.out / "batch.json")
+            return 0 if report["status"] == "PREPARED" else 2
         if args.pre_mr_action == "templates":
             from .pre_mr_templates import report_templates
 
@@ -874,18 +886,10 @@ def pre_mr_command(args) -> int:
                 raise ValueError("Use --asu-repeat with --parts, one ASU repeat, and the body already named in its report.")
             asu_repeat = read_repeat(args.asu_repeat)
         if args.parts is not None:
-            from .pre_mr_parts import select_parts
+            from .pre_mr_parts import parts_search_inputs
 
             choice = [asu_repeat["selected_body"]] if asu_repeat is not None else args.body
-            target, models, provenance = select_parts(args.parts, choice, target)
-            sources = {
-                "parts.json": (args.parts / "parts.json", provenance["manifest_sha256"]),
-                "layout.json": (args.parts / "layout.json", provenance["layout_sha256"]),
-            }
-            if "drawing_sha256" in provenance:
-                sources["drawing.json"] = (args.parts / "drawing.json", provenance["drawing_sha256"])
-            for name, digest in provenance.get("coordinate_inputs", {}).items():
-                sources[name] = (args.parts / name, digest)
+            target, models, provenance, sources = parts_search_inputs(args.parts, choice, target)
             if asu_repeat is not None:
                 sources["repeat.json"] = (args.asu_repeat, file_sha256(args.asu_repeat))
         elif args.scaffold is not None:

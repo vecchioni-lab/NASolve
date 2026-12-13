@@ -1,0 +1,129 @@
+"""Prepare one independent, original-work PreMR search for each explicit drawing experiment."""
+from __future__ import annotations
+
+from hashlib import sha256
+import json
+from pathlib import Path, PureWindowsPath
+import re
+import subprocess
+
+from .model_assessment import file_sha256
+from .pre_mr import prepare_search, verify_search
+from .pre_mr_drawing import parse_starts, write_layout
+from .pre_mr_parts import build_parts, parts_search_inputs
+from .pre_mr_reflections import OriginalFlags
+from .topostitch_inspect import _keys, _unique_object
+
+
+INPUTS = ("drawing", "target", "observations")
+REQUIRED = {*INPUTS, "id", "axes", "five_prime", "amplitude", "sigma", "free_label", "test_value"}
+
+
+def _strings(values):
+    return isinstance(values, list) and all(isinstance(value, str) and value.strip() for value in values)
+
+
+def _request(raw):
+    request = json.loads(raw, object_pairs_hook=_unique_object)
+    _keys(request, {"schema", "datasets"})
+    rows = request["datasets"]
+    if request["schema"] != "nasolve.premr-drawing-batch/1" or not isinstance(rows, list) or not rows:
+        raise ValueError("Supply a nasolve.premr-drawing-batch/1 manifest with at least one dataset.")
+    ids = set()
+    for row in rows:
+        _keys(row, REQUIRED, {"target_copies", "strand_starts", "accepted_issues"})
+        name = row["id"]
+        if (not isinstance(name, str) or not re.fullmatch(r"[\w][\w .-]*", name)
+                or name != name.rstrip(" .") or PureWindowsPath(name).is_reserved() or name.casefold() in ids):
+            raise ValueError(f"Expected a distinct direct-child dataset ID, got {name!r}.")
+        ids.add(name.casefold())
+        if not _strings([row[k] for k in (*INPUTS, "amplitude", "sigma", "free_label")]):
+            raise ValueError(f"{name}: give explicit drawing, target and observed MTZ paths and column labels.")
+        if type(row["test_value"]) is not int:
+            raise ValueError(f"{name}: test_value must be the original integer Free R value.")
+        copies = row.get("target_copies", 1)
+        if type(copies) is not int or copies < 1:
+            raise ValueError(f"{name}: target_copies must be a positive integer.")
+        if not row["axes"] or not _strings(row["axes"]) or row["five_prime"] != "hydroxyl":
+            raise ValueError(f"{name}: supply the directed axis strands and five_prime='hydroxyl'.")
+        if not _strings(row.get("accepted_issues", [])) or not _strings(row.get("strand_starts", [])):
+            raise ValueError(f"{name}: accepted_issues and strand_starts must be lists of strings.")
+        parse_starts(row.get("strand_starts", []))
+    return rows
+
+
+def _save(root, report):
+    pending = root / ".batch.json.tmp"
+    pending.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    pending.replace(root / "batch.json")
+
+
+def _prepare_row(spec, row, base, root, coot):
+    folder = root / "datasets" / spec["id"]
+    folder.mkdir()
+    layout, parts, search = (folder / name for name in ("layout", "parts", "search"))
+    paths = {key: base / spec[key] for key in INPUTS}
+    digests = row["input_sha256"]
+
+    row["stage"] = "layout"
+    write_layout(paths["target"], paths["drawing"], layout, spec["axes"], spec["five_prime"],
+                 parse_starts(spec.get("strand_starts", [])), spec.get("accepted_issues", []))
+    target = layout / "target.txt"
+    if file_sha256(target) != digests["target"] or file_sha256(layout / "drawing.json") != digests["drawing"]:
+        raise ValueError("The captured drawing or ordered target changed during layout preparation.")
+
+    row["stage"] = "parts"
+    build_parts(target, layout / "layout.json", parts, coot)
+    target, models, origin, sources = parts_search_inputs(parts, target=target)
+
+    row["stage"] = "search"
+    flags = OriginalFlags(spec["amplitude"], spec["sigma"], spec["free_label"], spec["test_value"])
+    prepare_search(target, spec.get("target_copies", 1), models, None, search, parts_record=origin,
+                   source_files=sources, observed_mtz=paths["observations"], free_flags=flags)
+    row["stage"] = "verify"
+    setup = verify_search(search, observed_mtz=paths["observations"])
+    selected = setup["work_selection"]
+    if selected["source_sha256"] != digests["observations"]:
+        raise ValueError("The observed MTZ changed during batch preparation.")
+    row.update(status="READY_FOR_PHASER", stage="verified", packet=search.relative_to(root).as_posix(),
+               setup_sha256=file_sha256(search / "setup.json"), bodies=len(setup["bodies"]),
+               work=selected["work"], withheld=selected["withheld"])
+
+
+def prepare_batch(manifest: Path, out: Path, coot: Path | None = None) -> dict:
+    """Run layout, ideal duplex construction and original-flag search preparation serially."""
+    raw = manifest.read_bytes()
+    jobs = _request(raw)
+    # Creating a new root is the ownership claim, including for concurrent invocations.
+    out.mkdir(parents=True, exist_ok=False)
+    (out / "datasets").mkdir()
+    (out / "request.json").write_bytes(raw)
+    report = {"schema": "nasolve.premr-drawing-batch-result/1", "status": "IN_PROGRESS",
+              "request": {"path": "request.json", "sha256": sha256(raw).hexdigest()},
+              "datasets": [{"id": j["id"], "status": "PENDING", "stage": "inputs"} for j in jobs]}
+    # Bind every declared file before any case starts external construction.
+    source_hashes = {}
+    for job, row in zip(jobs, report["datasets"], strict=True):
+        try:
+            row["input_sha256"] = {}
+            for key in INPUTS:
+                path = (manifest.parent / job[key]).resolve()
+                if path not in source_hashes:
+                    source_hashes[path] = file_sha256(path)
+                row["input_sha256"][key] = source_hashes[path]
+        except (OSError, RuntimeError) as exc:
+            row.update(status="REVIEW", reason=str(exc) or type(exc).__name__)
+    _save(out, report)
+    for job, row in zip(jobs, report["datasets"], strict=True):
+        if row["status"] == "REVIEW":
+            continue
+        row["status"] = "PREPARING"
+        _save(out, report)
+        try:
+            _prepare_row(job, row, manifest.parent, out, coot)
+        except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
+            row.update(status="REVIEW", reason=str(exc) or type(exc).__name__)
+        _save(out, report)
+    report["status"] = "REVIEW" if any(r["status"] == "REVIEW" for r in report["datasets"]) else "PREPARED"
+    _save(out, report)
+    return report
