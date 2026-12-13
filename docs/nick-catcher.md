@@ -17,6 +17,16 @@ coordinate mmCIF. Supply `--model-number` for an ensemble, `--dataset-id` for
 ambiguous MTZ labels and `--threshold 2.5` to inspect a different contour.
 The default threshold is 3 whole-cell map standard deviations.
 
+A P atom between grid nodes can sit deeper in a negative trough than its
+trilinear reading suggests. Add `--p-sampling fourier` to evaluate the signed
+Fourier series at every occupied P position. For each P the JSON retains
+`p_sigma_grid` and `p_sigma_fourier` together with the contour decision under
+each method. The primary reading, rank, PO mean and model-wide distribution
+then use the direct P value. The sugar, OP1/OP2, local trough and positive
+shell use the same periodic trilinear samples under both options. The
+default `--p-sampling grid` keeps the existing fourfold-grid report.
+
+
 ![Model-phased difference-map samples at an absent, displaced and intact synthetic phosphate](figures/nick-catcher-controls.svg)
 
 In this synthetic control at 6.4 Å, both a superfluous phosphate and a
@@ -50,6 +60,17 @@ four samples per high-resolution spacing. The screen checks the crystal cell
 and space-group operators, subtracts the full-cell mean and divides by the
 full-cell population standard deviation. It uses periodic trilinear
 interpolation and respects an explicit coordinate-file fractional transform.
+In Fourier mode Gemmi places those same signed coefficients and phases on
+the symmetry-expanded reciprocal grid. The direct sum at each P takes both
+Friedel contributions exactly once, preserves the supplied
+amplitudes and phases, and counts any supplied nonzero coefficients indexed
+at systematic absences. It uses the same full-cell mean and
+standard deviation as the grid reading. It processes small blocks of
+reflections and sites. The cost grows with the number of occupied phosphates
+times the number of represented reciprocal indices. At a contour boundary
+the two methods may flag different phosphates on the same measured map.
+An unmodeled or zero-occupancy P has no centre sample under either option.
+
 The JSON records the minimum within 1.5 Å of P and the maximum from 2 to
 5 Å away, sampled on a 0.5 Å Cartesian mesh, with the position of each
 extremum. Nearby sugar values include the preceding modeled O3′ when present.

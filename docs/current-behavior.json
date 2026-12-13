@@ -55,7 +55,7 @@
       "mode": "preparation",
       "availability": "Willow development branch",
       "argv": ["nasolve-nick-register", "MODEL.cif", "MAP.mtz", "SLOTS.json", "--amplitude", "FOFCWT", "--phase", "PHFOFCWT", "--hypothesis", "1", "ORDER.fa", "--out", "NICK_PACKET"],
-      "result": "Compares physical phosphates, directed joins and terminal chemistry across fixed duplex assignments and writes eligible cyclic seeds and an offline viewer.",
+      "result": "Compares physical phosphates, directed joins and terminal chemistry across fixed duplex assignments. Optional --p-sampling fourier uses direct phosphorus ranks in the packet and offline viewer.",
       "guide": "docs/nick-register.md"
     },
     "fixed_track_register_seed": {
@@ -73,7 +73,7 @@
     "phosphate_nick_screen": {
       "mode": "inspection",
       "argv": ["nasolve-nick-catcher", "MODEL.pdb", "MAP.mtz", "--amplitude", "FOFCWT", "--phase", "PHFOFCWT", "--json"],
-      "result": "Ranks modeled nucleotide phosphorus sites by their signed density and reports phosphate, sugar and local peak context for evaluating a possible nick.",
+      "result": "Ranks occupied phosphorus sites on the signed fourfold grid or, with --p-sampling fourier, by a direct Fourier sum at P. Sugar and local peak context use the periodic grid.",
       "guide": "docs/nick-catcher.md"
     },
     "pre_mr_predicted_parts": {

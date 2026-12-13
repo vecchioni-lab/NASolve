@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- Add optional direct Fourier sampling at occupied P atoms to
+  `nasolve-nick-catcher` and `nasolve-nick-register`. Choosing
+  `--p-sampling fourier` reports the grid and direct readings together and
+  carries the selected ranks and contour flags into the register viewer.
+
 - Add `nasolve-register-ledger` to bind a reviewed NAPrep duplex layout
   and the explicit seven-strand author-chain assignment to its coordinate model.
 

@@ -39,7 +39,7 @@ def _read_model(path, model_number, gemmi):
     return structure, models[0]
 
 
-def _difference_grid(structure, mtz, amplitude, phase, dataset_id, gemmi, np):
+def _difference_coefficients(structure, mtz, amplitude, phase, dataset_id, gemmi, np):
     if not structure.cell.is_crystal() or not structure.find_spacegroup() or not mtz.spacegroup:
         raise ValueError("Both inputs need an explicit crystal cell and space group")
     if structure.find_spacegroup().operations() != mtz.spacegroup.operations():
@@ -84,19 +84,64 @@ def _difference_grid(structure, mtz, amplitude, phase, dataset_id, gemmi, np):
     table.add_column("PHI", "P")
     table.set_data(np.column_stack((hkl, values[present])))
     table.update_reso()
-    grid = table.transform_f_phi_to_map("AMP", "PHI", sample_rate=4.0)
-    array = np.asarray(grid)
-    mean, sigma = float(array.mean(dtype=np.float64)), float(array.std(dtype=np.float64))
-    if not math.isfinite(mean) or not math.isfinite(sigma) or sigma <= 0:
-        raise ValueError("The full-cell difference map must have finite, nonzero variance")
     metadata = {
         "amplitude": amplitude, "phase": phase, "dataset_id": amp.dataset_id,
         "dataset_name": amp.dataset.dataset_name, "cell": list(cell.parameters),
         "space_group": mtz.spacegroup.xhm(), "resolution_high_A": table.resolution_high(),
         "coefficient_pairs": len(hkl), "rows_without_pair": int((~present).sum()),
-        "crystal_grid": list(grid.shape), "sample_rate": 4.0, "mean": mean, "sigma": sigma,
     }
+    return table, metadata
+
+
+def _fourfold_map(table, metadata, np):
+    grid = table.transform_f_phi_to_map("AMP", "PHI", sample_rate=4.0)
+    array = np.asarray(grid)
+    mean, sigma = float(array.mean(dtype=np.float64)), float(array.std(dtype=np.float64))
+    if not math.isfinite(mean) or not math.isfinite(sigma) or sigma <= 0:
+        raise ValueError("The full-cell difference map must have finite, nonzero variance")
+    metadata.update(crystal_grid=list(grid.shape), sample_rate=4.0, mean=mean, sigma=sigma)
+    return grid
+
+
+def _difference_grid(structure, mtz, amplitude, phase, dataset_id, gemmi, np):
+    table, metadata = _difference_coefficients(structure, mtz, amplitude, phase, dataset_id, gemmi, np)
+    grid = _fourfold_map(table, metadata, np)
     return grid, metadata
+
+
+def _fourier_p_samples(table, grid_shape, sites, cell, mean, sigma, np):
+    """Evaluate Gemmi's finite crystallographic series at the written P coordinates."""
+    if not sites:
+        return []
+    # The scanned cell may have explicit SCALE matrices and a shifted origin.
+    # Match cell.fractionalize() used by the grid probe, reducing periodic images
+    # before multiplying large HKLs. The Fourier normalization uses the MTZ cell.
+    xyz = np.asarray([r["p_xyz_A"] for r in sites], dtype=np.float64)
+    frac = np.remainder(xyz @ np.asarray(cell.frac.mat.tolist()).T + cell.frac.vec.tolist(), 1.)
+    reciprocal = table.get_f_phi_on_grid("AMP", "PHI", grid_shape, half_l=True)
+    # Gemmi's real-map FFT takes the same symmetry-expanded half-l grid. Each
+    # reciprocal index occurs once, including centric and special-axis HKLs.
+    # The l=0 and Nyquist planes already contain both in-plane Friedel mates.
+    coeff = np.asarray(reciprocal)
+    flat = coeff.ravel(order="F")
+    dimensions = np.asarray(grid_shape)
+    result = np.zeros(len(sites), dtype=np.float64)
+    for first in range(0, flat.size, 32768):
+        occupied = first + np.flatnonzero(flat[first:first + 32768])
+        for j in range(0, len(occupied), 2048):
+            ids = occupied[j:j + 2048]
+            indices = np.column_stack(np.unravel_index(ids, coeff.shape, order="F"))
+            l_index = indices[:, 2]
+            multiplicity = np.where((l_index > 0) & (2*l_index < dimensions[2]), 2., 1.)
+            hkl = np.where(indices > dimensions//2, indices-dimensions, indices)
+            values = flat[ids] * multiplicity
+            # The pairwise phases occupy at most 64 × 2048 doubles, independent
+            # of molecule size or resolution. Positive stored phases contribute
+            # Re[F(h) exp(−2πi h·x)] in the crystallographic convention.
+            for k in range(0, len(sites), 64):
+                angles = (2*np.pi) * (frac[k:k + 64] @ hkl.T)
+                result[k:k + 64] += np.cos(angles) @ values.real + np.sin(angles) @ values.imag
+    return (result / table.cell.volume - mean) / sigma
 
 
 def _nucleic_acid(residue, gemmi):
@@ -177,7 +222,7 @@ def _compatible_atoms(atoms, name, conformer):
 
 
 def scan_nicks(model_path, mtz_path, *, amplitude, phase, threshold=3.0,
-               model_number=None, dataset_id=None):
+               model_number=None, dataset_id=None, p_sampling="grid"):
     """Rank occupied nucleic-acid phosphorus conformers by the sampled signed map."""
     try:
         import gemmi
@@ -186,11 +231,14 @@ def scan_nicks(model_path, mtz_path, *, amplitude, phase, threshold=3.0,
         raise RuntimeError("Install NASolve[topology] to use the nick catcher") from exc
     if not math.isfinite(threshold) or threshold <= 0:
         raise ValueError("The contour threshold must be a positive finite number of map sigmas")
+    if p_sampling not in ("grid", "fourier"):
+        raise ValueError("P sampling must be grid or fourier")
     paths = {"model": Path(model_path), "coefficients": Path(mtz_path)}
     sources = {role: {"file_name": p.name, "sha256": file_sha256(p)} for role, p in paths.items()}
     structure, model = _read_model(paths["model"], model_number, gemmi)
     mtz = gemmi.read_mtz_file(str(paths["coefficients"]))
-    grid, metadata = _difference_grid(structure, mtz, amplitude, phase, dataset_id, gemmi, np)
+    table, metadata = _difference_coefficients(structure, mtz, amplitude, phase, dataset_id, gemmi, np)
+    grid = _fourfold_map(table, metadata, np)
     mean, sigma = metadata["mean"], metadata["sigma"]
     inner, outer = _shells(np)
     cell = structure.cell if structure.cell.explicit_matrices else grid.unit_cell
@@ -235,6 +283,27 @@ def scan_nicks(model_path, mtz_path, *, amplitude, phase, threshold=3.0,
         sites.append(row)
     if not sites and not unscored:
         raise ValueError("No identifiable nucleic-acid residues in the selected coordinate model")
+    sampling = {"inner_radius_A": 1.5, "positive_shell_A": [2.0, 5.0],
+                "cartesian_step_A": .5, "interpolation": "periodic trilinear",
+                "ranking": "ascending signed whole-cell sigma at the occupied P atom"}
+    if p_sampling == "fourier":
+        direct = _fourier_p_samples(table, grid.shape, sites, cell, mean, sigma, np)
+        for row, value in zip(sites, direct):
+            fourier_sigma = float(value)
+            row["p_sigma_grid"] = row["p_sigma"]
+            row["negative_at_p_grid"] = row["negative_at_p"]
+            row["p_sigma"] = row["p_sigma_fourier"] = row["phosphate_sigma"]["P"] = fourier_sigma
+            row["negative_at_p"] = fourier_sigma <= -threshold
+            row["contour_disagreement"] = row["negative_at_p"] != row["negative_at_p_grid"]
+            row["phosphate_mean_sigma"] = sum(row["phosphate_sigma"].values()) / len(row["phosphate_sigma"])
+        absent = table.spacegroup.operations().systematic_absences(table.make_miller_array())
+        nonzero = table.column_with_label("AMP").array != 0
+        sampling.update(p_sampling="fourier", p_method="direct finite Fourier sum at occupied P",
+                        other_probes="periodic trilinear, including the local trough and positive shell",
+                        nonzero_systematic_absence_pairs=int(np.count_nonzero(absent & nonzero)),
+                        grid_at_or_below_contour=sum(r["negative_at_p_grid"] for r in sites),
+                        fourier_at_or_below_contour=sum(r["negative_at_p"] for r in sites),
+                        threshold_disagreements=sum(r["contour_disagreement"] for r in sites))
     sites.sort(key=lambda row: row["p_sigma"])
     for rank, row in enumerate(sites, 1):
         row["rank"] = rank
@@ -253,9 +322,7 @@ def scan_nicks(model_path, mtz_path, *, amplitude, phase, threshold=3.0,
             "gemmi_version": gemmi.__version__, "model_number": model.num, "map": metadata,
             "threshold_sigma": threshold, "negative_at_P_count": negative,
             "phosphorus_distribution": distribution,
-            "sampling": {"inner_radius_A": 1.5, "positive_shell_A": [2.0, 5.0],
-                         "cartesian_step_A": .5, "interpolation": "periodic trilinear",
-                         "ranking": "ascending signed whole-cell sigma at the occupied P atom"},
+            "sampling": sampling,
             "sites": sites, "unscored_sites": unscored}
 
 
@@ -265,6 +332,10 @@ def _table(report):
              f"{report['negative_at_P_count']} of {len(report['sites'])} modeled P conformers "
              f"at or below −{report['threshold_sigma']:g}σ. {len(report['unscored_sites'])} "
              "nucleotide conformers without occupied P."]
+    if report["sampling"].get("p_sampling") == "fourier":
+        lines.append(f"Direct Fourier samples at P. Grid sampling flags "
+                     f"{report['sampling']['grid_at_or_below_contour']} at this contour. "
+                     "Other probes use periodic trilinear interpolation.")
     q = report["phosphorus_distribution"]["quantiles_sigma"]
     if q:
         lines.append(f"Occupied P density (σ)   min {q['min']:.2f}   25% {q['q25']:.2f}   "
@@ -294,12 +365,15 @@ def main(argv=None):
     parser.add_argument("--phase", required=True, help="exact MTZ map-phase label in degrees")
     parser.add_argument("--dataset-id", type=int, help="MTZ dataset ID for repeated column labels")
     parser.add_argument("--model-number", type=int, help="model number in an ensemble coordinate file")
+    parser.add_argument("--p-sampling", choices=("grid", "fourier"), default="grid",
+                        help="Sample occupied P on the fourfold grid (default) or by direct Fourier summation")
     parser.add_argument("--threshold", type=float, default=3.0, help="absolute signed contour in σ (default 3)")
     parser.add_argument("--json", action="store_true", help="write the complete machine-readable scan to stdout")
     args = parser.parse_args(argv)
     try:
         report = scan_nicks(args.model, args.mtz, amplitude=args.amplitude, phase=args.phase,
-                            threshold=args.threshold, model_number=args.model_number, dataset_id=args.dataset_id)
+                            threshold=args.threshold, model_number=args.model_number, dataset_id=args.dataset_id,
+                            p_sampling=args.p_sampling)
         print(json.dumps(report, indent=2, allow_nan=False) if args.json else _table(report))
     except (OSError, ValueError, RuntimeError) as exc:
         print(f"Nick catcher: {exc}", file=sys.stderr)

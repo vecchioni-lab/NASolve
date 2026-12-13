@@ -83,6 +83,8 @@ def render_nick_register_report(scan: dict, candidates: list[dict]) -> str:
         reading = dict(rank=row["rank"], sigma=row["p_sigma"], flag=row["negative_at_p"],
                        alt=row["altloc"], xyz=row["p_xyz_A"], author=_address(key),
                        shell=(row.get("nearby_positive_peak") or {}).get("sigma"))
+        if "p_sigma_grid" in row:
+            reading["gridSigma"] = row["p_sigma_grid"]
         by_author[key].append(reading)
         if reading["flag"]:
             flags.append(reading)
@@ -97,5 +99,14 @@ def render_nick_register_report(scan: dict, candidates: list[dict]) -> str:
                    for f in flags)
     if not rows:
         rows = '<tr><td colspan="3">No modelled P crossed the selected contour.</td></tr>'
-    inserts = {"__FLAG_ROWS__": rows, "__REGISTER_DATA__": encoded}
-    return re.sub(r"__FLAG_ROWS__|__REGISTER_DATA__", lambda m: inserts[m.group()], template)
+    sampling_note = ""
+    sampling = scan.get("sampling", {})
+    if sampling.get("p_sampling") == "fourier":
+        sampling_note = (f'<p id="p-sampling">Phosphate ranks use direct Fourier sums at occupied P atoms. '
+                         f'{len(flags)} cross the negative contour, compared with '
+                         f'{int(sampling["grid_at_or_below_contour"])} on the fourfold map grid. '
+                         'Shell, sugar and opening probes use periodic trilinear interpolation.</p>')
+    grid_reading = '" (grid "+r.gridSigma.toFixed(2)+"σ)"+' if sampling_note else ""
+    inserts = {"__FLAG_ROWS__": rows, "__REGISTER_DATA__": encoded, "__P_SAMPLING__": sampling_note,
+               "__GRID_READING__": grid_reading}
+    return re.sub(r"__FLAG_ROWS__|__REGISTER_DATA__|__P_SAMPLING__|__GRID_READING__", lambda m: inserts[m.group()], template)

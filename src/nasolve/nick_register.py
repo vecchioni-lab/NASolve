@@ -174,7 +174,8 @@ def _build_packet(root, model, mtz, ledger_path, hypotheses, options):
     identity = [preview_register(source_model, source_ledger, root/h["input"]["path"], centre_start=h["centre_start"],
                                  rod_shift=0, model_number=options["model_number"]) for h in orders]
     scan = scan_nicks(source_model, source_map, amplitude=options["amplitude"], phase=options["phase"],
-                      dataset_id=options["dataset_id"], model_number=options["model_number"], threshold=options["threshold"])
+                      dataset_id=options["dataset_id"], model_number=options["model_number"], threshold=options["threshold"],
+                      p_sampling=options.get("p_sampling", "grid"))
     if scan["sources"]["model"]["sha256"] != inputs["model"]["sha256"] or scan["sources"]["coefficients"]["sha256"] != inputs["map"]["sha256"]:
         raise ValueError("Copied source/map digest differs from the signed phosphate scan")
     _json(root/"phosphate-screen.json", scan)
@@ -206,7 +207,8 @@ def _build_packet(root, model, mtz, ledger_path, hypotheses, options):
 
 
 def compare_nick_registers(model_path, mtz_path, ledger_path, hypotheses, *, amplitude, phase, out,
-                           threshold=3., sticky_radius=20., include_reversed=False, dataset_id=None, model_number=None):
+                           threshold=3., sticky_radius=20., include_reversed=False, dataset_id=None, model_number=None,
+                           p_sampling="grid"):
     """Compare independently supplied strand orders using one physical-coordinate difference-map scan."""
     hypotheses = list(hypotheses)
     if (not hypotheses or any(not isinstance(h, (list, tuple)) or len(h) != 2
@@ -215,12 +217,16 @@ def compare_nick_registers(model_path, mtz_path, ledger_path, hypotheses, *, amp
     for label, v in (("contour threshold", threshold), ("sticky radius", sticky_radius)):
         if not math.isfinite(v) or v <= 0:
             raise ValueError(f"Supply a positive finite {label}")
+    if p_sampling not in ("grid", "fourier"):
+        raise ValueError("P sampling must be grid or fourier")
     out = Path(out)
     if out.exists() or out.is_symlink():
         raise ValueError(f"Choose a new output directory; destination exists: {out}")
     out.parent.mkdir(parents=True, exist_ok=True)
     options = dict(amplitude=amplitude, phase=phase, threshold=threshold, sticky_radius=sticky_radius,
                    include_reversed=include_reversed, dataset_id=dataset_id, model_number=model_number)
+    if p_sampling != "grid":
+        options["p_sampling"] = p_sampling
     # POSIX renames may replace empty directories. Cooperating builders take a
     # kernel-released destination lock before processing large inputs. On Windows
     # renaming a complete directory intrinsically rejects an existing target.
@@ -250,6 +256,8 @@ def main(argv=None):
     p.add_argument("--out", type=Path, required=True, help="New directory for the complete local packet")
     p.add_argument("--dataset-id", type=int)
     p.add_argument("--model-number", type=int)
+    p.add_argument("--p-sampling", choices=("grid", "fourier"), default="grid",
+                   help="Use the fourfold grid (default) or a direct Fourier sum at occupied P")
     p.add_argument("--threshold", type=float, default=3., help="Positive contour magnitude in whole-cell σ")
     p.add_argument("--sticky-radius", type=float, default=20., help="Symmetry-neighbour search radius in Å")
     p.add_argument("--include-reversed", action="store_true", help="Also inspect the three reversed rod orders")
@@ -263,7 +271,7 @@ def main(argv=None):
         report = compare_nick_registers(args.model, args.mtz, args.ledger, hs, amplitude=args.amplitude, phase=args.phase,
                                        threshold=args.threshold, sticky_radius=args.sticky_radius, out=args.out,
                                        include_reversed=args.include_reversed, dataset_id=args.dataset_id,
-                                       model_number=args.model_number)
+                                       model_number=args.model_number, p_sampling=args.p_sampling)
     except (OSError, RuntimeError, ValueError, ImportError) as exc:
         print(f"Nick/register comparison failed: {exc}", file=sys.stderr)
         return 2
@@ -273,6 +281,8 @@ def main(argv=None):
         q = report["phosphorus_distribution"]
         print(f"{q['at_or_below_contour']} of {q['occupied_P_conformers']} occupied phosphate conformers "
               f"at or below −{args.threshold:g}σ")
+        if args.p_sampling == "fourier":
+            print("Occupied P samples use direct Fourier summation. Shell and opening probes use periodic trilinear interpolation.")
         quantiles = q["quantiles_sigma"]
         if quantiles:
             print(f"Occupied P median {quantiles['median']:+.2f}σ, quartiles "

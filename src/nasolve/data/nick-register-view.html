@@ -27,7 +27,7 @@ th{color:#38544b}.compact{font-size:.85rem}.warn{background:#f5e9db;border-left:
 <main>
 <header><b>NASolve / Willow</b><span>Fixed-duplex register inspection</span></header>
 <h1>Which strand follows this duplex?</h1>
-<p>Trace an ordered strand across the measured sugar positions. The red rings mark negative difference density at the input model’s occupied phosphates.</p>
+<p>Trace an ordered strand across the measured sugar positions. The red rings mark negative difference density at the input model’s occupied phosphates.</p>__P_SAMPLING__
 <div class="choose"><label for="assignment">Strand assignment</label><select id="assignment"></select><button id="reset" type="button">Reset view</button></div>
 <section class="grid"><div>
 <div class="stage"><canvas id="register-canvas" tabindex="0" aria-label="Rotatable C1 prime trace. Drag or use arrow keys to rotate. Select a sugar to read its model and drawing identities."></canvas>
@@ -70,7 +70,7 @@ function describe(){
   setText("site-detail",s.author+" · "+s.old+" → "+s.base+". Source drawing "+s.source+
     ". Target drawing "+s.target+", ordered position "+s.linear+".");
   const group=s.end || "internal phosphate";
-  const readings=s.readings.map(r=>"P"+(r.alt?" ("+r.alt+")":"")+" "+r.sigma.toFixed(2)+"σ, rank "+r.rank+
+  const readings=s.readings.map(r=>"P"+(r.alt?" ("+r.alt+")":"")+" "+r.sigma.toFixed(2)+"σ, rank "+r.rank+__GRID_READING__
     (r.shell==null?"":". Peak 2–5 Å from P: "+r.shell.toFixed(2)+"σ"));
   setText("group-description","Proposed chemistry: "+group+". "+(readings.length?
     "Input map: "+readings.join(" / ")+".":"The input has no scored P for this conformer."));

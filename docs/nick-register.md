@@ -42,6 +42,13 @@ The terminal groups come from the model-bound ledger and the observed atom
 inventory. The threshold (default −3σ) selects sites to follow through every
 feasible assignment. The full scan contains all measured sites.
 
+Use `--p-sampling fourier` when a phosphorus lies near the chosen contour.
+The viewer then follows the flags from a direct Fourier sum at the occupied P
+coordinate and shows the fourfold-grid value beside it. All opening-density
+measurements, including the downstream P control in an opening plot, use the
+periodic trilinear grid. This keeps those probes on the same map-sampling
+convention across every proposed cut.
+
 Every cyclic preview that supports construction gets an explicit,
 [resequenced B40/Q1 seed](fixed-track-register.md#construct-the-coordinate-seed)
 with the per-atom source records and all C1′ positions fixed. Review the
