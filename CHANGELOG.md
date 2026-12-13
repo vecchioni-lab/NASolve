@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- The strand assessment now proposes directed transfers of a terminal block
+  when two physical strand lengths disagree with the drawing. It measures
+  alternative crystal images and every drawn pair, and records each base or
+  terminal phosphate that needs attention before a new bond can be built.
+
 - Add `nasolve-register-doctor` to check a placed DNA triangle against its
   NAPrep drawing or NASolve layout and ordered strands. Nick/register
   packets now carry a reversible trial decision and an offline viewer
