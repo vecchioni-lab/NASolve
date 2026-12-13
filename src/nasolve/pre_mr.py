@@ -22,6 +22,8 @@ def add_pre_mr_parser(subparsers):
     )
     parser.set_defaults(command="premr")
     actions = parser.add_subparsers(dest="pre_mr_action", required=True)
+    from .pre_mr_whole import add_arguments as add_whole_arguments
+    add_whole_arguments(actions)
     from .pre_mr_templates import add_template_arguments
 
     templates = actions.add_parser("templates", help="list local design cards or find a measured neighbour from a drawing")
@@ -634,6 +636,9 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
 
 def pre_mr_command(args) -> int:
     try:
+        if args.pre_mr_action in ("whole", "verify-whole"):
+            from .pre_mr_whole import run
+            return run(args)
         if args.pre_mr_action == "templates":
             from .pre_mr_templates import report_templates
 

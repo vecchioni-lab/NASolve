@@ -406,6 +406,97 @@ In the 10HF-to-10HC control, seven registered strands shortened by 20 nucleotide
 
 In a separate construction control, both members of one terminal G:C pair in the published 1BNA duplex were hidden before fitting. Coot 1.3.3 supplied an ideal duplex from the physical sequences. One rigid placement used the sugars of the three retained inner pairs. The graft initially put the two O3′–P joins at 2.217 and 1.235 Å. A single Phenix 2.2.1-6174 geometry-minimization cycle allowed 60 atoms to move and held 426 fixed. Both native phosphate restraints were present. The joins reached 1.606 and 1.607 Å. Across the 38 withheld heavy atoms the RMSD to their independently retained coordinates was 0.70 Å. Both physical 5′ hydroxyls and all 72 sugar handedness checks survived. The longest terminal G:C contact widened to 3.31 Å. This single-pair control used geometry alone. A general end-extension command and its diffraction benchmark remain open. [1BNA](https://www.rcsb.org/structure/1BNA).
 
+### Build one unplaced triangle from its ordered strands
+
+`nasolve premr whole` constructs a complete, canonical DNA molecule before
+molecular replacement. It accepts the reviewed antiparallel base pairs, the
+seven physical strands in 5′→3′ order and the three directed duplex axes.
+Each end can have its own overhang length. The emitted PDB has the ordered
+base at every site, a 5′ hydroxyl and a separate TER on each strand,
+occupancy 1 and isotropic B 40 Å². The coordinate frame belongs to the molecule.
+ASU composition and crystal packing are determined during a later search.
+
+For an original NAPrep pair-register drawing, supply the physical end chemistry
+and each previously reviewed issue code. The example chooses drawing position
+1 for the 5′ end of G. Use the centre and order of the actual construct.
+
+```sh
+nasolve premr whole --drawing drawing.json --target-sequences order.fa \
+  --axes B D F --centre G --strand-start G=1 --five-prime hydroxyl \
+  --regularize --out paper-body
+nasolve premr verify-whole paper-body
+```
+
+A reviewed NASolve layout already contains its axes and end chemistry.
+For a `nasolve.duplex-layout/1` card, supply the centre strand. If the ordered
+centre is a rotation of the numbering used to draw the card, give its original
+fingerprinted order with `--layout-order`. The same constructor can reopen
+a verified canonical Coot library from `nasolve premr parts`.
+
+```sh
+nasolve premr whole --parts canonical-parts --centre G --strand-start G=1 \
+  --regularize --out paper-from-parts
+```
+
+The program checks the six open strands exactly and derives all compatible
+5′ positions of the cyclic centre from the physical sequence. If several
+starts survive, the packet records all choices under `HELD_REGISTER`. Supply
+an independently justified start, or construct each proposed start separately
+from the layout. Each already-built parts library retains its own cut.
+The [register plan](register-plan.md) compares the wider fixed-track
+assignments, proper crystal rotations and chemically different cuts.
+
+```mermaid
+flowchart LR
+    S["Physical strands and paired positions"] --> R{"Centre cut assigned?"}
+    R -- "Several starts" --> H["Record compatible starts"]
+    R -- "Assigned" --> C["Three canonical Coot duplexes"]
+    C --> P["Fit the six directed crossover ports"]
+    P --> W["Measure the written phosphates, sugars and contacts"]
+    W --> N["Optional Phenix geometry minimization"]
+    N --> G["Check physical links, pair planes, stacks and covalent geometry"]
+    W --> D["Release or hold the rigid search body"]
+    G --> D
+```
+
+Two directed crossover joins per rod pair locate the three vertices. A cut
+that removes one of those ports produces a topology hold and preserves the
+real nick. For eligible cases, the rigid fit starts with the triangle defined
+by the observed port spacings. It samples six rolls per rod, refits the
+24 lowest-scoring starts and ranks those fits using five crossover distances
+from intact links in the source Coot duplexes and interarm heavy-atom
+repulsion. Every rotation is proper. The written PDB check independently
+fits each complete rod back to its source.
+
+The optional conventional Phenix minimization uses a single molecule in an
+orthorhombic P1 isolation box, two macrocycles and up to 300 iterations per
+cycle. NARestraints supplies the ordered base pairs. Stacking terms join
+immediate neighbours on the same physical duplex. The writer must retain the
+expected O3′–P graph and all drawn pair and stack parallelities. The program
+remeasures covalent bonds and angles against their printed native targets and
+widths. Each local job uses the selected Coot or Phenix installation, with
+optional `--coot`, `--phenix-root` and native `--timeout` arguments.
+
+The audit checks every phosphate's four oxygen neighbours and their named
+order, three sugar stereocentres per nucleotide, and all eligible interresidue
+heavy-atom distances below 2.2 Å. It excludes the covalent 1–2 and 1–3
+neighbours across each true O3′–P join. Native adjusted models also require
+all covalent bonds/angles within five standard deviations.
+`UNPLACED_SEARCH_PRIOR` exposes the exact checked PDB under `search_model`.
+`HELD_GEOMETRY` retains the failing coordinates or the missing crossover
+ports. Exit code 2 reports a hold. A successful `verify-whole` authenticates
+either a release or a recorded hold. The program uses the
+`NASolve[topology-fit]` extra for coordinate fitting and readback.
+
+`whole.json` (`nasolve.pre-mr-whole/1`) binds the source files, physical
+register, verified duplex library, written coordinate checks and, when
+requested, the actual native inputs and outputs. The library is under
+`parts/` with its original manifest. The usable PDB is
+`search-model.pdb`, with the native isolation lattice and pair-restraint
+metadata removed. A passed model can supply a search hypothesis. Evidence
+for a measured pose, the mounted register and intermolecular end contacts
+comes from the crystal.
+
 ### Build separate duplexes
 
 #### Read the register from a drawing

@@ -41,7 +41,7 @@
       "argv": ["python", "-m", "pip", "install", "-e", ".[topology]"],
       "effect": "Use the intended environment’s Python to install Gemmi and register the sticky-end inspector. Keep the recorded provider environment for historical checked runs."
     },
-    "entry_points": ["nasolve", "nasolve-topostitch-inspect", "nasolve-nick-register", "nasolve-nick-catcher", "nasolve-register-plan", "nasolve-register-ledger", "nasolve-register-preview", "nasolve-register-seed"]
+    "entry_points": ["nasolve", "nasolve-topostitch-inspect", "nasolve-nick-register", "nasolve-nick-catcher", "nasolve-register-plan", "nasolve-register-doctor", "nasolve-register-ledger", "nasolve-register-preview", "nasolve-register-seed"]
   },
   "workflows": {
     "drawn_strand_assessment": {
@@ -50,6 +50,12 @@
       "argv": ["nasolve-register-doctor", "assess", "PLACED.cif", "DRAWING.json", "ORDER.fa", "--axes", "B", "D", "F", "--out", "STRAND_REVIEW"],
       "result": "Measures the directed backbone, end chemistry and sequence register. A matching signed map enables reversible trials and inspection of crystal contacts.",
       "guide": "docs/register-doctor.md"
+    },
+    "whole_triangle_pre_mr": {
+      "mode": "preparation",
+      "argv": ["nasolve", "premr", "whole", "--layout", "LAYOUT.json", "--target-sequences", "ORDER.fa", "--centre", "G", "--regularize", "--out", "NEW_BODY"],
+      "result": "One unplaced, chemically checked whole-molecule search prior, or an explicit held centre cut or geometry. Records the source Coot duplexes, physical sites, crossovers and native pair/stack identities.",
+      "guide": "docs/pre-mr-models.md#build-one-unplaced-triangle-from-its-ordered-strands"
     },
     "drawn_register_plan": {
       "mode": "preparation",

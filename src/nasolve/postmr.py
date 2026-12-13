@@ -1453,6 +1453,7 @@ def _default_narestraints_builder(
     output: Path,
     *,
     force_classes_by_site: Mapping[str, str] | None = None,
+    include_stacking: bool = True,
 ) -> object:
     try:
         from restraints import builder
@@ -1500,7 +1501,7 @@ def _default_narestraints_builder(
             pdb,
             read_base_pair_file(pairs),
             output,
-            include_stacking=True,
+            include_stacking=include_stacking,
         )
     finally:
         builder.load_residue_records = original_loader
