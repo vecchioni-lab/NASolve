@@ -2,6 +2,12 @@
 
 NASolve orchestrates external crystallographic programs; it does not reimplement them.
 
+The [whole-body pre-MR constructor](pre-mr-models.md#build-one-unplaced-triangle-from-its-ordered-strands)
+fits three verified canonical duplexes to the physical crossover register.
+Its isolated Phenix minimization receives the declared base pairs and consecutive
+same-duplex stacks. The portable writer separates molecule construction from
+the later choice of crystal-frame ASU composition and search pose.
+
 The [nick and register workflow](nick-register.md) composes one signed map
 scan with the fixed-track previews, canonical seed writer and junction
 inspection. It binds physical source residues to target drawing and linear

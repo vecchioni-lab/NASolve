@@ -26,6 +26,8 @@ def add_pre_mr_parser(subparsers):
     batch.add_argument("manifest", type=Path, help="JSON table of drawings, ordered strands and original flagged MTZs")
     batch.add_argument("--out", type=Path, required=True, help="new batch output directory")
     batch.add_argument("--coot", type=Path, help="explicit headless Coot executable for canonical duplexes")
+    from .pre_mr_whole import add_arguments as add_whole_arguments
+    add_whole_arguments(actions)
     from .pre_mr_templates import add_template_arguments
 
     templates = actions.add_parser("templates", help="list local design cards or find a measured neighbour from a drawing")
@@ -655,6 +657,9 @@ def pre_mr_command(args) -> int:
                 print(f"{row['id']}: {row['status']} · {row.get('reason') or row['packet']}")
             print(args.out / "batch.json")
             return 0 if report["status"] == "PREPARED" else 2
+        if args.pre_mr_action in ("whole", "verify-whole"):
+            from .pre_mr_whole import run
+            return run(args)
         if args.pre_mr_action == "templates":
             from .pre_mr_templates import report_templates
 

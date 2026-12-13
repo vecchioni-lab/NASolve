@@ -21,6 +21,10 @@ reproduces saved 899/3T18 constructions from explicit reviewed windows. Automati
 routing and ordinary publication remain separate; source-bound native recovery
 and matched diffraction controls are now recorded below.
 
+The [whole-body constructor](pre-mr-models.md#build-one-unplaced-triangle-from-its-ordered-strands)
+turns an ordered triangle drawing into one unplaced seven-strand search
+model and records the steric and covalent tests on its written coordinates.
+
 The [design register plan](register-plan.md) enumerates the possible strand
 assignments and centre cuts before a model or map is available.
 The [nick and register comparison](nick-register.md) follows each suspect

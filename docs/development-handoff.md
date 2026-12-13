@@ -17,6 +17,10 @@ ordered material, signed-map comparison and returned geometry. The existing
 full-auto campaign still needs a search model. Automatic construction of
 an arbitrary connected target from independently placed fragments remains open.
 
+The [whole-model pre-MR constructor](pre-mr-models.md#build-one-unplaced-triangle-from-its-ordered-strands)
+now joins canonical Coot duplexes from the ordered design. Its checked output
+is one unplaced molecule. Crystal ASU multiplicity remains a search input.
+
 The [standard-input constructor](fixed-track-ledger.md#construct-from-standard-inputs)
 now reproduces the earlier 899 recut and cyclic seed from the original
 drawing and ordered material. The registered 3T18 SI construction also

@@ -20,6 +20,10 @@ repository history.
 - Add `nasolve-register-refine` to generate the drawn DNA force policy in both
   strand numberings and compare a written centre recut with its connected
   parent through four native cycles on original merged intensities and flags.
+- Add `nasolve premr whole` to construct an unplaced canonical DNA triangle
+  from ordered strands and a NAPrep drawing, NASolve layout or verified Coot
+  duplex library. It reports ambiguous cuts and physical geometry holds.
+  `nasolve premr verify-whole` rechecks the written model and its provenance.
 
 - Add `nasolve-register-doctor` to check a placed DNA triangle against its
   NAPrep drawing or NASolve layout and ordered strands. Nick/register

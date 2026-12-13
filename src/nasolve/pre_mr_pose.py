@@ -64,7 +64,8 @@ def _printed_rotation(angles):
     return rz(a) @ ry @ rz(c)
 
 
-def _rigid_placement(source, placed, pose, cell):
+def checked_rigid_transform(source, placed):
+    """Fit a proper Cartesian transform and require agreement at written PDB precision."""
     import numpy as np
 
     centre, new_centre = source.mean(axis=0), placed.mean(axis=0)
@@ -80,6 +81,13 @@ def _rigid_placement(source, placed, pose, cell):
     if delta.max() > 0.002:
         raise ValueError(f"The returned body is not a rigid copy of the input (maximum difference {delta.max():.4f} Å).")
 
+    return rotation, translation, delta
+
+
+def _rigid_placement(source, placed, pose, cell):
+    import numpy as np
+
+    rotation, translation, delta = checked_rigid_transform(source, placed)
     orth = np.asarray(cell.orth.mat)
     print_t = orth @ pose["fractional_translation"]
     predicted = source @ _printed_rotation(pose["euler_deg"]).T + print_t
