@@ -41,9 +41,15 @@
       "argv": ["python", "-m", "pip", "install", "-e", ".[topology]"],
       "effect": "Use the intended environment’s Python to install Gemmi and register the sticky-end inspector. Keep the recorded provider environment for historical checked runs."
     },
-    "entry_points": ["nasolve", "nasolve-topostitch-inspect", "nasolve-nick-catcher"]
+    "entry_points": ["nasolve", "nasolve-topostitch-inspect", "nasolve-nick-catcher", "nasolve-register-preview"]
   },
   "workflows": {
+    "fixed_track_register_preview": {
+      "mode": "inspection",
+      "argv": ["nasolve-register-preview", "MODEL.pdb", "SLOTS.json", "ORDER.fa", "--rod-shift", "0", "--centre-start", "1", "--json"],
+      "result": "Traces ordered nucleotides across fixed duplex sites, reports the seven physical 5′ ends, and measures raw geometry at retained, removed and added joins.",
+      "guide": "docs/fixed-track-register.md"
+    },
     "phosphate_nick_screen": {
       "mode": "inspection",
       "argv": ["nasolve-nick-catcher", "MODEL.pdb", "MAP.mtz", "--amplitude", "FOFCWT", "--phase", "PHFOFCWT", "--json"],

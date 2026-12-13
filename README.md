@@ -1426,6 +1426,17 @@ positive lobe can help locate a displaced phosphate. Compare candidate cuts
 with the independently known linear strand and symmetry-related sticky ends.
 [Method and controlled examples](docs/nick-catcher.md).
 
+To trace a proposed nick through the placed duplexes, supply the ordered
+strands and a model-bound drawing-site ledger.
+
+```bash
+nasolve-register-preview model.pdb slots.json order.fa --rod-shift 0 --centre-start 10
+```
+
+The preview identifies the physical 5′ ends, changed bases and directed
+joins, with the measured O3′–O5′ and available O3′–P distances.
+[Prepare a fixed-track ledger](docs/fixed-track-register.md).
+
 ## Experimental TopoStitch inspection and previews
 
 The [complete paired-input CLI guide](docs/topostitch-paired-inputs.md) starts

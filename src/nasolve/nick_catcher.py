@@ -12,7 +12,7 @@ from .model_assessment import file_sha256
 
 _SUGAR = ("O5'", "C5'", "C4'", "O4'", "C3'", "O3'", "C1'")
 _PHOSPHATE = ("P", "OP1", "OP2")
-_ALIASES = {"O1P": "OP1", "O2P": "OP2"}
+_ALIASES = {"O1P": "OP1", "O2P": "OP2", "O3P": "OP3"}
 
 
 def _name(atom):
@@ -108,11 +108,11 @@ def _nucleic_acid(residue, gemmi):
     return {"C1'", "C3'", "C4'", "O4'", "O5'"}.issubset(names) and bool({"N1", "N9"} & names)
 
 
-def _atoms_by_name(residue):
+def _atoms_by_name(residue, extra_names=()):
     atoms = {}
     for atom in residue:
         name = _name(atom)
-        if name not in _PHOSPHATE and name not in _SUGAR:
+        if name not in _PHOSPHATE and name not in _SUGAR and name not in extra_names:
             continue
         if (name, _alt(atom)) in atoms:
             raise ValueError(f"Duplicate {name} conformer in {residue.name} {residue.seqid}")

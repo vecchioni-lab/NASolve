@@ -7,7 +7,8 @@ unselected. Current priorities come from the [audited roadmap](topostitch-roadma
 
 Willow's [phosphate nick catcher](nick-catcher.md) ranks modeled phosphates
 in a signed difference map and reports nearby sugar and positive-lobe evidence.
-It supplies candidate sites for review against strand order and symmetry mates.
+The [fixed-track preview](fixed-track-register.md) follows these candidates
+through the ordered strands and reports the physical joins needed for each recut.
 
 **Development cadence:** use affected tests and focused profiles between main
 integrations. Batch stable work toward main about weekly, running the full

@@ -56,7 +56,9 @@ every measured residue identity. The scanner samples the supplied
 coefficients directly. For evidence restricted to working reflections, use
 coefficients with that provenance. Follow any proposed change through
 chemical recutting, a fresh symmetry-contact check and a matched refinement
-with the original Free-R assignment.
+with the original Free-R assignment. The [fixed-track register
+preview](fixed-track-register.md) can trace the proposed cut over explicitly
+assigned duplexes before an edited coordinate file exists.
 
 The controlled map uses the amplitudes of a synthetic structure, the phases
 of the model being tested, and the signed difference `(|Fo|−|Fc|) exp(iφc)`.

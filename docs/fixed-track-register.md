@@ -1,0 +1,84 @@
+# Trace a different strand order over fixed duplexes
+
+A duplex placement gives the two backbone tracks. A nick or sticky end can
+distinguish which ordered strand occupies them. This read-only preview puts
+each drawing address on a named physical residue, then follows every proposed
+strand from 5′ to 3′. It reports which bases, joins and phosphate groups would
+change. The input coordinates supply the distances.
+
+```bash
+nasolve-register-preview triangle.cif slots.json order.fa --rod-shift 0 --centre-start 10
+```
+
+Add `--json` for all sites and joins. Run once per hypothesis. With ordered
+rods `["B","D","F"]`, shift 1 puts target B on physical D, D on F and F on B.
+Shift 2 uses the other cyclic assignment. Each position keeps its face and
+slot. The centre start is the one-based drawing address of its new physical
+5′ end. The other six target strands begin at their drawn 5′ ends.
+
+## Prepare a model-bound ledger
+
+Supply one assembled model of the seven canonical DNA strands (DA, DC, DG,
+DT), plus the seven independently ordered sequences in chain-labelled FASTA
+or `CHAIN=SEQUENCE` format. Drawing strand labels are single characters.
+Author chain IDs, residue numbers and insertion codes come from the model.
+Create a JSON object with the following fields.
+
+| Field | Meaning |
+| --- | --- |
+| `schema` | `nasolve.fixed-track-ledger/1` |
+| `model_sha256` | SHA-256 of the exact PDB or mmCIF file |
+| `rods`, `centre` | Three directed rod-strand labels in cyclic order and the closed drawing's centre-strand label |
+| `source_centre_start` | One-based centre drawing position at the 5′ end in this model |
+| `drawing_sequences` | All seven sequences in forward drawing order, indexed by drawing strand label |
+| `five_prime` | Each strand's declared terminal group, `"OH"` or `"P"`, carried with that strand |
+| `sites` | One row per drawing nucleotide, including sticky overhangs |
+
+Example site row for drawing G10, on rod D's return face at slot 3, at author
+residue J217 with a blank insertion code, is encoded as follows.
+
+```json
+{"drawing":["G",10], "track":["D","B",3], "model":["J",217,""]}
+```
+
+Reuse the `axis` and each site's `strand`, `position`, `side` and `slot` from
+a reviewed `plan_duplexes` layout. Convert the plan to drawing numbering if it
+was serialized after a centre-strand recut. Supply the author residue from
+the separately registered coordinate model. The registered model supplies the experimental duplex identity. At a disordered site use the optional
+`"altloc":"A"` (or the intended conformer). Supply `--model-number` for a
+multi-model file. [Drawing and strand preparation](pre-mr-models.md).
+
+The preview checks three one-to-one mappings (drawing position, fixed slot
+and author residue), the written source sequence and 5′ phosphorus inventory,
+and the ordered target sequence. The axis face A advances in slot number in
+the 5′→3′ direction. The opposite face B decreases. A proposed transfer onto
+a missing slot fails explicitly. A declared 5′ OH requires an occupied O5′
+and no occupied phosphate group in the selected conformer. The report lists
+occupied P, OP1, OP2 and terminal OP3, including legacy oxygen names.
+
+## Read the results
+
+Each retained, removed and added directed join records the actual upstream
+O3′ to downstream O5′ distance and, where present in the input, the distance
+to the existing downstream P. All distances use the supplied coordinates
+and the declared occurrence. For a proposed new join into an old 5′ OH,
+the measured O3′–P distance is `null`. The open centre seam separately reports
+the last-to-first O3′–O5′ aperture in `centre_cut`.
+
+| Synthetic six-base centre in ordered strand G | Original start 1 | Proposed start 3 on the same rods |
+| --- | --- | --- |
+| Physical 5′ residue | V100 | V102 |
+| Directed join that opens | — | V101B → V102 |
+| Directed join to rebuild | — | V105 → V100, 21.6 Å O3′–O5′ |
+| Phosphate inventory change | — | Remove V102 P and restore V100 P |
+| Base identities changed | 0 | 0 |
+
+The `nasolve.fixed-track-preview/1` JSON includes all seven physical 5′ sites,
+old and target bases on every site, the edge lists, the terminal P changes
+and all three input hashes. `same_material_on_fixed_sites` means the base,
+directed join and P inventory coincide everywhere even if the drawing labels
+were permuted. The actual
+crystal images and terminal pairing contacts still require their own check.
+A new thread through the same duplex tracks can need new atom identities,
+phosphate construction and geometry recovery before any diffraction trial.
+[Phosphate density screen](nick-catcher.md) · [Crystal mate and end inspection](topostitch-periodic.md) · [Executable synthetic examples](../tests/test_fixed_track_register.py).

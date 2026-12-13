@@ -22,7 +22,9 @@ routing and ordinary publication remain separate; source-bound native recovery
 and matched diffraction controls are now recorded below.
 
 The [phosphate nick catcher](nick-catcher.md) screens a supplied signed
-difference map across all modeled nucleotide phosphorus sites.
+difference map across all modeled nucleotide phosphorus sites. The
+[fixed-track register preview](fixed-track-register.md) traces a proposed
+5′ cut and cyclic duplex assignment against the ordered strands and author coordinates.
 
 **Unified CLI release:** [PR #33](https://github.com/vecchioni-lab/NASolve/pull/33)
 joins the qualified compact worker, [paired-input authoring](topostitch-paired-inputs.md)

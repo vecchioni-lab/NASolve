@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- Add `nasolve-register-preview` to trace another ordered centre cut and
+  cyclic duplex assignment over an explicit model-bound DNA design ledger.
+  The read-only table and JSON identify the physical 5′ ends, changed bases
+  and phosphate groups, and measure added and removed directed joins.
+
 - Add `nasolve-nick-catcher` for read-only PDB/mmCIF and signed MTZ inspection.
   It ranks occupied nucleotide phosphorus sites, records oxygen and sugar
   samples, locates neighbouring signed peaks and lists unphosphorylated or
