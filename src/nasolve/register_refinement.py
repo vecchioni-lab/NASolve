@@ -1,0 +1,309 @@
+"""Prepare and compare the connected parent and one geometry-checked centre recut."""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+import os
+import re
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+from .campaign_process import CampaignProcessError, run_owned_command
+from .model_assessment import file_sha256
+from .phenix_runtime import installation_from_candidate
+from .register_diffraction_data import observations, read_factors, residuals
+from .register_diffraction_geometry import _force_signature, audit_role
+from .register_recovery import PASS, _check_phil, _member, _policy, _read, _save
+from .register_refinement_policy import build_policies
+
+ROLES = ("source", "recut")
+METHOD = Path(__file__).parent / "data/restraints/register-four-cycle.phil"
+NATIVE_FILES = ("refined_001.pdb", "refined_001.cif", "refined_001_final.geo", "refined_001.mtz",
+                "refined_001_f_model.mtz", "refined_001.log", "refined_001.eff")
+
+
+def _load_repair(construction, recovery, record):
+    from .register_triage import _recovery, _verified_file
+    model = record["artifacts"]["model"]["sha256"]
+    seed = record["artifacts"]["seed_model"]["sha256"]
+    _, bound = _recovery(recovery, [{"seed_sha256s": [seed]}], model)
+    rec = _read(recovery)
+    if (rec.get("construction_sha256") != file_sha256(construction) or bound["status"] != PASS
+            or rec.get("owned_group_stopped") is not True):
+        raise ValueError("A verified written geometry pass on this exact construction is required")
+    root = recovery.parent
+    request = _read(_member(root, "request.json", rec["request_sha256"]))
+    native = _read(_verified_file(root, rec["native_return"]))
+    for key in ["measurements", "written_intake"]:
+        evidence = _read(_verified_file(root, native[key]))
+        if evidence["written_model"] != rec["written_model"]:
+            raise ValueError(f"The written recovery is not the model named in {key}")
+    return _verified_file(root, rec["written_model"]), request
+
+
+def _job(seed, full, omissions, model):
+    sites = seed["target_sequences"]
+    job = {"sites": sites, "joins": [[(c, n - 1), (c, n)] for c, seq in sites.items() for n in range(2, len(seq)+1)],
+           "mapping": seed["sites"], "model": model,
+           "crossovers": [r["target_edge"] for r in seed["written_joins"] if r["crossover"]],
+           "named_order": [{"edge": r["target_edge"], "sign": r["named_order"]} for r in seed["written_joins"]]}
+    job["forces"], _ = _policy(full, job, omissions)
+    del job["mapping"]
+    return job
+
+
+def prepare_pair(construction, recovery, data, *, labels, free_label, test_value, out,
+                 ready_set=None, data_root=None, omit_pairs=()):
+    from .register_recovery_geometry import molecule, measure_bridges
+    construction, recovery, data, out = (Path(v).resolve() for v in (construction, recovery, data, out))
+    if out.exists():
+        raise ValueError("Choose a fresh preparation directory")
+    row = _read(construction)
+    repaired, actual = _load_repair(construction, recovery, row)
+    data_record, _ = observations(data, labels, free_label, test_value, model=repaired)
+    src_hashes = {path: file_sha256(path) for path in [construction, recovery, data, repaired]}
+    out.mkdir(parents=True)
+    pol = build_policies(construction, out=out / "restraints", ready_set=ready_set, data_root=data_root,
+                         omit_pairs=omit_pairs)
+    full = _read(out / "restraints/physical-policy.json")
+    seed_ref = row["artifacts"]["seed_receipt"]
+    seed = _read(_member(construction.parent, seed_ref["path"], seed_ref["sha256"]))
+    source_seed = _read(out / "restraints/parent/seed.json")
+    files = {}
+    jobs = {}
+    for role, model, obj in [("source", out / "restraints" / pol["parent_B40_model"], source_seed),
+                             ("recut", repaired, seed)]:
+        role_dir = out / role
+        role_dir.mkdir()
+        dest = role_dir / ("model" + model.suffix)
+        shutil.copyfile(model, dest)
+        shutil.copyfile(out / "restraints" / (role + ".phil"), role_dir / "forces.phil")
+        job = _job(obj, full, omit_pairs, dest.name)
+        _, _, _, sites = molecule(dest, job["sites"])
+        issues = measure_bridges(sites, job)
+        if issues["phosphate_issues"] or issues["sugar_issues"]:
+            raise ValueError(f"{role} B40 input has invalid sugar or phosphate chemistry")
+        if role == "recut" and Counter(map(_force_signature, job["forces"])) != Counter(map(_force_signature, actual["forces"])):
+            raise ValueError("Drawn refinement forces differ from those used by the geometry repair")
+        _save(role_dir / "job.json", job)
+        jobs[role] = dest.name
+        for name in (dest.name, "forces.phil", "job.json"):
+            files[role + "/" + name] = file_sha256(role_dir / name)
+    shutil.copyfile(METHOD, out / "method.phil")
+    shutil.copyfile(data, out / "observations.mtz")
+    files.update({n: file_sha256(out / n) for n in ["method.phil", "observations.mtz", "restraints/restraints.json"]})
+    if files["observations.mtz"] != data_record["sha256"] or any(file_sha256(p) != v for p, v in src_hashes.items()):
+        raise ValueError("Input changed during preparation")
+    result = {"schema": "nasolve.register-diffraction/1", "status": "PREPARED_FOR_MATCHED_FOUR_CYCLE",
+              "construction_sha256": src_hashes[construction], "recovery_sha256": src_hashes[recovery],
+              "source_model_sha256": pol["source_model_sha256"], "seed_model_sha256": pol["seed_model_sha256"],
+              "repaired_model_sha256": src_hashes[repaired], "roles": jobs,
+              "drawn_pair_count": len(pol["drawn_pairs"]), "retained_pair_count": pol["retained_pairs"],
+              "omitted_pairs": pol["omitted_pairs"], "stacks": len(pol["source_within_duplex_stacks"]),
+              "observations": data_record, "files": files}
+    _save(out / "packet.json", result)
+    return result
+
+
+def _packet(root):
+    packet = _read(root / "packet.json")
+    if (packet["schema"] != "nasolve.register-diffraction/1" or packet["status"] != "PREPARED_FOR_MATCHED_FOUR_CYCLE"
+            or sorted(packet["roles"]) != sorted(ROLES)):
+        raise ValueError("Require a prepared register diffraction pair")
+    for role in ROLES:
+        if packet["roles"][role] not in ("model.pdb", "model.cif"):
+            raise ValueError(f"Unknown {role} model format")
+    required = {"method.phil", "observations.mtz", "restraints/restraints.json"}
+    required.update(f"{role}/{name}" for role in ROLES for name in [packet["roles"][role], "job.json", "forces.phil"])
+    if required != set(packet["files"]):
+        raise ValueError("Incomplete or unexpected prepared packet inventory")
+    for name, digest in packet["files"].items():
+        _member(root, name, digest)
+    if packet["files"]["method.phil"] != file_sha256(METHOD):
+        raise ValueError("The prepared diffraction method differs from the installed receiver")
+    for role in ROLES:
+        phil = (root / role / "forces.phil").read_text()
+        if not phil.startswith("refinement {\n") or not phil.endswith("}\n"):
+            raise ValueError("Unexpected refinement restraint declaration")
+        _check_phil(phil[len("refinement {\n"):-2])
+        if _read(root / role / "job.json")["model"] != packet["roles"][role]:
+            raise ValueError("Role model and prepared file inventory disagree")
+    meta = packet["observations"]
+    actual, _ = observations(root / "observations.mtz", meta["labels"], meta["free_label"], meta["test_value"])
+    if actual != meta or packet["files"]["recut/" + packet["roles"]["recut"]] != packet["repaired_model_sha256"]:
+        raise ValueError("Diffraction or repaired coordinate bindings disagree")
+    return packet
+
+
+def _native_version(installation):
+    exported = installation.environment.get("PHENIX_VERSION")
+    if exported:
+        return exported
+    setup = installation.root / "phenix_env.sh" if installation.root else None
+    if setup and setup.is_file():
+        match = re.search(r"^export PHENIX_VERSION=['\"]?([\w.+-]+)['\"]?\s*$", setup.read_text(), re.M)
+        if match:
+            return match[1]
+    return installation.version
+
+
+def _launch(root, role, phase, installation, packet, timeout):
+    rel = Path(role) / phase
+    cwd = root / rel
+    cwd.mkdir()
+    model = packet["roles"][role]
+    data = "../../observations.mtz"
+    meta = packet["observations"]
+    command = [str(installation.executables["phenix.refine"]), data, "../" + model, "../forces.phil",
+               "../../method.phil", f"xray_data.file_name={data}", "xray_data.labels=" + ",".join(meta["labels"]),
+               f"xray_data.r_free_flags.file_name={data}", "xray_data.r_free_flags.label=" + meta["free_label"],
+               f"xray_data.r_free_flags.test_flag_value={meta['test_value']}",
+               "xray_data.r_free_flags.generate=False", 'main.target="auto"', "ordered_solvent=False",
+               "simulated_annealing=False", "output.prefix=refined"]
+    if phase == "preflight":
+        command.extend(["refinement.dry_run=True", "refinement.modify_start_model.output.file_name=after-start-tidy.pdb"])
+    _save(cwd / "command.json", {"argv_after_dispatcher": command[1:], "native_version": _native_version(installation),
+                                "dispatcher_sha256": file_sha256(installation.executables["phenix.refine"])})
+    code = run_owned_command(command, log_path=cwd / "launcher.log", cwd=cwd, environment=installation.environment,
+        timeout_seconds=timeout, on_process=lambda p: _save(cwd / "process.json", p))
+    if code:
+        raise ValueError(f"{role} {phase} exited {code}; see {rel}/launcher.log")
+    record = {"group_stopped": True, "exit": code}
+    if phase == "preflight":
+        evidence = audit_role(cwd, _read(cwd.parent / "job.json"), preflight=True)
+        _save(cwd / "geometry.json", evidence)
+        names = ["refined_001.geo", "refined_001.eff", "refined_001.log", "after-start-tidy.pdb", "geometry.json"]
+    else:
+        names = NATIVE_FILES
+    record["files"] = {name: file_sha256(cwd / name) for name in names}
+    _save(cwd / "terminal.json", record)
+    return record
+
+
+def run_pair(packet_file, *, out, phenix, timeout=900):
+    if not 1 <= timeout <= 7200:
+        raise ValueError("Each native-stage timeout must be between 1 and 7,200 seconds")
+    packet_file, out = Path(packet_file).resolve(), Path(out).resolve()
+    if packet_file.name != "packet.json" or out.exists():
+        raise ValueError("Run a prepared packet.json in a fresh output directory")
+    packet = _packet(packet_file.parent)
+    installation = installation_from_candidate(Path(phenix), "matched diffraction", os.environ)
+    out.mkdir(parents=True)
+    for name, digest in packet["files"].items():
+        dest = out / name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(_member(packet_file.parent, name, digest), dest)
+    shutil.copyfile(packet_file, out / "packet.json")
+    _packet(out)
+    run = {"schema": "nasolve.register-diffraction-run/1", "status": "UNTESTED", "native_version": _native_version(installation),
+           "packet_sha256": file_sha256(out / "packet.json"), "preflight": {}, "native": {}, "reason": None}
+    _save(out / "run.json", run)
+    try:
+        for phase in ("preflight", "native"):
+            for role in ROLES:
+                run[phase][role] = _launch(out, role, phase, installation, packet, timeout)
+                _save(out / "run.json", run)
+        run["status"] = "BOTH_NATIVE_WRITERS_CLOSED"
+    except (OSError, ValueError, KeyError, TypeError, RuntimeError, CampaignProcessError,
+            subprocess.TimeoutExpired, KeyboardInterrupt) as exc:
+        run["reason"] = str(exc) or "Interrupted"
+        _save(out / "run.json", run)
+        raise
+    _save(out / "run.json", run)
+    return inspect_pair(out, out / "readback")
+
+
+def inspect_pair(run_root, out):
+    root, out = Path(run_root).resolve(), Path(out).resolve()
+    if out.exists() or out.is_symlink():
+        raise ValueError("Choose a new readback directory")
+    run = _read(root / "run.json")
+    if (run["schema"] != "nasolve.register-diffraction-run/1" or run["status"] != "BOTH_NATIVE_WRITERS_CLOSED"
+            or run["packet_sha256"] != file_sha256(root / "packet.json")):
+        raise ValueError("Both written four-cycle endpoints must be closed before comparison")
+    packet = _packet(root)
+    for phase in ("preflight", "native"):
+        for role in ROLES:
+            stage = root / role / phase
+            terminal = _read(stage / "terminal.json")
+            if terminal != run[phase][role] or not terminal["group_stopped"] or terminal["exit"] != 0:
+                raise ValueError(f"Unclosed native {role} {phase}")
+            if phase == "native" and set(terminal["files"]) != set(NATIVE_FILES):
+                raise ValueError("Incomplete native writer inventory")
+            for name, digest in terminal["files"].items():
+                _member(stage, name, digest)
+    meta = packet["observations"]
+    _, original = observations(root / "observations.mtz", meta["labels"], meta["free_label"], meta["test_value"])
+    result = {"schema": "nasolve.register-diffraction-comparison/1", "status": "MATCHED_WRITERS_FOR_REVIEW",
+              "run_sha256": file_sha256(root / "run.json"), "native_version": run["native_version"], "roles": {}}
+    selected = {}
+    out.mkdir(parents=True)
+    for role in ROLES:
+        folder = root / role / "native"
+        geom = audit_role(folder, _read(root / role / "job.json"), preflight=False)
+        fit, selected[role] = read_factors(folder, original, meta["test_value"])
+        _save(out / (role + "-geometry.json"), geom)
+        result["roles"][role] = {"diffraction": fit, "geometry": {"file": role + "-geometry.json",
+            "sha256": file_sha256(out / (role + "-geometry.json"))},
+            "writer": {"path": f"{role}/native/refined_001.pdb",
+                       "sha256": run["native"][role]["files"]["refined_001.pdb"]}}
+    common = sorted(selected["source"].keys() & selected["recut"].keys())
+    result["common_native_membership"] = {"working": sum(original[h][2] != meta["test_value"] for h in common),
+        "test": sum(original[h][2] == meta["test_value"] for h in common),
+        "indices": common, "own_processed_F": {r: residuals(selected[r], common, meta["test_value"]) for r in ROLES},
+        "identical_native_F_and_SIGF": all((selected["source"][h][0], selected["source"][h][3]) ==
+                                           (selected["recut"][h][0], selected["recut"][h][3]) for h in common)}
+    _save(out / "comparison.json", result)
+    return result
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="action", required=True)
+    restraints = sub.add_parser("restraints", help="Compile ordered drawn pairs and shared duplex stacks")
+    pair = sub.add_parser("prepare", help="Prepare matched B40 parent and geometry-checked recut inputs")
+    for p in (restraints, pair):
+        p.add_argument("construction", type=Path)
+        p.add_argument("--phenix-ready-set", type=Path, help="Locate the installed canonical CCD dictionaries")
+        p.add_argument("--data-root", type=Path, help="NASolve data directory containing ligands/CODE.cif")
+        p.add_argument("--omit-pair", nargs=2, action="append", default=[], metavar=("DRAWING_SITE", "PARTNER"))
+        p.add_argument("--out", required=True, type=Path)
+    pair.add_argument("recovery", type=Path)
+    pair.add_argument("--observations", required=True, type=Path)
+    pair.add_argument("--intensities", nargs=2, required=True, metavar=("I", "SIGI"))
+    pair.add_argument("--free-label", required=True)
+    pair.add_argument("--test-flag-value", required=True, type=int)
+    run = sub.add_parser("run", help="Run both native preflights then two matched four-cycle refinements")
+    run.add_argument("packet", type=Path)
+    run.add_argument("--phenix", required=True, type=Path, help="Installed Phenix root, setup script or program")
+    run.add_argument("--timeout", type=int, default=900, help="Seconds per native stage")
+    run.add_argument("--out", required=True, type=Path)
+    read = sub.add_parser("inspect", help="Recheck closed native writers and signed observations")
+    read.add_argument("run", type=Path)
+    read.add_argument("--out", required=True, type=Path)
+    args = parser.parse_args(argv)
+    try:
+        if args.action in ("restraints", "prepare"):
+            options = {"out": args.out, "omit_pairs": args.omit_pair, "data_root": args.data_root,
+                       "ready_set": args.phenix_ready_set}
+            if args.action == "restraints":
+                build_policies(args.construction, **options)
+            else:
+                prepare_pair(args.construction, args.recovery, args.observations, labels=args.intensities,
+                             free_label=args.free_label, test_value=args.test_flag_value, **options)
+        elif args.action == "run":
+            run_pair(args.packet, out=args.out, phenix=args.phenix, timeout=args.timeout)
+        else:
+            inspect_pair(args.run, args.out)
+    except (ValueError, OSError, RuntimeError, KeyError, TypeError, ImportError,
+            CampaignProcessError, subprocess.TimeoutExpired, KeyboardInterrupt) as exc:
+        print(f"Register refinement: {exc}", file=sys.stderr)
+        return 2
+    print(args.out.resolve())
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

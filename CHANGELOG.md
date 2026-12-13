@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- Add `nasolve-register-refine` to generate the drawn DNA force policy in both
+  strand numberings and compare a written centre recut with its connected
+  parent through four native cycles on original merged intensities and flags.
+
 - Add `nasolve-register-doctor` to check a placed DNA triangle against its
   NAPrep drawing or NASolve layout and ordered strands. Nick/register
   packets now carry a reversible trial decision and an offline viewer
