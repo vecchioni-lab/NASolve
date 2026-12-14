@@ -4,10 +4,11 @@ Updated **14 December 2026**. The [audited roadmap](topostitch-roadmap.md)
 is the decision queue. Linden coordinates the Willow/Pine work. Rowan
 checks the native receiver and Hazel checks written chemistry independently.
 
-**Current checkpoint.** [W560–562](topostitch-roadmap.md) connect
+**Current checkpoint.** [W560–564](topostitch-roadmap.md) connect
 [rank review](pre-mr-models.md) to a [three-way view and explicit seed](fixed-track-register.md#use-a-reviewed-comparison).
-Installed source `c1c5d25e` reopened relocated inputs, protected sites and
-four saved end models. The last full suite covered
+Installed source `0bc979e7` groups two strand crossings per junction
+when the topology supports it. The checked reader reopened all three
+9N G19 seeds after relocation. The last full suite covered
 `cf9373a28bdbed59b3f336021f90c9b819249a5f` (16,205 tests, 342 subtests,
 18 skipped). This follow-up uses focused validation. Read the scope
 under `NASolve:branch-artifacts/willow/2026-12-14-cyclic-review-001/`.
@@ -22,7 +23,9 @@ Keep experimental files and reports local.
   it in Coot. The [matched end trial](drawing-to-coot.md#check-the-ends-before-deposition)
   left all three edges incomplete. The separate Coot reconstruction
   and tighter A/F restraints put all five A/F distances in range while
-  two A1 valence angles exceeded five dictionary widths.
+  two A1 valence angles exceeded five dictionary widths. Releasing A1
+  with the A2 linkage cleared those angles but shifted A2 P by 2.00 Å
+  and created two modeled hydrogen clashes. Check local density.
   Keep the [bounded repair](topostitch.md#rebuild-an-oblique-sticky-end-with-both-bases-anti-queued) open.
   Check G18 under both angle references. Approval, deposition packaging
   and external validation are pending.

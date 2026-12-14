@@ -52,6 +52,10 @@ can build a specific alternative. [W561](drawing-to-coot.md#keep-a-tentative-pla
 shows how much of a bent placement survives comparison with a reviewed
 model. [W562](drawing-to-coot.md#check-the-ends-before-deposition) shows
 why the measured sugar angles still matter after fitting the paired ends.
+[W563](fixed-track-register.md#compare-all-three-assignments) pairs the
+two strand crossings at each junction and reopens the written links.
+[W564](drawing-to-coot.md#distinguish-the-hand-edit-from-the-half-turn)
+shows a 2.00 Å phosphate shift despite a nearly unchanged O3′–P length.
 
 **Two known-reference checks explain why the register needs independent evidence.**
 

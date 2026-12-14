@@ -449,6 +449,16 @@ C1′–N1–C2 angles are about 111.8° and 126.5°, roughly −5.7 and +5.2
 dictionary widths. Only A/F has all intended distances in range.
 B/C has zero of five and D/E one of four. Retain 004 for inspection.
 
+Two geometry-only trials started independently from the tighter fit.
+Moving A1 alone reduced both extreme angles to about three dictionary
+widths, leaving C2′–C1′–N1 at +4.08. Allowing A2 P, OP1, OP2, O5′ and
+C5′ to move with A1 cleared all native bond and angle deviations above
+four widths. All five A/F distances stayed in range, but A2 P moved
+2.00 Å and two new modeled hydrogen clashes appeared. Both trials
+reached the iteration limit. Keep the A1/F2 pairing as a local repair
+hypothesis. Check both phosphate and sugar positions against the same
+density before accepting a change.
+
 Use the atom records and final restraints from the **same** return.
 The backbone check above and this local measurement answer different
 questions. A successful measurement still requires reading the rows.

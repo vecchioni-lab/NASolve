@@ -4,7 +4,7 @@
   "updated": "2026-12-14",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
-  "audited_code_commit": "c1c5d25e86433e5e4e90dbc96541c988130dd708",
+  "audited_code_commit": "0bc979e71cd2b729ab0260481cd77b734f2cb88c",
   "runtime_authority": false,
   "finish_lines": {
     "explicit_stitch": "One explicitly chosen canonical connection can be placed, locally qualified, compared against a matched refinement control and inspected as an immutable unselected child (S01, S03-S07). Final altered-arm end-to-end demonstration: pass the frozen geotest panel (B09), including X11_18 in P4_3 and X11_22, after the general geometry/refinement gates.",
@@ -220,7 +220,8 @@
         "W489: Six selectable physical ends per W488 case, native transparent figures and actual full-neighbour rotatable views; no inference of solved routing.",
         "W490: Independently verified nonduplicate measured/drawing stem-wing cuts, donor image and target-register gaps; no new search or chemical acceptance.",
         "W491: Existing self-image/matching/orbit owners exercised on4end cases; complete label coverage is not physical scheme acceptance.",
-        "W560 reports complete external tip images or the reason a partner cannot be measured on the proposed track."
+        "W560 reports complete external tip images or the reason a partner cannot be measured on the proposed track.",
+        "W563 locates both physical endpoints of each strand crossing and preserves separate tests for junction movement and end contacts."
       ],
       "acceptance": [
         "A selected edge has verified physical image identity, sequence/register/orientation and capacity; wrong, ambiguous, self-orbit and impossible cases stay distinct.",
@@ -248,14 +249,15 @@
         "E_LITERAL_TARGET_X_SEARCH",
         "E_TARGET_END_NETWORK",
         "E_PAIRED_PREPARATION_REPLAY",
-        "E_FIXED_SLOTS_CYCLIC_REPLAY"
+        "E_FIXED_SLOTS_CYCLIC_REPLAY",
+        "E_CHECKED_SEED_JUNCTIONS"
       ],
       "last_audit": {
         "date": "2026-12-14",
-        "code_commit": "c1c5d25e86433e5e4e90dbc96541c988130dd708",
-        "human_update": 560,
+        "code_commit": "0bc979e71cd2b729ab0260481cd77b734f2cb88c",
+        "human_update": 563,
         "reviewer": "Linden with Rowan and Hazel evidence",
-        "scope": "W560 reports complete external tip images or the reason a partner cannot be measured on the proposed track."
+        "scope": "W563 locates both physical endpoints of each strand crossing and preserves separate tests for junction movement and end contacts."
       }
     },
     {
@@ -905,7 +907,8 @@
         "W534/535 transfer the installed paired constructor to another 899 interface and retain the one-cycle refusal. The complete native audit identifies held glycosidic residuals missed by the narrower link/clash receiving screen.",
         "W557 checked 2,870 bonds and 4,417 angles in each continuation. A fitted plane missed the wrong-facing base edge.",
         "W559 found that A1 and F2 already have anti torsions. Turning F2 alone puts heavy atoms about 1.1 Å apart.",
-        "W562 distinguishes the recovered A/F edge from the two outlying A1 valence angles."
+        "W562 distinguishes the recovered A/F edge from the two outlying A1 valence angles.",
+        "W564 keeps A1/F2 for local smoothing and holds the unconverged A1 and A1/A2 coordinates."
       ],
       "acceptance": [
         "Audit and, where qualified, relax all affected backbone/sugar geometry, chirality, stacking, planes and periodic clashes; retain unchanged/protected regions and intended contacts.",
@@ -913,7 +916,7 @@
         "For advertised explicit sticky-end enforcement modes, qualify exact-image contact geometry and native/additive coverage; independently validate any plane-only mismatch recipe without inventing canonical H-bonds, stacking or covalent closure.",
         "Follow the S04 refinement_handoff_plan: temporary strained pairing/backbone geometry can be a usable construction result. Check technical entry and preserve the imposed bend with explicit anchors, then assess geometry and diffraction after a bounded existing NASolve/Phenix recovery. No guaranteed rescue, silent scientific promotion or weakening of hard source/chemistry guards."
       ],
-      "next_action": "Check a bounded A1 release against frozen neighbours and an unchanged control. Test the [coupled anti sugar and base proposal](topostitch.md#rebuild-an-oblique-sticky-end-with-both-bases-anti-queued) against the unchanged interface. Check G18 under both angle standards. Reuse C131 movable/boundary/fixed membership and native-coverage owners to add complete covalent residual admission before recovery; the complete gate is not implemented; preserve the distinction between native targets and independent population ranges. Do not repeat W535 or enlarge its cap silently. A new scope must justify attachment/base mobility and include full neighbour, pair and stack context while protecting the first interface. For 3T18 use coupled intact sugar/base frames with full packing and planes in the objective.",
+      "next_action": "Check the original and proposed phosphate and sugar positions against the same density before adopting any A1/A2 adjustment. Test the [coupled anti sugar and base proposal](topostitch.md#rebuild-an-oblique-sticky-end-with-both-bases-anti-queued) against the unchanged interface. Check G18 under both angle standards. Reuse C131 movable/boundary/fixed membership and native-coverage owners to add complete covalent residual admission before recovery; the complete gate is not implemented; preserve the distinction between native targets and independent population ranges. Do not repeat W535 or enlarge its cap silently. A new scope must justify attachment/base mobility and include full neighbour, pair and stack context while protecting the first interface. For 3T18 use coupled intact sugar/base frames with full packing and planes in the objective.",
       "evidence": [
         "E_NATIVE_8D93",
         "E_TIGHTER_NATIVE",
@@ -1126,14 +1129,15 @@
         "E_899_SECOND_RECOVERY",
         "E_899_STICKY_END_CHECK",
         "E_899_ANTI_EDGE",
-        "E_899_HAND_VALENCE"
+        "E_899_HAND_VALENCE",
+        "E_899_A1_LINKER_LIMIT"
       ],
       "last_audit": {
         "date": "2026-12-14",
-        "code_commit": "c1c5d25e86433e5e4e90dbc96541c988130dd708",
-        "human_update": 562,
+        "code_commit": "0bc979e71cd2b729ab0260481cd77b734f2cb88c",
+        "human_update": 564,
         "reviewer": "Linden with Rowan and Hazel evidence",
-        "scope": "W562 distinguishes the recovered A/F edge from the two outlying A1 valence angles."
+        "scope": "W564 keeps A1/F2 for local smoothing and holds the unconverged A1 and A1/A2 coordinates."
       }
     },
     {
@@ -1919,7 +1923,8 @@
         "W314 qualifies all57 derivatives of the actual19-atom D7/C8 mask with both registered groups. Worst errors7.800e-5/7.447e-7 pass; selected raw/corrected gradient difference22.09996 at D7 C1-prime shows plane correction is necessary.236 full calls, source/packing restored;20 cold checks. No motion.",
         "W315 completes one19-atom coupled-sugar trial: bond1.60677 Angstrom, max motion0.46310 Angstrom, six hands/fixed bases/other seam preserved.50-iteration cap, no convergence; epsilon circular error improves0.03049 degrees, failing predeclared35-degree progress. Five directed contacts newly positive; no scientific acceptance.25 cold science checks plus manifest repair, three-model/eight-control ChimeraX check.",
         "W558 checked seven saved bond tables. The 332 cut left only 158 of 159 intended bonds, even though the inspection command completed normally.",
-        "W560 finds a 1.613 Å O3′–P despite a 4.262 Å carbon attachment in a shifted G19 seed."
+        "W560 finds a 1.613 Å O3′–P despite a 4.262 Å carbon attachment in a shifted G19 seed.",
+        "W563 reopens the written seed, distinguishes the two crossings per junction and checks the whole end across the same crystal mate."
       ],
       "acceptance": [
         "Keep true termini/nicks distinct from ASU seams; preserve continuation phosphates and forbid automatic terminal OP3 chemistry caused only by serialization.",
@@ -1964,14 +1969,15 @@
         "E_D7_C8_COUPLED_DERIVATIVES",
         "E_D7_C8_COUPLED_MOVEMENT",
         "E_PHYSICAL_LAYOUT_REPLAY",
-        "E_FIXED_SLOTS_CYCLIC_REPLAY"
+        "E_FIXED_SLOTS_CYCLIC_REPLAY",
+        "E_CHECKED_SEED_JUNCTIONS"
       ],
       "last_audit": {
         "date": "2026-12-14",
-        "code_commit": "c1c5d25e86433e5e4e90dbc96541c988130dd708",
-        "human_update": 560,
+        "code_commit": "0bc979e71cd2b729ab0260481cd77b734f2cb88c",
+        "human_update": 563,
         "reviewer": "Linden with Rowan and Hazel evidence",
-        "scope": "W560 finds a 1.613 Å O3′–P despite a 4.262 Å carbon attachment in a shifted G19 seed."
+        "scope": "W563 reopens the written seed, distinguishes the two crossings per junction and checks the whole end across the same crystal mate."
       }
     },
     {
@@ -19235,7 +19241,7 @@
       "human_update": 562,
       "code_commit": "c1c5d25e86433e5e4e90dbc96541c988130dd708",
       "reference": "docs/drawing-to-coot.md#distinguish-the-hand-edit-from-the-half-turn",
-      "result": "All four refined returns retained 119 directed links. The independent Coot edit and tighter A/F restraints gave 5 of 5 intended distances. The half-turn control left the edge directions reversed. A paired-template guide also disturbed the inward pair.",
+      "result": "All four refined returns retained 119 directed links. The Coot edit reached 4 of 5 distances in range with standard weights and 5 of 5 after tightening A/F. The half-turn control left the edge directions reversed. A paired-template guide also disturbed the inward pair.",
       "limitation": "Two A1 sugar–base angles exceed five dictionary widths on the tighter return. B/C and D/E remain open. The four-model reader used no maps or score to choose a model. Keep 004 and the failed controls. No automatic sticky-end reconstruction or deposition decision.",
       "artifacts": [
         {
@@ -19279,6 +19285,112 @@
           "path": "branch-artifacts/Alder/2026-12-14_899-hand-geometry-001/manifest.json",
           "sha256": "40b4d4b7a8d1531ac065f11616df61c0fc724bd454c6cac20592b010c97bf39b",
           "bytes": 4735
+        }
+      ]
+    },
+    "E_CHECKED_SEED_JUNCTIONS": {
+      "kind": "Installed strand viewer and read-only seed inspection",
+      "date": "2026-12-14",
+      "human_update": 563,
+      "code_commit": "0bc979e71cd2b729ab0260481cd77b734f2cb88c",
+      "reference": "docs/drawing-to-coot.md#compare-the-three-assignments-before-a-recut",
+      "result": "In 899-8N model 004, each proposed turn moves two of the three junctions. Both strand crossings stay at D–F for 120° and B–D for 240°. The browser replay checked 264 endpoint selections across eight views at two widths. All three 9N G19 assignments reopened on a relocated copy. The reader matched the independent junction and crystal measurements and refused the wrong sibling, a protected choice and modified evidence.",
+      "limitation": "Grouping requires opposite crossings on each of the three arm pairs. The JSON counts refer to directed links. A successful inspection grants no chemical acceptance. Both shifted G19 seeds have severely distorted attachments and all three assignments have open crystal contacts.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-14-cyclic-review-001/build-006/wheel.json",
+          "sha256": "3e249a25f4db19f530918b25127033828d81248b1658c66752e743966c7f506c",
+          "bytes": 265
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-14-cyclic-review-001/installed-final.json",
+          "sha256": "fd2f8e640ff88e1461ffc2a7cc0b7521581f46bf1b62801ac8c6ca29a0c04a1b",
+          "bytes": 2616
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-14-cyclic-review-001/exercise-005/proof.json",
+          "sha256": "e171af611a33aa174e9f84fcbf266b59e97a320670e341f34b9e09b97ffc9a71",
+          "bytes": 2783
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-14-cyclic-review-001/installed-view-check-005/readback.json",
+          "sha256": "3f77ba1f798d86654b7722542384446c98ed77215982d53e1e8e3942a4ff0a72",
+          "bytes": 75595
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-14-cyclic-review-001/reopen-005/proof.json",
+          "sha256": "2a19eb19d39e8e834967835c59ce173330f6ab2117f7f4ee2a1904e9aa233222",
+          "bytes": 8182
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-14-cyclic-review-001/check-finder-001/finder.json",
+          "sha256": "c5ae54b94a7f333a1facf72b8e249b673b58a171e4d1490f4a1ac9a92fe6b100",
+          "bytes": 4813
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-14-cyclic-review-001/check-hub-002/browser.json",
+          "sha256": "154acd3057245e956475ab1ed437a4ddd3e223db05d9563a368ed4392cf1f3b1",
+          "bytes": 2783
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-14-cyclic-review-001/distribution.json",
+          "sha256": "3971152317e602a62d450d58937fdac3379bd6a36fa74237c4944af13abf3646",
+          "bytes": 2146
+        }
+      ]
+    },
+    "E_899_A1_LINKER_LIMIT": {
+      "kind": "Two matched geometry-only tests from the same tightly restrained Coot edit",
+      "date": "2026-12-14",
+      "human_update": 564,
+      "code_commit": "0bc979e71cd2b729ab0260481cd77b734f2cb88c",
+      "reference": "docs/drawing-to-coot.md#distinguish-the-hand-edit-from-the-half-turn",
+      "result": "Moving A1 alone reduced its two extreme angles but left one above four dictionary widths. Allowing five more atoms on the A2 linkage cleared all native bond and angle deviations above four widths, preserving the five A/F distances and 119 links. A2 P moved 1.998 Å and two new modeled hydrogen clashes appeared.",
+      "limitation": "Both minimizations hit the iteration cap. No new diffraction evidence supports the shifted phosphate. Keep the pairing hypothesis and treat the strain locally. Preserve 004 as the inspection reference.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-14_899-tight-A1-local-001/manifest.json",
+          "sha256": "67c4591d63df802e7b8c89bbb2d5e36eac93d23af50a46b9cf14f04539316024",
+          "bytes": 16289
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-14_899-tight-A1-local-001/README.md",
+          "sha256": "35465c0231872e6ae1ca50db42f2e3b19165b82c4df9649f0b9d7dc5623e2c33",
+          "bytes": 6627
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-14_899-tight-A1-local-001/disposition.json",
+          "sha256": "82673014b7b06b91bd76a2782f23778fc7f05370e44a8ab2786f4be58262c4b8",
+          "bytes": 26286
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-14_899-tight-A1A2-junction-001/manifest.json",
+          "sha256": "d3d4dddc862b4a8a575110bd23fdd0a243c23c90976b3efe449464677473fa9e",
+          "bytes": 19138
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-14_899-tight-A1A2-junction-001/README.md",
+          "sha256": "20cac5e4cfbeff48b06b2c857abc4ec53e33e2d2cb953d0fc08406f25ef72098",
+          "bytes": 5595
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-14_899-tight-A1A2-junction-001/disposition.json",
+          "sha256": "fb8d601fe093649f58c1eb50fa826ff2f4a0b1b5a4f545000c3b206d321425f7",
+          "bytes": 26358
         }
       ]
     }
@@ -19777,7 +19889,8 @@
         "automatic_seed": false,
         "automatic_adoption": false,
         "unequal_rail_recovery": false,
-        "next": "Qualify the carbon attachments and local chemical recovery on the changed bridges. Require a one-to-one physical mapping before allowing any unequal-rail transfer."
+        "next": "Qualify the carbon attachments and local chemical recovery on the changed bridges. Require a one-to-one physical mapping before allowing any unequal-rail transfer.",
+        "checked_seed_reader": "E_CHECKED_SEED_JUNCTIONS"
       }
     },
     {
@@ -19905,8 +20018,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 562,
-    "next": 563,
+    "current": 564,
+    "next": 565,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -23088,6 +23201,18 @@
         "title": "Check the sugar attachments after the correct end contacts return",
         "state": "RECORDED",
         "code_commit": "c1c5d25e86433e5e4e90dbc96541c988130dd708"
+      },
+      {
+        "number": 563,
+        "title": "Trace both strand crossings at each junction and reopen a checked seed",
+        "state": "RECORDED",
+        "code_commit": "0bc979e71cd2b729ab0260481cd77b734f2cb88c"
+      },
+      {
+        "number": 564,
+        "title": "Separate the A1 base-angle repair from motion of the adjoining phosphate",
+        "state": "RECORDED",
+        "code_commit": "0bc979e71cd2b729ab0260481cd77b734f2cb88c"
       }
     ]
   },
@@ -23680,7 +23805,8 @@
       "evidence": [
         "E_899_STICKY_END_CHECK",
         "E_899_ANTI_EDGE",
-        "E_899_HAND_VALENCE"
+        "E_899_HAND_VALENCE",
+        "E_899_A1_LINKER_LIMIT"
       ],
       "depends_on": [
         "Assigned antiparallel interface and proper mate",
@@ -23694,7 +23820,9 @@
         "refined_half_turn",
         "manual_edit_standard",
         "manual_edit_tight_AF",
-        "paired_template_hold"
+        "paired_template_hold",
+        "tight_A1_geometry_only",
+        "tight_A1_A2_linker_geometry_only"
       ],
       "proposed_motion": "Move the terminal sugar and base together within a bounded window. Keep both bases anti. Preserve linear order, phosphate identity, nicks, handedness and inward anchors.",
       "acceptance": [
