@@ -234,6 +234,8 @@ gives three distinct cuts, equivalent only if one ignores the centre
 opening. The P1 controls differ. 7U3O has three 21-site arms and retains
 its terminal phosphate as the cut moves. 9ZYW has 20, 21 and 22. Each
 shifted reading lacks four sites and stops before writing a model.
+The [public P1 walkthrough](p1-register-walkthrough.md) reproduces these
+cases using author numbering and the deposited map coefficients.
 
 ## Decide whether a phosphate marks a cut
 

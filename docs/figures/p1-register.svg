@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 395" width="1040" height="395" role="img" aria-labelledby="title desc">
+  <title id="title">Which connection would change at M115?</title>
+  <desc id="desc">In the deposited 7U3O assignment M114 joins the P on M115. A 120 degree reassignment would open this link and close M121 to M101. Both starts retain a phosphate. The unequal 9ZYW arms cannot use that simple reassignment.</desc>
+  <defs>
+    <g id="pair">
+      <circle r="14" fill="#ffdd72" stroke="#825c00" stroke-width="1.5"/>
+      <text y="5" text-anchor="middle" font-size="15" font-weight="700" fill="#483100">P</text>
+    </g>
+    <g id="rails" fill="none" stroke="#49677b" stroke-width="3.5">
+      <path d="M360 0H389 M646 0H669"/>
+    </g>
+    <g id="sites">
+      <rect x="240" y="-18" width="70" height="36" rx="6" fill="#d3e4ef"/>
+      <rect x="389" y="-18" width="70" height="36" rx="6" fill="#0c635e"/>
+      <rect x="528" y="-18" width="67" height="36" rx="6" fill="#d3e4ef"/>
+      <rect x="669" y="-18" width="70" height="36" rx="6" fill="#d3e4ef"/>
+      <g text-anchor="middle" font-size="17" font-weight="600">
+        <text x="275" y="6">M114</text><text x="424" y="6" fill="#fff">M115</text>
+        <text x="561" y="6">M121</text><text x="704" y="6">M101</text>
+      </g>
+      <text x="493" y="4" font-size="24" text-anchor="middle">···</text>
+      <use href="#pair" x="347"/><use href="#pair" x="632"/>
+    </g>
+  </defs>
+  <rect width="1040" height="395" fill="#fafbf9" rx="16"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#152f43">
+    <text x="32" y="38" font-size="16" fill="#0c635e" font-weight="700" letter-spacing="2">7U3O  /  CENTRE STRAND M</text>
+    <text x="32" y="78" font-size="30" font-weight="700">The cut moves. Both phosphorus atoms stay.</text>
+    <g font-size="18" font-weight="bold">
+      <text x="32" y="139">0° · Deposited</text>
+      <text x="32" y="220">120° · Proposed</text>
+    </g>
+    <g transform="translate(0 133)">
+      <use href="#rails"/><path d="M310 0H333" stroke="#49677b" stroke-width="3.5"/>
+      <use href="#sites"/>
+      <path d="M604 -11l-4 22 M612 -11l-4 22" stroke="#ad421e" stroke-width="3"/>
+      <text x="763" y="5" font-size="19" font-weight="bold">5′ end at M101</text>
+    </g>
+    <g transform="translate(0 214)">
+      <use href="#rails"/><use href="#sites"/>
+      <path d="M319 -11l-4 22 M327 -11l-4 22" stroke="#ad421e" stroke-width="3"/>
+      <path d="M595 0H618" stroke="#0c635e" stroke-width="4" stroke-dasharray="5 3"/>
+      <text x="763" y="5" font-size="19" font-weight="bold">5′ end at M115</text>
+    </g>
+    <text x="32" y="270" font-size="17">Read 5′ to 3′. Slashes indicate the break. Dots omit M116–120. The new M121–M101 link needs rebuilding.</text>
+    <rect x="24" y="297" width="992" height="78" rx="10" fill="#e3f0ec"/>
+    <text x="44" y="327" font-size="18" font-weight="bold" fill="#0c635e">9ZYW  /  Unequal arms</text>
+    <text x="44" y="354" font-size="17">With 20, 21 and 22 sites along the three axes, either cyclic swap leaves four positions without a slot.</text>
+  </g>
+</svg>

@@ -163,7 +163,7 @@
       "mode": "preparation",
       "availability": "Willow development branch",
       "argv": ["nasolve-nick-register", "MODEL.cif", "MAP.mtz", "SLOTS.json", "--amplitude", "FOFCWT", "--phase", "PHFOFCWT", "--hypothesis", "1", "ORDER.fa", "--out", "NICK_PACKET"],
-      "result": "Compares physical phosphates, directed joins and terminal chemistry across fixed duplex assignments. Optional --p-sampling fourier uses direct phosphorus ranks in the packet and offline viewer.",
+      "result": "Compare strand assignments and inspect occupied P atoms in signed density order, including sites above the contour. Optional --p-sampling fourier uses direct phosphorus ranks in the packet and offline viewer.",
       "guide": "docs/nick-register.md"
     },
     "fixed_track_register_seed": {

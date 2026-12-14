@@ -6,6 +6,10 @@ each drawing address on a named physical residue, then follows every proposed
 strand from 5′ to 3′. It reports which bases, joins and phosphate groups would
 change. The input coordinates supply the distances.
 
+To try this with downloaded files, [follow the 7U3O and 9ZYW
+walkthrough](p1-register-walkthrough.md). It supplies both example
+ledgers and a case where the proposed sites do not exist.
+
 ```bash
 nasolve-register-preview triangle.cif slots.json order.fa --rod-shift 0 --centre-start 10
 ```

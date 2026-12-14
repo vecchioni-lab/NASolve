@@ -22,9 +22,12 @@ retains the recorded protections. [Unequal rail lengths and physical
 rotations](campaign-model-roadmap.md#rotate-the-strand-assignment-on-fixed-sites)
 have separate requirements.
 
-The [report-style walkthrough series](campaign-model-roadmap.md#report-style-cli-walkthroughs-queued)
-is planned for new and returning CLI users; its first deposited example remains
-to be qualified. The [documentation stability gate](collaboration.md#documentation-and-walkthrough-stability)
+**Try a public case.** [Follow a phosphorus through three strand
+assignments](p1-register-walkthrough.md). Reopen a 7U3O seed after moving
+it and see why the unequal 9ZYW arms refuse the same operation. This starts
+from deposited coordinates and map coefficients. The [full placement and
+refinement walkthrough](campaign-model-roadmap.md#report-style-cli-walkthroughs-queued)
+remains open. The [documentation stability gate](collaboration.md#documentation-and-walkthrough-stability)
 requires the README/GitHub entry points, guides and affected walkthrough reports
 to be updated and tested together before a feature reaches main.
 

@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- Reproduce [strand and phosphate inspection on 7U3O and 9ZYW](docs/p1-register-walkthrough.md)
+  with public coordinates and map coefficients. The example includes
+  a checked refusal on unequal arms and reopening after relocation.
+
 - Find the [lowest signed density at a phosphorus](docs/nick-register.md)
   in the register viewer even if no sites cross the contour. Follow an
   atom by rank and compare it with the nearby grid minimum. The scan

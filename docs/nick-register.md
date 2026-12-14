@@ -5,6 +5,9 @@ a seven-strand DNA triangle and you want to know which strand puts a 5′ end
 at a particular phosphate. Each proposal uses the same crystal frame, map
 and physical sugar sites.
 
+[Try both public examples](p1-register-walkthrough.md) to see an internal
+P become a terminal P and inspect the lowest reading on a quiet map.
+
 ```bash
 nasolve-nick-register triangle.cif signed.mtz slots.json \
   --amplitude FOFCWT --phase PHFOFCWT \

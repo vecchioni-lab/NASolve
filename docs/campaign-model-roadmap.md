@@ -288,9 +288,12 @@ before preparing figures, so planned capabilities do not become reported results
 **Requested by Simon, 11 December 2026, after the unified release push.** Build
 a small teaching series beyond the README, using the evening report's laboratory
 explanations, pasteable commands, annotated outputs and linked 3D/density views.
-Start with one manageable deposited structure and its matching experimental
-dataset. This is queued documentation and qualification work; no new solve or
-tutorial run has started.
+The [P1 register exercise](p1-register-walkthrough.md) starts with two
+public coordinate models and deposited coefficients. It covers the
+installed strand, map and interface readers, a new seed, relocation and
+a refusal. Keep the separate end-to-end walkthrough open. It needs one
+manageable experimental dataset with an independently supplied search
+model and a supported path through refinement.
 
 **First-case candidates: 3T16 or 7R96.** Review existing evidence before choosing.
 The registered 3T16 measured-donor experiment currently ends at partial placement;

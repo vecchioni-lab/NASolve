@@ -235,15 +235,20 @@ function draw(){
   if(selected>=0){
     const p=projected[selected],label=c.sites[selected].author;
     const reading=c.sites[selected].readings.find(r=>r.rank===selectedRank);
-    if(reading){
-      const atom=point(reading.xyz);
-      line(p,atom,"#ffe177",2);circle(atom,4,"#172f38");circle(atom,3,"#ffe177");
-    }
+    const atom=reading?point(reading.xyz):p;
     circle(p,7,"#f6e19c",false);
-    ctx.font="12px sans-serif";ctx.textAlign="left";
-    const x=Math.max(5,Math.min(w-ctx.measureText(label).width-14,p.x+9)),y=Math.max(20,Math.min(h-6,p.y-8));
-    ctx.fillStyle="#18282e";ctx.fillRect(x-3,y-14,ctx.measureText(label).width+8,18);
-    ctx.fillStyle="#fff0b7";ctx.fillText(label,x,y);
+    if(reading){
+      line(p,atom,"#ffe177",2);
+      circle(atom,5,"#172f38");circle(atom,4,"#ffe177");
+    }
+    // Keep the label clear of both projected sites as the view rotates.
+    ctx.font="bold 13px sans-serif";ctx.textAlign="left";
+    const tw=ctx.measureText(label).width;
+    const right=Math.max(p.x,atom.x)+14, left=Math.min(p.x,atom.x)-tw-14;
+    const x=Math.max(6,Math.min(w-tw-6,right+tw+6<=w?right:left));
+    const y=Math.max(20,Math.min(h-6,atom.y+4));
+    ctx.fillStyle="#ffe177";ctx.fillRect(x-5,y-15,tw+10,20);
+    ctx.fillStyle="#172f38";ctx.fillText(label,x,y);
   }
 }
 function reset(){yaw=-.28;pitch=-.24;zoom=1;draw()}
