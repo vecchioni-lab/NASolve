@@ -157,6 +157,17 @@ def test_drawing_rank_handoff_keeps_the_prepared_inputs_and_review_outcomes_visi
     assert re.findall(r"^nasolve-register-doctor assess \S+ (\S+) ", section, re.M) == [export[1]] * 2
 
 
+def test_cyclic_review_is_discoverable_from_campaign_and_standalone():
+    routes = GUIDE["workflows"]
+    example = routes["fixed_site_cyclic_review"]
+    assert example["argv"][0] == "nasolve-register-preview"
+    assert {"--cyclic", "--centre-start", "--json"} <= set(example["argv"])
+    assert example["mode"] == "inspection"
+    chapter, section = example["guide"].split("#")
+    assert "## " + section.replace("-", " ").capitalize() in (ROOT / chapter).read_text()
+    assert "cyclic" in routes["drawing_campaign_to_coot"]["result"]
+
+
 def test_drawing_campaign_and_replay_are_discoverable_from_the_user_guide():
     guide = json.loads((ROOT / "docs/current-behavior.json").read_text())
     route = guide["workflows"]["drawing_campaign_to_coot"]

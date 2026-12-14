@@ -247,6 +247,10 @@ def main(argv=None):
     p.add_argument("target", type=Path, help="Physical target strands in 5′→3′ order (FASTA or CHAIN=SEQ)")
     rods = p.add_mutually_exclusive_group(required=True)
     rods.add_argument("--rod-shift", type=int, choices=(0, 1, 2))
+    rods.add_argument("--cyclic", action="store_true",
+                      help="Compare 0°, 120° and 240° on the same sites, including unavailable assignments")
+    p.add_argument("--protect", action="append", default=[], metavar="CHAIN:POSITION",
+                   help="With --cyclic, flag a change to this source drawing site or either incident join")
     rods.add_argument("--rod-order", nargs=3, metavar=("ROD1", "ROD2", "ROD3"),
                       help="Physical rods assigned respectively to the three target rods in ledger order")
     p.add_argument("--centre-start", type=int, required=True)
@@ -254,6 +258,17 @@ def main(argv=None):
     p.add_argument("--json", action="store_true")
     args = p.parse_args(argv)
     try:
+        if args.cyclic:
+            from .register_cyclic import compare_cyclic, print_summary
+            report = compare_cyclic(args.model, args.ledger, args.target, centre_start=args.centre_start,
+                                    model_number=args.model_number, protect=args.protect)
+            if args.json:
+                print(json.dumps(report, indent=2, allow_nan=False))
+            else:
+                print_summary(report)
+            return 0
+        if args.protect:
+            raise ValueError("--protect requires --cyclic")
         report = preview_register(args.model, args.ledger, args.target, rod_shift=args.rod_shift,
                                   centre_start=args.centre_start, rod_order=args.rod_order, model_number=args.model_number)
     except (OSError, ValueError, RuntimeError, ImportError) as exc:

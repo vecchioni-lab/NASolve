@@ -10,7 +10,7 @@ change. The input coordinates supply the distances.
 nasolve-register-preview triangle.cif slots.json order.fa --rod-shift 0 --centre-start 10
 ```
 
-Add `--json` for all sites and joins. Run once per hypothesis. With ordered
+Add `--json` for all sites and joins. To trace a single reading, use `--rod-shift`. With ordered
 rods `["B","D","F"]`, shift 1 puts target B on physical D, D on F and F on B.
 Shift 2 uses the other cyclic assignment. Each position keeps its face and
 slot. The centre start is the one-based drawing address of its new physical
@@ -21,6 +21,71 @@ place of `--rod-shift`. Specify the physical rod for each target in ledger
 order. The preview labels all three reversed assignments explicitly and
 measures their crossovers on the same physical sites. Each individual strand
 still follows its directed track from 5′ to 3′.
+
+## Compare all three assignments
+
+Use this when a duplex placement looks plausible but the strand names, junctions
+or nick are in doubt. Start with the [model-bound ledger](#prepare-a-model-bound-ledger)
+for the actual coordinate file and the intended linear oligos. For a centre
+starting at drawing base 10, run
+
+```bash
+nasolve-register-preview triangle.cif slots.json order.fa --centre-start 10 --cyclic --json > comparison.json
+```
+
+The three angles describe **which physical track receives each strand**.
+All atoms, occupancies and displacement tensors stay where they are. A
+different face needs another placement. Here is the mapping for a ledger
+with rods B, D and F, in that order.
+
+| Target | 0° | 120° | 240° |
+| --- | --- | --- | --- |
+| B | B | D | F |
+| D | D | F | B |
+| F | F | B | D |
+
+Read the parent first. The 0° reading uses the *requested* centre start,
+which can already differ from the source. Check each candidate as follows.
+
+1. **Account for the whole molecule.** The two rails move together as
+   assignments. The slot, polarity and physical occurrence stay fixed.
+   `arm_mapping` shows rail counts, paired lengths and return tracts.
+   Missing slots and unused author residues appear together. The sum of
+   positive per-rail deficits bounds how many sites must at least change
+   rails before a length mismatch can be resolved. No periodic wrapping,
+   borrowing, stretching or partial coordinate model is implicit.
+2. **Trace the graph.** The complete preview includes the ordered bases,
+   all directed joins, gained and lost crossovers, all seven ends and changes
+   to incoming phosphate groups. Inspect `bridge_geometry` and `cut_geometry`
+   for the actual O3′–P and P–O5′ lengths and included angle. A missing P
+   gives a null angle. A short distance across an opening cannot establish
+   an executed bond. Use [the native graph check](register-doctor.md)
+   on a written model and its matching final restraints.
+3. **Check both ends of each contact.** A two-base 5′ tip needs two inward
+   pairs and a continuous opposing 3′ flank. Each candidate lists all
+   complementary partners. The nearest proper external image minimizes
+   the sum of squared distances for the named contacts of the whole pair
+   of tips. Both O3′–O5′ openings use that image and its inverse.
+   `RESEQUENCE_BEFORE_CONTACTS` withholds contacts for new bases. When both
+   original physical tip frames match, `parent_apertures` preserves the
+   original oxygen measurements in the requested direction. Ambiguous
+   partners or images, unresolved widths and repeated symmetry copies
+   need separate review.
+4. **Keep distinct cuts.** Physical groups in `equivalence` use the bases,
+   directed edges, partners within the duplex and end chemistry. The second
+   grouping temporarily ignores only the centre opening. If only that
+   grouping collapses, compare the individual cuts. Add repeated
+   `--protect G:10` options for source drawing addresses that must retain
+   their assignment, base, incoming group and both neighbours. Protected
+   conflicts and unavailable readings stay visible outside both groups.
+
+Exit 0 records a completed comparison (`nasolve.register-cyclic/1`), including
+holds. Invalid or altered inputs return 2. The report has `selected: null`
+and writes no coordinates or map. To build a reviewed alternative, use the
+[seed command](#construct-the-coordinate-seed) with its explicit shift and
+centre start. Resequence before phasing. Recheck geometry, packing and
+working density before comparing matched refinements with the original
+Free flags. A fixed-site comparison cannot join disconnected MR fragments.
 
 ## Prepare a model-bound ledger
 

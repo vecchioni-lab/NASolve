@@ -8,6 +8,13 @@ repository history.
 
 ## [Unreleased]
 
+- Compare all three [cyclic strand assignments](docs/fixed-track-register.md#compare-all-three-assignments)
+  on a fixed DNA triangle with `nasolve-register-preview --cyclic`.
+  Inspect changed junctions, arm lengths, both openings of a sticky pair
+  and the physical centre cut. `campaign premr --review-ranks` adds this
+  comparison for complete unchanged assignments, preserving the existing
+  rank review and its action.
+
 - Generate a [searchable offline command guide](docs/README.md#find-a-command-offline)
   from the same argument lists tested against the CLI. The page displays
   example commands and the steps for reopening a result without running jobs.

@@ -72,7 +72,7 @@
       "availability": "Willow development branch",
       "argv": ["nasolve", "campaign", "premr", "COLLECTION.json", "--out", "CAMPAIGN", "--build-whole-on-fallback", "--review-ranks"],
       "reopen_argv": ["nasolve", "campaign", "premr", "CAMPAIGN", "--max-new-searches", "0", "--review-ranks"],
-      "result": "Searches each crystal's original working data, conditionally constructs one connected alternative and reports the placed paths and crystal contacts for inspection. A selected eligible rank enters PostMR through its explicit handoff.",
+      "result": "Searches each crystal's original working data, conditionally constructs a connected alternative and checks the placed paths and crystal contacts. Complete unchanged assignments also receive a cyclic register comparison. Use the explicit handoff for an eligible rank.",
       "guide": "docs/drawing-to-coot.md"
     },
     "drawn_strand_assessment": {
@@ -177,6 +177,12 @@
       "argv": ["nasolve-register-preview", "MODEL.pdb", "SLOTS.json", "ORDER.fa", "--rod-shift", "0", "--centre-start", "1", "--json"],
       "result": "Traces ordered nucleotides across fixed duplex sites, reports the seven physical 5′ ends, and measures raw geometry at retained, removed and added joins.",
       "guide": "docs/fixed-track-register.md"
+    },
+    "fixed_site_cyclic_review": {
+      "mode": "inspection",
+      "argv": ["nasolve-register-preview", "MODEL.cif", "SLOTS.json", "ORDER.fa", "--centre-start", "10", "--cyclic", "--json"],
+      "result": "Compares the three cyclic assignments on the same sites. Inspect the physical centre cut, both rails, changed crossovers, sticky partners and missing sites. The comparison selects no model.",
+      "guide": "docs/fixed-track-register.md#compare-all-three-assignments"
     },
     "phosphate_nick_screen": {
       "mode": "inspection",
