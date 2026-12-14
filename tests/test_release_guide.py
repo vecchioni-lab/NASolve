@@ -1,6 +1,15 @@
 """Keep the public workflow examples usable as the CLI evolves."""
+import argparse
+from importlib import import_module
 import json
 from pathlib import Path
+import re
+import sys
+
+try:
+    import tomllib
+except ModuleNotFoundError:  # Python 3.10
+    import tomli as tomllib
 
 import pytest
 
@@ -8,19 +17,82 @@ from nasolve import __version__
 from nasolve.cli import build_parser
 
 ROOT = Path(__file__).resolve().parents[1]
+SCRIPTS = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["scripts"]
+GUIDE = json.loads((ROOT / "docs/current-behavior.json").read_text(encoding="utf-8"))
 
 
-def test_released_commands_and_guide_paths():
-    guide = json.loads((ROOT / "docs/current-behavior.json").read_text(encoding="utf-8"))
-    assert guide["nasolve_version"] == __version__
+def _entry_point(name):
+    module, function = SCRIPTS[name].split(":")
+    return getattr(import_module(module), function)
+
+
+def test_guide_covers_every_console_script():
+    listed = GUIDE["install"]["entry_points"]
+    assert sorted(listed) == sorted(SCRIPTS)
+    assert {w["argv"][0] for w in GUIDE["workflows"].values()} == set(SCRIPTS)
+
+
+@pytest.mark.parametrize("entry", SCRIPTS)
+def test_console_script_help(entry, monkeypatch, capsys):
+    monkeypatch.setattr(sys, "argv", [entry, "--help"])
+    with pytest.raises(SystemExit) as exit_info:
+        _entry_point(entry)()
+    assert exit_info.value.code == 0
+    assert "usage:" in capsys.readouterr().out.lower()
+
+
+def test_released_commands_and_guide_paths(monkeypatch):
+    assert GUIDE["nasolve_version"] == __version__
+    build_parser().parse_args(GUIDE["install"]["check_argv"][1:])
+
+    # The standalone commands construct their parsers inside main(). Let the
+    # actual parser validate the example, then stop before opening any input.
+    class Parsed(Exception):
+        pass
+
+    parse = argparse.ArgumentParser.parse_args
+
+    def parse_only(parser, *args, **kwargs):
+        parse(parser, *args, **kwargs)
+        raise Parsed
+
+    monkeypatch.setattr(argparse.ArgumentParser, "parse_args", parse_only)
+    for key, workflow in GUIDE["workflows"].items():
+        path, _, anchor = workflow["guide"].partition("#")
+        document = ROOT / path
+        assert document.is_file(), key
+        if anchor:
+            headings = re.findall(r"^#{1,6} (.+)$", document.read_text(encoding="utf-8"), re.M)
+            assert anchor in {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings}, key
+        for field in ("argv", "reopen_argv"):
+            if field in workflow:
+                entry, *arguments = workflow[field]
+                assert entry in GUIDE["install"]["entry_points"], key
+                with pytest.raises(Parsed):
+                    _entry_point(entry)(arguments)
+
+
+def test_guide_sends_the_reviewed_arm_to_search_preparation():
+    workflows = GUIDE["workflows"]
     parser = build_parser()
-    parser.parse_args(guide["install"]["check_argv"][1:])
-    for key, workflow in guide["workflows"].items():
-        entry, *arguments = workflow["argv"]
-        assert entry in guide["install"]["entry_points"], key
-        assert (ROOT / workflow["guide"].partition("#")[0]).is_file(), key
-        if entry == "nasolve":
-            parser.parse_args(arguments)
+    bend = workflows["pre_mr_bend_body"]
+    made = parser.parse_args(bend["argv"][1:])
+    checked = parser.parse_args(bend["reopen_argv"][1:])
+    submitted = parser.parse_args(workflows["pre_mr_bent_search"]["argv"][1:])
+    assert made.parts == checked.parts == submitted.parts
+    assert made.out == checked.bend
+    assert submitted.bent_body == [[made.body, str(checked.bend)]]
+
+
+def test_guide_reopens_the_paired_preparation_it_created():
+    workflows = GUIDE["workflows"]
+    request = workflows["paired_end_request"]["argv"]
+    root = request[request.index("--out") + 1]
+    prepare = workflows["paired_end_preparation"]
+    command = prepare["argv"]
+    assert command[command.index("--request") + 1] == f"{root}/request.json"
+    assert command[command.index("--anchor") + 1] == f"INPUT={root}"
+    assert prepare["reopen_argv"] == [command[0], "inspect", command[command.index("--out") + 1]]
 
 
 def test_documented_sticky_end_inspection(tmp_path, capsys):

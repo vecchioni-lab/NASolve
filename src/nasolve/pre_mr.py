@@ -860,6 +860,13 @@ def pre_mr_command(args) -> int:
                     print("    Source to written PDB chains: " + ", ".join(renamed) + ".")
             if result["unplaced_bodies"]:
                 print("Unplaced search bodies: " + ", ".join(result["unplaced_bodies"]))
+            if "bent_bodies" in result:
+                from .pre_mr_pose_guidance import show_bent_placement
+
+                try:
+                    show_bent_placement(args.packet, result)
+                except OSError as exc:
+                    print(f"Additional arm guidance unavailable. {exc}", file=sys.stderr)
             if args.repeat_orbits:
                 orbit = result["repeat_orbits"]
                 for option in orbit["by_operation"]:
