@@ -1411,6 +1411,19 @@ angles beyond five dictionary widths. Use it as a control for a bounded
 repair. A covalent O3′–P repair across the two sticky partners would
 change the molecule.
 
+**Stack continuity follow-up, low priority (14 December).** In the
+tighter 899-8N A/F view, the A1·F2 A:T pair appears staggered relative
+to the neighbouring planes. Coot shows red difference density near a
+phosphate. Keep the phosphate and test a positional error first. Confirm
+its atom label and crystal image before assigning the residual. Preserve
+the nick and the A2·F1 register.
+
+For a later trial, use the paired-end constructor to regularize the
+local stack before repeating the restraints. Compare stacking on both
+sides of the pair and the fit of the phosphate and sugar to the same maps
+against the unchanged control. Record the input model, map coefficients,
+mate, constructor settings, movable atoms, restraints and outcome.
+
 1. Keep the parent and the unsuccessful distance-and-plane trial.
    Bind one proper image for the entire interface, the paired inward
    step, both 5′ end groups, the sugar flanks and protected atoms.

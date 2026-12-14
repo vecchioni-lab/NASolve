@@ -23827,6 +23827,7 @@
       "proposed_motion": "Move the terminal sugar and base together within a bounded window. Keep both bases anti. Preserve linear order, phosphate identity, nicks, handedness and inward anchors.",
       "acceptance": [
         "Check all named contact directions on both bases, symmetry neighbours and competing partners.",
+        "Low-priority A1/F2 follow-up. Check stacking across both flanking steps and retain the phosphate while testing its position. Record the source model, maps, mate, constructor settings, movable atoms, restraints and comparison with the unchanged control.",
         "Verify the written native bond and angle tables. Compare sugar and base support in working maps and matched refinement with original Free flags.",
         "Allow no change. Preserve ambiguous or parallel interfaces for review."
       ],
