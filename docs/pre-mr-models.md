@@ -212,7 +212,10 @@ Use the printed command, or `html_argv` in the JSON result, from that
 placement directory. This is `placements/` within a drawing workflow,
 or the directory with the checked plan for a direct placement campaign.
 Redirect the output to a new HTML file. The viewer rebuilds from the
-bound input files. Keep the comparison JSON for subsequent checks.
+bound input files. To carry a specific choice forward, use the
+[checked seed command](fixed-track-register.md#use-a-reviewed-comparison)
+with that rank's model, ledger, target and complete companion JSON.
+Keep the original action even if the seed writes successfully.
 
 Fragmented paths lead to strand review. For an unchanged connected register,
 the review visits every occupied nucleotide heavy atom on the **written

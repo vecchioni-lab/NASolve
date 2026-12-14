@@ -4,16 +4,14 @@ Updated **14 December 2026**. The [audited roadmap](topostitch-roadmap.md)
 is the decision queue. Linden coordinates the Willow/Pine work. Rowan
 checks the native receiver and Hazel checks written chemistry independently.
 
-**Current checkpoint.** [W558–559](topostitch-roadmap.md) follow a
-physical layout into campaign preparation and check the orientation of
-a sticky-end pair against its own maps. The [command guide](drawing-to-coot.md#find-the-next-command)
-gives each tool’s input, next reader and scientific stopping point. Installed
-source `0fcded27` reopened relocated Megasym packets, seven saved
-backbone checks and the three 899 end models. The last full suite before
-this integration covered `5f3701fac06826e616073efd0d6a766146cd6f41`
-(16,109 tests, 333 subtests, 18 skipped). Check the current validation
-record under `NASolve:branch-artifacts/willow/2026-12-14-campaign-decisions-001/`
-before integrating. All records stay local.
+**Current checkpoint.** [W560–562](topostitch-roadmap.md) connect
+[rank review](pre-mr-models.md) to a [three-way view and explicit seed](fixed-track-register.md#use-a-reviewed-comparison).
+Installed source `c1c5d25e` reopened relocated inputs, protected sites and
+four saved end models. The last full suite covered
+`cf9373a28bdbed59b3f336021f90c9b819249a5f` (16,205 tests, 342 subtests,
+18 skipped). This follow-up uses focused validation. Read the scope
+under `NASolve:branch-artifacts/willow/2026-12-14-cyclic-review-001/`.
+Keep experimental files and reports local.
 
 <a id="read-this-first-current-development-edge"></a>
 <a id="current-development-edge"></a>
@@ -22,10 +20,10 @@ before integrating. All records stay local.
 * **899-8N.** Retain donor-informed G10 inspection model 004, Rwork/Rfree
   .2063/.2531 with 85 previously seen original test rows. Simon inspected
   it in Coot. The [matched end trial](drawing-to-coot.md#check-the-ends-before-deposition)
-  left all three edges incomplete. A1 and F2 are already anti. A
-  [half-turn probe](sticky-end-chi.md) raises mean density while bringing
-  O4 and N1 to 1.08 Å. Keep this as a control for the
-  [sugar and base reconstruction](topostitch.md#rebuild-an-oblique-sticky-end-with-both-bases-anti-queued).
+  left all three edges incomplete. The separate Coot reconstruction
+  and tighter A/F restraints put all five A/F distances in range while
+  two A1 valence angles exceeded five dictionary widths.
+  Keep the [bounded repair](topostitch.md#rebuild-an-oblique-sticky-end-with-both-bases-anti-queued) open.
   Check G18 under both angle references. Approval, deposition packaging
   and external validation are pending.
 * **Drawing-only.** Keep the [three bent duplexes](drawing-to-coot.md#keep-a-tentative-placement-for-reconstruction)
@@ -51,8 +49,8 @@ before integrating. All records stay local.
    after a successful inspection. Keep the public
    [walkthrough gate](campaign-model-roadmap.md#report-style-cli-walkthroughs-queued)
    open until a deposited case replays from documented inputs.
-2. Keep two B08 questions distinct. The [fixed-site cyclic reassignment](campaign-model-roadmap.md#rotate-the-strand-assignment-on-fixed-sites-b08-queued)
-   is queued for explicit and automatic review of every arm and junction.
+2. [B08 fixed-site review](campaign-model-roadmap.md#rotate-the-strand-assignment-on-fixed-sites)
+   measures missing slots. Repartition and chemical recovery remain open.
    The [three intact orientations](campaign-model-roadmap.md#three-orientation-asymmetric-triangle-check-w93-planned)
    need their own post-refinement controls with the answer withheld.
    Keep the earlier 7U3O wrong-register and unequal 9ZYW controls.

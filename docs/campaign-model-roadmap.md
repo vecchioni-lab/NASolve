@@ -216,7 +216,8 @@ aggregate-distance result. This does not select a register or establish nick
 causality. Authoritative overhang/interior-pair roles and local-map review remain
 prerequisites; no new MR or refinement run was made.
 
-### Rotate the strand assignment on fixed sites (B08, queued)
+<a id="rotate-the-strand-assignment-on-fixed-sites-b08-queued"></a>
+### Rotate the strand assignment on fixed sites
 
 The question is whether a different reading of the same placed duplexes
 gives the intended molecule. The 0°, 120° and 240° labels mean three
@@ -225,16 +226,22 @@ and displacement tensors stay fixed. This comparison is separate from
 the matched whole-molecule orientations above. An opposite-face pose
 requires a physical placement.
 
-**Already available.** [Register Doctor](register-doctor.md) previews
-fixed-track permutations, can resequence eligible seeds and reports
-ends. A phosphate flag nominates a site for inspection. The 899 G10 cut
-can preserve all six crossovers. In 9ZYW the 20/21/22 nt tracks do not
-accept a simple permutation. The missing step is a coupled reassignment
-of the entire path, including unequal lengths and displaced junctions.
+**Available in B08.** [Review all three assignments](fixed-track-register.md#compare-all-three-assignments)
+on one complete set of physical sites. Campaign rank review invokes this
+check on eligible unchanged assignments. The operator may [replay the
+table](fixed-track-register.md#use-a-reviewed-comparison) when writing a
+specific resequenced seed. A held fragment placement keeps its previous
+decision. No automatic choice, movement or refinement follows.
 
-**Requested automatic check.** Offer this comparison explicitly and
-during campaign rank review when the ordered strands, paired tracts and
-physical occurrences are known. Use the following acceptance tests.
+**Qualification so far.** On 899 G19 the two shifted writers retained the
+sugar positions but introduced serious attachment errors. 7U3O retains its
+centre phosphate even when the physical cut changes. In expanded 3T16 and
+3T18 the three strand graphs coincide only after ignoring the centre cut.
+In 9ZYW each nonidentity shift lacks four slots across the unequal 20/21/22
+arms. Report the missing addresses and hold. Allowing genuinely unequal
+rails to exchange material still requires a coupled reconstruction.
+
+Use these criteria to qualify any further rebuilding step.
 
 1. Keep the identity as a control. Enumerate the two cyclic siblings,
    collapsing exact physical duplicates only after checking the unique
@@ -256,9 +263,9 @@ physical occurrences are known. Use the following acceptance tests.
    A change of scatterers can change Rfree. Preserve the parent, rejected
    alternatives and the option to leave the register unresolved.
 
-First controls are 899, the nick-sensitive 7U3O and the unequal 9ZYW.
-The [machine queue](topostitch-roadmap.json) records this as a separate
-B08 item. Automatic comparison and model adoption are separate decisions.
+The [machine queue](topostitch-roadmap.json) tracks the remaining B08
+work. Retain both unequal-arm and internally repeated controls when
+changing the automatic comparison.
 
 ## NASolve publication demonstrations
 

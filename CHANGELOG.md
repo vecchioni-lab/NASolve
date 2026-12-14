@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- Carry a [saved comparison](docs/fixed-track-register.md#use-a-reviewed-comparison)
+  into `nasolve-register-seed --comparison`. It checks all three options
+  and the protected sites before writing a chosen seed. The extra link
+  records the choice without changing the original seed format.
+
 - Compare all three [cyclic strand assignments](docs/fixed-track-register.md#compare-all-three-assignments)
   on a fixed DNA triangle with `nasolve-register-preview --cyclic`.
   Use `--html` to inspect both rails, junctions, sticky partners

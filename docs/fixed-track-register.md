@@ -94,8 +94,8 @@ which can already differ from the source. Check each candidate as follows.
 Exit 0 records a completed comparison (`nasolve.register-cyclic/1`), including
 holds. Invalid or altered inputs return 2. The report has `selected: null`
 and writes no coordinates or map. To build a reviewed alternative, use the
-[seed command](#construct-the-coordinate-seed) with its explicit shift and
-centre start. Resequence before phasing. Recheck geometry, packing and
+[checked seed command](#use-a-reviewed-comparison) with its explicit shift,
+comparison file and centre start. Resequence before phasing. Recheck geometry, packing and
 working density before comparing matched refinements with the original
 Free flags. A fixed-site comparison cannot join disconnected MR fragments.
 
@@ -165,6 +165,44 @@ crystal images and terminal pairing contacts still require their own check.
 A new thread through the same duplex tracks can need new atom identities,
 phosphate construction and geometry recovery before any diffraction trial.
 [Phosphate density screen](nick-catcher.md) · [Crystal mate and end inspection](topostitch-periodic.md) · [Executable synthetic examples](../tests/test_fixed_track_register.py).
+
+## Use a reviewed comparison
+
+Run this step only after deciding which physical assignment to test.
+Use the same model, ledger, ordered strands and centre start as in
+[the three-way comparison](#compare-all-three-assignments). For example,
+to evaluate the 120° option on a fresh copy of the inputs, run
+
+```bash
+nasolve-register-seed triangle.cif slots.json order.fa --centre-start 10 --rod-shift 1 --comparison comparison.json --out test-120
+```
+
+Choose 0, 1 or 2 explicitly. The file can be the full standalone JSON or
+the campaign's `nasolve.premr-rank-cyclic/1` companion. Retain the original
+file names and bytes when moving inputs. A screenshot, an HTML view and
+an individual preview all omit information needed to check this choice.
+
+The writer reconstructs **every** option from the inputs and compares the
+whole table, including the unchosen alternatives and the recorded protected
+sites. It refuses an unavailable assignment or a conflict before writing
+the seed. Keep the trusted comparison and its checksum. Creating another
+table without the protections or invoking the original command without
+`--comparison` does not carry the earlier protections over.
+
+A successful run adds `comparison-link.json` (`nasolve.fixed-track-seed-comparison/1`)
+beside unchanged-format `seed.json` and `seed.pdb`. The link records the
+comparison file, model, ordered strands, ledger, selected preview, protection
+list and written outputs by digest. A campaign link also records the old
+rank-review digest for provenance. Reopen that review in the campaign to
+check the earlier search and its data.
+
+**Inspect the rebuilt connections.** For 899-9N G19 both shifted seeds kept
+all 126 C1′ coordinates. Each changed 72 bases and rebuilt seven bridges.
+Carbon–oxygen attachments reached 4.26 and 3.67 Å respectively, and there
+were 67 and 58 internal contacts below 2.2 Å after excluding directly bonded
+and two-bond neighbours. Keep both on hold. A seed alone cannot enter
+[centre recovery](centre-recut-recovery.md), which requires a qualified
+construction with unchanged bases and arm assignment.
 
 ## Construct the coordinate seed
 

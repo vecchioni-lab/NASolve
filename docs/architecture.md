@@ -30,6 +30,16 @@ the old and proposed directed joins in the supplied frame. The optional
 [seed writer](fixed-track-register.md#construct-the-coordinate-seed) materializes a cyclic
 assignment from canonical DNA, preserving C1′ and tracing the sources of all changed atoms.
 
+The optional `--cyclic` review (`nasolve.register-cyclic/1`) traces all
+three assignments on those sites. In PreMR, `--review-ranks` writes a
+separate `nasolve.premr-rank-cyclic/1` record for eligible whole ranks.
+This keeps the existing v2 review and interpretation intact. With
+`--comparison` the [checked writer](fixed-track-register.md#use-a-reviewed-comparison)
+replays the entire table before committing the requested seed and a
+`nasolve.fixed-track-seed-comparison/1` link. The old rank review's digest
+is provenance only at this step. Automatic rank inspection never chooses
+or writes a shifted seed.
+
 The [standard-input constructor](fixed-track-ledger.md#construct-from-standard-inputs)
 replays the source 5′ order and the slot assignment before invoking this
 writer. Its `nasolve.drawn-register-construction/1` packet carries the

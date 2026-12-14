@@ -169,6 +169,20 @@ def test_cyclic_review_is_discoverable_from_campaign_and_standalone():
     assert "cyclic" in routes["drawing_campaign_to_coot"]["result"]
 
 
+def test_preserve_the_comparison_when_constructing_a_cyclic_seed():
+    routes = GUIDE["workflows"]
+    preview = routes["fixed_site_cyclic_review"]["argv"]
+    choice = routes["fixed_site_checked_seed"]
+    command = choice["argv"]
+    assert command[:4] == ["nasolve-register-seed", *preview[1:4]]
+    assert command[command.index("--centre-start") + 1] == preview[preview.index("--centre-start") + 1]
+    assert {"--comparison", "--rod-shift", "--out"} <= set(command)
+    chapter, section = choice["guide"].split("#")
+    text = (ROOT / chapter).read_text().split("## " + section.replace("-", " ").capitalize() + "\n", 1)[1]
+    assert "--comparison" in text and "comparison-link.json" in text
+    assert "--comparison" not in routes["fixed_track_register_seed"]["argv"]
+
+
 def test_drawing_campaign_and_replay_are_discoverable_from_the_user_guide():
     guide = json.loads((ROOT / "docs/current-behavior.json").read_text())
     route = guide["workflows"]["drawing_campaign_to_coot"]

@@ -9,6 +9,12 @@ In that case, inspect the sugar and relative base placement before changing χ.
 (Gemmi and NumPy). It accepts a PDB or mmCIF asymmetric unit and a register
 you supply. It never chooses a mate, changes the input or advances a run.
 
+In the [899-8N hand reconstruction](drawing-to-coot.md#distinguish-the-hand-edit-from-the-half-turn)
+the tighter return puts all five A/F contacts in range. The two remaining
+A1 sugar–base angle outliers require a separate `cif-doctor residue-geometry`
+check against its own final GEO. The χ reader checks local contacts and
+the orientation of each base. It cannot clear those valence angles.
+
 ## One explicit edge
 
 The following example assumes paired sites A1 with B2 and A2 with B1.

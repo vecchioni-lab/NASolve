@@ -5,7 +5,7 @@
 <g id="overview">
 <text x="40" y="43" font-size="19" fill="#006c64" font-weight="bold" text-anchor="start">NASolve    /    Willow + Pine</text>
 <a xlink:href="../topostitch-roadmap.md">
-<text x="1160" y="43" font-size="18" fill="#405d69" font-weight="normal" text-anchor="end">Roadmap W559   ·   2026-12-14</text>
+<text x="1160" y="43" font-size="18" fill="#405d69" font-weight="normal" text-anchor="end">Roadmap W562   ·   2026-12-14</text>
 </a>
 <text x="40" y="97" font-size="40" fill="#18384a" font-weight="bold" text-anchor="start">From placement to a repair proposal</text>
 <text x="40" y="137" font-size="19" fill="#405d69" font-weight="normal" text-anchor="start">16 roadmap jobs    ·    2 complete in scope   /   12 partial   /   2 open</text>
@@ -32,15 +32,15 @@
 <g id="S03">
 <circle cx="50" cy="341" r="8" fill="#006c64" stroke="#fbfaf6" stroke-width="3"/>
 <a xlink:href="../topostitch-roadmap.md#s03">
-<text x="80" y="348" font-size="21" fill="#006c64" font-weight="bold" text-anchor="start">Match crystal mates</text>
+<text x="80" y="348" font-size="21" fill="#006c64" font-weight="bold" text-anchor="start">Trace each assignment</text>
 <text x="80" y="377" font-size="17" fill="#405d69" font-weight="normal" text-anchor="start">S03 · partial</text>
 </a>
-<a xlink:href="../topostitch-periodic.md#w491--distinguish-end-mismatch-repair-motion-and-complete-routing">
-<text x="362" y="348" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">W491 compared complete pairings</text>
-<text x="362" y="376" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">and reciprocal crystal images.</text>
+<a xlink:href="../drawing-to-coot.md#compare-the-three-assignments-before-a-recut">
+<text x="362" y="348" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">W560 traced three strand paths</text>
+<text x="362" y="376" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">without spinning the molecule.</text>
 </a>
-<text x="765" y="348" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">Account for every required end.</text>
-<text x="765" y="376" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">Count each physical partner once.</text>
+<text x="765" y="348" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">Keep protected sites and cuts.</text>
+<text x="765" y="376" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">Check both ends on one image.</text>
 <path d="M80 399H1160" stroke="#d2dfdd"/>
 </g>
 <g id="S04">
@@ -50,25 +50,25 @@
 <text x="80" y="467" font-size="17" fill="#405d69" font-weight="normal" text-anchor="start">S04 · partial</text>
 </a>
 <a xlink:href="../drawing-to-coot.md#keep-a-tentative-placement-for-reconstruction">
-<text x="362" y="438" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">W555 placed three bent arms.</text>
-<text x="362" y="466" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">Keep this tentative triangle.</text>
+<text x="362" y="438" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">W561 matched 31 pairs at C1′.</text>
+<text x="362" y="466" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">Only 12 fit both sugar frames.</text>
 </a>
-<text x="765" y="438" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">Test the six crossover partners</text>
-<text x="765" y="466" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">and all new strand boundaries.</text>
+<text x="765" y="438" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">Keep the tentative placement.</text>
+<text x="765" y="466" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">Test rebuilt sugars and junctions.</text>
 <path d="M80 489H1160" stroke="#d2dfdd"/>
 </g>
 <g id="S05">
 <circle cx="50" cy="521" r="8" fill="#006c64" stroke="#fbfaf6" stroke-width="3"/>
 <a xlink:href="../topostitch-roadmap.md#s05">
-<text x="80" y="528" font-size="21" fill="#006c64" font-weight="bold" text-anchor="start">Rebuild the backbone</text>
+<text x="80" y="528" font-size="21" fill="#006c64" font-weight="bold" text-anchor="start">Check the attachments</text>
 <text x="80" y="557" font-size="17" fill="#405d69" font-weight="normal" text-anchor="start">S05 · partial</text>
 </a>
-<a xlink:href="../topostitch-periodic.md#w535--recover-the-second-backbone-and-retain-the-refusal">
-<text x="362" y="528" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">In W535 a 5.23 Å displacement</text>
-<text x="362" y="556" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">exceeded the 3.58 Å limit.</text>
+<a xlink:href="../drawing-to-coot.md#distinguish-the-hand-edit-from-the-half-turn">
+<text x="362" y="528" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">W562 brought all five A/F</text>
+<text x="362" y="556" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">contacts into range.</text>
 </a>
-<text x="765" y="528" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">Recheck each attachment, sugar,</text>
-<text x="765" y="556" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">phosphate and neighbouring copy.</text>
+<text x="765" y="528" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">Two A1 angles still exceed 5σ.</text>
+<text x="765" y="556" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">Keep the reference for review.</text>
 <path d="M80 579H1160" stroke="#d2dfdd"/>
 </g>
 <g id="S06">

@@ -46,8 +46,12 @@ had severe crystal overlaps. Check all six joins even after a strong
 layout into campaign preparation. [W559](sticky-end-chi.md) illustrates why
 both the hydrogen-bond edge and the neighbouring sugar need inspection.
 The F2 probe raised the sampled density and produced a severe overlap.
-The planned [cyclic topology check](campaign-model-roadmap.md#rotate-the-strand-assignment-on-fixed-sites-b08-queued)
-holds the placed sites fixed while testing the full strand path.
+[W560](fixed-track-register.md#compare-all-three-assignments) follows all
+three strand paths across fixed sites. The [checked writer](fixed-track-register.md#use-a-reviewed-comparison)
+can build a specific alternative. [W561](drawing-to-coot.md#keep-a-tentative-placement-for-reconstruction)
+shows how much of a bent placement survives comparison with a reviewed
+model. [W562](drawing-to-coot.md#check-the-ends-before-deposition) shows
+why the measured sugar angles still matter after fitting the paired ends.
 
 **Two known-reference checks explain why the register needs independent evidence.**
 
@@ -1391,6 +1395,17 @@ Their rings lie almost in one plane. The hydrogen-bonding edges still
 miss. Coot inspection suggests a tilted sugar and a need to turn the
 base substantially while preserving anti. Treat this as a specific
 candidate to test on antiparallel DNA.
+
+**What was tried.** The [paired-end preparation](#prepare-an-explicit-paired-end-alternative-w529)
+can propose the requested base edge. Isotropic guide copies of the 899
+parent and half-turn return gave plausible A1/F2 distances but displaced
+the good inward pair by about 3 Å and left broken linkages. The actual
+anisotropic inputs were refused. Preserve their tensors. The separate
+[hand reconstruction](drawing-to-coot.md#check-the-ends-before-deposition)
+recovered the desired facing edge. Its tighter return still has two A1
+angles beyond five dictionary widths. Use it as a control for a bounded
+repair. A covalent O3′–P repair across the two sticky partners would
+change the molecule.
 
 1. Keep the parent and the unsuccessful distance-and-plane trial.
    Bind one proper image for the entire interface, the paired inward

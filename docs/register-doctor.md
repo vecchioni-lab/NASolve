@@ -30,10 +30,13 @@ An ordered centre change remains an available comparison even when its phosphate
 
 ## Try a child and return to the parent
 
-For arms of different lengths or a junction that must change track, see
-the [queued whole-path comparison](campaign-model-roadmap.md#rotate-the-strand-assignment-on-fixed-sites-b08-queued).
-The current fixed-track check can refuse missing slots. Repartitioning
-the entire motif during automatic review is still planned.
+Use [the fixed-site comparison](fixed-track-register.md#compare-all-three-assignments)
+to inspect all three paths or protect an occupied site. Take the saved
+JSON to [the seed writer](fixed-track-register.md#use-a-reviewed-comparison)
+when testing a specific shift. The doctor generates its own trials.
+For [unequal arms](campaign-model-roadmap.md#rotate-the-strand-assignment-on-fixed-sites)
+the fixed-site check reports unavailable slots. Repartitioning the
+entire motif remains open.
 
 Each feasible cyclic assignment gets a completely resequenced B40 seed. The packet records the source and target bases, added and removed directed bonds, exact end chemistry and sugar positions. Assignments with identical base, phosphate and bond inventories on the same physical sites count as one trial. The optional `--include-reversed` also previews the three reversed rod assignments on the existing rigid placements. An upside-down rigid-body pose requires its own placement and crystal-packing check.
 

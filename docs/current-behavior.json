@@ -185,6 +185,13 @@
       "result": "Compares three strand assignments on fixed sites. Redirect JSON to a fresh comparison file. Redirect the HTML output to a separate page for offline inspection of all three arms. The comparison selects no model.",
       "guide": "docs/fixed-track-register.md#compare-all-three-assignments"
     },
+    "fixed_site_checked_seed": {
+      "mode": "preparation",
+      "availability": "Willow development branch",
+      "argv": ["nasolve-register-seed", "MODEL.cif", "SLOTS.json", "ORDER.fa", "--centre-start", "10", "--rod-shift", "1", "--comparison", "comparison.json", "--out", "SEED"],
+      "result": "Replays all three assignments, including protected sites, before building the explicitly requested seed. Keep comparison-link.json with seed.json and seed.pdb. Check the written chemistry before considering refinement.",
+      "guide": "docs/fixed-track-register.md#use-a-reviewed-comparison"
+    },
     "phosphate_nick_screen": {
       "mode": "inspection",
       "argv": ["nasolve-nick-catcher", "MODEL.pdb", "MAP.mtz", "--amplitude", "FOFCWT", "--phase", "PHFOFCWT", "--json"],

@@ -173,6 +173,55 @@ This is the decision sequence illustrated by the manual 899-9N reconstruction.
 It remains an operator-guided test. The bent 8N rank has no qualifying
 connected child or post-repair Rfree.
 
+### Which parts of the bent placement can we keep?
+
+A retrospective comparison with the donor-informed 899-8N inspection
+model used one common polar origin, a proper crystal image per intact rod
+and a one-to-one correspondence without wrapping the ends. At 31 of 57
+pairs on the public bend, both C1′ sites lie within 3 Å of the reference.
+Their rail and C1′→N1/N9 directions agree within 23°. Requiring the two
+full sugar frames to agree within 30° leaves only 12 pairs. Fifty of the
+62 matched nucleotides would change identity. Only one crossover has
+both ends among the 31 pairs. None has both ends among the 12.
+
+Keep the duplexes as tentative placement evidence. A proposed next test
+uses weak positional and glycosidic direction guides, then rebuilds sugars
+and phosphates and checks the entire graph. The comparison used a known
+answer, so its selected windows cannot enter a blind test.
+
+## Compare the three assignments before a recut
+
+For a **complete seven-strand model**, use the campaign's additional
+[rank review](pre-mr-models.md) or a [model-bound ledger](fixed-track-register.md#prepare-a-model-bound-ledger).
+Select a nucleotide in the view and switch between 0°, 120° and 240°
+to follow its identity, neighbours and end groups on the same physical
+sites. A different face still needs a new placement.
+
+For G19, run these from the folder containing the rank, its ledger and
+order. The optional last step takes the full JSON. A campaign companion
+can be used in its place.
+
+```sh
+nasolve-register-preview PHASER.1.pdb ledger.json target.txt --centre-start 19 --cyclic --json > comparison.json
+nasolve-register-preview PHASER.1.pdb ledger.json target.txt --centre-start 19 --cyclic --html > arms.html
+nasolve-register-seed PHASER.1.pdb ledger.json target.txt --centre-start 19 --rod-shift 1 --comparison comparison.json --out test-120
+```
+
+To protect drawing position G10, add `--protect G:10` to **both**
+previews and use fresh output names. The [checked writer](fixed-track-register.md#use-a-reviewed-comparison)
+then refuses both shifted choices. Without that protection both can be
+written. Each replaces seven of 119 directed joins, including four of
+six crossovers. One new junction has O3′–P at 1.613 Å while an adjoining
+C–O distance reaches 4.262 Å at 120° or 3.672 Å at 240°. Hold both.
+Only the unchanged construction reaches the existing rank receiver.
+
+**Controls.** Compare both rail lengths and the crossover partitions
+before reusing an arm. For 3T16 and 3T18 each expanded threefold model
+gives three distinct cuts, equivalent only if one ignores the centre
+opening. The P1 controls differ. 7U3O has three 21-site arms and retains
+its terminal phosphate as the cut moves. 9ZYW has 20, 21 and 22. Each
+shifted reading lacks four sites and stops before writing a model.
+
 ## Decide whether a phosphate marks a cut
 
 For the donor-informed 8N parent, the original work map at drawing G10 P
@@ -316,7 +365,7 @@ input, purpose or flag. A listed command can require a separate experiment.
 | What would an arm exchange change? | [`nasolve-register-plan`](register-plan.md) | Compare strand assignments before searching. Keep the identity control. |
 | Which cut fits the observed strands? | [`nasolve-register-doctor`](register-doctor.md) | Follow the reported action. For a length imbalance inspect the terminal transfer before local recovery. |
 | Does a red phosphate coincide with a plausible end? | [`nasolve-nick-catcher`](nick-catcher.md) then [`nasolve-nick-register`](nick-register.md) | Use a matched signed map and physical slots. A red point calls for inspecting its sugar and alternatives. |
-| Which sites and links will change? | [`nasolve-register-ledger`](fixed-track-ledger.md), [`nasolve-register-preview` and `nasolve-register-seed`](fixed-track-register.md) | Audit fixed sugars, sequence changes, lost links and new attachments. The seed still needs bond checks. |
+| Which sites and links will change? | [`nasolve-register-ledger`](fixed-track-register.md#prepare-a-model-bound-ledger), [`nasolve-register-preview`](fixed-track-register.md#compare-all-three-assignments) and [`nasolve-register-seed`](fixed-track-register.md#use-a-reviewed-comparison) | Inspect all three assignments with `--cyclic`. Preserve the table with `--comparison`. Check both carbon attachments as well as the phosphate. |
 | Can I start from a design and a placed model? | [`nasolve-register-construct`](fixed-track-ledger.md) | Produce the same coordinated ledger, comparisons and candidate in one packet. |
 | Can I restore the cut and test it? | [`nasolve-register-refine`](centre-recut-diffraction.md) for forces, [`nasolve-register-recover`](centre-recut-recovery.md) for local chemistry, then the refinement comparison | Check both written models, the executed links and the matched original observations. Changed arms or bases need separate reconstruction. |
 | I already have a repaired model and restraints. | [`nasolve-prepared-review`](prepared-source-review.md) | Freeze an explicit model, check the native intake and retain a bounded result for review. |
@@ -364,6 +413,41 @@ feature beside the F2 sugar suggests inspecting the sugar orientation
 and base placement together. This is a [read-only comparison](sticky-end-chi.md).
 The [local reconstruction experiment](topostitch.md#rebuild-an-oblique-sticky-end-with-both-bases-anti-queued)
 remains open.
+
+### Distinguish the hand edit from the half-turn
+
+The manual Coot edit started from 004. Relative to the refined half-turn
+control, the F2 C1′→N9 axis changed by about 65°. Simply rotating adenine
+around the old axis cannot reproduce that motion. Check the whole
+interface, the base attachments and the adjacent F2–F3 join together.
+
+| Model after refinement | A1 N3···F2 N1 / A1 O4···F2 N6 (Å) | A/F distances in 2.0–3.6 Å | Within-residue angles beyond 5σ |
+| --- | --- | ---: | ---: |
+| Inspection reference 004 | 5.17 / 4.39 | 3/5 | 0 |
+| F2 half-turn | 3.33 / 3.64 | 4/5 | 0 |
+| Coot edit, standard weights | 3.64 / 3.32 | 4/5 | 0 |
+| Coot edit, tighter A/F restraints | 2.96 / 2.70 | 5/5 | 2 |
+
+All four returns retain 119 native links. The refined half-turn leaves
+F2 syn with reversed edge directions. The tighter return places both
+bases anti, with the edges aligned to 6.5°. Its A1 C1′–N1–C6 and
+C1′–N1–C2 angles are about 111.8° and 126.5°, roughly −5.7 and +5.2
+dictionary widths. Only A/F has all intended distances in range.
+B/C has zero of five and D/E one of four. Retain 004 for inspection.
+
+Use the atom records and final restraints from the **same** return.
+The backbone check above and this local measurement answer different
+questions. A successful measurement still requires reading the rows.
+
+```sh
+nasolve cif-doctor residue-geometry refined_001.pdb --geometry refined_001_final.geo --all-sites --json > valence.json
+```
+
+Use `sites[].angles.rows[].signed_widths` for the measured deviation from
+each native dictionary target. This check covers within-residue geometry.
+Use the separate crystal-image check for the hydrogen-bond edge. Neither
+pairing nor a covalent continuation across a true sticky nick is inferred
+from the exit code.
 
 The restored G18 O5′–P–OP2 angle stayed near 98.6°, about 3.1 standard
 deviations below the refinement dictionary target and 7.8 below the

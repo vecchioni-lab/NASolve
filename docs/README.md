@@ -16,8 +16,11 @@ The worked 899 and threefold cases show where the route stops.
 **14 December decisions.** [Preserve a tentative placement](drawing-to-coot.md#keep-a-tentative-placement-for-reconstruction),
 [check whether a red phosphate belongs at an end](drawing-to-coot.md#decide-whether-a-phosphate-marks-a-cut)
 and [inspect the sticky pairs across crystal mates](drawing-to-coot.md#check-the-ends-before-deposition).
-The [fixed-site cyclic reassignment](campaign-model-roadmap.md#rotate-the-strand-assignment-on-fixed-sites-b08-queued)
-is queued separately from the existing rigid rotations.
+[Compare three strand assignments](fixed-track-register.md#compare-all-three-assignments)
+on the same placed sites. A [reviewed seed](fixed-track-register.md#use-a-reviewed-comparison)
+retains the recorded protections. [Unequal rail lengths and physical
+rotations](campaign-model-roadmap.md#rotate-the-strand-assignment-on-fixed-sites)
+have separate requirements.
 
 The [report-style walkthrough series](campaign-model-roadmap.md#report-style-cli-walkthroughs-queued)
 is planned for new and returning CLI users; its first deposited example remains

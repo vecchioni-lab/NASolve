@@ -28,6 +28,19 @@ def test_end_reconstruction_keeps_the_observed_control_and_automation_separate()
     assert {"repair", "retain_parent", "abstain"} == set(plan["qualification_cases"])
 
 
+def test_cyclic_comparison_does_not_imply_repartition_or_adoption():
+    data = ledger()
+    item = next(row for row in data["benchmarks"] if row["id"] == "B08")
+    plan = item["fixed_site_cyclic_repartition"]
+    assert plan["status"] == "FIXED_SLOTS_IMPLEMENTED_REPARTITION_OPEN"
+    assert plan["assignments"] == [0, 120, 240]
+    assert not plan["rigid_body_rotation"] and not plan["opposite_face"]
+    assert plan["rank_review"] and not plan["automatic_seed"]
+    assert not plan["automatic_adoption"] and not plan["unequal_rail_recovery"]
+    assert data["evidence"][plan["evidence"]]["limitation"]
+    assert (ROOT / plan["reference"].split("#")[0]).is_file()
+
+
 def test_human_view_leads_with_number_and_links_exact_provenance():
     value=ledger();audit.validate(value);rendered=audit.render(value)
     assert f"Current update: W{value['human_updates']['current']}" in rendered
