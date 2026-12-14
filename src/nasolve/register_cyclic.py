@@ -193,6 +193,28 @@ def compare_cyclic(model_path, ledger_path, target_path, *, centre_start, model_
     return json.loads(json.dumps(result, allow_nan=False))
 
 
+def render_html(report):
+    """Return a self-contained inspection copy. Keep coordinates out of the page."""
+    from importlib.resources import files
+
+    def subset(data):
+        if isinstance(data, dict):
+            return {k: subset(v) for k, v in data.items() if k not in
+                    ("C1_A", "bridge_geometry", "material_sha256", "centre_closed_sha256")}
+        if isinstance(data, list):
+            return [subset(v) for v in data]
+        return data
+
+    view = subset(report)
+    for candidate, source in zip(view["candidates"], report["candidates"]):
+        if "preview" in candidate:
+            candidate["preview"]["directed_edges"] = source["bridge_geometry"]
+    payload = json.dumps(view, allow_nan=False, separators=(",", ":"))
+    escaped = payload.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+    template = files("nasolve").joinpath("data", "register-cyclic.html").read_text(encoding="utf-8")
+    return template.replace("__CYCLIC_RECORD__", escaped).rstrip()
+
+
 def print_summary(report):
     p = report["parent"]
     print(f"Parent: {p['sites']} sites, {p['paired_slots']} pairs, {p['joins']} directed joins. "

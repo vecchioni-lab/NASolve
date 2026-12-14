@@ -33,6 +33,18 @@ starting at drawing base 10, run
 nasolve-register-preview triangle.cif slots.json order.fa --centre-start 10 --cyclic --json > comparison.json
 ```
 
+Use `--html` in place of `--json` to write an offline view to standard
+output. Redirect it to a fresh file, then open that file in a browser.
+Pick a nucleotide and switch assignments to follow the same physical
+site. Each colour identifies one ordered strand. The amber line marks a
+base change, the white circle marks a 5′ end and the amber outline marks
+a protected site. The page includes sequence and contact information.
+Handle it as private experimental material where appropriate.
+
+```bash
+nasolve-register-preview triangle.cif slots.json order.fa --centre-start 10 --cyclic --html > arms.html
+```
+
 The three angles describe **which physical track receives each strand**.
 All atoms, occupancies and displacement tensors stay where they are. A
 different face needs another placement. Here is the mapping for a ledger

@@ -199,6 +199,21 @@ existing models. The same option works on a raw collection manifest or its
 resumed workflow directory. A preparation interrupted before placement
 produces an empty list of rank reviews.
 
+For each unchanged seven-strand assignment the campaign adds a
+[three-way strand comparison](fixed-track-register.md#compare-all-three-assignments).
+The original `rank-reviews/v2` action and files remain intact. A successful
+check writes a separate `rank-reviews/cyclic-v1/.../comparison.json` below
+the placement directory. In `rank_reviews[].cyclic_review`, `COMPARED` means
+all three readings are accounted for, including any missing sites or
+holds. `UNASSESSED` explains why a comparison was unavailable. Neither
+state changes a placement or starts a refinement.
+
+Use the printed command, or `html_argv` in the JSON result, from that
+placement directory. This is `placements/` within a drawing workflow,
+or the directory with the checked plan for a direct placement campaign.
+Redirect the output to a new HTML file. The viewer rebuilds from the
+bound input files. Keep the comparison JSON for subsequent checks.
+
 Fragmented paths lead to strand review. For an unchanged connected register,
 the review visits every occupied nucleotide heavy atom on the **written
 rank**, using its actual author chain, residue number, insertion code and

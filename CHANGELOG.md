@@ -10,7 +10,7 @@ repository history.
 
 - Compare all three [cyclic strand assignments](docs/fixed-track-register.md#compare-all-three-assignments)
   on a fixed DNA triangle with `nasolve-register-preview --cyclic`.
-  Inspect changed junctions, arm lengths, both openings of a sticky pair
+  Use `--html` to inspect both rails, junctions, sticky partners
   and the physical centre cut. `campaign premr --review-ranks` adds this
   comparison for complete unchanged assignments, preserving the existing
   rank review and its action.

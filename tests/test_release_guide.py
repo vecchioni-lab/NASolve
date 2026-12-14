@@ -163,6 +163,7 @@ def test_cyclic_review_is_discoverable_from_campaign_and_standalone():
     assert example["argv"][0] == "nasolve-register-preview"
     assert {"--cyclic", "--centre-start", "--json"} <= set(example["argv"])
     assert example["mode"] == "inspection"
+    assert example["reopen_argv"] == [*example["argv"][:-1], "--html"]
     chapter, section = example["guide"].split("#")
     assert "## " + section.replace("-", " ").capitalize() in (ROOT / chapter).read_text()
     assert "cyclic" in routes["drawing_campaign_to_coot"]["result"]

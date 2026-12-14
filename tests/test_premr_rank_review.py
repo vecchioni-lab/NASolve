@@ -115,6 +115,9 @@ def test_historical_identity_adds_only_a_portable_comparison(placed_triangle, mo
         ref = receipt["source"][key]
         assert ref["anchor"] == "campaign" and file_sha256(root / ref["relative_path"]) == ref["sha256"]
     assert str(root) not in path.read_text()
+    assert summary["html_argv"] == ["nasolve-register-preview",
+        *(receipt["source"][k]["relative_path"] for k in ("model", "ledger", "target")),
+        "--cyclic", "--centre-start", "3", "--model-number", "1", "--html"]
     moved = root.rename(root.with_name("moved"))
     module.compare_cyclic = no_recompute
     assert _review(moved, "--json") == 0
@@ -122,6 +125,7 @@ def test_historical_identity_adds_only_a_portable_comparison(placed_triangle, mo
     assert _review(moved) == 0
     text = capsys.readouterr().out
     assert "120°" in text and summary["receipt"] in text and item["action"] in text
+    assert "nasolve-register-preview" in text and "--html" in text
 
 
 @pytest.mark.parametrize("member", ["review", "model", "ledger", "target", "comparison", "missing"])

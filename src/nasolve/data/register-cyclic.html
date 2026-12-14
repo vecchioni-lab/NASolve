@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Compare strand assignments · NASolve</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#182f43;background:#f2f5f6;--soft:#526879;--ink:#102f43;--line:#d2dfe4;--teal:#08635e;--orange:#994314}
+body,h1,h2,h3,p{margin:0}
+body{padding:24px clamp(12px,4vw,60px) 40px}
+main{max-width:1180px;margin:auto}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--teal);font-size:.8rem;text-transform:uppercase;letter-spacing:.09em;font-weight:750}
+#model{color:var(--soft);letter-spacing:0;font-weight:500;text-transform:none;margin-left:auto}
+h1{font-size:clamp(24px,3.6vw,38px);letter-spacing:-.038em;line-height:1.14;margin:18px 0 8px}
+h2{font-size:1.17rem;letter-spacing:-.015em}
+h3{font-size:1rem}
+p{color:var(--soft)}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button,select,article,details{border:1px solid var(--line);background:white;border-radius:12px}
+button{touch-action:manipulation}
+button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #c96325;outline-offset:3px}
+article,details{padding:clamp(14px,2vw,23px);margin-top:14px}
+#choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 12px}
+#choices button{text-align:left;padding:12px clamp(12px,1.7vw,22px);line-height:1.25}
+#choices strong{font-size:1.55rem}
+#choices span,#choices small{display:block;margin-top:5px}
+#choices small{font-size:.82rem;color:var(--soft)}
+#choices button:hover{border-color:var(--teal)}
+#choices button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+#choices [aria-pressed=true] small{color:#d3e6f6}
+#decision{border-left:4px solid var(--teal);padding:5px 13px;background:#e0f2ec;font-size:.94rem;color:#134e49}
+#decision.warning{border-color:var(--orange);background:#fff0e0;color:#7c3415}
+.heading,.legend{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px}
+.heading{justify-content:space-between}
+.heading p,.legend,small,footer{font-size:.84rem;color:var(--soft)}
+.legend{margin:10px 0 14px}
+.key{white-space:nowrap;font-weight:650;color:var(--ink)}
+.key:before{content:"";display:inline-block;border-radius:3px;background:var(--color);width:.77em;height:.77em;margin-right:4px}
+.scroll{overflow:auto;max-width:100%}
+.rails{display:grid;gap:3px;padding:5px 4px 9px 2px;min-width:calc(70px + var(--cols)*23px)}
+.line{display:grid;grid-template-columns:68px repeat(var(--cols),minmax(19px,1fr));gap:3px;align-items:stretch}
+.arm{display:flex;gap:10px;align-items:baseline;font-size:.86rem;padding-top:6px}
+.arm span,.label{color:var(--soft)}
+.label{font-size:.73rem;align-self:center;font-weight:550}
+.rule span{text-align:center;font-size:.69rem;color:#607485;font-variant-numeric:tabular-nums}
+.rule span:first-child{text-align:left}
+.base{position:relative;background:var(--color);color:white;border:0;border-radius:4px;font:650 .89rem/1 ui-monospace,monospace;padding:7px 0 8px}
+.base:hover,.base[aria-pressed=true]{outline:2px solid #162f42;outline-offset:1px}
+.base:focus-visible{outline-color:#b94d08}
+.base.changed:after{content:"";background:#ffc577;position:absolute;bottom:1px;right:4px;left:4px;height:3px;border-radius:3px}
+.base.start:before{content:"";width:6px;height:6px;position:absolute;border:1px solid #18374a;border-radius:50%;left:-2px;top:-1px;background:white}
+.base.protected{box-shadow:inset 0 0 0 2px #ffcd71}
+.base.cross{border-radius:10px 4px 4px 10px}
+#selectedSite{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;background:#edf3f6;border-radius:8px;padding:12px 15px;margin-top:12px}
+#selectedSite strong{display:block;font-size:1rem}
+#selectedSite small{display:block}
+#jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+#jump button{font-size:.82rem;padding:5px 10px;background:#f7fafb;border-radius:7px}
+#jump button.active{color:white;background:var(--teal)}
+#jump button:disabled{cursor:default;color:#81929d}
+table{width:100%;border-collapse:collapse;font-size:.87rem;white-space:nowrap;margin:10px 0 4px;font-variant-numeric:tabular-nums}
+td,th{text-align:left;padding:8px 16px 8px 0;vertical-align:top;border-bottom:1px solid #e5ecee}
+th{font-weight:550;color:var(--soft);font-size:.78rem}
+tr:last-child td{border-bottom:0}
+th:last-child,td:last-child{padding-right:0}
+summary{cursor:pointer;font-weight:680}
+details p{margin-top:8px}
+#tips details{padding:8px 10px;font-size:.88rem}
+#limits{font-size:.86rem;margin-top:10px}
+.missing{background:#fffaf3}
+#model,#decision,details,footer,#selectedSite{overflow-wrap:anywhere}
+code{font-size:.82rem}
+footer{margin-top:18px}
+[hidden]{display:none!important}
+@media(max-width:665px){
+table,table tbody,table td,table tr{display:block;width:100%}
+table thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+table td{display:grid;grid-template-columns:45% 1fr;gap:8px;white-space:normal;overflow-wrap:anywhere;border:0;padding:2px 0}
+table td:before{content:attr(data-label);color:var(--soft);font-size:.8rem}
+table tr{padding:9px 0;border-top:1px solid var(--line)}
+table tr td:first-child{font-weight:650}
+#choices button[aria-pressed=true]{box-shadow:0 2px 0 var(--teal)}
+body{padding-top:14px}#model{margin-left:0;width:100%}#choices{gap:6px;margin-top:15px}#choices button{padding:10px 8px}#choices span{font-size:.81rem}#choices small{font-size:.74rem}#selectedSite{grid-template-columns:1fr 1fr;gap:9px}#choices strong{font-size:1.25rem}
+}
+</style>
+</head>
+<body>
+<main>
+<header>NASolve &nbsp; / &nbsp; Strand register <span id="model"></span></header>
+<h1>Follow the strands across three duplexes</h1>
+<p id="intro"></p>
+<div id="choices" role="group" aria-label="Cyclic assignment"></div>
+<p id="decision" role="status"></p>
+<article id="armCard">
+<div class="heading"><h2 id="armTitle">Physical arms</h2><p id="legendNote"></p></div>
+<div id="key" class="legend"></div>
+<div class="scroll" tabindex="0" aria-label="Fixed-site strand map"><div id="chart"></div></div>
+<div id="selectedSite" aria-live="polite"></div>
+<div id="jump"></div>
+</article>
+<article id="joins"></article>
+<article id="tips"></article>
+<details><summary>What stayed fixed?</summary>
+<p>Each column is one axial slot. A base letter is the requested sequence at that site. Positions, atom names and displacement tensors in the original model remain unchanged. The degree labels change the assignments of the two rails together. No crystal rotation, end-for-end flip or periodic wrapping is applied.</p>
+<p id="limits"></p><div id="sources"></div></details>
+<footer>Local coordinate review · No model selected. Rebuild changed identities before phasing. Check the written bond graph, geometry and density separately.</footer>
+<noscript>Open this local page with JavaScript enabled to explore the three assignments.</noscript>
+</main>
+<script id="comparison" type="application/json">__CYCLIC_RECORD__</script>
+<script>
+"use strict";
+const $=s=>document.getElementById(s);
+const data=JSON.parse($("comparison").textContent);
+const rows=data.candidates, parent=data.parent;
+const address=v=>v[0]+":"+v.slice(1).join(""), tip=t=>t.join(" ↔ "), arrow=s=>s.map(address).join(" → ");
+const dist=d=>d==null?"—":d.toFixed(2);
+const make=(kind,text="",cls="")=>{const n=document.createElement(kind);n.textContent=text;n.className=cls;return n};
+const add=(p,...kids)=>{p.append(...kids);return p};
+const cell=(a,b,c)=>add(make("div"),make("small",a),make("strong",b),make("small",c));
+const siteKey=t=>JSON.stringify(t);
+const palette=["#28689b","#8d4671","#2f7751","#ac4e26","#6155a0","#0a777a","#344357"];
+const labels=Object.keys(rows[0].preview.target_sequences).sort();
+const colors=new Map(labels.map((c,i)=>[c,palette[i]]));
+const protectedSites=new Set(data.protected_drawing_sites.map(siteKey));
+const names={SAME_MATERIAL:"Same physical path",REVIEW_CENTRE_CUT:"Centre cut",REVIEW_REBUILD:"Rebuild",PROTECTED_CONFLICT:"Protected site",UNAVAILABLE_FIXED_SLOTS:"Missing sites"};
+function table(p,head,body){
+ const t=add(make("table"),add(make("thead"),add(make("tr"),...head.map(x=>make("th",x)))));
+ const b=make("tbody");
+ for(const line of body)add(b,add(make("tr"),...line.map((x,i)=>{const td=make("td",x);td.dataset.label=head[i];return td})));
+ add(p,add(make("div","","scroll"),add(t,b)));
+}
+$("model").textContent=data.sources.model.file_name+" · model "+data.model_number+" · "+(data.frame.space_group||"unspecified cell");
+$("intro").textContent=parent.sites+" sites · "+parent.paired_slots+" paired positions · "+parent.joins+" directed joins. Centre start on the drawing "+data.centre+parent.centre_start+" → "+data.centre+data.target_centre_start+".";
+const brief=r=>r.preview?r.preview.changed_bases+" base changes · "+r.preview.new_edges.length+" new joins":r.missing_slots.length+" missing · "+r.unused_sites.length+" unused";
+let focusTrack=null;
+rows.forEach((r,i)=>{
+ const b=add(make("button"),make("strong",r.degrees+"°"),make("span",names[r.status]||r.status),make("small",brief(r)));
+ b.addEventListener("click",()=>show(i));add($("choices"),b);
+});
+function showGaps(r){
+ $("armTitle").textContent="Where the assignment runs out of sites";
+ $("legendNote").textContent="Counts are nucleotides on each rail.";
+ table($("chart"),["Target → physical arm","Rail A needed / present","Rail B needed / present","Pairs needed / present"],
+  r.arm_mapping.map(m=>[m.target_rod+" → "+m.physical_rod,...["A","B"].map(k=>m.required_counts[k]+" / "+m.available_counts[k]),m.paired_sites_needed+" / "+m.paired_sites_present]));
+ add($("joins"),make("h2","Missing slots"));
+ table($("joins"),["Drawing site","Required physical rod","Rail","Slot"],r.missing_slots.map(hole=>[address(hole.drawing),...hole.required_reference_track]));
+ add($("tips"),make("h2","Unused physical sites"));
+ table($("tips"),["Author site","Source drawing","Rod","Rail","Slot"],r.unused_sites.map(p=>[address(p.model),address(p.drawing),...p.track]));
+ $("decision").textContent=(r.minimum_sites_to_reassign_between_rails?"At least "+r.minimum_sites_to_reassign_between_rails+" sites must change rails to fit the lengths. ":"The required slot addresses differ. ")+"This assignment has no complete path on the supplied slots.";
+}
+function showRails(r){
+ const v=r.preview,cut=r.cut_geometry;
+ const slots=new Map(v.sites.map(s=>[siteKey(s.old_track),s]));
+
+ const ticks=[...new Set(v.sites.map(s=>s.old_track[2]))].sort((a,b)=>a-b);
+ const at=new Map(), links=v.directed_edges, incoming=new Map(links.map(e=>[siteKey(e.model_sites[1]),e]));
+ const index=new Map(v.sites.map(s=>[siteKey(s.model),s]));
+ $("armTitle").textContent="Physical arms";
+ $("legendNote").textContent="Choose any base. The same site stays highlighted as you change assignments.";
+ for(const name of labels){
+  const k=make("span",name===data.centre?name+" · centre":name,"key");k.style.setProperty("--color",colors.get(name));add($("key"),k);
+ }
+ add($("key"),make("span","○ 5′ start · amber line = changed base · amber border = protected"));
+ const board=$("chart");board.className="rails";board.style.setProperty("--cols",ticks.length);
+ const rule=add(make("div","","line rule"),make("span","Slot"));
+ for(const n of ticks)add(rule,make("span",n));add(board,rule);
+ function inspect(s,reveal){
+  focusTrack=siteKey(s.old_track);
+  for(const [k,b] of at)b.setAttribute("aria-pressed",String(k===focusTrack));
+  const b=at.get(focusTrack);if(reveal)b.scrollIntoView({block:"nearest",inline:"nearest"});
+  const e=incoming.get(siteKey(s.model)),change=s.old_base===s.target_base?s.old_base:s.old_base+" → "+s.target_base;
+  const group=s.target_phosphate?(s.old_phosphate?"P retained":"P required"):(s.old_phosphate?"Remove P":"5′ OH");
+  const line=e?dist(e.raw_O3_O5_A)+" Å O3′–O5′":"No incoming join";
+  $("selectedSite").replaceChildren(
+   cell("Source author",address(s.model),s.old_track.join(" · ")),
+   cell("Drawing site",address(s.source_drawing)+" → "+address(s.target_drawing),"Ordered "+address(s.target_linear)),
+   cell("Base and group",change,group),
+   cell(e?(e.conserved?"Retained from":"New join from"):"Start",e?address(e.model_sites[0]):"5′ end",line+(e&&e.O3_P_O5_degrees!=null?" · "+e.O3_P_O5_degrees.toFixed(1)+"°":"")));
+ }
+ for(const host of data.rods){
+  const m=r.arm_mapping.find(a=>a.physical_rod===host);
+  add(board,add(make("div","","arm"),make("strong","Arm "+host),make("span","receives "+m.target_rod+" · "+m.paired_sites_present+" paired slots")));
+  for(const side of ["A","B"]){
+   const rail=add(make("div","","line"),make("span",side==="A"?"5′ → 3′":"3′ ← 5′","label"));
+   for(const tick of ticks){
+    const k=siteKey([host,side,tick]),s=slots.get(k);
+    if(!s){add(rail,make("span"));continue}
+    const b=make("button",s.target_base,"base");b.style.setProperty("--color",colors.get(s.target_linear[0]));
+    b.classList.toggle("start",s.target_linear[1]===1);b.classList.toggle("changed",s.changed_base);
+    b.classList.toggle("protected",protectedSites.has(siteKey(s.source_drawing)));
+    const link=incoming.get(siteKey(s.model));b.classList.toggle("cross",Boolean(link&&link.crossover));
+    const label=address(s.model)+" · "+s.old_base+" to "+s.target_base+" · ordered "+address(s.target_linear);
+    b.title=label;b.setAttribute("aria-label",label);b.addEventListener("click",()=>inspect(s,false));at.set(k,b);add(rail,b);
+   }
+   add(board,rail);
+  }
+ }
+ const cutSite=index.get(siteKey(cut.model_sites[1]));
+ inspect(slots.get(focusTrack)||cutSite,false);
+ function jump(label,entries){
+  let number=0;const b=make("button",label);b.disabled=!entries.length;
+  b.addEventListener("click",()=>{const s=entries[number++%entries.length];inspect(s,true)});
+  add($("jump"),b);
+ }
+ jump("Centre 5′ · "+address(cutSite.model),[cutSite]);
+ jump("Next crossover",links.filter(e=>e.crossover).map(e=>index.get(siteKey(e.model_sites[1]))));
+ jump("Next new join",v.new_edges.map(e=>index.get(siteKey(e.model_sites[1]))));
+ jump("Next base change",v.sites.filter(s=>s.changed_base));
+ jump("Next 5′ end",v.sites.filter(s=>s.target_linear[1]===1));
+ let notice="Centre opening "+arrow(cut.model_sites)+" · "+dist(cut.raw_O3_O5_A)+" Å O3′–O5′";
+ if(cut.O3_P_O5_degrees!=null)notice+=" · existing O3′–P–O5′ "+cut.O3_P_O5_degrees.toFixed(1)+"°";
+ notice+=". Retains "+r.junctions.retained+" of "+r.junctions.crossover_count+" crossovers.";
+ if(r.protected_conflicts.length)notice+=" Protected conflicts at "+r.protected_conflicts.map(s=>address(s.drawing)+" ("+s.changes.join(", ")+")").join(", ")+".";
+ $("decision").textContent=notice;
+}
+function showLinks(r){
+ const v=r.preview, panel=$("joins");
+ const groups={
+  "Crossovers":v.directed_edges.filter(e=>e.crossover),"New joins":v.directed_edges.filter(e=>!e.conserved),"Removed joins":v.removed_edges,
+  "All joins":v.directed_edges
+ };
+ const select=make("select");select.setAttribute("aria-label","Select joins");
+ for(const [label,g] of Object.entries(groups)){
+  const option=make("option",label+" ("+g.length+")");option.value=label;add(select,option);
+ }
+ select.value=v.new_edges.length?"New joins":"Crossovers";
+ const rowsBox=make("div");
+ add(panel,add(make("div","","heading"),make("h2","Directed joins"),select),rowsBox,make("small","Distances use the original atoms. A dash indicates no P at the destination. A proposed join still needs native bond verification."));
+ function paint(){
+  const g=groups[select.value];rowsBox.replaceChildren();
+  const removed=select.value==="Removed joins";
+  table(rowsBox,["Source author sites","Path","Kind","O3′–O5′ (Å)","O3′–P (Å)",...removed?[]:["O3′–P–O5′ (°)"]],
+   g.map(e=>[arrow(e.model_sites),removed?"removed":e.conserved?"retained":"new",e.crossover?"crossover":"same arm",
+    dist(e.raw_O3_O5_A),dist(e.raw_O3_to_existing_P_A),...removed?[]:[dist(e.O3_P_O5_degrees)]]));
+ }
+ select.onchange=paint;paint();
+}
+function showTips(r){
+ const panel=$("tips"),e=r.sticky_ends;
+ add(panel,make("h2","Sticky ends across crystal mates"));
+ if(e.status==="REVIEW_REPEATED_SITES"){add(panel,make("p",data.frame.reason));return}
+ if(e.status==="NO_CRYSTAL_FRAME"){add(panel,make("p",data.frame.reason));return}
+ if(e.status==="AMBIGUOUS_PARTNERS")add(panel,make("p","Multiple partners fit the sequence. Each is a separate possibility."));
+ if(e.status==="AMBIGUOUS_IMAGES")add(panel,make("p","At least one image ties for the shortest whole-edge distance. See the JSON for all ties."));
+ if(e.status==="MISSING_PARTNERS")add(panel,make("p","At least one tip lacks a complementary partner in this assignment."));
+ for(const u of e.unassessed_ends)add(panel,make("p",u.end_id+" · "+u.reason));
+ if(!e.pairs.length)return;
+ table(panel,["Target tips","Original drawing","Partner image","Named contacts (Å)","Gaps → / ← (Å)"],e.pairs.map(p=>{
+  const a=p.parent_apertures,obs=p.openings||(a&&a.openings);
+  const value=p.image?p.image.span_A.map(dist).join(" – "):p.status==="RESEQUENCE_BEFORE_CONTACTS"?"Resequence first":"Review atoms";
+  return [tip(p.ends),a?tip(a.source_ends):r.rod_shift?"—":tip(p.ends),obs?obs[0].operator:"—",value,obs?obs.map(o=>dist(o.O3_O5_A)).join(" / "):"—"];
+ }));
+ add(panel,make("small","Gaps use one physical image and its inverse. Where bases change, only the original oxygen openings are shown. No pair is selected."));
+ const contacts=[];
+ const bySite=new Map(r.preview.sites.map(s=>[siteKey(s.target_linear),address(s.model)]));
+ const atom=x=>bySite.get(siteKey(x.slice(0,2)))+" "+x[2].slice(-1)+" · "+x[3];
+ for(const p of e.pairs){
+  if(!p.image)continue;
+  p.named_contacts.forEach(([l,t],i)=>contacts.push([tip(p.ends),atom(l),atom(t),dist(p.image.distances_A[i]),p.image.operator]));
+ }
+ if(contacts.length){
+  const details=add(make("details"),make("summary","Inspect "+contacts.length+" intended contacts on the original atoms"));
+  table(details,["Drawing tips","Source atom","Mate atom","Distance (Å)","Partner image"],contacts);add(panel,details);
+ }
+}
+function show(i){
+ const r=rows[i],missing=!r.preview;
+ for(const [j,b] of [...$("choices").children].entries())b.setAttribute("aria-pressed",String(i===j));
+ for(const id of ["key","chart","selectedSite","jump","joins","tips"])$(id).replaceChildren();
+ $("chart").className="";$("selectedSite").hidden=missing;$("decision").classList.toggle("warning",r.status!=="SAME_MATERIAL");
+ if(missing)showGaps(r);else{showRails(r);showLinks(r);showTips(r)}
+}
+const groups=data.equivalence.ignoring_centre_cut.map(g=>g.map(d=>d+"°").join(", ")).join(" / ");
+$("limits").textContent=(groups?"Grouping by the physical paths with the centre temporarily closed gives "+groups+". ":"")+"Unavailable assignments and protected conflicts are excluded.";
+for(const [k,x] of Object.entries(data.sources))add($("sources"),add(make("p"),make("strong",k+" · "+x.file_name+" "),make("code",x.sha256)));
+show(0);
+</script>
+</body>
+</html>

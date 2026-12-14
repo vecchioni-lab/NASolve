@@ -207,7 +207,11 @@ def _cyclic_review(root, path, folder, record, primary, setup, model):
         candidates = _cyclic_candidates(comparison)
         write_record(path, {"schema": schema, "source": source, "comparison": comparison})
     return {"status": "COMPARED", "receipt": path.relative_to(root).as_posix(),
-            "sha256": file_sha256(path), "candidates": candidates}
+            "sha256": file_sha256(path), "candidates": candidates,
+            "html_argv": ["nasolve-register-preview",
+                          *(source[key]["relative_path"] for key in ("model", "ledger", "target")),
+                          "--cyclic", "--centre-start", str(source["centre_start"]),
+                          "--model-number", str(source["model_number"]), "--html"]}
 
 
 def review_ranks(root, progress, requested):

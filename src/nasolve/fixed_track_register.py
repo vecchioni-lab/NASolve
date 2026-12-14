@@ -255,20 +255,26 @@ def main(argv=None):
                       help="Physical rods assigned respectively to the three target rods in ledger order")
     p.add_argument("--centre-start", type=int, required=True)
     p.add_argument("--model-number", type=int)
-    p.add_argument("--json", action="store_true")
+    output = p.add_mutually_exclusive_group()
+    output.add_argument("--json", action="store_true")
+    output.add_argument("--html", action="store_true",
+                        help="With --cyclic, print a standalone HTML drawing of the three register choices")
     args = p.parse_args(argv)
     try:
         if args.cyclic:
             from .register_cyclic import compare_cyclic, print_summary
             report = compare_cyclic(args.model, args.ledger, args.target, centre_start=args.centre_start,
                                     model_number=args.model_number, protect=args.protect)
-            if args.json:
+            if args.html:
+                from .register_cyclic import render_html
+                print(render_html(report))
+            elif args.json:
                 print(json.dumps(report, indent=2, allow_nan=False))
             else:
                 print_summary(report)
             return 0
-        if args.protect:
-            raise ValueError("--protect requires --cyclic")
+        if args.html or args.protect:
+            raise ValueError("--html and --protect require --cyclic")
         report = preview_register(args.model, args.ledger, args.target, rod_shift=args.rod_shift,
                                   centre_start=args.centre_start, rod_order=args.rod_order, model_number=args.model_number)
     except (OSError, ValueError, RuntimeError, ImportError) as exc:

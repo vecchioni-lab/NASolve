@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import shlex
 import shutil
 import sys
 from contextlib import redirect_stdout
@@ -449,6 +450,8 @@ def command(args):
             if cyclic["status"] == "COMPARED":
                 cases = ", ".join(f"{row['degrees']}° {row['status']}" for row in cyclic["candidates"])
                 print(f"  Fixed-site registers · {cases} · {cyclic['receipt']}")
+                print("  From the placements directory, redirect this command to a fresh HTML file")
+                print("  " + shlex.join(cyclic["html_argv"]))
             else:
                 print(f"  Fixed-site registers · {cyclic['status']} · {cyclic['reason']}")
     return 0

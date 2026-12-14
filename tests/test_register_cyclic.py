@@ -185,6 +185,31 @@ def test_symmetry_expansion_does_not_supply_an_independent_mate(tmp_path, monkey
         assert all("image" not in pair and "parent_apertures" not in pair for pair in row["sticky_ends"]["pairs"])
 
 
+def test_offline_html_preserves_all_roles_and_escapes_source_names(tmp_path, capsys, monkeypatch):
+    paths = list(_tips(tmp_path, monkeypatch, unequal=True))
+    paths[1] = paths[1].rename(tmp_path / "ledger <remote> & test.json")
+    before = _digest(tmp_path)
+    args = [*map(str, paths), "--centre-start", "1"]
+    assert main([*args, "--cyclic", "--protect", "A:1", "--html"]) == 0
+    page = capsys.readouterr().out
+    assert page.startswith("<!doctype html>") and page.endswith("</html>\n")
+    assert "<remote>" not in page and str(tmp_path) not in page
+    assert "default-src 'none'" in page and "innerHTML" not in page
+    payload = page.split('<script id="comparison" type="application/json">')[1].split("</script>")[0]
+    saved = json.loads(payload)
+    assert saved["sources"]["ledger"]["file_name"] == paths[1].name
+    assert saved["protected_drawing_sites"] == [["A", 1]]
+    assert [r["degrees"] for r in saved["candidates"]] == [0, 120, 240]
+    assert [len(r.get("missing_slots", [])) for r in saved["candidates"]] == [0, 2, 2]
+    assert saved["candidates"][0]["preview"]["sites"][0]["model"]
+    assert "C1_A" not in payload and "bridge_geometry" not in payload
+    assert main([*args, "--rod-shift", "0", "--html"]) == 2
+    with pytest.raises(SystemExit) as exc:
+        main([*args, "--cyclic", "--html", "--json"])
+    assert exc.value.code == 2
+    assert _digest(tmp_path) == before
+
+
 def test_relocated_inputs_and_parent_checksum(tmp_path):
     base = tmp_path/"one"
     base.mkdir()
