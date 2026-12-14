@@ -8,6 +8,9 @@ repository history.
 
 ## [Unreleased]
 
+- Explain whether the signed working rows match when a previous PreMR
+  packet lacks the original Free R selection. Keep such runs in review.
+
 - Show the applied bend, as-written crossover distances and eligible
   adjacent-register commands when inspecting a bent PreMR pose. The pose
   file and search policy are unchanged.

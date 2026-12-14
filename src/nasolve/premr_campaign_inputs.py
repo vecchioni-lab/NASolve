@@ -82,7 +82,13 @@ def _signed_rows(file):
 
 def same_experiment(first, second):
     left, right = verify_search(first), verify_search(second)
-    if (not left.get("work_selection") or left["work_selection"] != right.get("work_selection")
+    if not left.get("work_selection") or not right.get("work_selection"):
+        # Equal work arrays can coexist with an unknown set of excluded measurements.
+        same_rows = _signed_rows(first / "inputs/work.mtz") == _signed_rows(second / "inputs/work.mtz")
+        detail = "match" if same_rows else "differ"
+        raise ValueError(f"The signed working rows {detail}. A packet lacks the original Free R selection. "
+                         "Keep it for separate inspection. Reuse requires two verified original selections.")
+    if (left["work_selection"] != right["work_selection"]
             or left["observations"] != right["observations"]
             or left["target_copies"] != right["target_copies"]
             or list(read_sequence_file(first / "inputs/target.txt").items()) !=

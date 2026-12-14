@@ -232,6 +232,14 @@ copied with its real log and written ranks. Different settings, models,
 observations or an unavailable numbered receipt leave that experiment in
 review. Other admitted experiments can proceed.
 
+Read `datasets[ID][ROLE].status` and `next` even when the campaign command
+completes normally. A historical packet supplied with `--work-mtz` can
+have identical signed working rows but no record of the original Free R
+selection. That comparison returns `PRIOR_REVIEW` and leaves the historical
+run untouched. Inspect it separately with `premr verify PREVIOUS_PACKET
+--run NUMBER` and `premr pose`. Only a verified original selection can
+establish which measured rows were withheld.
+
 The execution directory contains `plan.json` (the frozen parent and optional
 sibling inputs), `progress.json` (all attempts, native evidence, per-rank
 geometry and next steps) and portable `cases/ID` directories. Use the

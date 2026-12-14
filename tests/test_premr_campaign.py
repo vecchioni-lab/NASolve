@@ -59,6 +59,26 @@ def test_native_timeout_needs_explicit_retry_and_retains_numbered_attempt(tmp_pa
     assert main(["campaign", "premr", str(out)]) == 2
 
 
+@pytest.mark.parametrize("source_id", ["first crystal", "second"])
+def test_prior_review_distinguishes_missing_original_flags_from_changed_work(tmp_path, monkeypatch, source_id):
+    batch = prepared(tmp_path, monkeypatch)
+    parts = batch / "datasets/first crystal/parts"
+    work = batch / "datasets" / source_id / "search/inputs/work.mtz"
+    prior = tmp_path / "work-only"
+    assert main(["premr", "prepare", "--parts", str(parts), "--work-mtz", str(work), "--out", str(prior)]) == 0
+    out = tmp_path / "existing"
+    assert launch(batch, out, "--dataset", "first crystal", "--existing-run", "first crystal", "duplexes",
+                  str(prior), "1", "--max-new-searches", "0") == 0
+    role = json.loads((out / "progress.json").read_bytes())["datasets"]["first crystal"]["duplexes"]
+    assert role["status"] == "PRIOR_REVIEW" and not role["attempts"]
+    assert "original Free R selection" in role["next"]
+    if source_id == "first crystal":
+        assert "working rows match" in role["next"]
+    else:
+        assert "working rows differ" in role["next"]
+    assert not (out / "cases/first crystal/duplexes/searches").exists()
+
+
 def test_changed_original_flags_or_search_order_cannot_import_another_result(tmp_path, monkeypatch):
     batch = prepared(tmp_path, monkeypatch)
     install_test_launcher(tmp_path, monkeypatch, "empty")
