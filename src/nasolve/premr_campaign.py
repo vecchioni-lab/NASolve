@@ -43,7 +43,9 @@ def add_arguments(sub):
     p.add_argument("--phenix-root", type=Path, default=argparse.SUPPRESS, help="explicit Phenix installation")
     from .premr_private_donors import add_options
     add_options(p)
-    p.add_argument("--review-ranks", action="store_true", help="Check written ranks against the drawing and crystal mates")
+    p.add_argument("--review-ranks", action="store_true",
+                   help="Check written ranks against the drawing and crystal mates, and compare fixed-site "
+                        "cyclic registers for complete strand assignments")
     p.add_argument("--json", action="store_true", help="print the complete recorded progress")
     return p
 
@@ -443,4 +445,10 @@ def command(args):
                     print(f"{case}: consider {donor['source']} · {donor['relation']}")
         for item in report.get("rank_reviews", []):
             print(f"{item['case']} / {item['role']} rank {item['rank']}: {item['action']} · {item['receipt']}")
+            cyclic = item["cyclic_review"]
+            if cyclic["status"] == "COMPARED":
+                cases = ", ".join(f"{row['degrees']}° {row['status']}" for row in cyclic["candidates"])
+                print(f"  Fixed-site registers · {cases} · {cyclic['receipt']}")
+            else:
+                print(f"  Fixed-site registers · {cyclic['status']} · {cyclic['reason']}")
     return 0

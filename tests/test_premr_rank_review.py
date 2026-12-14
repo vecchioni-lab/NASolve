@@ -1,6 +1,8 @@
 """Packing decisions on placement results are bound to the original working search."""
 import json
 import shutil
+import sys
+from types import SimpleNamespace
 
 import pytest
 
@@ -22,6 +24,8 @@ def test_campaign_inspection_retains_numbered_search_and_replays_after_move(tmp_
     report = json.loads(capsys.readouterr().out)
     item, = report["rank_reviews"]
     assert item["case"] == "second" and item["role"] == "duplexes" and item["rank"] == 1
+    assert item["cyclic_review"]["status"] == "UNASSESSED" and item["cyclic_review"]["reason"]
+    assert not (out / "rank-reviews/cyclic-v1").exists()
     receipt = out / item["receipt"]
     proof = json.loads(receipt.read_bytes())
     assert proof["source"]["numbered_result_sha256"] == before
@@ -34,6 +38,133 @@ def test_campaign_inspection_retains_numbered_search_and_replays_after_move(tmp_
     assert json.loads(capsys.readouterr().out)["rank_reviews"] == report["rank_reviews"]
     (moved / item["receipt"]).write_text("{}")
     assert main(["campaign","premr",str(moved),"--max-new-searches","0","--review-ranks"]) == 2
+
+
+@pytest.fixture
+def placed_triangle(tmp_path, monkeypatch):
+    """A complete synthetic rank, with a real drawing, order and doctor construction."""
+    from nasolve import premr_campaign, premr_rank_review
+    from nasolve.campaign_records import artifact, write_record
+    from .test_drawn_register_constructor import inputs
+
+    root = tmp_path / "placements"
+    primary = root / "cases/a/duplexes"
+    primary.mkdir(parents=True)
+    model, drawing, target, _, _ = inputs(primary, source=3, target=3)
+    native = root / "cases/a/whole"
+    run = native / "searches/run_001"
+    run.mkdir(parents=True)
+    model.rename(run / "placed.cif")
+    setup = {"target": artifact(primary, target.name),
+             "sources": {name: artifact(primary, (drawing.parent / name).relative_to(primary).as_posix())
+                         for name in ("drawing.json", "layout.json")}}
+    write_record(primary / "setup.json", setup)
+    rank = {"rank": 1, "action": "INSPECT_COMPLETE_RANK", "model": artifact(native, "searches/run_001/placed.cif")}
+    result = write_record(run / "result.json", {"ranks": [rank]})
+    state = {"status": "PLACEMENTS_RECORDED", "result": result, "native_packet": "cases/a/whole", "run": 1}
+    write_record(root / "plan.json", {"schema": "nasolve.premr-campaign/1"})
+    monkeypatch.setattr(premr_campaign, "_execute_prepared", lambda *_: {"datasets": {"a": {"whole": state}}})
+    monkeypatch.setattr(premr_rank_review, "verify_search", lambda path: json.loads((path / "setup.json").read_bytes()))
+    return root
+
+
+def _review(root, *options):
+    return main(["campaign", "premr", str(root), "--review-ranks", "--max-new-searches", "0", *options])
+
+
+def _compare(model, ledger, target, *, centre_start, model_number):
+    assert model.name == "placed.cif" and target.name == "order.txt"
+    assert json.loads(ledger.read_bytes())["model_sha256"] == file_sha256(model)
+    assert (centre_start, model_number) == (3, 1)
+    return {"schema": "nasolve.register-cyclic/1", "coordinate_changes": False, "selected": None,
+            "candidates": [{"degrees": d, "status": "IDENTITY" if d == 0 else "REVIEW"} for d in (0, 120, 240)]}
+
+
+def test_historical_identity_adds_only_a_portable_comparison(placed_triangle, monkeypatch, capsys):
+    from nasolve import premr_rank_review
+
+    def unsupported(*args, **kwargs):
+        raise ValueError("Cannot trace the three rods")
+
+    def no_recompute(*args, **kwargs):
+        pytest.fail("An existing review must reopen unchanged")
+
+    module = SimpleNamespace(compare_cyclic=unsupported)
+    monkeypatch.setitem(sys.modules, "nasolve.register_cyclic", module)
+    root = placed_triangle
+    assert _review(root, "--json") == 0
+    first, = json.loads(capsys.readouterr().out)["rank_reviews"]
+    assert first["cyclic_review"] == {"status": "UNASSESSED", "reason": "Cannot trace the three rods"}
+    assert not (root / "rank-reviews/cyclic-v1").exists()
+    before = {p: file_sha256(p) for p in root.rglob("*") if p.is_file()}
+    monkeypatch.setattr(premr_rank_review, "_doctor", no_recompute)
+    module.compare_cyclic = _compare
+    assert _review(root, "--json") == 0
+    item, = json.loads(capsys.readouterr().out)["rank_reviews"]
+    assert item == {**first, "cyclic_review": item["cyclic_review"]}
+    summary = item["cyclic_review"]
+    assert summary["status"] == "COMPARED"
+    assert summary["receipt"] == "rank-reviews/cyclic-v1/a/whole/run_001/rank_001/comparison.json"
+    path = root / summary["receipt"]
+    assert {p: file_sha256(p) for p in root.rglob("*") if p.is_file()} == {**before, path: summary["sha256"]}
+    receipt = json.loads(path.read_bytes())
+    assert receipt["schema"] == "nasolve.premr-rank-cyclic/1"
+    assert receipt["comparison"]["candidates"] == summary["candidates"]
+    assert receipt["source"]["review"]["sha256"] == item["sha256"]
+    for key in ("model", "target", "ledger", "review"):
+        ref = receipt["source"][key]
+        assert ref["anchor"] == "campaign" and file_sha256(root / ref["relative_path"]) == ref["sha256"]
+    assert str(root) not in path.read_text()
+    moved = root.rename(root.with_name("moved"))
+    module.compare_cyclic = no_recompute
+    assert _review(moved, "--json") == 0
+    assert json.loads(capsys.readouterr().out)["rank_reviews"] == [item]
+    assert _review(moved) == 0
+    text = capsys.readouterr().out
+    assert "120°" in text and summary["receipt"] in text and item["action"] in text
+
+
+@pytest.mark.parametrize("member", ["review", "model", "ledger", "target", "comparison", "missing"])
+def test_cyclic_companion_refuses_changed_evidence(placed_triangle, monkeypatch, capsys, member):
+    monkeypatch.setitem(sys.modules, "nasolve.register_cyclic", SimpleNamespace(compare_cyclic=_compare))
+    root = placed_triangle
+    assert _review(root, "--json") == 0
+    item, = json.loads(capsys.readouterr().out)["rank_reviews"]
+    path = root / item["cyclic_review"]["receipt"]
+    saved = json.loads(path.read_bytes())
+    if member == "missing":
+        path.rename(path.with_suffix(".moved"))
+    elif member == "comparison":
+        saved["comparison"]["candidates"][1]["status"] = "CHANGED"
+        path.write_text(json.dumps(saved))
+    else:
+        # A whitespace change still passes the internal JSON digest of a v2 review.
+        source = root / saved["source"][member]["relative_path"]
+        source.write_bytes(source.read_bytes() + b" ")
+    original = path.read_bytes() if path.exists() else None
+    assert _review(root, "--json") == 2
+    assert (path.read_bytes() if path.exists() else None) == original
+
+
+def test_changing_an_input_during_an_unsupported_comparison_is_fatal(placed_triangle, monkeypatch, capsys):
+    def changed(model, *args, **kwargs):
+        model.write_bytes(model.read_bytes() + b" ")
+        raise ValueError("Changed model")
+
+    monkeypatch.setitem(sys.modules, "nasolve.register_cyclic", SimpleNamespace(compare_cyclic=changed))
+    assert _review(placed_triangle, "--json") == 2
+    assert "Stage artifact changed" in capsys.readouterr().err
+    assert not (placed_triangle / "rank-reviews/cyclic-v1").exists()
+
+
+@pytest.mark.parametrize("invalid", [{"selected": 120}, {"coordinate_changes": True}, {"candidates": []}])
+def test_invalid_cyclic_comparison_cannot_be_published(placed_triangle, monkeypatch, invalid):
+    def broken(*args, **kwargs):
+        return {**_compare(*args, **kwargs), **invalid}
+
+    monkeypatch.setitem(sys.modules, "nasolve.register_cyclic", SimpleNamespace(compare_cyclic=broken))
+    assert _review(placed_triangle, "--json") == 2
+    assert not (placed_triangle / "rank-reviews/cyclic-v1").exists()
 
 
 def test_named_sticky_contacts_keep_multiple_possible_images_separate():
