@@ -307,6 +307,8 @@ Open sticky interfaces also occur in deposited structures. The same geometry rea
 Each row starts with a laboratory question. Only the campaign steps you
 request run together. Use the other tools explicitly. The [checked command
 examples](current-behavior.json) list their arguments and input guides.
+Use the [offline finder](README.md#find-a-command-offline) to search by
+input, purpose or flag. A listed command can require a separate experiment.
 
 | Question | Command | Result to keep |
 | --- | --- | --- |

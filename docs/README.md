@@ -11,6 +11,8 @@ installed commands from original working data through placement, crystal
 contacts, physical strand assignment and a qualified PostMR refinement.
 The worked 899 and threefold cases show where the route stops.
 
+[Find a command offline](#find-a-command-offline) by purpose, tool or flag.
+
 **14 December decisions.** [Preserve a tentative placement](drawing-to-coot.md#keep-a-tentative-placement-for-reconstruction),
 [check whether a red phosphate belongs at an end](drawing-to-coot.md#decide-whether-a-phosphate-marks-a-cut)
 and [inspect the sticky pairs across crystal mates](drawing-to-coot.md#check-the-ends-before-deposition).
@@ -149,6 +151,30 @@ stay in the evidence ledger, not in a second current queue.
 The [periodic guide and immutable milestone ledger](topostitch-periodic.md),
 [preview/API contracts](topostitch-preview.md) and [roadmap evidence](topostitch-roadmap.json)
 retain implementation details. Historical dated “Next” paragraphs are not live instructions.
+
+## Find a command offline
+
+Run this in the source checkout with Python 3.10 or later.
+
+```sh
+mkdir -p branch-artifacts
+python3 scripts/render_command_guide.py --out branch-artifacts/commands.html
+```
+
+Open the HTML file in a browser. Search for `sticky`, `verify-bonds` or an
+input name. Filter by tool or mode to separate inspection from calculation.
+Each result shows the example and any command for reopening the result.
+Replace the example paths and check the experimental labels before use.
+The page starts no scientific jobs.
+
+The [renderer](../scripts/render_command_guide.py) reads the
+[workflow list](current-behavior.json) tested by
+[the release guide checks](../tests/test_release_guide.py).
+It quotes each argument for a POSIX shell. Output paths inside the checkout
+link back to the method guides. For a single file to take elsewhere, choose
+an output path outside the checkout. It keeps the document names as text.
+Give each export a fresh name. A parser check establishes command syntax.
+Read the case evidence for the scientific limits of an operation.
 
 ## User and contributor reading
 

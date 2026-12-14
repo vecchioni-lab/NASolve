@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>NASolve · Command finder</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1040px;padding:0 5%;color:#18384a;background:#faf9f4;font:16px/1.5 system-ui,sans-serif}
+header{margin:2.3em 0 1.5em;max-width:47em}
+small{font-weight:650;letter-spacing:.025em;color:#00665e;overflow-wrap:anywhere}
+h1,h2{font:normal 2.7em/1.14 Georgia,serif;letter-spacing:-.02em;margin:.2em 0}
+h2{font-size:1.7em}
+p{margin:.55em 0 .9em}
+form{display:grid;gap:.6em;grid-template-columns:1.5fr 1.1fr 1fr auto;align-items:end}
+label{font-size:.86em;font-weight:600;min-width:0}
+input,select,button{display:block;width:100%;height:2.8em;border:1px solid #a5bdb6;color:#193847;background:#fff;padding:0 .65em;border-radius:6px;font:400 1rem system-ui;margin-top:.3em}
+button{background:#005a55;color:white;cursor:pointer}
+:focus-visible{outline:3px solid #ab5b16;outline-offset:3px}
+output{display:block;margin:.85em 0;font-size:.92em;color:#465b66}
+article{padding:1.4em 1.6em;margin-bottom:1.2em;background:white;border:1px solid #ceddd7;border-radius:10px;overflow-wrap:anywhere}
+.cmd{padding:.65em 1em;margin:.55em 0;background:#eff6f3;border-left:3px solid #498b7c}
+.cmd small{font-size:.77em}
+code{font: .89em/1.55 ui-monospace,monospace;display:block;white-space:pre-wrap;margin-top:.2em;user-select:all}
+footer,a{font-size:.92rem;color:#24635f}
+footer{margin-top:1em}
+a{text-underline-offset:3px}
+[hidden]{display:none!important}
+@media(max-width:790px){form{grid-template-columns:1fr 1fr}h1{font-size:2.1em}article{padding:1em}.cmd{padding:.5em .65em}}
+@media(max-width:540px){form{grid-template-columns:1fr}header{margin:1.5em 0 1em}}
+</style>
+</head>
+<body>
+<header><small>NASolve · Laboratory guide</small>
+<h1>Find a command</h1>
+<p>Search by task, tool, file or flag. Try <strong>sticky</strong>, <strong>phosphate</strong> or <strong>verify-bonds</strong>.
+Select a command to copy it. This page runs no jobs.</p>
+<p>Replace example paths, labels and flag values with your own. Check the crystal setting, column names and original Free R assignments before running a job. Each example lists its method guide.</p></header>
+<form role="search">
+<label>Search<input id="query" type="search" autocomplete="off" placeholder="e.g. bent arm"></label>
+<label>Tool<select id="tool"><option value="">All tools</option>$tools</select></label>
+<label>Mode<select id="mode"><option value="">All modes</option>$modes</select></label>
+<button type="reset">Clear</button>
+</form>
+<output aria-live="polite">$count examples</output>
+<main>
+$cards
+</main>
+<script>
+const form=document.querySelector('form'), field=id=>document.getElementById(id);
+const normal=s=>s.toLowerCase().replaceAll('χ','chi').replaceAll('_',' ');
+const entries=Array.from(document.querySelectorAll("article"),el=>({
+  el, text:normal(el.id+' '+Array.from(el.querySelectorAll('h2,small,p,code,footer')).map(x=>x.textContent).join(' '))
+}));
+function filter(){
+  const words=normal(field('query').value).trim().split(/\s+/);
+  let shown=0;
+  for(const {el,text} of entries){
+    const match=words.every(t=>text.includes(t))&&['tool','mode'].every(k=>!field(k).value||field(k).value===el.dataset[k]);
+    el.hidden=!match;
+    if(match)shown++;
+  }
+  const count=shown?shown+' of '+entries.length+' examples':'No match. Try fewer words or clear the filters.';
+  document.querySelector('output').textContent=count;
+}
+form.oninput=filter;
+form.onchange=filter;
+form.onsubmit=event=>{event.preventDefault();filter()};
+form.onreset=()=>setTimeout(filter,0);
+filter();
+</script>
+</body>
+</html>

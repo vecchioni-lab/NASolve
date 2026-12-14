@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- Generate a [searchable offline command guide](docs/README.md#find-a-command-offline)
+  from the same argument lists tested against the CLI. The page displays
+  example commands and the steps for reopening a result without running jobs.
+
 - Distinguish [checkpoint link review](docs/cif-doctor-completion-queue.md#pipeline-position)
   from the [written DNA backbone check](docs/drawing-to-coot.md#carry-a-complete-rank-into-refinement).
   Record where the matched centre-cut comparison applies pair omissions and
