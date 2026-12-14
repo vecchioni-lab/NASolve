@@ -41,6 +41,11 @@ contacts across crystal symmetry all agree.
 ## Reading the measurements
 
 The table ranks occupied phosphorus atoms from most negative to most positive.
+Start at the top even if the flag count is zero. Compare the first reading
+with the median and quartiles before treating it as an isolated trough.
+In the [register viewer](nick-register.md), **Lowest at P** follows that
+atom through the available assignments. The grid trough near P and the
+positive shell are separate measurements.
 The PO mean averages P and the modeled, occupied OP1/OP2 positions, with
 O1P/O2P accepted as aliases. Each conformer-specific P gets its own rank.
 A shared P gets one rank. Its per-atom context averages alternate oxygen or

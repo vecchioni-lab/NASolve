@@ -12,7 +12,22 @@ nasolve-nick-register triangle.cif signed.mtz slots.json \
   --include-reversed --out nick-review
 ```
 
-Open `nick-review/index.html` locally. The inputs are the exact coordinate
+Open `nick-review/index.html` locally. Choose **Lowest at P** to jump to
+the lowest signed density at a mapped, occupied phosphorus, even when
+no point reaches the contour. **Input P by signed density** lists the
+mapped conformers in the original scan's rank order. The gold dot marks
+the selected P. Red rings still require the negative contour. Changing
+assignments keeps the same rank selected when it is available.
+
+Read the value at the atom separately from the lowest grid sample
+within 1.5 Å and the highest sample 2–5 Å away. A concentrated trough
+may lie off the atom. Rank one is relative to this input map, and a
+phosphorylated 5′ end still contains P. Confirm the ordered strand and
+both flanks before proposing a cut. This display does not add flags
+or change the suggested trial. Older saved pages retain their original
+controls. Generate a new packet in a fresh directory to use this view.
+
+The inputs are the exact coordinate
 model and signed MTZ coefficients, its [registered drawing-slot
 ledger](fixed-track-register.md#prepare-a-model-bound-ledger), and the seven
 ordered strands for each proposed centre start. Each `--hypothesis` gives the

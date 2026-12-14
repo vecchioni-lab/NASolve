@@ -99,3 +99,22 @@ def test_shared_and_alternative_phosphates_match_selected_conformer():
     shown = data["candidates"][0]["sites"][0]
     assert shown["end"] == "5′ phosphate"
     assert [r["rank"] for r in shown["readings"]] == [1, 3]
+
+
+def test_lowest_at_atom_is_navigable_without_a_contour_flag():
+    site = {"target_linear": ["G", 2], "target_drawing": ["G", 2], "source_drawing": ["G", 2],
+            "model": ["E", 20, ""], "altloc": "", "C1_A": [1, 2, 3], "old_base": "A",
+            "target_base": "A", "target_phosphate": True, "old_track": ["A", "B", 4]}
+    scan = {"threshold_sigma": 3, "unscored_sites": [], "sites": [
+        {"chain": "E", "residue_number": 20, "insertion_code": "", "altloc": "",
+         "p_xyz_A": [2, 2, 3], "rank": 1, "p_sigma": -1.70, "negative_at_p": False,
+         "local_negative_peak": {"sigma": -3.1, "distance_from_P_A": 1.5}}]}
+    page = render_nick_register_report(scan, [{"label": "input", "status": "preview",
+                                               "preview": {"sites": [site]}}])
+    data = _payload(page)
+    assert data["flags"] == [] and data["threshold"] == 3
+    reading, = data["candidates"][0]["sites"][0]["readings"]
+    assert (reading["rank"], reading["sigma"], reading["flag"]) == (1, -1.70, False)
+    assert (reading["trough"], reading["offset"]) == (-3.1, 1.5)
+    assert 'id="p-rank"' in page and 'id="lowest-p"' in page
+    assert "No modelled P crossed" in page

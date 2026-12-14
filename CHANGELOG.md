@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- Find the [lowest signed density at a phosphorus](docs/nick-register.md)
+  in the register viewer even if no sites cross the contour. Follow an
+  atom by rank and compare it with the nearby grid minimum. The scan
+  threshold, flags and strand recommendations are unchanged.
+
 - The [strand viewer](docs/fixed-track-register.md#compare-all-three-assignments)
   groups the two strand crossings at each junction and shows which
   junction sites move. Select one strand crossing

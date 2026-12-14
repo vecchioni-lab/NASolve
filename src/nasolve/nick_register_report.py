@@ -103,8 +103,10 @@ def render_nick_register_report(scan: dict, candidates: list[dict], decision=Non
     flags = []
     for row in scan["sites"]:
         key = (row["chain"], row["residue_number"], row["insertion_code"])
+        trough = row.get("local_negative_peak") or {}
         reading = dict(rank=row["rank"], sigma=row["p_sigma"], flag=row["negative_at_p"],
                        alt=row["altloc"], xyz=row["p_xyz_A"], author=_address(key),
+                       trough=trough.get("sigma"), offset=trough.get("distance_from_P_A"),
                        shell=(row.get("nearby_positive_peak") or {}).get("sigma"))
         if "p_sigma_grid" in row:
             reading["gridSigma"] = row["p_sigma_grid"]

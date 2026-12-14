@@ -16,6 +16,9 @@ button,select{cursor:pointer}select{max-width:100%}:focus-visible{outline:3px so
 .layers{border-top:1px solid #596b6a;padding:.68rem .85rem}.layers label{cursor:pointer}.layers input{accent-color:#e8b25f}
 .key::before{content:"";display:inline-block;width:.88rem;height:.19rem;vertical-align:.24rem;margin-right:.3rem;background:var(--swatch)}
 .panel{padding:.9rem 1rem .8rem;border-left:3px solid #719786;background:#efefe5}.panel h2{font-size:1.35rem}
+.rank-picker{display:flex;gap:.4rem;flex-wrap:wrap;margin:.25rem 0 .4rem}.rank-picker select{flex:1 1 12rem;min-width:0}
+#lowest-p{background:#195e55;color:white;border-color:#195e55;font-weight:600}
+#lowest-p:disabled{opacity:.55;cursor:default}
 #probe-plot{width:100%;height:auto;max-height:270px;display:block;background:#f1f1e9;border-radius:4px}
 #site-detail,#group-description{min-height:3em}.fine,small{color:#496158;font-size:.88rem}.mark{color:#843a31;font-weight:600}
 .evidence{border-top:1px solid #bfc9be;margin-top:1.25rem;padding-top:1.15rem}.records{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1rem}.links a{display:inline-block;margin:0 .9rem .35rem 0}
@@ -27,7 +30,7 @@ th{color:#38544b}.compact{font-size:.85rem}.warn{background:#f5e9db;border-left:
 <main>
 <header><b>NASolve / Willow</b><span>Fixed-duplex register inspection</span></header>
 <h1>Which strand follows this duplex?</h1>
-<p>Trace an ordered strand across the measured sugar positions. The red rings mark negative difference density at the input model’s occupied phosphates.</p>__P_SAMPLING__
+<p>Trace an ordered strand across the measured sugar positions. Red rings mark input P atoms at or below the chosen negative contour. The gold dot locates the selected P.</p>__P_SAMPLING__
 <div class="choose"><label for="assignment">Strand assignment</label><select id="assignment"></select><button id="reset" type="button">Reset view</button></div>
 __DECISION__
 <section class="grid"><div>
@@ -36,6 +39,9 @@ __DECISION__
 <div class="legend"><span class="key" style="--swatch:#318e80">Same crossing site</span><span class="key" style="--swatch:#c4822b">New crossing site</span><span class="key" style="--swatch:#8f72a4">Opened centre seam</span></div>
 <div class="fine">Drag to rotate. Scroll or use + and − to zoom. Select a sugar in the view or the site list. Coloured paths follow the target strands in 5′→3′ order.</div></div>
 <aside class="panel"><h2>Physical site</h2><label for="site">Sugar in the input model</label><br><select id="site"></select>
+<div><label for="p-rank">Input P by signed density</label>
+<div class="rank-picker"><select id="p-rank" aria-describedby="rank-note"></select><button type="button" id="lowest-p">Lowest at P</button></div>
+<div id="rank-note" class="fine"></div></div>
 <p id="site-detail" aria-live="polite"></p><p id="group-description" class="fine"></p>
 <h2>Centre opening</h2><p id="cut-readout"></p>
 <h2>Sticky ends</h2><p id="sticky-readout" class="fine"></p></aside></section>
@@ -59,7 +65,7 @@ const el=id=>document.getElementById(id);
 const canvas=el("register-canvas"), ctx=canvas.getContext("2d");
 const palette=["#93c3ba","#8daed6","#dac08f","#bca8d7","#b3c789","#d39e8b","#9dbecb"];
 const ink={retained:"#71d9c1",new:"#ffc676",rejoined:"#e8b385",removed:"#d59b9b",cut:"#d1a9e8"};
-let chosen=0, selected=-1, projected=[], pressed=null;
+let chosen=0, selected=-1, projected=[], pressed=null, selectedRank=null;
 let yaw=-.28, pitch=-.24, zoom=1;
 const current=()=>packet.candidates[chosen];
 function setText(id,value){el(id).textContent=value}
@@ -68,16 +74,20 @@ function option(node,text,value){const o=document.createElement("option");o.text
 function describe(){
   const c=current(), s=c?.sites[selected];
   el("site").value=String(selected);
+  if(!s?.readings.some(r=>r.rank===selectedRank))selectedRank=s?.readings[0]?.rank??null;
+  el("p-rank").value=selectedRank==null?"":String(selectedRank);
   if(!s){setText("site-detail","Choose an assignment with a complete physical track.");setText("group-description","");return}
   setText("site-detail",s.author+" · "+s.old+" → "+s.base+". Source drawing "+s.source+
     ". Target drawing "+s.target+", ordered position "+s.linear+".");
   const group=s.end || "internal phosphate";
   const readings=s.readings.map(r=>"P"+(r.alt?" ("+r.alt+")":"")+" "+r.sigma.toFixed(2)+"σ, rank "+r.rank+__GRID_READING__
-    (r.shell==null?"":". Peak 2–5 Å from P: "+r.shell.toFixed(2)+"σ"));
+    (r.flag?" · flagged":" · above contour")+
+    (r.trough==null||r.offset==null?"":". Local grid minimum "+r.trough.toFixed(2)+"σ at "+r.offset.toFixed(2)+" Å from P")+
+    (r.shell==null?"":". Maximum 2–5 Å from P "+r.shell.toFixed(2)+"σ"));
   setText("group-description","Proposed chemistry: "+group+". "+(readings.length?
     "Input map: "+readings.join(" / ")+".":"The input has no scored P for this conformer."));
 }
-function setSite(i){selected=i;describe();draw()}
+function setSite(i,rank=null){selected=i;selectedRank=rank;describe();draw()}
 function addLink(parent,name,href){const e=document.createElement("a");e.textContent=name;e.href=href;parent.append(e)}
 function siteLink(cell,c,i){const b=document.createElement("button");b.type="button";b.className="compact";b.textContent=c.sites[i].author;b.onclick=()=>setSite(i);cell.append(b)}
 function drawOpening(){
@@ -113,15 +123,28 @@ function drawOpening(){
 }
 function showCase(){
   const c=current(), picker=el("site");
-  picker.replaceChildren();el("links").replaceChildren();el("crossovers").replaceChildren();
+  const ranks=el("p-rank"),lowest=el("lowest-p");
+  picker.replaceChildren();ranks.replaceChildren();el("links").replaceChildren();el("crossovers").replaceChildren();
+  ranks.disabled=lowest.disabled=true;
   if(!c){setText("counts","No assignments were supplied.");describe();draw();return}
   c.sites.forEach((s,i)=>option(picker,s.author+" · target "+s.target,i));
-  const flagSites=new Map();
-  c.sites.forEach((s,i)=>s.readings.filter(r=>r.flag).forEach(r=>flagSites.set(r.rank,i)));
-  selected=flagSites.size?flagSites.get(Math.min(...flagSites.keys())):-1;
+  const ranked=c.sites.flatMap((s,i)=>s.readings.map(r=>({i,r}))).sort((a,b)=>a.r.rank-b.r.rank);
+  const byRank=new Map(ranked.map(({i,r})=>[r.rank,i]));
+  option(ranks,ranked.length?"Choose a ranked P":"No mapped P","");
+  ranks.options[0].disabled=true;
+  for(const {r} of ranked)option(ranks,"#"+r.rank+" · "+r.author+(r.alt?" "+r.alt:"")+" · "+r.sigma.toFixed(2)+"σ",r.rank);
+  ranks.disabled=lowest.disabled=!ranked.length;
+  const pickRank=rank=>{if(byRank.has(rank))setSite(byRank.get(rank),rank)};
+  ranks.onchange=()=>pickRank(Number(ranks.value));
+  lowest.onclick=()=>pickRank(ranked[0]?.r.rank);
+  setText("rank-note",ranked.length?ranked.length+" of "+packet.occupied+" input P conformers mapped. "+
+    packet.flags.length+" at or below −"+packet.threshold+"σ in the input. Rank uses the atom position.":
+    "This assignment has no mapped phosphorus readings.");
+  if(!byRank.has(selectedRank))selectedRank=ranked[0]?.r.rank??null;
+  selected=byRank.get(selectedRank)??-1;
   document.querySelectorAll("[data-rank]").forEach(button=>{
-    const i=flagSites.get(Number(button.dataset.rank));button.disabled=i===undefined;
-    button.onclick=()=>{if(i!==undefined)setSite(i)};
+    const rank=Number(button.dataset.rank);button.disabled=!byRank.has(rank);
+    button.onclick=()=>pickRank(rank);
   });
   if(selected<0 && c.sites.length)selected=c.cut.length?c.cut[1]:0;
   const cross=c.edges.filter(e=>e[2]==="new"||e[2]==="retained");
@@ -211,6 +234,11 @@ function draw(){
   });
   if(selected>=0){
     const p=projected[selected],label=c.sites[selected].author;
+    const reading=c.sites[selected].readings.find(r=>r.rank===selectedRank);
+    if(reading){
+      const atom=point(reading.xyz);
+      line(p,atom,"#ffe177",2);circle(atom,4,"#172f38");circle(atom,3,"#ffe177");
+    }
     circle(p,7,"#f6e19c",false);
     ctx.font="12px sans-serif";ctx.textAlign="left";
     const x=Math.max(5,Math.min(w-ctx.measureText(label).width-14,p.x+9)),y=Math.max(20,Math.min(h-6,p.y-8));
