@@ -16,6 +16,26 @@ audit=importlib.util.module_from_spec(spec);spec.loader.exec_module(audit)
 def ledger():return json.loads((ROOT/'docs/topostitch-roadmap.json').read_text())
 
 
+def test_a2t7_outcome_tracks_physical_phosphates_without_closing_blind_control():
+    data = ledger()
+    example = next(row for row in data["benchmarks"] if row["id"] == "B08")
+    key = "E_A2T7_CENTRE_REGISTER"
+    assert key in data["evidence"]
+    study = data["evidence"][key]
+    assert key in next(row["evidence"] for row in data["milestones"] if row["id"] == "S02")
+    assert example["fixed_site_cyclic_repartition"]["rigid_body_rotation"] is False
+    assert "M115" in study["result"] and "7U3O" in study["result"]
+    assert "independent" in study["limitation"].lower()
+    guide = ROOT / study["reference"].split("#")[0]
+    text = guide.read_text(encoding="utf-8")
+    for shift, first in enumerate((101, 115, 108)):
+        # A 7-residue phase on a 21-residue cycle. The writer always starts at M1.
+        names = [f"M{1 + (site - first) % 21}" for site in (101, 108, 115)]
+        assert "| " + " | ".join([f"{120*shift}°", f"M{first}", *names]) + " |" in text
+    assert guide.name in (ROOT / "docs/p1-register-walkthrough.md").read_text(encoding="utf-8")
+    assert guide.name in (ROOT / "docs/campaign-model-roadmap.md").read_text(encoding="utf-8")
+
+
 def test_evidence_points_to_existing_sections_in_a_public_checkout():
     sections = {}
     for item in ledger()["evidence"].values():

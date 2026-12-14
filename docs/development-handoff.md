@@ -4,13 +4,19 @@ Updated **14 December 2026**. The [audited roadmap](topostitch-roadmap.md)
 is the decision queue. Linden coordinates the Willow/Pine work. Rowan
 checks the native receiver and Hazel checks written chemistry independently.
 
+**Current finding.** [W567 · a2T7](a2t7-centre-register.md) follows M115
+through three matched refinements. That P stays lowest after the 120°
+recut. Rfree and original intensity error favour different starts.
+Keep all three models for inspection. The
+[density companion](nick-register.md#compare-density-at-one-physical-site)
+is automatic. Refinements run separately. B08 still needs its independent
+intact-body control.
+
 **Merge preparation.** [W565](pre-mr-models.md#consider-a-reviewed-model-from-another-crystal)
-verified a shared donor folder across plain resumes with participation
-enabled, disabled and restored. [W566](p1-register-walkthrough.md) replays
-two public P1 deposits from a fresh install. The quiet 9ZYW map still
-has a lowest P. The 7U3O centre phosphorus at M115 stays present under
-both cuts. The relocated 7U3O seed reopened. 9ZYW refused the unequal
-arm swap. Keep these checkpoints separate from an independent solve.
+verified private donor opt-out and resume. [W566](p1-register-walkthrough.md)
+replays public P1 deposits and the unequal-arm refusal. The last full
+suite at `6f7803b2` predates the density companion. Recheck the chosen
+integration tip before release.
 
 **Prior controls.** [W560–564](topostitch-roadmap.md) connect
 [rank review](pre-mr-models.md) to a [three-way view and explicit seed](fixed-track-register.md#use-a-reviewed-comparison).
@@ -61,7 +67,7 @@ when the topology supports it. The checked reader reopened all three
    measures missing slots. Repartition and chemical recovery remain open.
    The [three intact orientations](campaign-model-roadmap.md#three-orientation-asymmetric-triangle-check-w93-planned)
    need their own post-refinement controls with the answer withheld.
-   Keep the earlier 7U3O wrong-register and unequal 9ZYW controls.
+   Keep the earlier 7U3O nondeposited register and unequal 9ZYW controls.
 3. For a changed 899 seam, establish all joins, correct base edges,
    periodic packing, local density and matched refinement using the
    original Free assignments. Keep the W535 displacement refusal and
@@ -81,7 +87,10 @@ when the topology supports it. The checked reader reopened all three
 
 The integration base on `main` was `1daaeb4bb17741bf1f0c1fbcf9336cceaa944c6a`
 when checked on 14 December. The published Willow tip was `734d683f`.
-Recheck both before merging. Compare the exact candidate and validation
+Recheck both before merging. The [W567 study](a2t7-centre-register.md)
+and the density changes at `5d19f1b9` have their local replay in
+`NASolve:branch-artifacts/willow/2026-12-14-a2t7-centre-001/README.md`.
+Compare the earlier candidate and validation
 in `NASolve:branch-artifacts/willow/2026-12-14-merge-check-001/README.md`
 with the earlier full run at `cf9373a28bdbed59b3f336021f90c9b819249a5f`
 (16,205 tests, 342 subtests, 18 skipped). Keep generated evidence local.
