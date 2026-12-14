@@ -312,7 +312,8 @@ def _written_geometry(path, parent, register, source, product, references, termi
     return joins, hands
 
 
-def build_register_seed(model_path, ledger_path, target_path, *, centre_start, rod_shift, out, model_number=None):
+def build_register_seed(model_path, ledger_path, target_path, *, centre_start, rod_shift, out, model_number=None,
+                        comparison=None):
     """Construct one cyclic register seed from the original model and the declared order."""
     try:
         import gemmi
@@ -322,8 +323,16 @@ def build_register_seed(model_path, ledger_path, target_path, *, centre_start, r
     out, model_path, ledger_path, target_path = map(Path, (out, model_path, ledger_path, target_path))
     if out.exists() or out.is_symlink():
         raise ValueError("Choose a new seed output directory")
+    if comparison is not None:
+        from .register_seed_comparison import replay_choice, verify_choice
+        comparison = Path(comparison)
+        link = replay_choice(model_path, ledger_path, target_path, comparison, centre_start=centre_start,
+                             rod_shift=rod_shift, model_number=model_number)
+        model_number = link["model_number"]
     report = preview_register(model_path, ledger_path, target_path, centre_start=centre_start, rod_shift=rod_shift,
                               model_number=model_number)
+    if comparison is not None:
+        verify_choice(comparison, link, report)
     ledger = json.loads(ledger_path.read_bytes())
     structure, model = _read_model(model_path, model_number, gemmi)
     paths, ids, source, omitted = _source_coordinates(model, report, ledger, gemmi, np)
@@ -360,12 +369,21 @@ def build_register_seed(model_path, ledger_path, target_path, *, centre_start, r
                 raise ValueError(f"The {role} input changed during construction")
         receipt = packet / "seed.json"
         receipt.write_text(json.dumps(record, indent=2, allow_nan=False) + "\n", encoding="utf-8")
-        # Both files are complete before reserving the directory. Atomic
+        members = [path]
+        if comparison is not None:
+            verify_choice(comparison, link, report)
+            link["seed_receipt"] = {"file_name": receipt.name, "sha256": file_sha256(receipt)}
+            link["written_model"] = record["written_model"]
+            proof = packet / "comparison-link.json"
+            proof.write_text(json.dumps(link, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+            members.append(proof)
+        members.append(receipt)
+        # All files are complete before reserving the directory. Atomic
         # same-volume renames work on filesystems without hard-link support.
         out.mkdir()
         created = []
         try:
-            for member in (path, receipt):
+            for member in members:
                 stat = member.stat()
                 dest = member.rename(out / member.name)
                 created.append((dest, stat))
@@ -387,16 +405,20 @@ def main(argv=None):
     p.add_argument("--centre-start", type=int, required=True)
     p.add_argument("--rod-shift", type=int, choices=(0, 1, 2), required=True)
     p.add_argument("--model-number", type=int)
+    p.add_argument("--comparison", type=Path, metavar="FILE",
+                   help="Recheck a cyclic preview or campaign comparison and its protected sites before writing")
     p.add_argument("--out", type=Path, required=True, help="New directory for the seed and its atom-source report")
     a = p.parse_args(argv)
     try:
         r = build_register_seed(a.model, a.ledger, a.target, centre_start=a.centre_start, rod_shift=a.rod_shift,
-                                model_number=a.model_number, out=a.out)
+                                model_number=a.model_number, out=a.out, comparison=a.comparison)
     except (OSError, ValueError, RuntimeError, ImportError) as exc:
         print(f"Register seed failed: {exc}", file=sys.stderr)
         return 2
     print(f"{a.out / r['written_model']['file_name']}   {r['fixed_C1_count']} fixed C1′ sites, "
           f"{r['changed_bases']} changed bases, {len(r['new_bridges'])} rebuilt bridges. Geometry review required.")
+    if a.comparison is not None:
+        print(f"Verified cyclic assignment {a.rod_shift * 120}° · {a.out / 'comparison-link.json'}")
     for bridge in r["new_bridges"]:
         up, down = bridge["target_edge"]
         print(f"{up[0]}:{up[1]} → {down[0]}:{down[1]}   C3′–O3′ {bridge['written_C3_O3_A']:.3f} Å   "
