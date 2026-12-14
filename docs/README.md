@@ -1,6 +1,6 @@
 # NASolve documentation map
 
-Updated **13 December 2026**, unified NASolve. Start with the [user guide](../README.md)
+Updated **14 December 2026**, unified NASolve. Start with the [user guide](../README.md)
 for installed commands and the [current behavior JSON](current-behavior.json) for
 command contracts. The [short handoff](development-handoff.md) records ownership,
 evidence and the next bounded task. The [TopoStitch descriptor](topostitch.md)
@@ -10,6 +10,12 @@ explains the full path; the [audited roadmap](topostitch-roadmap.md) owns open g
 installed commands from original working data through placement, crystal
 contacts, physical strand assignment and a qualified PostMR refinement.
 The worked 899 and threefold cases show where the route stops.
+
+**14 December decisions.** [Preserve a tentative placement](drawing-to-coot.md#keep-a-tentative-placement-for-reconstruction),
+[check whether a red phosphate belongs at an end](drawing-to-coot.md#decide-whether-a-phosphate-marks-a-cut)
+and [inspect the sticky pairs across crystal mates](drawing-to-coot.md#check-the-ends-before-deposition).
+The [fixed-site cyclic reassignment](campaign-model-roadmap.md#rotate-the-strand-assignment-on-fixed-sites-b08-queued)
+is queued separately from the existing rigid rotations.
 
 The [report-style walkthrough series](campaign-model-roadmap.md#report-style-cli-walkthroughs-queued)
 is planned for new and returning CLI users; its first deposited example remains
@@ -82,7 +88,7 @@ adds no fit improvement. Its frozen prediction supplies a plain Fo−Fc map with
 1,881 working coefficients and no test observations, loaded explicitly in Coot.
 Coordinates and original flags are unchanged; model-derived phases remain a limit.
 
-**Latest 899 refinement:** [paired-end diffraction and matched phosphate correction](topostitch-periodic.md#w533--test-the-phosphate-repair-through-matched-diffraction)
+**Earlier 899 refinement:** [paired-end diffraction and matched phosphate correction](topostitch-periodic.md#w533--test-the-phosphate-repair-through-matched-diffraction)
 preserve the first paired interface and recover its remaining cage; the complete
 model remains REVIEW. Full ordinary ancestry and deposition qualification are open.
 [Fixed-model scale and matched-hand diagnosis](topostitch-periodic.md#w538--compare-the-two-screw-hands-on-identical-working-data)
@@ -90,7 +96,7 @@ now separates a modest work/original-test scaling gain from unresolved shape and
 processing. The matched fixed-body comparison favors P6₅; it does not prove the
 space group or clear the two-lattice processing concern.
 
-**Latest donor controls:** [W539 solved-donor and whole-carry comparison](topostitch-periodic.md#w539--compare-solved-donors-and-carry-the-repaired-whole-model)
+**Earlier donor controls:** [W539 solved-donor and whole-carry comparison](topostitch-periodic.md#w539--compare-solved-donors-and-carry-the-repaired-whole-model)
 and [W540 archived AF-derived MR](topostitch-periodic.md#w540--place-the-archived-af-derived-shape-on-current-working-data)
 retain stronger donor likelihood, incomplete interfaces and a native scale-cap
 limit. The original 9N solution reports .1781/.1917; current 8N is a different
@@ -100,7 +106,7 @@ absence handling, prior test exposure and end gaps remain explicit; the
 21/21/12-bp fragment search stopped incomplete at its ten-minute cap.
 X11 follow-ups remain queued; the next computational comparison uses existing pruning.
 
-**Latest 3T18 finishing:** [all-atom accommodation and independent chemical audit](topostitch-periodic.md#w528--recover-named-phosphate-frames-and-audit-the-written-endpoint)
+**3T18 finishing:** [all-atom accommodation and independent chemical audit](topostitch-periodic.md#w528--recover-named-phosphate-frames-and-audit-the-written-endpoint)
 recover the covalent backbone while retaining the bend and real ends. Residual
 paired-base packing and ordinary diffraction remain open; this is not deposition
 acceptance or an automatic repair command.

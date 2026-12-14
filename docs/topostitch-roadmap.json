@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "kind": "topostitch-development-roadmap",
-  "updated": "2026-12-12",
+  "updated": "2026-12-14",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
-  "audited_code_commit": "fb2757626f126e05596e4c21e4a98a0b8e44afb9",
+  "audited_code_commit": "41ef0df7e786c05b386a6e818cc4fb9ecb909c1c",
   "runtime_authority": false,
   "finish_lines": {
     "explicit_stitch": "One explicitly chosen canonical connection can be placed, locally qualified, compared against a matched refinement control and inspected as an immutable unselected child (S01, S03-S07). Final altered-arm end-to-end demonstration: pass the frozen geotest panel (B09), including X11_18 in P4_3 and X11_22, after the general geometry/refinement gates.",
@@ -171,7 +171,8 @@
       ],
       "goal": "Reduce manual end declarations while retaining true nicks, protected junctions, uncertainty and user intent.",
       "delivered": [
-        "Declared chemical routes/core pairs can produce logical ends and windows. NARestraints run-based recovery was reviewed but is not integrated."
+        "Declared chemical routes/core pairs can produce logical ends and windows. NARestraints run-based recovery was reviewed but is not integrated.",
+        "W556 tested map visibility at known changes. Both missed sites and unrelated peaks occurred."
       ],
       "acceptance": [
         "Reuse NARestraints geometric seeds and weak-pair run rescue through logical routes; preserve alternatives, gaps, missing coverage and explicit do-not-connect declarations.",
@@ -183,14 +184,15 @@
       "evidence": [
         "E_SOFTWARE",
         "E_NAR_REVIEW",
-        "E_BLUNT_ASYM_PLAN"
+        "E_BLUNT_ASYM_PLAN",
+        "E_899_CUT_DECISION"
       ],
       "last_audit": {
-        "date": "2026-11-16",
-        "reviewer": "Linden",
-        "code_commit": "5965d8588984c6991f587bdaec049639264d03e4",
-        "human_update": 93,
-        "scope": "Planning acceptance extended for blunt/asymmetric controls; prior delivered runtime scope and open scientific gates unchanged. No new native solve."
+        "date": "2026-12-14",
+        "code_commit": "5f3701fac06826e616073efd0d6a766146cd6f41",
+        "human_update": 556,
+        "reviewer": "Linden with Rowan and Hazel evidence",
+        "scope": "W556 tested map visibility at known changes. Both missed sites and unrelated peaks occurred."
       }
     },
     {
@@ -358,7 +360,8 @@
         "W504: Seven899 paired-cap fits preserve other ends but collide with held paired context; a distinct original-end flexible control remains possible.",
         "W505: Original899 end accommodation improves planes and packing but remains open at its unchanged source cap; finite retained and refused states are separate.",
         "W529: explicit canonical paired-template preparation and frozen inspectable alternatives; saved899/3T18 replay and semantic refusal controls, not general native recovery.",
-        "W541 closes the explicit input-authoring gap: installed example/request commands freeze caller-reviewed source, template, crystal images, real ends and bounds for the unchanged paired constructor. Independent command-only relocation and refusal checks pass; scientific acceptance remains separate."
+        "W541 closes the explicit input-authoring gap: installed example/request commands freeze caller-reviewed source, template, crystal images, real ends and bounds for the unchanged paired constructor. Independent command-only relocation and refusal checks pass; scientific acceptance remains separate.",
+        "W555 placed three drawing-derived arms. Reassigning fixed sites did not recover a continuous triangle."
       ],
       "acceptance": [
         "Known-answer straight-to-curved, bent-to-straight and changed-direction cases recover within predeclared scope; healthy controls do not receive unjustified changes.",
@@ -367,7 +370,7 @@
         "Internal helix recovery explicitly compares neighbouring base-plane orientation, spacing, lateral offset/overlap and twist before deformation, after placement and after restrained recovery, including fixed-flank transitions. Within-pair coplanarity and between-pair stacking remain distinct; allow supported curvature/nonuniform twist rather than enforcing universal parallelism. Connectivity, sugar-sign retention and R factors alone do not close this gate. Investigator emphasis2026-11-22; planning only, reuse existing frame/geometry owners.",
         "Distinguish construction success, technical refinement readiness and post-recovery scientific acceptance. A consistent strained proposal may enter existing NASolve/Phenix recovery with explicit bend-preserving anchors; no requirement to improve every pair or angle before refinement. Preserve hard identity/chemistry/cap/native-binding guards and evaluate final recovery separately."
       ],
-      "next_action": "Review W525 private prepare→inspect receiver for eventual installed integration. Preserve explicit source/chemistry/image/window authority, global held/write exclusion and the899/3T18 positive/negative replays. Broader self-image incidence, arbitrary modified chemistry and real variable-size windows need their own controls; native recovery and density-driven choice are separate.",
+      "next_action": "Keep the paired cores and test new junction boundaries against all intended links and neighbouring copies. Use a straight sibling for each prespecified shape. Review W525 private prepare→inspect receiver for eventual installed integration. Preserve explicit source/chemistry/image/window authority, global held/write exclusion and the 899/3T18 positive/negative replays. Broader self-image incidence, arbitrary modified chemistry and real variable-size windows need their own controls; native recovery and density-driven choice are separate.",
       "evidence": [
         "E_SOFTWARE",
         "E_NATIVE_8D93",
@@ -638,14 +641,15 @@
         "E_TARGET_COMBINED_NATIVE",
         "E_PAIRED_PREPARATION_REPLAY",
         "E_INSTALLED_PAIRED_PREPARATION",
-        "E_PAIRED_INPUT_CLI"
+        "E_PAIRED_INPUT_CLI",
+        "E_899_REGISTERED_BEND"
       ],
       "last_audit": {
-        "date": "2026-12-11",
-        "code_commit": "0768766c9c53a89d218e6322dc8e14616f47bb6b",
-        "human_update": 541,
-        "reviewer": "Linden; independent installed CLI review by Hazel",
-        "scope": "Explicit reviewed input authoring, installed arithmetic example and portable prepare/inspect/refusal. No native/scientific closure; milestone remains partial."
+        "date": "2026-12-14",
+        "code_commit": "f7737aadfc221944d41bf871d0d8b451e94d6fef",
+        "human_update": 555,
+        "reviewer": "Linden with Rowan and Hazel evidence",
+        "scope": "W555 placed three drawing-derived arms. Reassigning fixed sites did not recover a continuous triangle."
       },
       "sustained_recovery_plan": {
         "status": "PLANNED_NATIVE_PARKED",
@@ -891,7 +895,8 @@
         "W527/W528 demonstrate all-atom secondary-structure-preserving finishing and a source-qualified named-oxygen seed; zero severe covalent bond/angle outliers does not clear residual pairing/packing.",
         "W529: explicit canonical paired-template preparation and frozen inspectable alternatives; saved899/3T18 replay and semantic refusal controls, not general native recovery.",
         "W531–533: source-bound 899 paired-end native diffraction, 20-atom phosphate recovery and matched continuation verify the first interface and local covalent benefit on original 1,881/88 observations. Whole-model REVIEW and ordinary-root limits remain.",
-        "W534/535 transfer the installed paired constructor to another 899 interface and retain the one-cycle refusal. The complete native audit identifies held glycosidic residuals missed by the narrower link/clash receiving screen."
+        "W534/535 transfer the installed paired constructor to another 899 interface and retain the one-cycle refusal. The complete native audit identifies held glycosidic residuals missed by the narrower link/clash receiving screen.",
+        "W557 checked 2,870 bonds and 4,417 angles in each continuation. A fitted plane missed the wrong-facing base edge."
       ],
       "acceptance": [
         "Audit and, where qualified, relax all affected backbone/sugar geometry, chirality, stacking, planes and periodic clashes; retain unchanged/protected regions and intended contacts.",
@@ -899,7 +904,7 @@
         "For advertised explicit sticky-end enforcement modes, qualify exact-image contact geometry and native/additive coverage; independently validate any plane-only mismatch recipe without inventing canonical H-bonds, stacking or covalent closure.",
         "Follow the S04 refinement_handoff_plan: temporary strained pairing/backbone geometry can be a usable construction result. Check technical entry and preserve the imposed bend with explicit anchors, then assess geometry and diffraction after a bounded existing NASolve/Phenix recovery. No guaranteed rescue, silent scientific promotion or weakening of hard source/chemistry guards."
       ],
-      "next_action": "Reuse C131 movable/boundary/fixed membership and native-coverage owners to add complete covalent residual admission before recovery; the complete gate is not implemented; preserve the distinction between native targets and independent population ranges. Do not repeat W535 or enlarge its cap silently. A new scope must justify attachment/base mobility and include full neighbour, pair and stack context while protecting the first interface. For 3T18 use coupled intact sugar/base frames with full packing and planes in the objective.",
+      "next_action": "Inspect A1/F2 orientation and G18 under both angle standards before any new restraint hypothesis. Reuse C131 movable/boundary/fixed membership and native-coverage owners to add complete covalent residual admission before recovery; the complete gate is not implemented; preserve the distinction between native targets and independent population ranges. Do not repeat W535 or enlarge its cap silently. A new scope must justify attachment/base mobility and include full neighbour, pair and stack context while protecting the first interface. For 3T18 use coupled intact sugar/base frames with full packing and planes in the objective.",
       "evidence": [
         "E_NATIVE_8D93",
         "E_TIGHTER_NATIVE",
@@ -1109,14 +1114,15 @@
         "E_899_PHOSPHATE_DIFFRACTION",
         "E_DEC11_3T18_COMPLETE_FORCE_LIMITS",
         "E_899_SECOND_CONSTRUCTION",
-        "E_899_SECOND_RECOVERY"
+        "E_899_SECOND_RECOVERY",
+        "E_899_STICKY_END_CHECK"
       ],
       "last_audit": {
-        "date": "2026-12-11",
-        "code_commit": "eba841118e965ac7c89717368c0a5a37db7a98d8",
-        "human_update": 535,
-        "reviewer": "Linden; independent chemistry Hazel; complete-force/receiving Rowan",
-        "scope": "Sealed W531–535 matched diffraction, local correction and a second-interface cap refusal; exact written-model audits and unchanged target references. S05/S06/S07 remain partial."
+        "date": "2026-12-14",
+        "code_commit": "41ef0df7e786c05b386a6e818cc4fb9ecb909c1c",
+        "human_update": 557,
+        "reviewer": "Linden with Rowan and Hazel evidence",
+        "scope": "W557 checked 2,870 bonds and 4,417 angles in each continuation. A fitted plane missed the wrong-facing base edge."
       }
     },
     {
@@ -1250,7 +1256,8 @@
         "W543 completes the installed prepared-source execution and portable written REVIEW child on corrected 899, retaining 119 links, 7,951 native definitions, 51 additions, original 1,881/88 flags and the repaired first interface. Prior root/preflight remains unchanged; broader policies, ordinary adoption and the full network stay open.",
         "W544 retains all119-P support, phase-omission, regional elemental-P and exact path controls on1881 fixed work rows. Primary A2-A4 remains ambiguous; secondary F3 supplies only a conditional interior direction. No atomic model or new refinement is inferred; three source-bound viewers and independent arithmetic checks are retained.",
         "W545 carries one density-informed complete-atom F3 hypothesis through bounded local geometry and the released prepared-source XYZ child. Partial directional survival and cleared sugar strain are verified; native R changes remain small and mixed. Old-map readback, original flags, actual written geometry and two fixed-density views remain linked; no model adopted.",
-        "W546–W554 compare two fully rebuilt 8N structures and the unchanged repaired model in the released prepared-source path. The complete 9N donor shape retains a large native R improvement with the target nick. Work-only tests quantify scale, hand, conditional disorder, whole-body placement and a collective deformation. A locally paired A/F graft retains a strained F-side sugar attachment. One matched Phenix XYZ cycle gave native Rwork/Rfree 0.3361/0.3520 versus 0.3784/0.3565 from the same coordinates with isotropic B. All 2,562 fixed tensors survived native interpretation and writing. The two children differ by 0.119 Å RMS at C1′. The original 119 joins and seven 5′ hydroxyls were preserved."
+        "W546–W554 compare two fully rebuilt 8N structures and the unchanged repaired model in the released prepared-source path. The complete 9N donor shape retains a large native R improvement with the target nick. Work-only tests quantify scale, hand, conditional disorder, whole-body placement and a collective deformation. A locally paired A/F graft retains a strained F-side sugar attachment. One matched Phenix XYZ cycle gave native Rwork/Rfree 0.3361/0.3520 versus 0.3784/0.3565 from the same coordinates with isotropic B. All 2,562 fixed tensors survived native interpretation and writing. The two children differ by 0.119 Å RMS at C1′. The original 119 joins and seven 5′ hydroxyls were preserved.",
+        "W557 compared end restraints to a matched native control. The small difference in Rfree leaves the chemical hold in place."
       ],
       "acceptance": [
         "Use identical observations, Free-R flags, phase policy, refinement budget and unrelated restraints for candidate and no-repair siblings; report contacts, geometry, maps, Rwork/Rfree and tradeoffs.",
@@ -1263,7 +1270,7 @@
         "Follow the S04 refinement_handoff_plan: temporary strained pairing/backbone geometry can be a usable construction result. Check technical entry and preserve the imposed bend with explicit anchors, then assess geometry and diffraction after a bounded existing NASolve/Phenix recovery. No guaranteed rescue, silent scientific promotion or weakening of hard source/chemistry guards.",
         "For inferred routes, bind density to actual model/data/frame and distinguish work-only adaptive evidence from display maps containing test observations. Compare matched recovered siblings; low R alone cannot accept lost atoms, wrong sequence or unsupported connectivity."
       ],
-      "next_action": "Use the direct donor-shaped target as the reference for an A/F repair that can move F-side sugar and base frames together. Qualify target covalency, all three periodic interfaces and packing before matched data refinement. Preserve the work-trained scale history and prior test exposure. Raw orientation/overlap, actual grouped-ADP refinement, 3T18, X11 and the user walkthroughs retain distinct queues.",
+      "next_action": "Retain the inspected 004 parent and both stopped continuations. Do not repeat the same pull. Use the direct donor-shaped target as the reference for an A/F repair that can move F-side sugar and base frames together. Qualify target covalency, all three periodic interfaces and packing before matched data refinement. Preserve the work-trained scale history and prior test exposure. Raw orientation/overlap, actual grouped-ADP refinement, 3T18, X11 and the user walkthroughs retain distinct queues.",
       "evidence": [
         "E_MR_LOCAL",
         "E_PUBLIC_REFERENCE",
@@ -1469,14 +1476,15 @@
         "E_899_DISORDER_GROUPS",
         "E_899_RIGID_TRANSLATION",
         "E_899_COLLECTIVE_BEND",
-        "E_899_FIXED_ANISOU_XYZ"
+        "E_899_FIXED_ANISOU_XYZ",
+        "E_899_STICKY_END_CHECK"
       ],
       "last_audit": {
-        "date": "2026-12-12",
-        "code_commit": "1daaeb4bb17741bf1f0c1fbcf9336cceaa944c6a",
-        "human_update": 554,
-        "reviewer": "Linden, Rowan and Hazel",
-        "scope": "Private complete-atom models on 899-8N. Measured improvement and remaining chemistry are recorded with all matched controls. S06 remains partial."
+        "date": "2026-12-14",
+        "code_commit": "41ef0df7e786c05b386a6e818cc4fb9ecb909c1c",
+        "human_update": 557,
+        "reviewer": "Linden with Rowan and Hazel evidence",
+        "scope": "W557 compared end restraints to a matched native control. The small difference in Rfree leaves the chemical hold in place."
       }
     },
     {
@@ -1576,7 +1584,8 @@
       ],
       "goal": "Avoid repetitive prompts while keeping inferred/borrowed connections tentative and reviewable.",
       "delivered": [
-        "W165 plans an enabled-by-default read-only backbone-fit check after usable refinement: high Rfree plus coherent atom-associated negative phosphate density or significant coherent positive backbone density. Separate detection, permissioned bounded trial and adoption; matched recovery/control and geometry/map/content review remain required. Planning only: no detector, operational thresholds, CLI flag, automatic displacement or checkpoint replacement. Density ambiguity/noise calibration and source/frame binding remain gates; W164 synthetic recovery is not experimental acceptance."
+        "W165 plans an enabled-by-default read-only backbone-fit check after usable refinement: high Rfree plus coherent atom-associated negative phosphate density or significant coherent positive backbone density. Separate detection, permissioned bounded trial and adoption; matched recovery/control and geometry/map/content review remain required. Planning only: no detector, operational thresholds, CLI flag, automatic displacement or checkpoint replacement. Density ambiguity/noise calibration and source/frame binding remain gates; W164 synthetic recovery is not experimental acceptance.",
+        "W556 records the operator comparison needed after a campaign identifies a local neighbour. Automatic adoption remains open."
       ],
       "acceptance": [
         "Freeze campaign authorization once; re-resolve logical schemes in each member, preserve donor ancestry and negative evidence, honor vetoes and bound retries/resources.",
@@ -1587,14 +1596,15 @@
       "next_action": "Reuse the qualified standalone engine and campaign owners; enable broad inference only after member-level evidence is reliable. W165 default-check planning stays in its pipeline position: qualify source-bound noisy density detection before operational triggers; expose read-only findings before permissioned trials and separate adoption. The planned router must progress to lower-ranked eligible schemes after a failed recovered guess and return a flagged best usable result when none connects; see the 6 December router plan for density and held-out-data boundaries.",
       "evidence": [
         "E_BLUNT_ASYM_PLAN",
-        "E_DEFAULT_BACKBONE_CHECK_PLAN"
+        "E_DEFAULT_BACKBONE_CHECK_PLAN",
+        "E_899_CUT_DECISION"
       ],
       "last_audit": {
-        "date": "2026-11-20",
-        "code_commit": "71dda01aecc616a8bc8f94506567ef3a3218842a",
-        "human_update": 165,
-        "reviewer": "Linden; user-confirmed detection/trial/adoption distinction",
-        "scope": "Pipeline intent only; no implementation or milestone closure"
+        "date": "2026-12-14",
+        "code_commit": "5f3701fac06826e616073efd0d6a766146cd6f41",
+        "human_update": 556,
+        "reviewer": "Linden with Rowan and Hazel evidence",
+        "scope": "W556 records the operator comparison needed after a campaign identifies a local neighbour. Automatic adoption remains open."
       }
     },
     {
@@ -1616,7 +1626,8 @@
         "W67 resolves explicitly declared directed representation-boundary partners through existing graph and schema-2 proposal owners. Strict endpoint/capacity/intent checks, exact images and winding survive replay; no partner inference, atom editing or native enforcement.",
         "W228independently reviews CedarC539 consuming the shared registered graph for a named source-frame phosphate continuation:36cold checks, exact mapped labels/operators and checkpoint evidence. Intended topology remains distinct from actually printed restraints; no force or recut qualification.",
         "W412 qualifies the existing identity/topology boundary on synthetic near-neighbours: routing, real-nick phase, protected span and label-only change remain distinguishable at their owning layers. This does not implement campaign reuse.",
-        "W414 uses the installed inspector to compare two cuts of the exact same measured 5LNA placement, preserving positional crystal orbits, covalent distances and protected labels. The unresolved physical central-nick phase stays explicit; independent Phaser placements cannot substitute for alternate representatives."
+        "W414 uses the installed inspector to compare two cuts of the exact same measured 5LNA placement, preserving positional crystal orbits, covalent distances and protected labels. The unresolved physical central-nick phase stays explicit; independent Phaser placements cannot substitute for alternate representatives.",
+        "W555 accounted for all 119 intended links in a fixed-site reassignment, including three internal breaks concealed by a shorter set of crossovers."
       ],
       "acceptance": [
         "Retain covalent routes, pairing, stacking and symmetry correspondence as distinct edges, with true nicks, seams, junction passages and unknown coverage explicit.",
@@ -1638,14 +1649,15 @@
         "E_PROCESSED_3LNA_V51_OBSERVATION",
         "E_ORDINARY_PARENT_AND_PROTECTED_CUT_INTAKE",
         "E_CAMPAIGN_NEAR_NEIGHBOUR_BOUNDARIES",
-        "E_SINGLE_PLACEMENT_ALTERNATE_CUT"
+        "E_SINGLE_PLACEMENT_ALTERNATE_CUT",
+        "E_899_REGISTERED_BEND"
       ],
       "last_audit": {
-        "date": "2026-12-09",
-        "code_commit": "99bbee4e7bdb256745fd94f9bb06cf2a99f992e5",
-        "human_update": 508,
-        "reviewer": "Linden / Rowan",
-        "scope": "Current-stage reassessment after sealed W507; statuses and acceptance unchanged"
+        "date": "2026-12-14",
+        "code_commit": "f7737aadfc221944d41bf871d0d8b451e94d6fef",
+        "human_update": 555,
+        "reviewer": "Linden with Rowan and Hazel evidence",
+        "scope": "W555 accounted for all 119 intended links in a fixed-site reassignment, including three internal breaks concealed by a shorter set of crossovers."
       },
       "duplex_first_cut_policy": {
         "status": "PLANNED_NOT_ENFORCED",
@@ -1777,13 +1789,14 @@
         "W284: exact archived reference/recipe trace exposes two inherited source choices outside explicit PDU substitutions. Separate modeled labels from experimental/full-oligo/entity authority before writing metadata.",
         "W285: all49 original CIF rows have unique native atom-pair/image evidence; physical images remain invariant under recut. Five base-distance covale rows are explicit chemical-review findings. Annotation application and entity/experimental-sequence authority remain separate.",
         "W286 adds a read-only connection proposal API with source/row/per-field evidence bindings and existing-owner image decoding. Actual49-row source/installed replay proposes98 image fields+5 typed contact corrections without applying metadata or weakening strict source/export gates.",
-        "W287 reopens saved proposals with a trusted raw-file digest and independent original inputs through the existing builder. Typed canonical replay rejects rehashed edits; 81 source/81 installed checks and exact real49-row replay. No application/native authority."
+        "W287 reopens saved proposals with a trusted raw-file digest and independent original inputs through the existing builder. Typed canonical replay rejects rehashed edits; 81 source/81 installed checks and exact real49-row replay. No application/native authority.",
+        "W556 distinguishes exchanging a centre join from changing the junctions and whole arm assignments."
       ],
       "acceptance": [
         "Preserve atom-orbit inventory/multiplicity, chemistry, occupancy and displacement parameters; rotate ANISOU correctly and update logical mappings without losing or duplicating atoms.",
         "Independently verify before/after unrefined calculated structure factors in the same cell/setting, reciprocal round trips and relocation. Recutting must not be used to hide a physical gap."
       ],
-      "next_action": "Saved-review reproduction is closed by W287. Review W286 proposed image/type edits separately from W284 physical-oligo/entity and experimental-sequence authority. Before a separate metadata derivative, declare those authorities and prove unrelated-category preservation; keep chemical/geometry/export/native gates independent. No new fit or deferred stress test substitutes for metadata evidence.",
+      "next_action": "Keep the B08 full cyclic comparison read-only until the physical path and reconstruction requirements are known. Saved-review reproduction is closed by W287. Review W286 proposed image/type edits separately from W284 physical-oligo/entity and experimental-sequence authority. Before a separate metadata derivative, declare those authorities and prove unrelated-category preservation; keep chemical/geometry/export/native gates independent. No new fit or deferred stress test substitutes for metadata evidence.",
       "evidence": [
         "E_REPRESENTATIVE_SCATTERING",
         "E_ORBIT_PERMUTATIONS",
@@ -1829,14 +1842,15 @@
         "E_NATIVE_CONNECTION_IMAGE_ACCOUNTING",
         "E_CONNECTION_ANNOTATION_PROPOSAL",
         "E_CONNECTION_ANNOTATION_REPLAY",
-        "E_WILLOW_PINE_DOC_AUDIT"
+        "E_WILLOW_PINE_DOC_AUDIT",
+        "E_899_CUT_DECISION"
       ],
       "last_audit": {
-        "date": "2026-11-25",
-        "human_update": 287,
-        "code_commit": "f68a6a930d1730553ea63f67cacbdd31cc890600",
-        "reviewer": "Linden; replay scope agreed with Rowan",
-        "scope": "10 fail-before cases;81 focused source/81 relocated installed;real49-row cold replay and rehashed typed refusal. P03 remains partial."
+        "date": "2026-12-14",
+        "code_commit": "5f3701fac06826e616073efd0d6a766146cd6f41",
+        "human_update": 556,
+        "reviewer": "Linden with Rowan and Hazel evidence",
+        "scope": "W556 distinguishes exchanging a centre join from changing the junctions and whole arm assignments."
       }
     },
     {
@@ -18900,6 +18914,117 @@
           "bytes": 661
         }
       ]
+    },
+    "E_899_REGISTERED_BEND": {
+      "kind": "Drawing-derived duplex placement and fixed-site register review",
+      "date": "2026-12-14",
+      "human_update": 555,
+      "code_commit": "f7737aadfc221944d41bf871d0d8b451e94d6fef",
+      "reference": "docs/drawing-to-coot.md#keep-a-tentative-placement-for-reconstruction",
+      "result": "On 1,881 working reflections the public +35° 8N search placed three arms at TFZ 12.6 and LLG 210. All 48 finite reassignments leave at least one O3′–O5′ span of 34.30 Å or more to displayed precision. The best crossover-only periodic proposal hides three 12–15 Å internal breaks.",
+      "limitation": "The placement is tentative. No supported periodic continuation, connected child or matched post-repair diffraction comparison exists for this rank. The two-window example checks construction only.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-13-evening-campaign-001/physical-bent-arm-001/native-readback-001/comparison.json",
+          "sha256": "3aaf5d55121db8c58c35c1d1495fc49071cd4a5d6fd0e4b7df1ba72e590aed3a",
+          "bytes": 228571
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-14-public-bend-recut-001/manifest.json",
+          "sha256": "4dac00572b86a7f20379325b6c8e552f01fb8f5119fda9a1664a96066104ea28",
+          "bytes": 5252
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-14-bend-variants-001/manifest.json",
+          "sha256": "f4562692ffc4cc860a52657a27e309a2cf4b646b5bacd804c676e065c1a6e1cf",
+          "bytes": 1888
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-14_bend-fallback-review/sources.json",
+          "sha256": "7f84c613f8a81401298e12fe7505b451abba2e58a8184876a8ba4ae1f9ab15df",
+          "bytes": 20095
+        }
+      ]
+    },
+    "E_899_CUT_DECISION": {
+      "kind": "Order, map and native-link controls",
+      "date": "2026-12-14",
+      "human_update": 556,
+      "code_commit": "5f3701fac06826e616073efd0d6a766146cd6f41",
+      "reference": "docs/drawing-to-coot.md#decide-whether-a-phosphate-marks-a-cut",
+      "result": "The G10 recut can preserve all bases and six crossovers. The 332 historical recut left one of 159 intended native bonds absent. The 7U3O and 9ZYW working maps detected six of six and zero of six added sticky phosphates at −3σ. Both 7U3O bands gave lower native Rfree for the wrong +2 register.",
+      "limitation": "An occupied-site screen alone cannot assign a break. The ordered oligo lacks a direct historical mount record. The automatic full cyclic repartition and the B08 rigid comparison remain separate proposals.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-13_899-nick-visibility/visibility-manifest.json",
+          "sha256": "d8e335193e90fd89bcbd0118d3de1d65768074bf4983f1c820dfbbe131ac516e",
+          "bytes": 3507
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-13_332-7n-trigger/manifest.json",
+          "sha256": "51dcc6dcf57e8589296eb0ae38eba2c12dfd92944445fa33662f3464065668a8",
+          "bytes": 714
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-13_7u3o-detection/work-row-001/receipt.json",
+          "sha256": "3fbd6a71a8ea4053071e5a74c3bd28bef00f6f6ec98627e056479ee458184a8b",
+          "bytes": 213302
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-13-9zyw-phosphate-sensitivity/manifest.json",
+          "sha256": "33f578afb0ed6ee0870e4e92e463fafc6d933dc45a9125d42cd586db07686571",
+          "bytes": 120927
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-13-7u3o-register-xyz-001/manifest.json",
+          "sha256": "ca62856e08c2f7d961751bfb817f6fb130eeb4965801ab4cfd6c0e0656cdb2d6",
+          "bytes": 37023
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-13-899-8n-neighbour-replay-001/manifest.json",
+          "sha256": "239bdc5e10b77dadd70c731d22814a658ad54b507d0e09655969634ad7eb6b0d",
+          "bytes": 7202
+        }
+      ]
+    },
+    "E_899_STICKY_END_CHECK": {
+      "kind": "Matched three-cycle end restraints and Coot review",
+      "date": "2026-12-14",
+      "human_update": 557,
+      "code_commit": "41ef0df7e786c05b386a6e818cc4fb9ecb909c1c",
+      "reference": "docs/drawing-to-coot.md#check-the-ends-before-deposition",
+      "result": "The donor-informed G10 inspection model retained all 119 physical joins. Against the matched three-cycle control, 14 distances and six shared planes increased in-range contacts from four to five. No complete two-base interface survived the full distance test. Coot 1.3.3 displayed 22 stops with 60 Å map and symmetry radii.",
+      "limitation": "The predicted A1/F2 hydrogen collision and G18 phosphate angle require review. The earlier inspection parent stands. The comparison used previously inspected test rows. It confers no deposition approval.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-14_899-sticky-trial-001/manifest.json",
+          "sha256": "e54b5cc9756679ab11b604ca73112ffe7d33a2af6b6921fbdfd5275a78fed38d",
+          "bytes": 43931
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-14_899-independent-review/child-001/manifest.json",
+          "sha256": "89259343320f64b0af12e77a81d6436427c49bdeff987f92c0abca1d142165d3",
+          "bytes": 701
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-14-coot-defaults-001/packet-001/graphics-review-02.json",
+          "sha256": "315aeac3620d67eb21a85292f8aaea735468a12e2cd3ce5ce53db6d37445753a",
+          "bytes": 892
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -19256,7 +19381,7 @@
         "S07",
         "S08"
       ],
-      "remaining": "Bind chosen examples, sequences, motif/copy mapping, molecular pivot/axis and common Free-R data. User confirms available three examples suffice; third local AlphaFold source is optional follow-up. Compare independently bent 0/120/240-degree placed siblings strictly after PostMR and first refinement, with no MR rerun, fixed data and per-model maps. Retain ambiguous/duplicate/failed states; blinded known-answer and degraded-resolution controls before unresolved benchmarks. 2 December clarification: rotate the entire chemically defined molecule, including physical nicks and terminal phosphate chemistry, with an explicit proper rotation/pivot/translation in the measured cell. Baseline plus two immutable cyclic siblings receive matched native settings and relaxation; compare nick-local maps/geometry, contacts, packing and global fit, allowing indistinguishability. Separate-part reassignment and the lowest fixed-coordinate work CC/Rfree do not qualify this feature. W393 reuses historical sticky declarations on three matched refined placements: rank3 has smaller aggregate contact mismatch, but two edges remain open and Rfree prefers rank1. Bind authoritative end/interior-pair/nick roles before fuller local scoring; no selection or canonical B08 closure.",
+      "remaining": "Bind chosen examples, sequences, motif/copy mapping, molecular pivot/axis and common Free-R data. User confirms available three examples suffice; third local AlphaFold source is optional follow-up. Compare independently bent 0/120/240-degree placed siblings strictly after PostMR and first refinement, with no MR rerun, fixed data and per-model maps. Retain ambiguous/duplicate/failed states; blinded known-answer and degraded-resolution controls before unresolved benchmarks. 2 December clarification: rotate the entire chemically defined molecule, including physical nicks and terminal phosphate chemistry, with an explicit proper rotation/pivot/translation in the measured cell. Baseline plus two immutable cyclic siblings receive matched native settings and relaxation; compare nick-local maps/geometry, contacts, packing and global fit, allowing indistinguishability. Separate-part reassignment and the lowest fixed-coordinate work CC/Rfree do not qualify this feature. W393 reuses historical sticky declarations on three matched refined placements: rank3 has smaller aggregate contact mismatch, but two edges remain open and Rfree prefers rank1. Bind authoritative end/interior-pair/nick roles before fuller local scoring; no selection or canonical B08 closure. Separately check [full cyclic repartition](campaign-model-roadmap.md#rotate-the-strand-assignment-on-fixed-sites-b08-queued) with no rigid-body motion.",
       "physical_nick_control": {
         "status": "QUEUED_NOT_IMPLEMENTED",
         "requested_date": "2026-12-02",
@@ -19350,6 +19475,46 @@
           "native_calls": 0,
           "next": "Authoritative overhang/interior-pair and physical-nick declarations, local-map/contact review, then canonical matched three-start comparison."
         }
+      },
+      "fixed_site_cyclic_repartition": {
+        "status": "QUEUED_NOT_IMPLEMENTED",
+        "requested_date": "2026-12-14",
+        "reference": "docs/campaign-model-roadmap.md#rotate-the-strand-assignment-on-fixed-sites-b08-queued",
+        "jobs": [
+          "P01",
+          "P03",
+          "P04",
+          "S03",
+          "S06",
+          "S08"
+        ],
+        "depends_on": [
+          "ordered strands and paired tracts",
+          "registered physical occurrences and native graph",
+          "complete end chemistry and proper mate operators"
+        ],
+        "entry": [
+          "explicit comparison",
+          "automatic rank review when the design is available"
+        ],
+        "assignments": [
+          0,
+          120,
+          240
+        ],
+        "rigid_body_rotation": false,
+        "opposite_face": false,
+        "controls": [
+          "899",
+          "7U3O",
+          "9ZYW"
+        ],
+        "acceptance": [
+          "Retain the fixed parent and all eligible cyclic readings. Collapse only exact physical duplicates including the nick.",
+          "Test arm lengths, overhangs, internal junctions, sticky partners and centre chemistry together. Account for every physical site and boundary.",
+          "Measure changes to pairs, bases, phosphate membership, contacts and newly opened links. Refuse unsupported repeats and preserve ties.",
+          "Resequence before phasing. Qualify the written child and compare matched working maps and post-refinement Rfree under the original split, with no automatic adoption."
+        ]
       }
     },
     {
@@ -19477,8 +19642,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 554,
-    "next": 555,
+    "current": 557,
+    "next": 558,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -22612,6 +22777,24 @@
         "title": "Refine the donor-shaped 8N model with fixed directional atomic scattering",
         "state": "RECORDED",
         "code_commit": "1daaeb4bb17741bf1f0c1fbcf9336cceaa944c6a"
+      },
+      {
+        "number": 555,
+        "title": "Keep a curved duplex placement and test every proposed boundary",
+        "state": "RECORDED",
+        "code_commit": "f7737aadfc221944d41bf871d0d8b451e94d6fef"
+      },
+      {
+        "number": 556,
+        "title": "Distinguish a local nick from reassignment of the full motif",
+        "state": "RECORDED",
+        "code_commit": "5f3701fac06826e616073efd0d6a766146cd6f41"
+      },
+      {
+        "number": 557,
+        "title": "Compare the two restrained and unrestrained 8N continuations across crystal mates",
+        "state": "RECORDED",
+        "code_commit": "41ef0df7e786c05b386a6e818cc4fb9ecb909c1c"
       }
     ]
   },

@@ -216,6 +216,50 @@ aggregate-distance result. This does not select a register or establish nick
 causality. Authoritative overhang/interior-pair roles and local-map review remain
 prerequisites; no new MR or refinement run was made.
 
+### Rotate the strand assignment on fixed sites (B08, queued)
+
+The question is whether a different reading of the same placed duplexes
+gives the intended molecule. The 0°, 120° and 240° labels mean three
+cyclic assignments of the drawing to those sites. The parent coordinates
+and displacement tensors stay fixed. This comparison is separate from
+the matched whole-molecule orientations above. An opposite-face pose
+requires a physical placement.
+
+**Already available.** [Register Doctor](register-doctor.md) previews
+fixed-track permutations, can resequence eligible seeds and reports
+ends. A phosphate flag nominates a site for inspection. The 899 G10 cut
+can preserve all six crossovers. In 9ZYW the 20/21/22 nt tracks do not
+accept a simple permutation. The missing step is a coupled reassignment
+of the entire path, including unequal lengths and displaced junctions.
+
+**Requested automatic check.** Offer this comparison explicitly and
+during campaign rank review when the ordered strands, paired tracts and
+physical occurrences are known. Use the following acceptance tests.
+
+1. Keep the identity as a control. Enumerate the two cyclic siblings,
+   collapsing exact physical duplicates only after checking the unique
+   nick, terminal chemistry and protected sites. A true threefold and
+   three unequal P1 arms need different treatment.
+2. Repartition both rails together. Account for every physical site once,
+   carry 5′→3′ direction, arm lengths, overhangs, every internal junction,
+   centre nick, sticky partner and reciprocal image together. Require
+   real continuation around a periodic boundary. A missing slot, unmatched
+   mate or ambiguous order needs an explicit explanation.
+3. Preview every new and lost edge on the unchanged parent. Report retained
+   pairs, substitutions, P additions/removals, new gaps, inter-image
+   contacts and movement outside each proposed local window. If the cut
+   cannot be made on the available sites, retain the placement for a
+   separate rebuilding decision. Never stretch a strand to hide a gap.
+4. Resequence an eligible child before phasing and qualify the written
+   graph and chemistry. Use matched work-map comparisons at old and new
+   sites, then equally refined controls with the original Free flags.
+   A change of scatterers can change Rfree. Preserve the parent, rejected
+   alternatives and the option to leave the register unresolved.
+
+First controls are 899, the nick-sensitive 7U3O and the unequal 9ZYW.
+The [machine queue](topostitch-roadmap.json) records this as a separate
+B08 item. Automatic comparison and model adoption are separate decisions.
+
 ## NASolve publication demonstrations
 
 **Requested by Simon, 2026-11-16; downstream planning, not completed results.**

@@ -620,6 +620,21 @@ nasolve premr bend-body --parts PARTS --body body_001 --turn 35 --azimuth 270 --
 nasolve premr inspect-bend-body --parts PARTS --bend BENT-ARM
 ```
 
+To test two localized changes at partner switches, specify the windows
+on the actual paired slots. This example applies to the B arm of 899 G10.
+
+```bash
+nasolve premr bend-body --parts PARTS --body body_001 --turn 35 --azimuth 270 --max-shift 20 --anchor-slot 12 --window 6 11 --window 14 19 --out TWO-WINDOWS
+nasolve premr inspect-bend-body --parts PARTS --bend TWO-WINDOWS
+```
+
+Each window receives half the turn about the same axis. Signed turn,
+azimuth, anchor and windows can vary between arms. Here 10 of 37 internal
+O3′–P distances changed by over 0.20 Å, versus two for the uniform bend.
+This was a construction check only. Predeclare a small set of shapes with
+a matched straight control. Retain a plausible [tentative placement](drawing-to-coot.md#keep-a-tentative-placement-for-reconstruction)
+for physical reconstruction even when its original crossover labels fail.
+
 `model.pdb` retains the source atom order, chemical components, occupancies, B values, TER boundaries and phosphate inventory. A zero turn writes an exact copy. The portable `body-bend.json` stores the physical and model addresses, pairs, ends, cut crossover ports and the measured O3′–P distances on all within-body links before and after the bend. Reopening verifies the parts library, regenerates the proposed motion and compares both written files byte-for-byte.
 
 To search with that arm and its original partners, name the physical body and its complete bend directory during preparation. This example uses `FreeR_flag=0` as the test convention. Supply the labels and original flag convention from your collection.

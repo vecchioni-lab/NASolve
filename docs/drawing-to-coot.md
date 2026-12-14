@@ -85,7 +85,7 @@ crossover positions and bends is an operator step. [Measured donor examples](pre
 | Observation | Supported next step |
 | --- | --- |
 | One repeat accounts for the asymmetric unit, with three equivalent arm sequences and pair registers | Search one repeat. Expand the actual crystal images and check all six crossover spans. Count physical centre openings separately from equivalent descriptions of the cut. Turning the molecule onto its opposite face changes its crystal placement. |
-| The duplexes are present but the drawn O3′ and P atoms are far apart | Inspect the actual crystal images and directed crossover ports. Try the prespecified whole body or an independently supported alternative placement. |
+| The duplexes form a plausible triangle but the original crossover partners lie far apart | Retain a **tentative placement**. Test strand paths, symmetry images and a new sequence assignment at those sites. Keep the independent whole-body search as a control. |
 | Two strand lengths disagree with the order | Compare directed terminal blocks and their possible lattice translations. Rethread an eligible proposal and test whether local sugar and phosphate movement restores the attachments. Inspect the rest of the molecule after repair. |
 | The lengths agree but the linear sequence or 5′ chemistry differs | Test the ordered register. An unchanged sugar trace can retain a phosphate at the new 5′ end or lack a bond across the old opening. |
 | Negative difference density covers a modeled P | Inspect the sugar flanks, a possible positive lobe and the candidate cuts. Compare a recut with its parent when the drawing permits the cut. Record the map type and test-reflection exposure. |
@@ -101,15 +101,78 @@ nasolve premr run repeat-trial
 nasolve premr pose repeat-trial --run 1 --rank 1 --repeat-orbits --out crossings.json
 ```
 
+## Keep a tentative placement for reconstruction
+
+Phaser can locate the duplexes before we know which strand runs along
+each one. The gold lines in a placement view join the **original** drawing
+addresses. Their lengths test that particular assignment. Save the rank,
+map and arm transforms intact. This interpretation does not change a
+numbered MR result or admit a fragment directly to PostMR.
+
+**899-8N.** Coot built the three search duplexes from the drawing and the
+ordered G10 strands. The [physical-arm constructor](pre-mr-models.md#bend-one-physical-drawing-arm)
+turned each by +35° at azimuth 270°. The separate 8CS1 comparison supplied
+no coordinates. On the same 1,881 working reflections the straight arms
+gave TFZ/LLG 7.5/120 and the curved arms 12.6/210. An earlier circular-arc
+method gave 12.9/197. Keep those methods distinct. The public bend still
+leaves six original O3′–P spans of 41.61–50.41 Å.
+
+Start with the least disruptive interpretation and keep its parent available.
+
+1. **Trace physical sites.** Try one proper image per intact arm, all allowed
+   arm assignments and polarity-preserving rail exchanges. Retain both
+   author and recipient addresses. In 8N all 48 finite choices accounted
+   for 126 sites and 57 pairs. Even the closest route left the six
+   O3′–O5′ distances between 33.66 and 34.30 Å. These are oxygen spans,
+   a different measurement from the O3′–P distances above.
+2. **Check every new boundary.** Wrapping a strand through the lattice needs
+   a supported continuation on each rail. A hypothetical axial offset of
+   +15/+16/+16 on B/D/F shortened the six oxygen spans to 5.51–7.52 Å.
+   It also opened three 12.07–14.54 Å breaks and required 102 base
+   substitutions. None of the three arms met the repeat test. Retain that
+   calculation only as an explanation of why six shorter spans can mislead.
+3. **Rebuild only a supported path.** Reassign the ordered sequence before
+   phasing. Preserve the paired cores, limiting changes to a declared
+   junction window first. Record replaced bases separately from shifts of
+   C1′ and ring frames. Inspect the seven ends, phosphate names and handedness,
+   the actual native link table, base edges, angles and neighbouring copies.
+   If the repair fails, return to the saved rank and try an independent
+   supported path or the matched straight or whole-body control.
+4. **Ask whether the repaired model fits.** Compare working-data density at
+   both the removed and added sites, including the adjacent sugars. Then
+   compare equally refined siblings on matched observations, original
+   Free assignments and the same scale and restraint policy. Report Rwork
+   and Rfree, missing rows and prior test exposure. Keep Free out of the
+   recut search. In the 7U3O control the wrong +2 register gave lower
+   Rfree in both bands (.2626 vs .2670 full, .1688 vs .1791 low). The
+   separately scored original intensities favoured the deposited register.
+
+This is the decision sequence illustrated by the manual 899-9N reconstruction.
+It remains an operator-guided test. The bent 8N rank has no qualifying
+connected child or post-repair Rfree.
+
+## Decide whether a phosphate marks a cut
+
+For the donor-informed 8N parent, the original work map at drawing G10 P
+read −5.79σ. Omitting only P/OP1/OP2 gave −2.36σ. Omitting the wider
+three-residue region gave +2.03σ there. The ordered recut can keep every
+base and six crossovers while exchanging G9→G10 for G26→G1. Drawing G10
+becomes residue 1 of the written centre. At D2, D4 and D5 all tested
+registers retain the incoming phosphate. Inspect the local trace and
+scattering there. No missing P can be ranked by an occupied-site scan.
+
+At −3σ the 7U3O working-coefficient control detected six of six added
+terminal groups and five of seven 4 Å displacements. With test coefficients
+included it detected four displacements. The corresponding 9ZYW working
+maps detected none of seven additions or seven displacements. Record the
+map, normalization, sampling method and measured atom. A coloured patch
+can prompt a check, and absence of one cannot rule out a nick.
+
 ## Carry a complete rank into refinement
 
-In the ordered 8N example, three straight duplexes gave TFZ 7.5. Bending
-each registered arm by 35° and running the same Phaser settings on the same
-1,881 working reflections gave TFZ 12.6. All three duplexes were present.
-Even after selecting coherent crystal images, the six intended O3′–P joins
-spanned 41.61–50.41 Å. The closest periodic heavy atoms lay 0.312 Å apart.
-These measurements keep the bent pose on the list of failed connections.
-[Prepare a registered bend and measure its written pose](pre-mr-models.md#bend-one-physical-drawing-arm)
+This example starts from the **separate connected 9N G19 rank**.
+The curved 8N placement above still requires construction. Its closest
+periodic heavy atoms are 0.312 Å apart.
 
 Use the handoff command printed for the chosen rank with its matching processed dataset and actual amplitude and flag labels. `TRIAL` below is the verified native packet for that model. Use the receiving run path printed by the handoff. Ordinary PostMR checks its MR disposition. [PreMR handoff and PostMR](pre-mr-models.md)
 
@@ -119,16 +182,35 @@ nasolve premr handoff TRIAL --run 1 --rank 1 --dataset DATASET \
 nasolve postmr DATASET/AutoMR/run_NNN --restraint-scope all
 ```
 
-For an admitted full model, use the unchanged-register construction from its strand review. The receiver checks the amplitudes, intensities and integer flags against their common processing source. ReadySet supplies the chemical targets. The drawing supplies the duplex relationships. For 899 it specifies 57 pairs and 113 same-duplex stacks. Each crossover contributes a covalent link. [Four-cycle method and writer checks](centre-recut-diffraction.md#follow-one-accepted-postmr-placement)
+For the admitted rank, reopen its campaign assessment or create one
+from that rank's exact placed model. The following command is specific to
+the reviewed duplicate label in the 9N sheet. Use the actual drawing
+and strand order for each sample. Accept an issue only after checking it.
 
 ```sh
-nasolve-register-refine prepare-rank CONSTRUCTION/construction.json \
+nasolve-register-doctor assess TRIAL/searches/run_001/PHASER.1.pdb drawing.json 9N1-order19.fa \
+  --axes B D F --source-strand-start G=19 --strand-start G=19 \
+  --accept-issue duplicate-label --out strand-review
+```
+
+Read `strand-review/doctor.json`. The unchanged G19 result returned
+`MEASURE_DIFFERENCE_MAP` and the construction below. If the assessment
+requires a different register, follow the [recut decision](register-doctor.md)
+before continuing. Use the exact matching successful PostMR output.
+The receiver checks the amplitudes, intensities and integer flags against
+their common processing source. ReadySet supplies chemical targets.
+The G19 PostMR preparation counts 119 adjacencies. The drawing receiver
+uses 57 pairs and 113 same-duplex stacks, retaining all 119 covalent links
+including the six crossovers. [Four-cycle method and writer checks](centre-recut-diffraction.md#follow-one-accepted-postmr-placement)
+
+```sh
+nasolve-register-refine prepare-rank strand-review/construction/construction.json \
   --postmr DATASET/AutoMR/run_NNN/PostMR/report.json \
   --observations original-I.mtz --intensities IMEAN SIGIMEAN \
   --free-label FreeR_flag --test-flag-value 0 --processing-mtz original-processing.mtz \
   --phenix-ready-set /path/to/phenix.ready_set --out rank-input
 nasolve-register-refine run rank-input/packet.json --phenix /path/to/phenix --out rank-run
-nasolve-register-refine inspect rank-run --ends-from CONSTRUCTION/construction.json --out rank-readback
+nasolve-register-refine inspect rank-run --ends-from strand-review/construction/construction.json --out rank-readback
 ```
 
 Open the final native coordinate writer and its own map MTZ in Coot.
@@ -140,10 +222,17 @@ coot --pdb rank-run/rank/native/refined_001.pdb --auto rank-run/rank/native/refi
 Compare the starting and final end contacts under the reported images. Check the native bond table, covalent outliers and selected working and Free reflections. To investigate a phosphate, supply a signed difference map in the model's crystal frame. Substitute the actual native columns for the example below.
 
 ```sh
-nasolve-register-doctor assess refined.cif pairs.json ordered.fa --axes B D F \
-  --map refined.mtz --amplitude FOFCWT --phase PHFOFCWT --p-sampling fourier --out strand-review
-nasolve-register-doctor verify-bonds refined.cif ordered.fa refined_final.geo --out written-bonds.json
+native=rank-run/rank/native
+nasolve-register-doctor assess "$native/refined_001.pdb" drawing.json 9N1-order19.fa \
+  --axes B D F --source-strand-start G=19 --strand-start G=19 --accept-issue duplicate-label \
+  --map "$native/refined_001.mtz" --amplitude FOFCWT --phase PHFOFCWT --p-sampling fourier --out final-review
+nasolve-register-doctor verify-bonds "$native/refined_001.pdb" 9N1-order19.fa \
+  "$native/refined_001_final.geo" --out written-bonds.json
 ```
+
+Read `status` in the JSON even after a zero exit. A completed measurement
+can return `REVIEW_NATIVE_GRAPH` or `REVIEW_NATIVE_PROVENANCE`.
+Counting short O3′–P distances alone cannot verify which links Phenix used.
 
 The doctor keeps the parent and each tested child. A failed local chemical trial can return the fixed-track comparison to an eligible alternative. Terminal transfers have separate `path-seed` and `path-recover` commands. [Recut decisions and chemical recovery](register-doctor.md)
 
@@ -153,10 +242,29 @@ Open sticky interfaces also occur in deposited structures. The same geometry rea
 
 | Case | Observed outcome |
 | --- | --- |
-| 899-8N, ordered centre | The independent duplexes placed far from their crossing partners. The connected fallback retained its covalent graph, but ordinary handoff classified the rank as `MR_FAILED` and PostMR stopped. The centre recut prepared for Coot inspection comes from a separate, donor-informed placement. |
+| 899-8N, ordered centre | Keep the curved duplex placement for reconstruction. The separate whole-body fallback retained its covalent graph, but ordinary handoff classified that rank as `MR_FAILED` and PostMR stopped. |
 | 899-8N, measured 9N neighbour | The manually solved 9N DNA placed on 8N working data at TFZ 19.9. All 119 links survived, while six named phosphate oxygen orders and the sticky interfaces required review. The later recipient-specific G10 reconstruction reached Rwork/Rfree .2063/.2531 on a previously inspected test set. |
 | 899-9N, alternative centre order | The whole model reached ordinary PostMR and finished four native cycles. Its bonds survived, while the diffraction fit remained poor and all three sticky interfaces remained open. |
+| Megasym, 678 family (9ZYV) | Slide 30 supplied all seven strand orders and 57 pairs. Coot built ideal duplexes. The shifted prediction provided a sequence cross-check only. Neither whole search passed final packing. The three-part P1 search placed all arms (TFZ 9.6, LLG 210) on 4,917 working rows with 250 tests withheld. The prescribed crossover spans stayed at 29–36 Å. |
 | 3T16 and 3T18 | Both repeat searches produced written placements. Symmetry expansion retained the within-arm links. Neither finite threefold sense closed all intended crossover bonds. |
 | 17177 manual controls | The pre-Coot drawing and coordinates recovered two translated terminal blocks in a known repair. The reconstructed junction still differed from the saved human trace. In another solve all strand lengths agreed, yet moving a strand's 5′ end left an intended bond absent from the native table. |
 
-These cases qualify construction, conditional retries and diagnostic refinement. A fully automatic route to a deposition candidate remains open. A crystallographer reviews the density, sample identity and unresolved crystal contacts before requesting official validation. [Local deposition checks](pdb-deposition.md)
+## Check the ends before deposition
+
+The reviewed donor-informed 899-8N G10 model remains the inspection
+reference. Two matched Phenix 2.2.1-6174 continuations ran three cycles
+on the same 1,861 working and 85 previously inspected test reflections.
+Adding 14 distances and six base planes across the actual symmetry mates
+gave Rwork/Rfree .1993/.2529 versus .2011/.2534 for the control. Only
+five distances fell within 2.0–3.6 Å, up from four. No two-base interface
+passed in full. At A1/F2 the wrong thymine edge still faces adenine.
+The predicted closest hydrogen separation there fell to 0.64 Å. Inspect
+the base orientation before increasing any distance force.
+
+The restored G18 O5′–P–OP2 angle stayed near 98.6°, about 3.1 standard
+deviations below the refinement dictionary target and 7.8 below the
+tighter independent reference. Report the reference used. Keep the trial
+separate from the reviewed model. The original centre order is supported
+by a later oligo record, with the historical mount link still open.
+Final adoption, [local deposition checks](pdb-deposition.md) and release
+to official validation are separate decisions.

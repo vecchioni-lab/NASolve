@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- Distinguish a tentative duplex placement from assembled strands in
+  the drawing guide. Add a two-window bend example, recut and density
+  controls, and the matched 8N end check. Keep the native handoff rules.
+
 - Open the cell and symmetry mates alongside the main X-ray map in
   `nasolve show`. Both display radii follow the narrowest cell width up to
   60 Å. Keep Coot's map colours and handle its boolean label check.

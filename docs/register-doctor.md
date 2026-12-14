@@ -30,6 +30,11 @@ An ordered centre change remains an available comparison even when its phosphate
 
 ## Try a child and return to the parent
 
+For arms of different lengths or a junction that must change track, see
+the [queued whole-path comparison](campaign-model-roadmap.md#rotate-the-strand-assignment-on-fixed-sites-b08-queued).
+The current fixed-track check can refuse missing slots. Repartitioning
+the entire motif during automatic review is still planned.
+
 Each feasible cyclic assignment gets a completely resequenced B40 seed. The packet records the source and target bases, added and removed directed bonds, exact end chemistry and sugar positions. Assignments with identical base, phosphate and bond inventories on the same physical sites count as one trial. The optional `--include-reversed` also previews the three reversed rod assignments on the existing rigid placements. An upside-down rigid-body pose requires its own placement and crystal-packing check.
 
 The decision ranks local supported cuts ahead of changes requiring new crossover partners. It preserves the unchanged coordinates as the common parent of every trial. For a supported single centre recut, pass the constructor output and the target-specific force policy to the Phenix receiver. It measures the returned coordinates and reopens them in a fresh native interpretation. The geometry input and force policy must describe the same ordered target. [Prepare those force inputs and interpret the return](centre-recut-recovery.md).

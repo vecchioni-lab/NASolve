@@ -5,7 +5,7 @@
 <g id="overview">
 <text x="40" y="43" font-size="19" fill="#006c64" font-weight="bold" text-anchor="start">NASolve    /    Willow + Pine</text>
 <a xlink:href="../topostitch-roadmap.md">
-<text x="1160" y="43" font-size="18" fill="#405d69" font-weight="normal" text-anchor="end">Roadmap W554   ·   2026-12-12</text>
+<text x="1160" y="43" font-size="18" fill="#405d69" font-weight="normal" text-anchor="end">Roadmap W557   ·   2026-12-14</text>
 </a>
 <text x="40" y="97" font-size="40" fill="#18384a" font-weight="bold" text-anchor="start">From placement to a repair proposal</text>
 <text x="40" y="137" font-size="19" fill="#405d69" font-weight="normal" text-anchor="start">16 roadmap jobs    ·    2 complete in scope   /   12 partial   /   2 open</text>
@@ -46,15 +46,15 @@
 <g id="S04">
 <circle cx="50" cy="431" r="8" fill="#006c64" stroke="#fbfaf6" stroke-width="3"/>
 <a xlink:href="../topostitch-roadmap.md#s04">
-<text x="80" y="438" font-size="21" fill="#006c64" font-weight="bold" text-anchor="start">Move the duplex</text>
+<text x="80" y="438" font-size="21" fill="#006c64" font-weight="bold" text-anchor="start">Place the duplexes</text>
 <text x="80" y="467" font-size="17" fill="#405d69" font-weight="normal" text-anchor="start">S04 · partial</text>
 </a>
-<a xlink:href="../topostitch-paired-inputs.md">
-<text x="362" y="438" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">A paired window can move while</text>
-<text x="362" y="466" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">the declared anchors stay fixed.</text>
+<a xlink:href="../drawing-to-coot.md#keep-a-tentative-placement-for-reconstruction">
+<text x="362" y="438" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">W555 placed three bent arms.</text>
+<text x="362" y="466" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">Keep this tentative triangle.</text>
 </a>
-<text x="765" y="438" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">Measure all six crossover spans,</text>
-<text x="765" y="466" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">even after a strong placement.</text>
+<text x="765" y="438" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">Test the six crossover partners</text>
+<text x="765" y="466" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">and all new strand boundaries.</text>
 <path d="M80 489H1160" stroke="#d2dfdd"/>
 </g>
 <g id="S05">
@@ -77,12 +77,12 @@
 <text x="80" y="618" font-size="21" fill="#006c64" font-weight="bold" text-anchor="start">Compare diffraction</text>
 <text x="80" y="647" font-size="17" fill="#405d69" font-weight="normal" text-anchor="start">S06 · partial</text>
 </a>
-<a xlink:href="../topostitch-periodic.md#899-8n-donor-transfer-and-matched-refinements">
-<text x="362" y="618" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">W554 compared two fixed ADP</text>
-<text x="362" y="646" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">models at identical starting sites.</text>
+<a xlink:href="../drawing-to-coot.md#check-the-ends-before-deposition">
+<text x="362" y="618" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">W557 improved the base planes.</text>
+<text x="362" y="646" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">A1 still faces the wrong edge.</text>
 </a>
-<text x="765" y="618" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">Match observations and scale policy.</text>
-<text x="765" y="646" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">Check local density and geometry.</text>
+<text x="765" y="618" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">Inspect density and contacts.</text>
+<text x="765" y="646" font-size="19" fill="#18384a" font-weight="normal" text-anchor="start">Compare matched refinements.</text>
 <path d="M80 669H1160" stroke="#d2dfdd"/>
 </g>
 <g id="S07">
