@@ -4,15 +4,20 @@ Updated **14 December 2026**. The [audited roadmap](topostitch-roadmap.md)
 is the decision queue. Linden coordinates the Willow/Pine work. Rowan
 checks the native receiver and Hazel checks written chemistry independently.
 
-**Current checkpoint.** [W560–564](topostitch-roadmap.md) connect
+**Merge preparation.** [W565](pre-mr-models.md#consider-a-reviewed-model-from-another-crystal)
+verified a shared donor folder across plain resumes with participation
+enabled, disabled and restored. [W566](p1-register-walkthrough.md) replays
+two public P1 deposits from a fresh install. The quiet 9ZYW map still
+has a lowest P. The 7U3O centre phosphorus at M115 stays present under
+both cuts. The relocated 7U3O seed reopened. 9ZYW refused the unequal
+arm swap. Keep these checkpoints separate from an independent solve.
+
+**Prior controls.** [W560–564](topostitch-roadmap.md) connect
 [rank review](pre-mr-models.md) to a [three-way view and explicit seed](fixed-track-register.md#use-a-reviewed-comparison).
 Installed source `0bc979e7` groups two strand crossings per junction
 when the topology supports it. The checked reader reopened all three
-9N G19 seeds after relocation. The last full suite covered
-`cf9373a28bdbed59b3f336021f90c9b819249a5f` (16,205 tests, 342 subtests,
-18 skipped). This follow-up uses focused validation. Read the scope
-under `NASolve:branch-artifacts/willow/2026-12-14-cyclic-review-001/`.
-Keep experimental files and reports local.
+9N G19 seeds after relocation. See the original controls at
+`NASolve:branch-artifacts/willow/2026-12-14-cyclic-review-001/`.
 
 <a id="read-this-first-current-development-edge"></a>
 <a id="current-development-edge"></a>
@@ -49,9 +54,9 @@ Keep experimental files and reports local.
 1. The standalone [written-bond check](register-doctor.md#check-what-refinement-actually-bonded)
    confirmed all 119 intended G19 links. The 332 saved recut lacked one
    native link despite seven correct lengths. Use the reported status
-   after a successful inspection. Keep the public
-   [walkthrough gate](campaign-model-roadmap.md#report-style-cli-walkthroughs-queued)
-   open until a deposited case replays from documented inputs.
+   after a successful inspection. The [remaining walkthrough](campaign-model-roadmap.md#report-style-cli-walkthroughs-queued)
+   needs an independent search model, authentic processing inputs and
+   a repeatable installed route through placement and refinement.
 2. [B08 fixed-site review](campaign-model-roadmap.md#rotate-the-strand-assignment-on-fixed-sites)
    measures missing slots. Repartition and chemical recovery remain open.
    The [three intact orientations](campaign-model-roadmap.md#three-orientation-asymmetric-triangle-check-w93-planned)
@@ -74,7 +79,13 @@ Keep experimental files and reports local.
 
 ## Software and retained scientific evidence
 
-The released main commit is `55810696dff2de280d365bcd8565f67557a2464e`.
+The integration base on `main` was `1daaeb4bb17741bf1f0c1fbcf9336cceaa944c6a`
+when checked on 14 December. The published Willow tip was `734d683f`.
+Recheck both before merging. Compare the exact candidate and validation
+in `NASolve:branch-artifacts/willow/2026-12-14-merge-check-001/README.md`
+with the earlier full run at `cf9373a28bdbed59b3f336021f90c9b819249a5f`
+(16,205 tests, 342 subtests, 18 skipped). Keep generated evidence local.
+
 Birch's maintained [search/template guide](pre-mr-models.md) covers drawing,
 measured-donor and physical-strand workflows. Cedar's [completion queue](cif-doctor-completion-queue.md#pipeline-position)
 retains the source-preserving chemistry and whole-crystal continuation limits:

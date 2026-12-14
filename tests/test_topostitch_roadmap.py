@@ -3,6 +3,7 @@ from copy import deepcopy
 import importlib.util
 import json
 from pathlib import Path
+import re
 import sys
 import xml.etree.ElementTree as ET
 import pytest
@@ -13,6 +14,26 @@ audit=importlib.util.module_from_spec(spec);spec.loader.exec_module(audit)
 
 
 def ledger():return json.loads((ROOT/'docs/topostitch-roadmap.json').read_text())
+
+
+def test_evidence_points_to_existing_sections_in_a_public_checkout():
+    sections = {}
+    for item in ledger()["evidence"].values():
+        name, _, fragment = item["reference"].partition("#")
+        if not fragment:
+            continue
+        if name not in sections:
+            text = (ROOT / name).read_text(encoding="utf-8")
+            headings = re.findall(r"^#{1,6} (.+)$", text, re.M)
+            sections[name] = {re.sub(r"[^\w -]", "", title.lower()).replace(" ", "-")
+                              for title in headings}
+            sections[name].update(re.findall(r'<a (?:id|name)="([^"]+)"', text))
+        assert fragment in sections[name], item["reference"]
+
+
+def test_private_reviews_are_labels_in_the_public_guide():
+    text = (ROOT / "docs/topostitch-periodic.md").read_text(encoding="utf-8")
+    assert not re.findall(r"\]\((?:\.\./)+ScienceCheckouts/[^)]+\)", text)
 
 
 def test_end_reconstruction_keeps_the_observed_control_and_automation_separate():

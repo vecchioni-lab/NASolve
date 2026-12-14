@@ -27487,7 +27487,7 @@ Reversing pair-centre order alone does not repair the labelled discrepancy.
 - Primary `prepared-003/plan.json` and `position-only-plan.json`; native
   `synthetic-control/`, `aligned/`, `azimuth-control/`; `geometry-002/`,
   `common-scattering/`, `cold-readback.json` and the source-bound `checkout/`.
-- [Transparent same-camera molecular page](../../../ScienceCheckouts/Linden/2026-12-08-3t18-bridge/fixed-flanks/index.html),
+- Transparent same-camera molecular page (local review at `ScienceCheckouts:Linden/2026-12-08-3t18-bridge/fixed-flanks/index.html`),
   with editable HTML, measurements and derived ASU downloads. Actual ChimeraX
   1.12 exports: soft lighting, silhouettes, thin rings, transparent background;
   automatic missing-structure dashes hidden so declared routes remain explicit.
@@ -27570,7 +27570,7 @@ barycentric solves, brute-force contact counts and scale replay pass **13,689
 checks**. Existing source and image owners are reused; no public runtime/schema,
 dependency, migration, selection or supported API changes.
 
-[Five transparent same-camera views and compact comparison](../../../ScienceCheckouts/Linden/2026-12-08-3t18-bridge/local-step/index.html)
+Five transparent same-camera views and compact comparison (local review at `ScienceCheckouts:Linden/2026-12-08-3t18-bridge/local-step/index.html`)
 retain editable HTML and unselected PDBs. ChimeraX 1.12 uses source-declared
 bonds, soft light, silhouettes and thin rings; the cropped display is not a
 physical recut. Offline Chrome verifies ten local links, all five images and
@@ -27651,8 +27651,8 @@ fixed-crossover terminal family without requiring that retraction.
 Plans, actual profiles, all outcomes, `frozen-choice.json` and private runners
 retain sources and refusals. Independent finite reconstruction, metadata,
 held-coordinate, phosphate and score checks pass 10,699 / 11,363 checks.
-[Interior figure and exact profiles](../../../ScienceCheckouts/Linden/2026-12-08-3t18-bridge/interior-bend/index.html)
-and [terminal figure and separate end descriptors](../../../ScienceCheckouts/Linden/2026-12-08-3t18-bridge/terminal-bend/index.html)
+Interior figure and exact profiles (local review at `ScienceCheckouts:Linden/2026-12-08-3t18-bridge/interior-bend/index.html`)
+and terminal figure and separate end descriptors (local review at `ScienceCheckouts:Linden/2026-12-08-3t18-bridge/terminal-bend/index.html`)
 include editable SVG/HTML and prospective PDBs. Offline Chrome checks nine/seven
 local links, images and 390-pixel layouts. W482's browser receipt is supplemental
 to its original frozen manifest. No relocated public execution is claimed.
@@ -27732,7 +27732,7 @@ and native all-atom checks. A known whole-body relocation returns at numerical
 precision; a 0.05 Å displaced-atom control remains distinguishable. Original
 inputs retain their hashes. Chrome 158 checks both images, six local links and
 the 390-pixel layout offline; browser receipts supplement the frozen manifest.
-[Low-text comparison and editable figure](../../ScienceCheckouts/Linden/2026-12-08-3t18-bridge/measured-fragment/index.html).
+Low-text comparison and editable figure (local review at `ScienceCheckouts:Linden/2026-12-08-3t18-bridge/measured-fragment/index.html`).
 Public runtime, schemas and dependencies are unchanged; generated science is
 excluded from Git. The focused roadmap checks cover documentation, not a new
 full-suite or general reconstruction qualification.
@@ -27761,7 +27761,7 @@ Source-bound readback under
 `2ba61c0e563351f961370a944792af4d2ae9a8c37b84a9f6cd07e95bfc46bd77`;
 `arm-physical-001/results.json`
 `2ba09a3a551d376aa96204188fef17351a309c2c29a2bc378edcd5fa231d4b2f`.
-[Rowan's matched ordinary figure](../../../ScienceCheckouts/Rowan/2026-12-08_3t18-reference/arms.html).
+Rowan's matched ordinary figure (local review at `ScienceCheckouts:Rowan/2026-12-08_3t18-reference/arms.html`).
 These observations do not choose the separate W484 measured-source input.
 
 
@@ -27831,7 +27831,7 @@ rank 1 is `cfbfd0ddcb18254c5ef7deca2f4063d8813ea5ac5b481f8f2af7c2396c49ce5d`.
 Independent source/identity/native-transform, all-link and second-solver
 phosphate checks pass **28,076** comparisons. The common display transform
 preserves the complete threefold generator correspondence; no arm is fitted
-separately. [Low-text full-arm comparison and editable figure](../../ScienceCheckouts/Linden/2026-12-08-3t18-bridge/measured-full/index.html).
+separately. Low-text full-arm comparison and editable figure (local review at `ScienceCheckouts:Linden/2026-12-08-3t18-bridge/measured-full/index.html`).
 
 The conditional source-mapping and chemical construction remain a recorded
 pilot using existing owners, not an automatic similar-structure reconstruction
@@ -27903,7 +27903,7 @@ Private manifest `NASolve:branch-artifacts/willow/w486-measured-receiving-bounds
 SHA-256 `52e74b1958e0bd858dc6bc8adfb33892ec0ffd4776b7f23264ecd9d04351f181`,
 binds the source, all 179 bounds, original observer refusal, two actual native
 interpretations, dictionaries/proxies, stored coordinates, controls and figure.
-[Compact receiving comparison and editable span figure](../../ScienceCheckouts/Linden/2026-12-08-3t18-bridge/measured-receiving/index.html).
+Compact receiving comparison and editable span figure (local review at `ScienceCheckouts:Linden/2026-12-08-3t18-bridge/measured-receiving/index.html`).
 Offline Chrome 158 loads both figures and all six local links, including at
 390-pixel width without horizontal overflow. Browser receipts are supplemental
 to the frozen manifest. Private scientific files stay excluded from Git.
@@ -27957,7 +27957,7 @@ Private manifest `NASolve:branch-artifacts/willow/w487-measured-periodic-recover
 SHA-256 `6b74215d57e47cfe37ca6989532f1b97e128b998638762c7fa5365f7d4542e4c`,
 binds the source/mask/budget, exact native worker derivation, raw/full/projected
 coordinates, all chemical and packing readbacks, independent checks, transparent
-ChimeraX 1.12 figures and editable comparison. [Same-frame local molecular comparison](../../ScienceCheckouts/Linden/2026-12-08-3t18-bridge/measured-recovery/index.html).
+ChimeraX 1.12 figures and editable comparison. Same-frame local molecular comparison (local review at `ScienceCheckouts:Linden/2026-12-08-3t18-bridge/measured-recovery/index.html`).
 The mesh is the four named oxygen vertices, not density; sugar/backbone atoms
 are displayed, while the fixed paired bases are omitted for clarity.
 Public runtime, artifact schemas, dependencies and selection are unchanged.
@@ -28071,7 +28071,7 @@ runtime, schema, dependency, scientific default or selection changes.
 
 Private evidence: `NASolve:branch-artifacts/willow/w488-unbent-mr-atlas/manifest.json`,
 SHA-256 `9cde1bb9b6635a5822cbfa8ea650b940a3d232709a717655d4b363965f8c0ce5`. The compact
-[four-case atlas and editable figure](../../../ScienceCheckouts/Linden/2026-12-08-unbent-mr/index.html)
+four-case atlas and editable figure (local review at `ScienceCheckouts:Linden/2026-12-08-unbent-mr/index.html`)
 includes transparent ChimeraX 1.12 exports and all ranks, source receipts and
 methods. Source exports are preserved; unused transparent viewport is cropped
 only in report copies. Each case and its context share one viewing rotation;
@@ -28118,7 +28118,7 @@ requests or script errors and no horizontal overflow at 390 px. This is a
 private scientific viewer, not a public NASolve API/runtime change. No full
 suite or native refinement was run. Original scientific payloads stay ignored.
 
-[Six-end viewer and transparent figures](../../../ScienceCheckouts/Linden/2026-12-09-end-views/index.html).
+Six-end viewer and transparent figures (local review at `ScienceCheckouts:Linden/2026-12-09-end-views/index.html`).
 Evidence `NASolve:branch-artifacts/willow/w489-end-views/manifest.json`, SHA-256
 `e5b8385625916ba17230b009ffde891dbff0d81c377ba869b0fec5c9eca7ea07`. The source images, native geometry, image choices and original
 failed headless launch are retained. On this Mac, installed GUI rendering was

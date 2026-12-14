@@ -1,7 +1,9 @@
 """Offline checks on the published-example worksheet. Never fetch experimental data in CI."""
 from collections import Counter
 from pathlib import Path
+import re
 import runpy
+import shutil
 import subprocess
 import sys
 
@@ -100,3 +102,25 @@ def test_walkthrough_is_reachable_and_explains_the_failure():
                 "DELFWT", "PHDELWT", "UNAVAILABLE_FIXED_SLOTS"):
         assert key in guide
     assert "branch-artifacts" not in guide
+
+
+def test_two_case_instructions_propagate_a_failed_command(tmp_path):
+    bash = shutil.which("bash")
+    if not bash:
+        pytest.skip("The walkthrough uses Bash")
+    guide = (ROOT / "docs/p1-register-walkthrough.md").read_text(encoding="utf-8")
+    blocks = [b for b in re.findall(r"^```bash\n(.*?)^```$", guide, re.M | re.S)
+              if "for entry in 7u3o 9zyw" in b]
+    assert len(blocks) == 2
+    (tmp_path / "7u3o").mkdir()
+    (tmp_path / "9zyw").mkdir()
+    for block in blocks:
+        commands = ['LAB="$PWD"']
+        for name in set(re.findall(r"\bnasolve-[a-z-]+", block)):
+            commands.append(name + '() { echo "$PWD" >> "$LAB/calls" && return 19; }')
+        run = subprocess.run([bash, "--noprofile", "--norc", "-c", "\n".join(commands + [block])],
+                             cwd=tmp_path, env={"PATH": str(tmp_path)}, capture_output=True)
+        assert run.returncode == 19
+        calls = tmp_path / "calls"
+        assert [Path(p).name for p in calls.read_text().splitlines()] == ["7u3o"]
+        calls.write_text("")

@@ -44,6 +44,13 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -e ".[test]"
 ```
 
+The checkout launcher runs `nasolve`. To use the separate commands in
+the guides, including `nasolve-register-preview` and `nasolve-nick-register`,
+activate this environment with `. .venv/bin/activate` in each new shell
+or call them from `.venv/bin/` directly. The
+[public register exercise](docs/p1-register-walkthrough.md#get-the-public-inputs)
+creates its own environment and installs the topology extra.
+
 ### Inspect a sticky end or a phosphate across symmetry
 
 Install the topology extra for crystal-image searches. If you already use a

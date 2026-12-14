@@ -1,5 +1,11 @@
 # Editable feature figures
 
+[The 7U3O centre cut](p1-register.svg) accompanies the
+[public P1 walkthrough](../p1-register-walkthrough.md). Edit the labels
+and paths directly in the SVG. It shows sequence order and connectivity.
+The rebuilt M115 phosphorus in the 120° trial moves 0.227 Å from its
+deposited position even though both models include it.
+
 `cif-doctor-overview.svg` is the human/manuscript figure accompanying
 [`cif-doctor-human-overview.md`](../cif-doctor-human-overview.md). It uses real
 text, named SVG groups and vector shapes; a vector editor can change labels,

@@ -290,6 +290,28 @@ over a campaign's choice. `nasolve configure private-donors status` displays
 it. Setting it to `on` allows lookup and contribution again in campaigns
 whose own switch is enabled.
 
+**Check a shared library without running another search.** Start from a
+completed drawing campaign called `recipient` and a private donor folder
+called `shared` that already contains a reviewed entry. The first command
+saves the folder for this campaign. The second reuses it. The last two
+pause both lookup and contribution, then test a plain resume.
+
+```sh
+nasolve campaign premr recipient --max-new-searches 0 --json --donor-library shared
+nasolve campaign premr recipient --max-new-searches 0 --json
+nasolve campaign premr recipient --max-new-searches 0 --json --no-private-donors
+nasolve campaign premr recipient --max-new-searches 0 --json
+```
+
+With the personal preference enabled, the last two calls must show
+`"private_donors": {"enabled": false}` and omit suggestions. They leave
+the earlier results in place. To resume participation, add
+`--private-donors` to the last command. A subsequent plain resume should
+again give the same advice if the inputs and library are unchanged.
+In a replay with two copies of a completed campaign, a 3T17 entry in
+the shared folder prompted a sequence and junction review for both
+899 crystals. Both stayed on hold. Neither underwent another search.
+
 A campaign source becomes eligible after a scientist inspects its independently refined final coordinates. Put those coordinates and `review.json` in `placements/cases/CASE/reviewed-donor/` or pass `--reviewed-donor CASE MODEL REVIEW_JSON`. The report requires the following fields. Supply the `coordinates` entry as a path within that case folder for automatic discovery.
 
 ```json

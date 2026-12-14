@@ -77,16 +77,16 @@ terminal in the checkout. The viewer and reports go under the printed
 `$LAB` directory. Each output folder must be new.
 
 ```bash
-for entry in 7u3o 9zyw
-do
-  (
+(
+  for entry in 7u3o 9zyw
+  do
     cd "$LAB/$entry" &&
     nasolve-register-preview model.cif slots.json order.fa --centre-start 1 --cyclic --json > comparison.json &&
     nasolve-register-preview model.cif slots.json order.fa --centre-start 1 --cyclic --html > arms.html &&
     nasolve-nick-register model.cif maps.mtz slots.json --amplitude DELFWT --phase PHDELWT \
-      --hypothesis 1 order.fa --p-sampling fourier --out review
-  ) || break
-done
+      --hypothesis 1 order.fa --p-sampling fourier --out review || exit "$?"
+  done
+)
 ```
 
 Open **7u3o/review/index.html** locally. Choose **Lowest at P** and
@@ -133,18 +133,19 @@ Write the 0° seed for each structure. Keep the full comparison, including
 all unused assignments, beside each seed. Inspect the written atoms.
 
 ```bash
-for entry in 7u3o 9zyw
-do
-  (
+(
+  for entry in 7u3o 9zyw
+  do
     cd "$LAB/$entry" &&
     nasolve-register-seed model.cif slots.json order.fa --centre-start 1 --rod-shift 0 \
       --comparison comparison.json --out identity &&
     nasolve-register-seed model.cif slots.json order.fa --centre-start 1 --rod-shift 0 \
-      --comparison comparison.json --inspect identity
-  ) || break
-done
+      --comparison comparison.json --inspect identity || exit "$?"
+  done
+)
 ```
 
+With these mmCIF inputs the written model is `identity/seed.cif`.
 Both seeds preserve 126 C1′ positions and 119 directed links. They are
 geometry trials with B40 and unit occupancy. Continue to read the
 deposited map at the original model. An inspection exit of 0 means the
@@ -187,7 +188,9 @@ mv "$LAB/7u3o" "$LAB/relocated-7u3o"
 )
 ```
 
-The new 5′ end is physical M115. The rejoined M121→M101 step now
+In `shift/seed.cif`, the new 5′ end is physical M115. It keeps a
+phosphate, but the rebuilt P moves 0.227 Å. The −9.42σ reading belongs
+to the original deposited position. The rejoined M121→M101 step now
 appears as M7→M8 in the resequenced writer. Check the carbon–oxygen
 attachments on both sides, about 1.509 and 1.284 Å. The shifted model
 still needs chemical review. Reopen `relocated-7u3o/review/index.html`

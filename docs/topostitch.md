@@ -56,6 +56,12 @@ why the measured sugar angles still matter after fitting the paired ends.
 two strand crossings at each junction and reopens the written links.
 [W564](drawing-to-coot.md#distinguish-the-hand-edit-from-the-half-turn)
 shows a 2.00 Å phosphate shift despite a nearly unchanged O3′–P length.
+[W565](pre-mr-models.md#consider-a-reviewed-model-from-another-crystal)
+restores local donor advice across a campaign resume without starting
+a new search. [W566](p1-register-walkthrough.md) uses the original
+deposited maps of 7U3O and 9ZYW to follow the lowest occupied P even
+when no readings cross the contour. Those maps include test reflections.
+The two checks below use different data and answer different questions.
 
 **Two known-reference checks explain why the register needs independent evidence.**
 
@@ -1418,11 +1424,30 @@ phosphate. Keep the phosphate and test a positional error first. Confirm
 its atom label and crystal image before assigning the residual. Preserve
 the nick and the A2·F1 register.
 
-For a later trial, use the paired-end constructor to regularize the
-local stack before repeating the restraints. Compare stacking on both
-sides of the pair and the fit of the phosphate and sugar to the same maps
-against the unchanged control. Record the input model, map coefficients,
-mate, constructor settings, movable atoms, restraints and outcome.
+**Proposed trial after the merge work.** Start with a plausible, planar
+Watson–Crick pair. Compare its rise, twist, tilt and lateral offset with
+both neighbouring steps. A paired plane can still face the wrong edge.
+
+* Fit the two bases together as one rigid group to recover stacking.
+  Hold their ring atoms and the inward anchors fixed while strongly
+  annealing only the declared local sugars and backbone. Check both
+  glycosidic bonds, sugar hands, phosphate attachments and valence angles
+  before releasing the bases. Then ease the positional restraints and
+  relax the joined model with pairing and stacking restraints.
+* Use one proper crystal mate for the entire opposing end. Work directly
+  across that image if the mover supports it. Otherwise gather the two
+  ends with a reversible Pine cut or use a local P1 copy. Map the edits
+  and displacement tensors back through the exact inverse transforms.
+  Check the unmoved round trip first, then count each physical atom
+  once in the experimental asymmetric unit. Keep both real strand ends
+  open. Use the original crystal symmetry for the final checks.
+* Compare both flanking steps, the pair edge, local strain, clashes and
+  sugar and phosphate density against the untouched parent and the
+  restrained-only control. Reject a better stack that costs an inward
+  pair, a link, or density support. Keep the starting coordinates, map
+  labels and coefficients, image and inverse, rigid transform, atom
+  selections, restraint and annealing settings, release criteria and
+  written results with every attempt. This trial remains queued.
 
 1. Keep the parent and the unsuccessful distance-and-plane trial.
    Bind one proper image for the entire interface, the paired inward

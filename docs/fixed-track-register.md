@@ -214,7 +214,8 @@ table without the protections or invoking the original command without
 `--comparison` does not carry the earlier protections over.
 
 A successful run adds `comparison-link.json` (`nasolve.fixed-track-seed-comparison/1`)
-beside unchanged-format `seed.json` and `seed.pdb`. The link records the
+beside `seed.json` and the model (`seed.cif` for mmCIF input, `seed.pdb`
+for PDB input). The link records the
 comparison file, model, ordered strands, ledger, selected preview, protection
 list and written outputs by digest. A campaign link also records the old
 rank-review digest for provenance. Reopen that review in the campaign to

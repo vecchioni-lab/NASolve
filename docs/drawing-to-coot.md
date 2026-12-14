@@ -55,7 +55,7 @@ geometries for separate inspection.
 A completed drawing pass checks for a reviewed model in the local donor library.
 Reopen the same campaign when a neighbour is added. The report names the source
 and recipient, their physical oligo orders and any required rethreading. The
-next search uses the recipient's own working reflections. Every earlier
+next search, if you choose to run it, uses the recipient's own working reflections. Every earlier
 placement and its stopping reason remain available.
 
 ```sh
@@ -68,7 +68,8 @@ The second command pauses both lookup and contribution for that campaign.
 The third pauses them for this user across campaigns, including campaigns
 explicitly enabled for local donors. Use `nasolve configure private-donors status`
 to check the personal setting. Use `on` to allow participating campaigns again.
-Earlier receipts remain private records of work already done. [Library locations, review records and prior trials](pre-mr-models.md#prepare-drawing-based-searches-for-several-crystals)
+Earlier receipts remain private records of work already done.
+[How to share a local library and check a plain resume](pre-mr-models.md#consider-a-reviewed-model-from-another-crystal)
 
 For an ordinary dataset campaign, `nasolve campaign status ROOT --json` lists
 selected numerical checkpoints and the recipients that still need work after

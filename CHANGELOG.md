@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- Clarify how to activate the [standalone commands](README.md#install)
+  and [check donor privacy across a resume](docs/pre-mr-models.md#consider-a-reviewed-model-from-another-crystal).
+  The roadmap now links to the correct donor graph section. The periodic
+  guide identifies private review folders separately from public links.
+
 - Reproduce [strand and phosphate inspection on 7U3O and 9ZYW](docs/p1-register-walkthrough.md)
   with public coordinates and map coefficients. The example includes
   a checked refusal on unequal arms and reopening after relocation.
