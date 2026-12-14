@@ -40,14 +40,25 @@ site. Each colour identifies one ordered strand. The amber line marks a
 base change, the white circle marks a 5′ end and the amber outline marks
 a site locked explicitly with `--protect`. A lock protects identity and
 connectivity. It says nothing about a base needing local adjustment.
-Choose one of the crossover buttons to see both physical endpoints.
+Choose one strand crossing at a junction to see both physical endpoints.
 The upstream square turns cyan with a dashed border and the downstream
 square turns yellow with a solid border. Select **From** or **To** to
 bring that square into view on a narrow screen. A single selected base
-also turns yellow. If two of six links
-are unchanged, the proposed strand path still has six crossovers. Four
-need new connections. Both endpoints and their direction must match
-to count a link as unchanged. The page includes sequence and contact information.
+also turns yellow. When both squares fit, they appear together.
+
+For 899 there are **three crossover junctions**. At each one, two strands
+cross between the same pair of arms in opposite directions. In inspection
+model 004, the D–F junction stays in place at 120° and B–D stays at 240°.
+In each proposal the other two junctions move along the arms. All three
+remain part of the triangle. A site stays the same only if both physical
+endpoints and the direction agree. The preview moves the proposed cuts
+while keeping the sugar positions fixed.
+
+The viewer groups crossings only when the drawing has one in each
+direction for all three arm pairs. Otherwise it shows individual crossings.
+For compatibility, the JSON fields `junctions.crossover_count`, `retained`,
+`added` and `removed` count directed strand connections.
+The page includes sequence and contact information.
 Handle it as private experimental material where appropriate.
 
 ```bash
@@ -76,7 +87,7 @@ which can already differ from the source. Check each candidate as follows.
    rails before a length mismatch can be resolved. No periodic wrapping,
    borrowing, stretching or partial coordinate model is implicit.
 2. **Trace the graph.** The complete preview includes the ordered bases,
-   all directed joins, gained and lost crossovers, all seven ends and changes
+   all directed joins, moved strand crossings, all seven ends and changes
    to incoming phosphate groups. Inspect `bridge_geometry` and `cut_geometry`
    for the actual O3′–P and P–O5′ lengths and included angle. A missing P
    gives a null angle. A short distance across an opening cannot establish

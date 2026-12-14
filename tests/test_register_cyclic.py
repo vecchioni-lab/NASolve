@@ -192,12 +192,32 @@ def test_review_labels_distinguish_changed_crossovers_and_optional_locks(tmp_pat
     text = capsys.readouterr().out
     for candidate in _report(paths, protect=["A:1"])["candidates"]:
         j = candidate["junctions"]
-        assert f"{j['crossover_count']} crossovers ({j['retained']} unchanged, {j['added']} to rebuild)" in text
+        assert f"{j['crossover_count']} strand crossings" in text
+        assert f"{j['added']} at new sites" in text
+    assert "three junctions" not in text.lower()
     assert "Explicit site locks" in text
     assert main([*args, "--html"]) == 0
     page = capsys.readouterr().out
-    assert 'id="crossingList"' in page and "same two physical sites" in page
+    assert 'id="crossingList"' in page and "strand crossings" in page
     assert "Explicit site locks" in page and "Protected conflicts at" not in page
+
+
+def test_group_only_two_reciprocal_strand_crossings_per_arm_pair():
+    from nasolve.register_cyclic import _junction_display
+
+    sites, edges = [], []
+    for i, arms in enumerate(("FB", "BD", "DF", "BF", "FD", "DB")):
+        pair = [[arm, i] for arm in arms]
+        sites.extend({"model": site, "old_track": [site[0], "A", i]} for site in pair)
+        edges.append({"model_sites": pair, "crossover": True, "conserved": "B" not in arms})
+    data = {"sites": sites, "directed_edges": edges}
+    display = _junction_display(data)
+    assert display["groups"] == {"B–D": [1, 5], "B–F": [0, 3], "D–F": [2, 4]}
+    assert "D–F stays" in display["text"] and "two move" in display["text"]
+    edges[4]["conserved"] = False
+    assert "one strand crossing moves" in _junction_display(data)["text"]
+    edges[4]["model_sites"].reverse()
+    assert not _junction_display(data)["groups"]  # Six links alone cannot prove three junctions.
 
 
 def test_viewer_marks_both_endpoints_with_fills_and_directed_locators(tmp_path, capsys):

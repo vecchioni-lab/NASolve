@@ -33,7 +33,10 @@ article,details{padding:clamp(14px,2vw,23px);margin-top:14px}
 #decision{border-left:4px solid var(--teal);padding:5px 13px;background:#e0f2ec;font-size:.94rem;color:#134e49}
 #decision.alternative{border-color:#497596;background:#edf3f8;color:#203e56}
 #locks{font-size:.9rem;margin:8px 0;padding:7px 12px;border-left:4px solid #d69942;background:#fff2da;color:#73400d}
-#crossingList{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+#crossingList{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+#crossingList .junction{flex:1 1 284px;border:1px solid var(--line);border-radius:9px;padding:9px;display:flex;flex-wrap:wrap;gap:6px}
+#crossingList .junction strong{flex-basis:100%;font-size:.84rem}
+#crossingList .junction button{flex:1 1 128px}
 #crossingList button{padding:5px 9px;font-size:.84rem;color:var(--teal);border-radius:7px}
 #crossingList button.rebuild{color:#884306;background:#fffaed}
 #crossingList button[aria-pressed=true]{background:var(--ink);color:white}
@@ -114,8 +117,8 @@ body{padding-top:14px}#model{margin-left:0;width:100%}#choices{gap:6px;margin-to
 <div class="scroll" tabindex="0" aria-label="Fixed-site strand map"><div id="chart"></div></div>
 <div id="selectedSite" aria-live="polite"></div>
 <div id="jump"></div>
-<div id="junctionKey">Crossovers use the original model numbering. Choose a link to see its two sites. Follow the dashed cyan square to the solid yellow square.</div>
-<div id="crossingList" role="group" aria-label="Crossovers in source author numbering"></div>
+<div id="junctionKey">Select a strand crossing to see its two sites in original model numbering. Follow the dashed cyan square to the solid yellow square.</div>
+<div id="crossingList" role="group" aria-label="Strand crossings in source author numbering"></div>
 </article>
 <article id="joins"></article>
 <article id="tips"></article>
@@ -184,20 +187,31 @@ function showRails(r){
  const board=$("chart");board.className="rails";board.style.setProperty("--cols",ticks.length);
  const rule=add(make("div","","line rule"),make("span","Slot"));
  for(const n of ticks)add(rule,make("span",n));add(board,rule);
+ function revealSite(tile){
+  const other=board.querySelector(tile.classList.contains("upstream")?".base[aria-pressed=true]":".base.upstream");
+  tile.scrollIntoView({block:"nearest",inline:"center"});
+  if(!other)return;
+  const rail=board.parentElement,a=tile.getBoundingClientRect(),b=other.getBoundingClientRect();
+  const left=Math.min(a.left,b.left),right=Math.max(a.right,b.right);
+  if(right-left+8<=rail.clientWidth){
+   rail.scrollLeft+=(left+right-rail.clientWidth)/2-rail.getBoundingClientRect().left;
+  }
+ }
  function locate(site,label,cls){
   const tile=at.get(siteKey(site.old_track));
   const button=make("button",label+" "+address(site.model),cls);
   button.title="Locate "+address(site.model)+" on arm "+site.old_track[0]+", slot "+site.old_track[2];
-  button.addEventListener("click",()=>tile.scrollIntoView({block:"nearest",inline:"center"}));
+  button.addEventListener("click",()=>revealSite(tile));
   add($("locators"),button);
  }
  function inspect(s,reveal){
   focusTrack=siteKey(s.old_track);
   for(const [k,b] of at)b.setAttribute("aria-pressed",String(k===focusTrack));
-  const b=at.get(focusTrack);if(reveal)b.scrollIntoView({block:"nearest",inline:"nearest"});
+  const b=at.get(focusTrack);
   const e=incoming.get(siteKey(s.model)),change=s.old_base===s.target_base?s.old_base:s.old_base+" → "+s.target_base;
   const upstream=e&&e.crossover?index.get(siteKey(e.model_sites[0])):null;
   for(const [k,b] of at)b.classList.toggle("upstream",Boolean(upstream&&k===siteKey(upstream.old_track)));
+  if(reveal)revealSite(b);
   for(const [k,b] of crossingButtons)b.setAttribute("aria-pressed",String(k===focusTrack));
   $("locators").replaceChildren();
   if(upstream){
@@ -231,13 +245,23 @@ function showRails(r){
    add(board,rail);
   }
  }
- for(const e of links.filter(e=>e.crossover)){
+ const crossings=links.filter(e=>e.crossover),groups=Object.entries(r.junction_display.groups);
+ const ordered=[];
+ function addCrossing(parent,e){
   const site=index.get(siteKey(e.model_sites[1]));
-  const b=make("button",(e.conserved?"Keep ":"Rebuild ")+arrow(e.model_sites),e.conserved?"keep":"rebuild");
+  const b=make("button",(e.conserved?"Same site ":"Moves ")+arrow(e.model_sites),e.conserved?"keep":"rebuild");
   b.addEventListener("click",()=>inspect(site,true));
   crossingButtons.set(siteKey(site.old_track),b);
-  add($("crossingList"),b);
+  ordered.push(site);
+  add(parent,b);
  }
+ for(const [pair,ids] of groups){
+  const name="Junction "+pair,panel=add(make("div","","junction"),make("strong",name));
+  panel.setAttribute("role","group");panel.setAttribute("aria-label",name);
+  for(const id of ids)addCrossing(panel,crossings[id]);
+  add($("crossingList"),panel);
+ }
+ if(!groups.length)for(const e of crossings)addCrossing($("crossingList"),e);
  const cutSite=index.get(siteKey(cut.model_sites[1]));
  inspect(slots.get(focusTrack)||cutSite,false);
  function jump(label,entries){
@@ -246,15 +270,13 @@ function showRails(r){
   add($("jump"),b);
  }
  jump("Centre 5′ · "+address(cutSite.model),[cutSite]);
- jump("Next crossover",links.filter(e=>e.crossover).map(e=>index.get(siteKey(e.model_sites[1]))));
+ jump("Next strand crossing",ordered);
  jump("Next new join",v.new_edges.map(e=>index.get(siteKey(e.model_sites[1]))));
  jump("Next base change",v.sites.filter(s=>s.changed_base));
  jump("Next 5′ end",v.sites.filter(s=>s.target_linear[1]===1));
  let notice="Centre opening "+arrow(cut.model_sites)+" · "+dist(cut.raw_O3_O5_A)+" Å O3′–O5′";
  if(cut.O3_P_O5_degrees!=null)notice+=" · existing O3′–P–O5′ "+cut.O3_P_O5_degrees.toFixed(1)+"°";
- const j=r.junctions;
- notice+=". The proposed path has "+j.crossover_count+" crossovers. "+j.retained+" join the same two physical sites in the same direction";
- notice+=j.added?" and "+j.added+" need new links.":".";
+ notice+=". "+r.junction_display.text;
  if(protectedSites.size){
   const ids=data.protected_drawing_sites.map(address).join(", ");
   const changes=r.protected_conflicts.map(s=>address(s.drawing)+" ("+s.changes.join(", ")+")").join(", ");
@@ -265,21 +287,21 @@ function showRails(r){
 function showLinks(r){
  const v=r.preview, panel=$("joins");
  const groups={
-  "Crossovers":v.directed_edges.filter(e=>e.crossover),"New joins":v.directed_edges.filter(e=>!e.conserved),"Removed joins":v.removed_edges,
+  "Strand crossings":v.directed_edges.filter(e=>e.crossover),"New joins":v.directed_edges.filter(e=>!e.conserved),"Removed joins":v.removed_edges,
   "All joins":v.directed_edges
  };
  const select=make("select");select.setAttribute("aria-label","Select joins");
  for(const [label,g] of Object.entries(groups)){
   const option=make("option",label+" ("+g.length+")");option.value=label;add(select,option);
  }
- select.value=v.new_edges.length?"New joins":"Crossovers";
+ select.value=v.new_edges.length?"New joins":"Strand crossings";
  const rowsBox=make("div");
  add(panel,add(make("div","","heading"),make("h2","Directed joins"),select),rowsBox,make("small","Distances use the original atoms. A dash indicates no P at the destination. A proposed join still needs native bond verification."));
  function paint(){
   const g=groups[select.value];rowsBox.replaceChildren();
   const removed=select.value==="Removed joins";
   table(rowsBox,["Source author sites","Path","Kind","O3′–O5′ (Å)","O3′–P (Å)",...removed?[]:["O3′–P–O5′ (°)"]],
-   g.map(e=>[arrow(e.model_sites),removed?"removed":e.conserved?"retained":"new",e.crossover?"crossover":"same arm",
+   g.map(e=>[arrow(e.model_sites),removed?"removed":e.conserved?"retained":"new",e.crossover?"strand crossing":"same arm",
     dist(e.raw_O3_O5_A),dist(e.raw_O3_to_existing_P_A),...removed?[]:[dist(e.O3_P_O5_degrees)]]));
  }
  select.onchange=paint;paint();

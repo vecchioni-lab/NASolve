@@ -193,6 +193,37 @@ def compare_cyclic(model_path, ledger_path, target_path, *, centre_start, model_
     return json.loads(json.dumps(result, allow_nan=False))
 
 
+def _junction_display(preview):
+    """Describe strand crossings on the original physical arms, for display only."""
+    arms = {tuple(site["model"]): site["old_track"][0] for site in preview["sites"]}
+    crossings = [edge for edge in preview["directed_edges"] if edge["crossover"]]
+    routes = [tuple(arms[tuple(site)] for site in edge["model_sites"]) for edge in crossings]
+    grouped = {}
+    for i, route in enumerate(routes):
+        grouped.setdefault(tuple(sorted(route)), []).append(i)
+    moved = sum(not edge["conserved"] for edge in crossings)
+    # A nick can remove a crossing. Never divide a raw link count by two.
+    if len(grouped) != 3 or any(
+        a == b or len(ids) != 2 or routes[ids[0]] != routes[ids[1]][::-1]
+        for (a, b), ids in grouped.items()
+    ):
+        return {"groups": {}, "text": f"{len(crossings)} strand crossings, {moved} at new sites."}
+
+    groups = {"–".join(pair): ids for pair, ids in sorted(grouped.items())}
+    shifts = {name: sum(not crossings[i]["conserved"] for i in ids) for name, ids in groups.items()}
+    if not moved:
+        text = "All three junctions stay at their original sites."
+    elif sorted(shifts.values()) == [0, 2, 2]:
+        same = next(name for name, count in shifts.items() if count == 0)
+        text = f"Three junctions. {same} stays at its original site and the other two move."
+    elif moved == 6:
+        text = "All three junctions move to new sites."
+    else:
+        labels = ["same site", "one strand crossing moves", "both strand crossings move"]
+        text = "Three junctions. " + " · ".join(f"{name} {labels[n]}" for name, n in shifts.items()) + "."
+    return {"groups": groups, "text": text + " Two strands cross at each junction."}
+
+
 def render_html(report):
     """Return a self-contained inspection copy. Keep coordinates out of the page."""
     from importlib.resources import files
@@ -208,6 +239,7 @@ def render_html(report):
     view = subset(report)
     for candidate, source in zip(view["candidates"], report["candidates"]):
         if "preview" in candidate:
+            candidate["junction_display"] = _junction_display(source["preview"])
             candidate["preview"]["directed_edges"] = source["bridge_geometry"]
     payload = json.dumps(view, allow_nan=False, separators=(",", ":"))
     escaped = payload.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
@@ -229,10 +261,9 @@ def print_summary(report):
             print(f"{label}  {len(candidate['missing_slots'])} missing and {len(candidate['unused_sites'])} unused slots")
             continue
         view = candidate["preview"]
-        junctions = candidate["junctions"]
+        summary = _junction_display(view)["text"]
         print(f"{label}  {view['changed_bases']} base changes, {len(view['new_edges'])} new joins, "
-              f"{junctions['crossover_count']} crossovers ({junctions['retained']} unchanged, "
-              f"{junctions['added']} to rebuild), ends {candidate['sticky_ends']['status']}")
+              f"ends {candidate['sticky_ends']['status']}. {summary}")
         print(f"      Centre 5′ on {view['centre_cut']['model_sites'][1]}, "
               f"P sites +{len(view['restored_phosphate_sites'])} / −{len(view['removed_phosphate_sites'])}")
     groups = report["equivalence"]

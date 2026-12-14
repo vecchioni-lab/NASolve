@@ -221,8 +221,9 @@ standalone comparison if the same inputs and protections apply.
 To protect drawing position G10, add `--protect G:10` to **both**
 previews and use fresh output names. The [checked writer](fixed-track-register.md#use-a-reviewed-comparison)
 then refuses both shifted choices. Without that protection both can be
-written. Each replaces seven of 119 directed joins, including four of
-six crossovers. In both models the A7→A9 jump gives a 1.613 Å O3′–P but
+written. Each replaces seven of 119 directed joins, including four strand
+crossings at two of the three junctions. In both models the A7→A9 jump
+gives a 1.613 Å O3′–P but
 also a 4.262 Å C3′–O3′ and a 3.672 Å O5′–C5′. The corresponding new
 junction is E7→E8 at 120° and C7→C8 at 240°. Hold both. Only the
 unchanged construction reaches the existing rank receiver.
@@ -239,7 +240,7 @@ shifted reading lacks four sites and stops before writing a model.
 For the donor-informed 8N parent, the original work map at drawing G10 P
 read −5.79σ. Omitting only P/OP1/OP2 gave −2.36σ. Omitting the wider
 three-residue region gave +2.03σ there. The ordered recut can keep every
-base and six crossovers while exchanging G9→G10 for G26→G1. Drawing G10
+base and all three junctions while exchanging G9→G10 for G26→G1. Drawing G10
 becomes residue 1 of the written centre. At D2, D4 and D5 all tested
 registers retain the incoming phosphate. Inspect the local trace and
 scattering there. No missing P can be ranked by an occupied-site scan.
@@ -315,7 +316,8 @@ uses `--phenix-ready-set` to locate the canonical component dictionaries
 for restraint construction.
 The G19 PostMR preparation counts 119 adjacencies. The drawing receiver
 uses 57 pairs and 113 same-duplex stacks, retaining all 119 covalent links
-including the six crossovers. [Four-cycle method and writer checks](centre-recut-diffraction.md#follow-one-accepted-postmr-placement)
+including both strand crossings at each of the three junctions.
+[Four-cycle method and writer checks](centre-recut-diffraction.md#follow-one-accepted-postmr-placement)
 
 ```sh
 nasolve-register-refine prepare-rank strand-review/construction/construction.json \
