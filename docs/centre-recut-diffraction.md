@@ -42,7 +42,23 @@ nasolve-register-refine prepare constructed/construction.json recovered/recovery
 
 Use your experimental column labels and the original test-bin value. Supply one merged intensity MTZ in the model setting with unique signed indices, positive sigmas and a valid original integer flag on each row. Negative measured intensities are retained. The qualified handoff takes the measured table after systematic absences have been removed. `--data-root` can supply the canonical component dictionaries from `ligands/` instead of locating them through ReadySet.
 
-Optional `--omit-pair CHAIN:POS PARTNER:POS` takes drawing addresses. Declare the same omissions at all three steps. The default keeps every drawn pair. For the 899 comparison only, the earlier controlled experiment omitted `--omit-pair B:17 C:7 --omit-pair F:17 A:7`. A missed or renumbered physical force stops the handoff.
+The physical address system depends on the construction source.
+
+* For NAPrep and ordered layout v2, use drawing addresses.
+* For a physical `nasolve.duplex-layout/1`, use the original physical
+  layout positions. Supply `--layout-order` during construction when the
+  target order differs. The reader verifies that order, the two centre
+  starts, the sites on both tracks and all source stacks before mapping
+  the pairs to each writer. A centre shift can change the linear numbers.
+  Keep the original order file with the construction. Missing or different
+  contents stop the comparison.
+
+Declare any `--omit-pair CHAIN:POS PARTNER:POS` consistently at all
+three steps. By default every drawn pair is retained. The controlled
+899 experiment alone used `--omit-pair B:17 C:7 --omit-pair F:17 A:7`.
+The physical-layout check extends restraint preparation to existing
+v1 packets with verified inputs. Changed bases or exchanged arms still
+need a separate experimental comparison.
 
 ## Run and review
 

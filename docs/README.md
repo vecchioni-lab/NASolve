@@ -192,9 +192,10 @@ retain implementation details. Historical dated “Next” paragraphs are not li
 
 Implementation-intent JSON is **not** runtime registration authority. Check each subsystem’s audited status and owning branch before treating a design
 as implemented or a diagnostic as production qualification.
-The release guide lists commands available on main. The implementation blueprints
-and experiment ledgers record design decisions and observations. Willow's additional
-recut tools and Alder's metal-site tools have their own branch guides. The
+The [command index](drawing-to-coot.md#find-the-next-command) connects
+laboratory decisions to the entry points in this checkout. The
+[checked examples](current-behavior.json) use its actual parsers. See each
+branch guide for integration status and limits on scientific use. The
 [completion queue](cif-doctor-completion-queue.md#pipeline-position) tracks the
 remaining Cedar chemistry.
 

@@ -662,6 +662,18 @@ nasolve premr run CURVED
 nasolve premr pose CURVED --run 1 --rank 1 --out CURVED-RANK-1.json
 ```
 
+The terminal summary gives the verified bend per arm, its anchor and
+windows, then the O3′–P distances in the written rank. For a complete
+single target with a measurable reciprocal crossover it also prints a
+`premr stitch-register` command for each eligible junction. Run one to
+see whether shifting by one base in either direction retains canonical
+pairs. This tests the design while leaving the placement and pose JSON
+unchanged. In the 8N +35° rank all three junctions gave
+`NONCANONICAL_PAIRS` in both directions. Retain the arms for a
+[wider reconstruction decision](drawing-to-coot.md#keep-a-tentative-placement-for-reconstruction).
+A missing suggestion can mean missing partners, incomplete coverage or
+no allowable adjacent register.
+
 Repeat `--bent-body BODY_ID DIRECTORY` for each intentionally changed arm. The ID comes from the source library even if `--body` defines a different submission order. Each unnamed arm keeps its original PDB. Search packet version 5 carries the linear strand order, duplex layout, original model of each changed arm and its bend receipt. Verification reapplies the recorded motion and compares the submitted coordinates and physical correspondence byte for byte. The numbered pose measures O3′–P crossover distances between partners present in the written rank. A missing partner leaves that distance unmeasured.
 
 This option uses the complete selected arms and the declared target copy count. Paired-core searches and one-repeat ASU searches use their existing commands. A whole molecule built from the original straight arms is a separate shape control. Omit `--bent-body` to prepare a straight control in the ordinary search format.

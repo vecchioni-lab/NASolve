@@ -5545,8 +5545,10 @@ miss. Counts outside the selected scope remain visible. No end equivalence is
 inferred, and no connection, chemistry, movement or checkpoint is authorized.
 [Method and descriptive schema](topostitch-periodic.md#explicit-multi-edge-image-audit-w321).
 
-TopoStitch currently has five additive entry points, outside the campaign/PostMR
-CLI. `nasolve-topostitch-inspect` composes verified coordinate/periodic
+TopoStitch exposes separate commands alongside the campaign and PostMR
+workflow. `nasolve-topostitch-prepare` [binds a reviewed paired
+window](topostitch-paired-inputs.md), constructs a candidate and reopens
+the result. `nasolve-topostitch-inspect` composes verified coordinate/periodic
 observations, NARestraints contacts, factorized pairing alternatives, existing
 Pine registration mapping and declared-topology end/window proposals. It writes
 no files. `nasolve-topostitch-preview` applies one explicit terminal transform

@@ -1,6 +1,11 @@
 # From a NAPrep drawing to a model in Coot
 
-A drawing determines which bases should pair and which phosphates should connect the duplexes. Phaser can place three duplexes with those connections tens of ångströms apart. NASolve can detect that failure, build a connected molecule from the ordered drawing and try it on the same crystal. Its written coordinates, crystal contacts and measured diffraction determine the next step.
+A good placement can reveal the triangle while leaving the proposed
+strand connections tens of ångströms apart. Keep the placed duplexes
+for reconstruction. The drawing gives a second way forward through
+an independently built whole molecule. Compare the two routes on
+connectivity, crystal contacts, density and matched refinement.
+[Command index](#find-the-next-command)
 
 ## Start a two-crystal experiment
 
@@ -191,11 +196,39 @@ This example starts from the **separate connected 9N G19 rank**.
 The curved 8N placement above still requires construction. Its closest
 periodic heavy atoms are 0.312 Å apart.
 
-Use the handoff command printed for the chosen rank with its matching processed dataset and actual amplitude and flag labels. `TRIAL` below is the verified native packet for that model. Use the receiving run path printed by the handoff. Ordinary PostMR checks its MR disposition. [PreMR handoff and PostMR](pre-mr-models.md)
+Use the printed handoff for the chosen rank. Here `TRIAL` is the verified
+packet. `DATASET` is a separate receiving folder for the same experiment.
+In this example it contains the exact **unplaced**, unmirrored body
+`unplaced.pdb`, its chain-labelled physical order `target.fa`, the original
+full flagged MTZ in the selected setting, one authentic processing
+`Data_1*.cif` and `summary.html`. Keep a single unambiguous measurement
+file in that folder. The working-only search MTZ lacks the held rows.
+Missing processing metadata stopped the first G19 handoff before the
+receiver allocated a run.
+
+Save this as `DATASET/nasolve.txt`.
+
+```ini
+[automr]
+mode = nonstandard
+model = unplaced.pdb
+sequence_file = target.fa
+```
+
+Use the real file name and column labels from that crystal. Here the
+full table is `staraniso-alldata.mtz`. [PreMR handoff and PostMR](pre-mr-models.md)
 
 ```sh
+nasolve premr verify TRIAL --run 1 --observed-mtz DATASET/staraniso-alldata.mtz
 nasolve premr handoff TRIAL --run 1 --rank 1 --dataset DATASET \
   --amplitudes F SIGF --free-label FreeR_flag --test-flag-value 0
+```
+
+Read the result before continuing. The G19 case returned `MR_SUCCESS`.
+The drawing-only 8N G10 case received a run number with `MR_FAILED` and
+stopped there. For an accepted result use the printed run directory.
+
+```sh
 nasolve postmr DATASET/AutoMR/run_NNN --restraint-scope all
 ```
 
@@ -205,7 +238,7 @@ the reviewed duplicate label in the 9N sheet. Use the actual drawing
 and strand order for each sample. Accept an issue only after checking it.
 
 ```sh
-nasolve-register-doctor assess TRIAL/searches/run_001/PHASER.1.pdb drawing.json 9N1-order19.fa \
+nasolve-register-doctor assess TRIAL/searches/run_001/PHASER.1.pdb pairs.json 9N1-order19.fa \
   --axes B D F --source-strand-start G=19 --strand-start G=19 \
   --accept-issue duplicate-label --out strand-review
 ```
@@ -240,20 +273,51 @@ Compare the starting and final end contacts under the reported images. Check the
 
 ```sh
 native=rank-run/rank/native
-nasolve-register-doctor assess "$native/refined_001.pdb" drawing.json 9N1-order19.fa \
+nasolve-register-doctor assess "$native/refined_001.pdb" pairs.json 9N1-order19.fa \
   --axes B D F --source-strand-start G=19 --strand-start G=19 --accept-issue duplicate-label \
   --map "$native/refined_001.mtz" --amplitude FOFCWT --phase PHFOFCWT --p-sampling fourier --out final-review
 nasolve-register-doctor verify-bonds "$native/refined_001.pdb" 9N1-order19.fa \
   "$native/refined_001_final.geo" --out written-bonds.json
 ```
 
-Read `status` in the JSON even after a zero exit. A completed measurement
-can return `REVIEW_NATIVE_GRAPH` or `REVIEW_NATIVE_PROVENANCE`.
-Counting short O3′–P distances alone cannot verify which links Phenix used.
+Read the JSON `status` even after a zero exit. A successful measurement
+can still require review. Compare the exact coordinate writer and native
+bond table from the same refinement.
+
+| Saved case | Written links | Result and next decision |
+| --- | --- | --- |
+| 899-9N G19 | 119/119 | `CONFIRMED_WRITTEN_BACKBONE`. PDB and mmCIF describe one result. The intended terminal contacts are still at least 27.49 Å apart. Return to placement. |
+| 17177-332 | 158/159 | `REVIEW_NATIVE_GRAPH`. F32→F33 crosses a break and is absent from the bond table. The 4.785 Å gap remains. Ref3 and Ref4 have identical files. |
+| 789 | 117/119 | `REVIEW_UNREGISTERED_GRAPH`. Resolve the author paths and internal breaks before interpreting seven chain IDs. |
+| 889 | 119/119 | `REVIEW_NATIVE_PROVENANCE`. Reconcile 56 reported lengths with the written coordinates before using this table. |
+
+The final rank and its native bond table can be checked here without an
+ordinary registry entry. `nasolve cif-doctor assess --run … --refined-links`
+expects a checked ordinary run. Use it on that separate route.
 
 The doctor keeps the parent and each tested child. A failed local chemical trial can return the fixed-track comparison to an eligible alternative. Terminal transfers have separate `path-seed` and `path-recover` commands. [Recut decisions and chemical recovery](register-doctor.md)
 
 Open sticky interfaces also occur in deposited structures. The same geometry readback flags two of the three interfaces in 9ZYW and finds compatible contacts at all three in 7U3O. Use that flag together with the measured diffraction fit, crossover distances and density when deciding whether to revisit placement. [Crystal-contact review](pre-mr-models.md#run-and-resume-a-drawing-campaign)
+
+## Find the next command
+
+Each row starts with a laboratory question. Only the campaign steps you
+request run together. Use the other tools explicitly. The [checked command
+examples](current-behavior.json) list their arguments and input guides.
+
+| Question | Command | Result to keep |
+| --- | --- | --- |
+| Which arms placed? | [`nasolve`](pre-mr-models.md) with `campaign premr` or `premr pose` | Save the work-only packet, coordinates and gaps. Request whole-model fallback or review a disconnected placement. |
+| What would an arm exchange change? | [`nasolve-register-plan`](register-plan.md) | Compare strand assignments before searching. Keep the identity control. |
+| Which cut fits the observed strands? | [`nasolve-register-doctor`](register-doctor.md) | Follow the reported action. For a length imbalance inspect the terminal transfer before local recovery. |
+| Does a red phosphate coincide with a plausible end? | [`nasolve-nick-catcher`](nick-catcher.md) then [`nasolve-nick-register`](nick-register.md) | Use a matched signed map and physical slots. A red point calls for inspecting its sugar and alternatives. |
+| Which sites and links will change? | [`nasolve-register-ledger`](fixed-track-ledger.md), [`nasolve-register-preview` and `nasolve-register-seed`](fixed-track-register.md) | Audit fixed sugars, sequence changes, lost links and new attachments. The seed still needs bond checks. |
+| Can I start from a design and a placed model? | [`nasolve-register-construct`](fixed-track-ledger.md) | Produce the same coordinated ledger, comparisons and candidate in one packet. |
+| Can I restore the cut and test it? | [`nasolve-register-refine`](centre-recut-diffraction.md) for forces, [`nasolve-register-recover`](centre-recut-recovery.md) for local chemistry, then the refinement comparison | Check both written models, the executed links and the matched original observations. Changed arms or bases need separate reconstruction. |
+| I already have a repaired model and restraints. | [`nasolve-prepared-review`](prepared-source-review.md) | Freeze an explicit model, check the native intake and retain a bounded result for review. |
+| Which end faces my selected mate? | [`nasolve-topostitch-inspect`](topostitch-periodic.md) | Inspect declared ends and whole symmetry images. Preserve the option of an open interface. |
+| How would a selected end move? | [`nasolve-topostitch-prepare`](topostitch-paired-inputs.md), [`nasolve-topostitch-fit` and `nasolve-topostitch-preview`](topostitch-preview.md) | Prepare a paired window or test an explicit bounded motion. Check the anchors before any chemical or density interpretation. |
+| What did a proposed cut or motion do? | [`nasolve-topostitch-cut-preview` and `nasolve-topostitch-view`](topostitch.md) | Inspect the chosen changes offline. Keep the parent until a written candidate passes the relevant checks. |
 
 ## What the tested cases establish
 

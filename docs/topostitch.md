@@ -1374,6 +1374,36 @@ usable parent, noisy/misleading density, a tempting low-R broken model, explicit
 opt-out, and interrupted/resumed bounded trials. W418/W419 supply a reference-
 guided construction/work-signal control, not this MR-driven inference proof.
 
+#### Rebuild an oblique sticky end with both bases anti (queued)
+
+The [899-8N end check](drawing-to-coot.md#check-the-ends-before-deposition)
+exposes an important failure mode for S04–S06. The A1 thymine and
+symmetry-related F2 adenine both have anti glycosidic torsions.
+Their rings lie almost in one plane. The hydrogen-bonding edges still
+miss. Coot inspection suggests a tilted sugar and a need to turn the
+base substantially while preserving anti. Treat this as a specific
+candidate to test on antiparallel DNA.
+
+1. Keep the parent and the unsuccessful distance-and-plane trial.
+   Bind one proper image for the entire interface, the paired inward
+   step, both 5′ end groups, the sugar flanks and protected atoms.
+   Measure χ, edge directions, unwanted donor contacts and signed and
+   main-map support at the base **and** sugar. Check alternate partners.
+2. First demonstrate a bounded local repair. Move the terminal base and
+   its sugar together with explicitly allowed backbone adjustments.
+   Preserve the nick, linear sequence, anti geometry, sugar hand and
+   inward anchors. Check changes at the adjacent pair and symmetry
+   neighbours. Keep the half-turn as a clash control.
+3. Require the written native links and angles, compatible hydrogen-bond
+   directions across the entire edge, packing and work-only density.
+   Compare to the unchanged parent with matched refinement and original
+   Free flags. Keep an unresolved outcome if the proposed contacts cost
+   local density or strain another junction.
+4. Automate only after reproducing an accepted example, a case where the
+   parent should stay fixed and an unsupported or ambiguous interface.
+   Confirm that parallel substrates and unrecognised ends are left for
+   review. No automatic movement is enabled by this plan.
+
 **Moving bend-window plan (7 December):** compare bounded local windows along a
 paired helix, with alternative centres, widths, directions and curvature
 profiles. Give siblings the same chemical recovery opportunity before ranking.

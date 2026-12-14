@@ -8,6 +8,15 @@ repository history.
 
 ## [Unreleased]
 
+- Show the applied bend, as-written crossover distances and eligible
+  adjacent-register commands when inspecting a bent PreMR pose. The pose
+  file and search policy are unchanged.
+- Compile centre-recut forces from a verified physical layout and its
+  original order, with the same physical pair addresses on both writers.
+- Link the installed tools to their laboratory uses and test the command
+  examples against the entry points and parsers in this checkout.
+  Document the handoff into PostMR and the native bond review outcomes.
+
 - Accept a checked seven-strand physical duplex layout and its centre
   alongside NAPrep rows in PreMR batches. Retain the physical strand
   order through campaign preparation, whole-model fallback and rank review.

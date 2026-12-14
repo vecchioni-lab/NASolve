@@ -1,6 +1,8 @@
 # CIF Doctor completion queue
 
-Updated 1 December 2026, after the six-site five-cycle return and the URX transfer check. Use this queue to choose the next experiment, the [handoff](development-handoff.md)
+Reviewed 14 December 2026 through C666, including the
+[local DU return and catalogue controls](cif-catalogue-gauntlet.md#automatic-starting-b-and-the-original-twenty-member-local-panel).
+Use this queue to choose the next experiment, the [handoff](development-handoff.md)
 to resume it, and the [capability table](cif-doctor.md#current-capability-boundary) for supported chemistry. The [historical index](history/README.md#november-26-cedar-roadmap-audit) preserves the exact earlier
 queue, measurements and decisions.
 
@@ -2117,8 +2119,13 @@ pairing-role questions distinct from dictionary representation. No third cohort.
 The later C666 local DU control completed five cycles with just A8/A9/A10
 mobile. One host-median B initialization cleared four ring-bond findings while
 retaining the unchanged numerical dictionary, three sugar hands and both links.
-Fresh ordinary construction now applies the bounded correction to the new base
-while preserving exact scaffold B. Fourteen of the fixed twenty plus DU completed
+In ordinary PostMR, only newly built replacement-base atoms receive
+the host residue's median B. Shared scaffold B values stay fixed. The
+local panel and the separate B40 register comparison use different
+preparations. The checked-run command `cif-doctor assess --run …
+--refined-links` needs the ordinary registry. For a standalone refinement
+use the [native writer and its bond table](drawing-to-coot.md#carry-a-complete-rank-into-refinement).
+Fourteen of the fixed twenty plus DU completed
 five local cycles; six use a wider diagnostic placement and retain ordinary
 refusals. Active restraints and source hand survive, but UFT's ring target and
 ATL/TLN's locked-ring comparison definitions need distinct review. Five completed

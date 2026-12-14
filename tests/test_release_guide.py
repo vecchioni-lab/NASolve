@@ -126,6 +126,24 @@ def test_documented_sulfur_link_inspection(tmp_path, capsys):
     assert len(site["angles_deg"]) == 6
 
 
+def test_drawing_walkthrough_accounts_for_each_installed_tool():
+    guide = (ROOT / GUIDE["workflows"]["drawing_campaign_to_coot"]["guide"]).read_text(encoding="utf-8")
+    section = guide.split("## Find the next command\n", 1)[-1].split("\n## ", 1)[0]
+    assert set(re.findall(r"`(nasolve(?:-[a-z-]+)?)`", section)) == set(SCRIPTS)
+
+
+def test_drawing_rank_handoff_keeps_the_prepared_inputs_and_review_outcomes_visible():
+    guide = (ROOT / GUIDE["workflows"]["drawing_campaign_to_coot"]["guide"]).read_text(encoding="utf-8")
+    export = re.search(r"^naprep pairs .* --out (\S+)$", guide, re.M)
+    assert export
+    section = guide.split("## Carry a complete rank into refinement\n", 1)[1].split("\n## ", 1)[0]
+    for text in ("nasolve.txt", "mode = nonstandard", "Data_1*.cif", "summary.html",
+                 "CONFIRMED_WRITTEN_BACKBONE", "REVIEW_NATIVE_GRAPH",
+                 "REVIEW_UNREGISTERED_GRAPH", "REVIEW_NATIVE_PROVENANCE"):
+        assert text in section
+    assert re.findall(r"^nasolve-register-doctor assess \S+ (\S+) ", section, re.M) == [export[1]] * 2
+
+
 def test_drawing_campaign_and_replay_are_discoverable_from_the_user_guide():
     guide = json.loads((ROOT / "docs/current-behavior.json").read_text())
     route = guide["workflows"]["drawing_campaign_to_coot"]

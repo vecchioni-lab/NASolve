@@ -10,6 +10,7 @@ history. You can open any named checkpoint in Coot.
 | Install NASolve and check Phenix, Coot and NARestraints | [Install](#install) · [Check the runtime](#check-the-runtime) |
 | Solve one dataset, inspect a model or return to an earlier refinement | [Run AutoMR through AutoRefine](#run-automr-through-autorefine) · [Inspect a checkpoint](#inspect-the-prepared-model-in-coot) |
 | Start from a NAPrep drawing, ordered strands and processed crystal data | [From a drawing to a model in Coot](docs/drawing-to-coot.md) |
+| Choose the next command from the model or report in hand | [Drawing, register and end tools](docs/drawing-to-coot.md#find-the-next-command) |
 | Construct a whole canonical DNA triangle from ordered strands | [Drawing, Coot parts and whole-model geometry](docs/pre-mr-models.md#build-one-unplaced-triangle-from-its-ordered-strands) |
 | Prepare a modified nucleotide or restrain a whole duplex | [Checked chemistry and demonstrated support](docs/cif-doctor.md#current-capability-boundary) · [Whole-model recipe](docs/full-model-restraints.md) |
 | Place or inspect an internal phosphorothioate | [Prepare the mutation and its strand links](docs/cif-doctor.md#prepare-an-internal-phosphorothioate) · [Measure a deposited site](docs/cif-doctor.md#measure-a-declared-phosphorothioate-link) · [Check the forces Phenix used](docs/cif-doctor.md#check-which-link-restraints-phenix-used) |
@@ -1528,12 +1529,13 @@ construct and reopen a source-bound alternative. They preserve real end
 chemistry and the unchanged parent; connection choice, native recovery and
 scientific adoption remain separate.
 
-The `willow` branch adds `nasolve-topostitch-preview`, `nasolve-topostitch-fit`,
-`nasolve-topostitch-cut-preview` and `nasolve-topostitch-view` alongside the
-read-only inspector shared with the 0.2.0 release. See the
-[current scope and integration gates](docs/topostitch.md). Explicit whole-asym
-CIF exports remain diagnostics, and the opt-in `native-phosphate` route is bounded
-local receiving through compatible Cedar owners, not automatic sticky-end repair.
+For a declared pair of ends use `nasolve-topostitch-inspect` to measure
+crystal contacts and `nasolve-topostitch-prepare` to [build an explicit
+alternative](docs/topostitch-paired-inputs.md). The [bounded fit and
+preview](docs/topostitch-preview.md) tools propose terminal motion.
+Keep explicit cuts and whole-assembly exports for review. The opt-in
+`native-phosphate` route checks a local candidate with Cedar.
+[Scope and remaining steps](docs/topostitch.md)
 
 TopoStitch's read-only backend can inspect explicitly assigned canonical DNA
 ends and propose nearby crystallographic images. It does not yet discover ends
