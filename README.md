@@ -303,6 +303,16 @@ density map, completed PostMR, or Phaser. Explicit `--stage` and `--checkpoint`
 options leave the selection unchanged. The console identifies the run, model,
 checkpoint, and map source.
 
+For an X-ray map, the Coot window shows the unit cell and symmetry mates.
+The map and symmetry radii are 70% of the narrowest distance between
+opposite cell faces, capped at 60 Å. This accounts for skew cells and
+reduces the number of copies drawn for a small crystal cell. Coot keeps
+its normal blue main map, difference colours, contour levels and scroll
+target. The startup script requests fog and Fancy lighting in this session.
+The log line `NASOLVE_CRYSTAL_VIEW` lists any unavailable display options.
+Headless sessions skip graphics. Missing cell information leaves the view
+alone. No model, map coefficients or stored user preferences are changed.
+
 For the explicit CIF Doctor preparation route, inspect one completed attempt with
 `./nasolve show "$RUN" --preparation-attempt 1`. This can open an independently
 checked retained model after an optional ReadySet failure. It uses that attempt's

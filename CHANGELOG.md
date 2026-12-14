@@ -8,6 +8,12 @@ repository history.
 
 ## [Unreleased]
 
+- Open the cell and symmetry mates alongside the main X-ray map in
+  `nasolve show`. Both display radii follow the narrowest cell width up to
+  60 Å. Keep Coot's map colours and handle its boolean label check.
+- Document the Birch v4 arm chart and machine-readable comparisons on
+  local design and crystal cards. Existing template rankings are unchanged.
+
 - Keep the editable Willow/Pine repair figure in sync with the roadmap
   through the existing `--write` and `--check` commands. SVG generation
   needs only Python. Optional PNG previews use `rsvg-convert`.

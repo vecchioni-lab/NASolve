@@ -271,6 +271,24 @@ The advisory excludes own-crystal and descendant models, circular lineages, raw 
 
 ### Look up a local triangle template
 
+**Compare arms** on a Birch card opens the side-by-side chart. Match
+the molecular repeat and crystal setting, then compare each strand's
+length, overhang and three paired tracts. A 31 nt strand in 3T17 has a
+6/17/6 partition. The equally long 3T18 strand has 5/18/6. For P1
+compare each arm separately. The angle uses least-squares tangents
+through the first and last 3, 5 or 7 base-pair midpoints on a registered
+duplex. Check all three windows before borrowing a shape. An end angle
+alone cannot tell you the direction or location of a bend.
+
+In the local v4 collection, use `current/arms.html` for the chart or
+`current/arms.json` for `nasolve.birch.arm-comparisons/1`. Each card
+also has an adjacent `arm-comparison.json`. Look up the library-relative
+`arm_comparison` path and SHA-256 in the template index or motif parent.
+Run `python3 check_collection.py` from the collection before reuse.
+Unknown counts stay null. Design partitions, observed strands and controls
+are separate records. Older collections still support their existing
+lookups. The chart adds no automatic donor selection or search eligibility.
+
 Open **Birch Design Library** from the laboratory Desktop, ScienceCheckouts, or its first selection in Exemplary Images. The shared entrance is `Models/NASolve-MR-Library/index.html`. Choose a study or enter a motif or PDB name. The collection has 39 motif cards, 149 design and collection records, and 100 deposited coordinate files. Each parent offers symmetric and asymmetric forms. A form without a verified counterpart says so.
 
 The design and crystal buttons show different observations. The drawings give the published arm and junction dimensions. The crystal view rotates measured C1′ positions from the chosen deposition and lets the reader pick a distance. The sequence table compares the paper strands against the deposited polymer entities and identifies cyclic offsets. Crystal symmetry and molecular symmetry have separate fields. Within the 21₇ blunt family, for example, 9PM3 has the symmetric G|A design and 9Y3B has the asymmetric [001] design. A local MegaAsym collection and a historical laboratory model are identified separately from a PDB deposition. [Blunt-force assembly](https://doi.org/10.1038/s41467-026-69973-1)

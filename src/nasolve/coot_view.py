@@ -686,6 +686,85 @@ def resolve_view_profile(
     raise CootViewError("No completed stage in this run can be opened in Coot")
 
 
+# Coot embeds its own Python, without the NASolve installation. Keep this
+# helper self-contained so the local review launcher can embed it verbatim.
+CRYSTAL_VIEW_SOURCE = '''
+def set_nasolve_crystal_view(coot, model, main_map):
+    """Use the smallest perpendicular cell width, including lattice skew."""
+    import math
+
+    cell = coot.cell_py(main_map)
+    if not cell or len(cell) != 6 or not all(math.isfinite(x) for x in cell):
+        return {"display": "no-cell"}
+    a, b, c, alpha, beta, gamma = cell
+    if min(a, b, c) <= 1 or not all(0 < x < 180 for x in (alpha, beta, gamma)):
+        return {"display": "invalid-cell"}
+    angles = tuple(map(math.radians, (alpha, beta, gamma)))
+    x, y, z = map(math.cos, angles)
+    determinant = 1 + 2*x*y*z - x*x - y*y - z*z
+    if determinant <= 0:
+        return {"display": "invalid-cell"}
+    # Face spacings are V/|b x c|, V/|c x a| and V/|a x b|.
+    widths = [length * math.sqrt(determinant) / math.sin(angle)
+              for length, angle in zip((a, b, c), angles)]
+    radius = min(60.0, 0.70 * min(widths))
+    if not math.isfinite(radius) or radius <= 0:
+        return {"display": "invalid-cell"}
+    report = {"display": "headless", "radius_A": radius, "cell": list(cell)}
+    # Some GUI calls, including set_show_unit_cell, need a live GL context.
+    if not coot.use_graphics_interface_state():
+        return report
+    failures = {}
+    def apply(name, *args):
+        try:
+            getattr(coot, name)(*args)
+        except Exception as exc:
+            failures[name] = str(exc)
+
+    apply("set_map_radius", radius)
+    apply("set_symmetry_size", radius)
+    apply("set_show_unit_cell", model, 1)
+    apply("set_show_symmetry_molecule", model, 1)
+    apply("set_show_symmetry_master", 1)
+    # Retain Coot's colours, levels, refinement map and scroll-wheel target.
+    apply("set_map_material_specular", main_map, 0.4, 64.0)
+    apply("set_map_fresnel_settings", main_map, 1, 0.0, 0.3, 4.0)
+    apply("set_use_fog", 1)
+    apply("set_use_depth_blur", 0)
+    apply("set_ssao_blur_size", 1)
+    apply("set_shadow_softness", 2)
+    apply("set_shadow_texture_resolution_multiplier", 3)
+    apply("set_use_fancy_lighting", 1)
+    apply("graphics_draw")
+    report.update(display="partial" if failures else "applied", failures=failures)
+    return report
+'''
+
+
+def _crystal_view_script(map_path: Path) -> str:
+    """Attach display preferences only to the requested X-ray view."""
+    return CRYSTAL_VIEW_SOURCE + f'''
+def nasolve_view():
+    requested = os.path.realpath({str(map_path)!r})
+    indices = range(coot.graphics_n_molecules())
+    model = next((i for i in indices if coot.is_valid_model_molecule(i)), None)
+    if model is not None:
+        for i in indices:
+            if coot.is_valid_map_molecule(i) and not coot.map_is_difference_map(i):
+                source = coot.mtz_hklin_for_map(i)
+                if source and os.path.realpath(source) == requested:
+                    return set_nasolve_crystal_view(coot, model, i)
+    return {{"display": "no-main-map"}}
+
+
+try:
+    display_report = nasolve_view()
+except Exception as exc:
+    display_report = {{"display": "unavailable", "message": str(exc)}}
+print("NASOLVE_CRYSTAL_VIEW " + json.dumps(display_report, sort_keys=True), flush=True)
+'''
+
+
 def _anomalous_map_script(map_paths: tuple[Path, ...]) -> str:
     """Use Coot's MTZ reader in the GUI process; no host crystallography dependency."""
     return (
@@ -714,7 +793,7 @@ def existing_anomalous_map(path):
 
 def load_anomalous_map():
     for path in map_paths:
-        if coot.valid_labels(path, "ANOM", "PHANOM", "", 0) != 1:
+        if coot.valid_labels(path, "ANOM", "PHANOM", "", False) != 1:
             continue
         refinement_map = coot.imol_refinement_map()
         scroll_map = coot.scroll_wheel_map()
@@ -800,7 +879,10 @@ def launch_coot_view(
     command.extend(["--auto", str(profile.map_path)])
     anomalous_paths = profile.anomalous_map_paths or (profile.map_path,)
     try:
-        map_script.write_text(_anomalous_map_script(anomalous_paths), encoding="utf-8")
+        map_script.write_text(
+            _anomalous_map_script(anomalous_paths) + _crystal_view_script(profile.map_path),
+            encoding="utf-8",
+        )
     except OSError as exc:
         raise CootViewError(f"Could not write Coot map startup script: {exc}") from exc
     command.extend(["--script", str(map_script)])
