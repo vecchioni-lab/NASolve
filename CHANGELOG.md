@@ -9,7 +9,8 @@ repository history.
 ## [Unreleased]
 
 - Select a crossover in the [strand viewer](docs/fixed-track-register.md#compare-all-three-assignments)
-  to see its physical endpoints. The viewer distinguishes unchanged
+  to see the two endpoints in bright cyan and yellow. **From** and **To**
+  bring each square into view. The viewer distinguishes unchanged
   links, links to rebuild and explicit locks on the assignment. Reopen
   a checked seed with `nasolve-register-seed --inspect` to measure the
   written attachments, centre opening and crystal contacts without a fit.

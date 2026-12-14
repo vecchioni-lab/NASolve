@@ -41,7 +41,10 @@ base change, the white circle marks a 5′ end and the amber outline marks
 a site locked explicitly with `--protect`. A lock protects identity and
 connectivity. It says nothing about a base needing local adjustment.
 Choose one of the crossover buttons to see both physical endpoints.
-The dashed outline marks the upstream nucleotide. If two of six links
+The upstream square turns cyan with a dashed border and the downstream
+square turns yellow with a solid border. Select **From** or **To** to
+bring that square into view on a narrow screen. A single selected base
+also turns yellow. If two of six links
 are unchanged, the proposed strand path still has six crossovers. Four
 need new connections. Both endpoints and their direction must match
 to count a link as unchanged. The page includes sequence and contact information.

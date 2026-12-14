@@ -38,7 +38,11 @@ article,details{padding:clamp(14px,2vw,23px);margin-top:14px}
 #crossingList button.rebuild{color:#884306;background:#fffaed}
 #crossingList button[aria-pressed=true]{background:var(--ink);color:white}
 #junctionKey{margin-top:15px;border-top:1px solid var(--line);padding-top:11px;font-size:.89rem}
-.base.upstream{outline:2px dashed var(--ink);outline-offset:2px}
+#armCard{--from-site:#45f5fa;--to-site:#f3ff38}
+#locators:not(:empty){display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 6px;font-size:.84rem;font-weight:700}
+#locators button{padding:4px 10px;border-radius:6px}
+#locators .from,.base.upstream{background:var(--from-site);color:#062538;border:2px dashed #07374b}
+#locators .to,.base[aria-pressed=true]{background:var(--to-site);color:#122729;border:2px solid #102f43}
 .heading,.legend{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px}
 .heading{justify-content:space-between}
 .heading p,.legend,small,footer{font-size:.84rem;color:var(--soft)}
@@ -54,8 +58,10 @@ article,details{padding:clamp(14px,2vw,23px);margin-top:14px}
 .rule span{text-align:center;font-size:.69rem;color:#607485;font-variant-numeric:tabular-nums}
 .rule span:first-child{text-align:left}
 .base{position:relative;background:var(--color);color:white;border:0;border-radius:4px;font:650 .89rem/1 ui-monospace,monospace;padding:7px 0 8px}
-.base:hover,.base[aria-pressed=true]{outline:2px solid #162f42;outline-offset:1px}
-.base:focus-visible{outline-color:#b94d08}
+.base:hover{outline:2px solid #162f42;outline-offset:1px}
+.base.upstream,.base[aria-pressed=true]{padding:5px 0 6px;z-index:1;outline:2px solid white;font-weight:900}
+.base.upstream.changed:after,.base[aria-pressed=true].changed:after{background:#b64b00}
+.base:focus-visible{outline:3px solid #b94d08;outline-offset:1px;z-index:2}
 .base.changed:after{content:"";background:#ffc577;position:absolute;bottom:1px;right:4px;left:4px;height:3px;border-radius:3px}
 .base.start:before{content:"";width:6px;height:6px;position:absolute;border:1px solid #18374a;border-radius:50%;left:-2px;top:-1px;background:white}
 .base.protected{box-shadow:inset 0 0 0 2px #ffcd71}
@@ -104,10 +110,11 @@ body{padding-top:14px}#model{margin-left:0;width:100%}#choices{gap:6px;margin-to
 <article id="armCard">
 <div class="heading"><h2 id="armTitle">Physical arms</h2><p id="legendNote"></p></div>
 <div id="key" class="legend"></div>
+<div id="locators" role="group" aria-label="Locate the highlighted sites"></div>
 <div class="scroll" tabindex="0" aria-label="Fixed-site strand map"><div id="chart"></div></div>
 <div id="selectedSite" aria-live="polite"></div>
 <div id="jump"></div>
-<div id="junctionKey">Crossovers use the original model numbering. Choose a link to highlight its two sites. A dashed outline marks the upstream site.</div>
+<div id="junctionKey">Crossovers use the original model numbering. Choose a link to see its two sites. Follow the dashed cyan square to the solid yellow square.</div>
 <div id="crossingList" role="group" aria-label="Crossovers in source author numbering"></div>
 </article>
 <article id="joins"></article>
@@ -177,6 +184,13 @@ function showRails(r){
  const board=$("chart");board.className="rails";board.style.setProperty("--cols",ticks.length);
  const rule=add(make("div","","line rule"),make("span","Slot"));
  for(const n of ticks)add(rule,make("span",n));add(board,rule);
+ function locate(site,label,cls){
+  const tile=at.get(siteKey(site.old_track));
+  const button=make("button",label+" "+address(site.model),cls);
+  button.title="Locate "+address(site.model)+" on arm "+site.old_track[0]+", slot "+site.old_track[2];
+  button.addEventListener("click",()=>tile.scrollIntoView({block:"nearest",inline:"center"}));
+  add($("locators"),button);
+ }
  function inspect(s,reveal){
   focusTrack=siteKey(s.old_track);
   for(const [k,b] of at)b.setAttribute("aria-pressed",String(k===focusTrack));
@@ -185,6 +199,12 @@ function showRails(r){
   const upstream=e&&e.crossover?index.get(siteKey(e.model_sites[0])):null;
   for(const [k,b] of at)b.classList.toggle("upstream",Boolean(upstream&&k===siteKey(upstream.old_track)));
   for(const [k,b] of crossingButtons)b.setAttribute("aria-pressed",String(k===focusTrack));
+  $("locators").replaceChildren();
+  if(upstream){
+   locate(upstream,"From","from");
+   add($("locators"),make("span","→"));
+  }
+  locate(s,upstream?"To":"Selected","to");
   const group=s.target_phosphate?(s.old_phosphate?"P retained":"P required"):(s.old_phosphate?"Remove P":"5′ OH");
   const line=e?dist(e.raw_O3_O5_A)+" Å O3′–O5′":"No incoming join";
   $("selectedSite").replaceChildren(
@@ -295,7 +315,7 @@ function showTips(r){
 function show(i){
  const r=rows[i],missing=!r.preview;
  for(const [j,b] of [...$("choices").children].entries())b.setAttribute("aria-pressed",String(i===j));
- for(const id of ["key","chart","selectedSite","jump","crossingList","joins","tips"])$(id).replaceChildren();
+ for(const id of ["key","locators","chart","selectedSite","jump","crossingList","joins","tips"])$(id).replaceChildren();
  $("chart").className="";$("selectedSite").hidden=missing;$("decision").classList.toggle("alternative",r.status!=="SAME_MATERIAL");
  $("junctionKey").hidden=missing||!r.junctions.crossover_count;
  $("locks").hidden=missing||!protectedSites.size;

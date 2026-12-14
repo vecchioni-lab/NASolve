@@ -200,6 +200,17 @@ def test_review_labels_distinguish_changed_crossovers_and_optional_locks(tmp_pat
     assert "Explicit site locks" in page and "Protected conflicts at" not in page
 
 
+def test_viewer_marks_both_endpoints_with_fills_and_directed_locators(tmp_path, capsys):
+    paths = triangle(tmp_path)
+    assert main([*map(str, paths), "--centre-start", "1", "--cyclic", "--html"]) == 0
+    page = capsys.readouterr().out
+    for selector, token in (".base.upstream", "--from-site"), (".base[aria-pressed=true]", "--to-site"):
+        assert selector + "{background:var(" + token + ")" in page
+    assert 'id="locators"' in page
+    assert 'locate(upstream,"From"' in page and 'locate(s,upstream?"To":"Selected"' in page
+    assert 'inline:"center"' in page
+
+
 def test_offline_html_preserves_all_roles_and_escapes_source_names(tmp_path, capsys, monkeypatch):
     paths = list(_tips(tmp_path, monkeypatch, unequal=True))
     paths[1] = paths[1].rename(tmp_path / "ledger <remote> & test.json")
