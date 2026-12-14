@@ -97,7 +97,8 @@ def test_inspect_replays_saved_assignment_with_native_junction_reader(tmp_path, 
     assert _inspect(paths, source, out, machine=False) == 0
     text = capsys.readouterr().out
     assert "Geometry review required" in text and "O3′" in text and "C5′" in text
-    assert "crossovers" in text and result["interfaces"]["action"] in text
+    assert "strand crossings" in text and "at new sites" in text
+    assert result["interfaces"]["action"] in text
     assert {p: p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()} == before
 
 

@@ -412,15 +412,14 @@ def _print_inspection(result):
     """Keep the end-contact decision distinct from the covalent requirements."""
     j = result["junctions"]
     counts, contacts = j["summary"], result["interfaces"]
-    print(f"{result['choice']['degrees']}° · {counts['crossover_count']} crossovers "
-          f"({counts['retained_physical_crossovers']} unchanged, "
-          f"{counts['new_physical_crossovers']} rebuilt). Geometry review required.")
+    print(f"{result['choice']['degrees']}° · {counts['crossover_count']} strand crossings, "
+          f"{counts['new_physical_crossovers']} at new sites. Geometry review required.")
     _print_bridges(j["seed"])
     for edge in j["crossovers"]:
         if edge["retained_physical_crossover"]:
             continue
         up, down = (edge[key]["target_linear"] for key in ("upstream", "downstream"))
-        print(f"Rebuilt crossover {up[0]}:{up[1]} → {down[0]}:{down[1]}   "
+        print(f"Moved strand crossing {up[0]}:{up[1]} → {down[0]}:{down[1]}   "
               f"O3′–P {edge['written_geometry']['O3_P_A']:.3f} Å")
     gap = j["centre_opening"]["written_geometry"]["O3_O5_A"]
     print(f"Centre opening O3′–O5′ {gap:.3f} Å. {contacts['action']}")

@@ -12,7 +12,8 @@ repository history.
   groups the two strand crossings at each junction and shows which
   junction sites move. Select one strand crossing
   to see the two endpoints in bright cyan and yellow. **From** and **To**
-  bring each square into view. The viewer distinguishes unchanged
+  bring each square into view. The nick viewer and seed inspection also
+  distinguish strand crossings from whole junctions. The viewer distinguishes unchanged
   links, links to rebuild and explicit locks on the assignment. Reopen
   a checked seed with `nasolve-register-seed --inspect` to measure the
   written attachments, centre opening and crystal contacts without a fit.

@@ -226,7 +226,7 @@ nasolve-register-seed triangle.cif slots.json order.fa --centre-start 10 --rod-s
 ```
 
 Add `--json` for the full `nasolve.fixed-track-seed-inspection/1` report.
-`junctions` gives the original and written distances, physical crossovers,
+`junctions` gives the original and written distances, strand crossings,
 changed attachments, separate centre opening and sticky contacts. Each
 two-base contact candidate uses one mate for the entire tip in the same
 40 Å search as campaign review. Inspect `interfaces.action` and the

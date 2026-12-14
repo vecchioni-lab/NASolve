@@ -66,6 +66,7 @@ def test_author_phosphate_and_proposed_end_share_a_physical_site():
     assert fields["edges"] == [[0, 1, "new", 7.1]]
     assert fields["cut"] == [1, 0]
     assert 'id="register-canvas"' in page
+    assert "Strand crossings" in page and "target crossovers retain" not in page
     assert "X 201A" in page and "candidates/rebuilt/seed.cif" in page
 
 

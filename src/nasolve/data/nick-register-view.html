@@ -33,7 +33,7 @@ __DECISION__
 <section class="grid"><div>
 <div class="stage"><canvas id="register-canvas" tabindex="0" aria-label="Rotatable C1 prime trace. Drag or use arrow keys to rotate. Select a sugar to read its model and drawing identities."></canvas>
 <div class="layers"><label><input type="checkbox" id="show-flags" checked> Input phosphate flags</label><label><input type="checkbox" id="show-ends" checked> 5′ ends</label><label><input type="checkbox" id="show-removed"> Removed joins</label></div></div>
-<div class="legend"><span class="key" style="--swatch:#318e80">Retained crossover</span><span class="key" style="--swatch:#c4822b">Proposed crossover</span><span class="key" style="--swatch:#8f72a4">Opened centre seam</span></div>
+<div class="legend"><span class="key" style="--swatch:#318e80">Same crossing site</span><span class="key" style="--swatch:#c4822b">New crossing site</span><span class="key" style="--swatch:#8f72a4">Opened centre seam</span></div>
 <div class="fine">Drag to rotate. Scroll or use + and − to zoom. Select a sugar in the view or the site list. Coloured paths follow the target strands in 5′→3′ order.</div></div>
 <aside class="panel"><h2>Physical site</h2><label for="site">Sugar in the input model</label><br><select id="site"></select>
 <p id="site-detail" aria-live="polite"></p><p id="group-description" class="fine"></p>
@@ -47,7 +47,7 @@ __DECISION__
 <aside class="panel"><h2 id="opening-size"></h2><p id="opening-ends"></p><p id="opening-controls" class="fine"></p></aside></div></section>
 <section class="evidence" aria-label="Assignment measurements"><h2>What the assignment changes</h2><p id="counts"></p><p id="reason" class="warn" hidden></p>
 <div id="links" class="links"></div>
-<div class="records"><div><h2>Directed crossovers</h2><table><thead><tr><th>Upstream → downstream</th><th>Route</th><th>O3′–O5′</th></tr></thead><tbody id="crossovers"></tbody></table><p class="fine">Distances use the input oxygen coordinates on each proposed connection. Click either sugar to examine its new sequence assignment.</p></div>
+<div class="records"><div><h2>Strand crossings</h2><table><thead><tr><th>Upstream → downstream</th><th>Route</th><th>O3′–O5′</th></tr></thead><tbody id="crossovers"></tbody></table><p class="fine">Distances use the input oxygen coordinates on each proposed connection. Click either sugar to examine its new sequence assignment.</p></div>
 <div><h2>Flagged input phosphates</h2><table><thead><tr><th>Rank</th><th>Physical P</th><th>Map σ</th></tr></thead><tbody>__FLAG_ROWS__</tbody></table><p id="scan-summary" class="fine"></p></div></div></section>
 <noscript>The ranked input sites are listed above. Enable JavaScript to switch assignments or rotate the model.</noscript>
 </main>
@@ -125,9 +125,9 @@ function showCase(){
   });
   if(selected<0 && c.sites.length)selected=c.cut.length?c.cut[1]:0;
   const cross=c.edges.filter(e=>e[2]==="new"||e[2]==="retained");
-  const retained=cross.filter(e=>e[2]==="retained").length;
+  const moved=cross.filter(e=>e[2]==="new").length;
   setText("counts",c.sites.length?c.sites.length+" sugars on fixed physical sites. "+c.changed+
-    " base identities change. "+retained+" of "+cross.length+" target crossovers retain their original directed partners.":"This assignment has no drawable physical track.");
+    " base identities change. "+cross.length+" strand crossings, "+moved+" at new sites.":"This assignment has no drawable physical track.");
   el("reason").hidden=!c.reason;setText("reason",c.reason||"");
   Object.entries(c.links).forEach(([k,v])=>addLink(el("links"),k,v));
   if(c.cut.length===2){
@@ -152,7 +152,7 @@ function showCase(){
   cross.forEach(([a,b,k,d])=>{
     const tr=document.createElement("tr"), first=tr.insertCell();
     siteLink(first,c,a);first.append(" → ");siteLink(first,c,b);
-    tr.insertCell().textContent=k==="new"?"Proposed":"Retained";
+    tr.insertCell().textContent=k==="new"?"Moves":"Same site";
     tr.insertCell().textContent=Number(d).toFixed(2)+" Å";el("crossovers").append(tr);
   });
   picker.disabled=!c.sites.length;describe();draw();
