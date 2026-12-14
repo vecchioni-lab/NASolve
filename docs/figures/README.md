@@ -1,5 +1,11 @@
 # Editable feature figures
 
+[The three a2T7 fits](a2t7-density.svg) accompany the
+[centre-register comparison](../a2t7-centre-register.md). The editable
+groups show P positions in their own maps and paired uncertainty on
+two separately scaled axes. Keep the physical site, written address,
+sampling method and assessment scope together when editing.
+
 [The 7U3O centre cut](p1-register.svg) accompanies the
 [public P1 walkthrough](../p1-register-walkthrough.md). Edit the labels
 and paths directly in the SVG. It shows sequence order and connectivity.

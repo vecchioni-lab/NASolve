@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>NASolve · Phosphate density</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f6;color:#132e42;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1260px;margin:auto;padding:20px 3vw 48px}h1,h2,p{margin:0}h1{font-size:clamp(25px,3.15vw,42px);letter-spacing:-.045em;line-height:1.1;margin:.35em 0 .22em}
+h2{font-size:19px;letter-spacing:-.02em}header,.bar,.options,.head,.buttonset,.line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,.bar,.head{justify-content:space-between}header{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:#026862}
+a{color:#006962;text-underline-offset:4px;font-weight:600}header a{text-transform:none;letter-spacing:0;font-size:14px}
+p,.muted{color:#456075}.bar{margin:12px 0}button,select{color:inherit;background:white;border-radius:7px;border:1px solid #b6cbd2;padding:7px 12px;font:inherit;cursor:pointer}
+button:hover,select:hover{border-color:#077871}button[aria-pressed=true]{background:#103749;color:white;border-color:#103749}
+input,button{accent-color:#02736f}button:focus-visible,canvas:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #ec911a;outline-offset:2px}
+#spots button{font-weight:650}#spots small{margin-left:.5em;font-weight:400}
+.panel,article{background:white;border:1px solid #ccdae1;border-radius:13px;overflow:hidden;min-width:0}
+#panes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,410px),1fr));gap:14px}
+.head{padding:11px 15px}.head select{font-weight:650;max-width:100%}.head strong{font-size:22px;letter-spacing:-.03em}
+.head span{color:#526a7c;font-size:14px}.viewport{display:block;background:#0c2033;color:#fff;position:relative}
+canvas{display:block;width:100%;height:clamp(310px,32vw,426px);cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+.chip{color:#f8fbff;font-size:13px;text-shadow:0 1px 3px black;position:absolute;bottom:10px;left:14px;pointer-events:none}
+.readings{display:grid;grid-template-columns:1fr 1fr 1fr;padding:12px 14px;gap:6px;font-variant-numeric:tabular-nums}.readings b{display:block;font-size:18px}
+.readings small{font-size:13px;color:#51697a}.options{font-size:14px}.options label{white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.dot{display:inline-block;border-radius:50%;width:10px;height:10px;margin-right:1px}.options input{margin:2px}input[type=range]{width:103px}
+.panel{padding:16px;margin-top:16px}.panel p{margin:5px 0;font-size:14px}.scroll{overflow:auto}
+table{width:100%;text-align:right;font-variant-numeric:tabular-nums;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid #dfebee;padding:7px 8px;white-space:nowrap}
+th{color:#496479;font-weight:600}td:first-child,th:first-child{text-align:left;padding-left:0}
+button.tag{padding:3px 9px;font-size:14px}#mapping td:not(:first-child){text-align:center}
+#mapping th:not(:first-child){text-align:center}#mapping tr.chosen{background:#e7f7f3}
+.signed{font-weight:650;color:#a12d36}#profile{display:flex;min-height:77px;align-items:end;gap:1px;border-bottom:1px solid #dce5e9}
+#profile i{flex:1;background:#82a4b4;min-height:1px}#profile i.flag{background:#ce585d}#profile i.current{background:#f6bf3f;box-shadow:0 0 0 2px #102d43;z-index:1}
+details summary{cursor:pointer;font-weight:650}details .scroll{max-height:310px}details th{position:sticky;top:0;background:#fff}
+.line{font-size:14px;color:#496479;margin-top:10px;justify-content:space-between}#sitehelp{max-width:72ch}
+@media(max-width:620px){main{padding:14px 12px 30px}.panel{padding:12px}.options{gap:8px}h1{margin-top:14px}#spots button{padding:5px 8px}#spots small{display:block;margin:0}
+.head strong{font-size:19px}.head{padding:9px 11px}.readings{padding:10px;font-size:13px}.readings small{font-size:12px}.readings b{font-size:16px}canvas{height:305px}}
+</style></head><body>
+<main>
+<header><b>NASolve &nbsp; / &nbsp; Local density</b><a href="index.html">Strand assignments ↗</a></header>
+<h1>Follow the same phosphate</h1>
+<p id="lead"></p>
+<div class="bar"><nav id="spots" aria-label="Source sites" class="buttonset"></nav></div>
+<div class="bar">
+<div class="options">
+<label><input type="checkbox" id="red" checked><i class="dot" style="background:#de414b"></i><span id="minus"></span></label>
+<label><input type="checkbox" id="green" checked><i class="dot" style="background:#069b63"></i><span id="plus"></span></label>
+<label id="bluebox"><input type="checkbox" id="blue" checked><i class="dot" style="background:#4479e4"></i>Main +1σ</label>
+<label><input type="checkbox" id="names" checked>Labels</label>
+</div><div class="options"><label>Zoom <input type="range" id="zoom" min="50" max="220" value="110"></label>
+<button type="button" id="reset">Reset view</button></div>
+</div>
+<div id="panes"></div>
+<div class="line"><span>Drag to rotate · Scroll or use the slider to zoom · Point to an atom for its name</span><span id="sampling"></span></div>
+<section id="track" class="panel" hidden><h2>Does the signal follow the atom?</h2>
+<p id="summary"></p>
+<div class="scroll"><table><thead><tr><th>Model</th><th>Written site</th><th>At P</th><th>Rank</th><th>Shift from source P</th><th>B (Å²)</th><th>Occupancy</th></tr></thead>
+<tbody id="compare"></tbody></table></div>
+<p>Values follow the atom to its own coordinates. Rank 1 is the lowest signed P in that model. Compare the same physical position in the paired views above.</p>
+</section>
+<section class="panel"><h2>Where does this site land?</h2>
+<p id="sitehelp"></p><div class="scroll"><table id="mapping"><thead></thead><tbody></tbody></table></div>
+<p>Each column follows a proposed 5′ to 3′ path through the same physical sites. A start can carry P or OH. The local drawing shows only atoms written in the asymmetric unit.</p>
+</section>
+<section class="panel"><div class="head" style="padding:0"><h2>All occupied phosphorus sites</h2>
+<select id="distribution" aria-label="Ranked model"></select></div>
+<p id="numbers"></p><div id="profile" role="img" aria-label="Ordered phosphorus values from lowest to highest"></div>
+<div class="line"><span id="low"></span><span id="high"></span></div>
+<p id="explain"></p><details><summary>Inspect the ranked sites and nearby peaks</summary>
+<div class="scroll"><table><thead><tr><th>Site</th><th>Rank</th><th>At P</th><th>Grid at P</th><th>Local minimum</th><th>Offset</th><th>Shell max.</th></tr></thead>
+<tbody id="sites"></tbody></table></div></details></section>
+<section class="panel"><h2>What the maps can tell you</h2>
+<p>Red marks negative difference density. Inspect the neighbouring sugar, positive density and the expected strand order before moving or removing a group. An OH end has no phosphorus value. A quiet site can still be an end.</p>
+<p id="methods"></p><p id="references"></p>
+<p><a href="density-review.json">Density measurements and frames</a> · <a href="packet.json">Inputs and checksums</a></p></section>
+</main>
+<script type="application/json" id="review">__REVIEW__</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("review").textContent), models=data.models, points=data.landmarks;
+const $=id=>document.getElementById(id), el=(tag,txt,cls)=>{
+  const x=document.createElement(tag); if(txt!=null)x.textContent=txt;if(cls)x.className=cls;return x
+};
+const sigma=v=>v==null?"—":(v>0?"+":"")+v.toFixed(2).replace("-","−")+"σ";
+const addr=a=>a[0]+(a[0].match(/\d$/)?":":"")+a[1]+a[2], same=(a,b)=>a.every((v,i)=>v===b[i]);
+const atSite=(m,i)=>models[m].probes[i], symbol=s=>s.residue.replace(/^D/,""), multi=models.length>1;
+let focusIndex=0,yaw=0,pitch=0,zoom=1.1;const panels=[], meshes=new Map();
+$("lead").textContent=multi?"Choose a physical site in the source model. Both views share its original coordinates and rotate together. Each model uses its own map.":
+"Choose a physical site and follow its written number across the proposed assignments. Only the source model has a measured map.";
+$("plus").textContent="+"+data.threshold+"σ";$("minus").textContent="−"+data.threshold+"σ";
+$("bluebox").hidden=!models.some(m=>m.main);
+if($("bluebox").hidden)$("bluebox").style.display="none";
+$("sampling").textContent=(data.sampling==="fourier"?"Direct Fourier sum":"Grid interpolation")+" at P";
+$("methods").textContent="Contours use trilinear map samples within 7.35 Å of the original P. Each map has its own whole-cell σ. Local minima are grid probes within 1.5 Å and shell maxima span 2–5 Å. "+
+ (multi?"A return must match the proposed DNA inventory and crystal frame. Model and map pairing comes from the supplied files. These views cannot establish independent support or choose a register.":"The alternatives below the map describe changes in identity and connectivity only.");
+function modelOptions(select,i) {
+  models.forEach((m,j)=>select.add(new Option(m.label,j)));select.value=i;
+}
+models.forEach((m,i)=>{
+  const a=el("a",m.label+" scan");a.href=m.scan;
+  $("references").append(a," · "+m.difference.join("/")+(m.main?" · "+m.main.slice(0,2).join("/"):""),el("br"));
+});
+function pick(i){
+  focusIndex=i;refresh();
+}
+points.forEach((m,i)=>{
+  const b=el("button",addr(m.address));b.title=m.reason;
+  const v=atSite(0,i).site;b.append(el("small",v?sigma(v.sigma):"No P value"));
+  b.onclick=()=>pick(i);$("spots").append(b);
+});
+function table(){
+  const start=points[focusIndex];if(!start)return;
+  $("track").hidden=!multi;
+  const compare=$("compare");compare.replaceChildren();
+  const ranked=models.map(m=>m.probes[focusIndex].site?.rank);
+  $("summary").textContent=addr(start.address)+(ranked.every(rank=>rank===1)?" is the lowest P in every panel.":" in the source model maps to the following sites.");
+  models.forEach((m,i)=>{
+    const probe=m.probes[focusIndex], s=probe.site, row=el("tr");
+    const fixed=v=>v==null?"—":v.toFixed(2);
+    row.append(el("td",m.label),el("td",addr(probe.address)+(s?" "+symbol(s):"")),
+      el("td",sigma(s?.sigma),s?.sigma<=-data.threshold?"signed":""),
+      el("td",s?s.rank+" / "+m.sites.length:"—"),
+      el("td",probe.motion_A==null?"—":fixed(probe.motion_A)+" Å"),el("td",fixed(s?.B_A2)),el("td",fixed(s?.occupancy)));
+    compare.append(row);
+  });
+  $("sitehelp").textContent=addr(start.address)+" · "+start.reason+". The highlighted row follows the source site into each written assignment.";
+  const head=el("tr");head.append(el("th","Source"));
+  start.assignments.forEach(a=>head.append(el("th","Order "+a.hypothesis+" · "+a.shift*120+"°")));
+  $("mapping").tHead.replaceChildren(head);
+  const body=$("mapping").tBodies[0];body.replaceChildren();
+  points.forEach((p,i)=>{
+    const row=el("tr",null,focusIndex===i?"chosen":"");const c=el("td"),b=el("button",addr(p.address),"tag");
+    b.setAttribute("aria-pressed",focusIndex===i);b.onclick=()=>pick(i);c.append(b);row.append(c);
+    p.assignments.forEach(a=>{
+      const end=a.address[1]===1?" · 5′ "+(a.phosphate?"P":"OH"):"";
+      row.append(el("td",addr(a.address)+" "+a.base+end+(a.seed?"":" · preview")));
+    });body.append(row);
+  });
+}
+function distribution(){
+  const j=Number($("distribution").value), m=models[j],s=m.sites;
+  $("numbers").textContent=m.count+" of "+s.length+" occupied P sites at or below −"+data.threshold+"σ. "+m.unscored+" sites without a scored P.";
+  $("profile").replaceChildren();$("sites").replaceChildren();
+  $("explain").textContent="Height increases with density. Red bars cross the negative threshold. Gold marks the selected site when it has a unique P.";
+  if(!s.length)return;
+  const lo=s[0].sigma,hi=s[s.length-1].sigma,spot=m.probes[focusIndex]?.site;
+  $("low").textContent=addr(s[0].address)+" · "+sigma(lo);$("high").textContent=addr(s[s.length-1].address)+" · "+sigma(hi);
+  s.forEach(v=>{
+    const b=el("i",null,spot?.rank===v.rank?"current":v.sigma<=-data.threshold?"flag":"");
+    b.style.height=8+68*(v.sigma-lo)/(hi-lo||1)+"px";b.title=addr(v.address)+" "+sigma(v.sigma);
+    $("profile").append(b);
+    const tr=el("tr");tr.append(el("td",addr(v.address)+" "+symbol(v)+(v.alt?" / "+v.alt:"")),el("td",v.rank),
+      el("td",sigma(v.sigma),v.sigma<=-data.threshold?"signed":""),el("td",sigma(v.grid)),
+      el("td",sigma(v.trough)),el("td",v.offset==null?"—":v.offset.toFixed(2)+" Å"),el("td",sigma(v.shell)));
+    $("sites").append(tr);
+  })
+}
+function segments(v){
+  if(!meshes.has(v)){
+    const raw=Uint8Array.from(atob(v),c=>c.charCodeAt(0)), a=new DataView(raw.buffer);
+    const coords=new Float32Array(raw.length/2);
+    for(let i=0;i<coords.length;i++)coords[i]=a.getInt16(2*i,true)/1000;
+    meshes.set(v,coords)
+  }return meshes.get(v)
+}
+function plot(p) {
+  const c=p.canvas, box=c.getBoundingClientRect(), w=box.width,h=box.height;
+  if(!w||!h)return;
+  const dpi=Math.min(window.devicePixelRatio||1,2);
+  if(c.width!==Math.round(w*dpi)||c.height!==Math.round(h*dpi)){
+    c.width=Math.round(w*dpi);c.height=Math.round(h*dpi)
+  }
+  const ctx=c.getContext("2d");ctx.setTransform(dpi,0,0,dpi,0,0);ctx.clearRect(0,0,w,h);
+  const sc=p.probe?.scene;p.hit=[];
+  if(!sc||sc.unavailable){
+    ctx.fillStyle="#e7f3ff";ctx.textAlign="center";ctx.font="14px system-ui";
+    ctx.fillText(sc?.unavailable||"No source P",w/2,h/2,w-20);return;
+  }
+  const scale=Math.min(w,h)*zoom/12,co=Math.cos(yaw),si=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+  function proj(x,y,z){
+    const u=z*co-x*si;
+    return [w/2+scale*(x*co+z*si),h/2-scale*(y*cp-u*sp),y*sp+u*cp]
+  }
+  const layers=[["blue","#629fff",.32],["green","#34df96",.66],["red","#ff5b62",.84]];
+  ctx.lineJoin=ctx.lineCap="round";
+  for(const [id,col,alpha] of layers){
+    if(!$(id).checked||!sc[id])continue;
+    const seg=segments(sc[id]);ctx.beginPath();ctx.strokeStyle=col;ctx.globalAlpha=alpha;ctx.lineWidth=id==="blue"?.84:1.05;
+    for(let i=0;i<seg.length;i+=6){
+      const a=proj(seg[i],seg[i+1],seg[i+2]),b=proj(seg[i+3],seg[i+4],seg[i+5]);
+      ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1])
+    }ctx.stroke()
+  }
+  ctx.globalAlpha=1;
+  const colors={P:"#ffbc45",O:"#ff6e62",N:"#74abff"};
+  const atoms=sc.atoms.map(a=>[...proj(a[0],a[1],a[2]),colors[a[3]]||(a[6]?"#f7f9fa":"#51dbc8"),a]);
+  const objects=atoms.map(a=>({z:a[2],a}));
+  sc.bonds.forEach(([i,j])=>objects.push({z:(atoms[i][2]+atoms[j][2])/2,a:atoms[i],b:atoms[j]}));
+  for(const {z,a,b} of objects.sort((a,b)=>a.z-b.z)){
+    ctx.globalAlpha=Math.max(.33,Math.min(1,.90+z*.07));
+    if(b){
+      const g=ctx.createLinearGradient(a[0],a[1],b[0],b[1]);g.addColorStop(.25,a[3]);g.addColorStop(.75,b[3]);
+      ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineWidth=6;ctx.strokeStyle="#071d2d";ctx.stroke();
+      ctx.lineWidth=3.8;ctx.strokeStyle=g;ctx.stroke()
+    }else{
+      const size=a[4][4]==="P"?8:a[4][3]==="P"?5.4:3.9;
+      ctx.beginPath();ctx.arc(a[0],a[1],size,0,Math.PI*2);ctx.fillStyle=a[3];ctx.fill();ctx.strokeStyle="#102538";ctx.lineWidth=1;ctx.stroke();
+      p.hit.push([a[0],a[1],a[4][5]])
+    }
+  }
+  ctx.globalAlpha=1;
+  if($("names").checked){
+    ctx.font="bold 14px system-ui";ctx.lineWidth=4;ctx.strokeStyle="#081e30";
+    for(const [x,y,z,colour,a] of atoms){
+      if(!a[4])continue;
+      ctx.fillStyle=a[4]==="P"?"#ffe7a8":"white";
+      const t=a[4],tx=x+(t==="O3′"?-27:10),ty=y+(t==="O5′"?18:-8);
+      ctx.strokeText(t,tx,ty);ctx.fillText(t,tx,ty)
+    }
+  }
+  ctx.fillStyle="#d8eaf6";ctx.fillRect(w-18-scale*2,h-19,2*scale,2);ctx.font="11px system-ui";ctx.textAlign="right";
+  ctx.fillText("2 Å",w-18,h-25);ctx.textAlign="left"
+}
+function draw(){panels.forEach(plot)}
+function setZoom(value){zoom=Math.min(2.2,Math.max(.5,value));$("zoom").value=zoom*100;draw()}
+function makePane(index){
+  const a=el("article"),head=el("div",null,"head"),title=el("div"),choices=el("select"),vp=el("div",null,"viewport"),
+    c=el("canvas"),hint=el("span",null,"chip"), stats=el("div",null,"readings");
+  modelOptions(choices,index);choices.setAttribute("aria-label",index?"Right model":"Left model");
+  head.append(title);if(multi)head.append(choices);
+  c.tabIndex=0;vp.append(c,hint);a.append(head,vp,stats);$("panes").append(a);
+  const panel={canvas:c,hit:[],update(){
+    const m=Number(choices.value),point=atSite(m,focusIndex);panel.probe=point;
+    const v=point?.site, name=point?addr(point.address)+" "+(v?symbol(v)+" P":""):"No P";
+    title.replaceChildren(el("strong",name),el("span",v?" · rank "+v.rank+" / "+models[m].sites.length:" · unscored"));
+    hint.textContent=models[m].label+" · "+models[m].difference[0];panel.defaultHint=hint.textContent;
+    c.setAttribute("aria-label",name+" in "+models[m].label+". Use arrow keys to rotate.");
+    stats.replaceChildren();
+    for(const [label,value] of [["At P",sigma(v?.sigma)],["Local minimum",sigma(v?.trough)],["Shell maximum",sigma(v?.shell)]]){
+      const val=el("div");val.append(el("small",label),el("b",value));stats.append(val);
+    }
+  }};
+  choices.onchange=()=>{$("distribution").value=choices.value;refresh()};
+  let dragging=null;
+  c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);dragging=[e.clientX,e.clientY]};
+  c.onlostpointercapture=c.onpointercancel=()=>{dragging=null};
+  c.onpointermove=e=>{
+    if(dragging){yaw+=(e.clientX-dragging[0])*.012;pitch+=(e.clientY-dragging[1])*.012;
+      dragging=[e.clientX,e.clientY];draw();return}
+    const r=c.getBoundingClientRect();
+    const match=panel.hit.filter(([x,y])=>Math.hypot(x+r.left-e.clientX,y+r.top-e.clientY)<10).pop();
+    hint.textContent=match?match[2]:panel.defaultHint
+  };
+  c.onpointerleave=()=>hint.textContent=panel.defaultHint;
+  c.addEventListener("wheel",e=>{e.preventDefault();setZoom(zoom*Math.exp(-.0012*e.deltaY))},{passive:false});
+  c.onkeydown=e=>{
+    if(!["ArrowLeft","ArrowRight","ArrowDown","ArrowUp"].includes(e.key))return;
+    e.preventDefault();yaw+=e.key==="ArrowLeft"?-.12:e.key==="ArrowRight"?.12:0;
+    pitch+=e.key==="ArrowUp"?-.12:e.key==="ArrowDown"?.12:0;draw()
+  };
+  panels.push(panel)
+}
+function refresh(){
+  [...$("spots").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===focusIndex));
+  panels.forEach(p=>p.update());draw();table();distribution()
+}
+makePane(0);if(multi)makePane(1);
+modelOptions($("distribution"),0);$("distribution").onchange=distribution;
+$("zoom").oninput=()=>setZoom(Number($("zoom").value)/100);
+$("reset").onclick=()=>{pitch=yaw=0;setZoom(1.1)};
+for(const k of ["green","red","names","blue"])$(k).onchange=draw;
+window.addEventListener("resize",draw);refresh();
+</script></body></html>

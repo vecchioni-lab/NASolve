@@ -61,6 +61,8 @@ restores local donor advice across a campaign resume without starting
 a new search. [W566](p1-register-walkthrough.md) uses the original
 deposited maps of 7U3O and 9ZYW to follow the lowest occupied P even
 when no readings cross the contour. Those maps include test reflections.
+[W567](a2t7-centre-register.md) follows M115 in three matched eight-cycle
+refinements. The physical site ranks first even as a 5′ phosphate.
 The two checks below use different data and answer different questions.
 
 **Two known-reference checks explain why the register needs independent evidence.**
@@ -71,7 +73,7 @@ The two checks below use different data and answer different questions.
   The same screen found five of seven 4 Å displacements in 7U3O and zero of
   seven in 9ZYW. Each map used its own standard deviation. The crystals also
   differ in scattering and data quality. A genuine 5′ hydroxyl has no P to rank.
-* In 7U3O the incorrect cyclic +2 assignment kept the complementary sticky
+* In 7U3O the nondeposited cyclic +2 assignment kept the complementary sticky
   partners and gave lower native Rfree after four coordinate cycles at both
   3.31 and 6.39 Å. Weighted error on the same measured intensities favoured
   the deposited assignment. Reassigning sequence on fixed tracks leaves the

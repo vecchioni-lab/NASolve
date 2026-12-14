@@ -84,7 +84,7 @@ terminal in the checkout. The viewer and reports go under the printed
     nasolve-register-preview model.cif slots.json order.fa --centre-start 1 --cyclic --json > comparison.json &&
     nasolve-register-preview model.cif slots.json order.fa --centre-start 1 --cyclic --html > arms.html &&
     nasolve-nick-register model.cif maps.mtz slots.json --amplitude DELFWT --phase PHDELWT \
-      --hypothesis 1 order.fa --p-sampling fourier --out review || exit "$?"
+      --hypothesis 1 order.fa --p-sampling fourier --main FWT PHWT --out review || exit "$?"
   done
 )
 ```
@@ -108,6 +108,10 @@ M114 O3′–M115 P distance is 1.611 Å. The proposed new bond spans
 two strand crossing sites here. Use **7u3o/arms.html** to inspect the
 individual positions and the new join. The degrees name assignments
 on fixed sites. No atoms rotate in the preview.
+
+Open **7u3o/review/density.html** and select M115. Rotate the local
+view and toggle the main and signed contours. The P value belongs to
+the deposited coordinates. The table follows the same physical site.
 
 Now open **9zyw/review/index.html**. Choose **Lowest at P** even though
 the table of flagged phosphates is empty. E20 is the lowest reading.
@@ -214,6 +218,10 @@ also flag competing contacts. The earlier distance window checks one
 aspect of pairing. [Inspect the edge and sugar evidence](sticky-end-chi.md)
 in `edges/review.json` before interpreting it. No flip, nick, new fit
 or preferred assignment follows from this exercise.
+
+The [a2T7 scientific result](a2t7-centre-register.md) follows M115 into
+matched refinement. It uses deposited observations with the original
+test flags. Each assignment gets its own written model and map.
 
 For a fresh dataset, return to [the drawing and placement guide](drawing-to-coot.md).
 Only a matched experiment with its own observations, chemistry checks

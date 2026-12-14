@@ -8,6 +8,16 @@ repository history.
 
 ## [Unreleased]
 
+- Generate an offline local density comparison with `nasolve-nick-register`.
+  Track the lowest occupied P and alternative centre starts, then use
+  `--refined` to compare written models in their own maps. The optional
+  `density_review` link preserves the original packet and decision format.
+
+- Record the [a2T7 centre-strand result](docs/a2t7-centre-register.md)
+  for 7U3O. Follow the same physical phosphorus across three strand
+  assignments and distinguish the exposed comparison from the planned
+  independent orientation test.
+
 - Clarify how to activate the [standalone commands](README.md#install)
   and [check donor privacy across a resume](docs/pre-mr-models.md#consider-a-reviewed-model-from-another-crystal).
   The roadmap now links to the correct donor graph section. The periodic

@@ -158,7 +158,7 @@ def _evaluate_candidate(root, folder, model, ledger_path, order_path, ledger, *,
     return record, preview, junctions, density
 
 
-def _build_packet(root, model, mtz, ledger_path, hypotheses, options):
+def _build_packet(root, model, mtz, ledger_path, hypotheses, options, review):
     from .fixed_track_gap_density import FixedTrackGapMap
     from .nick_register_report import render_nick_register_report
     from .register_triage import decide
@@ -192,6 +192,8 @@ def _build_packet(root, model, mtz, ledger_path, hypotheses, options):
             candidates.append(row)
             views.append({**row, "preview": preview, "junctions": junctions, "opening_density": density})
     viewer = "index.html"
+    from .nick_density_review import write_density_review
+    density_file = write_density_review(root, inputs, scan, views, options, review, _snapshot, _json)
     source_refs = {r["path"]: r for r in (*inputs.values(), *(h["input"] for h in orders))}
     members = []
     for file in sorted(p for p in root.rglob("*") if p.is_file()):
@@ -205,7 +207,10 @@ def _build_packet(root, model, mtz, ledger_path, hypotheses, options):
     decision_file = root / "repair-decision.json"
     decision = decide(root, result)
     _json(decision_file, decision)
-    (root / viewer).write_text(render_nick_register_report(scan, views, decision), encoding="utf-8")
+    result["density_review"] = density_file
+    page = render_nick_register_report(scan, views, decision)
+    page = page.replace("</header>", '</header><p><a href="density.html">Inspect local density and compare physical sites ↗</a></p>', 1)
+    (root / viewer).write_text(page, encoding="utf-8")
     result["repair_decision"] = decision_file.name
     for file in (decision_file, root / viewer):
         members.append({"path": file.name, "bytes": file.stat().st_size, "sha256": file_sha256(file)})
@@ -216,7 +221,8 @@ def _build_packet(root, model, mtz, ledger_path, hypotheses, options):
 
 def compare_nick_registers(model_path, mtz_path, ledger_path, hypotheses, *, amplitude, phase, out,
                            threshold=3., sticky_radius=20., include_reversed=False, dataset_id=None, model_number=None,
-                           p_sampling="grid"):
+                           p_sampling="grid", main=None, refined=(), refined_main=None,
+                           refined_difference=("FOFCWT", "PHFOFCWT")):
     """Compare independently supplied strand orders using one physical-coordinate difference-map scan."""
     hypotheses = list(hypotheses)
     if (not hypotheses or any(not isinstance(h, (list, tuple)) or len(h) != 2
@@ -245,7 +251,9 @@ def compare_nick_registers(model_path, mtz_path, ledger_path, hypotheses, *, amp
         with tempfile.TemporaryDirectory(dir=out.parent, prefix=".nick-register-") as temporary:
             stage = Path(temporary)/"packet"
             stage.mkdir()
-            result = _build_packet(stage, model_path, mtz_path, ledger_path, hypotheses, options)
+            review = dict(main=main, refined=list(refined), refined_main=refined_main,
+                          refined_difference=refined_difference)
+            result = _build_packet(stage, model_path, mtz_path, ledger_path, hypotheses, options, review)
             if out.exists() or out.is_symlink():
                 raise ValueError(f"Destination appeared while preparing the packet: {out}")
             stage.rename(out)
@@ -259,6 +267,14 @@ def main(argv=None):
     p.add_argument("ledger", type=Path, help="Model-bound nasolve.fixed-track-ledger/1")
     p.add_argument("--amplitude", required=True, help="Exact map-amplitude column")
     p.add_argument("--phase", required=True, help="Exact map-phase column in degrees")
+    p.add_argument("--main", nargs=2, metavar=("AMP", "PHI"), help="Optional source main-map columns")
+    p.add_argument("--refined", action="append", default=[], nargs=4,
+                   metavar=("HYPOTHESIS", "SHIFT", "MODEL", "MTZ"),
+                   help="Compare a same-frame, target-numbered return with its own map. "
+                        "Number hypotheses from 1, shifts from 0 to 2. Repeat for each return.")
+    p.add_argument("--refined-main", nargs=2, metavar=("AMP", "PHI"), help="Optional main columns for all returns")
+    p.add_argument("--refined-difference", nargs=2, metavar=("AMP", "PHI"), default=("FOFCWT", "PHFOFCWT"),
+                   help="Signed return columns (default FOFCWT PHFOFCWT)")
     p.add_argument("--hypothesis", action="append", nargs=2, metavar=("CENTRE_START", "FASTA"), required=True,
                    help="One-based centre drawing start plus independently ordered seven-strand FASTA; repeat as needed")
     p.add_argument("--out", type=Path, required=True, help="New directory for the complete local packet")
@@ -279,7 +295,9 @@ def main(argv=None):
         report = compare_nick_registers(args.model, args.mtz, args.ledger, hs, amplitude=args.amplitude, phase=args.phase,
                                        threshold=args.threshold, sticky_radius=args.sticky_radius, out=args.out,
                                        include_reversed=args.include_reversed, dataset_id=args.dataset_id,
-                                       model_number=args.model_number, p_sampling=args.p_sampling)
+                                       model_number=args.model_number, p_sampling=args.p_sampling, main=args.main,
+                                       refined=args.refined, refined_main=args.refined_main,
+                                       refined_difference=args.refined_difference)
     except (OSError, RuntimeError, ValueError, ImportError) as exc:
         print(f"Nick/register comparison failed: {exc}", file=sys.stderr)
         return 2
@@ -312,6 +330,7 @@ def main(argv=None):
             if len(flags) > len(displayed):
                 print(f"  {len(flags) - len(displayed)} additional internal P flags in the viewer and packet index")
         print(f"Open {args.out/report['viewer']}   Complete records in {args.out/'packet.json'}")
+        print(f"Compare local density at {args.out/'density.html'}")
     return 0
 
 

@@ -13,6 +13,10 @@ The worked 899 and threefold cases show where the route stops.
 
 [Find a command offline](#find-a-command-offline) by purpose, tool or flag.
 
+**Scientific outcomes.** [Where does the centre strand begin in a2T7?](a2t7-centre-register.md)
+follows the strongest negative signal on an occupied phosphorus in 7U3O
+across three physical assignments.
+
 **14 December decisions.** [Preserve a tentative placement](drawing-to-coot.md#keep-a-tentative-placement-for-reconstruction),
 [check whether a red phosphate belongs at an end](drawing-to-coot.md#decide-whether-a-phosphate-marks-a-cut)
 and [inspect the sticky pairs across crystal mates](drawing-to-coot.md#check-the-ends-before-deposition).

@@ -75,10 +75,60 @@ negative P can land at a 5′ OH in several distinct, fully resequenced models.
 The comparison reports each assignment and its unresolved geometry. Gaps,
 ambiguous partners and peaks near a displaced phosphate remain visible.
 
+## Compare density at one physical site
+
+Every new packet includes [a local density view](a2t7-centre-register.md).
+Open `density.html` from the strand page. Start with the lowest signed P,
+even on a quiet map. Select a proposed centre start to follow the same
+position across assignments. The page draws up to nine source landmarks
+from the lowest P, distinct cyclic centre starts and two other low sites.
+The table retains every occupied P and its separate grid minimum.
+
+With just the original files, the viewer shows one measured map. When you
+have a completed refinement, supply its target-numbered model and its own
+MTZ together. The first two values after `--refined` identify the order
+by its position among the `--hypothesis` arguments, starting at 1, and
+the shift, 0 for unchanged, 1 for 120° or 2 for 240°. The command reads
+existing files. It launches no refinement and changes no repair decision.
+
+```bash
+nasolve-nick-register model.cif maps.mtz slots.json \
+  --amplitude DELFWT --phase PHDELWT --main FWT PHWT \
+  --hypothesis 1 order.fa --p-sampling fourier \
+  --refined 1 0 control.cif control.mtz \
+  --refined 1 1 shifted.cif shifted.mtz \
+  --refined-main 2FOFCWT_no_fill PH2FOFCWT_no_fill \
+  --out compared
+```
+
+Use `--refined-difference AMP PHI` to change the default return labels
+`FOFCWT PHFOFCWT`. Omit both main-map options for a signed-only view.
+The source `--dataset-id` applies to both source pairs. All returns
+share one set of column names. Supply one DNA model per file
+in the written seed numbering, with the same heavy atoms, no alternates,
+the same unit cell and space-group operators, and C1′ RMS at most 3 Å
+from that seed without a superposition. This scope catches other images
+and most sibling mix-ups. Byte-identical reuse of an MTZ is refused.
+File checks cannot establish the refinement history. Verify the model,
+coefficient labels, working and test rows from the refinement record.
+
+Each panel keeps the original P as its origin. The contours use 33 samples
+per axis within 7.35 Å, trilinear interpolation on the fourfold map grid
+and each map's own whole-cell σ. Optional main density is drawn at +1σ.
+The P label follows the actual atom. Its readout can use a direct Fourier
+sum. The comparison table reports each P's displacement from its source
+position, rank, B and occupancy. An absent or ambiguous P has no local scene.
+The wire drawing uses
+ASU atoms and approximate display bonds. Check actual joins in the final
+restraint table. No local reading by itself establishes strand identity.
+
 ## Read or move the packet
 
 `packet.json` (schema `nasolve.nick-register/1`) indexes the exact local
 sources, signed scan, every candidate and offline viewer by relative path.
+The optional `density_review` member points to `density-review.json`
+(`nasolve.nick-density-review/1`), its local `density.html` and the copied
+model/map pairs. Older packets remain readable without this member.
 The member list gives file sizes and SHA-256 digests. Copy the whole folder
 to reopen elsewhere. `--json` prints this index. A candidate's
 `fixed_site_chemistry_sha256` identifies its assigned bases, phosphate

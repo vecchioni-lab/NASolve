@@ -1493,7 +1493,10 @@ nasolve-nick-register model.pdb refined.mtz slots.json --amplitude FOFCWT --phas
 
 Open `nick-review/index.html` to inspect the same physical phosphate across
 the proposed cuts, with the actual 5′ groups, changed joins and symmetry-related
-ends. [Workflow and packet guide](docs/nick-register.md).
+ends. Each run also creates `nick-review/density.html` with local
+rotatable maps. Pass `--refined` for each completed assignment to follow
+the atom in its own map. [Workflow and packet guide](docs/nick-register.md) ·
+[Three matched fits of a2T7](docs/a2t7-centre-register.md).
 
 With the topology extra installed, run the following on a model and its
 matching signed difference coefficients.

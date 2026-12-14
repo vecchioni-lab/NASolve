@@ -57,6 +57,7 @@ nasolve = [
   "data/*.json",
   "data/topostitch-view.html",
   "data/nick-register-view.html",
+  "data/register-density.html",
   "data/register-cyclic.html",
   "data/density-inspection.html",
   "data/replay/*.pdb",

@@ -166,9 +166,11 @@ Start with the least disruptive interpretation and keep its parent available.
    compare equally refined siblings on matched observations, original
    Free assignments and the same scale and restraint policy. Report Rwork
    and Rfree, missing rows and prior test exposure. Keep Free out of the
-   recut search. In the 7U3O control the wrong +2 register gave lower
+   recut search. In the four-cycle 7U3O control the nondeposited +2 register gave lower
    Rfree in both bands (.2626 vs .2670 full, .1688 vs .1791 low). The
    separately scored original intensities favoured the deposited register.
+   The [eight-cycle comparison](a2t7-centre-register.md) follows the
+   lowest P through all three assignments.
 
 This is the decision sequence illustrated by the manual 899-9N reconstruction.
 It remains an operator-guided test. The bent 8N rank has no qualifying
