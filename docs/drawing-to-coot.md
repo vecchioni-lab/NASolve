@@ -197,23 +197,35 @@ Select a nucleotide in the view and switch between 0°, 120° and 240°
 to follow its identity, neighbours and end groups on the same physical
 sites. A different face still needs a new placement.
 
-For G19, run these from the folder containing the rank, its ledger and
-order. The optional last step takes the full JSON. A campaign companion
-can be used in its place.
+For G19, start in the workflow's `placements/` directory. This example
+writes only to a new sibling directory. Use the rank that was actually
+written. The full campaign companion can be supplied in place of the
+standalone comparison if the same inputs and protections apply.
 
 ```sh
-nasolve-register-preview PHASER.1.pdb ledger.json target.txt --centre-start 19 --cyclic --json > comparison.json
-nasolve-register-preview PHASER.1.pdb ledger.json target.txt --centre-start 19 --cyclic --html > arms.html
-nasolve-register-seed PHASER.1.pdb ledger.json target.txt --centre-start 19 --rod-shift 1 --comparison comparison.json --out test-120
+(
+  set -e
+  rank=9N1-order19/whole/run_001/rank_001
+  src="rank-reviews/v2/$rank/strand-review/construction"
+  dst=../G19-check
+  mkdir "$dst"
+  set -- "$src/inputs/model/PHASER.1.pdb" "$src/ledger.json" "$src/inputs/target/target.txt" --centre-start 19
+  nasolve-register-preview "$@" --cyclic --json > "$dst/comparison.json"
+  nasolve-register-preview "$@" --cyclic --html > "$dst/arms.html"
+  set -- "$@" --rod-shift 1 --comparison "$dst/comparison.json"
+  nasolve-register-seed "$@" --out "$dst/test-120"
+  nasolve-register-seed "$@" --inspect "$dst/test-120"
+)
 ```
 
 To protect drawing position G10, add `--protect G:10` to **both**
 previews and use fresh output names. The [checked writer](fixed-track-register.md#use-a-reviewed-comparison)
 then refuses both shifted choices. Without that protection both can be
 written. Each replaces seven of 119 directed joins, including four of
-six crossovers. One new junction has O3′–P at 1.613 Å while an adjoining
-C–O distance reaches 4.262 Å at 120° or 3.672 Å at 240°. Hold both.
-Only the unchanged construction reaches the existing rank receiver.
+six crossovers. In both models the A7→A9 jump gives a 1.613 Å O3′–P but
+also a 4.262 Å C3′–O3′ and a 3.672 Å O5′–C5′. The corresponding new
+junction is E7→E8 at 120° and C7→C8 at 240°. Hold both. Only the
+unchanged construction reaches the existing rank receiver.
 
 **Controls.** Compare both rail lengths and the crossover partitions
 before reusing an arm. For 3T16 and 3T18 each expanded threefold model

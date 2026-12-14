@@ -8,6 +8,12 @@ repository history.
 
 ## [Unreleased]
 
+- Select a crossover in the [strand viewer](docs/fixed-track-register.md#compare-all-three-assignments)
+  to see its physical endpoints. The viewer distinguishes unchanged
+  links, links to rebuild and explicit locks on the assignment. Reopen
+  a checked seed with `nasolve-register-seed --inspect` to measure the
+  written attachments, centre opening and crystal contacts without a fit.
+
 - Carry a [saved comparison](docs/fixed-track-register.md#use-a-reviewed-comparison)
   into `nasolve-register-seed --comparison`. It checks all three options
   and the protected sites before writing a chosen seed. The extra link

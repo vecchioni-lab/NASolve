@@ -86,3 +86,60 @@ def verify_choice(file, link, preview):
         raise ValueError("The cyclic comparison changed during seed construction")
     if _digest(_canonical(preview)) != link["preview_sha256"]:
         raise ValueError("The seed preview differs from the selected cyclic assignment")
+
+
+def inspect_choice(model, ledger, target, file, folder, *, centre_start, rod_shift, model_number=None):
+    """Reopen an explicitly linked seed without generating or updating any member."""
+    from .fixed_track_junctions import inspect_register_junctions
+    from .fixed_track_register import preview_register
+    from .fixed_track_seed import _coordinate_name
+    from .premr_rank_review import interface_summary
+
+    if file is None:
+        raise ValueError("Seed inspection requires the original --comparison FILE")
+    link = replay_choice(model, ledger, target, file, centre_start=centre_start, rod_shift=rod_shift,
+                         model_number=model_number)
+    preview = preview_register(model, ledger, target, centre_start=centre_start, rod_shift=rod_shift,
+                               model_number=link["model_number"])
+    verify_choice(file, link, preview)
+    proof = folder / "comparison-link.json"
+    receipt = folder / "seed.json"
+    # Derive the only permitted coordinate member from the writer's fixed format.
+    # Never follow a caller-controlled path from a receipt.
+    coordinates = folder / _coordinate_name(model)
+    members = (proof, receipt, coordinates)
+    if any(p.is_symlink() or not p.is_file() for p in members):
+        raise ValueError("Expected a complete checked seed with comparison-link.json and its original files")
+    raw = proof.read_bytes()
+    link["seed_receipt"] = {"file_name": receipt.name, "sha256": file_sha256(receipt)}
+    link["written_model"] = {"file_name": coordinates.name, "sha256": file_sha256(coordinates)}
+    if _canonical(json.loads(raw, object_pairs_hook=_unique_object)) != _canonical(link):
+        raise ValueError("The saved comparison link does not match this choice, seed receipt and coordinate file")
+
+    # The general junction reader can open older, less detailed receipts.
+    # A linked choice must account for every changed edge, including same-arm ones.
+    seed = json.loads(receipt.read_bytes(), object_pairs_hook=_unique_object)
+    if not isinstance(seed, dict) or seed.get("written_model") != link["written_model"]:
+        raise ValueError("The seed receipt names a different coordinate member")
+    for key, edges in (("new_bridges", "new_edges"), ("written_joins", "directed_edges")):
+        rows = seed.get(key)
+        if (not isinstance(rows, list) or not all(isinstance(item, dict) for item in rows)
+                or sorted(_canonical(item.get("target_edge")) for item in rows)
+                != sorted(_canonical(item["target_linear"]) for item in preview[edges])):
+            raise ValueError(f"The linked seed has incomplete or changed bridge records in {key}")
+
+    junctions = inspect_register_junctions(model, preview, folder, sticky_radius=40.)
+    written = junctions["seed"]
+    if (written["receipt_sha256"] != link["seed_receipt"]["sha256"]
+            or written["written_model"] != link["written_model"]):
+        raise ValueError("The junction measurements refer to a different seed")
+    for name, path in (("model", model), ("ledger", ledger), ("target", target)):
+        if file_sha256(path) != link["sources"][name]["sha256"]:
+            raise ValueError(f"The {name} changed during seed inspection")
+    verify_choice(file, link, preview)
+    if (proof.read_bytes() != raw or file_sha256(receipt) != link["seed_receipt"]["sha256"]
+            or file_sha256(coordinates) != link["written_model"]["sha256"]):
+        raise ValueError("The comparison link or written seed changed during inspection")
+    return {"schema": "nasolve.fixed-track-seed-inspection/1", "status": "GEOMETRY_REVIEW_REQUIRED",
+            "comparison_link_sha256": _digest(raw), "choice": link, "junctions": junctions,
+            "interfaces": interface_summary(junctions["sticky_ends"])}

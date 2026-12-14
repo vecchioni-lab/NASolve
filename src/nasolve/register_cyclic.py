@@ -219,6 +219,9 @@ def print_summary(report):
     p = report["parent"]
     print(f"Parent: {p['sites']} sites, {p['paired_slots']} pairs, {p['joins']} directed joins. "
           f"Centre starts at {p['centre_start']}, target at {report['target_centre_start']}.")
+    if report["protected_drawing_sites"]:
+        names = ", ".join(f"{s}:{i}" for s, i in report["protected_drawing_sites"])
+        print(f"Explicit site locks on the original drawing: {names}. These constrain assignments only.")
     for candidate in report["candidates"]:
         rods = " ".join(a["physical_rod"] for a in candidate["arm_mapping"])
         label = f"{candidate['degrees']:3}°  {rods}  {candidate['status']}"
@@ -226,8 +229,10 @@ def print_summary(report):
             print(f"{label}  {len(candidate['missing_slots'])} missing and {len(candidate['unused_sites'])} unused slots")
             continue
         view = candidate["preview"]
+        junctions = candidate["junctions"]
         print(f"{label}  {view['changed_bases']} base changes, {len(view['new_edges'])} new joins, "
-              f"{candidate['junctions']['retained']} retained crossovers, ends {candidate['sticky_ends']['status']}")
+              f"{junctions['crossover_count']} crossovers ({junctions['retained']} unchanged, "
+              f"{junctions['added']} to rebuild), ends {candidate['sticky_ends']['status']}")
         print(f"      Centre 5′ on {view['centre_cut']['model_sites'][1]}, "
               f"P sites +{len(view['restored_phosphate_sites'])} / −{len(view['removed_phosphate_sites'])}")
     groups = report["equivalence"]

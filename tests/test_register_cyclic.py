@@ -185,6 +185,21 @@ def test_symmetry_expansion_does_not_supply_an_independent_mate(tmp_path, monkey
         assert all("image" not in pair and "parent_apertures" not in pair for pair in row["sticky_ends"]["pairs"])
 
 
+def test_review_labels_distinguish_changed_crossovers_and_optional_locks(tmp_path, capsys):
+    paths = triangle(tmp_path)
+    args = [*map(str, paths), "--centre-start", "1", "--cyclic", "--protect", "A:1"]
+    assert main(args) == 0
+    text = capsys.readouterr().out
+    for candidate in _report(paths, protect=["A:1"])["candidates"]:
+        j = candidate["junctions"]
+        assert f"{j['crossover_count']} crossovers ({j['retained']} unchanged, {j['added']} to rebuild)" in text
+    assert "Explicit site locks" in text
+    assert main([*args, "--html"]) == 0
+    page = capsys.readouterr().out
+    assert 'id="crossingList"' in page and "same two physical sites" in page
+    assert "Explicit site locks" in page and "Protected conflicts at" not in page
+
+
 def test_offline_html_preserves_all_roles_and_escapes_source_names(tmp_path, capsys, monkeypatch):
     paths = list(_tips(tmp_path, monkeypatch, unequal=True))
     paths[1] = paths[1].rename(tmp_path / "ledger <remote> & test.json")

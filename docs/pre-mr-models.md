@@ -215,6 +215,8 @@ Redirect the output to a new HTML file. The viewer rebuilds from the
 bound input files. To carry a specific choice forward, use the
 [checked seed command](fixed-track-register.md#use-a-reviewed-comparison)
 with that rank's model, ledger, target and complete companion JSON.
+Reopen the choice with `--inspect` and the same comparison to check both
+carbon attachments and the actual terminal mates on the written atoms.
 Keep the original action even if the seed writes successfully.
 
 Fragmented paths lead to strand review. For an unchanged connected register,

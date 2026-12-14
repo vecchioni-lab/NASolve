@@ -312,6 +312,11 @@ def _written_geometry(path, parent, register, source, product, references, termi
     return joins, hands
 
 
+def _coordinate_name(source):
+    pdb = source.name.lower().removesuffix(".gz").endswith((".pdb", ".ent"))
+    return "seed.pdb" if pdb else "seed.cif"
+
+
 def build_register_seed(model_path, ledger_path, target_path, *, centre_start, rod_shift, out, model_number=None,
                         comparison=None):
     """Construct one cyclic register seed from the original model and the declared order."""
@@ -339,11 +344,10 @@ def build_register_seed(model_path, ledger_path, target_path, *, centre_start, r
     termini = {c: [n for n in ("P", "OP1", "OP2", "OP3") if n in source[p[0]]] for c, p in paths.items()}
     product, sites = _build_sites(report, source, ids, paths, np)
     refs, bridges = _new_bridges(report, product, source, ids, paths, np)
-    fmt = "pdb" if model_path.name.lower().removesuffix(".gz").endswith((".pdb", ".ent")) else "cif"
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out.parent, prefix=".register-seed-") as tmp:
         packet = Path(tmp)
-        path = packet / f"seed.{fmt}"
+        path = packet / _coordinate_name(model_path)
         _write_model(path, structure, report["target_sequences"], product, gemmi)
         joins, hands = _written_geometry(path, structure, report, source, product, refs, termini, gemmi)
         by_edge = {tuple(map(tuple, j["target_edge"])): j for j in joins}
@@ -397,6 +401,37 @@ def build_register_seed(model_path, ledger_path, target_path, *, centre_start, r
     return record
 
 
+def _print_bridges(record):
+    for bridge in record["new_bridges"]:
+        up, down = bridge["target_edge"]
+        print(f"{up[0]}:{up[1]} → {down[0]}:{down[1]}   C3′–O3′ {bridge['written_C3_O3_A']:.3f} Å   "
+              f"C5′–O5′ {bridge['written_C5_O5_A']:.3f} Å")
+
+
+def _print_inspection(result):
+    """Keep the end-contact decision distinct from the covalent requirements."""
+    j = result["junctions"]
+    counts, contacts = j["summary"], result["interfaces"]
+    print(f"{result['choice']['degrees']}° · {counts['crossover_count']} crossovers "
+          f"({counts['retained_physical_crossovers']} unchanged, "
+          f"{counts['new_physical_crossovers']} rebuilt). Geometry review required.")
+    _print_bridges(j["seed"])
+    for edge in j["crossovers"]:
+        if edge["retained_physical_crossover"]:
+            continue
+        up, down = (edge[key]["target_linear"] for key in ("upstream", "downstream"))
+        print(f"Rebuilt crossover {up[0]}:{up[1]} → {down[0]}:{down[1]}   "
+              f"O3′–P {edge['written_geometry']['O3_P_A']:.3f} Å")
+    gap = j["centre_opening"]["written_geometry"]["O3_O5_A"]
+    print(f"Centre opening O3′–O5′ {gap:.3f} Å. {contacts['action']}")
+    for edge in contacts["candidates"]:
+        span = edge["distance_range_A"]
+        values = f"{span[0]:.2f}–{span[1]:.2f} Å" if span else "unmeasured"
+        print(f"  {' ↔ '.join(edge['ends'])}  {edge['operator']}  {values}  "
+              f"{edge['within_reference_widths']}/{edge['measured_bonds']} in range")
+    print("Check the written bonds, angles, packing and density separately.")
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("model", type=Path)
@@ -406,10 +441,26 @@ def main(argv=None):
     p.add_argument("--rod-shift", type=int, choices=(0, 1, 2), required=True)
     p.add_argument("--model-number", type=int)
     p.add_argument("--comparison", type=Path, metavar="FILE",
-                   help="Recheck a cyclic preview or campaign comparison and its protected sites before writing")
-    p.add_argument("--out", type=Path, required=True, help="New directory for the seed and its atom-source report")
+                   help="Recheck the complete cyclic preview or campaign comparison and its protected sites")
+    mode = p.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--out", type=Path, help="New directory for the seed and its atom-source report")
+    mode.add_argument("--inspect", type=Path, metavar="SEED",
+                      help="Remeasure a saved seed with its --comparison, without writing or refining")
+    p.add_argument("--json", action="store_true", help="Print the full --inspect results as JSON")
     a = p.parse_args(argv)
     try:
+        if a.inspect is not None:
+            from .register_seed_comparison import inspect_choice
+
+            result = inspect_choice(a.model, a.ledger, a.target, a.comparison, a.inspect,
+                                    centre_start=a.centre_start, rod_shift=a.rod_shift, model_number=a.model_number)
+            if a.json:
+                print(json.dumps(result, indent=2, allow_nan=False))
+            else:
+                _print_inspection(result)
+            return 0
+        if a.json:
+            raise ValueError("--json is available with --inspect")
         r = build_register_seed(a.model, a.ledger, a.target, centre_start=a.centre_start, rod_shift=a.rod_shift,
                                 model_number=a.model_number, out=a.out, comparison=a.comparison)
     except (OSError, ValueError, RuntimeError, ImportError) as exc:
@@ -419,10 +470,7 @@ def main(argv=None):
           f"{r['changed_bases']} changed bases, {len(r['new_bridges'])} rebuilt bridges. Geometry review required.")
     if a.comparison is not None:
         print(f"Verified cyclic assignment {a.rod_shift * 120}° · {a.out / 'comparison-link.json'}")
-    for bridge in r["new_bridges"]:
-        up, down = bridge["target_edge"]
-        print(f"{up[0]}:{up[1]} → {down[0]}:{down[1]}   C3′–O3′ {bridge['written_C3_O3_A']:.3f} Å   "
-              f"C5′–O5′ {bridge['written_C5_O5_A']:.3f} Å")
+    _print_bridges(r)
     if r["written_sugar_hand_issues"]:
         print(f"Sugar hand needs review at {len(r['written_sugar_hand_issues'])} written sites")
     return 0

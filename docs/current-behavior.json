@@ -189,7 +189,8 @@
       "mode": "preparation",
       "availability": "Willow development branch",
       "argv": ["nasolve-register-seed", "MODEL.cif", "SLOTS.json", "ORDER.fa", "--centre-start", "10", "--rod-shift", "1", "--comparison", "comparison.json", "--out", "SEED"],
-      "result": "Replays all three assignments, including protected sites, before building the explicitly requested seed. Keep comparison-link.json with seed.json and seed.pdb. Check the written chemistry before considering refinement.",
+      "reopen_argv": ["nasolve-register-seed", "MODEL.cif", "SLOTS.json", "ORDER.fa", "--centre-start", "10", "--rod-shift", "1", "--comparison", "comparison.json", "--inspect", "SEED", "--json"],
+      "result": "Checks all three assignments and protected sites before writing your choice. Reopen the linked seed to measure bridge attachments, crossovers, the centre opening and whole crystal mates. Geometry review remains required.",
       "guide": "docs/fixed-track-register.md#use-a-reviewed-comparison"
     },
     "phosphate_nick_screen": {

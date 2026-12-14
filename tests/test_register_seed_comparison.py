@@ -64,6 +64,121 @@ def test_cli_comparison_preserves_the_direct_seed_and_junction_reader(tmp_path, 
     assert checked["status"] == "written_seed_for_geometry_review"
 
 
+def _inspect(paths, source, folder, *, shift=1, start=1, machine=True):
+    return fixed_track_seed.main([
+        *map(str, paths), "--centre-start", str(start), "--rod-shift", str(shift),
+        "--comparison", str(source), "--inspect", str(folder), *(["--json"] if machine else []),
+    ])
+
+
+@pytest.mark.parametrize("with_tips", [False, True])
+def test_inspect_replays_saved_assignment_with_native_junction_reader(tmp_path, capsys, monkeypatch, with_tips):
+    paths = _tips(tmp_path, monkeypatch) if with_tips else complete_triangle(tmp_path, terminal_phosphate=True)
+    source, out = tmp_path / "review.json", tmp_path / "written"
+    report = compare_cyclic(*paths, centre_start=1)
+    source.write_text(json.dumps(report))
+    assert _seed(paths, source, out) == 0
+    capsys.readouterr()
+    expected = inspect_register_junctions(paths[0], report["candidates"][1]["preview"], out, sticky_radius=40.)
+    before = {p: p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()}
+    monkeypatch.setattr(fixed_track_seed, "build_register_seed", lambda *a, **kw: pytest.fail("second build"))
+    assert _inspect(paths, source, out) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["schema"] == "nasolve.fixed-track-seed-inspection/1"
+    assert result["status"] == "GEOMETRY_REVIEW_REQUIRED"
+    assert result["comparison_link_sha256"] == file_sha256(out / "comparison-link.json")
+    assert result["junctions"] == json.loads(json.dumps(expected))
+    assert result["interfaces"]["radius_A"] == 40.
+    assert result["interfaces"]["selected_mate"] is None
+    assert str(tmp_path) not in json.dumps(result)
+    if not with_tips:
+        assert result["interfaces"]["action"] == "REVIEW_END_INVENTORY"
+        assert expected["seed"]["max_new_attachment_change_A"] > 1.
+    assert _inspect(paths, source, out, machine=False) == 0
+    text = capsys.readouterr().out
+    assert "Geometry review required" in text and "O3′" in text and "C5′" in text
+    assert "crossovers" in text and result["interfaces"]["action"] in text
+    assert {p: p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()} == before
+
+
+def test_inspect_campaign_files_after_move_keeps_only_the_original_choice(placed_triangle, capsys):
+    root = placed_triangle
+    paths, source, _ = _campaign_files(root, capsys)
+    out = root / "choice"
+    assert _seed(paths, source, out, start=3, shift=0) == 0
+    capsys.readouterr()
+    moved = root.with_name("moved")
+    root.rename(moved)
+    args = ([moved / p.relative_to(root) for p in paths], moved / source.relative_to(root), moved / "choice")
+    assert _inspect(*args, start=3, shift=0) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["interfaces"]["selected_mate"] is None
+    assert _inspect(*args, start=3, shift=1) == 2
+    assert capsys.readouterr().out == ""
+
+
+@pytest.mark.parametrize("change", ["link", "seed", "comparison", "model", "missing", "relabel", "protected"])
+def test_inspect_refuses_crossed_changed_or_incomplete_seed(tmp_path, capsys, change):
+    paths = complete_triangle(tmp_path)
+    source, out = tmp_path / "review.json", tmp_path / "written"
+    report = compare_cyclic(*paths, centre_start=1)
+    source.write_text(json.dumps(report))
+    assert _seed(paths, source, out) == 0
+    capsys.readouterr()
+    proof = out / "comparison-link.json"
+    if change == "link":
+        link = json.loads(proof.read_bytes())
+        link["degrees"] = 240
+        proof.write_text(json.dumps(link))
+    if change == "seed":
+        with (out / "seed.json").open("ab") as f:
+            f.write(b"\n")
+    if change == "model":
+        with (out / "seed.pdb").open("ab") as f:
+            f.write(b"\n")
+    if change == "comparison":
+        report["candidates"][2]["status"] = "SAME_MATERIAL"
+        source.write_text(json.dumps(report))
+    if change == "missing":
+        proof.rename(out / "missing.json")
+    if change == "relabel":
+        link = json.loads(proof.read_bytes())
+        link["written_model"]["file_name"] = "../seed.pdb"
+        proof.write_text(json.dumps(link))
+    if change == "protected":
+        source.write_text(json.dumps(compare_cyclic(*paths, centre_start=1, protect=["G:1"])))
+    assert _inspect(paths, source, out) == 2
+    error = capsys.readouterr()
+    assert error.err and not error.out
+
+
+def test_inspection_checks_missing_bridge_even_when_seed_receipt_digest_is_current(tmp_path, capsys):
+    paths = complete_triangle(tmp_path)
+    source, out = tmp_path / "comparison.json", tmp_path / "choice"
+    source.write_text(json.dumps(compare_cyclic(*paths, centre_start=1)))
+    assert _seed(paths, source, out) == 0
+    capsys.readouterr()
+    receipt, proof = out / "seed.json", out / "comparison-link.json"
+    record, link = json.loads(receipt.read_bytes()), json.loads(proof.read_bytes())
+    record["new_bridges"].pop()
+    receipt.write_text(json.dumps(record))
+    link["seed_receipt"]["sha256"] = file_sha256(receipt)
+    proof.write_text(json.dumps(link))
+    assert _inspect(paths, source, out) == 2
+    assert "bridge" in capsys.readouterr().err.lower()
+
+
+def test_inspect_requires_bound_comparison_and_excludes_writes(tmp_path):
+    paths = complete_triangle(tmp_path)
+    args = [*map(str, paths), "--centre-start", "1", "--rod-shift", "1"]
+    directory = str(tmp_path / "absent")
+    assert fixed_track_seed.main([*args, "--inspect", directory]) == 2
+    assert fixed_track_seed.main([*args, "--out", directory, "--json"]) == 2
+    with pytest.raises(SystemExit):
+        fixed_track_seed.main([*args, "--inspect", directory, "--out", directory])
+    assert not Path(directory).exists()
+
+
 def _campaign_files(root, capsys):
     assert _review(root, "--json") == 0
     item, = json.loads(capsys.readouterr().out)["rank_reviews"]

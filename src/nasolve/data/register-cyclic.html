@@ -31,7 +31,14 @@ article,details{padding:clamp(14px,2vw,23px);margin-top:14px}
 #choices button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
 #choices [aria-pressed=true] small{color:#d3e6f6}
 #decision{border-left:4px solid var(--teal);padding:5px 13px;background:#e0f2ec;font-size:.94rem;color:#134e49}
-#decision.warning{border-color:var(--orange);background:#fff0e0;color:#7c3415}
+#decision.alternative{border-color:#497596;background:#edf3f8;color:#203e56}
+#locks{font-size:.9rem;margin:8px 0;padding:7px 12px;border-left:4px solid #d69942;background:#fff2da;color:#73400d}
+#crossingList{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+#crossingList button{padding:5px 9px;font-size:.84rem;color:var(--teal);border-radius:7px}
+#crossingList button.rebuild{color:#884306;background:#fffaed}
+#crossingList button[aria-pressed=true]{background:var(--ink);color:white}
+#junctionKey{margin-top:15px;border-top:1px solid var(--line);padding-top:11px;font-size:.89rem}
+.base.upstream{outline:2px dashed var(--ink);outline-offset:2px}
 .heading,.legend{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px}
 .heading{justify-content:space-between}
 .heading p,.legend,small,footer{font-size:.84rem;color:var(--soft)}
@@ -93,12 +100,15 @@ body{padding-top:14px}#model{margin-left:0;width:100%}#choices{gap:6px;margin-to
 <p id="intro"></p>
 <div id="choices" role="group" aria-label="Cyclic assignment"></div>
 <p id="decision" role="status"></p>
+<p id="locks" hidden></p>
 <article id="armCard">
 <div class="heading"><h2 id="armTitle">Physical arms</h2><p id="legendNote"></p></div>
 <div id="key" class="legend"></div>
 <div class="scroll" tabindex="0" aria-label="Fixed-site strand map"><div id="chart"></div></div>
 <div id="selectedSite" aria-live="polite"></div>
 <div id="jump"></div>
+<div id="junctionKey">Crossovers use the original model numbering. Choose a link to highlight its two sites. A dashed outline marks the upstream site.</div>
+<div id="crossingList" role="group" aria-label="Crossovers in source author numbering"></div>
 </article>
 <article id="joins"></article>
 <article id="tips"></article>
@@ -124,7 +134,7 @@ const palette=["#28689b","#8d4671","#2f7751","#ac4e26","#6155a0","#0a777a","#344
 const labels=Object.keys(rows[0].preview.target_sequences).sort();
 const colors=new Map(labels.map((c,i)=>[c,palette[i]]));
 const protectedSites=new Set(data.protected_drawing_sites.map(siteKey));
-const names={SAME_MATERIAL:"Same physical path",REVIEW_CENTRE_CUT:"Centre cut",REVIEW_REBUILD:"Rebuild",PROTECTED_CONFLICT:"Protected site",UNAVAILABLE_FIXED_SLOTS:"Missing sites"};
+const names={SAME_MATERIAL:"Same physical path",REVIEW_CENTRE_CUT:"Centre cut",REVIEW_REBUILD:"Rebuild needed",PROTECTED_CONFLICT:"Lock would change",UNAVAILABLE_FIXED_SLOTS:"Missing sites"};
 function table(p,head,body){
  const t=add(make("table"),add(make("thead"),add(make("tr"),...head.map(x=>make("th",x)))));
  const b=make("tbody");
@@ -156,13 +166,14 @@ function showRails(r){
 
  const ticks=[...new Set(v.sites.map(s=>s.old_track[2]))].sort((a,b)=>a-b);
  const at=new Map(), links=v.directed_edges, incoming=new Map(links.map(e=>[siteKey(e.model_sites[1]),e]));
+ const crossingButtons=new Map();
  const index=new Map(v.sites.map(s=>[siteKey(s.model),s]));
  $("armTitle").textContent="Physical arms";
  $("legendNote").textContent="Choose any base. The same site stays highlighted as you change assignments.";
  for(const name of labels){
   const k=make("span",name===data.centre?name+" · centre":name,"key");k.style.setProperty("--color",colors.get(name));add($("key"),k);
  }
- add($("key"),make("span","○ 5′ start · amber line = changed base · amber border = protected"));
+ add($("key"),make("span","○ 5′ start · amber line = changed base"+(protectedSites.size?" · amber border = explicit site lock":"")));
  const board=$("chart");board.className="rails";board.style.setProperty("--cols",ticks.length);
  const rule=add(make("div","","line rule"),make("span","Slot"));
  for(const n of ticks)add(rule,make("span",n));add(board,rule);
@@ -171,6 +182,9 @@ function showRails(r){
   for(const [k,b] of at)b.setAttribute("aria-pressed",String(k===focusTrack));
   const b=at.get(focusTrack);if(reveal)b.scrollIntoView({block:"nearest",inline:"nearest"});
   const e=incoming.get(siteKey(s.model)),change=s.old_base===s.target_base?s.old_base:s.old_base+" → "+s.target_base;
+  const upstream=e&&e.crossover?index.get(siteKey(e.model_sites[0])):null;
+  for(const [k,b] of at)b.classList.toggle("upstream",Boolean(upstream&&k===siteKey(upstream.old_track)));
+  for(const [k,b] of crossingButtons)b.setAttribute("aria-pressed",String(k===focusTrack));
   const group=s.target_phosphate?(s.old_phosphate?"P retained":"P required"):(s.old_phosphate?"Remove P":"5′ OH");
   const line=e?dist(e.raw_O3_O5_A)+" Å O3′–O5′":"No incoming join";
   $("selectedSite").replaceChildren(
@@ -197,6 +211,13 @@ function showRails(r){
    add(board,rail);
   }
  }
+ for(const e of links.filter(e=>e.crossover)){
+  const site=index.get(siteKey(e.model_sites[1]));
+  const b=make("button",(e.conserved?"Keep ":"Rebuild ")+arrow(e.model_sites),e.conserved?"keep":"rebuild");
+  b.addEventListener("click",()=>inspect(site,true));
+  crossingButtons.set(siteKey(site.old_track),b);
+  add($("crossingList"),b);
+ }
  const cutSite=index.get(siteKey(cut.model_sites[1]));
  inspect(slots.get(focusTrack)||cutSite,false);
  function jump(label,entries){
@@ -211,8 +232,14 @@ function showRails(r){
  jump("Next 5′ end",v.sites.filter(s=>s.target_linear[1]===1));
  let notice="Centre opening "+arrow(cut.model_sites)+" · "+dist(cut.raw_O3_O5_A)+" Å O3′–O5′";
  if(cut.O3_P_O5_degrees!=null)notice+=" · existing O3′–P–O5′ "+cut.O3_P_O5_degrees.toFixed(1)+"°";
- notice+=". Retains "+r.junctions.retained+" of "+r.junctions.crossover_count+" crossovers.";
- if(r.protected_conflicts.length)notice+=" Protected conflicts at "+r.protected_conflicts.map(s=>address(s.drawing)+" ("+s.changes.join(", ")+")").join(", ")+".";
+ const j=r.junctions;
+ notice+=". The proposed path has "+j.crossover_count+" crossovers. "+j.retained+" join the same two physical sites in the same direction";
+ notice+=j.added?" and "+j.added+" need new links.":".";
+ if(protectedSites.size){
+  const ids=data.protected_drawing_sites.map(address).join(", ");
+  const changes=r.protected_conflicts.map(s=>address(s.drawing)+" ("+s.changes.join(", ")+")").join(", ");
+  $("locks").textContent="Explicit site locks · "+ids+". "+(changes?"This option would change "+changes+". The locks prevent writing this option.":"This option respects the locks.")+" Locks concern the assignment only. Base geometry is reviewed separately.";
+ }
  $("decision").textContent=notice;
 }
 function showLinks(r){
@@ -268,8 +295,10 @@ function showTips(r){
 function show(i){
  const r=rows[i],missing=!r.preview;
  for(const [j,b] of [...$("choices").children].entries())b.setAttribute("aria-pressed",String(i===j));
- for(const id of ["key","chart","selectedSite","jump","joins","tips"])$(id).replaceChildren();
- $("chart").className="";$("selectedSite").hidden=missing;$("decision").classList.toggle("warning",r.status!=="SAME_MATERIAL");
+ for(const id of ["key","chart","selectedSite","jump","crossingList","joins","tips"])$(id).replaceChildren();
+ $("chart").className="";$("selectedSite").hidden=missing;$("decision").classList.toggle("alternative",r.status!=="SAME_MATERIAL");
+ $("junctionKey").hidden=missing||!r.junctions.crossover_count;
+ $("locks").hidden=missing||!protectedSites.size;
  if(missing)showGaps(r);else{showRails(r);showLinks(r);showTips(r)}
 }
 const groups=data.equivalence.ignoring_centre_cut.map(g=>g.map(d=>d+"°").join(", ")).join(" / ");

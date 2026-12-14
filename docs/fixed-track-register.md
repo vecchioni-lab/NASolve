@@ -38,7 +38,13 @@ output. Redirect it to a fresh file, then open that file in a browser.
 Pick a nucleotide and switch assignments to follow the same physical
 site. Each colour identifies one ordered strand. The amber line marks a
 base change, the white circle marks a 5′ end and the amber outline marks
-a protected site. The page includes sequence and contact information.
+a site locked explicitly with `--protect`. A lock protects identity and
+connectivity. It says nothing about a base needing local adjustment.
+Choose one of the crossover buttons to see both physical endpoints.
+The dashed outline marks the upstream nucleotide. If two of six links
+are unchanged, the proposed strand path still has six crossovers. Four
+need new connections. Both endpoints and their direction must match
+to count a link as unchanged. The page includes sequence and contact information.
 Handle it as private experimental material where appropriate.
 
 ```bash
@@ -196,11 +202,32 @@ list and written outputs by digest. A campaign link also records the old
 rank-review digest for provenance. Reopen that review in the campaign to
 check the earlier search and its data.
 
-**Inspect the rebuilt connections.** For 899-9N G19 both shifted seeds kept
-all 126 C1′ coordinates. Each changed 72 bases and rebuilt seven bridges.
-Carbon–oxygen attachments reached 4.26 and 3.67 Å respectively, and there
-were 67 and 58 internal contacts below 2.2 Å after excluding directly bonded
-and two-bond neighbours. Keep both on hold. A seed alone cannot enter
+**Remeasure the written seed.** Use the same choice and comparison file,
+replacing `--out` with `--inspect`. This reads the original and written
+atoms, verifies the complete link and rechecks each changed bridge.
+It writes no files and starts no fit.
+
+```bash
+nasolve-register-seed triangle.cif slots.json order.fa --centre-start 10 --rod-shift 1 --comparison comparison.json --inspect test-120
+```
+
+Add `--json` for the full `nasolve.fixed-track-seed-inspection/1` report.
+`junctions` gives the original and written distances, physical crossovers,
+changed attachments, separate centre opening and sticky contacts. Each
+two-base contact candidate uses one mate for the entire tip in the same
+40 Å search as campaign review. Inspect `interfaces.action` and the
+unassessed ends. Exit 0 means the measurement completed. The overall
+status stays `GEOMETRY_REVIEW_REQUIRED`. This reader uses only seeds
+written with a comparison. Preserve older direct seeds and their own
+receipts separately.
+
+For 899-9N G19 both shifted seeds kept all 126 C1′ sites. Each changed
+72 bases and rebuilt seven bridges. Each also gave C3′–O3′ at 4.262 Å
+and O5′–C5′ at 3.672 Å on opposite sides of a seemingly ideal 1.613 Å
+O3′–P bond. The jump from physical A7 to A9 occurs at E7→E8 for 120°
+and C7→C8 for 240°. A separate packing audit counted 67 and 58 internal
+interresidue contacts below 2.2 Å after excluding directly bonded
+and two-bond neighbours. Hold both. A seed alone cannot enter
 [centre recovery](centre-recut-recovery.md), which requires a qualified
 construction with unchanged bases and arm assignment.
 

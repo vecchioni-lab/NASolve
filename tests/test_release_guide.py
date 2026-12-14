@@ -177,6 +177,7 @@ def test_preserve_the_comparison_when_constructing_a_cyclic_seed():
     assert command[:4] == ["nasolve-register-seed", *preview[1:4]]
     assert command[command.index("--centre-start") + 1] == preview[preview.index("--centre-start") + 1]
     assert {"--comparison", "--rod-shift", "--out"} <= set(command)
+    assert choice["reopen_argv"] == [*command[:-2], "--inspect", command[-1], "--json"]
     chapter, section = choice["guide"].split("#")
     text = (ROOT / chapter).read_text().split("## " + section.replace("-", " ").capitalize() + "\n", 1)[1]
     assert "--comparison" in text and "comparison-link.json" in text

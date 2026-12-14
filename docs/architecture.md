@@ -38,7 +38,11 @@ This keeps the existing v2 review and interpretation intact. With
 replays the entire table before committing the requested seed and a
 `nasolve.fixed-track-seed-comparison/1` link. The old rank review's digest
 is provenance only at this step. Automatic rank inspection never chooses
-or writes a shifted seed.
+or writes a shifted seed. The read-only `--inspect` mode requires the link and
+original comparison. It replays the chosen preview and calls the existing
+junction and crystal-mate readers on the exact written seed.
+`nasolve.fixed-track-seed-inspection/1` is a diagnostic with no selection
+or recovery side effects.
 
 The [standard-input constructor](fixed-track-ledger.md#construct-from-standard-inputs)
 replays the source 5′ order and the slot assignment before invoking this
