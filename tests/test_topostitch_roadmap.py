@@ -3,6 +3,8 @@ from copy import deepcopy
 import importlib.util
 import json
 from pathlib import Path
+import sys
+import xml.etree.ElementTree as ET
 import pytest
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -37,3 +39,46 @@ def test_invalid_or_ambiguous_progress_numbers_are_rejected(fault):
         entries.append(dict(number=updates['next'],title='Later update',state='RECORDED',code_commit='b'*40))
         updates['current']+=1;updates['next']+=1
     with pytest.raises(ValueError):audit.validate(value)
+
+
+def test_roadmap_check_detects_stale_figure_without_overwriting_it(tmp_path, monkeypatch, capsys):
+    figure = tmp_path / 'willow-pine-timeline.svg'
+    figure.write_text('<svg>older review</svg>')
+    monkeypatch.setattr(audit, 'FIGURE', figure, raising=False)
+    monkeypatch.setattr(sys, 'argv', ['audit_topostitch_roadmap.py', '--check'])
+    with pytest.raises(SystemExit) as exc:
+        audit.main()
+    assert exc.value.code == 2
+    assert figure.name in capsys.readouterr().err
+    assert figure.read_text() == '<svg>older review</svg>'
+
+
+def test_roadmap_write_keeps_editable_figure_in_step(tmp_path, monkeypatch):
+    human = tmp_path / 'topostitch-roadmap.md'
+    figure = tmp_path / 'willow-pine-timeline.svg'
+    monkeypatch.setattr(audit, 'HUMAN', human)
+    monkeypatch.setattr(audit, 'FIGURE', figure, raising=False)
+    monkeypatch.setattr(sys, 'argv', ['audit_topostitch_roadmap.py', '--write'])
+    audit.main()
+    assert figure.read_bytes() == (ROOT / 'docs/figures' / figure.name).read_bytes()
+    data = ledger()
+    updates = data['human_updates']
+    # Simulate the next audit even if the checkout already has an open entry.
+    if updates['entries'][-1]['state'] == 'IN_PROGRESS':
+        updates['entries'][-1].update(state='RECORDED', code_commit='a' * 40)
+    updates['entries'].append(dict(number=updates['next'], state='IN_PROGRESS',
+                                   title='Future audit', code_commit=None))
+    updates['current'] += 1
+    updates['next'] += 1
+    next(row for row in data['milestones'] if row['id'] == 'S06')['status'] = 'DEFERRED'
+    source = tmp_path / 'topostitch-roadmap.json'
+    source.write_text(json.dumps(data))
+    monkeypatch.setattr(audit, 'SOURCE', source)
+    audit.main()
+    label = f"W{updates['current']}"
+    assert label in human.read_text()
+    root = ET.parse(figure).getroot()
+    assert label in ''.join(root.itertext())
+    stage = root.find(".//{*}g[@id='S06']")
+    assert stage is not None
+    assert 'S06 · deferred' in [node.text for node in stage.findall('.//{*}text')]

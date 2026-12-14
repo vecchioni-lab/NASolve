@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- Keep the editable Willow/Pine repair figure in sync with the roadmap
+  through the existing `--write` and `--check` commands. SVG generation
+  needs only Python. Optional PNG previews use `rsvg-convert`.
+
 - Document how to compare a Birch donor's symmetry, helical strand lengths,
   crossover positions and measured bend before transferring its shape.
 

@@ -1,24 +1,15 @@
 # TopoStitch: periodic DNA connections, recutting and repair
 
-Current scope, **11 December 2026**: Willow provides explicit end/image inspection,
-source-bound paired-window proposals, saved cut views and qualified local native
-receiving components. Private 889/899 and 3T18 experiments show what those owners
-can construct or refuse; they do not yet provide general automatic repair,
-connection selection or adoption. The maintained roadmap separates S03 routing,
-S04 paired-arm motion, S05 atomic recovery, S06 diffraction and S07 ordinary review.
+Start with the actual strand order, 5′ chemistry and crystal images. Use
+Willow to inspect declared ends and propose a bounded repair. Use Pine to
+view interacting copies together. Returning through the inverse crystal
+operation must preserve the sequence, physical nicks, protected chemistry,
+metal sites and periodic contacts.
 
-The practical path is to recognize the physical strands and ends, account for
-all required neighbours, propose the needed local or collective motion, and let
-NASolve/NARestraints/Phenix recover the allowed chemistry while retaining that
-construction. Evaluate actual returned geometry, packing and working diffraction;
-keep failed or unresolved siblings available. A poor initial bond or base pair
-need not invalidate a consistent construction, and successful reading or one
-short O3′–P distance does not establish a chemically recovered model.
-
-Pine can gather an interface into a convenient common crystal image and re-split
-it through the exact inverse mapping. This changes representation, not physical
-connectivity. It must preserve sequence, true nicks, protected modifications,
-metal-bearing helices and the full periodic scattering object.
+A repair can change atomic positions. Check the written model against the
+intended backbone, neighbouring molecules and diffraction data. Retain the
+parent and failed alternatives. The scientist still chooses the connections
+and decides whether a proposed repair is acceptable.
 
 [Current evidence and next gate](development-handoff.md) ·
 [Audited roadmap](topostitch-roadmap.md) ·
@@ -26,29 +17,46 @@ metal-bearing helices and the full periodic scattering object.
 
 ## Current demonstrations and remaining qualification
 
-| Pipeline stage | Retained evidence | Open receiving requirement |
+| Pipeline stage | Retained evidence | What to verify next |
 | --- | --- | --- |
-| S03: complete routing | Four-case end network, reciprocal images and self-image controls (W491). | Establish physical capacity/register and choose among density-supported alternatives without stranding required ends. |
-| S04: paired motion | Nine-pair bend, terminal/interior profiles and retained crossover controls. | Choose where and how much to move from source geometry and working data; preserve all neighbouring connections. |
-| S05: chemical recovery | 889 paired cap and local sugar repair; 899 source-qualified F21 correction survives matched diffraction (W531–533); 3T18 complete covalent recovery retains pair/packing defects. | Qualified full-context receiving with actual stopping, strain, phosphate order and competing-contact outcomes. |
-| S06: diffraction | Bound work gradients; W531/533 native 899 diffraction; W536–538 separate rigid placement, scaling and processing/hand evidence; coherent 3T18 work diagnostic. | Match a genuine ordinary parent and observation/phase/scale policy; useful local chemistry need not improve every data metric. |
-| S07/P05: scientist review | Reopen immutable children/cuts and retain disposable source-bound preferences; combined installation/browser checks. | Persist one real edit/recover/refine REVIEW child, make the physical nick and display seam understandable, and qualify adoption separately. |
+| S01–S02 · Identify ends | Inspect declared ends, terminal atoms and [map values at occupied phosphates](nick-catcher.md). | Establish the physical ends independently of the display seam and the map threshold. |
+| S03 · Match ends | W491 compared complete pairings and reciprocal images in four cases. A separate control retained a self-image partner. | Account for every required end. Check how many labels refer to the same physical site. |
+| S04 · Move a duplex | A nine-pair bend test measured motion at the tips, interior and crossovers. | Use working data to locate the bend and check neighbouring connections. |
+| S05 · Recover chemistry | The [889 sugar adjustment](topostitch-periodic.md#w502--receive-one-joint-sugar-and-attachment-repair-under-original-bounds) left residual strain. The 899 F21 correction survived matched refinement. | Check the written attachments, phosphate order, strain and competing contacts against the original limits. |
+| S06 · Compare diffraction | [W531–533](topostitch-periodic.md#w533--test-the-phosphate-repair-through-matched-diffraction) tested a local 899 repair. [W546–554](topostitch-periodic.md#899-8n-donor-transfer-and-matched-refinements) separated shape, scattering and scale effects. | Compare matched working data and local geometry. Preserve the original Free-R assignments. |
+| S07/P05 · Review | [W543](prepared-source-review.md#run-and-reopen-a-coordinate-refinement) returned a written REVIEW child from a separate prepared source. Saved cut preferences can be reopened. | Demonstrate an ordinary checkpoint through editing, recovery and refinement. Adoption needs a separate decision. |
 
-The current repair library is 889, 899, 2T7→7R96 and 2T3→7SPL. These are
-complementary tests, not four accepted structures. Follow 9Y3B only after
-learning from these local repairs. Keep 8DAG (base 2T8, P6₃) distinct from 7R96,
-and keep the modified/metal controls in their owning queues.
+The repair library includes 889, 899, 2T7→7R96 and 2T3→7SPL. Keep 9Y3B's
+mixed ends, the separate 8DAG bending control and modified or metal-bearing
+cases in their own queues.
 
-![Current end-repair path](figures/willow-pine-timeline.svg)
+![Willow checks a placed DNA model through review. Pine changes its display cut while preserving physical connections.](figures/willow-pine-timeline.svg)
 
-The figure follows the scientific handoff rather than elapsed development time.
-W519–524 retain the original target 3T18 construction and cap refusal. W527/528 subsequently recover its covalent geometry; paired-base/packing defects remain. W531–533 now demonstrate 899 recovery through diffraction with a complete physical policy. W534/535 transfer the installed constructor to a second 899 interface and retain the bounded recovery refusal and fixed-attachment limit. W536–538 separate the nearly unchanged P6₅ placement, a fixed-coordinate scale benefit and a matched P6₁ control with unresolved end gaps. W539 adds a strong manual-donor MR peak, a whole repaired-model carry and four
-matched direct Phenix controls with saturated scaling explicitly unqualified.
-W540 retains an archived AF-derived MR signal with severe periodic overlap and
-an unresolved end gap. Neither supplies adoption or replaces full-force intake.
-No test-driven adoption or definitive symmetry assignment follows. Ordinary parent publication and full-model scientific adoption remain open; S05/S06 are partial.
-The prior timeline remains in the recorded Git history. Evidence at each stage
-does not close the downstream acceptance gate.
+**How to read the figure.** The totals cover the whole roadmap. Each row
+links a specific example to one job. A local success can leave a different
+problem open. For example, [3T18](topostitch-periodic.md#w528--recover-named-phosphate-frames-and-audit-the-written-endpoint)
+recovered covalent geometry after the W524 refusal, while pairing and
+packing defects remained. On 899, [a second interface](topostitch-periodic.md#w535--recover-the-second-backbone-and-retain-the-refusal)
+exceeded its displacement limit. The [matched screw-hand comparison](topostitch-periodic.md#w538--compare-the-two-screw-hands-on-identical-working-data)
+still left end gaps. The [earlier donor search](topostitch-periodic.md#w539--compare-solved-donors-and-carry-the-repaired-whole-model)
+had saturated scaling in its refinement controls, and the [predicted shape](topostitch-periodic.md#w540--place-the-archived-af-derived-shape-on-current-working-data)
+had severe crystal overlaps. Check all six joins even after a strong
+[three-arm placement](drawing-to-coot.md#carry-a-complete-rank-into-refinement).
+
+**Two known-reference checks explain why the register needs independent evidence.**
+
+* At −3σ, difference maps restricted to measured working coefficients flagged
+  six of six added sticky-end phosphates in 7U3O at 6.39 Å and zero of six
+  in 9ZYW at 7.11 Å. The extra 9ZYW centre phosphate also escaped detection.
+  The same screen found five of seven 4 Å displacements in 7U3O and zero of
+  seven in 9ZYW. Each map used its own standard deviation. The crystals also
+  differ in scattering and data quality. A genuine 5′ hydroxyl has no P to rank.
+* In 7U3O the incorrect cyclic +2 assignment kept the complementary sticky
+  partners and gave lower native Rfree after four coordinate cycles at both
+  3.31 and 6.39 Å. Weighted error on the same measured intensities favoured
+  the deposited assignment. Reassigning sequence on fixed tracks leaves the
+  [matched whole-molecule orientation test](campaign-model-roadmap.md#three-orientation-asymmetric-triangle-check-w93-planned)
+  open.
 
 ## Installed commands and limits
 
