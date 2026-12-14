@@ -2,7 +2,7 @@
   "kind": "nasolve-release-guide",
   "schema_version": 1,
   "nasolve_version": "0.2.0",
-  "usage": "Commands are argument lists. Replace uppercase input names with your own paths or identifiers. Guide paths are relative to the repository root.",
+  "usage": "Commands are argument lists for this checkout. Replace uppercase paths and identifiers with your own. Use the actual column labels and original Free-R test value for your crystal. Guide paths are relative to the repository root.",
   "planned_controls": {
     "double_crossover_from_drawing": {
       "state": "planned",
@@ -35,13 +35,35 @@
     "python": ">=3.10",
     "check_argv": ["nasolve", "check", "--offline"],
     "dependency": "Latest stable NARestraints from the laboratory GitHub release",
-    "optional_extra": {"topology": "Gemmi and NumPy for crystal images, coordinate mmCIF inspection and signed-map phosphate sampling"},
+    "optional_extra": {
+      "topology": "Gemmi and NumPy for crystal images, coordinate mmCIF inspection and signed-map phosphate sampling",
+      "topology-fit": "Gemmi and SciPy for bounded geometric fits and paired-end preparation"
+    },
     "upgrade_editable_topology": {
       "working_directory": "repository root after updating the checkout",
       "argv": ["python", "-m", "pip", "install", "-e", ".[topology]"],
-      "effect": "Use the intended environment’s Python to install Gemmi and register the sticky-end inspector. Keep the recorded provider environment for historical checked runs."
+      "effect": "Use the intended environment’s Python to install the console scripts with the topology dependencies. For bounded fits and paired-end preparation, install .[topology-fit]. Keep the recorded provider environment for historical checked runs."
     },
-    "entry_points": ["nasolve", "nasolve-topostitch-inspect", "nasolve-nick-register", "nasolve-nick-catcher", "nasolve-register-plan", "nasolve-register-ledger", "nasolve-register-preview", "nasolve-register-seed", "nasolve-register-construct", "nasolve-register-doctor", "nasolve-register-recover", "nasolve-register-refine"]
+    "entry_points": [
+      "nasolve",
+      "nasolve-nick-register",
+      "nasolve-nick-catcher",
+      "nasolve-register-ledger",
+      "nasolve-register-doctor",
+      "nasolve-register-construct",
+      "nasolve-register-plan",
+      "nasolve-register-refine",
+      "nasolve-register-recover",
+      "nasolve-register-preview",
+      "nasolve-register-seed",
+      "nasolve-prepared-review",
+      "nasolve-topostitch-inspect",
+      "nasolve-topostitch-preview",
+      "nasolve-topostitch-prepare",
+      "nasolve-topostitch-fit",
+      "nasolve-topostitch-view",
+      "nasolve-topostitch-cut-preview"
+    ]
   },
   "workflows": {
     "drawing_campaign_to_coot": {
@@ -59,9 +81,31 @@
       "result": "Measures the directed backbone, end chemistry and sequence register. A matching signed map enables reversible trials and inspection of crystal contacts.",
       "guide": "docs/register-doctor.md"
     },
+    "drawn_terminal_transfer": {
+      "mode": "candidate",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve-register-doctor", "path-seed", "STRAND_REVIEW/doctor.json", "--out", "TERMINAL_TRIAL"],
+      "result": "Builds a separate strand-transfer seed from a measured length imbalance. Inspect the proposed crystal images, joins and sequence conflicts before recovery.",
+      "guide": "docs/register-doctor.md#build-and-compare-a-proposed-transfer"
+    },
+    "drawn_terminal_recovery": {
+      "mode": "experimental execution",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve-register-doctor", "path-recover", "TERMINAL_TRIAL/path-seed.json", "--phenix-python", "PHENIX/bin/phenix.python", "--release-local-sugars", "--timeout", "360", "--out", "TERMINAL_GEOMETRY"],
+      "result": "Checks the written backbone after local geometry minimization. The optional sugar release applies only to unresolved attachments. A geometry hold leaves the parent intact.",
+      "guide": "docs/register-doctor.md#test-the-chemistry-of-a-terminal-transfer"
+    },
+    "drawn_bond_verification": {
+      "mode": "inspection",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve-register-doctor", "verify-bonds", "REFINED.cif", "ORDER.fa", "REFINED_final.geo", "--out", "BONDS.json"],
+      "result": "Checks which intended O3′–P joins Phenix actually restrained, including apparently short steps split by a chain break.",
+      "guide": "docs/register-doctor.md#check-what-refinement-actually-bonded"
+    },
     "whole_triangle_pre_mr": {
       "mode": "preparation",
       "argv": ["nasolve", "premr", "whole", "--layout", "LAYOUT.json", "--target-sequences", "ORDER.fa", "--centre", "G", "--regularize", "--out", "NEW_BODY"],
+      "reopen_argv": ["nasolve", "premr", "verify-whole", "NEW_BODY"],
       "result": "One unplaced, chemically checked whole-molecule search prior, or an explicit held centre cut or geometry. Records the source Coot duplexes, physical sites, crossovers and native pair/stack identities.",
       "guide": "docs/pre-mr-models.md#build-one-unplaced-triangle-from-its-ordered-strands"
     },
@@ -70,6 +114,42 @@
       "argv": ["nasolve-register-plan", "LAYOUT.json", "ORDER.fa", "--centre", "G", "--reference-start", "G=1"],
       "result": "Reports distinct fixed-track chemical states, 5′/3′ and crossover changes, explicit missing slots and possible rigid-pose symmetry operations before placement. Retains the unchanged parent.",
       "guide": "docs/register-plan.md"
+    },
+    "drawn_register_construction": {
+      "mode": "construction",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve-register-construct", "PLACED.cif", "DRAWING.json", "ORDER.fa", "--axes", "B", "D", "F", "--rod-shift", "0", "--out", "CONSTRUCTION"],
+      "result": "Maps the ordered strands to a placed seven-strand DNA model, preserving the physical site register and recording the requested cyclic assignment in construction.json. Review the identity and ends before refinement.",
+      "guide": "docs/fixed-track-ledger.md#construct-from-standard-inputs"
+    },
+    "drawn_register_restraints": {
+      "mode": "preparation",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve-register-refine", "restraints", "CONSTRUCTION/construction.json", "--phenix-ready-set", "PHENIX/bin/phenix.ready_set", "--out", "FORCES"],
+      "result": "Writes geometry.phil and physical-policy.json for the drawn base pairs and duplex stacks. The native covalent graph is checked separately.",
+      "guide": "docs/centre-recut-diffraction.md#prepare-the-two-physical-models"
+    },
+    "drawn_register_recovery": {
+      "mode": "experimental execution",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve-register-recover", "CONSTRUCTION/construction.json", "--geometry-phil", "FORCES/geometry.phil", "--force-policy", "FORCES/physical-policy.json", "--phenix-python", "PHENIX/bin/phenix.python", "--out", "RECOVERY"],
+      "result": "Rebuilds the local chemistry for the declared centre cut and checks the written coordinates. Only a qualified recovery can enter the paired comparison.",
+      "guide": "docs/centre-recut-diffraction.md#prepare-the-two-physical-models"
+    },
+    "drawn_register_comparison": {
+      "mode": "preparation",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve-register-refine", "prepare", "CONSTRUCTION/construction.json", "RECOVERY/recovery.json", "--observations", "MEASURED.mtz", "--intensities", "IMEAN", "SIGIMEAN", "--free-label", "FreeR_flag", "--test-flag-value", "0", "--phenix-ready-set", "PHENIX/bin/phenix.ready_set", "--out", "PAIRED"],
+      "result": "Binds a connected parent and one recovered cut to the same physical restraint policy and original merged intensities for a matched comparison.",
+      "guide": "docs/centre-recut-diffraction.md#prepare-the-two-physical-models"
+    },
+    "drawn_register_refinement": {
+      "mode": "experimental execution",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve-register-refine", "run", "PAIRED/packet.json", "--phenix", "PHENIX", "--out", "COMPARISON"],
+      "reopen_argv": ["nasolve-register-refine", "inspect", "COMPARISON", "--out", "RECHECK"],
+      "result": "Runs the matched four-cycle comparison. Reopen the returned models, selected reflections and written geometry in a separate readback directory. Both endpoints remain available for inspection.",
+      "guide": "docs/centre-recut-diffraction.md#run-and-review"
     },
     "fixed_track_ledger": {
       "mode": "preparation",
@@ -109,6 +189,22 @@
       "argv": ["nasolve", "premr", "parts", "--target-sequences", "TARGET.txt", "--layout", "LAYOUT.json", "--naprep-handoff", "PREDICTION_FOLDER", "--out", "predicted-parts"],
       "result": "Assigns identical canonical DNA copies by the drawn pairing at fixed physical ends. Accepts a checked NAPrep handoff or --parent-pdb. Tied assignments require --strand-copy. Retains the coordinate parent and its source for verification after relocation.",
       "guide": "docs/pre-mr-models.md#assign-predicted-strand-copies-from-the-drawing"
+    },
+    "pre_mr_bend_body": {
+      "mode": "candidate",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve", "premr", "bend-body", "--parts", "PARTS", "--body", "body_001", "--turn", "35", "--azimuth", "270", "--max-shift", "20", "--out", "BENT_ARM"],
+      "reopen_argv": ["nasolve", "premr", "inspect-bend-body", "--parts", "PARTS", "--bend", "BENT_ARM"],
+      "result": "Bends one drawing arm with its original register and end groups. Inspect the changed backbone distances and replay the proposed coordinates against the source parts before searching.",
+      "guide": "docs/pre-mr-models.md#bend-one-physical-drawing-arm"
+    },
+    "pre_mr_bent_search": {
+      "mode": "preparation",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve", "premr", "prepare", "--parts", "PARTS", "--bent-body", "body_001", "BENT_ARM", "--observed-mtz", "OBSERVED.mtz", "--amplitudes", "F", "SIGF", "--free-label", "FreeR_flag", "--test-flag-value", "0", "--out", "CURVED"],
+      "reopen_argv": ["nasolve", "premr", "verify", "CURVED", "--observed-mtz", "OBSERVED.mtz"],
+      "result": "Substitutes the reviewed arm by its original body ID while retaining other arms. Verify the bend and original work selection before a numbered Phaser search.",
+      "guide": "docs/pre-mr-models.md#bend-one-physical-drawing-arm"
     },
     "pre_mr_paired_core": {
       "mode": "preparation",
@@ -189,6 +285,13 @@
       "result": "Runs Phaser in a fresh numbered directory. Keeps ranked coordinates, maps, scores and any additional printed orientations. An explicit SINGLE solution footer binds its unnumbered model, map and transform to rank 1. Earlier numbered runs can be rechecked in place.",
       "guide": "docs/pre-mr-models.md#keep-alternative-phaser-orientations"
     },
+    "pre_mr_fixed_space_group": {
+      "mode": "opt_in",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve", "premr", "run", "PREPARED_TRIAL", "--fixed-space-group", "--timeout", "300"],
+      "result": "Runs Phaser in the space group of the verified work packet and checks the actual setting on readback. The ordinary run retains its default hand search.",
+      "guide": "docs/pre-mr-models.md#search-only-the-declared-space-group"
+    },
     "pre_mr_ranked_readback": {
       "mode": "inspection",
       "availability": "Birch development branch",
@@ -210,6 +313,21 @@
       "result": "Creates a fresh ordinary AutoMR run for the chosen complete canonical DNA placement. Local model and map checksums, original merged amplitudes, test column, test value and indexed work membership travel into PostMR and AutoRefine. A separate complete assembly is required for independent duplexes.",
       "receipt_schema": "nasolve.pre-mr-handoff/1",
       "guide": "docs/pre-mr-models.md#refine-a-chosen-whole-model-rank"
+    },
+    "pre_mr_rank_refinement_input": {
+      "mode": "preparation",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve-register-refine", "prepare-rank", "CONSTRUCTION/construction.json", "--postmr", "DATASET/AutoMR/run_NNN/PostMR/report.json", "--observations", "ORIGINAL-I.mtz", "--intensities", "IMEAN", "SIGIMEAN", "--free-label", "FreeR_flag", "--test-flag-value", "0", "--processing-mtz", "PROCESSING.mtz", "--phenix-ready-set", "PHENIX/bin/phenix.ready_set", "--out", "PLACED_RANK"],
+      "result": "Checks the admitted PostMR model against the unchanged register. The common processing table ties work amplitudes to signed measured intensities and original flags.",
+      "guide": "docs/centre-recut-diffraction.md#follow-one-accepted-postmr-placement"
+    },
+    "pre_mr_rank_refinement": {
+      "mode": "experimental execution",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve-register-refine", "run", "PLACED_RANK/packet.json", "--phenix", "PHENIX", "--out", "RANK_RUN"],
+      "reopen_argv": ["nasolve-register-refine", "inspect", "RANK_RUN", "--ends-from", "CONSTRUCTION/construction.json", "--out", "RANK_READBACK"],
+      "result": "Refines this one admitted rank. Inspect its written strand graph and terminal contacts in both the original and nearest whole-end crystal images.",
+      "guide": "docs/centre-recut-diffraction.md#follow-one-accepted-postmr-placement"
     },
     "pre_mr_template_library": {
       "mode": "inspection",
@@ -351,6 +469,30 @@
       "result": "Reads the recorded branches and identifies the selected checkpoint.",
       "guide": "README.md#autorefine-and-checkpoints"
     },
+    "prepared_source_review": {
+      "mode": "preparation",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve-prepared-review", "prepare", "PREPARED", "--model", "MODEL.pdb", "--original-observations", "ORIGINAL.mtz", "--observations", "OBSERVATIONS.mtz", "--test-value", "0", "--restraint", "REVIEWED.phil", "--pair-spec", "PAIRS.json", "--source-label", "Manually repaired and reviewed DNA placement"],
+      "reopen_argv": ["nasolve-prepared-review", "inspect", "PREPARED"],
+      "result": "Freezes a reviewed external DNA placement, original test assignments, background restraints and explicit supplemental pair images for local inspection.",
+      "guide": "docs/prepared-source-review.md#freeze-inspect-and-preflight"
+    },
+    "prepared_source_preflight": {
+      "mode": "experimental execution",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve-prepared-review", "preflight", "PREPARED", "--phenix-root", "PHENIX"],
+      "reopen_argv": ["nasolve-prepared-review", "inspect", "PREPARED", "--attempt", "1"],
+      "result": "Checks the native forces and supplemental image terms on the frozen model. Inspect the numbered admission before any coordinate refinement.",
+      "guide": "docs/prepared-source-review.md#freeze-inspect-and-preflight"
+    },
+    "prepared_source_refinement": {
+      "mode": "experimental execution",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve-prepared-review", "refine", "PREPARED", "--preflight", "1", "--attempt", "1", "--phenix-root", "PHENIX", "--timeout", "780"],
+      "reopen_argv": ["nasolve-prepared-review", "inspect", "PREPARED", "--refinement", "1"],
+      "result": "Runs one XYZ macrocycle from an admitted preflight with fixed displacement parameters and occupancies. Reopen the numbered result independently of the preflight.",
+      "guide": "docs/prepared-source-review.md#run-and-reopen-a-coordinate-refinement"
+    },
     "refinement_review": {
       "mode": "opt_in",
       "argv": ["nasolve", "refine-doctor", "RUN"],
@@ -360,7 +502,7 @@
     "checkpoint_inspection": {
       "mode": "inspection",
       "argv": ["nasolve", "show", "RUN", "--checkpoint", "ID"],
-      "result": "Opens the exact model and resolved map in Coot. Listing or viewing a checkpoint preserves the current selection.",
+      "result": "Opens the checkpoint in Coot without changing the selection. For X-ray maps with a known cell, the map and symmetry radii use 70% of the narrowest cell width, capped at 60 Å. The view shows the unit cell and mates with Coot’s usual map colours.",
       "guide": "README.md#inspect-the-prepared-model-in-coot"
     },
     "sticky_end_candidates": {
@@ -368,6 +510,63 @@
       "argv": ["nasolve-topostitch-inspect", "MODEL.pdb", "ENDS.json", "--radius", "20", "--periodic", "--contacts", "--pairings"],
       "result": "Compares declared overhangs and crystal images. Candidates, contacts and alternative pairings are observations for review. Coordinates and topology stay as supplied.",
       "guide": "README.md#inspect-a-sticky-end-or-a-phosphate-across-symmetry"
+    },
+    "paired_end_example": {
+      "mode": "preparation",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve-topostitch-prepare", "example", "--out", "EXAMPLE"],
+      "result": "Writes a small source, canonical template and reviewed choices for the installed arithmetic example. Replace all three together for a real crystal.",
+      "guide": "docs/topostitch-paired-inputs.md#run-the-installed-example"
+    },
+    "paired_end_request": {
+      "mode": "preparation",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve-topostitch-prepare", "request", "--source", "EXAMPLE/source.pdb", "--template", "EXAMPLE/template.pdb", "--review", "EXAMPLE/review.json", "--out", "INPUTS"],
+      "result": "Binds the explicit partner image, physical window, model and template. Keep INPUT as the literal anchor name and replace INPUTS with the directory written by this command.",
+      "guide": "docs/topostitch-paired-inputs.md#run-the-installed-example"
+    },
+    "paired_end_preparation": {
+      "mode": "candidate",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve-topostitch-prepare", "paired", "--request", "INPUTS/request.json", "--anchor", "INPUT=INPUTS", "--out", "PREPARED_END"],
+      "reopen_argv": ["nasolve-topostitch-prepare", "inspect", "PREPARED_END"],
+      "result": "Writes a paired alternative beside the unchanged parent. Inspection rebuilds the candidate from frozen inputs without selecting a model or running refinement.",
+      "guide": "docs/topostitch-paired-inputs.md#run-the-installed-example"
+    },
+    "sticky_end_fit": {
+      "mode": "inspection",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve-topostitch-fit", "MODEL.pdb", "DISCOVERY.json", "--registration", "REGISTRATION.json", "--request", "FIT.json"],
+      "result": "Fits a bounded terminal motion for one explicit pairing and image. The proposal is printed for review and the model is unchanged. Requires the topology-fit extra.",
+      "guide": "docs/topostitch-preview.md#bounded-placement-for-one-chosen-pairing"
+    },
+    "sticky_end_preview": {
+      "mode": "candidate",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve-topostitch-preview", "MODEL.pdb", "DISCOVERY.json", "--registration", "REGISTRATION.json", "--trial", "TRIAL.json", "--out", "PREVIEW"],
+      "result": "Applies one declared tapered motion to a separate candidate and measures the resulting backbone. The trial must specify the reviewed window and limits.",
+      "guide": "docs/topostitch-preview.md#inputs-and-use"
+    },
+    "representative_cut_preview": {
+      "mode": "candidate",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve-topostitch-cut-preview", "MODEL.pdb", "--discovery", "DISCOVERY.json", "--registration", "REGISTRATION.json", "--proposal", "PROPOSAL.json", "--out", "CUT_PREVIEW"],
+      "result": "Freezes a representative crystal-image proposal beside its parent for inspection. Existing checkpoints and covalent chemistry are unchanged.",
+      "guide": "README.md#experimental-topostitch-inspection-and-previews"
+    },
+    "topostitch_preview_viewer": {
+      "mode": "inspection",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve-topostitch-view", "PREVIEW", "--out", "CONNECTION.html"],
+      "result": "Replays a bend or representative cut preview and writes a separate offline HTML view. Supply CUT_PREVIEW to inspect the cut alternative.",
+      "guide": "README.md#experimental-topostitch-inspection-and-previews"
+    },
+    "native_phosphate_preflight": {
+      "mode": "experimental execution",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve-topostitch-fit", "native-phosphate", "--request", "REQUEST.json", "--out", "NEW_JOB", "--phenix", "PHENIX", "--cedar-source", "QUALIFIED_PACKAGE_ROOT", "--preflight-only"],
+      "result": "Checks one registered phosphate request with a compatible Cedar package and Phenix. This explicit preflight stops before coordinate fitting.",
+      "guide": "docs/topostitch-preview.md#refine-one-registered-phosphate-connection-w240"
     },
     "all_phosphate_angles": {
       "mode": "inspection",
