@@ -26,7 +26,7 @@ RETRYABLE = {"TIMED_OUT", "NATIVE_FAILED", "INTERRUPTED", "LAUNCH_REVIEW", "BUIL
 
 def add_arguments(sub):
     p = sub.add_parser("premr", help="search explicit drawing preparations and retain every native rank")
-    p.add_argument("source", type=Path, help="explicit drawing batch manifest, prepared batch, or execution directory")
+    p.add_argument("source", type=Path, help="drawing or physical layout manifest, prepared batch, or execution directory")
     p.add_argument("--out", type=Path, help="new execution directory for the manifest or prepared batch")
     p.add_argument("--coot", type=Path, help="Coot executable for a new drawing batch preparation")
     p.add_argument("--build-whole-on-fallback", action="store_true",
@@ -39,7 +39,7 @@ def add_arguments(sub):
     p.add_argument("--retry", action="append", nargs=2, metavar=("ID","ROLE"),
                    help="retry only this failed or stopped attempt in a fresh numbered directory")
     p.add_argument("--timeout", type=float, default=600, metavar="SECONDS", help="positive time limit per new native run")
-    p.add_argument("--max-new-searches", type=int, help="limit new searches this invocation; 0 only reopens saved evidence")
+    p.add_argument("--max-new-searches", type=int, help="limit new searches. At 0 a new manifest still prepares Coot parts")
     p.add_argument("--phenix-root", type=Path, default=argparse.SUPPRESS, help="explicit Phenix installation")
     from .premr_private_donors import add_options
     add_options(p)

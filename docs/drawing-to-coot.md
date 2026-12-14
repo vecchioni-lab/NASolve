@@ -28,6 +28,23 @@ compares the verified arms and physical oligos. An eligible row supplies the
 representative size, the three centre occurrences and commands to prepare a
 separate working-data search once experimental ASU content supports that choice.
 
+### Start from a transcribed design
+
+For a seven-strand design such as megasym, the physical layout already
+numbers each ordered oligo from its own 5′ end. Give the campaign the
+[layout and centre in a batch row](pre-mr-models.md#prepare-drawing-based-searches-for-several-crystals).
+For the slide 30 design the axes are B, F and G, with D at the centre.
+Preparing a manifest with `--max-new-searches 0` still builds Coot duplexes
+and selects the original working reflections. It launches no Phaser search.
+Use `--build-whole-on-fallback` to request a connected alternative, or
+declare an already reviewed assembly with `--whole-sibling ID DIRECTORY`
+at setup. The whole model must match the ordered parts.
+
+Preserve the end lengths from the design. Megasym has one-, two- and
+three-base overhangs. The two-base contact check can only answer for a
+supported interface. A successful construction leaves the other tip
+geometries for separate inspection.
+
 ## Revisit a held crystal when a neighbour becomes available
 
 A completed drawing pass checks for a reviewed model in the local donor library.

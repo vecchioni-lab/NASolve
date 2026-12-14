@@ -25,9 +25,13 @@ def freeze_builder(source, case, request, timeout):
     proof = select_parts(parts, None)[2]
     if proof != setup["parts_source"]:
         raise ValueError("The candidate Coot parts differ from the prepared search.")
-    return {"build_on_fallback": {"parts_manifest_sha256": proof["manifest_sha256"], "axes": request["axes"],
-            "starts": parse_starts(request.get("strand_starts", [])), "regularize": True,
-            "timeout_seconds": min(300.0, timeout)}}
+    recipe = {"parts_manifest_sha256": proof["manifest_sha256"], "axes": request["axes"],
+              "starts": parse_starts(request.get("strand_starts", [])), "regularize": True,
+              "timeout_seconds": min(300.0, timeout)}
+    if "layout" in request:
+        # Physical ordinals already start at the declared 5′ end, even for identical repeats.
+        recipe.update(centre=request["centre"], starts={request["centre"]: 1})
+    return {"build_on_fallback": recipe}
 
 
 def verify_builder_source(case, receipt):
@@ -112,7 +116,7 @@ def run_builder(case, receipt, record, phenix_root, save, retry_timeout=None):
     record["status"] = "BUILDING"
     save()
     try:
-        build_whole(output, parts=parts, axes=recipe["axes"], starts=recipe["starts"],
+        build_whole(output, parts=parts, axes=recipe["axes"], starts=recipe["starts"], centre=recipe.get("centre"),
                     regularize=True, phenix_root=phenix_root, timeout=timeout)
     except (ImportError, KeyError, OSError, RuntimeError, ValueError) as exc:
         if not output.exists():

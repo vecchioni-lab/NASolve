@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- Accept a checked seven-strand physical duplex layout and its centre
+  alongside NAPrep rows in PreMR batches. Retain the physical strand
+  order through campaign preparation, whole-model fallback and rank review.
+
 - Distinguish a tentative duplex placement from assembled strands in
   the drawing guide. Add a two-window bend example, recut and density
   controls, and the matched 8N end check. Keep the native handoff rules.

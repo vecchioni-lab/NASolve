@@ -28,6 +28,22 @@ canonical B-DNA duplex separately. PreMR then writes the original working
 amplitudes to the search packet, with every original test reflection withheld,
 and verifies the packet against the declared observations.
 
+A batch can also include a transcribed design whose exact strand order is
+already known. In that row replace `"drawing": "design-A/pairs.json"` with
+`"layout": "design-A/layout.json", "centre": "D"` and use the axes in the
+layout, for example `["B", "F", "G"]`. Keep the other required fields.
+The physical `nasolve.duplex-layout/1` must match the target file byte for
+byte by its recorded hash. Its seven strands already run from each real 5′
+end. The centre must be the one non-axis strand on all three arms.
+Omit `strand_starts` and `accepted_issues` for this input. Use the drawing
+route for a NAPrep register that still requires a start or issue decision.
+
+The physical row records `input_sha256.layout` in place of
+`input_sha256.drawing`. The campaign reopens the same ordered layout when
+building a whole molecule or inspecting a written rank. This checks the
+assignment of bases and connections. An unusual tip length still needs its
+own interface measurements.
+
 Each prepared row in `batch.json` also records `design_repeat`. For a triangle
 with one drawn centre, NASolve reopens the checked Coot parts and follows their
 ordered bases, pair assignments, duplex sides and slots through all three arms.

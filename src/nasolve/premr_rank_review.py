@@ -8,6 +8,7 @@ from .campaign_records import path_in, read_record, write_record
 from .fixed_track_junctions import inspect_register_junctions
 from .model_assessment import file_sha256
 from .pre_mr import verify_search
+from .pre_mr_batch import physical_centre
 from .register_doctor import assess
 
 
@@ -55,11 +56,18 @@ def _file(root, ref):
 
 def _doctor(stage, primary, setup, model, role):
     sources = setup["sources"]
-    layout = json.loads(_file(primary, sources["layout.json"]).read_bytes())
-    drawing = _file(primary, sources["drawing.json"])
+    layout_path = _file(primary, sources["layout.json"])
+    layout = json.loads(layout_path.read_bytes())
     target = _file(primary, setup["target"])
-    starts = layout["drawing"]["starts"]
-    kwargs = {"axes": layout["axes"], "target_starts": starts, "accepted": layout["drawing"]["accepted_issues"]}
+    if layout.get("schema") == "nasolve.duplex-layout/1":
+        drawing = layout_path
+        centre = physical_centre(target, layout_path, axes=layout["axes"])
+        starts = {centre: 1}
+        kwargs = {"axes": layout["axes"], "centre": centre, "target_starts": starts}
+    else:
+        drawing = _file(primary, sources["drawing.json"])
+        starts = layout["drawing"]["starts"]
+        kwargs = {"axes": layout["axes"], "target_starts": starts, "accepted": layout["drawing"]["accepted_issues"]}
     if role == "whole":
         kwargs["source_starts"] = starts
     folder = stage / "strand-review"

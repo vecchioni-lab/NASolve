@@ -10,7 +10,7 @@ from .automr_input import read_sequence_file
 from .campaign_records import path_in
 from .model_assessment import file_sha256
 from .pre_mr import prepare_search, verify_search
-from .pre_mr_batch import _request
+from .pre_mr_batch import _request, physical_centre
 from .pre_mr_handoff import _whole_model
 from .pre_mr_placements import _parameters, _run_folder, read_numbered_search
 
@@ -52,11 +52,18 @@ def copy_packet(source, dest):
 def check_base(case, spec, prepared, setup):
     key = spec["id"]
     observed = setup["work_selection"]
+    source = "layout" if "layout" in spec else "drawing"
+    if source == "layout":
+        centre = physical_centre(path_in(case, setup["target"]["relative_path"]),
+                                 path_in(case, setup["sources"]["layout.json"]["relative_path"]),
+                                 axes=spec["axes"])
+        if centre != spec["centre"] or prepared.get("design_repeat", {}).get("centre") != centre:
+            raise ValueError(f"The physical centre of {key} differs from its prepared layout.")
     expected = {
-        "drawing": setup["parts_source"]["drawing_sha256"], "target": setup["target"]["sha256"],
+        source: setup["parts_source"].get(source + "_sha256"), "target": setup["target"]["sha256"],
         "observations": observed["source_sha256"],
     }
-    if (prepared["packet"] != f"datasets/{key}/search"
+    if (not expected[source] or prepared["packet"] != f"datasets/{key}/search"
             or prepared["setup_sha256"] != file_sha256(case / "setup.json")
             or prepared.get("input_sha256") != expected
             or (prepared["work"], prepared["withheld"], prepared["bodies"]) !=
