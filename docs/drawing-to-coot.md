@@ -316,6 +316,7 @@ examples](current-behavior.json) list their arguments and input guides.
 | Can I restore the cut and test it? | [`nasolve-register-refine`](centre-recut-diffraction.md) for forces, [`nasolve-register-recover`](centre-recut-recovery.md) for local chemistry, then the refinement comparison | Check both written models, the executed links and the matched original observations. Changed arms or bases need separate reconstruction. |
 | I already have a repaired model and restraints. | [`nasolve-prepared-review`](prepared-source-review.md) | Freeze an explicit model, check the native intake and retain a bounded result for review. |
 | Which end faces my selected mate? | [`nasolve-topostitch-inspect`](topostitch-periodic.md) | Inspect declared ends and whole symmetry images. Preserve the option of an open interface. |
+| Would turning a base fix that contact? | [`nasolve-topostitch-chi`](sticky-end-chi.md) | Check polarity, both χ angles and sugar density on that mate. Use `--probe` to measure a half-turn without writing it. |
 | How would a selected end move? | [`nasolve-topostitch-prepare`](topostitch-paired-inputs.md), [`nasolve-topostitch-fit` and `nasolve-topostitch-preview`](topostitch-preview.md) | Prepare a paired window or test an explicit bounded motion. Check the anchors before any chemical or density interpretation. |
 | What did a proposed cut or motion do? | [`nasolve-topostitch-cut-preview` and `nasolve-topostitch-view`](topostitch.md) | Inspect the chosen changes offline. Keep the parent until a written candidate passes the relevant checks. |
 
@@ -341,6 +342,23 @@ five distances fell within 2.0–3.6 Å, up from four. No two-base interface
 passed in full. At A1/F2 the wrong thymine edge still faces adenine.
 The predicted closest hydrogen separation there fell to 0.64 Å. Inspect
 the base orientation before increasing any distance force.
+
+For A1 thymine and F2 adenine, check the same mate seen in Coot.
+Use the reviewed parent coordinates and **their own** refinement maps.
+
+```sh
+nasolve-topostitch-chi coordinates.cif --mtz refined_001.mtz \
+  --edge A:1,2 F:2,1 'y+1,-x+y,z+1/6' --probe F:2 \
+  --main 2FOFCWT_no_fill PH2FOFCWT_no_fill \
+  --difference FOFCWT PHFOFCWT --out chi-004
+```
+
+Both χ angles are already anti, about +173° and +151°. Turning F2
+by 180° brings A1 O4 within 1.08 Å of F2 N1. A positive difference
+feature beside the F2 sugar suggests inspecting the sugar orientation
+and base placement together. This is a [read-only comparison](sticky-end-chi.md).
+The [local reconstruction experiment](topostitch.md#rebuild-an-oblique-sticky-end-with-both-bases-anti-queued)
+remains open.
 
 The restored G18 O5′–P–OP2 angle stayed near 98.6°, about 3.1 standard
 deviations below the refinement dictionary target and 7.8 below the

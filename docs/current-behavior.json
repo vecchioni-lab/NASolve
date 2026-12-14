@@ -58,6 +58,7 @@
       "nasolve-register-seed",
       "nasolve-prepared-review",
       "nasolve-topostitch-inspect",
+      "nasolve-topostitch-chi",
       "nasolve-topostitch-preview",
       "nasolve-topostitch-prepare",
       "nasolve-topostitch-fit",
@@ -504,6 +505,12 @@
       "argv": ["nasolve", "show", "RUN", "--checkpoint", "ID"],
       "result": "Opens the checkpoint in Coot without changing the selection. For X-ray maps with a known cell, the map and symmetry radii use 70% of the narrowest cell width, capped at 60 Å. The view shows the unit cell and mates with Coot’s usual map colours.",
       "guide": "README.md#inspect-the-prepared-model-in-coot"
+    },
+    "sticky_end_chi_comparison": {
+      "mode": "inspection",
+      "argv": ["nasolve-topostitch-chi", "MODEL.cif", "--edge", "A:1,2", "B:2,1", "x+1,y,z", "--probe", "B:2", "--mtz", "MAPS.mtz", "--main", "2FOFCWT_no_fill", "PH2FOFCWT_no_fill", "--difference", "FOFCWT", "PHFOFCWT", "--out", "CHI_REVIEW"],
+      "result": "Inspect the glycosidic angles, base edges, sugar density and a deliberate half-turn under a single crystal image. An explicit probe writes no model. Parallel tracks are excluded from turns.",
+      "guide": "docs/sticky-end-chi.md#one-explicit-edge"
     },
     "sticky_end_candidates": {
       "mode": "inspection",

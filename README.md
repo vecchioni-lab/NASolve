@@ -1531,7 +1531,9 @@ scientific adoption remain separate.
 
 For a declared pair of ends use `nasolve-topostitch-inspect` to measure
 crystal contacts and `nasolve-topostitch-prepare` to [build an explicit
-alternative](docs/topostitch-paired-inputs.md). The [bounded fit and
+alternative](docs/topostitch-paired-inputs.md). Check the [base edge,
+glycosidic torsion and sugar density](docs/sticky-end-chi.md) on the
+same mate with `nasolve-topostitch-chi`. The [bounded fit and
 preview](docs/topostitch-preview.md) tools propose terminal motion.
 Keep explicit cuts and whole-assembly exports for review. The opt-in
 `native-phosphate` route checks a local candidate with Cedar.

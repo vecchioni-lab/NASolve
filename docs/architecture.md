@@ -5548,7 +5548,11 @@ inferred, and no connection, chemistry, movement or checkpoint is authorized.
 TopoStitch exposes separate commands alongside the campaign and PostMR
 workflow. `nasolve-topostitch-prepare` [binds a reviewed paired
 window](topostitch-paired-inputs.md), constructs a candidate and reopens
-the result. `nasolve-topostitch-inspect` composes verified coordinate/periodic
+the result. [`nasolve-topostitch-chi`](sticky-end-chi.md) reads a declared
+mate or a model-bound contact assessment. It tests the base edge with
+parent maps and can retain a separate single-pair coordinate hypothesis
+for inspection. No checkpoint follows from a preview.
+`nasolve-topostitch-inspect` composes verified coordinate/periodic
 observations, NARestraints contacts, factorized pairing alternatives, existing
 Pine registration mapping and declared-topology end/window proposals. It writes
 no files. `nasolve-topostitch-preview` applies one explicit terminal transform

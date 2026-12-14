@@ -1376,6 +1376,10 @@ guided construction/work-signal control, not this MR-driven inference proof.
 
 #### Rebuild an oblique sticky end with both bases anti (queued)
 
+[Measure χ and sugar density](sticky-end-chi.md) with an explicit
+crystal mate. Use the probe option for a comparison without moving atoms
+in the parent or writing a new coordinate model.
+
 The [899-8N end check](drawing-to-coot.md#check-the-ends-before-deposition)
 exposes an important failure mode for S04–S06. The A1 thymine and
 symmetry-related F2 adenine both have anti glycosidic torsions.
@@ -1403,6 +1407,8 @@ candidate to test on antiparallel DNA.
    parent should stay fixed and an unsupported or ambiguous interface.
    Confirm that parallel substrates and unrecognised ends are left for
    review. No automatic movement is enabled by this plan.
+
+#### Move the bend window along the arm (queued)
 
 **Moving bend-window plan (7 December):** compare bounded local windows along a
 paired helix, with alternative centres, widths, directions and curvature

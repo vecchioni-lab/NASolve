@@ -24,6 +24,11 @@ repository history.
   alongside NAPrep rows in PreMR batches. Retain the physical strand
   order through campaign preparation, whole-model fallback and rank review.
 
+- Add [sticky-end χ review](docs/sticky-end-chi.md) for assigned
+  crystal mates. Compare syn-to-anti base turns against the original
+  sugar, contacts and maps. Parallel pairs remain unchanged and every
+  coordinate preview stays separate for inspection.
+
 - Distinguish a tentative duplex placement from assembled strands in
   the drawing guide. Add a two-window bend example, recut and density
   controls, and the matched 8N end check. Keep the native handoff rules.
