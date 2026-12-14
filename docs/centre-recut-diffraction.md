@@ -14,9 +14,15 @@ nasolve-register-refine inspect rank-run --ends-from constructed/construction.js
 
 For an imported work-only PreMR rank the receiver replays the original flagged amplitude selection. When amplitudes and intensities were exported separately, supply the processing MTZ containing both products. It must reproduce the registered F/SIGF, proposed I/SIGI and each original integer flag on identical signed indices. A direct AutoMR dataset containing the original I/SIGI and flags can supply the evidence itself. The latter route records its historical search exposure as unknown.
 
-The packet retains the ordinary PostMR base and stack relationships, when available, beside the independently compiled drawing relationships. It takes stacking sites from consecutive residues on a single duplex. A covalent crossover between duplexes contributes its normal backbone restraints. This distinction matters when the PostMR full-model stack list spans every consecutive residue. Both the zero-cycle native intake and the four-cycle writer must reproduce the exact directed graph, all drawn forces and the observation selection. `readback/rank.json` and `readback/rank-geometry.json` give the physical outcome and ordinary native R values for this one placement.
+The packet retains the ordinary PostMR base and stack relationships, when available, beside the independently compiled drawing relationships. It takes stacking sites from consecutive residues on a single duplex. A covalent crossover between duplexes contributes its normal backbone restraints. This distinction matters when the PostMR full-model stack list spans every consecutive residue.
 
-The optional `--ends-from` reads the same drawing register and the two written coordinate models. It identifies terminal two-base 5′ overhangs with two inward pairs and records every sequence-compatible antiparallel partner. For each pair it minimizes the RMS of all canonical hydrogen-bond heavy-atom distances under one shared external crystal image. The result gives each contact distance, the nearest proper operator with unit-cell translation and the range across both bases. It measures the writer in its nearest image and in the original image. Tied images, alternative partners and unsupported terminal layouts are explicit in `terminal-interfaces.json`. Distances provide geometric evidence for a physical interface. This check uses the stored coordinates alone.
+Check the exact directed graph, drawing forces, submitted intensity
+columns and original Free assignments at native intake and on return.
+Phenix can filter observations. The G19 experiment submitted 2,364 and
+used 2,197 working and 135 test reflections. Read `rank-run/readback/rank.json`
+and `rank-run/readback/rank-geometry.json` for this single placement.
+
+The optional `--ends-from` reads the same drawing register and the two written coordinate models. It identifies terminal two-base 5′ overhangs with two inward pairs and records every sequence-compatible antiparallel partner. For each pair it minimizes the RMS of all canonical hydrogen-bond heavy-atom distances under one shared external crystal image. The result gives each contact distance, the nearest proper operator with unit-cell translation and the range across both bases. It measures the writer in its nearest image and in the original image. Tied images, alternative partners and unsupported terminal layouts are recorded by the separate `inspect` command in `reopened-rank/terminal-interfaces.json`. Distances provide geometric evidence for a physical interface. This check uses the stored coordinates alone.
 
 ```mermaid
 flowchart LR
@@ -53,9 +59,12 @@ The physical address system depends on the construction source.
   Keep the original order file with the construction. Missing or different
   contents stop the comparison.
 
-Declare any `--omit-pair CHAIN:POS PARTNER:POS` consistently at all
-three steps. By default every drawn pair is retained. The controlled
-899 experiment alone used `--omit-pair B:17 C:7 --omit-pair F:17 A:7`.
+Keep every drawn pair unless the comparison calls for an explicit omission.
+If needed, pass the same `--omit-pair CHAIN:POS PARTNER:POS` arguments to
+`nasolve-register-refine restraints`, `nasolve-register-recover` and
+`nasolve-register-refine prepare`. Only the controlled 899 comparison used
+`--omit-pair B:17 C:7 --omit-pair F:17 A:7`. The separate `prepare-rank`
+command takes the full drawing.
 The physical-layout check extends restraint preparation to existing
 v1 packets with verified inputs. Changed bases or exchanged arms still
 need a separate experimental comparison.
@@ -67,7 +76,7 @@ nasolve-register-refine run paired/packet.json --phenix /path/to/phenix_env.sh -
 nasolve-register-refine inspect comparison --out independent-readback
 ```
 
-Each command takes a fresh output directory. The prepared packet carries the two start models, working PHIL, original unmodified measured MTZ and role-specific inventories. Both native dry runs must match the ordered atoms, phosphates, sugar hands, directed joins, force selections, grouped ADP selections and one TLS group. Each subsequent job runs four Phenix macrocycles with a maximum of 25 iterations, a fixed relative reciprocal XYZ coefficient of 1, residue-group ADPs, TLS and ordinary bulk-solvent and anisotropic scaling. The local real-space task remains enabled in the matched recipe. Simulated annealing is off. The native X-ray target performs its usual French–Wilson conversion and outlier filtering.
+Each command takes a fresh output directory. The prepared packet carries the two start models, working PHIL, original unmodified measured MTZ and role-specific inventories. Both native dry runs must match the ordered atoms, phosphates, sugar hands, directed joins, force selections, grouped ADP selections and one TLS group. Each subsequent job runs four Phenix macrocycles with a maximum of 25 iterations, a fixed relative reciprocal XYZ coefficient of 1, residue-group ADPs, TLS and ordinary bulk-solvent and anisotropic scaling. The recipe enables local real-space refinement. Earlier DNA logs showed no active local coordinate step. Check the native log before attributing motion to this setting. Simulated annealing is off. The native X-ray target performs its usual French–Wilson conversion and outlier filtering.
 
 Both terminal writers are frozen before the comparison sums R. `readback/comparison.json` gives the initial, scaled and cycle-stage statistics, the printed and independently replayed final R pair, the actual selected original reflections and the common subset. Residue identities, all directed bonds and their adjacent angles and torsions, the explicit planes, sugar and phosphate stereochemistry, close contacts, and printed covalent deviations are in the two geometry files. Each `native/` directory has the ordinary final coordinate and map writers for Coot.
 

@@ -4,18 +4,16 @@ Updated **14 December 2026**. The [audited roadmap](topostitch-roadmap.md)
 is the decision queue. Linden coordinates the Willow/Pine work. Rowan
 checks the native receiver and Hazel checks written chemistry independently.
 
-**Active scope.** Consolidate the drawing, search, reconstruction and
-review commands on `willow`. First preserve the evidence and update the
-figure from W555–557. Then trace each constructor to its supported reader
-and a verified example or explicit stop. Check installed CLI and relocated
-inputs, local Coot viewing and the linked report before local integration.
-The previous full run covered `5f3701fac06826e616073efd0d6a766146cd6f41`
-(16,109 tests, 333 subtests, 18 skipped). Last locally recorded upstream
-`willow` is `734d683f320b6dc797737f00bc16f25aa2d8dcbf`. No main release or
-publication is implied. Current review source `41ef0df` includes the figure
-audit and Coot defaults. Next check the handoffs and both generated views.
-Keep the working records under `NASolve:branch-artifacts/willow/2026-12-14-campaign-decisions-001/`.
-No scientific process depends on connectivity.
+**Current checkpoint.** [W558–559](topostitch-roadmap.md) follow a
+physical layout into campaign preparation and check the orientation of
+a sticky-end pair against its own maps. The [command guide](drawing-to-coot.md#find-the-next-command)
+gives each tool’s input, next reader and scientific stopping point. Installed
+source `0fcded27` reopened relocated Megasym packets, seven saved
+backbone checks and the three 899 end models. The last full suite before
+this integration covered `5f3701fac06826e616073efd0d6a766146cd6f41`
+(16,109 tests, 333 subtests, 18 skipped). Check the current validation
+record under `NASolve:branch-artifacts/willow/2026-12-14-campaign-decisions-001/`
+before integrating. All records stay local.
 
 <a id="read-this-first-current-development-edge"></a>
 <a id="current-development-edge"></a>
@@ -24,10 +22,12 @@ No scientific process depends on connectivity.
 * **899-8N.** Retain donor-informed G10 inspection model 004, Rwork/Rfree
   .2063/.2531 with 85 previously seen original test rows. Simon inspected
   it in Coot. The [matched end trial](drawing-to-coot.md#check-the-ends-before-deposition)
-  improved planes, yet all three edges remain incomplete. Check the
-  A1/F2 base orientation and restored G18 angle before another intervention.
-  The trial stays separate. Final approval, deposition packaging and
-  external validation are pending.
+  left all three edges incomplete. A1 and F2 are already anti. A
+  [half-turn probe](sticky-end-chi.md) raises mean density while bringing
+  O4 and N1 to 1.08 Å. Keep this as a control for the
+  [sugar and base reconstruction](topostitch.md#rebuild-an-oblique-sticky-end-with-both-bases-anti-queued).
+  Check G18 under both angle references. Approval, deposition packaging
+  and external validation are pending.
 * **Drawing-only.** Keep the [three bent duplexes](drawing-to-coot.md#keep-a-tentative-placement-for-reconstruction)
   as a tentative placement. The fixed-site test requires new junctions.
   The independent whole-body 8N pose stopped at the MR decision. The
@@ -45,10 +45,10 @@ No scientific process depends on connectivity.
 
 ## Next bounded work and automation
 
-1. Verify a usable result and a meaningful stop in the installed workflow.
-   The [strand assessment](register-doctor.md) can distinguish an ordinary
-   centre cut from a reroute. The 332 saved recut illustrates an absent
-   native link despite seven correct lengths. Keep the public
+1. The standalone [written-bond check](register-doctor.md#check-what-refinement-actually-bonded)
+   confirmed all 119 intended G19 links. The 332 saved recut lacked one
+   native link despite seven correct lengths. Use the reported status
+   after a successful inspection. Keep the public
    [walkthrough gate](campaign-model-roadmap.md#report-style-cli-walkthroughs-queued)
    open until a deposited case replays from documented inputs.
 2. Keep two B08 questions distinct. The [fixed-site cyclic reassignment](campaign-model-roadmap.md#rotate-the-strand-assignment-on-fixed-sites-b08-queued)

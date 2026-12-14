@@ -439,6 +439,13 @@
       "result": "Writes a fresh internal component. A mutation card can place it at a canonical deoxy site with an explicit signed phosphorus hand and two named same-image strand links. Inspection verifies the chemical sources, both link selections and every modeled polymer residue’s heavy-atom identity.",
       "validation": "Released NARestraints 1.1.4 carried D:4 sulfur alone through checked preparation and one Phenix cycle on host DNA data. Five ordinary Phenix cycles on the same host data retained D:4 sulfur alongside four RNA modifications. The UY1 pairing used the NARestraints 1.1.5 candidate from upstream PR 8."
     },
+    "refined_checkpoint_links": {
+      "mode": "inspection",
+      "availability": "Willow development branch",
+      "argv": ["nasolve", "cif-doctor", "assess", "--run", "AUTO_RUN", "--checkpoint", "CHILD", "--refined-links", "--json"],
+      "guide": "docs/cif-doctor-completion-queue.md#pipeline-position",
+      "result": "Compare supplied inter-residue bonds before and after refinement of a checked registry checkpoint. Use drawn_bond_verification for the separate DNA rank and its native bond table."
+    },
     "native_link_restraints": {
       "mode": "inspection",
       "availability": "source checkout after v0.2.0",

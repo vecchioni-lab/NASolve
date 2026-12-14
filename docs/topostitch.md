@@ -19,11 +19,11 @@ and decides whether a proposed repair is acceptable.
 
 | Pipeline stage | Retained evidence | What to verify next |
 | --- | --- | --- |
-| S01–S02 · Identify ends | Inspect declared ends, terminal atoms and [map values at occupied phosphates](nick-catcher.md). | Establish the physical ends independently of the display seam and the map threshold. |
+| S01–S02 · Identify ends | Inspect [assigned base edges and sugar density](sticky-end-chi.md), terminal atoms and [map values at occupied phosphates](nick-catcher.md). | Establish the physical ends independently of the display seam and the map threshold. |
 | S03 · Match ends | W491 compared complete pairings and reciprocal images in four cases. A separate control retained a self-image partner. | Account for every required end. Check how many labels refer to the same physical site. |
 | S04 · Move a duplex | [W555](drawing-to-coot.md#keep-a-tentative-placement-for-reconstruction) placed three curved arms. The original joins stayed open. | Retain the tentative placement. Measure how many paired sites survive a new strand path and check every new boundary. |
 | S05 · Recover chemistry | The [889 sugar adjustment](topostitch-periodic.md#w502--receive-one-joint-sugar-and-attachment-repair-under-original-bounds) left residual strain. The 899 F21 correction survived matched refinement. | Check the written attachments, phosphate order, strain and competing contacts against the original limits. |
-| S06 · Compare diffraction | [W546–554](topostitch-periodic.md#899-8n-donor-transfer-and-matched-refinements) separated shape, scattering and scale effects. [W557](drawing-to-coot.md#check-the-ends-before-deposition) improved base planes but left a donor–donor contact. | Compare density, intended atom pairs and matched refinement, keeping the original Free assignments. |
+| S06 · Compare diffraction | [W546–554](topostitch-periodic.md#899-8n-donor-transfer-and-matched-refinements) separated shape, scattering and scale effects. [W557](drawing-to-coot.md#check-the-ends-before-deposition) improved base planes but left a donor–donor contact. [W559](drawing-to-coot.md#check-the-ends-before-deposition) tested a half-turn at that edge. | Compare density, intended atom pairs and matched refinement, keeping the original Free assignments. |
 | S07/P05 · Review | [W543](prepared-source-review.md#run-and-reopen-a-coordinate-refinement) returned a written REVIEW child from a separate prepared source. Saved cut preferences can be reopened. | Demonstrate an ordinary checkpoint through editing, recovery and refinement. Adoption needs a separate decision. |
 
 The repair library includes 889, 899, 2T7→7R96 and 2T3→7SPL. Keep 9Y3B's
@@ -42,6 +42,10 @@ still left end gaps. The [earlier donor search](topostitch-periodic.md#w539--com
 had saturated scaling in its refinement controls, and the [predicted shape](topostitch-periodic.md#w540--place-the-archived-af-derived-shape-on-current-working-data)
 had severe crystal overlaps. Check all six joins even after a strong
 [three-arm placement](drawing-to-coot.md#keep-a-tentative-placement-for-reconstruction).
+[W558](drawing-to-coot.md#start-from-a-transcribed-design) carried an explicit
+layout into campaign preparation. [W559](sticky-end-chi.md) illustrates why
+both the hydrogen-bond edge and the neighbouring sugar need inspection.
+The F2 probe raised the sampled density and produced a severe overlap.
 The planned [cyclic topology check](campaign-model-roadmap.md#rotate-the-strand-assignment-on-fixed-sites-b08-queued)
 holds the placed sites fixed while testing the full strand path.
 

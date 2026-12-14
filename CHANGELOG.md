@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- Distinguish [checkpoint link review](docs/cif-doctor-completion-queue.md#pipeline-position)
+  from the [written DNA backbone check](docs/drawing-to-coot.md#carry-a-complete-rank-into-refinement).
+  Record where the matched centre-cut comparison applies pair omissions and
+  how to reopen the terminal measurements.
+
 - Explain whether the signed working rows match when a previous PreMR
   packet lacks the original Free R selection. Keep such runs in review.
 

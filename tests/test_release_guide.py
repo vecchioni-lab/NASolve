@@ -126,6 +126,19 @@ def test_documented_sulfur_link_inspection(tmp_path, capsys):
     assert len(site["angles_deg"]) == 6
 
 
+def test_native_link_reviews_have_distinct_receivers():
+    workflows = GUIDE["workflows"]
+    checkpoint = workflows["refined_checkpoint_links"]
+    assert checkpoint["argv"][:3] == ["nasolve", "cif-doctor", "assess"]
+    assert {"--run", "--checkpoint", "--refined-links"} <= set(checkpoint["argv"])
+    parsed = build_parser().parse_args(checkpoint["argv"][1:])
+    assert parsed.run and parsed.checkpoint and parsed.refined_links
+    standalone = workflows["drawn_bond_verification"]["argv"]
+    assert standalone[:2] == ["nasolve-register-doctor", "verify-bonds"]
+    assert "--run" not in standalone
+    assert any(path.endswith(".geo") for path in standalone)
+
+
 def test_drawing_walkthrough_accounts_for_each_installed_tool():
     guide = (ROOT / GUIDE["workflows"]["drawing_campaign_to_coot"]["guide"]).read_text(encoding="utf-8")
     section = guide.split("## Find the next command\n", 1)[-1].split("\n## ", 1)[0]

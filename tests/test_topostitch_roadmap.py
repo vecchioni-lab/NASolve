@@ -15,6 +15,19 @@ audit=importlib.util.module_from_spec(spec);spec.loader.exec_module(audit)
 def ledger():return json.loads((ROOT/'docs/topostitch-roadmap.json').read_text())
 
 
+def test_end_reconstruction_keeps_the_observed_control_and_automation_separate():
+    roadmap = ledger()
+    plan = roadmap["sticky_end_router_plan"]["oblique_anti_pair"]
+    assert plan["status"] == "QUEUED_NOT_IMPLEMENTED"
+    assert plan["enabled_by_default"] is False
+    assert plan["jobs"] and set(plan["jobs"]) <= {r["id"] for r in roadmap["milestones"]}
+    assert plan["reference"].split("#")[1] == "rebuild-an-oblique-sticky-end-with-both-bases-anti-queued"
+    assert {"parent", "planes_and_distances", "half_turn"} <= set(plan["controls"])
+    for key in plan["evidence"]:
+        assert roadmap["evidence"][key]["limitation"]
+    assert {"repair", "retain_parent", "abstain"} == set(plan["qualification_cases"])
+
+
 def test_human_view_leads_with_number_and_links_exact_provenance():
     value=ledger();audit.validate(value);rendered=audit.render(value)
     assert f"Current update: W{value['human_updates']['current']}" in rendered

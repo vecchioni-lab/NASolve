@@ -488,6 +488,9 @@ The [layout source](build_willow_pine_timeline.py) supplies the examples and
 review questions. Change those examples and the [caption](../topostitch.md#current-demonstrations-and-remaining-qualification)
 together if the evidence changes. The totals cover **all** roadmap jobs.
 The six Willow steps and the parallel Pine example illustrate a subset.
+The density example follows a hypothetical turn of F2 at the measured
+A1/F2 interface. Its 1.08 Å overlap is the reason to keep that probe
+separate from the inspected coordinates.
 
 From the repository root, regenerate both the roadmap and SVG after a
 reviewed ledger edit. The second command checks both without writing.

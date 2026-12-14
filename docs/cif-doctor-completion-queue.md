@@ -2119,12 +2119,17 @@ pairing-role questions distinct from dictionary representation. No third cohort.
 The later C666 local DU control completed five cycles with just A8/A9/A10
 mobile. One host-median B initialization cleared four ring-bond findings while
 retaining the unchanged numerical dictionary, three sugar hands and both links.
-In ordinary PostMR, only newly built replacement-base atoms receive
-the host residue's median B. Shared scaffold B values stay fixed. The
-local panel and the separate B40 register comparison use different
-preparations. The checked-run command `cif-doctor assess --run …
---refined-links` needs the ordinary registry. For a standalone refinement
-use the [native writer and its bond table](drawing-to-coot.md#carry-a-complete-rank-into-refinement).
+Ordinary PostMR uses the host residue’s median B as the initial value for
+eligible new replacement-base atoms. It copies shared scaffold B values
+exactly at construction. The local DU panel had 38 links and a three-residue
+moving window. It is separate from the B40 register comparison.
+
+Use `nasolve cif-doctor assess --run AUTO_RUN --checkpoint CHILD --refined-links`
+for a checked refinement checkpoint in the ordinary registry. For the separate
+seven-strand DNA rank, compare the [writer and its native bond table](drawing-to-coot.md#carry-a-complete-rank-into-refinement)
+with the intended strand order. That check counts the actual backbone
+links. It cannot qualify a modified component dictionary.
+
 Fourteen of the fixed twenty plus DU completed
 five local cycles; six use a wider diagnostic placement and retain ordinary
 refusals. Active restraints and source hand survive, but UFT's ring target and

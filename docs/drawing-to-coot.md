@@ -248,7 +248,10 @@ Read `strand-review/doctor.json`. The unchanged G19 result returned
 requires a different register, follow the [recut decision](register-doctor.md)
 before continuing. Use the exact matching successful PostMR output.
 The receiver checks the amplitudes, intensities and integer flags against
-their common processing source. ReadySet supplies chemical targets.
+their common processing source. In this G19 example PostMR skipped Coot
+and ReadySet preserved the input rank unchanged. The drawing receiver
+uses `--phenix-ready-set` to locate the canonical component dictionaries
+for restraint construction.
 The G19 PostMR preparation counts 119 adjacencies. The drawing receiver
 uses 57 pairs and 113 same-duplex stacks, retaining all 119 covalent links
 including the six crossovers. [Four-cycle method and writer checks](centre-recut-diffraction.md#follow-one-accepted-postmr-placement)
