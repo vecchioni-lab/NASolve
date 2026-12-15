@@ -4,15 +4,15 @@ Updated **15 December 2026**. The [audited roadmap](topostitch-roadmap.md)
 is the decision queue. Linden coordinates the Willow/Pine work. Rowan
 checks the native receiver and Hazel checks written chemistry independently.
 
-**W568 in review · [compare arms before borrowing a shape](pre-mr-models.md#compare-a-donor-and-recipient).**
-At `47cc009a`, three donors for 3T18 received identical rethreading
-advice despite their different junction positions and lengths. At
-`bde2f823`, 431 affected tests passed. The installed checks recovered
-all 28 mapped starts across four controls and kept the old donor identity
-on resume. Recheck the text shortlist and marker on partial views. The
-focused workflow profile writes `workflow.xml` in
-`NASolve:branch-artifacts/willow/2026-12-15-donor-arms-001/`. The
-remote Willow tip is `734d683f`. Last full suite at `6f7803b2`.
+**W568 · [compare arms before borrowing a shape](pre-mr-models.md#compare-a-donor-and-recipient).**
+Local build `384583cd` shows where the junctions and centre ends fall,
+which bend windows were measured and which image supplies each start.
+Both held 899 cases reopened without a new search. The installed checks
+matched Hazel’s 15 comparisons and Rowan’s two recipients. The 68-file
+workflow profile passed at `5451c256` before the final chart spacing fix.
+After that fix, 434 affected tests and the smoke profile passed.
+Open the local comparison at
+`NASolve:branch-artifacts/willow/2026-12-15-donor-arms-001/accepted/index.html`.
 
 **Current finding.** [W567 · a2T7](a2t7-centre-register.md) follows M115
 through three matched refinements. That P stays lowest after the 120°
@@ -25,7 +25,7 @@ intact-body control.
 **Merge preparation.** [W565](pre-mr-models.md#consider-a-reviewed-model-from-another-crystal)
 verified private donor opt-out and resume. [W566](p1-register-walkthrough.md)
 replays public P1 deposits and the unequal-arm refusal. The last full
-suite at `6f7803b2` predates the density companion. Recheck the chosen
+suite at `6f7803b2` predates the density companion and W568. Recheck the chosen
 integration tip before release.
 
 **Prior controls.** [W560–564](topostitch-roadmap.md) connect
@@ -87,16 +87,19 @@ when the topology supports it. The checked reader reopened all three
    resolve the possible overlap at RJS-004, slot 9, dataset 3.
 4. Keep [3T18](topostitch-periodic.md#w528--recover-named-phosphate-frames-and-audit-the-written-endpoint)
    physical P1 geometry and experimental P6₃ scattering separate. Review
-   its repeat and the 3T16 control before any new placement. The 7R96
-   occupied centre P, 7SPL missing sites and 9Y3B mixed ends constrain
+   its repeat and the 3T16 control before any new placement. Choose a
+   span from the recipient drawing before viewing a known answer. Test
+   that span against a straight control with identical working rows and
+   require all intended joins and periodic packing after reconstruction.
+   The 7R96 occupied centre P, 7SPL missing sites and 9Y3B mixed ends constrain
    the use of the two-base end model. X11 remains parked after both screw
    hands and a timed-out fragment search. See
    `NASolve:branch-artifacts/Alder/geotest-queue.json`.
 
 ## Software and retained scientific evidence
 
-The integration base on `main` was `1daaeb4bb17741bf1f0c1fbcf9336cceaa944c6a`
-when checked on 14 December. The published Willow tip was `734d683f`.
+Local tracking refs on 15 December showed
+`1daaeb4bb17741bf1f0c1fbcf9336cceaa944c6a` on main and `734d683f` on Willow.
 Recheck both before merging. The [W567 study](a2t7-centre-register.md)
 and the density changes at `5d19f1b9` have their local replay in
 `NASolve:branch-artifacts/willow/2026-12-14-a2t7-centre-001/README.md`.

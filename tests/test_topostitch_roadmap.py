@@ -16,6 +16,19 @@ audit=importlib.util.module_from_spec(spec);spec.loader.exec_module(audit)
 def ledger():return json.loads((ROOT/'docs/topostitch-roadmap.json').read_text())
 
 
+def test_arm_comparison_is_evidence_for_review_without_automatic_transfer():
+    data = ledger()
+    key = "E_BIRCH_ARM_ADVICE"
+    task = next(row for row in data["milestones"] if row["id"] == "S08")
+    assert key in task["evidence"]
+    item = data["evidence"][key]
+    assert {"3T17", "3T18", "7U3O", "9ZYW"} <= set(re.findall(r"\b[A-Z0-9]{4}\b", item["result"]))
+    assert "advisory" in item["limitation"].lower()
+    assert "private" in item["limitation"].lower()
+    guide = ROOT / item["reference"].split("#")[0]
+    assert "--compare-arms 3T17 3T18" in guide.read_text(encoding="utf-8")
+
+
 def test_a2t7_outcome_tracks_physical_phosphates_without_closing_blind_control():
     data = ledger()
     example = next(row for row in data["benchmarks"] if row["id"] == "B08")

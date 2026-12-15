@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "kind": "topostitch-development-roadmap",
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
-  "audited_code_commit": "5d19f1b96ac3d0c81a4fd87acb7936f81c2e5d25",
+  "audited_code_commit": "384583cd3725f157999595aeff82124a87b29032",
   "runtime_authority": false,
   "finish_lines": {
     "explicit_stitch": "One explicitly chosen canonical connection can be placed, locally qualified, compared against a matched refinement control and inspected as an immutable unselected child (S01, S03-S07). Final altered-arm end-to-end demonstration: pass the frozen geotest panel (B09), including X11_18 in P4_3 and X11_22, after the general geometry/refinement gates.",
@@ -1621,7 +1621,8 @@
         "W556 records the operator comparison needed after a campaign identifies a local neighbour. Automatic adoption remains open.",
         "W558 prepared both forms of a seven-strand physical design in the campaign. Earlier packets without a verified Free selection remain separate.",
         "W560 reopens complete unchanged campaign ranks and preserves the original placement and review action.",
-        "W565 reopened a shared library, paused participation and restored identical advice on plain resume. No new search ran."
+        "W565 reopened a shared library, paused participation and restored identical advice on plain resume. No new search ran.",
+        "W568 compares a proposed donor with the receiving design, including paired tracts, junction positions, tips, centre starts and measured bend windows where available. The drawing campaign presents the alternatives without selecting a register or changing a model."
       ],
       "acceptance": [
         "Freeze campaign authorization once; re-resolve logical schemes in each member, preserve donor ancestry and negative evidence, honor vetoes and bound retries/resources.",
@@ -1629,21 +1630,22 @@
         "Optional asymmetric-triangle check preserves three distinct sequence-labelled physical placements, detects duplicates and bounds multi-copy branching; GUI/export retains all matched outcomes.",
         "On exhausted or unsuccessful routing, flag unresolved connectivity and expose the best usable comparably refined sibling with Rwork/Rfree, remaining contacts and failures; preserve the usable parent if no candidate qualifies. Ranking/tie policy needs qualification, current selection requires explicit authority, and completed attempts must not repeat on resume."
       ],
-      "next_action": "Reuse the qualified standalone engine and campaign owners; enable broad inference only after member-level evidence is reliable. W165 default-check planning stays in its pipeline position: qualify source-bound noisy density detection before operational triggers; expose read-only findings before permissioned trials and separate adoption. The planned router must progress to lower-ranked eligible schemes after a failed recovered guess and return a flagged best usable result when none connects; see the 6 December router plan for density and held-out-data boundaries.",
+      "next_action": "Test a predeclared span in the receiving crystal against a matched independent start before expanding transfer. Reuse the qualified standalone engine and campaign owners; enable broad inference only after member-level evidence is reliable. W165 default-check planning stays in its pipeline position: qualify source-bound noisy density detection before operational triggers; expose read-only findings before permissioned trials and separate adoption. The planned router must progress to lower-ranked eligible schemes after a failed recovered guess and return a flagged best usable result when none connects; see the 6 December router plan for density and held-out-data boundaries.",
       "evidence": [
         "E_BLUNT_ASYM_PLAN",
         "E_DEFAULT_BACKBONE_CHECK_PLAN",
         "E_899_CUT_DECISION",
         "E_PHYSICAL_LAYOUT_REPLAY",
         "E_FIXED_SLOTS_CYCLIC_REPLAY",
-        "E_PRIVATE_DONOR_RESUME"
+        "E_PRIVATE_DONOR_RESUME",
+        "E_BIRCH_ARM_ADVICE"
       ],
       "last_audit": {
-        "date": "2026-12-14",
-        "code_commit": "e5c26c9d076333ba1fc829d396c9221f615f52b3",
-        "human_update": 565,
-        "reviewer": "Linden and Rowan",
-        "scope": "reopened a shared library, paused participation and restored identical advice on plain resume. No new search ran."
+        "date": "2026-12-15",
+        "code_commit": "384583cd3725f157999595aeff82124a87b29032",
+        "human_update": 568,
+        "reviewer": "Linden, Hazel and Rowan",
+        "scope": "Checked the installed comparison against the independent card inventory and both held 899 cases. Verified opt-out, relocation and recovery of the existing donor identity."
       }
     },
     {
@@ -19652,6 +19654,107 @@
           "bytes": 4788111
         }
       ]
+    },
+    "E_BIRCH_ARM_ADVICE": {
+      "kind": "Installed Birch arm comparison and two held drawing campaign recipients",
+      "date": "2026-12-15",
+      "human_update": 568,
+      "code_commit": "384583cd3725f157999595aeff82124a87b29032",
+      "reference": "docs/pre-mr-models.md#compare-a-donor-and-recipient",
+      "result": "3T17 and 3T18 each have 31 nt per arm with different paired tracts (6/17/6 and 5/18/6). The apparent angle ordering of 3T16 and 3T18 reverses between three- and seven-pair windows. The P1 references 7U3O and 9ZYW compare 21/21/21 with 20/21/22 nt. The installed review reproduced the two 899 recipient comparisons on resume.",
+      "limitation": "The shortlist is advisory. Counts alone cannot establish packing or chemical continuity. The private campaign check retained earlier searches and made no transfer, placement or refinement. The separate installed checks by Hazel and Rowan used bde2f823 before the final display changes.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-donor-arms-001/accepted/index.html",
+          "sha256": "5a98a281cb42552fd1ac2ec484dee7ae8ece56d91e44ecc77f14dca42e0d6425",
+          "bytes": 13065
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-donor-arms-001/accepted/review-003/receipt.json",
+          "sha256": "8d1734b3a4e3b9aba4201c85cc195e8c551bb21857ef436f43ec840ad2151487",
+          "bytes": 522
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-donor-arms-001/accepted/review-003/payload.json",
+          "sha256": "0a5143e49cbd2f9a080dcf947e6bccd50d83d9e802dd2ff1369ee2c6da745f9f",
+          "bytes": 55278
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-donor-arms-001/accepted/review-003/templates.json",
+          "sha256": "fb8ce5e2b67d5ae8e25295f0c844b1573cccaa9f3ee46250bdcbedc72a0e2c65",
+          "bytes": 8099
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-donor-arms-001/accepted/review-003/3T17-to-3T18.json",
+          "sha256": "190e474b740494d26c2eeaae145c3b245011c8740fcdad814c27a6dbab4e5bfd",
+          "bytes": 117841
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-donor-arms-001/accepted/review-003/7U3O-to-9ZYW.json",
+          "sha256": "a80503e3e8596411d87aca0d8430a2a1a659c8343729ed7d6353486829bb74b1",
+          "bytes": 6406
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-donor-arms-001/accepted/campaign-003/receipt.json",
+          "sha256": "1f7d9d52b667c8f61502b8e28128675ee87938ca3e4285fe9b675003394caefe",
+          "bytes": 5736
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-donor-arms-001/accepted/campaign-003/09-reopen.html",
+          "sha256": "593b1040c7e36f44fa7d83d54a39db6eed3b482d3d28cd0295b751115a44bff2",
+          "bytes": 92842
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-donor-arms-001/accepted/display/browser.json",
+          "sha256": "1089536451760b10fedff2ac03fe156dcd35a056eab355c18ffbc41d93824fda",
+          "bytes": 85564
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-donor-arms-001/accepted/display/final-overview.json",
+          "sha256": "e5695ce2af42db02198311369164b68525e55e9914bb4872a802ecefd847ab4f",
+          "bytes": 9621
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-donor-arms-001/accepted/independent/result.json",
+          "sha256": "9ae21db12b91254c0cd2d7a6262f6eea347a776cf578d1d34f48fa3fe66c66a4",
+          "bytes": 8952
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-15-donor-advisory-001/manifest.json",
+          "sha256": "e8ead1c652f553981548e4dc3d843f3c211c4ee4cf258d4d94bcb2bdea74b3c7",
+          "bytes": 32713
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-15-donor-advisory-001/README.md",
+          "sha256": "acc459c633ba2962d1cc9c35d796c4441771ac6eb971c973bc08dd7e14f8ee24",
+          "bytes": 5841
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-15_birch-acceptance-001/installed-review.md",
+          "sha256": "edb6a95d69c6e69770c76aacf8b37c47d6231457f2192d0ccc8287218c085ad3",
+          "bytes": 4888
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-15_birch-acceptance-001/installed-001/checked.json",
+          "sha256": "a8cd2f7328f78de7a4693cf40b5a8e19f1b9bd61448d6f7925e0aa9fd65e4346",
+          "bytes": 63090
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -20279,8 +20382,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 567,
-    "next": 568,
+    "current": 568,
+    "next": 569,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -23492,6 +23595,12 @@
         "title": "Follow the lowest phosphate through three matched a2T7 refinements",
         "state": "RECORDED",
         "code_commit": "5d19f1b96ac3d0c81a4fd87acb7936f81c2e5d25"
+      },
+      {
+        "number": 568,
+        "title": "Compare physical arms and crystal evidence before borrowing a donor shape",
+        "state": "RECORDED",
+        "code_commit": "384583cd3725f157999595aeff82124a87b29032"
       }
     ]
   },

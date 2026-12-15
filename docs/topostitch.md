@@ -63,6 +63,9 @@ deposited maps of 7U3O and 9ZYW to follow the lowest occupied P even
 when no readings cross the contour. Those maps include test reflections.
 [W567](a2t7-centre-register.md) follows M115 in three matched eight-cycle
 refinements. The physical site ranks first even as a 5′ phosphate.
+[W568](pre-mr-models.md#compare-a-donor-and-recipient) compares the
+paired tracts and bend measurements of a candidate donor with the
+recipient drawing. Transfer still needs a separate crystal test.
 The two checks below use different data and answer different questions.
 
 **Two known-reference checks explain why the register needs independent evidence.**

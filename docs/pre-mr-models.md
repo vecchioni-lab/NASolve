@@ -411,6 +411,12 @@ also reads the linked mmCIF. The JSON field `start_images` lists the mapped
 author sites and deposited atom occupancies for all designed starts. The
 3T17 drawing specifies a hydroxyl, while 8SJR B99 contains P, OP1 and OP2.
 This same site also occurs inside the strand in other crystal images.
+
+Check how strongly the measurement depends on the chosen segment.
+With three paired positions at each end, 3T16 measures 73.3° and 3T18
+measures 59.2°. With seven, the order reverses to 34.7° and 41.3°.
+Keep the window alongside the angle when choosing a region to test.
+
 The 2T7 card resolves to 8D93 even if looked up
 by its 3GBI alias. In P1, the catalogue comparison of 7U3O and 9ZYW gives
 21/21/21 versus 20/21/22 nt. Use the exact record key when an accession
