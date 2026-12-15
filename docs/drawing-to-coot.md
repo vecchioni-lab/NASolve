@@ -129,6 +129,14 @@ nasolve premr run repeat-trial
 nasolve premr pose repeat-trial --run 1 --rank 1 --repeat-orbits --out crossings.json
 ```
 
+When a measured example offers a local, uninterrupted match, [borrow
+the shape](pre-mr-models.md#borrow-a-bend-from-a-measured-segment) into
+the same drawing body. Keep the original arm as a control. [Compare the
+two repeat searches](pre-mr-models.md#compare-two-repeat-searches) to
+locate the junctions and separate overhang clashes from contacts wholly
+inside the paired regions. The 3T18 control improved the first-ranked
+score while retaining six open strand crossings at three junctions.
+
 ## Keep a tentative placement for reconstruction
 
 Phaser can locate the duplexes before we know which strand runs along

@@ -230,6 +230,14 @@
       "result": "Verifies the ordered repeat against the original arm, replays the bend and keeps one complete asymmetric-unit search body. Compare a straight control with the same order, work data, composition and search settings.",
       "guide": "docs/pre-mr-models.md#borrow-a-bend-from-a-measured-segment"
     },
+    "pre_mr_repeat_comparison": {
+      "mode": "inspection",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve", "premr", "compare-repeats", "STRAIGHT", "CURVED", "--straight-run", "1", "--bent-run", "1", "--out", "ARM_REVIEW"],
+      "reopen_argv": ["nasolve", "premr", "compare-repeats", "STRAIGHT", "CURVED", "--straight-run", "1", "--bent-run", "1", "--check", "ARM_REVIEW"],
+      "result": "Reopens two matched one-arm searches. Follow each physical junction in both crystal assignments, distinguish short contacts at overhangs and between paired sites, and inspect every written rank in the offline page.",
+      "guide": "docs/pre-mr-models.md#compare-two-repeat-searches"
+    },
     "pre_mr_bent_search": {
       "mode": "preparation",
       "availability": "source checkout after v0.2.0",

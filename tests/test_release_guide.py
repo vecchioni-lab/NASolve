@@ -96,6 +96,13 @@ def test_measured_bend_guide_keeps_a_complete_design_repeat():
     assert made.out == checked.bend
     assert trial.asu_repeat and not trial.paired_core
     assert trial.bent_body == [[made.body, str(made.out)]]
+    pair = workflows["pre_mr_repeat_comparison"]
+    compare, check = (parser.parse_args(pair[key][1:]) for key in ("argv", "reopen_argv"))
+    assert compare.bent == check.bent == trial.out
+    assert compare.straight == check.straight
+    assert compare.straight_run == check.straight_run == 1
+    assert compare.bent_run == check.bent_run == 1
+    assert compare.out == check.check
 
 
 def test_guide_reopens_the_paired_preparation_it_created():

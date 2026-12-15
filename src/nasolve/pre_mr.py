@@ -61,6 +61,15 @@ def add_pre_mr_parser(subparsers):
     expand.add_argument("--generator", required=True, help="full crystal operator from pose --repeat-orbits")
     expand.add_argument("--observed-mtz", type=Path, help="also verify the original work and Free R assignments")
     expand.add_argument("--out", type=Path, required=True, help="new directory for the inspection mmCIF and report")
+    compare = actions.add_parser("compare-repeats", help="compare every recorded rank of an original and a bent repeat")
+    compare.add_argument("straight", type=Path, help="original complete repeat packet")
+    compare.add_argument("bent", type=Path, help="bent repeat packet from the same library arm")
+    compare.add_argument("--straight-run", type=int, required=True, help="original numbered search")
+    compare.add_argument("--bent-run", type=int, required=True, help="bent numbered search")
+    compare.add_argument("--observed-mtz", type=Path, help="also replay both work selections from the original flags")
+    output = compare.add_mutually_exclusive_group(required=True)
+    output.add_argument("--out", type=Path, help="fresh directory for comparison.json and an offline index.html")
+    output.add_argument("--check", type=Path, help="replay and check an existing comparison without writing")
     handoff = actions.add_parser("handoff", help="receive a chosen whole-model or drawing-slice rank into ordinary PostMR and refinement")
     handoff.add_argument("packet", type=Path)
     handoff.add_argument("--run", type=int, required=True, help="numbered PreMR search")
@@ -472,7 +481,8 @@ def prepare_search(
                 if frozen_sources.get(name, {}).get("sha256") != digest:
                     raise ValueError("The bend source changed during search preparation.")
             submitted = [out / body["model"]["relative_path"] for body in bodies]
-            parents = replay_search_bends(origin, target_file, parts_record, submitted, bent_bodies)
+            parents = replay_search_bends(origin, target_file, parts_record, submitted, bent_bodies,
+                                          one_repeat=one_repeat)
             parent_hashes = [file_sha256(parent) for parent in parents]
             record["bent_bodies"] = bent_bodies
         if (record["target"]["sha256"] != parts_record["target_sha256"]
@@ -663,7 +673,8 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
         if bends:
             from .pre_mr_physical_arm import replay_search_bends
 
-            parents = replay_search_bends(origin, target, record["parts_source"], models, bends)
+            parents = replay_search_bends(origin, target, record["parts_source"], models, bends,
+                                          one_repeat="asu_repeat" in record)
         verify_parts_source(record["parts_source"], (origin / "parts.json").read_bytes(),
                             target=target, layout=origin / "layout.json", models=parents)
         if core is not None:
@@ -837,6 +848,22 @@ def pre_mr_command(args) -> int:
             report = json.loads((run / "report.json").read_bytes())
             print(f"{report['message']} {report['status']}. Ordinary run: {run}")
             return phaser_exit_code(report["status"])
+        if args.pre_mr_action == "compare-repeats":
+            from .pre_mr_repeat_comparison import compare_repeats
+
+            report = compare_repeats(args.straight, args.bent, args.straight_run, args.bent_run,
+                                     args.out or args.check, check=args.check is not None,
+                                     observed_mtz=args.observed_mtz)
+            for role in ("straight", "bent"):
+                ranks = report[role]["ranks"]
+                closest = min(ranks[0]["assemblies"], key=lambda a: a["maximum_A"])
+                print(f"{role.capitalize()} arm has {len(ranks)} written {'rank' if len(ranks) == 1 else 'ranks'}. "
+                      f"At rank {ranks[0]['rank']}, the shortest maximum O3′–P gap is {closest['maximum_A']:.2f} Å. "
+                      f"This assignment has {closest['in_range_crossings']} of {len(closest['crossovers'])} "
+                      f"crossings in range and {closest['interarm']['below_2_2']} short contacts between arms "
+                      f"({closest['interarm_overhang']['below_2_2']} involving overhangs). {closest['status']}.")
+            print(f"{'Verified' if args.check else 'Wrote'} {(args.out or args.check) / 'index.html'}")
+            return 0
         if args.pre_mr_action == "expand-repeat":
             from .pre_mr_assembly import expand_repeat
 
@@ -989,7 +1016,7 @@ def pre_mr_command(args) -> int:
                 from .pre_mr_physical_arm import search_inputs
 
                 models, bends, extra_sources = search_inputs(args.bent_body, target, args.parts / "layout.json",
-                                                              models, provenance)
+                                                             models, provenance, one_repeat=asu_repeat is not None)
                 sources.update(extra_sources)
             if asu_repeat is not None:
                 sources["repeat.json"] = (args.asu_repeat, file_sha256(args.asu_repeat))

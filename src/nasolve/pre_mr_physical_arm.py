@@ -83,15 +83,18 @@ def _plan_from_source(target, layout, manifest, chosen, parent, motion):
     return report, model
 
 
-def require_searchable(report, receipt):
+def require_searchable(report, receipt, *, one_repeat=False):
     """Keep a distorted transfer reproducible for inspection, outside a search."""
-    if report["status"] == "REVIEW_BACKBONE":
-        bad = report["out_of_range_links"]
+    if one_repeat or report["status"] == "REVIEW_BACKBONE":
+        bad = [row for row in report["internal_links"] if not within_body_link(row["after_A"])]
+        if not bad:
+            return
         first = bad[0]
         strand, pos = first["from"]
+        noun = "distance" if len(bad) == 1 else "distances"
         raise ValueError(f"REVIEW_BACKBONE at {strand}{pos}→{strand}{first['to'][1]} "
                          f"({first['after_A']:.3f} Å). {len(bad)} internal O3′–P "
-                         f"distance(s) outside 1.25–2.10 Å. Inspect {receipt} before any search.")
+                         f"{noun} outside 1.25–2.10 Å. Inspect {receipt} before any search.")
 
 
 def build_physical_bend(parts, body, out, **motion):
@@ -146,7 +149,7 @@ def inspect_physical_bend(parts, folder):
                              paths[0], receipt, folder / "model.pdb")
 
 
-def search_inputs(replacements, target, layout, models, parts):
+def search_inputs(replacements, target, layout, models, parts, *, one_repeat=False):
     """Replace named, selected arms in their submitted order after replaying each original bend."""
     selected = {body["id"]: (index, body) for index, body in enumerate(parts["selected"])}
     submitted, bends, files = list(models), {}, {}
@@ -157,7 +160,7 @@ def search_inputs(replacements, target, layout, models, parts):
         folder = Path(directory)
         model, receipt = folder / "model.pdb", folder / "body-bend.json"
         expected = verify_bend_files(target, layout, parts, body, models[index], receipt, model)
-        require_searchable(expected, receipt)
+        require_searchable(expected, receipt, one_repeat=one_repeat)
         bends[name] = {"model_sha256": expected["model_sha256"], "receipt_sha256": file_sha256(receipt)}
         files[f"parent-{name}.pdb"] = (models[index], body["model_sha256"])
         files[f"bend-{name}.json"] = (receipt, bends[name]["receipt_sha256"])
@@ -186,7 +189,7 @@ def checked_bend_sources(bends, parts, bodies):
     return expected
 
 
-def replay_search_bends(origin, target, parts, models, bends):
+def replay_search_bends(origin, target, parts, models, bends, *, one_repeat=False):
     """Verify each submitted bend and return the original models for ordinary strand checks."""
     parents = []
     for body, model in zip(parts["selected"], models, strict=True):
@@ -196,6 +199,6 @@ def replay_search_bends(origin, target, parts, models, bends):
             parent = origin / f"parent-{name}.pdb"
             receipt = origin / f"bend-{name}.json"
             expected = verify_bend_files(target, origin / "layout.json", parts, body, parent, receipt, model)
-            require_searchable(expected, receipt)
+            require_searchable(expected, receipt, one_repeat=one_repeat)
         parents.append(parent)
     return parents

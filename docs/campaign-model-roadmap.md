@@ -1026,8 +1026,17 @@ crystal images and bend windows from the drawing. The 3T17 to 3T18
 and 2T7 to 3T18 examples distinguish a junction shift from a length
 change. The 7U3O and 9ZYW catalogue comparison is limited to counts.
 
-**Next.** Select a testable measured span with protected ends and verify
-the resequenced body in its recipient's own crystal. A future
+**W569 · measured shape on the recipient drawing.** The explicit
+[transfer and matched reader](pre-mr-models.md#compare-two-repeat-searches)
+compare the 3T18 drawing arm and its 3T16-guided alternative in the
+same P6₃ experiment. The equivalent 3T17 transfer is held at a 1.131 Å
+backbone step. The 3T16 transfer reduced first-rank paired-interior
+contacts while concentrating new overlaps at the tips. All three
+junctions require reconstruction. Campaign advice stays advisory.
+
+**Next.** Test reconstruction on intact interiors with an explicit
+movement allowance, all intended joins and complete packing checks.
+Use a held-back second drawing for transfer validation. A future
 P2 or P4 case needs its own molecular correspondences and observed
 crystallographic operators before equivalent arms can be grouped.
 [Operator comparison and counting convention](drawing-to-coot.md#compare-the-duplexes-before-transferring-a-bend)

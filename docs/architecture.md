@@ -37,6 +37,18 @@ unmodified design repeat and uses its ASU composition. No existing
 packet requires migration. A sequence or placement hypothesis stays
 separate from approval of all molecular links.
 
+`pre_mr_repeat_comparison` reopens the two numbered searches once per
+comparison. `pre_mr_repeat_geometry` enumerates every measured generator
+and tied translation with the existing orbit reader. It uses the same
+serialized physical model as `expand-repeat`. Contacts outside the chosen
+three-copy subgroup come from the representative's periodic contacts
+carried by each molecular image, omitting the incoming group at the
+physical 5′ opening. The [offline comparison](pre-mr-models.md#compare-two-repeat-searches)
+and `nasolve.pre-mr-repeat-comparison/1` share one set of measurements.
+The two explicit packet arguments anchor the source references. The
+output includes coordinates, requires the same viewer revision for
+byte replay and leaves all numbered results unchanged.
+
 The [whole-body pre-MR constructor](pre-mr-models.md#build-one-unplaced-triangle-from-its-ordered-strands)
 fits three verified canonical duplexes to the physical crossover register.
 Its isolated Phenix minimization receives the declared base pairs and consecutive

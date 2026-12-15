@@ -54,21 +54,29 @@ def show_bent_placement(packet, pose):
         if receipt is None:
             continue
         motion = json.loads(receipt.read_bytes())["motion"]
+        name = body["id"]
+        if name != body["library_body"]:
+            name += f" (parts {body['library_body']})"
         if motion.get("method") == "paired_C1_windows":
             first, last = motion["recipe"]["target_span"]
-            print(f"  {body['id']} arm {body['axis']} {first}–{last}, shape from "
+            print(f"  {name}, arm {body['axis']} {first}–{last}, shape from "
                   f"{motion['donor']} ({motion['entry']}), held slot {motion['anchor_slot']}.")
             continue
         windows = ", ".join(f"{a}–{b}" for a, b in motion["windows"])
         extent = f"windows {windows}" if windows else "all paired steps"
-        print(f"  {body['id']} arm {body['axis']}, turn {motion['turn_degrees']:+g}°, "
+        print(f"  {name}, arm {body['axis']}, turn {motion['turn_degrees']:+g}°, "
               f"azimuth {motion['azimuth_degrees']:g}°, anchor {motion['anchor_slot']}, {extent}.")
+    if "asu_repeat" in pose:
+        print("  The written arm contains one repeat. Measure the strand crossings between its three "
+              "crystal images with pose --repeat-orbits. If the original arm also has a matched "
+              "search, use premr compare-repeats to inspect both.")
+        return
     distances = {f"{c['strand']}:{c['after']}": c["as_written_distance_A"] for c in pose["strand_crossings"]}
     for site, distance in distances.items():
         measurement = "unmeasured" if distance is None else f"{distance:.2f} Å"
         print(f"  O3′–P after {site} as written, {measurement}.")
     if (not distances or None in distances.values() or pose["unplaced_bodies"] or pose["target_copies"] != 1
-            or "asu_repeat" in pose or "paired_core" in pose
+            or "paired_core" in pose
             or sum(b["nucleotides"] for b in pose["bodies"]) != pose["target_nucleotides"]):
         return
     _register_checks(packet, pose, distances)

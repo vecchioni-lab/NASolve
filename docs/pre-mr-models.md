@@ -574,6 +574,81 @@ Open `inspected-triangle/molecule.cif` in ChimeraX. It contains one complete can
 
 The model reference is relative to the output directory. Source references are relative to the supplied search packet, with checksums for replay after relocation. A second export requires a new directory. The operation preserves short contacts and large gaps at their measured distances. Covalent repair, lattice completion, modified-residue construction and diffraction refinement each require their own evidence.
 
+### Compare two repeat searches
+
+Start with two numbered searches of the same complete arm. One used
+the original drawing body. The other used a [measured bend](#borrow-a-bend-from-a-measured-segment)
+or a [prescribed bend](#bend-one-physical-drawing-arm) on that body.
+Both used `prepare --asu-repeat`. The bent repeat must retain all original
+within-arm O3′–P distances inside the broad 1.25–2.10 Å interval after
+the move. In this example each folder contains a completed run 1.
+
+```sh
+nasolve premr compare-repeats STRAIGHT CURVED --straight-run 1 --bent-run 1 --out ARM_REVIEW
+nasolve premr compare-repeats STRAIGHT CURVED --straight-run 1 --bent-run 1 --check ARM_REVIEW
+```
+
+Open `ARM_REVIEW/index.html` offline. Drag either triangle to rotate
+both. Choose a junction, then select one of its distances to isolate a
+single backbone path. Use **Focus** to inspect the two end atoms. The
+centre opening is measured separately, including when it falls at a
+junction. The image menu keeps all finite threefold operations and any
+tied translations. The table shows the shortest achievable maximum
+crossing in each rank. The page prints an `expand-repeat` command for
+each displayed assignment. Summary-only and unprinted solutions have
+no coordinates to inspect.
+
+The comparison requires the same physical repeat, original arm, strand
+order, submitted work file, composition, recorded Phenix and Phaser
+versions, effective parameters and time limit. Every written map must
+carry the same measured F and σ(F) values under reciprocal symmetry and
+Friedel equivalence with no extra rows. The record separately reports
+literal signed-index equality and usable map coefficient counts. For
+packets prepared from an original flagged table, add
+`--observed-mtz ORIGINAL.mtz` on **both** commands to recheck the
+selection. Operator-supplied `--work-mtz` inputs still need separate
+evidence for test-row exclusion. The command reads saved placements
+without launching Phaser or refinement. Rechecking compares both output
+files byte for byte with the installed generator's reconstruction.
+
+**Read the contact counts separately.** In the expanded finite molecule,
+each pair of heavy atoms on different residues below 2.2 Å counts once,
+after excluding 1–2 and 1–3 neighbours. The interarm total splits into
+pairs touching at least one unpaired overhang and pairs wholly in the
+paired interior. The ASU periodic count identifies reciprocal hits once.
+It includes neighbouring images in the chosen triangle. The external
+count measures directed hits from the complete physical molecule to
+images outside that triangle, retaining all phosphates of the surrounding
+search repeat. These counts overlap. A low count alone cannot establish
+base pairing or the correct centre end.
+
+**3T18 working-data comparison.** Phenix 2.2.1-6174 and Phaser 2.9.0
+searched one 62-nt arm in P6₃ with the same 1,909 work-only French–Wilson
+amplitudes. An independent check confirmed that all 143 original flag-zero
+indices were absent, including 99 with measurements.
+We reused the straight run and launched one new run for the accepted
+3T16 bend. Both produced four written ranks. Rank 1 gave the following
+results in its closest assignment.
+
+| Measurement | Original | 3T16 bend |
+| --- | ---: | ---: |
+| TFZ equivalent / LLG | 8.4 / 89 | 8.7 / 108 |
+| Longest required O3′–P crossing | 28.05 Å | 15.01 Å |
+| Backbone links inside the interval | 173/179 | 173/179 |
+| Short contacts between paired residues on different arms | 18 | 3 |
+| Short contacts between arms involving an overhang | 9 | 141 |
+
+Across all ranks the closest maximum was 10.68 Å for the original arm
+(rank 2) and 11.94 Å for the bend (rank 3). All six crossings at the three
+junctions remained open in every assignment. Retain both for
+[reconstruction review](drawing-to-coot.md#keep-a-tentative-placement-for-reconstruction).
+After fixing all 16 coordinate sets, we measured labelled C1′–C1′
+distances against the archived 8SJS reference without fitting. Within
+the paired arm the RMS distance error fell from 3.00 to 2.73 Å. It rose
+from 1.21 to 1.45 Å inside the seven-pair window. The flanks accounted
+for most of the overall gain. This was a retrospective development
+control. No reference enters the comparison command.
+
 #### Read a numbered placement against the drawing
 
 ```sh
@@ -858,7 +933,8 @@ The combined search packet uses format 6. Verification replays the
 measured bend from the stored records and checks the original repeat
 and the submitted body separately. Reuse an equivalent completed search
 when one exists. Otherwise run `nasolve premr run` on each folder with
-the same budget. [Inspect each written rank](#inspect-one-placed-repeat-as-a-physical-molecule)
+the same budget. [Compare both searches](#compare-two-repeat-searches)
+and [inspect each written rank](#inspect-one-placed-repeat-as-a-physical-molecule)
 in a coherent crystal image. Test the two directions through each of the
 three junctions, the linear centre end, the whole backbone and packing
 before considering refinement.

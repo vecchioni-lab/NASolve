@@ -8,6 +8,12 @@ repository history.
 
 ## [Unreleased]
 
+- `nasolve premr compare-repeats` opens two matched one-arm searches
+  side by side. Review every written rank and tied threefold assignment,
+  isolate either backbone crossing at a junction and distinguish short
+  contacts at overhangs from those between paired sites. The local JSON
+  and HTML outputs support read-only replay with `--check`.
+
 - Carry curvature from a measured Birch duplex onto a sequence-matched
   stretch of a drawing arm with `nasolve premr borrow-bend`. Keep the
   recipient bases, ends and scattering inventory. Inspect a distorted

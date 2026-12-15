@@ -86,3 +86,8 @@ def test_pose_omits_unsupported_followups(placement, case, capsys):
     text = capsys.readouterr().out
     assert "for inspection" in text
     assert "nasolve premr" not in text
+    if case == "repeat":
+        assert "pose --repeat-orbits" in text
+        assert "body_001 (parts body_002), arm Y" in text
+        assert "compare-repeats" in text
+        assert "as written, unmeasured" not in text

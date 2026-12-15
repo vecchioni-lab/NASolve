@@ -91,6 +91,27 @@ def test_borrowing_requires_a_real_verified_source(recipient, tmp_path, capsys):
     assert not (tmp_path / "out").exists()
 
 
+def test_one_repeat_does_not_admit_an_overstretched_prescribed_bend(recipient, tmp_path):
+    import gemmi
+    repeat, bend = tmp_path / "repeat.json", tmp_path / "bend"
+    mtz = work_mtz(tmp_path / "p3.mtz")
+    data = gemmi.read_mtz_file(str(mtz))
+    data.spacegroup = gemmi.find_spacegroup_by_name("P 3")
+    data.set_cell_for_all(gemmi.UnitCell(60, 60, 90, 90, 90, 120))
+    data.write_to_file(str(mtz))
+    assert main(["premr", "repeat", "--parts", str(recipient), "--centre", "G",
+                 "--body", "body_002", "--out", str(repeat)]) == 0
+    assert main(["premr", "bend-body", "--parts", str(recipient), "--body", "body_002",
+                 "--turn", "50", "--window", "4", "5", "--azimuth", "90",
+                 "--max-shift", "40", "--out", str(bend)]) == 0
+    links = json.loads((bend / "body-bend.json").read_bytes())["internal_links"]
+    assert any(step["after_A"] > 2.1 for step in links)
+    packet = tmp_path / "blocked"
+    assert main(["premr", "prepare", "--parts", str(recipient), "--asu-repeat", str(repeat),
+                 "--bent-body", "body_002", str(bend), "--work-mtz", str(mtz), "--out", str(packet)]) == 2
+    assert not packet.exists()
+
+
 def _sha(text):
     return sha256(text.encode()).hexdigest()
 

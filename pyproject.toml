@@ -59,6 +59,7 @@ nasolve = [
   "data/nick-register-view.html",
   "data/register-density.html",
   "data/register-cyclic.html",
+  "data/repeat-comparison.html",
   "data/density-inspection.html",
   "data/replay/*.pdb",
 ]
