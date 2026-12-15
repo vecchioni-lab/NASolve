@@ -7,6 +7,31 @@ an independently built whole molecule. Compare the two routes on
 connectivity, crystal contacts, density and matched refinement.
 [Command index](#find-the-next-command)
 
+## Check the triangle exporter
+
+Run `naprep pairs --help` in the NAPrep environment. Look for
+`--triangle`. Two builds report 0.3.0. The tagged `v0.3.0` exports
+ordinary pairs but lacks this option. The earlier `scaffold-pairs`
+command has a different handoff. If the option is missing, install
+the tested NAPrep revision below in a fresh environment. It requires
+Python 3.11 or later and access to the NAPrep repository.
+
+```sh
+python -m pip install 'git+https://github.com/kjw378/NAPrep.git@c6d4acaf7b95f0fa6dc47b294945c8fbd1006268'
+```
+
+For a triangle, check that `pairs.json` records `naprep.pair-register/2`
+under `schema` and `tensegrity_triangle` under `motif`. Export again
+from the drawing if either is missing. Keep the file with the ordered
+strands when switching to the NASolve environment.
+
+**A general duplex can still use v1.** In the two 899 controls with
+explicit starts, both formats gave the same 57 pairs and strand order.
+Only the triangle export led NASolve to record `drawing.triangle_register`
+in `layout.json`. An empty `equivalent_starts` means the review found
+no equivalent starts. A missing `triangle_register` means that review
+did not run.
+
 ## Start a two-crystal experiment
 
 Export the pair register with NAPrep. Supply the linear oligos for each crystal, including the centre strand in its physical 5′→3′ order. The collection manifest names the three duplex axes, end chemistry, amplitude and uncertainty columns, original Free R column and test value. Use separate rows for competing centre orders when the mounted sample is uncertain. Keep the processed dataset folder for PostMR. [Manifest format and example](pre-mr-models.md#prepare-drawing-based-searches-for-several-crystals)

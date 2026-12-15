@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- The [drawing walkthrough](docs/drawing-to-coot.md#check-the-triangle-exporter)
+  now checks for NAPrep’s `pairs --triangle` option and identifies a
+  tested revision. Two builds labelled 0.3.0 differ in this capability.
+
 - `nasolve premr compare-repeats` opens two matched one-arm searches
   side by side. Review every written rank and tied threefold assignment,
   isolate either backbone crossing at a junction and distinguish short

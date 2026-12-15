@@ -166,6 +166,17 @@ def test_drawing_walkthrough_accounts_for_each_installed_tool():
     assert set(re.findall(r"`(nasolve(?:-[a-z-]+)?)`", section)) == set(SCRIPTS)
 
 
+def test_drawing_guide_checks_triangle_export_before_starting_a_campaign():
+    guide = (ROOT / GUIDE["workflows"]["drawing_campaign_to_coot"]["guide"]).read_text(encoding="utf-8")
+    preflight, export = guide.split("naprep pairs PROJECT DESIGN DRAWING.pptx", 1)
+    assert "naprep pairs --help" in preflight and "--triangle" in preflight
+    assert "v0.3.0" in preflight and "scaffold-pairs" in preflight
+    assert "naprep.pair-register/2" in preflight and "tensegrity_triangle" in preflight
+    assert "drawing.triangle_register" in preflight and "equivalent_starts" in preflight
+    assert re.search(r"NAPrep\.git@[0-9a-f]{40}\b", preflight)
+    assert export.startswith(" --triangle --out pairs.json")
+
+
 def test_drawing_rank_handoff_keeps_the_prepared_inputs_and_review_outcomes_visible():
     guide = (ROOT / GUIDE["workflows"]["drawing_campaign_to_coot"]["guide"]).read_text(encoding="utf-8")
     export = re.search(r"^naprep pairs .* --out (\S+)$", guide, re.M)

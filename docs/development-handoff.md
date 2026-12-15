@@ -114,7 +114,9 @@ when the topology supports it. The checked reader reopened all three
 
 After a reset, [check the earlier experiments and tool interfaces](collaboration.md#restart-and-review).
 The local team pin is `collaboration-notes/NASolve-start-here.md` in the
-GitHub workspace.
+GitHub workspace. [Check the NAPrep option](drawing-to-coot.md#check-the-triangle-exporter)
+before a drawing campaign. NAPrep `c6d4acaf` reproduced both saved 899
+layouts. The tag with the same version number lacks the triangle flag.
 
 Local tracking refs on 15 December showed
 `1daaeb4bb17741bf1f0c1fbcf9336cceaa944c6a` on main and `734d683f` on Willow.

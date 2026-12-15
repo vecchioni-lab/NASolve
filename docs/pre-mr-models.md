@@ -20,6 +20,10 @@ A successful drawing-built seed gives AutoMR enough correctly arranged DNA to fi
 
 ### Prepare drawing-based searches for several crystals
 
+For a triangle, [check the NAPrep exporter](drawing-to-coot.md#check-the-triangle-exporter)
+before preparing the collection. The version number alone cannot
+confirm whether `naprep pairs` accepts `--triangle`.
+
 `nasolve premr batch-prepare` prepares one independent Phaser packet per named
 experiment. Give each crystal its NAPrep pair register from `naprep pairs`, its
 physically ordered strands, directed duplex axes and original flagged MTZ.
