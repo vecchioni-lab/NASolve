@@ -8,6 +8,13 @@ repository history.
 
 ## [Unreleased]
 
+- Compare two Birch designs with `nasolve premr templates COLLECTION
+  --compare-arms DONOR RECIPIENT` in text, JSON or offline HTML. Completed
+  drawing campaigns now include arm comparisons in local donor advice.
+  Existing private donor keys, the privacy switch and search order stay
+  unchanged. Re-contribute a checked card to add its arm measurements.
+  [Guide](docs/pre-mr-models.md#compare-a-donor-and-recipient)
+
 - Generate an offline local density comparison with `nasolve-nick-register`.
   Track the lowest occupied P and alternative centre starts, then use
   `--refined` to compare written models in their own maps. The optional

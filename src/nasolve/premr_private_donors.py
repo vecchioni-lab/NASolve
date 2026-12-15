@@ -9,6 +9,8 @@ from pathlib import Path
 from .campaign_process import exclusive_lock
 from .campaign_records import path_in, read_record, write_record
 from .config import load_config
+from .donor_arms import compare_arms
+from .donor_arm_report import save_arm_page
 from .model_assessment import file_sha256
 from .pre_mr import verify_search
 from .private_mr_donors import birch_review, checked_review, design, read_library, shape_sha, store_donor, manual_sources
@@ -294,7 +296,23 @@ def advice(root, args):
                     item["exclusions"].append({"source":donor["case"],"reason":reason,"model_sha256":model})
                     continue
                 nominated.add(shape)
+                comparison = compare_arms(donor["design"].get("arm_profile"),
+                                          recipient["design"].get("arm_profile"))
+                comparison["source_context"] = {
+                    "label": donor["case"], "model_sha256": model,
+                    "space_group": donor["crystal"]["space_group"],
+                    "asu_sugars": donor["crystal"]["asu_nucleotides"],
+                    "design_nt": donor["design"]["nucleotides"],
+                    "written_order": donor.get("written_order"),
+                }
+                comparison["recipient_context"] = {
+                    "label": case, "space_group": setup["observations"]["space_group"],
+                    "target_copies": setup["target_copies"], "design_nt": setup["target_nucleotides"],
+                    "target_sha256": recipient["design"]["target_sha256"],
+                    "layout_sha256": recipient["design"]["layout_sha256"],
+                }
                 item["candidates"].append({"source":donor["case"],"source_kind":donor["source"],"key":donor["key"],
+                    "arm_comparison": comparison,
                     "relation":relation,"source_crystal":{k:v for k,v in donor["crystal"].items() if k!="coordinate_order"},
                     "source_design_nucleotides":donor["design"]["nucleotides"],"model_sha256":model,
                     "source_basis": donor["basis"], "review_sha256":donor["review_sha256"],"source_observations_sha256":donor["observations_sha256"],
@@ -304,6 +322,10 @@ def advice(root, args):
                 "plan_sha256":plan["record_sha256"],"progress_sha256":progress["record_sha256"],
                 "admissions":admissions,"target_order":sorted(targets,key=lambda name:{"FAILED_OR_HELD":0,"PLACED_AWAITING_REVIEW":1,"PREPARATION_REVIEW":2,"REVIEWED_SOURCE":3}[targets[name]["state"]]),
                 "targets":targets,"searches_started":0}
+        comparisons = [d["arm_comparison"] for case in result["target_order"]
+                       for d in targets[case]["candidates"]]
+        if comparisons:
+            result["arm_report"] = save_arm_page(root, comparisons)
         key=sha256(json.dumps(result,sort_keys=True).encode()).hexdigest()
         relative=f"donor-advice/{key}.json"
         file=path_in(root,relative)

@@ -347,10 +347,26 @@
     },
     "pre_mr_template_library": {
       "mode": "inspection",
-      "availability": "Birch development branch",
+      "availability": "Willow development branch",
       "argv": ["nasolve", "premr", "templates", "TEMPLATE_COLLECTION", "--like", "TARGET_DRAWING", "--json"],
       "result": "Lists measured neighbours in a curated local topology using the 5′ to 3′ drawing intervals. The target, recorded aliases and explicit exclusions stay outside the donor list. The command uses collection metadata only.",
       "guide": "docs/pre-mr-models.md#look-up-a-local-triangle-template"
+    },
+    "compare_birch_arms": {
+      "mode": "inspection",
+      "availability": "Willow development branch",
+      "argv": ["nasolve", "premr", "templates", "TEMPLATE_COLLECTION", "--compare-arms", "3T17", "3T18", "--json"],
+      "reopen_argv": ["nasolve", "premr", "templates", "TEMPLATE_COLLECTION", "--compare-arms", "3T17", "3T18", "--html"],
+      "result": "Inspect physical arm registers, endpoints and observed crystal evidence. Save HTML output to a new local file for a side-by-side chart.",
+      "guide": "docs/pre-mr-models.md#compare-a-donor-and-recipient"
+    },
+    "campaign_donor_review": {
+      "mode": "inspection",
+      "availability": "Willow development branch",
+      "argv": ["nasolve", "campaign", "premr", "CAMPAIGN", "--max-new-searches", "0", "--birch-donor", "TEMPLATE_COLLECTION", "3T17", "--json"],
+      "reopen_argv": ["nasolve", "campaign", "premr", "CAMPAIGN", "--max-new-searches", "0", "--no-private-donors"],
+      "result": "Contribute a reviewed public card to the private registry and check a completed campaign without searching. The second command pauses private donor use for that campaign.",
+      "guide": "docs/drawing-to-coot.md#compare-the-duplexes-before-transferring-a-bend"
     },
     "pre_mr_measured_scaffold": {
       "mode": "preparation",

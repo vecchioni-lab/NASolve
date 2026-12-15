@@ -194,3 +194,20 @@ def test_drawing_campaign_and_replay_are_discoverable_from_the_user_guide():
     assert replay.review_ranks and replay.max_new_searches == 0
     assert route["guide"] in (ROOT / "README.md").read_text()
     assert Path(route["guide"]).name in (ROOT / "docs/README.md").read_text()
+
+
+def test_donor_arm_comparison_and_privacy_are_available_in_command_guide():
+    workflows = json.loads((ROOT / "docs/current-behavior.json").read_text())["workflows"]
+    parser = build_parser()
+    compare = workflows["compare_birch_arms"]
+    read = parser.parse_args(compare["argv"][1:])
+    view = parser.parse_args(compare["reopen_argv"][1:])
+    assert read.compare_arms == view.compare_arms == ["3T17", "3T18"]
+    assert read.json and view.html
+    review = workflows["campaign_donor_review"]
+    before = parser.parse_args(review["argv"][1:])
+    paused = parser.parse_args(review["reopen_argv"][1:])
+    assert before.max_new_searches == paused.max_new_searches == 0
+    assert before.birch_donor == [["TEMPLATE_COLLECTION", "3T17"]]
+    assert paused.private_donors is False
+    assert compare["guide"] in (ROOT / "README.md").read_text()

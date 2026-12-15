@@ -14,6 +14,9 @@ def add_template_arguments(parser):
     parser.add_argument("--like", help="find neighbours of this drawing or PDB entry and exclude it")
     parser.add_argument("--exclude", action="append", default=[], help="withhold another design, entry or recorded alias")
     parser.add_argument("--check-cards", action="store_true", help="verify the SHA-256 of each returned card")
+    parser.add_argument("--compare-arms", nargs=2, metavar=("DONOR", "RECIPIENT"),
+                        help="compare two local designs, including any measured arms and crystal images")
+    parser.add_argument("--html", action="store_true", help="print a standalone --compare-arms page")
     parser.add_argument("--json", action="store_true", help="emit the matches as JSON")
 
 
@@ -55,8 +58,11 @@ def find_templates(library, *, like=None, exclude=(), check_cards=False):
     if not isinstance(rows, list) or not rows:
         raise ValueError("The template library needs at least one design.")
     names = {}
+    needs_arms = index.get("collection") == "Birch Design Library" and index.get("edition") == 4
     for row in rows:
         keys = _checked_row(row, root)
+        if needs_arms and not isinstance(row.get("arm_comparison"), dict):
+            raise ValueError(f"Missing Birch arm chart reference for {row['name']}.")
         if keys & names.keys():
             raise ValueError("A design, entry or alias identifies more than one card.")
         names.update((key, row) for key in keys)
@@ -81,10 +87,12 @@ def find_templates(library, *, like=None, exclude=(), check_cards=False):
             record["differences_bp"] = [abs(row["axis_nt"] - target["axis_nt"]),
                                         abs(middle - tm), abs(left - tl) + abs(right - tr)]
         if check_cards:
+            from .birch_arms import verify_chart_digest
             ref = row["card"]
             raw = (root / ref["relative_path"]).read_bytes()
             if hashlib.sha256(raw).hexdigest() != ref["sha256"]:
                 raise ValueError(f"Changed design card digest for {row['name']}.")
+            verify_chart_digest(root, row)
         matches.append(record)
     if target is not None:
         matches.sort(key=lambda r: (r["differences_bp"], r["resolution_A"], r["name"]))
@@ -99,6 +107,19 @@ def find_templates(library, *, like=None, exclude=(), check_cards=False):
 
 
 def report_templates(args):
+    if args.compare_arms:
+        from .birch_arms import compare_library
+        if args.like or args.exclude or (args.json and args.html):
+            raise ValueError("Compare two named arms separately from a shortlist. Choose one output format.")
+        result = compare_library(args.library, args.compare_arms)
+        if args.json:
+            print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
+        else:
+            from .donor_arm_report import arm_page, arm_text
+            print(arm_page([result]) if args.html else arm_text(result))
+        return 0
+    if args.html:
+        raise ValueError("Use --html with --compare-arms DONOR RECIPIENT.")
     rows = find_templates(args.library, like=args.like, exclude=args.exclude, check_cards=args.check_cards)
     if args.json:
         print(json.dumps(rows, indent=2, ensure_ascii=False))

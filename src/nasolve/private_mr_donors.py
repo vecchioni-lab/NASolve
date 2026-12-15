@@ -10,6 +10,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from .campaign_records import path_in, read_record, write_record
+from .birch_arms import check_crystal, manual_profile, template_measurement
+from .donor_arms import drawing_profile
 from .model_assessment import file_sha256
 from .pre_mr_parts import _layout
 from .pre_mr_templates import find_templates
@@ -44,10 +46,15 @@ def design(target, layout):
                 route = min(route[n:] + route[:n] for n in range(len(route)))
             routes.append(route)
         patterns.append(json.dumps([sorted(routes), tips[shift:] + tips[:shift]], separators=(",", ":")))
-    return {"target_sha256": file_sha256(target), "layout_sha256": file_sha256(layout),
+    layout_sha = file_sha256(layout)
+    result = {"target_sha256": file_sha256(target), "layout_sha256": layout_sha,
             "order": strands, "centre": centre, "nucleotides": sum(map(len, strands.values())), "arms": len(arms),
             "path_sha256": sha256(min(patterns).encode()).hexdigest(),
             "five_prime": card["physical_five_prime"]}
+    profile = drawing_profile(card, strands, arms, centre, patterns, layout_sha)
+    if profile:
+        result["arm_profile"] = profile
+    return result
 
 
 def crystal(model):
@@ -151,13 +158,8 @@ def checked_review(case, model, review_file, setup, physical, raw_ranks):
             "review_sha256": file_sha256(review_file), "reviewer": review["reviewer"], "basis": review["basis"]}
 
 
-def birch_review(collection, name):
-    root = Path(collection).resolve(strict=True)
-    entries = find_templates(root)
-    selected = [r for r in entries if name in (r["name"], r["entry"], *r["equivalent_entries"])]
-    if len(selected) != 1:
-        raise ValueError("Choose a single verified local Birch drawing or accession.")
-    row = selected[0]
+def template_design(root, row):
+    """Read the selected design, linked measurements and any mapped end inventory."""
     card_file = path_in(root,row["card"]["relative_path"])
     if file_sha256(card_file) != row["card"]["sha256"]:
         raise ValueError("The local Birch donor card has changed.")
@@ -165,24 +167,98 @@ def birch_review(collection, name):
     dep = card["deposit"]
     if dep["entry"] != row["entry"] or card["name"] != row["name"]:
         raise ValueError("The Birch accession and reviewed drawing disagree.")
-    model = path_in(root,dep["coordinates_from_collection_root"])
-    if file_sha256(model) != dep["sha256"]:
-        raise ValueError("The deposited coordinate checksum differs from the selected donor.")
     drawing = card["drawing"]
     target, layout = (path_in(card_file.parent, drawing[key]) for key in ("strands", "layout"))
     if any(file_sha256(f) != card["files"][f.name] for f in (target, layout)):
         raise ValueError("The measured donor's local layout or ordered strands changed.")
+    physical = design(target, layout)
+    if profile := physical.get("arm_profile"):
+        profile.update(label=row["name"], entry=row["entry"], card_sha256=row["card"]["sha256"])
+        if "arm_comparison" in row:
+            profile["measurement"] = template_measurement(root, row, card, physical)
+    return card, physical
+
+
+def birch_review(collection, name):
+    root = Path(collection).resolve(strict=True)
+    entries = find_templates(root)
+    selected = [r for r in entries if name in (r["name"], r["entry"], *r["equivalent_entries"])]
+    if len(selected) != 1:
+        raise ValueError("Choose a single verified local Birch drawing or accession.")
+    row = selected[0]
+    card, physical = template_design(root, row)
+    dep = card["deposit"]
+    model = path_in(root,dep["coordinates_from_collection_root"])
+    if file_sha256(model) != dep["sha256"]:
+        raise ValueError("The deposited coordinate checksum differs from the selected donor.")
+    observed = crystal(model)
+    if measured := physical.get("arm_profile", {}).get("measurement"):
+        check_crystal(measured, dep["sha256"], observed)
     info = {"source": "published_birch_deposit", "case": row["entry"], "aliases": [row["name"], *row["equivalent_entries"]],
-            "observations_sha256": None, "model_sha256": dep["sha256"], "shape_sha256":shape_sha(model), "design": design(target,layout),
-            "crystal": crystal(model), "ancestors": [], "review_sha256": file_sha256(card_file),
+            "observations_sha256": None, "model_sha256": dep["sha256"], "shape_sha256":shape_sha(model), "design": physical,
+            "crystal": observed, "ancestors": [], "review_sha256": row["card"]["sha256"],
             "basis": "Deposited coordinates and independent physical design in the selected local Birch card."}
     return model, info
+
+
+def _arm_reference(key, info):
+    return {"schema": "nasolve.reviewed-mr-arms/1", "donor_key": key,
+            "layout_sha256": info["design"]["layout_sha256"],
+            "target_sha256": info["design"]["target_sha256"],
+            "model_sha256": info["model_sha256"], "review_sha256": info["review_sha256"]}
+
+
+def _save_profile(library, key, info, profile):
+    # An existing v1 donor may gain drawing detail or measured evidence.
+    # Neither operation changes its identity or overwrites an earlier comparison.
+    design_fields = dict(profile)
+    measured = design_fields.pop("measurement", None)
+    for kind, data in (("design", design_fields), ("measurement", measured)):
+        if data is None:
+            continue
+        path = path_in(library, f"reviewed-mr-arms-v1/{key}/{kind}.json")
+        expected = {**_arm_reference(key, info), "kind": kind, "profile": data}
+        if path.exists():
+            existing = read_record(path)
+            existing.pop("record_sha256")
+            if existing != expected:
+                raise ValueError("An existing donor arm record differs from this source.")
+        else:
+            write_record(path, expected)
+
+
+def _load_profile(library, key, info):
+    profile = None
+    for kind in ("design", "measurement"):
+        path = path_in(library, f"reviewed-mr-arms-v1/{key}/{kind}.json")
+        if not path.exists():
+            continue
+        record = read_record(path)
+        record.pop("record_sha256")
+        data = record.pop("profile", None)
+        if not isinstance(data, dict) or record != {**_arm_reference(key, info), "kind": kind}:
+            raise ValueError("The arm comparison belongs to a different donor or drawing.")
+        if kind == "design":
+            if (data.get("target_sha256") != info["design"]["target_sha256"]
+                    or data.get("layout_sha256") != info["design"]["layout_sha256"]):
+                raise ValueError("The saved arm profile does not describe this ordered drawing.")
+            profile = data
+        elif profile is None:
+            raise ValueError("A donor measurement requires its original drawing profile.")
+        else:
+            if data.get("coordinate_sha256") != info["model_sha256"]:
+                raise ValueError("The saved arm measurement belongs to different coordinates.")
+            profile["measurement"] = data
+    return profile
 
 
 def store_donor(library, model, info):
     """Publish only coordinates and reviewed descriptive facts, always under a separate private root."""
     directory = library / "reviewed-mr-donors-v1"
     directory.mkdir(parents=True, exist_ok=True)
+    physical = dict(info["design"])
+    profile = physical.pop("arm_profile", None)
+    info = {**info, "design": physical}
     key = sha256(json.dumps(info, sort_keys=True).encode()).hexdigest()
     destination = path_in(directory,key)
     if not destination.exists():
@@ -198,6 +274,8 @@ def store_donor(library, model, info):
             write_record(child/"donor.json", {"schema":"nasolve.private-mr-donor/1",
                          "coordinates":path.name, **info})
             child.rename(destination)
+    if profile:
+        _save_profile(library, key, info, profile)
     return key
 
 
@@ -219,6 +297,9 @@ def read_library(library):
         info = {k:v for k,v in record.items() if k not in ("schema","coordinates","record_sha256")}
         if sha256(json.dumps(info, sort_keys=True).encode()).hexdigest() != child.name:
             raise ValueError("The registered private donor identity changed.")
+        profile = _load_profile(library, child.name, info)
+        if profile:
+            info["design"]["arm_profile"] = profile
         results.append({"key":child.name, **info})
     return results
 
@@ -268,9 +349,13 @@ def manual_sources(collection, anchors):
             strands = {s["name"]:s["sequence_5to3"] for s in row["strands"] if s.get("copies")==1}
             if len(strands)!=len(row["strands"]):
                 raise ValueError("The catalogued manual donor needs a complete single-copy strand order.")
+            physical = {"order":strands, "nucleotides":sum(map(len,strands.values()))}
+            profile = manual_profile(collection, manifest["files"], parent, row, entry, observed)
+            if profile:
+                physical["arm_profile"] = profile
             result.append({"key":source["sha256"], "source":"catalogued_manual_model","case":entry["entry"],
                            "aliases":[source["collection"]], "observations_sha256":None, "ancestors":[],
-                           "design":{"order":strands, "nucleotides":sum(map(len,strands.values()))},
+                           "design":physical,
                            "model_sha256":source["sha256"], "shape_sha256":shape_sha(model), "crystal":observed,
                            "review_sha256":ref["sha256"], "basis":source["source"] + " / " + source["collection"]})
     return result, held

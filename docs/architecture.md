@@ -10,6 +10,19 @@ scientist chooses a complete rank for the ordinary PostMR handoff. The
 unchanged-rank refinement receiver verifies that handoff against the original
 diffraction source and measures the written geometry again after Phenix.
 
+For [arm comparisons](pre-mr-models.md#compare-a-donor-and-recipient),
+`donor_arms` reads the already checked physical paths. `birch_arms` adds
+the library's measured crystal records after verifying the linked digests.
+The optional `nasolve.donor-arm-comparison/1` object sits on an eligible
+drawing-campaign candidate. Its directed mappings preserve strand polarity.
+Count-only rows have no strand or nick assignment. A matching profile may
+be added to an older donor via a fresh explicit contribution. The separate
+`nasolve.reviewed-mr-arms/1` records under `reviewed-mr-arms-v1/<key>/`
+bind model, review, target and layout hashes without changing the donor key.
+Contributions and reads follow the existing privacy gate. The HTML path
+and digest in the advice refer to the placements directory. The chart has
+no authority to select a shape, approve geometry or start a search.
+
 The [whole-body pre-MR constructor](pre-mr-models.md#build-one-unplaced-triangle-from-its-ordered-strands)
 fits three verified canonical duplexes to the physical crossover register.
 Its isolated Phenix minimization receives the declared base pairs and consecutive

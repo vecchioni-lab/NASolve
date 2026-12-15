@@ -441,9 +441,15 @@ def command(args):
             print("Private donor lookup is off for this campaign.")
         if advisory.get("receipt"):
             print(f"Private donor comparison: {advisory['status']} · {advisory['receipt']}")
+            if "arm_report" in advisory:
+                print("Compare the arms · from the placements directory · "
+                      + advisory["arm_report"]["relative_path"])
             for case, item in advisory["targets"].items():
                 for donor in item["candidates"]:
                     print(f"{case}: consider {donor['source']} · {donor['relation']}")
+                    if "arm_comparison" in donor:
+                        from .donor_arm_report import arm_text
+                        print(arm_text(donor["arm_comparison"]))
         for item in report.get("rank_reviews", []):
             print(f"{item['case']} / {item['role']} rank {item['rank']}: {item['action']} · {item['receipt']}")
             cyclic = item["cyclic_review"]

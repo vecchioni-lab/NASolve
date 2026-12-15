@@ -100,8 +100,13 @@ pair across the crossover gives the 3T18 register while preserving the length.
 Compare the measured duplex curves over the same registered sites and with
 the same fitting window. If only a segment corresponds, use it as a partial
 shape hypothesis and build the remaining sites from the recipient drawing.
-The current Birch shortlist flags rethreading for review. Comparing arm sizes,
-crossover positions and bends is an operator step. [Measured donor examples](pre-mr-models.md#choosing-a-duplex-and-testing-a-bend)
+A completed drawing campaign with eligible donors writes an offline arm chart
+under `placements/donor-advice/`. The terminal gives its name and JSON gives
+`private_donors.arm_report`. To compare two named designs directly, run
+`nasolve premr templates TEMPLATE_COLLECTION --compare-arms 3T17 3T18 --html > arms.html`.
+Check the centre cut, junction positions and measured bend windows before
+choosing any transfer. [Reading the chart](pre-mr-models.md#compare-a-donor-and-recipient)
+· [Measured donor examples](pre-mr-models.md#choosing-a-duplex-and-testing-a-bend)
 
 ## Choose an operation from the written evidence
 

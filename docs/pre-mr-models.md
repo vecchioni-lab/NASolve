@@ -373,6 +373,65 @@ All 18 drawings built three Coot 1.3.3 duplexes and reproduced the complete phys
 
 The 18 registered base drawings cover 2T3, 2T5, 2T6, 2T7, 2T8, 2T13, 3T7, 3T12 through 3T18, 4T7, 4T17, 4T24 and 4T28. A prospective search can use the target drawing while its solved coordinates stay closed. Eligibility of a whole donor for cutting requires the source strand/image correspondence and the target’s physical junction and nick assignments. [Transfer controls](campaign-model-roadmap.md#select-measured-mr-templates-from-a-drawing) · [Variant curation and donor criteria](campaign-model-roadmap.md#curate-variants-under-each-parent-design)
 
+### Compare a donor and recipient
+
+Before borrowing a bend, check where each helical strand crosses a junction
+and which base faces the centre strand's 5′ end. Use two named records in
+a local Birch collection. For registered crystal sites use a NASolve
+installation with the `topology` extra for Gemmi. The donor comes first.
+Omit the last flag for a text summary. The HTML file works offline and
+needs no script or server.
+
+```sh
+nasolve premr templates TEMPLATE_COLLECTION --compare-arms 3T17 3T18 --html > arms.html
+nasolve premr templates TEMPLATE_COLLECTION --compare-arms 3T17 3T18 --json
+nasolve premr templates TEMPLATE_COLLECTION --compare-arms mega-a2t7 9ZYW
+```
+
+This is an explicit retrospective read of both designs. For a withheld
+target, continue to use `--like` and `--exclude`. Adding `--check-cards`
+checks the returned cards and their linked arm charts where present.
+Neither comparison nor inspection changes the order of eligible templates.
+
+| What to look at | How to read the comparison |
+| --- | --- |
+| Arm lengths and junctions | Read the axis strand 5′ to 3′. The three paired tracts follow the return strands in that order. A nick within the central tract splits its oligo runs but leaves one tract. The overhang is additional. Deltas are recipient minus donor. |
+| Centre opening | The yellow diamond marks the base opposite the designed start. Check the other end as well. The crystal site may be shared between copies. Its phosphate inventory and the mounted sample's end chemistry require separate checks. |
+| Three possible arm assignments | Cycle the intact arms in their drawn direction. A full comparison requires a one-to-one assignment of all seven strand paths. A count-only comparison leaves the strand mapping and cut unknown. No assignment is selected. |
+| Measured bend | Expand the evidence for the paired slots used at each end of the observed duplex. Angles use the 3-, 5- and 7-pair windows in the card. They do not locate the bend or determine its direction. |
+| Crystal copies | Compare the design size, sugars in the asymmetric unit and actual space group separately. For a registered assembly, inspect the original sites, image operators and long or missing O3′–P links in JSON before considering transfer. |
+
+For example, 3T17 and 3T18 both have 31 nt per long strand. The paired
+tracts change from 6/17/6 to 5/18/6. The 3T17 measurement also has six
+O3′–P spans above 2.2 Å inside the arms. All six strand crossings at the
+three junctions are short. For registered Birch assemblies the comparison
+also reads the linked mmCIF. The JSON field `start_images` lists the mapped
+author sites and deposited atom occupancies for all designed starts. The
+3T17 drawing specifies a hydroxyl, while 8SJR B99 contains P, OP1 and OP2.
+This same site also occurs inside the strand in other crystal images.
+The 2T7 card resolves to 8D93 even if looked up
+by its 3GBI alias. In P1, the catalogue comparison of 7U3O and 9ZYW gives
+21/21/21 versus 20/21/22 nt. Use the exact record key when an accession
+names multiple designs. A control outside the template index stays outside
+the donor list. Missing lengths remain unknown and a reported zero stays zero.
+
+**In a completed drawing campaign**, use the existing private donor switch.
+To enrich an earlier local contribution, submit its checked card once from
+the current collection. This writes to the private registry. The following
+example allows zero new searches.
+
+```sh
+nasolve campaign premr CAMPAIGN --max-new-searches 0 --birch-donor TEMPLATE_COLLECTION 3T17 --json
+```
+
+When candidates exist, open `private_donors.arm_report.relative_path`
+under `CAMPAIGN/placements`. Each candidate's `arm_comparison` records
+the supporting counts and source references. Keep these pages local.
+Ordinary dataset campaigns retain their own checkpoint shortlist.
+An operator still chooses any span to resequence and tests the resulting
+body against the recipient's working data and crystal contacts.
+[Privacy settings and resume](drawing-to-coot.md#revisit-a-held-crystal-when-a-neighbour-becomes-available)
+
 ### Choose the search model and the chemistry stage
 
 The practical question is whether a change will help Phaser recognize the scattering body. A resolved placement changes the job. The job then becomes building and testing the actual sample chemistry in its density.

@@ -1018,19 +1018,16 @@ oligomeric or geometric class, candidate-coordinate chemistry evidence and
 other project-specific relationships. The exact hard gates/ranking rules remain
 deferred until a real heterogeneous campaign is available.
 
-**Next donor comparison.** Extend the drawing campaign shortlist with an
-arm-by-arm comparison before proposing coordinate transfer. Bind both physical
-layouts and the operators that relate the measured copies. Show each helical
-strand's nucleotide length, ordered flanking and interjunction pair counts,
-terminal overhangs and correspondence in the full molecule. Report the crystal
-setting and ASU content separately. For a measured bend, identify the paired
-sites and end windows used. A partial register or missing physical order
-should identify the segment that can be tested and what still needs review.
+**W568 · donor comparison.** The drawing campaign shortlist now
+[compares arm registers](pre-mr-models.md#compare-a-donor-and-recipient)
+using the ordered return strands, overhangs and both centre ends. Each
+eligible cyclic assignment is advisory. The chart separates observed
+crystal images and bend windows from the drawing. The 3T17 to 3T18
+and 2T7 to 3T18 examples distinguish a junction shift from a length
+change. The 7U3O and 9ZYW catalogue comparison is limited to counts.
 
-Acceptance examples are 3T17 to 3T18 (equal lengths, shifted crossover),
-a 31-nt 3T arm to a 21-nt recipient, and 7U3O to 9ZYW (both P1 with 126
-nucleotides, differing individual arm lengths). Preserve the directed
-strand and centre-nick assignments under each allowed arm mapping. A future
+**Next.** Select a testable measured span with protected ends and verify
+the resequenced body in its recipient's own crystal. A future
 P2 or P4 case needs its own molecular correspondences and observed
 crystallographic operators before equivalent arms can be grouped.
 [Operator comparison and counting convention](drawing-to-coot.md#compare-the-duplexes-before-transferring-a-bend)

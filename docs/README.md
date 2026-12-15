@@ -11,6 +11,10 @@ installed commands from original working data through placement, crystal
 contacts, physical strand assignment and a qualified PostMR refinement.
 The worked 899 and threefold cases show where the route stops.
 
+[Compare a donor and recipient](pre-mr-models.md#compare-a-donor-and-recipient)
+opens the side-by-side Birch arm chart from a drawing campaign or from two
+named designs. It separates the molecular repeat from the observed crystal images.
+
 [Find a command offline](#find-a-command-offline) by purpose, tool or flag.
 
 **Scientific outcomes.** [Where does the centre strand begin in a2T7?](a2t7-centre-register.md)
