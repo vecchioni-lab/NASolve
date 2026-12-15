@@ -17,7 +17,9 @@ named designs. It separates the molecular repeat from the observed crystal image
 Where both strands have an intact sequence match, [borrow a measured
 bend](pre-mr-models.md#borrow-a-bend-from-a-measured-segment) and [compare
 the complete arm with its straight parent](pre-mr-models.md#compare-two-repeat-searches)
-on the same working reflections.
+on the same working reflections. After expansion, [compare a coordinate
+edit with its numbered placement](pre-mr-models.md#review-a-placed-repeat-after-editing).
+Rotate both copies together and follow a contact even after the atoms separate.
 
 [Find a command offline](#find-a-command-offline) by purpose, tool or flag.
 

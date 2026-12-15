@@ -2,12 +2,12 @@
 from __future__ import annotations
 
 from hashlib import sha256
-from importlib.resources import files
 import json
 from pathlib import Path
 
 from .pre_mr_assembly import physical_strands
-from .pre_mr_pose import check_pose_destination, read_written_poses, report_bytes, write_new_outputs
+from .pre_mr_pose import check_pose_destination, read_written_poses
+from .pre_mr_repeat_page import publish
 from .pre_mr_repeat_geometry import dna_reach_limits, measure_rank
 from .run_context import resolve_artifact_path
 
@@ -118,12 +118,6 @@ def _comparison(straight, bent, straight_run, bent_run, observed_mtz):
     }
 
 
-def _page(report):
-    template = files("nasolve").joinpath("data/repeat-comparison.html").read_text(encoding="utf-8")
-    data = json.dumps(report, ensure_ascii=True, allow_nan=False, separators=(",", ":")).replace("<", r"\u003c")
-    return template.replace("__REPEAT_DATA__", data).encode("utf-8")
-
-
 def compare_repeats(straight, bent, straight_run, bent_run, directory, *, check=False, observed_mtz=None):
     straight, bent = (Path(p).resolve(strict=True) for p in (straight, bent))
     directory = Path(directory)
@@ -131,16 +125,4 @@ def compare_repeats(straight, bent, straight_run, bent_run, directory, *, check=
         for packet in (straight, bent):
             check_pose_destination(directory, packet)
     report = _comparison(straight, bent, straight_run, bent_run, observed_mtz)
-    outputs = [(directory / "comparison.json", report_bytes(report)), (directory / "index.html", _page(report))]
-    if check:
-        if any(path.is_symlink() or path.read_bytes() != raw for path, raw in outputs):
-            raise ValueError("The comparison differs from the two checked searches or the installed viewer.")
-    else:
-        directory.mkdir()
-        try:
-            write_new_outputs(outputs)
-        except BaseException:
-            if not any(directory.iterdir()):
-                directory.rmdir()
-            raise
-    return report
+    return publish(directory, report, "comparison", check)

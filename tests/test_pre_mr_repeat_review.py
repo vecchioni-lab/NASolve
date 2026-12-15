@@ -1,0 +1,220 @@
+"""Reopen a physical expansion and measure the edits in its own, unfolded frame."""
+from hashlib import sha256
+import json
+import math
+
+import pytest
+
+from nasolve.cli import main
+from .test_pre_mr_borrow import recipient
+from .test_pre_mr_repeat_comparison import matched
+
+gemmi = pytest.importorskip("gemmi")
+
+
+@pytest.fixture
+def expanded(matched, tmp_path):
+    _, packet, _ = matched
+    pose = tmp_path / "pose.json"
+    options = [str(packet), "--run", "1", "--rank", "2"]
+    assert main(["premr", "pose", *options, "--repeat-orbits", "--out", str(pose)]) == 0
+    generator = json.loads(pose.read_bytes())["repeat_orbits"]["by_operation"][0]["generator"]
+    full = tmp_path / "expansion"
+    assert main(["premr", "expand-repeat", *options, "--generator=" + generator, "--out", str(full)]) == 0
+    return packet, full
+
+
+def changed(folder, path, edit):
+    doc = gemmi.cif.read_file(str(folder / "molecule.cif"))
+    doc.sole_block().name = "coordinate_trial"
+    edit(doc.sole_block())
+    doc.write_file(str(path))
+    return path
+
+
+def move(block, site, atom, shift):
+    count = 0
+    for row in block.find("_atom_site.", ["auth_asym_id", "auth_seq_id", "label_atom_id", "Cartn_x"]):
+        if (row[0], int(row[1]), gemmi.cif.as_string(row[2])) == site + (atom,):
+            row[3] = str(float(row[3]) + shift)
+            count += 1
+    assert count == 1
+
+
+def review(expansion, output, *extra, check=False):
+    return main(["premr", "review-repeat", *map(str, expansion), *map(str, extra),
+                 "--check" if check else "--out", str(output)])
+
+
+def test_trial_remeasures_links_and_keeps_nick_and_image_after_move(expanded, tmp_path, capsys):
+    packet, full = expanded
+    source = json.loads((full / "assembly.json").read_bytes())
+    donor = source["crossovers"][0]
+    site = donor["strand"], donor["after"]
+    candidate = changed(full, tmp_path / "moved.cif", lambda b: move(b, site, "O3'", 4.0))
+    dest = tmp_path / "report"
+    args = ["--trial", "Flank", candidate]
+    capsys.readouterr()
+    assert review(expanded, dest, *args) == 0
+    log = capsys.readouterr().out
+    assert "Flank" in log and "53" in log and "index.html" in log
+    raw = (dest / "review.json").read_bytes()
+    report = json.loads(raw)
+    assert report["schema"] == "nasolve.pre-mr-repeat-review/1"
+    assert report["rank"] == 2 and report["images"] == source["images"]
+    assert not report["original_flags_rechecked"]
+    assert report["coordinate_basis"] == source["coordinate_basis"]
+    assert report["shape"]["donor"] == "donor"
+    assert report["design_label"] is None
+    assert report["assembly_sha256"] == sha256((full / "assembly.json").read_bytes()).hexdigest()
+    assert len(report["template_breaks"]) > 0
+    before, trial = report["models"]
+    assert before["sha256"] == source["model"]["sha256"]
+    assert trial["sha256"] == sha256(candidate.read_bytes()).hexdigest()
+    assert trial["movement"]["max_A"] == pytest.approx(4.)
+    assert trial["movement"]["atom"] == [*site, "O3'"]
+    assert trial["movement"]["C1_rms_A"] == 0
+    assert trial["packing"]["status"] == "UNMEASURED"
+    assert before["packing"]["status"] == "CONDITIONAL"
+    for item in (before, trial):
+        trace = {tuple(k): p for k, p in zip(report["contact_atom_order"], item["contact_xyz"], strict=True)}
+        for hit in item["contacts"]:
+            assert hit["distance_A"] == math.dist(*(trace[tuple(k)] for k in hit["atoms"]))
+        assert len(report["contact_atom_order"]) == len(item["contact_xyz"])
+        assert all(len(s["features"]) == 14 for s in item["steps"])
+        assert len(item["sites"]) == 60
+        assert len(item["steps"]) == 53
+        assert sum(r["crossing"] for r in item["steps"]) == 5
+        assert item["opening"]["after"] == 18 and item["opening"]["at_junction"]
+        assert "O3_O5_A" in item["opening"] and "distance_A" not in item["opening"]
+        assert item["review"]
+    changes = [(a["strand"], a["after"]) for a, b in zip(before["steps"], trial["steps"])
+               if a["distance_A"] != b["distance_A"]]
+    assert changes == [site]
+    html = (dest / "index.html").read_bytes()
+    assert b"Flank" in html and b"<canvas" in html
+    assert b"function drawScene(" in html and b"__REPEAT_" not in html
+    assert str(tmp_path).encode() not in html + raw
+    moved = tuple(p.rename(p.with_name(p.name + "-new")) for p in (packet, full))
+    new_arg = args[:2] + [candidate.rename(tmp_path / "trial.cif")]
+    page = dest.rename(tmp_path / "portable")
+    assert review(moved, page, *new_arg, check=True) == 0
+    assert review(moved, page, check=True) == 2
+    (page / "index.html").write_bytes(html + b" ")
+    assert review(moved, page, *new_arg, check=True) == 2
+    assert (page / "review.json").read_bytes() == raw
+
+
+@pytest.mark.parametrize("file", ["assembly.json", "molecule.cif"])
+def test_replay_requires_both_original_expansion_files(expanded, tmp_path, file):
+    _, folder = expanded
+    path = folder / file
+    path.write_bytes(path.read_bytes() + b" ")
+    assert review(expanded, tmp_path / "bad") == 2
+    assert not (tmp_path / "bad").exists()
+
+
+def test_coordinate_edits_only_and_no_writes_into_inputs(expanded, tmp_path):
+    packet, full = expanded
+    dest = tmp_path / "output"
+    def change(tag, value):
+        return lambda b: b.find_values("_atom_site." + tag).__setitem__(0, value)
+    for idx, operation in enumerate([
+        change("label_seq_id", "999"), change("auth_asym_id", "Y"),
+        change("B_iso_or_equiv", "48.7"), change("occupancy", "0"),
+        change("label_alt_id", "z"), change("type_symbol", "Ne"), change("Cartn_z", "nan"),
+        lambda b: b.set_pair("_cell.length_a", "40"),
+    ]):
+        path = changed(full, tmp_path / f"t-{idx}.cif", operation)
+        assert review(expanded, dest, "--trial", "edit", path) == 2
+        assert not dest.exists()
+    parent = full / "molecule.cif"
+    for label in ("../bad", "<img>", "As placed", ""):
+        assert review(expanded, dest, "--trial", label, parent) == 2
+    assert review(expanded, dest, "--trial", "Edit", parent, "--trial", "edit", parent) == 2
+    for bad in (full / "bad", packet / "searches" / "bad"):
+        assert review(expanded, bad) == 2
+        assert not bad.exists()
+    assert review(expanded, dest) == 0
+    assert review(expanded, dest) == 2
+    assert review(expanded, dest, check=True) == 0
+
+
+@pytest.mark.parametrize("matched", ["observed"], indirect=True)
+def test_flagged_expansion_retains_separate_original_flag_proof(expanded, tmp_path):
+    label = "Bend +30°, tips free"
+    inputs = ("--trial", label, expanded[1] / "molecule.cif", "--design-label", "Example strand")
+    original = ("--observed-mtz", tmp_path / "work.mtz")
+    dest = tmp_path / "checked"
+    assert review(expanded, dest, *inputs, *original) == 0
+    result = json.loads((dest / "review.json").read_bytes())
+    assert result["original_flags_rechecked"]
+    assert result["models"][1]["name"] == label
+    assert result["design_label"] == "Example strand"
+    assert review(expanded, dest, *inputs, check=True) == 2
+    assert review(expanded, dest, *inputs, *original, check=True) == 0
+    assert review(expanded, dest, "--trial", "Other", *inputs[2:], *original, check=True) == 2
+    assert review(expanded, dest, *inputs[:-1], "Different", *original, check=True) == 2
+
+
+def test_unwitnessed_global_translation_and_invalid_sites(expanded, tmp_path):
+    def translate(block):
+        for r in block.find("_atom_site.", ["Cartn_y"]):
+            r[0] = str(float(r[0]) + 3)
+
+    path = changed(expanded[1], tmp_path / "translated.cif", translate)
+    dest = tmp_path / "translated"
+    assert review(expanded, dest, "--trial", "Moved", path) == 0
+    moved = json.loads((dest / "review.json").read_bytes())["models"][1]
+    assert not moved["movement"]["frame_witnesses"]
+    assert moved["movement"]["C1_rms_A"] == pytest.approx(3.)
+    assert moved["packing"]["status"] == "UNMEASURED"
+    assert "below_2_2" not in moved["packing"]
+    assert moved["versus_placement"]["contacts"]["retained"] == moved["in_molecule"]["below_2_2"]
+    path.write_bytes(path.read_bytes() + b"\ndata_unexpected\n_cell.length_a 99\n")
+    assert review(expanded, tmp_path / "wrong", "--trial", "Two", path) == 2
+
+
+@pytest.mark.parametrize("command", ["review-repeat", "compare-repeats"])
+def test_contact_tools_explain_missing_spatial_library(command, monkeypatch, capsys):
+    import sys
+    monkeypatch.setitem(sys.modules, "scipy.spatial", None)
+    args = [] if command == "review-repeat" else ["--straight-run", "1", "--bent-run", "1"]
+    assert main(["premr", command, "example", "other", *args, "--out", "dest"]) == 2
+    assert "topology-fit" in capsys.readouterr().err
+
+
+def test_conditional_full_cell_counts_external_pairs_once():
+    from nasolve.pre_mr_repeat_frame import cell_contacts
+
+    frame = {"space_group": "P 63", "cell": [60, 60, 90, 90, 90, 120]}
+    assembly = {"source_frame": frame, "images": ["x,y,z", "-y,x-y,z", "-x+y,-x,z"]}
+    moves = {"frame_witnesses": [1, 2, 3], "copy_residual_A": 0., "tolerance_A": 1.e-5}
+    # A lattice join across a and a neighbour half a cell above. The two copies
+    # yield two basal contacts and two opposite ends of the c repeat.
+    atoms = {("A", 1, "P"): [0., 0., 0.], ("B", 2, "P"): [59., 0., 0.],
+             ("C", 3, "P"): [0., 0., 44.]}
+    result = cell_contacts(assembly, atoms, moves)
+    assert result["molecule_images"] == ["x,y,z", "x-y,x,z+1/2"]
+    assert result["below_2_2"] == 6 and result["below_1_2"] == 4
+    assert len({tuple(h["atoms"]) for h in result["contacts"]}) == 6
+    assert any(h["target_translation"][2] for h in result["contacts"])
+    frame["space_group"] = "P 3"
+    assert cell_contacts(assembly, atoms, moves)["below_2_2"] == 1
+    frame["cell"][2] = 4.
+    assert cell_contacts(assembly, atoms, moves)["status"] == "UNMEASURED"
+    frame["space_group"] = "R 3:H"
+    assert cell_contacts(assembly, atoms, moves)["status"] == "UNMEASURED"
+
+
+def test_unmeasured_is_neither_a_recovery_nor_a_new_defect():
+    from nasolve.pre_mr_repeat_review import _change
+
+    def record(unknown):
+        return {"contacts": [], "steps": [dict(strand="A", after=1, OP_sign=None,
+                outside=[] if unknown else ["angle"], unmeasured=["angle"] if unknown else [])]}
+
+    lost = _change(record(False), record(True))["outside_terms"]
+    assert lost["outside_to_unknown"] == 1 and lost["lost"] == 0
+    seen = _change(record(True), record(False))["outside_terms"]
+    assert seen["unknown_to_outside"] == 1 and seen["new"] == 0

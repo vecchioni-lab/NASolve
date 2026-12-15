@@ -28,6 +28,17 @@ Open `strand-review/doctor.json`. If the incoming model supports a complete assi
 
 An ordered centre change remains an available comparison even when its phosphate has weak density. A flagged phosphorus that stays internal in every tested register instead calls for an inspection of the surrounding trace and displacement parameters. A displaced positive lobe points to an alternative local position. With no flag or order change, the program keeps the current register. Check the separate `sticky_end_inspection` for each seed. It gives the partner, image and range of the intended heavy-atom contacts, including how many fall below 2.2 Å. A complete sequence can still have two colliding tips or an open end interface. Known phosphate perturbations in different crystals show that the same contour can detect many or none.
 
+For a verified one-arm repeat, first distinguish an incomplete view from
+an interrupted backbone. With the numbered search, [follow the crystal
+images](pre-mr-models.md#follow-the-strands-across-three-crystal-images),
+expand the chosen generator and [review the full molecule](pre-mr-models.md#review-a-placed-repeat-after-editing).
+In the 3T18 example the raw arm had 62 of 186 sites. Both the expanded
+molecule and the edited trial had 186 sites and six broken steps. The
+first assessment returned `CHECK_ASU_COVERAGE`. Both complete views
+returned `REVIEW_BACKBONE_PATHS` with `REVIEW_INTERRUPTED_PATHS`.
+These are completed inspections. Read the JSON action even on exit 0.
+None provided the registered packet needed by `followup`.
+
 ## Try a child and return to the parent
 
 Use [the fixed-site comparison](fixed-track-register.md#compare-all-three-assignments)

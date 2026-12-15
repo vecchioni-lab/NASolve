@@ -60,6 +60,8 @@ nasolve = [
   "data/register-density.html",
   "data/register-cyclic.html",
   "data/repeat-comparison.html",
+  "data/repeat-scene.js",
+  "data/repeat-review.html",
   "data/density-inspection.html",
   "data/replay/*.pdb",
 ]

@@ -311,6 +311,14 @@
       "result": "Writes molecule.cif and assembly.json for one measured finite generator. Preserves the declared canonical strand sequences, 5′ hydroxyls and measured crossover distances; the inspection model has no assigned crystal lattice.",
       "guide": "docs/pre-mr-models.md#inspect-one-placed-repeat-as-a-physical-molecule"
     },
+    "pre_mr_repeat_review": {
+      "mode": "inspection",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve", "premr", "review-repeat", "repeat-trial", "inspected-triangle", "--trial", "Edited", "EDITED.cif", "--out", "REVIEW"],
+      "reopen_argv": ["nasolve", "premr", "review-repeat", "repeat-trial", "inspected-triangle", "--trial", "Edited", "EDITED.cif", "--check", "REVIEW"],
+      "result": "Regenerates the chosen threefold molecule from the numbered placement. Compare strands, all three junctions, the true centre opening, DNA intervals and short contacts at fixed scale. Omit --trial for the starting molecule alone. Repeat it for multiple coordinate edits. Exit 0 records measurements only.",
+      "guide": "docs/pre-mr-models.md#review-a-placed-repeat-after-editing"
+    },
     "pre_mr_original_flags": {
       "mode": "preparation",
       "availability": "Birch development branch",

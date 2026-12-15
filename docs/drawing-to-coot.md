@@ -161,6 +161,10 @@ two repeat searches](pre-mr-models.md#compare-two-repeat-searches) to
 locate the junctions and separate overhang clashes from contacts wholly
 inside the paired regions. The 3T18 control improved the first-ranked
 score while retaining six open strand crossings at three junctions.
+After `expand-repeat`, [review the complete molecule and any coordinate
+edits](pre-mr-models.md#review-a-placed-repeat-after-editing). Save the
+generator and its integer offsets with the packet. Check every step
+before considering a reconstruction for refinement.
 
 ## Keep a tentative placement for reconstruction
 

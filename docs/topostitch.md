@@ -89,7 +89,7 @@ The two checks below use different data and answer different questions.
 | --- | --- |
 | `nasolve-topostitch-prepare example` / `request` / `paired` / `inspect` | Export the installed arithmetic example, bind explicit reviewed source/template inputs, then construct and replay a canonical paired alternative; real ends and unchanged parent retained, with no native job or adoption. |
 | `nasolve-topostitch-inspect` | Describe verified ends, periodic images, canonical contacts and declared-topology windows; print a review report. |
-| `nasolve-topostitch-fit` | Propose bounded canonical-pair motion; explicit `native-phosphate` uses compatible Cedar owners for bounded six-atom receiving. Neither route establishes scientific acceptance or selects a checkpoint. |
+| `nasolve-topostitch-fit` | Propose bounded canonical-pair motion. For a registered continuation with a native record, `native-phosphate` defaults to six atoms. Unphased canonical DNA also supports [coupled sugars and whole endpoints](topostitch-preview.md#release-the-two-endpoint-bases-w297). These modes test one connection and leave checkpoint selection to the reviewer. |
 | `nasolve-topostitch-preview` | Inspect explicit scope with `--inspect-window`, or write a separate candidate with `--out`, fixed anchors, transformed ANISOU and serialized-backbone checks. |
 | `nasolve-topostitch-cut-preview` | Describe graph IDs or freeze a proposal; explicit `--export-preview` / `--replay-export` also save and verify reviewed whole-asym diagnostic CIFs. No checkpoint or native restart. |
 | `nasolve-topostitch-view` | Inspect replayed proposals or trusted saved exports in offline HTML; compare explicit cuts and save a source-bound preference. No approval or selection. |

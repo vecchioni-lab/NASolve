@@ -8,6 +8,15 @@ repository history.
 
 ## [Unreleased]
 
+- [`nasolve premr review-repeat`](docs/pre-mr-models.md#review-a-placed-repeat-after-editing)
+  replays a numbered placement and its exact physical expansion. Inspect
+  coordinate-only edits in the same frame, including junctions, the actual
+  centre opening, local DNA geometry and short contacts. The offline viewer
+  and `nasolve.pre-mr-repeat-review/1` are optional. Earlier packets,
+  saved comparisons and expansion files require no migration.
+- Both repeat viewers now explain how to install the SciPy dependency.
+  The search guide checks the NAPrep triangle option in the actual installation.
+
 - The [drawing walkthrough](docs/drawing-to-coot.md#check-the-triangle-exporter)
   now checks for NAPrep’s `pairs --triangle` option and identifies a
   tested revision. Two builds labelled 0.3.0 differ in this capability.

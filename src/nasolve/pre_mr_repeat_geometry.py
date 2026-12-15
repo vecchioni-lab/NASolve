@@ -92,6 +92,12 @@ def _register(repeat, chains):
 
 
 def _molecule(raw, register):
+    sites, contacts, _ = physical_geometry(raw, register)
+    return sites, contacts
+
+
+def physical_geometry(raw, register):
+    """Measure a checked expansion or an edit with exactly the same atom inventory."""
     import gemmi
     import numpy as np
     from .pre_mr_whole_geometry import close_contacts
@@ -113,7 +119,7 @@ def _molecule(raw, register):
     for hit in contacts:
         hit["overhang"] = any(not register[c, n]["paired"] for c, n, _ in hit["atoms"])
         hit["xyz"] = [atoms[tuple(k)] for k in hit["atoms"]]
-    return sites, contacts
+    return sites, contacts, atoms
 
 
 def _summarize(contacts):
@@ -131,7 +137,27 @@ def _review(report, raw, operation, register, copies, hits, limits):
         reach = _reach(by_site[strand, pos], by_site[strand, pos + 1], limits)
         crossings.append({**link, "reach": reach})
     links = report["backbone_links"]
-    # The centre can open exactly at one junction. Its O3′–O5′ aperture is never an O3′–P link.
+    opening = centre_opening(report, sites, crossings)
+    if len(links) != len(sites) - len(report["strands"]) or any(not math.isfinite(x["distance_A"]) for x in links):
+        raise ValueError("Cannot account for every directed backbone step of the physical assembly.")
+    passing = sum(within_body_link(row["distance_A"]) for row in links)
+    return {
+        "operation": operation, "images": report["images"],
+        "molecule_sha256": report["model"]["sha256"], "sites": sites,
+        "terminal_phosphates_removed": report["terminal_phosphates_removed"], "opening": opening,
+        "backbone_links": links, "crossovers": crossings,
+        "in_range_links": passing,
+        "in_range_crossings": sum(within_body_link(row["distance_A"]) for row in crossings),
+        "maximum_A": max(row["distance_A"] for row in crossings),
+        **contact_counts(contacts),
+        "contacts": contacts, "external_directed": external,
+        "status": "RECONSTRUCTION_REQUIRED" if passing != len(links) or contacts or external
+                  else "REVIEW_CHEMISTRY_AND_DENSITY",
+    }
+
+
+def centre_opening(report, sites, crossings):
+    """The centre can open at one junction. Its O3′–O5′ gap is never an O3′–P link."""
     centre = [s for s in sites if s["strand"] == report["centre"]]
     end, start = centre[-1], centre[0]
     opening = {"strand": report["centre"], "after": end["position"], "donor_image": end["arm"],
@@ -142,24 +168,15 @@ def _review(report, raw, operation, register, copies, hits, limits):
         directions.append((end["arm"], start["arm"]))
     if len(directions) != 6 or set(directions) != {(i, j) for i in range(3) for j in range(3) if i != j}:
         raise ValueError("Cannot resolve three reciprocal junctions from the physical crossings and centre opening.")
-    if len(links) != len(sites) - len(report["strands"]) or any(not math.isfinite(x["distance_A"]) for x in links):
-        raise ValueError("Cannot account for every directed backbone step of the physical assembly.")
-    passing = sum(within_body_link(row["distance_A"]) for row in links)
+    return opening
+
+
+def contact_counts(contacts):
     between = [h for h in contacts if h["interarm"]]
     return {
-        "operation": operation, "images": report["images"],
-        "molecule_sha256": report["model"]["sha256"], "sites": sites,
-        "terminal_phosphates_removed": report["terminal_phosphates_removed"], "opening": opening,
-        "backbone_links": links, "crossovers": crossings,
-        "in_range_links": passing,
-        "in_range_crossings": sum(within_body_link(row["distance_A"]) for row in crossings),
-        "maximum_A": max(row["distance_A"] for row in crossings),
         "in_molecule": _summarize(contacts), "interarm": _summarize(between),
         "interarm_overhang": _summarize([h for h in between if h["overhang"]]),
         "interarm_paired": _summarize([h for h in between if not h["overhang"]]),
-        "contacts": contacts, "external_directed": external,
-        "status": "RECONSTRUCTION_REQUIRED" if passing != len(links) or contacts or external
-                  else "REVIEW_CHEMISTRY_AND_DENSITY",
     }
 
 

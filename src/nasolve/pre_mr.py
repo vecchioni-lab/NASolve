@@ -61,6 +61,16 @@ def add_pre_mr_parser(subparsers):
     expand.add_argument("--generator", required=True, help="full crystal operator from pose --repeat-orbits")
     expand.add_argument("--observed-mtz", type=Path, help="also verify the original work and Free R assignments")
     expand.add_argument("--out", type=Path, required=True, help="new directory for the inspection mmCIF and report")
+    review = actions.add_parser("review-repeat", help="check an expanded molecule and coordinate edits against the original placement")
+    review.add_argument("packet", type=Path, help="the original numbered search packet")
+    review.add_argument("expansion", type=Path, help="unchanged expand-repeat directory with assembly.json and molecule.cif")
+    review.add_argument("--design-label", help="display name for the target, separate from any measured shape donor")
+    review.add_argument("--trial", nargs=2, action="append", default=[], metavar=("NAME", "CIF"),
+                        help="named copy of the physical mmCIF with coordinates edited in place in the original frame (repeatable)")
+    review.add_argument("--observed-mtz", type=Path, help="also recheck original work and Free R assignments")
+    destination = review.add_mutually_exclusive_group(required=True)
+    destination.add_argument("--out", type=Path, help="new folder for review.json and the offline index.html")
+    destination.add_argument("--check", type=Path, help="recheck a saved review using the same inputs and trial names")
     compare = actions.add_parser("compare-repeats", help="compare every recorded rank of an original and a bent repeat")
     compare.add_argument("straight", type=Path, help="original complete repeat packet")
     compare.add_argument("bent", type=Path, help="bent repeat packet from the same library arm")
@@ -848,6 +858,25 @@ def pre_mr_command(args) -> int:
             report = json.loads((run / "report.json").read_bytes())
             print(f"{report['message']} {report['status']}. Ordinary run: {run}")
             return phaser_exit_code(report["status"])
+        if args.pre_mr_action in {"compare-repeats", "review-repeat"}:
+            try:
+                import gemmi  # noqa: F401
+                import scipy.spatial  # noqa: F401
+            except ImportError as exc:
+                raise ValueError("Repeat contact checks need Gemmi and SciPy. Install NASolve with the topology-fit extra.") from exc
+        if args.pre_mr_action == "review-repeat":
+            from .pre_mr_repeat_review import review_repeat
+
+            report = review_repeat(args.packet, args.expansion, args.trial, args.out or args.check,
+                                   check=args.check is not None, observed_mtz=args.observed_mtz,
+                                   design_label=args.design_label)
+            for row in report["models"]:
+                print(f"{row['name']} · {row['links_in_range']}/{len(row['steps'])} O3′–P steps in 1.25–2.10 Å, "
+                      f"{row['steps_outside']} steps outside DNA reference intervals, "
+                      f"{row['in_molecule']['below_2_2']} internal short contacts. "
+                      f"Cell check {row['packing']['status']}. {', '.join(row['review'])}")
+            print(f"{'Verified' if args.check else 'Wrote'} {(args.out or args.check) / 'index.html'}")
+            return 0
         if args.pre_mr_action == "compare-repeats":
             from .pre_mr_repeat_comparison import compare_repeats
 
@@ -1073,7 +1102,9 @@ def pre_mr_command(args) -> int:
             bent_bodies=bends,
         )
     except (RuntimeError, OSError, ValueError, subprocess.SubprocessError) as exc:
-        print(f"Could not prepare the PreMR search: {exc}", file=sys.stderr)
+        action = ("review the repeat" if args.pre_mr_action == "review-repeat" else
+                  "compare the repeats" if args.pre_mr_action == "compare-repeats" else "prepare the PreMR search")
+        print(f"Could not {action}: {exc}", file=sys.stderr)
         return 2
     print(
         f"Prepared {len(result['bodies'])} search bodies for "

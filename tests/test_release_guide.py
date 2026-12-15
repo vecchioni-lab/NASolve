@@ -105,6 +105,21 @@ def test_measured_bend_guide_keeps_a_complete_design_repeat():
     assert compare.out == check.check
 
 
+def test_repeat_review_guide_follows_the_export_and_keeps_each_trial():
+    workflows = GUIDE["workflows"]
+    parser = build_parser()
+    source = parser.parse_args(workflows["pre_mr_expand_repeat"]["argv"][1:])
+    review = workflows["pre_mr_repeat_review"]
+    made, check = (parser.parse_args(review[k][1:]) for k in ("argv", "reopen_argv"))
+    assert made.packet == check.packet == source.packet
+    assert made.expansion == check.expansion == source.out
+    assert made.out == check.check
+    assert made.trial == check.trial == [["Edited", "EDITED.cif"]]
+    guide = (ROOT / "docs/pre-mr-models.md").read_text()
+    assert "python -m pip install '.[topology-fit]'" in guide
+    assert "nasolve premr review-repeat --help" in guide
+
+
 def test_guide_reopens_the_paired_preparation_it_created():
     workflows = GUIDE["workflows"]
     request = workflows["paired_end_request"]["argv"]

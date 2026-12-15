@@ -184,16 +184,22 @@ def assemble_image(strands, pose, repeat, sources, orbits, generator):
     return report, raw
 
 
-def expand_repeat(packet, number, rank, generator, destination, *, observed_mtz=None):
-    """Write a canonical physical molecule and every linear O3′–P distance, retaining the numbered run."""
-    packet = Path(packet).resolve(strict=True)
-    destination = Path(destination)
-    check_pose_destination(destination, packet)
+def measured_expansion(packet, number, rank, generator, *, observed_mtz=None):
+    """Regenerate the exact expansion from its numbered placement, including core projection."""
     pose = read_pose(packet, number, rank, observed_mtz=observed_mtz)
     strands = physical_strands(packet, pose)
     with measured_repeat_arm(packet, pose) as (model, repeat, orbits):
         sources = _source_residues(model, orbits["measured_model_sha256"])
         report, raw = assemble_image(strands, pose, repeat, sources, orbits, generator)
+    return report, raw, repeat, orbits["template_breaks"]
+
+
+def expand_repeat(packet, number, rank, generator, destination, *, observed_mtz=None):
+    """Write a canonical physical molecule and every linear O3′–P distance, retaining the numbered run."""
+    packet = Path(packet).resolve(strict=True)
+    destination = Path(destination)
+    check_pose_destination(destination, packet)
+    report, raw, _, _ = measured_expansion(packet, number, rank, generator, observed_mtz=observed_mtz)
     outputs = [(destination / "molecule.cif", raw), (destination / "assembly.json", report_bytes(report))]
     destination.mkdir()
     try:

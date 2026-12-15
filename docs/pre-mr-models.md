@@ -12,6 +12,7 @@ A successful drawing-built seed gives AutoMR enough correctly arranged DNA to fi
 | A measured neighbour with the same strand paths | Use `premr scaffold` to trim measured spans to the physical strands and resequence them, then `premr prepare --scaffold`. |
 | A triangle whose three arms have the same sequence and drawn pair register | Use `premr repeat` to choose one duplex from the parts library. When one repeat accounts for the asymmetric unit, pass its report to `prepare --asu-repeat`. |
 | A placed repeat to inspect as a whole molecule | Run `premr pose --repeat-orbits`, choose a listed generator, and use `premr expand-repeat` to write the physical strands. |
+| A physical expansion with optional coordinate edits | [Review the whole path](#review-a-placed-repeat-after-editing) with `premr review-repeat`. Keep the original packet and both expansion files. |
 | A model already oriented and positioned in the target crystal | Use [`premr placed-phases`](#phase-a-triangle-that-is-already-placed) to combine its fixed-coordinate phases with the measured working amplitudes. |
 | A reciprocal crossover that may stitch one base earlier or later | Trace both experimental strands with `premr stitch-register`, then use `premr stitch-model` to resequence the physical coordinate model. |
 | A duplex with a well-defined middle and uncertain junctions | Add `--paired-core FIRST LAST` to a single-arm search. Inspect where that placement would carry the rest of the original arm with `pose --project-arm`. |
@@ -681,6 +682,81 @@ and [fixed-junction controls](topostitch-periodic.md#w482w483--separate-interior
 before proposing a new rebuild. The present two searches stop at
 inspection. Neither supplied a refinement in this comparison.
 
+### Review a placed repeat after editing
+
+Can an edit shorten a junction gap without damaging the duplexes?
+Keep the numbered packet and both files from [the physical expansion](#inspect-one-placed-repeat-as-a-physical-molecule).
+Leave `inspected-triangle/assembly.json` and `molecule.cif` untouched.
+For the starting molecule alone, omit `--trial`. To compare several
+edits, give each one a distinct name and repeat `--trial NAME FILE`.
+
+```sh
+nasolve premr review-repeat repeat-trial inspected-triangle --trial Edited EDITED.cif --out REVIEW
+nasolve premr review-repeat repeat-trial inspected-triangle --trial Edited EDITED.cif --check REVIEW
+```
+
+Open `REVIEW/index.html`. Pick either half of one junction and rotate
+the two models together. Select **Overlay** to see the other trace in
+grey. Select a sugar or a numbered square to inspect the outgoing step.
+The contact selector follows the same two named atoms through both
+models, including a pair that moves out of the short-contact list.
+
+* **Which molecule?** The reader regenerates the saved rank and all
+  three crystal images with their integer offsets. It verifies both
+  expansion files byte for byte. The optional `--design-label 3T18` is
+  a display name you supply. A measured bend donor comes from the
+  verified source record. A projected arm retains its core-only origin.
+* **Which changes?** Edit a separate copy of the exported mmCIF. Keep
+  one model, all atom identifiers, row order, occupancies, displacement
+  parameters and other fields. Only the three Cartesian columns can
+  change. Whitespace and the data block name may differ. A rewrite that
+  adds cell records or changes the register needs a different review.
+  The page compares positions as supplied, without fitting. Preserve
+  the edit history separately.
+* **Which links?** Count actual 5′→3′ steps. Each junction has two
+  directions. At a centre opening, measure O3′–O5′ without inventing a
+  P. The 1.25–2.10 Å O3′–P screen tests gross connectivity. Inspect
+  all six lengths and eight angles per step, including both flanking
+  C–O attachments, the named phosphate cage and the sugar checks.
+  The [DNA reference intervals](https://doi.org/10.1093/nar/gkaf1335)
+  are diagnostic. A real refinement still needs a check of the bonds
+  and restraints the native program actually used.
+* **Which contacts?** Count interresidue heavy atoms below 2.2 Å
+  excluding direct and two-bond neighbours. Separate contacts between
+  arms involving either overhang, those between paired regions and
+  those within an arm including its own overhangs. The latter can
+  include a short O3′–P between the wrong neighbours of a straight
+  template. A false neighbour can hide a real gap.
+* **Which cell?** The external count assumes the named whole molecule
+  at identity and, for P 6₃, at `x-y,x,z+1/2`, plus lattice translations.
+  It counts each external pair once in the full cell. The same physical
+  opening travels with each copy. This differs from the directed image
+  contacts in `compare-repeats`. Three fixed noncollinear atoms and
+  equivalent motions within 10⁻⁵ Å witness the frame. Other settings,
+  inconsistent motion or ambiguous image coverage leave the external
+  check unmeasured. The experimental ASU stays unchanged.
+
+To reopen elsewhere, keep the packet, original expansion, trial files
+and review. Repeat the labels, trial order and any original-flag check
+with the same viewer build. For an originally flagged packet,
+`--observed-mtz ORIGINAL.mtz` on expansion and both review commands
+rechecks that selection. For an operator-supplied work file, omit it
+and keep the independent work-selection evidence. Exit 0 means a
+completed measurement or identical replay of `review.json` and
+`index.html`. Read each model's `review` list. No model is ranked,
+refined or sent to AutoMR. Both files contain local coordinate data.
+
+**3T18 control.** The recipient was the ordered drawing. Only seven
+paired positions from 3T16 supplied the bend. At rank one, releasing
+the attached tips alone reduced internal short contacts from 150 to
+48. The longest required link stayed at 15.01 Å. Moving both flanks
+and tips reduced that gap to 6.38 Å. All six links across the three
+junctions remained open. Of the 173 other steps, those outside one
+or more DNA intervals rose from 18 to 158. Inspect B28→B29. O3′–P
+falls from 1.599 to 1.322 Å and still passes the broad screen. Four
+local measurements now fall outside their intervals. No diffraction
+test followed this geometry check.
+
 ### Read a numbered placement against the drawing
 
 ```sh
@@ -709,13 +785,20 @@ Core packets and their pose reports use schema 3. The existing complete-target a
 
 ### Make a search packet
 
-Install Birch in a fresh Python environment for the experimental commands. The topology extra supplies Gemmi.
+In a fresh Python environment, start at the root of the NASolve
+checkout containing these commands. The repeat viewers use Gemmi
+and SciPy. Record the source revision and check both commands.
 
 ```sh
-python -m pip install 'NASolve[topology] @ git+https://github.com/vecchioni-lab/NASolve.git@birch'
+python -m pip install '.[topology-fit]'
+nasolve premr compare-repeats --help
+nasolve premr review-repeat --help
 ```
 
-NAPrep can run in its own Python environment. Its checked prediction folder contains `nasolve.txt`, the target sequences, the prepared PDB and the original prediction receipt. The drawing-register command ships in [NAPrep 0.3.0](https://github.com/kjw378/NAPrep/releases/tag/v0.3.0).
+NAPrep can run in its own environment. Its checked prediction folder
+contains `nasolve.txt`, the target sequences, the prepared PDB and the
+original prediction receipt. For a drawing, check `naprep pairs --help`
+for `--triangle`. [Two builds with version 0.3.0 differ](drawing-to-coot.md#check-the-triangle-exporter).
 
 ```sh
 nasolve premr prepare --naprep-handoff PREDICTION_FOLDER --work-mtz work.mtz --out predicted-trial
