@@ -4,16 +4,24 @@ Updated **15 December 2026**. The [audited roadmap](topostitch-roadmap.md)
 is the decision queue. Linden coordinates the Willow/Pine work. Rowan
 checks the native receiver and Hazel checks written chemistry independently.
 
+**W574 · [try a long link, then reopen the file](pre-mr-models.md#which-gaps-are-worth-trying).**
+The starting distance is routine through 4 Å, then caution up to
+`--stitch-max` (default 6.5 Å). The installed review only screens starts.
+In one private 3T18 geometry trial, Phenix held all bases and moved
+the sugars and backbone. At the ordinary 3 Å setting the written P1 cell
+retained all 358 intended links and no screened contact below 2.2 Å.
+**Rejected before AutoRefine.** Inspect the 42 bonds and 108 angles
+beyond four native restraint widths, twelve OP1/OP2 order mismatches
+and six terminal O3′ atoms beyond the 20 Å movement limit in
+`NASolve:branch-artifacts/willow/2026-12-15-3t18-stitch-001/report/index.html`.
+
 **W570–573 · [where a repeat can move](pre-mr-models.md#review-a-placed-repeat-after-editing).**
-On 3T18, moving the tips relieved crowding. Turning the arms too
-shortened the longest crossing from 15.01 to 6.38 Å but left all
-three junctions open. The [2 Å local allowance](pre-mr-models.md#could-a-local-repair-reach-with-the-bases-held)
-cannot bridge them with C1′ fixed. A separate [stationary Phenix check](pre-mr-models.md#which-strain-would-a-fixed-model-retain)
-found that the starting arm already had long pyrimidine C1′–N1 bonds.
-Check proposed anchors before fitting again. No refinement followed.
-Open the combined report at
-`NASolve:branch-artifacts/willow/2026-12-15-evening-3t18-001/accepted/index.html`.
-The installed reader measures supplied edits. The native checks remain private.
+Arm and tip motion shortened the longest gap to 6.38 Å. The
+[2 Å local test](pre-mr-models.md#could-a-local-repair-reach-with-the-bases-held)
+with C1′ fixed could not close all crossings. The
+[stationary Phenix check](pre-mr-models.md#which-strain-would-a-fixed-model-retain)
+found inherited C1′–N1 strain. W574 released C1′.
+See `NASolve:branch-artifacts/willow/2026-12-15-evening-3t18-001/accepted/index.html`.
 
 **W568–569 · [compare donors](pre-mr-models.md#compare-a-donor-and-recipient)
 and [test a local bend](pre-mr-models.md#compare-two-repeat-searches).**
@@ -33,10 +41,10 @@ intact-body control.
 **Merge preparation.** [W565](pre-mr-models.md#consider-a-reviewed-model-from-another-crystal)
 verified private donor opt-out and resume. [W566](p1-register-walkthrough.md)
 replays public P1 deposits and the unequal-arm refusal. The last full
-suite at `6f7803b2` predates the density companion and W568–573.
-The workflow profile passed at `53bb6c1f`. The radius build at
-`77e2c3e9` passed 499 affected tests and the smoke profile. Check the
-actual integration candidate with the full suite before merging.
+suite at `6f7803b2` predates the density companion and W568–574.
+The workflow profile passed at `53bb6c1f`. W574 at `ac4eea4c` passed
+529 affected tests and the smoke profile. Check the final main
+candidate with the full suite before merging.
 
 **Prior controls.** [W560–564](topostitch-roadmap.md) connect
 [rank review](pre-mr-models.md) to a [three-way view and explicit seed](fixed-track-register.md#use-a-reviewed-comparison).
@@ -97,12 +105,13 @@ when the topology supports it. The checked reader reopened all three
    resolve the possible overlap at RJS-004, slot 9, dataset 3.
 4. Keep [3T18](topostitch-periodic.md#w528--recover-named-phosphate-frames-and-audit-the-written-endpoint)
    physical P1 geometry and experimental P6₃ scattering separate.
-   [Check the controls](pre-mr-models.md#compare-two-repeat-searches)
-   before any rebuild. Linden to check the held sugar attachments first,
-   then consider independent motion either side of a junction while
-   tracking the central base frames. Hazel to check the real centre nick,
-   all 179 steps, paired geometry and periodic packing. Rowan to verify
-   the actual native graph and working observations before density review.
+   [Check prior controls](pre-mr-models.md#compare-two-repeat-searches).
+   Linden to compare local rebuilding at the two crossing steps and
+   the next centre residue with W574. Keep the base frames and original
+   movement limit. Hazel to check phosphate naming, attachments, real
+   openings, new strain and packing. Rowan to verify the written graph
+   at ordinary recognition. Check the return to P6₃ before using working
+   maps, residuals or a matched refinement. Keep Free out of selection.
    [S05](topostitch-roadmap.md#s05) still needs a native control with
    terms acting across a crystal image.
    The 7R96 occupied centre P, 7SPL missing sites and 9Y3B mixed ends constrain
@@ -166,7 +175,8 @@ Use repository anchors, not filename search. **NASolve** anchors ignored
 Private models, observations and runs are not committed or authorized for upload.
 
 - [Current experiments](topostitch-roadmap.md#s08) and the next decision
-  at `ScienceCheckouts:Linden/2026-12-15_evening/index.html`.
+  at `NASolve:branch-artifacts/willow/2026-12-15-3t18-stitch-001/`.
+  Earlier controls and team links at `ScienceCheckouts:Linden/2026-12-15_evening/index.html`.
 - Current end views: `ScienceCheckouts:Linden/2026-12-09-end-views/index.html`.
 - Frame/network measurements: `ScienceCheckouts:Linden/2026-12-09-end-metrics/index.html`.
 - 889 chemistry/work: `ScienceCheckouts:Linden/2026-12-09-889-joint-step/index.html`
