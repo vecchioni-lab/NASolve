@@ -2,11 +2,38 @@
 from __future__ import annotations
 
 from collections import Counter
+from hashlib import sha256
+from importlib.resources import files
+import json
 import math
 
 from .pre_mr_assembly import _source_residues, assemble_image
 from .pre_mr_parts import _P, within_body_link
 from .pre_mr_repeat_images import measured_repeat_arm
+
+
+def dna_reach_limits():
+    """A generous upper bound on reach, conditional on the packaged DNA intervals."""
+    raw = files("nasolve").joinpath("data", "chemical_references", "na_val_2026_junctions.json").read_bytes()
+    ref = json.loads(raw)
+    features = ("O3pr2-P", "O5p-P", "O3pr2-P-O5p", "O3p-C3p", "O5p-C5p")
+    maxima = {key: ref["features"]["DNA"][key][1] for key in features}
+    a, b, angle, left, right = maxima.values()
+    # The published bridge angle is obtuse. At its upper limit the O–O span
+    # increases with either P–O length. Let both flanking C–O bonds point out.
+    oxygen = math.sqrt(a*a + b*b - 2*a*b*math.cos(math.radians(angle)))
+    return {"family": "DNA", "reference_sha256": sha256(raw).hexdigest(), "source": ref["source"],
+            "article": ref["article"], "upper_limits_A_or_deg": maxima,
+            "O3_O5_max_A": oxygen, "C3_C5_max_A": left + oxygen + right}
+
+
+def _reach(start, end, limits):
+    """At least one of two endpoints must cover half the excess, even if both move."""
+    oxygen = math.dist(start["O3"], end["O5"])
+    carbon = math.dist(start["C3"], end["C5"])
+    return {"C3_C5_A": carbon, "O3_O5_A": oxygen,
+            "carbon_floor_A": max(0., (carbon - limits["C3_C5_max_A"]) / 2),
+            "oxygen_floor_A": max(0., (oxygen - limits["O3_O5_max_A"]) / 2)}
 
 
 def _periodic(frame, sources):
@@ -78,7 +105,8 @@ def _molecule(raw, register):
             atoms.update({(*site, k): v for k, v in points.items()})
             sites.append({"strand": site[0], "position": site[1], "base": residue.name[1:],
                           **register[site], "C1": points["C1'"], "O3": points["O3'"],
-                          "O5": points["O5'"], "P": points.get("P")})
+                          "O5": points["O5'"], "P": points.get("P"),
+                          "C3": points["C3'"], "C5": points["C5'"]})
     arms = {site: row["arm"] for site, row in register.items()}
     keys = sorted(atoms)
     contacts = close_contacts(keys, np.array([atoms[k] for k in keys]), arms)
@@ -93,10 +121,15 @@ def _summarize(contacts):
             "closest_A": min((h["distance_A"] for h in contacts), default=None)}
 
 
-def _review(report, raw, operation, register, copies, hits):
+def _review(report, raw, operation, register, copies, hits, limits):
     sites, contacts = _molecule(raw, register)
     external = _external(report["images"], hits, copies)
-    crossings = report["crossovers"]
+    by_site = {(s["strand"], s["position"]): s for s in sites}
+    crossings = []
+    for link in report["crossovers"]:
+        strand, pos = link["strand"], link["after"]
+        reach = _reach(by_site[strand, pos], by_site[strand, pos + 1], limits)
+        crossings.append({**link, "reach": reach})
     links = report["backbone_links"]
     # The centre can open exactly at one junction. Its O3′–O5′ aperture is never an O3′–P link.
     centre = [s for s in sites if s["strand"] == report["centre"]]
@@ -130,7 +163,7 @@ def _review(report, raw, operation, register, copies, hits):
     }
 
 
-def measure_rank(packet, pose, strands):
+def measure_rank(packet, pose, strands, limits):
     """Retain every finite sense and every tied integer translation of a written rank."""
     with measured_repeat_arm(packet, pose) as (model, repeat, orbits):
         sources = _source_residues(model, orbits["measured_model_sha256"])
@@ -140,8 +173,9 @@ def measure_rank(packet, pose, strands):
         for choice in orbits["by_operation"]:
             for generator in [choice["generator"], *choice["tied_generators"]]:
                 report, raw = assemble_image(strands, pose, repeat, sources, orbits, generator)
-                assemblies.append(_review(report, raw, choice["operation"], register, copies, hits))
+                assemblies.append(_review(report, raw, choice["operation"], register, copies, hits, limits))
+    closest = min(range(len(assemblies)), key=lambda idx: assemblies[idx]["maximum_A"])
     return {**{key: pose[key] for key in ("rank", "score_kind", "tfz", "llg", "model", "map", "map_frame",
                                          "same_signed_indices")},
             "body_cycle": orbits["body_cycle"], "template_breaks": orbits["template_breaks"],
-            "asu_periodic_unique": periodic, "assemblies": assemblies}
+            "asu_periodic_unique": periodic, "closest_index": closest, "assemblies": assemblies}

@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .pre_mr_assembly import physical_strands
 from .pre_mr_pose import check_pose_destination, read_written_poses, report_bytes, write_new_outputs
-from .pre_mr_repeat_geometry import measure_rank
+from .pre_mr_repeat_geometry import dna_reach_limits, measure_rank
 from .run_context import resolve_artifact_path
 
 
@@ -77,7 +77,7 @@ def _sibling(packet, number, observed_mtz, *, bent):
     return controls, run, poses
 
 
-def _role(packet, run, poses, strands):
+def _role(packet, run, poses, strands, reach):
     fields = ("rank", "tfz", "llg", "score_kind")
     first = poses[0]
     return {**{key: first[key] for key in ("run", "setup", "result", "target", "sources", "work_mtz")},
@@ -85,7 +85,7 @@ def _role(packet, run, poses, strands):
             "native_solution_count": run["native_solution_count"],
             "summary_only": [{k: row[k] for k in fields} for row in run["summary_only"]],
             "unprinted_ranks": run.get("unprinted_ranks"),
-            "ranks": [measure_rank(packet, pose, strands) for pose in poses]}
+            "ranks": [measure_rank(packet, pose, strands, reach) for pose in poses]}
 
 
 def _comparison(straight, bent, straight_run, bent_run, observed_mtz):
@@ -101,6 +101,7 @@ def _comparison(straight, bent, straight_run, bent_run, observed_mtz):
                   C1_rms_A=receipt["C1_RMS_shift_A"], original_model_sha256=original["original_model"],
                   bent_model_sha256=receipt["model_sha256"])
     strands = physical_strands(straight, a[0])
+    reach = dna_reach_limits()
     work = {**common["observations"], "sha256": common["work_mtz"]["sha256"],
             "original_flags_rechecked": observed_mtz is not None}
     return {
@@ -110,9 +111,10 @@ def _comparison(straight, bent, straight_run, bent_run, observed_mtz):
         "work": work, "repeat": common["asu_repeat"], "strands": strands, "motion": motion,
         "settings": original["request"], "submitted_sha256": original["submitted_sha256"],
         "phenix_version": original["phenix_version"], "phaser_version": original["phaser_version"],
-        "limits": {"O3_P_range_A": [1.25, 2.10], "short_below_A": 2.2, "severe_below_A": 1.2},
-        "straight": _role(straight, left, a, strands),
-        "bent": _role(bent, right, b, strands),
+        "limits": {"O3_P_range_A": [1.25, 2.10], "short_below_A": 2.2, "severe_below_A": 1.2,
+                   "backbone_reach": reach},
+        "straight": _role(straight, left, a, strands, reach),
+        "bent": _role(bent, right, b, strands, reach),
     }
 
 

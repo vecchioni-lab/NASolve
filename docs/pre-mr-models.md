@@ -622,6 +622,18 @@ images outside that triangle, retaining all phosphates of the surrounding
 search repeat. These counts overlap. A low count alone cannot establish
 base pairing or the correct centre end.
 
+**Could moving the phosphate suffice?** Select a junction and vary the
+allowance for each flanking carbon. The packaged [DNA reference intervals](https://doi.org/10.5281/zenodo.17286401)
+give an upper O3′–O5′ span of about 2.673 Å from the two upper P–O
+lengths and the upper O3′–P–O5′ angle. Add both upper C–O lengths to
+obtain about 5.647 Å from C3′ to C5′. Half the excess separation, or
+zero when shorter, bounds the motion of at least one of those carbons
+from below. Even a fresh phosphate cannot remove that requirement.
+The page rounds positive bounds down, compares the full precision value
+and skips the real centre opening. The 2 Å example changes no placement,
+restraint, rank or acceptance decision. A zero bound leaves the actual
+angles, packing and fit to density unresolved.
+
 **3T18 working-data comparison.** Phenix 2.2.1-6174 and Phaser 2.9.0
 searched one 62-nt arm in P6₃ with the same 1,909 work-only French–Wilson
 amplitudes. An independent check confirmed that all 143 original flag-zero
@@ -640,7 +652,10 @@ results in its closest assignment.
 
 Across all ranks the closest maximum was 10.68 Å for the original arm
 (rank 2) and 11.94 Å for the bend (rank 3). All six crossings at the three
-junctions remained open in every assignment. Retain both for
+junctions remained open in every assignment. In the closest rank 1 bent
+assembly, the outward and centre paths require at least 5.75 and 4.61 Å,
+respectively, from one flanking carbon per path. Even the best case
+among all 16 assemblies needs more than 4 Å on at least one path. Retain both for
 [reconstruction review](drawing-to-coot.md#keep-a-tentative-placement-for-reconstruction).
 After fixing all 16 coordinate sets, we measured labelled C1′–C1′
 distances against the archived 8SJS reference without fitting. Within
@@ -649,7 +664,20 @@ from 1.21 to 1.45 Å inside the seven-pair window. The flanks accounted
 for most of the overall gain. This was a retrospective development
 control. No reference enters the comparison command.
 
-#### Read a numbered placement against the drawing
+**Which earlier control applies?** The [earlier explicit bend panel](#try-a-bend-before-searching)
+used a different 3T18 straight duplex and a 900 s limit, compared with
+360 s here. Its eight bends and straight control used the same 1,909
+amplitudes. The 30° two-window trial at azimuth 90° gave TFZ 9.6 and
+LLG 120. The 0° azimuth gave TFZ 11.1 and LLG 95. None of those bent
+placements advanced. The earlier [coupled flank repair](topostitch-periodic.md#w467w469--bridge-the-placed-triangle-and-recover-its-periodic-backbone)
+started at **straight rank 3 of that earlier panel**. It closed the
+backbone while the fixed-map signal weakened. Compare the separate
+[bounded local repairs](topostitch-periodic.md#w470w473--retain-the-placed-arm-with-a-smaller-local-bridge)
+and [fixed-junction controls](topostitch-periodic.md#w482w483--separate-interior-redistribution-from-terminal-turn)
+before proposing a new rebuild. The present two searches stop at
+inspection. Neither supplied a refinement in this comparison.
+
+### Read a numbered placement against the drawing
 
 ```sh
 nasolve premr junctions --slice cut --parts parts --packet search --run 1 --rank 2 --out rank-2-joins

@@ -66,6 +66,10 @@ def test_complete_comparison_covers_all_states_moves_and_replays(matched, tmp_pa
     assert text.count("RECONSTRUCTION_REQUIRED") == 2
     report = json.loads((dest / "comparison.json").read_bytes())
     assert report["schema"] == "nasolve.pre-mr-repeat-comparison/1"
+    limits = report["limits"]["backbone_reach"]
+    assert limits["family"] == "DNA" and len(limits["reference_sha256"]) == 64
+    assert limits["O3_O5_max_A"] == pytest.approx(2.6731446164)
+    assert limits["C3_C5_max_A"] == pytest.approx(5.6470446164)
     assert report["motion"]["donor"] == "donor"
     assert report["motion"]["anchor_slot"] == 6
     assert report["comparison_scope"] == "placement_and_reconstruction_review"
@@ -76,6 +80,7 @@ def test_complete_comparison_covers_all_states_moves_and_replays(matched, tmp_pa
         for row in ranks:
             assert row["same_signed_indices"] is True
             images = row["assemblies"]
+            assert images[row["closest_index"]]["maximum_A"] == min(v["maximum_A"] for v in images)
             assert len({arm["operation"] for arm in images}) == 2
             for assembly in images:
                 assert len(assembly["backbone_links"]) == 53
@@ -83,6 +88,14 @@ def test_complete_comparison_covers_all_states_moves_and_replays(matched, tmp_pa
                 assert assembly["opening"]["at_junction"]
                 assert assembly["opening"]["after"] == 18
                 assert assembly["opening"]["O3_O5_A"] > 0
+                assert "reach" not in assembly["opening"]
+                assert all("reach" not in x for x in assembly["backbone_links"])
+                for link in assembly["crossovers"]:
+                    measure = link["reach"]
+                    assert measure["carbon_floor_A"] == pytest.approx(
+                        max(0, (measure["C3_C5_A"] - limits["C3_C5_max_A"]) / 2))
+                    assert measure["oxygen_floor_A"] == pytest.approx(
+                        max(0, (measure["O3_O5_A"] - limits["O3_O5_max_A"]) / 2))
                 assert all(link["after"] != 18 for link in assembly["backbone_links"])
                 assert len(assembly["sites"]) == 60
                 assert len(assembly["images"]) == 3
@@ -92,6 +105,7 @@ def test_complete_comparison_covers_all_states_moves_and_replays(matched, tmp_pa
                 assert assembly["status"] == "RECONSTRUCTION_REQUIRED"
     expected = dest / "index.html"
     raw = expected.read_bytes()
+    assert b'id="allowance"' in raw and b'id="rebuild"' in raw
     assert b"comparison.json" in raw and b"3 junctions" in raw
     assert not any(str(tmp_path).encode() in p.read_bytes() for p in dest.iterdir())
     assert main([*command(original, curved), "--out", str(dest)]) == 2
@@ -105,6 +119,19 @@ def test_complete_comparison_covers_all_states_moves_and_replays(matched, tmp_pa
     page.write_bytes(raw + b" ")
     assert main(checked) == 2
     assert page.read_bytes() == raw + b" "
+
+
+def test_bridge_movement_is_a_lower_bound_and_does_not_depend_on_current_phosphorus():
+    from nasolve.pre_mr_repeat_geometry import _reach
+
+    limits = {"C3_C5_max_A": 6., "O3_O5_max_A": 3.}
+    start = {"C3": [0., 0., 3.], "O3": [1., 2., 0.]}
+    end = {"C5": [6., 8., 3.], "O5": [1., 2., 7.], "P": [40., 20., 25.]}
+    m = _reach(start, end, limits)
+    assert m == {"C3_C5_A": 10., "O3_O5_A": 7., "carbon_floor_A": 2., "oxygen_floor_A": 2.}
+    end.update(C5=[1., 2., 3.], O5=[1., 2., 3.])
+    within = _reach(start, end, limits)
+    assert within["carbon_floor_A"] == within["oxygen_floor_A"] == 0
 
 
 def test_do_not_compare_different_work_or_two_parents(matched, tmp_path):

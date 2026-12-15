@@ -856,7 +856,7 @@ def pre_mr_command(args) -> int:
                                      observed_mtz=args.observed_mtz)
             for role in ("straight", "bent"):
                 ranks = report[role]["ranks"]
-                closest = min(ranks[0]["assemblies"], key=lambda a: a["maximum_A"])
+                closest = ranks[0]["assemblies"][ranks[0]["closest_index"]]
                 print(f"{role.capitalize()} arm has {len(ranks)} written {'rank' if len(ranks) == 1 else 'ranks'}. "
                       f"At rank {ranks[0]['rank']}, the shortest maximum O3′–P gap is {closest['maximum_A']:.2f} Å. "
                       f"This assignment has {closest['in_range_crossings']} of {len(closest['crossovers'])} "

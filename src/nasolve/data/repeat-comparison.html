@@ -70,6 +70,17 @@ canvas:active{cursor:grabbing}
 .note{background:#e5eff4;border-left:4px solid #6493ab;margin:14px 0 18px;padding:12px 16px;border-radius:0 9px 9px 0;font-size:14px}
 .note b{font-weight:700}
 .paper{padding:19px 20px;margin-top:14px}
+#rebuild[hidden]{display:none}
+#rebuild .cap{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:620}
+#allowance{font:inherit;font-variant-numeric:tabular-nums;color:inherit;max-width:6em;padding:6px;border:1px solid #96adbb;border-radius:6px}
+#reachRows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:12px;margin:12px 0}
+#reachRows section{background:#f4f7fa;padding:10px 14px;border-radius:9px}
+#reachRows h3{font-size:15px;margin:0 0 6px;color:#294863}
+.bound{display:grid;grid-template-columns:1fr auto;gap:2px 6px;padding:6px 0;font-size:14px;font-variant-numeric:tabular-nums}
+.bound+.bound{border-top:1px solid #dde7ec}
+.bound small{grid-column:1/-1;color:#4d6278;font-size:13px}
+.bound b{color:#125965}
+.bound.exceeds b{color:#a93411}
 .paper h2{margin-bottom:5px}
 .paper .sub{font-size:14px;margin-bottom:14px}
 .tableWrap{overflow:auto}
@@ -117,6 +128,13 @@ noscript{display:block;padding:20px}
 </nav>
 <div class="panes" id="panes"></div>
 <p class="note" id="finding" aria-live="polite"></p>
+<section id="rebuild" class="paper">
+<div class="row"><h2>Could a local repair span this junction?</h2>
+<label class="cap">Allow each carbon to move <input id="allowance" type="number" min="0" step="any" value="2" inputmode="decimal"> Å</label></div>
+<p class="sub">Even if the phosphate moves freely, at least one flanking carbon must cover the distance shown below. Select a crossing above to isolate it. Changing the allowance leaves every atom in place.</p>
+<div id="reachRows" aria-live="polite"></div>
+<p class="sub" id="boundNote"></p>
+</section>
 <section class="paper">
 <div class="row"><h2>Every written rank</h2><span class="tag">Placement review</span></div>
 <p class="sub">Select a rank to change its view. Each row shows the smallest possible longest crossing in that rank, using one threefold operation for the entire triangle. Scores refer to the search arm.</p>
@@ -129,6 +147,7 @@ noscript{display:block;padding:20px}
 </section>
 <section class="paper" id="source"><h2>How the shape was made</h2><p id="recipe" class="sub"></p><div id="span" class="tableWrap"></div></section>
 <details id="methods"><summary>How to read the distances, scores and contacts</summary>
+<p id="reachMethod"></p>
 <p><b>3 junctions.</b> The two backbone paths at each junction run in opposite directions. Each distance uses the O3′ of one nucleotide and the P of the next. A deliberate 5′ opening is measured separately from O3′ to O5′, with no bond implied. The broad 1.25–2.10 Å interval is a search check. Local valence, density and full refinement still need review.</p>
 <p><b>Images.</b> Each arm keeps one crystal occurrence. The program tests all finite proper threefold generators, retaining every translation tied for the smallest maximum crossing distance for each operation. The images follow the ordered design. Changing the sense can exchange strand assignments on the same duplex outline. The displayed trace links successive C1′ sites within each physical strand and arm. The short rungs show the assigned base pairs. Symbols at the junctions mark the actual atoms measured in three dimensions.</p>
 <p><b>Short contacts.</b> The two contact columns split the interarm heavy-atom distances below 2.2 Å according to whether at least one residue is an unpaired overhang. Each pair counts once in the finite molecule. Same-residue contacts and directly bonded or angle-related neighbours are excluded. Geometric overlaps below 1.2 Å are shown separately in the contact views. Symmetry-related occurrences are correlated.</p>
@@ -168,7 +187,7 @@ const site=(c,p)=>c+p, key=s=>site(s.strand,s.position);
 const roles=['straight','bent'], labels=['Original','Bent'], hues=['#007c77','#485cb9','#a55218'];
 const mark=['#a81864','#b45309','#3d5683'];
 const label=r=>r.score_kind==='tfz-equivalent'?'TFZe':'TFZ';
-const firstMinimum=r=>r.assemblies.reduce((a,v,i,arr)=>v.maximum_A<arr[a].maximum_A-1e-6?i:a,0);
+const firstMinimum=r=>r.closest_index;
 const best=r=>r.assemblies[firstMinimum(r)];
 const basis=data.motion, programs=data.work;
 const views=[];
@@ -287,6 +306,7 @@ function selectStructure(v){
  function edge(x,nick=false){
    const start=site(x.strand,x.after),end=site(x.strand,nick?1:x.after+1);
    return {a:by.get(start).O3,b:nick?by.get(end).O5:by.get(end).P,u:x.donor_image,v:x.acceptor_image,
+    reach:x.reach,carbonSites:start+' C3′ → '+end+' C5′',
     aName:start+' O3′',bName:end+(nick?' O5′':' P'),d:nick?x.O3_O5_A:x.distance_A,color:nick?mark[2]:x.strand===data.repeat.centre?mark[1]:mark[0],nick}
  }
  v.opening=edge(a.opening,true);v.crossings=a.crossovers.map(x=>edge(x));
@@ -359,6 +379,39 @@ function buildPanes(){
    spin(v.canvas)
  }
 }
+function showReach(){
+ $('rebuild').hidden=mode!=='joins';
+ if(mode!=='joins')return;
+ const output=$('reachRows'),cap=$('allowance').valueAsNumber;
+ output.replaceChildren();
+ if(!Number.isFinite(cap)||cap<0){
+    $('boundNote').textContent='Enter a non-negative allowance in Å.';return
+ }
+ const limit=data.limits.backbone_reach;
+ for(const v of views){
+   const column=make('section');
+   column.append(make('h3',labels[v.id]+' arm · rank '+v.runs.ranks[v.rank].rank));
+   for(const edge of v.show){
+     if(edge.nick){
+       column.append(make('p','The centre 5′ opening stays open. No bridge is required.','sub'));continue
+     }
+     const r=edge.reach,low=r.carbon_floor_A,tooFar=low>cap;
+     const row=make('div',undefined,'bound'+(tooFar?' exceeds':''));
+     const floor=Math.floor(low*100)/100;
+     const value=low===0?'0 Å':floor===0?'<0.01 Å':'≥ '+A(floor);
+     row.append(make('span',edge.carbonSites),make('b',value));
+     const result=tooFar?'exceeds allowance':'within allowance · check geometry';
+     row.append(make('small',A(r.C3_C5_A)+' apart · '+result));
+     if(tooFar&&floor<=cap)row.append(make('small','Unrounded lower bound ≈ '+low.toPrecision(7)+' Å'));
+     column.append(row)
+   }
+   output.append(column)
+ }
+ $('boundNote').textContent='The DNA intervals give an upper span of about '+limit.C3_C5_max_A.toFixed(3)+' Å. Movement bounds round down for display. Actual bond angles, packing and density can require more.';
+}
+$('allowance').addEventListener('input',showReach);
+const span=data.limits.backbone_reach;
+$('reachMethod').textContent='Backbone reach. The published DNA upper limits for the two P–O bonds and their included angle give '+span.O3_O5_max_A.toFixed(3)+' Å between O3′ and O5′. Adding both flanking C–O upper limits gives '+span.C3_C5_max_A.toFixed(3)+' Å between C3′ and C5′. Half the excess, or zero if shorter, is the least movement required of at least one carbon. Positive bounds are rounded down for display. The example allowance has no effect on status or ordering. Reference data from Černý et al. (CC BY 4.0), '+span.source+'.';
 function refresh(){
  for(const v of views)selectStructure(v);
  redraw();
@@ -374,6 +427,7 @@ function refresh(){
    nick:'Each design has one physical centre opening. Its position is assigned by the strand order. Reversing the direction around the threefold axis may put that opening in a different image.'
  };
  report.replaceChildren(make('b','Selected assignments. '),text[mode]);
+ showReach();
  table();metadata()
 }
 function table(){
