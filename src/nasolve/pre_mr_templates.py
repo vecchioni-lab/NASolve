@@ -8,6 +8,8 @@ import math
 from pathlib import Path
 import re
 
+from .stitch_window import add_stitch_option, gap_class, stitch_window
+
 
 def add_template_arguments(parser):
     parser.add_argument("library", type=Path, help="local collection directory containing index.json")
@@ -17,6 +19,7 @@ def add_template_arguments(parser):
     parser.add_argument("--compare-arms", nargs=2, metavar=("DONOR", "RECIPIENT"),
                         help="compare two local designs, including any measured arms and crystal images")
     parser.add_argument("--html", action="store_true", help="print a standalone --compare-arms page")
+    add_stitch_option(parser)
     parser.add_argument("--json", action="store_true", help="emit the matches as JSON")
 
 
@@ -131,13 +134,24 @@ def report_templates(args):
         from .birch_arms import compare_library
         if args.like or args.exclude or (args.json and args.html):
             raise ValueError("Compare two named arms separately from a shortlist. Choose one output format.")
+        limits = stitch_window(args.stitch_max)
         result = compare_library(args.library, args.compare_arms)
+        # The individual measurements stay bound to their original cards. Only
+        # classify the listed long spans, never infer unmeasured recipient bonds.
+        result["stitch"] = {"limits": limits}
+        for role in ("source", "recipient"):
+            measured = (result[role] or {}).get("measurement", {})
+            rows = measured.get("long_links")
+            result["stitch"][role] = (None if rows is None else
+                                      [gap_class(r["O3_P_A"], limits) for r in rows])
         if args.json:
             print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
         else:
             from .donor_arm_report import arm_page, arm_text
             print(arm_page([result]) if args.html else arm_text(result))
         return 0
+    if args.stitch_max is not None:
+        raise ValueError("Use --stitch-max with --compare-arms DONOR RECIPIENT.")
     if args.html:
         raise ValueError("Use --html with --compare-arms DONOR RECIPIENT.")
     rows = find_templates(args.library, like=args.like, exclude=args.exclude, check_cards=args.check_cards)

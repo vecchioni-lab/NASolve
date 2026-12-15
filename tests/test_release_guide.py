@@ -274,3 +274,14 @@ def test_donor_arm_comparison_and_privacy_are_available_in_command_guide():
     assert before.birch_donor == [["TEMPLATE_COLLECTION", "3T17"]]
     assert paused.private_donors is False
     assert compare["guide"] in (ROOT / "README.md").read_text()
+
+
+def test_stitch_limit_guide_never_sets_a_movement_allowance_or_refinement():
+    entry = GUIDE["workflows"]["pre_mr_stitch_window"]
+    parser = build_parser()
+    first, second = (parser.parse_args(entry[k][1:]) for k in ("argv", "reopen_argv"))
+    assert entry["mode"] == "inspection"
+    assert first.pre_mr_action == second.pre_mr_action == "review-repeat"
+    assert first.out == second.check and first.trial == second.trial
+    assert first.stitch_max == second.stitch_max == 6.0
+    assert first.repair_radius is second.repair_radius is None

@@ -8,6 +8,7 @@ import os
 import tempfile
 
 from .campaign_records import path_in
+from .stitch_window import gap_class, stitch_window
 
 
 _SCOPE = {
@@ -114,15 +115,29 @@ def _notes(p):
         yield "Partial arm inventory. Missing arms remain unknown."
     if m.get("observed_matches_drawing") is False:
         yield "Observed " + " / ".join(map(str, m["observed_partition_bp"])) + " bp differs from the drawing."
-    if m.get("long_links"):
-        crossing = sum(row["crossover"] for row in m["long_links"])
-        yield (f'{len(m["long_links"])} mapped O3′–P spans exceed 2.2 Å '
-               f'({crossing} at junctions). '
-               f'Longest {m["longest_O3_P_A"]:.2f} Å.')
     if m.get("unmeasured_links"):
         yield f'{m["unmeasured_links"]} mapped O3′–P distances unavailable.'
     if m.get("assembly") and not m.get("molecular_images"):
         yield "Only a measured duplex is available. Check the complete assembly separately."
+
+
+def _span_notes(report, role):
+    """Render measured spans separately from geometry and sequence warnings."""
+    links = (report[role] or {}).get("measurement", {}).get("long_links")
+    if not links:
+        return
+    limits = report.get("stitch", {}).get("limits") or stitch_window(None)
+    groups = {"ROUTINE": ("span-routine", "Routine"), "CAUTION": ("warn", "Caution"),
+              "OVER_LIMIT": ("span-over", "Outside the starting range")}
+    for category, (style, title) in groups.items():
+        rows = [r for r in links if gap_class(r["O3_P_A"], limits) == category]
+        if rows:
+            count = len(rows)
+            high = max(r["O3_P_A"] for r in rows)
+            yield style, (f"{title} · {count} mapped O3′–P {'spans' if count != 1 else 'span'} above 2.2 Å "
+                          f"({sum(r['crossover'] for r in rows)} at junctions). Longest {high:.3f} Å.")
+    yield "span-note", (f"Starting gaps only · caution above {limits['routine_through_A']:g} Å, "
+                        f"maximum {limits['maximum_A']:g} Å. Bond recognition and geometry still need checking.")
 
 
 def arm_text(report):
@@ -137,6 +152,7 @@ def arm_text(report):
         if angles := p.get("measurement", {}).get("angle_deg"):
             lines.append("  End angles · " + " · ".join(f"{k} pairs {v:.1f}°" for k, v in angles.items()))
         lines.extend("  " + warning for warning in _notes(p))
+        lines.extend("  " + text for _, text in _span_notes(report, key))
     for m in report["mappings"]:
         axes = "  ".join(f'{r["source_axis"]}→{r["recipient_axis"]}' for r in m["arms"])
         lines.append(f'  {axes}   {_CUT[m["centre_cut"]]}')
@@ -193,7 +209,7 @@ def _details(p):
                 atom + " " + "/".join(_value(v) for v in occupancies)
                 for atom, occupancies in sorted(group.items())))
     if m.get("long_links"):
-        lines.append("Long spans · " + ", ".join(f'{r["strand"]}{r["donor"]}→{r["acceptor"]}'
+        lines.append("Long spans · " + ", ".join(f'{r["strand"]}{r["donor"]}→{r["acceptor"]} {r["O3_P_A"]:.3f} Å'
                                                 for r in m["long_links"]))
     lines += m.get("assembly_limits", [])
     if p.get("key"):
@@ -209,6 +225,7 @@ def _details(p):
 def _panel(report, key, title):
     p = report[key] or {}
     warnings = "".join(f'<p class="warn">{escape(note)}</p>' for note in _notes(p))
+    warnings += "".join(f'<p class="{style}">{escape(note)}</p>' for style, note in _span_notes(report, key))
     return (f'<section><small>{title}</small><h2>{escape(_name(report, key))}</h2>'
             f'<p>{escape(_summary(report, key))}</p><p>{escape(_cut_text(p))}</p>{warnings}'
             f'{_details(p)}</section>')
@@ -267,6 +284,8 @@ p,li,small{color:#435f6c}article{margin:25px 0;border-top:2px solid #abc6c7;padd
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 section{border:1px solid #c3d8d7;border-radius:12px;background:white;padding:18px 21px;overflow-wrap:anywhere}
 .warn{border-left:4px solid #d88627;background:#fff3db;padding:9px 13px;color:#7d4110;font-size:15px;text-wrap:pretty}
+.span-routine,.span-over{border-left:4px solid #3d7894;background:#eef6f9;padding:9px 13px;font-size:15px;color:#194660}
+.span-over{border-color:#97234d;color:#872246;background:#fff0f4}.span-note{font-size:14px}
 details{margin-top:14px}summary{cursor:pointer;color:#056b64;font-weight:650}ul{padding-left:1.3em;font-size:14px}
 .choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.choices input{position:absolute;opacity:0;width:1px;height:1px}
 label{background:white;border:1px solid #9cbabc;border-radius:8px;cursor:pointer;padding:9px 15px;font-weight:600;font-size:15px}

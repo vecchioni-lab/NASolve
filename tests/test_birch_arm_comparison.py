@@ -196,3 +196,30 @@ def test_partial_crystal_never_implies_a_bonded_threefold_orbit():
     assembly["representative"]["G:1"]["physical_sites"][2] = ["G",1]
     with pytest.raises(ValueError, match="cover"):
         _whole_evidence(assembly, physical)
+
+
+def test_long_link_screen_keeps_routine_gaps_out_of_yellow(tmp_path, monkeypatch, capsys):
+    import nasolve.birch_arms as birch
+    from nasolve.donor_arms import compare_arms
+
+    observed = [{"strand": "G", "donor": i, "acceptor": i+1, "O3_P_A": d, "crossover": False}
+                for i, d in enumerate([2.931, 3.117, 4.], 1)]
+    def fixture(*args):
+        return compare_arms({"label": "8D93", "arms": [], "measurement": {
+            "long_links": observed, "longest_O3_P_A": 4., "unmeasured_links": 1}}, None)
+    monkeypatch.setattr(birch, "compare_library", fixture)
+    args = collection(tmp_path) + ["first", "outside"]
+    assert main([*args, "--html"]) == 0
+    page = capsys.readouterr().out
+    assert 'class="span-routine"' in page and 'class="warn">3 mapped' not in page
+    assert "3.117 Å" in page and "distances unavailable" in page
+    assert main([*args, "--stitch-max", "3", "--json"]) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["stitch"]["source"] == ["ROUTINE", "OVER_LIMIT", "OVER_LIMIT"]
+    assert result["stitch"]["recipient"] is None
+    observed[0]["O3_P_A"] = 6.5
+    assert main([*args, "--html"]) == 0
+    page = capsys.readouterr().out
+    assert "Caution" in page and "6.500 Å" in page
+    assert main([*args, "--stitch-max", "nan"]) == 2
+    assert main([*args[:-3], "--stitch-max", "6.5"]) == 2

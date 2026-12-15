@@ -284,3 +284,81 @@ def test_bad_repair_radius_refused_before_publication(expanded, tmp_path, value)
     dest = tmp_path / "bad"
     assert review(expanded, dest, "--repair-radius", value) == 2
     assert not dest.exists()
+
+
+def test_stitch_window_distinguishes_attempts_from_refinement():
+    from nasolve.stitch_window import gap_class, stitch_window
+
+    limits = stitch_window(None)
+    assert limits == {"maximum_A": 6.5, "routine_through_A": 4., "ordinary_recognition_A": 3.}
+    assert [gap_class(d, limits) for d in (None, 1.607, 3., 3.2, 4., math.nextafter(4., 5.),
+                                          6.5, math.nextafter(6.5, 7.))] == [
+        "UNMEASURED", "ROUTINE", "ROUTINE", "ROUTINE", "ROUTINE", "CAUTION", "CAUTION", "OVER_LIMIT"]
+    assert gap_class(3.2, stitch_window(3.)) == "OVER_LIMIT"
+    assert gap_class(7., stitch_window(7.)) == "CAUTION"
+
+
+def test_stitch_rechecks_declared_steps_and_preserves_nick_contacts_and_holds(expanded, tmp_path, capsys):
+    default, custom = tmp_path / "default", tmp_path / "custom"
+    capsys.readouterr()
+    assert review(expanded, default) == 0
+    assert "Stitch starts" in capsys.readouterr().out
+    before = json.loads((default / "review.json").read_bytes())
+    assert before["limits"]["stitch"]["maximum_A"] == 6.5
+    assert "stitchMax" in (default / "index.html").read_text()
+    assert review(expanded, custom, "--stitch-max", 999) == 0
+    after = json.loads((custom / "review.json").read_bytes())
+    assert after["limits"]["stitch"]["maximum_A"] == 999
+    a, b = before["models"][0], after["models"][0]
+    assert a["review"] == b["review"] and "OPEN_BACKBONE" in b["review"]
+    assert a["contacts"] == b["contacts"] and a["packing"] == b["packing"]
+    assert a["stitch"]["counts"]["OVER_LIMIT"] and b["stitch"]["counts"]["OVER_LIMIT"] == 0
+    assert sum(b["stitch"]["counts"].values()) == 53
+    assert b["stitch"]["above_ordinary_recognition"] == sum(s["distance_A"] > 3 for s in b["steps"])
+    assert b["stitch"]["autorefine"] == "HOLD"
+    assert "stitch_start" not in b["opening"]
+    assert all("stitch_start" not in s for s in b["template_distances"])
+    for u, v in zip(a["steps"], b["steps"], strict=True):
+        assert u.pop("stitch_start") in ("ROUTINE", "CAUTION", "OVER_LIMIT")
+        assert v.pop("stitch_start") in ("ROUTINE", "CAUTION")
+        assert u == v
+    assert review(expanded, custom, "--stitch-max", 999, check=True) == 0
+    assert review(expanded, custom, check=True) == 2
+    assert review(expanded, default, "--stitch-max", 3, check=True) == 2
+    for i, value in enumerate(["0", "-2", "nan", "inf"]):
+        dest = tmp_path / f"bad-{i}"
+        assert review(expanded, dest, "--stitch-max", value) == 2
+        assert not dest.exists()
+
+
+def test_stitch_window_reopens_pre_window_report(expanded, tmp_path):
+    from nasolve.pre_mr_repeat_page import publish
+
+    old = tmp_path / "old"
+    assert review(expanded, tmp_path / "fresh", "--repair-radius", 2) == 0
+    r = json.loads((tmp_path / "fresh/review.json").read_bytes())
+    del r["limits"]["stitch"]
+    for m in r["models"]:
+        del m["stitch"]
+        for s in m["steps"]:
+            del s["stitch_start"]
+    publish(old, r, "review", False)
+    prior = {f.name: f.read_bytes() for f in old.iterdir()}
+    assert review(expanded, old, "--repair-radius", 2, check=True) == 0
+    assert review(expanded, old, "--repair-radius", 2, "--stitch-max", 6.5, check=True) == 2
+    assert {f.name: f.read_bytes() for f in old.iterdir()} == prior
+    (old / "review.json").write_bytes(b'{}')
+    assert review(expanded, old, "--repair-radius", 2, check=True) == 2
+
+
+@pytest.mark.parametrize("issue", ["INTERNAL_CONTACTS", "CELL_CONTACTS", "CELL_UNMEASURED",
+                                    "CHECK_CHEMISTRY", "OPEN_BACKBONE", "REVIEW_CHEMISTRY_AND_DENSITY"])
+def test_routine_start_cannot_clear_a_final_hold_or_certify_native_chemistry(issue):
+    from nasolve.pre_mr_repeat_review import _stitch_starts
+    from nasolve.stitch_window import stitch_window
+
+    m = {"steps": [{"distance_A": 1.607}], "review": [issue]}
+    _stitch_starts(m, stitch_window(None))
+    assert m["stitch"]["all_within_maximum"]
+    assert m["stitch"]["autorefine"] == ("UNVERIFIED" if issue == "REVIEW_CHEMISTRY_AND_DENSITY" else "HOLD")
+    assert m["review"] == [issue]

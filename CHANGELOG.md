@@ -8,6 +8,13 @@ repository history.
 
 ## [Unreleased]
 
+- [Screen starting O3′–P gaps](docs/pre-mr-models.md#which-gaps-are-worth-trying)
+  with `premr review-repeat` or `premr templates --compare-arms`. The
+  default is 6.5 Å with caution above 4 Å. Use `--stitch-max` to change
+  the starting maximum or preview it in the repeat viewer. The version-1
+  reports gain distance classifications. Older repeat reviews still
+  recheck without that flag. Native fitting and AutoRefine are unchanged.
+
 - The optional [`review-repeat --repair-radius`](docs/pre-mr-models.md#could-a-local-repair-reach-with-the-bases-held)
   shows which backbone gaps cannot close with C1′ held, both with a
   movement limit on P and with a new phosphate. The viewer previews

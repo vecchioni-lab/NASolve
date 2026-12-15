@@ -20,6 +20,8 @@ the complete arm with its straight parent](pre-mr-models.md#compare-two-repeat-s
 on the same working reflections. After expansion, [compare a coordinate
 edit with its numbered placement](pre-mr-models.md#review-a-placed-repeat-after-editing).
 Rotate both copies together and follow a contact even after the atoms separate.
+Preview [which O3′–P gaps are worth trying](pre-mr-models.md#which-gaps-are-worth-trying)
+and see why a fully linked model can still fail before AutoRefine.
 Check [how far a backbone atom must move](pre-mr-models.md#could-a-local-repair-reach-with-the-bases-held)
 and [which strained bonds would stay fixed](pre-mr-models.md#which-strain-would-a-fixed-model-retain).
 

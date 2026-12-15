@@ -14,6 +14,7 @@ from .model_assessment import file_sha256, inspect_pdb
 from .phaser import SEARCH_ORDER_POLICIES, phaser_search_parameters
 from .pre_mr_reflections import OriginalFlags, select_work, verify_work_selection
 from .run_context import artifact_reference
+from .stitch_window import add_stitch_option
 
 
 def add_pre_mr_parser(subparsers):
@@ -65,6 +66,7 @@ def add_pre_mr_parser(subparsers):
     review.add_argument("packet", type=Path, help="the original numbered search packet")
     review.add_argument("expansion", type=Path, help="unchanged expand-repeat directory with assembly.json and molecule.cif")
     review.add_argument("--design-label", help="display name for the target, separate from any measured shape donor")
+    add_stitch_option(review)
     review.add_argument("--repair-radius", type=float, metavar="ANGSTROMS",
                         help="check a per-atom allowance from each model with C1′ fixed, without moving atoms")
     review.add_argument("--trial", nargs=2, action="append", default=[], metavar=("NAME", "CIF"),
@@ -871,12 +873,21 @@ def pre_mr_command(args) -> int:
 
             report = review_repeat(args.packet, args.expansion, args.trial, args.out or args.check,
                                    check=args.check is not None, observed_mtz=args.observed_mtz,
-                                   design_label=args.design_label, repair_radius=args.repair_radius)
+                                   design_label=args.design_label, repair_radius=args.repair_radius,
+                                   stitch_max=args.stitch_max)
             for row in report["models"]:
                 print(f"{row['name']} · {row['links_in_range']}/{len(row['steps'])} O3′–P steps in 1.25–2.10 Å, "
                       f"{row['steps_outside']} steps outside DNA reference intervals, "
                       f"{row['in_molecule']['below_2_2']} internal short contacts. "
                       f"Cell check {row['packing']['status']}. {', '.join(row['review'])}")
+                if "stitch" in row:
+                    summary = row["stitch"]
+                    counts = summary["counts"]
+                    window = report["limits"]["stitch"]
+                    print(f"  Stitch starts · {counts['ROUTINE']} routine, {counts['CAUTION']} caution, "
+                          f"{counts['OVER_LIMIT']} above {window['maximum_A']:g} Å. "
+                          f"{summary['above_ordinary_recognition']} above {window['ordinary_recognition_A']:g} Å. "
+                          f"AutoRefine {summary['autorefine']}. Geometry and native recognition still required.")
                 if args.repair_radius is not None:
                     checks = [s["fixed_C1"] for s in row["steps"]]
                     print(f"  Fixed C1′ · {args.repair_radius:g} Å from this model. Steps excluded by DNA reach "

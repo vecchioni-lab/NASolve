@@ -20,6 +20,7 @@ from .pre_mr_repeat_geometry import (
     _reach, _register, centre_opening, contact_counts, dna_reach_limits, physical_geometry,
 )
 from .pre_mr_repeat_page import publish
+from .stitch_window import gap_class, stitch_window
 
 _PARENT = "As placed"
 # In addition to all cross-residue terms, measure both C–O attachments and the
@@ -239,8 +240,27 @@ def _fixed_c1(step, donor, acceptor, limits):
             "new_P_excluded": fixed or free > allowance, "retained_P_excluded": fixed or kept > allowance}
 
 
+def _stitch_starts(model, limits):
+    # Use only physical directed steps. A template shortcut or a missing terminal P
+    # must never become a link just because two atoms are close.
+    counts = dict(ROUTINE=0, CAUTION=0, OVER_LIMIT=0)
+    above = 0
+    for step in model["steps"]:
+        state = gap_class(step["distance_A"], limits)
+        step["stitch_start"] = state
+        counts[state] += 1
+        above += step["distance_A"] > limits["ordinary_recognition_A"]
+    # Trial eligibility is independent of every final-model hold. Even a clean
+    # static inspection cannot establish the native graph for AutoRefine.
+    clean = model["review"] == ["REVIEW_CHEMISTRY_AND_DENSITY"]
+    model["stitch"] = {"counts": counts, "all_within_maximum": counts["OVER_LIMIT"] == 0,
+                       "above_ordinary_recognition": above,
+                       "autorefine": "UNVERIFIED" if clean and not above else "HOLD"}
+
+
 def review_repeat(packet, expansion, trials, directory, *, check=False, observed_mtz=None, design_label=None,
-                  repair_radius=None):
+                  repair_radius=None, stitch_max=None):
+    window = stitch_window(stitch_max)
     if repair_radius is not None and (not math.isfinite(repair_radius) or repair_radius < 0):
         raise ValueError("The repair radius must be a finite, nonnegative distance in Å.")
     packet, expansion = (Path(p).resolve(strict=True) for p in (packet, expansion))
@@ -289,4 +309,13 @@ def review_repeat(packet, expansion, trials, directory, *, check=False, observed
             for step in row["steps"]:
                 c, i = step["strand"], step["after"]
                 step["fixed_C1"] = _fixed_c1(step, sites[c, i]["C1"], sites[c, i+1], limits)
+    # Older version-1 reviews predate the window. Only select the old format
+    # on an implicit check. publish still compares both files byte for byte.
+    saved = directory / "review.json"
+    legacy = (check and stitch_max is None and not saved.is_symlink()
+              and saved.read_bytes() == report_bytes(report))
+    if not legacy:
+        report["limits"]["stitch"] = window
+        for row in models:
+            _stitch_starts(row, window)
     return publish(directory, report, "review", check)

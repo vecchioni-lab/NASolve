@@ -327,6 +327,14 @@
       "result": "Can the backbone reach with C1′ held? Compare a limited phosphate with a freely replaced phosphate. The example allows 2 Å per atom from each supplied model. An exclusion rules out that combination of assumptions. An unresolved step still needs chemical and packing checks.",
       "guide": "docs/pre-mr-models.md#could-a-local-repair-reach-with-the-bases-held"
     },
+    "pre_mr_stitch_window": {
+      "mode": "inspection",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve", "premr", "review-repeat", "repeat-trial", "inspected-triangle", "--trial", "Edited", "EDITED.cif", "--stitch-max", "6", "--out", "STITCH"],
+      "reopen_argv": ["nasolve", "premr", "review-repeat", "repeat-trial", "inspected-triangle", "--trial", "Edited", "EDITED.cif", "--stitch-max", "6", "--check", "STITCH"],
+      "result": "Screen starting O3′–P gaps on the intended strands. Routine through 4 Å, then caution through the maximum. This example lowers the default 6.5 Å to 6 Å. Inspect clashes and chemical holds separately. No fitting or AutoRefine handoff.",
+      "guide": "docs/pre-mr-models.md#which-gaps-are-worth-trying"
+    },
     "pre_mr_original_flags": {
       "mode": "preparation",
       "availability": "Birch development branch",

@@ -65,7 +65,13 @@ and ordered, named trial inputs. An optional [movement allowance](pre-mr-models.
 adds conditional fixed-C1′ bounds from the same DNA reference to individual
 physical steps. It uses each writer as its own origin. The comparison,
 expansion and default review remain byte-replayable without that option.
-The review has no refinement or selection consumer.
+`stitch_window` applies the [starting distance screen](pre-mr-models.md#which-gaps-are-worth-trying)
+to every intended step and to the listed long spans in Birch arm
+comparisons. Review counts exclude the actual opening and false neighbours.
+The optional `--stitch-max` overrides the 6.5 Å starting maximum. Neither
+the native recognition cutoff nor the chemistry and packing checks change.
+Older review files replay without the flag if the complete previous JSON
+and page reproduce. The review has no refinement or selection consumer.
 
 The [whole-body pre-MR constructor](pre-mr-models.md#build-one-unplaced-triangle-from-its-ordered-strands)
 fits three verified canonical duplexes to the physical crossover register.

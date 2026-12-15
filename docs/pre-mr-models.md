@@ -391,6 +391,7 @@ needs no script or server.
 nasolve premr templates TEMPLATE_COLLECTION --compare-arms 3T17 3T18 --html > arms.html
 nasolve premr templates TEMPLATE_COLLECTION --compare-arms 3T17 3T18 --json
 nasolve premr templates TEMPLATE_COLLECTION --compare-arms mega-a2t7 9ZYW
+nasolve premr templates TEMPLATE_COLLECTION --compare-arms 9NKA 8D93 --stitch-max 6.5 --html > starting-gaps.html
 ```
 
 This is an explicit retrospective read of both designs. For a withheld
@@ -399,6 +400,15 @@ checks the returned cards and their linked arm charts where present.
 The v4 text shortlist shows arm size, unpaired nucleotides, crystal setting,
 any observed tract mismatch and available angles from the index alone.
 Neither comparison nor inspection changes the order of eligible templates.
+
+For each structure, the comparison still lists measured O3′–P distances
+above 2.2 Å. It applies the [starting gap screen](#which-gaps-are-worth-trying)
+only to those entries. For example, all five listed steps in 8D93
+(2.931–3.117 Å) fall in the routine starting range. The partial 9NKA
+drawing does not support a complete arm mapping. Unknown measurements,
+sample end chemistry and the stricter intake for an intact donor remain
+separate. In JSON, `stitch.source` and `stitch.recipient` follow each
+side's `measurement.long_links` in order, or are null without that list.
 
 | What to look at | How to read the comparison |
 | --- | --- |
@@ -756,6 +766,69 @@ or more DNA intervals rose from 18 to 158. Inspect B28→B29. O3′–P
 falls from 1.599 to 1.322 Å and still passes the broad screen. Four
 local measurements now fall outside their intervals. No diffraction
 test followed this geometry check.
+
+#### Which gaps are worth trying?
+
+Measure from the upstream O3′ to the next P on the **intended strand**
+in its assigned crystal image. Keep the genuine opening and false
+neighbours out of the count. A short distance to the wrong P can be
+a clash. Use the same packet, expansion and coordinate edit as above.
+
+| Starting O3′–P | Interpretation with the default 6.5 Å maximum |
+| --- | --- |
+| At most 4 Å | Routine distance. Check compressed bonds and other geometry separately. |
+| Over 4 through 6.5 Å | Yellow. Consider a longer reconstruction with the adjoining sugars free. |
+| Over 6.5 Å | Outside this starting window. Revisit the local placement or test another explicit limit. |
+
+Change **Max gap** on the page for a preview. To record a different
+maximum, supply a positive finite `--stitch-max` in Å. For example,
+lower the maximum to 6 Å and reopen the saved result.
+
+```sh
+nasolve premr review-repeat repeat-trial inspected-triangle --trial Edited EDITED.cif --stitch-max 6 --out STITCH
+nasolve premr review-repeat repeat-trial inspected-triangle --trial Edited EDITED.cif --stitch-max 6 --check STITCH
+```
+
+The maximum wins even below 4 Å. The comparison uses unrounded values.
+It measures an initial gap. The separate [repair radius](#could-a-local-repair-reach-with-the-bases-held)
+limits how far an atom may move. Neither option edits coordinates or
+changes Phenix settings. New reviews record `limits.stitch`, each
+step's `stitch_start` and each model's `stitch` counts. Use the same
+maximum on replay. Omit the new flag to recheck an older saved report.
+
+**Before AutoRefine**, reopen the actual written model with ordinary
+Phenix recognition (3 Å in this control). Confirm each intended bond,
+four angles, three torsions and the bonded-neighbour exclusions. Verify
+the partner and the full image. Reject an endpoint with an unresolved
+short contact inside the molecule or with a neighbour. Check both
+sugar attachments, handedness, phosphate enclosure and oxygen order,
+native deviations and motion from the original placement. The review
+reports `HOLD` for geometry or packing problems and `UNVERIFIED` when the
+static checks alone cannot establish native recognition. Neither state
+authorizes a handoff. Follow qualified candidates with working-data
+density, residuals and a comparison with the original Free set kept
+apart from model choice.
+
+**W574 · 3T18 geometry trial.** Across ten saved models only the three
+3T16-shaped flank edits brought every intended step inside 6.5 Å.
+At 6 Å each still had three central crossings outside. We tested the
+joint adjustment once in a separate two-molecule P1 cell. The input had
+346 routine and 12 long steps. Holding all 3,534 base atoms, Phenix
+2.2.1-6174 moved only sugar and backbone atoms for one geometry cycle
+with a 200-iteration ceiling. The 6.5 Å interpretation was confined to
+this private trial, after checking the exact graph and competing contacts.
+
+Reopened at 3 Å, the writer retained all 358 links (1.598–1.668 Å),
+1,432 angles and 1,074 torsions. No screened interresidue contact
+remained below 2.2 Å. **Rejected before AutoRefine.** All twelve
+crossings had opposite named oxygen order to the matching drawing
+control. Forty-two bonds and 108 angles exceeded four native widths,
+including 30 new bond and 90 new angle deviations. Six terminal O3′
+atoms exceeded the 20 Å limit from the original placement, reaching
+20.439 Å. Both copies were read as written. We did not average them
+back into the search ASU, measure diffraction or select a model.
+The installed viewer screens starts. The geometry trial is a separate
+development experiment.
 
 #### Could a local repair reach with the bases held?
 
