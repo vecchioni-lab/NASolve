@@ -16,6 +16,20 @@ audit=importlib.util.module_from_spec(spec);spec.loader.exec_module(audit)
 def ledger():return json.loads((ROOT/'docs/topostitch-roadmap.json').read_text())
 
 
+def test_repeat_transfer_keeps_the_held_donor_and_the_unfinished_search_separate():
+    data = ledger()
+    task = next(row for row in data["milestones"] if row["id"] == "S08")
+    key = "E_3T18_BORROWED_ARM_REPEAT"
+    assert key in task["evidence"]
+    item = data["evidence"][key]
+    assert item["human_update"] == 569
+    assert all(s in item["result"] for s in ("3T16", "3T17", "3T18", "1.131", "1,909", "141"))
+    assert "refinement" in item["limitation"].lower()
+    guide = (ROOT / item["reference"].split("#")[0]).read_text(encoding="utf-8")
+    assert "nasolve premr compare-repeats" in guide and "nasolve premr borrow-bend" in guide
+    assert "W569" in (ROOT / "docs" / "topostitch-roadmap.md").read_text(encoding="utf-8")
+
+
 def test_arm_comparison_is_evidence_for_review_without_automatic_transfer():
     data = ledger()
     key = "E_BIRCH_ARM_ADVICE"

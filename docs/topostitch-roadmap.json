@@ -4,7 +4,7 @@
   "updated": "2026-12-15",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
-  "audited_code_commit": "384583cd3725f157999595aeff82124a87b29032",
+  "audited_code_commit": "0ab636d0eae5d51773315ac7a8594df9a6092125",
   "runtime_authority": false,
   "finish_lines": {
     "explicit_stitch": "One explicitly chosen canonical connection can be placed, locally qualified, compared against a matched refinement control and inspected as an immutable unselected child (S01, S03-S07). Final altered-arm end-to-end demonstration: pass the frozen geotest panel (B09), including X11_18 in P4_3 and X11_22, after the general geometry/refinement gates.",
@@ -1622,7 +1622,8 @@
         "W558 prepared both forms of a seven-strand physical design in the campaign. Earlier packets without a verified Free selection remain separate.",
         "W560 reopens complete unchanged campaign ranks and preserves the original placement and review action.",
         "W565 reopened a shared library, paused participation and restored identical advice on plain resume. No new search ran.",
-        "W568 compares a proposed donor with the receiving design, including paired tracts, junction positions, tips, centre starts and measured bend windows where available. The drawing campaign presents the alternatives without selecting a register or changing a model."
+        "W568 compares a proposed donor with the receiving design, including paired tracts, junction positions, tips, centre starts and measured bend windows where available. The drawing campaign presents the alternatives without selecting a register or changing a model.",
+        "W569 uses seven matching pairs to turn the flanks of a drawing arm. The installed reader compares each written rank in both threefold arrangements, separates tip contacts from paired sites and bounds the movement needed to reconnect the backbone."
       ],
       "acceptance": [
         "Freeze campaign authorization once; re-resolve logical schemes in each member, preserve donor ancestry and negative evidence, honor vetoes and bound retries/resources.",
@@ -1630,7 +1631,7 @@
         "Optional asymmetric-triangle check preserves three distinct sequence-labelled physical placements, detects duplicates and bounds multi-copy branching; GUI/export retains all matched outcomes.",
         "On exhausted or unsuccessful routing, flag unresolved connectivity and expose the best usable comparably refined sibling with Rwork/Rfree, remaining contacts and failures; preserve the usable parent if no candidate qualifies. Ranking/tie policy needs qualification, current selection requires explicit authority, and completed attempts must not repeat on resume."
       ],
-      "next_action": "Test a predeclared span in the receiving crystal against a matched independent start before expanding transfer. Reuse the qualified standalone engine and campaign owners; enable broad inference only after member-level evidence is reliable. W165 default-check planning stays in its pipeline position: qualify source-bound noisy density detection before operational triggers; expose read-only findings before permissioned trials and separate adoption. The planned router must progress to lower-ranked eligible schemes after a failed recovered guess and return a flagged best usable result when none connects; see the 6 December router plan for density and held-out-data boundaries.",
+      "next_action": "Linden to declare central anchors, a common threefold arrangement and displacement limits before comparing coupled flank motion with and without separate tip movement. Hazel to check the real nick, 179 links, flanking geometry and periodic packing. Rowan to verify matching working observations before a density comparison. Reuse the qualified standalone engine and campaign owners; enable broad inference only after member-level evidence is reliable. W165 default-check planning stays in its pipeline position: qualify source-bound noisy density detection before operational triggers; expose read-only findings before permissioned trials and separate adoption. The planned router must progress to lower-ranked eligible schemes after a failed recovered guess and return a flagged best usable result when none connects; see the 6 December router plan for density and held-out-data boundaries.",
       "evidence": [
         "E_BLUNT_ASYM_PLAN",
         "E_DEFAULT_BACKBONE_CHECK_PLAN",
@@ -1638,14 +1639,15 @@
         "E_PHYSICAL_LAYOUT_REPLAY",
         "E_FIXED_SLOTS_CYCLIC_REPLAY",
         "E_PRIVATE_DONOR_RESUME",
-        "E_BIRCH_ARM_ADVICE"
+        "E_BIRCH_ARM_ADVICE",
+        "E_3T18_BORROWED_ARM_REPEAT"
       ],
       "last_audit": {
         "date": "2026-12-15",
-        "code_commit": "384583cd3725f157999595aeff82124a87b29032",
-        "human_update": 568,
+        "code_commit": "0ab636d0eae5d51773315ac7a8594df9a6092125",
+        "human_update": 569,
         "reviewer": "Linden, Hazel and Rowan",
-        "scope": "Checked the installed comparison against the independent card inventory and both held 899 cases. Verified opt-out, relocation and recovery of the existing donor identity."
+        "scope": "Checked two independent bend calculations, one new search, the earlier straight control and all 16 expanded placements. Reopened the moved comparison and checked all 96 backbone crossings against the written coordinates."
       }
     },
     {
@@ -19755,6 +19757,173 @@
           "bytes": 63090
         }
       ]
+    },
+    "E_3T18_BORROWED_ARM_REPEAT": {
+      "kind": "Matched 3T18 repeat searches with a measured local bend, one withheld shape and a separate retrospective check",
+      "date": "2026-12-15",
+      "human_update": 569,
+      "code_commit": "0ab636d0eae5d51773315ac7a8594df9a6092125",
+      "reference": "docs/pre-mr-models.md#compare-two-repeat-searches",
+      "result": "The 3T17 shape compressed the 3T18 B15 to B16 bond to 1.131 Å and stopped before search. With the same 1,909 working amplitudes the 3T16 bend raised rank-one LLG from 89 to 108. The longest required O3′–P step fell from 28.05 to 15.01 Å. Short interarm contacts between paired sites fell from 18 to 3. Those touching a tip rose from 9 to 141. Across all ranks, the shortest maximum was 10.68 Å straight and 11.94 Å bent.",
+      "limitation": "All 16 assignments leave both strand crossings open at all three junctions. Every one requires over 4 Å of carbon motion somewhere even if the phosphate is rebuilt. No refinement, selection or adoption followed. The subsequent 8SJS comparison used a familiar reference after freezing the placements. The separate December 8 bends and backbone repairs used a different starting arm.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-paired-transfer-001/README.md",
+          "bytes": 7665,
+          "sha256": "1f781e32ee6ee4fc8d7fbeedb0b5098dc1a872a519bea8f2fa83ba5926d1ac61"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-paired-transfer-001/plan.json",
+          "bytes": 13855,
+          "sha256": "9f4f607649c701da4b9499b0608a2a1aed954a7e82beb5134b2c153f4e6b0a3f"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-paired-transfer-001/history-register.json",
+          "bytes": 375586,
+          "sha256": "305a8ef8a9259459a7344566796bede9d5f156a6393012bd8c0d8404028fb25e"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-paired-transfer-001/older-3t18-controls.json",
+          "bytes": 33869,
+          "sha256": "80ff32d9cbcda9a1ef8d92582d27f38ea3283f1f2d628e706415ad0d8a2fe214"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-paired-transfer-001/installed-001/result.json",
+          "bytes": 2872,
+          "sha256": "8c098d0aeee18539f74d6e3792cf55cff0a2f775c5fa825d0dc940cfe96ed603"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-paired-transfer-001/installed-final-001/result.json",
+          "bytes": 1860,
+          "sha256": "173d1f8a170a51b260730ce0801f766e0d95c2f1995466f1e0b5dfa46cf82e2b"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-paired-transfer-001/forward-freeze.json",
+          "bytes": 12638,
+          "sha256": "3443e59e81000b3ff759e8dd5af36e7ec219a6ba89bbf2640f9e0a03e05044b6"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-paired-transfer-001/verified-final.json",
+          "bytes": 12879,
+          "sha256": "018e0ab672fa0aa9e2b4088fa119d2b33d1ad9e4db43670a1caf107b0bc8fdb6"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-paired-transfer-001/reach.json",
+          "bytes": 34940,
+          "sha256": "58e03601c0fb0e313ec5730c2b09cc1a3d859514be0f15c713cbdbe8d2ce8204"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-paired-transfer-001/accepted/result.json",
+          "bytes": 1656,
+          "sha256": "c957ad9b6a851fc5a4a21d4580070f8c22a53c067dcf75850b38403a13da11c4"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-paired-transfer-001/accepted/index.html",
+          "bytes": 82912,
+          "sha256": "e73d3249b5b21203da005e3ccfb42b6b3c81e9c07ca07e8963b6969f6119d8ef"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-paired-transfer-001/accepted/study.json",
+          "bytes": 55008,
+          "sha256": "e55035e77874390b9e597f20ee4cb8782a5ef45b99cf01f886b6b6804c11d37c"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-paired-transfer-001/accepted/placement/comparison.json",
+          "bytes": 4586959,
+          "sha256": "ef98337e7468671f1f14e554cb275a3e0a0601993f1db100a156662b7176d7a5"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-paired-transfer-001/accepted/placement/index.html",
+          "bytes": 1371358,
+          "sha256": "0bada12a987e37722e86cef3835a940f7e2a74fb18d9481928235ba1903a8267"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-paired-transfer-001/screens-final/browser-check.json",
+          "bytes": 3923,
+          "sha256": "e51c9744b8ce3fcd83d04c06f66dce5d59440318b945ce89dacc679329268491"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-paired-transfer-001/summary-screen-final/browser-check.json",
+          "bytes": 1062,
+          "sha256": "7bff165544cc8c4da3cbb258bf012191bfed8c160901f67abdd23f465bd827eb"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-paired-transfer-001/relocated-screen/browser-check.json",
+          "bytes": 1062,
+          "sha256": "7bff165544cc8c4da3cbb258bf012191bfed8c160901f67abdd23f465bd827eb"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-paired-transfer-001/report-members.json",
+          "bytes": 528,
+          "sha256": "6fb8410b77dbbae8b37f4c19ce6315bcc52029af9faacc873147c79fba1f3a4b"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-paired-transfer-001/W569-3T18-review.zip",
+          "bytes": 856435,
+          "sha256": "3871a1eebad7b0c92f5df7ec73a7fee76240e64ba952d99d44656dc293c5536e"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-15-3t18-work-001/manifest.json",
+          "bytes": 55027,
+          "sha256": "8e9b13adf384c25d3bd44ab0d687249cd8ae2b455dfae9831612ebcd540dad1d"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-15-3t18-work-001/work-support.json",
+          "bytes": 8848,
+          "sha256": "b9b42ca3376b8e354eb6a7539059b9460cf1062225047440f40d79eb41fb5026"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-15-3t18-work-001/comparison.json",
+          "bytes": 31771,
+          "sha256": "520d0a9c9c0b2ea994c3afa059b68fb0052ecdb8229bebc565d83960a839f574"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-15-3t18-work-001/packing-by-site.json",
+          "bytes": 150040,
+          "sha256": "7a6c28ef858da59ff3107dc782ff6d483f837bd4f5880dc6bc726dbbd9212204"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-15_3t18-transfer-001/written-001.json",
+          "bytes": 5084,
+          "sha256": "06dd5c05c3a3a1c79a7f60d591399c5a95742ab0acc0786a9b443d17bfbf74c2"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-15_3t18-transfer-001/finite-review.md",
+          "bytes": 8765,
+          "sha256": "4d994d2af491272dc6c22d6f22679295c529cc3b0ba043f4821976f0dcf5cfe2"
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-15_3t18-retrospective-001/receipt.json",
+          "bytes": 3183,
+          "sha256": "2b6a98e1eadf64f065b2beef590fa6d8f24ebd79f8d5cf7ca302646b97b0027b"
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -20382,8 +20551,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 568,
-    "next": 569,
+    "current": 569,
+    "next": 570,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -23601,6 +23770,12 @@
         "title": "Compare physical arms and crystal evidence before borrowing a donor shape",
         "state": "RECORDED",
         "code_commit": "384583cd3725f157999595aeff82124a87b29032"
+      },
+      {
+        "number": 569,
+        "title": "Transfer a measured bend to 3T18 and compare every written repeat placement",
+        "state": "RECORDED",
+        "code_commit": "0ab636d0eae5d51773315ac7a8594df9a6092125"
       }
     ]
   },

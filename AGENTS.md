@@ -22,6 +22,13 @@ in this repository.
 4. Identify whether the change affects crystallographic behavior,
    compatibility, artifact schemas, portability, or reproducibility.
 
+After a reset, a change of direction or an unexpected result, revisit the
+[working agreement](docs/collaboration.md#restart-and-review) and the owning
+queue. In the lab workspace the short team pin is
+`collaboration-notes/NASolve-start-here.md`. Follow the current search
+boundaries and exclusions. Keep the scientist's installed CLI, guide and
+examples current as the work proceeds.
+
 ## Implementation rules
 
 - Preserve immutable numbered runs and checkpoint lineage.

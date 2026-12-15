@@ -9,7 +9,7 @@ owns the current code/validation edge, and cited evidence owns scientific claims
 A recut changes representation; a bend changes the physical structure. Neither
 operation authorizes a chemical nick or chemistry change.
 
-**Current update: W568 — Compare physical arms and crystal evidence before borrowing a donor shape.** Next: W569.
+**Current update: W569 — Transfer a measured bend to 3T18 and compare every written repeat placement.** Next: W570.
 
 Use these numbers in human updates. Exact commits remain in the machine ledger;
 earlier history is not renumbered. An update number does not close a scientific gate.
@@ -18,7 +18,6 @@ earlier history is not renumbered. An update number does not close a scientific 
 
 | Update | Work | Record |
 | --- | --- | --- |
-| W559 | Test the base edge and sugar before moving a sticky end | RECORDED |
 | W560 | Trace alternate strand assignments on the same sites before writing a seed | RECORDED |
 | W561 | Measure how much of the bent placement can act as a guide | RECORDED |
 | W562 | Check the sugar attachments after the correct end contacts return | RECORDED |
@@ -28,6 +27,7 @@ earlier history is not renumbered. An update number does not close a scientific 
 | W566 | Follow any ranked phosphorus and reopen the deposited P1 examples | RECORDED |
 | W567 | Follow the lowest phosphate through three matched a2T7 refinements | RECORDED |
 | W568 | Compare physical arms and crystal evidence before borrowing a donor shape | RECORDED |
+| W569 | Transfer a measured bend to 3T18 and compare every written repeat placement | RECORDED |
 
 ## Finish lines
 
@@ -250,7 +250,7 @@ Let a scientist see what was proposed, built, refined and reviewed through the e
 
 Avoid repetitive prompts while keeping inferred/borrowed connections tentative and reviewable.
 
-**Delivered:** W165 plans an enabled-by-default read-only backbone-fit check after usable refinement: high Rfree plus coherent atom-associated negative phosphate density or significant coherent positive backbone density. Separate detection, permissioned bounded trial and adoption; matched recovery/control and geometry/map/content review remain required. Planning only: no detector, operational thresholds, CLI flag, automatic displacement or checkpoint replacement. Density ambiguity/noise calibration and source/frame binding remain gates; W164 synthetic recovery is not experimental acceptance. W556 records the operator comparison needed after a campaign identifies a local neighbour. Automatic adoption remains open. W558 prepared both forms of a seven-strand physical design in the campaign. Earlier packets without a verified Free selection remain separate. W560 reopens complete unchanged campaign ranks and preserves the original placement and review action. W565 reopened a shared library, paused participation and restored identical advice on plain resume. No new search ran. W568 compares a proposed donor with the receiving design, including paired tracts, junction positions, tips, centre starts and measured bend windows where available. The drawing campaign presents the alternatives without selecting a register or changing a model.
+**Delivered:** W165 plans an enabled-by-default read-only backbone-fit check after usable refinement: high Rfree plus coherent atom-associated negative phosphate density or significant coherent positive backbone density. Separate detection, permissioned bounded trial and adoption; matched recovery/control and geometry/map/content review remain required. Planning only: no detector, operational thresholds, CLI flag, automatic displacement or checkpoint replacement. Density ambiguity/noise calibration and source/frame binding remain gates; W164 synthetic recovery is not experimental acceptance. W556 records the operator comparison needed after a campaign identifies a local neighbour. Automatic adoption remains open. W558 prepared both forms of a seven-strand physical design in the campaign. Earlier packets without a verified Free selection remain separate. W560 reopens complete unchanged campaign ranks and preserves the original placement and review action. W565 reopened a shared library, paused participation and restored identical advice on plain resume. No new search ran. W568 compares a proposed donor with the receiving design, including paired tracts, junction positions, tips, centre starts and measured bend windows where available. The drawing campaign presents the alternatives without selecting a register or changing a model. W569 uses seven matching pairs to turn the flanks of a drawing arm. The installed reader compares each written rank in both threefold arrangements, separates tip contacts from paired sites and bounds the movement needed to reconnect the backbone.
 
 **Closure audit:**
 
@@ -259,9 +259,9 @@ Avoid repetitive prompts while keeping inferred/borrowed connections tentative a
 - Optional asymmetric-triangle check preserves three distinct sequence-labelled physical placements, detects duplicates and bounds multi-copy branching; GUI/export retains all matched outcomes.
 - On exhausted or unsuccessful routing, flag unresolved connectivity and expose the best usable comparably refined sibling with Rwork/Rfree, remaining contacts and failures; preserve the usable parent if no candidate qualifies. Ranking/tie policy needs qualification, current selection requires explicit authority, and completed attempts must not repeat on resume.
 
-**Next action:** Test a predeclared span in the receiving crystal against a matched independent start before expanding transfer. Reuse the qualified standalone engine and campaign owners; enable broad inference only after member-level evidence is reliable. W165 default-check planning stays in its pipeline position: qualify source-bound noisy density detection before operational triggers; expose read-only findings before permissioned trials and separate adoption. The planned router must progress to lower-ranked eligible schemes after a failed recovered guess and return a flagged best usable result when none connects; see the 6 December router plan for density and held-out-data boundaries.
-**Evidence:** [E_BLUNT_ASYM_PLAN](#e_blunt_asym_plan), [E_DEFAULT_BACKBONE_CHECK_PLAN](#e_default_backbone_check_plan), [E_899_CUT_DECISION](#e_899_cut_decision), [E_PHYSICAL_LAYOUT_REPLAY](#e_physical_layout_replay), [E_FIXED_SLOTS_CYCLIC_REPLAY](#e_fixed_slots_cyclic_replay), [E_PRIVATE_DONOR_RESUME](#e_private_donor_resume), [E_BIRCH_ARM_ADVICE](#e_birch_arm_advice).
-**Last audit:** 2026-12-15, Linden, Hazel and Rowan, [W568](https://github.com/vecchioni-lab/NASolve/commit/384583cd3725f157999595aeff82124a87b29032); Checked the installed comparison against the independent card inventory and both held 899 cases. Verified opt-out, relocation and recovery of the existing donor identity..
+**Next action:** Linden to declare central anchors, a common threefold arrangement and displacement limits before comparing coupled flank motion with and without separate tip movement. Hazel to check the real nick, 179 links, flanking geometry and periodic packing. Rowan to verify matching working observations before a density comparison. Reuse the qualified standalone engine and campaign owners; enable broad inference only after member-level evidence is reliable. W165 default-check planning stays in its pipeline position: qualify source-bound noisy density detection before operational triggers; expose read-only findings before permissioned trials and separate adoption. The planned router must progress to lower-ranked eligible schemes after a failed recovered guess and return a flagged best usable result when none connects; see the 6 December router plan for density and held-out-data boundaries.
+**Evidence:** [E_BLUNT_ASYM_PLAN](#e_blunt_asym_plan), [E_DEFAULT_BACKBONE_CHECK_PLAN](#e_default_backbone_check_plan), [E_899_CUT_DECISION](#e_899_cut_decision), [E_PHYSICAL_LAYOUT_REPLAY](#e_physical_layout_replay), [E_FIXED_SLOTS_CYCLIC_REPLAY](#e_fixed_slots_cyclic_replay), [E_PRIVATE_DONOR_RESUME](#e_private_donor_resume), [E_BIRCH_ARM_ADVICE](#e_birch_arm_advice), [E_3T18_BORROWED_ARM_REPEAT](#e_3t18_borrowed_arm_repeat).
+**Last audit:** 2026-12-15, Linden, Hazel and Rowan, [W569](https://github.com/vecchioni-lab/NASolve/commit/0ab636d0eae5d51773315ac7a8594df9a6092125); Checked two independent bend calculations, one new search, the earlier straight control and all 16 expanded placements. Reopened the moved comparison and checked all 96 backbone crossings against the written coordinates..
 
 ## Roadmap B — Pine ASU slicing and required GUI
 
@@ -4232,6 +4232,13 @@ The direct sum ranks centre M115 first in 7U3O at −9.42σ. The 120° start the
 [Evidence contract](pre-mr-models.md#compare-a-donor-and-recipient) at [W568](https://github.com/vecchioni-lab/NASolve/commit/384583cd3725f157999595aeff82124a87b29032).
 3T17 and 3T18 each have 31 nt per arm with different paired tracts (6/17/6 and 5/18/6). The apparent angle ordering of 3T16 and 3T18 reverses between three- and seven-pair windows. The P1 references 7U3O and 9ZYW compare 21/21/21 with 20/21/22 nt. The installed review reproduced the two 899 recipient comparisons on resume.
 **Limit:** The shortlist is advisory. Counts alone cannot establish packing or chemical continuity. The private campaign check retained earlier searches and made no transfer, placement or refinement. The separate installed checks by Hazel and Rowan used bde2f823 before the final display changes.
+
+<a id="e_3t18_borrowed_arm_repeat"></a>
+### E_3T18_BORROWED_ARM_REPEAT — Matched 3T18 repeat searches with a measured local bend, one withheld shape and a separate retrospective check
+
+[Evidence contract](pre-mr-models.md#compare-two-repeat-searches) at [W569](https://github.com/vecchioni-lab/NASolve/commit/0ab636d0eae5d51773315ac7a8594df9a6092125).
+The 3T17 shape compressed the 3T18 B15 to B16 bond to 1.131 Å and stopped before search. With the same 1,909 working amplitudes the 3T16 bend raised rank-one LLG from 89 to 108. The longest required O3′–P step fell from 28.05 to 15.01 Å. Short interarm contacts between paired sites fell from 18 to 3. Those touching a tip rose from 9 to 141. Across all ranks, the shortest maximum was 10.68 Å straight and 11.94 Å bent.
+**Limit:** All 16 assignments leave both strand crossings open at all three junctions. Every one requires over 4 Å of carbon motion somewhere even if the phosphate is rebuilt. No refinement, selection or adoption followed. The subsequent 8SJS comparison used a familiar reference after freezing the placements. The separate December 8 bends and backbone repairs used a different starting arm.
 
 ## Deferred extensions, not hidden blockers
 

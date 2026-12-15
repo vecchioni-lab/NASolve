@@ -3,6 +3,44 @@
 NASolve separates machine-local convenience state from reviewable
 crystallographic artifacts.
 
+## Restart and review
+
+Start with the decision a scientist needs to make. Check the current
+handoff, architecture, queue and last experiment before starting a run.
+Recheck them after a reset, when a result surprises you or when two
+approaches start to look alike. Trace an input into the program that
+consumed it. Name the control, what changed, what failed and which
+observation would change the next decision. Prefer extending a working
+command and removing redundant steps. Exercise the result on a real
+use case before drawing a scientific conclusion.
+
+Check the existing [experiment ledger](topostitch-roadmap.md) by
+scientific question. Trace the [NAPrep drawing and ordered strands](drawing-to-coot.md)
+into the current command. When a feature changes how a donor is read,
+update the [Birch model library and cards](pre-mr-models.md#compare-a-donor-and-recipient)
+and record the exact version used. For modified bases, check the
+installed NARestraints package and its `restraints/data/Ligands.xlsx`.
+An editable checkout may differ from the package NASolve loads.
+Use `nasolve check --offline` to identify that package version and
+[CIF Doctor’s catalogue](cif-doctor.md#catalogue-coverage-census-c105)
+to inspect an explicit workbook against component files.
+[Reopen older preparations](cif-doctor.md#reopening-older-checked-preparations)
+with the matching versions.
+
+Keep one owner per edit or live run. Invite another person to check the
+reasoning, especially when a score and the chemistry disagree. Share the
+decision and [pin new ideas](#new-ideas-and-active-work) in the existing
+queue. Update the human CLI, examples and guide alongside the work.
+Aim for one stable merge a week. When a check is missing, record the
+blocker. Use [focused checks](#testing-cadence-and-development-profiles)
+between integrations.
+
+For lab work, follow the team's current local working agreement. Limit
+internal searches to GitHub, Outbox/Manuscripts and Experimental Data/Beamline
+Data, respecting exclusions and narrower permissions. Keep private
+evidence local. The shared notes and example gallery are optional
+references for maintainers. The shipped guide must work independently.
+
 ## Working language
 
 Assume scientific literacy, without assuming Python or software-engineering
@@ -54,6 +92,14 @@ live viewer. Let the report supply its background colour; verify the PNG alpha
 channel rather than assuming the save option succeeded.
 Keep shared frames/scales explicit when comparing models, whichever renderer is
 used.
+
+Revisit the team's curated examples periodically and before starting a
+new report. Keep a few reusable templates. Start with a figure that
+answers a question, let the reader rotate matched views or select the
+evidence, and keep methods and source records one step away. Identify
+the actual crystal neighbour and distinguish a missing measurement from
+a failed one. Reuse the presentation while taking atom names, symmetry,
+register and conclusions from the current case.
 
 ## Documentation roles
 

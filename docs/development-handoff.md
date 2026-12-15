@@ -4,15 +4,17 @@ Updated **15 December 2026**. The [audited roadmap](topostitch-roadmap.md)
 is the decision queue. Linden coordinates the Willow/Pine work. Rowan
 checks the native receiver and Hazel checks written chemistry independently.
 
-**W569 in progress · same-sequence interior transfer.** W484’s 20-pair
-fragment crosses a long donor step. W485 copied a whole measured backbone
-and rebuilt 14 bases. W511 and W513 used wing and junction cuts. W518
-resampled whole frames. W568 compares the evidence without moving atoms.
-Test the common B12–18 segment of 3T16 and 3T17 on the intact 3T18
-drawing arm. Keep the local B copy distinct from the centre nick on
-other images. Compare every written placement to the original straight
-repeat with the same working observations. Scope and evidence are at
-`NASolve:branch-artifacts/willow/2026-12-15-paired-transfer-001/plan.json`.
+**W569 · [transfer a bend and compare searches](pre-mr-models.md#compare-two-repeat-searches).**
+On the 3T18 drawing, borrowing the shape of seven pairs from 3T16
+shortened the longest rank-one gap from 28.05 to 15.01 Å. Short
+interarm contacts between paired sites fell from 18 to 3. Those
+involving an overhang rose from 9 to 141. All three junctions need
+rebuilding. The 3T17 transfer stopped before search at a 1.131 Å
+O3′–P bond. Open the local arm comparison, earlier controls and
+separate 8SJS check at
+`NASolve:branch-artifacts/willow/2026-12-15-paired-transfer-001/accepted/index.html`.
+The workflow profile passed at `af8d7d8f`. After adding the movement
+bound, 454 affected tests and the smoke profile passed at `0ab636d0`.
 
 **W568 · [compare arms before borrowing a shape](pre-mr-models.md#compare-a-donor-and-recipient).**
 Local build `384583cd` shows where the junctions and centre ends fall,
@@ -24,7 +26,7 @@ After that fix, 434 affected tests and the smoke profile passed.
 Open the local comparison at
 `NASolve:branch-artifacts/willow/2026-12-15-donor-arms-001/accepted/index.html`.
 
-**Current finding.** [W567 · a2T7](a2t7-centre-register.md) follows M115
+**[W567 · a2T7](a2t7-centre-register.md)** follows M115
 through three matched refinements. That P stays lowest after the 120°
 recut. Rfree and original intensity error favour different starts.
 Keep all three models for inspection. The
@@ -35,7 +37,7 @@ intact-body control.
 **Merge preparation.** [W565](pre-mr-models.md#consider-a-reviewed-model-from-another-crystal)
 verified private donor opt-out and resume. [W566](p1-register-walkthrough.md)
 replays public P1 deposits and the unequal-arm refusal. The last full
-suite at `6f7803b2` predates the density companion and W568. Recheck the chosen
+suite at `6f7803b2` predates the density companion and W568–569. Recheck the chosen
 integration tip before release.
 
 **Prior controls.** [W560–564](topostitch-roadmap.md) connect
@@ -96,17 +98,23 @@ when the topology supports it. The checked reader reopened all three
    measurement table from the same sweep. The summary alone cannot
    resolve the possible overlap at RJS-004, slot 9, dataset 3.
 4. Keep [3T18](topostitch-periodic.md#w528--recover-named-phosphate-frames-and-audit-the-written-endpoint)
-   physical P1 geometry and experimental P6₃ scattering separate. Review
-   its repeat and the 3T16 control before any new placement. Choose a
-   span from the recipient drawing before viewing a known answer. Test
-   that span against a straight control with identical working rows and
-   require all intended joins and periodic packing after reconstruction.
+   physical P1 geometry and experimental P6₃ scattering separate.
+   [Review the earlier bends](pre-mr-models.md#compare-two-repeat-searches)
+   before any rebuild. The next question is whether moving both flanks
+   together can reconnect the three junctions. Compare with and without
+   separate tip motion. Fix the central pairs, one threefold arrangement
+   and movement limits in advance. Require the real centre nick, 179
+   intended links and full periodic packing before testing working density.
    The 7R96 occupied centre P, 7SPL missing sites and 9Y3B mixed ends constrain
    the use of the two-base end model. X11 remains parked after both screw
    hands and a timed-out fragment search. See
    `NASolve:branch-artifacts/Alder/geotest-queue.json`.
 
 ## Software and retained scientific evidence
+
+After a reset, [check the earlier experiments and tool interfaces](collaboration.md#restart-and-review).
+The local team pin is `collaboration-notes/NASolve-start-here.md` in the
+GitHub workspace.
 
 Local tracking refs on 15 December showed
 `1daaeb4bb17741bf1f0c1fbcf9336cceaa944c6a` on main and `734d683f` on Willow.
