@@ -13,7 +13,7 @@ def add_template_arguments(parser):
     parser.add_argument("library", type=Path, help="local collection directory containing index.json")
     parser.add_argument("--like", help="find neighbours of this drawing or PDB entry and exclude it")
     parser.add_argument("--exclude", action="append", default=[], help="withhold another design, entry or recorded alias")
-    parser.add_argument("--check-cards", action="store_true", help="verify the SHA-256 of each returned card")
+    parser.add_argument("--check-cards", action="store_true", help="verify returned cards and their linked arm charts")
     parser.add_argument("--compare-arms", nargs=2, metavar=("DONOR", "RECIPIENT"),
                         help="compare two local designs, including any measured arms and crystal images")
     parser.add_argument("--html", action="store_true", help="print a standalone --compare-arms page")
@@ -106,6 +106,26 @@ def find_templates(library, *, like=None, exclude=(), check_cards=False):
     return matches
 
 
+def _arm_hint(row):
+    """Use returned index fields only. An excluded target may have no files here."""
+    ref = row.get("arm_comparison")
+    if not isinstance(ref, dict):
+        return None
+    unpaired = row["axis_nt"] - sum(row["partition_bp"])
+    parts = [f'{row["axis_nt"]} nt', f'{unpaired} unpaired nt']
+    if ref.get("space_group"):
+        parts.append(str(ref["space_group"]))
+    observed = ref.get("observed_partition_bp")
+    if isinstance(observed, list) and observed != row["partition_bp"]:
+        parts.append("observed " + "/".join(map(str, observed)) + " bp")
+    angles = ref.get("end_angles_deg")
+    windows = ("3", "5", "7")
+    if isinstance(angles, dict) and all(type(angles.get(k)) in (int, float)
+                                        and math.isfinite(angles[k]) for k in windows):
+        parts.append("3/5/7-pair angles " + " / ".join(f"{angles[k]:.1f}°" for k in windows))
+    return " · ".join(parts)
+
+
 def report_templates(args):
     if args.compare_arms:
         from .birch_arms import compare_library
@@ -124,14 +144,20 @@ def report_templates(args):
     if args.json:
         print(json.dumps(rows, indent=2, ensure_ascii=False))
     else:
+        have_arms = False
         for row in rows:
             spans = "/".join(map(str, row["partition_bp"]))
             differences = (f"  rank {row['drawing_rank']}  Δ " + "/".join(map(str, row["differences_bp"]))
                            if args.like else "")
             print(f"{row['name']}  {row['entry']}  {spans} bp  {row['resolution_A']:g} Å"
                   f"{differences}  {row['card']['relative_path']}")
+            if hint := _arm_hint(row):
+                print("  " + hint)
+                have_arms = True
         if args.like:
             print("Δ gives the differences in arm length, middle paired length and the two ordered flanks combined.")
+        if have_arms:
+            print("For retrospective inspection of both designs, use --compare-arms DONOR RECIPIENT --html.")
     return 0
 
 

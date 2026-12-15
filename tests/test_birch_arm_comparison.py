@@ -122,6 +122,24 @@ def test_fourth_edition_cannot_silently_drop_a_link_to_its_local_chart(tmp_path,
     assert "arm" in capsys.readouterr().err.lower()
 
 
+def test_v4_shortlist_surfaces_arm_evidence_with_the_target_files_absent(tmp_path, capsys):
+    library(tmp_path)
+    index = json.loads((tmp_path/"index.json").read_bytes())
+    for row in index["templates"]:
+        row["arm_comparison"] = {
+            "space_group":"H 3", "observed_partition_bp":[6,11,4],
+            "end_angles_deg":{"3":44.1, "5":32.4, "7":29.9},
+            **save(tmp_path, row["name"] + ".json", {})}
+    save(tmp_path, "index.json", index)
+    (tmp_path/"target"/"card.json").unlink()
+    (tmp_path/"target.json").unlink()
+    assert main(["premr","templates",str(tmp_path),"--like","target","--check-cards"]) == 0
+    text = capsys.readouterr().out
+    assert "1AAA" not in text and "23 nt" in text and "2 unpaired nt" in text
+    assert "H 3" in text and "44.1°" in text and "observed 6/11/4 bp" in text
+    assert "--compare-arms" in text
+
+
 def test_mapped_inventory_explains_the_optional_coordinate_reader(monkeypatch):
     import sys
     from nasolve.birch_arms import _end_inventory

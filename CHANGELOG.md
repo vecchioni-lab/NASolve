@@ -9,7 +9,8 @@ repository history.
 ## [Unreleased]
 
 - Compare two Birch designs with `nasolve premr templates COLLECTION
-  --compare-arms DONOR RECIPIENT` in text, JSON or offline HTML. Completed
+  --compare-arms DONOR RECIPIENT` in text, JSON or offline HTML. The v4
+  shortlist also prints arm sizes and indexed angle windows. Completed
   drawing campaigns now include arm comparisons in local donor advice.
   Existing private donor keys, the privacy switch and search order stay
   unchanged. Re-contribute a checked card to add its arm measurements.

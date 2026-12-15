@@ -54,7 +54,8 @@ def _summary(report, role):
     if asu is not None:
         lines.append(f"{asu} sugars in ASU")
     elif ctx.get("target_copies") is not None:
-        lines.append(f'{ctx["target_copies"]} copies in search')
+        copies = ctx["target_copies"]
+        lines.append(f"{copies} {'copy' if copies == 1 else 'copies'} in search")
     if size := p.get("design_nt", ctx.get("design_nt")):
         lines.append(f"{size} nt in design")
     if p.get("repeat") is not None:
@@ -251,7 +252,7 @@ def _comparison(report, index):
         result.append('</div>')
     else:
         for p, label in zip(profiles, ("Donor", "Recipient")):
-            result.extend(_bar(row, scale, label) for row in p.get("arms", []))
+            result.extend(_bar(row, scale, label, p.get("centre_5prime")) for row in p.get("arms", []))
     result.append("</article>")
     return "".join(result)
 

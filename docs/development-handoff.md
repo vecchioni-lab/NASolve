@@ -6,10 +6,11 @@ checks the native receiver and Hazel checks written chemistry independently.
 
 **W568 in review · [compare arms before borrowing a shape](pre-mr-models.md#compare-a-donor-and-recipient).**
 At `47cc009a`, three donors for 3T18 received identical rethreading
-advice despite their different junction positions and lengths. Check the
-new chart against the original crystals, installed resume and opt-out.
-Eligibility and existing donor identities stay unchanged. The affected
-checks and focused workflow profile write `affected.xml` and `workflow.xml` in
+advice despite their different junction positions and lengths. At
+`bde2f823`, 431 affected tests passed. The installed checks recovered
+all 28 mapped starts across four controls and kept the old donor identity
+on resume. Recheck the text shortlist and marker on partial views. The
+focused workflow profile writes `workflow.xml` in
 `NASolve:branch-artifacts/willow/2026-12-15-donor-arms-001/`. The
 remote Willow tip is `734d683f`. Last full suite at `6f7803b2`.
 

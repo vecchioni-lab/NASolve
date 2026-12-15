@@ -77,6 +77,18 @@ def test_directed_mapping_checks_order_and_tip_polarity(tmp_path):
     assert compare_arms(profile, reversed_design)["mappings"] == []
 
 
+def test_single_recipient_keeps_its_marker_even_without_a_compatible_donor(tmp_path):
+    from nasolve.donor_arms import compare_arms
+    from nasolve.donor_arm_report import arm_page
+    view = compare_arms(None, triangle(tmp_path / "drawing")["arm_profile"])
+    view["recipient_context"] = {"target_copies":1}
+    html = arm_page([view])
+    assert 'class="nick"' in html and "1 copy in search" in html
+    assert not view["mappings"] and not view["selected"]
+    view["recipient_context"]["target_copies"] = 2
+    assert "2 copies in search" in arm_page([view])
+
+
 def test_registry_key_and_old_receipt_survive_enrichment(tmp_path):
     from nasolve.private_mr_donors import read_library, store_donor
     d = triangle(tmp_path / "drawing")

@@ -391,6 +391,8 @@ nasolve premr templates TEMPLATE_COLLECTION --compare-arms mega-a2t7 9ZYW
 This is an explicit retrospective read of both designs. For a withheld
 target, continue to use `--like` and `--exclude`. Adding `--check-cards`
 checks the returned cards and their linked arm charts where present.
+The v4 text shortlist shows arm size, unpaired nucleotides, crystal setting,
+any observed tract mismatch and available angles from the index alone.
 Neither comparison nor inspection changes the order of eligible templates.
 
 | What to look at | How to read the comparison |
@@ -427,6 +429,8 @@ nasolve campaign premr CAMPAIGN --max-new-searches 0 --birch-donor TEMPLATE_COLL
 When candidates exist, open `private_donors.arm_report.relative_path`
 under `CAMPAIGN/placements`. Each candidate's `arm_comparison` records
 the supporting counts and source references. Keep these pages local.
+If a contribution fails verification, check the saved library setting
+and explicitly rebind the intended `--donor-library` on the next attempt.
 Ordinary dataset campaigns retain their own checkpoint shortlist.
 An operator still chooses any span to resequence and tests the resulting
 body against the recipient's working data and crystal contacts.
