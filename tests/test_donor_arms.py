@@ -84,6 +84,7 @@ def test_single_recipient_keeps_its_marker_even_without_a_compatible_donor(tmp_p
     view["recipient_context"] = {"target_copies":1}
     html = arm_page([view])
     assert 'class="nick"' in html and "1 copy in search" in html
+    assert '<b>To B</b>' in html and 'aria-hidden="true"' in html
     assert not view["mappings"] and not view["selected"]
     view["recipient_context"]["target_copies"] = 2
     assert "2 copies in search" in arm_page([view])

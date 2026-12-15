@@ -398,7 +398,7 @@ Neither comparison nor inspection changes the order of eligible templates.
 | What to look at | How to read the comparison |
 | --- | --- |
 | Arm lengths and junctions | Read the axis strand 5′ to 3′. The three paired tracts follow the return strands in that order. A nick within the central tract splits its oligo runs but leaves one tract. The overhang is additional. Deltas are recipient minus donor. |
-| Centre opening | The yellow diamond marks the base opposite the designed start. Check the other end as well. The crystal site may be shared between copies. Its phosphate inventory and the mounted sample's end chemistry require separate checks. |
+| Centre opening | The yellow diamond above the bar marks the base opposite the designed start. Check the other end as well. The crystal site may be shared between copies. Its phosphate inventory and the mounted sample's end chemistry require separate checks. |
 | Three possible arm assignments | Cycle the intact arms in their drawn direction. A full comparison requires a one-to-one assignment of all seven strand paths. A count-only comparison leaves the strand mapping and cut unknown. No assignment is selected. |
 | Measured bend | Expand the evidence for the paired slots used at each end of the observed duplex. Angles use the 3-, 5- and 7-pair windows in the card. They do not locate the bend or determine its direction. |
 | Crystal copies | Compare the design size, sugars in the asymmetric unit and actual space group separately. For a registered assembly, inspect the original sites, image operators and long or missing O3′–P links in JSON before considering transfer. |

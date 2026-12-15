@@ -164,7 +164,8 @@ def _bar(row, scale, label, centre=None):
             else "no overhang on this strand" if overhang == 0 else f'{_value(overhang)} nt overhang · end unknown')
     if centre and centre["axis"] == row["axis"] and centre["axis_position"] is not None:
         x = (centre["axis_position"] - .5) * 100 / scale
-        chart += f'<i class="nick" style="left:{x:.5f}%" title="Faces the drawn centre 5′ end"></i>'
+        chart += (f'<i class="nick" style="left:{x:.5f}%" aria-hidden="true" '
+                  'title="Faces the drawn centre 5′ end"></i>')
         ends += f' · centre 5′ opposite {escape(row["axis"])}{centre["axis_position"]}'
     return (f'<div class="track"><b>{label} {escape(row["axis"])}</b>'
             f'<div class="bar">{chart}</div><strong>{_value(count)} nt</strong>'
@@ -251,7 +252,7 @@ def _comparison(report, index):
                           f'<div class="mapping">{_mapping(report, m, scale)}</div>')
         result.append('</div>')
     else:
-        for p, label in zip(profiles, ("Donor", "Recipient")):
+        for p, label in zip(profiles, ("From", "To")):
             result.extend(_bar(row, scale, label, p.get("centre_5prime")) for row in p.get("arms", []))
     result.append("</article>")
     return "".join(result)
@@ -265,7 +266,7 @@ header small,.cards small{color:#08645f;font-size:12px;letter-spacing:.15em;text
 p,li,small{color:#435f6c}article{margin:25px 0;border-top:2px solid #abc6c7;padding-top:22px}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 section{border:1px solid #c3d8d7;border-radius:12px;background:white;padding:18px 21px;overflow-wrap:anywhere}
-.warn{border-left:4px solid #d88627;background:#fff3db;padding:9px 13px;color:#7d4110;font-size:15px}
+.warn{border-left:4px solid #d88627;background:#fff3db;padding:9px 13px;color:#7d4110;font-size:15px;text-wrap:pretty}
 details{margin-top:14px}summary{cursor:pointer;color:#056b64;font-weight:650}ul{padding-left:1.3em;font-size:14px}
 .choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.choices input{position:absolute;opacity:0;width:1px;height:1px}
 label{background:white;border:1px solid #9cbabc;border-radius:8px;cursor:pointer;padding:9px 15px;font-weight:600;font-size:15px}
@@ -273,10 +274,11 @@ input:checked+label{color:white;background:#183c53;border-color:#183c53}label:ho
 .mapping{display:none;order:1;width:100%;min-width:0}input:checked+label+.mapping{display:block}.cut{font-weight:650}
 .pair{display:grid;grid-template-columns:1fr 185px;align-items:center;gap:22px;margin:10px 0;padding:14px 18px}
 .difference{font-size:15px;color:#215568;font-weight:650}.track{display:grid;align-items:center;
-grid-template-columns:76px minmax(0,1fr) 57px;gap:3px 10px;font-size:14px;margin:7px 0}
+grid-template-columns:76px minmax(0,1fr) 57px;gap:3px 10px;font-size:14px;margin:15px 0 7px}
 .track small{grid-column:2/-1;font-size:13px}.track b{overflow-wrap:anywhere}.track strong{text-align:right}
-.bar{position:relative;display:flex;width:100%;border-radius:5px;overflow:hidden;background:#edf2f4;line-height:26px;min-height:26px}
-.nick{position:absolute;top:1px;width:11px;height:11px;background:#ffda33;border:2px solid #142635;
+.bar{position:relative;display:flex;width:100%;border-radius:5px;background:#edf2f4;line-height:26px;min-height:26px}
+.bar span:first-child{border-radius:5px 0 0 5px}.bar span:last-of-type{border-radius:0 5px 5px 0}
+.nick{position:absolute;top:-8px;width:10px;height:10px;background:#ffda33;border:2px solid #142635;
 outline:1px solid white;transform:translateX(-50%) rotate(45deg)}
 .bar span{display:block;border-right:2px solid white;text-align:center;font-weight:700;color:white;font-variant-numeric:tabular-nums;overflow:hidden}
 .s0,.s4{background:repeating-linear-gradient(130deg,#f5d487,#f5d487 4px,#ffedb6 4px,#ffedb6 8px)}
