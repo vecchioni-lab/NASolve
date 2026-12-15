@@ -218,3 +218,69 @@ def test_unmeasured_is_neither_a_recovery_nor_a_new_defect():
     assert lost["outside_to_unknown"] == 1 and lost["lost"] == 0
     seen = _change(record(True), record(False))["outside_terms"]
     assert seen["unknown_to_outside"] == 1 and seen["new"] == 0
+
+
+def test_repair_radius_is_optional_and_bound_to_the_named_writer(expanded, tmp_path, capsys):
+    _, full = expanded
+    cut = json.loads((full / "assembly.json").read_bytes())["crossovers"][0]
+    ch, n = cut["strand"], cut["after"]
+    moved = changed(full, tmp_path / "moved.cif", lambda b: move(b, (ch, n+1), "O5'", 70.0))
+    args = ["--trial", "Trial", moved]
+    plain = tmp_path / "plain-review"
+    assert review(expanded, plain, *args) == 0
+    dest = tmp_path / "review"
+    capsys.readouterr()
+    assert review(expanded, dest, *args, "--repair-radius", "2") == 0
+    assert "Fixed C1′" in capsys.readouterr().out
+    r = json.loads((dest / "review.json").read_bytes())
+    legacy = json.loads((plain / "review.json").read_bytes())
+    assert "fixed_C1" not in legacy["limits"]
+    limits = r["limits"].pop("fixed_C1")
+    assert limits["radius_A"] == 2.
+    assert limits["C1_O5_max_A"] == pytest.approx(6.6244243, abs=1.e-6)
+    assert limits["C1_C1_max_A"] > limits["C1_O5_max_A"]
+    assert len(limits["C1_O5_terms"]) == 8
+    for model in r["models"]:
+        steps = model["steps"]
+        assert len(steps) == 53 and sum(s["crossing"] for s in steps) == 5
+        sites = {(a["strand"], a["position"]): a for a in model["sites"]}
+        for s in steps:
+            a, i = s["strand"], s["after"]
+            u, v = sites[a, i], sites[a, i+1]
+            b = s.pop("fixed_C1")
+            assert math.dist(u["C1"], v["O5"]) == pytest.approx(b["C1_O5_A"])
+            assert b["C1_C1_A"] == pytest.approx(math.dist(u["C1"], v["C1"]))
+            if (a, i) == (ch, n) and model["name"] == "Trial":
+                assert b["O5_floor_A"] > 2 and b["new_P_excluded"]
+    assert r == legacy
+    assert review(expanded, dest, *args, "--repair-radius", 2, check=True) == 0
+    assert review(expanded, dest, *args, "--repair-radius", 3, check=True) == 2
+    assert review(expanded, dest, *args, check=True) == 2
+    assert review(expanded, plain, *args, check=True) == 0
+    assert "Fixed C1′" in (dest / "index.html").read_text()
+
+
+def test_fixed_c1_allows_a_free_phosphorus_without_forgetting_o5():
+    from nasolve.pre_mr_repeat_review import _fixed_c1
+
+    limits = dict(C1_O5_max_A=6.625, C1_P_max_A=5.381, C1_C1_max_A=11.687, radius_A=2., guard_A=.0001)
+    row = dict(oxygen_floor_A=1., carbon_floor_A=.5, PO_floor_A=2.01)
+    def inspect(x, end=8.2):
+        return _fixed_c1(row, [0, 0, 0], {"C1": [end, 0, 0], "P": [7., 0, 0], "O5": [x, 0, 0]}, limits)
+
+    assert inspect(8.625)["retained_P_excluded"]
+    assert not inspect(8.62505)["new_P_excluded"]
+    assert inspect(8.657)["new_P_excluded"]
+    assert inspect(8.657)["O5_floor_A"] == pytest.approx(2.032)
+    assert inspect(6.0, 14.)["fixed_span_excluded"]
+    assert inspect(6.0, 14.)["new_P_excluded"]
+    row["PO_floor_A"] = 0.
+    row["oxygen_floor_A"] = 3.
+    assert inspect(6.0)["new_P_excluded"]
+
+
+@pytest.mark.parametrize("value", ["nan", "inf", "-0.1"])
+def test_bad_repair_radius_refused_before_publication(expanded, tmp_path, value):
+    dest = tmp_path / "bad"
+    assert review(expanded, dest, "--repair-radius", value) == 2
+    assert not dest.exists()

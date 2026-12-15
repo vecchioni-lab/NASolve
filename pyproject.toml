@@ -61,6 +61,7 @@ nasolve = [
   "data/register-cyclic.html",
   "data/repeat-comparison.html",
   "data/repeat-scene.js",
+  "data/repeat-reach.js",
   "data/repeat-review.html",
   "data/density-inspection.html",
   "data/replay/*.pdb",

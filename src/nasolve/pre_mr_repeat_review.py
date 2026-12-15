@@ -199,7 +199,50 @@ def _change(parent, trial):
             "outside_terms": comparable, "reversed_named_order": flips}
 
 
-def review_repeat(packet, expansion, trials, directory, *, check=False, observed_mtz=None, design_label=None):
+def _fixed_limits(dna, radius):
+    """Conditional DNA path bounds. Each chord ends where the next starts."""
+    used = {}
+
+    def chord(left, right, angle, a=1., b=1.):
+        # At the upper (obtuse) angle, increasing either length increases the chord.
+        used.update((k, dna[k]) for k in (left, right, angle))
+        x, y, t = a*dna[left][1], b*dna[right][1], dna[angle][1]
+        if not 90 < t < 180:
+            raise ValueError("The DNA reach bound requires obtuse reference upper angles.")
+        return math.sqrt(x*x + y*y - 2*x*y*math.cos(math.radians(t)))
+
+    # Split one shared bond. Adding full adjacent two-bond chords double counts it.
+    pieces = [chord("C1p-C2p", "C2p-C3p", "C1p-C2p-C3p", b=2/3),
+              chord("C2p-C3p", "O3p-C3p", "C2p-C3p-O3p", a=1/3),
+              chord("O3pr2-P", "O5p-P", "O3pr2-P-O5p")]
+    oxygen_terms = list(used)
+    phosphate = (chord("C1p-C2p", "C2p-C3p", "C1p-C2p-C3p")
+                 + chord("O3p-C3p", "O3pr2-P", "P-O3pr2-C3pr2"))
+    tail = (chord("O5p-C5p", "C4p-C5p", "C4p-C5p-O5p")
+            + chord("C4p-O4p", "C1p-O4p", "C1p-O4p-C4p"))
+    return {"radius_A": radius, "guard_A": .0001, "intervals": used,
+            "C1_O5_terms": oxygen_terms, "C1_O5_chords_A": pieces,
+            "C1_O5_max_A": sum(pieces), "C1_P_max_A": phosphate, "C1_C1_max_A": sum(pieces)+tail}
+
+
+def _fixed_c1(step, donor, acceptor, limits):
+    """Apply a proposed per-atom budget from this writer with both C1′ sites fixed."""
+    spans = {f"C1_{a}_A": math.dist(donor, acceptor[a]) for a in ("C1", "O5", "P")}
+    excess = {a: max(0., spans[f"C1_{a}_A"] - limits[f"C1_{a}_max_A"]) for a in ("C1", "O5", "P")}
+    fixed = excess["C1"] > limits["guard_A"]
+    # Removing positional constraints on P never removes those on the flanking atoms.
+    free = max(excess["O5"], step["oxygen_floor_A"], step["carbon_floor_A"])
+    kept = max(free, excess["P"], step["PO_floor_A"])
+    allowance = limits["radius_A"] + limits["guard_A"]
+    return {**spans, "O5_floor_A": excess["O5"], "P_floor_A": excess["P"],
+            "fixed_span_excluded": fixed, "new_P_floor_A": free, "retained_P_floor_A": kept,
+            "new_P_excluded": fixed or free > allowance, "retained_P_excluded": fixed or kept > allowance}
+
+
+def review_repeat(packet, expansion, trials, directory, *, check=False, observed_mtz=None, design_label=None,
+                  repair_radius=None):
+    if repair_radius is not None and (not math.isfinite(repair_radius) or repair_radius < 0):
+        raise ValueError("The repair radius must be a finite, nonnegative distance in Å.")
     packet, expansion = (Path(p).resolve(strict=True) for p in (packet, expansion))
     directory = Path(directory)
     if not check:
@@ -239,4 +282,11 @@ def review_repeat(packet, expansion, trials, directory, *, check=False, observed
                    "DNA_intervals": {k: reference["DNA"][k] for k in models[0]["steps"][0]["features"]}},
         "contact_atom_order": traced, "models": models,
     }
+    if repair_radius is not None:
+        limits = report["limits"]["fixed_C1"] = _fixed_limits(reference["DNA"], repair_radius)
+        for row in models:
+            sites = {(s["strand"], s["position"]): s for s in row["sites"]}
+            for step in row["steps"]:
+                c, i = step["strand"], step["after"]
+                step["fixed_C1"] = _fixed_c1(step, sites[c, i]["C1"], sites[c, i+1], limits)
     return publish(directory, report, "review", check)

@@ -757,6 +757,52 @@ falls from 1.599 to 1.322 Å and still passes the broad screen. Four
 local measurements now fall outside their intervals. No diffraction
 test followed this geometry check.
 
+#### Could a local repair reach with the bases held?
+
+Use `--repair-radius` to check a proposed maximum movement in Å **from
+each supplied model**. Choose the allowance for the experiment. Without
+the option there is no movement assumption. For example, to test 2 Å
+on the placed molecule and an edited copy, run
+
+```sh
+nasolve premr review-repeat repeat-trial inspected-triangle --trial Edited EDITED.cif --repair-radius 2 --out REACH
+nasolve premr review-repeat repeat-trial inspected-triangle --trial Edited EDITED.cif --repair-radius 2 --check REACH
+```
+
+Pick a junction or any directed step. **Fixed C1′** keeps the two sugar
+attachment points in that model at their written positions. **P limited**
+applies the same radius to each atom. **P free** allows fresh placement
+of P and its two nonbridging oxygens. The sugar oxygens still have to
+reach. A bar gives a lower bound on the movement of at least one atom.
+The tick is the proposed radius. Preview another value without changing
+the saved result. An exclusion rules out that combination of assumptions.
+Unresolved leaves closure, stereochemistry, packing and density open.
+The radius is separate from any overall limit relative to an earlier
+placement. The report never adds the two budgets.
+
+**Why the sugar matters.** Even with P free, measure the donor C1′
+to the next O5′. Divide the donor C2′–C3′ bond two thirds of the way
+from C2′. Bound the three successive straight spans from C1′ to the
+division point, on to O3′ and then to O5′. Each spans two bonds or
+bond fractions. The cosine rule at the upper DNA interval angle and
+lengths bounds each span because the upper angles are obtuse. Their
+sum is at most 6.62443 Å. This uses eight intervals, including four
+donor sugar terms beyond the usual 14 linkage measurements. In the
+joint 3T18 edit the A8 C1′ to A9 O5′ distance was 8.67152 Å.
+O5′ alone therefore needs over 2.046 Å of movement. This also holds
+at the two symmetry-related outer links. Releasing C1′ or changing
+the interval assumptions is a different experiment.
+
+The same construction extends to the next C1′ via O5′–C5′–C4′ and
+C4′–O4′–C1′. Holding P to the radius adds the C1′–C2′–C3′ and
+C3′–O3′–P chords. The reader takes the strongest applicable lower
+bound, including the O3′–O5′ and C3′–C5′ spans and, for limited P,
+O3′–P. A 0.0001 Å guard applies to decisions. The conditional
+`limits.fixed_C1` and each step's `fixed_C1` preserve the reference
+intervals and results in `review.json`. Use the same radius on
+`--check`. Neither an exclusion nor an unresolved result changes the
+model's review flags or authorizes a repair.
+
 ### Read a numbered placement against the drawing
 
 ```sh

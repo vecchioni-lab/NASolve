@@ -434,7 +434,7 @@ function method(){
 }
 function refresh(){
  views.forEach(prepare);tools();views.forEach(display);centerScene();insight();showTable();featureView();method()
-}
+__REACH_VIEW__}
 function setup(){
  for(const m of models)for(const h of m.contacts)h.xyz=h.atoms.map(k=>m.contact_xyz[byAtom.get(JSON.stringify(k))]);
  const count=base.sites.length,paired=base.sites.filter(s=>s.paired).length/2;

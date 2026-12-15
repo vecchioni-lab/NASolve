@@ -13,6 +13,11 @@ def _page(report, kind):
     scene = scene.replace("/*__UNDERLAY__*/", " ghost(view,project,line);\n" if review else "")
     scene = scene.replace("/*__PICK__*/", " picks(view,project,dot);\n" if review else "")
     template = template.replace("__REPEAT_SCENE__", scene)
+    if review:
+        extra = ""
+        if "fixed_C1" in report["limits"]:
+            extra = files("nasolve").joinpath("data/repeat-reach.js").read_text(encoding="utf-8")
+        template = template.replace("__REACH_VIEW__", extra)
     data = json.dumps(report, ensure_ascii=True, allow_nan=False, separators=(",", ":")).replace("<", r"\u003c")
     return template.replace("__REPEAT_DATA__", data).encode("utf-8")
 

@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- The optional [`review-repeat --repair-radius`](docs/pre-mr-models.md#could-a-local-repair-reach-with-the-bases-held)
+  shows which backbone gaps cannot close with C1′ held, both with a
+  movement limit on P and with a new phosphate. The viewer previews
+  other allowances. The same option reproduces the additional
+  `fixed_C1` measurements on replay. Default reports are unchanged.
 - [`nasolve premr review-repeat`](docs/pre-mr-models.md#review-a-placed-repeat-after-editing)
   replays a numbered placement and its exact physical expansion. Inspect
   coordinate-only edits in the same frame, including junctions, the actual

@@ -61,7 +61,11 @@ P 6₃ cell, with a fixed centre opening on each specified copy. It never
 inherits the representative's contact count. `pre_mr_repeat_page` shares
 the camera and byte replay with the earlier comparison.
 `nasolve.pre-mr-repeat-review/1` binds the supplied packet, expansion
-and ordered, named trial inputs. It has no refinement or selection consumer.
+and ordered, named trial inputs. An optional [movement allowance](pre-mr-models.md#could-a-local-repair-reach-with-the-bases-held)
+adds conditional fixed-C1′ bounds from the same DNA reference to individual
+physical steps. It uses each writer as its own origin. The comparison,
+expansion and default review remain byte-replayable without that option.
+The review has no refinement or selection consumer.
 
 The [whole-body pre-MR constructor](pre-mr-models.md#build-one-unplaced-triangle-from-its-ordered-strands)
 fits three verified canonical duplexes to the physical crossover register.

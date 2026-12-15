@@ -65,6 +65,8 @@ def add_pre_mr_parser(subparsers):
     review.add_argument("packet", type=Path, help="the original numbered search packet")
     review.add_argument("expansion", type=Path, help="unchanged expand-repeat directory with assembly.json and molecule.cif")
     review.add_argument("--design-label", help="display name for the target, separate from any measured shape donor")
+    review.add_argument("--repair-radius", type=float, metavar="ANGSTROMS",
+                        help="check a per-atom allowance from each model with C1′ fixed, without moving atoms")
     review.add_argument("--trial", nargs=2, action="append", default=[], metavar=("NAME", "CIF"),
                         help="named copy of the physical mmCIF with coordinates edited in place in the original frame (repeatable)")
     review.add_argument("--observed-mtz", type=Path, help="also recheck original work and Free R assignments")
@@ -869,12 +871,17 @@ def pre_mr_command(args) -> int:
 
             report = review_repeat(args.packet, args.expansion, args.trial, args.out or args.check,
                                    check=args.check is not None, observed_mtz=args.observed_mtz,
-                                   design_label=args.design_label)
+                                   design_label=args.design_label, repair_radius=args.repair_radius)
             for row in report["models"]:
                 print(f"{row['name']} · {row['links_in_range']}/{len(row['steps'])} O3′–P steps in 1.25–2.10 Å, "
                       f"{row['steps_outside']} steps outside DNA reference intervals, "
                       f"{row['in_molecule']['below_2_2']} internal short contacts. "
                       f"Cell check {row['packing']['status']}. {', '.join(row['review'])}")
+                if args.repair_radius is not None:
+                    checks = [s["fixed_C1"] for s in row["steps"]]
+                    print(f"  Fixed C1′ · {args.repair_radius:g} Å from this model. Steps excluded by DNA reach "
+                          f"with P retained {sum(s['retained_P_excluded'] for s in checks)}, "
+                          f"with P free {sum(s['new_P_excluded'] for s in checks)}. Other steps are unproven.")
             print(f"{'Verified' if args.check else 'Wrote'} {(args.out or args.check) / 'index.html'}")
             return 0
         if args.pre_mr_action == "compare-repeats":
