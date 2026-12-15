@@ -11,6 +11,7 @@ history. You can open any named checkpoint in Coot.
 | Solve one dataset, inspect a model or return to an earlier refinement | [Run AutoMR through AutoRefine](#run-automr-through-autorefine) · [Inspect a checkpoint](#inspect-the-prepared-model-in-coot) |
 | Start from a NAPrep drawing, ordered strands and processed crystal data | [From a drawing to a model in Coot](docs/drawing-to-coot.md) |
 | Check arm lengths, junction positions, centre openings and measured bends before borrowing a structure | [Compare a donor and recipient](docs/pre-mr-models.md#compare-a-donor-and-recipient) |
+| Carry a measured duplex bend onto the ordered drawing arm for molecular replacement | [Choose an intact span and test a matched control](docs/pre-mr-models.md#borrow-a-bend-from-a-measured-segment) |
 | Choose the next command from the model or report in hand | [Drawing, register and end tools](docs/drawing-to-coot.md#find-the-next-command) |
 | Follow a red phosphate or review a quiet map using two public structures | [7U3O and 9ZYW from download through register inspection](docs/p1-register-walkthrough.md) |
 | Construct a whole canonical DNA triangle from ordered strands | [Drawing, Coot parts and whole-model geometry](docs/pre-mr-models.md#build-one-unplaced-triangle-from-its-ordered-strands) |

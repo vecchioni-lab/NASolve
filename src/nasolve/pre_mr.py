@@ -137,6 +137,17 @@ def add_pre_mr_parser(subparsers):
     physical_bend = actions.add_parser("bend-body", help="bend one entire physical arm from a checked parts library")
     physical_bend.add_argument("--parts", required=True, type=Path, help="original physical duplex library")
     physical_bend.add_argument("--body", required=True, help="one explicit physical body ID from parts.json")
+    borrow = actions.add_parser("borrow-bend", help="carry a matched Birch duplex shape onto a complete target arm")
+    borrow.add_argument("--parts", required=True, type=Path, help="the recipient duplex library")
+    borrow.add_argument("--body", required=True, help="recipient body ID in parts.json")
+    borrow.add_argument("--birch-donor", required=True, nargs=2, metavar=("COLLECTION", "NAME"),
+                        help="explicit measured template in the local Birch library")
+    borrow.add_argument("--source-arm", required=True, help="donor axis strand in the physical drawing")
+    borrow.add_argument("--source-start", required=True, type=int, help="first paired donor axis nucleotide")
+    borrow.add_argument("--target-span", required=True, nargs=2, type=int, metavar=("FIRST", "LAST"),
+                        help="inclusive axis nucleotides on the target, in the 5′ to 3′ direction")
+    borrow.add_argument("--max-shift", required=True, type=float, help="maximum movement of any atom in angstroms")
+    borrow.add_argument("--out", required=True, type=Path, help="fresh search model and replay record directory")
     for choice in (bend, physical_bend):
         choice.add_argument("--turn", type=float, required=True, help="signed total rotation in degrees across the duplex")
         choice.add_argument("--azimuth", type=float, required=True,
@@ -312,7 +323,7 @@ def composition_nucleotides(record):
 
 def _search_schema(paired_core, asu_repeat, search_order=None, *, bent_bodies=False):
     if bent_bodies:
-        return "nasolve.pre-mr-search/5"
+        return "nasolve.pre-mr-search/6" if asu_repeat else "nasolve.pre-mr-search/5"
     if search_order is not None:
         return "nasolve.pre-mr-search/4"
     if paired_core:
@@ -346,7 +357,7 @@ def prepare_search(
     if sum(source is not None for source in (parts_record, prediction, scaffold)) > 1:
         raise ValueError("Choose one construction or prediction source for a search packet.")
     one_repeat = bool(source_files and "repeat.json" in source_files)
-    if bent_bodies is not None and (not parts_record or not source_files or one_repeat or paired_range is not None):
+    if bent_bodies is not None and (not parts_record or not source_files or paired_range is not None):
         raise ValueError("Named bends require complete physical --parts arms and their construction source.")
     if one_repeat and (copies != 1 or parts_record is None or len(models) != 1 or "layout.json" not in source_files):
         raise ValueError("A one-repeat ASU needs one representative from the checked parts library.")
@@ -544,7 +555,7 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
     core = record.get("paired_core")
     bends = record.get("bent_bodies", {})
     if "bent_bodies" in record and (not isinstance(bends, dict) or not bends or
-                                    "parts_source" not in record or "asu_repeat" in record or "paired_core" in record):
+                                    "parts_source" not in record or "paired_core" in record):
         raise ValueError("Bent bodies require registered complete physical arms.")
     if "paired_core" in record and (not isinstance(core, dict) or "parts_source" not in record or len(bodies) != 1):
         raise ValueError("A paired core needs one frozen body and its complete construction source.")
@@ -721,6 +732,17 @@ def pre_mr_command(args) -> int:
             print(f"Rebuilt {len(result['base_substitutions'])} bases and measured {result['physical_links']} "
                   f"physical strand links. {args.out / 'model.pdb'}")
             return 0
+        if args.pre_mr_action == "borrow-bend":
+            from .pre_mr_borrow import borrow_bend
+            from .pre_mr_physical_arm import require_searchable
+            report = borrow_bend(args.parts, args.body, args.out, *args.birch_donor,
+                                 args.source_arm, args.source_start, args.target_span, args.max_shift)
+            motion = report["motion"]
+            print(f"Applied {motion['donor']} ({motion['entry']}) over {len(motion['pairs'])} paired positions. "
+                  f"Held slot {motion['anchor_slot']}. Maximum movement {report['maximum_written_shift_A']:.3f} Å.")
+            require_searchable(report, args.out / "body-bend.json")
+            print(f"Unplaced target arm for search only. Check the links in {args.out / 'body-bend.json'}.")
+            return 0
         if args.pre_mr_action in ("bend", "bend-body"):
             motion = dict(turn_degrees=args.turn, azimuth_degrees=args.azimuth, max_shift_A=args.max_shift,
                           windows=args.window, anchor_slot=args.anchor_slot)
@@ -733,9 +755,10 @@ def pre_mr_command(args) -> int:
             print(f"Prepared a duplex search body with a {args.turn:g}° turn. {args.out / 'model.pdb'}")
             return 0
         if args.pre_mr_action == "inspect-bend-body":
-            from .pre_mr_physical_arm import inspect_physical_bend
+            from .pre_mr_physical_arm import inspect_physical_bend, require_searchable
             report = inspect_physical_bend(args.parts, args.bend)
             print(f"Reproduced {report['heavy_atoms']} physical duplex atoms at {args.bend}")
+            require_searchable(report, args.bend / "body-bend.json")
             return 0
         if args.pre_mr_action == "search-shape":
             from .pre_mr_search_shape import export_search_shape
@@ -949,7 +972,7 @@ def pre_mr_command(args) -> int:
         sources = {}
         asu_repeat = None
         bends = None
-        if args.bent_body and (args.parts is None or args.asu_repeat is not None or args.paired_core is not None):
+        if args.bent_body and (args.parts is None or args.paired_core is not None):
             raise ValueError("Use --bent-body with --parts and complete physical arms.")
         if args.asu_repeat is not None:
             from .pre_mr_repeat import read_repeat

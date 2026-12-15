@@ -195,6 +195,11 @@ def _atoms(template, sequence):
     return atoms
 
 
+def within_body_link(distance):
+    """Broad O3′–P admission interval for an unplaced search body, in Å."""
+    return 1.25 <= distance <= 2.10
+
+
 def _required_atoms(base, physical_position):
     names = _BACKBONE.union(_BASE_ATOMS[base].split())
     return names if physical_position > 1 else names - _P
@@ -259,7 +264,7 @@ def _body_text(plan, chain_ids, source_rows):
             raise ValueError(f"Unexpected heavy-atom inventory at {chain}:{pos}.")
         if previous == (chain, pos - 1):
             length = math.dist(previous_o3, _xyz(rows["P"]))
-            if not 1.25 <= length <= 2.10:
+            if not within_body_link(length):
                 raise ValueError(f"Broken within-body O3′–P at {chain}:{pos} ({length:.3f} Å).")
         elif previous:
             lines.append("TER")

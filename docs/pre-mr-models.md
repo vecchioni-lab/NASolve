@@ -795,9 +795,73 @@ no allowable adjacent register.
 
 Repeat `--bent-body BODY_ID DIRECTORY` for each intentionally changed arm. The ID comes from the source library even if `--body` defines a different submission order. Each unnamed arm keeps its original PDB. Search packet version 5 carries the linear strand order, duplex layout, original model of each changed arm and its bend receipt. Verification reapplies the recorded motion and compares the submitted coordinates and physical correspondence byte for byte. The numbered pose measures O3′–P crossover distances between partners present in the written rank. A missing partner leaves that distance unmeasured.
 
-This option uses the complete selected arms and the declared target copy count. Paired-core searches and one-repeat ASU searches use their existing commands. A whole molecule built from the original straight arms is a separate shape control. Omit `--bent-body` to prepare a straight control in the ordinary search format.
+This option uses the complete selected arms and the declared target copy count. A single bent arm can also represent a [design repeat](#borrow-a-bend-from-a-measured-segment). A paired-core-only search still requires the original body. Omit `--bent-body` to prepare a straight control in the ordinary search format.
 
 This proposal accepts canonical DNA arms with a uniquely assigned, continuous paired interval. The operator selects each inequivalent arm independently. A bend can stretch a link between successive rigid sections. Its inclusion in a search, packing after placement and any chemical repair require their own evidence. The physical-arm path uses the supplied canonical parts and reads no reflection data. The following slice and mutation-protection workflow remains available when the drawing supports a threefold register.
+
+#### Borrow a bend from a measured segment
+
+Use an intact stretch of a related duplex to propose a search shape.
+[Compare the arms](#compare-a-donor-and-recipient) first. Choose a specific
+physical copy and at least four successive pairs with the same sequence
+on **both** strands. Check the proposed span against the centre opening
+and all three junctions. A split or a switch to another strand ends the
+usable interval. The command requires the measured Birch template, its
+registered crystal images and matching observed and drawn tracts.
+
+In this 3T18 example the recipient parts library has axis B in `body_001`.
+The 3T16 B12–18 segment pairs with G24 through G18. The same seven
+pairs in 3T18 use G26 through G20. Position numbers are one-based,
+inclusive, on the physical axis strand. The donor supplies the initial
+position. The recipient interval determines how many pairs to use.
+
+```sh
+nasolve premr repeat --parts PARTS --centre G --body body_001 --out design-repeat.json
+nasolve premr borrow-bend --parts PARTS --body body_001 --birch-donor COLLECTION 3T16 --source-arm B --source-start 12 --target-span 12 18 --max-shift 20 --out MEASURED
+nasolve premr inspect-bend-body --parts PARTS --bend MEASURED
+```
+
+**What moves.** Five overlapping three-pair fits each use six C1′ atoms.
+NASolve holds the middle pair B15/G23 fixed. It carries the original
+midpoint steps through the halfway rotation between adjacent fits.
+Each complete recipient pair moves as a rigid unit. Beyond the fitted
+region the nearest rotation carries the remaining flank. The original
+atom identities, phosphate inventory, B values and occupancies stay
+with the drawing. A per-atom movement above `--max-shift` (Å) stops
+construction. The donor coordinates enter the fit only through the
+registered sugar positions. The receipt embeds the donor records needed
+for replay. Keep it private when the source is private.
+
+**Check before placement.** Inspect `internal_links` in
+`MEASURED/body-bend.json` and the written model. The donor steps and
+the input and output links within the arm must be 1.25–2.10 Å. An
+out-of-range output leaves the model available for inspection with
+`REVIEW_BACKBONE` and exit 2 on creation and inspection. Preparation
+also refuses it. For example, the same B12–18 test from 3T17 compresses
+3T18 B15 O3′ to B16 P to 1.131 Å. The 3T16 transfer spans 1.479–1.908 Å
+and passes this broad search check. Local valence and packing still
+require independent review.
+
+For one repeat per ASU, prepare two fresh folders with identical working
+amplitudes and search settings. Here `WORK.mtz` already excludes the
+original test set. Use the ordinary observation and flag options on both
+arms when starting from a flagged file instead.
+
+```sh
+nasolve premr prepare --parts PARTS --asu-repeat design-repeat.json --keep-placements 4 --work-mtz WORK.mtz --out STRAIGHT
+nasolve premr prepare --parts PARTS --asu-repeat design-repeat.json --bent-body body_001 MEASURED --keep-placements 4 --work-mtz WORK.mtz --out CURVED
+nasolve premr verify STRAIGHT
+nasolve premr verify CURVED
+```
+
+The combined search packet uses format 6. Verification replays the
+measured bend from the stored records and checks the original repeat
+and the submitted body separately. Reuse an equivalent completed search
+when one exists. Otherwise run `nasolve premr run` on each folder with
+the same budget. [Inspect each written rank](#inspect-one-placed-repeat-as-a-physical-molecule)
+in a coherent crystal image. Test the two directions through each of the
+three junctions, the linear centre end, the whole backbone and packing
+before considering refinement.
 
 #### Try a bend before searching
 

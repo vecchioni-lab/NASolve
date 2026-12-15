@@ -64,8 +64,8 @@ def _printed_rotation(angles):
     return rz(a) @ ry @ rz(c)
 
 
-def checked_rigid_transform(source, placed):
-    """Fit a proper Cartesian transform and require agreement at written PDB precision."""
+def fit_rigid_transform(source, placed):
+    """Least-squares proper fit with individual residuals, including for non-identical shapes."""
     import numpy as np
 
     centre, new_centre = source.mean(axis=0), placed.mean(axis=0)
@@ -78,6 +78,12 @@ def checked_rigid_transform(source, placed):
     rotation = right_t.T @ correction @ left.T
     translation = new_centre - rotation @ centre
     delta = np.linalg.norm(source @ rotation.T + translation - placed, axis=1)
+    return rotation, translation, delta
+
+
+def checked_rigid_transform(source, placed):
+    """Require the returned placement to agree at written PDB precision."""
+    rotation, translation, delta = fit_rigid_transform(source, placed)
     if delta.max() > 0.002:
         raise ValueError(f"The returned body is not a rigid copy of the input (maximum difference {delta.max():.4f} Å).")
 

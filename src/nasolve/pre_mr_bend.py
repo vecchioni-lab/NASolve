@@ -46,24 +46,44 @@ def _unit(vector, name):
 
 def bend_pairs(representatives, model_pairs, source, *, turn_degrees, azimuth_degrees, max_shift_A, windows, anchor_slot):
     """Move one checked duplex, with a rigid transform shared by each complete pair."""
+    if not all(type(v) in (float, int) and math.isfinite(v) for v in (turn_degrees, azimuth_degrees, max_shift_A)):
+        raise ValueError("Bend, azimuth and movement allowance must be finite numbers.")
+
+    def proposal(slots, pairs, lookup, origins):
+        import numpy as np
+
+        anchor = slots[len(slots) // 2] if anchor_slot is None else anchor_slot
+        if type(anchor) is not int or anchor not in pairs:
+            raise ValueError("The held anchor must be a paired drawing slot.")
+        angles, intervals = _angles(slots, windows, turn_degrees)
+        a, b = pairs[anchor]
+        axis = _unit(origins[-1] - origins[0], "paired end-to-end direction")
+        across = lookup[b, "C1'"] - lookup[a, "C1'"]
+        transverse = _unit(across - (across @ axis) * axis, "transverse direction at the held pair")
+        phi = math.radians(azimuth_degrees % 360.)
+        bend_axis = math.cos(phi) * transverse + math.sin(phi) * np.cross(axis, transverse)
+        rotations = np.array([_rotation(tuple(bend_axis * angle), 1.) for angle in angles])
+        mids = [_rotation(tuple(bend_axis * (0.5 * (a+b))), 1.) for a, b in zip(angles, angles[1:])]
+        params = {"turn_degrees": float(turn_degrees), "azimuth_degrees": float(azimuth_degrees),
+                  "windows": intervals, "anchor_slot": anchor, "max_shift_A": float(max_shift_A)}
+        return params, rotations, mids
+
+    return carry_pairs(representatives, model_pairs, source, proposal, max_shift_A, move=bool(turn_degrees))
+
+
+def carry_pairs(representatives, model_pairs, source, proposal, max_shift_A, *, move=True):
+    """Integrate the original midpoint steps and retain the full frame of the held pair."""
     try:
         import numpy as np
     except ImportError as exc:
         raise ValueError("Install NumPy to construct a bent search model.") from exc
 
-    if not all(type(v) in (float, int) and math.isfinite(v) for v in (turn_degrees, azimuth_degrees, max_shift_A)):
-        raise ValueError("Bend, azimuth and movement allowance must be finite numbers.")
     reps = {r["model_site"]: r for r in representatives}
     pairs = {reps[a]["slot"]: (a, b) for a, b in model_pairs}
     slots = sorted(pairs)
     if (len(slots) < 2 or slots != list(range(slots[0], slots[-1] + 1))
             or any(reps[b]["slot"] != k for k, (_, b) in pairs.items())):
         raise ValueError("Require one continuous region of ordered, drawing-defined base pairs.")
-    if anchor_slot is None:
-        anchor_slot = slots[len(slots) // 2]
-    if type(anchor_slot) is not int or anchor_slot not in pairs:
-        raise ValueError("The held anchor must be a paired drawing slot.")
-    angles, windows = _angles(slots, windows, turn_degrees)
     lines = source.splitlines(keepends=True)
     rows = [r for r in lines if r.startswith((b"ATOM  ", b"HETATM"))]
     keys = [(f"{chr(r[21])}:{int(r[22:26])}", r[12:16].strip().decode("ascii")) for r in rows]
@@ -74,24 +94,18 @@ def bend_pairs(representatives, model_pairs, source, *, turn_degrees, azimuth_de
     if any((site, "C1'") not in lookup for pair in pairs.values() for site in pair):
         raise ValueError("Each paired residue must supply its sugar C1' position.")
     origins = np.array([(lookup[a, "C1'"] + lookup[b, "C1'"]) * 0.5 for a, b in (pairs[k] for k in slots)])
-    a, b = pairs[anchor_slot]
-    axis = _unit(origins[-1] - origins[0], "paired end-to-end direction")
-    across = lookup[b, "C1'"] - lookup[a, "C1'"]
-    transverse = _unit(across - (across @ axis) * axis, "transverse direction at the held pair")
-    phi = math.radians(azimuth_degrees % 360.)
-    bend_axis = math.cos(phi) * transverse + math.sin(phi) * np.cross(axis, transverse)
-    rotations = np.array([_rotation(tuple(bend_axis * angle), 1.) for angle in angles])
+    params, rotations, mids = proposal(slots, pairs, lookup, origins)
+    anchor_slot = params["anchor_slot"]
     moved_origins = origins.copy()
-    for j, step in enumerate(np.diff(origins, axis=0)):
+    for j, (step, mid) in enumerate(zip(np.diff(origins, axis=0), mids, strict=True)):
         if np.linalg.norm(step) < 1e-10:
             raise ValueError("Two adjacent pair origins coincide.")
-        mid = _rotation(tuple(bend_axis * (0.5 * (angles[j] + angles[j+1]))), 1.)
         moved_origins[j+1] = moved_origins[j] + mid @ step
     # A terminal overhang shares its nearest paired slot's complete rigid transform.
     groups = np.clip([reps[s]["slot"] for s, _ in keys], slots[0], slots[-1]) - slots[0]
     anchor = anchor_slot - slots[0]
     moved = xyz.copy()
-    if turn_degrees:
+    if move:
         for j in range(len(slots)):
             if j != anchor:
                 mask = groups == j
@@ -100,7 +114,7 @@ def bend_pairs(representatives, model_pairs, source, *, turn_degrees, azimuth_de
     allowed = CoordinateMask(xyz.tolist(), tuple(map(int, np.flatnonzero(groups != anchor))), max_shift_A)
     allowed.displacements(moved.tolist())
     output = source
-    if turn_degrees:
+    if move:
         coordinates = iter(moved)
         rendered = []
         for row in lines:
@@ -114,8 +128,7 @@ def bend_pairs(representatives, model_pairs, source, *, turn_degrees, azimuth_de
     written = np.array([[float(r[i:i+8]) for i in (30, 38, 46)]
                         for r in output.splitlines() if r.startswith((b"ATOM  ", b"HETATM"))])
     allowed.displacements(written.tolist())
-    return {"turn_degrees": float(turn_degrees), "azimuth_degrees": float(azimuth_degrees), "windows": windows,
-            "anchor_slot": anchor_slot, "max_shift_A": float(max_shift_A)}, output
+    return params, output
 
 
 def apply_bend(design, source, **motion):

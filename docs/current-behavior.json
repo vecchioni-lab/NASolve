@@ -214,6 +214,22 @@
       "result": "Bends one drawing arm with its original register and end groups. Inspect the changed backbone distances and replay the proposed coordinates against the source parts before searching.",
       "guide": "docs/pre-mr-models.md#bend-one-physical-drawing-arm"
     },
+    "pre_mr_borrow_bend": {
+      "mode": "candidate",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve", "premr", "borrow-bend", "--parts", "PARTS", "--body", "body_001", "--birch-donor", "COLLECTION", "3T16", "--source-arm", "B", "--source-start", "12", "--target-span", "12", "18", "--max-shift", "20", "--out", "MEASURED"],
+      "reopen_argv": ["nasolve", "premr", "inspect-bend-body", "--parts", "PARTS", "--bend", "MEASURED"],
+      "result": "Carries the curvature of an explicitly chosen, matched stretch onto the complete recipient arm. REVIEW_BACKBONE retains the coordinates for inspection and blocks search.",
+      "guide": "docs/pre-mr-models.md#borrow-a-bend-from-a-measured-segment"
+    },
+    "pre_mr_borrow_repeat": {
+      "mode": "preparation",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve", "premr", "prepare", "--parts", "PARTS", "--asu-repeat", "design-repeat.json", "--bent-body", "body_001", "MEASURED", "--keep-placements", "4", "--work-mtz", "WORK.mtz", "--out", "CURVED"],
+      "reopen_argv": ["nasolve", "premr", "verify", "CURVED"],
+      "result": "Verifies the ordered repeat against the original arm, replays the bend and keeps one complete asymmetric-unit search body. Compare a straight control with the same order, work data, composition and search settings.",
+      "guide": "docs/pre-mr-models.md#borrow-a-bend-from-a-measured-segment"
+    },
     "pre_mr_bent_search": {
       "mode": "preparation",
       "availability": "source checkout after v0.2.0",

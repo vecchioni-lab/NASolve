@@ -4,6 +4,16 @@ Updated **15 December 2026**. The [audited roadmap](topostitch-roadmap.md)
 is the decision queue. Linden coordinates the Willow/Pine work. Rowan
 checks the native receiver and Hazel checks written chemistry independently.
 
+**W569 in progress · same-sequence interior transfer.** W484’s 20-pair
+fragment crosses a long donor step. W485 copied a whole measured backbone
+and rebuilt 14 bases. W511 and W513 used wing and junction cuts. W518
+resampled whole frames. W568 compares the evidence without moving atoms.
+Test the common B12–18 segment of 3T16 and 3T17 on the intact 3T18
+drawing arm. Keep the local B copy distinct from the centre nick on
+other images. Compare every written placement to the original straight
+repeat with the same working observations. Scope and evidence are at
+`NASolve:branch-artifacts/willow/2026-12-15-paired-transfer-001/plan.json`.
+
 **W568 · [compare arms before borrowing a shape](pre-mr-models.md#compare-a-donor-and-recipient).**
 Local build `384583cd` shows where the junctions and centre ends fall,
 which bend windows were measured and which image supplies each start.

@@ -84,6 +84,20 @@ def test_guide_sends_the_reviewed_arm_to_search_preparation():
     assert submitted.bent_body == [[made.body, str(checked.bend)]]
 
 
+def test_measured_bend_guide_keeps_a_complete_design_repeat():
+    parser = build_parser()
+    workflows = GUIDE["workflows"]
+    shape = workflows["pre_mr_borrow_bend"]
+    made = parser.parse_args(shape["argv"][1:])
+    checked = parser.parse_args(shape["reopen_argv"][1:])
+    trial = parser.parse_args(workflows["pre_mr_borrow_repeat"]["argv"][1:])
+    assert made.parts == checked.parts == trial.parts
+    assert made.target_span == [12, 18] and made.source_start == 12
+    assert made.out == checked.bend
+    assert trial.asu_repeat and not trial.paired_core
+    assert trial.bent_body == [[made.body, str(made.out)]]
+
+
 def test_guide_reopens_the_paired_preparation_it_created():
     workflows = GUIDE["workflows"]
     request = workflows["paired_end_request"]["argv"]

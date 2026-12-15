@@ -54,6 +54,11 @@ def show_bent_placement(packet, pose):
         if receipt is None:
             continue
         motion = json.loads(receipt.read_bytes())["motion"]
+        if motion.get("method") == "paired_C1_windows":
+            first, last = motion["recipe"]["target_span"]
+            print(f"  {body['id']} arm {body['axis']} {first}–{last}, shape from "
+                  f"{motion['donor']} ({motion['entry']}), held slot {motion['anchor_slot']}.")
+            continue
         windows = ", ".join(f"{a}–{b}" for a, b in motion["windows"])
         extent = f"windows {windows}" if windows else "all paired steps"
         print(f"  {body['id']} arm {body['axis']}, turn {motion['turn_degrees']:+g}°, "

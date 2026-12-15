@@ -8,6 +8,13 @@ repository history.
 
 ## [Unreleased]
 
+- Carry curvature from a measured Birch duplex onto a sequence-matched
+  stretch of a drawing arm with `nasolve premr borrow-bend`. Keep the
+  recipient bases, ends and scattering inventory. Inspect a distorted
+  model locally even when an internal O3′–P distance blocks search.
+  `premr prepare --asu-repeat` accepts a checked complete `--bent-body`
+  in search format 6. Older packets retain their existing formats.
+
 - Compare two Birch designs with `nasolve premr templates COLLECTION
   --compare-arms DONOR RECIPIENT` in text, JSON or offline HTML. The v4
   shortlist also prints arm sizes and indexed angle windows. A yellow

@@ -23,6 +23,20 @@ Contributions and reads follow the existing privacy gate. The HTML path
 and digest in the advice refer to the placements directory. The chart has
 no authority to select a shape, approve geometry or start a search.
 
+The explicit [measured bend](pre-mr-models.md#borrow-a-bend-from-a-measured-segment)
+uses `pre_mr_borrow` to bind one Birch template, two physical sequence
+intervals and their paired C1′ positions. `pre_mr_bend` integrates the
+original duplex steps for both analytic and measured rotations.
+`pre_mr_physical_arm` retains analytical format 1 and uses
+`nasolve.pre-mr-physical-duplex-bend/2` for the measured recipe. The latter
+includes the card, layout, order, geometry and mapped traces needed to
+rebuild the motion offline. Treat the resulting files as containing donor
+data. Preparing and verifying a search recheck the written O3′–P interval.
+`nasolve.pre-mr-search/6` binds a complete bent body to the corresponding
+unmodified design repeat and uses its ASU composition. No existing
+packet requires migration. A sequence or placement hypothesis stays
+separate from approval of all molecular links.
+
 The [whole-body pre-MR constructor](pre-mr-models.md#build-one-unplaced-triangle-from-its-ordered-strands)
 fits three verified canonical duplexes to the physical crossover register.
 Its isolated Phenix minimization receives the declared base pairs and consecutive

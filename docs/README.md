@@ -14,6 +14,9 @@ The worked 899 and threefold cases show where the route stops.
 [Compare a donor and recipient](pre-mr-models.md#compare-a-donor-and-recipient)
 opens the side-by-side Birch arm chart from a drawing campaign or from two
 named designs. It separates the molecular repeat from the observed crystal images.
+Where both strands have an intact sequence match, [borrow a measured
+bend](pre-mr-models.md#borrow-a-bend-from-a-measured-segment) and compare
+the complete arm with its straight parent on the same working reflections.
 
 [Find a command offline](#find-a-command-offline) by purpose, tool or flag.
 
