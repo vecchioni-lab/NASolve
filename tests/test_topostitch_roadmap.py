@@ -16,6 +16,25 @@ audit=importlib.util.module_from_spec(spec);spec.loader.exec_module(audit)
 def ledger():return json.loads((ROOT/'docs/topostitch-roadmap.json').read_text())
 
 
+def test_repeat_repair_separates_geometry_reach_and_native_recognition():
+    data = ledger()
+    jobs = {row["id"]: row for row in data["milestones"]}
+    for milestone, number, key, measurements in (
+        ("S08", 570, "E_3T18_FLANKS_AND_TIPS", ("3T18", "150", "48", "158")),
+        ("S05", 571, "E_3T18_FIXED_C1_REACH", ("O5′", "2.046", "6.624")),
+        ("S05", 572, "E_3T18_NATIVE_RECOGNITION", ("346", "358", "6.39")),
+        ("S05", 573, "E_3T18_NATIVE_COVALENT", ("8,500", "13,094", "186")),
+    ):
+        assert key in jobs[milestone]["evidence"]
+        item = data["evidence"][key]
+        assert item["human_update"] == number
+        assert all(term in item["result"] for term in measurements)
+        assert item["artifacts"] and item["limitation"]
+        guide = (ROOT / item["reference"].split("#")[0]).read_text(encoding="utf-8")
+        assert "review-repeat" in guide and "--repair-radius" in guide
+    assert "identity" in data["evidence"]["E_3T18_NATIVE_COVALENT"]["limitation"].lower()
+
+
 def test_repeat_transfer_keeps_the_held_donor_and_the_unfinished_search_separate():
     data = ledger()
     task = next(row for row in data["milestones"] if row["id"] == "S08")

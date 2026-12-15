@@ -1034,8 +1034,15 @@ backbone step. The 3T16 transfer reduced first-rank paired-interior
 contacts while concentrating new overlaps at the tips. All three
 junctions require reconstruction. Campaign advice stays advisory.
 
-**Next.** Test reconstruction on intact interiors with an explicit
-movement allowance, all intended joins and complete packing checks.
+**W570–573 · follow the same placement through an edit.** The installed
+[repeat review](pre-mr-models.md#review-a-placed-repeat-after-editing)
+can distinguish tip relief from actual junction closure. Uniform bends
+left all three 3T18 junctions open. A [stationary control](pre-mr-models.md#which-strain-would-a-fixed-model-retain)
+also found strained sugar attachments already present in the search arm.
+
+**Next.** Check which anchors can stay fixed before testing motion on
+either side of a junction. Declare the movement allowance and check
+every intended link and the full packing of both physical molecules.
 Use a held-back second drawing for transfer validation. A future
 P2 or P4 case needs its own molecular correspondences and observed
 crystallographic operators before equivalent arms can be grouped.

@@ -319,6 +319,14 @@
       "result": "Regenerates the chosen threefold molecule from the numbered placement. Compare strands, all three junctions, the true centre opening, DNA intervals and short contacts at fixed scale. Omit --trial for the starting molecule alone. Repeat it for multiple coordinate edits. Exit 0 records measurements only.",
       "guide": "docs/pre-mr-models.md#review-a-placed-repeat-after-editing"
     },
+    "pre_mr_repeat_reach": {
+      "mode": "inspection",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve", "premr", "review-repeat", "repeat-trial", "inspected-triangle", "--trial", "Edited", "EDITED.cif", "--repair-radius", "2", "--out", "REACH"],
+      "reopen_argv": ["nasolve", "premr", "review-repeat", "repeat-trial", "inspected-triangle", "--trial", "Edited", "EDITED.cif", "--repair-radius", "2", "--check", "REACH"],
+      "result": "Can the backbone reach with C1′ held? Compare a limited phosphate with a freely replaced phosphate. The example allows 2 Å per atom from each supplied model. An exclusion rules out that combination of assumptions. An unresolved step still needs chemical and packing checks.",
+      "guide": "docs/pre-mr-models.md#could-a-local-repair-reach-with-the-bases-held"
+    },
     "pre_mr_original_flags": {
       "mode": "preparation",
       "availability": "Birch development branch",

@@ -4,7 +4,7 @@
   "updated": "2026-12-15",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
-  "audited_code_commit": "0ab636d0eae5d51773315ac7a8594df9a6092125",
+  "audited_code_commit": "77e2c3e93926122bda3bd69505630562b3032eda",
   "runtime_authority": false,
   "finish_lines": {
     "explicit_stitch": "One explicitly chosen canonical connection can be placed, locally qualified, compared against a matched refinement control and inspected as an immutable unselected child (S01, S03-S07). Final altered-arm end-to-end demonstration: pass the frozen geotest panel (B09), including X11_18 in P4_3 and X11_22, after the general geometry/refinement gates.",
@@ -916,7 +916,10 @@
         "W557 checked 2,870 bonds and 4,417 angles in each continuation. A fitted plane missed the wrong-facing base edge.",
         "W559 found that A1 and F2 already have anti torsions. Turning F2 alone puts heavy atoms about 1.1 Å apart.",
         "W562 distinguishes the recovered A/F edge from the two outlying A1 valence angles.",
-        "W564 keeps A1/F2 for local smoothing and holds the unconverged A1 and A1/A2 coordinates."
+        "W564 keeps A1/F2 for local smoothing and holds the unconverged A1 and A1/A2 coordinates.",
+        "W571 adds an optional repair radius to the repeat viewer. The outer sugar and phosphate path excludes a 2 Å local cleanup with C1′ held even when P can be replaced.",
+        "W572 confirmed which 358 links the native program recognized. The central base and sugar anchors already lock in a bond error from the starting arm.",
+        "W573 reproduced the native bond and angle sums for identity images on the joint edit. Releasing C1′ away from the central pairs would still leave six immutable outliers in the cell."
       ],
       "acceptance": [
         "Audit and, where qualified, relax all affected backbone/sugar geometry, chirality, stacking, planes and periodic clashes; retain unchanged/protected regions and intended contacts.",
@@ -924,7 +927,7 @@
         "For advertised explicit sticky-end enforcement modes, qualify exact-image contact geometry and native/additive coverage; independently validate any plane-only mismatch recipe without inventing canonical H-bonds, stacking or covalent closure.",
         "Follow the S04 refinement_handoff_plan: temporary strained pairing/backbone geometry can be a usable construction result. Check technical entry and preserve the imposed bend with explicit anchors, then assess geometry and diffraction after a bounded existing NASolve/Phenix recovery. No guaranteed rescue, silent scientific promotion or weakening of hard source/chemistry guards."
       ],
-      "next_action": "Check the original and proposed phosphate and sugar positions against the same density before adopting any A1/A2 adjustment. Test the [coupled anti sugar and base proposal](topostitch.md#rebuild-an-oblique-sticky-end-with-both-bases-anti-queued) against the unchanged interface. Check G18 under both angle standards. Reuse C131 movable/boundary/fixed membership and native-coverage owners to add complete covalent residual admission before recovery; the complete gate is not implemented; preserve the distinction between native targets and independent population ranges. Do not repeat W535 or enlarge its cap silently. A new scope must justify attachment/base mobility and include full neighbour, pair and stack context while protecting the first interface. For 3T18 use coupled intact sugar/base frames with full packing and planes in the objective.",
+      "next_action": "Check the original and proposed phosphate and sugar positions against the same density before adopting any A1/A2 adjustment. Test the [coupled anti sugar and base proposal](topostitch.md#rebuild-an-oblique-sticky-end-with-both-bases-anti-queued) against the unchanged interface. Check G18 under both angle standards. Use C131 and native coverage to check a real nonidentity bond and angle against the active manager before generalizing W573. Separate native widths from population intervals. Do not repeat W535 or enlarge its cap silently. A new scope must justify attachment/base mobility and include full neighbour, pair and stack context while protecting the first interface. For 3T18 check the sugar attachment at every proposed anchor before freezing it. Include full packing and pair and stack planes in any subsequent motion test.",
       "evidence": [
         "E_NATIVE_8D93",
         "E_TIGHTER_NATIVE",
@@ -1138,14 +1141,17 @@
         "E_899_STICKY_END_CHECK",
         "E_899_ANTI_EDGE",
         "E_899_HAND_VALENCE",
-        "E_899_A1_LINKER_LIMIT"
+        "E_899_A1_LINKER_LIMIT",
+        "E_3T18_FIXED_C1_REACH",
+        "E_3T18_NATIVE_RECOGNITION",
+        "E_3T18_NATIVE_COVALENT"
       ],
       "last_audit": {
-        "date": "2026-12-14",
-        "code_commit": "0bc979e71cd2b729ab0260481cd77b734f2cb88c",
-        "human_update": 564,
-        "reviewer": "Linden with Rowan and Hazel evidence",
-        "scope": "W564 keeps A1/F2 for local smoothing and holds the unconverged A1 and A1/A2 coordinates."
+        "date": "2026-12-15",
+        "code_commit": "77e2c3e93926122bda3bd69505630562b3032eda",
+        "human_update": 573,
+        "reviewer": "Linden",
+        "scope": "Compared all 21,594 identity-image terms to the stationary manager and independent Cartesian measurements. The W572 graph and fixed subset have separate checks by Rowan and Hazel. A positive crystal-image control is still needed."
       }
     },
     {
@@ -1623,7 +1629,8 @@
         "W560 reopens complete unchanged campaign ranks and preserves the original placement and review action.",
         "W565 reopened a shared library, paused participation and restored identical advice on plain resume. No new search ran.",
         "W568 compares a proposed donor with the receiving design, including paired tracts, junction positions, tips, centre starts and measured bend windows where available. The drawing campaign presents the alternatives without selecting a register or changing a model.",
-        "W569 uses seven matching pairs to turn the flanks of a drawing arm. The installed reader compares each written rank in both threefold arrangements, separates tip contacts from paired sites and bounds the movement needed to reconnect the backbone."
+        "W569 uses seven matching pairs to turn the flanks of a drawing arm. The installed reader compares each written rank in both threefold arrangements, separates tip contacts from paired sites and bounds the movement needed to reconnect the backbone.",
+        "W570 compares the same physical sites before and after an edit with premr review-repeat. Moving the tips relieved crowding. Uniform bending left three junctions open and strained the paired interior."
       ],
       "acceptance": [
         "Freeze campaign authorization once; re-resolve logical schemes in each member, preserve donor ancestry and negative evidence, honor vetoes and bound retries/resources.",
@@ -1631,7 +1638,7 @@
         "Optional asymmetric-triangle check preserves three distinct sequence-labelled physical placements, detects duplicates and bounds multi-copy branching; GUI/export retains all matched outcomes.",
         "On exhausted or unsuccessful routing, flag unresolved connectivity and expose the best usable comparably refined sibling with Rwork/Rfree, remaining contacts and failures; preserve the usable parent if no candidate qualifies. Ranking/tie policy needs qualification, current selection requires explicit authority, and completed attempts must not repeat on resume."
       ],
-      "next_action": "Linden to declare central anchors, a common threefold arrangement and displacement limits before comparing coupled flank motion with and without separate tip movement. Hazel to check the real nick, 179 links, flanking geometry and periodic packing. Rowan to verify matching working observations before a density comparison. Reuse the qualified standalone engine and campaign owners; enable broad inference only after member-level evidence is reliable. W165 default-check planning stays in its pipeline position: qualify source-bound noisy density detection before operational triggers; expose read-only findings before permissioned trials and separate adoption. The planned router must progress to lower-ranked eligible schemes after a failed recovered guess and return a flagged best usable result when none connects; see the 6 December router plan for density and held-out-data boundaries.",
+      "next_action": "Before fitting another bend, Linden to check which anchor atoms can be held against the native targets. Test independent motion on each side of the actual junctions while tracking the central base frames. Hazel to check all 179 steps, named phosphate cages, paired geometry and packing. Rowan to verify the graph and working-data provenance before any map comparison. Reuse the qualified standalone engine and campaign owners; enable broad inference only after member-level evidence is reliable. W165 default-check planning stays in its pipeline position: qualify source-bound noisy density detection before operational triggers; expose read-only findings before permissioned trials and separate adoption. The planned router must progress to lower-ranked eligible schemes after a failed recovered guess and return a flagged best usable result when none connects; see the 6 December router plan for density and held-out-data boundaries.",
       "evidence": [
         "E_BLUNT_ASYM_PLAN",
         "E_DEFAULT_BACKBONE_CHECK_PLAN",
@@ -1640,14 +1647,15 @@
         "E_FIXED_SLOTS_CYCLIC_REPLAY",
         "E_PRIVATE_DONOR_RESUME",
         "E_BIRCH_ARM_ADVICE",
-        "E_3T18_BORROWED_ARM_REPEAT"
+        "E_3T18_BORROWED_ARM_REPEAT",
+        "E_3T18_FLANKS_AND_TIPS"
       ],
       "last_audit": {
         "date": "2026-12-15",
-        "code_commit": "0ab636d0eae5d51773315ac7a8594df9a6092125",
-        "human_update": 569,
+        "code_commit": "53bb6c1f7f046891d57359292cbedd023015ea16",
+        "human_update": 570,
         "reviewer": "Linden, Hazel and Rowan",
-        "scope": "Checked two independent bend calculations, one new search, the earlier straight control and all 16 expanded placements. Reopened the moved comparison and checked all 96 backbone crossings against the written coordinates."
+        "scope": "Reopened both parents and eight edits, including the G54 opening, all 1,790 directed steps and the full-cell contact lists. The independent checks distinguish recognition of the 62-site search arm from six breaks in the 186-site expansion."
       }
     },
     {
@@ -19924,6 +19932,278 @@
           "sha256": "2b6a98e1eadf64f065b2beef590fa6d8f24ebd79f8d5cf7ca302646b97b0027b"
         }
       ]
+    },
+    "E_3T18_FLANKS_AND_TIPS": {
+      "kind": "Test separate tip motion and coupled arm bends on the two 3T18 placements",
+      "date": "2026-12-15",
+      "human_update": 570,
+      "code_commit": "53bb6c1f7f046891d57359292cbedd023015ea16",
+      "reference": "docs/pre-mr-models.md#review-a-placed-repeat-after-editing",
+      "result": "On 3T18 with the 3T16 shape, tip movement alone reduced short contacts within the molecule from 150 to 48 with no change in junction gaps. Moving flanks and tips shortened the longest crossing from 15.01 to 6.38 Å. Of the 173 other steps, 18 initially and 158 afterwards missed at least one DNA interval.",
+      "limitation": "Each of three junctions still has two open strand crossings. The continuous bounds exclude closure across the tested uniform turns even with the overall movement cap removed. They leave more local changes open. No density test followed. The installed reader verifies the parent and measures supplied edits. It cannot reconstruct how they were made.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-evening-3t18-001/scope.json",
+          "sha256": "e16cbf89b6dc1029e9102e28785f11ce726b81bc140487923d97bea5bc4e703b",
+          "bytes": 17740
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-evening-3t18-001/preflight.json",
+          "sha256": "ac27709fb07a4a72a0c5573b03131ce3ea57665db09928c69f0fd8f2e167cf35",
+          "bytes": 2558
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-evening-3t18-001/geometry-001/index.json",
+          "sha256": "abbcb369e3e1ef31989460de6946182595da2a95834debdd448728c5e1a6b174",
+          "bytes": 2845
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-evening-3t18-001/readback-004/review.json",
+          "sha256": "d0cd12874aa8b8f2ac3ea0125104571b2b64ec4b51524e6792daa7005437e7e6",
+          "bytes": 13956
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-evening-3t18-001/first-checkpoint.md",
+          "sha256": "999bb51f65f21a33f2b270fea03bbe97ffe2dc34dbf504fa029f8f87dc2de5ee",
+          "bytes": 4767
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-evening-3t18-001/directional-check.json",
+          "sha256": "6622bdaff3fde2934e11ca616a274312c6a8a3308ff47af173f0782362177c5d",
+          "bytes": 6309
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-evening-3t18-001/installed-001/result.json",
+          "sha256": "6ceb0f1a14b10851e5b5cc6e842fda2efe9d4e6049a790375a994f87e78f0e80",
+          "bytes": 2171
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-15_w570-geometry-001/manifest.json",
+          "sha256": "84f035827c28bf32ffc9299919c30eb05a83de083c257eacb3e88142d2c0fe26",
+          "bytes": 4844
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-15_w570-geometry-001/true-join-proof.json",
+          "sha256": "7c11dec0370d5b1d0dc92cbe4a393b2718343b98fefd225e917aefbaa7200824",
+          "bytes": 23974
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-15_w570-geometry-001/axial-proof.json",
+          "sha256": "d0d110c8472f2ab1b546aa10e82c6a8bb5e8b355f777eb6ebb36b1b0cf6365e7",
+          "bytes": 5511
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-15-3t18-review-installed-001/manifest.json",
+          "sha256": "4dc62f2858b8498966ddb9b6836a26804995becd124103b115634c2169cacef5",
+          "bytes": 14255
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-15-3t18-doctor-001/manifest.json",
+          "sha256": "043df519086f1315ee4d1a2063edcb89437449e9a3f981ca8fabbb5412d010a3",
+          "bytes": 4774
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-15-3t18-flank-evidence-001/manifest.json",
+          "sha256": "c2eea696512b0d142475a7de443530c8ef717fbd286f9bcf1b145ef31d3edec7",
+          "bytes": 2850
+        }
+      ]
+    },
+    "E_3T18_FIXED_C1_REACH": {
+      "kind": "Test a proposed local repair allowance with the C1′ positions fixed",
+      "date": "2026-12-15",
+      "human_update": 571,
+      "code_commit": "77e2c3e93926122bda3bd69505630562b3032eda",
+      "reference": "docs/pre-mr-models.md#could-a-local-repair-reach-with-the-bases-held",
+      "result": "On the joint 3T18 edit A8 C1′ to A9 O5′ is 8.67152 Å. Eight DNA intervals bound the covalent span at 6.62443 Å. Even allowing a new phosphate, O5′ must move over 2.046 Å. The other two outer links are symmetry copies. All ten models exclude a 2 Å cleanup with C1′ held under these assumptions.",
+      "limitation": "This is a necessary condition relative to each supplied model. It does not settle a 20 Å limit from the original placement, the effect of releasing C1′ or the feasibility of longer reaches. It confers no chemical clearance.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-evening-3t18-001/fixed-reach/plan.json",
+          "sha256": "91386e26b78ec05d2b6ce6394471f8768a9ee42ff0dcc36b558e6ff5aaf8bd29",
+          "bytes": 9140
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-evening-3t18-001/fixed-reach/first/bounds.json",
+          "sha256": "e558408d7e8232edc4d3cce2ce6dc32a14a1b1b7aa5ac495ae23f0b98f3e9d02",
+          "bytes": 758802
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-evening-3t18-001/fixed-reach/chord-001/verification.json",
+          "sha256": "62e896a69fa1fa4606a3edb9cba973f2ed15d784fea17b14f16229cbe1419427",
+          "bytes": 6554
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-evening-3t18-001/reach-installed-001/result.json",
+          "sha256": "d46248a687096be9eb5bb8aaa2914eb3e629ac4e7e5579546c841517fa4a0023",
+          "bytes": 2305
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-evening-3t18-001/screens-final-reach/test.json",
+          "sha256": "feb252ef3667f5b6ea1bbcb61f5b7d808578d85aae8ae59caf94ce4728bf9399",
+          "bytes": 23798
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-evening-3t18-001/bridge-002/result.json",
+          "sha256": "4954fe479beb0fb64bd07d51ebdec1952639a56b430fe99200a302aa5be812f6",
+          "bytes": 4416
+        }
+      ]
+    },
+    "E_3T18_NATIVE_RECOGNITION": {
+      "kind": "Count intended and false neighbours in a stationary two-molecule 3T18 cell",
+      "date": "2026-12-15",
+      "human_update": 572,
+      "code_commit": "77e2c3e93926122bda3bd69505630562b3032eda",
+      "reference": "docs/pre-mr-models.md#which-strain-would-a-fixed-model-retain",
+      "result": "For the joint edit Phenix 2.2.1-6174 recognized 346 of 358 directed links at 3 Å. The input-specific 6.39 Å reading recovered the missing 12, their 48 angles and 36 torsions. All 12 false axial neighbours retained direct repulsion. Every held pyrimidine C1′–N1 was over six native widths, including the central anchors.",
+      "limitation": "A private interpretation check held the coordinates fixed. Recognition did not close the gaps. The larger cutoff is specific to these coordinates. Neither reading exercised a translated nonbonded term. The longer bonds fall inside the broader population intervals.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-evening-3t18-001/native-graph/input-002/plan.json",
+          "sha256": "18c8cd513424af644d53cdc6df483250302b8605ab0968a5a50372514a22d9d5",
+          "bytes": 612362
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-evening-3t18-001/native-graph/input-002/cell.pdb",
+          "sha256": "63e04f3b94ca1fe04ceb4062f9ccd2bcde3073e36fec3822b14cc3f5e41c9d54",
+          "bytes": 599349
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-evening-3t18-001/native-graph/input-002/ordinary/receipt.json",
+          "sha256": "8576f30e4aab63f060996695a989054839fadd30a24820b7c62fc3390ea2de90",
+          "bytes": 1906394
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-evening-3t18-001/native-graph/input-002/declared/receipt.json",
+          "sha256": "2988c2839d91e0ebab5cad8efef878d5c309472fd74a97674c20a42a50904ec3",
+          "bytes": 1917028
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-evening-3t18-001/native-graph/input-002/read-002/checks.json",
+          "sha256": "b559c3e23ba245f3c77f39347f106f80eaf578f25f103690ce708789b6de66a6",
+          "bytes": 8015
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-15-w572-graph-001/manifest.json",
+          "sha256": "7a25e2a2378ba22de506ede58bc1b231f07826cf030608da03d77b215ef8287d",
+          "bytes": 984
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-15_w572-held-chemistry-001/manifest.json",
+          "sha256": "4c08dc4872e149bdc3d8e869b8ee596643cb32a13b6096591e8e7f799cfe848a",
+          "bytes": 824
+        }
+      ]
+    },
+    "E_3T18_NATIVE_COVALENT": {
+      "kind": "Separate inherited fixed strain from new bond and angle deviations",
+      "date": "2026-12-15",
+      "human_update": 573,
+      "code_commit": "77e2c3e93926122bda3bd69505630562b3032eda",
+      "reference": "docs/pre-mr-models.md#which-strain-would-a-fixed-model-retain",
+      "result": "A private readback reproduced the unnormalized Phenix sums across 8,500 bonds and 13,094 angles. All 186 fixed pyrimidine C1′–N1 deviations predated the bend. Evaluating the same targets on the placement and edit found 244 new bond and 504 new angle deviations beyond four widths, all on noncrossing steps. Eighteen angle deviations cleared.",
+      "limitation": "All active bond and angle images were identity. A general native gate still needs a measured nonidentity case. Only the edited coordinates had this native interpretation. Reclassifying movable atoms changes no coordinates. No refinement or adoption followed.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-evening-3t18-001/native-terms/control-001/plan.json",
+          "sha256": "7bca4e5a4ec6e4dceae5d611181d650b27340fd1b3a49379e5c7285097f715a6",
+          "bytes": 4337
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-evening-3t18-001/native-terms/control-001/observed/receipt.json",
+          "sha256": "381bf7372a616a6a4bfae4dce7cfe5b7091e14cb9a572dfbde64fe70692d41bf",
+          "bytes": 1678
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-evening-3t18-001/native-terms/control-001/observed/inventory.json.gz",
+          "sha256": "9e65d93e6668433d16a810989a85409117ca60239294d022da6bcce85d0a5e76",
+          "bytes": 321848
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-evening-3t18-001/native-terms/control-001/observed/values.json.gz",
+          "sha256": "891ea61c07007a1a4ddfef43275a8d77b19756cf9ff327c41a1ef1a81126f951",
+          "bytes": 568907
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-evening-3t18-001/native-terms/control-001/read-002/checks.json",
+          "sha256": "28e9d833ff96c7bd50b889fcb66df0ae7fbd5e68b1b475a709b4604b8cecb980",
+          "bytes": 9949
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-evening-3t18-001/native-terms/control-001/read-002/rows.tsv",
+          "sha256": "d6de067073b6bf5d523c31870a65413df4fbaf201aa4cb21ad42e1739648d2c1",
+          "bytes": 4448933
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-evening-3t18-001/accepted/index.html",
+          "sha256": "9ef4ea1558e29a3155dd4463fb73ed780d2b1bcb71e2c149800a0fa82b6de161",
+          "bytes": 405057
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-evening-3t18-001/accepted-source.json",
+          "sha256": "f5499c4e92e960f3535ec656b7600a61159d535cf6580470d56b649b2a27a0b3",
+          "bytes": 9462
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-evening-3t18-001/screens-package/test.json",
+          "sha256": "09c242c433389a3d3529993856f7d60c52d2b40c42154ba21b389f94e3354068",
+          "bytes": 9632
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-evening-3t18-001/screens-relocated/test.json",
+          "sha256": "09c242c433389a3d3529993856f7d60c52d2b40c42154ba21b389f94e3354068",
+          "bytes": 9632
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-evening-3t18-001/report-members.json",
+          "sha256": "f46485ffb669188cd75afcdaf3639f80e576a175301f9c5955eb91f1476d2b9e",
+          "bytes": 2842
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-15-evening-3t18-001/3T18-evening.zip",
+          "sha256": "e71a9558449ce6d330fbbb9ad4b4156a54c6e800404de6c49047b3ab0d7543c6",
+          "bytes": 3787402
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -20551,8 +20831,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 569,
-    "next": 570,
+    "current": 573,
+    "next": 574,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -23776,6 +24056,30 @@
         "title": "Transfer a measured bend to 3T18 and compare every written repeat placement",
         "state": "RECORDED",
         "code_commit": "0ab636d0eae5d51773315ac7a8594df9a6092125"
+      },
+      {
+        "number": 570,
+        "title": "Test separate tip motion and coupled arm bends on the two 3T18 placements",
+        "state": "RECORDED",
+        "code_commit": "53bb6c1f7f046891d57359292cbedd023015ea16"
+      },
+      {
+        "number": 571,
+        "title": "Test a proposed local repair allowance with the C1′ positions fixed",
+        "state": "RECORDED",
+        "code_commit": "77e2c3e93926122bda3bd69505630562b3032eda"
+      },
+      {
+        "number": 572,
+        "title": "Count intended and false neighbours in a stationary two-molecule 3T18 cell",
+        "state": "RECORDED",
+        "code_commit": "77e2c3e93926122bda3bd69505630562b3032eda"
+      },
+      {
+        "number": 573,
+        "title": "Separate inherited fixed strain from new bond and angle deviations",
+        "state": "RECORDED",
+        "code_commit": "77e2c3e93926122bda3bd69505630562b3032eda"
       }
     ]
   },

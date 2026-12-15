@@ -1,6 +1,6 @@
 # NASolve documentation map
 
-Updated **14 December 2026**, unified NASolve. Start with the [user guide](../README.md)
+Updated **15 December 2026**, unified NASolve. Start with the [user guide](../README.md)
 for installed commands and the [current behavior JSON](current-behavior.json) for
 command contracts. The [short handoff](development-handoff.md) records ownership,
 evidence and the next bounded task. The [TopoStitch descriptor](topostitch.md)
@@ -20,6 +20,8 @@ the complete arm with its straight parent](pre-mr-models.md#compare-two-repeat-s
 on the same working reflections. After expansion, [compare a coordinate
 edit with its numbered placement](pre-mr-models.md#review-a-placed-repeat-after-editing).
 Rotate both copies together and follow a contact even after the atoms separate.
+Check [how far a backbone atom must move](pre-mr-models.md#could-a-local-repair-reach-with-the-bases-held)
+and [which strained bonds would stay fixed](pre-mr-models.md#which-strain-would-a-fixed-model-retain).
 
 [Find a command offline](#find-a-command-offline) by purpose, tool or flag.
 

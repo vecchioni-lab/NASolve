@@ -65,8 +65,15 @@ when no readings cross the contour. Those maps include test reflections.
 refinements. The physical site ranks first even as a 5′ phosphate.
 [W568](pre-mr-models.md#compare-a-donor-and-recipient) compares the
 paired tracts and bend measurements of a candidate donor with the
-recipient drawing. Transfer still needs a separate crystal test.
-The two checks below use different data and answer different questions.
+recipient drawing. [W569](pre-mr-models.md#compare-two-repeat-searches)
+tests a measured bend on the 3T18 drawing. The paired interiors pack
+better at rank one while the tips crowd each other.
+[W570–571](pre-mr-models.md#review-a-placed-repeat-after-editing)
+show where a tip adjustment helps and why the junctions remain open.
+[W572–573](pre-mr-models.md#which-strain-would-a-fixed-model-retain)
+trace an inherited sugar attachment error to the original search arm.
+The installed repeat viewer measures edits. The stationary Phenix checks
+remain separate experiments.
 
 **Two known-reference checks explain why the register needs independent evidence.**
 

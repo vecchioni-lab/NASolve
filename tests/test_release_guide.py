@@ -120,6 +120,22 @@ def test_repeat_review_guide_follows_the_export_and_keeps_each_trial():
     assert "nasolve premr review-repeat --help" in guide
 
 
+def test_repeat_reach_example_keeps_its_radius_and_frozen_trial_on_reopen():
+    parser = build_parser()
+    workflows = GUIDE["workflows"]
+    example = workflows["pre_mr_repeat_reach"]
+    ordinary = parser.parse_args(workflows["pre_mr_repeat_review"]["argv"][1:])
+    made, replay = (parser.parse_args(example[key][1:]) for key in ("argv", "reopen_argv"))
+    assert ordinary.repair_radius is None
+    assert made.repair_radius == replay.repair_radius == 2
+    assert made.trial == replay.trial == ordinary.trial
+    assert made.expansion == replay.expansion == ordinary.expansion
+    assert made.packet == replay.packet == ordinary.packet
+    assert made.out == replay.check and made.out != ordinary.out
+    guide = (ROOT / example["guide"].split("#")[0]).read_text(encoding="utf-8")
+    assert all(" ".join(example[key]) in guide for key in ("argv", "reopen_argv"))
+
+
 def test_guide_reopens_the_paired_preparation_it_created():
     workflows = GUIDE["workflows"]
     request = workflows["paired_end_request"]["argv"]

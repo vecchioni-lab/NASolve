@@ -13,7 +13,7 @@ history. You can open any named checkpoint in Coot.
 | Check arm lengths, junction positions, centre openings and measured bends before borrowing a structure | [Compare a donor and recipient](docs/pre-mr-models.md#compare-a-donor-and-recipient) |
 | Carry a measured duplex bend onto the ordered drawing arm for molecular replacement | [Choose an intact span and test a matched control](docs/pre-mr-models.md#borrow-a-bend-from-a-measured-segment) |
 | Inspect two repeat searches side by side, including the placement scores, junctions and packing | [Compare every written rank](docs/pre-mr-models.md#compare-two-repeat-searches) |
-| Check an edited triangle against its exact placement, one junction or phosphate at a time | [Review a placed repeat after editing](docs/pre-mr-models.md#review-a-placed-repeat-after-editing) |
+| Check an edited triangle against its placement and estimate how far an atom must move | [Review a placed repeat](docs/pre-mr-models.md#review-a-placed-repeat-after-editing) · [Test a repair radius](docs/pre-mr-models.md#could-a-local-repair-reach-with-the-bases-held) |
 | Choose the next command from the model or report in hand | [Drawing, register and end tools](docs/drawing-to-coot.md#find-the-next-command) |
 | Follow a red phosphate or review a quiet map using two public structures | [7U3O and 9ZYW from download through register inspection](docs/p1-register-walkthrough.md) |
 | Construct a whole canonical DNA triangle from ordered strands | [Drawing, Coot parts and whole-model geometry](docs/pre-mr-models.md#build-one-unplaced-triangle-from-its-ordered-strands) |

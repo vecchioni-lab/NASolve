@@ -163,7 +163,9 @@ inside the paired regions. The 3T18 control improved the first-ranked
 score while retaining six open strand crossings at three junctions.
 After `expand-repeat`, [review the complete molecule and any coordinate
 edits](pre-mr-models.md#review-a-placed-repeat-after-editing). Save the
-generator and its integer offsets with the packet. Check every step
+generator and its integer offsets with the packet. A [repair radius](pre-mr-models.md#could-a-local-repair-reach-with-the-bases-held)
+can rule out a proposed local movement with C1′ fixed, even when P is
+free. Check every step and the [bonds held by the chosen anchors](pre-mr-models.md#which-strain-would-a-fixed-model-retain)
 before considering a reconstruction for refinement.
 
 ## Keep a tentative placement for reconstruction

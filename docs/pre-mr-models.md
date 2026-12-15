@@ -803,6 +803,39 @@ intervals and results in `review.json`. Use the same radius on
 `--check`. Neither an exclusion nor an unresolved result changes the
 model's review flags or authorizes a repair.
 
+#### Which strain would a fixed model retain?
+
+The repeat viewer measures coordinates. A separate **fixed-coordinate
+control** asked which bonds Phenix would actually restrain and which
+of them a proposed movement selection could change. Use this distinction
+before freezing a promising scaffold.
+
+On the joint 3T18 edit, we kept both complete molecules in the P1 cell.
+Phenix 2.2.1-6174 recognized 346 of 358 intended links at its default
+3 Å cutoff. For this input alone, a second reading at 6.39 Å, just above
+the longest intended link, recovered the 12 missing links. The positions
+did not change. Both readings retained repulsion at the 12 wrong neighbours.
+Verify the actual atom pairs and exclusions before relying on a larger cutoff.
+
+* Holding every base and C1′ would lock all 186 pyrimidine C1′–N1
+  distances at 1.554–1.557 Å. These fit the broad DC and DT population
+  intervals but exceed six widths against the active 1.468 ± 0.014 Å
+  target. The original Coot arm already had these long bonds. Keeping
+  only the three complete central pairs fixed per molecule would still
+  lock six of them.
+* Replaying the declared targets on the original and adjusted coordinates
+  separates this inherited strain from 244 new bond and 504 new angle
+  deviations beyond four widths. All new deviations were on ordinary
+  backbone steps. Eighteen angle deviations cleared. The two molecules
+  repeat the same experiment.
+
+The private control reproduced the unnormalized native sums for 8,500
+bonds and 13,094 angles on the adjusted input. All used identity images.
+Terms across crystal images need independent validation. This check did
+not move atoms, apply a repair or evaluate density. See the
+[earlier held-bond result](topostitch-periodic.md#w535--recover-the-second-backbone-and-retain-the-refusal)
+and the [chemical qualification queue](topostitch-roadmap.md#s05).
+
 ### Read a numbered placement against the drawing
 
 ```sh

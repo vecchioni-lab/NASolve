@@ -30695,8 +30695,11 @@ physical ledger and edits, not origin IDs alone. Freeze atom order, movable
 identities and targets; retain unsupported rows as incomplete evidence. Report
 which declared repair defects cannot change, separating inherited defects from
 construction-created ones and native widths from NA-Val population intervals.
-This adapter is **planned**, not implemented; no new motion algorithm or repeated
-W535 experiment is justified by the review. The prior selected-environment
+**15 December follow-up.** The [fixed 3T18 control](pre-mr-models.md#which-strain-would-a-fixed-model-retain)
+checks the counts, active targets and raw sums for all identity-image bonds
+and angles before movement. The general adapter still needs positive
+crystal-image evidence and a qualified receiving workflow. Keep W535
+as the original refusal. The prior selected-environment
 contract is in [CIF Doctor](cif-doctor.md#selected-environment-review-c131).
 
 The independent native-start replay also preserves a numerical distinction:
