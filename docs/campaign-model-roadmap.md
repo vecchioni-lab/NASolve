@@ -302,15 +302,21 @@ The [two bond readers](register-doctor.md#check-what-refinement-actually-bonded)
 reopen either a standalone model, order and final geometry table or a
 registered refinement child. These examples cover inspection and refusal.
 
-**Open batch check.** Use a real threefold drawing with its physical
-order, original flags and independently justified asymmetric unit.
-Run the two suggested commands from the prepared dataset directory.
-Compare the chosen arm, complete design, repeat count and work selection
-with the original inputs before any search. A zero search budget can
-still prepare parts. The 3T18 62/186 standalone check and the small
-batch fixture cover different stages. Neither supplies this positive
-batch result. Keep the explicit 899 negative and the older unmeasured
-record as controls.
+**W576 · [a real threefold batch](pre-mr-models.md#prepare-one-repeat-from-a-saved-search).**
+A zero search budget still let Coot build the 186-nucleotide 3T18 design.
+Both manual commands ran from the prepared dataset. The new installed
+command recovered all eight files for the 62-site repeat from the
+relocated campaign alone. All 1,909 work rows and 99 measured test
+assignments matched. Changing one working bin failed the optional source
+check. Retain the explicit 899 negative and the older unmeasured record
+as distinct controls. Neither 3T18 preparation ran a search.
+
+**Next walkthrough.** Linden will check the published DOHU inputs with
+the independent W catalogue model. Rowan will check the data and
+checkpoint record. Hazel will check the written chemistry. The 1AP
+dictionary and terminal intent changed after the original Coot review.
+Use the current installed commands and retain any refusal. The earlier
+results are known. Keep the 3T18 chemistry decision separate.
 
 **Candidate examples include 3T16 and 7R96.** Review existing evidence before choosing.
 The registered 3T16 measured-donor experiment currently ends at partial placement;

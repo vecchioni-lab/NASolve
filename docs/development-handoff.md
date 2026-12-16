@@ -4,6 +4,14 @@ Updated **16 December 2026**. The [audited roadmap](topostitch-roadmap.md)
 is the decision queue. Linden coordinates the Willow/Pine work. Rowan
 checks the native receiver and Hazel checks written chemistry independently.
 
+**W576 · [prepare one repeat](pre-mr-models.md#prepare-one-repeat-from-a-saved-search).**
+The installed command reproduced the manual 3T18 repeat from a moved
+campaign. Both alternatives remain unplaced. The regular campaign
+keeps three duplexes. Check the ASU before choosing the separate arm.
+See the [next public example](campaign-model-roadmap.md#report-style-cli-walkthroughs-queued)
+and the private 3T18 figure at
+`NASolve:branch-artifacts/willow/2026-12-16-repeat-campaign-001/report/index.html`.
+
 **W575 · [start from the file in hand](README.md#find-a-command-offline).**
 Run `nasolve guide` from the reviewed build. The version alone cannot
 identify it. Use `--route repeat` for a placed arm, `--route register`
@@ -43,10 +51,11 @@ intact-body control.
 **Merge preparation.** [W565](pre-mr-models.md#consider-a-reviewed-model-from-another-crystal)
 verified private donor opt-out and resume. [W566](p1-register-walkthrough.md)
 replays public P1 deposits and the unequal-arm refusal. The last full
-suite at `6f7803b2` predates the density companion and W568–575.
+suite at `6f7803b2` predates the density companion and W568–576.
 All 2,545 workflow cases passed at `dfcb6579` across two disjoint
 runs. At `c4c1487a`, 716 affected tests and the 165-test smoke profile
-passed. All 19 installed commands opened their help. Run full regression
+passed. All 19 installed commands opened their help. At `d0408498`,
+511 affected tests and 165 smoke tests passed. Run full regression
 on the final main candidate and repeat the installed walkthrough there.
 
 **Prior controls.** [W560–564](topostitch-roadmap.md) connect
@@ -89,11 +98,10 @@ when the topology supports it. The checked reader reopened all three
 ## Next bounded work and automation
 
 1. Linden to finish the [installed walkthrough](campaign-model-roadmap.md#report-style-cli-walkthroughs-queued).
-   First check the repeat advice on an authentic positive drawing batch.
-   The 62/186 result is standalone. Keep the real 899 negative and the
-   older unmeasured batch distinct. For the separate end-to-end example
-   require an independent model, original observations and a supported
-   path through refinement. [Read both bond verdicts](register-doctor.md#check-what-refinement-actually-bonded).
+   W576 supplies the real 62/186 batch. Preserve the 899 negative
+   and the older unmeasured control. For DOHU, use the published
+   inputs and independent W catalogue model. Check the original flags,
+   current chemistry and refinement child. [Read both bond verdicts](register-doctor.md#check-what-refinement-actually-bonded).
    G19 confirmed 119 links. 332 lacked F32→F33 and 889 still needed
    provenance review with 119/119. The older registered child showed
    81 final rows but lacked its preflight, leaving it unassessed.

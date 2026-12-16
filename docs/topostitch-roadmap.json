@@ -4,7 +4,7 @@
   "updated": "2026-12-16",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
-  "audited_code_commit": "c4c1487acc914131261e076cff409895d2fb4d45",
+  "audited_code_commit": "d04084982d119236b77652a3cae611b28acdbc62",
   "runtime_authority": false,
   "finish_lines": {
     "explicit_stitch": "One explicitly chosen canonical connection can be placed, locally qualified, compared against a matched refinement control and inspected as an immutable unselected child (S01, S03-S07). Final altered-arm end-to-end demonstration: pass the frozen geotest panel (B09), including X11_18 in P4_3 and X11_22, after the general geometry/refinement gates.",
@@ -1632,7 +1632,8 @@
         "W569 uses seven matching pairs to turn the flanks of a drawing arm. The installed reader compares each written rank in both threefold arrangements, separates tip contacts from paired sites and bounds the movement needed to reconnect the backbone.",
         "W570 compares the same physical sites before and after an edit with premr review-repeat. Moving the tips relieved crowding. Uniform bending left three junctions open and strained the paired interior.",
         "W574 separated eligibility to try a stitch from acceptance. All 358 steps reopened under ordinary Phenix recognition after one 6.5 Å geometry trial. Local strain, oxygen order and movement blocked AutoRefine.",
-        "W575 connected the installed command guide, conditional repeat advice, explicit image expansion and register inspection. Saved strand and arm views preserve the inputs. Separate bond checks explain missing links, provenance holds and unassessed registered results."
+        "W575 connected the installed command guide, conditional repeat advice, explicit image expansion and register inspection. Saved strand and arm views preserve the inputs. Separate bond checks explain missing links, provenance holds and unassessed registered results.",
+        "W576 prepared a separate arm from the verified three-duplex campaign. The original and relocated 3T18 inputs agree on the design and working data. Both searches remain unplaced."
       ],
       "acceptance": [
         "Freeze campaign authorization once; re-resolve logical schemes in each member, preserve donor ancestry and negative evidence, honor vetoes and bound retries/resources.",
@@ -1652,7 +1653,8 @@
         "E_3T18_BORROWED_ARM_REPEAT",
         "E_3T18_FLANKS_AND_TIPS",
         "E_3T18_STITCH_START",
-        "E_OPERATOR_HANDOFF"
+        "E_OPERATOR_HANDOFF",
+        "E_CAMPAIGN_REPEAT"
       ],
       "last_audit": {
         "date": "2026-12-16",
@@ -20548,6 +20550,119 @@
           "bytes": 4886
         }
       ]
+    },
+    "E_CAMPAIGN_REPEAT": {
+      "kind": "Prepare one threefold repeat from the saved campaign with the original working reflections",
+      "date": "2026-12-16",
+      "human_update": 576,
+      "code_commit": "d04084982d119236b77652a3cae611b28acdbc62",
+      "reference": "docs/pre-mr-models.md#prepare-one-repeat-from-a-saved-search",
+      "result": "The first real positive 3T18 drawing batch built three unplaced duplexes with Coot 1.3.3. An explicit one-arm preparation from the moved campaign reproduced all eight manual files with 62 of 186 sites, 1,909 working amplitudes and all 2,008 original flag assignments. Checking the source rejected a changed working bin. A second installation needed only the 14 saved placement files. The campaign still uses three bodies.",
+      "limitation": "The known 8SJS crystal justifies this repeat as a retrospective control. The drawing supplies the G1 opening. The shared deposited site cannot establish the cut. No new placement, refinement, register choice or release.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-repeat-campaign-001/validation.json",
+          "sha256": "0214b2100478ac6811a6b97313b325de1834465fa813230d48371a1b4d2e59b8",
+          "bytes": 64350
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-repeat-campaign-001/README.md",
+          "sha256": "ce129a89da2a199b447ca82dfe912c9a378b4ce8a136815436bab9ce941149dc",
+          "bytes": 4767
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-repeat-campaign-001/plan.json",
+          "sha256": "d9eb55188cf3f789be7184749c2515a644b3077036cfc73530a57b7679e1deb8",
+          "bytes": 6219
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-repeat-campaign-001/actual-001/reopen.json",
+          "sha256": "c9d801b4e373735673ac81fdd30ec1e2948dd0870bc1ffb2a57c800a69c6b99b",
+          "bytes": 2064
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-repeat-campaign-001/crosscheck-001/result.json",
+          "sha256": "7178f9dde283f7739e332593cc023a62ca2730f5d8cca745780f7d5207bd2320",
+          "bytes": 2730
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-repeat-campaign-001/cold-002/verified.json",
+          "sha256": "c5ee2f82ab239c3d5b0b811f93549c1d7c690da37177e47b3ec07691a0d35641",
+          "bytes": 10924
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-repeat-campaign-001/installed-001-build/build.json",
+          "sha256": "3e460947509382828b671616877823667e7bc03bb5038eef1962ab0cb97887d3",
+          "bytes": 57948
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-repeat-campaign-001/report/index.html",
+          "sha256": "6f4f1a4e6abfe08801eea85d29debb6315614f5599a900049aa049dbe2355fca",
+          "bytes": 96137
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-repeat-campaign-001/report/sources.json",
+          "sha256": "b4a46706dd3d59f70ff5b393f286bd1b946dda2126c6be249be9c9670a61fd0c",
+          "bytes": 3394
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-repeat-campaign-001/report-browser/checks.json",
+          "sha256": "ba5bb1d2a2812fea22936dcdfa033faf324f1eedceffea2376186b038eab209e",
+          "bytes": 891
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-repeat-campaign-001/affected-001.log",
+          "sha256": "8c42196cd90f33b24b9d4576c24bc05dd09cc93cea7b5a3a0fb1e3cb7d6e7250",
+          "bytes": 1725
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-repeat-campaign-001/affected-001-smoke.log",
+          "sha256": "1473ca4ddc23346e1fa64c0b0529c17fb0857fff4e780803cff13d49f5e0ba86",
+          "bytes": 3140
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-16_w576-threefold-001/README.md",
+          "sha256": "968b964f8dd6bcd32eb2637e65e141a3fc75b1ecfb7496b12164b8555bf129a3",
+          "bytes": 5769
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-16_w576-threefold-001/prepared-review.json",
+          "sha256": "a87d203c0bf1bf7f947500896699d9fa7fead16f4aa9743cb9a321109f586a9d",
+          "bytes": 15803
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-16_w576-threefold-001/cold-001/acceptance.json",
+          "sha256": "01703b1f8a3d3739ef70bdad82b66036a8e7d33ba72fe135f287add64fb3d353",
+          "bytes": 3925
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-16-w576-input-001/3T18/membership.json",
+          "sha256": "9248420487f55d3205be171811dcfab6c797c63a37f6ad8cda3390a3f670510a",
+          "bytes": 9349
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-16-w576-input-001/saved-001/replay.json",
+          "sha256": "f0b32d9d6e684fa8f21794080ef60cbff1dfbf1427ff8e253f23a5ad98c108e4",
+          "bytes": 11284
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -21175,8 +21290,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 575,
-    "next": 576,
+    "current": 576,
+    "next": 577,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -24436,6 +24551,12 @@
         "title": "Follow a placed arm, a strand assignment and a written bond table through the installed tools",
         "state": "RECORDED",
         "code_commit": "c4c1487acc914131261e076cff409895d2fb4d45"
+      },
+      {
+        "number": 576,
+        "title": "Prepare one threefold repeat from the saved campaign with the original working reflections",
+        "state": "RECORDED",
+        "code_commit": "d04084982d119236b77652a3cae611b28acdbc62"
       }
     ]
   },
