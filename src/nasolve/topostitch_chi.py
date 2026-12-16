@@ -236,14 +236,29 @@ def _check(args, stage):
     return result
 
 
+def _edge_options(argv):
+    """Keep the original --drawn-edge LEFT RIGHT OP spelling alongside the on/off switch."""
+    words = list(sys.argv[1:] if argv is None else argv)
+    for i, word in enumerate(words[:-1]):
+        if word == "--":
+            break
+        # A site always includes its chain separator, unlike either switch value.
+        if word == "--drawn-edge" and ":" in words[i + 1]:
+            words[i] = "--edge"
+    return words
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="nasolve-topostitch-chi", description=__doc__)
     parser.add_argument("model", type=Path, help="Single PDB or mmCIF asymmetric unit")
     source = parser.add_mutually_exclusive_group(required=True)
-    source.add_argument("--edge", "--drawn-edge", nargs=3, action="append", metavar=("LEFT", "RIGHT", "OP"),
+    source.add_argument("--edge", "-edge", nargs=3, action="append", metavar=("LEFT", "RIGHT", "OP"),
                         help="Paired order and right image, e.g. A:1,2 B:2,1 x,y,z. Repeat per interface. "
                              "For intended partners, see trial advice through 5.5 Å or beside a sound neighbour.")
     source.add_argument("--contacts", type=Path, help="Same-model periodic TopoStitch contacts.json")
+    parser.add_argument("--drawn-edge", choices=("on", "off"), action="append", default=[],
+                        help="Print repair advice for all explicit edges (default on). Use off for the original "
+                             "readout. --drawn-edge LEFT RIGHT OP still means --edge LEFT RIGHT OP.")
     parser.add_argument("--mtz", type=Path, help="Matching parent coefficient MTZ, required for coordinate previews")
     parser.add_argument("--main", nargs=2, metavar=("F", "PHI"))
     parser.add_argument("--difference", nargs=2, metavar=("F", "PHI"))
@@ -251,7 +266,12 @@ def main(argv=None):
     parser.add_argument("--probe", action="append", default=[], metavar="CHAIN:NUMBER",
                         help="Explicit half-turn comparison only, even at an anti site. Never overrides parallelism.")
     parser.add_argument("--out", type=Path, required=True, help="New private directory for the review and input copies")
-    args = parser.parse_args(argv)
+    args = parser.parse_args(_edge_options(argv))
+    if len(set(args.drawn_edge)) > 1:
+        parser.error("Choose one --drawn-edge setting for all interfaces")
+    if args.contacts and "on" in args.drawn_edge:
+        parser.error("Use --edge with intended partners for repair advice. --contacts only supplies candidates.")
+    show_advice = args.edge is not None and "off" not in args.drawn_edge
     out = args.out
     try:
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -267,12 +287,12 @@ def main(argv=None):
     except (ImportError, OSError, ValueError, RuntimeError) as exc:
         print(f"Sticky-end review stopped: {exc}", file=sys.stderr)
         return 2
-    if args.edge and any(edge["polarity"] == "antiparallel" for edge in result["edges"]):
+    if show_advice and any(edge["polarity"] == "antiparallel" for edge in result["edges"]):
         print(f"If the drawing specifies these partners, use {_DRAWN_MAX_A} Å as a trial window. "
               "Check χ, flags and density before repair.")
     for edge in result["edges"]:
         print(edge["mate"]["operator_xyz"], edge["polarity"])
-        advice = _drawn_advice(edge) if args.edge else None
+        advice = _drawn_advice(edge) if show_advice else None
         for i, row in enumerate(edge["pairs"]):
             for site in (row["before"]["left"], row["before"]["right"]):
                 print(f"{site['site']} {site['base']} {site['chi_deg']:+.1f}° {site['chi_class']}", end="  ")

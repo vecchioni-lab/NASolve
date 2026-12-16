@@ -252,6 +252,36 @@ def test_explicit_edge_gives_the_same_conditional_advice_with_either_spelling(tm
     assert "after" in saved["edges"][0]["pairs"][1]
 
 
+@pytest.mark.parametrize("flag, option_first", [("--edge", False), ("-edge", True), ("--drawn-edge", True)])
+def test_drawn_edge_off_keeps_every_measurement_and_source_warning(tmp_path, capsys, flag, option_first):
+    duplex(tmp_path, sugar_peak=True)
+    cmd = args(tmp_path)
+    cmd[cmd.index("--edge")] = flag
+    assert main(cmd) == 0
+    normal = capsys.readouterr().out
+    assert "Longest contact" in normal and "sugar_difference" in normal
+    cmd[cmd.index("--out")+1] = str(tmp_path/"plain")
+    toggle = ["--drawn-edge", "off"]
+    assert main(toggle + cmd if option_first else cmd + toggle) == 0
+    plain = capsys.readouterr().out
+    assert "5.5 Å" not in plain and "Longest contact" not in plain
+    wanted = [s for s in normal.splitlines() if "Longest contact" not in s and not s.startswith("If the drawing")]
+    assert plain.replace(str(tmp_path/"plain"), str(tmp_path/"review")).splitlines() == wanted
+    assert (tmp_path/"plain/review.json").read_bytes() == (tmp_path/"review/review.json").read_bytes()
+
+
+def test_drawn_edge_mode_never_supplies_a_partner_or_promotes_a_contact_file(tmp_path):
+    cmd = args(tmp_path, maps=False)
+    for bad in (cmd + ["--drawn-edge", "maybe"],
+                cmd + ["--drawn-edge", "off", "--drawn-edge", "on"],
+                [cmd[0], "--drawn-edge", "off", *cmd[5:]],
+                [cmd[0], "--contacts", "contacts.json", "--drawn-edge", "on", *cmd[5:]]):
+        with pytest.raises(SystemExit) as exc:
+            main(bad)
+        assert exc.value.code == 2
+        assert not (tmp_path/"review").exists()
+
+
 def test_drawn_trial_uses_worst_contact_and_a_measured_neighbour_in_one_image():
     import math
     from nasolve.topostitch_chi import _drawn_advice

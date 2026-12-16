@@ -859,7 +859,7 @@
       "title": "Inspect the base edge and sugar",
       "mode": "inspection",
       "argv": ["nasolve-topostitch-chi", "MODEL.cif", "--edge", "A:1,2", "B:2,1", "x+1,y,z", "--probe", "B:2", "--mtz", "MAPS.mtz", "--main", "2FOFCWT_no_fill", "PH2FOFCWT_no_fill", "--difference", "FOFCWT", "PHFOFCWT", "--out", "CHI_REVIEW"],
-      "result": "Check χ, the base edge and sugar density in one image. For intended drawing partners, --edge (alias --drawn-edge) shows trial advice through 5.5 Å or beside a sound neighbour. --contacts omits this advice. No refinement. A probe writes no model. Parallel tracks are excluded from turns.",
+      "result": "Check χ, the base edge and sugar density in one image. For intended drawing partners, --edge shows trial advice through 5.5 Å or beside a sound neighbour. Add --drawn-edge off for the original readout with warnings. --contacts omits this advice. No refinement. A probe writes no model. Parallel tracks are excluded from turns.",
       "guide": "docs/sticky-end-chi.md#one-explicit-edge"
     },
     "sticky_end_candidates": {

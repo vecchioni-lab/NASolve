@@ -59,11 +59,23 @@ nasolve-topostitch-chi model.pdb \
   --edge B:1,2 C:2,1 'x-y-1,x-1,z-1/6' --out chi-drawn
 ```
 
-This operator is specific to the placement. `--drawn-edge` is an alias
-for `--edge`. Repeat either flag only for disjoint tracks. You supply the
-assignment. The command reads no drawing file. A list supplied through
-`--contacts` may contain incidental neighbours, so it receives no drawing
-advice. Add the map arguments above when available.
+The operator is specific to the placement. You supply the assignment.
+The command reads no drawing file. Add the map arguments above when
+available. Repeat `--edge` only for disjoint tracks.
+
+For the original readout, add `--drawn-edge off` once to the command.
+
+```sh
+nasolve-topostitch-chi model.pdb \
+  --edge B:1,2 C:2,1 'x-y-1,x-1,z-1/6' --drawn-edge off --out chi-plain
+```
+
+`--edge` (also `-edge`) names the sites and image. `--drawn-edge on` or
+`off` controls advice for **all** those edges in this command. The default
+is on. The older `--drawn-edge LEFT RIGHT OP` spelling still supplies an
+edge. Neither form changes the saved evidence or hides warnings. With
+`--contacts`, the partners may be incidental neighbours. This route gives
+no drawing advice and refuses an explicit request to turn it on.
 
 * **Through 5.5 Å**, keep the pair for a repair trial by distance. Use the
   longest of the two A·T or three G·C donor–acceptor distances. Check
@@ -80,7 +92,7 @@ advice. Add the map arguments above when available.
   justify a separate trial. Do not force a remote crystal copy across the
   cell because the sequence fits.
 
-The advice is printed only. Both spellings give the same `review.json`,
+The advice is printed only. Both settings give the same `review.json`,
 probe and coordinate-preview checks. A visibly
 misplaced base can merit a trial even if the current model gives no
 convincing contact. Examine both χ angles before suggesting a turn. A

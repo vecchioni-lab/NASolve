@@ -10,11 +10,12 @@ The 899 campaign placed independent duplexes on working data for 9N and
 a separate experiment. In the G2 reconstruction a sound neighbour
 justified trying B2/C1 at 5.536 Å. All five B/C distances were in range
 after four Phenix cycles without the temporary end restraints. Rwork was
-0.5071. Keep for inspection. `--edge` gives advice only.
+0.5071. Keep for inspection. `--edge` gives advice only. Add
+`--drawn-edge off` to hide suggestions and keep all source warnings.
 
 Willow `0fd570965eb9971a66b854d914393ee50f766058` passed the unfiltered
 suite on rerun (16,501 tests, 342 subtests, 18 skips). The later edge
-change passed 98 focused tests and 165 smoke tests with 8 subtests.
+change and display switch passed 102 focused tests and 165 smoke tests with 8 subtests.
 Repeat the full gate on the integrated candidate. See commands, earlier
 timeouts and the private review at
 `NASolve:branch-artifacts/willow/2026-12-16-w581-899-001/README.md`.

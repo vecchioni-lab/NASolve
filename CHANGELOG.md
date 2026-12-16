@@ -11,8 +11,10 @@ repository history.
 - [`nasolve-topostitch-chi --edge`](docs/sticky-end-chi.md#which-drawn-pairs-are-worth-trying)
   now prints repair advice for intended partners through 5.5 Å and for
   longer distances beside a sound pair in the same crystal image.
-  `--drawn-edge` is an alias. Stored observations, half-turn safeguards
-  and the `--contacts` route are unchanged.
+  Add `--drawn-edge off` to hide those suggestions across all explicit
+  edges. `-edge` and `--drawn-edge LEFT RIGHT OP` also accept site
+  assignments. Stored observations, source warnings, half-turn safeguards
+  and the `--contacts` readout are unchanged.
 
 - [Rotate a saved assignment](docs/fixed-track-ledger.md#rotate-a-saved-assignment)
   with `nasolve-register-construct --current --rotate 120` or `240`.
