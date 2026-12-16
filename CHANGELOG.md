@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- [Inspect a written prepared-source refinement](docs/prepared-source-review.md#inspect-the-written-pairs)
+  with `--pair-geometry`. The table gives both sites, the second site's image
+  and deviations from pair targets. Add `json` for plane measurements and
+  coverage. Existing inspections and saved records stay unchanged.
+
 - [Measure a distance or angle](docs/dohu-walkthrough.md#compare-the-same-sites)
   in both displayed models. The offline checkpoint page also lists
   final within-residue targets from CIF Doctor. Pick atoms by label

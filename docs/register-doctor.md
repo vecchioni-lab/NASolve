@@ -98,6 +98,7 @@ that belongs to your model.
 | --- | --- |
 | A standalone seven-strand DNA refinement | Use the final PDB or mmCIF, ordered strands and the same writer’s final GEO in the example below. |
 | A registered run with a named refinement child | Use `nasolve cif-doctor assess --run AUTO_RUN --checkpoint CHILD --refined-links --json`. Inspect `preflight_links`, `refined_links`, `dictionary_status` and overall `status`. A missing stage or `OBSERVED` cannot confirm a checked comparison. Matching links can coexist with a dictionary review. |
+| A written prepared-source refinement | Use [prepared review](prepared-source-review.md#inspect-the-written-pairs) to check the declared pair images and deviations. Covalent geometry needs separate evidence. |
 | A geometry observer receipt, an inspection expansion or a PostMR preparation alone | Retain the record for its own question. A standalone final bond check still needs the matching main covalent geometry table. |
 
 **Keep the output on a review exit.** A successful registered refinement

@@ -103,7 +103,8 @@ and [prepared-source review](prepared-source-review.md) on main. Both installed
 command-only paths pass. The released prepared-source preflight runs zero cycles.
 
 The follow-up [numbered REVIEW refinement](prepared-source-review.md#run-and-reopen-a-coordinate-refinement)
-uses an admitted prepared-source preflight. Ordinary AutoRefine dispatch and
+uses an admitted prepared-source preflight. [Inspect its final pairs and images](prepared-source-review.md#inspect-the-written-pairs)
+without rerunning Phenix. Ordinary AutoRefine dispatch and
 automatic transfer of a paired candidate have separate receiving contracts.
 
 The [899-8N donor-shape comparison](topostitch-periodic.md#899-8n-donor-transfer-and-matched-refinements) records complete matched refinement, the separate directional attenuation tests, local packing limits and the source of the work-only views.

@@ -803,8 +803,8 @@
       "mode": "experimental execution",
       "availability": "source checkout after v0.2.0",
       "argv": ["nasolve-prepared-review", "refine", "PREPARED", "--preflight", "1", "--attempt", "1", "--phenix-root", "PHENIX", "--timeout", "780"],
-      "reopen_argv": ["nasolve-prepared-review", "inspect", "PREPARED", "--refinement", "1"],
-      "result": "Runs one XYZ macrocycle from an admitted preflight with fixed displacement parameters and occupancies. Reopen the numbered result independently of the preflight.",
+      "reopen_argv": ["nasolve-prepared-review", "inspect", "PREPARED", "--refinement", "1", "--pair-geometry"],
+      "result": "Runs one XYZ macrocycle from an admitted preflight with fixed displacement parameters and occupancies. For a written child, read pair deviations and the image of each second site. Add json after --pair-geometry for plane measures. Omit --pair-geometry to inspect a refusal. Covalent geometry remains unassessed.",
       "guide": "docs/prepared-source-review.md#run-and-reopen-a-coordinate-refinement"
     },
     "refinement_review": {

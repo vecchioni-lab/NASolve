@@ -329,14 +329,50 @@ def _inspect_preflight(root, source, paths, number):
     return report, admission
 
 
-def inspect(directory, *, attempt_number=None, refinement_number=None):
+def _final_pairs(attempt, report, source, paths):
+    """Label the existing final-state measurements with the admitted pair images."""
+    from .refinement_pair_geometry import summary
+    from .refinement_parallelity import read_execution_pair_geometry
+    from .topostitch_recipe import recipe_digest
+
+    _require(report["status"] == "REFINEMENT_WRITTEN_REVIEW",
+             "Pair geometry needs a written refinement. Inspect the refusal without --pair-geometry.")
+    model = report["child"]["model"]
+    observed = read_execution_pair_geometry(
+        attempt, report["execution"], checkpoint=CHECKPOINT, parent="prepared-source",
+        model=_file(attempt, model))
+    _require(observed is not None, "This refinement has no saved final pair capture.")
+    # The original pair model can differ from the coordinates presented to Phenix.
+    _, recipe = _intent(paths["model"], paths["pair_recipe"], paths["pair_model"])
+    _require(observed["source_model_sha256"] == source["files"]["model"]["sha256"]
+             and observed["recipe_sha256"] == recipe_digest(recipe) == source["evidence"]["current_recipe_sha256"],
+             "Saved pair geometry does not match the prepared model and current image recipe.")
+    rows = {row["pair_id"]: row for row in observed["pairs"]}
+    _require(len(rows) == len(observed["pairs"]) == len(recipe["pairs"])
+             and set(rows) == {p["pair_id"] for p in recipe["pairs"]},
+             "Saved pair identities differ from the prepared image recipe.")
+    pairs = []
+    for pair in recipe["pairs"]:
+        row = rows[pair["pair_id"]]
+        _require(row["purpose"] == pair["purpose"], "Saved pair purpose changed.")
+        pairs.append({**row, "sites": pair["sites"], "target_operator_xyz": pair["target_operator_xyz"]})
+    return {**summary(observed), "pairs": pairs, "written_model_sha256": model["sha256"],
+            "source_model_sha256": observed["source_model_sha256"], "recipe_sha256": observed["recipe_sha256"]}
+
+
+def inspect(directory, *, attempt_number=None, refinement_number=None, pair_geometry=False):
     """Reopen the frozen source and optional native attempt without starting a tool."""
     root = Path(directory).resolve(strict=True)
     source, paths, flags = _read(root)
     _require(attempt_number is None or refinement_number is None, "Inspect one native attempt at a time")
+    _require(not pair_geometry or refinement_number is not None, "Use --pair-geometry with --refinement N.")
     if refinement_number is not None:
         report = _inspect_refinement(root, source, paths, flags, refinement_number)
-        return {"prepared_source": source, "refinement": report}
+        result = {"prepared_source": source, "refinement": report}
+        if pair_geometry:
+            attempt = _attempt_path(root, refinement_number, "refinement")
+            result["final_pairs"] = _final_pairs(attempt, report, source, paths)
+        return result
     if attempt_number is not None:
         report, _ = _inspect_preflight(root, source, paths, attempt_number)
         return {"prepared_source": source, "preflight": report}
@@ -590,6 +626,35 @@ def refine(directory, *, reference_preflight, phenix_root=None, attempt_number=1
     return inspect(root, refinement_number=attempt_number)
 
 
+def _pair_table(result):
+    """Distances in this table are deviations from the declared contact targets."""
+    observed = result["final_pairs"]
+
+    def site(row):
+        return f"{row['chain']}{row['residue_number']}{row['insertion_code']}"
+
+    def metric(row, key):
+        if not row["count"]:
+            return "—"
+        return f"{row[key]:.3f} ({row['count']})"
+
+    lines = [
+        f"Refinement {result['refinement']['attempt']} · REVIEW · declared pairs {observed['pair_count']}",
+        "Final state written by Phenix. The image applies to the second site.",
+        "RMS deviations from targets (term counts) · — means no measured terms.",
+        "Sites · second image · distance Å · angle ° · pair ID",
+    ]
+    for pair in observed["pairs"]:
+        first, second = map(site, pair["sites"])
+        geometry = pair["geometry"]
+        lines.append(" · ".join([f"{first} → {second}", pair["target_operator_xyz"],
+                                 metric(geometry["bond"], "rms_deviation_angstrom"),
+                                 metric(geometry["angle"], "rms_deviation_degrees"),
+                                 json.dumps(pair["pair_id"])]))
+    lines.append("Covalent geometry UNASSESSED. No model approval. For plane measures use --pair-geometry json.")
+    return "\n".join(lines)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -610,6 +675,8 @@ def main(argv=None):
     build.add_argument("--pair-model", type=Path, help="Exact model bound by an existing recipe")
     read = commands.add_parser("inspect", help="reopen and check a relocated preparation")
     read.add_argument("directory", type=Path)
+    read.add_argument("--pair-geometry", choices=("table", "json"), nargs="?", const="table",
+                      help="With --refinement N, show the measured pairs and images (default table, or json)")
     inspect_attempt = read.add_mutually_exclusive_group()
     inspect_attempt.add_argument("--attempt", type=int, help="Numbered zero-cycle preflight")
     inspect_attempt.add_argument("--refinement", type=int, help="Numbered prepared-source refinement")
@@ -640,7 +707,11 @@ def main(argv=None):
             result = refine(args.directory, reference_preflight=args.preflight, phenix_root=args.phenix_root,
                             attempt_number=args.attempt, timeout=args.timeout)
         else:
-            result = inspect(args.directory, attempt_number=args.attempt, refinement_number=args.refinement)
+            result = inspect(args.directory, attempt_number=args.attempt,
+                             refinement_number=args.refinement, pair_geometry=args.pair_geometry is not None)
+            if args.pair_geometry == "table":
+                print(_pair_table(result))
+                return 0
         print(json.dumps(result, sort_keys=True, indent=2, allow_nan=False))
         refused = (result.get("preflight", {}).get("status") == "PREFLIGHT_REFUSED"
                    or result.get("refinement", {}).get("status") == "REFINEMENT_REFUSED")

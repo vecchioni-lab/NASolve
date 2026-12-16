@@ -122,6 +122,40 @@ before considering a fresh numbered attempt. The original source and selected
 preflight remain intact. Move the entire folder to inspect either result
 offline or to start a new attempt with a fresh local admission.
 
+## Inspect the written pairs
+
+Use this after `REFINEMENT_WRITTEN_REVIEW`. Choose the refinement number
+from the saved result. The preflight number identifies a different record.
+These commands require only the installed reader and the complete review
+directory. They work after a move and run no refinement.
+
+```bash
+nasolve-prepared-review inspect prep-001 --refinement 1 --pair-geometry
+nasolve-prepared-review inspect prep-001 --refinement 1 --pair-geometry json
+```
+
+Read each line from the first site to the named image of the second.
+The 899 control has **two sticky pairs at one interface**. A1 faces F2
+and A2 faces F1. Both use `y,-x+y,z+1/6` on F. Four additional pairs
+describe the flanks. The 15 distance terms across all six pairs deviate
+from their targets by 0.164 Å RMS. That number measures restraint error.
+Use the coordinates for the distance between two specific atoms.
+
+The table gives the unweighted root mean square deviation from each
+pair’s distance and angle targets, with the number of contributing terms
+in parentheses. A dash means the family is unmeasured. The JSON form
+adds `final_pairs` to the ordinary inspection result. It includes the
+per-pair and combined values, planarity, parallelity, coverage counts
+and model hashes. Omitting the option preserves the existing JSON.
+
+The reader verifies the saved final state against the completed Phenix
+writer and the current prepared model, then joins each pair ID to its
+declared sites and image. A missing or changed capture cannot be replaced
+by a nearby GEO. For a refused child, omit the option to read the
+recorded reason. Covalent geometry remains `UNASSESSED` in this view.
+This result leaves the model under review. It provides no evidence for
+undeclared interfaces, density support or approval of the whole model.
+
 ## Evidence and limits
 
 The installed command received the corrected 899 study return with its original

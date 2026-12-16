@@ -142,7 +142,10 @@ for refinement creates a separate schema-1 numbered attempt. A fresh local
 admission must reproduce the selected force policy before the existing
 counted owner runs one bounded fixed-weight XYZ cycle. The cold reader binds
 the native-written PDB and measured MTZ columns to the completed execution.
-Both records belong to the external REVIEW source outside the ordinary registry.
+[Optional pair inspection](prepared-source-review.md#inspect-the-written-pairs)
+reuses the final native capture and the image recipe bound to the prepared
+coordinates. It reports only the declared pairs. Both records belong to the
+external REVIEW source outside the ordinary registry.
 
 The additive paired-template preparation command uses existing `TaperedMotion`,
 coordinate/image and run-context owners. A pure explicit-window constructor is

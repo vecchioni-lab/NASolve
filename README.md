@@ -312,6 +312,8 @@ admitted preflight for one fixed-weight XYZ refinement with a written REVIEW
 child. Reopen either numbered result after relocation. Open the source in Coot
 from `inputs/model.pdb`. For a written child, resolve the reported
 `child.model.relative_path` inside its numbered `refinement_NNN/` directory.
+[Inspect the declared pairs and their crystal images](docs/prepared-source-review.md#inspect-the-written-pairs)
+with `nasolve-prepared-review inspect PREPARED --refinement 1 --pair-geometry`.
 The checkpoint commands below apply to ordinary PostMR and AutoRefine runs.
 
 ### Compare a refinement with its parent offline
