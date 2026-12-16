@@ -67,6 +67,19 @@
     ]
   },
   "routes": {
+    "dohu": {
+      "title": "DOHU from the published inputs to a density check",
+      "decision": "Start in a fresh copy of the four DOHU inputs and matching catalogue as shown in docs/dohu-walkthrough.md. This known example uses all measured amplitudes in Phaser, including Free. Stop at each result. Replace RUN with the printed run path and ID with the same usable refinement throughout. A dictionary REVIEW or final links marked OBSERVED can still be inspected. Use Coot for lattice neighbours.",
+      "examples": [
+        "dohu_search",
+        "model_preparation",
+        "refinement",
+        "checkpoint_list",
+        "refined_checkpoint_links",
+        "checkpoint_density",
+        "checkpoint_inspection"
+      ]
+    },
     "drawing": {
       "title": "A drawing and strands",
       "decision": "Start with a NAPrep pair drawing and the intended linear strands. Use the campaign for several crystals or layout and parts for one drawing. Confirm the 5′ chemistry before building. Each case needs its own working data.",
@@ -228,7 +241,7 @@
       "argv": ["nasolve", "campaign", "premr", "CAMPAIGN", "--dataset", "CASE", "--review-ranks"],
       "reopen_label": "Alternatively, search only the separate one-arm packet",
       "reopen_argv": ["nasolve", "premr", "run", "repeat-trial", "--timeout", "600"],
-      "result": "Choose one after review. The campaign resumes the named full-target case with its declared fallback policy. The alternative starts a numbered search of the repeat. Inspect its written ranks with nasolve guide --route repeat. Check prior runs before either command.",
+      "result": "Choose one after review. The campaign resumes the named full-target case with its declared fallback policy. The alternative starts a numbered search of the repeat. For the repeat, leave this route and inspect its written ranks with nasolve guide --route repeat. The later whole-rank handoff applies only to the full target. Check prior runs before either command.",
       "guide": "docs/pre-mr-models.md#prepare-one-repeat-from-a-saved-search"
     },
     "drawn_strand_assessment": {
@@ -654,6 +667,13 @@
       "result": "Rechecks the complete target, coordinates, work reflections, Phaser parameters and preparation records after relocation. For a search prepared from flagged data, add --observed-mtz ORIGINAL.mtz to repeat the original work/free selection.",
       "guide": "docs/pre-mr-models.md#make-a-search-packet"
     },
+    "dohu_search": {
+      "title": "Place the W search model for DOHU",
+      "mode": "molecular_replacement",
+      "argv": ["nasolve", "automr", "examples/DOHU", "--frames-dir", "MR_frames", "--execute"],
+      "result": "This starts Phaser. The included nasolve.txt requests D:OHU. Check the W catalogue fallback C_G.pdb and MR_SUCCESS before PostMR. Confirm 1AP at A:12 and OHU at B:4 before refinement. This case skips AutoSol.",
+      "guide": "docs/dohu-walkthrough.md#prepare-a-fresh-copy"
+    },
     "molecular_replacement": {
       "mode": "standard",
       "argv": ["nasolve", "automr", "DATASET", "--execute"],
@@ -726,9 +746,9 @@
       "title": "Check a registered refinement checkpoint",
       "mode": "inspection",
       "availability": "Willow development branch",
-      "argv": ["nasolve", "cif-doctor", "assess", "--run", "AUTO_RUN", "--checkpoint", "CHILD", "--refined-links", "--json"],
+      "argv": ["nasolve", "cif-doctor", "assess", "--run", "RUN", "--checkpoint", "ID", "--refined-links", "--json"],
       "guide": "docs/register-doctor.md#check-what-refinement-actually-bonded",
-      "result": "For a checked registry checkpoint, read preflight_links, refined_links, dictionary_status and status together. UNASSESSED can mean the final rows are visible but the matching preparation is missing. Use verify-bonds separately for a DNA rank and final bond table."
+      "result": "Read preflight_links, refined_links, dictionary_status and status together. UNASSESSED can mean the final rows are visible but the matching preparation is missing. Plain DOHU gave a null preflight, OBSERVED final links and dictionary REVIEW (exit 2). Run the inspection separately. Use verify-bonds for a DNA rank and final bond table."
     },
     "native_link_restraints": {
       "mode": "inspection",
@@ -791,6 +811,13 @@
       "argv": ["nasolve", "refine-doctor", "RUN"],
       "result": "Checks the existing Free-R set and compares eligible refinement trials from the reviewed parent. The operator can inspect and explicitly select a candidate.",
       "guide": "README.md#run-automr-through-autorefine"
+    },
+    "checkpoint_density": {
+      "title": "Compare a refinement with its parent on one map",
+      "mode": "inspection",
+      "argv": ["nasolve", "show", "RUN", "--checkpoint", "ID", "--site", "A:12", "B:4", "--density-html", "pair.html"],
+      "result": "Choose written sites and a fresh private file outside the run. The HTML keeps the child's unfilled and difference maps fixed while you switch models. Lowest atom Δρ compares samples at the selected refined atoms. Requires NASolve[topology] and phenix.python. No checkpoint changes.",
+      "guide": "docs/dohu-walkthrough.md#compare-the-same-sites"
     },
     "checkpoint_inspection": {
       "title": "Open the checkpoint in Coot",

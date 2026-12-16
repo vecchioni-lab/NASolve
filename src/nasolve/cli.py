@@ -590,7 +590,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="checkpoint ID/bookmark when an explicit run path is supplied",
     )
     show = subparsers.add_parser(
-        "show", help="open a completed run stage in an isolated graphical Coot session"
+        "show", help="open a run stage in Coot or save a refinement density comparison"
     )
     show.add_argument(
         "target", nargs="?",
@@ -614,6 +614,11 @@ def build_parser() -> argparse.ArgumentParser:
              "uses the original MR map and does not select a refinement checkpoint",
     )
     show.add_argument("--coot", help="one-run Coot executable override")
+    show.add_argument("--density-html", type=Path, metavar="NEW.html",
+                      help="save a local refinement and parent comparison on the fixed child map "
+                           "without launching Coot (requires --checkpoint and --site)")
+    show.add_argument("--site", action="extend", nargs="+", metavar="CHAIN:NUMBER",
+                      help="sites in the written asymmetric unit for --density-html, e.g. A:12 B:4")
     return parser
 
 
@@ -1775,7 +1780,31 @@ def _checkpoints(args: argparse.Namespace) -> int:
     return 2
 
 
+def _show_automation(run: Path) -> dict | None:
+    # Review warnings travel with the run even outside campaign status.
+    try:
+        automation = json.loads((run / "report.json").read_text()).get("campaign_automation")
+    except (OSError, ValueError, AttributeError):
+        automation = None
+    if isinstance(automation, dict):
+        return automation
+    return None
+
+
+def _print_show_warnings(automation: dict | None) -> None:
+    if automation is not None:
+        print("PROVISIONAL FULL-AUTO. Inspect the maps, model and decision history before accepting.")
+        for warning in automation.get("warnings", []):
+            print(f"WARNING: {warning}")
+
+
 def _show(args: argparse.Namespace) -> int:
+    offline = args.density_html is not None or args.site is not None
+    if offline and (not args.density_html or not args.site or not args.checkpoint or
+                    args.stage or args.coot or args.preparation_attempt is not None):
+        print("Use show RUN --checkpoint ID --site A:12 B:4 --density-html NEW.html "
+              "without --stage, --coot or --preparation-attempt.", file=sys.stderr)
+        return 2
     try:
         config = load_config()
         if args.target is None:
@@ -1794,6 +1823,23 @@ def _show(args: argparse.Namespace) -> int:
                     None, config, current_directory_fallback=False
                 )
             run = resolve_run(args.target, dataset)
+        if offline:
+            try:
+                from .checkpoint_density import save_comparison
+                phenix = discover_phenix(config, explicit=args.phenix_root)
+                automation = _show_automation(run)
+                save_comparison(run, args.checkpoint, args.site, args.density_html, phenix,
+                                provisional=automation is not None)
+            except ImportError as exc:
+                print(f"Density view needs NASolve[topology] and Phenix. {exc}", file=sys.stderr)
+                return 2
+            except (OSError, ValueError, RuntimeError) as exc:
+                print(f"Density view error: {exc}", file=sys.stderr)
+                return 2
+            print(f"Saved {args.density_html} with the refinement map held fixed. "
+                  "No checkpoint was selected or changed.")
+            _print_show_warnings(automation)
+            return 0
         coot = discover_coot(config, explicit=args.coot)
         remember_coot(config, coot)
         save_config(config)
@@ -1805,18 +1851,11 @@ def _show(args: argparse.Namespace) -> int:
             preparation_attempt=getattr(args, "preparation_attempt", None),
         )
     except (ConfigError, CootDiscoveryError, CootViewError) as exc:
-        print(f"Coot view error: {exc}", file=sys.stderr)
+        mode = "Density" if offline else "Coot"
+        print(f"{mode} view error: {exc}", file=sys.stderr)
         return 2
     print(f"Opened {result.stage} in run: {result.run_directory}")
-    # Review warnings travel with the run even outside campaign status.
-    try:
-        automation = json.loads((result.run_directory / "report.json").read_text()).get("campaign_automation")
-    except (OSError, ValueError, AttributeError):
-        automation = None
-    if isinstance(automation, dict):
-        print("PROVISIONAL FULL-AUTO: inspect the maps/model and decision history; this is not user approval.")
-        for warning in automation.get("warnings", []):
-            print("WARNING: " + str(warning))
+    _print_show_warnings(_show_automation(result.run_directory))
     print(f"Model source: {result.source}")
     print(f"Model: {result.model_path}")
     print(f"Map source: {result.map_source}")

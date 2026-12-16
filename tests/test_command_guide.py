@@ -143,3 +143,28 @@ def test_guide_distinguishes_policy_changes_and_html_from_reopening(capsys, tmp_
         assert action in screen.split(flag)[0].splitlines()[-2]
         assert action in page.split(flag)[0].rsplit("<small>", 1)[1]
     assert "Reopen\n  nasolve campaign premr CAMPAIGN --max-new-searches 0 --review-ranks" in screen
+
+
+def test_dohu_keeps_one_run_and_child_through_both_inspections(tmp_path, monkeypatch, capsys):
+    from nasolve.cli import main
+    from nasolve.command_guide import _catalogue
+
+    monkeypatch.chdir(tmp_path)
+    assert main(["guide", "--route", "dohu"]) == 0
+    text = capsys.readouterr().out
+    assert "Free" in text and "OBSERVED" in text and "REVIEW" in text
+    assert not list(tmp_path.iterdir())
+    guide = _catalogue()
+    keys = guide["routes"]["dohu"]["examples"]
+    commands = [guide["workflows"][key]["argv"] for key in keys]
+    assert commands == [
+        ["nasolve", "automr", "examples/DOHU", "--frames-dir", "MR_frames", "--execute"],
+        ["nasolve", "postmr", "RUN"],
+        ["nasolve", "autorefine", "RUN"],
+        ["nasolve", "checkpoints", "list", "RUN"],
+        ["nasolve", "cif-doctor", "assess", "--run", "RUN", "--checkpoint", "ID", "--refined-links", "--json"],
+        ["nasolve", "show", "RUN", "--checkpoint", "ID", "--site", "A:12", "B:4", "--density-html", "pair.html"],
+        ["nasolve", "show", "RUN", "--checkpoint", "ID"],
+    ]
+    for argv in commands:
+        assert shlex.join(argv) in text

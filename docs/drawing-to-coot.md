@@ -38,6 +38,18 @@ Export the pair register with NAPrep. Supply the linear oligos for each crystal,
 
 The observation file supplies the search setting. For the paired 899 test, the laboratory supplied a reviewed P6₅ selection from processing files with P6 headers, preserving signed indices, measurements and original flags on the retained rows. Changing the setting or its allowed reflections is an upstream experimental choice. [Working-reflection selection](pre-mr-models.md#search-only-the-declared-space-group)
 
+If one molecular third may fill the ASU, add `--max-new-searches 0`
+**before the first campaign search**. Read `design_repeat` in
+`prepared/batch.json` for the three centre occurrences. Confirm crystal
+contents independently. A compatible case prints a
+[`prepare-repeat` command](pre-mr-models.md#prepare-one-repeat-from-a-saved-search)
+that carries the checked work and flags into a separate unplaced folder.
+Resuming the campaign keeps the full target.
+
+The following example starts full-target searches. For preparation
+only, add `--max-new-searches 0` to the campaign command. Coot still
+builds the arms.
+
 ```sh
 naprep pairs PROJECT DESIGN DRAWING.pptx --triangle --out pairs.json
 nasolve campaign premr collection.json --out campaign-001 \
@@ -51,14 +63,6 @@ nasolve campaign premr campaign-001 --max-new-searches 0 --review-ranks
 ```
 
 This reopens the saved results. For a manifest run, read `campaign-001/placements/progress.json` and the printed rank-review paths relative to `placements/`. Each rank identifies its native packet, model, maps, crossovers and next decision. A geometry hold, unverified process or incomplete model has its own reason. A timeout requires an explicit retry. The ordinary dataset commands `nasolve campaign plan` and `run` still expect an initial search model.
-
-If one molecular third may fill the ASU, add `--max-new-searches 0`
-**before the first campaign search**. Read `design_repeat` in
-`prepared/batch.json` for the three centre occurrences. Confirm crystal
-contents independently. A compatible case prints a
-[`prepare-repeat` command](pre-mr-models.md#prepare-one-repeat-from-a-saved-search)
-that carries the checked work and flags into a separate unplaced folder.
-Resuming the campaign keeps the full target.
 
 ### Start from a transcribed design
 

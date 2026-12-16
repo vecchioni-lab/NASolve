@@ -2183,8 +2183,8 @@ The first packaged presentation slice is `density_inspection_html(scene,
 `nasolve.density_inspection`; `write_density_inspection` writes a new file
 exclusively after validation. It reuses W143’s offline WebGL presentation and
 the package resource `data/density-inspection.html`. No network or native
-process is used. This is an installed two-state renderer, not yet a stage/CLI
-adapter or a proof of the supplied scene’s scientific provenance.
+process is used by the renderer itself. The checkpoint command below
+checks sources and calls Phenix before supplying this two-state scene.
 
 The existing `local-backbone-density-display` schema-1 scene uses `native` and
 `full` as two legacy storage slots; they do not imply refinement policies or
@@ -2224,7 +2224,43 @@ does not authenticate them, resolve references, infer chemical connectivity or
 label a model/map pair scientifically matched just because their UI slots agree.
 W146 snapshots, W147 coefficient descriptions, producer/frame assessment and the
 existing native mesh owner must be joined separately before general cross-stage
-operation. Old graph/cut viewers, W143 pages and current commands remain unchanged.
+operation. Existing saved pages remain self-contained.
+
+## Density from a refinement checkpoint
+
+The [DOHU walkthrough](dohu-walkthrough.md) joins this display to
+`show RUN --checkpoint ID --site ... --density-html NEW.html`. It returns
+before the graphical Coot path. A usable registered refinement, including
+a usable review child, must have its own map and an immediate parent.
+`checkpoint_density` resolves the registry twice, checks the
+`inspect_model_map` origin and verifies the two coordinates, coefficient
+MTZ and final GEO against the recorded run-relative hashes. A fresh file
+outside the numbered run receives the page. No changes to the model,
+checkpoint selection, run schema or viewer preferences are required.
+Full-auto campaign results keep their provisional warning on the page
+and their individual warnings in the terminal.
+
+Selected ASU sites must have the same PDB identities and elements.
+Compare the written coordinates directly in compatible cells with the
+same space-group operators. Common origin is a stated assumption.
+Only printed identity covalent bonds in the child's geometry table
+supply sticks in either state. The default Coot view continues to
+handle symmetry neighbours.
+
+Gemmi checks the unfilled and difference columns, finite pairs, cell,
+symmetry and signed membership. A bounded `phenix.python` process reads
+a checked copy through `map_coefficients`. It verifies the same signed
+indices and cell and supplies both operator lists for comparison.
+CCTBX supplies the sigma-scaled maps at a resolution factor of 0.25.
+Trilinear samples at the child atoms are distinct from contours on the
+0.5 Å Cartesian grid. The page retains the input hashes, index digest,
+native map headers, two XYZ arrays and 31 display layers. Map-off gives
+an empty layer set. Atom samples appear only for the child with its map.
+The output can contain Free information and unpublished coordinates.
+
+This path reads existing coefficients. It neither reconstructs Fmodel
+nor authenticates an external map producer. Broader image assignment
+and comparisons between independently phased stages remain open.
 
 ## Stage-aware Coot views
 

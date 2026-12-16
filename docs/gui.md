@@ -182,7 +182,9 @@ that suits the scientific question. Preserve the quiet Slate-first design,
 true-scale model motion, real contours, map-target/contrast controls and optional
 residual distance fade.
 
-This is an approved integration direction, not a claim of deployed GUI support.
+The [installed offline page](dohu-walkthrough.md#compare-the-same-sites)
+already compares a refinement with its parent on a fixed map.
+The shared workspace across all stages remains planned.
 Resolve all models/maps through the existing owners and expose source/inherited
 map meaning. Display changes are reversible preferences; scientific selection
 and review decisions remain explicit backend operations. The

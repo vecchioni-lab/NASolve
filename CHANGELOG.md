@@ -8,6 +8,14 @@ repository history.
 
 ## [Unreleased]
 
+- [Follow the published DOHU example](docs/dohu-walkthrough.md) with
+  `nasolve guide --route dohu`. For a usable refinement, add
+  `--checkpoint ID --site A:12 B:4 --density-html pair.html` to
+  `nasolve show RUN` to compare selected atoms with the parent on the
+  child's saved maps. The private offline page can select the lowest
+  signed sample at a refined atom. Creation needs the topology extra
+  and Phenix. Existing Coot commands and run formats are unchanged.
+
 - [Prepare one repeat from a verified three-arm search](docs/pre-mr-models.md#prepare-one-repeat-from-a-saved-search)
   with `nasolve premr prepare-repeat`. The new unplaced packet keeps
   the ordered target, original work selection and working MTZ. Check the

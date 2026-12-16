@@ -8,6 +8,7 @@ history. You can open any named checkpoint in Coot.
 | What do you want to do? | Start here |
 | --- | --- |
 | Install NASolve and check Phenix, Coot and NARestraints | [Install](#install) · [Check the runtime](#check-the-runtime) |
+| Work through the published DOHU control and inspect a modified pair in 3D | [DOHU from diffraction to a density check](docs/dohu-walkthrough.md) · `nasolve guide --route dohu` |
 | Solve one dataset, inspect a model or return to an earlier refinement | [Run AutoMR through AutoRefine](#run-automr-through-autorefine) · [Inspect a checkpoint](#inspect-the-prepared-model-in-coot) |
 | Start from a NAPrep drawing, ordered strands and processed crystal data | [From a drawing to a model in Coot](docs/drawing-to-coot.md) |
 | Check arm lengths, junction positions, centre openings and measured bends before borrowing a structure | [Compare a donor and recipient](docs/pre-mr-models.md#compare-a-donor-and-recipient) |
@@ -312,6 +313,22 @@ child. Reopen either numbered result after relocation. Open the source in Coot
 from `inputs/model.pdb`. For a written child, resolve the reported
 `child.model.relative_path` inside its numbered `refinement_NNN/` directory.
 The checkpoint commands below apply to ordinary PostMR and AutoRefine runs.
+
+### Compare a refinement with its parent offline
+
+Take the run directory from AutoMR and the child ID from
+`nasolve checkpoints list "$RUN"`. For the DOHU example use
+
+```sh
+nasolve show "$RUN" --checkpoint refine-001 --site A:12 B:4 --density-html pair.html
+```
+
+Choose a new private file outside the run. Switch models without moving
+the camera or recalculating the map. **Lowest atom Δρ** follows the
+smallest signed sample at a displayed refined atom, even if the red
+contour is empty. The page needs `phenix.python` to generate and WebGL
+to view. It leaves the checkpoint selection unchanged.
+[See the example, required files and limits](docs/dohu-walkthrough.md#compare-the-same-sites).
 
 ### Inspect the prepared model in Coot
 
@@ -1464,8 +1481,10 @@ NASolve's user-reviewed W143 prototype is the visual direction for a shared
 refinement, Doctor and campaign review as integration proceeds. It supports
 interactive inspection without launching Coot: rotate the model, compare actual
 coordinates in a fixed frame, inspect density and tune contours/contrast with
-minimal controls. Hazel's residue/metal views remain complementary. The current
-prototype is local; general stage/checkpoint integration is planned. See the
+minimal controls. Hazel's residue/metal views remain complementary. The
+[installed checkpoint view](docs/dohu-walkthrough.md#compare-the-same-sites)
+covers a refinement and its parent on the child's maps. General integration
+across stages remains planned. See the
 [shared inspector contract](docs/architecture.md#shared-in-app-modeldensity-inspector)
 and [GUI placement](docs/gui.md#shared-dynamic-modeldensity-inspector).
 

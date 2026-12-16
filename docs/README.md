@@ -6,6 +6,12 @@ command contracts. The [short handoff](development-handoff.md) records ownership
 evidence and the next bounded task. The [TopoStitch descriptor](topostitch.md)
 explains the full path; the [audited roadmap](topostitch-roadmap.md) owns open gates.
 
+[DOHU from diffraction to a density check](dohu-walkthrough.md) follows
+a modified pair from the published W example into one refinement.
+Use `nasolve guide --route dohu` for the commands and
+[compare the two models on one map](dohu-walkthrough.md#compare-the-same-sites)
+before inspecting the symmetry mates.
+
 [From a NAPrep drawing to a model in Coot](drawing-to-coot.md) follows the
 installed commands from original working data through placement, crystal
 contacts, physical strand assignment and a qualified PostMR refinement.
@@ -302,7 +308,7 @@ remaining Cedar chemistry.
 - [History index](history/README.md) preserves earlier failures, handoffs
   and provenance, including verified Git originals and local snapshots from October, and the full November 25 handoff and queue. Read these only for forensic questions.
 - [October 1 compatibility redirect](development-handoff-2026-10-01-addendum.md),
-  [old DOHU validation](validation-dohu.md),
+  [old DOHU validation](history/validation-dohu.md),
   [old 1AP integration](1ap-phosphate-integration.md) and
   [old Refine Doctor triage](refine-doctor-triage.md) are archived pointers,
   not duplicate sources of live status.
