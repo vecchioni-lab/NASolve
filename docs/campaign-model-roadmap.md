@@ -775,6 +775,25 @@ gathering their crystal copies, rethreading the physical strands and repairing
 the crossovers. A drawing-built connected model is an additional control.
 A local cut change can restore a bond without moving the sticky ends.
 
+**Drawing-supported pairing.** The [χ reader](sticky-end-chi.md#which-drawn-pairs-are-worth-trying)
+can flag a trial for a declared pair through 5.5 Å, or farther beside
+a measured neighbour in the same image. Next connect the actual Birch
+or TopoStitch drawing and ordered physical sites to the repair. Check the
+installed NARestraints run guesser for context and use its canonical pair
+recipes. Distinguish its base-centre search from individual donor–acceptor
+distances. Inspect χ, competing faces and stacking on both rails. Carry
+a strongly supported but poorly placed base into a separate bounded Cedar
+and Phenix repair even if one distance is very long. Retain a control.
+
+Release the temporary inter-image terms and compare the two results with
+the same refinement settings, working reflections and original Free flags.
+Keep signed density and geometry before and after. Persistent negative
+difference density after repair, damaged neighbours or a rise from a
+previously good Rwork through 0.30 should keep the trial out of automatic
+use. Report the change, common observations and scale warnings. A small
+crossing warrants inspection. Preserve the trial for diagnosis. Never
+choose the repair on Rfree or confuse this window with a backbone gap.
+
 **When the repair crosses an ASU boundary.** Try the existing explicit
 [P1 construction](pre-mr-models.md#which-strain-would-a-fixed-model-retain)
 in the actual cell. Keep the true opening and label every site by its

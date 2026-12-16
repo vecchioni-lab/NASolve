@@ -1643,7 +1643,11 @@ For a declared pair of ends use `nasolve-topostitch-inspect` to measure
 crystal contacts and `nasolve-topostitch-prepare` to [build an explicit
 alternative](docs/topostitch-paired-inputs.md). Check the [base edge,
 glycosidic torsion and sugar density](docs/sticky-end-chi.md) on the
-same mate with `nasolve-topostitch-chi`. The [bounded fit and
+same mate with `nasolve-topostitch-chi`. For [known drawing partners](docs/sticky-end-chi.md#which-drawn-pairs-are-worth-trying),
+`--edge` (also `--drawn-edge`) flags possible trials through 5.5 Å and
+longer pairs with a sound neighbour. You supply the pairing and crystal
+image. The advice leaves coordinate-preview criteria in place.
+The [bounded fit and
 preview](docs/topostitch-preview.md) tools propose terminal motion.
 Keep explicit cuts and whole-assembly exports for review. The opt-in
 `native-phosphate` route checks a local candidate with Cedar.

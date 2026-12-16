@@ -85,6 +85,46 @@ def _alerts(g):
     return flags
 
 
+_DRAWN_MAX_A = 5.5
+
+
+def _drawn_advice(edge):
+    """Describe trial scope from the input only. Never change a turn, hold or preview."""
+    pairs = edge["pairs"]
+    if edge["polarity"] != "antiparallel":
+        return [None] * len(pairs)
+
+    # A declared track follows contiguous sites in paired order under one operator.
+    # No support from a suggested repair, a different image or the end of a list.
+    anchors = {}
+    for i, row in enumerate(pairs):
+        site = row["before"]
+        sides = (site["left"], site["right"])
+        alerts = set(row["input_alerts"]) - {"maps_absent"}
+        opposed = any(atom["difference"] <= -3 for region in site.get("density", {}).values()
+                      for atom in region["atoms"].values())
+        if (site["wc_A"] and not alerts and not opposed
+                and all(s["chi_class"] == "anti" and not s["near_boundary"] for s in sides)):
+            anchors[i] = " / ".join(s["site"] for s in sides)
+
+    advice = []
+    for i, row in enumerate(pairs):
+        contacts = row["before"]["wc_A"]
+        if not contacts:
+            advice.append(None)
+            continue
+        longest = max(contacts.values())
+        support = [anchors[j] for j in (i - 1, i + 1) if j in anchors]
+        if longest <= _DRAWN_MAX_A:
+            message = f"within {_DRAWN_MAX_A} Å by distance"
+        elif support:
+            message = "consider a longer trial beside " + ", ".join(support)
+        else:
+            message = "check the wider register and mate before local repair"
+        advice.append(f"Longest contact {longest:.3f} Å · {message}")
+    return advice
+
+
 def _evaluate(st, keys, op, polarity, probes, maps, output, gemmi):
     sides = dict(zip(("left", "right"), keys))
 
@@ -200,8 +240,9 @@ def main(argv=None):
     parser = argparse.ArgumentParser(prog="nasolve-topostitch-chi", description=__doc__)
     parser.add_argument("model", type=Path, help="Single PDB or mmCIF asymmetric unit")
     source = parser.add_mutually_exclusive_group(required=True)
-    source.add_argument("--edge", nargs=3, action="append", metavar=("LEFT", "RIGHT", "OP"),
-                        help="Paired order and right image, e.g. A:1,2 B:2,1 x,y,z. Repeat per interface.")
+    source.add_argument("--edge", "--drawn-edge", nargs=3, action="append", metavar=("LEFT", "RIGHT", "OP"),
+                        help="Paired order and right image, e.g. A:1,2 B:2,1 x,y,z. Repeat per interface. "
+                             "For intended partners, see trial advice through 5.5 Å or beside a sound neighbour.")
     source.add_argument("--contacts", type=Path, help="Same-model periodic TopoStitch contacts.json")
     parser.add_argument("--mtz", type=Path, help="Matching parent coefficient MTZ, required for coordinate previews")
     parser.add_argument("--main", nargs=2, metavar=("F", "PHI"))
@@ -226,12 +267,18 @@ def main(argv=None):
     except (ImportError, OSError, ValueError, RuntimeError) as exc:
         print(f"Sticky-end review stopped: {exc}", file=sys.stderr)
         return 2
+    if args.edge and any(edge["polarity"] == "antiparallel" for edge in result["edges"]):
+        print(f"If the drawing specifies these partners, use {_DRAWN_MAX_A} Å as a trial window. "
+              "Check χ, flags and density before repair.")
     for edge in result["edges"]:
         print(edge["mate"]["operator_xyz"], edge["polarity"])
-        for row in edge["pairs"]:
+        advice = _drawn_advice(edge) if args.edge else None
+        for i, row in enumerate(edge["pairs"]):
             for site in (row["before"]["left"], row["before"]["right"]):
                 print(f"{site['site']} {site['base']} {site['chi_deg']:+.1f}° {site['chi_class']}", end="  ")
             print(row["status"], *row["holds"])
+            if advice and advice[i]:
+                print("  ", advice[i])
             if row["input_alerts"]:
                 print("   Source flags", ", ".join(row["input_alerts"]))
             if "preview" in row:

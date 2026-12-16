@@ -4,6 +4,21 @@ Updated **16 December 2026**. The [audited roadmap](topostitch-roadmap.md)
 is the decision queue. Linden coordinates the Willow/Pine work. Rowan
 checks the native receiver and Hazel checks written chemistry independently.
 
+**W581 · [Try a strained end pair](sticky-end-chi.md#which-drawn-pairs-are-worth-trying).**
+The 899 campaign placed independent duplexes on working data for 9N and
+8N. Both stop at 113/119 steps. Registration and rebuilding still need
+a separate experiment. In the G2 reconstruction a sound neighbour
+justified trying B2/C1 at 5.536 Å. All five B/C distances were in range
+after four Phenix cycles without the temporary end restraints. Rwork was
+0.5071. Keep for inspection. `--edge` gives advice only.
+
+Willow `0fd570965eb9971a66b854d914393ee50f766058` passed the unfiltered
+suite on rerun (16,501 tests, 342 subtests, 18 skips). The later edge
+change passed 98 focused tests and 165 smoke tests with 8 subtests.
+Repeat the full gate on the integrated candidate. See commands, earlier
+timeouts and the private review at
+`NASolve:branch-artifacts/willow/2026-12-16-w581-899-001/README.md`.
+
 **W580 · [899-9N after a pause](register-doctor.md#review-a-paused-campaign).**
 Keep both placements on hold. Guided and automatic G19 each restored
 drawing G18→19 in a separate G2 trial at 1.607 Å. Both hit the iteration
@@ -119,7 +134,10 @@ W581 tested the ordinary two-dataset campaign and the independent rods,
 recut, transfer and explicit-cell alternatives separately. No accepted
 899 solution. Assemble placed fragments into the ordered strands first.
 Compare all sticky interfaces in their actual crystal images. Preserve
-promising local repairs through matched refinement. Keep the seven-source
+promising local repairs through matched refinement. The [drawn-pair
+check](sticky-end-chi.md#which-drawn-pairs-are-worth-trying) now reports
+the 5.5 Å starting window and adjacent support on `--edge`. Automating construction,
+release and map comparison remains open. Keep the seven-source
 AlphaFold-first fallback and [compact solve record](campaign-model-roadmap.md#a-compact-solve-record-planned)
 as planned work. Scope the next [short forms](campaign-model-roadmap.md#shorter-commands-with-the-same-checks-planned)
 against both operator audits. Reuse the [factor warning](centre-recut-diffraction.md#when-scaling-needs-review)
