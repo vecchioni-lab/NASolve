@@ -279,7 +279,7 @@ before preparing figures, so planned capabilities do not become reported results
 | --- | --- | --- | --- |
 | PUB01 | **A2T7 rotation** | Can three intact orientations after MR and first refinement distinguish the sequence and shape placement? Retain 0°, 120° and 240°, with independent relaxation, matched observations and Free flags, and an explicit outcome for each hypothesis. Do not repeat MR for rotated siblings. | The [a2T7 result for 7U3O](a2t7-centre-register.md) tests reassignment on fixed sites from the known structure. The intact orientation control remains open. Bind an independent search body, first-refined parent, axis and motif correspondence before that experiment. |
 | PUB02 | **ASU recuts combined with bending** | Demonstrate how Pine/TopoStitch chooses a useful representation across the periodic crystal and repairs physical misalignment. Prove the pure recut's coordinate/scattering equivalence separately, then assess bending against density, contacts, geometry and matched refinement. Show the original, proposed and completed states with immutable lineage in Campaign desk. | Development example: the [3T18 workflow and same-target geometry audit](topostitch-periodic.md#w528--recover-named-phosphate-frames-and-audit-the-written-endpoint), with an illustrated MR-to-recovery methods figure, and [W529 installed preparation](topostitch-periodic.md#w529--install-explicit-paired-template-preparation-and-cold-inspection). Retain as exemplary method figures; paired-base packing, ordinary diffraction and final publication qualification remain open under the [TopoStitch/Pine milestones](topostitch-roadmap.md). A representation change alone is not physical improvement. |
-| PUB03 | **Standard test data, including DOHU** | Establish the ordinary end-to-end baseline across the existing test panel, with reproducible inputs, stage/checkpoint outcomes and final crystallographic evidence. | Existing test evidence must be reconciled into a frozen final panel; DOHU is explicitly requested and the other members remain to be selected. |
+| PUB03 | **Standard test data, including DOHU** | Establish the ordinary end-to-end baseline across the existing test panel, with reproducible inputs, stage/checkpoint outcomes and final crystallographic evidence. | The [DOHU walkthrough](dohu-walkthrough.md) reaches a current refinement and local inspection. Reconcile it with prior tests and select the remaining panel before freezing comparisons. |
 | PUB04 | **Metal data** | Demonstrate metal-aware chemistry/coordination and the supporting crystallographic evidence alongside the ordinary workflow. Keep component geometry, metal-site/occupancy hypotheses and evidence for the actual metal distinct. | Hazel supplied the seven-case shortlist below on 2026-11-16. These are known-positive examples with separate readiness gates; no current case is claimed as a publication-ready blind automated solve. |
 | PUB05 | **Maximally fragmented ASU refinement** | Compare a readable ASU, predeclared 2-or-3-nucleotide blocks and one whole nucleotide per distinct symmetry/lattice image. Prove the same periodic structure before matched refinement; compare common-frame geometry, maps and R statistics. Distinguish preserved computational-frame operation from direct all-seam native refinement. | Planned, not run; requested 2026-11-25. B11 follows scoped P03 mixed-image output, P04 complete chemistry and P05 restart gates, with P06 comparative audit. Later [Hg-image and LNA extensions](topostitch.md#chemistry-extensions-hg-and-lna-planned) test Alder/Cedar chemistry. Metal recovery is deferred until Alder supports a nonzero-f″ case and qualified B/occupancy/f″ recovery/identifiability; query Hazel then. Fixed-zero-f″ FT_Hg is not selected; LNA readiness pending. [Protocol and figure plan](topostitch.md#maximally-fragmented-asu-refinement-stress-test-planned); no invented nicks, independent fragment TLS groups or displacement-recovery claim. |
 
@@ -291,9 +291,9 @@ explanations, pasteable commands, annotated outputs and linked 3D/density views.
 The [P1 register exercise](p1-register-walkthrough.md) starts with two
 public coordinate models and deposited coefficients. It covers the
 installed strand, map and interface readers, a new seed, relocation and
-a refusal. Keep the separate end-to-end walkthrough open. It needs one
-manageable experimental dataset with an independently supplied search
-model and a supported path through refinement.
+a refusal. The [DOHU walkthrough](dohu-walkthrough.md)
+now covers the ordinary path from raw example inputs through the
+first saved refinement and its inspection.
 
 **W575 · what the installed guide now covers.** Start with
 [`nasolve guide`](README.md#find-a-command-offline). The repeat route
@@ -311,14 +311,14 @@ assignments matched. Changing one working bin failed the optional source
 check. Retain the explicit 899 negative and the older unmeasured record
 as distinct controls. Neither 3T18 preparation ran a search.
 
-**Next walkthrough.** Linden will check the published DOHU inputs with
-the independent W catalogue model. Rowan will check the data and
-checkpoint record. Hazel will check the written chemistry. The 1AP
-dictionary and terminal intent changed after the original Coot review.
-Use the current installed commands and retain any refusal. The earlier
-results are known. Keep the 3T18 chemistry decision separate.
+**W577 · [one named refinement on its own map](dohu-walkthrough.md#compare-the-same-sites).**
+`nasolve guide --route dohu` follows the four released inputs. The W
+catalogue supplied C:G. The current installation built 1AP and OHU.
+The known result supports the measurement and review path. The maps
+include the original test observations. The sugar still needs inspection.
+Keep this case separate from the threefold chemistry hold.
 
-**Candidate examples include 3T16 and 7R96.** Review existing evidence before choosing.
+**Later candidate examples include 3T16 and 7R96.** Review existing evidence before choosing.
 The registered 3T16 measured-donor experiment currently ends at partial placement;
 its full preparation/refinement comparison remains open. The 7R96 data and
 reference are already inventoried, but W418/419's reference-guided bend and
@@ -352,7 +352,7 @@ claimed portable artifacts after relocation with their original location
 unavailable. Keep the editable report/graphics beside the commands and show a
 clear supported path through the installed components, with optional advanced
 chapters separated. The [standing CLI gate](collaboration.md#cli-usability-before-merging-to-main)
-applies. The first case, results and publication scope are still to be selected.
+applies. The first case is DOHU. The final clean-room replay, wider panel and publication scope remain open.
 
 **Maintenance gate, clarified 12 December 2026:** once released, these walkthroughs
 must stay in step with the README, GitHub landing-page links and documentation.

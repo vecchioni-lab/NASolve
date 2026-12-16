@@ -4,21 +4,19 @@ Updated **16 December 2026**. The [audited roadmap](topostitch-roadmap.md)
 is the decision queue. Linden coordinates the Willow/Pine work. Rowan
 checks the native receiver and Hazel checks written chemistry independently.
 
-**W576 · [prepare one repeat](pre-mr-models.md#prepare-one-repeat-from-a-saved-search).**
-The installed command reproduced the manual 3T18 repeat from a moved
-campaign. Both alternatives remain unplaced. The regular campaign
-keeps three duplexes. Check the ASU before choosing the separate arm.
-See the [next public example](campaign-model-roadmap.md#report-style-cli-walkthroughs-queued)
-and the private 3T18 figure at
-`NASolve:branch-artifacts/willow/2026-12-16-repeat-campaign-001/report/index.html`.
+**W577 · [DOHU from diffraction to density](dohu-walkthrough.md).**
+`nasolve guide --route dohu` leads from the public W inputs to one
+named refinement. Rfree reached 0.2068 while the B4 sugar angle fell
+to 84.54°. Phaser and the maps used the 76 measured Free rows. Keep
+the chemistry under review. [Compare the pair on the saved child map](dohu-walkthrough.md#compare-the-same-sites).
+Private report at `NASolve:branch-artifacts/willow/2026-12-16-dohu-walkthrough-001/report/index.html`.
 
-**W575 · [start from the file in hand](README.md#find-a-command-offline).**
-Run `nasolve guide` from the reviewed build. The version alone cannot
-identify it. Use `--route repeat` for a placed arm, `--route register`
-for a disputed order and `--route bonds` for a final model or checkpoint.
-The [drawing guide](drawing-to-coot.md) follows the current commands.
-Private examples and the eight 3D views are in
-`NASolve:branch-artifacts/willow/2026-12-16-operator-001/report/index.html`.
+**W575–576 · [installed commands](README.md#find-a-command-offline).**
+The [drawing guide](drawing-to-coot.md) and [separate repeat](pre-mr-models.md#prepare-one-repeat-from-a-saved-search)
+cover a moved campaign and both ASU choices. The 62-site repeat and
+three-duplex 3T18 preparation are unplaced. Preserve the 899 negative
+and the older unmeasured control. See `2026-12-16-repeat-campaign-001`
+and `2026-12-16-operator-001` alongside the DOHU report.
 
 **W570–574 · [3T18 still stops before AutoRefine](pre-mr-models.md#which-gaps-are-worth-trying).**
 All eight unedited expansions have six open crossings at three junctions.
@@ -51,11 +49,12 @@ intact-body control.
 **Merge preparation.** [W565](pre-mr-models.md#consider-a-reviewed-model-from-another-crystal)
 verified private donor opt-out and resume. [W566](p1-register-walkthrough.md)
 replays public P1 deposits and the unequal-arm refusal. The last full
-suite at `6f7803b2` predates the density companion and W568–576.
+suite at `6f7803b2` predates the density companion and W568–577.
 All 2,545 workflow cases passed at `dfcb6579` across two disjoint
 runs. At `c4c1487a`, 716 affected tests and the 165-test smoke profile
 passed. All 19 installed commands opened their help. At `d0408498`,
-511 affected tests and 165 smoke tests passed. Run full regression
+511 affected tests and 165 smoke tests passed. At `0634bd01`,
+1,058 affected tests and 165 smoke tests passed. Run full regression
 on the final main candidate and repeat the installed walkthrough there.
 
 **Prior controls.** [W560–564](topostitch-roadmap.md) connect
@@ -97,14 +96,11 @@ when the topology supports it. The checked reader reopened all three
 
 ## Next bounded work and automation
 
-1. Linden to finish the [installed walkthrough](campaign-model-roadmap.md#report-style-cli-walkthroughs-queued).
-   W576 supplies the real 62/186 batch. Preserve the 899 negative
-   and the older unmeasured control. For DOHU, use the published
-   inputs and independent W catalogue model. Check the original flags,
-   current chemistry and refinement child. [Read both bond verdicts](register-doctor.md#check-what-refinement-actually-bonded).
-   G19 confirmed 119 links. 332 lacked F32→F33 and 889 still needed
-   provenance review with 119/119. The older registered child showed
-   81 final rows but lacked its preflight, leaving it unassessed.
+1. Linden to connect atom measurements on a pair and its neighbours
+   to [existing geometry evidence](cif-doctor.md). Hazel checks the
+   coordinates, Rowan checks the printed rows. Distinguish a 3D
+   measurement on rounded PDB sites from a Phenix target or a link.
+   Retain the [final installed walkthrough gate](campaign-model-roadmap.md#report-style-cli-walkthroughs-queued).
 2. [B08 fixed-site review](campaign-model-roadmap.md#rotate-the-strand-assignment-on-fixed-sites)
    measures missing slots. Repartition and chemical recovery remain open.
    The [three intact orientations](campaign-model-roadmap.md#three-orientation-asymmetric-triangle-check-w93-planned)

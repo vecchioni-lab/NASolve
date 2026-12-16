@@ -4,7 +4,7 @@
   "updated": "2026-12-16",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
-  "audited_code_commit": "d04084982d119236b77652a3cae611b28acdbc62",
+  "audited_code_commit": "0634bd01b6743bf82ae80a56dd217ccb42f81b1e",
   "runtime_authority": false,
   "finish_lines": {
     "explicit_stitch": "One explicitly chosen canonical connection can be placed, locally qualified, compared against a matched refinement control and inspected as an immutable unselected child (S01, S03-S07). Final altered-arm end-to-end demonstration: pass the frozen geotest panel (B09), including X11_18 in P4_3 and X11_22, after the general geometry/refinement gates.",
@@ -1556,14 +1556,15 @@
         "Unified PR33 is on main with exact full/installed gates and both command-only journeys. The distinct prepared-source REVIEW CLI binds complete supported model/data/forces and cold-reopens the actual119-link/7951-definition/51-addition zero-cycle W533 preflight. W542 plain work-only map has a portable explicit-column Coot loader.",
         "W543 completes the installed prepared-source execution and portable written REVIEW child on corrected 899, retaining 119 links, 7,951 native definitions, 51 additions, original 1,881/88 flags and the repaired first interface. Prior root/preflight remains unchanged; broader policies, ordinary adoption and the full network stay open.",
         "W566 reopened the relocated 7U3O seed from shipped commands. A successful inspection still requires chemical review.",
-        "W567 generated linked local density views for input and returned models. A relocated replay reproduced both viewer packets byte for byte."
+        "W567 generated linked local density views for input and returned models. A relocated replay reproduced both viewer packets byte for byte.",
+        "W577 linked a named refinement and its parent to their original atom labels on the child map. The DOHU walkthrough keeps the default Coot path and a separate scientific review."
       ],
       "acceptance": [
         "Create immutable children with exact model/CIF/PHIL inputs, preserve current selection, and reuse existing Coot/model-tree paths; viewing never selects or approves.",
         "Show actual before/after coordinates, moved/fixed sites, mates, geometry and matched refinement deltas. Test stale evidence, interruption, relocation and explicit keep/reject/use decisions.",
         "For final B09 review, show source, proposed and refined geotest coordinates with the intended periodic mates and per-member pass/review/failure evidence."
       ],
-      "next_action": "Use the qualified installed prepared-source execution and relocated REVIEW child. Keep each attempt rooted in its frozen source, requiring new preparation/admission for child continuation. Ordinary adoption, automatic paired transfer, broader policies and general density-guided repair remain gated.",
+      "next_action": "Connect local measurements on the two displayed states to existing CIF Doctor evidence. Preserve a distinction between coordinate measurements and printed geometry. Use the qualified installed prepared-source execution and relocated REVIEW child. Keep each attempt rooted in its frozen source, requiring new preparation/admission for child continuation. Ordinary adoption, automatic paired transfer, broader policies and general density-guided repair remain gated.",
       "evidence": [
         "E_SOFTWARE",
         "E_VIEW",
@@ -1602,14 +1603,15 @@
         "E_WORK_NORMALIZATION_899",
         "E_PREPARED_SOURCE_WRITTEN_CHILD",
         "E_P1_REGISTER_EXERCISE",
-        "E_A2T7_CENTRE_REGISTER"
+        "E_A2T7_CENTRE_REGISTER",
+        "E_CHECKPOINT_DENSITY"
       ],
       "last_audit": {
-        "date": "2026-12-14",
-        "code_commit": "5d19f1b96ac3d0c81a4fd87acb7936f81c2e5d25",
-        "human_update": 567,
-        "reviewer": "Linden with independent arithmetic and Coot readback",
-        "scope": "generated linked local density views for input and returned models. A relocated replay reproduced both viewer packets byte for byte."
+        "date": "2026-12-16",
+        "code_commit": "0634bd01b6743bf82ae80a56dd217ccb42f81b1e",
+        "human_update": 577,
+        "reviewer": "Linden with Rowan on original flags and Hazel on geometry",
+        "scope": "Reopened a real W refinement on its own map in two local views. The wider repair and symmetry handoff remains open."
       }
     },
     {
@@ -20663,6 +20665,125 @@
           "bytes": 11284
         }
       ]
+    },
+    "E_CHECKPOINT_DENSITY": {
+      "kind": "Follow the DOHU example from a catalogue search to a registered pair on the saved map",
+      "date": "2026-12-16",
+      "human_update": 577,
+      "code_commit": "0634bd01b6743bf82ae80a56dd217ccb42f81b1e",
+      "reference": "docs/dohu-walkthrough.md#compare-the-same-sites",
+      "result": "The four published inputs and W catalogue C:G model reached ordinary placement, Coot 1.3.3, ReadySet and one five-cycle Phenix 2.2.1-6174 refinement on d0408498. The installed viewer reopened the original child after relocation. Both models share one map. Independent interpolation checked the 42-atom pair and 124-atom neighbourhood. Rwork/Rfree improved to 0.1417/0.2068 while the OHU sugar angle fell to 84.54°. All 110 files stayed intact.",
+      "limitation": "Known replay. Phaser and both maps saw all 76 measured Free indices. Doctor returned dictionary REVIEW and 82 final rows OBSERVED without a matching preflight. Direct ASU only, shared origin assumed. No unattended approval, independent blind validation, GUI session or coverage of the full standard panel.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-dohu-walkthrough-001/validation.json",
+          "sha256": "465ea81dc968715e2658afe7816e5aa8db963d919bfdad6bb565c6cd71a72eb0",
+          "bytes": 90486
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-dohu-walkthrough-001/README.md",
+          "sha256": "a37779ade2b6487676f0fd69e9a2e0bccc8237b614bb487a3b9e27004d0f2d73",
+          "bytes": 7017
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-dohu-walkthrough-001/plan.json",
+          "sha256": "d2d63f594b0ae19bc37b890c41385d5ec74d8f3fb5f796cc07910ea5f669c48d",
+          "bytes": 7789
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-dohu-walkthrough-001/relocated.json",
+          "sha256": "624ba43d93cf2bae75d5316086eae4a46f7fbb22eb6cfe3546a7e5dee3d0438c",
+          "bytes": 15499
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-dohu-walkthrough-001/report/index.html",
+          "sha256": "4a2b98a84b54f230a5980844ce6c618769b9877d201c5bf13832dc8fcdb4a5d3",
+          "bytes": 33900
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-dohu-walkthrough-001/report/figure.json",
+          "sha256": "d48810bdb67734f9517c194f14d7bde81b67496f1b98f235d7b1fbc8dcc82ff1",
+          "bytes": 6126
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-dohu-walkthrough-001/measures.json",
+          "sha256": "1ae9102f48e96defb6356027bc0026aeea31561f8336ec3db0b1a30540a7f125",
+          "bytes": 8625
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-dohu-walkthrough-001/report-ui-001/layout.json",
+          "sha256": "5210d192da51d7d450cc29764a958920e110c0a50ef1a77af91ff62f51110a94",
+          "bytes": 3033
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-dohu-walkthrough-001/installed-001-build/build.json",
+          "sha256": "f472d299ff68c43c9d864d0505d633b028ede52f2478fc6ce9dd8dd0c9c638e6",
+          "bytes": 58159
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-dohu-walkthrough-001/acceptance-001/acceptance.json",
+          "sha256": "657cfcba4eee6db15c7e0ed65b16ff2ee7ed2fcb85a90df0671ef459fb039336",
+          "bytes": 18383
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-dohu-walkthrough-001/acceptance-001/independent.json",
+          "sha256": "8fd0ababd670de74deb2015b97c8ff9ab7370c5025b628d850d7b2138abc118a",
+          "bytes": 8960
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-dohu-walkthrough-001/acceptance-001/flanks-independent.json",
+          "sha256": "bad6f3fa93cceca91259702c7e5853be53b4fc16f734340f1392053b69fb89e6",
+          "bytes": 9050
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-dohu-walkthrough-001/affected-001.log",
+          "sha256": "f1335eb3c75a5fb72deb07b31659913645afaf717a5d10ae9eb7aedf7273df7f",
+          "bytes": 2593
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-dohu-walkthrough-001/affected-001-smoke.log",
+          "sha256": "bf9d46fa3960bab90aefadc3d4dfd946a4ee0f2e712e2e9053ce664e38896168",
+          "bytes": 3128
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-16_w577-dohu-inspection-001/README.md",
+          "sha256": "1c0debffa8b8cb6c26d6eed2510293a2f95b54e962c128a6cb0d27b98907a3e9",
+          "bytes": 5824
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-16_w577-dohu-inspection-001/checks.json",
+          "sha256": "2d1529ad25d974a916314cdc03e09490674e60e0f05939759a56828490925e29",
+          "bytes": 135552
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-16-w577-dohu-return-001/README.md",
+          "sha256": "dc7cc3adbd49d4c59ae0bacda0278fb9862bf0ebde909b87790e2a6d46795648",
+          "bytes": 8053
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-16-w577-dohu-return-001/audit.json",
+          "sha256": "a740fa9b680bbb463f478769b432b090f946a70a91155d08130317633fd2ee62",
+          "bytes": 47197
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -21290,8 +21411,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 576,
-    "next": 577,
+    "current": 577,
+    "next": 578,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -24557,6 +24678,12 @@
         "title": "Prepare one threefold repeat from the saved campaign with the original working reflections",
         "state": "RECORDED",
         "code_commit": "d04084982d119236b77652a3cae611b28acdbc62"
+      },
+      {
+        "number": 577,
+        "title": "Follow the DOHU example from a catalogue search to a registered pair on the saved map",
+        "state": "RECORDED",
+        "code_commit": "0634bd01b6743bf82ae80a56dd217ccb42f81b1e"
       }
     ]
   },
