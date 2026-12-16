@@ -117,6 +117,13 @@ def compare_checkpoint_to_recipient(
             f"Donor checkpoint provenance failed validation: {exc}"
         ) from exc
 
+    return _compare_described_to_recipient(donor, donor_run_directory, recipient_run_directory)
+
+
+def _compare_described_to_recipient(
+    donor: Mapping[str, object], donor_run_directory: Path, recipient_run_directory: Path,
+) -> dict[str, object]:
+    """Reuse a verified descriptor across multiple recipients in one read-only pass."""
     donor_source = donor.get("source")
     donor_context = donor.get("run_context")
     donor_semantics = donor.get("semantics")

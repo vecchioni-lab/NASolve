@@ -216,6 +216,57 @@ aggregate-distance result. This does not select a register or establish nick
 causality. Authoritative overhang/interior-pair roles and local-map review remain
 prerequisites; no new MR or refinement run was made.
 
+<a id="rotate-the-strand-assignment-on-fixed-sites-b08-queued"></a>
+### Rotate the strand assignment on fixed sites
+
+The question is whether a different reading of the same placed duplexes
+gives the intended molecule. The 0°, 120° and 240° labels mean three
+cyclic assignments of the drawing to those sites. The parent coordinates
+and displacement tensors stay fixed. This comparison is separate from
+the matched whole-molecule orientations above. An opposite-face pose
+requires a physical placement.
+
+**Available in B08.** [Review all three assignments](fixed-track-register.md#compare-all-three-assignments)
+on one complete set of physical sites. Campaign rank review invokes this
+check on eligible unchanged assignments. The operator may [replay the
+table](fixed-track-register.md#use-a-reviewed-comparison) when writing a
+specific resequenced seed. A held fragment placement keeps its previous
+decision. No automatic choice, movement or refinement follows.
+
+**Qualification so far.** On 899 G19 the two shifted writers retained the
+sugar positions but introduced serious attachment errors. 7U3O retains its
+centre phosphate even when the physical cut changes. In expanded 3T16 and
+3T18 the three strand graphs coincide only after ignoring the centre cut.
+In 9ZYW each nonidentity shift lacks four slots across the unequal 20/21/22
+arms. Report the missing addresses and hold. Allowing genuinely unequal
+rails to exchange material still requires a coupled reconstruction.
+
+Use these criteria to qualify any further rebuilding step.
+
+1. Keep the identity as a control. Enumerate the two cyclic siblings,
+   collapsing exact physical duplicates only after checking the unique
+   nick, terminal chemistry and protected sites. A true threefold and
+   three unequal P1 arms need different treatment.
+2. Repartition both rails together. Account for every physical site once,
+   carry 5′→3′ direction, arm lengths, overhangs, every internal junction,
+   centre nick, sticky partner and reciprocal image together. Require
+   real continuation around a periodic boundary. A missing slot, unmatched
+   mate or ambiguous order needs an explicit explanation.
+3. Preview every new and lost edge on the unchanged parent. Report retained
+   pairs, substitutions, P additions/removals, new gaps, inter-image
+   contacts and movement outside each proposed local window. If the cut
+   cannot be made on the available sites, retain the placement for a
+   separate rebuilding decision. Never stretch a strand to hide a gap.
+4. Resequence an eligible child before phasing and qualify the written
+   graph and chemistry. Use matched work-map comparisons at old and new
+   sites, then equally refined controls with the original Free flags.
+   A change of scatterers can change Rfree. Preserve the parent, rejected
+   alternatives and the option to leave the register unresolved.
+
+The [machine queue](topostitch-roadmap.json) tracks the remaining B08
+work. Retain both unequal-arm and internally repeated controls when
+changing the automatic comparison.
+
 ## NASolve publication demonstrations
 
 **Requested by Simon, 2026-11-16; downstream planning, not completed results.**
@@ -226,9 +277,9 @@ before preparing figures, so planned capabilities do not become reported results
 
 | ID | Demonstration | Scientific question and required comparison | Current planning state |
 | --- | --- | --- | --- |
-| PUB01 | **A2T7 rotation** | Can the post-MR/first-refinement three-orientation comparison distinguish the correct sequence/shape placement? Retain all 0/120/240-degree hypotheses, independent bending/refinement, matched observations/Free-R and explicit favored/indistinguishable/failed results. Follow the orientation protocol above; no re-MR of rotated siblings. | Planned. Bind the exact A2T7 dataset, sequence, model, axis and motif correspondence before execution; do not equate this label with another deposited or MegaAsym example by guesswork. |
+| PUB01 | **A2T7 rotation** | Can three intact orientations after MR and first refinement distinguish the sequence and shape placement? Retain 0°, 120° and 240°, with independent relaxation, matched observations and Free flags, and an explicit outcome for each hypothesis. Do not repeat MR for rotated siblings. | The [a2T7 result for 7U3O](a2t7-centre-register.md) tests reassignment on fixed sites from the known structure. The intact orientation control remains open. Bind an independent search body, first-refined parent, axis and motif correspondence before that experiment. |
 | PUB02 | **ASU recuts combined with bending** | Demonstrate how Pine/TopoStitch chooses a useful representation across the periodic crystal and repairs physical misalignment. Prove the pure recut's coordinate/scattering equivalence separately, then assess bending against density, contacts, geometry and matched refinement. Show the original, proposed and completed states with immutable lineage in Campaign desk. | Development example: the [3T18 workflow and same-target geometry audit](topostitch-periodic.md#w528--recover-named-phosphate-frames-and-audit-the-written-endpoint), with an illustrated MR-to-recovery methods figure, and [W529 installed preparation](topostitch-periodic.md#w529--install-explicit-paired-template-preparation-and-cold-inspection). Retain as exemplary method figures; paired-base packing, ordinary diffraction and final publication qualification remain open under the [TopoStitch/Pine milestones](topostitch-roadmap.md). A representation change alone is not physical improvement. |
-| PUB03 | **Standard test data, including DOHU** | Establish the ordinary end-to-end baseline across the existing test panel, with reproducible inputs, stage/checkpoint outcomes and final crystallographic evidence. | Existing test evidence must be reconciled into a frozen final panel; DOHU is explicitly requested and the other members remain to be selected. |
+| PUB03 | **Standard test data, including DOHU** | Establish the ordinary end-to-end baseline across the existing test panel, with reproducible inputs, stage/checkpoint outcomes and final crystallographic evidence. | The [DOHU walkthrough](dohu-walkthrough.md) reaches a current refinement and local inspection. Reconcile it with prior tests and select the remaining panel before freezing comparisons. |
 | PUB04 | **Metal data** | Demonstrate metal-aware chemistry/coordination and the supporting crystallographic evidence alongside the ordinary workflow. Keep component geometry, metal-site/occupancy hypotheses and evidence for the actual metal distinct. | Hazel supplied the seven-case shortlist below on 2026-11-16. These are known-positive examples with separate readiness gates; no current case is claimed as a publication-ready blind automated solve. |
 | PUB05 | **Maximally fragmented ASU refinement** | Compare a readable ASU, predeclared 2-or-3-nucleotide blocks and one whole nucleotide per distinct symmetry/lattice image. Prove the same periodic structure before matched refinement; compare common-frame geometry, maps and R statistics. Distinguish preserved computational-frame operation from direct all-seam native refinement. | Planned, not run; requested 2026-11-25. B11 follows scoped P03 mixed-image output, P04 complete chemistry and P05 restart gates, with P06 comparative audit. Later [Hg-image and LNA extensions](topostitch.md#chemistry-extensions-hg-and-lna-planned) test Alder/Cedar chemistry. Metal recovery is deferred until Alder supports a nonzero-f″ case and qualified B/occupancy/f″ recovery/identifiability; query Hazel then. Fixed-zero-f″ FT_Hg is not selected; LNA readiness pending. [Protocol and figure plan](topostitch.md#maximally-fragmented-asu-refinement-stress-test-planned); no invented nicks, independent fragment TLS groups or displacement-recovery claim. |
 
@@ -237,11 +288,56 @@ before preparing figures, so planned capabilities do not become reported results
 **Requested by Simon, 11 December 2026, after the unified release push.** Build
 a small teaching series beyond the README, using the evening report's laboratory
 explanations, pasteable commands, annotated outputs and linked 3D/density views.
-Start with one manageable deposited structure and its matching experimental
-dataset. This is queued documentation and qualification work; no new solve or
-tutorial run has started.
+The [P1 register exercise](p1-register-walkthrough.md) starts with two
+public coordinate models and deposited coefficients. It covers the
+installed strand, map and interface readers, a new seed, relocation and
+a refusal. The [DOHU walkthrough](dohu-walkthrough.md)
+now covers the ordinary path from raw example inputs through the
+first saved refinement and its inspection.
 
-**First-case candidates: 3T16 or 7R96.** Review existing evidence before choosing.
+**W575 · what the installed guide now covers.** Start with
+[`nasolve guide`](README.md#find-a-command-offline). The repeat route
+continues a saved rank through the full image and a strand review.
+The [two bond readers](register-doctor.md#check-what-refinement-actually-bonded)
+reopen either a standalone model, order and final geometry table or a
+registered refinement child. These examples cover inspection and refusal.
+
+**W576 · [a real threefold batch](pre-mr-models.md#prepare-one-repeat-from-a-saved-search).**
+A zero search budget still let Coot build the 186-nucleotide 3T18 design.
+Both manual commands ran from the prepared dataset. The new installed
+command recovered all eight files for the 62-site repeat from the
+relocated campaign alone. All 1,909 work rows and 99 measured test
+assignments matched. Changing one working bin failed the optional source
+check. Retain the explicit 899 negative and the older unmeasured record
+as distinct controls. Neither 3T18 preparation ran a search.
+
+**W577 · [one named refinement on its own map](dohu-walkthrough.md#compare-the-same-sites).**
+`nasolve guide --route dohu` follows the four released inputs. The W
+catalogue supplied C:G. The current installation built 1AP and OHU.
+The known result supports the measurement and review path. The maps
+include the original test observations. The sugar still needs inspection.
+Keep this case separate from the threefold chemistry hold.
+
+**W578 · [Measure both models](dohu-walkthrough.md#compare-the-same-sites).**
+The same two or three atoms give a distance or angle in each model.
+The final geometry table supplies the target when a residue matches.
+Use the wider view for the flanking phosphates. A prepared-source
+review still needs its own image and geometry records.
+
+**W579 · [Inspect the written pairs](prepared-source-review.md#inspect-the-written-pairs).**
+For a prepared refinement, `--pair-geometry` shows each declared pair,
+the second site's crystal image and the deviation from its targets.
+The 899 capture covers two A/F pairs and four flanking pairs.
+Whole-model covalent geometry still requires a separate verified table.
+
+**W580 · [Review a paused placement](register-doctor.md#review-a-paused-campaign).**
+On 899-9N, both the four-cycle G19 model and the automatic Phaser
+placement allowed a local G2 recut. Both recovered the G18→19 join.
+All three sticky interfaces remained open. [Local inspection](centre-recut-diffraction.md#review-the-local-files)
+also held the original G19 files for annotation review. Resolve the
+sample order independently before attributing a cut to the mount.
+
+**Later candidate examples include 3T16 and 7R96.** Review existing evidence before choosing.
 The registered 3T16 measured-donor experiment currently ends at partial placement;
 its full preparation/refinement comparison remains open. The 7R96 data and
 reference are already inventoried, but W418/419's reference-guided bend and
@@ -275,7 +371,7 @@ claimed portable artifacts after relocation with their original location
 unavailable. Keep the editable report/graphics beside the commands and show a
 clear supported path through the installed components, with optional advanced
 chapters separated. The [standing CLI gate](collaboration.md#cli-usability-before-merging-to-main)
-applies. The first case, results and publication scope are still to be selected.
+applies. The first case is DOHU. The final clean-room replay, wider panel and publication scope remain open.
 
 **Maintenance gate, clarified 12 December 2026:** once released, these walkthroughs
 must stay in step with the README, GitHub landing-page links and documentation.
@@ -882,12 +978,13 @@ ranking system.
 
 ## Campaign Doctor: cross-dataset model rescue
 
-Campaign Doctor policy and rescue execution remain future work above the
-existing stage-specific Doctors. Its first two read-only prerequisites are now
-implemented: verified checkpoint-candidate descriptors and descriptive
-donor-checkpoint versus recipient-run comparisons. The future execution layer
-will use those facts under a separate reviewed eligibility policy to generate
-bounded rescue candidates for related unsolved datasets.
+The ordinary campaign now lists current, selected numerical checkpoints and
+compares them with the completed runs of other members. Drawing campaigns
+can check a local Birch collection and register reviewed models after the
+first pass. Both default to private, local discovery and support personal
+and per-campaign opt-outs. A failed experiment keeps its original result.
+The future Campaign Doctor can use these records to choose and execute a
+bounded second round of recipient-specific searches. [Ordinary campaign checks](campaign-execution.md) · [Drawing campaign workflow](drawing-to-coot.md)
 
 Potential reviewed operations include:
 
@@ -962,6 +1059,36 @@ absolute chirality, richer/possibly versioned construct-family metadata,
 oligomeric or geometric class, candidate-coordinate chemistry evidence and
 other project-specific relationships. The exact hard gates/ranking rules remain
 deferred until a real heterogeneous campaign is available.
+
+**W568 · donor comparison.** The drawing campaign shortlist now
+[compares arm registers](pre-mr-models.md#compare-a-donor-and-recipient)
+using the ordered return strands, overhangs and both centre ends. Each
+eligible cyclic assignment is advisory. The chart separates observed
+crystal images and bend windows from the drawing. The 3T17 to 3T18
+and 2T7 to 3T18 examples distinguish a junction shift from a length
+change. The 7U3O and 9ZYW catalogue comparison is limited to counts.
+
+**W569 · measured shape on the recipient drawing.** The explicit
+[transfer and matched reader](pre-mr-models.md#compare-two-repeat-searches)
+compare the 3T18 drawing arm and its 3T16-guided alternative in the
+same P6₃ experiment. The equivalent 3T17 transfer is held at a 1.131 Å
+backbone step. The 3T16 transfer reduced first-rank paired-interior
+contacts while concentrating new overlaps at the tips. All three
+junctions require reconstruction. Campaign advice stays advisory.
+
+**W570–573 · follow the same placement through an edit.** The installed
+[repeat review](pre-mr-models.md#review-a-placed-repeat-after-editing)
+can distinguish tip relief from actual junction closure. Uniform bends
+left all three 3T18 junctions open. A [stationary control](pre-mr-models.md#which-strain-would-a-fixed-model-retain)
+also found strained sugar attachments already present in the search arm.
+
+**Next.** Check which anchors can stay fixed before testing motion on
+either side of a junction. Declare the movement allowance and check
+every intended link and the full packing of both physical molecules.
+Use a held-back second drawing for transfer validation. A future
+P2 or P4 case needs its own molecular correspondences and observed
+crystallographic operators before equivalent arms can be grouped.
+[Operator comparison and counting convention](drawing-to-coot.md#compare-the-duplexes-before-transferring-a-bend)
 
 ## DAG implications
 

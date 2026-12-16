@@ -49,6 +49,11 @@ runtime into a fresh external session and stages donor files locally. It
 does not install packages, patch a checkout, reuse old native results or
 include donor diffraction in the downloadable artifact.
 
+The runner checks the number of files against its embedded build manifest,
+then verifies each file's name, size and SHA-256 before staging. The compressed
+runtime can contain the full NASolve package as it grows. The extracted
+runtime is limited to 32 MiB in total and 8 MiB per file.
+
 Default donor anchor is the known laptop Cedar checkout's
 `examples/TestSets/GZ11`, with exact paths `staraniso_alldata-unique.mtz`,
 `Data_1_autoPROC_STARANISO_all.cif` and `summary.html`. All three are required

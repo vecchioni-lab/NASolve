@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the development roadmap and render its human view; never grant approval."""
+"""Check the roadmap and render its guide and figure. Scientific review stays separate."""
 from __future__ import annotations
 
 import argparse
@@ -7,10 +7,12 @@ from datetime import date
 import json
 from pathlib import Path
 import re
+from runpy import run_path
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT/'docs/topostitch-roadmap.json'
 HUMAN = ROOT/'docs/topostitch-roadmap.md'
+FIGURE = ROOT/'docs/figures/willow-pine-timeline.svg'
 CLOSED = {'COMPLETE','SCOPED_COMPLETE'}
 STATUSES = CLOSED | {'PARTIAL','OPEN','DEFERRED'}
 
@@ -173,15 +175,19 @@ def render(value):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument('--write',action='store_true',help='Regenerate the human view after validating the ledger')
-    mode.add_argument('--check',action='store_true',help='Check the ledger and human view without writing (default)')
+    mode.add_argument('--write',action='store_true',help='Regenerate the guide and figure from the validated ledger')
+    mode.add_argument('--check',action='store_true',help='Check both views without writing (default)')
     args = parser.parse_args()
     try:
         value=json.loads(SOURCE.read_text(),object_pairs_hook=unique_object)
-        validate(value); expected=render(value)
-        if args.write: HUMAN.write_text(expected)
-        elif not HUMAN.is_file() or HUMAN.read_text()!=expected:
-            raise ValueError('Human roadmap is stale; audit the ledger and run --write')
+        validate(value)
+        # Render both before writing either. The figure remains a standalone documentation tool.
+        figure = run_path(str(ROOT/'docs/figures/build_willow_pine_timeline.py'))['render']
+        for path, expected in ((HUMAN, render(value)), (FIGURE, figure(value))):
+            if args.write:
+                path.write_text(expected, encoding='utf-8')
+            elif not path.is_file() or path.read_text(encoding='utf-8') != expected:
+                raise ValueError(f'{path.name} is stale. Audit the ledger and run --write')
     except (OSError,ValueError,KeyError,TypeError) as exc:
         parser.exit(2,f'{parser.prog}: {exc}\n')
     print(f"Roadmap structure, references and synchronization passed: {len(value['milestones'])} jobs; scientific closure still requires the recorded acceptance audit.")

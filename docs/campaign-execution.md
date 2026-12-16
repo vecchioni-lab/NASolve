@@ -1,5 +1,35 @@
 # Execute a frozen campaign
 
+## Inspect local donor candidates after a batch
+
+After the planned batch reaches a terminal state, `nasolve campaign run ROOT` lists
+numerically solved members as provisional search templates. For a read-only
+replay, use `nasolve campaign status ROOT --json` and inspect `private_donors`.
+The report identifies the member, latest numbered attempt, relative model path,
+checksum, checkpoint ancestry, stage receipt and inspection warning. The current
+selected checkpoint and its model must still match the final writer’s archived
+registry and artifact inventory. A changed or missing source has a diagnostic.
+
+Recipients with terminal runs use their own frozen reports. For each candidate
+the JSON compares the explicit target residues and sites, reference, frame,
+copy and mirror context where recorded. A missing target gives an unknown
+relation. A previous attempt stays in the execution history. A pending retry
+defers the report until the batch finishes again. Each read derives the
+shortlist from the current records. No private index or coordinate copy is
+written, and this report does not select a donor, publish it to Birch or start MR.
+
+To skip nomination and all donor/recipient comparisons, use
+`nasolve campaign run ROOT --no-private-donors` on the initial run or on resume.
+The choice is saved with the campaign execution state. Later runs and read-only
+status respect it. An explicit `--private-donors` on a run re-enables the local
+report when the user's personal setting allows it. Existing campaigns without
+a saved choice default to enabled. Use `nasolve configure private-donors off`
+to pause all private neighbour comparisons for this user, including read-only
+status. Use `nasolve configure private-donors on` to allow participating
+campaigns to check their completed batches again.
+Retain any inspection and prior Free-set exposure warnings when reviewing a
+listed model for another crystal.
+
 ## Opt-in full-auto exception to guarded stops
 
 [Preset schema 2 full auto](campaign-full-auto.md) adds explicitly frozen review
@@ -227,12 +257,16 @@ Status checks read the frozen plan and execution record without launching tools.
 
 | Exit code | Meaning |
 | --- | --- |
-| `0` | Requested boundary/pause/retry/status succeeded without blocked or inspection outcomes, or numerical refinement passed |
+| `0` | Requested stop, retry or status succeeded without a blocking outcome or warning, or numerical refinement passed |
 | `2` | Invalid request/state, unavailable campaign, unusable frozen preset resources or conflicting execution |
-| `3` | Returned report includes blocked/no-solution/inspection outcomes or input drift |
+| `3` | Report includes a block, missing solution, scientific warning, inspection stop or input drift |
 
-Exit code `0` does not approve the structure. Read the per-dataset state,
-checkpoint, integrity and diagnostic fields when automating the command.
+A successful requested stop after Phaser can exit `0` with `PAUSED`,
+`inspection_required=true` and `numerical_success=false`. The placement
+still needs review. A scientific warning can give exit `3` even if a trial
+advanced. Check `execution.datasets[]` for status, next stage, warnings,
+checkpoint and diagnostic. Check input integrity under `datasets[]`
+before continuing.
 
 ## Preserved native validation
 

@@ -1,10 +1,105 @@
 # Recipe-controlled full auto
 
-Status: the full-auto/component patch is published; a fresh native campaign
-returned four SOLVED outcomes (EA, DiU, Q5cm and provisionally selected QiC).
-See [live evidence and reporting follow-up](full-auto-patch-handoff.md) for
-exact checkpoints, test results and remaining inspection/merge checks.
-Guarded behavior stays the default; numerical success is not user approval.
+Use a full-auto recipe when you already have a search model and want
+NASolve to follow a defined sequence of steps. The default policy is
+guarded. You can stop full auto at a named stage, inspect the model
+and resume the same run later. A numerical success still needs review.
+
+If you have a drawing and no model, [start with a drawing campaign](#starting-with-only-a-drawing-and-processed-observations).
+The [four-dataset control](full-auto-patch-handoff.md) records an earlier
+full run and the decisions that still required human inspection.
+
+## Review one dataset
+
+`nasolve guide --route full-auto` starts with an existing search model. Choose
+a schema-2 recipe for your experiment. The example below is for standard W.
+Use a fresh root with a `CASE` dataset directory. Keep the processing trio
+together there. Supply one MTZ, exactly one `Data_1*.cif` and `summary.html`
+from that same processing run. For W add the [dataset instructions](campaign-planning.md)
+and supply the approved checkout’s frame directory. Planning ignores personal
+frame overrides.
+
+```bash
+nasolve campaign plan ROOT --preset docs/recipes/full-auto-5w6w.toml --dataset CASE --frames-dir MR_frames
+nasolve campaign run ROOT --dataset CASE --through phaser --no-activate
+nasolve campaign status ROOT --json
+```
+
+At this boundary, [check the status fields](campaign-execution.md#structured-output-and-exit-codes).
+For example, the public DOHU case reached `PAUSED` with `next_stage = postmr`
+and `inspection_required = true`. The native `PHASER.log` and captured
+`launcher.log` reopened separately after moving the campaign. Altering
+either on a disposable copy blocked that copy.
+
+For a nonstandard construct supply the complete ordered sequence and an
+independent model in the dataset, use its own recipe and omit `--frames-dir`.
+The original MTZ can expose test reflections during ordinary MR. Check the
+written candidate, its crystal setting and the actual interfaces. An MR score
+cannot assign a cut. For a matching seven-strand placement,
+[review the ends and compare a centre cut](register-doctor.md#review-a-paused-campaign).
+If the original placement merits continuation, resume just that case with
+`nasolve campaign run ROOT --dataset CASE --no-activate`.
+
+**Nonstandard canonical DNA example.** For seven hydroxyl-start strands,
+the tested `ROOT/CASE` directory contained these six files. Keep the actual
+strand names and physical order of the independent, unplaced model.
+
+```text
+staraniso-alldata.mtz
+Data_1_autoPROC_STARANISO_all.cif
+summary.html
+unplaced.pdb
+target.fa
+nasolve.txt
+```
+
+In `nasolve.txt` specify the two local filenames.
+
+```ini
+[automr]
+mode = nonstandard
+model = unplaced.pdb
+sequence_file = target.fa
+```
+
+Save the following recipe as `FULL_AUTO.toml` outside `ROOT`. It is
+separate from the installed planning preset. Use
+`nasolve campaign plan ROOT --preset FULL_AUTO.toml --dataset CASE`,
+then the same run and status commands above. In the 899-9N G19 example
+Phaser selected all 2,364 amplitudes, including the 136 historical test
+rows. The campaign paused after a successful placement. The
+[contact review](register-doctor.md#review-a-paused-campaign) still held
+the model. A separate P6 trial with a G1 model had no solution. The order,
+search model and crystal setting all changed between trials.
+
+```toml
+schema_version = 2
+id = "canonical-dna"
+version = "1.0.0"
+description = "Canonical DNA with verified hydroxyl starts"
+[chemistry]
+terminal_phosphate_sites = []
+[workflow]
+mode = "full-auto"
+run_doctor = true
+select_recommendation = false
+[autosol]
+policy = "when-anomalous"
+on_unaccepted = "inspect"
+```
+
+## Starting with only a drawing and processed observations
+
+The ordinary campaign checks for an initial search model. In a paired
+899-8N and 899-9N trial, the authentic processed folders and standard
+NAPrep drawing reached `BLOCKED / MODEL_REQUIRED` in both plan and run.
+For a drawing-led campaign, run `nasolve campaign premr collection.json --out
+RUN --build-whole-on-fallback --review-ranks`. This entry builds the search
+parts from each original drawing, uses working reflections for placement,
+tries a connected molecule on specified failures and records each rank's
+physical strand and crystal-contact readout. A selected eligible whole
+rank can enter ordinary PostMR. The usual full-auto Doctor controls
+refinement escalation for dataset campaigns. [Drawing-to-Coot walkthrough](drawing-to-coot.md)
 
 ## Permission to investigate, not automatic approval
 
@@ -173,11 +268,14 @@ was not exercised by that native cohort; its members either accepted or skipped
 AutoSol. The [development handoff](development-handoff.md) owns remaining gates.
 Do not repeat GZ11 merely to prove a separate new policy. Source-native P2
 1W5->DZ / 1WA->DP conversion validation remains separate work.
-## Proposed TopoStitch extension — not implemented
+
+## What remains manual
+
+The [paused placement check](register-doctor.md#review-a-paused-campaign)
+lets you compare assignments and explicitly try one eligible centre join.
+It never resumes the job or changes the model used for PostMR.
 
 [TopoStitch](topostitch.md) specifies a future explicit opt-in for finding and
 repairing sticky ends, with tentative campaign-local connection schemes and
 matched contact/geometry/Rwork/Rfree comparisons. Existing `full-auto` and
-`run_doctor` settings do not enable it. Core trial execution, provisional
-selection and human approval remain separate; new runtime policy/version gates
-are required before any such operation is available.
+`run_doctor` settings do not enable it. Automatic sticky-end repair and selection remain future work.

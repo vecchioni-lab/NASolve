@@ -8,6 +8,394 @@ repository history.
 
 ## [Unreleased]
 
+- [Choose an installed workflow](docs/README.md#find-a-command-offline)
+  from the material in hand. The [quick start](README.md#start-with-what-you-have)
+  separates drawing searches, campaign pauses and final file checks and
+  explains how to update the examples and keep an earlier donor opt-out.
+
+- Keep [Refine Doctor inspection](README.md#inspect-the-prepared-model-in-coot) working alongside the
+  offline density viewer. The `i` choice uses the same Coot defaults as
+  the printed `show` command and leaves checkpoint selection to the user.
+
+- [Pause full auto for a drawing review](docs/register-doctor.md#review-a-paused-campaign).
+  `nasolve guide --route full-auto` leads through planning, placement and
+  status, including the three required processing files. With a matching
+  seven-chain order, Register Doctor can review
+  the recorded placement, compare cuts and try one explicit centre join
+  outside the campaign. The campaign stays paused for inspection.
+- [Check an unchanged DNA rank locally](docs/centre-recut-diffraction.md#review-the-local-files)
+  with `--local-review`. The optional `nasolve.register-local-review/1`
+  report covers the final bond table, ends, coordinate formats, measured
+  intensities and original flags. New native records bind the reflection
+  CIF when present. Older unbound exports need independent provenance.
+- Separate captured `Phaser/launcher.log` from the native `PHASER.log`.
+  Preserve verified older receipts with both spellings for one file.
+  Report selected model scores, placement failures, frame mismatches,
+  unresolved tips and provisional inspection needs at the relevant stage.
+  Clarify campaign frame paths and Birch design versus template lookup.
+- Preserve personal donor opt-outs across configuration saves and outer
+  workflow pauses when reopening placements. Flag possible same-crystal
+  donors across screw-axis changes. Keep Phenix recovery workers on their
+  native compiled libraries when launched from an installed environment.
+
+- [Inspect a written prepared-source refinement](docs/prepared-source-review.md#inspect-the-written-pairs)
+  with `--pair-geometry`. The table gives both sites, the second site's image
+  and deviations from pair targets. Add `json` for plane measurements and
+  coverage. Existing inspections and saved records stay unchanged.
+
+- [Measure a distance or angle](docs/dohu-walkthrough.md#compare-the-same-sites)
+  in both displayed models. The offline checkpoint page also lists
+  final within-residue targets from CIF Doctor. Pick atoms by label
+  or click in 3D, centre them and reopen a link to those picks.
+  Generate a new HTML file to use the controls. Existing runs and
+  saved pages need no migration.
+
+- [Follow the published DOHU example](docs/dohu-walkthrough.md) with
+  `nasolve guide --route dohu`. For a usable refinement, add
+  `--checkpoint ID --site A:12 B:4 --density-html pair.html` to
+  `nasolve show RUN` to compare selected atoms with the parent on the
+  child's saved maps. The private offline page can select the lowest
+  signed sample at a refined atom. Creation needs the topology extra
+  and Phenix. Existing Coot commands and run formats are unchanged.
+
+- [Prepare one repeat from a verified three-arm search](docs/pre-mr-models.md#prepare-one-repeat-from-a-saved-search)
+  with `nasolve premr prepare-repeat`. The new unplaced packet keeps
+  the ordered target, original work selection and working MTZ. Check the
+  original flags and signed rows with `--observed-mtz`. The installed
+  campaign guide now stages the arms before asking which search to run.
+  Existing batch files and command defaults remain compatible.
+
+- Save [fixed-site comparisons](docs/fixed-track-register.md#compare-all-three-assignments)
+  and [Birch arm charts](docs/pre-mr-models.md#compare-a-donor-and-recipient)
+  directly with `--out`. The campaign prints a command for each available
+  page. Existing files and the default terminal outputs are preserved.
+  Repeat preparation and verification display both the assumed ASU and
+  full design sizes.
+- Find [installed command examples](docs/README.md#find-a-command-offline)
+  by task with `nasolve guide` or save a searchable offline page. The
+  command catalogue adds routes, display titles and labels for optional
+  actions such as switching off private donors. Follow one rank from
+  inspection to handoff and one reviewed drawing through construction.
+  Existing entries stay addressable by key. The runtime check identifies
+  new drawing builds as a use of Coot.
+- Follow a [written repeat](docs/pre-mr-models.md#follow-the-strands-across-three-crystal-images)
+  from its numbered search to an explicit image, an unedited review and a
+  map-free strand check. Drawing campaigns now surface the conditional
+  repeat and a zero-search rank review. The [standalone bond check](docs/register-doctor.md#check-what-refinement-actually-bonded)
+  prints a decision when saving JSON. CIF Doctor shows dictionary and
+  link verdicts separately. The scientific checks, saved run formats,
+  machine outputs and exit codes are unchanged.
+
+- [Screen starting O3′–P gaps](docs/pre-mr-models.md#which-gaps-are-worth-trying)
+  with `premr review-repeat` or `premr templates --compare-arms`. The
+  default is 6.5 Å with caution above 4 Å. Use `--stitch-max` to change
+  the starting maximum or preview it in the repeat viewer. The version-1
+  reports gain distance classifications. Older repeat reviews still
+  recheck without that flag. Native fitting and AutoRefine are unchanged.
+
+- The optional [`review-repeat --repair-radius`](docs/pre-mr-models.md#could-a-local-repair-reach-with-the-bases-held)
+  shows which backbone gaps cannot close with C1′ held, both with a
+  movement limit on P and with a new phosphate. The viewer previews
+  other allowances. The same option reproduces the additional
+  `fixed_C1` measurements on replay. Find the creation and replay
+  commands under **PreMR repeat reach** in the offline guide. Default
+  reports are unchanged.
+- [`nasolve premr review-repeat`](docs/pre-mr-models.md#review-a-placed-repeat-after-editing)
+  replays a numbered placement and its exact physical expansion. Inspect
+  coordinate-only edits in the same frame, including junctions, the actual
+  centre opening, local DNA geometry and short contacts. The offline viewer
+  and `nasolve.pre-mr-repeat-review/1` are optional. Earlier packets,
+  saved comparisons and expansion files require no migration.
+- Both repeat viewers now explain how to install the SciPy dependency.
+  The search guide checks the NAPrep triangle option in the actual installation.
+
+- The [drawing walkthrough](docs/drawing-to-coot.md#check-the-triangle-exporter)
+  now checks for NAPrep’s `pairs --triangle` option and identifies a
+  tested revision. Two builds labelled 0.3.0 differ in this capability.
+
+- `nasolve premr compare-repeats` opens two matched one-arm searches
+  side by side. Review every written rank and tied threefold assignment,
+  isolate either backbone crossing at a junction and distinguish short
+  contacts at overhangs from those between paired sites. Vary a hypothetical
+  displacement limit to see whether the flanking sugars could reach across
+  a gap. The local JSON and HTML outputs support read-only replay with
+  `--check`.
+
+- Carry curvature from a measured Birch duplex onto a sequence-matched
+  stretch of a drawing arm with `nasolve premr borrow-bend`. Keep the
+  recipient bases, ends and scattering inventory. Inspect a distorted
+  model locally even when an internal O3′–P distance blocks search.
+  `premr prepare --asu-repeat` accepts a checked complete `--bent-body`
+  in search format 6. Older packets retain their existing formats.
+
+- Compare two Birch designs with `nasolve premr templates COLLECTION
+  --compare-arms DONOR RECIPIENT` in text, JSON or offline HTML. The v4
+  shortlist also prints arm sizes and indexed angle windows. A yellow
+  marker above each relevant arm identifies the designed centre end. Completed
+  drawing campaigns now include arm comparisons in local donor advice.
+  Existing private donor keys, the privacy switch and search order stay
+  unchanged. Re-contribute a checked card to add its arm measurements.
+  [Guide](docs/pre-mr-models.md#compare-a-donor-and-recipient)
+
+- Generate an offline local density comparison with `nasolve-nick-register`.
+  Track the lowest occupied P and alternative centre starts, then use
+  `--refined` to compare written models in their own maps. The optional
+  `density_review` link preserves the original packet and decision format.
+
+- Record the [a2T7 centre-strand result](docs/a2t7-centre-register.md)
+  for 7U3O. Follow the same physical phosphorus across three strand
+  assignments and distinguish the exposed comparison from the planned
+  independent orientation test.
+
+- Clarify how to activate the [standalone commands](README.md#install)
+  and [check donor privacy across a resume](docs/pre-mr-models.md#consider-a-reviewed-model-from-another-crystal).
+  The roadmap now links to the correct donor graph section. The periodic
+  guide identifies private review folders separately from public links.
+
+- Reproduce [strand and phosphate inspection on 7U3O and 9ZYW](docs/p1-register-walkthrough.md)
+  with public coordinates and map coefficients. The example includes
+  a checked refusal on unequal arms and reopening after relocation.
+
+- Find the [lowest signed density at a phosphorus](docs/nick-register.md)
+  in the register viewer even if no sites cross the contour. Follow an
+  atom by rank and compare it with the nearby grid minimum. The scan
+  threshold, flags and strand recommendations are unchanged.
+
+- The [strand viewer](docs/fixed-track-register.md#compare-all-three-assignments)
+  groups the two strand crossings at each junction and shows which
+  junction sites move. Select one strand crossing
+  to see the two endpoints in bright cyan and yellow. **From** and **To**
+  bring each square into view. The nick viewer and seed inspection also
+  count individual strand crossings. Explicit site locks apply only
+  to the requested assignment. Reopen
+  a checked seed with `nasolve-register-seed --inspect` to measure the
+  written attachments, centre opening and crystal contacts without a fit.
+
+- Carry a [saved comparison](docs/fixed-track-register.md#use-a-reviewed-comparison)
+  into `nasolve-register-seed --comparison`. It checks all three options
+  and the protected sites before writing a chosen seed. The extra link
+  records the choice without changing the original seed format.
+
+- Compare all three [cyclic strand assignments](docs/fixed-track-register.md#compare-all-three-assignments)
+  on a fixed DNA triangle with `nasolve-register-preview --cyclic`.
+  Use `--html` to inspect both rails, junctions, sticky partners
+  and the physical centre cut. `campaign premr --review-ranks` adds this
+  comparison for complete unchanged assignments, preserving the existing
+  rank review and its action.
+
+- Generate a [searchable offline command guide](docs/README.md#find-a-command-offline)
+  from the same argument lists tested against the CLI. The page displays
+  example commands and the steps for reopening a result without running jobs.
+
+- Distinguish [checkpoint link review](docs/cif-doctor-completion-queue.md#pipeline-position)
+  from the [written DNA backbone check](docs/drawing-to-coot.md#carry-a-complete-rank-into-refinement).
+  Record where the matched centre-cut comparison applies pair omissions and
+  how to reopen the terminal measurements.
+
+- Explain whether the signed working rows match when a previous PreMR
+  packet lacks the original Free R selection. Keep such runs in review.
+
+- Show the applied bend, as-written crossover distances and eligible
+  adjacent-register commands when inspecting a bent PreMR pose. The pose
+  file and search policy are unchanged.
+- Compile centre-recut forces from a verified physical layout and its
+  original order, with the same physical pair addresses on both writers.
+- Link the installed tools to their laboratory uses and test the command
+  examples against the entry points and parsers in this checkout.
+  Document the handoff into PostMR and the native bond review outcomes.
+
+- Accept a checked seven-strand physical duplex layout and its centre
+  alongside NAPrep rows in PreMR batches. Retain the physical strand
+  order through campaign preparation, whole-model fallback and rank review.
+
+- Add [sticky-end χ review](docs/sticky-end-chi.md) for assigned
+  crystal mates. Compare syn-to-anti base turns against the original
+  sugar, contacts and maps. Parallel pairs remain unchanged and every
+  coordinate preview stays separate for inspection.
+
+- Distinguish a tentative duplex placement from assembled strands in
+  the drawing guide. Add a two-window bend example, recut and density
+  controls, and the matched 8N end check. Keep the native handoff rules.
+
+- Open the cell and symmetry mates alongside the main X-ray map in
+  `nasolve show`. Both display radii follow the narrowest cell width up to
+  60 Å. Keep Coot's map colours and handle its boolean label check.
+- Document the Birch v4 arm chart and machine-readable comparisons on
+  local design and crystal cards. Existing template rankings are unchanged.
+
+- Keep the editable Willow/Pine repair figure in sync with the roadmap
+  through the existing `--write` and `--check` commands. SVG generation
+  needs only Python. Optional PNG previews use `rsvg-convert`.
+
+- Document how to compare a Birch donor's symmetry, helical strand lengths,
+  crossover positions and measured bend before transferring its shape.
+
+- Add a personal switch for campaign neighbour discovery.
+  `nasolve configure private-donors off` pauses local donor lookup and
+  contribution across campaigns. Existing configurations default to on.
+
+- List verified numerical checkpoints as provisional private templates after
+  an ordinary campaign, with recipient target comparisons in JSON. The local
+  `--no-private-donors` choice persists across resumes.
+
+- Verify standalone runners against their exact embedded source inventories
+  so a build with more than 512 package files can still run after relocation.
+
+- Carry explicit physical arm bends from `premr prepare --parts --bent-body`
+  through a numbered Phaser search and its crossover measurements. The
+  opt-in packet retains each original source arm and replays the submitted
+  shape and drawing register after relocation.
+
+- Drawing campaigns now check local, reviewed models from neighbouring crystals
+  after their first search pass. They report compatible donors, required
+  rethreading and previous trials. The persistent `--no-private-donors`
+  switch disables contribution and lookup.
+
+- Keep `nasolve campaign premr --json` machine-readable during a fresh
+  connected-model build. Restraint writer messages go to standard error.
+
+- Add `nasolve premr bend-body` and `inspect-bend-body` for a single physical
+  duplex from a verified parts library. Each arm keeps its own drawn register,
+  strand breaks and end groups, including arms of different lengths.
+
+- Drawing-batch preparation now records whether one verified duplex recreates
+  the complete three-arm design. Eligible rows give the whole and repeat
+  lengths, the three centre-end occurrences and standalone preparation
+  commands for a separately supported one-repeat ASU hypothesis.
+
+- Add `nasolve premr run --fixed-space-group` to search only the verified
+  work MTZ's setting. The numbered request retains the fixed group, and the
+  reader checks actual Phaser search tables and written ranks before handoff.
+
+- `nasolve campaign premr collection.json --out RUN` prepares the declared
+  drawing experiments and runs their ordinary work-only searches. With
+  `--build-whole-on-fallback`, a failed duplex placement can trigger one
+  connected model built from that crystal's verified parts and physical
+  strand order. The workflow retains each numbered attempt and resumes
+  from its staged directory after rechecking its queued Coot parts and the
+  recorded owner of any interrupted geometry calculation.
+
+- `nasolve-register-doctor path-recover` tests the local sugar and phosphate
+  attachments of a terminal-transfer seed with stock Phenix monomer geometry.
+  The receipt retains sequence conflicts, distant contacts, held coordinates
+  and the actual graph recognized after reopening each written model.
+
+- The strand assessment now proposes directed transfers of a terminal block
+  when two physical strand lengths disagree with the drawing. It measures
+  alternative crystal images and every drawn pair, and records each base or
+  terminal phosphate that needs attention before a new bond can be built.
+  `nasolve-register-doctor path-seed` writes a rethreaded coordinate trial
+  with per-site provenance and measures both sugar attachments at each new join.
+  `verify-bonds` checks which directed joins the native geometry table actually
+  contains, including junctions that cross coordinate-file segment boundaries.
+
+- `nasolve campaign premr` now runs and resumes explicit drawing-based
+  searches on each crystal's original working amplitudes. It records every
+  written Phaser rank and its directed crossover measurements, supports
+  verified reuse of an equivalent numbered search, and can test one
+  predeclared connected model after a placement or crossover failure.
+  Add `--review-ranks` to check written strand paths and both bases of each
+  supported sticky end against a single proper crystal image. Version 2 also
+  measures nucleotide heavy-atom contacts on the written rank and its crystal
+  images, preserving author atom names and omitted residues. Reviews support
+  raw collection manifests and relocated workflow directories. Each review
+  travels with its numbered search and leaves rank selection to the scientist.
+
+- Allow `nasolve-register-refine prepare-rank` to receive an unchanged accepted
+  PostMR triangle, retain the ordinary preparation, compile stacking within
+  the drawn duplexes and evaluate four cycles on its original intensities.
+  The optional `inspect --ends-from` measures registered two-base termini in
+  their proper crystal images before and after refinement.
+
+- Add `nasolve-register-refine` to generate the drawn DNA force policy in both
+  strand numberings and compare a written centre recut with its connected
+  parent through four native cycles on original merged intensities and flags.
+- Add `nasolve premr whole` to construct an unplaced canonical DNA triangle
+  from ordered strands and a NAPrep drawing, NASolve layout or verified Coot
+  duplex library. It reports ambiguous cuts and physical geometry holds.
+  `nasolve premr verify-whole` rechecks the written model and its provenance.
+
+- Add `nasolve-register-doctor` to check a placed DNA triangle against its
+  NAPrep drawing or NASolve layout and ordered strands. Nick/register
+  packets now carry a reversible trial decision and an offline viewer
+  link to the proposed cut. An exact geometry return advances its own trial.
+
+- Add `nasolve-register-plan` to compare ordered strands and directed
+  crossovers on fixed duplexes before molecular replacement. It retains
+  distinct physical cuts and reports candidate whole-body symmetry operations
+  when a lattice frame is supplied.
+
+- Add `nasolve-register-recover` for geometry-only Phenix recovery of a single
+  centre recut from the standard constructor, with complete native graph and
+  force checks, fixed C1′ sites and a reimported coordinate writer.
+
+- Prepare independent Phaser packets for multiple named crystals with
+  `nasolve premr batch-prepare`. Each row uses its own drawing, ordered DNA
+  strands, original measured amplitudes and Free R flags.
+
+- Show how many directed sticky-end locations the named openings occupy in
+  the fixed model frame, retaining every pair of author sites and crystal image.
+
+- Add `nasolve-register-construct` to build a resequenced coordinate seed
+  from an assembled DNA triangle, a NAPrep drawing or NASolve duplex layout,
+  and ordered oligos. It checks source chain assignments and both centre cuts.
+
+- The offline density viewer can colour atoms and bonds by strand and label
+  the 5′ and 3′ ends at their supplied atoms during rotation. Each model state
+  can identify its own termini when comparing alternative nicks.
+
+- Add optional direct Fourier sampling at occupied P atoms to
+  `nasolve-nick-catcher` and `nasolve-nick-register`. Choosing
+  `--p-sampling fourier` reports the grid and direct readings together and
+  carries the selected ranks and contour flags into the register viewer.
+
+- Add `nasolve-register-ledger` to bind a reviewed NAPrep duplex layout
+  and the explicit seven-strand author-chain assignment to its coordinate model.
+
+- Add `nasolve-nick-register` to compare signed phosphate density, ordered
+  centre cuts and duplex assignments in one portable local packet. It records
+  the chemistry at each flagged physical P, the changed crossovers, symmetry
+  neighbours and coordinate seed for every feasible cyclic assignment, with
+  an offline viewer and explicit reasons for incomplete candidates.
+
+- Add `nasolve-register-seed` for explicitly registered canonical DNA. It
+  resequences each fixed sugar and transports complete source phosphate
+  bridges onto changed cyclic joins. Each true 5′ end retains its declared
+  group and measured terminal oxygen inventory. The seed carries uniform
+  B40/Q1 and a report of its atom sources, written joins and attachment strain.
+
+- Add `nasolve-register-preview` to trace another ordered centre cut and
+  cyclic duplex assignment over an explicit model-bound DNA design ledger.
+  The read-only table and JSON identify the physical 5′ ends, changed bases
+  and phosphate groups, and measure added and removed directed joins. The optional
+  explicit rod order also screens the three reversed cyclic assignments.
+
+- Add `nasolve-nick-catcher` for read-only PDB/mmCIF and signed MTZ inspection.
+  It ranks occupied nucleotide phosphorus sites, records oxygen and sugar
+  samples, locates neighbouring signed peaks and lists unphosphorylated or
+  zero-occupancy sites. Model-wide P quantiles and the fraction crossing the
+  contour put each ranked site in context. The JSON report binds both input hashes and the map
+  normalization. Synthetic controls cover absent, displaced and intact groups.
+
+- Record the private 899-8N donor-shape reconstructions, matched Phenix XYZ children, directional scattering controls, four forced Phaser settings and the locally paired A/F graft that retained F-side strain. Keep the native and fixed-coordinate results, map provenance and remaining interface costs distinct.
+
+- Record W545's private density-informed complete-atom construction and one
+  matched installed XYZ refinement, including partial phosphate-shift survival,
+  cleared sugar strain, small mixed R changes and two fixed-density comparisons.
+  Preserve remaining packing/network limits and no-adoption status. This is
+  scientific evidence and documentation, not a new runtime or density optimizer.
+
+- Record W544's private density-path, phase-omission and phosphorus-only
+  scattering controls, independent arithmetic and three source-bound 3D views.
+  Preserve the ambiguous first interval and conditional F3 direction; queue one
+  separate complete-atom hypothesis with full chemistry/refinement gates.
+  No runtime, schema, molecular model or new Rfree changes in this diagnostic.
+
+- Reserve the full test suite for final main-integration candidates, with stable
+  work normally batched about weekly. Keep focused interface checks during
+  development and retain installed CLI/documentation gates before main.
+  This changes collaboration policy only, not runtime or scientific behavior.
+
 - Add a numbered prepared-source REVIEW refinement after a selected zero-cycle
   Phenix preflight. A fresh local v15 admission must match the original
   force policy before one fixed-weight XYZ cycle. Bind the native writer's PDB

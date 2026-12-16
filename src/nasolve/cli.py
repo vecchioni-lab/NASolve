@@ -69,12 +69,18 @@ def build_parser() -> argparse.ArgumentParser:
     subparsers = parser.add_subparsers(dest="command", required=True)
     from .pre_mr import add_pre_mr_parser
     add_pre_mr_parser(subparsers)
-    configure = subparsers.add_parser("configure", help="save external-tool configuration")
+    guide = subparsers.add_parser("guide", help="find a task, checked command example or offline guide")
+    guide.add_argument("words", nargs="*", help="search examples by task, command or file")
+    guide.add_argument("--route", help="task name from nasolve guide, e.g. repeat or bonds")
+    guide.add_argument("--html", type=Path, help="write the offline guide to a fresh HTML file")
+    configure = subparsers.add_parser("configure", help="set tool locations and personal privacy preferences")
     configure_sub = configure.add_subparsers(dest="configure_target", required=True)
     phenix = configure_sub.add_parser("phenix", help="discover, validate, and remember Phenix")
     phenix.add_argument("path", nargs="?", help="Phenix root, phenix_env.sh, or phenix executable")
     coot = configure_sub.add_parser("coot", help="discover, validate, and remember Coot")
     coot.add_argument("path", nargs="?", help="Coot executable or installation directory")
+    donors = configure_sub.add_parser("private-donors", help="allow or pause private neighbour discovery")
+    donors.add_argument("choice", choices=("status", "on", "off"), nargs="?", default="status")
     workspace = subparsers.add_parser(
         "workspace", help="remember or inspect the active dataset/run on this computer"
     )
@@ -92,6 +98,8 @@ def build_parser() -> argparse.ArgumentParser:
     preset_check.add_argument("--json", action="store_true", help="print the structured preset record")
     campaign = subparsers.add_parser("campaign", help="plan, run, and inspect a frozen dataset campaign")
     campaign_sub = campaign.add_subparsers(dest="campaign_action", required=True)
+    from .premr_campaign import add_arguments as add_drawing_search_arguments
+    add_drawing_search_arguments(campaign_sub)
     campaign_plan = campaign_sub.add_parser("plan", help="freeze input and model selection without running stages")
     campaign_plan.add_argument("root", nargs="?", type=Path, default=Path("."), help="parent directory containing datasets")
     campaign_plan.add_argument("--preset", default="5w6w", help="5w6w or a preset TOML file")
@@ -113,6 +121,9 @@ def build_parser() -> argparse.ArgumentParser:
             "explicit continuation for AUTOREFINE_REVIEW datasets"
         ),
     )
+    campaign_run.add_argument("--private-donors", action=argparse.BooleanOptionalAction, default=None,
+                              help="list provisional donor checkpoints inside this campaign after completion "
+                                   "(default on; an explicit choice persists on resume)")
     campaign_run.add_argument("--json", action="store_true", help="print structured final status without progress messages")
     campaign_run.add_argument(
         "--no-activate", action="store_true",
@@ -579,7 +590,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="checkpoint ID/bookmark when an explicit run path is supplied",
     )
     show = subparsers.add_parser(
-        "show", help="open a completed run stage in an isolated graphical Coot session"
+        "show", help="open a run stage in Coot or save a refinement density comparison"
     )
     show.add_argument(
         "target", nargs="?",
@@ -603,6 +614,11 @@ def build_parser() -> argparse.ArgumentParser:
              "uses the original MR map and does not select a refinement checkpoint",
     )
     show.add_argument("--coot", help="one-run Coot executable override")
+    show.add_argument("--density-html", type=Path, metavar="NEW.html",
+                      help="save a local page to measure distances and angles in the refinement and parent "
+                           "on the fixed child map, without launching Coot (requires --checkpoint and --site)")
+    show.add_argument("--site", action="extend", nargs="+", metavar="CHAIN:NUMBER",
+                      help="sites in the written asymmetric unit for --density-html, e.g. A:12 B:4")
     return parser
 
 
@@ -797,6 +813,9 @@ def _preset(args: argparse.Namespace) -> int:
 
 
 def _campaign(args: argparse.Namespace) -> int:
+    if args.campaign_action == "premr":
+        from .premr_campaign import command
+        return command(args)
     from .campaigns import CampaignError, plan_campaign
 
     try:
@@ -817,6 +836,7 @@ def _campaign(args: argparse.Namespace) -> int:
                     args.root,
                     datasets=tuple(args.dataset) if args.dataset is not None else None,
                     through=args.through,
+                    private_donors=args.private_donors,
                     phenix_root=args.phenix_root,
                     progress=None if args.json else lambda message: print(message, flush=True),
                 )
@@ -828,7 +848,7 @@ def _campaign(args: argparse.Namespace) -> int:
                 result = retry_dataset(args.root, args.dataset[0])
             else:
                 result = execution_status(args.root)
-    except CampaignError as exc:
+    except (CampaignError, ConfigError) as exc:
         print(f"Campaign error: {exc}", file=sys.stderr)
         return 2
     activated_view: Path | None = None
@@ -858,6 +878,16 @@ def _campaign(args: argparse.Namespace) -> int:
             print(f"Datasets: {counts['total']} planned")
             if execution.get("pause_requested"):
                 print("Pause requested; the active stage will finish before execution stops.")
+        shortlist = result.get("private_donors")
+        if shortlist and shortlist["status"] == "COMPLETE":
+            print(f"Private donor candidates: {len(shortlist['candidates'])} (campaign-local, inspection required)")
+            for candidate in shortlist["candidates"]:
+                print(f"  {candidate['dataset']} / {candidate['source']['checkpoint_id']}: "
+                      f"{candidate['model']['relative_path']}")
+            if shortlist["recipients"] or shortlist["unavailable"]:
+                print("  Use campaign status --json for recipient comparisons and unavailable evidence.")
+        elif shortlist and shortlist["status"] == "DISABLED":
+            print("Private donor discovery disabled for this campaign.")
         if "integrity" in result:
             print(f"Frozen input integrity: {result['integrity']}")
         progress_by_id = {
@@ -906,7 +936,18 @@ def _campaign(args: argparse.Namespace) -> int:
                         f"({location})"
                     )
             if item.get("provisional"):
-                print("    PROVISIONAL FULL-AUTO RESULT: inspect maps, model and decisions before accepting.")
+                if item["status"] == "NO_SOLUTION":
+                    print("    PROVISIONAL FULL-AUTO RESULT · No placement to take forward. "
+                          "Check the Phaser log, search model and crystal setting.")
+                elif item.get("checkpoint"):
+                    print("    PROVISIONAL FULL-AUTO RESULT · Inspect maps, model and decisions before accepting.")
+                elif item.get("next_stage") == "postmr":
+                    print("    PROVISIONAL FULL-AUTO RESULT · Check the selected placement, setting and contacts.")
+                    if item.get("status") == "PAUSED":
+                        print("    For nonstandard MR_SUCCESS with seven DNA strands in a separate "
+                              "sequence file · nasolve guide --route full-auto")
+                else:
+                    print("    PROVISIONAL FULL-AUTO RESULT · Check the stage and diagnostic before continuing.")
             for note in item.get("preparation_notes", []):
                 print("    Preparation note: " + note)
             for warning in item.get("scientific_warnings", []):
@@ -924,7 +965,7 @@ def _campaign(args: argparse.Namespace) -> int:
                 print(f"    Checkpoint: {item['checkpoint']}")
                 if item.get("run"):
                     command = [
-                        "./nasolve", "show", str(args.root.expanduser().resolve() / item["run"]),
+                        "nasolve", "show", str(args.root.expanduser().resolve() / item["run"]),
                         "--checkpoint", item["checkpoint"],
                     ]
                     print(f"    Inspect: {shlex.join(command)}")
@@ -937,7 +978,7 @@ def _campaign(args: argparse.Namespace) -> int:
         for issue in result.get("integrity_issues", []):
             print(f"  {issue}")
         if activated_view is not None:
-            print("Active Coot view: ./nasolve show (selected run's current checkpoint)")
+            print("Active Coot view: nasolve show (selected run's current checkpoint)")
     flagged = counts["blocked"] or result.get("integrity") == "DRIFT"
     if execution is not None:
         flagged = flagged or any(
@@ -992,6 +1033,21 @@ def _configure_coot(path: str | None) -> int:
     return 0
 
 
+def _configure_private_donors(choice: str) -> int:
+    try:
+        config = load_config()
+        if choice == "off" or (choice == "on" and not config.private_donors):
+            config.private_donors = choice == "on"
+            save_config(config, enable_private_donors=config.private_donors)
+            config = load_config()
+    except ConfigError as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
+    state = "on" if config.private_donors else "off"
+    print(f"Private donor recovery is {state} for this user.")
+    return 0
+
+
 def _check(explicit: str | None, *, offline: bool = False) -> int:
     print(f"Python {sys.version.split()[0]}: OK")
     na_version = _narestraints_version()
@@ -1021,7 +1077,7 @@ def _check(explicit: str | None, *, offline: bool = False) -> int:
         remember_coot(config, coot)
         save_config(config)
     except CootDiscoveryError as exc:
-        print("Coot: NOT CONFIGURED (needed only when PostMR must mutate supported bases)")
+        print("Coot: NOT CONFIGURED (needed for new drawing builds and some PostMR base changes)")
         print(str(exc))
     else:
         print(f"Coot {coot.version}: OK")
@@ -1593,10 +1649,10 @@ def _refine_doctor(args: argparse.Namespace) -> int:
         for action in triage.get("next_actions", []):
             print(f"  Next: {action}")
     if result.recommended_checkpoint:
-        inspect_command = shlex.join([
-            "nasolve", "show", str(result.run_directory),
-            "--checkpoint", result.recommended_checkpoint,
-        ])
+        inspect_args = [
+            "show", str(result.run_directory), "--checkpoint", result.recommended_checkpoint,
+        ]
+        inspect_command = shlex.join(["nasolve", *inspect_args])
         select_command = shlex.join([
             "nasolve", "checkpoints", "use", str(result.run_directory),
             result.recommended_checkpoint,
@@ -1619,10 +1675,7 @@ def _refine_doctor(args: argparse.Namespace) -> int:
                     print()
                     answer = "n"
                 if answer in {"i", "inspect"}:
-                    view_status = _show(argparse.Namespace(
-                        target=result.run_directory, dataset=None, stage=None,
-                        checkpoint=result.recommended_checkpoint, coot=None,
-                    ))
+                    view_status = _show(build_parser().parse_args(inspect_args))
                     if view_status == 0:
                         print("Inspect the model and maps in Coot, then return here to enter y or n.")
                     else:
@@ -1736,7 +1789,31 @@ def _checkpoints(args: argparse.Namespace) -> int:
     return 2
 
 
+def _show_automation(run: Path) -> dict | None:
+    # Review warnings travel with the run even outside campaign status.
+    try:
+        automation = json.loads((run / "report.json").read_text()).get("campaign_automation")
+    except (OSError, ValueError, AttributeError):
+        automation = None
+    if isinstance(automation, dict):
+        return automation
+    return None
+
+
+def _print_show_warnings(automation: dict | None) -> None:
+    if automation is not None:
+        print("PROVISIONAL FULL-AUTO. Inspect the maps, model and decision history before accepting.")
+        for warning in automation.get("warnings", []):
+            print(f"WARNING: {warning}")
+
+
 def _show(args: argparse.Namespace) -> int:
+    offline = args.density_html is not None or args.site is not None
+    if offline and (not args.density_html or not args.site or not args.checkpoint or
+                    args.stage or args.coot or args.preparation_attempt is not None):
+        print("Use show RUN --checkpoint ID --site A:12 B:4 --density-html NEW.html "
+              "without --stage, --coot or --preparation-attempt.", file=sys.stderr)
+        return 2
     try:
         config = load_config()
         if args.target is None:
@@ -1755,6 +1832,24 @@ def _show(args: argparse.Namespace) -> int:
                     None, config, current_directory_fallback=False
                 )
             run = resolve_run(args.target, dataset)
+        if offline:
+            try:
+                from .checkpoint_density import save_comparison
+                phenix = discover_phenix(config, explicit=args.phenix_root)
+                automation = _show_automation(run)
+                save_comparison(run, args.checkpoint, args.site, args.density_html, phenix,
+                                provisional=automation is not None)
+            except ImportError as exc:
+                print(f"Density view needs NASolve[topology] and Phenix. {exc}", file=sys.stderr)
+                return 2
+            except (OSError, ValueError, RuntimeError) as exc:
+                print(f"Density view error: {exc}", file=sys.stderr)
+                return 2
+            print(f"Saved {args.density_html} with the refinement map held fixed. "
+                  "No checkpoint was selected or changed.")
+            print("Open Measure to pick atoms or choose a printed bond or angle from Final GEO.")
+            _print_show_warnings(automation)
+            return 0
         coot = discover_coot(config, explicit=args.coot)
         remember_coot(config, coot)
         save_config(config)
@@ -1766,18 +1861,11 @@ def _show(args: argparse.Namespace) -> int:
             preparation_attempt=getattr(args, "preparation_attempt", None),
         )
     except (ConfigError, CootDiscoveryError, CootViewError) as exc:
-        print(f"Coot view error: {exc}", file=sys.stderr)
+        mode = "Density" if offline else "Coot"
+        print(f"{mode} view error: {exc}", file=sys.stderr)
         return 2
     print(f"Opened {result.stage} in run: {result.run_directory}")
-    # Review warnings travel with the run even outside campaign status.
-    try:
-        automation = json.loads((result.run_directory / "report.json").read_text()).get("campaign_automation")
-    except (OSError, ValueError, AttributeError):
-        automation = None
-    if isinstance(automation, dict):
-        print("PROVISIONAL FULL-AUTO: inspect the maps/model and decision history; this is not user approval.")
-        for warning in automation.get("warnings", []):
-            print("WARNING: " + str(warning))
+    _print_show_warnings(_show_automation(result.run_directory))
     print(f"Model source: {result.source}")
     print(f"Model: {result.model_path}")
     print(f"Map source: {result.map_source}")
@@ -2730,6 +2818,9 @@ def _cif_doctor(args: argparse.Namespace) -> int:
             print(text, end="")
         else:
             print(f"CIF Doctor: {payload.get('status', 'PREPARED')}")
+            if "dictionary_status" in payload and "refined_links" in payload:
+                print(f"Dictionary assessment · {payload['dictionary_status']}. "
+                      "Read the preflight and final link checks separately.")
             for item in payload.get("template_bonds", {}).get("components", []):
                 label = f"Dictionary {item['input_index'] + 1}, {item['component']}"
                 if "reason" in item:
@@ -2930,10 +3021,15 @@ def _cif_doctor(args: argparse.Namespace) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    if args.command == "guide":
+        from .command_guide import command
+        return command(args)
     if args.command == "configure" and args.configure_target == "phenix":
         return _configure_phenix(args.path)
     if args.command == "configure" and args.configure_target == "coot":
         return _configure_coot(args.path)
+    if args.command == "configure" and args.configure_target == "private-donors":
+        return _configure_private_donors(args.choice)
     if args.command == "workspace":
         return _workspace(args)
     if args.command == "preset":

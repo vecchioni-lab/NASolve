@@ -138,22 +138,20 @@ def _build_molecule(strands, repeat, pose, sources, images):
     return raw, links, removed, rounding
 
 
-def expand_repeat(packet, number, rank, generator, destination, *, observed_mtz=None):
-    """Write a canonical physical molecule and every linear O3′–P distance, retaining the numbered run."""
-    packet = Path(packet).resolve(strict=True)
-    destination = Path(destination)
-    check_pose_destination(destination, packet)
-    pose = read_pose(packet, number, rank, observed_mtz=observed_mtz)
+def physical_strands(packet, pose):
     target = resolve_artifact_path(pose["target"], packet)
     if target is None:
         raise ValueError("The physical target sequences must match the search packet.")
     strands = read_sequence_file(target)
     if file_sha256(target) != pose["target"]["sha256"]:
         raise ValueError("The physical strand sequences changed while the placement was being read.")
-    with measured_repeat_arm(packet, pose) as (model, repeat, orbits):
-        images, choice = _selected_images(orbits, generator)
-        sources = _source_residues(model, orbits["measured_model_sha256"])
-        raw, links, removed, rounding = _build_molecule(strands, repeat, pose, sources, images)
+    return strands
+
+
+def assemble_image(strands, pose, repeat, sources, orbits, generator):
+    """Measure one complete finite assignment on the same written bytes used by expand-repeat."""
+    images, choice = _selected_images(orbits, generator)
+    raw, links, removed, rounding = _build_molecule(strands, repeat, pose, sources, images)
     by_site = {(link["strand"], link["after"]): link for link in links}
     crossings = [{**edge, "distance_A": by_site[edge["strand"], edge["after"]]["distance_A"]}
                  for edge in orbits["edges"]]
@@ -169,7 +167,7 @@ def expand_repeat(packet, number, rank, generator, destination, *, observed_mtz=
         raise ValueError("A crossover has a different distance in the expanded physical strands.")
     report = {
         "schema": "nasolve.pre-mr-finite-assembly/1", "role": "inspection", "strands": strands,
-        "run": number, "rank": rank, "images": images, "body_cycle": repeat["bodies"],
+        "run": pose["run"], "rank": pose["rank"], "images": images, "body_cycle": repeat["bodies"],
         "representative_chain_ids": pose["bodies"][0]["chain_ids"],
         "anchor_contexts": {"model": "directory_containing_assembly_json",
                             "source_packet": "supplied_premr_search_packet"},
@@ -183,6 +181,25 @@ def expand_repeat(packet, number, rank, generator, destination, *, observed_mtz=
     }
     if "projection" in orbits:
         report["projection"] = orbits["projection"]
+    return report, raw
+
+
+def measured_expansion(packet, number, rank, generator, *, observed_mtz=None):
+    """Regenerate the exact expansion from its numbered placement, including core projection."""
+    pose = read_pose(packet, number, rank, observed_mtz=observed_mtz)
+    strands = physical_strands(packet, pose)
+    with measured_repeat_arm(packet, pose) as (model, repeat, orbits):
+        sources = _source_residues(model, orbits["measured_model_sha256"])
+        report, raw = assemble_image(strands, pose, repeat, sources, orbits, generator)
+    return report, raw, repeat, orbits["template_breaks"]
+
+
+def expand_repeat(packet, number, rank, generator, destination, *, observed_mtz=None):
+    """Write a canonical physical molecule and every linear O3′–P distance, retaining the numbered run."""
+    packet = Path(packet).resolve(strict=True)
+    destination = Path(destination)
+    check_pose_destination(destination, packet)
+    report, raw, _, _ = measured_expansion(packet, number, rank, generator, observed_mtz=observed_mtz)
     outputs = [(destination / "molecule.cif", raw), (destination / "assembly.json", report_bytes(report))]
     destination.mkdir()
     try:

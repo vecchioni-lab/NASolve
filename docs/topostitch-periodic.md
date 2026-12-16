@@ -27487,7 +27487,7 @@ Reversing pair-centre order alone does not repair the labelled discrepancy.
 - Primary `prepared-003/plan.json` and `position-only-plan.json`; native
   `synthetic-control/`, `aligned/`, `azimuth-control/`; `geometry-002/`,
   `common-scattering/`, `cold-readback.json` and the source-bound `checkout/`.
-- [Transparent same-camera molecular page](../../../ScienceCheckouts/Linden/2026-12-08-3t18-bridge/fixed-flanks/index.html),
+- Transparent same-camera molecular page (local review at `ScienceCheckouts:Linden/2026-12-08-3t18-bridge/fixed-flanks/index.html`),
   with editable HTML, measurements and derived ASU downloads. Actual ChimeraX
   1.12 exports: soft lighting, silhouettes, thin rings, transparent background;
   automatic missing-structure dashes hidden so declared routes remain explicit.
@@ -27570,7 +27570,7 @@ barycentric solves, brute-force contact counts and scale replay pass **13,689
 checks**. Existing source and image owners are reused; no public runtime/schema,
 dependency, migration, selection or supported API changes.
 
-[Five transparent same-camera views and compact comparison](../../../ScienceCheckouts/Linden/2026-12-08-3t18-bridge/local-step/index.html)
+Five transparent same-camera views and compact comparison (local review at `ScienceCheckouts:Linden/2026-12-08-3t18-bridge/local-step/index.html`)
 retain editable HTML and unselected PDBs. ChimeraX 1.12 uses source-declared
 bonds, soft light, silhouettes and thin rings; the cropped display is not a
 physical recut. Offline Chrome verifies ten local links, all five images and
@@ -27651,8 +27651,8 @@ fixed-crossover terminal family without requiring that retraction.
 Plans, actual profiles, all outcomes, `frozen-choice.json` and private runners
 retain sources and refusals. Independent finite reconstruction, metadata,
 held-coordinate, phosphate and score checks pass 10,699 / 11,363 checks.
-[Interior figure and exact profiles](../../../ScienceCheckouts/Linden/2026-12-08-3t18-bridge/interior-bend/index.html)
-and [terminal figure and separate end descriptors](../../../ScienceCheckouts/Linden/2026-12-08-3t18-bridge/terminal-bend/index.html)
+Interior figure and exact profiles (local review at `ScienceCheckouts:Linden/2026-12-08-3t18-bridge/interior-bend/index.html`)
+and terminal figure and separate end descriptors (local review at `ScienceCheckouts:Linden/2026-12-08-3t18-bridge/terminal-bend/index.html`)
 include editable SVG/HTML and prospective PDBs. Offline Chrome checks nine/seven
 local links, images and 390-pixel layouts. W482's browser receipt is supplemental
 to its original frozen manifest. No relocated public execution is claimed.
@@ -27732,7 +27732,7 @@ and native all-atom checks. A known whole-body relocation returns at numerical
 precision; a 0.05 Å displaced-atom control remains distinguishable. Original
 inputs retain their hashes. Chrome 158 checks both images, six local links and
 the 390-pixel layout offline; browser receipts supplement the frozen manifest.
-[Low-text comparison and editable figure](../../ScienceCheckouts/Linden/2026-12-08-3t18-bridge/measured-fragment/index.html).
+Low-text comparison and editable figure (local review at `ScienceCheckouts:Linden/2026-12-08-3t18-bridge/measured-fragment/index.html`).
 Public runtime, schemas and dependencies are unchanged; generated science is
 excluded from Git. The focused roadmap checks cover documentation, not a new
 full-suite or general reconstruction qualification.
@@ -27761,7 +27761,7 @@ Source-bound readback under
 `2ba61c0e563351f961370a944792af4d2ae9a8c37b84a9f6cd07e95bfc46bd77`;
 `arm-physical-001/results.json`
 `2ba09a3a551d376aa96204188fef17351a309c2c29a2bc378edcd5fa231d4b2f`.
-[Rowan's matched ordinary figure](../../../ScienceCheckouts/Rowan/2026-12-08_3t18-reference/arms.html).
+Rowan's matched ordinary figure (local review at `ScienceCheckouts:Rowan/2026-12-08_3t18-reference/arms.html`).
 These observations do not choose the separate W484 measured-source input.
 
 
@@ -27831,7 +27831,7 @@ rank 1 is `cfbfd0ddcb18254c5ef7deca2f4063d8813ea5ac5b481f8f2af7c2396c49ce5d`.
 Independent source/identity/native-transform, all-link and second-solver
 phosphate checks pass **28,076** comparisons. The common display transform
 preserves the complete threefold generator correspondence; no arm is fitted
-separately. [Low-text full-arm comparison and editable figure](../../ScienceCheckouts/Linden/2026-12-08-3t18-bridge/measured-full/index.html).
+separately. Low-text full-arm comparison and editable figure (local review at `ScienceCheckouts:Linden/2026-12-08-3t18-bridge/measured-full/index.html`).
 
 The conditional source-mapping and chemical construction remain a recorded
 pilot using existing owners, not an automatic similar-structure reconstruction
@@ -27903,7 +27903,7 @@ Private manifest `NASolve:branch-artifacts/willow/w486-measured-receiving-bounds
 SHA-256 `52e74b1958e0bd858dc6bc8adfb33892ec0ffd4776b7f23264ecd9d04351f181`,
 binds the source, all 179 bounds, original observer refusal, two actual native
 interpretations, dictionaries/proxies, stored coordinates, controls and figure.
-[Compact receiving comparison and editable span figure](../../ScienceCheckouts/Linden/2026-12-08-3t18-bridge/measured-receiving/index.html).
+Compact receiving comparison and editable span figure (local review at `ScienceCheckouts:Linden/2026-12-08-3t18-bridge/measured-receiving/index.html`).
 Offline Chrome 158 loads both figures and all six local links, including at
 390-pixel width without horizontal overflow. Browser receipts are supplemental
 to the frozen manifest. Private scientific files stay excluded from Git.
@@ -27957,7 +27957,7 @@ Private manifest `NASolve:branch-artifacts/willow/w487-measured-periodic-recover
 SHA-256 `6b74215d57e47cfe37ca6989532f1b97e128b998638762c7fa5365f7d4542e4c`,
 binds the source/mask/budget, exact native worker derivation, raw/full/projected
 coordinates, all chemical and packing readbacks, independent checks, transparent
-ChimeraX 1.12 figures and editable comparison. [Same-frame local molecular comparison](../../ScienceCheckouts/Linden/2026-12-08-3t18-bridge/measured-recovery/index.html).
+ChimeraX 1.12 figures and editable comparison. Same-frame local molecular comparison (local review at `ScienceCheckouts:Linden/2026-12-08-3t18-bridge/measured-recovery/index.html`).
 The mesh is the four named oxygen vertices, not density; sugar/backbone atoms
 are displayed, while the fixed paired bases are omitted for clarity.
 Public runtime, artifact schemas, dependencies and selection are unchanged.
@@ -28071,7 +28071,7 @@ runtime, schema, dependency, scientific default or selection changes.
 
 Private evidence: `NASolve:branch-artifacts/willow/w488-unbent-mr-atlas/manifest.json`,
 SHA-256 `9cde1bb9b6635a5822cbfa8ea650b940a3d232709a717655d4b363965f8c0ce5`. The compact
-[four-case atlas and editable figure](../../../ScienceCheckouts/Linden/2026-12-08-unbent-mr/index.html)
+four-case atlas and editable figure (local review at `ScienceCheckouts:Linden/2026-12-08-unbent-mr/index.html`)
 includes transparent ChimeraX 1.12 exports and all ranks, source receipts and
 methods. Source exports are preserved; unused transparent viewport is cropped
 only in report copies. Each case and its context share one viewing rotation;
@@ -28118,7 +28118,7 @@ requests or script errors and no horizontal overflow at 390 px. This is a
 private scientific viewer, not a public NASolve API/runtime change. No full
 suite or native refinement was run. Original scientific payloads stay ignored.
 
-[Six-end viewer and transparent figures](../../../ScienceCheckouts/Linden/2026-12-09-end-views/index.html).
+Six-end viewer and transparent figures (local review at `ScienceCheckouts:Linden/2026-12-09-end-views/index.html`).
 Evidence `NASolve:branch-artifacts/willow/w489-end-views/manifest.json`, SHA-256
 `e5b8385625916ba17230b009ffde891dbff0d81c377ba869b0fec5c9eca7ea07`. The source images, native geometry, image choices and original
 failed headless launch are retained. On this Mac, installed GUI rendering was
@@ -30695,8 +30695,11 @@ physical ledger and edits, not origin IDs alone. Freeze atom order, movable
 identities and targets; retain unsupported rows as incomplete evidence. Report
 which declared repair defects cannot change, separating inherited defects from
 construction-created ones and native widths from NA-Val population intervals.
-This adapter is **planned**, not implemented; no new motion algorithm or repeated
-W535 experiment is justified by the review. The prior selected-environment
+**15 December follow-up.** The [fixed 3T18 control](pre-mr-models.md#which-strain-would-a-fixed-model-retain)
+checks the counts, active targets and raw sums for all identity-image bonds
+and angles before movement. The general adapter still needs positive
+crystal-image evidence and a qualified receiving workflow. Keep W535
+as the original refusal. The prior selected-environment
 contract is in [CIF Doctor](cif-doctor.md#selected-environment-review-c131).
 
 The independent native-start replay also preserves a numerical distinction:
@@ -31151,3 +31154,191 @@ Private evidence under the declared NASolve anchor:
 
 Coordinates, observations and display payloads remain private and excluded
 from Git. This record documents a usable receiving step, not a solved dataset.
+
+## W544 — test density support before reconstructing a phosphate path
+
+This private diagnostic asks whether a density feature can constrain an actual
+899 phosphorus path without mistaking model-derived phases for independent
+evidence. It uses corrected W533 coordinates and the frozen W542 work-only
+scattering policy. It does not move the molecular model, implement a released
+detector, or establish the cause of the high Rfree. The separate W543 installed
+refinement child and its test-inclusive ML maps remain unchanged.
+
+**Prior work and role.** W165 already specifies the detector concept. W155/W160
+and W170 show that position, displacement parameters and density height are not
+uniquely related; W449 changes phosphate residual signs by scaling alone.
+Those controls are retained rather than repeated. This experiment therefore
+freezes the 1,881 work observations, W542 scale, B/Q and crystallographic frame,
+excludes original test amplitudes, and varies the explicitly declared phases
+and scattering groups. The eventual role is a candidate-screening step before
+complete-geometry reconstruction and matched refinement, not a substitute for
+either gate.
+
+**Detection and numerical checks.** The existing private periodic sampler
+measures all 119 source P sites plus the ten phosphorus occurrences in the
+existing image-resolved display. Radius 2/3 Å and spacing 0.5/0.25 Å panels show
+that positive maxima touch the sampling boundary in 387 of 476 source panels.
+An apparent centroid direction is therefore often not a localized destination.
+Grid interpolation differs by up to 0.225 source sigma between equivalent
+crystal images; exact Fourier sampling restores agreement to approximately
+8e-15 sigma. Display bands, silhouettes, clipping and fading can also change
+apparent overlap during camera rotation without changing the density.
+
+**Fixed path family.** The actual identity-image A2/A3/A4 phosphorus sites
+define a quadratic through three points. Thirteen alternatives displace only
+its middle control point by zero or ±0.5/±1 Å along the premeasured residual
+gradient and two orthogonal directions. Forty-one frozen nodes and chord-length
+trapezoid weights define each path score. A2/A4 positions are imposed, not
+experimentally certified; endpoint tangents can turn by about 18°. These are
+phosphorus-centre curves, not the O3′–P–O5′ covalent chain. Independent algebra
+reproduces all nodes and verifies no stall or reversal along the end-to-end
+chord; this does not establish chemical closure or density quadrature accuracy.
+
+**Phase sensitivity.** With identical observed amplitudes, compare ordinary
+Fo maps from full W533 phases and phases omitting ten A3 sugar/phosphate atoms.
+A3 C1′/base and both complete flanks remain. The −1 Å lateral curve wins both
+arc and middle-point rankings, at the boundary of the tested family. Its
+middle-point density nevertheless changes from 1.684 to 0.03350 in a common
+full-Fo sigma. Frozen W542 Fo−Fc favours a different, gradient-aligned curve.
+
+The following single control omits all 61 atoms of A2–A4, with one direct
+retained-atom check of the complex-factor subtraction. Only source, −1 Å
+lateral and +1 Å opposite paths are retained. Their ordinary-Fo means are
+−0.2044/−0.09516/−0.2320 and middle points −0.6643/−0.5079/−0.6000 in the same
+reference units. The lateral path still has the highest average. The regional
+signed residual's middle point instead prefers the opposite direction
+(0.1530 versus 0.1032 lateral). Below-mean omit density does not prove an atom
+is absent; it demonstrates the insufficiency of this phase-dependent feature
+for a new site assignment.
+
+**Phosphorus-only scattering probes.** The empty region is compared with three
+source P scatterers and with three P scatterers having only the middle site
+changed to the previously selected lateral position. B=139.97 Å², Q=1, the two
+endpoint P positions and the number of added atoms are identical. Fifty-eight
+other regional atoms remain omitted. Every state-specific residual is measured
+at both identical Cartesian A3 probe positions; it is not used to select the
+original path. Both add-backs make both A3 readings slightly negative. Alternate
+minus source changes the whole-work absolute residual by −1.626e-5 and the
+normalized squared residual by +3.396e-6: the tiny preferences disagree. These
+are incomplete-model, fixed-scale scattering comparisons, not new refinement
+Rwork/Rfree values. No atomic reconstruction follows from this result.
+
+**Secondary contrast.** A saved-output review identifies F3 as the only one
+of the ten displayed sites whose positive maximum stays interior in all four
+sampling panels, although 16 of 119 source P sites share that property. A3's
+maximum follows the boundary; F3's stays about 1.12–1.15 Å from its source P.
+One separately frozen whole-F2–F4 omission tests the seven previously fixed
+F3 points. In full-to-omit Fo the centre/forward values change from
+2.289/2.457 to 0.2271/0.3048 in common reference units. The forward point beats
+the strongest omitted-map lateral by 0.06396 Fo units and 0.05088 residual
+units, although full Fo prefers a lateral point. All seven omitted signed
+readings remain broadly positive (0.9643–1.416), also consistent with missing
+non-P scattering. This data-informed comparison is not a replacement for
+A2–A4 or an independently known positive control.
+
+The more persistent F3 direction motivates only a five-curve, one-dimensional
+readback of the saved coefficients. Midpoint shifts are −0.5, 0, +0.5, +1 and
++1.5 Å along the already chosen gradient, with identical F2/F4 source endpoints.
+At +1.5 Å the P-centre path lengthens from 12.927 to 13.402 Å and endpoint
+tangents turn 24.41°/20.64°; these are geometric costs, not verified covalent
+feasibility. No new direction, factor calculation or molecular model is needed.
+All 820 saved point values and 20 weighted means are independently checked.
+The +0.5 Å path leads full/omitted Fo and full signed arc averages, while the
+omitted signed arc favours source and the omitted-map midpoints favour +1 Å.
+The omitted-Fo mean difference between +0.5 and +1 Å is only 0.0012 reference
+sigma. This is an interior directional cue along the tested axis, not a unique
+position or uncertainty estimate. It can motivate one explicitly hypothetical
+complete-atom construction; it does not remove chemical or refinement gates.
+
+**Presentation and validation.** Private 3D views retain the exact 240 reference
+atoms, 266 bonds and crystal frame. The first view switches Fo phases while
+retaining the same signed residual. The regional view switches both Fo and
+the signed residual; omitted atoms remain drawn as reference coordinates.
+Fo maps share their full-model reference sigma; residuals share the W542
+reference sigma. Exact Fourier readings, saved-array arithmetic, input hashes,
+image relations, source/grids and decoded payloads are independently checked.
+Browser interaction remains unverified because local-file preview was blocked.
+No public runtime/schema, original observations, topology or coordinate model
+is changed. Focused documentation checks suffice for this local evidence
+update; a new full suite or main merge is not part of W544.
+
+The editable explanatory figure and report use the established private
+ScienceCheckouts workflow. Complete force/geometry admission and written-endpoint
+refinement survival remain required before adopting any later density-guided
+repair. Current group-B/scale, 3T18, X11 and deposited-example walkthrough queues
+remain separate.
+
+![Schematic of the primary density-path controls](figures/topostitch-density-path-w544.svg)
+
+The figure is schematic. Exact curves, map coefficients and the full report remain private at `ScienceCheckouts:Linden/2026-12-12_density-path/`; the checksum-bound diagnostic is `NASolve:branch-artifacts/willow/2026-12-12-density-path/scientific-checkpoint.json`. W545 is the separate proposed full-atom follow-up, not part of this completed diagnostic.
+
+## W545 — carry one density-informed phosphate hypothesis through refinement
+
+W545 tests the conditional F3 direction from W544 as a complete-atom hypothesis.
+A proper inverse crystal-image transform moves F3 P/OP1/OP2 by 0.5 Å. One
+complete-geometry minimization then permits 27 F2–F4 sugar/backbone atoms to
+accommodate while 2,535 other atoms remain fixed. Its raw and written endpoints
+stay within the new 1 Å construction bound from W533. The native covalent
+limits pass, but one independent F2 sugar-angle interval exception and an
+exchanged hydrogen clash accompany the explicit diagnostic receiving decision.
+
+A fresh installed prepared-source REVIEW root, zero-cycle preflight and one
+released XYZ cycle retain the original observation/flag membership, 119 real
+links, 7,951 native definitions and 51 image additions. The existing W543
+unchanged-source child supplies the matched control. Both use fixed B/Q and
+effective unit weights with `main.bulk_solvent_and_scale=False`; this disables
+a separate bulk/anisotropic optimization, not all internal scalar handling.
+The construction bound is not imposed on the subsequent full XYZ refinement.
+
+F3 retains **+0.2851 Å** along the proposed direction with **0.2604 Å** orthogonal
+motion, versus **−0.1042 Å** and **0.1421 Å** in W543. The F2 sugar angle clears
+to **115.1°** (control **114.2°**). Both children have zero frozen native
+covalent outliers above four widths and zero independent bond/angle interval
+exceptions. All P enclosures/orders, sugar signs and real ends survive; the
+periodic/internal raw short-contact screens are clear. ASU Probe gives 40
+overlaps versus 41, with a new local contact and two lost contacts rather than
+uniform packing improvement.
+
+Native **Rwork/Rfree = 0.5364/0.4671**, versus **0.5361/0.4679** for W543. This
+small mixed change is not recovery toward the approximately 0.32 whole-model
+benchmark. The other weak interfaces remain open. No model is adopted.
+
+The separate fixed-map readback samples the four written stages in the same
+W533 full/region-omit Fo and signed residual coefficients, using the actual
+three-P quadratic and 41-node chord-length trapezoid weights. The final W545 trace reads
+higher than W543 in all four saved-map averages and at F3. These maps helped
+generate the proposal and retain source-derived phases, so this is conditional
+local persistence, not independent validation or a new endpoint map.
+
+The private report and two 3D comparisons are at
+`ScienceCheckouts:Linden/2026-12-12_f3-survival/`. Their exact W544 meshes stay
+fixed while the displayed written coordinates change; stale source-only
+atom samples are removed. Browser interaction remains unverified. Scientific
+evidence is anchored under
+`NASolve:branch-artifacts/willow/2026-12-12-f3-construction/` and the matched
+Cedar/Alder records. The local construction is a private experiment; the
+receiving/refinement commands are released. This is neither a general density
+optimizer nor ordinary AutoMR/PostMR integration. No full suite or main merge
+was performed for this experiment.
+
+## 899-8N donor transfer and matched refinements
+
+The separate 899-9N reference fits its own 5.85 Å data at 0.1781/0.1917. The 8N comparison uses the 6.39 Å data, the original test assignment and the 8N centre-strand nick. The shared atom names and different cleavage registers were mapped explicitly. The two model constructions used the appropriate P6₅ images, original 1,881 work and 88 test reflections, and the released prepared-source receiver. Coordinates, maps and numerical records are retained in the private project workspace.
+
+| Update | Experiment | Result and limit |
+| --- | --- | --- |
+| W546 | Transfer the placed 9N shape onto the complete 8N strands | At fixed isotropic B the matched released Phenix XYZ results are 0.3784/0.3565 for the direct transfer, 0.5319/0.4762 for 18 sugar landmarks and 0.5361/0.4679 for the unchanged repair. The full shape advantage persists across all six working shells. All 119 real joins, 378 checked sugar signs and seven 5′ hydroxyls survive. Direct retains incomplete sticky interfaces and 66 supplied-ASU Probe overlaps. Both models are exploratory prepared-source children. The 88 original test reflections have earlier exposure. |
+| W547 | Test directional attenuation on three fixed written 8N models | Nine work-trained forecasts were fixed before scoring the original test reflections. Basal/axial scaling gives direct 0.3518/0.3205, sparse 0.5050/0.4514 and unchanged 0.5084/0.4423. Adding solvent gives direct 0.3464/0.3261. These are fixed-coordinate amplitude residuals with a work-trained scalar. All axial-only basal parameters reached zero, and all solvent fits hit two upper bounds. The original test set is historical. |
+| W548 | Compare four forced settings with the same placed-donor search model | With identical 1,881 work inputs, P6₅ gave TFZ 19.9/LLG 472 and no short external contacts. P6₁ gave 12.9/232, 79 unique external contacts below 2.2 Å and a closest distance of 0.440 Å. P6₃ and P6 gave no written placement. The matched subset excludes the same ten original measured axial absences in each setting. The second lattice orientation and raw detector evidence remain processing questions. |
+| W549 | Test the reported reciprocal twin law on the working intensities | Five held-work splits by symmetry and twin orbits favor a small conditional mixture under k,h,−l. At fitted fraction 0.0383 on full work, pooled work-fold amplitude R shifts 0.3531 to 0.3484. Larger fixed fractions worsen the squared objective. The intensity-only estimates disagree, and the 28.5° orientation is not linked to this exact reciprocal operation. The work-calibrated mixture is model dependent. |
+| W550 | Test a two-seam graft of four paired A/F nucleotides | A single four-residue graft and 40-atom geometry cycle retain all five desired contacts at 2.87–3.12 Å. The A seam recovers. The F3 O5′–C5′ bond remains 4.76 standard deviations above target and three F-side angles exceed four widths. Geometry review stopped progression to diffraction. The fixed-base 40-atom scope leaves a 12.35° F2/F3 stacking tilt. Coupled base/sugar movement is a separate prospective experiment. No W550 work score or XYZ refinement was performed. |
+| W551 | Compare effective attenuation by arm or chemical group | Across held working rows, direct common/arm/chemical partitions give amplitude R 0.3531/0.3527/0.3496, with a small conditional amplitude benefit for base/sugar/phosphate groups. The squared-error difference for the chemical grouping includes zero. Observed working rows informed the coordinates, basal estimates reach bounds, and these are calculated effective group coefficients. |
+| W552 | Measure a local whole-body displacement in P6₅ | The best basal translation has magnitude 0.0556 Å. Pooled held-work amplitude R shifts 0.3531 to 0.3524. The conditional intervals for both amplitude and squared residual changes include zero. The model and orientation were fixed, and the search was restricted to ±2 Å along both basal axes. Translation along the polar axis changes the origin-dependent phase. |
+| W553 | Test a predeclared collective bend between the complete target shapes | Seven frozen whole-nucleotide deformations were evaluated. The original direct model led on all work. Five-fold selection slightly worsened pooled amplitude R from 0.3531 to 0.3539. All nonzero states damaged covalent joins. Only one observed deformation axis was tested. Each nucleotide was held internally rigid. The prospective continuation criteria were unmet. |
+| W554 | Refine the donor-shaped 8N model with fixed directional atomic scattering | One matched Phenix XYZ cycle gave native Rwork/Rfree 0.3361/0.3520 versus 0.3784/0.3565 from the same coordinates with isotropic B. All 2,562 fixed tensors survived native interpretation and writing. The two children differ by 0.119 Å RMS at C1′. The original 119 joins and seven 5′ hydroxyls were preserved. The effective tensor came from a work-only fit and has a near-zero basal component. The historical 88-test improvement is 0.0045. A/F presents the wrong thymine edge and all three end networks are incomplete. The 0.3205 figure belongs to the separate fixed-coordinate forecast. |
+
+The local HTML report includes whole-molecule, central-strand and A/F views, along with work-only maps from the complete or regionally omitted regularized direct model. These maps retain model phases. Coot 1.3.3 loaded both isotropic written children and the central omission. The browser scene contents and handlers were checked offline.
+
+After aligning the six A1 thymine ring atoms, the nine F2 adenine ring atoms differ by a 93.29° rotation and a 1.25 Å centroid shift between the W543 and W554 coordinates. The ring planes within each pair differ by only 1.51° and 0.54°. In W554 the F2 N6 to A1 O2 and O4 distances are 2.685 and 4.039 Å. This coordinate comparison identifies an in-plane orientation to test against the work maps and the F2/F3 backbone. Local figure and Coot measurements are in `NASolve:branch-artifacts/willow/2026-12-12-899-donor-shape/tip-inspection-001/README.md`.
+
+Report anchor `ScienceCheckouts:Linden/2026-12-12_899-donor-shape/index.html`. The exact coordinates, program versions, work and test roles, and relative evidence paths are indexed in `NASolve:branch-artifacts/willow/2026-12-12-899-donor-shape/scientific-checkpoint.json`.

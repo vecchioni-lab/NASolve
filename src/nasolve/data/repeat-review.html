@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Follow the backbone · NASolve</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#112e42;--muted:#4b6377;--line:#d3e1e5;--teal:#006c65;--warn:#982451;--pale:#edf6f4}
+body{margin:0;background:#f2f6f7;color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1360px,100%);margin:auto;padding:20px clamp(12px,3vw,45px) 52px}
+header,nav,.line,.flex,.legend,.actions,.phead,.metric,.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header,nav,.line,.phead,.metric{justify-content:space-between}
+header{border-bottom:1px solid #c9dadd;padding-bottom:12px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(29px,3.2vw,43px);letter-spacing:-.04em;line-height:1.13;margin:18px 0 7px}
+h2{font-size:20px;letter-spacing:-.022em;line-height:1.25}
+h3{font-size:16px}
+a,.eyebrow{color:var(--teal);font-weight:720;text-underline-offset:3px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+svg{vertical-align:middle;margin-right:8px}
+small,.note,.legend,footer,#details{font-size:13px;color:var(--muted)}
+.note{margin-top:5px}
+#lead{font-size:16px;color:#3f5e72}
+nav{margin:17px 0 10px}
+button,select{cursor:pointer;font:inherit;font-size:14px;border:1px solid #b9ced7;color:inherit;background:#fff;border-radius:7px;line-height:1.35;padding:7px 10px;max-width:100%;min-height:34px}
+button:hover,select:hover{border-color:var(--teal);background:#f5fbfa}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #ed9200;outline-offset:3px}
+#tools{margin-bottom:10px;min-height:37px;gap:10px}
+#tools select{min-width:min(100%,295px)}
+#tools label{font-size:13px;font-weight:660}
+section,.card,details{background:#fff;border:1px solid var(--line);border-radius:12px;min-width:0}
+section,details{margin-top:15px;padding:18px}
+.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.twins.single{grid-template-columns:100%}
+.card{overflow:hidden}
+.phead{padding:12px 16px 8px}
+.phead select{font-weight:730;font-size:16px;padding:6px 9px;max-width:calc(100% - 38px)}
+.tag{background:#deeeeb;padding:5px 9px;border-radius:6px;color:#00675f;font-weight:780;font-size:13px}
+.metric{padding:4px 16px 10px;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:7px}
+.metric strong{display:block;font-size:clamp(18px,1.8vw,24px);line-height:1.25;letter-spacing:-.025em}
+.metric>div+div{border-left:1px solid var(--line);padding-left:13px}
+canvas{width:100%;height:clamp(268px,30vw,398px);display:block;cursor:grab;touch-action:none;background:linear-gradient(#f7fafb,#fcfdfd);border-block:1px solid #e0e9ed}
+canvas:focus-visible{outline-offset:-3px}
+.foot{padding:10px 15px 12px;min-height:71px}
+.edge{display:flex;align-items:center;gap:7px;margin:3px 0;line-height:1.32;font-size:14px}
+.badge{display:inline-grid;place-items:center;min-width:20px;height:20px;color:white;background:#007a73;font-size:12px;font-weight:700;border-radius:50%}
+.edge strong{margin-left:auto;white-space:nowrap}
+.legend{gap:5px 14px;margin-top:10px}
+.legend span{white-space:nowrap}
+.legend i{display:inline-block;height:10px;width:10px;border-radius:50%;margin-right:5px}
+.legend .help{margin-left:auto;white-space:normal}
+#insight{margin-top:12px;font-size:15px;background:#e0efec;border-left:4px solid var(--teal);padding:10px 13px;color:#164d4e}
+#tracks{margin:15px 0 12px}
+.path{display:grid;margin-top:5px;gap:2px;align-items:center}
+.path b{font-size:14px;text-align:center}
+.path button{padding:0;min-width:0;min-height:25px;height:25px;font-size:12px;border-radius:4px;font-weight:630;color:#243f55;background:#e3edf0;position:relative;border:0}
+.path button.out{background:#f8c565;color:#502f03}
+.path button.unknown{background:#e6e4ee;color:#524466}
+.path button.gap{background:#93244e;color:white}
+.path button.xing:before{content:"";display:block;position:absolute;inset:2px 24% auto;height:3px;background:#193449;border-radius:2px}
+.path button.gap.xing:before{background:#fff}
+.path button[aria-pressed=true],.path button:hover{z-index:1;box-shadow:0 0 0 2px white,0 0 0 5px #0086df}
+.path button:focus-visible{z-index:2}
+#scale{font-size:13px;color:var(--muted)}
+#scale strong{color:var(--ink)}
+#stepData{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.box{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px;line-height:1.38}
+th,td{border-bottom:1px solid #e0e9ec;padding:8px 9px;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+th{font-size:13px;color:var(--muted);font-weight:640}
+th:first-child,td:first-child{text-align:left}
+td strong{font-weight:710}
+thead{background:#f3f7f8}
+td.warn{background:#fff3e0;color:#92351a;font-weight:650}
+#summary{margin:15px 0 9px}
+#summary tbody tr:hover{background:#f7fafb}
+#summary .name{text-align:left;min-width:117px}
+#summary button{padding:4px 8px;min-height:28px}
+summary{cursor:pointer;font-weight:710}
+details p,details .box,details ul,details .twins{margin-top:12px}
+details small{overflow-wrap:anywhere}
+#terms{min-width:370px}
+code{font-size:.92em;overflow-wrap:anywhere}
+footer{margin-top:18px}
+.hidden,[hidden]{display:none!important}
+@media(max-width:820px){
+ .phead,.metric,.foot{padding-left:11px;padding-right:11px}
+ .metric{grid-template-columns:1fr 1fr 1fr}
+ .metric small{font-size:12px}
+ .metric>div+div{padding-left:7px}
+ .path{gap:1px}
+ .path button{font-size:11px}
+ .path button.xing:before{top:4px}
+}
+@media(max-width:680px){
+ main{padding-top:12px}
+ header{gap:5px}
+ h1{margin-top:14px}
+ #lead{font-size:15px}
+ .twins{grid-template-columns:100%;gap:10px}
+ .actions{gap:6px}
+ section,details{padding:13px}
+ #tools{gap:6px}
+ #tools select{max-width:100%;min-width:0}
+ #tools p{max-width:100%}
+ .legend{gap:6px 10px}
+ .legend .help{margin-left:0}
+ canvas{height:254px}
+ .foot{min-height:0}
+ .metric small{font-size:12px}
+ .path{gap:2px}
+ .path button{min-height:28px;font-size:11px}
+ button,select{padding:7px 9px}
+}
+@media print{body{background:white}.actions,nav,#tools{display:none}.card,table{break-inside:avoid}main{padding:0}canvas{height:285px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="eyebrow"><svg width="27" height="26" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M16 3 2 27h28Z"/><circle cx="16" cy="3.5" r="2" fill="#006e68"/></svg>NASolve  /  Repeat review</div><div id="details"></div></header>
+<h1>Follow the backbone through three junctions</h1>
+<p id="identity"></p>
+<p id="lead"></p>
+<nav aria-label="Inspect the physical molecule"><div class="actions" id="modes"></div><div class="actions">
+<button id="ghost" aria-pressed="false">Overlay</button><button id="focus" aria-pressed="false">Close up</button>
+<button id="less" aria-label="Zoom out">−</button><button id="more" aria-label="Zoom in">+</button><button id="reset">Reset view</button>
+</div></nav>
+<div id="tools" class="flex"></div>
+<div id="cards" class="twins"></div>
+<div id="legend" class="legend"></div>
+<div id="insight" role="status"></div>
+<section id="comparison">
+<div class="line"><h2>What changed across the molecule?</h2><small>Choose a model for either panel.</small></div>
+<div class="box"><table id="summary"></table></div>
+<p class="note" id="balance"></p>
+</section>
+<section>
+<div class="line"><h2>Inspect each backbone step</h2><div class="actions" id="railChoice"></div></div>
+<p id="scale" class="note"></p>
+<div id="tracks"></div>
+<div class="legend"><span><i style="background:#e3edf0"></i>In range</span><span><i style="background:#f8c565"></i>Check local geometry</span><span><i style="background:#93244e"></i>O3′–P outside 1.25–2.10 Å</span><span><i style="background:#d9d3e7"></i>Unmeasured</span><span>Bar above a number · junction</span></div>
+<div id="stepData"></div>
+</section>
+<details><summary>Crystal images, coordinates and checks</summary><div id="method"></div>
+<p>All views use one Cartesian scale, origin and rotation. Drag or use the arrow keys. Select a C1′ to inspect a nearby step. Overlay draws the other panel in grey. Distances use the full 3D coordinates. A larger red or amber mark can cover several nearby short contacts. The selector lists each pair separately.</p>
+<p>Every named trial keeps the atom order, identities, occupancies and displacement parameters of the regenerated molecule. Only its coordinates can change. The comparison measures the supplied bytes directly, with no fitting. It cannot establish who made an edit, how they made it or how well it fits the density.</p>
+<p>Each step uses six lengths and eight angles from the DNA reference intervals. A named phosphate check tests whether O3′, O5′, OP1 and OP2 enclose P and compares their order with the starting molecule when both signs are resolved. The geometric guard is 10⁻⁶ Å. Review missing values separately. These screens do not certify chemical quality.</p>
+<p>Short contacts are interresidue heavy atom pairs below 2.2 Å after excluding direct and two-bond neighbours on the physical path. A short contact between two bases or C1′ atoms would remain if all bases and C1′ atoms were held. External counts are separate. They assume each listed whole-molecule copy carries the same physical opening. They count each external pair once per full P1 cell. This differs from counting contacts to the representative arm in the search.</p>
+<p>Only P 3 and P 6₃ are supported for this conditional cell check. It requires three unchanged noncollinear points and consistent movements of equivalent atoms to 10⁻⁵ Å. A blank external result means the check is unavailable.</p>
+<p id="source"></p>
+</details>
+<footer>Inspection only  ·  <a href="review.json">Full measurements and hashes</a>  ·  No refinement or model choice is made here.</footer>
+</main>
+<template id="card"><article class="card"><div class="phead"><span class="tag"></span><select></select></div><div class="metric"></div><canvas tabindex="0"></canvas><div class="foot"></div></article></template>
+<script type="application/json" id="records">__REPEAT_DATA__</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('records').textContent), models=data.models;
+const $=id=>document.getElementById(id), make=(type,text,cls)=>{const e=document.createElement(type);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+const btn=(text,fn,chosen)=>{const e=make('button',text);e.onclick=fn;if(chosen!==undefined)e.setAttribute('aria-pressed',chosen);return e};
+const opt=(el,text,i)=>{const n=make('option',text);n.value=i;el.append(n)};
+const A=(n,d=2)=>n==null?'—':n.toFixed(d===2&&Math.abs(n-2.2)<.005?3:d)+' Å', dist=(x,y)=>Math.hypot(...x.map((a,i)=>a-y[i]));
+const site=(c,i)=>c+i, key=s=>site(s.strand,s.position), step=s=>site(s.strand,s.after);
+const atom=a=>site(a[0],a[1])+' '+a[2].replaceAll("'",'′');
+const hues=['#007c77','#485cb9','#a55218'],mark=['#a81864','#b45309','#3d5683'],groups=[[0,1],[1,2],[2,0]];
+const base=models[0],where=new Map(base.sites.map((s,i)=>[key(s),i])), axes=groups.map((_,i)=>base.sites.find(s=>s.arm===i&&s.side==='A').strand);
+const byAtom=new Map(data.contact_atom_order.map((p,i)=>[JSON.stringify(p),i]));
+const pairId=h=>JSON.stringify(h.atoms), contacts=m=>new Map(m.contacts.map(h=>[pairId(h),h]));
+const views=[],duo=models.length>1,query=new URLSearchParams(location.hash.slice(1));
+let az=0,tilt=-.24,zoom=1,focus=false,mode='joins',joint=0,activeEdge=-1;
+let overlay=false,closeUp=false,slot=duo?1:0,selected=base.steps.findIndex(s=>s.crossing),chosenPair='',shortcut=0;
+__REPEAT_SCENE__
+function ghost(v,project,line){
+ if(!overlay||!duo)return;
+ for(const [a,b,,kind] of views[1-v.id].segments)line(project(a),project(b),'#445467',kind==='rung'?1.3:3,.25)
+}
+function picks(v,project,dot){
+ v.points=v.sel.sites.map(s=>[project(s.C1),s]);
+ if(mode==='steps'){
+  const s=base.steps[selected];
+  for(const [p,n] of v.points)if(n.strand===s.strand&&(n.position===s.after||n.position===s.after+1)){
+   dot(p,8,'#ffdb55','#0d354c',2);dot(p,4,hues[n.arm],'#fff',1.2)
+  }
+ }
+}
+function hitTest(v,x,y){
+ const list=v.points.map(([p,s])=>[Math.hypot(x-p[0],y-p[1]),s]).sort((a,b)=>a[0]-b[0]);
+ if(list[0][0]>13)return;
+ const s=list[0][1],n=Math.min(s.position,data.strands[s.strand].length-1);
+ const i=base.steps.findIndex(r=>r.strand===s.strand&&r.after===n);
+ if(i>=0){slot=v.id;inspectStep(i)}
+}
+function prepare(v){
+ const m=v.sel=models[v.number], by=v.by=new Map(m.sites.map(s=>[key(s),s])), slots=new Map();
+ v.groups=groups;v.segments=[];v.hits=[];v.show=[];
+ for(const s of m.sites){
+  const k=s.arm+'|'+s.slot, prev=by.get(site(s.strand,s.position-1));
+  if(slots.has(k))v.segments.push([slots.get(k),s.C1,s.arm,'rung']);
+  slots.set(k,s.C1);
+  if(prev&&prev.arm===s.arm)v.segments.push([prev.C1,s.C1,s.arm,'backbone'])
+ }
+ function link(x,nick=false){
+  const a=step(x),b=site(x.strand,nick?1:x.after+1);
+  return {a:by.get(a).O3,b:nick?by.get(b).O5:by.get(b).P,u:x.donor_image,v:x.acceptor_image,
+          d:nick?x.O3_O5_A:x.distance_A,aName:a+' O3′',bName:b+(nick?' O5′':' P'),
+          color:nick?mark[2]:x.strand===data.centre?mark[1]:mark[0],step:x,nick}
+ }
+ v.opening=link(m.opening,true);v.crossings=m.steps.filter(s=>s.crossing).map(s=>link(s));
+ if(m.opening.at_junction)v.crossings.push(v.opening);
+ v.step=link(m.steps[selected]);v.pairs=contacts(m)
+}
+function rowLine(parent,txt,dist,color,n){
+ const e=make('div',null,'edge'),pill=make('span',n,'badge');
+ pill.style.background=color;e.append(pill,make('span',txt),make('strong',dist));parent.append(e)
+}
+const modes={joins:'Junctions',nick:'Centre opening',tips:'Tip contacts',paired:'Paired interior',local:'Within arms',steps:'Backbone'};
+function setMode(which){
+ mode=which;activeEdge=-1;chosenPair='';closeUp=false;zoom=1;refresh()
+}
+function inspectStep(i){
+ selected=i;mode='steps';activeEdge=-1;refresh()
+}
+function selectTool(text,items,value,fn){
+ const el=make('select');el.setAttribute('aria-label',text);items.forEach(([k,t])=>opt(el,t,k));
+ el.value=value;el.onchange=()=>fn(el.value);$('tools').append(el);
+ return el
+}
+function tools(){
+ $('modes').replaceChildren(...Object.entries(modes).map(([k,label])=>btn(label,()=>setMode(k),mode===k)));
+ const bar=$('tools');bar.replaceChildren();
+ if(mode==='joins'){
+  groups.forEach(([a,b],i)=>bar.append(btn('J'+(i+1)+' · '+axes[a]+' / '+axes[b],()=>{joint=i;activeEdge=-1;refresh()},joint===i)));
+  const pair=groups[joint], want=e=>pair.includes(e.u)&&pair.includes(e.v);
+  const links=views[0].crossings.filter(want);
+  selectTool('Select one direction or show both',[[-1,'Both directions'],...links.map((e,i)=>[i,e.aName+' → '+e.bName])],activeEdge,i=>{activeEdge=+i;refresh()});
+  for(const v of views){
+   const l=v.crossings.filter(want);v.show=activeEdge<0?l:[l[activeEdge]]
+  }
+  bar.append(make('small','Solid dot · O3′ donor   Ring · P or terminal O5′'))
+ }else if(mode==='nick'){
+  for(const v of views)v.show=[v.opening];
+  bar.append(make('strong',base.opening.at_junction?'Opening at a junction':'Opening within one arm'),make('small','The 5′ end carries O5′ without an incoming phosphate.'))
+ }else if(mode==='steps'){
+  const options=base.steps.map((s,i)=>[i,step(s)+' → '+site(s.strand,s.after+1)+(s.crossing?' · junction':'')]);
+  selectTool('Inspect a specific step',options,selected,i=>inspectStep(+i));
+  for(const d of [-1,1])bar.append(btn(d<0?'Previous':'Next',()=>inspectStep((selected+d+options.length)%options.length)));
+  bar.append(make('small','Pick a sugar on either model or choose a step below.'));
+  for(const v of views)v.show=[v.step]
+ }else{
+  const found=new Map();
+  for(const v of views){
+   v.hits=v.sel.contacts.filter(h=>mode==='local'?!h.interarm:h.interarm&&h.overhang===(mode==='tips'));
+   for(const h of v.hits){
+    const k=pairId(h);
+    if(!found.has(k)||found.get(k).distance_A>h.distance_A)found.set(k,h)
+   }
+  }
+  const pairs=[...found.entries()].sort((a,b)=>a[1].distance_A-b[1].distance_A);
+  if(!pairs.length){bar.append(make('small','No short contacts in this group on the displayed models.'));return}
+  if(!found.has(chosenPair))chosenPair=pairs[0][0];
+  const labels=pairs.map(([k,h],i)=>{
+   const roles=views.filter(v=>v.pairs.has(k)).map(v=>v.label).join(' + ');
+   return [k,(i+1)+'. '+h.atoms.map(atom).join(' ↔ ')+' · '+roles]
+  });
+  selectTool('Compare a named atom pair',labels,chosenPair,k=>{chosenPair=k;refresh()});
+  const pair=found.get(chosenPair);
+  for(const v of views){
+   const [a,b]=pair.atoms.map(k=>v.sel.contact_xyz[byAtom.get(JSON.stringify(k))]);
+   const [aName,bName]=pair.atoms.map(atom), d=dist(a,b);
+   v.show=[{a,b,d,aName,bName,color:d<2.2?mark[0]:hues[0]}]
+  }
+  bar.append(make('small','Letters mark the panels where this pair is below 2.2 Å.'))
+  if(pair.both_base_or_C1)bar.append(make('strong','Both atoms stay fixed if only the backbone moves and C1′ is held.'))
+ }
+}
+function display(v){
+ const m=v.sel, root=v.card, foot=root.querySelector('.foot'), metrics=root.querySelector('.metric');
+ root.querySelector('select').value=v.number;
+ const cross=m.steps.filter(x=>x.crossing);
+ metrics.replaceChildren();foot.replaceChildren();
+ for(const [txt,val] of [['Widest crossing',A(Math.max(...cross.map(r=>r.distance_A)))],['O3′–P 1.25–2.10 Å',m.links_in_range+' / '+m.steps.length],['Contacts <2.2 Å',m.in_molecule.below_2_2]]){
+  const cell=make('div');cell.append(make('small',txt),make('strong',val));metrics.append(cell)
+ }
+ const contact=['local','tips','paired'].includes(mode);
+ if(contact){
+  const severe=v.hits.filter(c=>c.distance_A<1.2).length;
+  foot.append(make('small',v.hits.length+' pairs below 2.2 Å  ·  '+severe+' below 1.2 Å'))
+ }
+ for(const [i,e] of v.show.entries())rowLine(foot,e.aName+(contact?' ↔ ':' → ')+e.bName+(e.nick?' · opening':''),A(e.d,3),e.color,v.show.length>1?i+1:'•');
+ if(mode==='nick')foot.append(make('small','This aperture is excluded from the '+m.steps.length+' intended links.'));
+ if(mode==='steps')foot.append(make('small',m.steps[selected].outside.length+' of 14 measures outside the DNA intervals. '+(m.steps[selected].cage_issue||'P enclosed.') ));
+ if(mode==='joins'&&v.show.length===1){
+  const e=v.show[0];
+  foot.append(make('small',e.nick?'Planned centre opening.':'O3′–O5′ '+A(e.step.O3_O5_A)+'  ·  C3′–C5′ '+A(e.step.C3_C5_A)))
+ }
+}
+function centerScene(){
+ const all=views.flatMap(v=>v.sel.sites.map(s=>s.C1)),picked=views.flatMap(v=>v.show.flatMap(e=>[e.a,e.b]));
+ const detail=closeUp&&picked.length>0,cloud=detail?picked:all;
+ const radius=Math.max(detail?10:1,spanOf(cloud,average(cloud))+(detail?6:1));
+ for(const v of views){v.cloud=cloud;v.radius=radius}
+ $('focus').disabled=!picked.length;$('focus').setAttribute('aria-pressed',detail);$('ghost').setAttribute('aria-pressed',overlay);
+ redraw()
+}
+function insight(){
+ const text=views.map(v=>{
+  const m=v.sel,x=m.steps.filter(s=>s.crossing),g=x.filter(s=>s.in_range).length;
+  if(mode==='joins'){
+   if(v.show.length===1&&!v.show[0].nick){
+    const s=v.show[0].step;
+    return 'oxygen span '+A(s.O3_O5_A)+', minimum movement of at least one oxygen '+A(s.oxygen_floor_A,3)
+   }
+   const other=m.steps.filter(s=>!s.crossing);
+   return g+' of '+x.length+' junction links in range. Away from junctions, '+other.filter(s=>s.outside.length).length+' of '+other.length+' steps fall outside the DNA intervals'
+  }
+  if(mode==='nick')return 'O3′–O5′ '+A(m.opening.O3_O5_A,3);
+  if(mode==='steps')return 'flanking bonds '+A(v.step.step.features['O3p-C3p'],3)+' and '+A(v.step.step.features['O5p-C5p'],3);
+  return v.hits.length+' short pairs in this group'
+ });
+ const final=mode==='joins'&&activeEdge>=0&&!views[0].show[0].nick?' The largest O3′–O5′ separation within the reference intervals is '+A(data.limits.backbone_reach.O3_O5_max_A,3)+'. This limit holds even with a replacement P.':'';
+ const same=duo&&text[0]===text[1];
+ $('insight').textContent=(same?'Both models '+text[0]:duo?text.map((t,i)=>views[i].label+' '+t).join('.  '):text[0])+'.'+final
+}
+function cell(row,tag,text,cls){
+ const td=make(tag,null,cls);if(text instanceof Node)td.append(text);else td.textContent=text;
+ row.append(td);return td
+}
+function header(table,labels){
+ table.replaceChildren();const h=table.createTHead().insertRow();
+ for(const x of labels)cell(h,'th',x);
+ return table.createTBody()
+}
+function switchModel(i,j){views[i].number=j;refresh()}
+function showTable(){
+ const body=header($('summary'),['Model','Longest O3′–P','Inter-arm tips','Inter-arm paired','Within arm','Below 1.2 Å','Both fixed¹','Steps to inspect','External pairs']);
+ models.forEach((m,n)=>{
+  const r=body.insertRow(),div=make('div',null,'row');
+  if(duo)views.forEach(v=>div.append(btn(v.label,()=>switchModel(v.id,n),n===v.number)));
+  div.append(make('strong',m.name));cell(r,'td',div,'name');
+  for(const t of [
+   A(Math.max(...m.steps.map(s=>s.distance_A))),m.interarm_overhang.below_2_2,m.interarm_paired.below_2_2,
+   m.in_molecule.below_2_2-m.interarm.below_2_2,m.in_molecule.below_1_2,m.contacts.filter(c=>c.both_base_or_C1).length,
+   m.steps.filter(s=>s.outside.length||s.unmeasured.length||s.cage_issue).length+' / '+m.steps.length,
+   m.packing.status==='UNMEASURED'?'—':m.packing.below_2_2
+  ])cell(r,'td',t)
+ });
+ let t='The three groups count pairs below 2.2 Å inside one molecule. Inter-arm tips involve an overhang on either arm. Within-arm pairs include the arm’s own tips. Steps to inspect have an interval, measurement or phosphate enclosure issue. External pairs use the conditional full cell.';
+ if(duo){
+  const [l,r]=views, kept=[...l.pairs.keys()].filter(k=>r.pairs.has(k)).length;
+  t='From L to R, '+(l.pairs.size-kept)+' internal contacts clear the cutoff, '+kept+' persist and '+(r.pairs.size-kept)+' appear. '+t
+ }
+ $('balance').textContent=t
+ $('balance').append(make('br'),make('span','¹ Both atoms are in bases or at C1′. Holding these atoms would preserve the short contact. Both fixed and below 1.2 Å are subsets.'))
+}
+function labelFeature(k){return k==='O3p-C3p'?'O3′ᵢ–C3′ᵢ':k.replaceAll('pr2','′ᵢ').replaceAll('p','′').replaceAll('-','–')}
+function featureView(){
+ const choice=$('railChoice'),m=views[slot].sel,box=$('tracks'),place=$('stepData'),expanded=!!place.querySelector('details[open]');
+ choice.replaceChildren();box.replaceChildren();place.replaceChildren();
+ if(duo)for(const v of views)choice.append(btn(v.label+' · '+v.sel.name,()=>{slot=v.id;featureView()},slot===v.id));
+ const steps=m.steps, counts=steps.filter(s=>!s.crossing),n=counts.filter(s=>s.outside.length>0).length;
+ $('scale').textContent=n+' of '+counts.length+' steps away from junctions have a length or angle outside the reference intervals. '+m.unmeasured_terms+' individual measures are unavailable. Select a square to compare its incoming phosphate and flanking bonds.';
+ const max=Math.max(...Object.values(data.strands).map(s=>s.length))-1;
+ const changed=new Set(m.versus_placement.reversed_named_order.map(a=>a.join(':')));
+ const columns=Math.min(max,Math.max(8,Math.floor((box.clientWidth-27)/22)));
+ for(const [c,seq] of Object.entries(data.strands)){
+  const ids=steps.map((s,i)=>s.strand===c?i:-1).filter(i=>i>=0);
+  for(let first=0;first<ids.length;first+=columns){
+   const div=make('div',null,'path');div.style.gridTemplateColumns='24px repeat('+columns+',minmax(0,1fr))';
+   div.append(make('b',first?c+'·':c));
+   for(const i of ids.slice(first,first+columns)){
+    const s=steps[i],b=btn(s.after,()=>inspectStep(i),i===selected);
+    b.className=(!s.in_range?'gap':s.unmeasured.length?'unknown':s.outside.length||s.cage_issue||changed.has(c+':'+s.after)?'out':'ok')+(s.crossing?' xing':'');
+    const parts=[step(s)+' → '+site(c,s.after+1),A(s.distance_A,3),s.outside.length+' outside'];
+    if(s.unmeasured.length)parts.push(s.unmeasured.length+' unmeasured');
+    b.title=parts.join(' · ');b.setAttribute('aria-label',b.title);
+    b.onkeydown=e=>{
+     if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+     e.preventDefault();const d=e.key==='ArrowRight'?1:-1;
+     inspectStep((i+d+steps.length)%steps.length);$('tracks').querySelector('[aria-pressed=true]').focus()
+    };
+    div.append(b)
+   }
+   box.append(div)
+  }
+ }
+ const s=steps[selected],next=site(s.strand,s.after+1),line=make('div',null,'line');
+ line.append(make('h3',step(s)+' O3′ → '+next+' P'+(s.crossing?'  ·  Junction link':'')),
+             btn(duo?'Locate in both views':'Locate in view',()=>{closeUp=true;zoom=1;inspectStep(selected);$('cards').scrollIntoView({block:'center'})}));
+ place.append(line);
+ for(const v of views){
+  const a=v.sel.steps[selected],reversed=v.sel.versus_placement.reversed_named_order.some(p=>p[0]===a.strand&&p[1]===a.after);
+  place.append(make('p',v.label+' '+v.sel.name+'  ·  '+A(a.distance_A,3)+'  ·  '+a.outside.length+' outside, '+a.unmeasured.length+' unavailable  ·  '+(a.cage_issue||'P enclosed, named order '+(a.OP_sign>0?'+':'−'))+(reversed?' · order reversed from placement':''),'note'))
+ }
+ const details=make('details');details.open=expanded;
+ details.append(make('summary','All 14 lengths and angles at this step'));
+ const wrap=make('div',null,'box'),table=make('table');table.id='terms';wrap.append(table);details.append(wrap);
+ const body=header(table,['Atoms','DNA interval',...views.map(v=>v.label+' · '+v.sel.name)]);
+ for(const [k,r] of Object.entries(data.limits.DNA_intervals)){
+  const tr=body.insertRow(),length=k.split('-').length===2,fmt=x=>x==null?'—':length?A(x,4):x.toFixed(2)+'°';
+  cell(tr,'td',labelFeature(k));cell(tr,'td',fmt(r[0])+' – '+fmt(r[1]));
+  for(const v of views){const a=v.sel.steps[selected];cell(tr,'td',fmt(a.features[k]),a.outside.includes(k)?'warn':'')}
+ }
+ details.append(make('p','The subscript i denotes a donor atom. Outside values are shaded. Use the unrounded numbers in the JSON for borderline comparisons.','note'));
+ place.append(details)
+}
+function method(){
+ const el=$('method');el.replaceChildren();
+ el.append(make('p','The arm order is '+axes.join(' → ')+'. The chosen threefold images are expressed in the numbered search frame.'));
+ for(const [i,image] of data.images.entries())el.append(make('p','Arm '+axes[i]+'  ·  '+image,'note'));
+ for(const v of views){
+  const m=v.sel,p=m.packing,motion=m.movement,t=p.status==='UNMEASURED'?p.reason:'Conditional external contacts '+p.below_2_2+'  ·  '+p.molecule_images.join('  /  ');
+  el.append(make('p',v.label+' · '+m.name+'  ·  Maximum movement from the placement '+A(motion.max_A,3)+' at '+atom(motion.atom)+'. C1′ RMS movement '+A(motion.C1_rms_A,3)+'. '+motion.unchanged_atoms+' unchanged atoms. '+m.sugar_issues.length+' sugar flags and '+m.unresolved_cages+' unresolved phosphate cages. '+t));
+  el.append(make('small',m.sha256))
+ }
+ const names=base.template_distances.map(r=>r.donor.join('')+' → '+r.acceptor.join(''));
+ if(names.length){
+  el.append(make('h3','Potential false neighbours on the same duplex'));
+  el.append(make('p','These are consecutive template slots on different physical paths or across an opening. A short separation here cannot satisfy a required link. An absent terminal P is shown as a dash.','note'));
+  const box=make('div',null,'box'),table=make('table'),body=header(table,['O3′ to P',...views.map(v=>v.label+' · '+v.sel.name)]);
+  for(const [i,name] of names.entries()){
+   const r=body.insertRow();cell(r,'td',name);
+   for(const v of views){
+    const d=v.sel.template_distances[i].O3_P_A;cell(r,'td',A(d,3),d!=null&&d<2.2?'warn':'')
+   }
+  }
+  box.append(table);el.append(box)
+ }
+ $('source').textContent=(data.original_flags_rechecked?'Original work and Free assignments rechecked.':'Original work and Free assignments were not rechecked for this review.')+' The parent was regenerated from '+(data.projection?'the projection of the placed core.':'the written placement.')+' The numbered source and every supplied file hash are in the JSON.'
+}
+function refresh(){
+ views.forEach(prepare);tools();views.forEach(display);centerScene();insight();showTable();featureView();method()
+__REACH_VIEW__}
+function setup(){
+ for(const m of models)for(const h of m.contacts)h.xyz=h.atoms.map(k=>m.contact_xyz[byAtom.get(JSON.stringify(k))]);
+ const count=base.sites.length,paired=base.sites.filter(s=>s.paired).length/2;
+ $('details').textContent=data.source_frame.space_group.replace(/^P 63$/,'P 6₃')+'  /  Run '+data.run+'  /  Rank '+data.rank+'  /  '+data.images[1];
+ const entry=data.shape?.entry?' ('+data.shape.entry+')':'';
+ const shape=data.shape?.donor?data.shape.donor+' shape only'+entry:data.shape?'Prescribed bend':'Original arm';
+ $('identity').append(make('strong',[data.design_label,shape,'5′ opening at '+data.centre_ends['5prime'].site.join('')].filter(Boolean).join('  ·  ')));
+ $('lead').textContent=count+' sites · '+paired+' base pairs · '+base.steps.length+' intended links. '+(duo?'Rotate both models together or choose a different edit in either panel.':'Rotate the model and select a junction or a contact.');
+ const names=axes.map((x,i)=>[x,hues[i]]);
+ for(const [arm,color] of [...names,['Overhang','#e7ae21']]){
+  const el=make('span'),dot=make('i');dot.style.background=color;
+  el.append(dot,arm.length===1?'Arm '+arm:arm);$('legend').append(el)
+ }
+ $('legend').append(make('span','Drag to rotate · Pick C1′ · Shared scale and origin','help'));
+ if(!duo){$('cards').classList.add('single');$('ghost').hidden=true}
+ for(let i=0;i<(duo?2:1);i++){
+  const card=$('card').content.firstElementChild.cloneNode(true),list=card.querySelector('select');
+  const label=duo?['L','R'][i]:'1',canvas=card.querySelector('canvas');
+  const param=query.get(i?'right':'left'),value=param===null?-1:Number(param);
+  const v={id:i,card,label,canvas,number:models[value]&&Number.isInteger(value)?value:i?models.length-1:0};
+  views.push(v);card.querySelector('.tag').textContent=label;
+  list.setAttribute('aria-label','Model '+label);list.disabled=!duo;
+  models.forEach((m,j)=>opt(list,m.name,j));list.onchange=()=>switchModel(i,+list.value);
+  canvas.setAttribute('aria-label','Rotate model '+label+' with the arrow keys or pick a sugar');
+  spin(canvas);let p;
+  canvas.addEventListener('pointerdown',e=>{p=[e.clientX,e.clientY]});
+  canvas.addEventListener('pointerup',e=>{
+   if(!p||Math.hypot(e.clientX-p[0],e.clientY-p[1])>5)return;
+   const b=canvas.getBoundingClientRect();hitTest(v,e.clientX-b.left,e.clientY-b.top)
+  });
+  $('cards').append(card)
+ }
+ $('ghost').onclick=()=>{overlay=!overlay;centerScene()};
+ $('focus').onclick=()=>{closeUp=!closeUp;zoom=1;centerScene()};
+ $('less').onclick=()=>{zoom=Math.max(.4,zoom*.78);redraw()};
+ $('more').onclick=()=>{zoom=Math.min(10,zoom/.78);redraw()};
+ $('reset').onclick=()=>{az=0;tilt=-.24;zoom=1;closeUp=overlay=false;centerScene()};
+ if(Object.hasOwn(modes,query.get('view')))mode=query.get('view');
+ const s=base.steps.findIndex(x=>step(x)===query.get('step'));if(s>=0){selected=s;mode='steps'}
+ if(['1','2','3'].includes(query.get('junction')))joint=+query.get('junction')-1;
+ overlay=duo&&query.get('overlay')==='1';closeUp=query.get('zoom')==='1';
+ refresh();
+ window.addEventListener('resize',()=>{centerScene();featureView()})
+}
+setup();
+</script>
+</body>
+</html>

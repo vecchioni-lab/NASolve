@@ -1,0 +1,2 @@
+include docs/current-behavior.json
+include scripts/render_command_guide.html

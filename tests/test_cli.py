@@ -1,5 +1,6 @@
 import json
 import io
+import os
 import shlex
 import tempfile
 import unittest
@@ -11,7 +12,7 @@ from unittest.mock import patch
 
 from nasolve.autorefine import AutoRefineError, AutoRefineResult
 from nasolve.cli import _workspace_run, build_parser, main
-from nasolve.config import AppConfig, ConfigError, WorkspaceSettings
+from nasolve.config import AppConfig, ConfigError, WorkspaceSettings, load_config
 from nasolve.coot_runtime import CootInstallation
 from nasolve.coot_view import CootViewError, launch_coot_view
 from nasolve.model_assessment import file_sha256
@@ -23,6 +24,19 @@ from .test_checkpoints import make_checkpoint_run
 
 
 class CLITests(unittest.TestCase):
+    def test_configure_private_donors_persists_choice_and_preserves_workspace(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "settings.json"
+            path.write_text(json.dumps({"workspace": {"dataset": "my-crystal"}}))
+            with patch.dict(os.environ, {"NASOLVE_CONFIG_FILE": str(path)}):
+                for choice, expected in (("off", False), ("on", True)):
+                    self.assertEqual(main(["configure", "private-donors", choice]), 0)
+                    self.assertIs(load_config().private_donors, expected)
+                    self.assertEqual(load_config().workspace.dataset, "my-crystal")
+                    saved = path.read_bytes()
+                    self.assertEqual(main(["configure", "private-donors", "status"]), 0)
+                    self.assertEqual(path.read_bytes(), saved)
+
     def test_checkpoint_listing_cli_is_read_only_for_explicit_and_active_run(self):
         with tempfile.TemporaryDirectory() as directory:
             run = make_checkpoint_run(Path(directory))
@@ -363,6 +377,22 @@ class CLITests(unittest.TestCase):
             "show", "run_001", "--checkpoint", "refine-005",
         ])
         self.assertEqual(inspect.checkpoint, "refine-005")
+
+
+def test_offline_check_explains_which_steps_need_coot(monkeypatch, capsys):
+    from nasolve.coot_runtime import CootDiscoveryError
+
+    install = SimpleNamespace(version="test", source="fixture", executables={})
+    monkeypatch.setattr("nasolve.cli._narestraints_version", lambda: "test")
+    monkeypatch.setattr("nasolve.cli.load_config", AppConfig)
+    monkeypatch.setattr("nasolve.cli.discover_phenix", lambda *a, **kw: install)
+    monkeypatch.setattr("nasolve.cli.remember_phenix", lambda *a: None)
+    monkeypatch.setattr("nasolve.cli.save_config", lambda cfg: None)
+    with patch("nasolve.cli.discover_coot", side_effect=CootDiscoveryError("no executable")):
+        assert main(["check", "--offline"]) == 0
+    output = capsys.readouterr().out
+    assert "Coot: NOT CONFIGURED" in output
+    assert "drawing" in output and "PostMR" in output
 
 
 if __name__ == "__main__":

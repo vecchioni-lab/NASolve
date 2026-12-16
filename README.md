@@ -1,31 +1,57 @@
 # NASolve
 
-NASolve takes a nucleic-acid diffraction dataset from molecular replacement
-through model preparation and checkpointed Phenix refinement. Each numbered run
-keeps its search model, original observations, Free-R assignments and refinement
-history. You can open any named checkpoint in Coot.
+NASolve takes nucleic-acid diffraction data through molecular replacement,
+model preparation and checkpointed Phenix refinement. Each numbered run
+keeps the search model, observations, Free-R assignments and refinement
+history together.
+
+[Install NASolve](#install) · [Check your tools](#check-the-runtime) · [Find a command](docs/README.md#find-a-command-offline)
+
+**First time here?** Follow [DOHU from diffraction to a density check](docs/dohu-walkthrough.md).
+Place the model, refine it and inspect a modified base pair in 3D.
+The R factors improved while a sugar angle moved away from its target.
+
+## Start with what you have
+
+| Starting material | Next step |
+| --- | --- |
+| A dataset and a standard frame or your own PDB | [Run one dataset](#run-automr-through-autorefine) or [pause a campaign after Phaser](docs/campaign-full-auto.md#review-one-dataset). |
+| A NAPrep drawing, ordered strands and flagged amplitudes | [Build search models and inspect placements](docs/drawing-to-coot.md). |
+| A placed DNA triangle | [Check strand order, cuts and sticky ends](docs/register-doctor.md). Confirm the intended contacts in the same crystal image. |
+| A saved refinement | [Compare two models in 3D](#compare-a-refinement-with-its-parent-offline), [inspect in Coot](#inspect-the-prepared-model-in-coot) or [check the written bonds](docs/register-doctor.md#check-what-refinement-actually-bonded). |
+| Final coordinate and reflection CIFs | [Check an unchanged four-cycle DNA rank locally](docs/centre-recut-diffraction.md#review-the-local-files) or [review a general file pair](docs/pdb-deposition.md). |
+
+After installation, `nasolve guide` lists examples without running them.
+Try `nasolve guide --route dohu` or save a searchable copy with
+`nasolve guide --html commands.html`. Choose a new filename.
+
+[![DOHU example. Rfree fell from 0.2723 to 0.2068 while the B4 sugar angle narrowed from 107.56° to 84.54° in the geometry tables.](docs/figures/dohu-checkpoint.svg)](docs/dohu-walkthrough.md#compare-the-same-sites)
+
+<details>
+<summary>More workflows for model building, chemistry and crystal contacts</summary>
 
 | What do you want to do? | Start here |
 | --- | --- |
-| Install NASolve and check Phenix, Coot and NARestraints | [Install](#install) · [Check the runtime](#check-the-runtime) |
-| Solve one dataset, inspect a model or return to an earlier refinement | [Run AutoMR through AutoRefine](#run-automr-through-autorefine) · [Inspect a checkpoint](#inspect-the-prepared-model-in-coot) |
+| Check arm lengths, junction positions, centre openings and measured bends before borrowing a structure | [Compare a donor and recipient](docs/pre-mr-models.md#compare-a-donor-and-recipient) |
+| Prepare a single representative arm from a saved campaign and keep its working data | [Choose the contents of the asymmetric unit](docs/pre-mr-models.md#prepare-one-repeat-from-a-saved-search) |
+| Carry a measured duplex bend onto the ordered drawing arm for molecular replacement | [Choose an intact span and test a matched control](docs/pre-mr-models.md#borrow-a-bend-from-a-measured-segment) |
+| Inspect two repeat searches side by side, including the placement scores, junctions and packing | [Compare every written rank](docs/pre-mr-models.md#compare-two-repeat-searches) |
+| Check an edited triangle against its placement and estimate how far an atom must move | [Review a placed repeat](docs/pre-mr-models.md#review-a-placed-repeat-after-editing) · [Screen starting gaps](docs/pre-mr-models.md#which-gaps-are-worth-trying) · [Test a repair radius](docs/pre-mr-models.md#could-a-local-repair-reach-with-the-bases-held) |
+| Choose the next command from the model or report in hand | [Drawing, register and end tools](docs/drawing-to-coot.md#find-the-next-command) |
+| Follow a red phosphate or review a quiet map using two public structures | [7U3O and 9ZYW from download through register inspection](docs/p1-register-walkthrough.md) |
+| Construct a whole canonical DNA triangle from ordered strands | [Drawing, Coot parts and whole-model geometry](docs/pre-mr-models.md#build-one-unplaced-triangle-from-its-ordered-strands) |
 | Prepare a modified nucleotide or restrain a whole duplex | [Checked chemistry and demonstrated support](docs/cif-doctor.md#current-capability-boundary) · [Whole-model recipe](docs/full-model-restraints.md) |
 | Place or inspect an internal phosphorothioate | [Prepare the mutation and its strand links](docs/cif-doctor.md#prepare-an-internal-phosphorothioate) · [Measure a deposited site](docs/cif-doctor.md#measure-a-declared-phosphorothioate-link) · [Check the forces Phenix used](docs/cif-doctor.md#check-which-link-restraints-phenix-used) |
 | Inspect complementary sticky ends or refine a declared bond across symmetry | [Worked example](#inspect-a-sticky-end-or-a-phosphate-across-symmetry) · [Two real phosphate connections](docs/backbone-chemistry.md#two-crossovers-in-the-pdupdu-test-scaffold) |
-| Run several datasets or prepare a deposition | [Campaigns](#plan-and-run-a-dataset-campaign) · [OneDep file checks](docs/pdb-deposition.md) |
 
 Ordinary PostMR uses Coot, NARestraints and ReadySet. Add
-`--checked-preparation` to check the dictionaries and retain a qualified
-model and restraint bundle for review. A residue appearing in the NARestraints
-catalogue establishes its recorded identity and roles. Evidence that a
-particular sugar, base or backbone keeps its geometry during refinement is
-reported separately for each supported case. [Chemistry capability table](docs/cif-doctor.md#current-capability-boundary).
+`--checked-preparation` to check dictionaries and retain a model and
+restraint bundle for review. Check [which chemistry has been tested](docs/cif-doctor.md#current-capability-boundary)
+before using a catalogue entry in refinement.
 
-The public release commands, their inputs, and which steps change a model are
-indexed in the [current behavior JSON](docs/current-behavior.json). NASolve
-also provides the [experimental preview and recut commands](#experimental-topostitch-inspection-and-previews)
-described below. The [documentation map](docs/README.md) links methods, evidence
-and the development queue.
+[All guides](docs/README.md) · [Campaigns](#plan-and-run-a-dataset-campaign) · [TopoStitch previews](#experimental-topostitch-inspection-and-previews) · [CLI examples in JSON](docs/current-behavior.json)
+
+</details>
 
 ## Quick start
 
@@ -36,22 +62,35 @@ git clone https://github.com/vecchioni-lab/NASolve.git
 cd NASolve
 python3 -m venv .venv
 .venv/bin/python -m pip install --upgrade pip
-.venv/bin/python -m pip install -e ".[test]"
+.venv/bin/python -m pip install -e ".[topology-fit]"
+. .venv/bin/activate
+nasolve guide --help
 ```
+
+**Upgrading from 0.2.0?** The version number alone cannot identify these
+features. Install from the current `main` checkout in a fresh environment
+and check `nasolve guide --route full-auto`. Keep the previous environment
+for reproducing older runs. Regenerate saved HTML pages under new
+filenames to use the latest controls. The `topology-fit` extra supplies
+Gemmi and SciPy for comparing and reviewing repeats.
+
+The checkout launcher runs `nasolve`. To use the separate commands in
+the guides, including `nasolve-register-preview` and `nasolve-nick-register`,
+activate this environment with `. .venv/bin/activate` in each new shell
+or call them from `.venv/bin/` directly. The
+[public register exercise](docs/p1-register-walkthrough.md#get-the-public-inputs)
+creates its own environment and installs the topology extra.
 
 ### Inspect a sticky end or a phosphate across symmetry
 
-Install the topology extra for crystal-image searches. If you already use a
-0.1.0 checkout, pull the new revision and rerun the first command below. It
-installs Gemmi and creates the sticky-end inspector in that environment. To
-reproduce an older checked run, keep an environment with its recorded
-NARestraints version and workbook. [Reopening older preparations](docs/cif-doctor.md#reopening-older-checked-preparations).
+The installation above includes the crystal-image tools. For an older
+checked run, keep its recorded NARestraints version and workbook.
+[Reopen an older preparation](docs/cif-doctor.md#reopening-older-checked-preparations).
 
 From the checkout, the following example measures the distance from B:1 P to the nearest crystal copy
 of B:7 O3′ in the supplied 5W6W model.
 
 ```bash
-.venv/bin/python -m pip install -e ".[topology]"
 .venv/bin/nasolve cif-doctor phosphate-image MR_frames/5W6W/C_G.pdb --phosphate B:1 --o3 B:7 --nearest-image --json
 ```
 
@@ -77,10 +116,13 @@ shows a complete manifest built from synthetic coordinates.
 ### Check the runtime
 
 ```bash
-./nasolve check
-env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src \
-  .venv/bin/python -m pytest
+./nasolve guide
+./nasolve check --offline
 ```
+
+The second command checks external tools and can save their paths.
+Read the Coot line before building new duplexes. Missing Coot can leave
+this check successful. Developers can run the focused profiles below.
 
 The tracked `./nasolve` launcher resolves the checkout even when invoked
 through a symbolic link, uses `.venv/bin/python`, and prepends this checkout's
@@ -98,8 +140,9 @@ mkdir -p "$HOME/.local/bin"
 ln -s "$PWD/nasolve" "$HOME/.local/bin/nasolve"
 ```
 
-`ln -s` refuses to replace an existing command. The examples in this README
-use `./nasolve` and therefore assume the checkout root is the current directory.
+`ln -s` refuses to replace an existing command. Run `./nasolve` and examples
+with repository-relative paths from the checkout root. Run `nasolve` and
+the standalone commands in the activated environment.
 
 The tracked launcher is for POSIX shells (macOS and Linux). On Windows, use the
 generated virtual-environment entry point after installation:
@@ -280,7 +323,28 @@ admitted preflight for one fixed-weight XYZ refinement with a written REVIEW
 child. Reopen either numbered result after relocation. Open the source in Coot
 from `inputs/model.pdb`. For a written child, resolve the reported
 `child.model.relative_path` inside its numbered `refinement_NNN/` directory.
+[Inspect the declared pairs and their crystal images](docs/prepared-source-review.md#inspect-the-written-pairs)
+with `nasolve-prepared-review inspect PREPARED --refinement 1 --pair-geometry`.
 The checkpoint commands below apply to ordinary PostMR and AutoRefine runs.
+
+### Compare a refinement with its parent offline
+
+Take the run directory from AutoMR and the child ID from
+`nasolve checkpoints list "$RUN"`. For the DOHU example use
+
+```sh
+nasolve show "$RUN" --checkpoint refine-001 --site A:12 B:4 --density-html pair.html
+```
+
+Choose a new private file outside the run. Switch models without moving
+the camera or recalculating the map. **Lowest atom Δρ** follows the
+smallest signed sample at a displayed refined atom, even if the red
+contour is empty. Use **Measure** to pick a distance or an angle in
+both models. Choose a row in **Final GEO** to see its atoms and the
+restraint used for the child. **Centre picks** frames both states
+together. The page needs `phenix.python` to generate and WebGL
+to view. It leaves the checkpoint selection unchanged.
+[See the example, required files and limits](docs/dohu-walkthrough.md#compare-the-same-sites).
 
 ### Inspect the prepared model in Coot
 
@@ -300,6 +364,16 @@ a checkpoint registry, NASolve chooses an accepted AutoSol view with a usable
 density map, completed PostMR, or Phaser. Explicit `--stage` and `--checkpoint`
 options leave the selection unchanged. The console identifies the run, model,
 checkpoint, and map source.
+
+For an X-ray map, the Coot window shows the unit cell and symmetry mates.
+The map and symmetry radii are 70% of the narrowest distance between
+opposite cell faces, capped at 60 Å. This accounts for skew cells and
+reduces the number of copies drawn for a small crystal cell. Coot keeps
+its normal blue main map, difference colours, contour levels and scroll
+target. The startup script requests fog and Fancy lighting in this session.
+The log line `NASOLVE_CRYSTAL_VIEW` lists any unavailable display options.
+Headless sessions skip graphics. Missing cell information leaves the view
+alone. No model, map coefficients or stored user preferences are changed.
 
 For the explicit CIF Doctor preparation route, inspect one completed attempt with
 `./nasolve show "$RUN" --preparation-attempt 1`. This can open an independently
@@ -340,7 +414,10 @@ If the selected MTZ contains `ANOM` and `PHANOM`, `show` also opens a named
 refinement MTZ files, it also checks the refinement MTZ recorded for that same
 checkpoint. Availability depends on the columns, so fixed-scattering and
 refined-anomalous results both work; a mean-only result without this pair opens
-its usual maps. This also works from Refine Doctor's `i` inspection option.
+its usual maps. At Refine Doctor’s selection prompt, `i` opens the
+recommended checkpoint with the same options as its printed `nasolve show`
+command. Return to the prompt to select it with `y` or keep the current
+checkpoint with `n`. A failed launch also returns you to the prompt.
 The usual maps and their refinement/scroll controls are preserved. Coot's log
 records whether the extra map was loaded, already open, absent, or failed.
 
@@ -425,32 +502,26 @@ Phenix is an external dependency and is not distributed with NASolve.
 
 ## Installation
 
-Clone the repository and install it in an isolated Python environment:
-
-```bash
-git clone https://github.com/vecchioni-lab/NASolve.git
-cd NASolve
-python3 -m venv .venv
-.venv/bin/python -m pip install --upgrade pip
-.venv/bin/python -m pip install -e .
-```
-
-If you prefer Conda, create an environment in the repository instead:
+Follow [Install](#install) for the Python environment. If you
+prefer Conda, run these commands at the checkout root.
 
 ```bash
 conda create -p .venv python=3.12
-.venv/bin/python -m pip install -e .
+conda activate ./.venv
+python -m pip install -e ".[topology-fit]"
+nasolve guide --help
 ```
 
 For development and testing, install the test dependencies and run a focused profile:
 
 ```bash
-.venv/bin/python -m pip install -e ".[test]"
+.venv/bin/python -m pip install -e ".[test,topology-fit]"
 .venv/bin/python scripts/run_tests.py smoke
 .venv/bin/python scripts/run_tests.py chemistry workflow
 ```
 
-Use `scripts/run_tests.py full` for the unfiltered pre-merge regression. See
+Use `scripts/run_tests.py full` for the final main-integration candidate,
+normally batched about weekly; use focused checks during development. See
 [testing cadence and profiles](docs/collaboration.md#testing-cadence-and-development-profiles)
 for scope, custom focused tests and when a broader run is required.
 
@@ -500,6 +571,13 @@ needed with:
 ```bash
 ./nasolve configure coot /path/to/coot
 ```
+
+Private neighbour discovery is enabled by default. To pause it for every
+campaign under your NASolve configuration, run `nasolve configure private-donors off`.
+If you opted out in an older build, issue `off` once in this build to
+preserve the choice across older configuration saves. Use
+`nasolve configure private-donors status` to inspect it. Older programs
+cannot read the new pause marker. [Campaign guide](docs/drawing-to-coot.md#revisit-a-held-crystal-when-a-neighbour-becomes-available)
 
 ## Repository layout
 
@@ -1189,7 +1267,8 @@ my_dataset/
         │   └── seq_base.txt           # optional standard-frame snapshot
         ├── Phaser/
             ├── phaser.eff
-            ├── phaser.log
+            ├── launcher.log           # captured process output
+            ├── PHASER.log             # when written by Phaser
             ├── PHASER.1.pdb
             ├── PHASER.1.mtz
             ├── mr_solution.pdb
@@ -1301,12 +1380,37 @@ solved structure.
 
 ## Plan and run a dataset campaign
 
-Validate the built-in project preset and freeze the published example inputs
-without launching scientific stages:
+**Starting with a drawing?** Use `nasolve guide --route campaign`.
+[Prepare the collection](docs/pre-mr-models.md#prepare-drawing-based-searches-for-several-crystals)
+from the NAPrep register or reviewed duplex layout, ordered strands and
+original flagged MTZ. The drawing campaign builds search models and
+uses working reflections for placement.
+
+**Already have an independent search model?** Use `nasolve guide --route full-auto`.
+Follow the [recipe and input checklist](docs/campaign-full-auto.md#review-one-dataset).
+Ordinary Phaser can use the original test reflections. To examine a
+placement before PostMR, run the following on a planned case. Substitute
+the campaign root and dataset ID.
+
+```sh
+nasolve campaign run ROOT --dataset CASE --through phaser --no-activate
+nasolve campaign status ROOT --json
+```
+
+For a successful nonstandard seven-strand DNA placement with a separate
+order file, [review the sticky ends and compare cuts](docs/register-doctor.md#review-a-paused-campaign).
+A requested centre join runs separately and leaves the campaign paused.
+A closed join can still leave all three interfaces open.
+
+### Plan a standard-frame example
+
+From a clean checkout with no saved plan in `examples/`, validate the
+built-in preset and freeze the published inputs. These commands stop
+before any scientific stage runs.
 
 ```bash
 ./nasolve preset check 5w6w
-./nasolve campaign plan examples --dataset DOHU --dataset QiC_120325_0513
+./nasolve campaign plan examples --dataset DOHU --dataset QiC_120325_0513 --frames-dir MR_frames
 ./nasolve campaign status examples
 ```
 
@@ -1368,7 +1472,7 @@ recommendation unselected. An explicitly frozen
 provisionally select its verified passing recommendation. This does not record
 user approval; inspect the model/maps and retained decision history.
 
-Use `campaign pause examples` from another terminal to stop after the active
+Use `./nasolve campaign pause examples` from another terminal to stop after the active
 stage finishes. Keep the execution terminal open; this first executor runs in
 the foreground on macOS/Linux. See [campaign execution](docs/campaign-execution.md)
 for interruption handling, explicit retries and live-test commands, and
@@ -1377,6 +1481,11 @@ for interruption handling, explicit retries and live-test commands, and
 ## Project presets and model providers
 
 PreMR can prepare and run numbered Phaser searches from a returned AlphaFold model, a measured neighbour trimmed and resequenced to the target, an explicit PDB, or independent duplexes. The composition comes from the physical target strands even when only one arm is searched. PreMR can exclude the original Free R set, report where each labelled input duplex sits, and carry a chosen whole-model rank into PostMR and AutoRefine with its original test flags. For a design with three identical arms, a chosen finite threefold placement can also be exported for inspection as the physical strands, with a record of each crossover and real end. When a crossover moves to the next duplex site, trace the physical strands and rebuild the affected bases with the core `nasolve premr stitch-register` and `stitch-model` commands. [Resequence a junction](docs/pre-mr-models.md#resequence-a-moved-crossover) · [Choose a PreMR model](docs/pre-mr-models.md) · [Search a protected slice and trace its crystal junctions](docs/pre-mr-models.md#use-a-duplex-or-a-protected-crossover-slice-in-ordinary-automr) · [Export a finite repeat](docs/pre-mr-models.md#inspect-one-placed-repeat-as-a-physical-molecule).
+
+For a previously established crystal setting, `nasolve premr run --fixed-space-group`
+tests only the setting declared in the verified work MTZ. The numbered run
+records the native setting for subsequent verification and handoff. [Search only
+the declared space group](docs/pre-mr-models.md#search-only-the-declared-space-group).
 
 The versioned `5w6w` planning preset describes the standard W workflow.
 Prepared nonstandard members explicitly override the W AutoMR layer while using
@@ -1404,10 +1513,93 @@ NASolve's user-reviewed W143 prototype is the visual direction for a shared
 refinement, Doctor and campaign review as integration proceeds. It supports
 interactive inspection without launching Coot: rotate the model, compare actual
 coordinates in a fixed frame, inspect density and tune contours/contrast with
-minimal controls. Hazel's residue/metal views remain complementary. The current
-prototype is local; general stage/checkpoint integration is planned. See the
+minimal controls. Hazel's residue/metal views remain complementary. The
+[installed checkpoint view](docs/dohu-walkthrough.md#compare-the-same-sites)
+covers a refinement and its parent on the child's maps. General integration
+across stages remains planned. See the
 [shared inspector contract](docs/architecture.md#shared-in-app-modeldensity-inspector)
 and [GUI placement](docs/gui.md#shared-dynamic-modeldensity-inspector).
+
+### Screen a difference map for a possible phosphate nick
+
+Before placement, use the drawing and the physical 5′→3′ oligo orders to
+identify repeated descriptions of one chemical register, different centre
+cuts, and rod assignments that change bases or crossovers.
+[Plan the registers and whole-body orientation controls](docs/register-plan.md).
+
+To test a suspected phosphate nick against several ordered sequences, keep
+the placed duplexes fixed and compare the candidate centre cuts in one
+offline viewer. Install the existing `topology` extra and use the model,
+its map, and its registered drawing slots. For a reviewed NAPrep layout with
+seven 5′ OH groups, [make the ledger from known author chains](docs/fixed-track-ledger.md).
+
+To construct one specified recut directly from an assembled model, the
+original drawing and the target order, run
+
+```bash
+nasolve-register-construct model.cif pair-register.json ordered.fa --axes B D F --rod-shift 0 --out recut
+```
+
+The command writes the registered drawing and a complete B40 coordinate
+seed for geometry review. It also accepts NASolve duplex layouts.
+[Inputs, symmetry choices and outputs](docs/fixed-track-ledger.md#construct-from-standard-inputs).
+For a single centre recut, [recover the local backbone in Phenix](docs/centre-recut-recovery.md)
+and [compare both connected models on measured diffraction](docs/centre-recut-diffraction.md).
+The drawing supplies the force selections for recovery and for matched four-cycle refinement.
+
+Use the strand assessment when the intended intervention is still unclear.
+
+```bash
+nasolve-register-doctor assess placed.cif pair-register.json ordered.fa --axes B D F --map signed.mtz --amplitude FOFCWT --phase PHFOFCWT --out strand-review
+```
+
+It checks the incoming backbone against the drawing, then tests which
+permitted assignment could explain an occupied phosphate at a density trough.
+[Decision guide and recovery workflow](docs/register-doctor.md).
+
+```bash
+nasolve-nick-register model.pdb refined.mtz slots.json --amplitude FOFCWT --phase PHFOFCWT --hypothesis 1 order-1.fa --hypothesis 10 order-10.fa --out nick-review
+```
+
+Open `nick-review/index.html` to inspect the same physical phosphate across
+the proposed cuts, with the actual 5′ groups, changed joins and symmetry-related
+ends. Each run also creates `nick-review/density.html` with local
+rotatable maps. Pass `--refined` for each completed assignment to follow
+the atom in its own map. [Workflow and packet guide](docs/nick-register.md) ·
+[Three matched fits of a2T7](docs/a2t7-centre-register.md).
+
+With the topology extra installed, run the following on a model and its
+matching signed difference coefficients.
+
+```bash
+nasolve-nick-catcher model.pdb refined.mtz --amplitude FOFCWT --phase PHFOFCWT
+```
+
+The table ranks every occupied nucleotide phosphorus by its signed map value
+and gives the model-wide median and quartiles.
+Add `--json` for both nonbridging oxygens, surrounding sugar readings, nearby
+negative and positive peaks, and residues lacking an occupied P. A nearby
+positive lobe can help locate a displaced phosphate. Compare candidate cuts
+with the independently known linear strand and symmetry-related sticky ends.
+[Method and controlled examples](docs/nick-catcher.md).
+
+To trace a proposed nick through the placed duplexes, supply the ordered
+strands and a model-bound drawing-site ledger.
+
+```bash
+nasolve-register-preview model.pdb slots.json order.fa --rod-shift 0 --centre-start 10
+```
+
+The preview identifies the physical 5′ ends, changed bases and directed
+joins, with the measured O3′–O5′ and available O3′–P distances.
+For an uncertain arm assignment, use [the three-way comparison](docs/fixed-track-register.md#compare-all-three-assignments).
+It compares every strand and physical end without moving the model.
+`nasolve campaign premr --review-ranks` includes this check for eligible
+intact placements. Use [the checked seed command](docs/fixed-track-register.md#use-a-reviewed-comparison)
+with the saved JSON to retain protected sites when choosing a test.
+The direct `nasolve-register-seed` command remains available with an
+explicit shift, centre start and fresh output directory.
+[Prepare a fixed-track ledger and construct a seed](docs/fixed-track-register.md).
 
 ## Experimental TopoStitch inspection and previews
 
@@ -1423,12 +1615,15 @@ construct and reopen a source-bound alternative. They preserve real end
 chemistry and the unchanged parent; connection choice, native recovery and
 scientific adoption remain separate.
 
-The `willow` branch adds `nasolve-topostitch-preview`, `nasolve-topostitch-fit`,
-`nasolve-topostitch-cut-preview` and `nasolve-topostitch-view` alongside the
-read-only inspector shared with the 0.2.0 release. See the
-[current scope and integration gates](docs/topostitch.md). Explicit whole-asym
-CIF exports remain diagnostics, and the opt-in `native-phosphate` route is bounded
-local receiving through compatible Cedar owners, not automatic sticky-end repair.
+For a declared pair of ends use `nasolve-topostitch-inspect` to measure
+crystal contacts and `nasolve-topostitch-prepare` to [build an explicit
+alternative](docs/topostitch-paired-inputs.md). Check the [base edge,
+glycosidic torsion and sugar density](docs/sticky-end-chi.md) on the
+same mate with `nasolve-topostitch-chi`. The [bounded fit and
+preview](docs/topostitch-preview.md) tools propose terminal motion.
+Keep explicit cuts and whole-assembly exports for review. The opt-in
+`native-phosphate` route checks a local candidate with Cedar.
+[Scope and remaining steps](docs/topostitch.md)
 
 TopoStitch's read-only backend can inspect explicitly assigned canonical DNA
 ends and propose nearby crystallographic images. It does not yet discover ends
@@ -1541,7 +1736,8 @@ Start troubleshooting with:
 ```
 
 For an individual run, inspect `automr.log`, `report.json`, and
-`Phaser/phaser.log`. When reporting a problem, include the command, NASolve and
+`Phaser/launcher.log`. For older runs follow the recorded log path.
+When reporting a problem, include the command, NASolve and
 Phenix versions, terminal error, and the relevant log excerpt. Please do not
 upload unpublished diffraction data or coordinates to a public issue unless
 you intend to make them public.

@@ -72,7 +72,7 @@ class CampaignExecutorCLITests(unittest.TestCase):
         self.assertEqual((code, error), (0, ""))
         self.assertEqual(json.loads(output), expected)
         run.assert_called_once_with(
-            Path("."), datasets=None, through=None, phenix_root=None, progress=None,
+            Path("."), datasets=None, through=None, phenix_root=None, progress=None, private_donors=None,
         )
 
     def test_status_reports_current_execution_and_numerical_pass_without_approval(self):
@@ -88,7 +88,7 @@ class CampaignExecutorCLITests(unittest.TestCase):
         inspection = next(line.strip().removeprefix("Inspect: ")
                           for line in output.splitlines() if line.strip().startswith("Inspect: "))
         self.assertEqual(shlex.split(inspection), [
-            "./nasolve", "show", str(Path("examples with spaces").resolve() / "DOHU/AutoMR/run_005"),
+            "nasolve", "show", str(Path("examples with spaces").resolve() / "DOHU/AutoMR/run_005"),
             "--checkpoint", "refine-001",
         ])
 
@@ -147,6 +147,7 @@ class CampaignExecutorCLITests(unittest.TestCase):
             Path("examples"),
             datasets=("DOHU",),
             through="refine-doctor",
+            private_donors=None,
             phenix_root=None,
             progress=ANY,
         )

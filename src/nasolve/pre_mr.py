@@ -14,6 +14,7 @@ from .model_assessment import file_sha256, inspect_pdb
 from .phaser import SEARCH_ORDER_POLICIES, phaser_search_parameters
 from .pre_mr_reflections import OriginalFlags, select_work, verify_work_selection
 from .run_context import artifact_reference
+from .stitch_window import add_stitch_option
 
 
 def add_pre_mr_parser(subparsers):
@@ -22,6 +23,12 @@ def add_pre_mr_parser(subparsers):
     )
     parser.set_defaults(command="premr")
     actions = parser.add_subparsers(dest="pre_mr_action", required=True)
+    batch = actions.add_parser("batch-prepare", help="prepare independent drawing-based searches for named crystals")
+    batch.add_argument("manifest", type=Path, help="JSON table of drawings, ordered strands and original flagged MTZs")
+    batch.add_argument("--out", type=Path, required=True, help="new batch output directory")
+    batch.add_argument("--coot", type=Path, help="explicit headless Coot executable for canonical duplexes")
+    from .pre_mr_whole import add_arguments as add_whole_arguments
+    add_whole_arguments(actions)
     from .pre_mr_templates import add_template_arguments
 
     templates = actions.add_parser("templates", help="list local design cards or find a measured neighbour from a drawing")
@@ -36,6 +43,8 @@ def add_pre_mr_parser(subparsers):
     run.add_argument("packet", type=Path)
     run.add_argument("--phenix-root", type=Path, help="use this Phenix installation")
     run.add_argument("--timeout", type=float, metavar="SECONDS", help="optional wall-clock limit for this search")
+    run.add_argument("--fixed-space-group", action="store_true",
+                     help="test only the verified work MTZ's space-group setting, with no alternative hands")
     pose = actions.add_parser("pose", help="measure where each submitted body sits in a written Phaser placement")
     pose.add_argument("packet", type=Path)
     pose.add_argument("--run", type=int, required=True, help="numbered native search")
@@ -53,6 +62,28 @@ def add_pre_mr_parser(subparsers):
     expand.add_argument("--generator", required=True, help="full crystal operator from pose --repeat-orbits")
     expand.add_argument("--observed-mtz", type=Path, help="also verify the original work and Free R assignments")
     expand.add_argument("--out", type=Path, required=True, help="new directory for the inspection mmCIF and report")
+    review = actions.add_parser("review-repeat", help="check an expanded molecule and coordinate edits against the original placement")
+    review.add_argument("packet", type=Path, help="the original numbered search packet")
+    review.add_argument("expansion", type=Path, help="unchanged expand-repeat directory with assembly.json and molecule.cif")
+    review.add_argument("--design-label", help="display name for the target, separate from any measured shape donor")
+    add_stitch_option(review)
+    review.add_argument("--repair-radius", type=float, metavar="ANGSTROMS",
+                        help="check a per-atom allowance from each model with C1′ fixed, without moving atoms")
+    review.add_argument("--trial", nargs=2, action="append", default=[], metavar=("NAME", "CIF"),
+                        help="named copy of the physical mmCIF with coordinates edited in place in the original frame (repeatable)")
+    review.add_argument("--observed-mtz", type=Path, help="also recheck original work and Free R assignments")
+    destination = review.add_mutually_exclusive_group(required=True)
+    destination.add_argument("--out", type=Path, help="new folder for review.json and the offline index.html")
+    destination.add_argument("--check", type=Path, help="recheck a saved review using the same inputs and trial names")
+    compare = actions.add_parser("compare-repeats", help="compare every recorded rank of an original and a bent repeat")
+    compare.add_argument("straight", type=Path, help="original complete repeat packet")
+    compare.add_argument("bent", type=Path, help="bent repeat packet from the same library arm")
+    compare.add_argument("--straight-run", type=int, required=True, help="original numbered search")
+    compare.add_argument("--bent-run", type=int, required=True, help="bent numbered search")
+    compare.add_argument("--observed-mtz", type=Path, help="also replay both work selections from the original flags")
+    output = compare.add_mutually_exclusive_group(required=True)
+    output.add_argument("--out", type=Path, help="fresh directory for comparison.json and an offline index.html")
+    output.add_argument("--check", type=Path, help="replay and check an existing comparison without writing")
     handoff = actions.add_parser("handoff", help="receive a chosen whole-model or drawing-slice rank into ordinary PostMR and refinement")
     handoff.add_argument("packet", type=Path)
     handoff.add_argument("--run", type=int, required=True, help="numbered PreMR search")
@@ -92,6 +123,14 @@ def add_pre_mr_parser(subparsers):
     build.add_argument("--strand-copy", action="append", default=[], metavar="PHYSICAL=PARENT",
                        help="assign an identical sequence copy explicitly when the drawing leaves a tie")
     build.add_argument("--out", type=Path, required=True, help="new reusable parts directory")
+    sibling = actions.add_parser("prepare-repeat", help="prepare one repeat from a verified three-arm packet")
+    sibling.add_argument("packet", type=Path, help="original three-duplex search folder with its Free R selection")
+    sibling.add_argument("--centre", required=True, help="strand spanning all three arms, e.g. G")
+    sibling.add_argument("--observed-mtz", type=Path,
+                         help="also recheck the original flagged MTZ and signed work indices")
+    sibling.add_argument("--keep-placements", type=int, metavar="N",
+                         help="request up to N Phaser outputs (default retains the parent setting)")
+    sibling.add_argument("--out", type=Path, required=True, help="new separate packet, only for one repeat per ASU")
     repeat = actions.add_parser("repeat", help="map a threefold triangle design to one representative duplex arm")
     repeat.add_argument("--parts", type=Path, required=True, help="checked physical duplex parts")
     repeat.add_argument("--centre", required=True, help="the one physical strand spanning all three arms")
@@ -126,14 +165,32 @@ def add_pre_mr_parser(subparsers):
     bend.add_argument("--slice", type=Path, required=True, help="original intact duplex slice")
     bend.add_argument("--parts", type=Path, required=True, help="source drawing parts used to construct the slice")
     bend.add_argument("--mutation-card", type=Path, help="physical card supplied to the original slice")
-    bend.add_argument("--turn", type=float, required=True, help="signed total rotation in degrees across the duplex")
-    bend.add_argument("--azimuth", type=float, required=True,
-                      help="bend-axis azimuth from the held pair's projected side A to side B direction")
-    bend.add_argument("--max-shift", type=float, required=True, help="maximum movement of any atom in angstroms")
-    bend.add_argument("--window", type=int, nargs=2, action="append", metavar=("FIRST", "LAST"), default=[],
-                      help="paired drawing slots over which to apply a share of the turn (default entire duplex)")
-    bend.add_argument("--anchor-slot", type=int, help="paired drawing slot to hold (default middle pair)")
-    bend.add_argument("--out", type=Path, required=True, help="new slice folder with proposed coordinates and physical register")
+    physical_bend = actions.add_parser("bend-body", help="bend one entire physical arm from a checked parts library")
+    physical_bend.add_argument("--parts", required=True, type=Path, help="original physical duplex library")
+    physical_bend.add_argument("--body", required=True, help="one explicit physical body ID from parts.json")
+    borrow = actions.add_parser("borrow-bend", help="carry a matched Birch duplex shape onto a complete target arm")
+    borrow.add_argument("--parts", required=True, type=Path, help="the recipient duplex library")
+    borrow.add_argument("--body", required=True, help="recipient body ID in parts.json")
+    borrow.add_argument("--birch-donor", required=True, nargs=2, metavar=("COLLECTION", "NAME"),
+                        help="explicit measured template in the local Birch library")
+    borrow.add_argument("--source-arm", required=True, help="donor axis strand in the physical drawing")
+    borrow.add_argument("--source-start", required=True, type=int, help="first paired donor axis nucleotide")
+    borrow.add_argument("--target-span", required=True, nargs=2, type=int, metavar=("FIRST", "LAST"),
+                        help="inclusive axis nucleotides on the target, in the 5′ to 3′ direction")
+    borrow.add_argument("--max-shift", required=True, type=float, help="maximum movement of any atom in angstroms")
+    borrow.add_argument("--out", required=True, type=Path, help="fresh search model and replay record directory")
+    for choice in (bend, physical_bend):
+        choice.add_argument("--turn", type=float, required=True, help="signed total rotation in degrees across the duplex")
+        choice.add_argument("--azimuth", type=float, required=True,
+                          help="bend-axis azimuth from the held pair's projected side A to side B direction")
+        choice.add_argument("--max-shift", type=float, required=True, help="maximum movement of any atom in angstroms")
+        choice.add_argument("--window", type=int, nargs=2, action="append", metavar=("FIRST", "LAST"), default=[],
+                          help="paired drawing slots over which to apply a share of the turn (default entire duplex)")
+        choice.add_argument("--anchor-slot", type=int, help="paired drawing slot to hold (default middle pair)")
+        choice.add_argument("--out", type=Path, required=True, help="new slice folder with proposed coordinates and physical register")
+    reopen_bend = actions.add_parser("inspect-bend-body", help="replay a physical-arm bend from its registered inputs")
+    reopen_bend.add_argument("--parts", required=True, type=Path)
+    reopen_bend.add_argument("--bend", required=True, type=Path, help="directory containing body-bend.json and model.pdb")
     phase = actions.add_parser("placed-phases", help="phase the measured working amplitudes with a model already in the crystal")
     phase.add_argument("--asu-model", required=True, type=Path, help="one placed asymmetric unit in PDB or coordinate mmCIF with its crystal frame")
     phase.add_argument("--observed-mtz", required=True, type=Path, help="merged mean X-ray amplitudes with original Free R flags")
@@ -205,6 +262,8 @@ def add_pre_mr_parser(subparsers):
                          help="use one checked triangle repeat as the assumed contents of the asymmetric unit")
     prepare.add_argument("--paired-core", nargs=2, metavar=("FIRST", "LAST"), type=int,
                          help="search just these paired positions on the selected physical axis and their partners")
+    prepare.add_argument("--bent-body", nargs=2, action="append", metavar=("BODY_ID", "BEND_DIRECTORY"),
+                         help="replace a selected full --parts arm with its checked bend-body output (repeat per arm)")
     source.add_argument(
         "--model",
         type=Path,
@@ -293,7 +352,9 @@ def composition_nucleotides(record):
     return record["target_nucleotides"]
 
 
-def _search_schema(paired_core, asu_repeat, search_order=None):
+def _search_schema(paired_core, asu_repeat, search_order=None, *, bent_bodies=False):
+    if bent_bodies:
+        return "nasolve.pre-mr-search/6" if asu_repeat else "nasolve.pre-mr-search/5"
     if search_order is not None:
         return "nasolve.pre-mr-search/4"
     if paired_core:
@@ -319,12 +380,16 @@ def prepare_search(
     free_flags: OriginalFlags | None = None,
     source_files: dict[str, tuple[Path, str]] | None = None,
     paired_range: list[int] | None = None,
+    work_parent: Path | None = None,
+    bent_bodies: dict | None = None,
 ) -> dict:
     if copies < 1 or not models:
         raise ValueError("Supply positive target copies and at least one search body.")
     if sum(source is not None for source in (parts_record, prediction, scaffold)) > 1:
         raise ValueError("Choose one construction or prediction source for a search packet.")
     one_repeat = bool(source_files and "repeat.json" in source_files)
+    if bent_bodies is not None and (not parts_record or not source_files or paired_range is not None):
+        raise ValueError("Named bends require complete physical --parts arms and their construction source.")
     if one_repeat and (copies != 1 or parts_record is None or len(models) != 1 or "layout.json" not in source_files):
         raise ValueError("A one-repeat ASU needs one representative from the checked parts library.")
     if paired_range is not None:
@@ -333,6 +398,15 @@ def prepare_search(
         source_files = {**source_files, "complete-body.pdb": (models[0], parts_record["selected"][0]["model_sha256"])}
     if out.exists() or out.is_symlink():
         raise ValueError(f"Search packet already exists: {out}")
+    selection = None
+    if work_parent is not None:
+        if any(value is not None for value in (work_mtz, observed_mtz, free_flags)):
+            raise ValueError("A matched sibling takes its working observations from one verified search.")
+        parent = verify_search(work_parent)
+        selection = parent.get("work_selection")
+        if not selection:
+            raise ValueError("The working parent must retain its original Free R selection.")
+        work_mtz = work_parent / parent["work_mtz"]["relative_path"]
     if (work_mtz is None) == (observed_mtz is None) or (observed_mtz is None) != (free_flags is None):
         raise ValueError("Supply either a reviewed work MTZ or a measured MTZ with its original Free R convention.")
     reflections = work_mtz if work_mtz is not None else observed_mtz
@@ -347,7 +421,6 @@ def prepare_search(
     inputs.mkdir()
     target_file = Path(shutil.copyfile(target, inputs / "target.txt"))
     work_file = inputs / "work.mtz"
-    selection = None
     if free_flags is None:
         shutil.copyfile(work_mtz, work_file)
     else:
@@ -404,7 +477,7 @@ def prepare_search(
         encoding="utf-8",
     )
     record = {
-        "schema": _search_schema(core is not None, one_repeat, search_order),
+        "schema": _search_schema(core is not None, one_repeat, search_order, bent_bodies=bent_bodies is not None),
         "status": "UNPLACED",
         "target_nucleotides": target_nt,
         "target_copies": copies,
@@ -423,6 +496,17 @@ def prepare_search(
         record["paired_core"] = core
     if parts_record is not None:
         parent_hashes = [core["parent_sha256"]] if core is not None else [b["model"]["sha256"] for b in bodies]
+        if bent_bodies is not None:
+            from .pre_mr_physical_arm import checked_bend_sources, replay_search_bends
+
+            for name, digest in checked_bend_sources(bent_bodies, parts_record, bodies).items():
+                if frozen_sources.get(name, {}).get("sha256") != digest:
+                    raise ValueError("The bend source changed during search preparation.")
+            submitted = [out / body["model"]["relative_path"] for body in bodies]
+            parents = replay_search_bends(origin, target_file, parts_record, submitted, bent_bodies,
+                                          one_repeat=one_repeat)
+            parent_hashes = [file_sha256(parent) for parent in parents]
+            record["bent_bodies"] = bent_bodies
         if (record["target"]["sha256"] != parts_record["target_sha256"]
                 or parent_hashes != [b["model_sha256"] for b in parts_record["selected"]]):
             raise ValueError(
@@ -464,7 +548,7 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
         not isinstance(record, dict)
         or ("search_order" in record and record["search_order"] not in SEARCH_ORDER_POLICIES)
         or record.get("schema") != _search_schema("paired_core" in record, "asu_repeat" in record,
-                                                 record.get("search_order"))
+                                                 record.get("search_order"), bent_bodies="bent_bodies" in record)
         or record.get("status") != "UNPLACED"
     ):
         raise ValueError("Expected a completed unplaced NASolve search packet.")
@@ -501,6 +585,10 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
     if not isinstance(bodies, list) or not bodies:
         raise ValueError("The search record has no ordered body list.")
     core = record.get("paired_core")
+    bends = record.get("bent_bodies", {})
+    if "bent_bodies" in record and (not isinstance(bends, dict) or not bends or
+                                    "parts_source" not in record or "paired_core" in record):
+        raise ValueError("Bent bodies require registered complete physical arms.")
     if "paired_core" in record and (not isinstance(core, dict) or "parts_source" not in record or len(bodies) != 1):
         raise ValueError("A paired core needs one frozen body and its complete construction source.")
     search = []
@@ -544,8 +632,8 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
             proof.get("target_sha256") != record["target"]["sha256"]
             or len(selected) != len(bodies)
             or any(
-                not isinstance(row, dict) or row.get("model_sha256") != (
-                    core.get("parent_sha256") if core is not None else body["model"]["sha256"])
+                not isinstance(row, dict) or (row.get("id") not in bends and row.get("model_sha256") != (
+                    core.get("parent_sha256") if core is not None else body["model"]["sha256"]))
                 for row, body in zip(selected, bodies)
             )
         ):
@@ -561,6 +649,10 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
             expected_sources.update(checked_source_files(proof["coordinate_inputs"]))
         if core is not None:
             expected_sources["complete-body.pdb"] = core.get("parent_sha256")
+        if bends:
+            from .pre_mr_physical_arm import checked_bend_sources
+
+            expected_sources.update(checked_bend_sources(bends, proof, bodies))
     if "prediction_source" in record:
         proof = record["prediction_source"]
         if (
@@ -600,6 +692,11 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
 
         models = [root / path for _, path, _ in search]
         parents = [origin / "complete-body.pdb"] if core is not None else models
+        if bends:
+            from .pre_mr_physical_arm import replay_search_bends
+
+            parents = replay_search_bends(origin, target, record["parts_source"], models, bends,
+                                          one_repeat="asu_repeat" in record)
         verify_parts_source(record["parts_source"], (origin / "parts.json").read_bytes(),
                             target=target, layout=origin / "layout.json", models=parents)
         if core is not None:
@@ -632,8 +729,32 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
     return record
 
 
+def _search_body_label(search):
+    count = len(search["bodies"])
+    return "1 search body" if count == 1 else f"{count} search bodies"
+
+
+def _show_repeat_composition(search):
+    if "asu_repeat" in search:
+        print(f"ASU assumption · {composition_nucleotides(search)} nt per repeat · "
+              f"{search['target_nucleotides']} nt in the design.")
+
+
 def pre_mr_command(args) -> int:
     try:
+        if args.pre_mr_action == "batch-prepare":
+            from .pre_mr_batch import prepare_batch, show_repeat_option
+
+            report = prepare_batch(args.manifest, args.out, args.coot)
+            for row in report["datasets"]:
+                print(f"{row['id']}: {row['status']} · {row.get('reason') or row['packet']}")
+                if row["status"] == "READY_FOR_PHASER":
+                    show_repeat_option(row, args.out / row["packet"])
+            print(args.out / "batch.json")
+            return 0 if report["status"] == "PREPARED" else 2
+        if args.pre_mr_action in ("whole", "verify-whole"):
+            from .pre_mr_whole import run
+            return run(args)
         if args.pre_mr_action == "templates":
             from .pre_mr_templates import report_templates
 
@@ -657,12 +778,33 @@ def pre_mr_command(args) -> int:
             print(f"Rebuilt {len(result['base_substitutions'])} bases and measured {result['physical_links']} "
                   f"physical strand links. {args.out / 'model.pdb'}")
             return 0
-        if args.pre_mr_action == "bend":
-            from .pre_mr_bend import bend_slice
-            bend_slice(args.slice, args.parts, args.out, mutation_card=args.mutation_card,
-                       turn_degrees=args.turn, azimuth_degrees=args.azimuth, max_shift_A=args.max_shift,
-                       windows=args.window, anchor_slot=args.anchor_slot)
+        if args.pre_mr_action == "borrow-bend":
+            from .pre_mr_borrow import borrow_bend
+            from .pre_mr_physical_arm import require_searchable
+            report = borrow_bend(args.parts, args.body, args.out, *args.birch_donor,
+                                 args.source_arm, args.source_start, args.target_span, args.max_shift)
+            motion = report["motion"]
+            print(f"Applied {motion['donor']} ({motion['entry']}) over {len(motion['pairs'])} paired positions. "
+                  f"Held slot {motion['anchor_slot']}. Maximum movement {report['maximum_written_shift_A']:.3f} Å.")
+            require_searchable(report, args.out / "body-bend.json")
+            print(f"Unplaced target arm for search only. Check the links in {args.out / 'body-bend.json'}.")
+            return 0
+        if args.pre_mr_action in ("bend", "bend-body"):
+            motion = dict(turn_degrees=args.turn, azimuth_degrees=args.azimuth, max_shift_A=args.max_shift,
+                          windows=args.window, anchor_slot=args.anchor_slot)
+            if args.pre_mr_action == "bend":
+                from .pre_mr_bend import bend_slice
+                bend_slice(args.slice, args.parts, args.out, mutation_card=args.mutation_card, **motion)
+            else:
+                from .pre_mr_physical_arm import build_physical_bend
+                build_physical_bend(args.parts, args.body, args.out, **motion)
             print(f"Prepared a duplex search body with a {args.turn:g}° turn. {args.out / 'model.pdb'}")
+            return 0
+        if args.pre_mr_action == "inspect-bend-body":
+            from .pre_mr_physical_arm import inspect_physical_bend, require_searchable
+            report = inspect_physical_bend(args.parts, args.bend)
+            print(f"Reproduced {report['heavy_atoms']} physical duplex atoms at {args.bend}")
+            require_searchable(report, args.bend / "body-bend.json")
             return 0
         if args.pre_mr_action == "search-shape":
             from .pre_mr_search_shape import export_search_shape
@@ -719,6 +861,25 @@ def pre_mr_command(args) -> int:
             if result["cut_conflicts"]:
                 print("Protected sites at the existing search boundary: " + ", ".join(result["cut_conflicts"]))
             return 0
+        if args.pre_mr_action == "prepare-repeat":
+            import shlex
+            from .pre_mr_repeat import prepare_repeat
+
+            result = prepare_repeat(args.packet, args.centre, args.out, observed_mtz=args.observed_mtz,
+                                    keep_placements=args.keep_placements)
+            _show_repeat_composition(result)
+            arm = result["parts_source"]["selected"][0]
+            work = result["work_selection"]
+            print(f"UNPLACED · arm {arm['axis']} ({arm['id']}) · {work['work']} work · {work['withheld']} withheld.")
+            check = ["nasolve", "premr", "verify", str(args.out)]
+            if args.observed_mtz is None:
+                print("Copied verified work and the recorded Free R selection. Original MTZ not reopened.")
+            else:
+                print("Original MTZ rechecked against the flags and signed working rows.")
+                check.extend(["--observed-mtz", str(args.observed_mtz)])
+            print("Separate preparation only. A campaign resume still uses all three arms.")
+            print("  " + shlex.join(check))
+            return 0
         if args.pre_mr_action == "repeat":
             from .pre_mr_repeat import library_repeat
             from .pre_mr_pose import write_new_report
@@ -741,6 +902,57 @@ def pre_mr_command(args) -> int:
             report = json.loads((run / "report.json").read_bytes())
             print(f"{report['message']} {report['status']}. Ordinary run: {run}")
             return phaser_exit_code(report["status"])
+        if args.pre_mr_action in {"compare-repeats", "review-repeat"}:
+            try:
+                import gemmi  # noqa: F401
+                import scipy.spatial  # noqa: F401
+            except ImportError as exc:
+                raise ValueError("Repeat contact checks need Gemmi and SciPy. Install NASolve with the topology-fit extra.") from exc
+        if args.pre_mr_action == "review-repeat":
+            from .pre_mr_repeat_review import review_repeat
+
+            report = review_repeat(args.packet, args.expansion, args.trial, args.out or args.check,
+                                   check=args.check is not None, observed_mtz=args.observed_mtz,
+                                   design_label=args.design_label, repair_radius=args.repair_radius,
+                                   stitch_max=args.stitch_max)
+            for row in report["models"]:
+                print(f"{row['name']} · {row['links_in_range']}/{len(row['steps'])} O3′–P steps in 1.25–2.10 Å, "
+                      f"{row['steps_outside']} steps outside DNA reference intervals, "
+                      f"{row['in_molecule']['below_2_2']} internal short contacts. "
+                      f"Cell check {row['packing']['status']}. {', '.join(row['review'])}")
+                if "stitch" in row:
+                    summary = row["stitch"]
+                    counts = summary["counts"]
+                    window = report["limits"]["stitch"]
+                    print(f"  Stitch starts · {counts['ROUTINE']} routine, {counts['CAUTION']} caution, "
+                          f"{counts['OVER_LIMIT']} above {window['maximum_A']:g} Å. "
+                          f"{summary['above_ordinary_recognition']} above {window['ordinary_recognition_A']:g} Å. "
+                          f"AutoRefine {summary['autorefine']}. Geometry and native recognition still required.")
+                if args.repair_radius is not None:
+                    checks = [s["fixed_C1"] for s in row["steps"]]
+                    print(f"  Fixed C1′ · {args.repair_radius:g} Å from this model. Steps excluded by DNA reach "
+                          f"with P retained {sum(s['retained_P_excluded'] for s in checks)}, "
+                          f"with P free {sum(s['new_P_excluded'] for s in checks)}. Other steps are unproven.")
+            print(f"{'Verified' if args.check else 'Wrote'} {(args.out or args.check) / 'index.html'}")
+            from .pre_mr_pose_guidance import show_review_replay
+            show_review_replay(args)
+            return 0
+        if args.pre_mr_action == "compare-repeats":
+            from .pre_mr_repeat_comparison import compare_repeats
+
+            report = compare_repeats(args.straight, args.bent, args.straight_run, args.bent_run,
+                                     args.out or args.check, check=args.check is not None,
+                                     observed_mtz=args.observed_mtz)
+            for role in ("straight", "bent"):
+                ranks = report[role]["ranks"]
+                closest = ranks[0]["assemblies"][ranks[0]["closest_index"]]
+                print(f"{role.capitalize()} arm has {len(ranks)} written {'rank' if len(ranks) == 1 else 'ranks'}. "
+                      f"At rank {ranks[0]['rank']}, the shortest maximum O3′–P gap is {closest['maximum_A']:.2f} Å. "
+                      f"This assignment has {closest['in_range_crossings']} of {len(closest['crossovers'])} "
+                      f"crossings in range and {closest['interarm']['below_2_2']} short contacts between arms "
+                      f"({closest['interarm_overhang']['below_2_2']} involving overhangs). {closest['status']}.")
+            print(f"{'Verified' if args.check else 'Wrote'} {(args.out or args.check) / 'index.html'}")
+            return 0
         if args.pre_mr_action == "expand-repeat":
             from .pre_mr_assembly import expand_repeat
 
@@ -750,6 +962,11 @@ def pre_mr_command(args) -> int:
             print(f"Expanded {len(assembly['strands'])} physical strands for inspection. "
                   f"{len(gaps)} crossover O3′–P distances span {min(gaps):.2f}–{max(gaps):.2f} Å. "
                   f"Coordinates and report: {args.out}")
+            from .pre_mr_pose_guidance import show_expansion_review
+            try:
+                show_expansion_review(args, assembly)
+            except (OSError, ImportError, ValueError, KeyError) as exc:
+                print(f"Additional strand guidance unavailable. {exc}", file=sys.stderr)
             return 0
         if args.pre_mr_action == "pose":
             from .pre_mr_pose import check_pose_destination, read_pose, report_bytes, write_new_outputs
@@ -787,17 +1004,16 @@ def pre_mr_command(args) -> int:
                     print("    Source to written PDB chains: " + ", ".join(renamed) + ".")
             if result["unplaced_bodies"]:
                 print("Unplaced search bodies: " + ", ".join(result["unplaced_bodies"]))
-            if args.repeat_orbits:
-                orbit = result["repeat_orbits"]
-                for option in orbit["by_operation"]:
-                    gaps = option["distances_A"]
-                    print(f"  Generator {option['generator']}: {len(gaps)} crossover O3′–P distances "
-                          f"span {min(gaps):.2f}–{max(gaps):.2f} Å.")
-                    if option["tied_generators"]:
-                        print("  Other generators with the same longest distance: "
-                              + ", ".join(option["tied_generators"]))
-                if orbit["coordinate_basis"] == "rigid_projection_from_scored_core":
-                    print("  The crossover measurements use the complete parent arm projected from the scored core.")
+            if "bent_bodies" in result:
+                from .pre_mr_pose_guidance import show_bent_placement
+
+                try:
+                    show_bent_placement(args.packet, result)
+                except OSError as exc:
+                    print(f"Additional arm guidance unavailable. {exc}", file=sys.stderr)
+            if "asu_repeat" in result:
+                from .pre_mr_pose_guidance import show_repeat_images
+                show_repeat_images(args, result)
             if args.project_arm is not None:
                 print(f"  Projected {result['projection']['parent_nucleotides']} nucleotides from "
                       f"{result['projection']['scored_core_nucleotides']} scored core sites: {args.project_arm}")
@@ -807,8 +1023,13 @@ def pre_mr_command(args) -> int:
         if args.pre_mr_action == "run":
             from .pre_mr_placements import run_search, print_result
 
-            result = run_search(args.packet, args.phenix_root, args.timeout)
+            result = run_search(args.packet, args.phenix_root, args.timeout,
+                                fixed_space_group=args.fixed_space_group)
             print_result(result, args.packet)
+            if result["status"] == "PLACEMENTS_RECORDED":
+                from .pre_mr_pose_guidance import _suggest
+                print("Reopen this run to inspect its written ranks.")
+                _suggest("verify", args.packet, "--run", result["run"])
             return 0 if result["status"] == "PLACEMENTS_RECORDED" else 3
         if args.pre_mr_action == "scaffold":
             from .pre_mr_scaffold import build_scaffold
@@ -834,16 +1055,21 @@ def pre_mr_command(args) -> int:
             return 0
         if args.pre_mr_action == "verify":
             if args.run is not None:
-                from .pre_mr_placements import read_result, print_result
+                from .pre_mr_placements import read_numbered_search, print_result
+                from .pre_mr_pose_guidance import show_verified_poses
 
-                print_result(read_result(args.packet, args.run, observed_mtz=args.observed_mtz), args.packet)
+                search, result = read_numbered_search(args.packet, args.run, observed_mtz=args.observed_mtz)
+                print_result(result, args.packet)
+                _show_repeat_composition(search)
+                show_verified_poses(args.packet, result, search, args.observed_mtz)
                 if args.observed_mtz is not None:
                     print("Verified the original measured amplitudes and Free R assignments.")
                 return 0
             result = verify_search(args.packet, observed_mtz=args.observed_mtz)
-            print(
-                f"Verified {args.packet}: {len(result['bodies'])} search bodies, {result['target_nucleotides']} nt per target."
-            )
+            _show_repeat_composition(result)
+            size = (f"{composition_nucleotides(result)} nt in the assumed ASU" if "asu_repeat" in result
+                    else f"{result['target_nucleotides']} nt per target")
+            print(f"Verified {args.packet}: {_search_body_label(result)}, {size}.")
             if args.observed_mtz is not None:
                 print("Verified the original measured amplitudes and Free R assignments.")
             return 0
@@ -867,6 +1093,9 @@ def pre_mr_command(args) -> int:
         target, models, provenance, prediction, scaffold = args.target_sequences, args.model, None, None, None
         sources = {}
         asu_repeat = None
+        bends = None
+        if args.bent_body and (args.parts is None or args.paired_core is not None):
+            raise ValueError("Use --bent-body with --parts and complete physical arms.")
         if args.asu_repeat is not None:
             from .pre_mr_repeat import read_repeat
 
@@ -874,18 +1103,16 @@ def pre_mr_command(args) -> int:
                 raise ValueError("Use --asu-repeat with --parts, one ASU repeat, and the body already named in its report.")
             asu_repeat = read_repeat(args.asu_repeat)
         if args.parts is not None:
-            from .pre_mr_parts import select_parts
+            from .pre_mr_parts import parts_search_inputs
 
             choice = [asu_repeat["selected_body"]] if asu_repeat is not None else args.body
-            target, models, provenance = select_parts(args.parts, choice, target)
-            sources = {
-                "parts.json": (args.parts / "parts.json", provenance["manifest_sha256"]),
-                "layout.json": (args.parts / "layout.json", provenance["layout_sha256"]),
-            }
-            if "drawing_sha256" in provenance:
-                sources["drawing.json"] = (args.parts / "drawing.json", provenance["drawing_sha256"])
-            for name, digest in provenance.get("coordinate_inputs", {}).items():
-                sources[name] = (args.parts / name, digest)
+            target, models, provenance, sources = parts_search_inputs(args.parts, choice, target)
+            if args.bent_body:
+                from .pre_mr_physical_arm import search_inputs
+
+                models, bends, extra_sources = search_inputs(args.bent_body, target, args.parts / "layout.json",
+                                                             models, provenance, one_repeat=asu_repeat is not None)
+                sources.update(extra_sources)
             if asu_repeat is not None:
                 sources["repeat.json"] = (args.asu_repeat, file_sha256(args.asu_repeat))
         elif args.scaffold is not None:
@@ -938,13 +1165,17 @@ def pre_mr_command(args) -> int:
             search_order=args.search_order,
             source_files=sources,
             paired_range=args.paired_core,
+            bent_bodies=bends,
         )
     except (RuntimeError, OSError, ValueError, subprocess.SubprocessError) as exc:
-        print(f"Could not prepare the PreMR search: {exc}", file=sys.stderr)
+        action = ("review the repeat" if args.pre_mr_action == "review-repeat" else
+                  "compare the repeats" if args.pre_mr_action == "compare-repeats" else "prepare the PreMR search")
+        print(f"Could not {action}: {exc}", file=sys.stderr)
         return 2
+    _show_repeat_composition(result)
     print(
-        f"Prepared {len(result['bodies'])} search bodies for "
-        f"{result['target_copies']} × {composition_nucleotides(result)} ASU composition nucleotides. "
+        f"Prepared {_search_body_label(result)} for "
+        f"{result['target_copies']} × {composition_nucleotides(result)} nt in the ASU. "
         f"Phaser inputs: {args.out / 'phaser.eff'}"
     )
     if "work_selection" in result:

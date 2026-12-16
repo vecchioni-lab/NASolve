@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>One design, two duplex shapes · NASolve</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#152c42;--dim:#486278;--rule:#d4e1e7;--teal:#006e68;--blue:#3856a4;--pink:#a03263;--hot:#ad5004;--shadow:0 3px 10px #203c5210}
+body{margin:0;color:var(--ink);background:#f3f7f8;font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1336px;padding:24px clamp(12px,3.2vw,44px) 44px;margin:auto}
+header,nav,.row,.line,.tabs,.top,.meta,.legend,.group,.names{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header,nav,.row,.line,.top{justify-content:space-between}
+header{padding-bottom:13px;border-bottom:1px solid #c6d7df}
+.eyebrow{font-size:12px;font-weight:790;letter-spacing:.135em;text-transform:uppercase;color:#126460}
+.eyebrow svg{vertical-align:middle;margin-right:7px}
+a{color:var(--teal);font-weight:650;text-underline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(29px,3.2vw,43px);letter-spacing:-.04em;line-height:1.12;margin:20px 0 8px}
+h2{font-size:21px;line-height:1.26;letter-spacing:-.024em}
+h3{font-size:16px}
+.lead{font-size:16px;color:var(--dim);max-width:96ch}
+.meta,.legend,.hint,small,.sub,.counts,footer{color:var(--dim);font-size:13px}
+.meta{gap:5px 18px;margin:10px 0 15px}
+.meta span:not(:first-child){border-left:1px solid #bfced4;padding-left:16px}
+button,select{font:inherit;font-size:14px;line-height:1.3;cursor:pointer;border:1px solid #bed0da;border-radius:7px;color:var(--ink);padding:7px 10px;background:white;max-width:100%}
+select{padding-right:7px}
+button:hover,select:hover{border-color:#315e79;background:#f1f7fa}
+button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:white;box-shadow:0 0 0 1px var(--ink);font-weight:680}
+:focus-visible{outline:3px solid #ea9d00;outline-offset:3px}
+nav{margin:14px 0 11px;gap:10px}
+.tabs{gap:6px}
+.group{gap:5px}
+.group button{min-width:36px}
+.panes,.footgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+article,.paper,details{min-width:0;background:#fff;border:1px solid var(--rule);border-radius:15px;box-shadow:var(--shadow)}
+article{--accent:var(--teal);overflow:hidden}
+article:nth-child(2){--accent:var(--blue)}
+.top{padding:15px 18px 10px}
+.top h2,.line b{color:var(--accent)}
+select.rank{font-weight:670}
+.sub{margin-top:3px}
+.nums{display:grid;grid-template-columns:1.2fr .78fr 1.18fr 1fr;padding:0 16px 13px;gap:8px;align-items:end}
+.nums div:not(:first-child){padding-left:12px;border-left:1px solid var(--rule)}
+.nums strong{display:block;font-size:clamp(19px,2vw,25px);line-height:1.23;letter-spacing:-.025em}
+.nums .span strong{color:#a04b08}
+.nums small{display:block;line-height:1.2;margin-bottom:3px}
+.scene{position:relative;background:radial-gradient(ellipse at 48% 54%,white 15%,#f5f9fc 90%);border-block:1px solid var(--rule)}
+canvas{display:block;cursor:grab;width:100%;height:clamp(267px,26vw,340px);touch-action:none}
+canvas:active{cursor:grabbing}
+.legend{padding:7px 12px 0;gap:6px 15px;font-size:12px;justify-content:space-between}
+.names{gap:12px}
+.swatch{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:0;margin-right:5px}
+.line{padding:0 13px 9px;gap:6px}
+.line select,.foot input{font-size:13px}
+.line code{font-size:12px;white-space:normal;overflow-wrap:anywhere;color:#3d5872}
+.paneFoot{padding:12px 16px 14px;min-height:126px}
+.paneFoot .group{margin-bottom:9px}
+.paneFoot strong{font-size:16px}
+.tag{font-weight:700;color:#754106;background:#ffefd5;padding:5px 10px;border-radius:40px;font-size:12px;letter-spacing:.02em}
+.gap,.spot{display:flex;align-items:center;gap:8px;justify-content:space-between;border-top:1px solid #e7eef2;padding:5px 0;line-height:1.27;font-size:14px}
+.gap b,.spot b{font-weight:650}
+.gap b:before{content:"";display:inline-block;width:18px;vertical-align:middle;margin-right:7px;border-top:3px dashed var(--col)}
+.gap{width:100%;text-align:left;border-width:1px 0 0;border-radius:0;padding:7px 4px}
+.gap[aria-pressed=true]{border-radius:6px;border-color:var(--col);background:#fff4dd;color:#142d42;box-shadow:0 0 0 2px var(--col) inset}
+.gap[aria-pressed=false]:hover{background:#eff7fa}
+.spot{padding-top:7px;flex-wrap:wrap}
+.spot select{font-size:13px;max-width:100%}
+.note{background:#e5eff4;border-left:4px solid #6493ab;margin:14px 0 18px;padding:12px 16px;border-radius:0 9px 9px 0;font-size:14px}
+.note b{font-weight:700}
+.paper{padding:19px 20px;margin-top:14px}
+#rebuild[hidden]{display:none}
+#rebuild .cap{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:620}
+#allowance{font:inherit;font-variant-numeric:tabular-nums;color:inherit;max-width:6em;padding:6px;border:1px solid #96adbb;border-radius:6px}
+#reachRows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:12px;margin:12px 0}
+#reachRows section{background:#f4f7fa;padding:10px 14px;border-radius:9px}
+#reachRows h3{font-size:15px;margin:0 0 6px;color:#294863}
+.bound{display:grid;grid-template-columns:1fr auto;gap:2px 6px;padding:6px 0;font-size:14px;font-variant-numeric:tabular-nums}
+.bound+.bound{border-top:1px solid #dde7ec}
+.bound small{grid-column:1/-1;color:#4d6278;font-size:13px}
+.bound b{color:#125965}
+.bound.exceeds b{color:#a93411}
+.paper h2{margin-bottom:5px}
+.paper .sub{font-size:14px;margin-bottom:14px}
+.tableWrap{overflow:auto}
+table{font-size:14px;width:100%;border-collapse:collapse;text-align:right}
+td,th{padding:9px 8px;border-bottom:1px solid #e0e8ed;white-space:nowrap}
+th{font-size:12px;color:#465f73;font-weight:670;vertical-align:bottom;line-height:1.3}
+th:first-child,td:first-child{text-align:left}
+td small{display:block}
+td button{padding:5px 10px;font-size:13px;min-width:68px}
+tr.selected td{background:#ebf4f7}
+tr[data-role=bent].selected td{background:#edf0fc}
+th .swatch{margin-right:3px}
+tr:last-child td{border-bottom:0}
+td .meter{width:66px;height:6px;border-radius:3px;display:inline-block;background:#e3edf1;margin-right:8px;vertical-align:middle}
+td .meter i{height:6px;display:block;background:var(--hot);border-radius:3px}
+.tip{color:#a24b09}
+.inner{color:#415693}
+.counts{margin-top:8px}
+details{margin-top:14px;padding:15px 20px;overflow-wrap:anywhere}
+summary{font-size:16px;cursor:pointer;font-weight:660}
+details p,details pre{margin:9px 0 3px;font-size:14px}
+details pre{white-space:pre-wrap;background:#edf3f7;border-radius:8px;padding:10px;font:13px/1.6 ui-monospace,monospace}
+details table{font-size:13px}
+footer{margin:17px 2px}
+noscript{display:block;padding:20px}
+@media(max-width:930px){main{padding:16px}.panes{gap:10px}.top,.paneFoot{padding:12px}.nums{padding:0 10px 11px}.nums div:not(:first-child){padding-left:6px}.nums small{font-size:12px}.line{padding:0 10px 8px}.legend{padding-inline:10px}.hint{font-size:12px}}
+@media(max-width:750px){.panes,.footgrid{grid-template-columns:1fr;gap:16px}.meta{gap:4px 12px}.meta span:not(:first-child){padding-left:0;border:0}.paper,details{padding:14px}.paper .sub,.lead{font-size:14px}canvas{height:300px}.panes article{max-width:100%}nav{position:relative}.nums strong{font-size:21px}}
+@media(max-width:440px){main{padding:12px 9px}.eyebrow{font-size:11px}.top h2{font-size:19px}.top{gap:5px}canvas{height:268px}.line{font-size:13px}.nums strong{font-size:18px}.legend .hint{display:none}.legend{justify-content:center}.tabs button{padding:7px 8px}.gap b{font-size:13px}.group button{padding-inline:8px}.note{padding:10px 11px}.nums{gap:4px}header a{font-size:13px}.tag{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="eyebrow"><svg width="29" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M15 4 4 25H21M10 21h18L18 4M9 23l8-14 8 15" stroke-linecap="round"/></svg>NASolve / Repeat placements</span><a href="comparison.json">Measurements ↗</a></header>
+<h1>One design, two duplex shapes</h1>
+<p id="lead" class="lead"></p>
+<div class="meta" id="meta"></div>
+<nav aria-label="Both crystal views">
+<div class="tabs" id="modes" role="group" aria-label="Feature to highlight"></div>
+<div class="group" id="view">
+<button id="near" aria-pressed="false">Focus</button>
+<button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button>
+<button id="reset">Reset view</button>
+</div>
+</nav>
+<div class="panes" id="panes"></div>
+<p class="note" id="finding" aria-live="polite"></p>
+<section id="rebuild" class="paper">
+<div class="row"><h2>Could a local repair span this junction?</h2>
+<label class="cap">Allow each carbon to move <input id="allowance" type="number" min="0" step="any" value="2" inputmode="decimal"> Å</label></div>
+<p class="sub">Even if the phosphate moves freely, at least one flanking carbon must cover the distance shown below. Select a crossing above to isolate it. Changing the allowance leaves every atom in place.</p>
+<div id="reachRows" aria-live="polite"></div>
+<p class="sub" id="boundNote"></p>
+</section>
+<section class="paper">
+<div class="row"><h2>Every written rank</h2><span class="tag">Placement review</span></div>
+<p class="sub">Select a rank to change its view. Each row shows the smallest possible longest crossing in that rank, using one threefold operation for the entire triangle. Scores refer to the search arm.</p>
+<div class="tableWrap" tabindex="0" aria-label="All placements, scroll sideways for packing">
+<table>
+<thead><tr><th scope="col">Shape</th><th scope="col">Rank</th><th scope="col" id="tfz">TFZ</th><th scope="col">LLG</th><th scope="col">Longest<br>O3′–P</th><th scope="col">Crossings<br>in range</th><th scope="col">All links<br>in range</th><th scope="col" class="tip">Involving<br>an end</th><th scope="col" class="inner">Paired<br>interior</th><th scope="col">Across<br>molecules</th></tr></thead><tbody id="ranks"></tbody>
+</table>
+</div>
+<div id="counts" class="counts"></div>
+</section>
+<section class="paper" id="source"><h2>How the shape was made</h2><p id="recipe" class="sub"></p><div id="span" class="tableWrap"></div></section>
+<details id="methods"><summary>How to read the distances, scores and contacts</summary>
+<p id="reachMethod"></p>
+<p><b>3 junctions.</b> The two backbone paths at each junction run in opposite directions. Each distance uses the O3′ of one nucleotide and the P of the next. A deliberate 5′ opening is measured separately from O3′ to O5′, with no bond implied. The broad 1.25–2.10 Å interval is a search check. Local valence, density and full refinement still need review.</p>
+<p><b>Images.</b> Each arm keeps one crystal occurrence. The program tests all finite proper threefold generators, retaining every translation tied for the smallest maximum crossing distance for each operation. The images follow the ordered design. Changing the sense can exchange strand assignments on the same duplex outline. The displayed trace links successive C1′ sites within each physical strand and arm. The short rungs show the assigned base pairs. Symbols at the junctions mark the actual atoms measured in three dimensions.</p>
+<p><b>Short contacts.</b> The two contact columns split the interarm heavy-atom distances below 2.2 Å according to whether at least one residue is an unpaired overhang. Each pair counts once in the finite molecule. Same-residue contacts and directly bonded or angle-related neighbours are excluded. Geometric overlaps below 1.2 Å are shown separately in the contact views. Symmetry-related occurrences are correlated.</p>
+<p><b>Neighbouring molecules.</b> “Across molecules” counts directed hits below 2.2 Å from the physical triangle to other images of the original search repeat. The surrounding ASU model retains its submitted phosphate inventory. The separate ASU lattice count identifies reciprocal contacts only once and includes contacts within the selected finite triangle. These counts overlap.</p>
+<p id="work"></p><p id="indices"></p>
+<p>Use the original rank and generator in <code>nasolve premr expand-repeat</code> for an inspection model. Distances, fit diagnostics and a good score alone cannot establish chemical closure or a depositable structure.</p>
+</details>
+<details><summary>Reopen the two selected assemblies</summary>
+<p>Replace the two packet names and choose fresh output folders. These commands reproduce the currently displayed assignments.</p>
+<pre id="commands"></pre>
+<div id="origin"></div>
+</details>
+<noscript>Enable JavaScript for the paired views or read the JSON measurements.</noscript>
+<footer>Generated locally by NASolve · The two numbered searches remain unchanged.</footer>
+</main>
+<template id="pane">
+<article>
+<div class="top"><div><h2></h2><div class="sub"></div></div><select class="rank"></select></div>
+<div class="nums"><div><small>TFZ</small><strong></strong></div><div><small>LLG</small><strong></strong></div><div class="span"><small>Longest gap</small><strong></strong></div><div><small>In range</small><strong></strong></div></div>
+<div class="scene">
+<div class="legend"><span class="names"></span><span class="hint">Drag either triangle to rotate both</span></div>
+<canvas tabindex="0" aria-label="Rotate the triangle with the arrow keys"></canvas>
+<div class="line"><select class="image"></select><code></code></div>
+</div>
+<div class="paneFoot"></div>
+</article></template>
+<script id="records" type="application/json">__REPEAT_DATA__</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById('records').textContent);
+const $=id=>document.getElementById(id);
+const make=(tag,text,cl)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cl)n.className=cl;return n};
+const option=(select,txt,value)=>{const op=make('option',txt);op.value=String(value);select.append(op)};
+const button=(text,fn,pressed)=>{const n=make('button',text);n.onclick=fn;if(pressed!==undefined)n.setAttribute('aria-pressed',pressed);return n};
+const A=x=>x.toFixed(2)+' Å', nearZero=x=>Number(x.toFixed(1)), score=x=>x===null?'—':String(nearZero(x));
+const site=(c,p)=>c+p, key=s=>site(s.strand,s.position);
+const roles=['straight','bent'], labels=['Original','Bent'], hues=['#007c77','#485cb9','#a55218'];
+const mark=['#a81864','#b45309','#3d5683'];
+const label=r=>r.score_kind==='tfz-equivalent'?'TFZe':'TFZ';
+const firstMinimum=r=>r.closest_index;
+const best=r=>r.assemblies[firstMinimum(r)];
+const basis=data.motion, programs=data.work;
+const views=[];
+let az=0, tilt=-0.23, zoom=1, focus=false, mode='joins', joint=0, activeEdge=-1;
+__REPEAT_SCENE__
+function selectStructure(v){
+ const r=v.runs.ranks[v.rank],a=r.assemblies[v.orbit],by=new Map(),slots=new Map();
+ v.sel=a;v.groups=[[0,1],[1,2],[2,0]];v.segments=[];v.axes=[];v.cloud=a.sites.map(s=>s.C1);
+ v.radius=spanOf(v.cloud,average(v.cloud));
+ for(const s of a.sites){
+   by.set(key(s),s);
+   if(s.side==='A')v.axes[s.arm]=s.strand;
+   const id=s.arm+'|'+s.slot;
+   if(slots.has(id))v.segments.push([s.C1,slots.get(id).C1,s.arm,'rung']);
+   slots.set(id,s);
+   const last=by.get(site(s.strand,s.position-1));
+   if(last&&last.arm===s.arm)v.segments.push([last.C1,s.C1,s.arm,'backbone'])
+ }
+ function edge(x,nick=false){
+   const start=site(x.strand,x.after),end=site(x.strand,nick?1:x.after+1);
+   return {a:by.get(start).O3,b:nick?by.get(end).O5:by.get(end).P,u:x.donor_image,v:x.acceptor_image,
+    reach:x.reach,carbonSites:start+' C3′ → '+end+' C5′',
+    aName:start+' O3′',bName:end+(nick?' O5′':' P'),d:nick?x.O3_O5_A:x.distance_A,color:nick?mark[2]:x.strand===data.repeat.centre?mark[1]:mark[0],nick}
+ }
+ v.opening=edge(a.opening,true);v.crossings=a.crossovers.map(x=>edge(x));
+ if(a.opening.at_junction)v.crossings.push(v.opening);
+ v.hits=a.contacts.filter(c=>c.interarm&&c.overhang===(mode==='tips'));v.show=[];
+ const names=v.pane.querySelector('.names');names.replaceChildren();
+ v.axes.forEach((t,i)=>{let el=make('span'),sw=make('i',undefined,'swatch');sw.style.background=hues[i];el.append(sw,'Arm '+t);names.append(el)})
+ const nums=v.pane.querySelector('.nums');
+ nums.querySelector('small').textContent=label(r);
+ [score(r.tfz),score(r.llg),A(a.maximum_A),a.in_range_crossings+' / '+a.crossovers.length].forEach((t,i)=>nums.querySelectorAll('strong')[i].textContent=t);
+ let choices=v.pane.querySelector('.image');choices.replaceChildren();
+ r.assemblies.forEach((o,i)=>option(choices,'Image '+(i+1)+' · max '+A(o.maximum_A),i));choices.value=v.orbit;
+ v.pane.querySelector('code').textContent=a.images[1];
+ v.pane.querySelector('.rank').value=v.rank;
+ const foot=v.pane.querySelector('.paneFoot');foot.replaceChildren();
+ const group=make('div',undefined,'group');foot.append(group);
+ if(mode==='joins'){
+   v.groups.forEach(([a,b],i)=>group.append(button('J'+(i+1)+' · '+v.axes[a]+' / '+v.axes[b],()=>{joint=i;activeEdge=-1;refresh()},joint===i)));
+   const pair=v.groups[joint];
+   v.show=v.crossings.filter(x=>pair.includes(x.u)&&pair.includes(x.v));
+ }else if(mode==='nick'){
+   group.append(make('strong',a.opening.at_junction?'Opening at a junction':'Opening within an arm'));
+   v.show=[v.opening];
+ }else{
+   let num=v.hits.length;
+   const severe=v.hits.filter(c=>c.distance_A<1.2).length;
+   group.append(make('strong',num+' below 2.2 Å'),make('span','· '+severe+' below 1.2 Å','sub'));
+   if(!num){foot.append(make('p','No interarm short contacts in this group.','sub'));return}
+   const hit=v.hits[v.hit%num];
+   const select=make('select');select.setAttribute('aria-label','Inspect a short contact for '+labels[v.id]);
+   const atom=k=>site(k[0],k[1])+' '+k[2].replaceAll("'",'′');
+   v.hits.forEach((c,i)=>option(select,(i+1)+'. '+c.atoms.map(atom).join(' ↔ ')+' · '+A(c.distance_A),i));
+   select.value=v.hit%num;select.onchange=()=>{v.hit=+select.value;refresh()};
+   const spot=make('div',undefined,'spot');spot.append(select);foot.append(spot);
+   foot.append(make('p','Gold marks contacts below 2.2 Å. Red marks those below 1.2 Å.','sub'));
+   v.show=[{a:hit.xyz[0],b:hit.xyz[1],d:hit.distance_A,aName:atom(hit.atoms[0]),bName:atom(hit.atoms[1]),color:'#ae1257'}];
+   return
+ }
+ v.show.forEach((x,i)=>{
+   let row=make(mode==='joins'?'button':'div',undefined,'gap'),b=make('b',(v.show.length===2?(i+1)+'. ':'')+x.aName+'  →  '+x.bName+(x.nick?' · open':''));
+   b.style.setProperty('--col',x.color);
+   if(mode==='joins'){
+     row.style.setProperty('--col',x.color);
+     row.setAttribute('aria-pressed',i===activeEdge);
+     row.title='Isolate this strand in both views. Select again to restore both.';
+     row.onclick=()=>{activeEdge=activeEdge===i?-1:i;refresh();v.pane.querySelectorAll('.gap')[i].focus({preventScroll:true})}
+   }
+   row.append(b,make('strong',A(x.d)));foot.append(row)
+ });
+ if(mode==='joins'&&activeEdge!==-1)v.show=[v.show[activeEdge]];
+ if(mode==='nick')foot.append(make('p','The 5′ nucleotide lacks an incoming phosphate. This aperture is excluded from the link count.','sub'))
+}
+function selectRank(view,i){
+ const r=view.runs.ranks[i];view.rank=i;view.orbit=firstMinimum(r);view.hit=0;refresh()
+}
+function buildPanes(){
+ for(const [id,role] of roles.entries()){
+   const runs=data[role],pane=$('pane').content.firstElementChild.cloneNode(true);
+   $('panes').append(pane);
+   const v={id,runs,role,pane,rank:0,orbit:firstMinimum(runs.ranks[0]),hit:0,canvas:pane.querySelector('canvas')};
+   views.push(v);
+   const name=id?(basis.donor?'Bend from '+basis.donor:'Prescribed bend'):'Original arm';
+   pane.querySelector('h2').textContent=name;
+   const total=runs.native_solution_count==null?'':' of '+runs.native_solution_count;
+   pane.querySelector('.sub').textContent='Run '+runs.run+' · '+runs.ranks.length+total+' written';
+   const rank=pane.querySelector('.rank');rank.setAttribute('aria-label',labels[id]+' rank');
+   runs.ranks.forEach((r,i)=>option(rank,'Rank '+r.rank,i));rank.onchange=()=>selectRank(v,+rank.value);
+   const image=pane.querySelector('.image');image.setAttribute('aria-label',labels[id]+' generator and translation');
+   image.onchange=()=>{v.orbit=+image.value;v.hit=0;refresh()};
+   spin(v.canvas)
+ }
+}
+function showReach(){
+ $('rebuild').hidden=mode!=='joins';
+ if(mode!=='joins')return;
+ const output=$('reachRows'),cap=$('allowance').valueAsNumber;
+ output.replaceChildren();
+ if(!Number.isFinite(cap)||cap<0){
+    $('boundNote').textContent='Enter a non-negative allowance in Å.';return
+ }
+ const limit=data.limits.backbone_reach;
+ for(const v of views){
+   const column=make('section');
+   column.append(make('h3',labels[v.id]+' arm · rank '+v.runs.ranks[v.rank].rank));
+   for(const edge of v.show){
+     if(edge.nick){
+       column.append(make('p','The centre 5′ opening stays open. No bridge is required.','sub'));continue
+     }
+     const r=edge.reach,low=r.carbon_floor_A,tooFar=low>cap;
+     const row=make('div',undefined,'bound'+(tooFar?' exceeds':''));
+     const floor=Math.floor(low*100)/100;
+     const value=low===0?'0 Å':floor===0?'<0.01 Å':'≥ '+A(floor);
+     row.append(make('span',edge.carbonSites),make('b',value));
+     const result=tooFar?'exceeds allowance':'within allowance · check geometry';
+     row.append(make('small',A(r.C3_C5_A)+' apart · '+result));
+     if(tooFar&&floor<=cap)row.append(make('small','Unrounded lower bound ≈ '+low.toPrecision(7)+' Å'));
+     column.append(row)
+   }
+   output.append(column)
+ }
+ $('boundNote').textContent='The DNA intervals give an upper span of about '+limit.C3_C5_max_A.toFixed(3)+' Å. Movement bounds round down for display. Actual bond angles, packing and density can require more.';
+}
+$('allowance').addEventListener('input',showReach);
+const span=data.limits.backbone_reach;
+$('reachMethod').textContent='Backbone reach. The published DNA upper limits for the two P–O bonds and their included angle give '+span.O3_O5_max_A.toFixed(3)+' Å between O3′ and O5′. Adding both flanking C–O upper limits gives '+span.C3_C5_max_A.toFixed(3)+' Å between C3′ and C5′. Half the excess, or zero if shorter, is the least movement required of at least one carbon. Positive bounds are rounded down for display. The example allowance has no effect on status or ordering. Reference data from Černý et al. (CC BY 4.0), '+span.source+'.';
+function refresh(){
+ for(const v of views)selectStructure(v);
+ redraw();
+ document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+ $('near').setAttribute('aria-pressed',focus);
+ $('near').textContent=focus?'Full view':'Focus';
+ $('near').title='Inspect the selected atoms in both views';
+ const [a,b]=views.map(v=>v.sel),report=$('finding');
+ const text={
+   joins:'The original and bent views have '+a.in_range_links+' of '+a.backbone_links.length+' and '+b.in_range_links+' of '+b.backbone_links.length+' links inside 1.25–2.10 Å. Select either distance to isolate that strand in both views. Select it again to restore both paths.',
+   tips:'Of the interarm contacts below 2.2 Å, '+a.interarm_overhang.below_2_2+' of '+a.interarm.below_2_2+' involve an overhang in the original and '+b.interarm_overhang.below_2_2+' of '+b.interarm.below_2_2+' in the bent model. All atoms remain in the calculation.',
+   paired:'The selected assemblies have '+a.interarm_paired.below_2_2+' and '+b.interarm_paired.below_2_2+' contacts between paired residues on different arms. This view highlights where rebuilding the ends alone could leave short contacts.',
+   nick:'Each design has one physical centre opening. Its position is assigned by the strand order. Reversing the direction around the threefold axis may put that opening in a different image.'
+ };
+ report.replaceChildren(make('b','Selected assignments. '),text[mode]);
+ showReach();
+ table();metadata()
+}
+function table(){
+ const rows=$('ranks');rows.replaceChildren();
+ const max=Math.max(1,...views.flatMap(v=>v.runs.ranks.map(r=>best(r).maximum_A)));
+ for(const v of views){
+   for(const [i,r] of v.runs.ranks.entries()){
+     const a=best(r),tr=make('tr');tr.dataset.role=v.role;
+     const is=v.rank===i&&v.orbit===firstMinimum(r);
+     if(is)tr.className='selected';
+     const lead=make('td',labels[v.id]),pick=make('td');
+     const choose=button('Rank '+r.rank,()=>{selectRank(v,i);$('panes').scrollIntoView({block:'nearest'})},is);
+     choose.setAttribute('aria-label','Show '+labels[v.id]+' rank '+r.rank+' in the closest image');pick.append(choose);
+     const distance=make('td'),meter=make('span',undefined,'meter'),fill=make('i');
+     fill.style.width=100*a.maximum_A/max+'%';meter.append(fill);distance.append(meter,A(a.maximum_A));
+     tr.append(lead,pick,make('td',score(r.tfz)),make('td',score(r.llg)),distance,
+       make('td',a.in_range_crossings+' / '+a.crossovers.length),make('td',a.in_range_links+' / '+a.backbone_links.length),
+       make('td',a.interarm_overhang.below_2_2,'tip'),make('td',a.interarm_paired.below_2_2,'inner'),make('td',a.external_directed.length));
+     rows.append(tr)
+   }
+ }
+}
+function metadata(){
+ const origin=$('origin');origin.replaceChildren();const commands=[];
+ for(const v of views){
+   const r=v.runs.ranks[v.rank],a=v.sel,token=v.role==='straight'?'STRAIGHT':'CURVED';
+   commands.push('nasolve premr expand-repeat '+token+' --run '+v.runs.run+' --rank '+r.rank+" --generator='"+a.images[1]+"' --out "+v.role+'-inspection');
+   origin.append(make('p',labels[v.id]+' rank '+r.rank+' · '+a.in_molecule.below_2_2+' short contacts within the expanded molecule, '+a.interarm.below_2_2+' between arms, '+a.external_directed.length+' directed to other molecules. The raw ASU has '+r.asu_periodic_unique.length+' reciprocal-unique lattice contacts. The three images are '+a.images.join('  /  ')+'.'));
+   origin.append(make('p','Expanded mmCIF SHA-256 '+a.molecule_sha256,'sub'))
+ }
+ $('commands').textContent=commands.join('\n');
+}
+function source(){
+ const matching=Array.isArray(basis.pairs);
+ if(matching){
+   const first=basis.pairs[0],last=basis.pairs[basis.pairs.length-1],a=first.sites[0].target,b=last.sites[0].target;
+   $('recipe').textContent='The '+basis.donor+' template ('+basis.entry+') supplies '+basis.pairs.length+' pairs for '+site(...a)+'–'+site(...b)+'. '+basis.windows.length+' overlapping three-pair fits use six C1′ positions apiece. The middle pair stays fixed while the original arm carries the local rotations into its flanks. All original atom identities and ends remain in the search model.';
+   const t=make('table'),head=make('tr');
+   for(const col of ['Slot','Donor pair','Measured sites','Target pair','Written pair','Window fit'])head.append(make('th',col));
+   t.append(head);
+   for(const p of basis.pairs){
+      const tr=make('tr'),fit=basis.windows.find(w=>w.slots[1]===p.slot);
+      const columns=[String(p.slot)+(p.slot===basis.anchor_slot?' · held':''),p.sites.map(s=>site(...s.donor)).join(' · '),
+        p.sites.map(s=>s.source_site[1]+s.source_site[2]).join(' · '),p.sites.map(s=>site(...s.target)).join(' · '),p.sites.map(s=>s.model_site).join(' · '),fit?fit.fit_rms_A.toFixed(3)+' Å':'—'];
+      for(const x of columns)tr.append(make('td',x));t.append(tr)
+   }
+   $('span').append(t)
+ }else{
+   $('recipe').textContent='The prescribed bend turns the original arm through '+basis.turn_degrees+'° at an azimuth of '+basis.azimuth_degrees+'°. Slot '+basis.anchor_slot+' stays fixed. '+(basis.windows.length?'Bend windows cover '+basis.windows.map(w=>w.join('–')).join(', ')+'.':'The turn spans the paired steps.')
+ }
+ $('source').append(make('p','Maximum movement '+A(basis.maximum_A)+' · C1′ RMS displacement '+A(basis.C1_rms_A)+' before placement.','sub'));
+}
+function setup(){
+ const labelsByMode=[['joins','Junctions'],['tips','Overhang contacts'],['paired','Paired interior'],['nick','Centre nick']];
+ for(const [m,txt] of labelsByMode){
+   const b=button(txt,()=>{mode=m;focus=false;zoom=1;activeEdge=-1;for(const v of views)v.hit=0;refresh()});b.dataset.mode=m;$('modes').append(b)
+ }
+ $('near').onclick=()=>{focus=!focus;zoom=1;refresh()};
+ $('in').onclick=()=>{zoom=Math.min(5,zoom*1.25);redraw()};
+ $('out').onclick=()=>{zoom=Math.max(.5,zoom/1.25);redraw()};
+ $('reset').onclick=()=>{zoom=1;tilt=-.23;az=0;focus=false;activeEdge=-1;refresh()};
+ buildPanes();
+ const all=views.flatMap(v=>v.runs.ranks),kind=new Set(all.map(label));
+ $('tfz').textContent=kind.size===1?label(all[0]):'TFZ / TFZe';
+ const [a,b]=views.map(v=>v.runs.ranks[0]),x=best(a),y=best(b);
+ const leader=a.rank===1&&b.rank===1?'At rank 1':'For the first written ranks';
+ $('lead').textContent=leader+', the longest crossing in the closest assignment is '+A(x.maximum_A)+' for the original arm and '+A(y.maximum_A)+' for the bent arm. '+(x.maximum_A>2.1&&y.maximum_A>2.1?'Both placements need reconstruction.':'Check the remaining bonds and short contacts before rebuilding.');
+ for(const txt of [programs.space_group,programs.count.toLocaleString('en-GB')+' working reflections',data.repeat.nucleotides+' nt in the ASU',Object.values(data.strands).join('').length+' nt in the triangle','3 junctions']) $('meta').append(make('span',txt));
+ $('counts').textContent=views.map(v=>labels[v.id]+' · '+v.runs.ranks.length+' written, '+v.runs.summary_only.length+' score only, '+(v.runs.native_solution_count==null?'total unknown':(v.runs.unprinted_ranks?.count||0)+' unprinted')+'.').join('   ')+' Only written ranks have measured geometry. End and interior counts are interarm contacts below 2.2 Å.';
+ $('work').textContent='Phenix '+data.phenix_version+' · Phaser '+data.phaser_version+'. Both runs used the same input amplitudes, parameters and software. '+(programs.original_flags_rechecked?'The original work selection was checked again against the supplied flags.':programs.free_set_exclusion==='declared_by_operator'?'These packets used operator-supplied work data. Verify the separate exclusion record for the original test rows.':'This replay used the saved work selection. The original flagged table was not reopened.')+' TFZe denotes Phaser’s equivalent translation Z score. LLG denotes the log-likelihood gain. Scores from summary lines have no coordinate interpretation.';
+ const same=all.filter(r=>r.same_signed_indices).length;
+ const policy=data.settings.fixed_space_group?'fixed '+data.settings.fixed_space_group:'Phaser’s default hand policy';
+ const budget=data.settings.timeout_seconds==null?'no time limit':data.settings.timeout_seconds+' s each';
+ $('work').append(' Search settings used '+policy+' with '+budget+'.');
+ $('indices').textContent='Every rank has the same measured F and σ(F) under reciprocal symmetry and Friedel equivalence, with no extra rows. The signed Miller indices also agree exactly on '+same+' of '+all.length+' written ranks. Individual map coefficients can be missing.';
+ source();refresh();window.addEventListener('resize',redraw)
+}
+setup();
+</script>
+</body>
+</html>

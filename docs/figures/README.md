@@ -1,5 +1,17 @@
 # Editable feature figures
 
+[The three a2T7 fits](a2t7-density.svg) accompany the
+[centre-register comparison](../a2t7-centre-register.md). The editable
+groups show P positions in their own maps and paired uncertainty on
+two separately scaled axes. Keep the physical site, written address,
+sampling method and assessment scope together when editing.
+
+[The 7U3O centre cut](p1-register.svg) accompanies the
+[public P1 walkthrough](../p1-register-walkthrough.md). Edit the labels
+and paths directly in the SVG. It shows sequence order and connectivity.
+The rebuilt M115 phosphorus in the 120° trial moves 0.227 Å from its
+deposited position even though both models include it.
+
 `cif-doctor-overview.svg` is the human/manuscript figure accompanying
 [`cif-doctor-human-overview.md`](../cif-doctor-human-overview.md). It uses real
 text, named SVG groups and vector shapes; a vector editor can change labels,
@@ -479,41 +491,37 @@ owner, automatic-adoption arrow, refinement or chemistry-family claim is implied
 the editable overview's stage structure remains unchanged.
 
 
-## Willow/Pine milestone timeline — W411
+## Willow/Pine repair and review figure
 
-[`willow-pine-timeline.svg`](willow-pine-timeline.svg) is an editable, text-based
-vector overview of established capabilities and the next integration gates.
-[`build_willow_pine_timeline.py`](build_willow_pine_timeline.py) is its editable
-layout source (matplotlib is a documentation tool, not a runtime dependency).
-From the repository root:
+The [editable SVG](willow-pine-timeline.svg) follows one model from strand
+identification through review. The [roadmap](../topostitch-roadmap.json)
+supplies the update number, date, status of each job and links to evidence.
+The [layout source](build_willow_pine_timeline.py) supplies the examples and
+review questions. Change those examples and the [caption](../topostitch.md#current-demonstrations-and-remaining-qualification)
+together if the evidence changes. The totals cover **all** roadmap jobs.
+The six Willow steps and the parallel Pine example illustrate a subset.
+The density example follows a hypothetical turn of F2 at the measured
+A1/F2 interface. Its 1.08 Å overlap is the reason to keep that probe
+separate from the inspected coordinates.
+
+From the repository root, regenerate both the roadmap and SVG after a
+reviewed ledger edit. The second command checks both without writing.
 
 ```sh
-MPLCONFIGDIR=/tmp/willow-timeline-mpl python3 docs/figures/build_willow_pine_timeline.py --png /tmp/willow-pine-timeline.png
+python3 scripts/audit_topostitch_roadmap.py --write
+python3 scripts/audit_topostitch_roadmap.py --check
 ```
 
-The generator reads the maintained roadmap and links each scientific milestone
-to its existing evidence. The first Pine card is a standing design distinction,
-not a claim that the contract originated on 18 November. The figure summarizes
-installed inspection, bounded native observations and experimental motion tools;
-it does not declare the whole repair/GUI pipeline complete. The large-bend example
-uses explicit artificial endpoints and geometry recovery, without diffraction.
-The locked 5LNA intake is an unchanged source model, not a new successful motion.
-W410 adds an independently supplied canonical ordinary-parent read; it is not a
-lineage conversion of that locked assembly.
+The SVG uses only the Python standard library and keeps named groups and
+editable text. Open it directly to follow links from each job and example.
+For an optional raster preview, install `rsvg-convert` from librsvg and give
+both outputs local paths to leave the tracked figure untouched.
 
-Keep the caption and figure synchronized with the roadmap. The roadmap JSON is
-the status authority; dates are recorded history, not a release schedule. Raster
-previews belong in the local science checkout. SVG text and card groups can be
-edited in a vector editor; retain the generator as the reproducible master.
+```sh
+python3 docs/figures/build_willow_pine_timeline.py \
+  --svg /tmp/willow-pine-timeline.svg --png /tmp/willow-pine-timeline.png
+```
 
-W411 adds the installed protected-span display to the current card. It does not
-close physical cut-clearance or human interaction acceptance.
-
-W413 shows both the installed reader's v14 refusal and successful read-only
-composition with the pinned newer Birch owner. This does not qualify an upstream
-merge, chemical admission or another native run; the inspector remains W411.
-
-W414 advances the current Pine card to same-placement cut inspection. Its
-central-nick phase remains unresolved; recutting preserves the original gaps
-and does not demonstrate a new placement or chemical repair. W413's two reader
-outcomes remain in the linked evidence and local science checkout.
+The [protected-span and alternate-cut evidence](../topostitch-periodic.md#w414--inspect-two-cuts-of-one-measured-placement)
+still records the earlier read-only checks. Displaying two cuts of a model
+does not establish its physical nick, solve an open interface or authorize an edit.

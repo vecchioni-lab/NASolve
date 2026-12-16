@@ -11,7 +11,9 @@
 <!-- Include exact commands, test counts, external-tool versions, and whether
 validation was a dry-run/preflight or a complete execution. State focused versus
 full scope, the last full-tested revision, and any outstanding integration gate.
-The final combined source/test/configuration state needs full regression before merge. -->
+The final combined source/test/configuration state needs full regression before
+main integration, normally batched about weekly. Routine feature-branch work
+uses focused checks; do not trigger another full run solely for a branch push. -->
 
 ## Non-agentic CLI journey — main-merge gate
 

@@ -1,24 +1,15 @@
 # TopoStitch: periodic DNA connections, recutting and repair
 
-Current scope, **11 December 2026**: Willow provides explicit end/image inspection,
-source-bound paired-window proposals, saved cut views and qualified local native
-receiving components. Private 889/899 and 3T18 experiments show what those owners
-can construct or refuse; they do not yet provide general automatic repair,
-connection selection or adoption. The maintained roadmap separates S03 routing,
-S04 paired-arm motion, S05 atomic recovery, S06 diffraction and S07 ordinary review.
+Start with the actual strand order, 5′ chemistry and crystal images. Use
+Willow to inspect declared ends and propose a bounded repair. Use Pine to
+view interacting copies together. Returning through the inverse crystal
+operation must preserve the sequence, physical nicks, protected chemistry,
+metal sites and periodic contacts.
 
-The practical path is to recognize the physical strands and ends, account for
-all required neighbours, propose the needed local or collective motion, and let
-NASolve/NARestraints/Phenix recover the allowed chemistry while retaining that
-construction. Evaluate actual returned geometry, packing and working diffraction;
-keep failed or unresolved siblings available. A poor initial bond or base pair
-need not invalidate a consistent construction, and successful reading or one
-short O3′–P distance does not establish a chemically recovered model.
-
-Pine can gather an interface into a convenient common crystal image and re-split
-it through the exact inverse mapping. This changes representation, not physical
-connectivity. It must preserve sequence, true nicks, protected modifications,
-metal-bearing helices and the full periodic scattering object.
+A repair can change atomic positions. Check the written model against the
+intended backbone, neighbouring molecules and diffraction data. Retain the
+parent and failed alternatives. The scientist still chooses the connections
+and decides whether a proposed repair is acceptable.
 
 [Current evidence and next gate](development-handoff.md) ·
 [Audited roadmap](topostitch-roadmap.md) ·
@@ -26,29 +17,78 @@ metal-bearing helices and the full periodic scattering object.
 
 ## Current demonstrations and remaining qualification
 
-| Pipeline stage | Retained evidence | Open receiving requirement |
+| Pipeline stage | Retained evidence | What to verify next |
 | --- | --- | --- |
-| S03: complete routing | Four-case end network, reciprocal images and self-image controls (W491). | Establish physical capacity/register and choose among density-supported alternatives without stranding required ends. |
-| S04: paired motion | Nine-pair bend, terminal/interior profiles and retained crossover controls. | Choose where and how much to move from source geometry and working data; preserve all neighbouring connections. |
-| S05: chemical recovery | 889 paired cap and local sugar repair; 899 source-qualified F21 correction survives matched diffraction (W531–533); 3T18 complete covalent recovery retains pair/packing defects. | Qualified full-context receiving with actual stopping, strain, phosphate order and competing-contact outcomes. |
-| S06: diffraction | Bound work gradients; W531/533 native 899 diffraction; W536–538 separate rigid placement, scaling and processing/hand evidence; coherent 3T18 work diagnostic. | Match a genuine ordinary parent and observation/phase/scale policy; useful local chemistry need not improve every data metric. |
-| S07/P05: scientist review | Reopen immutable children/cuts and retain disposable source-bound preferences; combined installation/browser checks. | Persist one real edit/recover/refine REVIEW child, make the physical nick and display seam understandable, and qualify adoption separately. |
+| S01–S02 · Identify ends | Inspect [assigned base edges and sugar density](sticky-end-chi.md), terminal atoms and [map values at occupied phosphates](nick-catcher.md). | Establish the physical ends independently of the display seam and the map threshold. |
+| S03 · Match ends | W491 compared complete pairings and reciprocal images in four cases. A separate control retained a self-image partner. | Account for every required end. Check how many labels refer to the same physical site. |
+| S04 · Move a duplex | [W555](drawing-to-coot.md#keep-a-tentative-placement-for-reconstruction) placed three curved arms. The original joins stayed open. | Retain the tentative placement. Measure how many paired sites survive a new strand path and check every new boundary. |
+| S05 · Recover chemistry | The [889 sugar adjustment](topostitch-periodic.md#w502--receive-one-joint-sugar-and-attachment-repair-under-original-bounds) left residual strain. The 899 F21 correction survived matched refinement. | Check the written attachments, phosphate order, strain and competing contacts against the original limits. |
+| S06 · Compare diffraction | [W546–554](topostitch-periodic.md#899-8n-donor-transfer-and-matched-refinements) separated shape, scattering and scale effects. [W557](drawing-to-coot.md#check-the-ends-before-deposition) improved base planes but left a donor–donor contact. [W559](drawing-to-coot.md#check-the-ends-before-deposition) tested a half-turn at that edge. | Compare density, intended atom pairs and matched refinement, keeping the original Free assignments. |
+| S07/P05 · Review | [W543](prepared-source-review.md#run-and-reopen-a-coordinate-refinement) returned a written REVIEW child from a separate prepared source. Saved cut preferences can be reopened. | Demonstrate an ordinary checkpoint through editing, recovery and refinement. Adoption needs a separate decision. |
 
-The current repair library is 889, 899, 2T7→7R96 and 2T3→7SPL. These are
-complementary tests, not four accepted structures. Follow 9Y3B only after
-learning from these local repairs. Keep 8DAG (base 2T8, P6₃) distinct from 7R96,
-and keep the modified/metal controls in their owning queues.
+The repair library includes 889, 899, 2T7→7R96 and 2T3→7SPL. Keep 9Y3B's
+mixed ends, the separate 8DAG bending control and modified or metal-bearing
+cases in their own queues.
 
-![Current end-repair path](figures/willow-pine-timeline.svg)
+![Willow checks a placed DNA model through review. Pine changes its display cut while preserving physical connections.](figures/willow-pine-timeline.svg)
 
-The figure follows the scientific handoff rather than elapsed development time.
-W519–524 retain the original target 3T18 construction and cap refusal. W527/528 subsequently recover its covalent geometry; paired-base/packing defects remain. W531–533 now demonstrate 899 recovery through diffraction with a complete physical policy. W534/535 transfer the installed constructor to a second 899 interface and retain the bounded recovery refusal and fixed-attachment limit. W536–538 separate the nearly unchanged P6₅ placement, a fixed-coordinate scale benefit and a matched P6₁ control with unresolved end gaps. W539 adds a strong manual-donor MR peak, a whole repaired-model carry and four
-matched direct Phenix controls with saturated scaling explicitly unqualified.
-W540 retains an archived AF-derived MR signal with severe periodic overlap and
-an unresolved end gap. Neither supplies adoption or replaces full-force intake.
-No test-driven adoption or definitive symmetry assignment follows. Ordinary parent publication and full-model scientific adoption remain open; S05/S06 are partial.
-The prior timeline remains in the recorded Git history. Evidence at each stage
-does not close the downstream acceptance gate.
+**How to read the figure.** The totals cover the whole roadmap. Each row
+links a specific example to one job. A local success can leave a different
+problem open. For example, [3T18](topostitch-periodic.md#w528--recover-named-phosphate-frames-and-audit-the-written-endpoint)
+recovered covalent geometry after the W524 refusal, while pairing and
+packing defects remained. On 899, [a second interface](topostitch-periodic.md#w535--recover-the-second-backbone-and-retain-the-refusal)
+exceeded its displacement limit. The [matched screw-hand comparison](topostitch-periodic.md#w538--compare-the-two-screw-hands-on-identical-working-data)
+still left end gaps. The [earlier donor search](topostitch-periodic.md#w539--compare-solved-donors-and-carry-the-repaired-whole-model)
+had saturated scaling in its refinement controls, and the [predicted shape](topostitch-periodic.md#w540--place-the-archived-af-derived-shape-on-current-working-data)
+had severe crystal overlaps. Check all six joins even after a strong
+[three-arm placement](drawing-to-coot.md#keep-a-tentative-placement-for-reconstruction).
+[W558](drawing-to-coot.md#start-from-a-transcribed-design) carried an explicit
+layout into campaign preparation. [W559](sticky-end-chi.md) illustrates why
+both the hydrogen-bond edge and the neighbouring sugar need inspection.
+The F2 probe raised the sampled density and produced a severe overlap.
+[W560](fixed-track-register.md#compare-all-three-assignments) follows all
+three strand paths across fixed sites. The [checked writer](fixed-track-register.md#use-a-reviewed-comparison)
+can build a specific alternative. [W561](drawing-to-coot.md#keep-a-tentative-placement-for-reconstruction)
+shows how much of a bent placement survives comparison with a reviewed
+model. [W562](drawing-to-coot.md#check-the-ends-before-deposition) shows
+why the measured sugar angles still matter after fitting the paired ends.
+[W563](fixed-track-register.md#compare-all-three-assignments) pairs the
+two strand crossings at each junction and reopens the written links.
+[W564](drawing-to-coot.md#distinguish-the-hand-edit-from-the-half-turn)
+shows a 2.00 Å phosphate shift despite a nearly unchanged O3′–P length.
+[W565](pre-mr-models.md#consider-a-reviewed-model-from-another-crystal)
+restores local donor advice across a campaign resume without starting
+a new search. [W566](p1-register-walkthrough.md) uses the original
+deposited maps of 7U3O and 9ZYW to follow the lowest occupied P even
+when no readings cross the contour. Those maps include test reflections.
+[W567](a2t7-centre-register.md) follows M115 in three matched eight-cycle
+refinements. The physical site ranks first even as a 5′ phosphate.
+[W568](pre-mr-models.md#compare-a-donor-and-recipient) compares the
+paired tracts and bend measurements of a candidate donor with the
+recipient drawing. [W569](pre-mr-models.md#compare-two-repeat-searches)
+tests a measured bend on the 3T18 drawing. The paired interiors pack
+better at rank one while the tips crowd each other.
+[W570–571](pre-mr-models.md#review-a-placed-repeat-after-editing)
+show where a tip adjustment helps and why the junctions remain open.
+[W572–573](pre-mr-models.md#which-strain-would-a-fixed-model-retain)
+trace an inherited sugar attachment error to the original search arm.
+The installed repeat viewer measures edits. The stationary Phenix checks
+remain separate experiments.
+
+**Two known-reference checks explain why the register needs independent evidence.**
+
+* At −3σ, difference maps restricted to measured working coefficients flagged
+  six of six added sticky-end phosphates in 7U3O at 6.39 Å and zero of six
+  in 9ZYW at 7.11 Å. The extra 9ZYW centre phosphate also escaped detection.
+  The same screen found five of seven 4 Å displacements in 7U3O and zero of
+  seven in 9ZYW. Each map used its own standard deviation. The crystals also
+  differ in scattering and data quality. A genuine 5′ hydroxyl has no P to rank.
+* In 7U3O the nondeposited cyclic +2 assignment kept the complementary sticky
+  partners and gave lower native Rfree after four coordinate cycles at both
+  3.31 and 6.39 Å. Weighted error on the same measured intensities favoured
+  the deposited assignment. Reassigning sequence on fixed tracks leaves the
+  [matched whole-molecule orientation test](campaign-model-roadmap.md#three-orientation-asymmetric-triangle-check-w93-planned)
+  open.
 
 ## Installed commands and limits
 
@@ -56,7 +96,7 @@ does not close the downstream acceptance gate.
 | --- | --- |
 | `nasolve-topostitch-prepare example` / `request` / `paired` / `inspect` | Export the installed arithmetic example, bind explicit reviewed source/template inputs, then construct and replay a canonical paired alternative; real ends and unchanged parent retained, with no native job or adoption. |
 | `nasolve-topostitch-inspect` | Describe verified ends, periodic images, canonical contacts and declared-topology windows; print a review report. |
-| `nasolve-topostitch-fit` | Propose bounded canonical-pair motion; explicit `native-phosphate` uses compatible Cedar owners for bounded six-atom receiving. Neither route establishes scientific acceptance or selects a checkpoint. |
+| `nasolve-topostitch-fit` | Propose bounded canonical-pair motion. For a registered continuation with a native record, `native-phosphate` defaults to six atoms. Unphased canonical DNA also supports [coupled sugars and whole endpoints](topostitch-preview.md#release-the-two-endpoint-bases-w297). These modes test one connection and leave checkpoint selection to the reviewer. |
 | `nasolve-topostitch-preview` | Inspect explicit scope with `--inspect-window`, or write a separate candidate with `--out`, fixed anchors, transformed ANISOU and serialized-backbone checks. |
 | `nasolve-topostitch-cut-preview` | Describe graph IDs or freeze a proposal; explicit `--export-preview` / `--replay-export` also save and verify reviewed whole-asym diagnostic CIFs. No checkpoint or native restart. |
 | `nasolve-topostitch-view` | Inspect replayed proposals or trusted saved exports in offline HTML; compare explicit cuts and save a source-bound preference. No approval or selection. |
@@ -1363,6 +1403,85 @@ candidate, an indistinguishable pair of schemes, no viable route with a preserve
 usable parent, noisy/misleading density, a tempting low-R broken model, explicit
 opt-out, and interrupted/resumed bounded trials. W418/W419 supply a reference-
 guided construction/work-signal control, not this MR-driven inference proof.
+
+#### Rebuild an oblique sticky end with both bases anti (queued)
+
+[Measure χ and sugar density](sticky-end-chi.md) with an explicit
+crystal mate. Use the probe option for a comparison without moving atoms
+in the parent or writing a new coordinate model.
+
+The [899-8N end check](drawing-to-coot.md#check-the-ends-before-deposition)
+exposes an important failure mode for S04–S06. The A1 thymine and
+symmetry-related F2 adenine both have anti glycosidic torsions.
+Their rings lie almost in one plane. The hydrogen-bonding edges still
+miss. Coot inspection suggests a tilted sugar and a need to turn the
+base substantially while preserving anti. Treat this as a specific
+candidate to test on antiparallel DNA.
+
+**What was tried.** The [paired-end preparation](#prepare-an-explicit-paired-end-alternative-w529)
+can propose the requested base edge. Isotropic guide copies of the 899
+parent and half-turn return gave plausible A1/F2 distances but displaced
+the good inward pair by about 3 Å and left broken linkages. The actual
+anisotropic inputs were refused. Preserve their tensors. The separate
+[hand reconstruction](drawing-to-coot.md#check-the-ends-before-deposition)
+recovered the desired facing edge. Its tighter return still has two A1
+angles beyond five dictionary widths. Use it as a control for a bounded
+repair. A covalent O3′–P repair across the two sticky partners would
+change the molecule.
+
+**Stack continuity follow-up, low priority (14 December).** In the
+tighter 899-8N A/F view, the A1·F2 A:T pair appears staggered relative
+to the neighbouring planes. Coot shows red difference density near a
+phosphate. Keep the phosphate and test a positional error first. Confirm
+its atom label and crystal image before assigning the residual. Preserve
+the nick and the A2·F1 register.
+
+**Proposed trial after the merge work.** Start with a plausible, planar
+Watson–Crick pair. Compare its rise, twist, tilt and lateral offset with
+both neighbouring steps. A paired plane can still face the wrong edge.
+
+* Fit the two bases together as one rigid group to recover stacking.
+  Hold their ring atoms and the inward anchors fixed while strongly
+  annealing only the declared local sugars and backbone. Check both
+  glycosidic bonds, sugar hands, phosphate attachments and valence angles
+  before releasing the bases. Then ease the positional restraints and
+  relax the joined model with pairing and stacking restraints.
+* Use one proper crystal mate for the entire opposing end. Work directly
+  across that image if the mover supports it. Otherwise gather the two
+  ends with a reversible Pine cut or use a local P1 copy. Map the edits
+  and displacement tensors back through the exact inverse transforms.
+  Check the unmoved round trip first, then count each physical atom
+  once in the experimental asymmetric unit. Keep both real strand ends
+  open. Use the original crystal symmetry for the final checks.
+* Compare both flanking steps, the pair edge, local strain, clashes and
+  sugar and phosphate density against the untouched parent and the
+  restrained-only control. Reject a better stack that costs an inward
+  pair, a link, or density support. Keep the starting coordinates, map
+  labels and coefficients, image and inverse, rigid transform, atom
+  selections, restraint and annealing settings, release criteria and
+  written results with every attempt. This trial remains queued.
+
+1. Keep the parent and the unsuccessful distance-and-plane trial.
+   Bind one proper image for the entire interface, the paired inward
+   step, both 5′ end groups, the sugar flanks and protected atoms.
+   Measure χ, edge directions, unwanted donor contacts and signed and
+   main-map support at the base **and** sugar. Check alternate partners.
+2. First demonstrate a bounded local repair. Move the terminal base and
+   its sugar together with explicitly allowed backbone adjustments.
+   Preserve the nick, linear sequence, anti geometry, sugar hand and
+   inward anchors. Check changes at the adjacent pair and symmetry
+   neighbours. Keep the half-turn as a clash control.
+3. Require the written native links and angles, compatible hydrogen-bond
+   directions across the entire edge, packing and work-only density.
+   Compare to the unchanged parent with matched refinement and original
+   Free flags. Keep an unresolved outcome if the proposed contacts cost
+   local density or strain another junction.
+4. Automate only after reproducing an accepted example, a case where the
+   parent should stay fixed and an unsupported or ambiguous interface.
+   Confirm that parallel substrates and unrecognised ends are left for
+   review. No automatic movement is enabled by this plan.
+
+#### Move the bend window along the arm (queued)
 
 **Moving bend-window plan (7 December):** compare bounded local windows along a
 paired helix, with alternative centres, widths, directions and curvature

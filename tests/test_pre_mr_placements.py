@@ -23,9 +23,9 @@ def prepared(tmp_path, keep=4):
     return target
 
 
-def install_test_launcher(tmp_path, monkeypatch, mode, *, subset=False):
+def install_test_launcher(tmp_path, monkeypatch, mode, *, subset=False, tested_groups=()):
     script = tmp_path/"test-Phaser"
-    script.write_text("#!" + sys.executable + "\nmode = " + repr(mode) + "\nsubset = " + repr(subset) + "\n" + """
+    script.write_text("#!" + sys.executable + f"\n{mode = !r}\n{subset = !r}\n{tested_groups = !r}\n" + """
 from pathlib import Path
 import gemmi
 import sys
@@ -36,6 +36,11 @@ if mode == "failed":
 if mode == "wait":
     import time
     time.sleep(20)
+for group_list in tested_groups:
+    print("   Space Group(s) to be tested:")
+    for group in group_list:
+        print(f"     {group}")
+    print()
 if mode == "empty":
     print("EXIT STATUS: SUCCESS")
     sys.exit(0)
@@ -99,6 +104,9 @@ for rank in ((1,) if single else (1, 2)):
     if mode == "other-frame" and rank == 1:
         table.set_cell_for_all(gemmi.UnitCell(33,31,32,90,90,90))
         pdb.write_text(pdb.read_text().replace("30.000", "33.000", 1))
+    if mode == "other-group" and rank == 1:
+        table.spacegroup = gemmi.find_spacegroup_by_name("P -1")
+        pdb.write_text(pdb.read_text().replace("P 1           1", "P -1          2", 1))
     if mode != "missing" or rank != 1:
         table.write_to_file(str(mtz))
     report_label = "Solution" if single else f"Solution #{rank}"
@@ -257,6 +265,58 @@ def test_two_numbered_runs_preserve_each_rank_and_relocate(tmp_path, monkeypatch
     data1.write_bytes((new/"searches/run_001/PHASER.2.mtz").read_bytes())
     assert main(["premr","verify",str(new),"--run","1"])==2
     assert main(["premr","verify",str(new),"--run","2"])==0
+
+
+def test_fixed_setting_is_opt_in_and_replayed_after_move(tmp_path, monkeypatch):
+    packet = prepared(tmp_path)
+    parent_parameters = (packet / "phaser.eff").read_bytes()
+    install_test_launcher(tmp_path, monkeypatch, "ok", tested_groups=(("P 1",),))
+    assert main(["premr", "run", str(packet)]) == 0
+    assert main(["premr", "run", str(packet), "--fixed-space-group"]) == 0
+    default = packet / "searches/run_001"
+    fixed = packet / "searches/run_002"
+    assert json.loads((default / "request.json").read_bytes())["schema"] == "nasolve.pre-mr-run/1"
+    assert "fixed_space_group" not in json.loads((default / "result.json").read_bytes())
+    assert b"sgalternative" not in (default / "phaser.eff").read_bytes()
+    assert (packet / "phaser.eff").read_bytes() == parent_parameters
+    request = json.loads((fixed / "request.json").read_bytes())
+    parameters = (fixed / "phaser.eff").read_text()
+    assert request["schema"] == "nasolve.pre-mr-run/2" and request["fixed_space_group"] == "P 1"
+    assert 'crystal_symmetry.space_group = "P 1"' in parameters and 'sgalternative.select = "none"' in parameters
+    result = json.loads((fixed / "result.json").read_bytes())
+    assert result["schema"] == "nasolve.pre-mr-placements/4"
+    assert result["fixed_space_group"] == {"requested": "P 1", "tested_groups": [["P 1"]], "verified": True}
+    moved = packet.rename(tmp_path / "relocated")
+    (tmp_path / "starting-material").rename(tmp_path / "source-moved")
+    verify = ["premr", "verify", str(moved), "--run", "2"]
+    assert main(verify) == 0
+    fixed = moved / "searches/run_002"
+    (fixed / "phaser.eff").write_text(parameters.replace('select = "none"', 'select = "hand"'))
+    assert main(verify) == 2
+    (fixed / "phaser.eff").write_text(parameters)
+    request["fixed_space_group"] = "P -1"
+    (fixed / "request.json").write_text(json.dumps(request))
+    assert main(verify) == 2
+
+
+@pytest.mark.parametrize(("mode", "groups", "status"), [
+    ("ok", (), "OUTPUT_REVIEW"),
+    ("ok", (("P 1",), ("P 1", "P -1")), "OUTPUT_REVIEW"),
+    ("ok", (("P -1",),), "OUTPUT_REVIEW"),
+    ("other-group", (("P 1",),), "OUTPUT_REVIEW"),
+    ("empty", (("P 1",),), "NO_PLACEMENT"),
+    ("empty", (), "OUTPUT_REVIEW"),
+    ("failed", (), "NATIVE_FAILED"),
+])
+def test_fixed_setting_requires_native_evidence(tmp_path, monkeypatch, mode, groups, status):
+    packet = prepared(tmp_path)
+    install_test_launcher(tmp_path, monkeypatch, mode, tested_groups=groups)
+    assert main(["premr", "run", str(packet), "--fixed-space-group"]) == 3
+    result = json.loads((packet / "searches/run_001/result.json").read_bytes())
+    assert result["status"] == status
+    assert result["fixed_space_group"]["verified"] is (status == "NO_PLACEMENT")
+    assert main(["premr", "verify", str(packet), "--run", "1"]) == 0
+    assert main(["premr", "pose", str(packet), "--run", "1", "--rank", "1"]) == 2
 
 
 @pytest.mark.parametrize(("mode","status"),[("missing","OUTPUT_REVIEW"),("swapped","OUTPUT_REVIEW"),("other-data","OUTPUT_REVIEW"),

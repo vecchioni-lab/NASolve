@@ -3,6 +3,44 @@
 NASolve separates machine-local convenience state from reviewable
 crystallographic artifacts.
 
+## Restart and review
+
+Start with the decision a scientist needs to make. Check the current
+handoff, architecture, queue and last experiment before starting a run.
+Recheck them after a reset, when a result surprises you or when two
+approaches start to look alike. Trace an input into the program that
+consumed it. Name the control, what changed, what failed and which
+observation would change the next decision. Prefer extending a working
+command and removing redundant steps. Exercise the result on a real
+use case before drawing a scientific conclusion.
+
+Check the existing [experiment ledger](topostitch-roadmap.md) by
+scientific question. Trace the [NAPrep drawing and ordered strands](drawing-to-coot.md)
+into the current command. When a feature changes how a donor is read,
+update the [Birch model library and cards](pre-mr-models.md#compare-a-donor-and-recipient)
+and record the exact version used. For modified bases, check the
+installed NARestraints package and its `restraints/data/Ligands.xlsx`.
+An editable checkout may differ from the package NASolve loads.
+Use `nasolve check --offline` to identify that package version and
+[CIF Doctor’s catalogue](cif-doctor.md#catalogue-coverage-census-c105)
+to inspect an explicit workbook against component files.
+[Reopen older preparations](cif-doctor.md#reopening-older-checked-preparations)
+with the matching versions.
+
+Keep one owner per edit or live run. Invite another person to check the
+reasoning, especially when a score and the chemistry disagree. Share the
+decision and [pin new ideas](#new-ideas-and-active-work) in the existing
+queue. Update the human CLI, examples and guide alongside the work.
+Aim for one stable merge a week. When a check is missing, record the
+blocker. Use [focused checks](#testing-cadence-and-development-profiles)
+between integrations.
+
+For lab work, follow the team's current local working agreement. Limit
+internal searches to GitHub, Outbox/Manuscripts and Experimental Data/Beamline
+Data, respecting exclusions and narrower permissions. Keep private
+evidence local. The shared notes and example gallery are optional
+references for maintainers. The shipped guide must work independently.
+
 ## Working language
 
 Assume scientific literacy, without assuming Python or software-engineering
@@ -54,6 +92,14 @@ live viewer. Let the report supply its background colour; verify the PNG alpha
 channel rather than assuming the save option succeeded.
 Keep shared frames/scales explicit when comparing models, whichever renderer is
 used.
+
+Revisit the team's curated examples periodically and before starting a
+new report. Keep a few reusable templates. Start with a figure that
+answers a question, let the reader rotate matched views or select the
+evidence, and keep methods and source records one step away. Identify
+the actual crystal neighbour and distinguish a missing measurement from
+a failed one. Reuse the presentation while taking atom names, symmetry,
+register and conclusions from the current case.
 
 ## Documentation roles
 
@@ -242,13 +288,21 @@ profile files are errors. Existing plain `python -m pytest` remains unfiltered.
 For individual tests or custom filtering, use pytest directly with the documented
 environment rather than calling that result a named full pass.
 
-Run **full regression before merging a branch or releasing**, and when changes
-cross shared runtime boundaries, change schemas/provenance, alter dependencies,
-or change test discovery/selection. A new external-tool or scientific workflow
-also needs its appropriate native evidence; pytest cannot replace that evidence.
-A green full baseline may be carried through several focused development commits,
-but is invalidated as a merge gate by subsequent source/test/configuration changes.
-Rerun the full gate on the final combined state before integration.
+Reserve **full regression for a main integration/release candidate**. Aim to
+batch stable work into main about once a week; this is a working cadence, not
+an automatic calendar merge. Routine development, feature-branch pushes and
+local branch integration use the affected tests and focused profiles. Changes
+to shared runtime, schemas/provenance, dependencies or test selection require
+covering those interfaces in the focused checks, not an additional full suite
+by themselves. Run an extra full suite only when explicitly requested.
+
+Run the full gate on the final combined source/test/configuration state before
+main integration. A prior full baseline may support several focused development
+commits, but does not qualify changed runtime/tests/configuration for main.
+Keep the installed CLI and documentation/walkthrough gates at that integration.
+A new external-tool or scientific workflow still needs its appropriate native
+evidence; pytest cannot replace it. Documentation-only updates retain their
+proportionate checks and may reuse an unchanged runtime's full-test evidence.
 
 Record each handoff's exact scope, command, result, revision and remaining full
 or native gates. Do not describe a focused branch push as fully validated. For

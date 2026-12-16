@@ -16,13 +16,24 @@ dependencies = [
 
 [project.optional-dependencies]
 test = ["pytest>=8"]
-topology = ["gemmi>=0.7.5,<0.8"]
+topology = ["gemmi>=0.7.5,<0.8", "numpy>=1.26"]
 topology-fit = ["gemmi>=0.7.5,<0.8", "scipy>=1.14,<2"]
 
 [project.scripts]
 nasolve = "nasolve.cli:main"
+nasolve-nick-register = "nasolve.nick_register:main"
+nasolve-nick-catcher = "nasolve.nick_catcher:main"
+nasolve-register-ledger = "nasolve.fixed_track_ledger:main"
+nasolve-register-doctor = "nasolve.register_doctor:main"
+nasolve-register-construct = "nasolve.drawn_register_constructor:main"
+nasolve-register-plan = "nasolve.register_plan:main"
+nasolve-register-refine = "nasolve.register_refinement:main"
+nasolve-register-recover = "nasolve.register_recovery:main"
+nasolve-register-preview = "nasolve.fixed_track_register:main"
+nasolve-register-seed = "nasolve.fixed_track_seed:main"
 nasolve-prepared-review = "nasolve.prepared_refinement:main"
 nasolve-topostitch-inspect = "nasolve.topostitch_inspect:main"
+nasolve-topostitch-chi = "nasolve.topostitch_chi:main"
 nasolve-topostitch-preview = "nasolve.topostitch_preview:main"
 nasolve-topostitch-prepare = "nasolve.topostitch_paired_prepare:main"
 nasolve-topostitch-fit = "nasolve.topostitch_fit:main"
@@ -45,6 +56,14 @@ nasolve = [
   "data/restraints/*.txt",
   "data/*.json",
   "data/topostitch-view.html",
+  "data/nick-register-view.html",
+  "data/register-density.html",
+  "data/register-cyclic.html",
+  "data/repeat-comparison.html",
+  "data/repeat-scene.js",
+  "data/repeat-reach.js",
+  "data/repeat-stitch.js",
+  "data/repeat-review.html",
   "data/density-inspection.html",
   "data/replay/*.pdb",
 ]

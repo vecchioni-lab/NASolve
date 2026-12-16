@@ -29,7 +29,9 @@ class FakeCoot:
         self.scroll = 1
 
     def valid_labels(self, mtz, amplitude, phase, weight, use_weights):
-        assert (amplitude, phase, weight, use_weights) == ("ANOM", "PHANOM", "", 0)
+        # Coot 1.3.3 rejects an integer for the SWIG bool argument.
+        assert use_weights is False
+        assert (amplitude, phase, weight) == ("ANOM", "PHANOM", "")
         return int({amplitude, phase} <= self.labels.get(mtz, set()))
 
     def graphics_n_molecules(self):
@@ -112,6 +114,66 @@ class CootAnomalousTests(unittest.TestCase):
         checkpoint["outputs"]["refinement_reflections"] = reference
         registry_path.write_text(json.dumps(registry))
         return path
+
+    def crystal_api(self, cell, *, graphical=True):
+        c = FakeCoot(self.mtz, labels=())
+        c.is_valid_model_molecule = lambda i: i == 0
+        c.is_valid_map_molecule = lambda i: i > 0
+        c.map_is_difference_map = lambda i: c.maps[i][-1]
+        c.cell_py = lambda i: cell
+        c.use_graphics_interface_state = lambda: graphical
+        for name in ("map_radius", "symmetry_size", "show_unit_cell",
+                     "show_symmetry_master", "show_symmetry_molecule", "map_colour",
+                     "map_material_specular", "map_fresnel_settings", "use_fog"):
+            setattr(c, "set_" + name, Mock())
+        return c
+
+    def test_crystal_view_scales_to_cell_and_preserves_difference_colours(self):
+        script, _ = self.launch()
+        for cell, radius in (
+            ([135.444, 135.444, 127.686, 90, 90, 120], 60.0),
+            ([20, 40, 200, 90, 90, 90], 14.0),
+            ([40, 40, 40, 90, 90, 30], 14.0),
+        ):
+            with self.subTest(cell=cell):
+                c = self.crystal_api(cell)
+                self.execute_script(script, c)
+                c.set_map_radius.assert_called_once()
+                self.assertAlmostEqual(c.set_map_radius.call_args.args[0], radius)
+                c.set_symmetry_size.assert_called_once_with(*c.set_map_radius.call_args.args)
+                c.set_show_symmetry_master.assert_called_once_with(1)
+                c.set_show_symmetry_molecule.assert_called_once_with(0, 1)
+                c.set_show_unit_cell.assert_called_once_with(0, 1)
+                c.set_map_material_specular.assert_called_once_with(1, 0.4, 64.0)
+                c.set_map_fresnel_settings.assert_called_once_with(1, 1, 0.0, 0.3, 4.0)
+                c.set_map_colour.assert_not_called()
+                self.assertEqual((c.refinement, c.scroll), (1, 1))
+
+    def test_crystal_view_skips_bad_cells_and_headless_graphics(self):
+        script, _ = self.launch()
+        for cell in (False, [], [1, 1, 1, 90, 90, 90], [100, 50, 20, 20, 20, 90],
+                     [1, 50, 50, 90, 90, 180], [50, 50, 50, 90, 90, float("nan")]):
+            with self.subTest(cell=cell):
+                c = self.crystal_api(cell)
+                self.execute_script(script, c)
+                c.set_map_radius.assert_not_called()
+                c.set_show_unit_cell.assert_not_called()
+                c.set_show_symmetry_master.assert_not_called()
+        c = self.crystal_api([30, 60, 80, 90, 90, 90], graphical=False)
+        self.execute_script(script, c)
+        c.set_show_unit_cell.assert_not_called()
+        c.set_show_symmetry_master.assert_not_called()
+
+    def test_display_issue_does_not_block_other_maps_or_touch_unrelated_maps(self):
+        script, _ = self.launch()
+        c = self.crystal_api([100, 100, 120, 90, 90, 90])
+        c.maps.append(("other.mtz", "FWT", "PHWT", 0))
+        c.set_use_fog.side_effect = RuntimeError("no shader")
+        output = self.execute_script(script, c)
+        c.set_map_material_specular.assert_called_once_with(1, 0.4, 64.0)
+        c.set_show_unit_cell.assert_called_once_with(0, 1)
+        self.assertIn("set_use_fog", output)
+        self.assertIn('"status": "absent"', output)
 
     def test_show_adds_anomalous_map_without_changing_normal_maps_or_controls(self):
         registry = self.run / "AutoRefine" / "checkpoints.json"

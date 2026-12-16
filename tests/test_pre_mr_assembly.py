@@ -77,6 +77,15 @@ def test_expand_repeat_replays_written_or_projected_coordinates_after_relocation
                 assert atom.pos.dist(cell.orthogonalize(gemmi.Fractional(*point))) < 1e-5
                 assert (atom.b_iso, atom.occ) == (source.b_iso, source.occ)
     before = (out / "assembly.json").read_bytes()
+    review = tmp_path / "review"
+    check = ["premr", "review-repeat", str(packet), str(out)]
+    assert main([*check, "--out", str(review)]) == 0
+    reviewed = json.loads((review / "review.json").read_bytes())
+    assert reviewed["coordinate_basis"] == summary["coordinate_basis"]
+    assert reviewed["projection"] == summary.get("projection")
+    assert reviewed["models"][0]["sha256"] == summary["model"]["sha256"]
+    assert reviewed["shape"] is None and len(reviewed["models"]) == 1
+    assert main([*check, "--check", str(review)]) == 0
     assert main(args) == 2 and (out / "assembly.json").read_bytes() == before
     for operator in ("x,y,z", "-y,x-y,z+1/3", "-y+12,x-y,z"):
         invalid = tmp_path / "invalid"

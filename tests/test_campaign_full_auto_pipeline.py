@@ -123,6 +123,9 @@ def test_doctor_is_separately_auto_selected_and_user_veto_survives_resume(full_c
     assert registry["current"] == "refine-002"
     chosen = next(v for v in registry["checkpoints"] if v["id"] == "refine-002")
     assert chosen["status"] == "SUCCESS", "Automatic selection must not write USER_APPROVED"
+    donor, = result["private_donors"]["candidates"]
+    assert donor["source"]["checkpoint_id"] == "refine-002"
+    assert donor["inspection_required"]
     result_receipt = receipt(case, "refine-doctor")
     assert result_receipt["doctor_current_checkpoint_preserved"] is True
     assert result_receipt["current_checkpoint_preserved"] is False
@@ -130,7 +133,8 @@ def test_doctor_is_separately_auto_selected_and_user_veto_survives_resume(full_c
     assert result_receipt["provisional_selection"]["user_approved"] is False
     jobs = list(case.jobs)
     select_checkpoint(run, "postmr")
-    execute_campaign(case.root)
+    resumed = execute_campaign(case.root)
+    assert resumed["private_donors"]["candidates"] == []
     assert case.jobs == jobs
     assert initialize_registry(run)[1]["current"] == "postmr"
     assert (case.root / "NASolveCampaign/plan.json").read_bytes() == case.plan_bytes
@@ -244,3 +248,31 @@ def test_new_preset_is_typed_and_old_bytes_keep_the_same_semantics(tmp_path):
     source.write_text(RECIPE.replace("schema_version = 2", "schema_version = 1"))
     with pytest.raises(PresetError, match="schema_version"):
         load_preset(source)
+
+
+def test_paused_full_auto_retains_the_inspection_warning(full_case):
+    result = execute_campaign(full_case.root, through="phaser")
+    item = result["execution"]["datasets"][0]
+    assert item["status"] == "PAUSED" and item["provisional"]
+    assert item["inspection_required"] and not item["numerical_success"]
+    assert item["next_stage"] == "postmr"
+    assert full_case.jobs == ["preflight", "phaser"]
+
+
+def test_register_reads_only_a_paused_nonstandard_writer(full_case, capsys):
+    from nasolve.register_doctor import main
+    case = full_case
+    execute_campaign(case.root, through="phaser")
+    out = case.base / "review"
+    args = ["campaign", str(case.root), "dataset", "drawing.json", "--out", str(out)]
+    assert main(args) == 2
+    assert "nonstandard" in capsys.readouterr().err
+    assert not out.exists()
+    assert case.jobs == ["preflight", "phaser"]
+    run = case.root / "dataset/AutoMR/run_001"
+    with (run / "Phaser/mr_solution.pdb").open("ab") as handle:
+        handle.write(b"changed")
+    assert main(args) == 2
+    assert "pause" in capsys.readouterr().err.lower()
+    assert not out.exists()
+    assert case.jobs == ["preflight", "phaser"]

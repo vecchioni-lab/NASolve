@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="358" viewBox="0 0 1080 358" role="img" aria-labelledby="title desc">
+  <title id="title">At OHU B4 the sugar angle narrows as Rfree falls</title>
+  <desc id="desc">Diagram of the C4 prime to C3 prime to O3 prime angle before and after refinement. Both drawings align the C3 prime to C4 prime ray for comparison. Use the saved geometry tables to read the angles and the checkpoint map to inspect the sites.</desc>
+  <style>
+    text{font-family:Inter,Helvetica,Arial,sans-serif;fill:#142f42}
+    .k{font-size:15px;font-weight:700;letter-spacing:2px;fill:#406173}
+    .name{font-size:18px;font-weight:600}
+    .n{font-size:27px;font-weight:700}
+    .note{font-size:17px;fill:#425f70}
+    .teal{fill:#046e66}.rust{fill:#a93c1c}
+    .stick{fill:none;stroke:#405c70;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+    .carbon{fill:#27445a;stroke:#fff;stroke-width:2}
+    .oxygen{fill:#bd432d;stroke:#fff;stroke-width:2}
+  </style>
+  <rect width="1080" height="358" fill="#f4f7f6" rx="14"/>
+  <text x="32" y="38" class="k">DOHU  /  B4  ·  OHU</text>
+  <text x="32" y="79" class="n">Check the sugar</text>
+  <text x="32" y="110" class="n">after refinement</text>
+  <text x="33" y="156" class="note">Rfree fell from 0.2723 to 0.2068.</text>
+  <text x="33" y="185" class="note">At C3′ the angle moved away</text>
+  <text x="33" y="210" class="note">from its 109.86° target.</text>
+  <text x="33" y="258" class="name">Follow A12 and B4 on</text>
+  <text x="33" y="282" class="name">the same refined map.</text>
+  <path d="M364 30V288M711 30V288" stroke="#c8d4da"/>
+  <g transform="translate(541,238)">
+    <text class="k teal" x="0" y="-200" text-anchor="middle">BEFORE REFINEMENT</text>
+    <path d="M0 0H59A59 59 0 0 0 -17.8 -56.25Z" fill="#d1ebe4" stroke="#138577" stroke-width="2"/>
+    <path class="stick" d="M108 0H0"/>
+    <g transform="rotate(-107.56)"><path class="stick" d="M0 0H108"/><circle class="oxygen" cx="108" r="13"/></g>
+    <circle class="carbon" r="13"/><circle class="carbon" cx="108" r="13"/>
+    <text class="name" x="-58" y="-123">O3′</text>
+    <text class="name" x="-16" y="37">C3′</text>
+    <text class="name" x="92" y="37">C4′</text>
+    <text class="n teal" x="28" y="-56">107.56°</text>
+  </g>
+  <g transform="translate(879,238)">
+    <text class="k rust" x="10" y="-200" text-anchor="middle">AFTER FIVE CYCLES</text>
+    <path d="M0 0H59A59 59 0 0 0 5.61 -58.73Z" fill="#ffdfcb" stroke="#b94726" stroke-width="2"/>
+    <path class="stick" d="M108 0H0"/>
+    <g transform="rotate(-109.86)" stroke="#5a807e" stroke-dasharray="5 5" stroke-width="2"><path d="M0 0H108"/></g>
+    <g transform="rotate(-84.54)"><path class="stick" d="M0 0H108"/><circle class="oxygen" cx="108" r="13"/></g>
+    <circle class="carbon" r="13"/><circle class="carbon" cx="108" r="13"/>
+    <text class="name" x="-6" y="-129">O3′</text>
+    <text class="note" x="-124" y="-90">Target</text>
+    <text class="name" x="-16" y="37">C3′</text>
+    <text class="name" x="92" y="37">C4′</text>
+    <text class="n rust" x="46" y="-53">84.54°</text>
+  </g>
+  <path d="M32 307H1048" stroke="#c8d4da"/>
+  <text class="note" x="32" y="338">Phenix printed 84.54°. The viewer measures 84.49° from the rounded PDB. Bond lengths are equal here for clarity.</text>
+</svg>

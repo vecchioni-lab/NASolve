@@ -42,7 +42,8 @@ def _runtime_members():
         raise ValueError('Runtime archive checksum differs')
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
         entries = archive.infolist()
-        if (len(entries) > 512 or len(entries) != len({e.filename for e in entries})
+        if (len(entries) != len(BUNDLE['runtime_files'])
+                or len(entries) != len({e.filename for e in entries})
             or sum(e.file_size for e in entries) > 32*1024*1024
             or any(not _safe(e.filename) or e.is_dir() or e.flag_bits & 1
                 or stat.S_IFMT(e.external_attr >> 16) not in {0, stat.S_IFREG}

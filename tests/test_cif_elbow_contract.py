@@ -77,7 +77,8 @@ Path('argv.json').write_text(json.dumps(args))
     body+= {'pass':"print('Input format is CHEMICAL COMPONENTS')\n",'parser_error':"raise AttributeError('missing reader field')\n",'no_flag':"raise RuntimeError('MUST NOT RUN')\n",'timeout':"time.sleep(10)\n",'mutate_source':"Path('source.cif').write_text('CHANGED')\n",'optimizer_ran':"print('** Optimisation Manager **')\n"}[mode]
     help_text=HELP+('  --read_only          read the input without processing\n' if mode!='no_flag' else '')
     exe=program(tmp_path,body,help_text=help_text)
-    r=audit_elbow_input(graph,'R17',tmp_path/'out',exe,environment=os.environ,phenix_version='test-only',timeout_seconds=.3 if mode=='timeout' else 5)
+    # Allow the separate help process to report its options before timing out the reader.
+    r=audit_elbow_input(graph,'R17',tmp_path/'out',exe,environment=os.environ,phenix_version='test-only',timeout_seconds=2 if mode=='timeout' else 5)
     assert r['status']==('PARSER_READ_ONLY_PASS' if mode=='pass' else 'REVIEW')
     assert r['dictionary_generation']==r['model_optimization']=='NOT_RUN' and r['automatic_adoption'] is False
     assert graph.read_bytes()==before

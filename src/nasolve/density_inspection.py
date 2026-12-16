@@ -53,8 +53,67 @@ def _text(value, name, limit=8000):
     return value
 
 
-def _display_scene(scene):
+def _validate_strands(display, atom_count):
+    _require(isinstance(display, dict), 'Invalid strand display')
+    chains = display.get('chains')
+    _require(isinstance(chains, dict) and 0 < len(chains) <= atom_count, 'Invalid strand palette')
+    for key, entry in chains.items():
+        _text(key, 'Strand ID', 80)
+        _require(isinstance(entry, dict), 'Invalid strand entry')
+        _text(entry.get('label'), 'Strand label', 80)
+        colour = entry.get('colour')
+        _require(isinstance(colour, str) and re.fullmatch(r'#[0-9a-fA-F]{6}', colour),
+                 'Strand colour must be a six-digit hex colour')
+    ids = display.get('atom_chains')
+    _require(isinstance(ids, list) and len(ids) == atom_count and
+             all(isinstance(key, str) and key in chains for key in ids) and set(ids) == set(chains),
+             'Supply one known strand per atom and only the visible strands')
+    ends = display.get('ends')
+    _require(isinstance(ends, dict) and set(ends) == set(_STATES), 'Supply strand ends for both states')
+    for marks in ends.values():
+        _require(isinstance(marks, list) and len(marks) <= atom_count, 'Invalid strand ends')
+        seen = set()
+        for mark in marks:
+            _require(isinstance(mark, dict) and mark.get('end') in ('5', '3'), 'Invalid strand end')
+            index = mark.get('atom')
+            _require(type(index) is int and 0 <= index < atom_count and index not in seen,
+                     'Strand end must reference a unique display atom in its state')
+            _text(mark.get('site'), 'Strand end site', 80)
+            seen.add(index)
+
+
+def _validate_terms(table, atoms):
+    """Check display bindings. The checkpoint reader owns the GEO measurements."""
+    _require(isinstance(table, dict) and isinstance(table.get('rows'), list)
+             and isinstance(table.get('sites'), dict), 'Invalid checkpoint term table')
+    for atom in atoms:
+        key = atom['key']
+        _require(isinstance(key, list) and len(key) == 3 and isinstance(key[0], str),
+                 'Checkpoint terms need residue and atom identities')
+        status = table['sites'].get(key[0])
+        _require(isinstance(status, dict) and all(isinstance(status.get(kind), str)
+                 for kind in ('bonds', 'angles')), 'Missing checkpoint term coverage')
+    for row in table['rows']:
+        ids = row.get('indices') if isinstance(row, dict) else None
+        _require(isinstance(ids, list) and len(ids) in (2, 3)
+                 and all(type(i) is int and 0 <= i < len(atoms) for i in ids)
+                 and len(set(ids)) == len(ids), 'Invalid atom indices for checkpoint term')
+        site = atoms[ids[0]]['key'][0]
+        kind = 'bonds' if len(ids) == 2 else 'angles'
+        _require(all(atoms[i]['key'][0] == site for i in ids) and table['sites'][site][kind] == 'OBSERVED',
+                 'Checkpoint term must be observed within one residue')
+        fields = ('target', 'sigma', 'measured', 'printed_model', 'signed_widths', 'weight')
+        _require(isinstance(row.get('origin'), str) and all(_finite(row.get(k)) for k in fields)
+                 and row['sigma'] > 0 and _finite(row.get('slack', 0)), 'Invalid checkpoint term values')
+
+
+def _display_scene(scene, *, checkpoint_geometry=None):
     """Copy JSON data and reject unsafe or incomplete display geometry."""
+    if isinstance(scene, dict):
+        scene = scene.copy()
+        scene.pop('checkpoint_geometry', None)
+        if checkpoint_geometry is not None:
+            scene['checkpoint_geometry'] = checkpoint_geometry
     try:
         raw = json.dumps(scene, allow_nan=False, separators=(',', ':'))
     except (TypeError, ValueError, OverflowError) as exc:
@@ -71,6 +130,8 @@ def _display_scene(scene):
     atoms = data.get('atoms')
     _require(isinstance(atoms, list) and 1 <= len(atoms) <= 500,
              'Display requires 1–500 atoms')
+    if 'strand_display' in data:
+        _validate_strands(data['strand_display'], len(atoms))
     identities = set()
     for atom in atoms:
         _require(isinstance(atom, dict), 'Invalid display atom')
@@ -86,6 +147,8 @@ def _display_scene(scene):
                  'Atom exceeds the local display window')
         # Report actual supplied-coordinate movement, never a caller's stale value.
         atom['movement_A'] = math.dist(atom['native'], atom['full'])
+    if 'checkpoint_geometry' in data:
+        _validate_terms(data['checkpoint_geometry'], atoms)
     bonds = data.get('bonds')
     _require(isinstance(bonds, list) and len(bonds) <= 2000, 'Invalid display bonds')
     seen = set()
@@ -146,7 +209,7 @@ def _display_scene(scene):
 
 
 def density_inspection_html(scene, *, title, subtitle, source_note, frame_note,
-                            model_labels=('Reference', 'Comparison'), map_labels=None):
+                            model_labels=('Reference', 'Comparison'), map_labels=None, checkpoint_geometry=None):
     """Render supplied two-state display data as a self-contained offline page.
 
     Notes are escaped plain text supplied by the calling workflow, not evidence
@@ -154,9 +217,13 @@ def density_inspection_html(scene, *, title, subtitle, source_note, frame_note,
     Map labels may name density sources independently of the coordinate states;
     omitted map labels preserve the model-label default. Labels do not certify
     map provenance or correspondence. Numeric meshes and coordinates are preserved; movement is measured directly
-    from the supplied coordinates. No alignment or scientific acceptance occurs.
+    from the supplied coordinates. Optional checkpoint_geometry contains the
+    checked child's site coverage and indexed printed rows from CIF Doctor.
+    No alignment or scientific acceptance occurs.
     """
-    data = _display_scene(scene)
+    # Only the checkpoint reader supplies printed terms. A generic display scene
+    # supplies coordinates for measurement, never a restraint table by itself.
+    data = _display_scene(scene, checkpoint_geometry=checkpoint_geometry)
     for name, value in (('title', title), ('subtitle', subtitle),
                         ('source_note', source_note), ('frame_note', frame_note)):
         _text(value, name)

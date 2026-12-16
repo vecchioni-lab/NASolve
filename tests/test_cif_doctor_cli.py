@@ -198,3 +198,23 @@ def test_standalone_model_reference_keeps_the_audited_digest(tmp_path):
 ])
 def test_ambiguous_or_missing_input_is_an_error(arguments):
     assert main(arguments) == 1
+
+
+def test_checked_links_keep_dictionary_and_stage_verdicts_separate(tmp_path, capsys):
+    from nasolve.refinement_link_geometry import read_refined_links
+    from .test_refinement_link_geometry import geometry
+
+    model, geo, _, intent = geometry(tmp_path)
+    matched = read_refined_links(model, geo, **intent)
+    assert matched["status"] == "MATCH"
+    evidence = {"status": "REVIEW", "dictionary_status": "REVIEW",
+                "run_context": {"checkpoint": {"id": "child"}},
+                "preflight_links": matched, "refined_links": matched}
+    args = ["cif-doctor", "assess", "--run", str(tmp_path), "--checkpoint", "child", "--refined-links"]
+    with patch("nasolve.cif_doctor_run.assess_run", return_value=evidence):
+        assert main(args) == 2
+        text = capsys.readouterr().out
+        assert "CIF Doctor: REVIEW" in text and "Dictionary assessment · REVIEW" in text
+        assert text.count("reported as MATCH") == 2
+        assert main([*args, "--json"]) == 2
+        assert json.loads(capsys.readouterr().out) == evidence

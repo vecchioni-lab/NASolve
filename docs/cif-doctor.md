@@ -51,6 +51,13 @@ every row, printed sigma, weight, bond slack, site coverage and file hashes.
 The ranking uses the unadjusted difference from the target. A zero weight or
 positive slack can reduce the force a discrepancy actually produces.
 
+For an ordinary checkpoint with a matching parent and maps, the
+[offline 3D viewer](dohu-walkthrough.md#compare-the-same-sites) uses
+the same residue reader. **Measure → Final GEO** lists the child terms
+in decreasing absolute restraint widths. You can also pick across
+residues to measure the coordinates. Use `--refined-links` to inspect
+the recorded inter-residue distances and Coot to see crystal mates.
+
 When two refinements fit the diffraction comparably, read their local geometry
 beside Rwork and Rfree. Compare covalent angles, modified-sugar stereochemistry,
 base-pair contacts and the intended crystal links. Keep the atom labels, target,

@@ -11,14 +11,463 @@ A successful drawing-built seed gives AutoMR enough correctly arranged DNA to fi
 | A sequence and an experimental pairing design | Read the drawing with `naprep pairs`, compare its strands with `premr layout`, and build a reusable library with `premr parts`. A manually reviewed layout also works. |
 | A measured neighbour with the same strand paths | Use `premr scaffold` to trim measured spans to the physical strands and resequence them, then `premr prepare --scaffold`. |
 | A triangle whose three arms have the same sequence and drawn pair register | Use `premr repeat` to choose one duplex from the parts library. When one repeat accounts for the asymmetric unit, pass its report to `prepare --asu-repeat`. |
+| A three-arm search with its original flag selection | [Prepare one repeat from the checked search](#prepare-one-repeat-from-a-saved-search) if independent crystal evidence supports one third per ASU. |
 | A placed repeat to inspect as a whole molecule | Run `premr pose --repeat-orbits`, choose a listed generator, and use `premr expand-repeat` to write the physical strands. |
+| A physical expansion with optional coordinate edits | [Review the whole path](#review-a-placed-repeat-after-editing) with `premr review-repeat`. Keep the original packet and both expansion files. |
 | A model already oriented and positioned in the target crystal | Use [`premr placed-phases`](#phase-a-triangle-that-is-already-placed) to combine its fixed-coordinate phases with the measured working amplitudes. |
 | A reciprocal crossover that may stitch one base earlier or later | Trace both experimental strands with `premr stitch-register`, then use `premr stitch-model` to resequence the physical coordinate model. |
 | A duplex with a well-defined middle and uncertain junctions | Add `--paired-core FIRST LAST` to a single-arm search. Inspect where that placement would carry the rest of the original arm with `pose --project-arm`. |
 | An existing search PDB | Supply `--model MODEL.pdb` and `--target-sequences TARGET.txt`. Repeat `--model` only for bodies to place together. |
 | Several competing hypotheses | Make a separate packet for each using the same work reflections and complete target. This preserves each candidate and its search order. |
 
+### Prepare drawing-based searches for several crystals
+
+For a triangle, [check the NAPrep exporter](drawing-to-coot.md#check-the-triangle-exporter)
+before preparing the collection. The version number alone cannot
+confirm whether `naprep pairs` accepts `--triangle`.
+
+`nasolve premr batch-prepare` prepares one independent Phaser packet per named
+experiment. Give each crystal its NAPrep pair register from `naprep pairs`, its
+physically ordered strands, directed duplex axes and original flagged MTZ.
+PreMR maps the complete strand order onto the drawing. Coot builds each
+canonical B-DNA duplex separately. PreMR then writes the original working
+amplitudes to the search packet, with every original test reflection withheld,
+and verifies the packet against the declared observations.
+
+A batch can also include a transcribed design whose exact strand order is
+already known. In that row replace `"drawing": "design-A/pairs.json"` with
+`"layout": "design-A/layout.json", "centre": "D"` and use the axes in the
+layout, for example `["B", "F", "G"]`. Keep the other required fields.
+The physical `nasolve.duplex-layout/1` must match the target file byte for
+byte by its recorded hash. Its seven strands already run from each real 5′
+end. The centre must be the one non-axis strand on all three arms.
+Omit `strand_starts` and `accepted_issues` for this input. Use the drawing
+route for a NAPrep register that still requires a start or issue decision.
+
+The physical row records `input_sha256.layout` in place of
+`input_sha256.drawing`. The campaign reopens the same ordered layout when
+building a whole molecule or inspecting a written rank. This checks the
+assignment of bases and connections. An unusual tip length still needs its
+own interface measurements.
+
+Each prepared row in `batch.json` also records `design_repeat`. For a triangle
+with one drawn centre, NASolve reopens the checked Coot parts and follows their
+ordered bases, pair assignments, duplex sides and slots through all three arms.
+`THREEFOLD_DESIGN` gives the complete and representative nucleotide counts,
+the representative body and the three occurrences of the centre 5′ site in
+both the supplied oligo order and drawing numbering. The physical molecule
+has one centre 5′ end. Separate crystal-content evidence is needed to assign
+one molecular third per asymmetric unit.
+
+The normal batch still prepares the complete target and its declared copy
+count. A positive row includes `repeat_argv` and `prepare_argv` for a separate
+one-repeat preparation in that dataset directory. These older, explicit
+commands take whichever MTZ you supply. First check it against the
+**three-arm** search with `premr verify search --observed-mtz ORIGINAL.mtz`.
+A repeat prepared with a different file can verify against that file
+even when its flags differ from the original campaign. Prefer the
+[direct route](#prepare-one-repeat-from-a-saved-search) below.
+Use `batch-prepare` for a preparation-only review, or
+`campaign premr ... --max-new-searches 0` to stage a campaign before deciding.
+`NO_THREEFOLD_DESIGN` records the sequence or register difference on a valid
+triangle. `OUTSIDE_TRIANGLE_SCOPE` identifies drawings without one closed
+triangular centre. Older prepared rows may lack this optional field.
+
+```json
+{
+  "schema": "nasolve.premr-drawing-batch/1",
+  "datasets": [
+    {
+      "id": "crystal-A", "drawing": "design-A/pairs.json", "target": "design-A/order.fa",
+      "observations": "crystal-A/observed.mtz", "axes": ["B", "D", "F"], "five_prime": "hydroxyl",
+      "amplitude": "F", "sigma": "SIGF", "free_label": "FreeR_flag", "test_value": 0
+    },
+    {
+      "id": "crystal-B", "drawing": "design-B/pairs.json", "target": "design-B/order.fa",
+      "observations": "crystal-B/observed.mtz", "axes": ["B", "D", "F"], "five_prime": "hydroxyl",
+      "amplitude": "FP", "sigma": "SIGFP", "free_label": "FREE", "test_value": 1,
+      "strand_starts": ["G=3"]
+    }
+  ]
+}
+```
+
+```sh
+nasolve premr batch-prepare collection.json --out prepared
+nasolve campaign premr prepared --out placements --timeout 600
+```
+
+Run the second command when ready to place the duplexes in each crystal. Input
+paths resolve relative to the original manifest or may be absolute. Specify
+`--coot PATH` to use a particular headless Coot installation. Each row may
+also declare `target_copies` (default one complete target) and
+`accepted_issues` (exact drawing issue codes reviewed for that row). Confirm
+the original test value and the physical end chemistry for each preparation.
+As in single-crystal PreMR, target copies set the ASU composition. This
+initial search submits one body per drawn duplex.
+The current ideal-duplex builder accepts canonical DNA with 5′-OH ends.
+Use separate IDs when comparing possible oligo orders for one mount.
+
+PreMR records the supplied input hashes for all experiments before starting
+Coot. `prepared/batch.json` records each named experiment, its source hashes, and
+either its verified relative packet path, body and reflection counts or the
+stage and reason requiring review. One problematic row can leave other
+crystals ready for Phaser. A mixed result exits with status 2. The individual
+layout, parts and search folders retain their ordinary formats. The batch
+requires a fresh output directory and preserves prior or interrupted attempts.
+An interrupted batch shows the last completed rows and any pending work.
+Run `premr verify PACKET --observed-mtz ORIGINAL.mtz` to replay the original
+flag selection. The working packet itself verifies after relocation. Each
+numbered search retains its native log, returned models and map coefficients.
+Use `nasolve premr run prepared/datasets/crystal-A/search --timeout 600` for
+one standalone experiment.
+
+### Prepare one repeat from a saved search
+
+**How much DNA belongs in the asymmetric unit?** A threefold design
+describes the strands and pairs. For a one-arm search the crystal must
+also support a finite threefold rotation, and independent evidence must
+support one third of the molecule per ASU. A screw axis alone can carry
+a strand into the next cell. In P1 or P3₁ a design can repeat even though
+the crystal cannot produce the other two arms this way.
+
+Start with a prepared batch or reopen a campaign with zero new searches.
+Use the packet and centre it prints. In this example `CASE` is the dataset
+ID and `G` names the centre strand. A preparation-only batch uses
+`prepared/datasets/CASE/search` instead.
+
+```sh
+nasolve campaign premr CAMPAIGN --max-new-searches 0
+nasolve premr prepare-repeat CAMPAIGN/placements/cases/CASE/duplexes --centre G --out repeat-trial
+nasolve premr verify repeat-trial
+```
+
+The last two commands need only the saved three-arm packet. The first
+can show a different path after relocation. Supply a fresh output outside
+the parent. A centre that starts at drawing G4 still takes `--centre G`.
+The stored oligo order determines the cut. The arm label follows the
+physical parts even if Phaser numbers the single model `body_001`.
+
+* **Check the inputs.** The parent must contain one full target, all
+  three original Coot duplexes, the drawing or physical layout and
+  the recorded original Free R selection. The command checks every body,
+  regenerates the site mapping and chooses an arm away from the centre
+  ends when possible. The new folder holds `origin/repeat.json`, the
+  chosen model, the full target and the same working MTZ. Inspect the
+  ASU size and the full target size separately.
+* **Check the observations.** The command inherits the original selection
+  record. It never needs to copy the full measured file. Add
+  `--observed-mtz ORIGINAL.mtz` to `prepare-repeat` to recheck that file,
+  its flags and the literal signed working indices. Ordinary `verify`
+  with the same option checks the original selection using symmetry
+  equivalence. A packet made with `--work-mtz` alone has no such record.
+* **Choose a search.** `UNPLACED` means preparation ended before Phaser.
+  `nasolve campaign premr CAMPAIGN --dataset CASE --review-ranks` resumes
+  the full target with its declared alternatives. If the ASU supports
+  one arm, run `nasolve premr run repeat-trial --timeout 600` separately
+  and [inspect its own written rank](#follow-the-strands-across-three-crystal-images).
+  Check existing numbered results first. Preparation inherits the parent's
+  search order and output retention unless you set `--keep-placements N`.
+  It leaves the campaign and prior runs unchanged.
+
+**3T18 control.** The published order gave 186 nucleotides in seven
+strands. The known P6₃ crystal had 62 per ASU. One arm covered 62
+sequence positions shared across three images. The three occurrences
+G1, G19 and G37 represent one physical centre start and two internal
+sites. Simply tripling the model would add an extra phosphate group.
+A fresh Coot 1.3.3 build reproduced all three duplexes. Both preparations
+used 1,909 working amplitudes and excluded the same 99 measured Free
+reflections. The flagged amplitudes came from an archived French–Wilson
+conversion using working-data priors. Another 727 original rows outside
+the measured work and test sets stayed out, including 44 flag-zero rows.
+This known case tests preparation only. It leaves the choice of centre
+cut and the location of the molecule unresolved.
+
+For a different arm, a paired core, a bend, or a declared work-only input,
+use the [explicit parts route](#choose-a-repeat-from-the-drawing).
+
+### Run and resume a drawing campaign
+
+Run `nasolve guide --route campaign` to see the choices without starting
+a job. Once an existing campaign has written ranks, its terminal output
+includes the command to review them with `--max-new-searches 0`. Use
+the workflow or execution directory it prints. A fresh manifest can
+still build Coot parts with this search limit.
+
+The batch and campaign show `THREEFOLD_DESIGN` when the ordered sequence
+and pairs support one representative arm. This is a separate hypothesis.
+A compatible setting gives a [separate preparation command](#prepare-one-repeat-from-a-saved-search).
+It works even if you moved just the placements folder. Check the ASU
+contents independently before using it. `NO_THREEFOLD_DESIGN` describes the drawing. An older batch without
+that measurement stays unassessed. None of these messages chooses a search.
+
+`INSPECT_COMPLETE_RANK` means the whole model is present. Read the separate
+rank review and inspect any `REVIEW_CRYSTAL_CONTACTS` before handoff.
+
+From the folder containing the manifest above, this command prepares the
+original observations and ordered duplex models, searches each ready crystal
+and authorizes one connected alternative if the duplex placement warrants it.
+
+```sh
+nasolve campaign premr collection.json --out drawing-run --build-whole-on-fallback --timeout 600
+```
+
+Coot constructs the individual duplexes first. On a qualifying placement,
+packing or crossover failure, the whole-model constructor uses that row's
+original duplexes, ordered centre and directed axes. It places the three rods
+using their crossover geometry. Phenix regularizes the connected molecule
+without diffraction in an isolation cell. The written model must pass the
+constructor's strand, sugar, phosphate and close-contact checks before Phaser
+can search with it. Each whole search uses the same working observations and
+composition as its duplex parent. This option supports one seven-strand
+physical target comprising three duplexes. Ambiguous cuts, unsupported
+geometry and additional target copies produce a review with its reason.
+
+The manifest entry writes the ordinary `batch-prepare` output under
+`drawing-run/prepared/`. Read `drawing-run/placements/progress.json` for
+each native rank and its next action. Run the following command to continue
+from the staged files, including after moving the workflow directory. Resume
+checks the queued parts against their original search before any new launch
+and checks the recorded owner of an interrupted geometry calculation.
+For a script, add `--json` to receive one JSON document on standard output.
+Progress messages from model construction go to standard error in this mode.
+
+```sh
+nasolve campaign premr drawing-run
+```
+
+The two-command preparation and search example above remains available for
+inspecting the work-only MTZ before the first search. Either entry accepts
+`--build-whole-on-fallback`. Omitting it keeps the ordinary duplex search.
+Give `--dataset ID` once per desired row to limit the set. Use
+`--max-new-searches N` to cap new Phaser runs on this call, including the
+alternative. With zero, a new raw manifest still runs Coot to prepare its
+declared rows. The connected geometry and any new Phaser run wait. The default
+native time allowance is 600 seconds per search. The optional isolated
+geometry step has a separate limit of the lesser of 300 seconds and the
+initially declared search timeout. A stopped technical geometry failure can
+be retried explicitly with `--retry ID whole --timeout SECONDS`, up to 300
+seconds for the new geometry attempt. If Coot preparation is interrupted before
+it records a final status, the command reports the last saved rows and
+requests an owner check before starting a fresh preparation directory.
+
+To supply a prebuilt alternative yourself, build a whole search body from the
+**same prepared parts** and declare it before the first search. For instance,
+the manifest's `crystal-B` uses physical centre strand G starting at drawn
+position 3.
+
+```sh
+nasolve premr whole --parts prepared/datasets/crystal-B/parts --centre G --strand-start G=3 --regularize --out whole-B
+nasolve campaign premr prepared --out placements-with-whole --whole-sibling crystal-B whole-B --timeout 600
+nasolve campaign premr placements-with-whole
+```
+
+The second command starts a fresh experiment. The third reconciles its
+numbered attempts and resumes unfinished work. An existing verified
+placement stays in its original numbered search. A timeout or native failure
+requires an explicit fresh attempt, for example
+`nasolve campaign premr placements-with-whole --retry crystal-B duplexes --timeout 900`.
+A process whose shutdown cannot be verified holds further launches.
+
+An imported numbered run must also match the native hand policy. A standalone `premr run --fixed-space-group` experiment remains available for its own verified handoff. The ordinary drawing campaign searches the native default hands.
+
+The whole-body alternative inherits the **identical signed working
+amplitudes, uncertainty values, original integer flag assignments and target
+order**. The runner tries it at most once in ordinary continuation, when
+Phaser reports no placement, a documented last packing table accepts zero
+solutions, or every fully verified written rank has an out-of-range directed
+crossover. The default O3′–P screen is 1.20–2.10 Å in the written crystal
+image. A failed seam can require a different crystal image, a register change
+or a junction rebuild. Inspection decides which applies. A rank with missing
+arms or unresolved coordinates goes to coverage review. A constructor hold
+keeps the model and its geometry decision out of Phaser.
+
+Use `--review-ranks` on the search or its saved directory to check the written
+model against the strand order and drawing. For example, `nasolve campaign
+premr placements-with-whole --max-new-searches 0 --review-ranks` reads the
+existing models. The same option works on a raw collection manifest or its
+resumed workflow directory. A preparation interrupted before placement
+produces an empty list of rank reviews.
+
+For each unchanged seven-strand assignment the campaign adds a
+[three-way strand comparison](fixed-track-register.md#compare-all-three-assignments).
+The original `rank-reviews/v2` action and files remain intact. A successful
+check writes a separate `rank-reviews/cyclic-v1/.../comparison.json` below
+the placement directory. In `rank_reviews[].cyclic_review`, `COMPARED` means
+all three readings are accounted for, including any missing sites or
+holds. `UNASSESSED` explains why a comparison was unavailable. Neither
+state changes a placement or starts a refinement.
+
+The printed command uses the current input paths and saves a new HTML
+page in your working directory. Run it outside the campaign. If the
+campaign moves, repeat the rank review to print updated paths.
+For scripts, `html_argv` in the JSON keeps relative inputs and writes
+to standard output. Run those arguments from `placements/` within a
+drawing workflow, or the checked plan directory for a direct campaign.
+To save a page outside the campaign, append `--out /absolute/path/to/NEW.html`
+using an existing private directory. The viewer rebuilds from the bound
+input files. To carry a specific choice forward, use the
+[checked seed command](fixed-track-register.md#use-a-reviewed-comparison)
+with that rank's model, ledger, target and complete companion JSON.
+Reopen the choice with `--inspect` and the same comparison to check both
+carbon attachments and the actual terminal mates on the written atoms.
+Keep the original action even if the seed writes successfully.
+
+Fragmented paths lead to strand review. For an unchanged connected register,
+the review visits every occupied nucleotide heavy atom on the **written
+rank**, using its actual author chain, residue number, insertion code and
+atom name. The constructed register supplies the ordered physical strands
+and rods. The `topology-fit` installation extra supplies the spatial
+neighbour search. The review reports interresidue contacts below 2.2 Å within the
+ASU, excluding direct and two-bond covalent neighbours, and directed contacts
+below 2.2 Å to nonidentity crystal images. Reciprocal image contacts appear
+in both directions with their operators. Missing crystal information or an
+unmapped atom inventory requires review. The receipt lists omitted
+hydrogens and non-nucleotide residues, and a model containing non-nucleotide
+residues requires a separate check of those contacts.
+
+In the same report, the review compares every named hydrogen-bond distance
+at both bases of each supported two-base sticky end under one proper crystal
+image. The 40 Å search radius and four reference standard deviations define
+an inspection screen. Multiple assignments can pass it. Missing partners
+lead to crystal-contact review. A short-contact or coverage flag keeps the
+rank in review even when the sticky distances pass. Each rank keeps both
+measurements in `rank-reviews/v2/` inside the placement directory
+(`RUN/placements` for a raw-manifest workflow). Earlier v1 receipts keep
+their original paths. A crystallographer can inspect the
+measured alternatives before choosing a model for PostMR.
+
+To reuse a native search on initial intake, supply
+`--existing-run ID duplexes PREVIOUS_PACKET NUMBER` (or role `whole`).
+The reader compares the ordered strands, search-model bytes and order,
+original measurement and flag provenance, signed work rows, target copies
+and effective Phaser parameters. A matching, replayable numbered search is
+copied with its real log and written ranks. Different settings, models,
+observations or an unavailable numbered receipt leave that experiment in
+review. Other admitted experiments can proceed.
+
+Read `datasets[ID][ROLE].status` and `next` even when the campaign command
+completes normally. A historical packet supplied with `--work-mtz` can
+have identical signed working rows but no record of the original Free R
+selection. That comparison returns `PRIOR_REVIEW` and leaves the historical
+run untouched. Inspect it separately with `premr verify PREVIOUS_PACKET
+--run NUMBER` and `premr pose`. Only a verified original selection can
+establish which measured rows were withheld.
+
+The execution directory contains `plan.json` (the frozen parent and optional
+sibling inputs), `progress.json` (all attempts, native evidence, per-rank
+geometry and next steps) and portable `cases/ID` directories. Use the
+per-rank `premr pose` command from the execution directory to inspect the
+physical strands. For a chemically complete rank, `premr handoff` takes an
+explicit rank and the original receiving NASolve dataset configured with the
+same search model and measured flags. The campaign assigns no rank. Each
+native score remains tied to its crystal, space-group/search policy and
+actual written coordinates. The ordinary `campaign plan` and `campaign run`
+interfaces remain available for existing dataset trees.
+Under the original-manifest entry these paths are relative to
+`drawing-run/placements/`. Each triggered connected-model construction keeps
+its own `cases/ID/whole-builds/attempt_NNN/whole.json` and native evidence.
+When `--existing-run ID whole PACKET NUMBER` is supplied for an on-demand
+model, the earlier search stays separate until its physical model, native
+search parameters and original working observations match the new writer.
+
+Use `--review-ranks` to see the end contacts for written whole ranks.
+A handoff command identifies an available path. Check the crystal setting,
+short contacts and unresolved ends before using it. A positive review
+requires more than having a coordinate for every tip.
+
+### Consider a reviewed model from another crystal
+
+After the first drawing search pass, `nasolve campaign premr` checks the local private donor library by default. It lists failed or held crystals first. For each possible starting shape, the advisory gives the source crystal, model checksum, measured nucleotide count in its asymmetric unit, the receiving crystal's cell and original working/free partition, and the sequence or junction checks required before a new search. The recipient's observations always come from its own verified packet. Any later rethreading and Phaser search take a separate, explicit action.
+
+The default writable registry lives under the execution directory at `private-library/`. Set `--donor-library DIR` or `NASOLVE_PRIVATE_DONOR_LIBRARY` to share one across local campaigns. A curated Birch collection supplied as that directory is read-only; contributions then go in the campaign-local registry. Use `--birch-library DIR` or `NASOLVE_BIRCH_LIBRARY` for an additional read-only collection. Its catalogued, hand-built coordinates need the named source anchor from the card, for example `--donor-anchor Manuscripts /path/to/local/manuscripts`. A specific published reference can also be nominated with `--birch-donor COLLECTION NAME`. A shared registry stores reviewed coordinates and source facts. Diffraction arrays and Free flags stay with the original experiments.
+
+To disable both contribution and discovery, start or resume the drawing campaign with `--no-private-donors`, or put `"private_donors": false` at the top of its input manifest. The option persists across interruptions and plain resumes. `--private-donors` explicitly reenables it. Switching off applies to subsequent actions. Earlier numbered results and donor receipts keep their original evidence. After moving a shared registry or correcting its location, pass `--donor-library NEWDIR` again.
+
+The personal switch `nasolve configure private-donors off` takes precedence
+over a campaign's choice. `nasolve configure private-donors status` displays
+it. Setting it to `on` allows lookup and contribution again in campaigns
+whose own switch is enabled. A pause also writes a
+`.private-donors-off` marker beside the active configuration. Keep them
+together when moving settings. Only an explicit `nasolve configure
+private-donors on` clears it. If you paused on an older build, issue
+`nasolve configure private-donors off` once after upgrading to create the
+marker. Checking status alone leaves the settings untouched. Older builds
+may ignore the marker. Use the updated installation for private work. An enclosing
+workflow pause also applies when resuming `placements/` directly. Re-enable
+from the outer workflow.
+
+When a manual donor lacks an observation digest, a matching point group
+and cell (each parameter differs by less than 0.02 Å or degrees) suggest
+a possible self-match even after a screw-axis reassignment. This can also
+exclude an independent isomorph. Reconcile the source before transfer.
+A Birch motif key describes a design. It need not name a curated search
+template.
+
+**Check a shared library without running another search.** Start from a
+completed drawing campaign called `recipient` and a private donor folder
+called `shared` that already contains a reviewed entry. The first command
+saves the folder for this campaign. The second reuses it. The last two
+pause both lookup and contribution, then test a plain resume.
+
+```sh
+nasolve campaign premr recipient --max-new-searches 0 --json --donor-library shared
+nasolve campaign premr recipient --max-new-searches 0 --json
+nasolve campaign premr recipient --max-new-searches 0 --json --no-private-donors
+nasolve campaign premr recipient --max-new-searches 0 --json
+```
+
+With the personal preference enabled, the last two calls must show
+`"private_donors": {"enabled": false}` and omit suggestions. They leave
+the earlier results in place. To resume participation, add
+`--private-donors` to the last command. A subsequent plain resume should
+again give the same advice if the inputs and library are unchanged.
+In a replay with two copies of a completed campaign, a 3T17 entry in
+the shared folder prompted a sequence and junction review for both
+899 crystals. Both stayed on hold. Neither underwent another search.
+
+A campaign source becomes eligible after a scientist inspects its independently refined final coordinates. Put those coordinates and `review.json` in `placements/cases/CASE/reviewed-donor/` or pass `--reviewed-donor CASE MODEL REVIEW_JSON`. The report requires the following fields. Supply the `coordinates` entry as a path within that case folder for automatic discovery.
+
+```json
+{
+  "schema": "nasolve.private-mr-donor-review/1",
+  "disposition": "REVIEWED_SOLUTION_FOR_LOCAL_MR",
+  "case": "source-crystal",
+  "coordinates": "inspected.cif",
+  "model_sha256": "<inspected-model SHA-256>",
+  "observations_sha256": "<source work_selection.source_sha256>",
+  "target_sha256": "<source ordered-strands SHA-256>",
+  "asu_nucleotides": 126,
+  "reviewer": "<reviewer>",
+  "basis": "<inspected map, register, chemistry and refinement evidence>",
+  "lineage_complete": true,
+  "ancestors": []
+}
+```
+
+List each ancestral model and crystal in `ancestors` with its `model_sha256` and `observations_sha256`. An empty list declares an independent source. A refined whole-molecule checkpoint must match its own cell, space group, measured nucleotide count and ordered DNA. The comparison allows a cyclic change of cut only in an identifiable central strand. It uses directed strand paths, end polarity and the ordered arm cycle to nominate related targets that need rethreading. A published donor with a fractional-molecule asymmetric unit still requires the operator to declare the recipient's measured contents. A changed nick, phosphate convention, junction or end register needs inspection in the rebuilt recipient.
+
+The advisory excludes own-crystal and descendant models, circular lineages, raw ranked placements, and previously attempted donor coordinates. To record an earlier trial outside this execution, use `--previous-donor CASE MODEL TRIAL_RECEIPT`. Only a distinct recipient experiment can test a suggested shape. A conventional AutoMR `SOLVED` checkpoint still needs a source-bound review and explicit handoff to the drawing campaign. Suggestions and exclusions are saved in `donor-advice/`; existing executions can resume without migration.
+
 ### Look up a local triangle template
+
+**Compare arms** on a Birch card opens the side-by-side chart. Match
+the molecular repeat and crystal setting, then compare each strand's
+length, overhang and three paired tracts. A 31 nt strand in 3T17 has a
+6/17/6 partition. The equally long 3T18 strand has 5/18/6. For P1
+compare each arm separately. The angle uses least-squares tangents
+through the first and last 3, 5 or 7 base-pair midpoints on a registered
+duplex. Check all three windows before borrowing a shape. An end angle
+alone cannot tell you the direction or location of a bend.
+
+In the local v4 collection, use `current/arms.html` for the chart or
+`current/arms.json` for `nasolve.birch.arm-comparisons/1`. Each card
+also has an adjacent `arm-comparison.json`. Look up the library-relative
+`arm_comparison` path and SHA-256 in the template index or motif parent.
+Run `python3 check_collection.py` from the collection before reuse.
+Unknown counts stay null. Design partitions, observed strands and controls
+are separate records. Older collections still support their existing
+lookups. The chart adds no automatic donor selection or search eligibility.
 
 Open **Birch Design Library** from the laboratory Desktop, ScienceCheckouts, or its first selection in Exemplary Images. The shared entrance is `Models/NASolve-MR-Library/index.html`. Choose a study or enter a motif or PDB name. The collection has 39 motif cards, 149 design and collection records, and 100 deposited coordinate files. Each parent offers symmetric and asymmetric forms. A form without a verified counterpart says so.
 
@@ -37,6 +486,86 @@ All 18 drawings built three Coot 1.3.3 duplexes and reproduced the complete phys
 **Validation, 9 December.** The installed drawing lookup and the standalone collection reader agreed after moving the files and withholding both target cards and their coordinate files. The unfiltered Birch suite passed 13,817 tests and 321 subtests, with two opt-in native modules skipped. The local collection check verified 951 files. All 101 distinct measured views, including the historical 899 model, opened offline and reproduced picked distances. All 6,812 public sugar positions matched the original mmCIF Cartesian coordinates. The ordinary lookup applies to the 18 registered drawings. Local evidence is under the everyday checkout at `branch-artifacts/birch/2026-12-09-tertiary-library/evidence` and `branch-artifacts/birch/2026-12-09-extended-library`.
 
 The 18 registered base drawings cover 2T3, 2T5, 2T6, 2T7, 2T8, 2T13, 3T7, 3T12 through 3T18, 4T7, 4T17, 4T24 and 4T28. A prospective search can use the target drawing while its solved coordinates stay closed. Eligibility of a whole donor for cutting requires the source strand/image correspondence and the target’s physical junction and nick assignments. [Transfer controls](campaign-model-roadmap.md#select-measured-mr-templates-from-a-drawing) · [Variant curation and donor criteria](campaign-model-roadmap.md#curate-variants-under-each-parent-design)
+
+### Compare a donor and recipient
+
+Before borrowing a bend, check where each helical strand crosses a junction
+and which base faces the centre strand's 5′ end. Use two named records in
+a local Birch collection. For registered crystal sites use a NASolve
+installation with the `topology` extra for Gemmi. The donor comes first.
+Omit `--html` and `--out` for a text summary. The HTML file works offline.
+To save HTML or JSON, choose a new filename in an existing folder.
+Omit `--out` to keep using standard output.
+
+```sh
+nasolve premr templates TEMPLATE_COLLECTION --compare-arms 3T17 3T18 --html --out donor-arms.html
+nasolve premr templates TEMPLATE_COLLECTION --compare-arms 3T17 3T18 --json
+nasolve premr templates TEMPLATE_COLLECTION --compare-arms mega-a2t7 9ZYW
+nasolve premr templates TEMPLATE_COLLECTION --compare-arms 9NKA 8D93 --stitch-max 6.5 --html --out starting-gaps.html
+```
+
+This is an explicit retrospective read of both designs. For a withheld
+target, continue to use `--like` and `--exclude`. Adding `--check-cards`
+checks the returned cards and their linked arm charts where present.
+The v4 text shortlist shows arm size, unpaired nucleotides, crystal setting,
+any observed tract mismatch and available angles from the index alone.
+Neither comparison nor inspection changes the order of eligible templates.
+
+For each structure, the comparison still lists measured O3′–P distances
+above 2.2 Å. It applies the [starting gap screen](#which-gaps-are-worth-trying)
+only to those entries. For example, all five listed steps in 8D93
+(2.931–3.117 Å) fall in the routine starting range. The partial 9NKA
+drawing does not support a complete arm mapping. Unknown measurements,
+sample end chemistry and the stricter intake for an intact donor remain
+separate. In JSON, `stitch.source` and `stitch.recipient` follow each
+side's `measurement.long_links` in order, or are null without that list.
+
+| What to look at | How to read the comparison |
+| --- | --- |
+| Arm lengths and junctions | Read the axis strand 5′ to 3′. The three paired tracts follow the return strands in that order. A nick within the central tract splits its oligo runs but leaves one tract. The overhang is additional. Deltas are recipient minus donor. |
+| Centre opening | The yellow diamond above the bar marks the base opposite the designed start. Check the other end as well. The crystal site may be shared between copies. Its phosphate inventory and the mounted sample's end chemistry require separate checks. |
+| Three possible arm assignments | Cycle the intact arms in their drawn direction. A full comparison requires a one-to-one assignment of all seven strand paths. A count-only comparison leaves the strand mapping and cut unknown. No assignment is selected. |
+| Measured bend | Expand the evidence for the paired slots used at each end of the observed duplex. Angles use the 3-, 5- and 7-pair windows in the card. They do not locate the bend or determine its direction. |
+| Crystal copies | Compare the design size, sugars in the asymmetric unit and actual space group separately. For a registered assembly, inspect the original sites, image operators and long or missing O3′–P links in JSON before considering transfer. |
+
+For example, 3T17 and 3T18 both have 31 nt per long strand. The paired
+tracts change from 6/17/6 to 5/18/6. The 3T17 measurement also has six
+O3′–P spans above 2.2 Å inside the arms. All six strand crossings at the
+three junctions are short. For registered Birch assemblies the comparison
+also reads the linked mmCIF. The JSON field `start_images` lists the mapped
+author sites and deposited atom occupancies for all designed starts. The
+3T17 drawing specifies a hydroxyl, while 8SJR B99 contains P, OP1 and OP2.
+This same site also occurs inside the strand in other crystal images.
+
+Check how strongly the measurement depends on the chosen segment.
+With three paired positions at each end, 3T16 measures 73.3° and 3T18
+measures 59.2°. With seven, the order reverses to 34.7° and 41.3°.
+Keep the window alongside the angle when choosing a region to test.
+
+The 2T7 card resolves to 8D93 even if looked up
+by its 3GBI alias. In P1, the catalogue comparison of 7U3O and 9ZYW gives
+21/21/21 versus 20/21/22 nt. Use the exact record key when an accession
+names multiple designs. A control outside the template index stays outside
+the donor list. Missing lengths remain unknown and a reported zero stays zero.
+
+**In a completed drawing campaign**, use the existing private donor switch.
+To enrich an earlier local contribution, submit its checked card once from
+the current collection. This writes to the private registry. The following
+example allows zero new searches.
+
+```sh
+nasolve campaign premr CAMPAIGN --max-new-searches 0 --birch-donor TEMPLATE_COLLECTION 3T17 --json
+```
+
+When candidates exist, open `private_donors.arm_report.relative_path`
+under `CAMPAIGN/placements`. Each candidate's `arm_comparison` records
+the supporting counts and source references. Keep these pages local.
+If a contribution fails verification, check the saved library setting
+and explicitly rebind the intended `--donor-library` on the next attempt.
+Ordinary dataset campaigns retain their own checkpoint shortlist.
+An operator still chooses any span to resequence and tests the resulting
+body against the recipient's working data and crystal contacts.
+[Privacy settings and resume](drawing-to-coot.md#revisit-a-held-crystal-when-a-neighbour-becomes-available)
 
 ### Choose the search model and the chemistry stage
 
@@ -84,6 +613,11 @@ nasolve premr prepare --parts PARTS --asu-repeat design-repeat.json --observed-m
 The first command rotates the three axis strands, the three crossover strands and the centre by a third of its length. It verifies the sequence, antiparallel pair assignments, duplex side and position of every physical site. It prefers a representative without a centre terminus when the declared numbering permits one. Use `--body body_002` on this first command to choose a specific eligible arm. The equivalence applies to the canonical base and pairing design. The physical centre has a single nick and modified sites require their own chemistry.
 
 The second command declares that one repeat supplies the scattering in this experiment's asymmetric unit. The reflection setting must permit a threefold rotation that returns the molecule to the same place after three applications. A screw that advances along the lattice does not meet this condition. If the asymmetric unit contains the whole design, choose the arm with `prepare --parts PARTS --body BODY_ID`. Phaser then searches for that same partial model with the scattering from all the physical strands. The crystal setting alone never chooses an arm. Complete-molecule searches retain their existing defaults. A successful repeat placement still needs chemical and crystal-image review before assembly.
+
+Before starting Phaser, check the sizes printed by `premr prepare`
+and `premr verify`. For the 3T18 repeat, NASolve reports 62 nucleotides
+in one repeat and 186 across the design. Confirm that the smaller count
+fits the crystal contents. Both commands describe the same assumption.
 
 ### Use a duplex or a protected crossover slice in ordinary AutoMR
 
@@ -145,8 +679,18 @@ The five residues were omitted simultaneously before calculating work-only diffe
 
 ### Follow the strands across three crystal images
 
+Use `nasolve guide --route repeat` to see the inspection path. From a
+[prepared representative](#choose-a-repeat-from-the-drawing), run the
+search once. If it has already finished, begin at `verify`. Substitute
+the actual run number and a written rank. Printed score summaries have
+no coordinate file to inspect. For a repeat, verification distinguishes
+the **assumed asymmetric unit** from the full drawing. For example, a
+62-nucleotide repeat can represent a 186-nucleotide design. Verify the
+crystal contents independently before using this assumption.
+
 ```sh
 nasolve premr run repeat-trial
+nasolve premr verify repeat-trial --run 1
 nasolve premr pose repeat-trial --run 1 --rank 1 --repeat-orbits --out crossings-rank-1.json
 ```
 
@@ -164,13 +708,355 @@ Use the run, rank and full generator printed by `pose --repeat-orbits`. Differen
 nasolve premr expand-repeat repeat-trial --run 1 --rank 1 --generator='-y,x-y,z' --out inspected-triangle
 ```
 
+Each `pose --repeat-orbits` command prints the full operator choices,
+including tied translations. Copy one of its `expand-repeat` commands.
+In the 3T18 control the two rank-one arms had different shortest-gap
+operators. Dropping a translation or reusing the operation number can
+measure the wrong partners.
+
+The expansion prints a [review of the unedited molecule](#review-a-placed-repeat-after-editing)
+and a separate [strand assessment](register-doctor.md#read-the-first-decision)
+for a seven-strand target. For a literal layout, the strand command uses
+its own axes and centre. For NAPrep, it carries the original pair drawing,
+accepted issue codes and physical starts. Inspect those choices before
+running it. Keep the packet and `assembly.json` beside the assessment for
+the image and rank. The strand check reads no diffraction data.
+
+For example, a one-arm placement of 3T18 showed 62 of 186 sites and
+`CHECK_ASU_COVERAGE`. The expanded molecule had 186 sites and 173 of
+179 directed joins in range. `REVIEW_BACKBONE_PATHS` here meant both
+crossings at each of three junctions needed work. The physical centre
+opening stays outside the join count. A completed review prints the
+command to check the same files and trial options. None of these
+commands adopts an assembly or starts refinement.
+
 Open `inspected-triangle/molecule.cif` in ChimeraX. It contains one complete canonical molecule in the Cartesian axes of the placement. Each strand follows its 5′→3′ design sequence. Applying a single crystal operation twice creates the second and third arms, including the specified lattice translations. The sequence map assigns each resulting atom to its physical chain and residue. At a declared 5′ hydroxyl, the exporter drops a copied internal P/OP1/OP2 group and records the removal. If an internal residue needs phosphate atoms missing from the source, choose another representative or build that chemistry separately.
 
 `assembly.json` records every adjacent O3′–P distance measured from the exported coordinates, the inter-arm crossings, the declared centre ends and the three images. Coordinates keep the occupancies and displacement parameters of the source arm. For a core-only search, the report names the scored core and the projected parent. The crystallographic cell and setting describe the representative and are recorded in the JSON. The whole-molecule mmCIF is for structural inspection. It has no assigned crystal lattice. Use the original packet to assess diffraction.
 
 The model reference is relative to the output directory. Source references are relative to the supplied search packet, with checksums for replay after relocation. A second export requires a new directory. The operation preserves short contacts and large gaps at their measured distances. Covalent repair, lattice completion, modified-residue construction and diffraction refinement each require their own evidence.
 
-#### Read a numbered placement against the drawing
+### Compare two repeat searches
+
+Start with two numbered searches of the same complete arm. One used
+the original drawing body. The other used a [measured bend](#borrow-a-bend-from-a-measured-segment)
+or a [prescribed bend](#bend-one-physical-drawing-arm) on that body.
+Both used `prepare --asu-repeat`. The bent repeat must retain all original
+within-arm O3′–P distances inside the broad 1.25–2.10 Å interval after
+the move. In this example each folder contains a completed run 1.
+
+```sh
+nasolve premr compare-repeats STRAIGHT CURVED --straight-run 1 --bent-run 1 --out ARM_REVIEW
+nasolve premr compare-repeats STRAIGHT CURVED --straight-run 1 --bent-run 1 --check ARM_REVIEW
+```
+
+Open `ARM_REVIEW/index.html` offline. Drag either triangle to rotate
+both. Choose a junction, then select one of its distances to isolate a
+single backbone path. Use **Focus** to inspect the two end atoms. The
+centre opening is measured separately, including when it falls at a
+junction. The image menu keeps all finite threefold operations and any
+tied translations. The table shows the shortest achievable maximum
+crossing in each rank. The page prints an `expand-repeat` command for
+each displayed assignment. Summary-only and unprinted solutions have
+no coordinates to inspect.
+
+The comparison requires the same physical repeat, original arm, strand
+order, submitted work file, composition, recorded Phenix and Phaser
+versions, effective parameters and time limit. Every written map must
+carry the same measured F and σ(F) values under reciprocal symmetry and
+Friedel equivalence with no extra rows. The record separately reports
+literal signed-index equality and usable map coefficient counts. For
+packets prepared from an original flagged table, add
+`--observed-mtz ORIGINAL.mtz` on **both** commands to recheck the
+selection. Operator-supplied `--work-mtz` inputs still need separate
+evidence for test-row exclusion. The command reads saved placements
+without launching Phaser or refinement. Rechecking compares both output
+files byte for byte with the installed generator's reconstruction.
+
+**Read the contact counts separately.** In the expanded finite molecule,
+each pair of heavy atoms on different residues below 2.2 Å counts once,
+after excluding 1–2 and 1–3 neighbours. The interarm total splits into
+pairs touching at least one unpaired overhang and pairs wholly in the
+paired interior. The ASU periodic count identifies reciprocal hits once.
+It includes neighbouring images in the chosen triangle. The external
+count measures directed hits from the complete physical molecule to
+images outside that triangle, retaining all phosphates of the surrounding
+search repeat. These counts overlap. A low count alone cannot establish
+base pairing or the correct centre end.
+
+**Could moving the phosphate suffice?** Select a junction and vary the
+allowance for each flanking carbon. The packaged [DNA reference intervals](https://doi.org/10.5281/zenodo.17286401)
+give an upper O3′–O5′ span of about 2.673 Å from the two upper P–O
+lengths and the upper O3′–P–O5′ angle. Add both upper C–O lengths to
+obtain about 5.647 Å from C3′ to C5′. Half the excess separation, or
+zero when shorter, bounds the motion of at least one of those carbons
+from below. Even a fresh phosphate cannot remove that requirement.
+The page rounds positive bounds down, compares the full precision value
+and skips the real centre opening. The 2 Å example changes no placement,
+restraint, rank or acceptance decision. A zero bound leaves the actual
+angles, packing and fit to density unresolved.
+
+**3T18 working-data comparison.** Phenix 2.2.1-6174 and Phaser 2.9.0
+searched one 62-nt arm in P6₃ with the same 1,909 work-only French–Wilson
+amplitudes. An independent check confirmed that all 143 original flag-zero
+indices were absent, including 99 with measurements.
+We reused the straight run and launched one new run for the accepted
+3T16 bend. Both produced four written ranks. Rank 1 gave the following
+results in its closest assignment.
+
+| Measurement | Original | 3T16 bend |
+| --- | ---: | ---: |
+| TFZ equivalent / LLG | 8.4 / 89 | 8.7 / 108 |
+| Longest required O3′–P crossing | 28.05 Å | 15.01 Å |
+| Backbone links inside the interval | 173/179 | 173/179 |
+| Short contacts between paired residues on different arms | 18 | 3 |
+| Short contacts between arms involving an overhang | 9 | 141 |
+
+Across all ranks the closest maximum was 10.68 Å for the original arm
+(rank 2) and 11.94 Å for the bend (rank 3). All six crossings at the three
+junctions remained open in every assignment. In the closest rank 1 bent
+assembly, the outward and centre paths require at least 5.75 and 4.61 Å,
+respectively, from one flanking carbon per path. Even the best case
+among all 16 assemblies needs more than 4 Å on at least one path. Retain both for
+[reconstruction review](drawing-to-coot.md#keep-a-tentative-placement-for-reconstruction).
+After fixing all 16 coordinate sets, we measured labelled C1′–C1′
+distances against the archived 8SJS reference without fitting. Within
+the paired arm the RMS distance error fell from 3.00 to 2.73 Å. It rose
+from 1.21 to 1.45 Å inside the seven-pair window. The flanks accounted
+for most of the overall gain. This was a retrospective development
+control. No reference enters the comparison command.
+
+**Which earlier control applies?** The [earlier explicit bend panel](#try-a-bend-before-searching)
+used a different 3T18 straight duplex and a 900 s limit, compared with
+360 s here. Its eight bends and straight control used the same 1,909
+amplitudes. The 30° two-window trial at azimuth 90° gave TFZ 9.6 and
+LLG 120. The 0° azimuth gave TFZ 11.1 and LLG 95. None of those bent
+placements advanced. The earlier [coupled flank repair](topostitch-periodic.md#w467w469--bridge-the-placed-triangle-and-recover-its-periodic-backbone)
+started at **straight rank 3 of that earlier panel**. It closed the
+backbone while the fixed-map signal weakened. Compare the separate
+[bounded local repairs](topostitch-periodic.md#w470w473--retain-the-placed-arm-with-a-smaller-local-bridge)
+and [fixed-junction controls](topostitch-periodic.md#w482w483--separate-interior-redistribution-from-terminal-turn)
+before proposing a new rebuild. The present two searches stop at
+inspection. Neither supplied a refinement in this comparison.
+
+### Review a placed repeat after editing
+
+Can an edit shorten a junction gap without damaging the duplexes?
+Keep the numbered packet and both files from [the physical expansion](#inspect-one-placed-repeat-as-a-physical-molecule).
+Leave `inspected-triangle/assembly.json` and `molecule.cif` untouched.
+For the starting molecule alone, omit `--trial`. To compare several
+edits, give each one a distinct name and repeat `--trial NAME FILE`.
+
+```sh
+nasolve premr review-repeat repeat-trial inspected-triangle --trial Edited EDITED.cif --out REVIEW
+nasolve premr review-repeat repeat-trial inspected-triangle --trial Edited EDITED.cif --check REVIEW
+```
+
+Open `REVIEW/index.html`. Pick either half of one junction and rotate
+the two models together. Select **Overlay** to see the other trace in
+grey. Select a sugar or a numbered square to inspect the outgoing step.
+The contact selector follows the same two named atoms through both
+models, including a pair that moves out of the short-contact list.
+
+* **Which molecule?** The reader regenerates the saved rank and all
+  three crystal images with their integer offsets. It verifies both
+  expansion files byte for byte. The optional `--design-label 3T18` is
+  a display name you supply. A measured bend donor comes from the
+  verified source record. A projected arm retains its core-only origin.
+* **Which changes?** Edit a separate copy of the exported mmCIF. Keep
+  one model, all atom identifiers, row order, occupancies, displacement
+  parameters and other fields. Only the three Cartesian columns can
+  change. Whitespace and the data block name may differ. A rewrite that
+  adds cell records or changes the register needs a different review.
+  The page compares positions as supplied, without fitting. Preserve
+  the edit history separately.
+* **Which links?** Count actual 5′→3′ steps. Each junction has two
+  directions. At a centre opening, measure O3′–O5′ without inventing a
+  P. The 1.25–2.10 Å O3′–P screen tests gross connectivity. Inspect
+  all six lengths and eight angles per step, including both flanking
+  C–O attachments, the named phosphate cage and the sugar checks.
+  The [DNA reference intervals](https://doi.org/10.1093/nar/gkaf1335)
+  are diagnostic. A real refinement still needs a check of the bonds
+  and restraints the native program actually used.
+* **Which contacts?** Count interresidue heavy atoms below 2.2 Å
+  excluding direct and two-bond neighbours. Separate contacts between
+  arms involving either overhang, those between paired regions and
+  those within an arm including its own overhangs. The latter can
+  include a short O3′–P between the wrong neighbours of a straight
+  template. A false neighbour can hide a real gap.
+* **Which cell?** The external count assumes the named whole molecule
+  at identity and, for P 6₃, at `x-y,x,z+1/2`, plus lattice translations.
+  It counts each external pair once in the full cell. The same physical
+  opening travels with each copy. This differs from the directed image
+  contacts in `compare-repeats`. Three fixed noncollinear atoms and
+  equivalent motions within 10⁻⁵ Å witness the frame. Other settings,
+  inconsistent motion or ambiguous image coverage leave the external
+  check unmeasured. The experimental ASU stays unchanged.
+
+To reopen elsewhere, keep the packet, original expansion, trial files
+and review. Repeat the labels, trial order and any original-flag check
+with the same viewer build. For an originally flagged packet,
+`--observed-mtz ORIGINAL.mtz` on expansion and both review commands
+rechecks that selection. For an operator-supplied work file, omit it
+and keep the independent work-selection evidence. Exit 0 means a
+completed measurement or identical replay of `review.json` and
+`index.html`. Read each model's `review` list. No model is ranked,
+refined or sent to AutoMR. Both files contain local coordinate data.
+
+**3T18 control.** The recipient was the ordered drawing. Only seven
+paired positions from 3T16 supplied the bend. At rank one, releasing
+the attached tips alone reduced internal short contacts from 150 to
+48. The longest required link stayed at 15.01 Å. Moving both flanks
+and tips reduced that gap to 6.38 Å. All six links across the three
+junctions remained open. Of the 173 other steps, those outside one
+or more DNA intervals rose from 18 to 158. Inspect B28→B29. O3′–P
+falls from 1.599 to 1.322 Å and still passes the broad screen. Four
+local measurements now fall outside their intervals. No diffraction
+test followed this geometry check.
+
+#### Which gaps are worth trying?
+
+Measure from the upstream O3′ to the next P on the **intended strand**
+in its assigned crystal image. Keep the genuine opening and false
+neighbours out of the count. A short distance to the wrong P can be
+a clash. Use the same packet, expansion and coordinate edit as above.
+
+| Starting O3′–P | Interpretation with the default 6.5 Å maximum |
+| --- | --- |
+| At most 4 Å | Routine distance. Check compressed bonds and other geometry separately. |
+| Over 4 through 6.5 Å | Yellow. Consider a longer reconstruction with the adjoining sugars free. |
+| Over 6.5 Å | Outside this starting window. Revisit the local placement or test another explicit limit. |
+
+Change **Max gap** on the page for a preview. To record a different
+maximum, supply a positive finite `--stitch-max` in Å. For example,
+lower the maximum to 6 Å and reopen the saved result.
+
+```sh
+nasolve premr review-repeat repeat-trial inspected-triangle --trial Edited EDITED.cif --stitch-max 6 --out STITCH
+nasolve premr review-repeat repeat-trial inspected-triangle --trial Edited EDITED.cif --stitch-max 6 --check STITCH
+```
+
+The maximum wins even below 4 Å. The comparison uses unrounded values.
+It measures an initial gap. The separate [repair radius](#could-a-local-repair-reach-with-the-bases-held)
+limits how far an atom may move. Neither option edits coordinates or
+changes Phenix settings. New reviews record `limits.stitch`, each
+step's `stitch_start` and each model's `stitch` counts. Use the same
+maximum on replay. Omit the new flag to recheck an older saved report.
+
+**Before AutoRefine**, reopen the actual written model with ordinary
+Phenix recognition (3 Å in this control). Confirm each intended bond,
+four angles, three torsions and the bonded-neighbour exclusions. Verify
+the partner and the full image. Reject an endpoint with an unresolved
+short contact inside the molecule or with a neighbour. Check both
+sugar attachments, handedness, phosphate enclosure and oxygen order,
+native deviations and motion from the original placement. The review
+reports `HOLD` for geometry or packing problems and `UNVERIFIED` when the
+static checks alone cannot establish native recognition. Neither state
+authorizes a handoff. Follow qualified candidates with working-data
+density, residuals and a comparison with the original Free set kept
+apart from model choice.
+
+**W574 · 3T18 geometry trial.** Across ten saved models only the three
+3T16-shaped flank edits brought every intended step inside 6.5 Å.
+At 6 Å each still had three central crossings outside. We tested the
+joint adjustment once in a separate two-molecule P1 cell. The input had
+346 routine and 12 long steps. Holding all 3,534 base atoms, Phenix
+2.2.1-6174 moved only sugar and backbone atoms for one geometry cycle
+with a 200-iteration ceiling. The 6.5 Å interpretation was confined to
+this private trial, after checking the exact graph and competing contacts.
+
+Reopened at 3 Å, the writer retained all 358 links (1.598–1.668 Å),
+1,432 angles and 1,074 torsions. No screened interresidue contact
+remained below 2.2 Å. **Rejected before AutoRefine.** All twelve
+crossings had opposite named oxygen order to the matching drawing
+control. Forty-two bonds and 108 angles exceeded four native widths,
+including 30 new bond and 90 new angle deviations. Six terminal O3′
+atoms exceeded the 20 Å limit from the original placement, reaching
+20.439 Å. Both copies were read as written. We did not average them
+back into the search ASU, measure diffraction or select a model.
+The installed viewer screens starts. The geometry trial is a separate
+development experiment.
+
+#### Could a local repair reach with the bases held?
+
+Use `--repair-radius` to check a proposed maximum movement in Å **from
+each supplied model**. Choose the allowance for the experiment. Without
+the option there is no movement assumption. For example, to test 2 Å
+on the placed molecule and an edited copy, run
+
+```sh
+nasolve premr review-repeat repeat-trial inspected-triangle --trial Edited EDITED.cif --repair-radius 2 --out REACH
+nasolve premr review-repeat repeat-trial inspected-triangle --trial Edited EDITED.cif --repair-radius 2 --check REACH
+```
+
+Pick a junction or any directed step. **Fixed C1′** keeps the two sugar
+attachment points in that model at their written positions. **P limited**
+applies the same radius to each atom. **P free** allows fresh placement
+of P and its two nonbridging oxygens. The sugar oxygens still have to
+reach. A bar gives a lower bound on the movement of at least one atom.
+The tick is the proposed radius. Preview another value without changing
+the saved result. An exclusion rules out that combination of assumptions.
+Unresolved leaves closure, stereochemistry, packing and density open.
+The radius is separate from any overall limit relative to an earlier
+placement. The report never adds the two budgets.
+
+**Why the sugar matters.** Even with P free, measure the donor C1′
+to the next O5′. Divide the donor C2′–C3′ bond two thirds of the way
+from C2′. Bound the three successive straight spans from C1′ to the
+division point, on to O3′ and then to O5′. Each spans two bonds or
+bond fractions. The cosine rule at the upper DNA interval angle and
+lengths bounds each span because the upper angles are obtuse. Their
+sum is at most 6.62443 Å. This uses eight intervals, including four
+donor sugar terms beyond the usual 14 linkage measurements. In the
+joint 3T18 edit the A8 C1′ to A9 O5′ distance was 8.67152 Å.
+O5′ alone therefore needs over 2.046 Å of movement. This also holds
+at the two symmetry-related outer links. Releasing C1′ or changing
+the interval assumptions is a different experiment.
+
+The same construction extends to the next C1′ via O5′–C5′–C4′ and
+C4′–O4′–C1′. Holding P to the radius adds the C1′–C2′–C3′ and
+C3′–O3′–P chords. The reader takes the strongest applicable lower
+bound, including the O3′–O5′ and C3′–C5′ spans and, for limited P,
+O3′–P. A 0.0001 Å guard applies to decisions. The conditional
+`limits.fixed_C1` and each step's `fixed_C1` preserve the reference
+intervals and results in `review.json`. Use the same radius on
+`--check`. Neither an exclusion nor an unresolved result changes the
+model's review flags or authorizes a repair.
+
+#### Which strain would a fixed model retain?
+
+The repeat viewer measures coordinates. A separate **fixed-coordinate
+control** asked which bonds Phenix would actually restrain and which
+of them a proposed movement selection could change. Use this distinction
+before freezing a promising scaffold.
+
+On the joint 3T18 edit, we kept both complete molecules in the P1 cell.
+Phenix 2.2.1-6174 recognized 346 of 358 intended links at its default
+3 Å cutoff. For this input alone, a second reading at 6.39 Å, just above
+the longest intended link, recovered the 12 missing links. The positions
+did not change. Both readings retained repulsion at the 12 wrong neighbours.
+Verify the actual atom pairs and exclusions before relying on a larger cutoff.
+
+* Holding every base and C1′ would lock all 186 pyrimidine C1′–N1
+  distances at 1.554–1.557 Å. These fit the broad DC and DT population
+  intervals but exceed six widths against the active 1.468 ± 0.014 Å
+  target. The original Coot arm already had these long bonds. Keeping
+  only the three complete central pairs fixed per molecule would still
+  lock six of them.
+* Replaying the declared targets on the original and adjusted coordinates
+  separates this inherited strain from 244 new bond and 504 new angle
+  deviations beyond four widths. All new deviations were on ordinary
+  backbone steps. Eighteen angle deviations cleared. The two molecules
+  repeat the same experiment.
+
+The private control reproduced the unnormalized native sums for 8,500
+bonds and 13,094 angles on the adjusted input. All used identity images.
+Terms across crystal images need independent validation. This check did
+not move atoms, apply a repair or evaluate density. See the
+[earlier held-bond result](topostitch-periodic.md#w535--recover-the-second-backbone-and-retain-the-refusal)
+and the [chemical qualification queue](topostitch-roadmap.md#s05).
+
+### Read a numbered placement against the drawing
 
 ```sh
 nasolve premr junctions --slice cut --parts parts --packet search --run 1 --rank 2 --out rank-2-joins
@@ -198,13 +1084,20 @@ Core packets and their pose reports use schema 3. The existing complete-target a
 
 ### Make a search packet
 
-Install Birch in a fresh Python environment for the experimental commands. The topology extra supplies Gemmi.
+In a fresh Python environment, start at the root of the NASolve
+checkout containing these commands. The repeat viewers use Gemmi
+and SciPy. Record the source revision and check both commands.
 
 ```sh
-python -m pip install 'NASolve[topology] @ git+https://github.com/vecchioni-lab/NASolve.git@birch'
+python -m pip install '.[topology-fit]'
+nasolve premr compare-repeats --help
+nasolve premr review-repeat --help
 ```
 
-NAPrep can run in its own Python environment. Its checked prediction folder contains `nasolve.txt`, the target sequences, the prepared PDB and the original prediction receipt. The drawing-register command ships in [NAPrep 0.3.0](https://github.com/kjw378/NAPrep/releases/tag/v0.3.0).
+NAPrep can run in its own environment. Its checked prediction folder
+contains `nasolve.txt`, the target sequences, the prepared PDB and the
+original prediction receipt. For a drawing, check `naprep pairs --help`
+for `--triangle`. [Two builds with version 0.3.0 differ](drawing-to-coot.md#check-the-triangle-exporter).
 
 ```sh
 nasolve premr prepare --naprep-handoff PREDICTION_FOLDER --work-mtz work.mtz --out predicted-trial
@@ -247,6 +1140,35 @@ In a nearly symmetric crystal a lower-ranked placement can put the physical nick
 
 Use `--phenix-root PATH` to select an installation or `--timeout SECONDS` to bound the run. The native job uses one CPU. An interrupted, failed or time-limited attempt keeps its directory. `premr verify PACKET --run N` rechecks the returned evidence and reproduces its recorded outcome even after moving the packet. A physical nick assignment needs strand identity, packing and matched refinement as well as a search score.
 
+#### Search only the declared space group
+
+If an independently reviewed setting is already declared in your work MTZ,
+ask Phaser to search it without testing alternative hands. Each invocation
+creates a new numbered run. Use the number reported by the first command.
+
+```sh
+nasolve premr run PACKET --fixed-space-group --timeout 300
+nasolve premr verify PACKET --run N --observed-mtz ORIGINAL.mtz
+nasolve premr pose PACKET --run N --rank R --out pose.json
+```
+
+The option takes the setting from the verified work MTZ. It cannot set a new
+space group on the observations or infer a hand from systematic absences.
+Omit it to use the installation's usual Phaser hand policy. For a packet
+prepared from an already selected work MTZ, omit `--observed-mtz` from
+verification unless the packet records original-flag selection.
+
+The fixed request (`nasolve.pre-mr-run/2`) records the group and writes
+the explicit Phaser parameters only inside that numbered run. The result
+(`nasolve.pre-mr-placements/4`) retains the effective native group lists.
+Verification requires each printed search table to name just the requested
+setting and checks the setting of every written rank. Absent or conflicting
+evidence from an otherwise successful job leaves it in `OUTPUT_REVIEW`.
+`premr handoff` repeats the same verification and retains the group evidence
+in its transfer receipt. Follow the [usual chemistry and observation checks
+for handoff](#refine-a-chosen-whole-model-rank) before carrying a model into
+refinement. Previously recorded runs still reopen with their original policy.
+
 #### Measure a written placement
 
 Choose a numbered run and a native rank. The following command writes a small measurement file beside the search packet. The PDB, map and original input bodies stay in the packet.
@@ -274,12 +1196,16 @@ Phaser 2.9 can wrap one solution’s score history onto another line, and can li
 Use this route when a numbered search has placed a complete canonical D-DNA model and the receiving NASolve dataset contains the same unplaced PDB, chain-labelled target sequences and original merged observations. A nonstandard `nasolve.txt` identifies the receiving model and sequences. Each strand must have its physical 5′ hydroxyl and a continuous O3′–P backbone in the written image.
 
 ```sh
+nasolve premr pose TRIAL --run 1 --rank 2 --out inspected-rank-2.json
+# After reviewing this written rank and confirming the receiving dataset
 nasolve premr handoff TRIAL --run 1 --rank 2 --dataset DATASET
+# Follow the printed run path after MR_SUCCESS
 nasolve postmr DATASET/AutoMR/run_NNN --restraint-scope all
+# Inspect the prepared checkpoint in Coot before choosing to refine
 nasolve autorefine DATASET/AutoMR/run_NNN --cycles 1
 ```
 
-Use the new run directory printed by the first command. To recover a placement from an earlier work-only packet, also supply `--free-label FreeR_flag --test-flag-value 0` using the experiment's actual column and test value. Give `--amplitudes FP SIGFP` if the original amplitudes have those labels. Birch requires the complete set of indexed work amplitudes and sigmas to match in the original crystal cell and setting. The saved search stays available, including every other rank.
+Keep the same packet, run and rank throughout inspection and handoff. Confirm `MR_SUCCESS` and use the new run directory printed by the handoff for PostMR. Inspect its checkpoint before starting AutoRefine. To recover a placement from an earlier work-only packet, also supply `--free-label FreeR_flag --test-flag-value 0` using the experiment's actual column and test value. Give `--amplitudes FP SIGFP` if the original amplitudes have those labels. Birch requires the complete set of indexed work amplitudes and sigmas to match in the original crystal cell and setting. The saved search stays available, including every other rank.
 
 The receiving run checks the complete strand inventory, sugar handedness and internal covalent links. It copies the selected PDB and map into its own Phaser directory and keeps a small `nasolve.pre-mr-handoff/1` record with the rank, scores, original frame and observation evidence. References inside the historical pose refer to its source packet. The receiving model and map are run-relative, and the original measured MTZ is dataset-relative. Those three files support downstream work after relocation. AutoRefine and Refine Doctor recover the original amplitude labels, flag column and test bin from the matched dataset. Ordinary TFZ rules still govern whether PostMR may proceed. An explicit operator choice creates one new numbered run and preserves earlier runs.
 
@@ -312,6 +1238,131 @@ nasolve premr search-shape DATASET/AutoMR/run_NNN --checkpoint manual-002 --out 
 ```
 
 The command writes `model.pdb` and `shape.json`. It verifies the original input, written Phaser rank, checkpoint and reflection selection, matches atoms by identity, and applies the inverse of the recorded proper rotation and translation. The output uses the original atom order, B factors, occupancies, and scattering records. Reapplying the transform to the written coordinates must reproduce the checkpoint within PDB rounding. Give this body to `premr prepare --model SECOND_BODY/model.pdb` with the original composition and data and inspect every returned placement. For a model whose orientation and position are already supported, keep its coordinates to calculate phases or enter refinement directly. A repeat search asks whether the shape can recover that placement independently of the starting transform.
+
+#### Bend one physical drawing arm
+
+In an asymmetric triangle, each search arm can have a different sequence, centre-strand interval, end chemistry or length. Choose its explicit body ID in the checked `parts.json`. The target strands and reviewed pair runs assign each residue on that arm to its duplex side and axial slot. The command carries every atom on both sides of a paired slot in one rigid section. Terminal overhangs travel with their adjacent paired section. The middle pair is held by default. For each step the original displacement between sugar midpoints turns by the mean rotation of its neighbours. The turn, azimuth, optional windows and movement limit follow the same conventions as the intact-slice bend below.
+
+```bash
+nasolve premr bend-body --parts PARTS --body body_001 --turn 35 --azimuth 270 --max-shift 20 --out BENT-ARM
+nasolve premr inspect-bend-body --parts PARTS --bend BENT-ARM
+```
+
+To test two localized changes at partner switches, specify the windows
+on the actual paired slots. This example applies to the B arm of 899 G10.
+
+```bash
+nasolve premr bend-body --parts PARTS --body body_001 --turn 35 --azimuth 270 --max-shift 20 --anchor-slot 12 --window 6 11 --window 14 19 --out TWO-WINDOWS
+nasolve premr inspect-bend-body --parts PARTS --bend TWO-WINDOWS
+```
+
+Each window receives half the turn about the same axis. Signed turn,
+azimuth, anchor and windows can vary between arms. Here 10 of 37 internal
+O3′–P distances changed by over 0.20 Å, versus two for the uniform bend.
+This was a construction check only. Predeclare a small set of shapes with
+a matched straight control. Retain a plausible [tentative placement](drawing-to-coot.md#keep-a-tentative-placement-for-reconstruction)
+for physical reconstruction even when its original crossover labels fail.
+
+`model.pdb` retains the source atom order, chemical components, occupancies, B values, TER boundaries and phosphate inventory. A zero turn writes an exact copy. The portable `body-bend.json` stores the physical and model addresses, pairs, ends, cut crossover ports and the measured O3′–P distances on all within-body links before and after the bend. Reopening verifies the parts library, regenerates the proposed motion and compares both written files byte-for-byte.
+
+To search with that arm and its original partners, name the physical body and its complete bend directory during preparation. This example uses `FreeR_flag=0` as the test convention. Supply the labels and original flag convention from your collection.
+
+```sh
+nasolve premr prepare --parts PARTS --bent-body body_001 BENT-ARM --observed-mtz OBSERVED.mtz --amplitudes F SIGF --free-label FreeR_flag --test-flag-value 0 --out CURVED
+nasolve premr verify CURVED --observed-mtz OBSERVED.mtz
+nasolve premr run CURVED
+nasolve premr pose CURVED --run 1 --rank 1 --out CURVED-RANK-1.json
+```
+
+The terminal summary gives the verified bend per arm, its anchor and
+windows, then the O3′–P distances in the written rank. For a complete
+single target with a measurable reciprocal crossover it also prints a
+`premr stitch-register` command for each eligible junction. Run one to
+see whether shifting by one base in either direction retains canonical
+pairs. This tests the design while leaving the placement and pose JSON
+unchanged. In the 8N +35° rank all three junctions gave
+`NONCANONICAL_PAIRS` in both directions. Retain the arms for a
+[wider reconstruction decision](drawing-to-coot.md#keep-a-tentative-placement-for-reconstruction).
+A missing suggestion can mean missing partners, incomplete coverage or
+no allowable adjacent register.
+
+Repeat `--bent-body BODY_ID DIRECTORY` for each intentionally changed arm. The ID comes from the source library even if `--body` defines a different submission order. Each unnamed arm keeps its original PDB. Search packet version 5 carries the linear strand order, duplex layout, original model of each changed arm and its bend receipt. Verification reapplies the recorded motion and compares the submitted coordinates and physical correspondence byte for byte. The numbered pose measures O3′–P crossover distances between partners present in the written rank. A missing partner leaves that distance unmeasured.
+
+This option uses the complete selected arms and the declared target copy count. A single bent arm can also represent a [design repeat](#borrow-a-bend-from-a-measured-segment). A paired-core-only search still requires the original body. Omit `--bent-body` to prepare a straight control in the ordinary search format.
+
+This proposal accepts canonical DNA arms with a uniquely assigned, continuous paired interval. The operator selects each inequivalent arm independently. A bend can stretch a link between successive rigid sections. Its inclusion in a search, packing after placement and any chemical repair require their own evidence. The physical-arm path uses the supplied canonical parts and reads no reflection data. The following slice and mutation-protection workflow remains available when the drawing supports a threefold register.
+
+#### Borrow a bend from a measured segment
+
+Use an intact stretch of a related duplex to propose a search shape.
+[Compare the arms](#compare-a-donor-and-recipient) first. Choose a specific
+physical copy and at least four successive pairs with the same sequence
+on **both** strands. Check the proposed span against the centre opening
+and all three junctions. A split or a switch to another strand ends the
+usable interval. The command requires the measured Birch template, its
+registered crystal images and matching observed and drawn tracts.
+
+In this 3T18 example the recipient parts library has axis B in `body_001`.
+The 3T16 B12–18 segment pairs with G24 through G18. The same seven
+pairs in 3T18 use G26 through G20. Position numbers are one-based,
+inclusive, on the physical axis strand. The donor supplies the initial
+position. The recipient interval determines how many pairs to use.
+
+```sh
+nasolve premr repeat --parts PARTS --centre G --body body_001 --out design-repeat.json
+nasolve premr borrow-bend --parts PARTS --body body_001 --birch-donor COLLECTION 3T16 --source-arm B --source-start 12 --target-span 12 18 --max-shift 20 --out MEASURED
+nasolve premr inspect-bend-body --parts PARTS --bend MEASURED
+```
+
+**What moves.** Five overlapping three-pair fits each use six C1′ atoms.
+NASolve holds the middle pair B15/G23 fixed. It carries the original
+midpoint steps through the halfway rotation between adjacent fits.
+Each complete recipient pair moves as a rigid unit. Beyond the fitted
+region the nearest rotation carries the remaining flank. The original
+atom identities, phosphate inventory, B values and occupancies stay
+with the drawing. A per-atom movement above `--max-shift` (Å) stops
+construction. The donor coordinates enter the fit only through the
+registered sugar positions. The receipt embeds the donor records needed
+for replay. Keep it private when the source is private.
+
+**Check before placement.** Inspect `internal_links` in
+`MEASURED/body-bend.json` and the written model. The donor steps and
+the input and output links within the arm must be 1.25–2.10 Å. An
+out-of-range output leaves the model available for inspection with
+`REVIEW_BACKBONE` and exit 2 on creation and inspection. Preparation
+also refuses it. For example, the same B12–18 test from 3T17 compresses
+3T18 B15 O3′ to B16 P to 1.131 Å. The 3T16 transfer spans 1.479–1.908 Å
+and passes this broad search check. Local valence and packing still
+require independent review.
+
+For one repeat per ASU, prepare two fresh folders with identical working
+amplitudes and search settings. Here `WORK.mtz` already excludes the
+original test set. Use the ordinary observation and flag options on both
+arms when starting from a flagged file instead.
+
+```sh
+nasolve premr prepare --parts PARTS --asu-repeat design-repeat.json --keep-placements 4 --work-mtz WORK.mtz --out STRAIGHT
+nasolve premr prepare --parts PARTS --asu-repeat design-repeat.json --bent-body body_001 MEASURED --keep-placements 4 --work-mtz WORK.mtz --out CURVED
+nasolve premr verify STRAIGHT
+nasolve premr verify CURVED
+```
+
+The combined search packet uses format 6. Verification replays the
+measured bend from the stored records and checks the original repeat
+and the submitted body separately. Reuse an equivalent completed search
+when one exists. Only run a missing search. For example, for two new
+packets and the same six-minute allowance per search, run
+
+```sh
+nasolve premr run STRAIGHT --timeout 360
+nasolve premr run CURVED --timeout 360
+```
+
+Use the actual run number for each packet. [Compare both searches](#compare-two-repeat-searches)
+and [inspect each written rank](#inspect-one-placed-repeat-as-a-physical-molecule)
+in a coherent crystal image. Test the two directions through each of the
+three junctions, the linear centre end, the whole backbone and packing
+before considering refinement.
 
 #### Try a bend before searching
 
@@ -406,11 +1457,102 @@ In the 10HF-to-10HC control, seven registered strands shortened by 20 nucleotide
 
 In a separate construction control, both members of one terminal G:C pair in the published 1BNA duplex were hidden before fitting. Coot 1.3.3 supplied an ideal duplex from the physical sequences. One rigid placement used the sugars of the three retained inner pairs. The graft initially put the two O3′–P joins at 2.217 and 1.235 Å. A single Phenix 2.2.1-6174 geometry-minimization cycle allowed 60 atoms to move and held 426 fixed. Both native phosphate restraints were present. The joins reached 1.606 and 1.607 Å. Across the 38 withheld heavy atoms the RMSD to their independently retained coordinates was 0.70 Å. Both physical 5′ hydroxyls and all 72 sugar handedness checks survived. The longest terminal G:C contact widened to 3.31 Å. This single-pair control used geometry alone. A general end-extension command and its diffraction benchmark remain open. [1BNA](https://www.rcsb.org/structure/1BNA).
 
+### Build one unplaced triangle from its ordered strands
+
+`nasolve premr whole` constructs a complete, canonical DNA molecule before
+molecular replacement. It accepts the reviewed antiparallel base pairs, the
+seven physical strands in 5′→3′ order and the three directed duplex axes.
+Each end can have its own overhang length. The emitted PDB has the ordered
+base at every site, a 5′ hydroxyl and a separate TER on each strand,
+occupancy 1 and isotropic B 40 Å². The coordinate frame belongs to the molecule.
+ASU composition and crystal packing are determined during a later search.
+
+For an original NAPrep pair-register drawing, supply the physical end chemistry
+and each previously reviewed issue code. The example chooses drawing position
+1 for the 5′ end of G. Use the centre and order of the actual construct.
+
+```sh
+nasolve premr whole --drawing drawing.json --target-sequences order.fa \
+  --axes B D F --centre G --strand-start G=1 --five-prime hydroxyl \
+  --regularize --out paper-body
+nasolve premr verify-whole paper-body
+```
+
+A reviewed NASolve layout already contains its axes and end chemistry.
+For a `nasolve.duplex-layout/1` card, supply the centre strand. If the ordered
+centre is a rotation of the numbering used to draw the card, give its original
+fingerprinted order with `--layout-order`. The same constructor can reopen
+a verified canonical Coot library from `nasolve premr parts`.
+
+```sh
+nasolve premr whole --parts canonical-parts --centre G --strand-start G=1 \
+  --regularize --out paper-from-parts
+```
+
+The program checks the six open strands exactly and derives all compatible
+5′ positions of the cyclic centre from the physical sequence. If several
+starts survive, the packet records all choices under `HELD_REGISTER`. Supply
+an independently justified start, or construct each proposed start separately
+from the layout. Each already-built parts library retains its own cut.
+The [register plan](register-plan.md) compares the wider fixed-track
+assignments, proper crystal rotations and chemically different cuts.
+
+```mermaid
+flowchart LR
+    S["Physical strands and paired positions"] --> R{"Centre cut assigned?"}
+    R -- "Several starts" --> H["Record compatible starts"]
+    R -- "Assigned" --> C["Three canonical Coot duplexes"]
+    C --> P["Fit the six directed crossover ports"]
+    P --> W["Measure the written phosphates, sugars and contacts"]
+    W --> N["Optional Phenix geometry minimization"]
+    N --> G["Check physical links, pair planes, stacks and covalent geometry"]
+    W --> D["Release or hold the rigid search body"]
+    G --> D
+```
+
+Two directed crossover joins per rod pair locate the three vertices. A cut
+that removes one of those ports produces a topology hold and preserves the
+real nick. For eligible cases, the rigid fit starts with the triangle defined
+by the observed port spacings. It samples six rolls per rod, refits the
+24 lowest-scoring starts and ranks those fits using five crossover distances
+from intact links in the source Coot duplexes and interarm heavy-atom
+repulsion. Every rotation is proper. The written PDB check independently
+fits each complete rod back to its source.
+
+The optional conventional Phenix minimization uses a single molecule in an
+orthorhombic P1 isolation box, two macrocycles and up to 300 iterations per
+cycle. NARestraints supplies the ordered base pairs. Stacking terms join
+immediate neighbours on the same physical duplex. The writer must retain the
+expected O3′–P graph and all drawn pair and stack parallelities. The program
+remeasures covalent bonds and angles against their printed native targets and
+widths. Each local job uses the selected Coot or Phenix installation, with
+optional `--coot`, `--phenix-root` and native `--timeout` arguments.
+
+The audit checks every phosphate's four oxygen neighbours and their named
+order, three sugar stereocentres per nucleotide, and all eligible interresidue
+heavy-atom distances below 2.2 Å. It excludes the covalent 1–2 and 1–3
+neighbours across each true O3′–P join. Native adjusted models also require
+all covalent bonds/angles within five standard deviations.
+`UNPLACED_SEARCH_PRIOR` exposes the exact checked PDB under `search_model`.
+`HELD_GEOMETRY` retains the failing coordinates or the missing crossover
+ports. Exit code 2 reports a hold. A successful `verify-whole` authenticates
+either a release or a recorded hold. The program uses the
+`NASolve[topology-fit]` extra for coordinate fitting and readback.
+
+`whole.json` (`nasolve.pre-mr-whole/1`) binds the source files, physical
+register, verified duplex library, written coordinate checks and, when
+requested, the actual native inputs and outputs. The library is under
+`parts/` with its original manifest. The usable PDB is
+`search-model.pdb`, with the native isolation lattice and pair-restraint
+metadata removed. A passed model can supply a search hypothesis. Evidence
+for a measured pose, the mounted register and intermolecular end contacts
+comes from the crystal.
+
 ### Build separate duplexes
 
 #### Read the register from a drawing
 
-NAPrep 0.3.0 can export one drawing's base pairs, including the strand and position of each letter. Supply a separate sequence file in physical 5′→3′ order for the material used in the experiment. Chain IDs follow the NAPrep strand list. Each duplex needs one declared axis strand.
+Use a [checked NAPrep exporter](drawing-to-coot.md#check-the-triangle-exporter) to export one drawing's base pairs, including the strand and position of each letter. Supply a separate sequence file in physical 5′→3′ order for the material used in the experiment. Chain IDs follow the NAPrep strand list. Each duplex needs one declared axis strand.
 
 ```sh
 naprep pairs PROJECT DESIGN DRAWING.pptx --out pairs.json
@@ -418,7 +1560,7 @@ nasolve premr layout --drawing pairs.json --target-sequences target.txt --axis A
 nasolve premr parts --target-sequences reviewed/target.txt --layout reviewed/layout.json --out parts-library
 ```
 
-Repeat `--axis` for additional duplexes. An open drawing strand must match the corresponding physical sequence from its 5′ end. For a closed drawing path, PreMR compares rotations of that strand in its original direction. A unique sequence match sets the position of the physical 5′ end. Repeats can leave multiple positions possible. Supply the one-based drawing position from the experimental design with `--strand-start G=POSITION`. The layout records both the resolved starts and the starts you supplied.
+This example has one axis. For a triangle, supply all three actual axes, for example `--axis B --axis D --axis F`. Use both `reviewed/target.txt` and `reviewed/layout.json` from that same export. An open drawing strand must match the corresponding physical sequence from its 5′ end. For a closed drawing path, PreMR compares rotations of that strand in its original direction. A unique sequence match sets the position of the physical 5′ end. Repeats can leave multiple positions possible. Supply the one-based drawing position from the experimental design with `--strand-start G=POSITION`. The layout records both the resolved starts and the starts you supplied.
 
 Review an open drawing issue before acknowledging its exact code with `--accept-issue CODE`. An unresolved pair group still needs a corrected drawing or a separately reviewed manual layout. The output contains the original drawing-register bytes, the physical target and the translated pair ranges. After relocation, the library and the Phaser packet each recheck the drawing, the ranges and the strand crossings.
 

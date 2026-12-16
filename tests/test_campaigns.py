@@ -527,6 +527,17 @@ class CampaignTests(unittest.TestCase):
         self.assertEqual(result["datasets"][0]["status"], "DISCOVERED")
         self.assertEqual(result["datasets"][0]["effective_config"]["model_name"], "C_G.pdb")
 
+    def test_isolated_campaign_points_to_explicit_frames_on_missing_catalogue(self):
+        self.dataset("dataset")
+        # Simulate an installed wheel away from the source catalogue.
+        with patch("nasolve.automr_input.__file__", str(self.base / "env/lib/pkg/automr_input.py")), \
+                patch.dict(os.environ, {"NASOLVE_MR_FRAMES": str(self.frames)}):
+            entry = plan_campaign(self.root, preset=self.preset)["datasets"][0]
+        self.assertEqual(entry["status"], "BLOCKED")
+        self.assertIn("--frames-dir", entry["diagnostic"])
+        self.assertIn("new", entry["diagnostic"])
+        self.assertNotIn("NASOLVE_MR_FRAMES", entry["diagnostic"])
+
     def test_empty_model_and_malformed_unicode_config_are_blocked(self):
         invalid = self.dataset("unicode")
         (invalid / "nasolve.txt").write_bytes(b"\xff")

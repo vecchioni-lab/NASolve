@@ -19,21 +19,13 @@ and `FD_dummy` (the synthetic integration fixture).
 
 ## Run DOHU
 
-Run one command at a time and check each stage's result before continuing:
-
-```bash
-./nasolve automr examples/DOHU --execute
-./nasolve postmr
-./nasolve autorefine
-./nasolve show
-```
-
-AutoMR allocates a new numbered run and makes it the active workspace. Bare
-subsequent commands use that run; finish one dataset sequence before starting
-another. Explicit run paths remain supported. DOHU uses the included OHU ligand
-dictionary and does not need AutoSol. The [earlier DOHU validation
-record](../docs/validation-dohu.md) describes the user's complete execution on
-Phenix 2.2.1-6174 and Coot 1.3.3; its results are not a newly generated run.
+Start with the [worked DOHU example](../docs/dohu-walkthrough.md).
+Use `nasolve guide --route dohu` for the commands. Copy the four
+published files and the catalogue into a new folder before starting
+Phaser. Follow the same numbered run and named refinement through
+PostMR, AutoRefine, the bond check and a local density comparison.
+The [earlier inspection](../docs/history/validation-dohu.md) used
+different restraints.
 
 ## Run QiC
 

@@ -285,11 +285,59 @@ def test_numbered_refinement_reopens_without_relaunch(tmp_path, inputs, capsys, 
     shutil.rmtree(inputs["source"])
     detached = root.rename(tmp_path / "relocated")
     assert prepared_refinement.main(["inspect", str(detached), "--refinement", "1"]) == expected_status
-    assert json.loads(capsys.readouterr().out)["refinement"] == refined
+    default = json.loads(capsys.readouterr().out)
+    assert default["refinement"] == refined and "final_pairs" not in default
+    view = ["inspect", str(detached), "--refinement", "1", "--pair-geometry"]
     if failure is None:
         model = detached / "refinement_001" / refined["child"]["model"]["relative_path"]
+        source = default["prepared_source"]
+        row = {"pair_id": "G-and-C", "purpose": "selected", "geometry": {
+            "bond": {"count": 3, "rms_deviation_angstrom": 0.167},
+            "angle": {"count": 0, "rms_deviation_degrees": None},
+        }}
+        native = {
+            "pairs": [row], "pair_geometry": row["geometry"], "force_sites_sha256": "force",
+            "source_model_sha256": source["files"]["model"]["sha256"],
+            "recipe_sha256": evidence["current_recipe_sha256"], "unclassified_native_terms": [],
+            "coverage": {"native_requested_term_count": 0, "additive_requested_term_count": 3},
+        }
+
+        def saved(run, reference, *, checkpoint, parent, model):
+            assert run == detached / "refinement_001" and parent == "prepared-source"
+            assert reference == refined["execution"] and checkpoint == prepared_refinement.CHECKPOINT
+            assert model == run / refined["child"]["model"]["relative_path"]
+            return native
+
+        monkeypatch.setattr(refinement_parallelity, "read_execution_pair_geometry", saved)
+        assert prepared_refinement.main(view) == 0
+        output = capsys.readouterr().out
+        assert "A1 → D1" in output and "x,y,z" in output and "0.167" in output
+        assert "UNASSESSED" in output and "—" in output
+        assert prepared_refinement.main([*view, "json"]) == 0
+        result = json.loads(capsys.readouterr().out)
+        pairs = result.pop("final_pairs")
+        assert result == default
+        assert pairs["scientific_acceptance"] is False and pairs["covalent_geometry"] == "UNASSESSED"
+        assert pairs["written_model_sha256"] == refined["child"]["model"]["sha256"]
+        first, = pairs["pairs"]
+        assert first["geometry"] == row["geometry"] and first["pair_id"] == "G-and-C"
+        assert first["target_operator_xyz"] == "x,y,z"
+        assert [s["chain"] for s in first["sites"]] == ["A", "D"]
+        for rec, key in [(native, "source_model_sha256"), (native, "recipe_sha256"), (row, "pair_id")]:
+            with monkeypatch.context() as bad:
+                bad.setitem(rec, key, "wrong")
+                assert prepared_refinement.main(view) == 2
+                assert "pair" in capsys.readouterr().err.lower()
+        monkeypatch.setattr(refinement_parallelity, "read_execution_pair_geometry", lambda *a, **kw: None)
+        assert prepared_refinement.main(view) == 2
+        assert "capture" in capsys.readouterr().err
+        assert prepared_refinement.main(["inspect", str(detached), "--pair-geometry"]) == 2
+        assert "--refinement" in capsys.readouterr().err
         with model.open("a") as handle:
             handle.write("REMARK changed writer bytes\n")
         assert prepared_refinement.main(["inspect", str(detached), "--refinement", "1"]) == 2
         assert "native writer evidence" in capsys.readouterr().err
+    else:
+        assert prepared_refinement.main(view) == 2
+        assert "written" in capsys.readouterr().err
     assert phases == (["preflight"] if failure == "force" else ["preflight", "refine"])

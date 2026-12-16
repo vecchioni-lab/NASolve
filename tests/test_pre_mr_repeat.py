@@ -70,7 +70,7 @@ def test_drawing_repeat_covers_every_physical_site_and_retains_the_one_nick(libr
     assert make_repeat(library, report) == 2 and report.read_bytes() == prior
 
 
-def test_one_repeat_scattering_is_explicit_and_replays_after_relocation(library, tmp_path):
+def test_one_repeat_scattering_is_explicit_and_replays_after_relocation(library, tmp_path, capsys):
     from nasolve.pre_mr_placements import _parameters
     import gemmi
 
@@ -86,7 +86,11 @@ def test_one_repeat_scattering_is_explicit_and_replays_after_relocation(library,
     assert main([*common, "--body", "body_003", "--out", str(whole)]) == 0
     assert "nres = 36" in (whole / "phaser.eff").read_text()
     packet = library.parent / "single"
+    assert "ASU assumption" not in capsys.readouterr().out
     assert main([*common, "--asu-repeat", str(report), "--out", str(packet)]) == 0
+    prepared = capsys.readouterr().out
+    assert "ASU assumption · 12 nt per repeat · 36 nt in the design" in prepared
+    assert "Prepared 1 search body" in prepared
     assert (packet / "origin/repeat.json").read_bytes() == report.read_bytes()
     assert (packet / "inputs/body_001.pdb").read_bytes() == (library / "body_003.pdb").read_bytes()
     record = json.loads((packet / "setup.json").read_bytes())
@@ -95,7 +99,11 @@ def test_one_repeat_scattering_is_explicit_and_replays_after_relocation(library,
     assert "nres = 12" in (packet / "phaser.eff").read_text() and "nres = 12" in _parameters(record)
     moved = packet.rename(tmp_path / "moved")
     library.parent.rename(tmp_path / "original-path-gone")
+    capsys.readouterr()
     assert main(["premr", "verify", str(moved)]) == 0
+    verified = capsys.readouterr().out
+    assert "ASU assumption · 12 nt per repeat · 36 nt in the design" in verified
+    assert "1 search body" in verified
     # An updated file hash cannot substitute a different assignment of physical sites.
     embedded = moved / "origin/repeat.json"
     forged = json.loads(embedded.read_bytes())
@@ -399,3 +407,16 @@ def test_unequal_open_strand_cannot_be_used_as_a_repeat(library, tmp_path):
     layout.write_text(json.dumps(card))
     with pytest.raises(ValueError, match="three equivalent arms"):
         describe_repeat(alt, layout, proof, "G")
+
+
+def test_design_guidance_checks_the_materialized_arms_and_keeps_an_untrusted_library_in_review(library):
+    from nasolve.pre_mr_repeat import design_repeat_guidance
+
+    result = design_repeat_guidance(library, centre="G")
+    assert result["status"] == "THREEFOLD_DESIGN"
+    assert (result["repeat_nucleotides"], result["whole_nucleotides"]) == (12, 36)
+    assert [entry["physical_position"] for entry in result["centre_occurrences"]] == [1, 3, 5]
+    changed = library / "body_001.pdb"
+    changed.write_bytes(changed.read_bytes() + b"REMARK changed coordinates file\n")
+    with pytest.raises(ValueError, match="differ from the checked construction"):
+        design_repeat_guidance(library, centre="G")

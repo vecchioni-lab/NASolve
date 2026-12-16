@@ -21,7 +21,7 @@ from .config import load_config
 from .junction_population_reference import _BACKBONE, _standard_sugar
 from .model_assessment import file_sha256
 from .postmr import MutationAction, construct_postmr_model
-from .pre_mr_parts import _required_atoms
+from .pre_mr_parts import _required_atoms, within_body_link
 
 
 SCHEMA = "nasolve.measured-scaffold/1"
@@ -72,7 +72,7 @@ def _validated_residue(code, atoms, position):
 
 def _link(previous, following, site):
     value = math.dist(previous["O3'"].xyz, following["P"].xyz)
-    if not 1.25 <= value <= 2.10:
+    if not within_body_link(value):
         raise ValueError(f"Measured O3′–P link into {site} is {value:.3f} Å in this image.")
     return value
 

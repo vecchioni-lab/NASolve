@@ -43,6 +43,40 @@ def test_plain_model_comparison_is_offline_and_preserves_inputs_and_coordinates(
     assert out.read_text() == page
 
 
+def test_strand_display_uses_the_supplied_chain_and_state_specific_ends():
+    data = scene()
+    data['strand_display'] = {
+        'chains': {'Z': {'label': 'Centre', 'colour': '#F4CB55'}},
+        'atom_chains': ['Z', 'Z'],
+        'ends': {'native': [], 'full': [{'atom': 1, 'end': '5', 'site': 'Z9'}]},
+    }
+    page = density_inspection_html(data, **NOTES)
+    assert unpack(page)['strand_display'] == data['strand_display']
+    assert 'drawStrandEnds' in page and 'strand-legend' in page
+    assert 'strand_display' not in unpack(density_inspection_html(scene(), **NOTES))
+
+
+@pytest.mark.parametrize('change', [
+    lambda d: d.update(atom_chains=['Z']),
+    lambda d: d.update(atom_chains=['Z', 'A']),
+    lambda d: d['chains']['Z'].update(colour='url(bad)'),
+    lambda d: d['ends'].pop('full'),
+    lambda d: d['ends']['native'].append({'atom': 2, 'end': '5', 'site': 'Z9'}),
+    lambda d: d['ends']['native'].append({'atom': 0, 'end': '4', 'site': 'Z9'}),
+])
+def test_inconsistent_strand_assignments_are_refused_before_writing(tmp_path, change):
+    data = scene()
+    display = data['strand_display'] = {
+        'chains': {'Z': {'label': 'Centre', 'colour': '#F4CB55'}},
+        'atom_chains': ['Z', 'Z'], 'ends': {'native': [], 'full': []},
+    }
+    change(display)
+    target = tmp_path/'bad-strands.html'
+    with pytest.raises(ValueError, match='[Ss]trand'):
+        write_density_inspection(data, target, **NOTES)
+    assert not target.exists()
+
+
 def test_labels_and_notes_cannot_execute_html_or_replace_template_tokens():
     attack = '</script><script>alert(1)</script> __PACKED_SCENE__ &'
     data = scene(); data['atoms'][0]['label'] = attack
@@ -146,3 +180,57 @@ def test_map_labels_can_name_a_fixed_control_independently_of_coordinates(tmp_pa
         target = tmp_path/'invalid.html'
         with pytest.raises(ValueError):write_density_inspection(data, target, **NOTES, map_labels=invalid)
         assert not target.exists()
+
+
+def test_generic_measurement_has_no_inherited_checkpoint_targets():
+    data = scene()
+    data['checkpoint_geometry'] = {'rows': [{'target': 999}]}
+    page = density_inspection_html(data, **NOTES)
+    assert 'checkpoint_geometry' not in unpack(page)
+    assert 'id="measure"' in page and 'id="frame-picks"' in page
+
+
+def test_ruler_uses_xyz_and_resolves_only_unique_ordered_labels():
+    import shutil
+    import subprocess
+
+    node = shutil.which('node')
+    if node is None:
+        pytest.skip("Node needed to evaluate offline viewer calculations")
+    page = density_inspection_html(scene(), **NOTES)
+    vectors = re.search(r'^const add=.*$', page, re.M).group(0)
+    functions = page[page.index('function rulerValue('):page.index('// The ruler follows')]
+    checks = """
+const assert = require('node:assert/strict');
+const origin = [0,0,0], a = [1,0,0], b = [0,0,1];
+assert.equal(rulerValue([a,[1,3,4]]), 5);
+assert.equal(rulerValue([a,origin,b]), 90);
+assert.equal(rulerValue([origin,origin,b]), null);
+assert.equal(rulerValue([a,origin,origin]), null);
+assert.equal(rulerValue([origin,origin]), 0);
+assert.equal(rulerValue([a,origin,[-1,0,0]]), 180);
+assert(samePicks([0,1,2], [2,1,0]));
+assert(samePicks([2,1], [1,2]));
+assert(!samePicks([0,1,2], [1,0,2]));
+assert(!samePicks([0,1], [0,1,2]));
+const labels = ["C4'", "C3'", "O3'", "O3'"];
+assert.deepEqual(rulerIndices(labels, ["C3'", "C4'"]), [1,0]);
+assert.equal(rulerIndices(labels, ["C4'", "O3'"]), null);
+assert.equal(rulerIndices(labels, ["C4'", "P"]), null);
+assert.equal(rulerIndices(labels, ["C4'", "C4'"]), null);
+assert.equal(rulerIndices(labels, ["C4'"]), null);
+"""
+    subprocess.run([node, '-e', '\n'.join((vectors, functions, checks))],
+                   check=True, capture_output=True, text=True, timeout=10)
+
+
+@pytest.mark.parametrize('indices', ([0, 2], [0, 0], [0], [False, 1]))
+def test_invalid_checkpoint_term_cannot_identify_another_atom(tmp_path, indices):
+    data = scene()
+    table = dict(sites={'Z': {'bonds': 'OBSERVED', 'angles': 'NOT_RECORDED'}},
+                 rows=[dict(indices=indices, origin='covalent geometry', target=1.0, measured=1.,
+                            printed_model=1.0, sigma=.02, weight=2500, slack=0, signed_widths=0.)])
+    path = tmp_path/'terms.html'
+    with pytest.raises(ValueError, match='term'):
+        write_density_inspection(data, path, checkpoint_geometry=table, **NOTES)
+    assert not path.exists()

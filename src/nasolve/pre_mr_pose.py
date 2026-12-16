@@ -64,7 +64,8 @@ def _printed_rotation(angles):
     return rz(a) @ ry @ rz(c)
 
 
-def _rigid_placement(source, placed, pose, cell):
+def fit_rigid_transform(source, placed):
+    """Least-squares proper fit with individual residuals, including for non-identical shapes."""
     import numpy as np
 
     centre, new_centre = source.mean(axis=0), placed.mean(axis=0)
@@ -77,9 +78,22 @@ def _rigid_placement(source, placed, pose, cell):
     rotation = right_t.T @ correction @ left.T
     translation = new_centre - rotation @ centre
     delta = np.linalg.norm(source @ rotation.T + translation - placed, axis=1)
+    return rotation, translation, delta
+
+
+def checked_rigid_transform(source, placed):
+    """Require the returned placement to agree at written PDB precision."""
+    rotation, translation, delta = fit_rigid_transform(source, placed)
     if delta.max() > 0.002:
         raise ValueError(f"The returned body is not a rigid copy of the input (maximum difference {delta.max():.4f} Å).")
 
+    return rotation, translation, delta
+
+
+def _rigid_placement(source, placed, pose, cell):
+    import numpy as np
+
+    rotation, translation, delta = checked_rigid_transform(source, placed)
     orth = np.asarray(cell.orth.mat)
     print_t = orth @ pose["fractional_translation"]
     predicted = source @ _printed_rotation(pose["euler_deg"]).T + print_t
@@ -195,6 +209,9 @@ def measure_pose(packet, search, row):
         if parts:
             original = by_search[name]
             result.update(library_body=original["id"], axis=original["axis"], chain_ids=original["chain_ids"])
+            if original["id"] in search.get("bent_bodies", {}):
+                result["bend"] = {**search["bent_bodies"][original["id"]],
+                                  "source_model_sha256": original["model_sha256"]}
             for key in source:
                 chain, position, insertion, _, atom, _ = key
                 if not insertion and atom in ("P", "O3'"):
@@ -254,7 +271,7 @@ def read_written_poses(packet, number, *, rank=None, observed_mtz=None):
 def _pose_report(packet, search, run, number, row, result_ref, setup_ref):
     placement = measure_pose(packet, search, row)
     schema = search["schema"].replace("pre-mr-search/", "pre-mr-pose/")
-    if any("written_chain_ids" in body for body in placement["bodies"]):
+    if "bent_bodies" not in search and any("written_chain_ids" in body for body in placement["bodies"]):
         schema = "nasolve.pre-mr-pose/4"
     return {
         "schema": schema,
@@ -266,6 +283,7 @@ def _pose_report(packet, search, run, number, row, result_ref, setup_ref):
         "strand_lengths": search["strand_lengths"], "target_copies": search["target_copies"],
         **({"asu_repeat": search["asu_repeat"]} if "asu_repeat" in search else {}),
         **({"paired_core": search["paired_core"]} if "paired_core" in search else {}),
+        **({"bent_bodies": search["bent_bodies"]} if "bent_bodies" in search else {}),
         "target_nucleotides": search["target_nucleotides"], "work_mtz": search["work_mtz"],
         "observations": search["observations"], "work_selection": search.get("work_selection"),
         "phenix_version": run["phenix_version"], "phaser_version": run["phaser_version"],
@@ -273,6 +291,7 @@ def _pose_report(packet, search, run, number, row, result_ref, setup_ref):
         "tfz": row["tfz"], "llg": row["llg"], "score_kind": row["score_kind"],
         "coordinate_convention": "written Cartesian xyz = rotation @ input Cartesian xyz + translation_A",
         **({"search_order": run["search_order"]} if "search_order" in run else {}),
+        **({"fixed_space_group": run["fixed_space_group"]} if "fixed_space_group" in run else {}),
         **placement,
     }
 
@@ -291,6 +310,17 @@ def check_pose_destination(path, packet):
         raise ValueError(f"Choose a new output filename. {path} already exists.")
     if not path.parent.is_dir():
         raise ValueError(f"Choose an existing output directory for {path}.")
+
+
+def show_or_save(text, out):
+    """Save the exact terminal representation only when a fresh path is requested."""
+    if out is None:
+        print(text)
+        return
+    if not out.parent.is_dir():
+        raise ValueError(f"Choose an existing output directory for {out}.")
+    write_new_outputs([(out, (text + "\n").encode("utf-8"))])
+    print(f"Saved {out}")
 
 
 def write_new_report(path, report):
