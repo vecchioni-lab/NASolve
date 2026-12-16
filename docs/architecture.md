@@ -2179,7 +2179,8 @@ and source/frame/relocation checks remain on S07's queue. See the
 and [GUI integration](gui.md#shared-dynamic-modeldensity-inspector).
 
 The first packaged presentation slice is `density_inspection_html(scene,
-*, title, subtitle, source_note, frame_note, model_labels=..., map_labels=None)` in
+*, title, subtitle, source_note, frame_note, model_labels=..., map_labels=None,
+checkpoint_geometry=None)` in
 `nasolve.density_inspection`; `write_density_inspection` writes a new file
 exclusively after validation. It reuses W143’s offline WebGL presentation and
 the package resource `data/density-inspection.html`. No network or native
@@ -2246,6 +2247,27 @@ same space-group operators. Common origin is a stated assumption.
 Only printed identity covalent bonds in the child's geometry table
 supply sticks in either state. The default Coot view continues to
 handle symmetry neighbours.
+
+The optional ruler measures two or three ordered atom positions in
+each XYZ array. Angles use the second atom as vertex and the clamped
+normalized dot product. Coincident arms give an undefined angle.
+**Centre picks** places the mean of both sets at the screen centre.
+The camera moves in the image plane while depth clipping keeps its
+original origin. A page fragment can recall two or three distinct,
+unique display labels in order. It never chooses a nearby atom.
+
+For the checkpoint command, `inspect_residue_geometry` reads the
+same child PDB and GEO. Their digests must match the registry. The
+adapter binds complete site, component and atom keys to indices,
+keeping coverage and all matching same-image, within-residue rows.
+The renderer takes this optional table separately from the generic
+scene. Reversal preserves an angle only with the same vertex. The
+display compares XYZ values in both models and attributes the printed
+model value, target, widths, weight, slack and origin to the child.
+It makes no inference about restraints on the parent. The reader and
+its [coverage limits](cif-doctor.md#checking-bonds-and-angles-in-the-refined-model)
+remain authoritative. Earlier saved pages still work, and generating
+a fresh file adds the ruler.
 
 Gemmi checks the unfilled and difference columns, finite pairs, cell,
 symmetry and signed membership. A bounded `phenix.python` process reads

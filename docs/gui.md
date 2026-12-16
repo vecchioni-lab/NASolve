@@ -184,6 +184,11 @@ residual distance fade.
 
 The [installed offline page](dohu-walkthrough.md#compare-the-same-sites)
 already compares a refinement with its parent on a fixed map.
+**Measure** accepts clicks or atom labels in order. The second atom
+is the angle vertex. The gold markers follow the model when you turn it.
+**Centre picks** preserves the frame across states. The checkpoint
+view can select a printed bond or angle within one residue and show
+its target for the child. A measurement never adds a bond.
 The shared workspace across all stages remains planned.
 Resolve all models/maps through the existing owners and expose source/inherited
 map meaning. Display changes are reversible preferences; scientific selection

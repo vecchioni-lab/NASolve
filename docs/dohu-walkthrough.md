@@ -146,6 +146,15 @@ existing ID. No new round is needed to look.
 
 ## Compare the same sites
 
+Begin with the [bond and angle check](cif-doctor.md#checking-bonds-and-angles-in-the-refined-model).
+Repeat `--site` for each residue. The short output ranks discrepancies
+by their distance from the target in restraint widths. Add `--json`
+for every row and the coverage at each site.
+
+```sh
+nasolve cif-doctor residue-geometry "$RUN" --checkpoint "$ID" --site A:12 --site B:4
+```
+
 Write a fresh private file **outside the numbered run** in an existing
 directory. A local page contains coordinates and density. Open it in
 a WebGL-capable browser. It works offline.
@@ -162,9 +171,22 @@ nasolve show "$RUN" --checkpoint "$ID" --site A:12 B:4 --density-html pair.html
    contour reaches it. In this view it was 1AP A12 N3, about −1.68σ,
    above the default −3.5σ contour. It does not seek a nearby peak.
    The parent has no samples of its own.
-3. Follow OHU B4 C4′, C3′ and O3′. Check their angle in the before
-   and after geometry tables. A better Rfree coexists with **84.54°**
-   at C3′ and a model-wide clashscore of 38.2. Inspect before accepting.
+3. Choose **Measure → Final GEO**. In this run the largest departure
+   in the pair is OHU B4 C4′–C3′–O3′. Pick it and press **Centre picks**.
+   Switch models. The gold 2 stays at C3′ while the angle narrows.
+   The rounded PDB coordinates give **107.56° → 84.49°**. Phenix
+   printed **84.54°** in the final geometry table. The −8.46σ
+   reading compares 84.49° with the 109.86° target using the printed
+   3° width. The displayed target belongs to the child.
+4. Press **Clear**, choose **Distance** and click 1AP A12 N6 and
+   OHU B4 O4 or select their labels. The coordinates give
+   **2.536 Å → 3.286 Å**. Pick across residues freely. Check
+   such restraints separately in the inter-residue table.
+   **Link to picks** records the ordered atom labels in a link to
+   this page. Keep it private with the file.
+
+These are the **printed geometry tables** for the same run. A lower
+Rfree coexists with a strained sugar and a model-wide clashscore of 38.2.
 
 | Same written sites | Before | After | Restraint |
 | --- | ---: | ---: | ---: |
@@ -177,8 +199,10 @@ nasolve show "$RUN" --checkpoint "$ID" --site A:12 B:4 --density-html pair.html
 The geometry tables give the three model distances. NARestraints
 supplied their targets. The page shows 42 atoms and 45 internal
 covalent sticks from the child's final GEO on both models. The three
-contact lines and four links to adjacent nucleotides fall outside
-that display. Read the angles in the GEO tables. Compare `terminal_geometry_pre_refine.geo` and
+contact lines and four links to adjacent nucleotides are absent from
+that stick drawing. To include the flanks, request `--site A:11 A:12 A:13 B:3 B:4 B:5`
+in the `show` command and choose a fresh HTML name. The ruler uses
+direct 3D distances. It never assigns a symmetry mate. Compare `terminal_geometry_pre_refine.geo` and
 `refined_001_final.geo` under `AutoRefine/round_001`. Follow the
 actual output paths for other children. Changes between the two
 stages do not identify a cause.

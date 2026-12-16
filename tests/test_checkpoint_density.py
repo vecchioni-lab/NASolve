@@ -267,3 +267,64 @@ def test_inspection_keeps_provisional_campaign_warning(tmp_path, monkeypatch, ca
     message = capsys.readouterr().out
     assert 'PROVISIONAL FULL-AUTO' in message and 'MR REVIEW at placement' in message
     assert 'PROVISIONAL FULL-AUTO' in out.read_text()
+
+
+def test_ruler_carries_only_the_childs_same_site_terms(tmp_path, monkeypatch):
+    from nasolve import checkpoint_density as view
+    from nasolve.refinement_residue_geometry import inspect_residue_geometry
+
+    run = packet(tmp_path)
+    monkeypatch.setattr(view, '_contours', fake_layers)
+    monkeypatch.setattr(cli, 'discover_phenix', lambda *a, **k: SimpleNamespace(version='test'))
+    out = tmp_path/'measure.html'
+    assert show(run, out) == 0
+    data = unpack(out.read_text())
+    rows = data['checkpoint_geometry']
+    report = inspect_residue_geometry(run/'AutoRefine/round_001/refined_001.pdb',
+                                      ['A:12'], geometry=run/'AutoRefine/round_001/refined_001.geo')
+    assert rows['sites']['A:12'] == {'bonds': 'OBSERVED', 'angles': 'NOT_RECORDED'}
+    assert len(rows['rows']) == 3
+    for item, original in zip(rows['rows'], report['sites'][0]['bonds']['rows'], strict=True):
+        names = [data['atoms'][i]['key'][2] for i in item.pop('indices')]
+        assert dict(item, atoms=names) == original
+    assert {item['origin'] for item in rows['rows']} == {'User supplied', 'covalent geometry'}
+    assert 'Measure' in out.read_text()
+    assert str(tmp_path) not in out.read_text()
+
+
+def test_refuse_misbound_ruler_terms_before_sampling(tmp_path, monkeypatch):
+    from nasolve import checkpoint_density as view
+
+    run = packet(tmp_path)
+    monkeypatch.setattr(cli, 'discover_phenix', lambda *a, **k: SimpleNamespace(version='test'))
+    monkeypatch.setattr(view, '_contours', lambda *a: pytest.fail("must stop before Phenix"))
+    monkeypatch.setattr(view, 'inspect_residue_geometry', lambda *a, **k: {'model_sha256': 'other'})
+    out = tmp_path/'wrong.html'
+    assert show(run, out) == 2 and not out.exists()
+
+
+def test_keep_competing_angle_origins_and_report_unusable_rows(tmp_path):
+    from nasolve import checkpoint_density as view
+    from nasolve.model_assessment import file_sha256
+    from .test_refinement_residue_geometry import with_angle
+
+    model, geo = with_angle(tmp_path)
+    text = geo.read_text()
+    angle = text[text.index("Bond angle |"):]
+    geo.write_text(text + angle.replace("covalent geometry", "User supplied")
+                   .replace("2.50e-01 81.0", "0.00e+00 0.0"))
+    labels = view._model_labels(model)[1]
+    atoms = [dict(key=k) for k, _ in reversed(list(labels.values())) if k[0] == 'B:4']
+
+    def read():
+        paths = dict(model=model, geometry=geo)
+        refs = {k: dict(sha256=file_sha256(v)) for k, v in paths.items()}
+        return view._ruler_terms(paths, ['B:4'], refs, atoms)
+
+    terms = [t for t in read()['rows'] if len(t['indices']) == 3]
+    assert len(terms) == 2 and terms[0]['indices'] == terms[1]['indices']
+    assert {t['origin']: t['weight'] for t in terms} == {'User supplied': 0., 'covalent geometry': .25}
+    geo.write_text(geo.read_text().replace('108.00 90.00', '108.00 91.00', 1))
+    table = read()
+    assert table['sites']['B:4']['angles'] == 'UNASSESSED'
+    assert all(len(t['indices']) == 2 for t in table['rows'])

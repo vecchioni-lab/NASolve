@@ -326,7 +326,10 @@ nasolve show "$RUN" --checkpoint refine-001 --site A:12 B:4 --density-html pair.
 Choose a new private file outside the run. Switch models without moving
 the camera or recalculating the map. **Lowest atom Δρ** follows the
 smallest signed sample at a displayed refined atom, even if the red
-contour is empty. The page needs `phenix.python` to generate and WebGL
+contour is empty. Use **Measure** to pick a distance or an angle in
+both models. Choose a row in **Final GEO** to see its atoms and the
+restraint used for the child. **Centre picks** frames both states
+together. The page needs `phenix.python` to generate and WebGL
 to view. It leaves the checkpoint selection unchanged.
 [See the example, required files and limits](docs/dohu-walkthrough.md#compare-the-same-sites).
 

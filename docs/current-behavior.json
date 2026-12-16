@@ -76,6 +76,7 @@
         "refinement",
         "checkpoint_list",
         "refined_checkpoint_links",
+        "residue_geometry",
         "checkpoint_density",
         "checkpoint_inspection"
       ]
@@ -812,11 +813,18 @@
       "result": "Checks the existing Free-R set and compares eligible refinement trials from the reviewed parent. The operator can inspect and explicitly select a candidate.",
       "guide": "README.md#run-automr-through-autorefine"
     },
+    "residue_geometry": {
+      "title": "Check the printed bond and angle targets at each residue",
+      "mode": "inspection",
+      "argv": ["nasolve", "cif-doctor", "residue-geometry", "RUN", "--checkpoint", "ID", "--site", "A:12", "--site", "B:4"],
+      "result": "Repeat --site for each residue. Read the coverage before comparing the largest departures. OBSERVED means the final geometry table records terms within the residue. The model still needs inspection. Use --json for every available row.",
+      "guide": "docs/cif-doctor.md#checking-bonds-and-angles-in-the-refined-model"
+    },
     "checkpoint_density": {
       "title": "Compare a refinement with its parent on one map",
       "mode": "inspection",
       "argv": ["nasolve", "show", "RUN", "--checkpoint", "ID", "--site", "A:12", "B:4", "--density-html", "pair.html"],
-      "result": "Choose written sites and a fresh private file outside the run. The HTML keeps the child's unfilled and difference maps fixed while you switch models. Lowest atom Δρ compares samples at the selected refined atoms. Requires NASolve[topology] and phenix.python. No checkpoint changes.",
+      "result": "Choose written sites and a fresh private file outside the run. The HTML keeps the child's unfilled and difference maps fixed while you switch models. Use Measure for a distance or angle in both models. The listed targets apply only to the refinement. Lowest atom Δρ compares samples at the selected refined atoms. Requires NASolve[topology] and phenix.python. No checkpoint changes.",
       "guide": "docs/dohu-walkthrough.md#compare-the-same-sites"
     },
     "checkpoint_inspection": {

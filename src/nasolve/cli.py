@@ -615,8 +615,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     show.add_argument("--coot", help="one-run Coot executable override")
     show.add_argument("--density-html", type=Path, metavar="NEW.html",
-                      help="save a local refinement and parent comparison on the fixed child map "
-                           "without launching Coot (requires --checkpoint and --site)")
+                      help="save a local page to measure distances and angles in the refinement and parent "
+                           "on the fixed child map, without launching Coot (requires --checkpoint and --site)")
     show.add_argument("--site", action="extend", nargs="+", metavar="CHAIN:NUMBER",
                       help="sites in the written asymmetric unit for --density-html, e.g. A:12 B:4")
     return parser
@@ -1838,6 +1838,7 @@ def _show(args: argparse.Namespace) -> int:
                 return 2
             print(f"Saved {args.density_html} with the refinement map held fixed. "
                   "No checkpoint was selected or changed.")
+            print("Open Measure to pick atoms or choose a printed bond or angle from Final GEO.")
             _print_show_warnings(automation)
             return 0
         coot = discover_coot(config, explicit=args.coot)

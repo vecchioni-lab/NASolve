@@ -8,6 +8,13 @@ repository history.
 
 ## [Unreleased]
 
+- [Measure a distance or angle](docs/dohu-walkthrough.md#compare-the-same-sites)
+  in both displayed models. The offline checkpoint page also lists
+  final within-residue targets from CIF Doctor. Pick atoms by label
+  or click in 3D, centre them and reopen a link to those picks.
+  Generate a new HTML file to use the controls. Existing runs and
+  saved pages need no migration.
+
 - [Follow the published DOHU example](docs/dohu-walkthrough.md) with
   `nasolve guide --route dohu`. For a usable refinement, add
   `--checkpoint ID --site A:12 B:4 --density-html pair.html` to

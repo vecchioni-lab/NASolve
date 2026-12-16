@@ -163,6 +163,7 @@ def test_dohu_keeps_one_run_and_child_through_both_inspections(tmp_path, monkeyp
         ["nasolve", "autorefine", "RUN"],
         ["nasolve", "checkpoints", "list", "RUN"],
         ["nasolve", "cif-doctor", "assess", "--run", "RUN", "--checkpoint", "ID", "--refined-links", "--json"],
+        ["nasolve", "cif-doctor", "residue-geometry", "RUN", "--checkpoint", "ID", "--site", "A:12", "--site", "B:4"],
         ["nasolve", "show", "RUN", "--checkpoint", "ID", "--site", "A:12", "B:4", "--density-html", "pair.html"],
         ["nasolve", "show", "RUN", "--checkpoint", "ID"],
     ]

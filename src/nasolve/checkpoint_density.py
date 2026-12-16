@@ -15,6 +15,7 @@ from .model_inspection import inspect_model_map
 from .nick_catcher import _difference_coefficients
 from .pre_mr_pose import write_new_outputs
 from .refinement_link_geometry import _model_labels, _printed_rows
+from .refinement_residue_geometry import inspect_residue_geometry
 
 
 _COLUMNS = (("2mFo-DFc", "2FOFCWT_no_fill", "PH2FOFCWT_no_fill"),
@@ -101,6 +102,26 @@ def _local_scene(paths, sites):
     return model, scene
 
 
+def _ruler_terms(paths, sites, refs, atoms):
+    """Index the child's printed intramonomer terms by displayed atom identity."""
+    report = inspect_residue_geometry(paths["model"], sites, geometry=paths["geometry"])
+    if any(report[role + "_sha256"] != refs[role]["sha256"] for role in ("model", "geometry")):
+        raise ValueError("The printed geometry or model changed during inspection.")
+    indices = {atom["key"]: i for i, atom in enumerate(atoms)}
+    coverage, rows = {}, []
+    for residue in report["sites"]:
+        site, component = residue["site"], residue["component"]
+        coverage[site] = {}
+        for kind in ("bonds", "angles"):
+            section = residue[kind]
+            coverage[site][kind] = section["status"]
+            for entry in section["rows"] or ():
+                row = entry.copy()
+                row["indices"] = [indices[site, component, atom] for atom in row.pop("atoms")]
+                rows.append(row)
+    return dict(sites=coverage, rows=rows)
+
+
 def _selection(model, path):
     """Check the stored columns and bind their common finite signed HKL membership."""
     import gemmi
@@ -185,6 +206,7 @@ def save_comparison(run, checkpoint, sites, out, installation, *, provisional=Fa
     start = _inputs(run, checkpoint)
     name, parent, paths, refs, _, status = start
     model, scene = _local_scene(paths, sites)
+    geometry = _ruler_terms(paths, sites, refs, scene["atoms"])
     source = _selection(model, paths["map"])
     request = dict(selection=source, center=scene["center"], extent=scene["extent"],
                    positions=[a["native"] for a in scene["atoms"]])
@@ -196,7 +218,7 @@ def save_comparison(run, checkpoint, sites, out, installation, *, provisional=Fa
     title = " · ".join(dict.fromkeys(" ".join(a["key"][:2]) for a in scene["atoms"]))
     warning = "PROVISIONAL FULL-AUTO. " if provisional else ""
     page = density_inspection_html(
-        scene, title=title, subtitle=f"{warning}Compare {name} ({status}) with {parent} on the fixed {name} map. "
+        scene, checkpoint_geometry=geometry, title=title, subtitle=f"{warning}Compare {name} ({status}) with {parent} on the fixed {name} map. "
         "Inspection only. These coefficients may include Free reflections.",
         model_labels=(name, parent), map_labels=(name, "Hide density"),
         source_note=f"Phenix {installation.version} reads {source['count']:,} common reflections from "

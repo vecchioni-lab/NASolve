@@ -9,8 +9,10 @@ explains the full path; the [audited roadmap](topostitch-roadmap.md) owns open g
 [DOHU from diffraction to a density check](dohu-walkthrough.md) follows
 a modified pair from the published W example into one refinement.
 Use `nasolve guide --route dohu` for the commands and
-[compare the two models on one map](dohu-walkthrough.md#compare-the-same-sites)
-before inspecting the symmetry mates.
+[measure the same sugar angle on one map](dohu-walkthrough.md#compare-the-same-sites)
+before inspecting the symmetry mates. The viewer uses the
+[residue geometry reader](cif-doctor.md#checking-bonds-and-angles-in-the-refined-model)
+to identify targets used in the refinement.
 
 [From a NAPrep drawing to a model in Coot](drawing-to-coot.md) follows the
 installed commands from original working data through placement, crystal

@@ -47,5 +47,5 @@
     <text class="n rust" x="46" y="-53">84.54°</text>
   </g>
   <path d="M32 307H1048" stroke="#c8d4da"/>
-  <text class="note" x="32" y="338">Angles from the Phenix geometry tables. Each diagram aligns the C3′–C4′ bond and uses equal lengths for clarity.</text>
+  <text class="note" x="32" y="338">Phenix printed 84.54°. The viewer measures 84.49° from the rounded PDB. Bond lengths are equal here for clarity.</text>
 </svg>

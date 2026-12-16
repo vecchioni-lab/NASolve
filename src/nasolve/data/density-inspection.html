@@ -15,6 +15,25 @@ body[data-theme=paper] button,body[data-theme=paper] select{background:#f3f3eb;c
 /* End strand styles */
 #picked{position:absolute;border:2px solid #ffcd52;border-radius:50%;box-shadow:0 0 0 1px #19212d,0 0 0 2px #fff9;pointer-events:none;transform:translate(-50%,-50%)}
 .readout{align-items:center}.stage{overflow:hidden}
+#pick-link{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+#frame-picks:disabled{opacity:.55;cursor:default}
+#measure{border-color:#d2a841;font-weight:600}#measure[aria-pressed=true]{background:#ffdb60;color:#142b36}
+#ruler{border-top:1px solid var(--line);margin:12px 0 0;padding:12px 0;font-size:13px}
+#ruler [hidden]{display:none}
+.ruler-head,.atom-slots,.compare,.ruler-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.ruler-head{justify-content:space-between;gap:10px 20px}.ruler-tools,.ruler-tools label{min-width:0;max-width:100%}
+.ruler-tools select{width:305px;min-width:0;text-overflow:ellipsis}
+.compare{gap:18px}.compare span{display:grid;max-width:180px;overflow-wrap:anywhere;color:var(--muted);font-size:12px}
+.compare b{font-size:21px;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.2;letter-spacing:-.03em}
+.atom-slots{margin:9px 0 5px}.atom-slots label{font-weight:650}.atom-slots select{max-width:175px;font-weight:400}
+#target-rows,#pick-hint{color:var(--muted);font-size:12px}#target-rows{font-variant-numeric:tabular-nums}
+#ruler-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+#ruler-lines circle{fill:#ffdb60;stroke:#142b36;stroke-width:2px}#ruler-lines text{fill:#142b36;font:750 12px system-ui,sans-serif}
+@media(max-width:650px){
+ .atom-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr))}
+ .atom-slots select{min-width:0;width:100%;padding:7px 2px;max-width:none}.atom-slots label{min-width:0}
+ #pick-hint{grid-column:1/-1}.compare b{font-size:19px}.ruler-tools label{width:100%}.ruler-tools select{flex:1}
+}
 </style></head><body data-theme="slate"><main>
 <div class="themes" aria-label="Background"><button id="paper" aria-pressed="false">Paper</button><button id="slate" aria-pressed="true">Slate</button></div>
 <div class="eyebrow">NASolve · model and density inspection</div><h1>__TITLE__</h1>
@@ -23,6 +42,7 @@ body[data-theme=paper] button,body[data-theme=paper] select{background:#f3f3eb;c
  <div class="control"><span class="label">Model</span><div class="joined"><button id="native" aria-pressed="true">__NATIVE_LABEL__</button><button id="full" aria-pressed="false">__FULL_LABEL__</button></div></div>
  <label><span class="label">Density from</span><select id="map"><option value="native">__NATIVE_MAP_LABEL__</option><option value="full">__FULL_MAP_LABEL__</option></select></label>
  <div class="control contour-control"><label><span class="label">Contour</span><select id="contour-map" aria-label="Map controlled by contour slider"><option value="difference">Difference (±)</option><option value="ordinary">2mFo−DFc</option></select></label><input id="sigma" aria-label="Selected map contour level" type="range" min="1.5" max="6" step="0.5" value="3.5"><span id="sigma-value">3.5σ</span></div>
+ <button id="measure" aria-pressed="false" aria-controls="ruler">Measure</button>
  <details class="view-options"><summary>View options</summary><div class="options">
  <label><span class="label">Drawing</span><select id="style"><option value="sketch">Contour sketch</option><option value="shell">Soft shell</option></select></label>
  <label><span class="label">Open front</span><input id="cut" type="range" min="0" max="85" value="0"><span id="cut-value">0%</span></label>
@@ -36,15 +56,34 @@ body[data-theme=paper] button,body[data-theme=paper] select{background:#f3f3eb;c
  <label><input id="positive" type="checkbox"><span class="swatch green"></span><span id="positive-label">mFo−DFc +3.5σ</span></label>
  <span id="map-note">Map stays fixed while you switch models.</span>
 </div>
+<section id="ruler" hidden aria-label="Measure the two models">
+ <div class="ruler-head">
+  <div class="ruler-tools">
+   <div class="joined"><button id="distance" aria-pressed="true">Distance</button><button id="angle" aria-pressed="false">Angle</button></div>
+   <button id="clear">Clear</button><button id="frame-picks" disabled>Centre picks</button>
+   <label id="jump-label" hidden>Final GEO <select id="jump" aria-label="Choose a printed bond or angle by absolute deviation"><option value="">Select by largest |Δ/σ|</option></select></label>
+  </div>
+  <div class="compare" aria-live="polite"><span>__FULL_LABEL__<b id="full-value"></b></span><span>__NATIVE_LABEL__<b id="native-value"></b></span></div>
+ </div>
+ <div class="atom-slots">
+  <label>1<select id="pick1" aria-label="First atom"></select></label>
+  <label>2<select id="pick2" aria-label="Second atom, angle vertex"></select></label>
+  <label id="slot3" hidden>3<select id="pick3" aria-label="Third atom"></select></label>
+  <span id="pick-hint" role="status"></span><a id="pick-link" hidden>Link to picks</a>
+ </div>
+ <div id="target-rows" aria-live="polite"></div>
+ <p class="note">Direct 3D measurements in the supplied coordinates. Atom 2 is the angle vertex. No symmetry search.</p>
+</section>
 <div id="error" role="alert"></div>
 <div class="stage"><canvas id="view" tabindex="0" aria-label="Rotatable 3D model and available density surfaces. Arrow keys rotate; plus and minus zoom; Home resets."></canvas>
-<span id="picked" hidden aria-hidden="true"></span><div class="overlay" id="scope">Loading saved density…</div><div class="help">Drag to turn · scroll to zoom · click an atom</div><button class="reset" id="reset">Reset view</button></div>
+<span id="picked" hidden aria-hidden="true"></span><svg id="ruler-lines" aria-hidden="true"></svg><div class="overlay" id="scope">Loading saved density…</div><div class="help">Drag to turn · scroll to zoom · click an atom</div><button class="reset" id="reset">Reset view</button></div>
 <div class="readout"><button id="lowest" title="Select the lowest signed difference sample among the displayed atoms, regardless of the contour level" hidden>Lowest atom Δρ</button><div id="selected" class="selected" aria-live="polite"></div><div class="scale" id="scale"></div></div>
 <p class="note">Solid atoms and bonds are the actual model. Coloured lines follow genuine density surfaces. Residual contours farther from the displayed atoms fade gently by distance; turn that off in View options to see the full field. Contour level, contrast and fading are display choices, not a noise classification. Model movement is at its true scale.</p>
 <details><summary>What is shown</summary>
 <p>__SOURCE_NOTE__</p><p>__FRAME_NOTE__</p>
 <p>Source and frame notes are supplied by the calling workflow. This display does not authenticate coefficient generation, frame correspondence or scientific acceptance. Model and map selections remain independent; comparing them does not establish that they belong together.</p>
 <p>Contour bands are intersections with planes 1.1 Å apart; outlines follow the surface silhouette. A clipped or absent contour does not establish absent density. Optional fading uses distance to the displayed atoms: full strength within 1.5 Å, smoothly reduced to 15% beyond 3.5 Å. It never changes the map. Each map retains its own normalization; this is not an absolute electron-density comparison.</p>
+<p>Measure uses direct 3D distances and angles in each model. The gold marks identify your picks. They do not establish a bond. Centre picks uses one camera for both models. Link to picks stores the ordered atom labels in a local page fragment. Keep it with this private file.</p>
 <p id="provenance"></p></details>
 <footer>Read-only inspection · no coordinate editing, refinement or checkpoint selection</footer>
 </main>
@@ -59,12 +98,12 @@ if(packed.startsWith('__PACKED_'))throw Error('This is an unfilled template. Gen
 const bytes=Uint8Array.from(atob(packed),c=>c.charCodeAt(0));
 const D=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
 const gl=canvas.getContext('webgl',{antialias:true,alpha:false,preserveDrawingBuffer:true});if(!gl)throw Error('This browser does not provide WebGL.');
-const vs=`attribute vec3 p;attribute vec3 n;attribute vec3 c;attribute vec2 d;uniform mat3 rot;uniform vec3 center;uniform float scale;uniform float aspect;uniform float modelIndex;varying vec3 normal;varying vec3 colour;varying float depth;varying float atomDistance;void main(){vec3 q=rot*(p-center);gl_Position=vec4(q.x*scale/aspect,q.y*scale,-q.z/50.0,1.0);normal=rot*n;colour=c;depth=q.z;atomDistance=mix(d.x,d.y,modelIndex);}`;
+const vs=`attribute vec3 p;attribute vec3 n;attribute vec3 c;attribute vec2 d;uniform mat3 rot;uniform vec3 center;uniform vec3 pivot;uniform float scale;uniform float aspect;uniform float modelIndex;varying vec3 normal;varying vec3 colour;varying float depth;varying float atomDistance;void main(){vec3 q=rot*(p-center);vec2 xy=(rot*(p-pivot)).xy;gl_Position=vec4(xy.x*scale/aspect,xy.y*scale,-q.z/50.0,1.0);normal=rot*n;colour=c;depth=q.z;atomDistance=mix(d.x,d.y,modelIndex);}`;
 const fs=`precision mediump float;varying vec3 normal;varying vec3 colour;varying float depth;varying float atomDistance;uniform float alpha;uniform float lit;uniform float clip;uniform float paper;uniform float focus;uniform float signedLayer;uniform float contrast;void main(){if(depth>clip)discard;vec3 base=colour;float opacity=alpha;if(lit>0.5){vec3 N=normalize(normal);vec3 L=normalize(vec3(-.4,.65,1.0));vec3 H=normalize(L+vec3(0.0,0.0,1.0));float light=.38+.50*max(0.0,dot(N,L))+.12*max(0.0,dot(N,normalize(vec3(.8,-.2,.35))));float highlight=.10*pow(max(0.0,dot(N,H)),22.0);base=base*light+vec3(highlight);}else{if(paper>0.5){if(colour.r>colour.g)base=vec3(.68,.20,.25);else if(colour.b>colour.g)base=vec3(.25,.46,.60);else base=vec3(.17,.48,.30);}else{if(colour.r>colour.g)base=vec3(.98,.46,.50);else if(colour.g>colour.b)base=vec3(.42,.87,.58);}if(focus>0.5&&signedLayer>0.5){float t=clamp((atomDistance-1.5)/2.0,0.0,1.0);float fade=t*t*(3.0-2.0*t);opacity*=1.0-.85*fade;}opacity=min(.97,opacity*contrast*mix(1.0,1.45,paper));}gl_FragColor=vec4(base,opacity);}`;
 function shader(kind,text){const s=gl.createShader(kind);gl.shaderSource(s,text);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
 const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vs));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);
 const A={};for(const name of ['p','n','c','d'])A[name]=gl.getAttribLocation(program,name);
-const U={};for(const name of ['rot','center','scale','aspect','alpha','lit','clip','paper','focus','signedLayer','modelIndex','contrast'])U[name]=gl.getUniformLocation(program,name);
+const U={};for(const name of ['rot','center','pivot','scale','aspect','alpha','lit','clip','paper','focus','signedLayer','modelIndex','contrast'])U[name]=gl.getUniformLocation(program,name);
 const add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),mul=(a,s)=>a.map(v=>v*s),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>{const l=Math.hypot(...a);return l?mul(a,1/l):[0,0,1];};
 function vertex(out,p,n,c,d=[0,0]){out.push(...p,...n,...c,...d);}
 function triangle(out,a,b,c,colour,distances=[[0,0],[0,0],[0,0]]){const n=unit(cross(sub(b,a),sub(c,a)));vertex(out,a,n,colour,distances[0]);vertex(out,b,n,colour,distances[1]);vertex(out,c,n,colour,distances[2]);}
@@ -178,10 +217,173 @@ function makeLayer(layer){const v=[];for(let i=0;i<layer.vertices.length;i+=3)v.
 const contourLevels={ordinary:1,difference:3.5};const layerCache=new Map();function activeLayers(){if(D.layers[map].length===0)return [];const key=map+':'+contourLevels.ordinary+':'+contourLevels.difference;if(!layerCache.has(key)){const chosen=D.layers[map].filter(l=>l.type==='2mFo-DFc'?l.level===contourLevels.ordinary:Math.abs(l.level)===contourLevels.difference);if(chosen.length!==3)throw Error('Saved contour level unavailable');layerCache.set(key,chosen.map(makeLayer));while(layerCache.size>3){const oldest=layerCache.keys().next().value;for(const l of layerCache.get(oldest))for(const b of [l.fill,l.bands,l.silhouette])gl.deleteBuffer(b.buffer);layerCache.delete(oldest);}}return layerCache.get(key);}
 let model='native',map='native',theme='slate',yaw=.38,pitch=.62,zoom=1.12,selected=Math.max(0,D.atoms.findIndex(a=>a.element==='P')),drag=null,width=1,height=1,aspect=1,scale=1,rotation=[];
 const radius=Math.hypot(...D.extent)/2;
+// The original depth origin keeps clipping and fading independent of framing.
+let pivot=D.center, frameRadius=0;
 function matrix(){const c=Math.cos(yaw),s=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);return [c,sp*s,cp*s,0,cp,-sp,-s,sp*c,cp*c];}
-function transform(p){const q=sub(p,D.center),r=rotation;return [r[0]*q[0]+r[3]*q[1]+r[6]*q[2],r[1]*q[0]+r[4]*q[1]+r[7]*q[2],r[2]*q[0]+r[5]*q[1]+r[8]*q[2]];}
+function transform(p){const q=sub(p,pivot),r=rotation;return [r[0]*q[0]+r[3]*q[1]+r[6]*q[2],r[1]*q[0]+r[4]*q[1]+r[7]*q[2],r[2]*q[0]+r[5]*q[1]+r[8]*q[2]];}
 function drawBuffer(b,mode,alpha,lighting,clip,signed=0){gl.bindBuffer(gl.ARRAY_BUFFER,b.buffer);for(const [name,offset,size] of [['p',0,3],['n',12,3],['c',24,3],['d',36,2]]){gl.enableVertexAttribArray(A[name]);gl.vertexAttribPointer(A[name],size,gl.FLOAT,false,44,offset);}gl.uniform1f(U.alpha,alpha);gl.uniform1f(U.lit,lighting);gl.uniform1f(U.clip,clip);gl.uniform1f(U.signedLayer,signed);gl.drawArrays(mode,0,b.count);}
 function visible(layer){return $(layer.type==='2mFo-DFc'?'ordinary':layer.level<0?'negative':'positive').checked;}
+function rulerValue(points){
+  const [a,b,c]=points, u=sub(a,b), left=Math.hypot(...u);
+  if(points.length===2)return left;
+  const v=sub(c,b), right=Math.hypot(...v);
+  if(left<1e-12||right<1e-12)return null;
+  const cosine=dot(u,v)/(left*right);
+  return Math.acos(Math.max(-1,Math.min(1,cosine)))*180/Math.PI;
+}
+function samePicks(indices,picks){
+  return indices.length===picks.length && (indices.every((id,i)=>id===picks[i]) ||
+         indices.every((id,i)=>id===picks[picks.length-1-i]));
+}
+function rulerIndices(labels,names){
+  if((names.length!==2&&names.length!==3)||new Set(names).size!==names.length)return null;
+  const ids=names.map(name=>labels.indexOf(name));
+  return ids.every((id,i)=>id>=0&&labels.lastIndexOf(names[i])===id)?ids:null;
+}
+// The ruler follows atom identities. Only the overlay uses the camera.
+const rulers=[$('pick1'),$('pick2'),$('pick3')], geometry=D.checkpoint_geometry;
+const terms=(geometry?.rows||[]).slice().sort((a,b)=>Math.abs(b.signed_widths)-Math.abs(a.signed_widths));
+const atomLabels=D.atoms.map(atom=>atom.label);
+let picks=[null,null];
+for(const [slot,menu] of rulers.entries()){
+  menu.add(new Option('Choose atom',''));
+  D.atoms.forEach((atom,index)=>menu.add(new Option(atom.label,String(index))));
+  menu.onchange=()=>{
+    const id=menu.value===''?null:Number(menu.value);
+    if(id!==null && picks.includes(id) && picks[slot]!==id){
+      menu.value=picks[slot]??'';
+      $('pick-hint').textContent='Choose a different atom for each position.';
+      return;
+    }
+    picks[slot]=id;
+    if(id!==null){selected=id;$('picked').hidden=false;}
+    updateRuler();
+  };
+}
+if(geometry){
+  $('jump-label').hidden=false;
+  for(const [i,row] of terms.entries()){
+    const atoms=row.indices.map(j=>D.atoms[j].key);
+    const names=atoms[0][0]+' '+atoms.map(key=>key[2]).join('–');
+    $('jump').add(new Option(names+'  '+signed(row.signed_widths)+'σ  · '+row.origin,String(i)));
+  }
+  $('jump').disabled=!terms.length;
+  if(!terms.length)$('jump').options[0].text='No observed residue terms';
+  $('jump').onchange=()=>{
+    if($('jump').value==='')return;
+    picks=terms[Number($('jump').value)].indices.slice();
+    selected=picks[1];$('picked').hidden=true;updateRuler($('jump').value);
+  };
+}
+function signed(value){return (value>0?'+':'')+value.toFixed(2);}
+function describeTerms(){
+  const box=$('target-rows');
+  box.replaceChildren();
+  if(!geometry||picks.includes(null))return;
+  const site=D.atoms[picks[0]].key[0];
+  if(picks.some(i=>D.atoms[i].key[0]!==site)){
+    box.textContent='Across residues · coordinates only. Check inter-residue restraints separately.';
+    return;
+  }
+  const matches=terms.filter(row=>samePicks(row.indices,picks));
+  if(!matches.length){
+    const status=geometry.sites[site][picks.length===2?'bonds':'angles'];
+    box.textContent=status==='OBSERVED'?'No matching same-image row in the final residue table.':
+      site+' · '+status+' · no target available for these picks.';
+  }
+  for(const row of matches){
+    const unit=picks.length===2?' Å':'°';
+    const line=document.createElement('div');
+    line.textContent=D.display_labels.native+' only · '+row.origin+' · GEO '+row.printed_model+unit+
+      ' · target '+row.target+' ± '+row.sigma+unit+' · PDB '+signed(row.signed_widths)+'σ'+
+      (row.slack===undefined?'':' before slack ('+row.slack+' Å)')+' · weight '+row.weight;
+    box.append(line);
+  }
+}
+function updateRuler(jump=''){
+  const angle=picks.length===3, missing=picks.indexOf(null);
+  $('jump').value=jump;
+  $('distance').setAttribute('aria-pressed',String(!angle));
+  $('angle').setAttribute('aria-pressed',String(angle));
+  $('slot3').hidden=!angle;
+  $('frame-picks').disabled=missing!==-1;
+  const names=picks.map(i=>atomLabels[i]);
+  const canLink=missing===-1&&rulerIndices(atomLabels,names);
+  $('pick-link').hidden=!canLink;
+  if(canLink)$('pick-link').href='#'+new URLSearchParams(names.map(name=>['measure',name]));
+  else $('pick-link').removeAttribute('href');
+  rulers.forEach((menu,i)=>{menu.value=picks[i]??'';});
+  $('pick-hint').textContent=missing===-1?'Change a label or clear to start again.':
+    'Click atom '+(missing+1)+' or choose its label.'+(angle?' Atom 2 is the vertex.':'');
+  for(const state of ['full','native']){
+    const result=$(state+'-value');
+    if(missing!==-1){result.textContent='—';continue;}
+    const value=rulerValue(picks.map(i=>D.atoms[i][state]));
+    result.textContent=value===null?'Undefined':value.toFixed(angle?2:3)+(angle?'°':' Å');
+  }
+  describeTerms();draw();
+}
+function pickForRuler(index){
+  if($('ruler').hidden)return;
+  const slot=picks.indexOf(null);
+  if(slot===-1)return;
+  if(picks.includes(index)){
+    $('pick-hint').textContent='Already selected. Choose a different atom for '+(slot+1)+'.';
+    return;
+  }
+  picks[slot]=index;updateRuler();return true;
+}
+function centrePicks(){
+  const points=picks.flatMap(i=>[D.atoms[i].native,D.atoms[i].full]);
+  pivot=mul(points.reduce(add),1/points.length);
+  frameRadius=1.8+Math.max(...points.map(p=>Math.hypot(...sub(p,pivot))));
+  zoom=1;draw();
+}
+function openPicks(){
+  const names=new URLSearchParams(location.hash.slice(1)).getAll('measure');
+  if(!names.length)return;
+  const indices=rulerIndices(atomLabels,names);
+  $('ruler').hidden=false;$('measure').setAttribute('aria-pressed','true');
+  if(!indices){
+    picks=[null,null];updateRuler();
+    $('pick-hint').textContent='Choose two or three distinct atoms. The linked labels could not be matched uniquely.';
+    return;
+  }
+  picks=indices;selected=picks[1];$('picked').hidden=true;
+  updateRuler();centrePicks();
+  if(canvas.getBoundingClientRect().bottom>innerHeight)$('ruler').scrollIntoView({block:'start'});
+}
+$('frame-picks').onclick=centrePicks;
+function drawRuler(){
+  const overlay=$('ruler-lines');
+  overlay.replaceChildren();
+  if($('ruler').hidden)return;
+  const xy=picks.map(id=>{
+    if(id===null)return null;
+    const [x,y]=transform(D.atoms[id][model]);
+    return [width*(1+x*scale/aspect)/2,height*(1-y*scale)/2];
+  });
+  for(let i=1;i<xy.length;i++){
+    if(!xy[i-1]||!xy[i])continue;
+    const points={x1:xy[i-1][0],y1:xy[i-1][1],x2:xy[i][0],y2:xy[i][1]};
+    svgChild(overlay,'line',{...points,stroke:'#142b36','stroke-width':5});
+    svgChild(overlay,'line',{...points,stroke:'#ffdb60','stroke-width':3,'stroke-dasharray':'5 2'});
+  }
+  xy.forEach((pos,i)=>{
+    if(!pos)return;
+    const [x,y]=pos;
+    svgChild(overlay,'circle',{cx:x,cy:y,r:9});
+    svgChild(overlay,'text',{x,y:y+4,'text-anchor':'middle'}).textContent=i+1;
+  });
+}
+$('measure').onclick=()=>{
+  $('ruler').hidden=!$('ruler').hidden;
+  $('measure').setAttribute('aria-pressed',String(!$('ruler').hidden));
+  updateRuler($('jump').value);
+};
+$('clear').onclick=()=>{picks.fill(null);$('picked').hidden=true;updateRuler();};
+$('distance').onclick=()=>{picks=picks.slice(0,2);updateRuler();};
+$('angle').onclick=()=>{if(picks.length===2)picks.push(null);updateRuler();};
 function sampleTools(){
  const samples=D.atom_samples[map]?.['mFo-DFc'];
  $('lowest').hidden=model!==map||!samples;
@@ -193,25 +395,31 @@ $('lowest').onclick=()=>{
  const samples=D.atom_samples[map]['mFo-DFc'];
  selected=samples.indexOf(Math.min(...samples));$('picked').hidden=false;draw();
 };
-function draw(){rotation=matrix();scale=Math.min(1.8/(D.extent[0]/aspect),1.8/D.extent[1],1.8/D.extent[2])*zoom;gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(...(theme==='paper'?[.976,.973,.949,1]:[.145,.165,.188,1]));gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.depthMask(true);gl.disable(gl.BLEND);gl.uniformMatrix3fv(U.rot,false,new Float32Array(rotation));gl.uniform3fv(U.center,new Float32Array(D.center));gl.uniform1f(U.scale,scale);gl.uniform1f(U.aspect,aspect);gl.uniform1f(U.paper,theme==='paper'?1:0);gl.uniform1f(U.contrast,Number($('contrast').value));gl.uniform1f(U.focus,$('focus').checked?1:0);gl.uniform1f(U.modelIndex,model==='native'?0:1);drawBuffer(models[theme][model],gl.TRIANGLES,1,1,1000);
+function draw(){
+ rotation=matrix();
+ scale=frameRadius ? .9*Math.min(aspect,1)*zoom/frameRadius :
+   Math.min(1.8*aspect/D.extent[0],1.8/D.extent[1],1.8/D.extent[2])*zoom;
+ gl.uniform3fv(U.pivot,new Float32Array(pivot));
+ gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(...(theme==='paper'?[.976,.973,.949,1]:[.145,.165,.188,1]));gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.depthMask(true);gl.disable(gl.BLEND);gl.uniformMatrix3fv(U.rot,false,new Float32Array(rotation));gl.uniform3fv(U.center,new Float32Array(D.center));gl.uniform1f(U.scale,scale);gl.uniform1f(U.aspect,aspect);gl.uniform1f(U.paper,theme==='paper'?1:0);gl.uniform1f(U.contrast,Number($('contrast').value));gl.uniform1f(U.focus,$('focus').checked?1:0);gl.uniform1f(U.modelIndex,model==='native'?0:1);drawBuffer(models[theme][model],gl.TRIANGLES,1,1,1000);
  gl.depthMask(false);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);const cut=Number($('cut').value),clip=cut===0?1000:radius*(1-2*cut/100);const view=[rotation[2],rotation[5],rotation[8]];
  for(const l of activeLayers()){if(!visible(l.source))continue;const signed=l.source.type==='mFo-DFc'?1:0;if($('style').value==='shell')drawBuffer(l.fill,gl.TRIANGLES,.045,0,clip,signed);drawBuffer(l.bands,gl.LINES,$('style').value==='shell'?.18:.36,0,clip,signed);const signs=l.faces.map(n=>dot(n,view)>0),lines=[];for(const e of l.edges)if(e.faces.length===1||signs[e.faces[0]]!==signs[e.faces[1]]){vertex(lines,l.vertices[e.a],[0,0,0],l.colour,l.distances[e.a]);vertex(lines,l.vertices[e.b],[0,0,0],l.colour,l.distances[e.b]);}gl.bindBuffer(gl.ARRAY_BUFFER,l.silhouette.buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(lines),gl.DYNAMIC_DRAW);l.silhouette.count=lines.length/11;drawBuffer(l.silhouette,gl.LINES,.67,0,clip,signed);}
  gl.depthMask(true);const a=D.atoms[selected];$('scope').textContent=D.display_labels[model]+' · '+(D.layers[map].length?(cut?`front density clipped ${cut}%`:'full local density envelope'):'coordinates only');$('cut-value').textContent=cut+'%';const sample=D.atom_samples[map]?.['mFo-DFc']?.[selected];$('selected').textContent=a.label+' · movement '+a.movement_A.toFixed(3)+' Å'+(model===map&&Number.isFinite(sample)?' · mFo−DFc at atom '+sample.toFixed(2)+'σ':' · no sample for this model/map selection');$('scale').textContent='1 Å = '+(scale*height/2).toFixed(0)+' screen px';const hasMap=D.layers[map].length>0;$('map-note').textContent=hasMap?'Map held fixed: '+D.display_map_labels[map]+'. Correspondence is described below.':(D.display_map_labels[map]==='Hide density'?'Density hidden.':'No saved density for this map selection');for(const id of ['sigma','contour-map','ordinary','negative','positive'])$(id).disabled=!hasMap;
- drawStrandEnds();sampleTools();
+ drawStrandEnds();sampleTools();drawRuler();
  const sigma=Number($('sigma').value);$('sigma-value').textContent=sigma.toFixed(1)+'σ';$('ordinary-label').textContent='2mFo−DFc +'+contourLevels.ordinary.toFixed(1)+'σ';$('negative-label').textContent='mFo−DFc −'+contourLevels.difference.toFixed(1)+'σ';$('positive-label').textContent='mFo−DFc +'+contourLevels.difference.toFixed(1)+'σ';$('contrast-value').textContent=Number($('contrast').value).toFixed(1)+'×';const error=gl.getError();if(error!==gl.NO_ERROR)throw Error('WebGL rendering error '+error);
 }
 function resize(){const r=canvas.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);width=r.width;height=r.height;aspect=width/height;canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);draw();}
-function reset(){$('picked').hidden=true;yaw=.38;pitch=.62;zoom=1.12;draw();}
+function reset(){pivot=D.center;frameRadius=0;$('picked').hidden=true;yaw=.38;pitch=.62;zoom=1.12;draw();}
 for(const name of ['native','full'])$(name).addEventListener('click',()=>{model=name;for(const other of ['native','full'])$(other).setAttribute('aria-pressed',String(other===name));draw();});
 $('map').addEventListener('change',()=>{map=$('map').value;draw();});$('sigma').addEventListener('input',()=>{contourLevels[$('contour-map').value]=Number($('sigma').value);draw();});$('contour-map').addEventListener('change',()=>{$('sigma').min=$('contour-map').value==='ordinary'?'1':'1.5';$('sigma').value=String(contourLevels[$('contour-map').value]);draw();});for(const id of ['style','cut','contrast','focus','ordinary','negative','positive'])$(id).addEventListener('input',draw);$('reset').addEventListener('click',reset);for(const name of ['paper','slate'])$(name).addEventListener('click',()=>{theme=name;document.body.dataset.theme=name;for(const other of ['paper','slate'])$(other).setAttribute('aria-pressed',String(other===name));draw();});
 canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,distance:0};canvas.setPointerCapture(e.pointerId);canvas.style.cursor='grabbing';});
 canvas.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.distance+=Math.hypot(dx,dy);yaw+=dx*.008;pitch+=dy*.008;drag.x=e.clientX;drag.y=e.clientY;draw();});
-canvas.addEventListener('pointerup',e=>{if(drag&&drag.distance<4){const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let hit=null;for(let i=0;i<D.atoms.length;i++){const q=transform(D.atoms[i][model]),px=width*(1+q[0]*scale/aspect)/2,py=height*(1-q[1]*scale)/2,d=Math.hypot(px-x,py-y);if(d<12&&(!hit||q[2]>hit.z))hit={i,z:q[2]};}if(hit){selected=hit.i;$('picked').hidden=false;draw();}}drag=null;canvas.style.cursor='grab';});canvas.addEventListener('pointercancel',()=>{drag=null;canvas.style.cursor='grab';});
+canvas.addEventListener('pointerup',e=>{if(drag&&drag.distance<4){const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let hit=null;for(let i=0;i<D.atoms.length;i++){const q=transform(D.atoms[i][model]),px=width*(1+q[0]*scale/aspect)/2,py=height*(1-q[1]*scale)/2,d=Math.hypot(px-x,py-y);if(d<12&&(!hit||q[2]>hit.z))hit={i,z:q[2]};}if(hit){selected=hit.i;$('picked').hidden=false;if(!pickForRuler(hit.i))draw();}}drag=null;canvas.style.cursor='grab';});canvas.addEventListener('pointercancel',()=>{drag=null;canvas.style.cursor='grab';});
 canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.min(4,Math.max(.5,zoom*Math.exp(-e.deltaY*.001)));draw();},{passive:false});
 canvas.addEventListener('keydown',e=>{let handled=true;if(e.key==='ArrowLeft')yaw-=.12;else if(e.key==='ArrowRight')yaw+=.12;else if(e.key==='ArrowUp')pitch-=.12;else if(e.key==='ArrowDown')pitch+=.12;else if(e.key==='+'||e.key==='=')zoom=Math.min(4,zoom*1.15);else if(e.key==='-')zoom=Math.max(.5,zoom/1.15);else if(e.key==='Home')reset();else handled=false;if(handled){e.preventDefault();draw();}});
 $('provenance').textContent='Display inventory: '+D.atoms.length+' atoms, '+D.bonds.length+' supplied bond records. No alignment, magnification, new bond, refinement or coefficient generation.';
 window.backboneDensityInspection=()=>({model,map,theme,sigma:Number($('sigma').value),contourTarget:$('contour-map').value,contourLevels:{...contourLevels},contrast:Number($('contrast').value),focus:$('focus').checked,style:$('style').value,cut:Number($('cut').value),yaw,pitch,zoom,selected:D.atoms[selected].label,atoms:D.atoms.length,bonds:D.bonds.length,cachedContourChoices:layerCache.size,webglError:gl.getError(),meshCounts:Object.values(D.layers).flat().map(m=>m.triangles.length/3)});
 new ResizeObserver(resize).observe(canvas);resize();
+window.addEventListener('hashchange',openPicks);openPicks();
 }catch(e){$('error').style.display='block';$('error').textContent='The inspection could not load: '+e.message;console.error(e);}
 })();
 </script></body></html>
