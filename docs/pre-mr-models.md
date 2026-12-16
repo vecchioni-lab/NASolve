@@ -528,6 +528,11 @@ The first command rotates the three axis strands, the three crossover strands an
 
 The second command declares that one repeat supplies the scattering in this experiment's asymmetric unit. The reflection setting must permit a threefold rotation that returns the molecule to the same place after three applications. A screw that advances along the lattice does not meet this condition. If the asymmetric unit contains the whole design, choose the arm with `prepare --parts PARTS --body BODY_ID`. Phaser then searches for that same partial model with the scattering from all the physical strands. The crystal setting alone never chooses an arm. Complete-molecule searches retain their existing defaults. A successful repeat placement still needs chemical and crystal-image review before assembly.
 
+Before starting Phaser, check the sizes printed by `premr prepare`
+and `premr verify`. For the 3T18 repeat, NASolve reports 62 nucleotides
+in one repeat and 186 across the design. Confirm that the smaller count
+fits the crystal contents. Both commands describe the same assumption.
+
 ### Use a duplex or a protected crossover slice in ordinary AutoMR
 
 Start with one intact duplex from a threefold drawing. A physical mutation card marks the protected sites even if the search body itself contains canonical DNA. With a common-coordinate parts library, `--junction auto` can retain a real crossover inside the body. It checks the two flanking nucleotides and their paired partners on every physical copy. The ranking favours keeping crossovers intact, fewer representation seams, then greater strand distance from the nearest declared protection. To preserve a whole helix such as one bearing a bound metal, specify its physical axis with `--keep-duplex`. An explicit sulfur recipe protects both named neighbours of each phosphorothioate, and the report binds the original chemical inputs. The current slice constructor uses the canonical D-DNA frame. An automatic request keeps the intact duplex when no permissible cut exists. A specific unavailable cut produces an explanation.

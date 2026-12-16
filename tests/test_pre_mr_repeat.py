@@ -86,7 +86,11 @@ def test_one_repeat_scattering_is_explicit_and_replays_after_relocation(library,
     assert main([*common, "--body", "body_003", "--out", str(whole)]) == 0
     assert "nres = 36" in (whole / "phaser.eff").read_text()
     packet = library.parent / "single"
+    assert "ASU assumption" not in capsys.readouterr().out
     assert main([*common, "--asu-repeat", str(report), "--out", str(packet)]) == 0
+    prepared = capsys.readouterr().out
+    assert "ASU assumption · 12 nt per repeat · 36 nt in the design" in prepared
+    assert "Prepared 1 search body" in prepared
     assert (packet / "origin/repeat.json").read_bytes() == report.read_bytes()
     assert (packet / "inputs/body_001.pdb").read_bytes() == (library / "body_003.pdb").read_bytes()
     record = json.loads((packet / "setup.json").read_bytes())
@@ -97,7 +101,9 @@ def test_one_repeat_scattering_is_explicit_and_replays_after_relocation(library,
     library.parent.rename(tmp_path / "original-path-gone")
     capsys.readouterr()
     assert main(["premr", "verify", str(moved)]) == 0
-    assert "ASU assumption · 12 nt per repeat · 36 nt in the design" in capsys.readouterr().out
+    verified = capsys.readouterr().out
+    assert "ASU assumption · 12 nt per repeat · 36 nt in the design" in verified
+    assert "1 search body" in verified
     # An updated file hash cannot substitute a different assignment of physical sites.
     embedded = moved / "origin/repeat.json"
     forged = json.loads(embedded.read_bytes())

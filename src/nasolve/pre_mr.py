@@ -721,6 +721,11 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
     return record
 
 
+def _search_body_label(search):
+    count = len(search["bodies"])
+    return "1 search body" if count == 1 else f"{count} search bodies"
+
+
 def _show_repeat_composition(search):
     if "asu_repeat" in search:
         print(f"ASU assumption · {composition_nucleotides(search)} nt per repeat · "
@@ -1035,7 +1040,7 @@ def pre_mr_command(args) -> int:
             result = verify_search(args.packet, observed_mtz=args.observed_mtz)
             _show_repeat_composition(result)
             print(
-                f"Verified {args.packet}: {len(result['bodies'])} search bodies, {result['target_nucleotides']} nt per target."
+                f"Verified {args.packet}: {_search_body_label(result)}, {result['target_nucleotides']} nt per target."
             )
             if args.observed_mtz is not None:
                 print("Verified the original measured amplitudes and Free R assignments.")
@@ -1139,9 +1144,10 @@ def pre_mr_command(args) -> int:
                   "compare the repeats" if args.pre_mr_action == "compare-repeats" else "prepare the PreMR search")
         print(f"Could not {action}: {exc}", file=sys.stderr)
         return 2
+    _show_repeat_composition(result)
     print(
-        f"Prepared {len(result['bodies'])} search bodies for "
-        f"{result['target_copies']} × {composition_nucleotides(result)} ASU composition nucleotides. "
+        f"Prepared {_search_body_label(result)} for "
+        f"{result['target_copies']} × {composition_nucleotides(result)} nt in the ASU. "
         f"Phaser inputs: {args.out / 'phaser.eff'}"
     )
     if "work_selection" in result:
