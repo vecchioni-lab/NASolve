@@ -295,7 +295,24 @@ a refusal. Keep the separate end-to-end walkthrough open. It needs one
 manageable experimental dataset with an independently supplied search
 model and a supported path through refinement.
 
-**First-case candidates: 3T16 or 7R96.** Review existing evidence before choosing.
+**W575 · what the installed guide now covers.** Start with
+[`nasolve guide`](README.md#find-a-command-offline). The repeat route
+continues a saved rank through the full image and a strand review.
+The [two bond readers](register-doctor.md#check-what-refinement-actually-bonded)
+reopen either a standalone model, order and final geometry table or a
+registered refinement child. These examples cover inspection and refusal.
+
+**Open batch check.** Use a real threefold drawing with its physical
+order, original flags and independently justified asymmetric unit.
+Run the two suggested commands from the prepared dataset directory.
+Compare the chosen arm, complete design, repeat count and work selection
+with the original inputs before any search. A zero search budget can
+still prepare parts. The 3T18 62/186 standalone check and the small
+batch fixture cover different stages. Neither supplies this positive
+batch result. Keep the explicit 899 negative and the older unmeasured
+record as controls.
+
+**Candidate examples include 3T16 and 7R96.** Review existing evidence before choosing.
 The registered 3T16 measured-donor experiment currently ends at partial placement;
 its full preparation/refinement comparison remains open. The 7R96 data and
 reference are already inventoried, but W418/419's reference-guided bend and

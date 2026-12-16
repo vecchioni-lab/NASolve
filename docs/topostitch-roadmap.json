@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "kind": "topostitch-development-roadmap",
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
-  "audited_code_commit": "ac4eea4cd19c797e7eef3457ffbde33d11f244c0",
+  "audited_code_commit": "c4c1487acc914131261e076cff409895d2fb4d45",
   "runtime_authority": false,
   "finish_lines": {
     "explicit_stitch": "One explicitly chosen canonical connection can be placed, locally qualified, compared against a matched refinement control and inspected as an immutable unselected child (S01, S03-S07). Final altered-arm end-to-end demonstration: pass the frozen geotest panel (B09), including X11_18 in P4_3 and X11_22, after the general geometry/refinement gates.",
@@ -1631,7 +1631,8 @@
         "W568 compares a proposed donor with the receiving design, including paired tracts, junction positions, tips, centre starts and measured bend windows where available. The drawing campaign presents the alternatives without selecting a register or changing a model.",
         "W569 uses seven matching pairs to turn the flanks of a drawing arm. The installed reader compares each written rank in both threefold arrangements, separates tip contacts from paired sites and bounds the movement needed to reconnect the backbone.",
         "W570 compares the same physical sites before and after an edit with premr review-repeat. Moving the tips relieved crowding. Uniform bending left three junctions open and strained the paired interior.",
-        "W574 separated eligibility to try a stitch from acceptance. All 358 steps reopened under ordinary Phenix recognition after one 6.5 Å geometry trial. Local strain, oxygen order and movement blocked AutoRefine."
+        "W574 separated eligibility to try a stitch from acceptance. All 358 steps reopened under ordinary Phenix recognition after one 6.5 Å geometry trial. Local strain, oxygen order and movement blocked AutoRefine.",
+        "W575 connected the installed command guide, conditional repeat advice, explicit image expansion and register inspection. Saved strand and arm views preserve the inputs. Separate bond checks explain missing links, provenance holds and unassessed registered results."
       ],
       "acceptance": [
         "Freeze campaign authorization once; re-resolve logical schemes in each member, preserve donor ancestry and negative evidence, honor vetoes and bound retries/resources.",
@@ -1639,7 +1640,7 @@
         "Optional asymmetric-triangle check preserves three distinct sequence-labelled physical placements, detects duplicates and bounds multi-copy branching; GUI/export retains all matched outcomes.",
         "On exhausted or unsuccessful routing, flag unresolved connectivity and expose the best usable comparably refined sibling with Rwork/Rfree, remaining contacts and failures; preserve the usable parent if no candidate qualifies. Ranking/tie policy needs qualification, current selection requires explicit authority, and completed attempts must not repeat on resume."
       ],
-      "next_action": "Linden to compare a local rebuild at both sides of each junction and the following centre residue against W574. Preserve the base frames and the original placement budget. Check the phosphate names against the matched drawing before moving atoms. Hazel to check all attachments, new and persistent local outliers, real openings, both copies and periodic contacts. Rowan to reopen the writer with ordinary recognition and check exact links, angles, torsions and exclusions. Require a tested return to the original crystal symmetry before working-map or diffraction review. Keep the original Free assignments separate from selection. Reuse the qualified standalone engine and campaign owners; enable broad inference only after member-level evidence is reliable. W165 default-check planning stays in its pipeline position: qualify source-bound noisy density detection before operational triggers; expose read-only findings before permissioned trials and separate adoption. The planned router must progress to lower-ranked eligible schemes after a failed recovered guess and return a flagged best usable result when none connects; see the 6 December router plan for density and held-out-data boundaries.",
+      "next_action": "Linden to compare a local rebuild at both sides of each junction and the following centre residue against W574. Account for all six terminal O3′ atoms already outside the 20 Å placement budget. Holding those ends would force rejection even after a successful local repair. Preserve the base frames and the original budget. Check the phosphate names against the matched drawing before moving atoms. Hazel to check all attachments, new and persistent local outliers, real openings, both copies and periodic contacts. Rowan to reopen the writer with ordinary recognition and check exact links, angles, torsions and exclusions. Require a tested return to the original crystal symmetry before working-map or diffraction review. Keep the original Free assignments separate from selection. Reuse the qualified standalone engine and campaign owners; enable broad inference only after member-level evidence is reliable. W165 default-check planning stays in its pipeline position: qualify source-bound noisy density detection before operational triggers; expose read-only findings before permissioned trials and separate adoption. The planned router must progress to lower-ranked eligible schemes after a failed recovered guess and return a flagged best usable result when none connects; see the 6 December router plan for density and held-out-data boundaries.",
       "evidence": [
         "E_BLUNT_ASYM_PLAN",
         "E_DEFAULT_BACKBONE_CHECK_PLAN",
@@ -1650,14 +1651,15 @@
         "E_BIRCH_ARM_ADVICE",
         "E_3T18_BORROWED_ARM_REPEAT",
         "E_3T18_FLANKS_AND_TIPS",
-        "E_3T18_STITCH_START"
+        "E_3T18_STITCH_START",
+        "E_OPERATOR_HANDOFF"
       ],
       "last_audit": {
-        "date": "2026-12-15",
-        "code_commit": "ac4eea4cd19c797e7eef3457ffbde33d11f244c0",
-        "human_update": 574,
+        "date": "2026-12-16",
+        "code_commit": "c4c1487acc914131261e076cff409895d2fb4d45",
+        "human_update": 575,
         "reviewer": "Linden, Rowan and Hazel",
-        "scope": "Checked the two P1 copies separately, the original graph and the written return. Replayed all 21,594 native bond and angle terms. Tested ten saved starts at five maximum distances and reopened relocated command examples."
+        "scope": "Reopened two saved 899 placements, both 3T18 preparations and eight image assignments. Compared six model/order/GEO reads with a separate historical registered checkpoint. Checked installed use, relocation, fresh files and refusal paths."
       }
     },
     {
@@ -20379,6 +20381,173 @@
           "bytes": 1357
         }
       ]
+    },
+    "E_OPERATOR_HANDOFF": {
+      "kind": "Follow a placed arm, a strand assignment and a written bond table through the installed tools",
+      "date": "2026-12-16",
+      "human_update": 575,
+      "code_commit": "c4c1487acc914131261e076cff409895d2fb4d45",
+      "reference": "docs/README.md#find-a-command-offline",
+      "result": "The installed guide connects eight tasks to 95 examples. Preparing a 62-site repeat of the 186-site 3T18 design reproduced all 18 straight and bent input files. Four written ranks and two generators each led to 173/179 intended steps in range. Both 899 whole ranks retained crystal-contact holds. Reopening a saved 120° G19 assignment reproduced all seven bridges and their attachment warnings. Six standalone bond checks matched the original reports. A registered historical refinement exposed 81 final rows and lacked a verified preflight.",
+      "limitation": "No placement or strand assignment was selected. The repeated design was checked as a standalone preparation. A positive full-size drawing batch, a complete independent solve through refinement and the final main checks remain open. No new native run or Free assessment.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-operator-001/validation.json",
+          "sha256": "1786bf03b7aafec2429652f61caaf5a350522b2327c4513df8ddf7a84ba6610d",
+          "bytes": 10209
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-operator-001/workflow-verified.json",
+          "sha256": "bc1a1a900287bd4039d04b094763a96cf5a3f4a2e466a6e877ece9988b5f0054",
+          "bytes": 318
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-operator-001/installed-004-build/build.json",
+          "sha256": "7b8cd37ec2beff5acd1ea8ab928056eaf6637b913fce8eec82263d6637944c6b",
+          "bytes": 57948
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-operator-001/installed-004-base/check.json",
+          "sha256": "d351c1094be74a85853c5db04cd722813066a4bae1f81c4051a15badbe7a90e8",
+          "bytes": 3740
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-operator-001/packaging-002/verified.json",
+          "sha256": "b981dd1abe6680a93eec8dcb006c80828bf8fd9710e2adae717bdc670d1aed08",
+          "bytes": 6905
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-operator-001/ship-001/verified.json",
+          "sha256": "f0f87f5231e4e420bb0c5fbd513a35874fe8bb9da67b63d5eb5436a2da176a66",
+          "bytes": 12793
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-operator-001/browser-004/checked.json",
+          "sha256": "267f2b36c3eb2001a108863d50cdc09c7d4596626b4cb6e47c53d49dc6021ccf",
+          "bytes": 5418
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-operator-001/campaign-002/verified.json",
+          "sha256": "8f10be842c64231b5b529662ae8d50ebb75d772e4bc86dfe71e3ed04c33616b0",
+          "bytes": 7012
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-operator-001/loop-001/verified.json",
+          "sha256": "762177930e54faaeb99f07baaa37bb2559d5cb112dda0577c81c3060c43ed2a4",
+          "bytes": 20666
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-operator-001/loop-001/inspection.json",
+          "sha256": "57e99b627e02589d7f9e8231a77b97315951e5843a2cb6ce0e511112ebab0efc",
+          "bytes": 1843
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-operator-001/printed-001/verified.json",
+          "sha256": "d681101cb497bc52cfb758b4cb25f9c3befd95f2afe0d5a69b261b4a626765f6",
+          "bytes": 3806
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-operator-001/views-001/checked.json",
+          "sha256": "732e344579f76b355ca450bfa1925afa7e587f7508bc86e5b6d7d22eb66add9d",
+          "bytes": 9818
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-operator-001/report/index.html",
+          "sha256": "9fb182dcd01af04ca24d9099e43d0d262f16812d4ab454dd14bc020c980634aa",
+          "bytes": 99086
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-operator-001/report/sources.json",
+          "sha256": "14bddf7afb54ff08d2604921482db8db9ca129cf7db0e6bf4f7368b207a4846e",
+          "bytes": 8489
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-operator-001/report-browser/checks.json",
+          "sha256": "bf4b5ecfa7884c8aa69cb07ea14dcbc311ed12acb86b2ebf033fbe9ea80ff378",
+          "bytes": 4944
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-16_w575-operator-001/README.md",
+          "sha256": "bda75ef15fdfe2559604d6d3935de4dc022f782a636a7c33d07ce3b7b294052c",
+          "bytes": 4823
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-16_w575-operator-001/digest.json",
+          "sha256": "0eb308efa8118c0bcf1cfbeb56e12565e22358b27a0bc6bbe6ef4e3e88304916",
+          "bytes": 1948
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-16_w575-operator-001/repeat-001/acceptance.json",
+          "sha256": "d7a9aac5f713fbb982d6f4932742e4876fee9b4d8b058365b0eeccc96a3f2704",
+          "bytes": 50274
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-16_w575-paired-guide-001/README.md",
+          "sha256": "3d8b4a8ad72d4402ec580dbe45ba8095a04b5411489c29a4047bcd204fc94302",
+          "bytes": 3467
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-16_w575-paired-guide-001/guide-001/acceptance.json",
+          "sha256": "d548d5891fcf6aa09ea649a7464918aea8e962910413761d7cf0842b5530a9c2",
+          "bytes": 10214
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-16-w575-writer-001/README.md",
+          "sha256": "d88e64688ca28243e5edd209a90e9352d8c843ecd8d463a5485ae582a0469e75",
+          "bytes": 6518
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-16-w575-writer-001/manifest.json",
+          "sha256": "30e2be1d28341aeea615f26451bb13234ddbfaac40496e60b7a2ae729b0bee9b",
+          "bytes": 23028
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-16-w575-writer-001/candidate-001/checks-001/result.json",
+          "sha256": "8e2d1b8048ee9693ed8b23b7cbee9bb965c4d5c424398b2b92c4670ce8629bca",
+          "bytes": 5785
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-16-ordinary-child-001/README.md",
+          "sha256": "334fdafa2805a5666eb632ccd081c5ea4c3a6246886ace196e66010cb53ccef7",
+          "bytes": 4252
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-16-ordinary-child-001/manifest.json",
+          "sha256": "64ae23b80662cf874c9c14922c3df44f10fb8a8d8e048f65aa509f3c581b0e1f",
+          "bytes": 9444
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-16-ordinary-child-001/receipt.json",
+          "sha256": "26b3a493fd58b9ffebcb097ccfb104cee49794bb9249d8b8c978653e7297acf9",
+          "bytes": 4886
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -21006,8 +21175,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 574,
-    "next": 575,
+    "current": 575,
+    "next": 576,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -24261,6 +24430,12 @@
         "title": "Test a 6.5 Å starting gap and recheck the written 3T18 backbone",
         "state": "RECORDED",
         "code_commit": "ac4eea4cd19c797e7eef3457ffbde33d11f244c0"
+      },
+      {
+        "number": 575,
+        "title": "Follow a placed arm, a strand assignment and a written bond table through the installed tools",
+        "state": "RECORDED",
+        "code_commit": "c4c1487acc914131261e076cff409895d2fb4d45"
       }
     ]
   },
