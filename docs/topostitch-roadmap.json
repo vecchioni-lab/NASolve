@@ -4,7 +4,7 @@
   "updated": "2026-12-16",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
-  "audited_code_commit": "81d531b7385ef9a00329f8b0bc666e0e15d67f5e",
+  "audited_code_commit": "41a9401498722f253e9d3ff92f02424f2c87b7d1",
   "runtime_authority": false,
   "finish_lines": {
     "explicit_stitch": "One explicitly chosen canonical connection can be placed, locally qualified, compared against a matched refinement control and inspected as an immutable unselected child (S01, S03-S07). Final altered-arm end-to-end demonstration: pass the frozen geotest panel (B09), including X11_18 in P4_3 and X11_22, after the general geometry/refinement gates.",
@@ -1559,7 +1559,8 @@
         "W567 generated linked local density views for input and returned models. A relocated replay reproduced both viewer packets byte for byte.",
         "W577 linked a named refinement and its parent to their original atom labels on the child map. The DOHU walkthrough keeps the default Coot path and a separate scientific review.",
         "W578 connects local distances and angles on both models to the final residue geometry where available. A separate replay checked the 899 image and its five contacts.",
-        "W579 reads final restraint deviations for declared pairs and labels the second crystal image. The private offline viewer carries three scenes and 12 editable measurement diagrams."
+        "W579 reads final restraint deviations for declared pairs and labels the second crystal image. The private offline viewer carries three scenes and 12 editable measurement diagrams.",
+        "W580 reopens the unchanged four-cycle rank with its links, terminal images, coordinate and reflection files. The 899-9N placement stays on hold."
       ],
       "acceptance": [
         "Create immutable children with exact model/CIF/PHIL inputs, preserve current selection, and reuse existing Coot/model-tree paths; viewing never selects or approves.",
@@ -1608,14 +1609,15 @@
         "E_A2T7_CENTRE_REGISTER",
         "E_CHECKPOINT_DENSITY",
         "E_CHECKPOINT_RULER",
-        "E_PREPARED_FINAL_PAIRS"
+        "E_PREPARED_FINAL_PAIRS",
+        "E_899_WILLOW_CHECKS"
       ],
       "last_audit": {
         "date": "2026-12-16",
-        "code_commit": "81d531b7385ef9a00329f8b0bc666e0e15d67f5e",
-        "human_update": 579,
-        "reviewer": "Linden against earlier Rowan and Hazel controls",
-        "scope": "Verified the installed pair reader against the saved native report and independent 899 image list. Reopened the DOHU and repeat routes on the same installation."
+        "code_commit": "41a9401498722f253e9d3ff92f02424f2c87b7d1",
+        "human_update": 580,
+        "reviewer": "Linden with independent checks by Rowan and Hazel",
+        "scope": "Checked both G19 coordinate formats and the older reflection export against its independent hash. Missing and wrong hashes gave different stops."
       }
     },
     {
@@ -1639,7 +1641,8 @@
         "W570 compares the same physical sites before and after an edit with premr review-repeat. Moving the tips relieved crowding. Uniform bending left three junctions open and strained the paired interior.",
         "W574 separated eligibility to try a stitch from acceptance. All 358 steps reopened under ordinary Phenix recognition after one 6.5 Å geometry trial. Local strain, oxygen order and movement blocked AutoRefine.",
         "W575 connected the installed command guide, conditional repeat advice, explicit image expansion and register inspection. Saved strand and arm views preserve the inputs. Separate bond checks explain missing links, provenance holds and unassessed registered results.",
-        "W576 prepared a separate arm from the verified three-duplex campaign. The original and relocated 3T18 inputs agree on the design and working data. Both searches remain unplaced."
+        "W576 prepared a separate arm from the verified three-duplex campaign. The original and relocated 3T18 inputs agree on the design and working data. Both searches remain unplaced.",
+        "W580 lets a scientist inspect six assignments on a paused seven-strand campaign and request one local centre join separately. The 899-9N campaign stayed paused."
       ],
       "acceptance": [
         "Freeze campaign authorization once; re-resolve logical schemes in each member, preserve donor ancestry and negative evidence, honor vetoes and bound retries/resources.",
@@ -1660,14 +1663,15 @@
         "E_3T18_FLANKS_AND_TIPS",
         "E_3T18_STITCH_START",
         "E_OPERATOR_HANDOFF",
-        "E_CAMPAIGN_REPEAT"
+        "E_CAMPAIGN_REPEAT",
+        "E_899_WILLOW_CHECKS"
       ],
       "last_audit": {
         "date": "2026-12-16",
-        "code_commit": "c4c1487acc914131261e076cff409895d2fb4d45",
-        "human_update": 575,
-        "reviewer": "Linden, Rowan and Hazel",
-        "scope": "Reopened two saved 899 placements, both 3T18 preparations and eight image assignments. Compared six model/order/GEO reads with a separate historical registered checkpoint. Checked installed use, relocation, fresh files and refusal paths."
+        "code_commit": "41a9401498722f253e9d3ff92f02424f2c87b7d1",
+        "human_update": 580,
+        "reviewer": "Linden with independent checks by Rowan and Hazel",
+        "scope": "Reopened the automatic writer after relocation, checked the recorded successful stage and reviewed the separate recut against the guided control."
       }
     },
     {
@@ -21014,6 +21018,209 @@
           "bytes": 18717
         }
       ]
+    },
+    "E_899_WILLOW_CHECKS": {
+      "kind": "Review both 899 placements and test a centre join after a pause",
+      "date": "2026-12-16",
+      "human_update": 580,
+      "code_commit": "41a9401498722f253e9d3ff92f02424f2c87b7d1",
+      "reference": "docs/register-doctor.md#review-a-paused-campaign",
+      "result": "On 899-9N the guided four-cycle G19 writer and a paused full-input Phaser writer both permitted the explicit G2 trial. Restoring drawing G18→19 gave 1.607 Å in each. Both passed the local written checks. All 14 intended sticky contacts stayed unchanged on each parent. The closest was 27.49 Å guided and 27.65 Å after automatic placement. The guided local file review confirmed 119/119 joins in both coordinate formats and flagged six unresolved ends, 148 covalent annotations and incomplete entity data.",
+      "limitation": "The mount label does not select a cut. Both geometry trials reached 400 iterations. The ordinary automatic search used all 136 historical test rows. No adoption, new diffraction fit or external validation. Neither placement supports the intended assembly.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-willow-merge-001/README.md",
+          "sha256": "a9cb449a49bad57424fe2796accbe0475137383cab2e4c5090d96302cbf6c9f2",
+          "bytes": 4879
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-willow-merge-001/index.html",
+          "sha256": "27158d464a88143cf77550320588206dd1b79dde2182cd9c21ded5616350288a",
+          "bytes": 23716
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-willow-merge-001/methods.md",
+          "sha256": "95c68dc6cd4344d36dda5b539a54fef4b6452ec1abddc0855c86de55a9cc41a1",
+          "bytes": 8393
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-willow-merge-001/validation.json",
+          "sha256": "0cb7839223b329a229d70a0ef7f5f38b483402e018d66dd427945a5c3378af47",
+          "bytes": 56129
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-willow-merge-001/commands.json",
+          "sha256": "40129e4270371cf58bc280fe5e6a0bf813f2fe89f36a562a9fbe3a22b292f853",
+          "bytes": 140534
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-willow-merge-001/source-runtime.json",
+          "sha256": "41caf37689b1da1dded07042c9789eba98445f4d6b14b854f84fb62d97f86d70",
+          "bytes": 15663
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-willow-merge-001/prior-001/verified.json",
+          "sha256": "dfd641ca8c62a4e9892b1adfdbec2bbd47577edb12a3439244fb056b9a664755",
+          "bytes": 3781
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-willow-merge-001/final-build/wheel.json",
+          "sha256": "0a2e578d0d82b837ac9203af6655c90f8ed5365c3c689f335113d8e6eddb050a",
+          "bytes": 58698
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-willow-merge-001/kit-003/verified.json",
+          "sha256": "8478957b0b8f07e727290424c3f7f0064f8eabc7a541b324e475489f0581ae99",
+          "bytes": 13490
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-willow-merge-001/kit-003/NASolve-W580.zip",
+          "sha256": "2d63b3d11a0a956a09257ade750e60ad60001aef9f192ddb14b9fbcfd4d340ad",
+          "bytes": 4000684
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-willow-merge-001/installed-guided-002/result.json",
+          "sha256": "94c4867787015752ac0c4cfd79212bb002342307a47904971dfcabb0fe403b98",
+          "bytes": 107166
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-willow-merge-001/campaign-replay-002/verified.json",
+          "sha256": "7ffc6c8063707a89f357eff6b1ce4547735d849cba0db92f7c348cf736a7013e",
+          "bytes": 2969
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-willow-merge-001/campaign-replay-001/join-readback.json",
+          "sha256": "2f91faf1e59b84656dbd134c526b58adfaddc898c1f1f9063ab834c001b40173",
+          "bytes": 11868
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-willow-merge-001/views-002/views.json",
+          "sha256": "3d4fcf86ac587b0734139460ebbb8134865c028ce923baaa674458c31a2a649f",
+          "bytes": 15569
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-willow-merge-001/gallery-002/rebuild.json",
+          "sha256": "00bda48f3de7281a07fcf94ea712f48fbe4018b9201617f1a14d3c5096e2cc4e",
+          "bytes": 4110
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-willow-merge-001/exhibit-002/chrome-002/measures.json",
+          "sha256": "9e7a55700c60a23b3c4879a37f6556e64945308f9a36379b75899110cca6cd20",
+          "bytes": 44831
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-willow-merge-001/full-41a94014.log",
+          "sha256": "1bd80a48f815b7b04ff597189cd40ad27875bf71b339a4ef3bd659cb3aeefa1c",
+          "bytes": 21562
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-willow-merge-001/full-41a94014.xml",
+          "sha256": "898aa5f86dc5d68c7c0d2520146152ee5eee7092cd95a04f139a95de7a83d342",
+          "bytes": 2481435
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-willow-merge-001/profiles-001.log",
+          "sha256": "d18af0acd740c8bde5b2bec03894ab4768687d7c88896afe306726d775c989a8",
+          "bytes": 13124
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-willow-merge-001/smoke-41a94014.log",
+          "sha256": "300c2faaad4368a0444bb6c2a9bc0864e0785bb97e4137286a8dfd4ed2bad629",
+          "bytes": 3134
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-willow-merge-001/native-synthetic-002/checked.json",
+          "sha256": "01f3dc7e28d5e6b9769af8c8bc3bedac79a62871e930a8b95f23e9bb06705d8a",
+          "bytes": 1246
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-willow-merge-001/public-controls-001/commands/runs.json",
+          "sha256": "329afe84b55552d803de1c1d5b2dc128305d525b89e9eb7f5ae10d834b581b25",
+          "bytes": 14965
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-willow-merge-001/public-commands-001/checked.json",
+          "sha256": "bded47f3dea5adcafe4dc4303225120d13702e969bc8f29d9b07462b73f0e2f9",
+          "bytes": 14626
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-willow-merge-001/launcher-001/verified.json",
+          "sha256": "e5b032ba4bd4b39eec25f93ddfb2232cf77aaf42529464f9b8b9c48f0acc9d6c",
+          "bytes": 2590
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-willow-merge-001/landing-001/checked.json",
+          "sha256": "be44a66d7018d1da98653e7430566fc81c5b17395a4501586cff028e9983735e",
+          "bytes": 23588
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-willow-merge-001/links-runtime.json",
+          "sha256": "480010e75ea458fd78a99341e72da08add97f87a9e6bf7451a744b412b8c60fa",
+          "bytes": 112594
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-willow-merge-001/installed-guided-001/Lab's moved copy/checked-final/local-review.json",
+          "sha256": "a46c2f94df1547df5a9bb04313d52a5c3617be3100b723d86dbbd9a68db20bb2",
+          "bytes": 1725
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-16-899-9n-full-auto-001/manifest.json",
+          "sha256": "d620bb02f71bd3fd880c291f734e9959fbf448b3138d81004d4807ddb647401e",
+          "bytes": 46127
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-16-899-g19-automatic-001/manifest.json",
+          "sha256": "d4b8bb6fe3d53a22bbe991714bc519bcb0119dd4b4a883b63fa90152c9966dfc",
+          "bytes": 22792
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-16-willow-premerge-001/manifest.json",
+          "sha256": "e4fb9a7f2e2b918d857800bef26294b1c2537973114d55b58d1fc14a5598948e",
+          "bytes": 3434
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/cedar/2026-12-16-cold-campaign-001/manifest.json",
+          "sha256": "f83aa25b004dbbf02a3e74ebd5d911a912dc1bc208b8f5298c9981847f79da1b",
+          "bytes": 108333
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/Alder/2026-12-16_w580-899-9n-independent-001/seal.json",
+          "sha256": "184838b26b28c3ac4c7e61ffa5a0918b9bcfc67009509fb27fde12afacd490dc",
+          "bytes": 14461
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -21641,8 +21848,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 579,
-    "next": 580,
+    "current": 580,
+    "next": 581,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -24926,6 +25133,12 @@
         "title": "Inspect the written pairs and their crystal images",
         "state": "RECORDED",
         "code_commit": "81d531b7385ef9a00329f8b0bc666e0e15d67f5e"
+      },
+      {
+        "number": 580,
+        "title": "Review both 899 placements and test a centre join after a pause",
+        "state": "RECORDED",
+        "code_commit": "41a9401498722f253e9d3ff92f02424f2c87b7d1"
       }
     ]
   },

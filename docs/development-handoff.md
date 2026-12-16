@@ -4,14 +4,14 @@ Updated **16 December 2026**. The [audited roadmap](topostitch-roadmap.md)
 is the decision queue. Linden coordinates the Willow/Pine work. Rowan
 checks the native receiver and Hazel checks written chemistry independently.
 
-**W580 · Willow premerge candidate.** Both guided and automatic
-899-9N placements leave the intended end contacts open. The four-cycle
-G19 case has 119/119 written links. One centre recut restored the missing
-bridge without bringing the tips together. Review [the pause](register-doctor.md#review-a-paused-campaign)
-and [local CIFs](centre-recut-diffraction.md#review-the-local-files).
-Linden owns the full gate, Rowan the installed status and privacy controls,
-Hazel the written geometry. Last full pass `6f7803b2`. No external validation.
-Private evidence under `NASolve:branch-artifacts/willow/2026-12-16-willow-merge-001/`.
+**W580 · [899-9N after a pause](register-doctor.md#review-a-paused-campaign).**
+Keep both placements on hold. Guided and automatic G19 each restored
+drawing G18→19 in a separate G2 trial at 1.607 Å. Both hit the iteration
+limit. The nearest intended sticky contact was still 27.49 Å away.
+The guided [local review](centre-recut-diffraction.md#review-the-local-files)
+confirmed 119/119 backbone links in both formats and flagged covalent
+annotations and missing entity data. No OneDep action.
+Private review at `NASolve:branch-artifacts/willow/2026-12-16-willow-merge-001/index.html`.
 
 **W579 · [Read final pair geometry](prepared-source-review.md#inspect-the-written-pairs).**
 `nasolve-prepared-review inspect PREPARED --refinement 1 --pair-geometry`
@@ -63,14 +63,14 @@ Keep all three models for inspection. The
 is automatic. Refinements run separately. B08 still needs its independent
 intact-body control.
 
-**Merge preparation.** [W565](pre-mr-models.md#consider-a-reviewed-model-from-another-crystal)
-verified private donor opt-out and resume. [W566](p1-register-walkthrough.md)
-replays public P1 deposits and the unequal-arm refusal. The last full
-suite at `6f7803b2` predates the density companion and W568–579.
-All 2,545 workflow cases passed at `dfcb6579` across two disjoint
-runs. At `81d531b7`, 591 affected tests and 165 smoke tests passed.
-Run full regression on the final main candidate and repeat the
-installed walkthrough there.
+**Merge review · `41a94014`.** The full suite passed 16,469 tests and
+342 subtests with 18 skips. Rowan checked moved campaigns and donor
+preferences. Hazel checked the atom labels, images and final files.
+The installed [command guide](README.md#find-a-command-offline),
+[public examples](p1-register-walkthrough.md) and returning-user
+checks passed. See `validation.json` beside the review for the exact
+commands, native coverage and earlier Refine Doctor failure.
+The merge decision remains with Simon.
 
 **Prior controls.** [W560–564](topostitch-roadmap.md) connect
 [rank review](pre-mr-models.md) to a [three-way view and explicit seed](fixed-track-register.md#use-a-reviewed-comparison).
@@ -119,7 +119,10 @@ when the topology supports it. The checked reader reopened all three
    The [three intact orientations](campaign-model-roadmap.md#three-orientation-asymmetric-triangle-check-w93-planned)
    need their own post-refinement controls with the answer withheld.
    Keep the earlier 7U3O nondeposited register and unequal 9ZYW controls.
-3. For a changed 899 seam, establish all joins, correct base edges,
+3. For 899-9N, confirm which order was mounted. Linden to check
+   a supported placement against all three interfaces before another
+   fit. Keep the automatic search exposure of 136 test rows visible.
+   For a changed 899 seam, establish all joins, correct base edges,
    periodic packing, local density and matched refinement using the
    original Free assignments. Keep the W535 displacement refusal and
    [W543 prepared child](prepared-source-review.md#run-and-reopen-a-coordinate-refinement)
@@ -152,7 +155,7 @@ GitHub workspace. [Check the NAPrep option](drawing-to-coot.md#check-the-triangl
 before a drawing campaign. NAPrep `c6d4acaf` reproduced both saved 899
 layouts. The tag with the same version number lacks the triangle flag.
 
-Local tracking refs on 16 December showed
+Remote branch checks on 16 December showed
 `1daaeb4bb17741bf1f0c1fbcf9336cceaa944c6a` on main and `734d683f` on Willow.
 Recheck both before merging. The [W567 study](a2t7-centre-register.md)
 and the density changes at `5d19f1b9` have their local replay in
