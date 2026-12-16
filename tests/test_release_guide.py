@@ -254,10 +254,24 @@ def test_drawing_campaign_and_replay_are_discoverable_from_the_user_guide():
     parser = build_parser()
     first = parser.parse_args(route["argv"][1:])
     replay = parser.parse_args(route["reopen_argv"][1:])
-    assert first.build_whole_on_fallback and first.review_ranks
+    assert first.build_whole_on_fallback and first.review_ranks and first.max_new_searches == 0
     assert replay.review_ranks and replay.max_new_searches == 0
     assert route["guide"] in (ROOT / "README.md").read_text()
     assert Path(route["guide"]).name in (ROOT / "docs/README.md").read_text()
+
+
+def test_campaign_has_a_preparation_only_fork_before_search():
+    parser = build_parser()
+    stage, repeat = GUIDE["routes"]["campaign"]["examples"][:2]
+    assert stage == "drawing_campaign_to_coot"
+    example = GUIDE["workflows"][repeat]
+    one = parser.parse_args(example["argv"][1:])
+    assert one.pre_mr_action == "prepare-repeat" and one.centre == "G"
+    assert one.packet == Path("CAMPAIGN/placements/cases/CASE/duplexes")
+    assert one.observed_mtz is None
+    verify = parser.parse_args(example["reopen_argv"][1:])
+    assert verify.pre_mr_action == "verify" and verify.packet == one.out
+    assert "independent" in example["result"] and "three" in example["result"]
 
 
 def test_donor_arm_comparison_and_privacy_are_available_in_command_guide():

@@ -18,6 +18,13 @@ verified packet and measured operators. The repeat and campaign readers
 share the drawing or literal-layout arguments for Register Doctor.
 Guidance neither runs the next step nor edits the scientific record.
 
+For [one repeat from a saved search](pre-mr-models.md#prepare-one-repeat-from-a-saved-search),
+`pre_mr_repeat` uses the campaign's verified input copy and work-parent
+selection. It maps the physical part ID to its submitted file and verifies
+the new unplaced packet against the same experiment. The original campaign
+retains the three duplexes. The new search is independent of its parent
+folder and carries the existing work and design records.
+
 For [arm comparisons](pre-mr-models.md#compare-a-donor-and-recipient),
 `donor_arms` reads the already checked physical paths. `birch_arms` adds
 the library's measured crystal records after verifying the linked digests.

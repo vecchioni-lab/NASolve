@@ -11,6 +11,7 @@ history. You can open any named checkpoint in Coot.
 | Solve one dataset, inspect a model or return to an earlier refinement | [Run AutoMR through AutoRefine](#run-automr-through-autorefine) · [Inspect a checkpoint](#inspect-the-prepared-model-in-coot) |
 | Start from a NAPrep drawing, ordered strands and processed crystal data | [From a drawing to a model in Coot](docs/drawing-to-coot.md) |
 | Check arm lengths, junction positions, centre openings and measured bends before borrowing a structure | [Compare a donor and recipient](docs/pre-mr-models.md#compare-a-donor-and-recipient) |
+| Prepare a single representative arm from a saved campaign and keep its working data | [Choose the contents of the asymmetric unit](docs/pre-mr-models.md#prepare-one-repeat-from-a-saved-search) |
 | Carry a measured duplex bend onto the ordered drawing arm for molecular replacement | [Choose an intact span and test a matched control](docs/pre-mr-models.md#borrow-a-bend-from-a-measured-segment) |
 | Inspect two repeat searches side by side, including the placement scores, junctions and packing | [Compare every written rank](docs/pre-mr-models.md#compare-two-repeat-searches) |
 | Check an edited triangle against its placement and estimate how far an atom must move | [Review a placed repeat](docs/pre-mr-models.md#review-a-placed-repeat-after-editing) · [Screen starting gaps](docs/pre-mr-models.md#which-gaps-are-worth-trying) · [Test a repair radius](docs/pre-mr-models.md#could-a-local-repair-reach-with-the-bases-held) |

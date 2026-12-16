@@ -8,6 +8,13 @@ repository history.
 
 ## [Unreleased]
 
+- [Prepare one repeat from a verified three-arm search](docs/pre-mr-models.md#prepare-one-repeat-from-a-saved-search)
+  with `nasolve premr prepare-repeat`. The new unplaced packet keeps
+  the ordered target, original work selection and working MTZ. Check the
+  original flags and signed rows with `--observed-mtz`. The installed
+  campaign guide now stages the arms before asking which search to run.
+  Existing batch files and command defaults remain compatible.
+
 - Save [fixed-site comparisons](docs/fixed-track-register.md#compare-all-three-assignments)
   and [Birch arm charts](docs/pre-mr-models.md#compare-a-donor-and-recipient)
   directly with `--out`. The campaign prints a command for each available

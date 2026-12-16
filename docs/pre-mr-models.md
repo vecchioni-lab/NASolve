@@ -11,6 +11,7 @@ A successful drawing-built seed gives AutoMR enough correctly arranged DNA to fi
 | A sequence and an experimental pairing design | Read the drawing with `naprep pairs`, compare its strands with `premr layout`, and build a reusable library with `premr parts`. A manually reviewed layout also works. |
 | A measured neighbour with the same strand paths | Use `premr scaffold` to trim measured spans to the physical strands and resequence them, then `premr prepare --scaffold`. |
 | A triangle whose three arms have the same sequence and drawn pair register | Use `premr repeat` to choose one duplex from the parts library. When one repeat accounts for the asymmetric unit, pass its report to `prepare --asu-repeat`. |
+| A three-arm search with its original flag selection | [Prepare one repeat from the checked search](#prepare-one-repeat-from-a-saved-search) if independent crystal evidence supports one third per ASU. |
 | A placed repeat to inspect as a whole molecule | Run `premr pose --repeat-orbits`, choose a listed generator, and use `premr expand-repeat` to write the physical strands. |
 | A physical expansion with optional coordinate edits | [Review the whole path](#review-a-placed-repeat-after-editing) with `premr review-repeat`. Keep the original packet and both expansion files. |
 | A model already oriented and positioned in the target crystal | Use [`premr placed-phases`](#phase-a-triangle-that-is-already-placed) to combine its fixed-coordinate phases with the measured working amplitudes. |
@@ -60,9 +61,13 @@ one molecular third per asymmetric unit.
 
 The normal batch still prepares the complete target and its declared copy
 count. A positive row includes `repeat_argv` and `prepare_argv` for a separate
-one-repeat preparation in that dataset directory. Supply the row's original
-measured MTZ for `ORIGINAL.mtz`; the command retains its original flag and
-amplitude columns. Use `batch-prepare` for a preparation-only review, or
+one-repeat preparation in that dataset directory. These older, explicit
+commands take whichever MTZ you supply. First check it against the
+**three-arm** search with `premr verify search --observed-mtz ORIGINAL.mtz`.
+A repeat prepared with a different file can verify against that file
+even when its flags differ from the original campaign. Prefer the
+[direct route](#prepare-one-repeat-from-a-saved-search) below.
+Use `batch-prepare` for a preparation-only review, or
 `campaign premr ... --max-new-searches 0` to stage a campaign before deciding.
 `NO_THREEFOLD_DESIGN` records the sequence or register difference on a valid
 triangle. `OUTSIDE_TRIANGLE_SCOPE` identifies drawings without one closed
@@ -117,6 +122,70 @@ numbered search retains its native log, returned models and map coefficients.
 Use `nasolve premr run prepared/datasets/crystal-A/search --timeout 600` for
 one standalone experiment.
 
+### Prepare one repeat from a saved search
+
+**How much DNA belongs in the asymmetric unit?** A threefold design
+describes the strands and pairs. For a one-arm search the crystal must
+also support a finite threefold rotation, and independent evidence must
+support one third of the molecule per ASU. A screw axis alone can carry
+a strand into the next cell. In P1 or P3₁ a design can repeat even though
+the crystal cannot produce the other two arms this way.
+
+Start with a prepared batch or reopen a campaign with zero new searches.
+Use the packet and centre it prints. In this example `CASE` is the dataset
+ID and `G` names the centre strand. A preparation-only batch uses
+`prepared/datasets/CASE/search` instead.
+
+```sh
+nasolve campaign premr CAMPAIGN --max-new-searches 0
+nasolve premr prepare-repeat CAMPAIGN/placements/cases/CASE/duplexes --centre G --out repeat-trial
+nasolve premr verify repeat-trial
+```
+
+The last two commands need only the saved three-arm packet. The first
+can show a different path after relocation. Supply a fresh output outside
+the parent. A centre that starts at drawing G4 still takes `--centre G`.
+The stored oligo order determines the cut. The arm label follows the
+physical parts even if Phaser numbers the single model `body_001`.
+
+* **Check the inputs.** The parent must contain one full target, all
+  three original Coot duplexes, the drawing or physical layout and
+  the recorded original Free R selection. The command checks every body,
+  regenerates the site mapping and chooses an arm away from the centre
+  ends when possible. The new folder holds `origin/repeat.json`, the
+  chosen model, the full target and the same working MTZ. Inspect the
+  ASU size and the full target size separately.
+* **Check the observations.** The command inherits the original selection
+  record. It never needs to copy the full measured file. Add
+  `--observed-mtz ORIGINAL.mtz` to `prepare-repeat` to recheck that file,
+  its flags and the literal signed working indices. Ordinary `verify`
+  with the same option checks the original selection using symmetry
+  equivalence. A packet made with `--work-mtz` alone has no such record.
+* **Choose a search.** `UNPLACED` means preparation ended before Phaser.
+  `nasolve campaign premr CAMPAIGN --dataset CASE --review-ranks` resumes
+  the full target with its declared alternatives. If the ASU supports
+  one arm, run `nasolve premr run repeat-trial --timeout 600` separately
+  and [inspect its own written rank](#follow-the-strands-across-three-crystal-images).
+  Check existing numbered results first. Preparation inherits the parent's
+  search order and output retention unless you set `--keep-placements N`.
+  It leaves the campaign and prior runs unchanged.
+
+**3T18 control.** The published order gave 186 nucleotides in seven
+strands. The known P6₃ crystal had 62 per ASU. One arm covered 62
+sequence positions shared across three images. The three occurrences
+G1, G19 and G37 represent one physical centre start and two internal
+sites. Simply tripling the model would add an extra phosphate group.
+A fresh Coot 1.3.3 build reproduced all three duplexes. Both preparations
+used 1,909 working amplitudes and excluded the same 99 measured Free
+reflections. The flagged amplitudes came from an archived French–Wilson
+conversion using working-data priors. Another 727 original rows outside
+the measured work and test sets stayed out, including 44 flag-zero rows.
+This known case tests preparation only. It leaves the choice of centre
+cut and the location of the molecule unresolved.
+
+For a different arm, a paired core, a bend, or a declared work-only input,
+use the [explicit parts route](#choose-a-repeat-from-the-drawing).
+
 ### Run and resume a drawing campaign
 
 Run `nasolve guide --route campaign` to see the choices without starting
@@ -127,12 +196,9 @@ still build Coot parts with this search limit.
 
 The batch and campaign show `THREEFOLD_DESIGN` when the ordered sequence
 and pairs support one representative arm. This is a separate hypothesis.
-Check the contents of the asymmetric unit independently. If supported,
-use the printed examples **from the original prepared dataset directory**,
-for example `drawing-run/prepared/datasets/first`. Replace `ORIGINAL.mtz`
-with the same flagged data and keep the outputs fresh. A placements-only
-copy can reproduce the advice but need not contain that original parts
-folder. `NO_THREEFOLD_DESIGN` describes the drawing. An older batch without
+A compatible setting gives a [separate preparation command](#prepare-one-repeat-from-a-saved-search).
+It works even if you moved just the placements folder. Check the ASU
+contents independently before using it. `NO_THREEFOLD_DESIGN` describes the drawing. An older batch without
 that measurement stays unassessed. None of these messages chooses a search.
 
 `INSPECT_COMPLETE_RANK` means the whole model is present. Read the separate

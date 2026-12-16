@@ -188,7 +188,7 @@ def prepare_batch(manifest: Path, out: Path, coot: Path | None = None) -> dict:
     return report
 
 
-def show_repeat_option(row):
+def show_repeat_option(row, packet):
     """Show the drawing alternative separately from the prepared whole composition."""
     if row["status"] != "READY_FOR_PHASER":
         return
@@ -201,9 +201,19 @@ def show_repeat_option(row):
     elif status == "THREEFOLD_DESIGN":
         print(f"  {row['id']} · {status} · {guidance['repeat_nucleotides']} of "
               f"{guidance['whole_nucleotides']} nucleotides per repeat. {guidance['condition']}")
-        print("  Optional alternative. From the original prepared batch under "
-              f"{Path(row['packet']).parent}, replace ORIGINAL.mtz with this crystal’s original data.")
-        for key in ("repeat_argv", "prepare_argv"):
-            print("  " + shlex.join(guidance[key]))
+        from .pre_mr_repeat import check_repeat_parent
+
+        print("  The campaign keeps all three duplexes. A one-arm search is a separate choice.")
+        if file_sha256(packet / "setup.json") != row["setup_sha256"]:
+            raise ValueError(f"Changed duplex search for {row['id']}.")
+        setup = verify_search(packet)
+        try:
+            check_repeat_parent(setup)
+        except ValueError as exc:
+            print(f"  {setup['observations']['space_group']} · One-repeat preparation unavailable. {exc}")
+            return
+        print("  If the ASU contains one repeat, use the same working data to prepare it separately.")
+        print("  " + shlex.join(["nasolve", "premr", "prepare-repeat", str(packet.resolve()),
+                                  "--centre", guidance["centre"], "--out", row["id"] + "-repeat"]))
     else:
         print(f"  {row['id']} · Threefold design unmeasured in this preparation.")

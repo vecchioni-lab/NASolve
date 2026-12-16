@@ -123,6 +123,14 @@ def add_pre_mr_parser(subparsers):
     build.add_argument("--strand-copy", action="append", default=[], metavar="PHYSICAL=PARENT",
                        help="assign an identical sequence copy explicitly when the drawing leaves a tie")
     build.add_argument("--out", type=Path, required=True, help="new reusable parts directory")
+    sibling = actions.add_parser("prepare-repeat", help="prepare one repeat from a verified three-arm packet")
+    sibling.add_argument("packet", type=Path, help="original three-duplex search folder with its Free R selection")
+    sibling.add_argument("--centre", required=True, help="strand spanning all three arms, e.g. G")
+    sibling.add_argument("--observed-mtz", type=Path,
+                         help="also recheck the original flagged MTZ and signed work indices")
+    sibling.add_argument("--keep-placements", type=int, metavar="N",
+                         help="request up to N Phaser outputs (default retains the parent setting)")
+    sibling.add_argument("--out", type=Path, required=True, help="new separate packet, only for one repeat per ASU")
     repeat = actions.add_parser("repeat", help="map a threefold triangle design to one representative duplex arm")
     repeat.add_argument("--parts", type=Path, required=True, help="checked physical duplex parts")
     repeat.add_argument("--centre", required=True, help="the one physical strand spanning all three arms")
@@ -740,7 +748,8 @@ def pre_mr_command(args) -> int:
             report = prepare_batch(args.manifest, args.out, args.coot)
             for row in report["datasets"]:
                 print(f"{row['id']}: {row['status']} · {row.get('reason') or row['packet']}")
-                show_repeat_option(row)
+                if row["status"] == "READY_FOR_PHASER":
+                    show_repeat_option(row, args.out / row["packet"])
             print(args.out / "batch.json")
             return 0 if report["status"] == "PREPARED" else 2
         if args.pre_mr_action in ("whole", "verify-whole"):
@@ -851,6 +860,25 @@ def pre_mr_command(args) -> int:
             print(f"{result['decision']} AutoMR model: {args.out / 'model.pdb'}")
             if result["cut_conflicts"]:
                 print("Protected sites at the existing search boundary: " + ", ".join(result["cut_conflicts"]))
+            return 0
+        if args.pre_mr_action == "prepare-repeat":
+            import shlex
+            from .pre_mr_repeat import prepare_repeat
+
+            result = prepare_repeat(args.packet, args.centre, args.out, observed_mtz=args.observed_mtz,
+                                    keep_placements=args.keep_placements)
+            _show_repeat_composition(result)
+            arm = result["parts_source"]["selected"][0]
+            work = result["work_selection"]
+            print(f"UNPLACED · arm {arm['axis']} ({arm['id']}) · {work['work']} work · {work['withheld']} withheld.")
+            check = ["nasolve", "premr", "verify", str(args.out)]
+            if args.observed_mtz is None:
+                print("Copied verified work and the recorded Free R selection. Original MTZ not reopened.")
+            else:
+                print("Original MTZ rechecked against the flags and signed working rows.")
+                check.extend(["--observed-mtz", str(args.observed_mtz)])
+            print("Separate preparation only. A campaign resume still uses all three arms.")
+            print("  " + shlex.join(check))
             return 0
         if args.pre_mr_action == "repeat":
             from .pre_mr_repeat import library_repeat
@@ -1039,9 +1067,9 @@ def pre_mr_command(args) -> int:
                 return 0
             result = verify_search(args.packet, observed_mtz=args.observed_mtz)
             _show_repeat_composition(result)
-            print(
-                f"Verified {args.packet}: {_search_body_label(result)}, {result['target_nucleotides']} nt per target."
-            )
+            size = (f"{composition_nucleotides(result)} nt in the assumed ASU" if "asu_repeat" in result
+                    else f"{result['target_nucleotides']} nt per target")
+            print(f"Verified {args.packet}: {_search_body_label(result)}, {size}.")
             if args.observed_mtz is not None:
                 print("Verified the original measured amplitudes and Free R assignments.")
             return 0

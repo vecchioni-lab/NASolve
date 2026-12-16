@@ -462,7 +462,7 @@ def command(args):
             from .premr_campaign_inputs import repeat_options
             try:
                 for row in repeat_options(root, report["datasets"], args.dataset):
-                    show_repeat_option(row)
+                    show_repeat_option(row, root / "cases" / row["id"] / "duplexes")
             except (OSError, KeyError, ValueError, RuntimeError, ImportError) as exc:
                 print(f"Additional repeat guidance unavailable. {exc}", file=sys.stderr)
         _show_rank_guidance(args, report)

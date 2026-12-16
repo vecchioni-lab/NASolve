@@ -253,14 +253,17 @@ def test_fixed_hand_search_cannot_substitute_for_the_default_campaign(tmp_path, 
     assert not (out / "cases/second/duplexes/prior").exists()
 
 
-def test_repeat_advice_is_conditional_and_survives_campaign_only_move(tmp_path, monkeypatch, capsys):
+@pytest.mark.parametrize("setting", ["P 63", "P 31"])
+def test_repeat_advice_is_conditional_and_survives_campaign_only_move(tmp_path, monkeypatch, capsys, setting):
     import shlex
+    from .test_pre_mr_prepare_repeat import measured
     from .test_pre_mr_batch import write_inputs
     from .test_pre_mr_drawing import triangle_draw
     request, data = requested(tmp_path)
     drawing, original = triangle_draw()
-    write_inputs(request.parent, drawing, original)
-    data["datasets"] = [dict(data["datasets"][0], axes=["B", "D", "F"], strand_starts=["G=1"])]
+    write_inputs(request.parent, drawing, original.replace("G = CTCTCT", "G = TCTCTC"))
+    measured(request.parent / "one.mtz", setting)
+    data["datasets"] = [dict(data["datasets"][0], axes=["B", "D", "F"], strand_starts=["G=4"])]
     coot = request.parent / "sequence.txt"
     templates(monkeypatch, coot)
     batch = tmp_path / "prepared"
@@ -270,15 +273,30 @@ def test_repeat_advice_is_conditional_and_survives_campaign_only_move(tmp_path, 
     assert "THREEFOLD_DESIGN" in text and "8 of 24" in text
     out = tmp_path / "results"
     assert launch(batch, out, "--max-new-searches", "0") == 0
-    moved = out.rename(tmp_path / "results moved")
+    moved = out.rename(tmp_path / "Sam's results moved")
     batch.rename(tmp_path / "previous")
+    request.parent.rename(tmp_path / "original source gone")
+    monkeypatch.chdir(tmp_path)
     capsys.readouterr()
     assert main(["campaign", "premr", str(moved), "--max-new-searches", "0"]) == 0
     text = capsys.readouterr().out
-    assert "independent evidence" in text and "datasets/first crystal" in text
-    for field in ("repeat_argv", "prepare_argv"):
-        assert shlex.join(row["design_repeat"][field]) in text
-    assert "original prepared" in text and not (moved / "datasets").exists()
+    assert "independent evidence" in text and "THREEFOLD_DESIGN" in text
+    assert "three" in text and "ORIGINAL.mtz" not in text
+    commands = [shlex.split(line) for line in text.splitlines() if "nasolve premr prepare-repeat " in line]
+    if setting == "P 63":
+        command, = commands
+        assert str(moved / "cases/first crystal/duplexes") in command
+        assert main(command[1:]) == 0
+        output = tmp_path / command[command.index("--out") + 1]
+        assert (output / "origin/drawing.json").read_bytes() == (
+            moved / "cases/first crystal/duplexes/origin/drawing.json").read_bytes()
+        layout = json.loads((output / "origin/layout.json").read_bytes())
+        assert layout["drawing"]["starts"] == {"G": 4}
+        assert json.loads((output / "setup.json").read_bytes())["asu_repeat"]["nucleotides"] == 8
+        capsys.readouterr()
+    else:
+        assert not commands and "P 31" in text and "finite" in text
+    assert row["design_repeat"]["centre"] == "G" and not (moved / "datasets").exists()
     assert not list(moved.rglob("run_001"))
     assert main(["campaign", "premr", str(moved), "--max-new-searches", "0", "--json"]) == 0
     assert json.loads(capsys.readouterr().out)["schema"] == "nasolve.premr-campaign-progress/1"

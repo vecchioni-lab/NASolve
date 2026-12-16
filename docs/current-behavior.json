@@ -80,9 +80,11 @@
     },
     "campaign": {
       "title": "A saved campaign",
-      "decision": "Use the reopen command on an existing campaign. A new manifest can still run Coot with a zero search budget. INSPECT_COMPLETE_RANK means a full candidate exists. Resolve REVIEW_CRYSTAL_CONTACTS and inspect the physical register before considering handoff. Donor lookup is optional.",
+      "decision": "Reopen an existing campaign or prepare new Coot arms with zero searches. Check how much DNA is in the asymmetric unit (ASU) before choosing a search. INSPECT_COMPLETE_RANK means a full candidate exists. Resolve REVIEW_CRYSTAL_CONTACTS and inspect the physical register before handoff. Donor lookup is optional.",
       "examples": [
         "drawing_campaign_to_coot",
+        "pre_mr_prepare_repeat",
+        "campaign_search_choice",
         "campaign_donor_review",
         "drawn_strand_assessment",
         "fixed_site_cyclic_review",
@@ -202,13 +204,32 @@
       "guide": "docs/register-doctor.md#read-the-first-decision"
     },
     "drawing_campaign_to_coot": {
-      "title": "Prepare or resume a drawing campaign",
-      "mode": "preparation_and_molecular_replacement",
+      "title": "Prepare the arms or reopen a drawing campaign",
+      "mode": "preparation",
       "availability": "Willow development branch",
-      "argv": ["nasolve", "campaign", "premr", "COLLECTION.json", "--out", "CAMPAIGN", "--build-whole-on-fallback", "--review-ranks"],
+      "argv": ["nasolve", "campaign", "premr", "COLLECTION.json", "--out", "CAMPAIGN", "--build-whole-on-fallback", "--max-new-searches", "0", "--review-ranks"],
       "reopen_argv": ["nasolve", "campaign", "premr", "CAMPAIGN", "--max-new-searches", "0", "--review-ranks"],
-      "result": "Searches each crystal's original working data, conditionally constructs a connected alternative and checks the placed paths and crystal contacts. Complete unchanged assignments also receive a cyclic register comparison. A complete written rank still needs contact and register review before an explicit handoff.",
+      "result": "A new manifest prepares the full target on the original working data and allows a connected fallback later. Reopening reviews written ranks, including a cyclic comparison for complete unchanged assignments. Both commands leave searches stopped. Check the repeat advice before resuming.",
       "guide": "docs/drawing-to-coot.md"
+    },
+    "pre_mr_prepare_repeat": {
+      "title": "Prepare one repeat from the three saved duplexes",
+      "mode": "preparation",
+      "availability": "Willow development branch",
+      "argv": ["nasolve", "premr", "prepare-repeat", "CAMPAIGN/placements/cases/CASE/duplexes", "--centre", "G", "--out", "repeat-trial"],
+      "reopen_argv": ["nasolve", "premr", "verify", "repeat-trial"],
+      "result": "Only with independent evidence for one third per ASU. Use the packet and centre the campaign prints. This copies the verified work and recorded flags to a separate unplaced repeat. Add --observed-mtz ORIGINAL.mtz to recheck the original file. The campaign keeps all three arms.",
+      "guide": "docs/pre-mr-models.md#prepare-one-repeat-from-a-saved-search"
+    },
+    "campaign_search_choice": {
+      "title": "Choose which preparation to search",
+      "mode": "molecular_replacement",
+      "availability": "Willow development branch",
+      "argv": ["nasolve", "campaign", "premr", "CAMPAIGN", "--dataset", "CASE", "--review-ranks"],
+      "reopen_label": "Alternatively, search only the separate one-arm packet",
+      "reopen_argv": ["nasolve", "premr", "run", "repeat-trial", "--timeout", "600"],
+      "result": "Choose one after review. The campaign resumes the named full-target case with its declared fallback policy. The alternative starts a numbered search of the repeat. Inspect its written ranks with nasolve guide --route repeat. Check prior runs before either command.",
+      "guide": "docs/pre-mr-models.md#prepare-one-repeat-from-a-saved-search"
     },
     "drawn_strand_assessment": {
       "title": "Trace the strands against the drawing",

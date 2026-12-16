@@ -121,6 +121,73 @@ def library_repeat(root, centre, body):
     return describe_repeat(target, root / "layout.json", parts, centre, body)
 
 
+def check_repeat_parent(setup):
+    """A repeating design alone is insufficient for one third per ASU."""
+    from .pre_mr_repeat_images import require_finite_triangle_setting
+
+    if (setup["target_copies"] != 1 or len(setup["bodies"]) != 3
+            or setup.get("parts_source", {}).get("schema") != "nasolve.duplex-parts/1"
+            or any(key in setup for key in ("bent_bodies", "paired_core", "asu_repeat"))):
+        raise ValueError("Supply one complete target with its three original Coot duplexes.")
+    if not setup.get("work_selection"):
+        raise ValueError("Use a packet with the original Free R selection.")
+    require_finite_triangle_setting(setup["observations"]["space_group"])
+
+
+def prepare_repeat(packet, centre, out, *, observed_mtz=None, keep_placements=None):
+    """Carry a three-duplex experiment into a separate unplaced repeat, even after relocation."""
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+
+    from .model_assessment import file_sha256
+    from .pre_mr import prepare_search
+    from .pre_mr_pose import write_new_report
+    from .pre_mr_reflections import OriginalFlags, select_work
+    from .premr_campaign_inputs import _signed_rows, copy_packet, same_experiment
+
+    packet = packet.resolve(strict=True)
+    if out.resolve().is_relative_to(packet):
+        raise ValueError("Choose a new directory outside the original three-arm packet.")
+    if keep_placements is not None and keep_placements < 1:
+        raise ValueError("Choose a positive --keep-placements count.")
+
+    # Snapshot just the checked inputs. Do not copy or interpret any numbered searches.
+    with TemporaryDirectory() as scratch:
+        parent = Path(scratch) / "duplexes"
+        setup = copy_packet(packet, parent)
+        check_repeat_parent(setup)
+        parts = setup["parts_source"]
+        proof = setup["work_selection"]
+        if observed_mtz is not None:
+            flags = OriginalFlags(*(proof[k] for k in ("amplitude", "sigma", "flag_label", "test_value")))
+            selected = Path(scratch) / "rechecked.mtz"
+            if (select_work(observed_mtz, flags, destination=selected) != proof
+                    or _signed_rows(selected) != _signed_rows(parent / "inputs/work.mtz")):
+                raise ValueError("The original flags or signed working rows differ from the duplex search.")
+
+        target = parent / "inputs/target.txt"
+        repeat = describe_repeat(target, parent / "origin/layout.json", parts, centre)
+        # Search body_001 can refer to any physical arm when the input order changes.
+        by_id = {arm["id"]: (arm, body["model"]) for arm, body in
+                 zip(parts["selected"], setup["bodies"], strict=True)}
+        if set(by_id) != set(repeat["bodies"]):
+            raise ValueError("The three submitted arms do not cover the complete design repeat.")
+        arm, model = by_id[repeat["selected_body"]]
+        sources = {key: (parent / ref["relative_path"], ref["sha256"])
+                   for key, ref in setup["sources"].items()}
+        record = Path(scratch) / "repeat.json"
+        write_new_report(record, repeat)
+        sources["repeat.json"] = record, file_sha256(record)
+        count = setup.get("keep_placements") if keep_placements is None else keep_placements
+        result = prepare_search(target, 1, [parent / model["relative_path"]], None, out,
+                                parts_record={**parts, "selected": [arm]}, source_files=sources,
+                                work_parent=parent, keep_placements=count, search_order=setup.get("search_order"))
+        _, reopened = same_experiment(parent, out)
+        if reopened != result or result["work_mtz"] != setup["work_mtz"]:
+            raise ValueError("The new repeat did not reproduce the checked working data.")
+        return result
+
+
 def read_repeat(path, expected_sha256=None):
     raw = path.read_bytes()
     if expected_sha256 is not None and sha256(raw).hexdigest() != expected_sha256:
