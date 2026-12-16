@@ -52,10 +52,11 @@ def example(key, row, out, root):
     tool = row["argv"][0]
     mode = row["mode"].replace("_", " ")
     commands = []
-    for field, label in (("argv", "Command"), ("reopen_argv", "Reopen")):
+    follow_up = row.get("reopen_label", "Reopen")
+    for field, label in (("argv", "Command"), ("reopen_argv", follow_up)):
         if field in row:
             cmd = escape(shlex.join(row[field]))
-            commands.append(f'<div class="cmd"><small>{label}</small><code>{cmd}</code></div>')
+            commands.append(f'<div class="cmd"><small>{escape(label)}</small><code>{cmd}</code></div>')
     return (
         f'<article id="{escape(key)}" data-tool="{escape(tool)}" data-mode="{escape(mode)}">'
         f'<small>{escape(mode)}</small><h2>{escape(title(key, row))}</h2>'
@@ -104,7 +105,7 @@ def _words(text):
 
 def _matches(key, row, words):
     text = " ".join([key, title(key, row), row["mode"],
-                     row["result"], row["guide"], shlex.join(row["argv"]),
+                     row["result"], row["guide"], row.get("reopen_label", ""), shlex.join(row["argv"]),
                      shlex.join(row.get("reopen_argv", []))])
     terms = " ".join(_words(text))
     return all(word in terms for word in words)
@@ -142,7 +143,7 @@ def command(args):
                 print(row["result"])
                 print("  " + shlex.join(row["argv"]))
                 if "reopen_argv" in row:
-                    print("Reopen")
+                    print(row.get("reopen_label", "Reopen"))
                     print("  " + shlex.join(row["reopen_argv"]))
                 print("Method · " + row["guide"])
         return 0

@@ -285,3 +285,43 @@ def test_stitch_limit_guide_never_sets_a_movement_allowance_or_refinement():
     assert first.out == second.check and first.trial == second.trial
     assert first.stitch_max == second.stitch_max == 6.0
     assert first.repair_radius is second.repair_radius is None
+
+
+def test_triangle_route_uses_the_reviewed_order_and_all_three_axes():
+    parser = build_parser()
+    cards = GUIDE["workflows"]
+
+    def parse(key):
+        return parser.parse_args(cards[key]["argv"][1:])
+
+    layout = parse("pre_mr_layout")
+    assert layout.axis == ["B", "D", "F"]
+    parts, whole = parse("pre_mr_parts"), parse("whole_triangle_pre_mr")
+    assert parts.layout == whole.design == layout.out / "layout.json"
+    assert parts.target_sequences == whole.target_sequences == layout.out / "target.txt"
+    assert parts.out == parse("pre_mr_design_repeat").parts
+    assert "each premr command" in cards["pre_mr_repeat_readback"]["result"]
+
+
+def test_birch_route_keeps_the_straight_control_and_both_search_budgets():
+    keys = GUIDE["routes"]["birch"]["examples"]
+    parser = build_parser()
+
+    def commands(key):
+        assert key in keys
+        card = GUIDE["workflows"][key]
+        return [parser.parse_args(card[field][1:]) for field in ("argv", "reopen_argv")]
+
+    straight, verify = commands("pre_mr_straight_repeat")
+    curved, _ = commands("pre_mr_borrow_repeat")
+    a, b = commands("pre_mr_matched_runs")
+    compare, _ = commands("pre_mr_repeat_comparison")
+    assert straight.parts == curved.parts
+    assert straight.asu_repeat == curved.asu_repeat
+    assert straight.work_mtz == curved.work_mtz
+    assert straight.keep_placements == curved.keep_placements
+    assert not straight.bent_body and curved.bent_body
+    assert straight.out == verify.packet == a.packet == compare.straight
+    assert curved.out == b.packet == compare.bent
+    assert a.timeout == b.timeout and a.timeout > 0
+    assert a.fixed_space_group == b.fixed_space_group

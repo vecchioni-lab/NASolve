@@ -48,8 +48,16 @@ git clone https://github.com/vecchioni-lab/NASolve.git
 cd NASolve
 python3 -m venv .venv
 .venv/bin/python -m pip install --upgrade pip
-.venv/bin/python -m pip install -e ".[test]"
+.venv/bin/python -m pip install -e ".[topology-fit]"
+. .venv/bin/activate
+nasolve guide --help
 ```
+
+Use the checkout containing the guide. Previous builds also report 0.2.0.
+If the installed command is missing, check `./nasolve guide --help` in
+the reviewed checkout, then reinstall from that checkout. The guide
+works without a dataset. Repeat comparison and review need Gemmi and
+SciPy, both included in `topology-fit`.
 
 The checkout launcher runs `nasolve`. To use the separate commands in
 the guides, including `nasolve-register-preview` and `nasolve-nick-register`,
@@ -96,10 +104,13 @@ shows a complete manifest built from synthetic coordinates.
 ### Check the runtime
 
 ```bash
-./nasolve check
-env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src \
-  .venv/bin/python -m pytest
+./nasolve guide
+./nasolve check --offline
 ```
+
+The second command checks external tools and can save their paths.
+Read the Coot line before building new duplexes. Missing Coot can leave
+this check successful. Developers can run the focused profiles below.
 
 The tracked `./nasolve` launcher resolves the checkout even when invoked
 through a symbolic link, uses `.venv/bin/python`, and prepends this checkout's
@@ -474,7 +485,7 @@ conda create -p .venv python=3.12
 For development and testing, install the test dependencies and run a focused profile:
 
 ```bash
-.venv/bin/python -m pip install -e ".[test]"
+.venv/bin/python -m pip install -e ".[test,topology-fit]"
 .venv/bin/python scripts/run_tests.py smoke
 .venv/bin/python scripts/run_tests.py chemistry workflow
 ```

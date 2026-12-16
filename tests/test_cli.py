@@ -379,5 +379,21 @@ class CLITests(unittest.TestCase):
         self.assertEqual(inspect.checkpoint, "refine-005")
 
 
+def test_offline_check_explains_which_steps_need_coot(monkeypatch, capsys):
+    from nasolve.coot_runtime import CootDiscoveryError
+
+    install = SimpleNamespace(version="test", source="fixture", executables={})
+    monkeypatch.setattr("nasolve.cli._narestraints_version", lambda: "test")
+    monkeypatch.setattr("nasolve.cli.load_config", AppConfig)
+    monkeypatch.setattr("nasolve.cli.discover_phenix", lambda *a, **kw: install)
+    monkeypatch.setattr("nasolve.cli.remember_phenix", lambda *a: None)
+    monkeypatch.setattr("nasolve.cli.save_config", lambda cfg: None)
+    with patch("nasolve.cli.discover_coot", side_effect=CootDiscoveryError("no executable")):
+        assert main(["check", "--offline"]) == 0
+    output = capsys.readouterr().out
+    assert "Coot: NOT CONFIGURED" in output
+    assert "drawing" in output and "PostMR" in output
+
+
 if __name__ == "__main__":
     unittest.main()

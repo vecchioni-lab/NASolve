@@ -109,6 +109,7 @@ function filter(){
     main.prepend(...order);
   }
   jump.replaceChildren();
+  jump.scrollLeft=0;
   let shown=0;
   for(const {el,text} of entries){
     const match=(!keys||keys.includes(el.id))&&words.every(t=>text.includes(t))&&['tool','mode'].every(k=>!field(k).value||field(k).value===el.dataset[k]);

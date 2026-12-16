@@ -10,8 +10,11 @@ repository history.
 
 - Find [installed command examples](docs/README.md#find-a-command-offline)
   by task with `nasolve guide` or save a searchable offline page. The
-  command catalogue adds routes and display titles. Existing entries stay
-  addressable by key.
+  command catalogue adds routes, display titles and labels for optional
+  actions such as switching off private donors. Follow one rank from
+  inspection to handoff and one reviewed drawing through construction.
+  Existing entries stay addressable by key. The runtime check identifies
+  new drawing builds as a use of Coot.
 - Follow a [written repeat](docs/pre-mr-models.md#follow-the-strands-across-three-crystal-images)
   from its numbered search to an explicit image, an unedited review and a
   map-free strand check. Drawing campaigns now surface the conditional

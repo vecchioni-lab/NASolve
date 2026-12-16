@@ -178,7 +178,10 @@ retain implementation details. Historical dated “Next” paragraphs are not li
 
 ## Find a command offline
 
-Start with the installed program. No dataset or external calculation is needed.
+Start with `nasolve guide --help` in the intended environment. Earlier 0.2.0
+builds can lack the guide. If the command is missing, use `./nasolve guide`
+from the reviewed checkout or reinstall that revision and activate its
+environment. No dataset or external calculation is needed for the guide.
 
 ```sh
 nasolve guide
@@ -192,13 +195,18 @@ Choose a task by what you already have. A **placed repeat** leads to
 A **final model or checkpoint** branches into [two distinct bond checks](register-doctor.md#check-what-refinement-actually-bonded).
 These are examples and alternatives. Follow the decisions in the task
 header and substitute your own paths. The command shown by a live inspection
-carries the actual rank, operator or labels for that case.
+carries the actual rank, operator or labels for that case. Keep that
+same written rank throughout inspection and handoff. The private donor
+switch changes the campaign setting on future resumes. Saving or copying
+an example never changes that setting.
 
 The guide uses the installed examples even without a source checkout.
 To perform the structural checks, install `topology-fit` from the same
 [reviewed source](pre-mr-models.md#review-a-placed-repeat-after-editing).
 The repeat review needs Gemmi and SciPy. A proposal that invokes Coot or
-Phenix also needs that external program. Check with `nasolve check --offline`.
+Phenix also needs that external program. `nasolve check --offline` reports
+external tools and can remember discovered paths. Read the Coot result
+even if the command succeeds. This check does not test the Python extras.
 
 Open the new HTML file locally. Use the task selector and jump links to
 navigate. **Clear** shows the entire catalogue. **Copy** puts one command

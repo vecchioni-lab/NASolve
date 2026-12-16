@@ -1097,12 +1097,16 @@ Phaser 2.9 can wrap one solution’s score history onto another line, and can li
 Use this route when a numbered search has placed a complete canonical D-DNA model and the receiving NASolve dataset contains the same unplaced PDB, chain-labelled target sequences and original merged observations. A nonstandard `nasolve.txt` identifies the receiving model and sequences. Each strand must have its physical 5′ hydroxyl and a continuous O3′–P backbone in the written image.
 
 ```sh
+nasolve premr pose TRIAL --run 1 --rank 2 --out inspected-rank-2.json
+# After reviewing this written rank and confirming the receiving dataset
 nasolve premr handoff TRIAL --run 1 --rank 2 --dataset DATASET
+# Follow the printed run path after MR_SUCCESS
 nasolve postmr DATASET/AutoMR/run_NNN --restraint-scope all
+# Inspect the prepared checkpoint in Coot before choosing to refine
 nasolve autorefine DATASET/AutoMR/run_NNN --cycles 1
 ```
 
-Use the new run directory printed by the first command. To recover a placement from an earlier work-only packet, also supply `--free-label FreeR_flag --test-flag-value 0` using the experiment's actual column and test value. Give `--amplitudes FP SIGFP` if the original amplitudes have those labels. Birch requires the complete set of indexed work amplitudes and sigmas to match in the original crystal cell and setting. The saved search stays available, including every other rank.
+Keep the same packet, run and rank throughout inspection and handoff. Confirm `MR_SUCCESS` and use the new run directory printed by the handoff for PostMR. Inspect its checkpoint before starting AutoRefine. To recover a placement from an earlier work-only packet, also supply `--free-label FreeR_flag --test-flag-value 0` using the experiment's actual column and test value. Give `--amplitudes FP SIGFP` if the original amplitudes have those labels. Birch requires the complete set of indexed work amplitudes and sigmas to match in the original crystal cell and setting. The saved search stays available, including every other rank.
 
 The receiving run checks the complete strand inventory, sugar handedness and internal covalent links. It copies the selected PDB and map into its own Phaser directory and keeps a small `nasolve.pre-mr-handoff/1` record with the rank, scores, original frame and observation evidence. References inside the historical pose refer to its source packet. The receiving model and map are run-relative, and the original measured MTZ is dataset-relative. Those three files support downstream work after relocation. AutoRefine and Refine Doctor recover the original amplitude labels, flag column and test bin from the matched dataset. Ordinary TFZ rules still govern whether PostMR may proceed. An explicit operator choice creates one new numbered run and preserves earlier runs.
 
@@ -1247,8 +1251,15 @@ nasolve premr verify CURVED
 The combined search packet uses format 6. Verification replays the
 measured bend from the stored records and checks the original repeat
 and the submitted body separately. Reuse an equivalent completed search
-when one exists. Otherwise run `nasolve premr run` on each folder with
-the same budget. [Compare both searches](#compare-two-repeat-searches)
+when one exists. Only run a missing search. For example, for two new
+packets and the same six-minute allowance per search, run
+
+```sh
+nasolve premr run STRAIGHT --timeout 360
+nasolve premr run CURVED --timeout 360
+```
+
+Use the actual run number for each packet. [Compare both searches](#compare-two-repeat-searches)
 and [inspect each written rank](#inspect-one-placed-repeat-as-a-physical-molecule)
 in a coherent crystal image. Test the two directions through each of the
 three junctions, the linear centre end, the whole backbone and packing
@@ -1442,7 +1453,7 @@ comes from the crystal.
 
 #### Read the register from a drawing
 
-NAPrep 0.3.0 can export one drawing's base pairs, including the strand and position of each letter. Supply a separate sequence file in physical 5′→3′ order for the material used in the experiment. Chain IDs follow the NAPrep strand list. Each duplex needs one declared axis strand.
+Use a [checked NAPrep exporter](drawing-to-coot.md#check-the-triangle-exporter) to export one drawing's base pairs, including the strand and position of each letter. Supply a separate sequence file in physical 5′→3′ order for the material used in the experiment. Chain IDs follow the NAPrep strand list. Each duplex needs one declared axis strand.
 
 ```sh
 naprep pairs PROJECT DESIGN DRAWING.pptx --out pairs.json
@@ -1450,7 +1461,7 @@ nasolve premr layout --drawing pairs.json --target-sequences target.txt --axis A
 nasolve premr parts --target-sequences reviewed/target.txt --layout reviewed/layout.json --out parts-library
 ```
 
-Repeat `--axis` for additional duplexes. An open drawing strand must match the corresponding physical sequence from its 5′ end. For a closed drawing path, PreMR compares rotations of that strand in its original direction. A unique sequence match sets the position of the physical 5′ end. Repeats can leave multiple positions possible. Supply the one-based drawing position from the experimental design with `--strand-start G=POSITION`. The layout records both the resolved starts and the starts you supplied.
+This example has one axis. For a triangle, supply all three actual axes, for example `--axis B --axis D --axis F`. Use both `reviewed/target.txt` and `reviewed/layout.json` from that same export. An open drawing strand must match the corresponding physical sequence from its 5′ end. For a closed drawing path, PreMR compares rotations of that strand in its original direction. A unique sequence match sets the position of the physical 5′ end. Repeats can leave multiple positions possible. Supply the one-based drawing position from the experimental design with `--strand-start G=POSITION`. The layout records both the resolved starts and the starts you supplied.
 
 Review an open drawing issue before acknowledging its exact code with `--accept-issue CODE`. An unresolved pair group still needs a corrected drawing or a separately reviewed manual layout. The output contains the original drawing-register bytes, the physical target and the translated pair ranges. After relocation, the library and the Phaser packet each recheck the drawing, the ranges and the strand crossings.
 

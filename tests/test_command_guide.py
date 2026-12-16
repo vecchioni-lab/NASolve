@@ -101,3 +101,45 @@ def test_every_route_uses_real_cards_including_optional_checks(capsys):
             for field in ("argv", "reopen_argv"):
                 if field in row:
                     assert shlex.join(row[field]) in screen
+
+
+def test_rank_route_follows_only_the_inspected_file():
+    from nasolve.command_guide import _catalogue
+    cards = _catalogue()["workflows"]
+    pose = cards["pre_mr_placement_pose"]["argv"]
+    receive = cards["pre_mr_chosen_rank_handoff"]["argv"]
+    assert pose[3] == receive[3]
+    for option in ("--run", "--rank"):
+        assert pose[pose.index(option) + 1] == receive[receive.index(option) + 1]
+    method = "docs/register-doctor.md#check-what-refinement-actually-bonded"
+    assert cards["drawn_bond_verification"]["guide"] == method
+    assert cards["refined_checkpoint_links"]["guide"] == method
+
+
+def test_register_route_uses_the_created_ledger_and_saved_comparison():
+    from nasolve.command_guide import _catalogue
+    cards = _catalogue()["workflows"]
+    writer = cards["fixed_track_ledger"]["argv"]
+    ledger = writer[writer.index("--output") + 1] + "/ledger.json"
+    preview = cards["fixed_site_cyclic_review"]
+    for key in ["fixed_site_cyclic_review", "fixed_site_checked_seed"]:
+        for field in ("argv", "reopen_argv"):
+            assert cards[key][field][1:3] == [writer[1], ledger]
+    choice = cards["fixed_site_checked_seed"]["argv"]
+    assert choice[choice.index("--comparison") + 1] in preview["result"]
+    assert ledger in cards["nick_register_comparison"]["argv"]
+
+
+def test_guide_distinguishes_policy_changes_and_html_from_reopening(capsys, tmp_path):
+    from nasolve.cli import main
+    path = tmp_path / "campaign.html"
+    assert main(["guide", "--route", "campaign"]) == 0
+    screen = capsys.readouterr().out
+    assert main(["guide", "--route", "campaign", "--html", str(path)]) == 0
+    page = html.unescape(path.read_text())
+    for flag, action in [("--no-private-donors", "Turn off private donors"),
+                         ("--cyclic --html", "Save the HTML view")]:
+        # Read the action immediately above this command on both surfaces.
+        assert action in screen.split(flag)[0].splitlines()[-2]
+        assert action in page.split(flag)[0].rsplit("<small>", 1)[1]
+    assert "Reopen\n  nasolve campaign premr CAMPAIGN --max-new-searches 0 --review-ranks" in screen
