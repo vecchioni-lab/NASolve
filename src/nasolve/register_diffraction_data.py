@@ -175,3 +175,14 @@ def read_factors(folder, original, test, *, frame=None):
             "scale": scale, "numerical_scale_screen": "PASS" if not any(scale[k] for k in
                 ("exp40_cap", "nonpositive_scale_rows", "zero_Fmodel")) else "REVIEW",
             "original_I_SIGI_and_integer_flags_preserved": True}, selected
+
+
+def scale_warning(fit):
+    """Summarize saved Phenix numbers without changing any refinement setting."""
+    if fit["numerical_scale_screen"] == "PASS":
+        return None
+    scale = fit["scale"]
+    return (f"Review Phenix scaling before interpreting R factors. "
+            f"{scale['exp40_cap']}/{fit['working'] + fit['test']} rows at the exp(40) scale limit, "
+            f"{scale['nonpositive_scale_rows']} nonpositive scales, {scale['zero_Fmodel']} zero model amplitudes. "
+            "Check the log and model. Keep the original Free R flags.")

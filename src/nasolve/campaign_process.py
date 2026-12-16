@@ -314,6 +314,7 @@ def run_job(
     *,
     on_process: Callable[[dict[str, object]], None] | None = None,
     on_heartbeat: Callable[[dict[str, object]], None] | None = None,
+    timeout_seconds: float | None = None,
     poll_interval: float = 1.0,
 ) -> int:
     """Run one isolated worker, reporting identity/heartbeats and its exit code.
@@ -330,6 +331,8 @@ def run_job(
     except CampaignProcessError as exc:
         exc.stopped_verified = True
         raise
+    if timeout_seconds is not None and (not math.isfinite(timeout_seconds) or timeout_seconds <= 0):
+        raise CampaignProcessError("Require a finite positive job deadline", stopped_verified=True)
     if not 0 < poll_interval <= 60:
         raise CampaignProcessError(
             "Campaign poll interval must be between zero and 60 seconds", stopped_verified=True,
@@ -355,6 +358,7 @@ def run_job(
     return _run_owned_process(
         [sys.executable, "-m", "nasolve.campaign_worker", str(job_path)], output,
         on_process=on_process, on_heartbeat=on_heartbeat, poll_interval=poll_interval,
+        timeout_seconds=timeout_seconds,
     )
 
 
@@ -362,6 +366,7 @@ def run_owned_command(
     command: list[str], *, log_path: Path, cwd: Path,
     environment: Mapping[str, str], timeout_seconds: float,
     on_process: Callable[[dict[str, object]], None] | None = None,
+    on_heartbeat: Callable[[dict[str, object]], None] | None = None,
     poll_interval: float = 0.05,
 ) -> int:
     """Run a bounded external command under the same ownership as a campaign.
@@ -386,7 +391,7 @@ def run_owned_command(
         ) from exc
     return _run_owned_process(
         command, output, cwd=cwd, environment=environment, timeout_seconds=timeout_seconds,
-        on_process=on_process, poll_interval=poll_interval,
+        on_process=on_process, on_heartbeat=on_heartbeat, poll_interval=poll_interval,
     )
 
 

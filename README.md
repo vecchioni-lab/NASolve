@@ -17,9 +17,13 @@ The R factors improved while a sugar angle moved away from its target.
 | --- | --- |
 | A dataset and a standard frame or your own PDB | [Run one dataset](#run-automr-through-autorefine) or [pause a campaign after Phaser](docs/campaign-full-auto.md#review-one-dataset). |
 | A NAPrep drawing, ordered strands and flagged amplitudes | [Build search models and inspect placements](docs/drawing-to-coot.md). |
-| A placed DNA triangle | [Check strand order, cuts and sticky ends](docs/register-doctor.md). Confirm the intended contacts in the same crystal image. |
+| A placed DNA triangle | [Check strand order, cuts and sticky ends](docs/register-doctor.md). [Try a different assignment](docs/fixed-track-ledger.md#rotate-a-saved-assignment) on the same sugar sites. Confirm the intended contacts in the same crystal image. |
 | A saved refinement | [Compare two models in 3D](#compare-a-refinement-with-its-parent-offline), [inspect in Coot](#inspect-the-prepared-model-in-coot) or [check the written bonds](docs/register-doctor.md#check-what-refinement-actually-bonded). |
 | Final coordinate and reflection CIFs | [Check an unchanged four-cycle DNA rank locally](docs/centre-recut-diffraction.md#review-the-local-files) or [review a general file pair](docs/pdb-deposition.md). |
+
+Each [Phaser search](docs/campaign-execution.md#phaser-time-limits) warns
+after 1 and 10 minutes and stops after 20 minutes at most. A timeout
+means the search is incomplete.
 
 After installation, `nasolve guide` lists examples without running them.
 Try `nasolve guide --route dohu` or save a searchable copy with
@@ -162,6 +166,21 @@ $env:PYTHONPATH = (Join-Path $PWD "src")
 `./nasolve check` reports the installed NARestraints version and compares it with the latest published GitHub release. Use `./nasolve check --offline` for a local-only check. Fresh installations use the latest stable source archive. Existing environments update only when the operator runs the printed pip command. The check also discovers and validates Phenix and Coot. If an
 external tool is not found automatically, see [Configure external
 tools](#configure-external-tools).
+
+### Reuse a drawing and target order
+
+Inside a saved [Doctor assessment](docs/register-doctor.md) with a construction,
+or in a [construction folder](docs/fixed-track-ledger.md#rotate-a-saved-assignment),
+try one alternative at a time.
+
+```bash
+nasolve-register-construct --current --rotate 120
+nasolve-register-construct --current --rotate 240
+```
+
+Both start from the original model and apply the saved target order and cut.
+The assignments change on fixed sugar sites. Each writes a new sibling folder
+for inspection. A short O3′–P distance alone cannot confirm the attachments.
 
 ### Remember an active dataset or run
 
@@ -320,7 +339,9 @@ The [prepared-source review commands](docs/prepared-source-review.md) freeze an
 already placed canonical DNA model, its original reflection assignments and its
 reviewed restraints. Run an explicit zero-cycle Phenix preflight or select an
 admitted preflight for one fixed-weight XYZ refinement with a written REVIEW
-child. Reopen either numbered result after relocation. Open the source in Coot
+child. The reader checks fixed occupancies and displacement tensors, including
+Phenix rounding of the printed equivalent B. Reopen either numbered result
+after relocation. Open the source in Coot
 from `inputs/model.pdb`. For a written child, resolve the reported
 `child.model.relative_path` inside its numbered `refinement_NNN/` directory.
 [Inspect the declared pairs and their crystal images](docs/prepared-source-review.md#inspect-the-written-pairs)
@@ -1546,6 +1567,9 @@ seed for geometry review. It also accepts NASolve duplex layouts.
 For a single centre recut, [recover the local backbone in Phenix](docs/centre-recut-recovery.md)
 and [compare both connected models on measured diffraction](docs/centre-recut-diffraction.md).
 The drawing supplies the force selections for recovery and for matched four-cycle refinement.
+For a [single unchanged rank with an overlapping crystal neighbour](docs/centre-recut-diffraction.md#try-a-close-crystal-contact-on-one-rank),
+`nasolve-register-refine run` accepts an explicit `--try-periodic-clashes` trial.
+Check the final contacts and all intended interfaces before choosing a model.
 
 Use the strand assessment when the intended intervention is still unclear.
 

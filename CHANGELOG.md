@@ -8,6 +8,28 @@ repository history.
 
 ## [Unreleased]
 
+- [Rotate a saved assignment](docs/fixed-track-ledger.md#rotate-a-saved-assignment)
+  with `nasolve-register-construct --current --rotate 120` or `240`.
+  The original explicit inputs and construction format remain available.
+  Find the two kinds of context with `nasolve guide rotate` and `nasolve guide workspace`.
+- [Phaser searches](docs/campaign-execution.md#phaser-time-limits) warn
+  on standard error at one and ten minutes and stop by twenty minutes.
+  Shorter drawing timeouts still apply. AutoMR records `MR_TIMED_OUT`.
+  Campaigns retain interrupted attempts for explicit review and retry.
+- [Register refinement inspection](docs/centre-recut-diffraction.md#when-scaling-needs-review)
+  reports suspect scale or amplitude counts. The local JSON also carries
+  the scale check and any periodic trial counts. A flagged fit now holds
+  that review. Phenix defaults and Free R assignments stay unchanged.
+- Try four Phenix cycles on [one unchanged rank with close crystal
+  neighbours](docs/centre-recut-diffraction.md#try-a-close-crystal-contact-on-one-rank)
+  using `nasolve-register-refine run --try-periodic-clashes`. The trial
+  preserves the starting and final contact lists. Standard admission and
+  final inspection remain strict. Reopen these trials with this build.
+- [Prepared-source review](docs/prepared-source-review.md#run-and-reopen-a-coordinate-refinement)
+  now checks each ANISOU tensor and accepts equivalent B rounding from the
+  same tensor. Changed tensors fail even when the printed B stays fixed.
+  Earlier attempts stay immutable.
+
 - [Choose an installed workflow](docs/README.md#find-a-command-offline)
   from the material in hand. The [quick start](README.md#start-with-what-you-have)
   separates drawing searches, campaign pauses and final file checks and

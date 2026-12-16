@@ -143,7 +143,7 @@ def test_prepared_source_exposes_a_separate_refinement_and_inspection_command(tm
     assert not (root / "refinement_001").exists()
 
 
-@pytest.mark.parametrize("failure", [None, "force", "writer", "flags", "timeout"])
+@pytest.mark.parametrize("failure", [None, "force", "writer", "flags", "timeout", "printed_b", "tensor"])
 def test_numbered_refinement_reopens_without_relaunch(tmp_path, inputs, capsys, monkeypatch, failure):
     """Exercise the public handoff across the existing native owner's boundary."""
     from contextlib import contextmanager
@@ -157,6 +157,17 @@ def test_numbered_refinement_reopens_without_relaunch(tmp_path, inputs, capsys, 
     from nasolve.campaign_records import read_record, write_record
     from nasolve.run_context import artifact_reference
 
+    if failure in ("printed_b", "tensor"):
+        # 0.2003 A² in each diagonal field implies B=15.81505… after
+        # ANISOU rounding. The original full precision B can print 15.81.
+        parent = inputs["source"] / "model.pdb"
+        lines = parent.read_text().splitlines()
+        atom = lines[1]
+        assert atom.startswith("ATOM  ")
+        lines[1] = atom[:60] + " 15.81" + atom[66:]
+        tensor = (2003, 2003, 2003, 1, 2, 3)
+        lines.insert(2, "ANISOU" + atom[6:27] + " " + "".join(f"{v:7}" for v in tensor) + atom[70:])
+        parent.write_text("\n".join([*lines, ""]))
     root = tmp_path / "review"
     assert prepared_refinement.main(["prepare", str(root), *inputs["arguments"]]) == 0
     source_bytes = (root / "prepared-source.json").read_bytes()
@@ -219,6 +230,13 @@ def test_numbered_refinement_reopens_without_relaunch(tmp_path, inputs, capsys, 
             raise error
         written_model = cwd / "refined_001.pdb"
         shutil.copyfile(root / "inputs/model.pdb", written_model)
+        if failure in ("printed_b", "tensor"):
+            lines = written_model.read_text().splitlines()
+            if failure == "printed_b":
+                lines[1] = lines[1][:60] + " 15.82" + lines[1][66:]
+            else:
+                lines[2] = lines[2][:63] + "      4" + lines[2][70:]
+            written_model.write_text("\n".join([*lines, ""]))
         table = gemmi.read_mtz_file(str(root / "inputs/observations.mtz"))
         for before, after in (("F", "F-obs"), ("SIGF", "SIGF-obs"), ("FreeR_flag", "R-free-flags")):
             table.column_with_label(before).label = after
@@ -256,7 +274,7 @@ def test_numbered_refinement_reopens_without_relaunch(tmp_path, inputs, capsys, 
     preflight_bytes = preflight_file.read_bytes()
     assert prior["status"] == "PREFLIGHT_ADMITTED_REVIEW"
 
-    expected_status = 0 if failure is None else 2
+    expected_status = 0 if failure in (None, "printed_b") else 2
     command = ["refine", str(root), "--preflight", "1", "--timeout", "10"]
     assert prepared_refinement.main(command) == expected_status
     refined = json.loads(capsys.readouterr().out)["refinement"]
@@ -264,7 +282,7 @@ def test_numbered_refinement_reopens_without_relaunch(tmp_path, inputs, capsys, 
     assert all(0 < budget < 10 for budget in budgets)
     if len(budgets) == 2:
         assert budgets[1] < budgets[0]
-    if failure is None:
+    if expected_status == 0:
         assert refined["status"] == "REFINEMENT_WRITTEN_REVIEW"
         assert (refined["child"]["work"], refined["child"]["test"]) == (2, 1)
         assert refined["execution"] is not None
@@ -272,7 +290,7 @@ def test_numbered_refinement_reopens_without_relaunch(tmp_path, inputs, capsys, 
         assert refined["status"] == "REFINEMENT_REFUSED"
         assert refined["child"] is None
         assert refined["error"]["phase"] == {
-            "force": "admission", "writer": "write", "flags": "write", "timeout": "refine",
+            "force": "admission", "writer": "write", "flags": "write", "timeout": "refine", "tensor": "write",
         }[failure]
         if failure == "timeout":
             assert refined["error"]["process_stop_verified"] is True
@@ -288,7 +306,7 @@ def test_numbered_refinement_reopens_without_relaunch(tmp_path, inputs, capsys, 
     default = json.loads(capsys.readouterr().out)
     assert default["refinement"] == refined and "final_pairs" not in default
     view = ["inspect", str(detached), "--refinement", "1", "--pair-geometry"]
-    if failure is None:
+    if expected_status == 0:
         model = detached / "refinement_001" / refined["child"]["model"]["relative_path"]
         source = default["prepared_source"]
         row = {"pair_id": "G-and-C", "purpose": "selected", "geometry": {
@@ -341,3 +359,27 @@ def test_numbered_refinement_reopens_without_relaunch(tmp_path, inputs, capsys, 
         assert prepared_refinement.main(view) == 2
         assert "written" in capsys.readouterr().err
     assert phases == (["preflight"] if failure == "force" else ["preflight", "refine"])
+
+
+@pytest.mark.parametrize("change", ["B", "Q", "missing", "detached", "reversed", "isotropic", "invalid_parent"])
+def test_fixed_adps_reject_an_unexplained_change(change):
+    atom = b"ATOM      1  N1   DC A   1       1.000   2.000   3.000  1.00 15.81           N  "
+    tensor = b"ANISOU" + atom[6:27] + b" " + b"   2003   2003   2003      1      2      3"
+    old = atom + b"\n" + tensor
+    new = old.replace(b"15.81", b"15.82")
+    if change == "B":
+        new = new.replace(b"15.82", b"15.83")
+    elif change == "Q":
+        new = new.replace(b"  1.00 ", b"  0.90 ")
+    elif change == "missing":
+        new = atom
+    elif change == "detached":
+        new = new.replace(b"ANISOU    1", b"ANISOU    2")
+    elif change == "reversed":
+        old, new = new, old
+    elif change == "isotropic":
+        old, new = atom, atom.replace(b"15.81", b"15.82")
+    else:
+        old = old.replace(b"15.81", b"15.80")
+    with pytest.raises(ValueError):
+        prepared_refinement._check_fixed_adps(old, new)

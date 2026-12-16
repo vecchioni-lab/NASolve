@@ -167,7 +167,18 @@ def _physical_graph(geo, model, job):
                    "matched_explicit_forces": len(found), "written_covalent_outliers_over_4sigma": worst}
 
 
-def audit_role(folder, job, *, preflight):
+def _check_start(readback, *, try_periodic_clashes):
+    if (readback["sugar_issues"] or readback["phosphate_issues"]
+            or readback["internal_contacts"]["below_2_2"]):
+        raise ValueError("Starting chemistry or internal contacts require review before diffraction")
+    count = len(readback["directed_periodic_contacts_under_2_2_A"])
+    if count and not try_periodic_clashes:
+        raise ValueError(f"Starting model has {count} directed periodic contacts below 2.2 Å. "
+                         "Inspect the crystal neighbours under Nonbonded in the affected role’s "
+                         "preflight/refined_001.geo before diffraction.")
+
+
+def audit_role(folder, job, *, preflight, try_periodic_clashes=False):
     import gemmi
     import numpy as np
     from .nick_catcher import _name, _alt, _read_model
@@ -223,9 +234,9 @@ def audit_role(folder, job, *, preflight):
         internal_contacts=contacts, directed_periodic_contacts_under_2_2_A=periodic,
         C1_RMS_motion_A=float(np.sqrt(np.mean(np.sum((xyz[c1]-old[c1])**2, axis=1)))),
         fully_resolved_effective_forces=True)
-    if preflight and (measure["sugar_issues"] or measure["phosphate_issues"] or contacts["below_2_2"] or periodic):
-        raise ValueError("Starting chemical or packing screen requires review before diffraction")
-    if not preflight:
+    if preflight:
+        _check_start(readback, try_periodic_clashes=try_periodic_clashes)
+    else:
         weights = re.findall(r"\|\s*wxc = ([\d.]+)\s+wxc_scale = ([\d.]+)\s+wc = ([\d.]+)", text)
         if len(weights) != 4 or any(tuple(map(float, values)) != (1., 1., 1.) for values in weights):
             raise ValueError("Expected fixed relative XYZ coefficient in each of four macrocycles")

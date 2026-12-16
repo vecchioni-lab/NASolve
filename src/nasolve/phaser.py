@@ -6,13 +6,13 @@ import json
 import math
 import re
 import shutil
-import subprocess
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Mapping
 
 from .model_assessment import file_sha256
+from .phaser_time import launch, phaser_limit
 from .run_context import artifact_reference, resolve_artifact_path
 
 
@@ -377,6 +377,8 @@ def execute_phaser(
     phaser_executable: Path,
     environment: Mapping[str, str] | None = None,
     phenix_version: str = "unknown",
+    *,
+    in_worker: bool = False,
 ) -> PhaserExecutionResult:
     """Run Phaser once, preserve its raw output, and apply the AutoMR TFZ gate."""
     frozen_report_path = report_path.expanduser().resolve()
@@ -397,25 +399,11 @@ def execute_phaser(
     parameter_path.write_text(build_phaser_eff(report, phaser_directory), encoding="utf-8")
     executable = phaser_executable.expanduser().resolve()
     command = [str(executable), str(parameter_path)]
-    try:
-        completed = subprocess.run(
-            command,
-            cwd=phaser_directory,
-            env=dict(environment) if environment is not None else None,
-            text=True,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-            check=False,
-        )
-        output = completed.stdout
-        return_code = completed.returncode
-    except OSError as exc:
-        output = f"NASolve could not launch Phaser: {exc}\n"
-        return_code = 127
-    with log_path.open("x", encoding="utf-8") as capture:
-        capture.write(output)
-
-    raw_pdb = _find_solution(phaser_directory, ".pdb")
+    timeout = phaser_limit()
+    return_code, timed_out = launch(command, cwd=phaser_directory, environment=environment,
+                                    log_path=log_path, timeout=timeout, in_worker=in_worker)
+    output = log_path.read_text(encoding="utf-8", errors="replace")
+    raw_pdb = None if timed_out else _find_solution(phaser_directory, ".pdb")
     # Phaser ranks numbered output models. Require that exact model's MTZ;
     # independently sorting extensions could silently pair .1.pdb with .2.mtz.
     paired_mtz = raw_pdb.with_suffix(".mtz") if raw_pdb else None
@@ -432,7 +420,10 @@ def execute_phaser(
         shutil.copyfile(raw_mtz, solution_mtz)
 
     outputs_complete = solution_pdb is not None and solution_mtz is not None
-    if return_code != 0:
+    if timed_out:
+        status = "MR_TIMED_OUT"
+        message = f"Phaser timed out after {timeout:g} seconds. Inspect {log_path.name} before a new run."
+    elif return_code != 0:
         status = "MR_FAILED"
         message = f"Phaser exited with status {return_code}; inspect {log_path.name}"
     elif not outputs_complete and (raw_pdb is not None or _TFZ_RE.search(output)):
@@ -469,6 +460,8 @@ def execute_phaser(
             "phenix_version": phenix_version,
             "command": command,
             "return_code": return_code,
+            "timeout_seconds": timeout,
+            "timed_out": timed_out,
             "parameters": str(parameter_path),
             "log": str(log_path),
             "ensemble_count": 1,

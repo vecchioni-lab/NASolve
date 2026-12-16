@@ -118,7 +118,8 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help=(
             "stop after this stage (default: frozen recipe endpoint; guarded recipes use autorefine); refine-doctor is an "
-            "explicit continuation for AUTOREFINE_REVIEW datasets"
+            "explicit continuation for AUTOREFINE_REVIEW datasets. "
+            "Phaser warns at 1 and 10 minutes. Limit 20 minutes per search"
         ),
     )
     campaign_run.add_argument("--private-donors", action=argparse.BooleanOptionalAction, default=None,
@@ -177,7 +178,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     automr.add_argument(
         "--execute", action="store_true",
-        help="run Phenix Phaser after the guarded preflight",
+        help="run Phenix Phaser after the guarded preflight. Warnings at 1 and 10 minutes. Limit 20 minutes",
     )
     automr.add_argument(
         "--mirror", action="store_true",
@@ -718,6 +719,10 @@ def _remember_single_campaign_view(
         return None
     item = matches[0]
     if item.get("status") not in {"PAUSED", "SOLVED", "AWAITING_INSPECTION"}:
+        return None
+    # A worker may have written MR_SUCCESS just before the coordinator
+    # stopped the timed-out group. Keep the previous workspace active.
+    if item.get("next_stage") == "phaser":
         return None
     if item.get("integrity", "OK") != "OK":
         return None

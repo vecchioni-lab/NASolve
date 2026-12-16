@@ -72,6 +72,44 @@ and three compatible centre starts required their registered assignments.
 These are construction checks on specified inputs. Selecting an
 experimental register requires independent evidence.
 
+## Rotate a saved assignment
+
+With a saved `construction.json` or a Register Doctor folder containing
+its own construction, try an alternative without retyping the drawing,
+physical order or reviewed issues. From the parent directory use
+
+```bash
+nasolve-register-construct --current strand-review --rotate 120
+nasolve-register-construct --current strand-review --rotate 240
+```
+
+From inside `strand-review` omit that folder name. The new siblings are
+`strand-review-120` and `strand-review-240`. Supply `--out NEW_FOLDER`
+outside the case for a different destination. Existing output is preserved.
+
+* **What turns?** In the saved three-axis order, 120° and 240° mean shifts
+  1 and 2. For B, D, F the target rods take D, F, B at 120° or
+  F, B, D at 240°. Zero means shift 0. Each starts from the original placed model,
+  even when the open folder already contains a different assignment.
+  The constructor rethreads the bases on fixed C1′ sites, rebuilding changed
+  joins for the saved target cut. It leaves the crystal pose in place.
+* **What is current?** Only the named folder or, by default, the working
+  directory. The reader verifies the recorded files, reproduces the saved
+  construction, then calls the same constructor with the requested shift.
+  Centre numbers follow the original drawing or the physical reference
+  order for a version 1 layout.
+  It never takes the newest file or the active AutoMR workspace.
+* **What still needs a choice?** For a different order, cut or chain map,
+  use the [full inputs](#construct-from-standard-inputs). A separate
+  protected-site comparison needs its own checked seed command from
+  `nasolve guide --route register`. This shortcut neither reads that
+  comparison nor selects a preferred alternative.
+
+Inspect the written seed, both sugar attachments, crossover identities,
+clashes and map evidence. A 120° or 240° reassignment can change many
+bases. The [single centre repair](centre-recut-recovery.md) accepts only
+the zero-shift single-cut case. No refinement starts here.
+
 ## Build the ledger alone
 
 Use the physical strand order and the original drawing to assign every nucleotide to a duplex, face and slot. Supply the seven author chains explicitly. This is the step between a reviewed NAPrep layout and a fixed-track recut preview.

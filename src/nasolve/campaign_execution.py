@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import os
+import subprocess
 import uuid
 from pathlib import Path
 from typing import Callable, Any
 
 from .campaign_process import exclusive_lock, process_alive, run_job
+from .phaser_time import PhaserClock, phaser_limit
 from .campaign_records import (
     ACCEPTED, EXECUTION, STAGES, artifact, job_relative, now, path_in, read_job,
     read_receipt, read_record, run_path, write_record,
@@ -169,9 +171,12 @@ def _inspect_attempt(root: Path, plan: dict[str, Any], item: dict[str, Any]) -> 
                 run_path(root, item["id"], record["run"])
                 item["run"] = record["run"]
             return dependencies
-        if not (directory / "result.json").exists():
-            finished = directory / "process-finished.json"
-            reason = read_record(finished).get("runner_error") if finished.exists() else None
+        # A worker can finish writing a result while its group is still
+        # running. The coordinator's verified deadline takes precedence.
+        finished = directory / "process-finished.json"
+        completion = read_record(finished) if finished.exists() else {}
+        if completion.get("timed_out") or not (directory / "result.json").exists():
+            reason = completion.get("runner_error")
             item.update(status="AWAITING_INSPECTION", next_stage=stage, inspection_required=True,
                         diagnostic=f"{stage}: {reason or 'interrupted without a complete receipt'}; retry explicitly in a new run")
             allocation = directory / "allocation.json"
@@ -184,13 +189,11 @@ def _inspect_attempt(root: Path, plan: dict[str, Any], item: dict[str, Any]) -> 
             return dependencies
         receipt = read_receipt(root, directory, job)
         item["last_stage_receipt"] = {"stage": stage, "record_sha256": receipt["record_sha256"]}
-        finished = directory / "process-finished.json"
         trial_warning = continuation_warning(plan["preset"]["policy"], stage, receipt)
         continuable_review = (
             stage == "autorefine" and receipt["status"] == "AUTOREFINE_REVIEW"
         )
         if finished.exists() and (receipt["status"] in ACCEPTED[stage] or continuable_review or trial_warning is not None):
-            completion = read_record(finished)
             return_code = completion.get("return_code")
             recovered = completion.get("recovered_from_receipt") == receipt["record_sha256"]
             if not recovered and (type(return_code) is not int or return_code != 0):
@@ -439,7 +442,9 @@ def execute_campaign(
                 attempt = item["attempts"][-1]["number"]
                 relative = job_relative(item["id"], attempt, stage)
                 directory = path_in(root, relative)
+                timeout = phaser_limit() if stage == "phaser" else None
                 job = write_record(directory / "job.json", {
+                    **({"timeout_seconds": timeout} if timeout is not None else {}),
                     "schema_version": 1, "plan_fingerprint": plan["fingerprint"],
                     "launch_id": str(uuid.uuid4()), "dataset": item["id"], "attempt": attempt,
                     "stage": stage, "run": item["run"], "phenix_root": phenix_root,
@@ -450,14 +455,29 @@ def execute_campaign(
                 _save(root, state)
                 tell(f"{item['id']}: {stage} started; log: {directory / 'worker.log'}")
 
+                clock = PhaserClock(timeout, f"{item['id']} Phaser stage") if timeout is not None else None
+
                 def record_process(identity: dict[str, Any]) -> None:
                     write_record(directory / "process.json", dict(identity, job_sha256=job["record_sha256"]), replace=True)
+                    if clock is not None:
+                        clock.warn()
 
                 try:
-                    return_code = run_job(directory / "job.json", on_process=record_process, on_heartbeat=record_process)
+                    return_code = run_job(directory / "job.json", on_process=record_process,
+                                          on_heartbeat=record_process, timeout_seconds=timeout)
                     write_record(directory / "process-finished.json", {
                         "job_sha256": job["record_sha256"], "return_code": return_code, "finished_utc": now(),
                     })
+                except subprocess.TimeoutExpired as exc:
+                    if not getattr(exc, "stopped_verified", False):
+                        raise CampaignError("Cannot verify that the timed-out worker stopped") from exc
+                    reason = f"Phaser timed out after {timeout:g} seconds"
+                    write_record(directory / "process-finished.json", {
+                        "job_sha256": job["record_sha256"], "return_code": 124,
+                        "finished_utc": now(), "runner_error": reason, "timed_out": True,
+                    })
+                    tell(f"{item['id']}: {reason}. Inspect the partial log before retrying.")
+                    break
                 except KeyboardInterrupt as exc:
                     if getattr(exc, "stopped_verified", False):
                         write_record(directory / "process-finished.json", {

@@ -114,6 +114,18 @@ when the topology supports it. The checked reader reopened all three
 
 ## Next bounded work and automation
 
+**Next integration push · [automatic MR recovery](campaign-model-roadmap.md#automatic-mr-recovery-across-a-campaign).**
+W581 tested the ordinary two-dataset campaign and the independent rods,
+recut, transfer and explicit-cell alternatives separately. No accepted
+899 solution. Assemble placed fragments into the ordered strands first.
+Compare all sticky interfaces in their actual crystal images. Preserve
+promising local repairs through matched refinement. Keep the seven-source
+AlphaFold-first fallback and [compact solve record](campaign-model-roadmap.md#a-compact-solve-record-planned)
+as planned work. Scope the next [short forms](campaign-model-roadmap.md#shorter-commands-with-the-same-checks-planned)
+against both operator audits. Reuse the [factor warning](centre-recut-diffraction.md#when-scaling-needs-review)
+in ordinary Refine Doctor only after verifying its own matching outputs.
+No automatic scaling or Free R changes.
+
 1. Linden to verify how to bind whole final geometry to a new
    prepared refinement. Keep the older 899 result limited to
    the saved pairs. Preserve the [installed walkthrough gate](campaign-model-roadmap.md#report-style-cli-walkthroughs-queued).

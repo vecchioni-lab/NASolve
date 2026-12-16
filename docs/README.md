@@ -203,6 +203,8 @@ nasolve guide
 nasolve guide --route repeat
 nasolve guide --route full-auto
 nasolve guide verify-bonds
+nasolve guide rotate
+nasolve guide workspace
 nasolve guide --route bonds --html commands.html
 ```
 

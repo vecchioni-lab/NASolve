@@ -175,6 +175,26 @@ One dataset reaching `BLOCKED`, `NO_SOLUTION` or `AWAITING_INSPECTION` does not
 stop other selected datasets. A subsequent `run` does not bypass these states
 or automatically select a review checkpoint.
 
+## Phaser time limits
+
+Each Phaser search warns on standard error at **1 and 10 minutes** while
+still running. The default limit is **20 minutes**. In an ordinary
+campaign that clock covers the Phaser worker, including its startup.
+A timeout leaves an incomplete search. Keep the log and decide whether
+to change the search before spending another attempt.
+
+| Entry | What to look for at the cutoff |
+| --- | --- |
+| `nasolve automr DATASET --execute` | `MR_TIMED_OUT`, exit 4. Inspect `Phaser/launcher.log` in the numbered run. A partial model and MTZ are never promoted. |
+| `nasolve campaign run ROOT` | After a verified stop, `campaign status ROOT` requests inspection. A timed-out worker cannot promote a result even if it wrote one just before the cutoff. The workspace stays unchanged. Use `campaign retry` and a fresh `campaign run`. Do not continue the timed-out directory directly. |
+| `nasolve premr run PACKET` | The numbered search records `TIMED_OUT`. Keep the old attempt and request a fresh run explicitly. |
+| `nasolve campaign premr …` | The limit is per search. The stopped attempt requires an explicit [retry](pre-mr-models.md). |
+
+The two drawing commands accept a shorter `--timeout SECONDS`. A larger
+request is capped at 1200. A warning at or beyond the limit is skipped.
+Read standard error separately when collecting JSON. ReadySet, model
+construction and refinement keep their own limits.
+
 ## Pause, interruption and retry
 
 Execution runs in the foreground on macOS/Linux. Keep its terminal session

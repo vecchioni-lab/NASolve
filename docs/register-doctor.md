@@ -12,6 +12,11 @@ The three axis labels in this example belong to the drawing. Supply the three co
 
 You can omit the map and both column labels for an initial coordinate check. For a map, use signed difference coefficients in the same crystal frame. Record how its amplitudes, phases and free reflections were handled. The column names identify the map type but cannot certify the reflections used to calculate or train it. The direct Fourier option samples occupied P atoms at their written coordinates. Other local probes use the interpolated map.
 
+When `doctor.json` records a construction, `nasolve-register-construct
+--current strand-review --rotate 120` makes a separate coordinate seed.
+[Compare 120° and 240°](fixed-track-ledger.md#rotate-a-saved-assignment)
+on the original sugar sites. The Doctor decision stays unchanged.
+
 ## Read the first decision
 
 Open `strand-review/doctor.json`. If the incoming model supports a complete assignment and you supplied a map, open `strand-review/register-review/index.html` to rotate the strands and inspect each proposed junction.

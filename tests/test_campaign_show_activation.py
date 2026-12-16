@@ -175,6 +175,25 @@ class CampaignShowActivationTests(unittest.TestCase):
                         "campaign", "run", str(root), "--dataset", "dataset", *args,
                     ]), exit_code)
 
+    def test_timed_out_campaign_never_activates_a_late_phaser_report(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            target = make_view_run(root, 5)
+            report = target / "report.json"
+            payload = json.loads(report.read_text())
+            payload.update(stage="phaser", status="MR_SUCCESS")
+            report.write_text(json.dumps(payload))
+            result = _solved_result(root, target, "AWAITING_INSPECTION")
+            result["execution"]["datasets"][0].update(
+                next_stage="phaser", checkpoint=None, diagnostic="Phaser timed out after 1200 seconds")
+            with (
+                patch("nasolve.campaign_execution.execute_campaign", return_value=result),
+                patch("nasolve.cli.load_config", side_effect=AssertionError("Do not switch runs")),
+                patch("nasolve.cli.save_config", side_effect=AssertionError("Do not activate")),
+                redirect_stdout(io.StringIO()),
+            ):
+                self.assertEqual(main(["campaign", "run", str(root)]), 3)
+
     def test_preflight_only_does_not_activate_or_claim_viewable(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

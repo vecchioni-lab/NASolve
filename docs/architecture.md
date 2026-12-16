@@ -18,6 +18,18 @@ verified packet and measured operators. The repeat and campaign readers
 share the drawing or literal-layout arguments for Register Doctor.
 Guidance neither runs the next step nor edits the scientific record.
 
+[Phaser time limits](campaign-execution.md#phaser-time-limits) use a monotonic
+clock. The standalone launcher owns its process group on POSIX. Campaigns
+keep the native process in the worker’s group and the foreground coordinator
+emits warnings. A completed shutdown takes precedence over an apparent stage
+success at the deadline. Check `process-finished.json` for a timed-out
+ordinary worker. Existing campaign records remain readable.
+
+[Saved rotations](fixed-track-ledger.md#rotate-a-saved-assignment) reproduce
+the existing construction before reusing its inputs. The new output uses the
+same construction schema. The caller names a case or works inside it.
+The workspace pointer and modification times play no part in the choice.
+
 For [one repeat from a saved search](pre-mr-models.md#prepare-one-repeat-from-a-saved-search),
 `pre_mr_repeat` uses the campaign's verified input copy and work-parent
 selection. It maps the physical part ID to its submitted file and verifies
@@ -142,10 +154,22 @@ for refinement creates a separate schema-1 numbered attempt. A fresh local
 admission must reproduce the selected force policy before the existing
 counted owner runs one bounded fixed-weight XYZ cycle. The cold reader binds
 the native-written PDB and measured MTZ columns to the completed execution.
+It checks occupancies, isotropic B and all six anisotropic tensor fields.
+An equivalent B reprinted by Phenix must agree with the same rounded tensor.
+
 [Optional pair inspection](prepared-source-review.md#inspect-the-written-pairs)
 reuses the final native capture and the image recipe bound to the prepared
 coordinates. It reports only the declared pairs. Both records belong to the
 external REVIEW source outside the ordinary registry.
+
+A separate [single-rank contact trial](centre-recut-diffraction.md#try-a-close-crystal-contact-on-one-rank)
+keeps the schema-1 packet unchanged. The run and both native stage records
+carry `try_periodic_clashes=true` and the run closes as
+`RANK_CONTACT_TRIAL_CLOSED`. The reader checks their agreement and the
+bound preflight geometry, then reports `PERIODIC_CONTACT_TRIAL_FOR_REVIEW`
+with the two directed counts in `periodic_trial`. Older readers refuse this
+status. Existing ordinary runs need no migration. The flag has no role in
+AutoRefine, the paired experiment or campaign selection.
 
 The additive paired-template preparation command uses existing `TaperedMotion`,
 coordinate/image and run-context owners. A pure explicit-window constructor is

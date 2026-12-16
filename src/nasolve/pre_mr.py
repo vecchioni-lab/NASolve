@@ -42,7 +42,7 @@ def add_pre_mr_parser(subparsers):
     run = actions.add_parser("run", help="run Phaser on a verified packet and retain each ranked model and map")
     run.add_argument("packet", type=Path)
     run.add_argument("--phenix-root", type=Path, help="use this Phenix installation")
-    run.add_argument("--timeout", type=float, metavar="SECONDS", help="optional wall-clock limit for this search")
+    run.add_argument("--timeout", type=float, metavar="SECONDS", help="seconds per Phaser search, default and maximum 1200. Warnings at 1 and 10 minutes")
     run.add_argument("--fixed-space-group", action="store_true",
                      help="test only the verified work MTZ's space-group setting, with no alternative hands")
     pose = actions.add_parser("pose", help="measure where each submitted body sits in a written Phaser placement")

@@ -346,6 +346,9 @@ def test_timeout_is_a_recorded_stop_and_another_run_can_finish(tmp_path, monkeyp
     install_test_launcher(tmp_path, monkeypatch, "ok")
     assert main(["premr", "run", str(packet)]) == 0
     assert json.loads(first.read_bytes()) == result
+    assert json.loads((packet / "searches/run_002/request.json").read_bytes())["timeout_seconds"] == 1200
+    assert main(["premr", "run", str(packet), "--timeout", "3600"]) == 0
+    assert json.loads((packet / "searches/run_003/request.json").read_bytes())["timeout_seconds"] == 1200
 
 
 def test_unwritten_alternative_has_only_the_native_summary(tmp_path, monkeypatch):

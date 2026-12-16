@@ -194,10 +194,11 @@ def construct_register(model, design, target, *, rod_shift, out, axes=None, cent
     return result
 
 
-def add_design_arguments(p):
-    p.add_argument("model", type=Path, help="Assembled seven-strand canonical DNA PDB or mmCIF")
-    p.add_argument("design", type=Path, help="NAPrep drawing pair register or NASolve duplex layout JSON")
-    p.add_argument("target", type=Path, help="Physical ordered strands as chain-labelled FASTA or CHAIN=SEQUENCE")
+def add_design_arguments(p, *, optional=False):
+    mode = {"nargs": "?"} if optional else {}
+    p.add_argument("model", type=Path, **mode, help="Assembled seven-strand canonical DNA PDB or mmCIF")
+    p.add_argument("design", type=Path, **mode, help="NAPrep drawing pair register or NASolve duplex layout JSON")
+    p.add_argument("target", type=Path, **mode, help="Physical ordered strands as chain-labelled FASTA or CHAIN=SEQUENCE")
     add_register_options(p)
 
 
@@ -212,21 +213,47 @@ def add_register_options(p):
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(description=__doc__)
-    add_design_arguments(p)
-    p.add_argument("--rod-shift", type=int, choices=(0, 1, 2), required=True)
+    p = argparse.ArgumentParser(description=__doc__, epilog=(
+        "Example in a construction or Doctor folder: nasolve-register-construct --current --rotate 120. "
+        "Reassign the three rods on the original sugar track. Crystal coordinates do not spin."))
+    add_design_arguments(p, optional=True)
+    p.add_argument("--current", type=Path, nargs="?", const=Path("."), metavar="FOLDER",
+                   help="Replay this saved case using its original model, drawing and target cut (default here)")
+    shift = p.add_mutually_exclusive_group(required=True)
+    shift.add_argument("--rod-shift", type=int, choices=(0, 1, 2))
+    shift.add_argument("--rotate", type=int, choices=(0, 120, 240),
+                       help="Absolute assignment in recorded rod order, equivalent to shifts 0, 1 and 2")
     p.add_argument("--model-number", type=int)
-    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--out", type=Path, help="New folder. With --current the default is a sibling CASE-DEGREES")
     args = p.parse_args(argv)
+    shift = args.rod_shift if args.rotate is None else args.rotate // 120
     try:
-        result = construct_register(args.model, args.design, args.target, rod_shift=args.rod_shift,
-                                    out=args.out, axes=args.axes, centre=args.centre, layout_order=args.layout_order,
-                                    chain_map=_assignments(args.chain), source_starts=parse_starts(args.source_strand_start),
-                                    target_starts=parse_starts(args.strand_start), accepted=args.accept_issue,
-                                    model_number=args.model_number)
+        if args.current is not None:
+            from .register_current import rotate_current
+            if (args.model or args.design or args.target or args.axes or args.centre is not None
+                    or args.layout_order or args.chain or args.source_strand_start or args.strand_start
+                    or args.accept_issue or args.model_number is not None):
+                p.error("Use --current on its own with a rotation, or specify a complete new construction")
+            result, args.out, numbering = rotate_current(args.current, shift * 120, args.out)
+        else:
+            if not (args.model and args.design and args.target and args.out):
+                p.error("Supply MODEL DESIGN TARGET and --out, or use --current [FOLDER]")
+            result = construct_register(args.model, args.design, args.target, rod_shift=shift,
+                                        out=args.out, axes=args.axes, centre=args.centre, layout_order=args.layout_order,
+                                        chain_map=_assignments(args.chain), source_starts=parse_starts(args.source_strand_start),
+                                        target_starts=parse_starts(args.strand_start), accepted=args.accept_issue,
+                                        model_number=args.model_number)
     except (ValueError, OSError, RuntimeError, ImportError) as exc:
         print(f"Register construction failed: {exc}", file=sys.stderr)
         return 2
+    names = [Path(result["artifacts"][key]["path"]).name for key in ("model", "design", "target")]
+    print(f"{' · '.join(names)} · model {result['source_model_number']} · {' '.join(result['axes'])} · "
+          f"{shift * 120}° on fixed sugar sites. Geometry review required.")
+    if args.current is not None:
+        axes = result["axes"]
+        assigned = " · ".join(f"{r} takes {axes[(i + shift) % 3]}" for i, r in enumerate(axes))
+        print(f"Target to original rod · {assigned}. Centre numbering follows {numbering}.")
+        print("For separately protected sites, use the comparison-bound seed command instead.")
     print(f"Centre {result['centre']} starts at {result['source_centre_start']} in the source and "
           f"{result['target_centre_start']} in the target. Inspect {args.out / result['artifacts']['seed_model']['path']}.")
     return 0

@@ -491,7 +491,7 @@ def execute_stage(
     elif stage == "phaser":
         result = execute_phaser(
             run / "report.json", _program(phenix, "phenix.phaser"),
-            environment=phenix.environment, phenix_version=phenix.version,
+            environment=phenix.environment, phenix_version=phenix.version, in_worker=True,
         )
         stage_directory = result.phaser_directory
         required = [result.parameter_path, result.log_path]

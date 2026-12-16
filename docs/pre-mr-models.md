@@ -243,7 +243,9 @@ Give `--dataset ID` once per desired row to limit the set. Use
 `--max-new-searches N` to cap new Phaser runs on this call, including the
 alternative. With zero, a new raw manifest still runs Coot to prepare its
 declared rows. The connected geometry and any new Phaser run wait. The default
-native time allowance is 600 seconds per search. The optional isolated
+Phaser allowance is 1200 seconds per search. [Warnings and stops](campaign-execution.md#phaser-time-limits)
+apply to both commands. The examples with `--timeout 600` deliberately
+request ten minutes. The optional isolated
 geometry step has a separate limit of the lesser of 300 seconds and the
 initially declared search timeout. A stopped technical geometry failure can
 be retried explicitly with `--retry ID whole --timeout SECONDS`, up to 300

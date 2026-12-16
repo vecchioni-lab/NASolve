@@ -36,6 +36,36 @@ flowchart LR
   R --> S[Compare R, local geometry and packing]
 ```
 
+### Try a close crystal contact on one rank
+
+First inspect the clash in its stated crystal image. Two well placed tips
+can overlap locally. If the initial Phenix dry run finds only short contacts
+**between crystal images**, you can test whether four cycles relieve them.
+For a refused first attempt, inspect the **Nonbonded** section of
+`rank-run/rank/preflight/refined_001.geo`. Check the atom names, symmetry
+operators and distances. The ordinary refusal can precede `geometry.json`.
+Start a separate trial from the same `prepare-rank` packet.
+
+```sh
+nasolve-register-refine run placed-rank/packet.json --try-periodic-clashes --phenix /path/to/phenix --out contact-trial
+nasolve-register-refine inspect contact-trial --ends-from constructed/construction.json --local-review --out contact-review
+```
+
+This is an explicit experiment. It can use the measured test reflections
+and cannot establish an independent validation score after repeated use.
+The flag permits initial periodic contacts below 2.2 Å. Internal contacts
+below 2.2 Å, sugar or phosphate failures, changed restraints and changed
+inputs still stop the run. The paired recut comparison rejects the flag.
+A trial retains every Phenix restraint, including repulsion.
+
+Compare the directed contacts in `contact-trial/rank/preflight/geometry.json`
+and `contact-review/rank-geometry.json`. Reciprocal listings can describe
+the same encounter twice. `contact-review/rank.json` records both counts.
+Look for new strain and check every intended end in its common image.
+A return with zero clashes can still leave the sticky ends far apart.
+The local review retains all its final checks. A trial never activates
+a model or resumes a campaign.
+
 ## Review the local files
 
 After the **unchanged rank** has finished its four cycles, use its original
@@ -132,6 +162,37 @@ Both terminal writers are frozen before the comparison sums R. `readback/compari
 Native work and Free values use each run’s processed amplitude array. On the common reflection set the report states whether these arrays agree. Distinct geometries and their refined ADPs and solvent scales all enter the endpoint difference. The method returns both writers for inspection. The publication, sticky-end assignment and physical nick choice remain scientific decisions.
 
 For MTZs with multiple observation products, Phenix receives the named intensity/sigma pair and integer flag column as two typed data-manager selections. Every native stage checks the actual parsed selections and original test value. The final readback checks both reflection writers against the submitted crystal cell and space-group operations and verifies every signed intensity, sigma and flag.
+
+## When scaling needs review
+
+`nasolve-register-refine inspect` replays the final R factors from the
+saved Phenix amplitudes. It now warns if the separate factor export
+contains directional scales at or above exp(40) within a relative tolerance
+of 10⁻⁶, nonpositive
+scales or zero model amplitudes. Counts can overlap. The existing
+`numerical_scale_screen` and `scale` fields remain in each diffraction
+record. An optional `--local-review` includes them with the selected
+work and test counts and adds a hold on `REVIEW`. For a periodic trial,
+`periodic_trial` records the initial and final directed contact counts.
+
+A warning asks whether the fit can be interpreted. It does not diagnose
+the cause or change a parameter. Inspect the native log, scale distribution,
+processing history, solvent mask, model, geometry and maps. Phenix normally
+models bulk solvent and overall anisotropic scaling. These are different
+from the displacement parameters of individual atoms and from the
+reflection flags used for cross-validation.
+[Phenix refinement guide](https://phenix-online.org/documentation/reference/refinement)
+and [Afonine et al., 2013](https://pmc.ncbi.nlm.nih.gov/articles/PMC3606040/)
+describe the scaling model.
+
+If a numerical problem warrants a control, keep the original observation
+table, Free R assignments and starting model. Record one change before
+running it in a new directory. Compare both fits on the same signed
+reflections, record exclusions, and check local evidence independently.
+[Phenix advises retaining the original flags](https://www.phenix-online.org/documentation/faqs/refine.html).
+Small test sets have [substantial uncertainty](https://pmc.ncbi.nlm.nih.gov/articles/PMC4517205/).
+Do not choose a scaling policy solely by the lowest Rfree, especially
+after repeated use of the same test set. NASolve leaves the default intact.
 
 ## Scope and evidence
 
