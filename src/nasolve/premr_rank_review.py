@@ -54,7 +54,8 @@ def _file(root, ref):
     return path
 
 
-def _doctor(stage, primary, setup, model, role):
+def doctor_inputs(primary, setup, *, whole):
+    """Bind the literal layout or reviewed NAPrep drawing to this packet's physical order."""
     sources = setup["sources"]
     layout_path = _file(primary, sources["layout.json"])
     layout = json.loads(layout_path.read_bytes())
@@ -68,8 +69,13 @@ def _doctor(stage, primary, setup, model, role):
         drawing = _file(primary, sources["drawing.json"])
         starts = layout["drawing"]["starts"]
         kwargs = {"axes": layout["axes"], "target_starts": starts, "accepted": layout["drawing"]["accepted_issues"]}
-    if role == "whole":
+    if whole:
         kwargs["source_starts"] = starts
+    return drawing, target, kwargs
+
+
+def _doctor(stage, primary, setup, model, role):
+    drawing, target, kwargs = doctor_inputs(primary, setup, whole=role == "whole")
     folder = stage / "strand-review"
     review = assess(model, drawing, target, out=folder, **kwargs)
     summary = {"action": review["action"], "doctor": "strand-review/doctor.json"}

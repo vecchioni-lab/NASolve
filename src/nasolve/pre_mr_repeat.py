@@ -80,7 +80,11 @@ def _describe_repeat(card, strands, plans, parts, centre, chosen):
 def design_repeat_guidance(root, *, centre=None):
     """Check the original duplex library before classifying its design symmetry."""
     target, _, parts = select_parts(root, None)
-    layout = root / "layout.json"
+    return design_repeat_from_inputs(target, root / "layout.json", parts, centre=centre)
+
+
+def design_repeat_from_inputs(target, layout, parts, *, centre=None):
+    """Use the same physical sites for verified staged inputs and an original parts folder."""
     card = json.loads(layout.read_bytes())
     strands, plans = _layout(target, layout, card)
     result = {"whole_nucleotides": sum(map(len, strands.values()))}

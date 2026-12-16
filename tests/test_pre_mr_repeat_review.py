@@ -362,3 +362,79 @@ def test_routine_start_cannot_clear_a_final_hold_or_certify_native_chemistry(iss
     assert m["stitch"]["all_within_maximum"]
     assert m["stitch"]["autorefine"] == ("UNVERIFIED" if issue == "REVIEW_CHEMISTRY_AND_DENSITY" else "HOLD")
     assert m["review"] == [issue]
+
+
+def _printed_commands(text, verb):
+    import shlex
+    return [shlex.split(line.strip()) for line in text.splitlines()
+            if line.strip().startswith("nasolve premr " + verb + " ")]
+
+
+def test_cli_carries_real_images_from_verified_ranks_into_fresh_reviews(matched, tmp_path, capsys):
+    _, packet, _ = matched
+    packet = packet.rename(tmp_path / "Sam's curved packet")
+    capsys.readouterr()
+    assert main(["premr", "verify", str(packet), "--run", "1"]) == 0
+    poses = _printed_commands(capsys.readouterr().out, "pose")
+    assert poses and all("--repeat-orbits" in args for args in poses)
+    pose = next(args for args in poses if args[args.index("--rank") + 1] == "2")
+    assert str(packet) in pose and "--observed-mtz" not in pose
+    assert main(pose[1:]) == 0
+    output = capsys.readouterr().out
+    assert "with pose --repeat-orbits" not in output
+    commands = _printed_commands(output, "expand-repeat")
+    assert len(commands) >= 2
+    assert len(set(args[-1] for args in commands)) == len(commands)
+    for args in commands:
+        assert "--rank" in args and args[args.index("--rank") + 1] == "2"
+        assert main(args[1:]) == 0
+        folder = tmp_path / args[args.index("--out") + 1]
+        generator = json.loads((folder / "assembly.json").read_bytes())["images"][1]
+        assert "--generator=" + generator in args
+        review_args, = _printed_commands(capsys.readouterr().out, "review-repeat")
+        assert main(review_args[1:]) == 0
+        check, = _printed_commands(capsys.readouterr().out, "review-repeat")
+        assert "--check" in check and main(check[1:]) == 0
+        assert not _printed_commands(capsys.readouterr().out, "review-repeat")
+    assert main(pose[1:]) == 0
+    again = _printed_commands(capsys.readouterr().out, "expand-repeat")
+    assert set(args[-1] for args in commands).isdisjoint(args[-1] for args in again)
+
+
+def test_cli_repeat_recheck_keeps_all_inputs(expanded, tmp_path, capsys):
+    full = expanded[1]
+    candidate = changed(full, tmp_path / "trial #1.cif", lambda block: None)
+    page = tmp_path / "audit"
+    capsys.readouterr()
+    assert review(expanded, page, "--stitch-max", "5.55", "--repair-radius", "2",
+                  "--trial", "Unchanged", candidate) == 0
+    check, = _printed_commands(capsys.readouterr().out, "review-repeat")
+    assert "--check" in check and "--out" not in check and str(candidate) in check
+    assert main(check[1:]) == 0
+
+
+@pytest.mark.parametrize("matched", ["observed"], indirect=True)
+def test_flagged_route_keeps_original_proof_and_hands_the_physical_order_to_doctor(matched, tmp_path, capsys):
+    import shlex
+    from nasolve.register_doctor import main as doctor
+    _, packet, _ = matched
+    original = str(tmp_path / "work.mtz")
+    capsys.readouterr()
+    assert main(["premr", "verify", str(packet), "--run", "1", "--observed-mtz", original]) == 0
+    for action in ("pose", "expand-repeat", "review-repeat"):
+        text = capsys.readouterr().out
+        if action == "review-repeat":
+            advice, = [shlex.split(line.strip()) for line in text.splitlines()
+                       if line.strip().startswith("nasolve-register-doctor assess ")]
+        command = _printed_commands(text, action)[0]
+        assert command[command.index("--observed-mtz") + 1] == original
+        assert main(command[1:]) == 0
+    reopen, = _printed_commands(capsys.readouterr().out, "review-repeat")
+    assert "--check" in reopen and original in reopen and main(reopen[1:]) == 0
+    assert "--centre" in advice and original not in advice and "--map" not in advice
+    assert doctor(advice[1:]) == 0
+    out = tmp_path / advice[advice.index("--out") + 1]
+    checked = json.loads((out / "doctor.json").read_bytes())
+    assert checked["design"]["target_site_count"] == 60
+    assert checked["model"]["site_count"] == 60
+    assert checked["action"] == "REVIEW_BACKBONE_PATHS" and not checked["adopted"]

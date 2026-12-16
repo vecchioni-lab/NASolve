@@ -97,3 +97,16 @@ def test_exact_sequence_can_bind_a_renamed_chain_and_mmcif(tmp_path):
     assert report["strand_to_author"] == {"X": "F"}
     assert report["binding_basis"] == "unique_exact_sequences"
     assert report["matched_count"] == 1
+
+
+def test_completed_verification_reports_hold_without_polluting_json(tmp_path, capsys):
+    model, order, geometry = example(tmp_path)
+    command = ["verify-bonds", str(model), str(order), str(geometry)]
+    assert main(command) == 0
+    first = json.loads(capsys.readouterr().out)
+    out = tmp_path / "links.json"
+    assert main([*command, "--out", str(out)]) == 0
+    message = capsys.readouterr().out
+    assert "REVIEW_NATIVE_GRAPH" in message and "1/2" in message
+    assert "HOLD" in message and "F" in message and "4.8" in message
+    assert json.loads(out.read_bytes()) == first

@@ -1,5 +1,6 @@
 """Display verified arm placements and optional drawing checks, without changing the pose."""
 import json
+from pathlib import Path
 import shlex
 
 from .pre_mr_stitch import _trace
@@ -32,11 +33,7 @@ def _register_checks(packet, pose, distances):
         label = " ↔ ".join(pair)
         print(f"  {label}    −1 {minus['status']}, +1 {plus['status']}.")
         stem = f"register-after-{site.replace(':', '-')}"
-        out = packet.parent / stem
-        counter = 1
-        while out.exists() or out.is_symlink():
-            counter += 1
-            out = packet.parent / f"{stem}-{counter}"
+        out = _fresh_folder(packet.parent, stem)
         command = ["nasolve", "premr", "stitch-register", "--target-sequences", str(target),
                    "--layout", str(layout), "--after", site, "--out", str(out)]
         print("    " + shlex.join(command))
@@ -67,8 +64,7 @@ def show_bent_placement(packet, pose):
         print(f"  {name}, arm {body['axis']}, turn {motion['turn_degrees']:+g}°, "
               f"azimuth {motion['azimuth_degrees']:g}°, anchor {motion['anchor_slot']}, {extent}.")
     if "asu_repeat" in pose:
-        print("  The written arm contains one repeat. Measure the strand crossings between its three "
-              "crystal images with pose --repeat-orbits. If the original arm also has a matched "
+        print("  The written arm contains one repeat. If the original arm also has a matched "
               "search, use premr compare-repeats to inspect both.")
         return
     distances = {f"{c['strand']}:{c['after']}": c["as_written_distance_A"] for c in pose["strand_crossings"]}
@@ -80,3 +76,99 @@ def show_bent_placement(packet, pose):
             or sum(b["nucleotides"] for b in pose["bodies"]) != pose["target_nucleotides"]):
         return
     _register_checks(packet, pose, distances)
+
+
+def _fresh_folder(parent, stem):
+    path = parent / stem
+    count = 1
+    while path.exists() or path.is_symlink():
+        count += 1
+        path = parent / f"{stem}-{count}"
+    return path
+
+
+def _suggest(action, packet, *options, observed=None):
+    tokens = ["nasolve", "premr", action, str(packet.resolve()), *map(str, options)]
+    if observed is not None:
+        tokens.extend(["--observed-mtz", str(observed.resolve())])
+    print("  " + shlex.join(tokens))
+
+
+def show_verified_poses(packet, result, search, observed):
+    """Only a written placement with a successful verified search has a pose to inspect."""
+    if result["status"] != "PLACEMENTS_RECORDED":
+        return
+    repeat = "--repeat-orbits" if "asu_repeat" in search else None
+    print("Inspect a written rank. The score alone cannot establish strand continuity.")
+    for row in result["placements"]:
+        if not row["problems"]:
+            _suggest("pose", packet, "--run", result["run"], "--rank", row["rank"],
+                     *([repeat] if repeat else []), observed=observed)
+
+
+def show_repeat_images(args, pose):
+    """Keep all translations, including ties. Never infer an operator from the crystal name."""
+    if "asu_repeat" not in pose:
+        return
+    selected = ["--run", args.run, "--rank", args.rank]
+    if "repeat_orbits" not in pose:
+        print("One repeat is present. Use pose --repeat-orbits to measure the three images.")
+        if pose["asu_repeat"].get("body"):
+            _suggest("pose", args.packet, *selected, "--repeat-orbits", observed=args.observed_mtz)
+        return
+    orbit = pose["repeat_orbits"]
+    if orbit["coordinate_basis"] == "rigid_projection_from_scored_core":
+        print("The crossover measurements use the complete parent arm projected from the scored core.")
+    print("Choose an image for inspection. Each command preserves the full lattice shift.")
+    serial = 0
+    packet = args.packet.resolve()
+    for option in orbit["by_operation"]:
+        gaps = option["distances_A"]
+        print(f"  Generator {option['generator']}: {len(gaps)} crossover O3′–P distances "
+              f"span {min(gaps):.2f}–{max(gaps):.2f} Å.")
+        for generator in [option["generator"], *option["tied_generators"]]:
+            serial += 1
+            if generator != option["generator"]:
+                print(f"  Tied longest distance · {generator}")
+            name = f"run-{args.run}-rank-{args.rank}-image-{serial}"
+            path = _fresh_folder(packet.parent, name)
+            _suggest("expand-repeat", packet, *selected, "--generator=" + generator,
+                     "--out", path, observed=args.observed_mtz)
+
+
+def show_expansion_review(args, assembly):
+    expansion = args.out.resolve()
+    out = _fresh_folder(expansion.parent, expansion.name + "-review")
+    print("Check the physical joins, contacts and DNA geometry. The expansion is for inspection.")
+    _suggest("review-repeat", args.packet, expansion, "--out", out, observed=args.observed_mtz)
+    if len(assembly["strands"]) == 7:
+        from .premr_rank_review import doctor_inputs
+
+        design, target, settings = doctor_inputs(args.packet.resolve(), assembly["source_packet"], whole=True)
+        options = ["--axes", *settings["axes"]]
+        if "centre" in settings:
+            options.extend(["--centre", settings["centre"]])
+        for key, flag in (("source_starts", "--source-strand-start"), ("target_starts", "--strand-start")):
+            for chain, start in settings[key].items():
+                options.extend([flag, f"{chain}={start}"])
+        for code in settings.get("accepted", []):
+            options.extend(["--accept-issue", code])
+        check = _fresh_folder(expansion.parent, expansion.name + "-strands")
+        print("Optional map-free strand check. Keep assembly.json with the packet for the image and rank.")
+        print("  " + shlex.join(["nasolve-register-doctor", "assess", str(expansion / "molecule.cif"),
+                                 str(design), str(target), *options, "--out", str(check)]))
+
+
+def show_review_replay(args):
+    if args.check is not None:
+        return
+    options = []
+    for name, path in args.trial:
+        options.extend(["--trial", name, Path(path).resolve()])
+    for field in ("design_label", "repair_radius", "stitch_max"):
+        value = getattr(args, field)
+        if value is not None:
+            options.append("--" + field.replace("_", "-") + "=" + str(value))
+    print("Recheck the same files and options. A reproduced inspection does not authorize AutoRefine.")
+    _suggest("review-repeat", args.packet, args.expansion.resolve(), *options,
+             "--check", args.out.resolve(), observed=args.observed_mtz)

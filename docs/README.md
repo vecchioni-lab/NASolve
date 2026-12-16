@@ -1,6 +1,6 @@
 # NASolve documentation map
 
-Updated **15 December 2026**, unified NASolve. Start with the [user guide](../README.md)
+Updated **16 December 2026**, unified NASolve. Start with the [user guide](../README.md)
 for installed commands and the [current behavior JSON](current-behavior.json) for
 command contracts. The [short handoff](development-handoff.md) records ownership,
 evidence and the next bounded task. The [TopoStitch descriptor](topostitch.md)
@@ -178,7 +178,36 @@ retain implementation details. Historical dated “Next” paragraphs are not li
 
 ## Find a command offline
 
-Run this in the source checkout with Python 3.10 or later.
+Start with the installed program. No dataset or external calculation is needed.
+
+```sh
+nasolve guide
+nasolve guide --route repeat
+nasolve guide verify-bonds
+nasolve guide --route bonds --html commands.html
+```
+
+Choose a task by what you already have. A **placed repeat** leads to
+[measured images and a strand review](pre-mr-models.md#follow-the-strands-across-three-crystal-images).
+A **final model or checkpoint** branches into [two distinct bond checks](register-doctor.md#check-what-refinement-actually-bonded).
+These are examples and alternatives. Follow the decisions in the task
+header and substitute your own paths. The command shown by a live inspection
+carries the actual rank, operator or labels for that case.
+
+The guide uses the installed examples even without a source checkout.
+To perform the structural checks, install `topology-fit` from the same
+[reviewed source](pre-mr-models.md#review-a-placed-repeat-after-editing).
+The repeat review needs Gemmi and SciPy. A proposal that invokes Coot or
+Phenix also needs that external program. Check with `nasolve check --offline`.
+
+Open the new HTML file locally. Use the task selector and jump links to
+navigate. **Clear** shows the entire catalogue. **Copy** puts one command
+on the clipboard or selects the text if local clipboard access is disabled.
+The installed page carries the method paths as text. Generate a new page
+after upgrading. Existing files are preserved.
+
+For clickable local methods, run the same renderer inside a source checkout
+with Python 3.10 or later.
 
 ```sh
 mkdir -p branch-artifacts

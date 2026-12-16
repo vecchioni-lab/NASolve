@@ -69,6 +69,10 @@ def build_parser() -> argparse.ArgumentParser:
     subparsers = parser.add_subparsers(dest="command", required=True)
     from .pre_mr import add_pre_mr_parser
     add_pre_mr_parser(subparsers)
+    guide = subparsers.add_parser("guide", help="find a task, checked command example or offline guide")
+    guide.add_argument("words", nargs="*", help="search examples by task, command or file")
+    guide.add_argument("--route", help="task name from nasolve guide, e.g. repeat or bonds")
+    guide.add_argument("--html", type=Path, help="write the offline guide to a fresh HTML file")
     configure = subparsers.add_parser("configure", help="set tool locations and personal privacy preferences")
     configure_sub = configure.add_subparsers(dest="configure_target", required=True)
     phenix = configure_sub.add_parser("phenix", help="discover, validate, and remember Phenix")
@@ -2765,6 +2769,9 @@ def _cif_doctor(args: argparse.Namespace) -> int:
             print(text, end="")
         else:
             print(f"CIF Doctor: {payload.get('status', 'PREPARED')}")
+            if "dictionary_status" in payload and "refined_links" in payload:
+                print(f"Dictionary assessment · {payload['dictionary_status']}. "
+                      "Read the preflight and final link checks separately.")
             for item in payload.get("template_bonds", {}).get("components", []):
                 label = f"Dictionary {item['input_index'] + 1}, {item['component']}"
                 if "reason" in item:
@@ -2965,6 +2972,9 @@ def _cif_doctor(args: argparse.Namespace) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    if args.command == "guide":
+        from .command_guide import command
+        return command(args)
     if args.command == "configure" and args.configure_target == "phenix":
         return _configure_phenix(args.path)
     if args.command == "configure" and args.configure_target == "coot":

@@ -90,6 +90,25 @@ In the 188-site example, the two new P atoms were enclosed, yet one junction had
 
 ## Check what refinement actually bonded
 
+Start with `nasolve guide --route bonds`. The standalone check needs Gemmi
+from the `topology` or `topology-fit` installation extra. Use the evidence
+that belongs to your model.
+
+| What you have | What to check |
+| --- | --- |
+| A standalone seven-strand DNA refinement | Use the final PDB or mmCIF, ordered strands and the same writer’s final GEO in the example below. |
+| A registered run with a named refinement child | Use `nasolve cif-doctor assess --run AUTO_RUN --checkpoint CHILD --refined-links --json`. Inspect `preflight_links`, `refined_links`, `dictionary_status` and overall `status`. A missing stage or `OBSERVED` cannot confirm a checked comparison. Matching links can coexist with a dictionary review. |
+| A geometry observer receipt, an inspection expansion or a PostMR preparation alone | Retain the record for its own question. A standalone final bond check still needs the matching main covalent geometry table. |
+
+With `--out`, the standalone check prints the decision and the count,
+including the first missing link when available. Without `--out`, standard
+output remains JSON. Read the decision even on exit 0. Resolve
+`REVIEW_UNREGISTERED_GRAPH` with the original order and chain assignments,
+`REVIEW_NATIVE_GRAPH` by inspecting the actual edges and sequence, and
+`REVIEW_NATIVE_PROVENANCE` by matching the final files and the table origin.
+`CONFIRMED_WRITTEN_BACKBONE` establishes the directed bonds only. Local
+chemistry, density, movement and crystal contacts still need review.
+
 ```sh
 nasolve-register-doctor verify-bonds refined.pdb ordered.fa refined_final.geo --out native-bonds.json
 ```

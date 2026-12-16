@@ -411,7 +411,28 @@ def execute(source, args):
     return _execute_prepared(source, args)
 
 
+def _show_rank_guidance(args, report):
+    actions = {
+        rank["action"]
+        for name, roles in report["datasets"].items() if not args.dataset or name in args.dataset
+        for row in roles.values() for rank in row.get("result", {}).get("ranks", []) if rank.get("model")
+    }
+    if not actions:
+        return
+    if "INSPECT_COMPLETE_RANK" in actions:
+        print("INSPECT_COMPLETE_RANK · Resolve contact and register holds before handoff.")
+    else:
+        print("Inspect the written ranks and their physical contacts before any handoff.")
+    if not args.review_ranks:
+        root = Path(args.out or args.source).expanduser().resolve()
+        review = ["nasolve", "campaign", "premr", str(root), "--max-new-searches", "0", "--review-ranks"]
+        for key in args.dataset or []:
+            review.extend(["--dataset", key])
+        print("  " + shlex.join(review))
+
+
 def command(args):
+    root = None
     try:
         # The restraint writer can print progress while constructing a new whole molecule.
         with redirect_stdout(sys.stderr if args.json else sys.stdout):
@@ -436,6 +457,15 @@ def command(args):
         for name, roles in report["datasets"].items():
             for role,row in roles.items():
                 print(f"{name} / {role}: {row['status']} · {row.get('next', '')}")
+        if root is not None and report.get("schema") == "nasolve.premr-campaign-progress/1":
+            from .pre_mr_batch import show_repeat_option
+            from .premr_campaign_inputs import repeat_options
+            try:
+                for row in repeat_options(root, report["datasets"], args.dataset):
+                    show_repeat_option(row)
+            except (OSError, KeyError, ValueError, RuntimeError, ImportError) as exc:
+                print(f"Additional repeat guidance unavailable. {exc}", file=sys.stderr)
+        _show_rank_guidance(args, report)
         advisory = report.get("private_donors", {})
         if advisory.get("enabled") is False:
             print("Private donor lookup is off for this campaign.")

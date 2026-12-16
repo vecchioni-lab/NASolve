@@ -214,6 +214,29 @@ def assess(model, design, target, *, axes=None, centre=None, out, layout_order=N
     return report
 
 
+def _show_bond_review(report, path):
+    status = report["status"]
+    totals = f"{report['matched_count']}/{report['expected_count']}"
+    basis = "ordered joins" if report["strand_to_author"] is not None else "author-path joins"
+    print(f"{status} · {totals} {basis} in the native table · {path}")
+    if status == "CONFIRMED_WRITTEN_BACKBONE":
+        print("Directed backbone verified. Check local chemistry, crystal contacts and density separately.")
+        return
+    actions = {
+        "REVIEW_NATIVE_GRAPH": "Inspect missing, unexpected and out-of-range links and the strand sequences.",
+        "REVIEW_UNREGISTERED_GRAPH": "Resolve the physical order and author chain assignments first.",
+        "REVIEW_NATIVE_PROVENANCE": "Check that the model and main covalent table came from the same final writer.",
+    }
+    print("HOLD · " + actions[status])
+    if report["missing"]:
+        row = report["missing"][0]
+        sites = " → ".join(f"{chain}{number}{code}" for chain, number, code in row["author"])
+        length = row["written_O3_P_A"]
+        distance = "unmeasured" if length is None else f"{length:.3f} Å"
+        print(f"First missing link · {sites} · written O3′–P {distance}")
+    print("Use nasolve guide --route bonds to distinguish the standalone and registered checks.")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -277,6 +300,8 @@ def main(argv=None):
             else:
                 with args.out.open("x", encoding="utf-8") as f:
                     f.write(payload)
+                if args.command == "verify-bonds":
+                    _show_bond_review(decision, args.out)
         else:
             data = vars(args).copy()
             del data["command"]
@@ -286,6 +311,12 @@ def main(argv=None):
             data["accepted"] = data.pop("accept_issue")
             report = assess(**data)
             print(f"{report['action']} · {args.out / 'doctor.json'}")
+            if report["action"] == "CHECK_ASU_COVERAGE":
+                print("Check how much of the physical molecule this ASU represents. For a verified "
+                      "one-arm search, use nasolve guide --route repeat.")
+            elif report.get("path_review", {}).get("status") == "REVIEW_INTERRUPTED_PATHS":
+                print("HOLD · Trace the interrupted strands before any register edit. For a verified "
+                      "repeat expansion, use nasolve guide --route repeat to inspect the physical joins.")
     except (ValueError, OSError, RuntimeError, ImportError) as exc:
         print(f"Register assessment failed: {exc}", file=sys.stderr)
         return 2

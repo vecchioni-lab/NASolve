@@ -91,3 +91,19 @@ def test_pose_omits_unsupported_followups(placement, case, capsys):
         assert "body_001 (parts body_002), arm Y" in text
         assert "compare-repeats" in text
         assert "as written, unmeasured" not in text
+
+
+def test_tied_operators_each_get_their_own_full_command(tmp_path, capsys):
+    from types import SimpleNamespace
+    from nasolve.pre_mr_pose_guidance import show_repeat_images
+    args = SimpleNamespace(packet=tmp_path / "packet", observed_mtz=None, run=1, rank=4)
+    pair = ["-y,x-y,z", "-y+1,x-y,z"]
+    pose = {"asu_repeat": {}, "repeat_orbits": {
+        "coordinate_basis": "written", "by_operation": [
+            {"distances_A": [2., 3.], "generator": pair[0], "tied_generators": pair[1:]}]}}
+    show_repeat_images(args, pose)
+    commands = [shlex.split(line.strip()) for line in capsys.readouterr().out.splitlines()
+                if line.strip().startswith("nasolve ")]
+    assert [next(a for a in cmd if a.startswith("--generator=")) for cmd in commands] == [
+        "--generator=" + g for g in pair]
+    assert commands[0][-1] != commands[1][-1]

@@ -8,6 +8,18 @@ repository history.
 
 ## [Unreleased]
 
+- Find [installed command examples](docs/README.md#find-a-command-offline)
+  by task with `nasolve guide` or save a searchable offline page. The
+  command catalogue adds routes and display titles. Existing entries stay
+  addressable by key.
+- Follow a [written repeat](docs/pre-mr-models.md#follow-the-strands-across-three-crystal-images)
+  from its numbered search to an explicit image, an unedited review and a
+  map-free strand check. Drawing campaigns now surface the conditional
+  repeat and a zero-search rank review. The [standalone bond check](docs/register-doctor.md#check-what-refinement-actually-bonded)
+  prints a decision when saving JSON. CIF Doctor shows dictionary and
+  link verdicts separately. The scientific checks, saved run formats,
+  machine outputs and exit codes are unchanged.
+
 - [Screen starting O3′–P gaps](docs/pre-mr-models.md#which-gaps-are-worth-trying)
   with `premr review-repeat` or `premr templates --compare-arms`. The
   default is 6.5 Å with caution above 4 Å. Use `--stitch-max` to change

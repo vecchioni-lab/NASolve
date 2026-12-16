@@ -119,6 +119,25 @@ one standalone experiment.
 
 ### Run and resume a drawing campaign
 
+Run `nasolve guide --route campaign` to see the choices without starting
+a job. Once an existing campaign has written ranks, its terminal output
+includes the command to review them with `--max-new-searches 0`. Use
+the workflow or execution directory it prints. A fresh manifest can
+still build Coot parts with this search limit.
+
+The batch and campaign show `THREEFOLD_DESIGN` when the ordered sequence
+and pairs support one representative arm. This is a separate hypothesis.
+Check the contents of the asymmetric unit independently. If supported,
+use the printed examples **from the original prepared dataset directory**,
+for example `drawing-run/prepared/datasets/first`. Replace `ORIGINAL.mtz`
+with the same flagged data and keep the outputs fresh. A placements-only
+copy can reproduce the advice but need not contain that original parts
+folder. `NO_THREEFOLD_DESIGN` describes the drawing. An older batch without
+that measurement stays unassessed. None of these messages chooses a search.
+
+`INSPECT_COMPLETE_RANK` means the whole model is present. Read the separate
+rank review and inspect any `REVIEW_CRYSTAL_CONTACTS` before handoff.
+
 From the folder containing the manifest above, this command prepares the
 original observations and ordered duplex models, searches each ready crystal
 and authorizes one connected alternative if the duplex placement warrants it.
@@ -564,8 +583,15 @@ The five residues were omitted simultaneously before calculating work-only diffe
 
 ### Follow the strands across three crystal images
 
+Use `nasolve guide --route repeat` to see the inspection path. From a
+[prepared representative](#choose-a-repeat-from-the-drawing), run the
+search once. If it has already finished, begin at `verify`. Substitute
+the actual run number and a written rank. Printed score summaries have
+no coordinate file to inspect.
+
 ```sh
 nasolve premr run repeat-trial
+nasolve premr verify repeat-trial --run 1
 nasolve premr pose repeat-trial --run 1 --rank 1 --repeat-orbits --out crossings-rank-1.json
 ```
 
@@ -582,6 +608,28 @@ Use the run, rank and full generator printed by `pose --repeat-orbits`. Differen
 ```sh
 nasolve premr expand-repeat repeat-trial --run 1 --rank 1 --generator='-y,x-y,z' --out inspected-triangle
 ```
+
+Each `pose --repeat-orbits` command prints the full operator choices,
+including tied translations. Copy one of its `expand-repeat` commands.
+In the 3T18 control the two rank-one arms had different shortest-gap
+operators. Dropping a translation or reusing the operation number can
+measure the wrong partners.
+
+The expansion prints a [review of the unedited molecule](#review-a-placed-repeat-after-editing)
+and a separate [strand assessment](register-doctor.md#read-the-first-decision)
+for a seven-strand target. For a literal layout, the strand command uses
+its own axes and centre. For NAPrep, it carries the original pair drawing,
+accepted issue codes and physical starts. Inspect those choices before
+running it. Keep the packet and `assembly.json` beside the assessment for
+the image and rank. The strand check reads no diffraction data.
+
+For example, a one-arm placement of 3T18 showed 62 of 186 sites and
+`CHECK_ASU_COVERAGE`. The expanded molecule had 186 sites and 173 of
+179 directed joins in range. `REVIEW_BACKBONE_PATHS` here meant both
+crossings at each of three junctions needed work. The physical centre
+opening stays outside the join count. A completed review prints the
+command to check the same files and trial options. None of these
+commands adopts an assembly or starts refinement.
 
 Open `inspected-triangle/molecule.cif` in ChimeraX. It contains one complete canonical molecule in the Cartesian axes of the placement. Each strand follows its 5′→3′ design sequence. Applying a single crystal operation twice creates the second and third arms, including the specified lattice translations. The sequence map assigns each resulting atom to its physical chain and residue. At a declared 5′ hydroxyl, the exporter drops a copied internal P/OP1/OP2 group and records the removal. If an internal residue needs phosphate atoms missing from the source, choose another representative or build that chemistry separately.
 

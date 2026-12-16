@@ -29,12 +29,15 @@ catalogue establishes its recorded identity and roles. Evidence that a
 particular sugar, base or backbone keeps its geometry during refinement is
 reported separately for each supported case. [Chemistry capability table](docs/cif-doctor.md#current-capability-boundary).
 
-The public release commands, their inputs, and which steps change a model are
-indexed in the [current behavior JSON](docs/current-behavior.json). You can also
-[search the command examples offline](docs/README.md#find-a-command-offline). NASolve
-also provides the [experimental preview and recut commands](#experimental-topostitch-inspection-and-previews)
-described below. The [documentation map](docs/README.md) links methods, evidence
-and the development queue.
+Run `nasolve guide` to start from the material you have. For a placed arm,
+try `nasolve guide --route repeat`. For a final model and geometry table or
+a checked refinement checkpoint, try `nasolve guide --route bonds`.
+Save the [offline command finder](docs/README.md#find-a-command-offline)
+with `nasolve guide --html commands.html`. These examples use the
+[current behavior JSON](docs/current-behavior.json). They run no jobs.
+
+The [documentation map](docs/README.md) links methods, evidence and the
+development queue, including [experimental previews and recuts](#experimental-topostitch-inspection-and-previews).
 
 ## Quick start
 

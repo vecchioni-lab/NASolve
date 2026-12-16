@@ -10,6 +10,14 @@ scientist chooses a complete rank for the ordinary PostMR handoff. The
 unchanged-rank refinement receiver verifies that handoff against the original
 diffraction source and measures the written geometry again after Phenix.
 
+The installed [command finder](README.md#find-a-command-offline) and
+checkout renderer share `command_guide`. The wheel copies the checked
+example catalogue and the page template. Each task orders existing cards
+and explains its decisions. Live follow-up commands come from the
+verified packet and measured operators. The repeat and campaign readers
+share the drawing or literal-layout arguments for Register Doctor.
+Guidance neither runs the next step nor edits the scientific record.
+
 For [arm comparisons](pre-mr-models.md#compare-a-donor-and-recipient),
 `donor_arms` reads the already checked physical paths. `birch_arms` adds
 the library's measured crystal records after verifying the linked digests.

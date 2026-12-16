@@ -251,3 +251,67 @@ def test_fixed_hand_search_cannot_substitute_for_the_default_campaign(tmp_path, 
     action = json.loads((out / "progress.json").read_bytes())["datasets"]["second"]["duplexes"]
     assert action["status"] == "PRIOR_REVIEW"
     assert not (out / "cases/second/duplexes/prior").exists()
+
+
+def test_repeat_advice_is_conditional_and_survives_campaign_only_move(tmp_path, monkeypatch, capsys):
+    import shlex
+    from .test_pre_mr_batch import write_inputs
+    from .test_pre_mr_drawing import triangle_draw
+    request, data = requested(tmp_path)
+    drawing, original = triangle_draw()
+    write_inputs(request.parent, drawing, original)
+    data["datasets"] = [dict(data["datasets"][0], axes=["B", "D", "F"], strand_starts=["G=1"])]
+    coot = request.parent / "sequence.txt"
+    templates(monkeypatch, coot)
+    batch = tmp_path / "prepared"
+    assert run(request, data, batch, coot) == 0
+    row, = json.loads((batch / "batch.json").read_bytes())["datasets"]
+    text = capsys.readouterr().out
+    assert "THREEFOLD_DESIGN" in text and "8 of 24" in text
+    out = tmp_path / "results"
+    assert launch(batch, out, "--max-new-searches", "0") == 0
+    moved = out.rename(tmp_path / "results moved")
+    batch.rename(tmp_path / "previous")
+    capsys.readouterr()
+    assert main(["campaign", "premr", str(moved), "--max-new-searches", "0"]) == 0
+    text = capsys.readouterr().out
+    assert "independent evidence" in text and "datasets/first crystal" in text
+    for field in ("repeat_argv", "prepare_argv"):
+        assert shlex.join(row["design_repeat"][field]) in text
+    assert "original prepared" in text and not (moved / "datasets").exists()
+    assert not list(moved.rglob("run_001"))
+    assert main(["campaign", "premr", str(moved), "--max-new-searches", "0", "--json"]) == 0
+    assert json.loads(capsys.readouterr().out)["schema"] == "nasolve.premr-campaign-progress/1"
+
+
+def test_campaign_advice_never_prints_untrusted_command_or_invents_a_negative(tmp_path, monkeypatch, capsys):
+    batch = prepared(tmp_path, monkeypatch)
+    source = batch / "batch.json"
+    data = json.loads(source.read_bytes())
+    del data["datasets"][0]["design_repeat"]
+    data["datasets"][1]["design_repeat"] = {"status": "THREEFOLD_DESIGN", "repeat_argv": ["spoof"]}
+    source.write_text(json.dumps(data))
+    capsys.readouterr()
+    assert launch(batch, tmp_path / "out", "--max-new-searches", "0") == 0
+    text = capsys.readouterr().out
+    assert "unmeasured" in text.lower() and "NO_THREEFOLD_DESIGN" not in text
+    assert "spoof" not in text and "nasolve premr repeat" not in text
+
+
+def test_review_hint_uses_actual_resume_root_without_search(tmp_path, monkeypatch, capsys):
+    import shlex
+    batch = prepared(tmp_path, monkeypatch)
+    install_test_launcher(tmp_path, monkeypatch, "single")
+    out = tmp_path / "A lab's results"
+    capsys.readouterr()
+    assert launch(batch, out, "--dataset", "second", "--no-private-donors") == 0
+    line, = [line for line in capsys.readouterr().out.splitlines()
+             if line.strip().startswith("nasolve campaign premr ")]
+    review = shlex.split(line)
+    assert str(out) in review and "--out" not in review and "--review-ranks" in review
+    assert review[review.index("--max-new-searches") + 1] == "0"
+    assert main(review[1:]) == 0
+    text = capsys.readouterr().out
+    assert "rank 1" in text and "handoff" in text
+    assert "Private donor lookup is off" in text
+    assert not list(out.rglob("run_002"))

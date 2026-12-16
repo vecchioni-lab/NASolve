@@ -204,3 +204,36 @@ def stage_sibling(case_root, source, *, keep_in_place=False):
     if verify_search(whole)["bodies"][0]["model"]["sha256"] != receipt["search_model"]["sha256"]:
         raise ValueError("The whole search packet contains a different released model.")
     return {**evidence, "setup_sha256": file_sha256(whole / "setup.json")}
+
+
+def repeat_options(root, datasets, requested):
+    """Regenerate any saved design advice from the verified duplex inputs.
+
+    A campaign can be relocated without its original parts folder. Do not run
+    saved argv or turn missing evidence in an older campaign into a negative.
+    """
+    from .pre_mr_batch import add_repeat_commands
+    from .pre_mr_repeat import design_repeat_from_inputs
+
+    for spec, row in read_batch(root):
+        case = spec["id"]
+        if case not in datasets or (requested and case not in requested) or "duplexes" not in datasets[case]:
+            continue
+        saved = row.get("design_repeat")
+        current = None
+        if saved:
+            packet = path_in(root, f"cases/{case}/duplexes")
+            setup = path_in(packet, "setup.json")
+            if file_sha256(setup) != row["setup_sha256"]:
+                raise ValueError(f"Changed duplex input for {case}.")
+            source = json.loads(setup.read_bytes())
+            target = source["target"]
+            layout = source["sources"]["layout.json"]
+            paths = [path_in(packet, ref["relative_path"]) for ref in (target, layout)]
+            if any(file_sha256(p) != ref["sha256"] for p, ref in zip(paths, (target, layout))):
+                raise ValueError(f"Changed design for {case}.")
+            checked = design_repeat_from_inputs(*paths, source["parts_source"], centre=spec.get("centre"))
+            add_repeat_commands(checked, spec)
+            if saved == checked:
+                current = checked
+        yield {**row, "design_repeat": current}

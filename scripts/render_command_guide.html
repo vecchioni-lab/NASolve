@@ -7,8 +7,26 @@
 <title>NASolve · Command finder</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0 auto;max-width:1040px;padding:0 5%;color:#18384a;background:#faf9f4;font:16px/1.5 system-ui,sans-serif}
-header{margin:2.3em 0 1.5em;max-width:47em}
+body{margin:0 auto;max-width:1140px;padding:0 5%;color:#18384a;background:#faf9f4;font:16px/1.5 system-ui,sans-serif}
+header{margin:2em 0 1.15em;max-width:52em}
+.start{grid-column:1/-1;padding:1em 1.2em;border-radius:10px;background:#103c43;color:#fcfaf4}
+.start label{display:flex;align-items:center;gap:1em}
+.start select{flex:1;min-width:0;max-width:35em;margin:0;background:#fff;font-weight:600}
+.start p{line-height:1.45;margin:.9em 0 0;color:#e7f6f1}
+.start p{overflow-wrap:anywhere}
+nav{display:flex;flex-wrap:wrap;gap:.45em;margin:.5em 0 1em}
+nav:empty{display:none}
+nav a{color:#175354;background:#f3f8f5;border:1px solid #bfd5cd;padding:.32em .8em;font-size:.85em;border-radius:1em;text-decoration:none}
+nav a:hover{background:#103c43;color:white}
+article:target{border-color:#157c70;box-shadow:inset 4px 0 #157c70}
+article{scroll-margin-top:.9em}
+.back{position:fixed;right:1rem;bottom:1rem;box-shadow:0 .1rem .8rem #103c4330;border:0;display:block;width:auto;padding:0 1rem;font-weight:600;height:2.6rem;border-radius:2rem}
+output{overflow-wrap:anywhere}
+@media(max-width:540px){nav{flex-wrap:nowrap;overflow-x:auto;padding:.35em .3em .6em}nav a{white-space:nowrap}.start select{font-size:.94rem}}
+.cmd{position:relative}
+.cmd button{display:inline-block;width:auto;float:right;min-width:5em;margin:0 0 .4em 1em;height:2.1em;font-size:.8em;background:#fff;color:#005a55}
+.cmd button:hover{background:#d8efea}
+@media(max-width:540px){.start label{display:block}.start select{margin-top:.4em}.start p{font-size:.92em}}
 small{font-weight:650;letter-spacing:.025em;color:#00665e;overflow-wrap:anywhere}
 h1,h2{font:normal 2.7em/1.14 Georgia,serif;letter-spacing:-.02em;margin:.2em 0}
 h2{font-size:1.7em}
@@ -34,34 +52,79 @@ a{text-underline-offset:3px}
 <body>
 <header><small>NASolve · Laboratory guide</small>
 <h1>Find a command</h1>
-<p>Search by task, tool, file or flag. Try <strong>sticky</strong>, <strong>phosphate</strong> or <strong>verify-bonds</strong>.
-Select a command to copy it. This page runs no jobs.</p>
-<p>Replace example paths, labels and flag values with your own. Check the crystal setting, column names and original Free R assignments before running a job. Each example lists its method guide.</p></header>
+<p>Choose a task or search by file, tool or flag. Replace example paths, labels and Free R assignments with your own. Copying a command runs no jobs.</p></header>
 <form role="search">
-<label>Search<input id="query" type="search" autocomplete="off" placeholder="e.g. bent arm"></label>
+<div class="start">
+<label>Start from<select id="route" data-initial="$route"><option value="">All tasks</option>$routes</select></label>
+<p id="decision" aria-live="polite"></p>
+</div>
+<label>Search<input id="query" data-initial="$query" type="search" autocomplete="off" placeholder="e.g. bent arm"></label>
 <label>Tool<select id="tool"><option value="">All tools</option>$tools</select></label>
 <label>Mode<select id="mode"><option value="">All modes</option>$modes</select></label>
 <button type="reset">Clear</button>
 </form>
 <output aria-live="polite">$count examples</output>
+<nav aria-label="Jump to an example"></nav>
+<button class="back" type="button" hidden>↑ Tasks</button>
 <main>
 $cards
 </main>
 <script>
 const form=document.querySelector('form'), field=id=>document.getElementById(id);
+const jump=document.querySelector('nav'), back=document.querySelector('.back');
+back.onclick=()=>{window.scrollTo(0,0);field('route').focus({preventScroll:true})};
+window.addEventListener('scroll',()=>{back.hidden=window.scrollY<560},{passive:true});
 const normal=s=>s.toLowerCase().replaceAll('χ','chi').replaceAll('_',' ');
 const entries=Array.from(document.querySelectorAll("article"),el=>({
   el, text:normal(el.id+' '+Array.from(el.querySelectorAll('h2,small,p,code,footer')).map(x=>x.textContent).join(' '))
 }));
+for(const id of ['query','route'])field(id).value=field(id).dataset.initial;
+for(const area of document.querySelectorAll('.cmd')){
+  const code=area.querySelector('code'), copy=document.createElement('button');
+  copy.type='button'; copy.textContent='Copy';
+  copy.setAttribute('aria-label','Copy '+area.querySelector('small').textContent+' · '+area.closest('article').querySelector('h2').textContent);
+  copy.onclick=async()=>{
+    try{
+      await navigator.clipboard.writeText(code.textContent);
+      copy.textContent='Copied';
+    }catch{
+      const sel=window.getSelection();sel.removeAllRanges();
+      const range=document.createRange();range.selectNodeContents(code);sel.addRange(range);
+      copy.textContent='Press ⌘C or Ctrl+C';
+    }
+    setTimeout(()=>copy.textContent='Copy',3000);
+  };
+  area.prepend(copy);
+}
 function filter(){
   const words=normal(field('query').value).trim().split(/\s+/);
+  const choice=field('route').selectedOptions[0].dataset;
+  const keys=choice.cards?.split(' ');
+  const note=field('decision');
+  note.textContent=choice.note||'Try sticky, phosphate or verify-bonds. A command can finish successfully and still report a scientific hold.';
+  const main=document.querySelector('main');
+  if(main.dataset.route!==field('route').value){
+    main.dataset.route=field('route').value;
+    const order=keys?keys.map(field):entries.map(e=>e.el);
+    main.prepend(...order);
+  }
+  jump.replaceChildren();
   let shown=0;
   for(const {el,text} of entries){
-    const match=words.every(t=>text.includes(t))&&['tool','mode'].every(k=>!field(k).value||field(k).value===el.dataset[k]);
+    const match=(!keys||keys.includes(el.id))&&words.every(t=>text.includes(t))&&['tool','mode'].every(k=>!field(k).value||field(k).value===el.dataset[k]);
     el.hidden=!match;
     if(match)shown++;
   }
-  const count=shown?shown+' of '+entries.length+' examples':'No match. Try fewer words or clear the filters.';
+  if(keys){
+    for(const id of keys){
+      const card=field(id);
+      if(card.hidden)continue;
+      const link=document.createElement('a');
+      link.href='#'+id;link.textContent=card.querySelector('h2').textContent;
+      jump.append(link);
+    }
+  }
+  const count=shown?shown+' of '+(keys?keys.length:entries.length)+' examples':'No match. Try fewer words or clear the filters.';
   document.querySelector('output').textContent=count;
 }
 form.oninput=filter;

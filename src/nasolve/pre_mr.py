@@ -724,11 +724,12 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
 def pre_mr_command(args) -> int:
     try:
         if args.pre_mr_action == "batch-prepare":
-            from .pre_mr_batch import prepare_batch
+            from .pre_mr_batch import prepare_batch, show_repeat_option
 
             report = prepare_batch(args.manifest, args.out, args.coot)
             for row in report["datasets"]:
                 print(f"{row['id']}: {row['status']} · {row.get('reason') or row['packet']}")
+                show_repeat_option(row)
             print(args.out / "batch.json")
             return 0 if report["status"] == "PREPARED" else 2
         if args.pre_mr_action in ("whole", "verify-whole"):
@@ -894,6 +895,8 @@ def pre_mr_command(args) -> int:
                           f"with P retained {sum(s['retained_P_excluded'] for s in checks)}, "
                           f"with P free {sum(s['new_P_excluded'] for s in checks)}. Other steps are unproven.")
             print(f"{'Verified' if args.check else 'Wrote'} {(args.out or args.check) / 'index.html'}")
+            from .pre_mr_pose_guidance import show_review_replay
+            show_review_replay(args)
             return 0
         if args.pre_mr_action == "compare-repeats":
             from .pre_mr_repeat_comparison import compare_repeats
@@ -920,6 +923,11 @@ def pre_mr_command(args) -> int:
             print(f"Expanded {len(assembly['strands'])} physical strands for inspection. "
                   f"{len(gaps)} crossover O3′–P distances span {min(gaps):.2f}–{max(gaps):.2f} Å. "
                   f"Coordinates and report: {args.out}")
+            from .pre_mr_pose_guidance import show_expansion_review
+            try:
+                show_expansion_review(args, assembly)
+            except (OSError, ImportError, ValueError, KeyError) as exc:
+                print(f"Additional strand guidance unavailable. {exc}", file=sys.stderr)
             return 0
         if args.pre_mr_action == "pose":
             from .pre_mr_pose import check_pose_destination, read_pose, report_bytes, write_new_outputs
@@ -964,17 +972,9 @@ def pre_mr_command(args) -> int:
                     show_bent_placement(args.packet, result)
                 except OSError as exc:
                     print(f"Additional arm guidance unavailable. {exc}", file=sys.stderr)
-            if args.repeat_orbits:
-                orbit = result["repeat_orbits"]
-                for option in orbit["by_operation"]:
-                    gaps = option["distances_A"]
-                    print(f"  Generator {option['generator']}: {len(gaps)} crossover O3′–P distances "
-                          f"span {min(gaps):.2f}–{max(gaps):.2f} Å.")
-                    if option["tied_generators"]:
-                        print("  Other generators with the same longest distance: "
-                              + ", ".join(option["tied_generators"]))
-                if orbit["coordinate_basis"] == "rigid_projection_from_scored_core":
-                    print("  The crossover measurements use the complete parent arm projected from the scored core.")
+            if "asu_repeat" in result:
+                from .pre_mr_pose_guidance import show_repeat_images
+                show_repeat_images(args, result)
             if args.project_arm is not None:
                 print(f"  Projected {result['projection']['parent_nucleotides']} nucleotides from "
                       f"{result['projection']['scored_core_nucleotides']} scored core sites: {args.project_arm}")
@@ -987,6 +987,10 @@ def pre_mr_command(args) -> int:
             result = run_search(args.packet, args.phenix_root, args.timeout,
                                 fixed_space_group=args.fixed_space_group)
             print_result(result, args.packet)
+            if result["status"] == "PLACEMENTS_RECORDED":
+                from .pre_mr_pose_guidance import _suggest
+                print("Reopen this run to inspect its written ranks.")
+                _suggest("verify", args.packet, "--run", result["run"])
             return 0 if result["status"] == "PLACEMENTS_RECORDED" else 3
         if args.pre_mr_action == "scaffold":
             from .pre_mr_scaffold import build_scaffold
@@ -1012,9 +1016,12 @@ def pre_mr_command(args) -> int:
             return 0
         if args.pre_mr_action == "verify":
             if args.run is not None:
-                from .pre_mr_placements import read_result, print_result
+                from .pre_mr_placements import read_numbered_search, print_result
+                from .pre_mr_pose_guidance import show_verified_poses
 
-                print_result(read_result(args.packet, args.run, observed_mtz=args.observed_mtz), args.packet)
+                search, result = read_numbered_search(args.packet, args.run, observed_mtz=args.observed_mtz)
+                print_result(result, args.packet)
+                show_verified_poses(args.packet, result, search, args.observed_mtz)
                 if args.observed_mtz is not None:
                     print("Verified the original measured amplitudes and Free R assignments.")
                 return 0

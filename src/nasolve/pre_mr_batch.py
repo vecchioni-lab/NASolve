@@ -5,6 +5,7 @@ from hashlib import sha256
 import json
 from pathlib import Path, PureWindowsPath
 import re
+import shlex
 import shutil
 import subprocess
 
@@ -87,6 +88,20 @@ def _save(root, report):
     pending.replace(root / "batch.json")
 
 
+def add_repeat_commands(guidance, spec):
+    if guidance["status"] == "THREEFOLD_DESIGN":
+        guidance.update(
+            condition="Use the repeat only if independent evidence supports one third per asymmetric unit.",
+            command_base="prepared dataset directory; ORIGINAL.mtz denotes this row's original measured file",
+            repeat_argv=["nasolve", "premr", "repeat", "--parts", "parts", "--centre", guidance["centre"],
+                         "--body", guidance["representative_body"], "--out", "repeat.json"],
+            prepare_argv=["nasolve", "premr", "prepare", "--parts", "parts", "--asu-repeat", "repeat.json",
+                          "--observed-mtz", "ORIGINAL.mtz", "--amplitudes", spec["amplitude"], spec["sigma"],
+                          "--free-label", spec["free_label"], "--test-flag-value", str(spec["test_value"]),
+                          "--out", "repeat-search"],
+        )
+
+
 def _prepare_row(spec, row, base, root, coot):
     folder = root / "datasets" / spec["id"]
     folder.mkdir()
@@ -117,17 +132,7 @@ def _prepare_row(spec, row, base, root, coot):
 
     row["stage"] = "design_repeat"
     guidance = design_repeat_guidance(parts, centre=spec.get("centre"))
-    if guidance["status"] == "THREEFOLD_DESIGN":
-        guidance.update(
-            condition="Use the repeat only if independent evidence supports one third per asymmetric unit.",
-            command_base="prepared dataset directory; ORIGINAL.mtz denotes this row's original measured file",
-            repeat_argv=["nasolve", "premr", "repeat", "--parts", "parts", "--centre", guidance["centre"],
-                         "--body", guidance["representative_body"], "--out", "repeat.json"],
-            prepare_argv=["nasolve", "premr", "prepare", "--parts", "parts", "--asu-repeat", "repeat.json",
-                          "--observed-mtz", "ORIGINAL.mtz", "--amplitudes", spec["amplitude"], spec["sigma"],
-                          "--free-label", spec["free_label"], "--test-flag-value", str(spec["test_value"]),
-                          "--out", "repeat-search"],
-        )
+    add_repeat_commands(guidance, spec)
     row["design_repeat"] = guidance
 
     row["stage"] = "search"
@@ -181,3 +186,24 @@ def prepare_batch(manifest: Path, out: Path, coot: Path | None = None) -> dict:
     report["status"] = "REVIEW" if any(r["status"] == "REVIEW" for r in report["datasets"]) else "PREPARED"
     _save(out, report)
     return report
+
+
+def show_repeat_option(row):
+    """Show the drawing alternative separately from the prepared whole composition."""
+    if row["status"] != "READY_FOR_PHASER":
+        return
+    guidance = row.get("design_repeat") or {}
+    status = guidance.get("status")
+    if status == "OUTSIDE_TRIANGLE_SCOPE":
+        return
+    if status == "NO_THREEFOLD_DESIGN":
+        print(f"  {row['id']} · {status} · {guidance['reason']}")
+    elif status == "THREEFOLD_DESIGN":
+        print(f"  {row['id']} · {status} · {guidance['repeat_nucleotides']} of "
+              f"{guidance['whole_nucleotides']} nucleotides per repeat. {guidance['condition']}")
+        print("  Optional alternative. From the original prepared batch under "
+              f"{Path(row['packet']).parent}, replace ORIGINAL.mtz with this crystal’s original data.")
+        for key in ("repeat_argv", "prepare_argv"):
+            print("  " + shlex.join(guidance[key]))
+    else:
+        print(f"  {row['id']} · Threefold design unmeasured in this preparation.")
