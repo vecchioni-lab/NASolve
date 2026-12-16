@@ -4,7 +4,7 @@
   "updated": "2026-12-16",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
-  "audited_code_commit": "e6b91618d286f31b8debb0b768d8e189624ab316",
+  "audited_code_commit": "81d531b7385ef9a00329f8b0bc666e0e15d67f5e",
   "runtime_authority": false,
   "finish_lines": {
     "explicit_stitch": "One explicitly chosen canonical connection can be placed, locally qualified, compared against a matched refinement control and inspected as an immutable unselected child (S01, S03-S07). Final altered-arm end-to-end demonstration: pass the frozen geotest panel (B09), including X11_18 in P4_3 and X11_22, after the general geometry/refinement gates.",
@@ -1558,14 +1558,15 @@
         "W566 reopened the relocated 7U3O seed from shipped commands. A successful inspection still requires chemical review.",
         "W567 generated linked local density views for input and returned models. A relocated replay reproduced both viewer packets byte for byte.",
         "W577 linked a named refinement and its parent to their original atom labels on the child map. The DOHU walkthrough keeps the default Coot path and a separate scientific review.",
-        "W578 connects local distances and angles on both models to the final residue geometry where available. A separate replay checked the 899 image and its five contacts."
+        "W578 connects local distances and angles on both models to the final residue geometry where available. A separate replay checked the 899 image and its five contacts.",
+        "W579 reads final restraint deviations for declared pairs and labels the second crystal image. The private offline viewer carries three scenes and 12 editable measurement diagrams."
       ],
       "acceptance": [
         "Create immutable children with exact model/CIF/PHIL inputs, preserve current selection, and reuse existing Coot/model-tree paths; viewing never selects or approves.",
         "Show actual before/after coordinates, moved/fixed sites, mates, geometry and matched refinement deltas. Test stale evidence, interruption, relocation and explicit keep/reject/use decisions.",
         "For final B09 review, show source, proposed and refined geotest coordinates with the intended periodic mates and per-member pass/review/failure evidence."
       ],
-      "next_action": "Decide how a prepared-source REVIEW can authenticate the final geometry table and explicit crystal images for display. Retain legacy review without inferring targets. Keep each attempt rooted in its frozen source, requiring new preparation/admission for child continuation. Ordinary adoption, automatic paired transfer, broader policies and general density-guided repair remain gated.",
+      "next_action": "Check how to bind a complete final geometry table to a new prepared refinement. Keep older observations limited to the recorded pairs. Keep each attempt rooted in its frozen source, requiring new preparation/admission for child continuation. Ordinary adoption, automatic paired transfer, broader policies and general density-guided repair remain gated.",
       "evidence": [
         "E_SOFTWARE",
         "E_VIEW",
@@ -1606,14 +1607,15 @@
         "E_P1_REGISTER_EXERCISE",
         "E_A2T7_CENTRE_REGISTER",
         "E_CHECKPOINT_DENSITY",
-        "E_CHECKPOINT_RULER"
+        "E_CHECKPOINT_RULER",
+        "E_PREPARED_FINAL_PAIRS"
       ],
       "last_audit": {
         "date": "2026-12-16",
-        "code_commit": "e6b91618d286f31b8debb0b768d8e189624ab316",
-        "human_update": 578,
+        "code_commit": "81d531b7385ef9a00329f8b0bc666e0e15d67f5e",
+        "human_update": 579,
         "reviewer": "Linden against earlier Rowan and Hazel controls",
-        "scope": "Checked direct measurements against the written coordinates and the existing CIF Doctor reader. Reopened the prepared-source archive separately."
+        "scope": "Verified the installed pair reader against the saved native report and independent 899 image list. Reopened the DOHU and repeat routes on the same installation."
       }
     },
     {
@@ -20893,6 +20895,125 @@
           "bytes": 3133
         }
       ]
+    },
+    "E_PREPARED_FINAL_PAIRS": {
+      "kind": "Inspect the written pairs and their crystal images",
+      "date": "2026-12-16",
+      "human_update": 579,
+      "code_commit": "81d531b7385ef9a00329f8b0bc666e0e15d67f5e",
+      "reference": "docs/prepared-source-review.md#inspect-the-written-pairs",
+      "result": "The installed reader reopened all six declared 899 pairs with their original image operators. Across 15 distances and 24 angles, deviations from targets were 0.164 Å and 2.023° RMS. All 111 files survived relocation. Changed coordinates and changed native measurements each stopped inspection. The same installation reopened 3T18 and DOHU.",
+      "limitation": "The six measurements by pair are conditional on a saved final capture. The complete covalent geometry table lacks an authenticated writer link in this case. No new fit, inference at other interfaces or approval.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-prepared-pairs-001/validation.json",
+          "sha256": "41c07f65b27ec6c62d445b7a08e8e990c8d92c48cb04a8b15b76894c6e1bb6bd",
+          "bytes": 64704
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-prepared-pairs-001/README.md",
+          "sha256": "2e5ce50a931eb9d950cfa9cc116724d988a97103819026eb9c29cab0493c40f3",
+          "bytes": 3796
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-prepared-pairs-001/prior.md",
+          "sha256": "76914e603eaccbbcb032083753f4ac3451f7b260aee7d441e16193ec25c4dd01",
+          "bytes": 1266
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-prepared-pairs-001/installed-001-build/build.json",
+          "sha256": "13b3ac1e1839f5470e5ad689c8167030670990e63785aeb1cd746069e4c0cb13",
+          "bytes": 58160
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-prepared-pairs-001/kit-001/verified.json",
+          "sha256": "d969349f58d375e1306bd8d622630b9bf18b182442a3972ca08e2c397d6a2158",
+          "bytes": 13238
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-prepared-pairs-001/kit-001/NASolve-W579.zip",
+          "sha256": "d14e35600dd7169c405e1990d67879b577b56ecf863ab8886e0a17e330528c8b",
+          "bytes": 3986546
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-prepared-pairs-001/affected-001.log",
+          "sha256": "5a7ce093af2afd69c0a125dde106331f81bc66a998bd5d6289d6caf5b6e5dbef",
+          "bytes": 1507
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-prepared-pairs-001/affected-001-smoke.log",
+          "sha256": "56700070927299834b74e08f718115cdec90c0a486ede2ce27c86bd03f117fc6",
+          "bytes": 3115
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-prepared-pairs-001/cold-001/verified.json",
+          "sha256": "a42c6aef448bbf553c668e0e9b8e25435802c68431387ae15054fc17132796dc",
+          "bytes": 12043
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-prepared-pairs-001/cold-001/table.stdout",
+          "sha256": "23b82de700e9c665960b06ef2f12b7a269f4804f4cbd19edb6f58d3cd309b7f5",
+          "bytes": 744
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-prepared-pairs-001/reopen-001/verified.json",
+          "sha256": "b34c4c8219ead0717bf11239bad4c7cb5529d7689218838374d64339edbae837",
+          "bytes": 9174
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-prepared-pairs-001/kit-ui-001/checks.json",
+          "sha256": "d197ba54118fc66d99276d1c6044172a5552db3c7816c19b87abd1fa778069b0",
+          "bytes": 894
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-integration-check-001/README.md",
+          "sha256": "10ab9ef8763e3ad7514c46e58d7257469b558526da45ff000d93fff62625a675",
+          "bytes": 2542
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-integration-check-001/reader-proof.json",
+          "sha256": "631e92d732795d23dba489d469c165627fc042f176bb11725b49ecfa1cac1514",
+          "bytes": 7885
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-integration-check-001/reader-002/NASolve-inspection.html",
+          "sha256": "1b04c863eeeb5176d9a0eb649c57230708f3e86d4660e945583693750896d473",
+          "bytes": 3980510
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-integration-check-001/binding-plan.json",
+          "sha256": "ee2977bdf48a3c7df6689f3f36544bee3e5ed79ab0b5b869c4d90f51f600f09d",
+          "bytes": 2220
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-integration-check-001/saved-pairs.json",
+          "sha256": "15e9939478a427764f02a3402223292b7e591a11bd327e6fb74782a02fc628a3",
+          "bytes": 761171
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-integration-check-001/focus-002/result.json",
+          "sha256": "feb141fc9f808ab88fd78ae87a5edf4e052bdf72b52c490d2438de6d1b301721",
+          "bytes": 18717
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -21520,8 +21641,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 578,
-    "next": 579,
+    "current": 579,
+    "next": 580,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -24799,6 +24920,12 @@
         "title": "Measure a pair and its neighbours on the saved maps",
         "state": "RECORDED",
         "code_commit": "e6b91618d286f31b8debb0b768d8e189624ab316"
+      },
+      {
+        "number": 579,
+        "title": "Inspect the written pairs and their crystal images",
+        "state": "RECORDED",
+        "code_commit": "81d531b7385ef9a00329f8b0bc666e0e15d67f5e"
       }
     ]
   },

@@ -324,6 +324,12 @@ The final geometry table supplies the target when a residue matches.
 Use the wider view for the flanking phosphates. A prepared-source
 review still needs its own image and geometry records.
 
+**W579 · [Inspect the written pairs](prepared-source-review.md#inspect-the-written-pairs).**
+For a prepared refinement, `--pair-geometry` shows each declared pair,
+the second site's crystal image and the deviation from its targets.
+The 899 capture covers two A/F pairs and four flanking pairs.
+Whole-model covalent geometry still requires a separate verified table.
+
 **Later candidate examples include 3T16 and 7R96.** Review existing evidence before choosing.
 The registered 3T16 measured-donor experiment currently ends at partial placement;
 its full preparation/refinement comparison remains open. The 7R96 data and

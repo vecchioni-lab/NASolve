@@ -4,14 +4,20 @@ Updated **16 December 2026**. The [audited roadmap](topostitch-roadmap.md)
 is the decision queue. Linden coordinates the Willow/Pine work. Rowan
 checks the native receiver and Hazel checks written chemistry independently.
 
+**W579 · [Read final pair geometry](prepared-source-review.md#inspect-the-written-pairs).**
+`nasolve-prepared-review inspect PREPARED --refinement 1 --pair-geometry`
+reports the saved pairs, images and restraint deviations. All six 899
+pairs reopened. Keep the model under review. Private kit and checks at
+`NASolve:branch-artifacts/willow/2026-12-16-prepared-pairs-001/README.md`.
+
 **W577–578 · [DOHU from diffraction to density](dohu-walkthrough.md).**
 `nasolve guide --route dohu` leads from the public W inputs to
 [measurements on both models](dohu-walkthrough.md#compare-the-same-sites).
 Rfree reached 0.2068 while the B4 sugar angle fell from 107.56° to
 84.49° on the written atoms. Phenix printed 84.54°. Phaser and the
 maps used all 76 measured Free rows. Keep chemistry under review.
-Private report and local package at
-`NASolve:branch-artifacts/willow/2026-12-16-checkpoint-measure-001/report/index.html`.
+Private offline viewer at
+`NASolve:branch-artifacts/willow/2026-12-16-integration-check-001/reader-002/NASolve-inspection.html`.
 
 **W575–576 · [installed commands](README.md#find-a-command-offline).**
 The [drawing guide](drawing-to-coot.md) and [separate repeat](pre-mr-models.md#prepare-one-repeat-from-a-saved-search)
@@ -51,9 +57,9 @@ intact-body control.
 **Merge preparation.** [W565](pre-mr-models.md#consider-a-reviewed-model-from-another-crystal)
 verified private donor opt-out and resume. [W566](p1-register-walkthrough.md)
 replays public P1 deposits and the unequal-arm refusal. The last full
-suite at `6f7803b2` predates the density companion and W568–578.
+suite at `6f7803b2` predates the density companion and W568–579.
 All 2,545 workflow cases passed at `dfcb6579` across two disjoint
-runs. At `e6b91618`, 1,126 affected tests and 165 smoke tests passed.
+runs. At `81d531b7`, 591 affected tests and 165 smoke tests passed.
 Run full regression on the final main candidate and repeat the
 installed walkthrough there.
 
@@ -96,10 +102,9 @@ when the topology supports it. The checked reader reopened all three
 
 ## Next bounded work and automation
 
-1. Linden to check how a prepared-source review can identify its
-   final geometry and exact crystal images. The old 899 scene has
-   a specified mate but no authenticated final geometry table.
-   Preserve that limit and the [final installed walkthrough gate](campaign-model-roadmap.md#report-style-cli-walkthroughs-queued).
+1. Linden to verify how to bind whole final geometry to a new
+   prepared refinement. Keep the older 899 result limited to
+   the saved pairs. Preserve the [installed walkthrough gate](campaign-model-roadmap.md#report-style-cli-walkthroughs-queued).
 2. [B08 fixed-site review](campaign-model-roadmap.md#rotate-the-strand-assignment-on-fixed-sites)
    measures missing slots. Repartition and chemical recovery remain open.
    The [three intact orientations](campaign-model-roadmap.md#three-orientation-asymmetric-triangle-check-w93-planned)
