@@ -79,6 +79,17 @@ def test_whole_image_junctions_bind_model_physical_ends_and_search_even_after_re
     assert all("distance_A" in edge and "operator" in edge for edge in ans["physical_seams"])
     assert all(len(row["represented_edges"]) == 3 for row in ans["complete_continuations"])
     assert len(cont) == len(ans["complete_continuations"])
+    from nasolve.refinement_junctions import _birch_group
+    placed = run / "Phaser/mr_solution.pdb"
+    assert _birch_group(ans, placed, out) == cont
+    for field, value in [("measured_model_sha256", "0"*64), ("registered_graph_sha256", "1"*64),
+                         ("operators", []), ("complete_continuations", [])]:
+        with pytest.raises(ValueError):
+            _birch_group({**ans, field: value}, placed, out)
+    for field, value in [("target_image", 8), ("distance_A", 0.1), ("operator", "x,y,z")]:
+        changed = [{**ans["physical_seams"][0], field: value}, *ans["physical_seams"][1:]]
+        with pytest.raises(ValueError):
+            _birch_group({**ans, "physical_seams": changed}, placed, out)
     assert all((out/name).is_file() for name in ("registration.json","discovery.json"))
     assert all(e["from"]!="G:6" or e["to"]!="G:1" for e in ans["physical_seams"])
     assert route(cut, shared, run, work, out, f"--generator={g}") == 2
@@ -96,6 +107,9 @@ def test_never_register_a_partial_orbit_or_a_tampered_placed_body(shared, tmp_pa
     assert route(cut,shared,run,work,dest,f"--generator={g}")==0
     ans=json.loads((dest/"junctions.json").read_bytes())
     assert any(len(q["represented_edges"])<3 for q in ans["incomplete_continuations"])
+    from nasolve.refinement_junctions import _birch_group
+    with pytest.raises(ValueError, match="complete measured"):
+        _birch_group(ans, run/"Phaser/mr_solution.pdb", dest)
     assert all(len(q["represented_edges"])==3 for q in ans["complete_continuations"])
     assert route(cut,shared,run,work,tmp_path/"screw","--generator=-y,x-y,z+1/3")==2
     assert not (tmp_path/"screw").exists()
@@ -348,6 +362,27 @@ def test_complete_slice_can_enter_an_ordinary_run_at_its_written_rank(shared, tm
     report.update(stage="postmr", postmr={"status": "POSTMR_READY", "prepared_model": str(prepared),
                                           "prepared_sha256": digest(prepared), "restraints": []})
     (run / "report.json").write_text(json.dumps(report))
+    # The transferred review carries its drawing directly, without three loose registration files.
+    from nasolve.refinement_junctions import _birch_group, _handoff
+    from nasolve.checkpoints import resolve_checkpoint
+    stage = tmp_path / "handoff-registration"
+    stage.mkdir()
+    _, registry = read_registry(run)
+    start = resolve_checkpoint(registry, "postmr")
+    receipt_path = run / "Phaser/premr-placement.json"
+    rebuilt = _handoff(receipt_path, run, start, prepared, stage)
+    assert _birch_group(rebuilt, prepared, stage) == json.loads((stage / "continuations.json").read_bytes())
+    detached = tmp_path / "premr-placement.json"
+    detached.write_bytes(receipt_path.read_bytes())
+    with pytest.raises(ValueError, match="original drawing-slice handoff"):
+        _handoff(detached, run, start, prepared, stage)
+    # A valid model and unchanged receipt cannot vouch for a replaced placed map.
+    placed_map = resolve_artifact_path(report["execution"]["phaser"]["solution_mtz"], run)
+    original_map = placed_map.read_bytes()
+    placed_map.write_bytes(original_map + b"changed")
+    with pytest.raises(ValueError, match="original drawing-slice handoff"):
+        _handoff(receipt_path, run, start, prepared, stage)
+    placed_map.write_bytes(original_map)
     # The audit must follow an imported coordinate change without refitting it or choosing another image.
     rows = prepared.read_text().splitlines(keepends=True)
     i = next(i for i, line in enumerate(rows) if line.startswith("ATOM") and line[12:16].strip() == "O3'")

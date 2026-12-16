@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 378" width="960" height="378" role="img" aria-labelledby="title desc">
+  <title id="title">Two representations of one continuous backbone in the 5LNA control</title>
+  <desc id="desc">The source image links B16 to F17 and G36 to G20. The slot 9 cut displays both locally and moves the apparent breaks to B9 and G26. Phenix keeps the two original donors and phosphorus images. The physical G51 to G1 nick remains open.</desc>
+  <defs>
+    <style>
+      text{font-family:system-ui,-apple-system,sans-serif;font-size:17px;fill:#173347}
+      .head{font-weight:680;font-size:25px}
+      .small{font-size:15px;fill:#455f6c}
+      .chem{font-weight:650;font-size:18px}
+      .green{fill:#006456;font-weight:650}
+      .tag{font-size:14px;font-weight:700;letter-spacing:1px;fill:#395767}
+      .line{stroke:#007b6c;stroke-width:3;fill:none;stroke-linecap:round}
+      .tick{stroke:#b36a1f;stroke-width:2.8;stroke-linecap:round}
+    </style>
+  </defs>
+  <rect width="960" height="378" fill="#f7f9f8" rx="18"/>
+  <text class="head" x="26" y="40">Which links does Phenix fit after a cut?</text>
+  <text class="small" x="26" y="68">5LNA control · Same strand register in two displays. Each operator below moves the phosphorus.</text>
+  <path d="M26 85H934 M26 131H934 M26 197H934 M26 263H934" stroke="#cad9da"/>
+  <g class="tag">
+    <text x="26" y="115" class="tag">SOURCE LINK</text>
+    <text x="269" y="115" class="tag">TARGET IMAGE</text>
+    <text x="480" y="115" class="tag">AFTER RECUT</text>
+    <text x="688" y="115" class="tag">NEW DISPLAY BREAK</text>
+  </g>
+  <g id="source">
+    <text class="chem" x="26" y="172">B16 O3′</text><path class="line" d="M110 166H152"/><text class="chem" x="166" y="172">F17 P</text>
+    <text class="chem" x="26" y="238">G36 O3′</text><path class="line" d="M110 232H152"/><text class="chem" x="166" y="238">G20 P</text>
+    <text x="269" y="172">−y, x−y, z</text><text x="269" y="238">−x+y, −x, z</text>
+  </g>
+  <g id="slot9">
+    <text class="green" x="480" y="172">B16–F17 local</text>
+    <text class="green" x="480" y="238">G36–G20 local</text>
+    <text x="688" y="172">B9</text><text x="786" y="172">B10</text>
+    <text x="688" y="238">G26</text><text x="786" y="238">G27</text>
+    <path class="tick" d="M748 156l-7 19m18-19-7 19m-4 47-7 19m18-19-7 19"/>
+  </g>
+  <rect x="24" y="281" width="912" height="74" rx="10" fill="#e0f1eb"/>
+  <text x="41" y="310" class="green">Keep both source links. Each gets one bond, four angles and three torsions.</text>
+  <text x="41" y="337">The new breaks add no forces on the source. The physical G51 → G1 nick stays open.</text>
+</svg>

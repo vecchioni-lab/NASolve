@@ -130,6 +130,10 @@ example below follows both junctions through a restart. When the model is recut,
 the endpoints and their crystal images must be mapped to its new coordinates
 before the declaration is used again. [Command and required inputs](cif-doctor.md#carrying-crystal-phosphates-through-a-numbered-refinement).
 
+For a Birch drawing or Pine preview, [fit a verified cut](cif-doctor.md#fit-a-verified-cut)
+from the original registered model. Recutting the display preserves the
+native image. A new coordinate representation needs its own checked mapping.
+
 ### The central strand in the 5W6W scaffold
 
 **In the standard 5W6W scaffold, B:7 O3′ bonds to B:1 P across crystal

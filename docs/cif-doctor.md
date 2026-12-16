@@ -532,6 +532,54 @@ bond was 1.739 Å in the seed and 1.513 Å after fitting. Compare the parent
 and fitted alternative for contacts, pairing and agreement with diffraction.
 Creating the seed leaves checkpoint selection to the operator.
 
+### Fit a verified cut
+
+A strand may continue into the next crystal copy even when its PDB chain
+ends. Fit the **original O3′ donor and phosphorus image**. A cut in a
+viewer, a close contact or a base pair gives no authority to join strands.
+
+Start with the exact registered PDB and the original flagged observations
+in an ordinary checkpoint. Check the parent ID and use the actual
+`native_receipt.json` path printed by the first command. Choose a fresh
+output directory for each capture.
+
+```sh
+nasolve checkpoints capture-native RUN --from PARENT --out native-reading
+nasolve autorefine RUN --from PARENT --cycles 1 \
+  --junctions pine-inputs/junctions.json --native-receipt NATIVE_RECEIPT.json
+nasolve cif-doctor phosphate-image RUN --checkpoint CHILD \
+  --saved-continuation-id 1 --restraint-deviations
+```
+
+Use **one** of these inputs for `--junctions`.
+
+| File | What it supplies |
+| --- | --- |
+| `pine-inputs/junctions.json` | The [Birch placement review](pre-mr-models.md#use-a-duplex-or-a-protected-crossover-slice-in-ordinary-automr) with one chosen generator. Keep `registration.json`, `discovery.json` and `continuations.json` beside it. NASolve checks the measured model, image distances and registered graph. This file alone cannot verify the original diffraction selection. |
+| `RUN/Phaser/premr-placement.json` | This run’s drawing-slice handoff with a chosen generator. NASolve checks the received rank, model, map, original flags and physical strand order, then regenerates the registration. |
+| `CUT/preview.json` | The intact Pine preview with explicit backbone declarations. NASolve checks the source coordinates and both sets of images. A link may look local after recutting. Phenix still uses its source image. Leave added graph edges out of this shortcut. |
+
+All declared links travel together. Each representation end needs its
+own partner. Birch requires all three physical copies of each seam, with
+occupied endpoints and no protective conflict. Keep genuine ends open.
+If preparation changed the model, use the [explicit ancestor route](#carrying-crystal-phosphates-through-a-numbered-refinement).
+An unqualified request stops before a new round can use partial restraints.
+
+Each qualified link has **one O3′–P bond, four angles and three torsions**.
+The four angles are C3′–O3′–P and O3′–P to O5′, OP1 and OP2. Phenix supplies
+the targets from agreeing intact links. NASolve enables checked plane forces
+and one worker. The result stays under review. Read each saved ID separately
+and inspect the written geometry, density and neighbours before selection.
+`--all-phosphate-angles` measures six O–P–O angles and the two sugar angles.
+Printed GEO rows can omit the image. Check active terms in
+`numbered_refinement.native_forces` in the JSON and compare the written
+angles with their targets separately.
+
+For a restart, capture the **child** again. Run `nasolve autorefine RUN
+--from CHILD --cycles 1 --native-receipt CHILD_RECEIPT.json`. This carries
+the entire original set. A matching child Pine preview may check the same
+set again. It cannot replace the inherited registration.
+
 ### Carrying crystal phosphates through a numbered refinement
 
 Give AutoRefine the checkpoint to fit, the checkpoint where the construct was

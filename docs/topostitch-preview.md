@@ -869,7 +869,7 @@ a new schema-2 request/trial from the same verified inputs; do not edit old rece
 Older NASolve versions reject schema 2 rather than interpreting it as schema 1.
 Focused regression tests cover preservation, ANISOU rotation, finite bounds,
 malformed records, free/protected ends, no-overwrite behavior, tampering and
-original-path-absent relocation. See the [current validation receipt](topostitch-periodic.md#current-validation-receipt--2026-11-13)
+original-path-absent relocation. See the [current validation receipt](topostitch-periodic.md#current-validation-receipt--2026-11-14)
 for commands, installation checks and aggregate counts.
 
 A local public 8D93 smoke check used an explicitly selected six-pair window,
@@ -1745,7 +1745,7 @@ checked; fresh native packing review is currently for serialized endpoints only.
 
 An insufficient evaluation budget rejects before optimization. The native
 manual-edit negative and installation/relocation checks are recorded in the
-[current validation receipt](topostitch-periodic.md#current-validation-receipt--2026-11-13).
+[current validation receipt](topostitch-periodic.md#current-validation-receipt--2026-11-14).
 No Phenix refinement, diffraction comparison, Coot run, campaign adoption or
 Cedar edit is included. Source inputs, all trial traces, endpoint captures and
 failed checks stay local. The next integration step is one installed captured-job
@@ -1800,7 +1800,7 @@ combined-suite qualification**. Three actual Cedar-runner failure controls launc
 no native process: verified timeout, unverified cleanup and prelaunch expiry all
 retain the appropriate receipt/exception behavior.
 
-See the [validation receipt](topostitch-periodic.md#current-validation-receipt--2026-11-13)
+See the [validation receipt](topostitch-periodic.md#current-validation-receipt--2026-11-14)
 for counts, wheel hashes and retained initial setup failures. Scientific files
 remain local. S05 remains partial: next review full-precision as well as serialized
 packing and affected chemistry, then use matched diffraction rather than lower
@@ -1865,7 +1865,7 @@ expansion now matches the actual evaluator, with a regression. No acceptance
 threshold or scientific target was relaxed. Installed/relocated review reproduces
 the complete endpoint artifact byte-for-byte with original paths blocked; wrong
 endpoint hashes and fixed-atom movement refuse before creating a native job.
-The [validation receipt](topostitch-periodic.md#current-validation-receipt--2026-11-13)
+The [validation receipt](topostitch-periodic.md#current-validation-receipt--2026-11-14)
 records exact scope. All scientific inputs and outputs stay local.
 
 S05 remains partial. Next expose individual intended/core-pair contributions so
@@ -5841,8 +5841,8 @@ must not be overwritten. Temporary derivation inputs are removed. No existing
 source model, checkpoint registry, parent preview or current selection is edited.
 Snapshots do not lock a live run; the execution owner still controls lifetimes.
 
-Native group correspondence remains the explicit W299 `bind_recut_phosphates`
-step with fresh trusted Cedar inspections. This refresh neither installs forces
+[AutoRefine with a Pine review](cif-doctor.md#fit-a-verified-cut) uses the
+W299 `bind_recut_phosphates` step with fresh trusted Cedar inspections. This refresh neither installs forces
 nor grants chemistry, native restart, preparation, selection or scientific
 admission. It introduces no CLI flag, replacement refinement path or change to
 old packet schemas. Manual children, changed representatives, altered inventories

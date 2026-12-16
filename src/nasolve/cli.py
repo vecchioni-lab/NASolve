@@ -274,6 +274,9 @@ def build_parser() -> argparse.ArgumentParser:
         help="carry one declared crystal phosphate through ordinary refinement using checked plane forces and one worker")
     phosphate_choice.add_argument("--registered-continuations", type=int, nargs="+", action="extend", metavar="ID",
         help="fit these distinct crystal phosphates together from the same registration and carry the complete set into restarts")
+    phosphate_choice.add_argument("--junctions", action="append", type=Path, metavar="FILE",
+        help="fit all declared image phosphates from junctions.json, the run's premr-placement.json or a Pine "
+             "preview.json. Requires --from and --native-receipt for that exact checkpoint")
     _phosphate_topology_arguments(autorefine)
     autorefine.add_argument("--prepared-backbone-source", type=Path, metavar="RUN",
         help="fit a reviewed Coot/ReadySet candidate with the original Free-R flags. With --from postmr in the same run, use its recorded Coot construction. For an imported candidate give --registration-checkpoint")

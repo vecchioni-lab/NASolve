@@ -652,17 +652,32 @@ The manual checkpoint takes a fixed-column PDB coordinate file. It checks atom r
 ```sh
 nasolve checkpoints add RUN --from postmr --name "Measured placement with experimental flags" --model MR_SOLUTION.pdb --mtz ORIGINAL.mtz
 nasolve checkpoints capture-native RUN --from manual-001 --out native-reading
-nasolve autorefine RUN --from manual-001 --cycles 1 --checked-plane-forces \
-  --registered-continuations 1 2 --registration pine-inputs/registration.json \
-  --discovery-input pine-inputs/discovery.json --backbone-continuations pine-inputs/continuations.json \
-  --native-receipt NATIVE_RECEIPT.json
+nasolve autorefine RUN --from manual-001 --cycles 1 \
+  --junctions pine-inputs/junctions.json --native-receipt NATIVE_RECEIPT.json
 ```
 
-Use the actual checkpoint ID, continuation IDs and receipt path printed for your run. If preparation changes the coordinate file, retain the measured model as the registration ancestor and use the prepared model as its child with `--registration-checkpoint`. The capture reads the inherited checkpoint restraints in Phenix, records the original and executed input hashes and writes a portable pointer in `native-reading/capture.json`. A REVIEW reading makes the native interpretation available to AutoRefine. Its grouped-link checks still decide whether both requested forces can run. Any supplemental restraint introduced for a later trial must also belong to that trial’s native reading. Restarting from a later checkpoint requires its own coordinate-specific reading.
+Use the actual checkpoint ID and receipt path printed for your run.
+[Fit a verified cut](cif-doctor.md#fit-a-verified-cut) also covers the run’s
+`Phaser/premr-placement.json` and an intact Pine `preview.json`. A generator
+selects images for review. The explicit `--junctions` request enables the
+existing checked constructor for all eligible links together.
+
+In the canonical 5LNA test B16→F17 and G36→G20 each represented three
+physical links. Phenix fitted **two image bonds, eight crossing angles and
+six torsions**. The in-body A8→A9 and G27→G28 steps stayed in ordinary
+chemistry. The real G51→G1 opening supplied no extra link. Moving the cut
+in Pine brought both declared bonds inside the displayed molecule. It
+created no additional restraint on the two newly visible breaks.
+
+![The two original image links become local in the slot 9 display. Neither new display break changes the source restraints.](figures/registered-junctions.svg)
+
+Use the explicit registration options when the registration predates the parent. If preparation changes the coordinate file, retain the measured model as the registration ancestor and use the prepared model as its child with `--registration-checkpoint`. The capture reads the inherited checkpoint restraints in Phenix, records the original and executed input hashes and writes a portable pointer in `native-reading/capture.json`. A REVIEW reading makes the native interpretation available to AutoRefine. Its grouped-link checks still decide whether both requested forces can run. Any supplemental restraint introduced for a later trial must also belong to that trial’s native reading. Restarting from a later checkpoint requires its own coordinate-specific reading.
 
 #### What reaches ordinary refinement, and how well do the locks fit?
 
 An installed Birch wheel reproduced the balanced search at TFZ 7.3, LLG 110. The resulting canonical coordinates went through ordinary PostMR with the low-TFZ review explicitly enabled. The prepared coordinates matched the measured Phaser model byte for byte. We paired that checkpoint with the original 2,255 working and 120 Free R observations. The installed junction reader supplied both crystal connections. The installed `nasolve checkpoints capture-native` command asked Phenix to interpret that exact model and its ordered pairing restraints. We moved both the run and the resulting native receipt before using the recorded chemistry. One ordinary cycle shortened the two gaps from 6.65/5.11 Å to 1.66/1.78 Å, with Rwork/Rfree 0.4241/0.3874. The output was a review checkpoint. The different input-frame search and the first search above are separate placements.
+
+On a fresh copy of that balanced 5LNA placement, the Birch review and two Pine cuts specified the same two source links. We used `--junctions` with the slot 9 preview in Phenix 2.2.1-6174. The first one-cycle model matched the earlier grouped fit byte for byte. After moving the dataset we took a fresh native reading of that child and ran one more cycle with the inherited links. Both cycles used all eight terms per link. The two O3′–P distances reached 1.665 and 1.627 Å. At F17 the O3′–P–O5′ angle still measured 130.82° against 104°, and O5′–C5′ measured 1.822 Å against 1.418 Å. Keep this as a restart check under review.
 
 For the chemical comparison we used the first placement and the same original parent. The target card adds one locked cytidine and four locked thymidines to each repeat. In one child we kept the corresponding canonical residues. In the other we constructed A1C3T and ATL with their linked chemical dictionaries. Both children used the same observations, flags, 75 pair-distance restraints, 126 angles, 87 planes and the two crystal phosphodiesters. Phenix 2.2.1-6174 evaluated both symmetry bonds and their adjoining angles and torsions together.
 

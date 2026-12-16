@@ -4,6 +4,14 @@ Updated **16 December 2026**. The [audited roadmap](topostitch-roadmap.md)
 is the decision queue. Linden coordinates the Willow/Pine work. Rowan
 checks the native receiver and Hazel checks written chemistry independently.
 
+**W582 · [Refine a registered crystal junction](cif-doctor.md#fit-a-verified-cut).**
+Use `nasolve guide junctions` for Birch or Pine. Choose the exact parent
+and its native reading. On 5LNA both links received a bond, four angles
+and three torsions each in Phenix 2.2.1-6174 and again after relocation
+and restart. Keep the child under review. The first O3′–P–O5′ angle was
+still 130.82° against 104°. Check adjacent chemistry before selection.
+A display break or a physical nick cannot request a new bond.
+
 **W581 · [Try a strained end pair](sticky-end-chi.md#which-drawn-pairs-are-worth-trying).**
 The 899 campaign placed independent duplexes on working data for 9N and
 8N. Both stop at 113/119 steps. Registration and rebuilding still need

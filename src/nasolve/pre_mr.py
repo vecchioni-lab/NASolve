@@ -850,6 +850,11 @@ def pre_mr_command(args) -> int:
                 distances = [edge["distance_A"] for edge in result["physical_seams"] if edge["distance_A"] is not None]
                 if distances:
                     print(f"Measured O3′–P distances across the chosen seams span {min(distances):.2f}–{max(distances):.2f} Å.")
+                if (result["complete_continuations"] and not result["incomplete_continuations"]
+                        and not result["unmeasurable_seams"] and not result["cut_protection"]["boundary_conflicts"]):
+                    print("To fit these links on the measured parent, see nasolve guide junctions.")
+                else:
+                    print("Inspect the physical ends and incomplete or protected seams before fitting.")
             return 0
         if args.pre_mr_action == "slice":
             from .pre_mr_slice import build_slice

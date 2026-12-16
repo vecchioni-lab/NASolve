@@ -600,9 +600,10 @@ internal-backbone chemistry and must not be mistaken for an ordinary free
 Materialization remains downstream of the preview: exact symmetry transforms
 and chain operations are recorded in an immutable manifest, Coot performs the
 coordinate surgery/local repair, and Phenix audits the resulting geometry.
-Automatic symmetry-spanning bond restraints and automated single-residue Coot
-RSR repair are deliberately deferred until dedicated live experiments establish
-safe repeatable behavior.
+[Registered symmetry links](cif-doctor.md#fit-a-verified-cut) can carry full
+phosphate restraints when explicitly requested on the correct checkpoint.
+Automatic partner assignment and single-residue Coot RSR repair still
+require separate validation.
 
 ### Topology-informed automation
 

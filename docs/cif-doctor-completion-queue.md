@@ -607,13 +607,13 @@ inspection reads each child's own applied forces and final coordinates.
 A missing declaration or a different starting model's receipt stopped before
 creating the next round.
 
-**Stress-test the shared method in stages.** Pine records the designed
-continuation and its exact crystal operation through a recut. Before any
-refinement, check that the new asymmetric unit gives equivalent scattering,
-strand chemistry and pair assignments. Willow then fits two registered cuts
-together using Cedar's single set of forces per junction and checks them in
-a fresh restart. Exercise the existing rotated or screw-related examples,
-a cell translation and a displaced starting junction. A true nick stays
+**Extend the joint checks to other cuts.** The [ordinary PDU restart](backbone-chemistry.md#two-crossovers-in-the-pdupdu-test-scaffold)
+already carried two registered groups through consecutive fits.
+[Birch and Pine inputs](cif-doctor.md#fit-a-verified-cut) keep the original
+crystal images for the native constructor, even if the display moves a cut.
+Before fitting any new coordinate representation, verify equivalent
+scattering, strand chemistry and pair assignments. Extend the controls to
+other screw operations, translations and displaced junctions. A true nick stays
 open. An ambiguous partner requires review. Check both nonbridging oxygens,
 nearby clashes, handedness and the original free set after motion.
 Willow's [coordinated roadmap](https://github.com/vecchioni-lab/NASolve/blob/willow/docs/topostitch.md#coordinated-phosphate-recut-follow-up)

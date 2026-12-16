@@ -1973,9 +1973,9 @@
       "acceptance": [
         "Keep true termini/nicks distinct from ASU seams; preserve continuation phosphates and forbid automatic terminal OP3 chemistry caused only by serialization.",
         "Qualify native bonds, angles, planes and nonbonded behavior at the seam. Separate any required coordinate repair into a new S-track child; successful recutting itself cannot deform the crystal.",
-        "Retain declared periodic P/OP1/OP2 chemistry independently of partner resolution; emit no symmetry bond alone while complete phosphate-angle enforcement is unqualified."
+        "Retain declared periodic P/OP1/OP2 chemistry independently of partner resolution. Fit verified continuations with the complete registered bond, angle, torsion and exclusion checks. A display break alone cannot authorize a symmetry bond."
       ],
-      "next_action": "Reuse the recorded local native interpretation and joint-link controls; qualify any new source/topology explicitly. End lengths alone are insufficient: include P enclosure/order, adjoining sugars, stacking, full periodic neighbours and the original movement allowance. W414/W417 scoped browser qualification supersedes the old blanket browser gap, not chemical acceptance.",
+      "next_action": "Use autorefine --junctions for verified Birch and Pine declarations in the original frame. Qualify new sources and topologies explicitly. Check P enclosure and oxygen order, adjoining sugars, stacking, all periodic neighbours and the movement allowance. Keep W414/W417 display checks separate from chemistry.",
       "evidence": [
         "E_PINE_TEST_BANK",
         "E_NATIVE_REPRESENTATION_SEAMS",

@@ -423,6 +423,24 @@ remain authoritative; no CLI/default activation or new executor. See the
 [discovery contract](cif-doctor.md#source-aware-bond-target-discovery-c332) and
 [request binding](cif-doctor.md#automatic-bond-discovery-in-fresh-preparation-c333).
 
+## Selecting registered phosphate links
+
+`autorefine --junctions FILE` is a short form of the existing
+[registered phosphate request](cif-doctor.md#fit-a-verified-cut).
+`refinement_junctions` checks one complete group on the named source.
+A loose Birch review is a chemical declaration. Only the receiving
+handoff also replays its original working and test indices. Pine replays
+the recut and compares fresh observations against the original partner
+and operator for every declared link. No model is transformed here.
+
+`refinement_phosphate.prepare_intent` retains the original topology bytes,
+native reference chemistry and checkpoint ancestry. A descendant keeps
+the frozen registration even when its own Pine display has a newer
+graph. The ordinary V13 or V14 worker checks the active bond, four angles,
+three torsions and exclusions per link. There is no new worker, saved
+request field or rule for guessing partners. Retain the review directory
+separately to reproduce the drawing or alternate display.
+
 ## Qualified worker transport across Willow integration
 
 Cedar's counted v5–v8 and registered-phosphate v10–v12 workers retain the

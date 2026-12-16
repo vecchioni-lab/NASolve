@@ -8,6 +8,13 @@ repository history.
 
 ## [Unreleased]
 
+- [Fit registered crystal junctions](docs/cif-doctor.md#fit-a-verified-cut)
+  with `nasolve autorefine --from PARENT --junctions FILE --native-receipt RECEIPT`.
+  A complete Birch junction review, a receiving slice handoff or an intact
+  Pine preview can supply the declared group. NASolve checks the original
+  crystal images and uses the existing Phenix bond, angle and torsion forces.
+  Ordinary runs, stored checkpoints and explicit registration options are unchanged.
+
 - [`nasolve-topostitch-chi --edge`](docs/sticky-end-chi.md#which-drawn-pairs-are-worth-trying)
   now prints repair advice for intended partners through 5.5 Å and for
   longer distances beside a sound pair in the same crystal image.

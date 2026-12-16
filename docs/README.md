@@ -84,6 +84,10 @@ phosphate through alternative ordered strand assignments in one local viewer.
 Its packet includes the signed map samples, fixed-track previews, junctions
 and any written seeds.
 
+For a **continuous strand split between crystal copies**, [fit the registered
+phosphate](cif-doctor.md#fit-a-verified-cut) with `nasolve autorefine --junctions`.
+Use `nasolve guide junctions` to find the capture, fitting and readback steps.
+
 The [phosphate nick catcher](nick-catcher.md) screens a supplied signed
 difference map across all modeled nucleotide phosphorus sites. The
 [fixed-track register preview](fixed-track-register.md) traces a proposed
