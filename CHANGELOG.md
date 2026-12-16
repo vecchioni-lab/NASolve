@@ -8,6 +8,26 @@ repository history.
 
 ## [Unreleased]
 
+- [Pause full auto for a drawing review](docs/register-doctor.md#review-a-paused-campaign).
+  `nasolve guide --route full-auto` leads through planning, placement and
+  status. With a matching seven-chain order, Register Doctor can review
+  the recorded placement, compare cuts and try one explicit centre join
+  outside the campaign. The campaign stays paused for inspection.
+- [Check an unchanged DNA rank locally](docs/centre-recut-diffraction.md#review-the-local-files)
+  with `--local-review`. The optional `nasolve.register-local-review/1`
+  report covers the final bond table, ends, coordinate formats, measured
+  intensities and original flags. New native records bind the reflection
+  CIF when present. Older unbound exports need independent provenance.
+- Separate captured `Phaser/launcher.log` from the native `PHASER.log`.
+  Preserve verified older receipts with both spellings for one file.
+  Report selected model scores, placement failures, frame mismatches,
+  unresolved tips and provisional inspection needs at the relevant stage.
+  Clarify campaign frame paths and Birch design versus template lookup.
+- Preserve personal donor opt-outs across configuration saves and outer
+  workflow pauses when reopening placements. Flag possible same-crystal
+  donors across screw-axis changes. Keep Phenix recovery workers on their
+  native compiled libraries when launched from an installed environment.
+
 - [Inspect a written prepared-source refinement](docs/prepared-source-review.md#inspect-the-written-pairs)
   with `--pair-geometry`. The table gives both sites, the second site's image
   and deviations from pair targets. Add `json` for plane measurements and

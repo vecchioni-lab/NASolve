@@ -153,6 +153,30 @@ def read_job(root: Path, path: Path, plan: dict[str, Any]) -> dict[str, Any]:
     return job
 
 
+def _legacy_phaser_log(root: Path, result: dict[str, Any], reference: dict[str, Any]) -> bool:
+    """Recognize the one-file log pair recorded on earlier case-folding volumes."""
+    run = result.get("run")
+    if result["stage"] != "phaser" or not run:
+        return False
+    name = reference["relative_path"]
+    logs = {f"{run}/Phaser/PHASER.log", f"{run}/Phaser/phaser.log"}
+    if name not in logs or path_in(root, name).exists():
+        return False
+    # Only a missing spelling can be satisfied this way. A present file with
+    # different bytes, or a symbolic link, must fail ordinary validation.
+    peer = (logs - {name}).pop()
+    twin = {**reference, "relative_path": peer}
+    pairs = [item for item in result["artifacts"] if isinstance(item, dict)
+             and isinstance(item.get("relative_path"), str)
+             and item["relative_path"].lower() == name.lower()]
+    has_launcher = any(isinstance(item, dict) and item.get("relative_path") == f"{run}/Phaser/launcher.log"
+                       for item in result["artifacts"])
+    if has_launcher or len(pairs) != 2 or twin not in pairs:
+        return False
+    verify_artifact(root, twin)
+    return True
+
+
 def read_receipt(root: Path, directory: Path, job: dict[str, Any]) -> dict[str, Any]:
     result = read_record(directory / "result.json")
     if (type(result.get("schema_version")) is not int or result["schema_version"] != 1
@@ -180,7 +204,11 @@ def read_receipt(root: Path, directory: Path, job: dict[str, Any]) -> dict[str, 
             raise CampaignError("Malformed stage artifact inventory")
         if not reference["relative_path"].startswith(allowed):
             raise CampaignError("Stage artifact is outside its dataset run or job")
-        verify_artifact(root, reference)
+        try:
+            verify_artifact(root, reference)
+        except CampaignError:
+            if not _legacy_phaser_log(root, result, reference):
+                raise
     snapshot = result.get("run_report_snapshot")
     if snapshot is not None:
         if snapshot not in result["artifacts"]:

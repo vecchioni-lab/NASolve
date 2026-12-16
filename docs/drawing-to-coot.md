@@ -413,6 +413,17 @@ bond table from the same refinement.
 | 789 | 117/119 | `REVIEW_UNREGISTERED_GRAPH`. Resolve the author paths and internal breaks before interpreting seven chain IDs. |
 | 889 | 119/119 | `REVIEW_NATIVE_PROVENANCE`. Reconcile 56 reported lengths with the written coordinates before using this table. |
 
+**Stop before external validation.** For the unchanged four-cycle result
+[check the local CIFs and end contacts](centre-recut-diffraction.md#review-the-local-files).
+On 899-9N, moving the centre opening from drawing G19 to G2 restored the
+G18→19 bridge at 1.607 Å and opened G1→2. All 14 intended end distances
+stayed between 27.49 and 36.72 Å. A different cut could not fix this
+placement. The collection name alone cannot identify the mounted order.
+
+Starting from a [full-auto pause](register-doctor.md#review-a-paused-campaign)
+instead uses the selected Phaser placement and its map. That path can
+compare the same cuts before PostMR. It keeps the two models separate.
+
 The final rank and its native bond table can be checked here without an
 ordinary registry entry. `nasolve cif-doctor assess --run … --refined-links`
 expects a checked ordinary run. Use it on that separate route.

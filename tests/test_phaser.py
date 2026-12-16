@@ -209,6 +209,7 @@ class PhaserExecutionTests(unittest.TestCase):
                 "PHASER.2.pdb": "REMARK TFZ==18.0 LLG=120\nEND\n", "PHASER.2.mtz": "second",
             }, "SOLU SET TFZ==18 LLG=120\nSOLU SET TFZ=99 LLG=999\n")
             self.assertEqual((result.status, result.tfz, result.llg), ("MR_REVIEW", 7.7, 44.0))
+            self.assertIn("Selected TFZ", json.loads(result.report_path.read_bytes())["message"])
             self.assertEqual(result.solution_mtz.read_text(), "first")
             record = json.loads(result.report_path.read_text())["execution"]["phaser"]
             evidence = record["score_evidence"]

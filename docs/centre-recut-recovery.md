@@ -14,6 +14,13 @@ Generate both inputs directly from the constructor with `nasolve-register-refine
 
 The input PHIL selects atoms in the written seed’s linear residue numbering. The force policy carries the original drawing-site `atom_identities` and `compiled_requests` produced by the NASolve explicit nucleic-acid force compiler. Each request gives full named atom membership with its target and weight. Add `--omit-pair CHAIN:POS CHAIN:POS` for each drawing-site pair whose terms were intentionally omitted from the PHIL. The program lists how many terms each declaration removes and checks every retained term inside Phenix. Presently the receiver supports harmonic distances, angles and two-plane parallelities. The packet carries its own model, design, oligo order, site register and fingerprints. Keep that folder intact. [Constructor input formats](fixed-track-ledger.md#construct-from-standard-inputs)
 
+For a [paused campaign](register-doctor.md#review-a-paused-campaign),
+`--try-join` prepares these declarations for one explicit alternative.
+Both centre and terminal path workers load NASolve from the calling
+installation and use Phenix’s own compiled scientific libraries. Mixes of
+incompatible Python extensions can stop a run before minimization.
+Treat `UNTESTED` separately from a failed chemical trial.
+
 ## What moves and what gets measured
 
 The changed edge defines the two bridged residues and their immediate linear neighbours, clipped at a chain end. Eligible atoms there are the phosphate group and sugar/backbone heavy atoms other than C1′. Every base, every C1′ and every atom outside that neighbourhood stays fixed. The local minimizer uses the full Phenix covalent and crystal nonbonded objective with the declared base forces. A 2.45 Å interresidue contact penalty, signed phosphate and sugar volume penalties, and a positional spring protect the local chemistry. Three directional finite differences check the objective gradient at the seed. One bounded L-BFGS-B stage uses 400 iterations. A second stage can use 650 if the first written model misses a physical check.

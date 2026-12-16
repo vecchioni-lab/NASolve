@@ -88,7 +88,7 @@ class CampaignExecutorCLITests(unittest.TestCase):
         inspection = next(line.strip().removeprefix("Inspect: ")
                           for line in output.splitlines() if line.strip().startswith("Inspect: "))
         self.assertEqual(shlex.split(inspection), [
-            "./nasolve", "show", str(Path("examples with spaces").resolve() / "DOHU/AutoMR/run_005"),
+            "nasolve", "show", str(Path("examples with spaces").resolve() / "DOHU/AutoMR/run_005"),
             "--checkpoint", "refine-001",
         ])
 

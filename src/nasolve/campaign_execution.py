@@ -149,6 +149,7 @@ def _inspect_attempt(root: Path, plan: dict[str, Any], item: dict[str, Any]) -> 
             if last is not None:
                 _report_unchanged(root, last)
             item.update(status="PAUSED" if last else "DISCOVERED", next_stage=stage,
+                        inspection_required=last is not None and item["provisional"],
                         diagnostic=f"Ready to continue at {stage}" if last else "Ready for scientific preflight")
             return dependencies
         job = read_job(root, directory / "job.json", plan)

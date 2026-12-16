@@ -232,3 +232,23 @@ def test_reviewed_naprep_layout_authors_the_same_fixed_track_inputs(tmp_path):
     assert len(q["candidates"]) == 6
     assert all(c["status"] == "SEED_FOR_GEOMETRY_REVIEW" for c in q["candidates"])
     assert all(c["target_5prime_P_count"] == 0 for c in q["candidates"])
+
+
+def test_sticky_end_readout_distinguishes_no_neighbour_from_no_measurement():
+    from nasolve.register_triage import sticky_note
+
+    empty = dict(status="measured", complete_end_coverage=True, interfaces=[])
+    incomplete = dict(empty, complete_end_coverage=False)
+    seen = dict(empty, interfaces=[{"ends": ["A", "F"]}])
+
+    def note(*observations):
+        rows = [{"sticky_end_inspection": value} for value in observations]
+        return sticky_note({"assignments": rows}, 20)
+
+    assert not note()
+    assert "unassessed" in note(incomplete)
+    assert "0 interfaces" in note(empty, empty)
+    assert "20 Å" in note(empty)
+    assert "0 interfaces" not in note(empty, seen)
+    assert "unassessed" in note(empty, incomplete)
+    assert "0 interfaces" not in note(incomplete)

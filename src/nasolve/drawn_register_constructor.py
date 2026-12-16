@@ -198,6 +198,10 @@ def add_design_arguments(p):
     p.add_argument("model", type=Path, help="Assembled seven-strand canonical DNA PDB or mmCIF")
     p.add_argument("design", type=Path, help="NAPrep drawing pair register or NASolve duplex layout JSON")
     p.add_argument("target", type=Path, help="Physical ordered strands as chain-labelled FASTA or CHAIN=SEQUENCE")
+    add_register_options(p)
+
+
+def add_register_options(p):
     p.add_argument("--axes", nargs=3, metavar=("FIRST", "SECOND", "THIRD"), help="Cyclic rod order for a drawing")
     p.add_argument("--centre", help="Centre strand in a layout numbered from the reference physical order")
     p.add_argument("--layout-order", type=Path, help="Original sequence file fingerprinted by the NASolve layout")

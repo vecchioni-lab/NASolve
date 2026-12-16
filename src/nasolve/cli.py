@@ -936,7 +936,18 @@ def _campaign(args: argparse.Namespace) -> int:
                         f"({location})"
                     )
             if item.get("provisional"):
-                print("    PROVISIONAL FULL-AUTO RESULT: inspect maps, model and decisions before accepting.")
+                if item["status"] == "NO_SOLUTION":
+                    print("    PROVISIONAL FULL-AUTO RESULT · No placement to take forward. "
+                          "Check the Phaser log, search model and crystal setting.")
+                elif item.get("checkpoint"):
+                    print("    PROVISIONAL FULL-AUTO RESULT · Inspect maps, model and decisions before accepting.")
+                elif item.get("next_stage") == "postmr":
+                    print("    PROVISIONAL FULL-AUTO RESULT · Check the selected placement, setting and contacts.")
+                    if item.get("status") == "PAUSED":
+                        print("    For nonstandard MR_SUCCESS with seven DNA strands in a separate "
+                              "sequence file · nasolve guide --route full-auto")
+                else:
+                    print("    PROVISIONAL FULL-AUTO RESULT · Check the stage and diagnostic before continuing.")
             for note in item.get("preparation_notes", []):
                 print("    Preparation note: " + note)
             for warning in item.get("scientific_warnings", []):
@@ -954,7 +965,7 @@ def _campaign(args: argparse.Namespace) -> int:
                 print(f"    Checkpoint: {item['checkpoint']}")
                 if item.get("run"):
                     command = [
-                        "./nasolve", "show", str(args.root.expanduser().resolve() / item["run"]),
+                        "nasolve", "show", str(args.root.expanduser().resolve() / item["run"]),
                         "--checkpoint", item["checkpoint"],
                     ]
                     print(f"    Inspect: {shlex.join(command)}")
@@ -967,7 +978,7 @@ def _campaign(args: argparse.Namespace) -> int:
         for issue in result.get("integrity_issues", []):
             print(f"  {issue}")
         if activated_view is not None:
-            print("Active Coot view: ./nasolve show (selected run's current checkpoint)")
+            print("Active Coot view: nasolve show (selected run's current checkpoint)")
     flagged = counts["blocked"] or result.get("integrity") == "DRIFT"
     if execution is not None:
         flagged = flagged or any(
@@ -1025,9 +1036,10 @@ def _configure_coot(path: str | None) -> int:
 def _configure_private_donors(choice: str) -> int:
     try:
         config = load_config()
-        if choice != "status" and config.private_donors != (choice == "on"):
+        if choice == "off" or (choice == "on" and not config.private_donors):
             config.private_donors = choice == "on"
-            save_config(config)
+            save_config(config, enable_private_donors=config.private_donors)
+            config = load_config()
     except ConfigError as exc:
         print(str(exc), file=sys.stderr)
         return 1

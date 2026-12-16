@@ -277,7 +277,7 @@ def _find_solution(phaser_directory: Path, suffix: str) -> Path | None:
 
 
 def _selected_scores(raw_pdb: Path | None, output: str, directory: Path,
-                     run: Path) -> dict[str, object]:
+                     run: Path, log_path: Path) -> dict[str, object]:
     """Bind the gate score to one selected artifact, with a narrow legacy fallback."""
     evidence: dict[str, object] = {
         "schema_version": 1, "selection_rule": "selected-output-final-annotation",
@@ -308,8 +308,7 @@ def _selected_scores(raw_pdb: Path | None, output: str, directory: Path,
     evidence.update(status="PARSED" if tfz is not None else "INVALID",
                     tfz=tfz, llg=llg, score_kind=kind, raw_annotations=lines,
                     method="single-output-single-annotation-log-compatibility",
-                    source={**artifact_reference(directory / "phaser.log", run),
-                            "sha256": file_sha256(directory / "phaser.log")})
+                    source={**artifact_reference(log_path, run), "sha256": file_sha256(log_path)})
     return evidence
 
 
@@ -392,7 +391,9 @@ def execute_phaser(
         ) from exc
 
     parameter_path = phaser_directory / "phaser.eff"
-    log_path = phaser_directory / "phaser.log"
+    # Phaser can write PHASER.log itself. Keep stdout/stderr distinct even
+    # when the filesystem folds case, as the PreMR launcher already does.
+    log_path = phaser_directory / "launcher.log"
     parameter_path.write_text(build_phaser_eff(report, phaser_directory), encoding="utf-8")
     executable = phaser_executable.expanduser().resolve()
     command = [str(executable), str(parameter_path)]
@@ -411,14 +412,15 @@ def execute_phaser(
     except OSError as exc:
         output = f"NASolve could not launch Phaser: {exc}\n"
         return_code = 127
-    log_path.write_text(output, encoding="utf-8")
+    with log_path.open("x", encoding="utf-8") as capture:
+        capture.write(output)
 
     raw_pdb = _find_solution(phaser_directory, ".pdb")
     # Phaser ranks numbered output models. Require that exact model's MTZ;
     # independently sorting extensions could silently pair .1.pdb with .2.mtz.
     paired_mtz = raw_pdb.with_suffix(".mtz") if raw_pdb else None
     raw_mtz = paired_mtz if paired_mtz is not None and paired_mtz.is_file() else None
-    score_evidence = _selected_scores(raw_pdb, output, phaser_directory, run_directory)
+    score_evidence = _selected_scores(raw_pdb, output, phaser_directory, run_directory, log_path)
     tfz, llg = score_evidence["tfz"], score_evidence["llg"]
     solution_pdb: Path | None = None
     solution_mtz: Path | None = None
@@ -432,25 +434,26 @@ def execute_phaser(
     outputs_complete = solution_pdb is not None and solution_mtz is not None
     if return_code != 0:
         status = "MR_FAILED"
-        message = f"Phaser exited with status {return_code}; inspect phaser.log"
+        message = f"Phaser exited with status {return_code}; inspect {log_path.name}"
     elif not outputs_complete and (raw_pdb is not None or _TFZ_RE.search(output)):
         status = "MR_FAILED"
         message = "Phaser did not produce both PDB and MTZ outputs for the same selected solution"
     elif tfz is None:
         status = "MR_FAILED"
-        message = "Phaser did not report a TFZ associated unambiguously with the selected output; inspect score_evidence and phaser.log"
+        message = ("Phaser did not report a TFZ associated unambiguously with the selected output. "
+                   f"Inspect score_evidence and {log_path.name}.")
     elif tfz_status(tfz) == "MR_FAILED":
         status = "MR_FAILED"
-        message = f"Best TFZ {tfz:.2f} is below the 7.0 acceptance floor"
+        message = f"Selected TFZ {tfz:.2f} is below the 7.0 acceptance floor"
     elif not outputs_complete:
         status = "MR_FAILED"
         message = "Phaser reported a candidate solution but did not produce both PDB and MTZ outputs"
     elif tfz_status(tfz) == "MR_REVIEW":
         status = "MR_REVIEW"
-        message = f"Best TFZ {tfz:.2f} is a red flag and requires user review"
+        message = f"Selected TFZ {tfz:.2f} is a red flag and requires user review"
     else:
         status = "MR_SUCCESS"
-        message = f"Best TFZ {tfz:.2f} passes the 8.0 AutoMR threshold"
+        message = f"Selected TFZ {tfz:.2f} passes the 8.0 AutoMR threshold"
 
     previous_status = report.get("status")
     previous_message = report.get("message")
@@ -500,8 +503,8 @@ def execute_phaser(
             "Model RMSD: 1.0 A",
             f"Composition residues: {report['model_assessment']['polymer_residue_count']}",
             f"Search copies: {report['execution']['phaser']['search_copies']}",
-            f"Best TFZ: {tfz if tfz is not None else 'not reported'}",
-            f"Best LLG: {llg if llg is not None else 'not reported'}",
+            f"Selected TFZ: {tfz if tfz is not None else 'not reported'}",
+            f"Selected LLG: {llg if llg is not None else 'not reported'}",
             f"Result: {message}",
             f"Phaser log: {log_path}",
             "",

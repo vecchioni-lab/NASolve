@@ -248,3 +248,31 @@ def test_new_preset_is_typed_and_old_bytes_keep_the_same_semantics(tmp_path):
     source.write_text(RECIPE.replace("schema_version = 2", "schema_version = 1"))
     with pytest.raises(PresetError, match="schema_version"):
         load_preset(source)
+
+
+def test_paused_full_auto_retains_the_inspection_warning(full_case):
+    result = execute_campaign(full_case.root, through="phaser")
+    item = result["execution"]["datasets"][0]
+    assert item["status"] == "PAUSED" and item["provisional"]
+    assert item["inspection_required"] and not item["numerical_success"]
+    assert item["next_stage"] == "postmr"
+    assert full_case.jobs == ["preflight", "phaser"]
+
+
+def test_register_reads_only_a_paused_nonstandard_writer(full_case, capsys):
+    from nasolve.register_doctor import main
+    case = full_case
+    execute_campaign(case.root, through="phaser")
+    out = case.base / "review"
+    args = ["campaign", str(case.root), "dataset", "drawing.json", "--out", str(out)]
+    assert main(args) == 2
+    assert "nonstandard" in capsys.readouterr().err
+    assert not out.exists()
+    assert case.jobs == ["preflight", "phaser"]
+    run = case.root / "dataset/AutoMR/run_001"
+    with (run / "Phaser/mr_solution.pdb").open("ab") as handle:
+        handle.write(b"changed")
+    assert main(args) == 2
+    assert "pause" in capsys.readouterr().err.lower()
+    assert not out.exists()
+    assert case.jobs == ["preflight", "phaser"]

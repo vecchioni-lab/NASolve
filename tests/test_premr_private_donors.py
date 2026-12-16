@@ -193,3 +193,13 @@ def test_bad_case_local_review_holds_one_source(tmp_path, monkeypatch, capsys):
     advice = json.loads(capsys.readouterr().out)["private_donors"]
     assert advice["status"] == "NO_REVIEWED_DONOR"
     assert advice["admissions"][0]["status"] == "DONOR_HELD"
+
+
+def test_untraced_crystal_can_reappear_under_a_screw_setting():
+    from nasolve.premr_private_donors import same_frame
+
+    manual = dict(space_group="P 65", cell=[135.621, 135.621, 122.175, 90., 90., 120.])
+    assert same_frame(manual, dict(manual, space_group="P 6"))
+    assert same_frame(manual, dict(manual, space_group="P 61"))
+    assert not same_frame(manual, dict(manual, space_group="P 3"))
+    assert not same_frame(manual, dict(manual, cell=[135., 135., 122., 90., 90., 120.]))

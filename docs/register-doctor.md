@@ -39,6 +39,45 @@ returned `REVIEW_BACKBONE_PATHS` with `REVIEW_INTERRUPTED_PATHS`.
 These are completed inspections. Read the JSON action even on exit 0.
 None provided the registered packet needed by `followup`.
 
+## Review a paused campaign
+
+Use this route for **one nonstandard seven-strand DNA placement**. Plan with
+a separate order file and [pause after Phaser](campaign-full-auto.md#review-one-dataset).
+Check `PAUSED` and `next_stage = postmr` in campaign status. Open
+`report.json` under the printed run and check `stage = phaser` and
+`status = MR_SUCCESS`. A missing model, a
+different crystal setting or `MR_REVIEW` needs investigation first.
+
+In the 899 example the search model starts its centre strand at drawing
+site G19. A second oligo order starts at G2. Replace these choices and the
+three drawing axes with yours. Keep both orders in physical 5′ to 3′ order.
+For a single order omit `--compare-order` and `--strand-start`. Use
+`--accept-issue duplicate-label` only if you verified that drawing warning.
+
+```sh
+nasolve-register-doctor campaign ROOT CASE drawing.json --axes B D F \
+  --source-strand-start G=19 --compare-order 9N2-order2.fa --strand-start G=2 \
+  --out END_REVIEW
+```
+
+Open `END_REVIEW/doctor.json`. The reader checks the recorded order, model,
+reflections, crystal frame and Phaser outputs. It samples the saved
+`DELFWT/PHDELWT` map directly. Ordinary MR can expose test data. Check
+the sticky ends in the register review before following a local suggestion.
+**Six tips checked and zero candidate interfaces within 20 Å** means
+revisit placement. An internal phosphate dip alone cannot locate the cut.
+
+For an explicit geometry experiment, repeat the command in a **fresh**
+folder, replacing `--out END_REVIEW` with `--try-join PHENIX --out JOIN_REVIEW`.
+`PHENIX` is the installation directory. This runs ReadySet and
+[local recovery](centre-recut-recovery.md) only for a proposed single
+centre bridge matching the supplied order and seed, with no rod rotation,
+base change or new crossover. Read `recovered/recovery.json` and, for a
+tested return, `followup.json`. The diagnostic seeds use canonical DNA.
+Keep the original model for metals, alternate states and displacement
+parameters. This command leaves the campaign paused. A geometry pass
+neither selects the child nor fits diffraction data.
+
 ## Try a child and return to the parent
 
 Use [the fixed-site comparison](fixed-track-register.md#compare-all-three-assignments)

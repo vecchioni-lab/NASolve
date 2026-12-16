@@ -4,6 +4,15 @@ Updated **16 December 2026**. The [audited roadmap](topostitch-roadmap.md)
 is the decision queue. Linden coordinates the Willow/Pine work. Rowan
 checks the native receiver and Hazel checks written chemistry independently.
 
+**W580 · Willow premerge candidate.** Both guided and automatic
+899-9N placements leave the intended end contacts open. The four-cycle
+G19 case has 119/119 written links. One centre recut restored the missing
+bridge without bringing the tips together. Review [the pause](register-doctor.md#review-a-paused-campaign)
+and [local CIFs](centre-recut-diffraction.md#review-the-local-files).
+Linden owns the full gate, Rowan the installed status and privacy controls,
+Hazel the written geometry. Last full pass `6f7803b2`. No external validation.
+Private evidence under `NASolve:branch-artifacts/willow/2026-12-16-willow-merge-001/`.
+
 **W579 · [Read final pair geometry](prepared-source-review.md#inspect-the-written-pairs).**
 `nasolve-prepared-review inspect PREPARED --refinement 1 --pair-geometry`
 reports the saved pairs, images and restraint deviations. All six 899

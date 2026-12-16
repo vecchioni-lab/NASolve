@@ -66,10 +66,48 @@ def default_config_path(
     return base / "nasolve" / "config.json"
 
 
+# Earlier schema-1 writers discard unknown keys on unrelated workspace saves.
+# Keep an explicit stop beside this config as well as inside it. Only an
+# explicit opt-in can clear it. Status checks never create or migrate files.
+_PAUSE_BYTES = b"NASolve private donors off v1\n"
+
+
+def _pause_marker(config_path: Path) -> Path:
+    return config_path.with_name(config_path.name + ".private-donors-off")
+
+
+def _paused(config_path: Path) -> bool:
+    try:
+        _pause_marker(config_path).lstat()
+    except FileNotFoundError:
+        return False
+    except OSError as exc:
+        raise ConfigError(f"Cannot check private donor preference: {exc}") from exc
+    return True
+
+
+def _record_pause(config_path: Path) -> None:
+    marker = _pause_marker(config_path)
+    if not _paused(config_path):
+        # An interruption even before the write completes keeps lookup off.
+        with marker.open("xb") as handle:
+            handle.write(_PAUSE_BYTES)
+
+
+def _clear_pause(config_path: Path) -> None:
+    marker = _pause_marker(config_path)
+    if _paused(config_path):
+        if (marker.is_symlink() or not marker.is_file()
+                or marker.stat().st_size != len(_PAUSE_BYTES) or marker.read_bytes() != _PAUSE_BYTES):
+            raise ConfigError(f"Cannot remove an unrecognized privacy marker: {marker}")
+        marker.unlink()
+
+
 def load_config(path: Path | None = None) -> AppConfig:
     config_path = default_config_path() if path is None else Path(path)
+    paused = _paused(config_path)
     if not config_path.exists():
-        return AppConfig()
+        return AppConfig(private_donors=not paused)
     try:
         payload = json.loads(config_path.read_text(encoding="utf-8"))
         if not isinstance(payload, Mapping):
@@ -100,7 +138,7 @@ def load_config(path: Path | None = None) -> AppConfig:
             raise TypeError("phenix executables must be a string-to-string object")
         return AppConfig(
             schema_version=int(payload.get("schema_version", 1)),
-            private_donors=private_donors,
+            private_donors=private_donors and not paused,
             phenix=PhenixSettings(
                 root=phenix_payload.get("root"),
                 setup_script=phenix_payload.get("setup_script"),
@@ -122,15 +160,18 @@ def load_config(path: Path | None = None) -> AppConfig:
         raise ConfigError(f"Could not read NASolve configuration {config_path}: {exc}") from exc
 
 
-def save_config(config: AppConfig, path: Path | None = None) -> Path:
-    """Atomically save configuration so interruption cannot leave half a file."""
+def save_config(config: AppConfig, path: Path | None = None, *, enable_private_donors: bool = False) -> Path:
+    """Save atomically, retaining any newer personal pause on ordinary saves."""
     config_path = default_config_path() if path is None else Path(path)
     temporary: Path | None = None
     try:
         config_path.parent.mkdir(parents=True, exist_ok=True)
         payload = asdict(config)
-        if config.private_donors:
+        if enable_private_donors or (config.private_donors and load_config(config_path).private_donors):
             del payload["private_donors"]
+        else:
+            _record_pause(config_path)
+            payload["private_donors"] = False
         data = json.dumps(payload, indent=2, sort_keys=True) + "\n"
         with tempfile.NamedTemporaryFile(
             mode="w", encoding="utf-8", dir=config_path.parent,
@@ -139,6 +180,9 @@ def save_config(config: AppConfig, path: Path | None = None) -> Path:
             handle.write(data)
             temporary = Path(handle.name)
         os.replace(temporary, config_path)
+        if enable_private_donors:
+            # Clear last. An incomplete enable must leave the pause in force.
+            _clear_pause(config_path)
     except (OSError, TypeError) as exc:
         if temporary is not None:
             try:

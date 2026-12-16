@@ -257,12 +257,16 @@ Status checks read the frozen plan and execution record without launching tools.
 
 | Exit code | Meaning |
 | --- | --- |
-| `0` | Requested boundary/pause/retry/status succeeded without blocked or inspection outcomes, or numerical refinement passed |
+| `0` | Requested stop, retry or status succeeded without a blocking outcome or warning, or numerical refinement passed |
 | `2` | Invalid request/state, unavailable campaign, unusable frozen preset resources or conflicting execution |
-| `3` | Returned report includes blocked/no-solution/inspection outcomes or input drift |
+| `3` | Report includes a block, missing solution, scientific warning, inspection stop or input drift |
 
-Exit code `0` does not approve the structure. Read the per-dataset state,
-checkpoint, integrity and diagnostic fields when automating the command.
+A successful requested stop after Phaser can exit `0` with `PAUSED`,
+`inspection_required=true` and `numerical_success=false`. The placement
+still needs review. A scientific warning can give exit `3` even if a trial
+advanced. Check `execution.datasets[]` for status, next stage, warnings,
+checkpoint and diagnostic. Check input integrity under `datasets[]`
+before continuing.
 
 ## Preserved native validation
 

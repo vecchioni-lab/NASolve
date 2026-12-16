@@ -220,7 +220,31 @@ def _cyclic_review(root, path, folder, record, primary, setup, model):
                           "--model-number", str(source["model_number"]), "--html"]}
 
 
-def review_ranks(root, progress, requested):
+def rank_note(rank, setup, record):
+    """Summarize only checked evidence, without choosing a mate or a register."""
+    notes = []
+    frame = rank.get("map_frame") or {}
+    if frame.get("same_input_setting") is False:
+        notes.append(f"Written {frame.get('space_group')} · indexed {setup['observations']['space_group']}")
+    notes.extend(rank.get("problems") or [])
+    crossings = record.get("crossovers", {})
+    if crossings.get("crossover_count"):
+        notes.append(f"{crossings['retained_physical_crossovers']}/{crossings['crossover_count']} "
+                     "crossover identities retained")
+    sticky = record.get("sticky_ends", {})
+    if sticky.get("action") in {"REVIEW_CRYSTAL_CONTACTS", "INSPECT_END_ASSIGNMENT_AND_DENSITY"}:
+        candidates = sticky["candidates"]
+        if candidates:
+            passed = sum(row["passes_distance_screen"] for row in candidates)
+            notes.append(f"Sticky ends · {passed}/{len(candidates)} candidate images pass the distance screen")
+        else:
+            notes.append(f"Sticky ends · no candidate within {sticky['radius_A']:g} Å")
+        if sticky["ends_without_passing_candidate"]:
+            notes.append("Unresolved ends " + ", ".join(sticky["ends_without_passing_candidate"]))
+    return " · ".join(notes)
+
+
+def review_ranks(root, progress, requested, *, notes=None):
     """Reopen an immutable review or write a fresh one for each numbered placement."""
     root = Path(root)
     result = []
@@ -253,6 +277,8 @@ def review_ranks(root, progress, requested):
                               "initial_action": rank["action"], "case": case, "role": role, "run": number, "rank": rank["rank"]}
                     record = _review_one(folder, primary, setup, model, source)
                     companion = _cyclic_review(root, cyclic, folder, record, primary, setup, model)
+                    if notes is not None:
+                        notes[rel + "/review.json"] = rank_note(rank, setup, record)
                     result.append({"case": case, "role": role, "run": number, "rank": rank["rank"],
                                    "action": record["action"], "receipt": rel + "/review.json",
                                    "sha256": file_sha256(folder / "review.json"), "cyclic_review": companion})

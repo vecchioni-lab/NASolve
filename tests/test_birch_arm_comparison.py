@@ -244,3 +244,14 @@ def test_birch_report_saves_same_bytes_and_preserves_earlier_output(tmp_path, ca
     assert main([*args[:-1], "--out", str(bad)]) == 2
     assert main([*args[:-1], "--json", "--html", "--out", str(bad)]) == 2
     assert not bad.exists()
+
+
+def test_unlisted_motif_offers_comparison_without_nomination(tmp_path, capsys):
+    library(tmp_path)
+    index = json.loads((tmp_path / "index.json").read_bytes())
+    for row in index["templates"]:
+        row["arm_comparison"] = save(tmp_path, row["name"] + "-profile.json", {})
+    index.update(collection="Birch Design Library", edition=4)
+    save(tmp_path, "index.json", index)
+    assert main(["premr", "templates", str(tmp_path), "--like", "unlisted"]) == 2
+    assert "--compare-arms" in capsys.readouterr().err

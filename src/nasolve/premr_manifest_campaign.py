@@ -115,6 +115,11 @@ def run_manifest_campaign(source, args, execute_prepared):
                     or plan["order"] != workflow["order"]
                     or bool(plan.get("build_whole_on_fallback")) != workflow["build_whole_on_fallback"]):
                 raise ValueError("The placement plan no longer matches this drawing preparation and its declared choices.")
+            # An interrupted pause can commit the workflow preference before
+            # acquiring the placements lock. Carry a stop into the locked child
+            # on resume. A plain enabled parent must never unpause a child.
+            if not intake_privacy:
+                nested.private_donors = False
             nested.out = None
             return execute_prepared(placements, nested)
         if args.dataset is not None and args.dataset != workflow["order"]:

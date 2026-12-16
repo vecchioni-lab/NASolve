@@ -79,7 +79,7 @@ class CampaignShowActivationTests(unittest.TestCase):
                 ]), 0)
                 self.assertEqual(config.workspace.run, str(target.resolve()))
                 self.assertEqual(config.workspace.dataset, str(target.parent.parent.resolve()))
-                self.assertIn("Active Coot view: ./nasolve show", output.getvalue())
+                self.assertIn("Active Coot view: nasolve show", output.getvalue())
                 save.assert_called_once()
                 output.seek(0)
                 output.truncate(0)

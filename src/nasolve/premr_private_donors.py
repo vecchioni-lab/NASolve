@@ -33,7 +33,7 @@ def add_options(parser):
                         help="include this explicit measured source from a local checked Birch collection")
 
 
-def _preference(root, parent_digest, default, requested):
+def _preference(root, parent_digest, default, requested, *, persist=True):
     path = path_in(root,"private-donor-policy.json")
     if path.exists():
         prior = read_record(path)
@@ -46,7 +46,7 @@ def _preference(root, parent_digest, default, requested):
         enabled = requested
     if type(enabled) is not bool:
         raise ValueError("private_donors must be true or false.")
-    if not path.exists() or prior["enabled"] != enabled:
+    if persist and (not path.exists() or prior["enabled"] != enabled):
         write_record(path,{"schema":"nasolve.private-mr-policy/1", "plan_sha256":parent_digest,
                            "enabled":enabled},replace=path.exists())
     return enabled
@@ -55,6 +55,19 @@ def _preference(root, parent_digest, default, requested):
 def remember_policy(root, plan, requested):
     """Save only the campaign's choice and apply the current user's privacy preference."""
     default = json.loads(path_in(root,"request.json").read_bytes()).get("private_donors", True)
+    # A workflow pause can have been saved while the placements lock was
+    # busy. Check the bound wrapper even on a direct placements resume.
+    if root.name == "placements" and (root.parent / "workflow.json").exists():
+        from .premr_manifest_campaign import SCHEMA
+        outer = read_record(path_in(root.parent, "workflow.json"))
+        if (outer.get("schema") != SCHEMA or outer.get("execution") != root.name
+                or outer.get("request_sha256") != plan["request_sha256"]):
+            raise ValueError("The drawing workflow does not match these placements.")
+        if not _preference(root.parent, outer["record_sha256"], outer.get("private_donors", True),
+                           None, persist=False):
+            if requested:
+                raise ValueError("Private donors are paused. Re-enable them on the enclosing workflow.")
+            requested = False
     campaign_enabled = _preference(root, plan["record_sha256"], default, requested)
     return campaign_enabled and load_config().private_donors
 
@@ -341,7 +354,10 @@ def advice(root, args):
 def same_frame(first, second):
     import gemmi
     a, b = (gemmi.find_spacegroup_by_name(s["space_group"]) for s in (first,second))
-    return a.operations()==b.operations() and all(abs(x-y)<0.02 for x,y in zip(first["cell"],second["cell"],strict=True))
+    # Only used for a possible self-match without a source observation hash.
+    # A later screw-axis assignment can change the group but keep the same data.
+    return (a.point_group_hm() == b.point_group_hm()
+            and all(abs(x-y) < 0.02 for x, y in zip(first["cell"], second["cell"], strict=True)))
 
 
 def previous_trials(root, supplied, cases):

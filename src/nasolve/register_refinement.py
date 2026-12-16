@@ -17,6 +17,7 @@ from .register_diffraction_data import observations, read_factors, residuals, se
 from .register_diffraction_geometry import _force_signature, audit_role
 from .register_recovery import PASS, _check_phil, _member, _policy, _read, _save
 from .register_refinement_policy import build_policies
+from .register_local_review import REFLECTION_CIF, reflection_source
 
 ROLES = ("source", "recut")
 METHOD = Path(__file__).parent / "data/restraints/register-four-cycle.phil"
@@ -188,6 +189,13 @@ def _launch(root, role, phase, installation, packet, timeout):
                  "selected-data.phil", "command.json"]
     else:
         names = NATIVE_FILES
+        # Earlier native receipts name the model CIF only. Keep the original
+        # inventory exact and bind a separate reflection writer when present.
+        sidecar = cwd / REFLECTION_CIF
+        if sidecar.is_symlink():
+            raise ValueError("Redirected reflection CIF")
+        if sidecar.exists():
+            record["reflection_cif_sha256"] = file_sha256(sidecar)
     record["files"] = {name: file_sha256(cwd / name) for name in names}
     _save(cwd / "terminal.json", record)
     return record
@@ -226,8 +234,17 @@ def run_pair(packet_file, *, out, phenix, timeout=900):
     return inspect_pair(out, out / "readback")
 
 
-def inspect_pair(run_root, out, *, ends_from=None):
-    root, out = Path(run_root).resolve(), Path(out).resolve()
+def inspect_pair(run_root, out, *, ends_from=None, local_review=False, reflection_sha256=None):
+    root = Path(run_root).resolve()
+    if Path(out).is_symlink():
+        raise ValueError("Choose a new readback directory")
+    out = Path(out).resolve()
+    if local_review and ends_from is None:
+        raise ValueError("Use --ends-from with the unchanged rank construction for --local-review")
+    if reflection_sha256 is not None and not local_review:
+        raise ValueError("--reflection-sha256 is only for --local-review on a verified older run")
+    if local_review and out.is_relative_to(root):
+        raise ValueError("Keep the local review outside the immutable run")
     if out.exists() or out.is_symlink():
         raise ValueError("Choose a new readback directory")
     run = _read(root / "run.json")
@@ -247,6 +264,8 @@ def inspect_pair(run_root, out, *, ends_from=None):
                 raise ValueError(f"Unclosed native {role} {phase}")
             if phase == "native" and set(terminal["files"]) != set(NATIVE_FILES):
                 raise ValueError("Incomplete native writer inventory")
+            if phase == "native":
+                reflection_source(stage, terminal, reflection_sha256)
             for name, digest in terminal["files"].items():
                 _member(stage, name, digest)
             if (stage / "selected-data.phil").read_text() != selection_phil(packet["observations"]):
@@ -272,8 +291,16 @@ def inspect_pair(run_root, out, *, ends_from=None):
         if ends_from is not None:
             from .register_rank_interfaces import inspect_interfaces
             terminal_path = out / "terminal-interfaces.json"
-            _save(terminal_path, inspect_interfaces(ends_from, root / "rank" / packet["roles"]["rank"],
-                                                    root / result["roles"]["rank"]["writer"]["path"]))
+            interfaces = inspect_interfaces(ends_from, root / "rank" / packet["roles"]["rank"],
+                                             root / result["roles"]["rank"]["writer"]["path"])
+            _save(terminal_path, interfaces)
+            if local_review:
+                from .register_local_review import review
+                report = review(root / "rank/native", ends_from, interfaces, run["native"]["rank"],
+                                reflection_sha256, meta, original, selected["rank"], geom)
+                local = out / "local-review.json"
+                _save(local, report)
+                result["local_review"] = {"file": local.name, "sha256": file_sha256(local)}
             result["terminal_interfaces"] = {"file": terminal_path.name, "sha256": file_sha256(terminal_path)}
         _save(out / "rank.json", result)
         return result
@@ -317,6 +344,9 @@ def main(argv=None):
     read.add_argument("run", type=Path)
     read.add_argument("--ends-from", type=Path, metavar="CONSTRUCTION",
                       help="Measure the accepted rank's registered two-base 5′ contacts before and after refinement")
+    read.add_argument("--local-review", action="store_true",
+                      help="With --ends-from, check the written joins, nearest sticky images and native CIFs offline")
+    read.add_argument("--reflection-sha256", help="Previously archived reflection CIF digest for a legacy rank")
     read.add_argument("--out", required=True, type=Path)
     args = parser.parse_args(argv)
     try:
@@ -336,7 +366,15 @@ def main(argv=None):
         elif args.action == "run":
             run_pair(args.packet, out=args.out, phenix=args.phenix, timeout=args.timeout)
         else:
-            inspect_pair(args.run, args.out, ends_from=args.ends_from)
+            result = inspect_pair(args.run, args.out, ends_from=args.ends_from, local_review=args.local_review,
+                                  reflection_sha256=args.reflection_sha256)
+            if args.local_review:
+                from .register_local_review import show
+                ref = result["local_review"]
+                report = _read(_member(args.out.resolve(), ref["file"], ref["sha256"]))
+                show(report)
+                print(args.out.resolve())
+                return 2 if report["status"] == "HOLD" else 0
     except (ValueError, OSError, RuntimeError, KeyError, TypeError, ImportError,
             CampaignProcessError, subprocess.TimeoutExpired, KeyboardInterrupt) as exc:
         print(f"Register refinement: {exc}", file=sys.stderr)

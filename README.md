@@ -32,8 +32,11 @@ particular sugar, base or backbone keeps its geometry during refinement is
 reported separately for each supported case. [Chemistry capability table](docs/cif-doctor.md#current-capability-boundary).
 
 Run `nasolve guide` to start from the material you have. For a placed arm,
-try `nasolve guide --route repeat`. For a final model and geometry table or
-a checked refinement checkpoint, try `nasolve guide --route bonds`.
+try `nasolve guide --route repeat`. For a dataset and an independent model,
+use `nasolve guide --route full-auto` to stop after placement and
+[check the ends](docs/register-doctor.md#review-a-paused-campaign).
+For a final model, refinement checkpoint or [local CIF review](docs/centre-recut-diffraction.md#review-the-local-files),
+try `nasolve guide --route bonds`.
 Save the [offline command finder](docs/README.md#find-a-command-offline)
 with `nasolve guide --html commands.html`. These examples use the
 [current behavior JSON](docs/current-behavior.json). They run no jobs.
@@ -1258,7 +1261,8 @@ my_dataset/
         │   └── seq_base.txt           # optional standard-frame snapshot
         ├── Phaser/
             ├── phaser.eff
-            ├── phaser.log
+            ├── launcher.log           # captured process output
+            ├── PHASER.log             # when written by Phaser
             ├── PHASER.1.pdb
             ├── PHASER.1.mtz
             ├── mr_solution.pdb
@@ -1709,7 +1713,8 @@ Start troubleshooting with:
 ```
 
 For an individual run, inspect `automr.log`, `report.json`, and
-`Phaser/phaser.log`. When reporting a problem, include the command, NASolve and
+`Phaser/launcher.log`. For older runs follow the recorded log path.
+When reporting a problem, include the command, NASolve and
 Phenix versions, terminal error, and the relevant log excerpt. Please do not
 upload unpublished diffraction data or coordinates to a public issue unless
 you intend to make them public.

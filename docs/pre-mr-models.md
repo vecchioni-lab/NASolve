@@ -371,6 +371,11 @@ When `--existing-run ID whole PACKET NUMBER` is supplied for an on-demand
 model, the earlier search stays separate until its physical model, native
 search parameters and original working observations match the new writer.
 
+Use `--review-ranks` to see the end contacts for written whole ranks.
+A handoff command identifies an available path. Check the crystal setting,
+short contacts and unresolved ends before using it. A positive review
+requires more than having a coordinate for every tip.
+
 ### Consider a reviewed model from another crystal
 
 After the first drawing search pass, `nasolve campaign premr` checks the local private donor library by default. It lists failed or held crystals first. For each possible starting shape, the advisory gives the source crystal, model checksum, measured nucleotide count in its asymmetric unit, the receiving crystal's cell and original working/free partition, and the sequence or junction checks required before a new search. The recipient's observations always come from its own verified packet. Any later rethreading and Phaser search take a separate, explicit action.
@@ -382,7 +387,20 @@ To disable both contribution and discovery, start or resume the drawing campaign
 The personal switch `nasolve configure private-donors off` takes precedence
 over a campaign's choice. `nasolve configure private-donors status` displays
 it. Setting it to `on` allows lookup and contribution again in campaigns
-whose own switch is enabled.
+whose own switch is enabled. A pause also writes a
+`.private-donors-off` marker beside the active configuration. Keep them
+together when moving settings. Only an explicit `nasolve configure
+private-donors on` clears it. Older installations may ignore this marker.
+Check the active installation before using a private library. An enclosing
+workflow pause also applies when resuming `placements/` directly. Re-enable
+from the outer workflow.
+
+When a manual donor lacks an observation digest, a matching point group
+and cell (each parameter differs by less than 0.02 Å or degrees) suggest
+a possible self-match even after a screw-axis reassignment. This can also
+exclude an independent isomorph. Reconcile the source before transfer.
+A Birch motif key describes a design. It need not name a curated search
+template.
 
 **Check a shared library without running another search.** Start from a
 completed drawing campaign called `recipient` and a private donor folder

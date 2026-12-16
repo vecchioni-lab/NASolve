@@ -6,6 +6,61 @@ See [live evidence and reporting follow-up](full-auto-patch-handoff.md) for
 exact checkpoints, test results and remaining inspection/merge checks.
 Guarded behavior stays the default; numerical success is not user approval.
 
+## Review one dataset
+
+`nasolve guide --route full-auto` starts with an existing search model. Choose
+a schema-2 recipe for your experiment. The example below is for standard W.
+Use a fresh campaign root with a `CASE` dataset directory. The frame directory
+comes from the approved checkout. Planning ignores personal frame overrides.
+
+```bash
+nasolve campaign plan ROOT --preset docs/recipes/full-auto-5w6w.toml --dataset CASE --frames-dir MR_frames
+nasolve campaign run ROOT --dataset CASE --through phaser --no-activate
+nasolve campaign status ROOT
+```
+
+For a nonstandard construct supply the complete ordered sequence and an
+independent model in the dataset, use its own recipe and omit `--frames-dir`.
+The original MTZ can expose test reflections during ordinary MR. Check the
+written candidate, its crystal setting and the actual interfaces. An MR score
+cannot assign a cut. For a matching seven-strand placement,
+[review the ends and compare a centre cut](register-doctor.md#review-a-paused-campaign).
+If the original placement merits continuation, resume just that case with
+`nasolve campaign run ROOT --dataset CASE --no-activate`.
+
+**Nonstandard canonical DNA example.** For seven hydroxyl-start strands,
+put the matching MTZ, independent unplaced model, ordered seven-chain
+FASTA and this `nasolve.txt` in `ROOT/CASE`. Use the strand names and
+physical order of the model. This example assumes no terminal phosphate.
+
+```toml
+[automr]
+mode = nonstandard
+model = unplaced.pdb
+sequence_file = target.fa
+```
+
+Save the following recipe as `FULL_AUTO.toml` outside `ROOT`. It is
+separate from the installed planning preset. Use
+`nasolve campaign plan ROOT --preset FULL_AUTO.toml --dataset CASE`,
+then the same run and status commands above.
+
+```toml
+schema_version = 2
+id = "canonical-dna"
+version = "1.0.0"
+description = "Canonical DNA with verified hydroxyl starts"
+[chemistry]
+terminal_phosphate_sites = []
+[workflow]
+mode = "full-auto"
+run_doctor = true
+select_recommendation = false
+[autosol]
+policy = "when-anomalous"
+on_unaccepted = "inspect"
+```
+
 ## Starting with only a drawing and processed observations
 
 The ordinary campaign checks for an initial search model. In a paired
@@ -186,11 +241,14 @@ was not exercised by that native cohort; its members either accepted or skipped
 AutoSol. The [development handoff](development-handoff.md) owns remaining gates.
 Do not repeat GZ11 merely to prove a separate new policy. Source-native P2
 1W5->DZ / 1WA->DP conversion validation remains separate work.
-## Proposed TopoStitch extension — not implemented
+
+## What remains manual
+
+The [paused placement check](register-doctor.md#review-a-paused-campaign)
+lets you compare assignments and explicitly try one eligible centre join.
+It never resumes the job or changes the model used for PostMR.
 
 [TopoStitch](topostitch.md) specifies a future explicit opt-in for finding and
 repairing sticky ends, with tentative campaign-local connection schemes and
 matched contact/geometry/Rwork/Rfree comparisons. Existing `full-auto` and
-`run_doctor` settings do not enable it. Core trial execution, provisional
-selection and human approval remain separate; new runtime policy/version gates
-are required before any such operation is available.
+`run_doctor` settings do not enable it. Automatic sticky-end repair and selection remain future work.

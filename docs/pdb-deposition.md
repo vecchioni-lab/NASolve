@@ -2,6 +2,15 @@
 
 For each entry, take **the coordinate mmCIF and the structure-factor CIF from the same reviewed refinement**. Keep the original observations, their Free-R assignments and the refinement settings available. wwPDB has required PDBx/mmCIF coordinates for new macromolecular crystallography depositions since July 2019. The workflow below was checked with Phenix 2.2.1-6174. [wwPDB format announcement](https://www.wwpdb.org/news/news?year=2019) · [Phenix deposition guide](https://www.phenix-online.org/documentation/overviews/xray-structure-deposition.html)
 
+## Stop at the local review
+
+For a [four-cycle unchanged DNA rank](centre-recut-diffraction.md#review-the-local-files),
+use `nasolve-register-refine inspect` with `--ends-from` and `--local-review`.
+Check its native `intensity_meas` and `intensity_sigma` with the measured
+intensities and original integer flags. The amplitude-based examples below
+use different columns. Resolve unexplained links, entity assignments and
+crystal contacts before proceeding. The check has no submission step.
+
 ## Write both files
 
 AutoRefine already requests both CIF outputs. For a standalone `phenix.refine` job, enable model mmCIF and reflection CIF in **Output**. These two settings produce the files listed below.

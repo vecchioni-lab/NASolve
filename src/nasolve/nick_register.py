@@ -329,6 +329,8 @@ def main(argv=None):
                       f"drawing {before} → {after} {site['target_state']}{note}")
             if len(flags) > len(displayed):
                 print(f"  {len(flags) - len(displayed)} additional internal P flags in the viewer and packet index")
+        from .register_triage import show_sticky
+        show_sticky(args.out, report)
         print(f"Open {args.out/report['viewer']}   Complete records in {args.out/'packet.json'}")
         print(f"Compare local density at {args.out/'density.html'}")
     return 0

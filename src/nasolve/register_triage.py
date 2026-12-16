@@ -50,6 +50,30 @@ def _verified_file(root, ref):
     return path
 
 
+def sticky_note(decision, radius):
+    """Coverage concerns the tips. An empty search cannot support assembly."""
+    rows = [row.get("sticky_end_inspection") or {} for row in decision["assignments"]]
+    if not rows:
+        return ""
+    checked = [r for r in rows if r.get("status") == "measured" and r.get("complete_end_coverage")]
+    with_images = sum(bool(r["interfaces"]) for r in checked)
+    if not checked:
+        return "Sticky ends · full coverage unassessed"
+    scope = f"within {radius:g} Å"
+    note = (f"{with_images}/{len(checked)} measured assignments have candidate images {scope}. "
+            "Check both tips in one image." if with_images else
+            f"0 interfaces {scope} across {len(checked)} measured assignments. Revisit placement.")
+    if len(checked) != len(rows):
+        note += f" Full coverage unassessed for {len(rows) - len(checked)}."
+    return "Sticky ends · " + note
+
+
+def show_sticky(root, packet):
+    note = sticky_note(_json(path_in(root, packet["repair_decision"])), packet["settings"]["sticky_radius"])
+    if note:
+        print(note)
+
+
 def _sticky_readback(junctions, source_digest, seed_digest):
     if (junctions["source_model"]["sha256"] != source_digest
             or junctions["seed"]["written_model"]["sha256"] != seed_digest):

@@ -150,3 +150,33 @@ def test_hidden_covalent_nick_link_and_policy_drift_cannot_pass(monkeypatch):
                                         distance_ideal=2.8, slack=0, top_out=False))
     with pytest.raises(ValueError, match="force membership differs"):
         check_graph(geo, None, keys, job)
+
+
+def test_campaign_join_is_one_explicit_local_cut_of_the_bound_seed():
+    from nasolve.register_campaign import require_local_cut
+
+    row = dict(action="COMPARE_ORDERED_CENTRE_CUT", added_joins=1, removed_joins=1, rod_shift=0,
+               changed_bases=0, new_crossovers=0, target_centre_start=2, seed_sha256s=["a"])
+    decision = {"parent": {"sha256": "b"}, "next": {"action": row["action"], "trial_index": 0},
+                "trials": [row]}
+    prepared = dict(seed_model_sha256="a", source_model_sha256="b")
+    assert require_local_cut(decision, prepared, 2) == row
+    for edit in [dict(added_joins=2), dict(removed_joins=0), dict(changed_bases=1), dict(rod_shift=1),
+                 dict(new_crossovers=1), dict(seed_sha256s=["c"]), dict(target_centre_start=3)]:
+        with pytest.raises(ValueError):
+            require_local_cut(dict(decision, trials=[dict(row, **edit)]), prepared, 2)
+    for edit in [dict(action="ALTERNATIVE_ARM_ASSIGNMENT"), dict(action="KEEP_PARENT", trial_index=None)]:
+        with pytest.raises(ValueError):
+            require_local_cut(dict(decision, next=edit), prepared, 2)
+    with pytest.raises(ValueError):
+        require_local_cut(decision, dict(prepared, source_model_sha256="other"), 2)
+
+
+def test_campaign_does_not_guess_the_cut_or_modify_the_campaign(tmp_path, capsys):
+    from nasolve.register_doctor import main
+    args = ["campaign", str(tmp_path), "first", "drawing.json", "--out", str(tmp_path / "output")]
+    assert main(args + ["--try-join", "phenix"]) == 2
+    assert "--compare-order" in capsys.readouterr().err
+    assert main(args) == 2
+    assert "outside" in capsys.readouterr().err
+    assert not list(tmp_path.iterdir())

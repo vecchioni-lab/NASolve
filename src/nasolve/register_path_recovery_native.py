@@ -3,9 +3,17 @@ from pathlib import Path
 import sys
 
 if __package__ in (None, ""):
+    from importlib.util import module_from_spec, spec_from_file_location
+
+    # Load only the sibling NASolve package. Its site-packages directory can
+    # contain Gemmi, NumPy and SciPy built for a different Python. Also keep
+    # nasolve/phaser.py out of the dispatcher's top-level module search.
     package_dir = Path(__file__).resolve().parent
-    sys.path[:] = [p for p in sys.path if Path(p).resolve() != package_dir]
-    sys.path.insert(0, str(package_dir.parent))
+    sys.path[:] = [entry for entry in sys.path if Path(entry).resolve() != package_dir]
+    spec = spec_from_file_location("nasolve", package_dir / "__init__.py")
+    package = module_from_spec(spec)
+    sys.modules["nasolve"] = package
+    spec.loader.exec_module(package)
 
 import numpy as np
 from scipy.spatial import cKDTree

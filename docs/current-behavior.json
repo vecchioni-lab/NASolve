@@ -92,8 +92,13 @@
         "whole_triangle_pre_mr"
       ]
     },
+    "full-auto": {
+      "title": "Full-auto from a prepared dataset",
+      "decision": "Use a new root with one folder per dataset and a reviewed schema-2 full-auto recipe. Inspect the input crystal setting and model before execution. Ordinary Phaser can use test reflections. For a drawing with no search model, start with nasolve guide --route campaign.",
+      "examples": ["campaign_plan", "campaign_screen", "campaign_register_review", "campaign_resume"]
+    },
     "campaign": {
-      "title": "A saved campaign",
+      "title": "A drawing campaign",
       "decision": "Reopen an existing campaign or prepare new Coot arms with zero searches. Check how much DNA is in the asymmetric unit (ASU) before choosing a search. INSPECT_COMPLETE_RANK means a full candidate exists. Resolve REVIEW_CRYSTAL_CONTACTS and inspect the physical register before handoff. Donor lookup is optional.",
       "examples": [
         "drawing_campaign_to_coot",
@@ -162,10 +167,11 @@
     },
     "bonds": {
       "title": "A final model or checkpoint",
-      "decision": "Choose one of two checks. A standalone DNA writer needs its own final GEO and order. Exit 0 can report REVIEW_NATIVE_GRAPH, REVIEW_NATIVE_PROVENANCE or REVIEW_UNREGISTERED_GRAPH. Only CONFIRMED_WRITTEN_BACKBONE confirms directed joins. For a checked registry checkpoint, inspect both link stages and the dictionary status. Missing or OBSERVED evidence remains open.",
+      "decision": "Choose the matching source. A standalone DNA writer needs its own final GEO and order. Exit 0 can report REVIEW_NATIVE_GRAPH, REVIEW_NATIVE_PROVENANCE or REVIEW_UNREGISTERED_GRAPH. Only CONFIRMED_WRITTEN_BACKBONE confirms directed joins. For a checked registry checkpoint, inspect both link stages and the dictionary status. Missing or OBSERVED evidence remains open. For a separate unchanged-rank run, review both CIFs locally.",
       "examples": [
         "drawn_bond_verification",
-        "refined_checkpoint_links"
+        "refined_checkpoint_links",
+        "pre_mr_local_review"
       ]
     },
     "ends": {
@@ -595,6 +601,13 @@
       "result": "Checks the admitted PostMR model against the unchanged register. The common processing table ties work amplitudes to signed measured intensities and original flags.",
       "guide": "docs/centre-recut-diffraction.md#follow-one-accepted-postmr-placement"
     },
+    "pre_mr_local_review": {
+      "title": "Check the final files of one unchanged DNA rank",
+      "mode": "inspection",
+      "argv": ["nasolve-register-refine", "inspect", "RANK_RUN", "--ends-from", "CONSTRUCTION/construction.json", "--local-review", "--out", "LOCAL_REVIEW"],
+      "result": "Compare the written backbone, ends, coordinate CIF and measured intensities with the original flags. Read local-review.json. HOLD needs investigation. INSPECTION_REQUIRED still needs human review. Nothing is uploaded.",
+      "guide": "docs/centre-recut-diffraction.md#review-the-local-files"
+    },
     "pre_mr_rank_refinement": {
       "mode": "experimental execution",
       "availability": "source checkout after v0.2.0",
@@ -933,6 +946,38 @@
       "argv": ["nasolve", "autorefine", "RUN", "--from", "PARENT", "--registration-checkpoint", "REGISTERED_ID", "--registered-continuations", "1", "2", "--registration", "REGISTRATION.json", "--discovery-input", "DISCOVERY.json", "--backbone-continuations", "LINKS.json", "--native-receipt", "RECEIPT.json"],
       "result": "Fits the declared O3′–P bonds and their crossing angles and torsions using chemically matching intact links. A later round requires a fresh native chemistry receipt for the written parent.",
       "guide": "docs/cif-doctor.md#carrying-crystal-phosphates-through-a-numbered-refinement"
+    },
+    "campaign_plan": {
+      "title": "Full-auto plan and status",
+      "mode": "preparation",
+      "argv": ["nasolve", "campaign", "plan", "ROOT", "--preset", "FULL_AUTO.toml", "--dataset", "CASE", "--frames-dir", "MR_frames"],
+      "reopen_argv": ["nasolve", "campaign", "status", "ROOT"],
+      "result": "Freeze the recipe for this dataset. Supply the approved frame directory for standard W. For a nonstandard model supply its sequence and coordinates in the dataset and omit --frames-dir. MODEL_REQUIRED means no search can start.",
+      "guide": "docs/campaign-full-auto.md#review-one-dataset"
+    },
+    "campaign_screen": {
+      "title": "Stop the full-auto recipe after placement",
+      "mode": "opt_in",
+      "argv": ["nasolve", "campaign", "run", "ROOT", "--dataset", "CASE", "--through", "phaser", "--no-activate"],
+      "reopen_argv": ["nasolve", "campaign", "status", "ROOT"],
+      "result": "Inspect the written candidate, crystal hand, packing and intended sticky contacts before continuing. MR_SUCCESS alone cannot confirm a strand cut. If no model was written, inspect the log and inputs.",
+      "guide": "docs/campaign-full-auto.md#review-one-dataset"
+    },
+    "campaign_register_review": {
+      "title": "Seven-strand DNA only · compare end contacts and cuts",
+      "mode": "inspection",
+      "argv": ["nasolve-register-doctor", "campaign", "ROOT", "CASE", "drawing.json", "--axes", "B", "D", "F", "--source-strand-start", "G=19", "--compare-order", "9N2-order2.fa", "--strand-start", "G=2", "--out", "END_REVIEW"],
+      "reopen_label": "Optional geometry trial with ReadySet and Phenix",
+      "reopen_argv": ["nasolve-register-doctor", "campaign", "ROOT", "CASE", "drawing.json", "--axes", "B", "D", "F", "--source-strand-start", "G=19", "--compare-order", "9N2-order2.fa", "--strand-start", "G=2", "--try-join", "PHENIX", "--out", "JOIN_REVIEW"],
+      "result": "Requires PAUSED after nonstandard MR_SUCCESS with a separate sequence_file. Replace the example axes and orders. Accept a drawing warning only after checking it. Six tips measured can mean zero interfaces found. A local join leaves the campaign paused and the original model unchanged.",
+      "guide": "docs/register-doctor.md#review-a-paused-campaign"
+    },
+    "campaign_resume": {
+      "title": "Continue the same full-auto case after review",
+      "mode": "opt_in",
+      "argv": ["nasolve", "campaign", "run", "ROOT", "--dataset", "CASE", "--no-activate"],
+      "result": "Continue a suitable placement under the frozen policy. Keep a provisional result under review until chemistry, data, geometry and crystal contacts agree.",
+      "guide": "docs/campaign-full-auto.md#review-one-dataset"
     },
     "campaign": {
       "mode": "opt_in",

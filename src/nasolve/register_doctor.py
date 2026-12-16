@@ -14,7 +14,8 @@ from tempfile import TemporaryDirectory
 from .automr_input import read_sequence_file
 from .campaign_process import exclusive_lock
 from .drawn_register_constructor import (AmbiguousRegister, UnmatchedSequence, _chain_binding, _design_tracks,
-                                         _start, _starts, add_design_arguments, construct_register)
+                                         _start, _starts, add_design_arguments, add_register_options,
+                                         construct_register)
 from .fixed_track_ledger import _assignments, _author_inventory, _write_json
 from .model_assessment import file_sha256
 from .nick_catcher import _name
@@ -190,7 +191,17 @@ def _assess(stage, model, design, target, *, axes, centre, layout_order, pins, s
 
 def assess(model, design, target, *, axes=None, centre=None, out, layout_order=None, chain_map=None,
            source_starts=None, target_starts=None, accepted=(), model_number=None, mtz=None, amplitude=None,
-           phase=None, dataset_id=None, p_sampling="grid", include_reversed=False, max_path_comparisons=5_000_000):
+           phase=None, dataset_id=None, p_sampling="grid", include_reversed=False, max_path_comparisons=5_000_000,
+           campaign_case=None):
+    if campaign_case is not None:
+        from .register_campaign import campaign_inputs
+        if any(v is not None for v in (mtz, amplitude, phase, dataset_id, model_number)):
+            raise ValueError("Campaign review uses only the recorded Phaser model and map")
+        pair, order, sequences, origin = campaign_inputs(model, campaign_case, out)
+        model, mtz, amplitude, phase = pair["pdb"], pair["mtz"], "DELFWT", "PHDELWT"
+        if target is None:
+            target = order
+            origin["writers"]["target"] = origin["order_sha256"]
     if type(max_path_comparisons) is not int or max_path_comparisons < 1:
         raise ValueError("The path comparison budget must be a positive integer")
     if bool(mtz) != bool(amplitude and phase) or (mtz is None and (amplitude or phase or dataset_id is not None)):
@@ -207,6 +218,13 @@ def assess(model, design, target, *, axes=None, centre=None, out, layout_order=N
                          target_starts=dict(target_starts or {}), accepted=accepted, model_number=model_number,
                          mtz=mtz, amplitude=amplitude, phase=phase, dataset_id=dataset_id,
                          p_sampling=p_sampling, include_reversed=include_reversed, max_path_comparisons=max_path_comparisons)
+        if campaign_case is not None:
+            if any(report["inputs"][k]["sha256"] != v for k, v in origin["writers"].items()):
+                raise ValueError("A campaign writer changed during register review")
+            parts = report["model"]["parts"]
+            if len(parts) != len(sequences) or {p["chain"]: p["sequence"] for p in parts} != sequences:
+                raise ValueError("Phaser chains do not preserve the exact frozen campaign sequences")
+            report["campaign_source"] = origin
         _write_json(stage / "doctor.json", report)
         if out.exists() or out.is_symlink():
             raise ValueError(f"Destination appeared during assessment: {out}")
@@ -242,6 +260,16 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="command", required=True)
     get = sub.add_parser("assess", help="Inspect a source model against the drawing and physical order")
     add_design_arguments(get)
+    campaign = sub.add_parser("campaign", help="Review a verified nonstandard campaign stopped after Phaser")
+    campaign.add_argument("model", metavar="ROOT", type=Path, help="Campaign root")
+    campaign.add_argument("campaign_case", metavar="CASE", help="One paused dataset ID")
+    campaign.add_argument("design", type=Path, help="Matching NAPrep drawing or NASolve duplex layout")
+    campaign.add_argument("--compare-order", dest="target", type=Path, help="Also test a rotated centre order")
+    add_register_options(campaign)
+    campaign.add_argument("--out", required=True, type=Path, help="New folder outside the campaign")
+    campaign.add_argument("--try-join", type=Path, metavar="PHENIX",
+                          help="With --compare-order, test one proposed local centre join using this Phenix installation")
+    campaign.set_defaults(p_sampling="fourier")
     get.add_argument("--model-number", type=int)
     get.add_argument("--map", dest="mtz", type=Path, help="Signed difference coefficients in the source model frame")
     get.add_argument("--amplitude")
@@ -305,12 +333,29 @@ def main(argv=None):
         else:
             data = vars(args).copy()
             del data["command"]
+            phenix = data.pop("try_join", None)
+            if phenix and data["target"] is None:
+                raise ValueError("--try-join requires a separately reviewed --compare-order")
             data["chain_map"] = _assignments(data.pop("chain"))
             data["source_starts"] = parse_starts(data.pop("source_strand_start"))
             data["target_starts"] = parse_starts(data.pop("strand_start"))
             data["accepted"] = data.pop("accept_issue")
             report = assess(**data)
             print(f"{report['action']} · {args.out / 'doctor.json'}")
+            if report.get("campaign_source"):
+                print("Selected Phaser model and difference map · test reflections may be present. "
+                      "Campaign unchanged.")
+            if report.get("map_review"):
+                from .register_triage import show_sticky
+                packet = args.out / report["map_review"]["packet"]
+                show_sticky(packet.parent, json.loads(packet.read_bytes()))
+            if phenix:
+                from .register_campaign import try_join
+                from .register_recovery import PASS
+                result = try_join(args.out, report, phenix)
+                print(f"{result['status']} · {result['reason']} · {args.out / 'recovered/recovery.json'}")
+                print("Local geometry only. Review sticky contacts separately. No refinement or adoption.")
+                return 0 if result["status"] == PASS else 2
             if report["action"] == "CHECK_ASU_COVERAGE":
                 print("Check how much of the physical molecule this ASU represents. For a verified "
                       "one-arm search, use nasolve guide --route repeat.")

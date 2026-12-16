@@ -36,6 +36,52 @@ flowchart LR
   R --> S[Compare R, local geometry and packing]
 ```
 
+## Review the local files
+
+After the **unchanged rank** has finished its four cycles, use its original
+construction and a fresh folder outside the run. This last local check works
+offline and leaves both CIFs untouched.
+
+```sh
+nasolve-register-refine inspect RANK_RUN --ends-from CONSTRUCTION/construction.json \
+  --local-review --out LOCAL_REVIEW
+```
+
+Read `LOCAL_REVIEW/local-review.json` beside `rank-geometry.json` and
+`terminal-interfaces.json`. `HOLD` (exit 2) lists the questions to resolve.
+Invalid inputs also exit 2, so check the diagnostic. `INSPECTION_REQUIRED`
+(exit 0) still requires a scientist to examine the interfaces, maps, chemistry
+and final file pair. Nothing is submitted or certified.
+
+* **Strands and ends.** Both coordinate formats must match the ordered strands
+  and their final GEO. Check identity, occupancy, XYZ and displacement
+  parameters at writer precision. Inspect clashes, sugars, phosphate cages
+  and covalent outliers. Each supported end needs a compatible partner with
+  a unique nearest external image. Every named distance across both bases
+  must lie within four catalogue widths and be at least 2.2 Å. Coverage
+  can reuse a partner. A full assignment or an alternative image needs
+  separate review.
+* **CIF annotations.** Inspect explicit `covale` records, missing entity IDs
+  and the presence of a polymer sequence column. Atom names alone cannot
+  establish a directed bond. Check partners and symmetry with
+  [deposition-links](pdb-deposition.md). Sequence content still needs review.
+* **Diffraction.** For the native single-block merged-intensity export, match
+  signed indices to the combined MTZ, I and σI to the input at native
+  precision, every original integer flag and the selected or filtered status.
+  Keep unmeasured rows separate. This check does not recalculate R factors.
+
+New native receipts record the reflection CIF digest when written.
+An older run can report `UNBOUND`. Use `--reflection-sha256 DIGEST` only
+with an independently recorded hash from that experiment. Computing a fresh
+hash of a loose file cannot establish its origin.
+
+**899-9N example.** Both formats confirmed 119/119 links. Six ends remained
+unresolved and the closest intended contact was 27.49 Å. The model CIF
+marked 148 inter-base contacts as covalent and lacked polymer entity
+assignments. The intensity file retained 2,197 work and 135 test reflections
+in the selection, with 31 work and one test filtered and 1,143 unmeasured
+rows. Return to placement before considering an external check.
+
 ## Prepare the two physical models
 
 The constructor supplies the placed model, its strand order, both maps from physical sites to residue labels, and the ordered duplex layout. NARestraints generates canonical base-pair distances, angles and parallelities. Stack planes follow consecutive residues on the same duplex in the connected parent. That shared set stays attached to the same physical sites across the comparison. A stack across a new nick supplies a plane restraint. Phenix derives the covalent graph independently for each strand.

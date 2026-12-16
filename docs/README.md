@@ -195,6 +195,7 @@ environment. No dataset or external calculation is needed for the guide.
 ```sh
 nasolve guide
 nasolve guide --route repeat
+nasolve guide --route full-auto
 nasolve guide verify-bonds
 nasolve guide --route bonds --html commands.html
 ```
@@ -203,7 +204,9 @@ Choose a task by what you already have. A **saved campaign** can
 [prepare one arm from three](pre-mr-models.md#prepare-one-repeat-from-a-saved-search)
 with its original work selection before any search. A **placed repeat** leads to
 [measured images and a strand review](pre-mr-models.md#follow-the-strands-across-three-crystal-images).
-A **final model or checkpoint** branches into [two distinct bond checks](register-doctor.md#check-what-refinement-actually-bonded).
+A **full-auto placement** can [pause for a seven-strand review](register-doctor.md#review-a-paused-campaign).
+A **final model or checkpoint** leads to [two distinct bond checks](register-doctor.md#check-what-refinement-actually-bonded).
+A **refined, unchanged DNA rank** supports [a local check of both CIFs](centre-recut-diffraction.md#review-the-local-files).
 These are examples and alternatives. Follow the decisions in the task
 header and substitute your own paths. The command shown by a live inspection
 carries the actual rank, operator or labels for that case. Keep that

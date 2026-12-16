@@ -531,7 +531,8 @@ directory:
 ```text
 DATASET/AutoMR/run_001/Phaser/
 ├── phaser.eff
-├── phaser.log
+├── launcher.log          # console capture
+├── PHASER.log            # optional native log
 ├── PHASER.1.pdb
 ├── PHASER.1.mtz
 ├── mr_solution.pdb
@@ -2457,6 +2458,28 @@ consuming it and stores execution progress separately. See
 [campaign planning](campaign-planning.md).
 
 ## Campaign execution contract
+
+An ordinary Phaser job keeps its console capture separate from the native
+log on case-insensitive volumes. The selected coordinate writer owns the
+scores. An older Phaser receipt can list the same log twice under different
+case spellings. The reader allows an absent spelling only for that exact
+run's `phaser.log` and `PHASER.log` with matching size and SHA-256.
+Present files must verify. This compatibility check never rewrites the run.
+
+**After placement.** [Register Doctor](register-doctor.md#review-a-paused-campaign)
+accepts a paused, successful nonstandard campaign with a separate seven-strand
+order. `register_campaign` reopens the pinned model, map and source frame.
+`doctor.json` carries `campaign_source`, including the plan fingerprint,
+stage record digest and writer hashes. The optional join reuses the existing
+recovery worker outside the campaign. Only the ordinary campaign executor
+can advance its stage.
+
+**After an unchanged rank refinement.** The [local review](centre-recut-diffraction.md#review-the-local-files)
+reopens the final geometry and original reflection membership. The native
+record and its copy in `run.json` can include `reflection_cif_sha256`
+alongside the existing file inventory. `rank.json` optionally references
+`local-review.json` (`nasolve.register-local-review/1`). Existing inspections
+remain available. Missing historical reflection provenance stays visible.
 
 Schema-2 recipes may explicitly freeze `postmr.checked_preparation = true`.
 The stage uses ordinary checked PostMR, retains its REVIEW root and records the

@@ -74,7 +74,9 @@ def find_templates(library, *, like=None, exclude=(), check_cards=False):
 
     def lookup(key):
         if key.casefold() not in names:
-            raise ValueError(f"Unknown template name, entry or alias: {key}")
+            hint = (" For a catalogue motif outside the curated template index, use "
+                    "--compare-arms MOTIF_KEY OTHER_KEY with the exact drawing keys.") if needs_arms else ""
+            raise ValueError(f"Unknown template name, entry or alias: {key}" + hint)
         return names[key.casefold()]
 
     target = lookup(like) if like is not None else None

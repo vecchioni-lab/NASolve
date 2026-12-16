@@ -312,3 +312,22 @@ def test_passing_tip_distances_cannot_clear_a_collision_or_missing_coverage(tmp_
     assert result["action"] == contact_action
     assert result["sticky_ends"]["action"] == "INSPECT_END_ASSIGNMENT_AND_DENSITY"
     assert result["whole_model_contacts"]["action"] == contact_action
+
+
+def test_readout_keeps_the_crystal_frame_and_contact_hold_visible():
+    from nasolve.premr_rank_review import rank_note
+
+    rank = {"map_frame": {"space_group": "P 61", "same_input_setting": False},
+            "problems": ["Check indexed work observations."]}
+    setup = {"observations": {"space_group": "P 65"}}
+    text = rank_note(rank, setup, {})
+    assert "P 61" in text and "P 65" in text and "indexed work" in text
+    assert "candidate" not in text
+    record = {"crossovers": {"crossover_count": 6, "retained_physical_crossovers": 6},
+              "sticky_ends": {"ends_without_passing_candidate": ["A", "C"],
+                              "action": "REVIEW_CRYSTAL_CONTACTS", "radius_A": 40,
+                              "candidates": [{"passes_distance_screen": False}]}}
+    text = rank_note({}, setup, record)
+    assert "0/1" in text and "A, C" in text and "6/6" in text
+    record["sticky_ends"] = {"action": "REVIEW_END_INVENTORY"}
+    assert "0/0" not in rank_note({}, setup, record)

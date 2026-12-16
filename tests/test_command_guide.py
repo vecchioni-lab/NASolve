@@ -169,3 +169,29 @@ def test_dohu_keeps_one_run_and_child_through_both_inspections(tmp_path, monkeyp
     ]
     for argv in commands:
         assert shlex.join(argv) in text
+
+
+def test_full_auto_has_its_own_checked_stop_before_postmr(capsys):
+    from nasolve.cli import main
+
+    assert main(["guide", "--route", "full-auto"]) == 0
+    text = capsys.readouterr().out
+    assert "campaign plan ROOT --preset FULL_AUTO.toml --dataset CASE --frames-dir MR_frames" in text
+    assert "campaign run ROOT --dataset CASE --through phaser --no-activate" in text
+    assert "campaign status ROOT" in text
+    assert "campaign run ROOT --dataset CASE --no-activate" in text
+    assert "test reflections" in text
+    for terms in (["campaign", "status"], ["full-auto"], ["campaign", "plan"]):
+        assert main(["guide", *terms]) == 0
+        assert "campaign plan ROOT" in capsys.readouterr().out
+
+
+def test_guides_distinguish_a_paused_placement_from_a_refined_rank(capsys):
+    from nasolve.cli import main
+    assert main(["guide", "--route", "full-auto"]) == 0
+    auto = capsys.readouterr().out
+    assert "nasolve-register-doctor campaign" in auto
+    assert "Optional" in auto and "--try-join" in auto
+    assert main(["guide", "--route", "bonds"]) == 0
+    final = capsys.readouterr().out
+    assert "--local-review" in final and "RANK_RUN" in final

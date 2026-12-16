@@ -433,6 +433,7 @@ def _show_rank_guidance(args, report):
 
 def command(args):
     root = None
+    notes = {}
     try:
         # The restraint writer can print progress while constructing a new whole molecule.
         with redirect_stdout(sys.stderr if args.json else sys.stdout):
@@ -441,7 +442,7 @@ def command(args):
                 from .premr_manifest_campaign import executed_campaign_root
                 from .premr_rank_review import review_ranks
                 root = executed_campaign_root(args.source, args.out)
-                reviews = [] if root is None else review_ranks(root, report, args.dataset)
+                reviews = [] if root is None else review_ranks(root, report, args.dataset, notes=None if args.json else notes)
                 report = {**report, "rank_reviews": reviews}
             if report.get("schema") == "nasolve.premr-campaign-progress/1":
                 from .premr_manifest_campaign import executed_campaign_root
@@ -482,6 +483,8 @@ def command(args):
                         print(arm_text(donor["arm_comparison"]))
         for item in report.get("rank_reviews", []):
             print(f"{item['case']} / {item['role']} rank {item['rank']}: {item['action']} · {item['receipt']}")
+            if note := notes.get(item["receipt"]):
+                print("  " + note)
             cyclic = item["cyclic_review"]
             if cyclic["status"] == "COMPARED":
                 cases = ", ".join(f"{row['degrees']}° {row['status']}" for row in cyclic["candidates"])

@@ -300,7 +300,14 @@ def _plan_dataset(root: Path, dataset: Path, preset: ProjectPreset, staging: Pat
                 raise AutoMRInputError(
                     "Campaign schema 2 supports standard W/5W6W or explicitly nonstandard datasets"
                 )
-            located_frames = locate_frames_directory(frames_directory, environ={})
+            try:
+                located_frames = locate_frames_directory(frames_directory, environ={})
+            except AutoMRInputError as exc:
+                # Frozen campaigns deliberately ignore personal frame overrides.
+                raise AutoMRInputError(
+                    "Standard mode needs an approved MR_frames directory. "
+                    "Use --frames-dir PATH when planning a new campaign root."
+                ) from exc
             resolved = resolve_automr_input(
                 dataset, intent, frames_dir=located_frames, environ={}, recipe=preset
             )
