@@ -10,8 +10,11 @@ Guarded behavior stays the default; numerical success is not user approval.
 
 `nasolve guide --route full-auto` starts with an existing search model. Choose
 a schema-2 recipe for your experiment. The example below is for standard W.
-Use a fresh campaign root with a `CASE` dataset directory. The frame directory
-comes from the approved checkout. Planning ignores personal frame overrides.
+Use a fresh root with a `CASE` dataset directory. Keep the processing trio
+together there. Supply one MTZ, exactly one `Data_1*.cif` and `summary.html`
+from that same processing run. For W add the [dataset instructions](campaign-planning.md)
+and supply the approved checkout’s frame directory. Planning ignores personal
+frame overrides.
 
 ```bash
 nasolve campaign plan ROOT --preset docs/recipes/full-auto-5w6w.toml --dataset CASE --frames-dir MR_frames
@@ -29,11 +32,21 @@ If the original placement merits continuation, resume just that case with
 `nasolve campaign run ROOT --dataset CASE --no-activate`.
 
 **Nonstandard canonical DNA example.** For seven hydroxyl-start strands,
-put the matching MTZ, independent unplaced model, ordered seven-chain
-FASTA and this `nasolve.txt` in `ROOT/CASE`. Use the strand names and
-physical order of the model. This example assumes no terminal phosphate.
+the tested `ROOT/CASE` directory contained these six files. Keep the actual
+strand names and physical order of the independent, unplaced model.
 
-```toml
+```text
+staraniso-alldata.mtz
+Data_1_autoPROC_STARANISO_all.cif
+summary.html
+unplaced.pdb
+target.fa
+nasolve.txt
+```
+
+In `nasolve.txt` specify the two local filenames.
+
+```ini
 [automr]
 mode = nonstandard
 model = unplaced.pdb

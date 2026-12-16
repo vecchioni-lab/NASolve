@@ -10,7 +10,8 @@ repository history.
 
 - [Pause full auto for a drawing review](docs/register-doctor.md#review-a-paused-campaign).
   `nasolve guide --route full-auto` leads through planning, placement and
-  status. With a matching seven-chain order, Register Doctor can review
+  status, including the three required processing files. With a matching
+  seven-chain order, Register Doctor can review
   the recorded placement, compare cuts and try one explicit centre join
   outside the campaign. The campaign stays paused for inspection.
 - [Check an unchanged DNA rank locally](docs/centre-recut-diffraction.md#review-the-local-files)

@@ -952,7 +952,7 @@
       "mode": "preparation",
       "argv": ["nasolve", "campaign", "plan", "ROOT", "--preset", "FULL_AUTO.toml", "--dataset", "CASE", "--frames-dir", "MR_frames"],
       "reopen_argv": ["nasolve", "campaign", "status", "ROOT"],
-      "result": "Freeze the recipe for this dataset. Supply the approved frame directory for standard W. For a nonstandard model supply its sequence and coordinates in the dataset and omit --frames-dir. MODEL_REQUIRED means no search can start.",
+      "result": "Use one MTZ, its Data_1*.cif and summary.html from the same processing run. Supply the approved frame directory for standard W. For nonstandard DNA add nasolve.txt, a separate ordered FASTA and independent model, then omit --frames-dir. MODEL_REQUIRED means no search can start.",
       "guide": "docs/campaign-full-auto.md#review-one-dataset"
     },
     "campaign_screen": {

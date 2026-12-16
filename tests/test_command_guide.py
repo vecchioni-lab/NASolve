@@ -181,6 +181,7 @@ def test_full_auto_has_its_own_checked_stop_before_postmr(capsys):
     assert "campaign status ROOT" in text
     assert "campaign run ROOT --dataset CASE --no-activate" in text
     assert "test reflections" in text
+    assert "Data_1*.cif" in text and "summary.html" in text
     for terms in (["campaign", "status"], ["full-auto"], ["campaign", "plan"]):
         assert main(["guide", *terms]) == 0
         assert "campaign plan ROOT" in capsys.readouterr().out
