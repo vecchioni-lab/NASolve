@@ -4,7 +4,7 @@
   "updated": "2026-12-16",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
-  "audited_code_commit": "0634bd01b6743bf82ae80a56dd217ccb42f81b1e",
+  "audited_code_commit": "e6b91618d286f31b8debb0b768d8e189624ab316",
   "runtime_authority": false,
   "finish_lines": {
     "explicit_stitch": "One explicitly chosen canonical connection can be placed, locally qualified, compared against a matched refinement control and inspected as an immutable unselected child (S01, S03-S07). Final altered-arm end-to-end demonstration: pass the frozen geotest panel (B09), including X11_18 in P4_3 and X11_22, after the general geometry/refinement gates.",
@@ -1557,14 +1557,15 @@
         "W543 completes the installed prepared-source execution and portable written REVIEW child on corrected 899, retaining 119 links, 7,951 native definitions, 51 additions, original 1,881/88 flags and the repaired first interface. Prior root/preflight remains unchanged; broader policies, ordinary adoption and the full network stay open.",
         "W566 reopened the relocated 7U3O seed from shipped commands. A successful inspection still requires chemical review.",
         "W567 generated linked local density views for input and returned models. A relocated replay reproduced both viewer packets byte for byte.",
-        "W577 linked a named refinement and its parent to their original atom labels on the child map. The DOHU walkthrough keeps the default Coot path and a separate scientific review."
+        "W577 linked a named refinement and its parent to their original atom labels on the child map. The DOHU walkthrough keeps the default Coot path and a separate scientific review.",
+        "W578 connects local distances and angles on both models to the final residue geometry where available. A separate replay checked the 899 image and its five contacts."
       ],
       "acceptance": [
         "Create immutable children with exact model/CIF/PHIL inputs, preserve current selection, and reuse existing Coot/model-tree paths; viewing never selects or approves.",
         "Show actual before/after coordinates, moved/fixed sites, mates, geometry and matched refinement deltas. Test stale evidence, interruption, relocation and explicit keep/reject/use decisions.",
         "For final B09 review, show source, proposed and refined geotest coordinates with the intended periodic mates and per-member pass/review/failure evidence."
       ],
-      "next_action": "Connect local measurements on the two displayed states to existing CIF Doctor evidence. Preserve a distinction between coordinate measurements and printed geometry. Use the qualified installed prepared-source execution and relocated REVIEW child. Keep each attempt rooted in its frozen source, requiring new preparation/admission for child continuation. Ordinary adoption, automatic paired transfer, broader policies and general density-guided repair remain gated.",
+      "next_action": "Decide how a prepared-source REVIEW can authenticate the final geometry table and explicit crystal images for display. Retain legacy review without inferring targets. Keep each attempt rooted in its frozen source, requiring new preparation/admission for child continuation. Ordinary adoption, automatic paired transfer, broader policies and general density-guided repair remain gated.",
       "evidence": [
         "E_SOFTWARE",
         "E_VIEW",
@@ -1604,14 +1605,15 @@
         "E_PREPARED_SOURCE_WRITTEN_CHILD",
         "E_P1_REGISTER_EXERCISE",
         "E_A2T7_CENTRE_REGISTER",
-        "E_CHECKPOINT_DENSITY"
+        "E_CHECKPOINT_DENSITY",
+        "E_CHECKPOINT_RULER"
       ],
       "last_audit": {
         "date": "2026-12-16",
-        "code_commit": "0634bd01b6743bf82ae80a56dd217ccb42f81b1e",
-        "human_update": 577,
-        "reviewer": "Linden with Rowan on original flags and Hazel on geometry",
-        "scope": "Reopened a real W refinement on its own map in two local views. The wider repair and symmetry handoff remains open."
+        "code_commit": "e6b91618d286f31b8debb0b768d8e189624ab316",
+        "human_update": 578,
+        "reviewer": "Linden against earlier Rowan and Hazel controls",
+        "scope": "Checked direct measurements against the written coordinates and the existing CIF Doctor reader. Reopened the prepared-source archive separately."
       }
     },
     {
@@ -20784,6 +20786,113 @@
           "bytes": 47197
         }
       ]
+    },
+    "E_CHECKPOINT_RULER": {
+      "kind": "Measure a pair and its neighbours on the saved maps",
+      "date": "2026-12-16",
+      "human_update": 578,
+      "code_commit": "e6b91618d286f31b8debb0b768d8e189624ab316",
+      "reference": "docs/dohu-walkthrough.md#compare-the-same-sites",
+      "result": "The same ordered picks now measure both written models. The DOHU OHU sugar angle fell from 107.56° to 84.49° on rounded coordinates. The final Phenix table printed 84.54° against 109.86 ± 3°. The pair and six-residue views passed 868 numerical comparisons and 434 final target checks. Both pages reopened after relocation. A separate installed preparation review retained the 899 hold.",
+      "limitation": "Direct displayed atoms only. Final geometry needs a verified child table and an unambiguous within-residue assignment. The private 899 view used an already identified image without adding a geometry table. No mate selection, fitting, approval or change to either run.",
+      "artifacts": [
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-checkpoint-measure-001/validation.json",
+          "sha256": "ff2c53143f1b68ef6eb3bb11cb2916b40af43184bd0605e55a6663e2ae33738c",
+          "bytes": 57813
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-checkpoint-measure-001/README.md",
+          "sha256": "d18ff58c468afec427cc65883cb1fd0cdb5c760ea36c02ffb79ec350dce3e354",
+          "bytes": 6374
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-checkpoint-measure-001/prior.md",
+          "sha256": "f8665f8dfcd76707b2657e4befd936413ef26512dfa643db61100be3219f5232",
+          "bytes": 2056
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-checkpoint-measure-001/prior/proof.json",
+          "sha256": "85fb26b2b9524a04aa45f0fd071881af3423cabfc090e3d79bab441acef71baa",
+          "bytes": 2296
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-checkpoint-measure-001/report/index.html",
+          "sha256": "e0dbc9e703ae98e1a5928cb6a4717d88ef3207dd94c333e6c04a7163f84e632a",
+          "bytes": 21345
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-checkpoint-measure-001/report/proof.json",
+          "sha256": "7d90b0eacdda1befd41555c8f2f5dd76d5585a365cd98f2540606a9b82e0be5a",
+          "bytes": 17126
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-checkpoint-measure-001/report-ui-001/checks.json",
+          "sha256": "994786069db26a3f0e1817a0efd20791027f3e7969d66e6fefe74e39f4bf59f5",
+          "bytes": 13285
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-checkpoint-measure-001/installed-001-build/build.json",
+          "sha256": "4ff6c0968ed13746b7f90cf35d32920f9c27eab37e15facc5e8f7827fa4c5c35",
+          "bytes": 58160
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-checkpoint-measure-001/acceptance-001/acceptance.json",
+          "sha256": "d9a154ea4534f88b21115b19b1f805d7457b61e587837c7c4750488fb8b8dc0c",
+          "bytes": 13368
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-checkpoint-measure-001/installed-ui-001-verified.json",
+          "sha256": "765ba91d04cad36595f819aeafeca8abfb5bf85d7938a1024ed07a74f2deadf5",
+          "bytes": 2667
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-checkpoint-measure-001/archive-899-001/verified.json",
+          "sha256": "14c140f9ebe06b14e6534a9361e3f672bb28c10633474aa4c1139639bd098351",
+          "bytes": 26438
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-checkpoint-measure-001/archive-ui-001/checks.json",
+          "sha256": "b0ffc7c9575623233ccab10325404ea8e8ba68f6bd0209c2fbba11dde222c4af",
+          "bytes": 7143
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-checkpoint-measure-001/kit-002/verified.json",
+          "sha256": "e16ddbcb487a7c8c6b588317162f6e3f1322d62e497d6a7f1deb1ecef8f38c7c",
+          "bytes": 13254
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-checkpoint-measure-001/kit-002/NASolve-W578.zip",
+          "sha256": "b03503aabd75494e32435f66e9233c4a8dde59f3a4ab44892d542bb52e16a217",
+          "bytes": 3985108
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-checkpoint-measure-001/affected-001.log",
+          "sha256": "598dc0da03469cfee90c6002585b25f34a1e3196d74db10e1d44b54d6926fe54",
+          "bytes": 2673
+        },
+        {
+          "anchor": "NASolve",
+          "path": "branch-artifacts/willow/2026-12-16-checkpoint-measure-001/affected-001-smoke.log",
+          "sha256": "9fde7a56a94d1d2aba5738a9136d5fd34c37dc0ed004f5bba7708ba8cdc7d467",
+          "bytes": 3133
+        }
+      ]
     }
   },
   "benchmarks": [
@@ -21411,8 +21520,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 577,
-    "next": 578,
+    "current": 578,
+    "next": 579,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -24684,6 +24793,12 @@
         "title": "Follow the DOHU example from a catalogue search to a registered pair on the saved map",
         "state": "RECORDED",
         "code_commit": "0634bd01b6743bf82ae80a56dd217ccb42f81b1e"
+      },
+      {
+        "number": 578,
+        "title": "Measure a pair and its neighbours on the saved maps",
+        "state": "RECORDED",
+        "code_commit": "e6b91618d286f31b8debb0b768d8e189624ab316"
       }
     ]
   },

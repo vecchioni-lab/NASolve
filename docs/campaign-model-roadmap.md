@@ -318,6 +318,12 @@ The known result supports the measurement and review path. The maps
 include the original test observations. The sugar still needs inspection.
 Keep this case separate from the threefold chemistry hold.
 
+**W578 · [Measure both models](dohu-walkthrough.md#compare-the-same-sites).**
+The same two or three atoms give a distance or angle in each model.
+The final geometry table supplies the target when a residue matches.
+Use the wider view for the flanking phosphates. A prepared-source
+review still needs its own image and geometry records.
+
 **Later candidate examples include 3T16 and 7R96.** Review existing evidence before choosing.
 The registered 3T16 measured-donor experiment currently ends at partial placement;
 its full preparation/refinement comparison remains open. The 7R96 data and
