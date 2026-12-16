@@ -223,3 +223,24 @@ def test_long_link_screen_keeps_routine_gaps_out_of_yellow(tmp_path, monkeypatch
     assert "Caution" in page and "6.500 Å" in page
     assert main([*args, "--stitch-max", "nan"]) == 2
     assert main([*args[:-3], "--stitch-max", "6.5"]) == 2
+
+
+@pytest.mark.parametrize("kind", ["html", "json"])
+def test_birch_report_saves_same_bytes_and_preserves_earlier_output(tmp_path, capsys, kind):
+    args = [*collection(tmp_path), "first", "outside", "--" + kind]
+    assert main(args) == 0
+    expected = capsys.readouterr().out.encode("utf-8")
+    page = tmp_path / ("Arm comparison." + kind)
+    assert main([*args, "--out", str(page)]) == 0
+    assert str(page) in capsys.readouterr().out
+    assert page.read_bytes() == expected
+    assert main([*args, "--out", str(page)]) == 2
+    assert "already exists" in capsys.readouterr().err
+    alias = tmp_path / "alias"
+    alias.symlink_to(page)
+    assert main([*args, "--out", str(alias)]) == 2
+    assert alias.is_symlink() and page.read_bytes() == expected
+    bad = tmp_path / "bad"
+    assert main([*args[:-1], "--out", str(bad)]) == 2
+    assert main([*args[:-1], "--json", "--html", "--out", str(bad)]) == 2
+    assert not bad.exists()

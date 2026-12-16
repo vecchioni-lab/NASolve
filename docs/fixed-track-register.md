@@ -34,11 +34,13 @@ for the actual coordinate file and the intended linear oligos. For a centre
 starting at drawing base 10, run
 
 ```bash
-nasolve-register-preview triangle.cif slots.json order.fa --centre-start 10 --cyclic --json > comparison.json
+nasolve-register-preview triangle.cif slots.json order.fa --centre-start 10 --cyclic --json --out comparison.json
 ```
 
-Use `--html` in place of `--json` to write an offline view to standard
-output. Redirect it to a fresh file, then open that file in a browser.
+Save the HTML view separately with the same model, chain assignments
+and protected sites. Open it locally. The JSON file is the record a seed
+can consume. `--out` requires a new file in an existing directory.
+Without it, both formats still go to standard output.
 Pick a nucleotide and switch assignments to follow the same physical
 site. Each colour identifies one ordered strand. The amber line marks a
 base change, the white circle marks a 5′ end and the amber outline marks
@@ -66,7 +68,7 @@ The page includes sequence and contact information.
 Handle it as private experimental material where appropriate.
 
 ```bash
-nasolve-register-preview triangle.cif slots.json order.fa --centre-start 10 --cyclic --html > arms.html
+nasolve-register-preview triangle.cif slots.json order.fa --centre-start 10 --cyclic --html --out arms.html
 ```
 
 The three angles describe **which physical track receives each strand**.

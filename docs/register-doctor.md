@@ -100,6 +100,13 @@ that belongs to your model.
 | A registered run with a named refinement child | Use `nasolve cif-doctor assess --run AUTO_RUN --checkpoint CHILD --refined-links --json`. Inspect `preflight_links`, `refined_links`, `dictionary_status` and overall `status`. A missing stage or `OBSERVED` cannot confirm a checked comparison. Matching links can coexist with a dictionary review. |
 | A geometry observer receipt, an inspection expansion or a PostMR preparation alone | Retain the record for its own question. A standalone final bond check still needs the matching main covalent geometry table. |
 
+**Keep the output on a review exit.** A successful registered refinement
+can return exit 2 from CIF Doctor. In an archived example the final table
+contained 81 rows and the dictionary passed. The checked preparation and
+its preflight table were missing, so the final rows were `OBSERVED` and
+the overall decision was `UNASSESSED`. A finished refinement alone
+cannot establish which restraints survived.
+
 With `--out`, the standalone check prints the decision and the count,
 including the first missing link when available. Without `--out`, standard
 output remains JSON. Read the decision even on exit 0. Resolve

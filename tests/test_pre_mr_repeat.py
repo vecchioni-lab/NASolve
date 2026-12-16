@@ -70,7 +70,7 @@ def test_drawing_repeat_covers_every_physical_site_and_retains_the_one_nick(libr
     assert make_repeat(library, report) == 2 and report.read_bytes() == prior
 
 
-def test_one_repeat_scattering_is_explicit_and_replays_after_relocation(library, tmp_path):
+def test_one_repeat_scattering_is_explicit_and_replays_after_relocation(library, tmp_path, capsys):
     from nasolve.pre_mr_placements import _parameters
     import gemmi
 
@@ -95,7 +95,9 @@ def test_one_repeat_scattering_is_explicit_and_replays_after_relocation(library,
     assert "nres = 12" in (packet / "phaser.eff").read_text() and "nres = 12" in _parameters(record)
     moved = packet.rename(tmp_path / "moved")
     library.parent.rename(tmp_path / "original-path-gone")
+    capsys.readouterr()
     assert main(["premr", "verify", str(moved)]) == 0
+    assert "ASU assumption · 12 nt per repeat · 36 nt in the design" in capsys.readouterr().out
     # An updated file hash cannot substitute a different assignment of physical sites.
     embedded = moved / "origin/repeat.json"
     forged = json.loads(embedded.read_bytes())

@@ -259,17 +259,23 @@ def main(argv=None):
     output.add_argument("--json", action="store_true")
     output.add_argument("--html", action="store_true",
                         help="With --cyclic, print a standalone HTML drawing of the three register choices")
+    p.add_argument("--out", type=Path, metavar="FILE",
+                   help="save --html or --json to a new file instead of printing it")
     args = p.parse_args(argv)
     try:
+        from .pre_mr_pose import show_or_save
+
+        if args.out is not None and not (args.json or args.html):
+            raise ValueError("Choose --json or --html with --out.")
         if args.cyclic:
             from .register_cyclic import compare_cyclic, print_summary
             report = compare_cyclic(args.model, args.ledger, args.target, centre_start=args.centre_start,
                                     model_number=args.model_number, protect=args.protect)
             if args.html:
                 from .register_cyclic import render_html
-                print(render_html(report))
+                show_or_save(render_html(report), args.out)
             elif args.json:
-                print(json.dumps(report, indent=2, allow_nan=False))
+                show_or_save(json.dumps(report, indent=2, allow_nan=False), args.out)
             else:
                 print_summary(report)
             return 0
@@ -277,11 +283,12 @@ def main(argv=None):
             raise ValueError("--html and --protect require --cyclic")
         report = preview_register(args.model, args.ledger, args.target, rod_shift=args.rod_shift,
                                   centre_start=args.centre_start, rod_order=args.rod_order, model_number=args.model_number)
+        if args.json:
+            show_or_save(json.dumps(report, indent=2, allow_nan=False), args.out)
+            return 0
     except (OSError, ValueError, RuntimeError, ImportError) as exc:
         print(f"Register preview failed: {exc}", file=sys.stderr)
         return 2
-    if args.json:
-        print(json.dumps(report, indent=2, allow_nan=False))
     else:
         print(f"Rod assignment  {report['rod_assignment']}  {report['target_rod_to_source_rod']}")
         print(f"{report['changed_bases']} base identities change across {len(report['sites'])} fixed sites")

@@ -19,6 +19,8 @@ def add_template_arguments(parser):
     parser.add_argument("--compare-arms", nargs=2, metavar=("DONOR", "RECIPIENT"),
                         help="compare two local designs, including any measured arms and crystal images")
     parser.add_argument("--html", action="store_true", help="print a standalone --compare-arms page")
+    parser.add_argument("--out", type=Path, metavar="FILE",
+                        help="save --html or --json to a new file instead of printing it")
     add_stitch_option(parser)
     parser.add_argument("--json", action="store_true", help="emit the matches as JSON")
 
@@ -130,6 +132,10 @@ def _arm_hint(row):
 
 
 def report_templates(args):
+    from .pre_mr_pose import show_or_save
+
+    if args.out is not None and not (args.json or args.html):
+        raise ValueError("Choose --json or --html with --out.")
     if args.compare_arms:
         from .birch_arms import compare_library
         if args.like or args.exclude or (args.json and args.html):
@@ -145,10 +151,10 @@ def report_templates(args):
             result["stitch"][role] = (None if rows is None else
                                       [gap_class(r["O3_P_A"], limits) for r in rows])
         if args.json:
-            print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
+            show_or_save(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False), args.out)
         else:
             from .donor_arm_report import arm_page, arm_text
-            print(arm_page([result]) if args.html else arm_text(result))
+            show_or_save(arm_page([result]) if args.html else arm_text(result), args.out)
         return 0
     if args.stitch_max is not None:
         raise ValueError("Use --stitch-max with --compare-arms DONOR RECIPIENT.")
@@ -156,7 +162,7 @@ def report_templates(args):
         raise ValueError("Use --html with --compare-arms DONOR RECIPIENT.")
     rows = find_templates(args.library, like=args.like, exclude=args.exclude, check_cards=args.check_cards)
     if args.json:
-        print(json.dumps(rows, indent=2, ensure_ascii=False))
+        show_or_save(json.dumps(rows, indent=2, ensure_ascii=False), args.out)
     else:
         have_arms = False
         for row in rows:

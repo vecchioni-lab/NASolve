@@ -232,11 +232,15 @@ all three readings are accounted for, including any missing sites or
 holds. `UNASSESSED` explains why a comparison was unavailable. Neither
 state changes a placement or starts a refinement.
 
-Use the printed command, or `html_argv` in the JSON result, from that
-placement directory. This is `placements/` within a drawing workflow,
-or the directory with the checked plan for a direct placement campaign.
-Redirect the output to a new HTML file. The viewer rebuilds from the
-bound input files. To carry a specific choice forward, use the
+The printed command uses the current input paths and saves a new HTML
+page in your working directory. Run it outside the campaign. If the
+campaign moves, repeat the rank review to print updated paths.
+For scripts, `html_argv` in the JSON keeps relative inputs and writes
+to standard output. Run those arguments from `placements/` within a
+drawing workflow, or the checked plan directory for a direct campaign.
+To save a page outside the campaign, append `--out /absolute/path/to/NEW.html`
+using an existing private directory. The viewer rebuilds from the bound
+input files. To carry a specific choice forward, use the
 [checked seed command](fixed-track-register.md#use-a-reviewed-comparison)
 with that rank's model, ledger, target and complete companion JSON.
 Reopen the choice with `--inspect` and the same comparison to check both
@@ -403,14 +407,15 @@ Before borrowing a bend, check where each helical strand crosses a junction
 and which base faces the centre strand's 5′ end. Use two named records in
 a local Birch collection. For registered crystal sites use a NASolve
 installation with the `topology` extra for Gemmi. The donor comes first.
-Omit the last flag for a text summary. The HTML file works offline and
-needs no script or server.
+Omit `--html` and `--out` for a text summary. The HTML file works offline.
+To save HTML or JSON, choose a new filename in an existing folder.
+Omit `--out` to keep using standard output.
 
 ```sh
-nasolve premr templates TEMPLATE_COLLECTION --compare-arms 3T17 3T18 --html > arms.html
+nasolve premr templates TEMPLATE_COLLECTION --compare-arms 3T17 3T18 --html --out donor-arms.html
 nasolve premr templates TEMPLATE_COLLECTION --compare-arms 3T17 3T18 --json
 nasolve premr templates TEMPLATE_COLLECTION --compare-arms mega-a2t7 9ZYW
-nasolve premr templates TEMPLATE_COLLECTION --compare-arms 9NKA 8D93 --stitch-max 6.5 --html > starting-gaps.html
+nasolve premr templates TEMPLATE_COLLECTION --compare-arms 9NKA 8D93 --stitch-max 6.5 --html --out starting-gaps.html
 ```
 
 This is an explicit retrospective read of both designs. For a withheld
@@ -587,7 +592,10 @@ Use `nasolve guide --route repeat` to see the inspection path. From a
 [prepared representative](#choose-a-repeat-from-the-drawing), run the
 search once. If it has already finished, begin at `verify`. Substitute
 the actual run number and a written rank. Printed score summaries have
-no coordinate file to inspect.
+no coordinate file to inspect. For a repeat, verification distinguishes
+the **assumed asymmetric unit** from the full drawing. For example, a
+62-nucleotide repeat can represent a 186-nucleotide design. Verify the
+crystal contents independently before using this assumption.
 
 ```sh
 nasolve premr run repeat-trial

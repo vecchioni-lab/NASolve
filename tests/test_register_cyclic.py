@@ -269,3 +269,29 @@ def test_relocated_inputs_and_parent_checksum(tmp_path):
     paths[0].write_bytes(paths[0].read_bytes() + b"\n")
     with pytest.raises(ValueError, match="SHA-256"):
         _report(paths)
+
+
+@pytest.mark.parametrize("option,extension", [("--json", "json"), ("--html", "html")])
+def test_cyclic_report_saves_exact_stdout_once_with_protected_sites(tmp_path, capsys, option, extension):
+    paths = triangle(tmp_path)
+    target = tmp_path / f"Mira's view.{extension}"
+    args = [*map(str, paths), "--centre-start", "1", "--cyclic", "--protect", "A:1", option]
+    assert main(args) == 0
+    printed = capsys.readouterr().out
+    assert main([*args, "--out", str(target)]) == 0
+    assert str(target) in capsys.readouterr().out
+    assert target.read_bytes() == printed.encode("utf-8")
+    before = _digest(tmp_path)
+    assert main([*args, "--out", str(target)]) == 2
+    assert "already exists" in capsys.readouterr().err
+    assert main([*args, "--out", str(paths[0])]) == 2
+    assert _digest(tmp_path) == before
+
+
+def test_register_report_does_not_publish_an_unrequested_format(tmp_path, capsys):
+    args = [*map(str, triangle(tmp_path)), "--centre-start", "1"]
+    out = tmp_path / "absent"
+    assert main([*args, "--cyclic", "--out", str(out)]) == 2
+    assert "--json" in capsys.readouterr().err
+    assert main([*args, "--rod-shift", "1", "--html", "--out", str(out)]) == 2
+    assert not out.exists()

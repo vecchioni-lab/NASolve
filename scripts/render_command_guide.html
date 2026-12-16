@@ -109,7 +109,6 @@ function filter(){
     main.prepend(...order);
   }
   jump.replaceChildren();
-  jump.scrollLeft=0;
   let shown=0;
   for(const {el,text} of entries){
     const match=(!keys||keys.includes(el.id))&&words.every(t=>text.includes(t))&&['tool','mode'].every(k=>!field(k).value||field(k).value===el.dataset[k]);
@@ -125,6 +124,8 @@ function filter(){
       jump.append(link);
     }
   }
+  // An empty navigation row has no scroll box on a narrow screen.
+  jump.scrollLeft=0;
   const count=shown?shown+' of '+(keys?keys.length:entries.length)+' examples':'No match. Try fewer words or clear the filters.';
   document.querySelector('output').textContent=count;
 }

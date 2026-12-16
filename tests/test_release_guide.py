@@ -226,7 +226,8 @@ def test_cyclic_review_is_discoverable_from_campaign_and_standalone():
     assert example["argv"][0] == "nasolve-register-preview"
     assert {"--cyclic", "--centre-start", "--json"} <= set(example["argv"])
     assert example["mode"] == "inspection"
-    assert example["reopen_argv"] == [*example["argv"][:-1], "--html"]
+    assert example["argv"][-3:] == ["--json", "--out", "comparison.json"]
+    assert example["reopen_argv"] == [*example["argv"][:-3], "--html", "--out", "arms.html"]
     chapter, section = example["guide"].split("#")
     assert "## " + section.replace("-", " ").capitalize() in (ROOT / chapter).read_text()
     assert "cyclic" in routes["drawing_campaign_to_coot"]["result"]
@@ -267,6 +268,7 @@ def test_donor_arm_comparison_and_privacy_are_available_in_command_guide():
     view = parser.parse_args(compare["reopen_argv"][1:])
     assert read.compare_arms == view.compare_arms == ["3T17", "3T18"]
     assert read.json and view.html
+    assert compare["reopen_argv"][-3:] == ["--html", "--out", "donor-arms.html"]
     review = workflows["campaign_donor_review"]
     before = parser.parse_args(review["argv"][1:])
     paused = parser.parse_args(review["reopen_argv"][1:])

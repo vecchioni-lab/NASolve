@@ -721,6 +721,12 @@ def verify_search(packet: Path, *, observed_mtz: Path | None = None) -> dict:
     return record
 
 
+def _show_repeat_composition(search):
+    if "asu_repeat" in search:
+        print(f"ASU assumption · {composition_nucleotides(search)} nt per repeat · "
+              f"{search['target_nucleotides']} nt in the design.")
+
+
 def pre_mr_command(args) -> int:
     try:
         if args.pre_mr_action == "batch-prepare":
@@ -1021,11 +1027,13 @@ def pre_mr_command(args) -> int:
 
                 search, result = read_numbered_search(args.packet, args.run, observed_mtz=args.observed_mtz)
                 print_result(result, args.packet)
+                _show_repeat_composition(search)
                 show_verified_poses(args.packet, result, search, args.observed_mtz)
                 if args.observed_mtz is not None:
                     print("Verified the original measured amplitudes and Free R assignments.")
                 return 0
             result = verify_search(args.packet, observed_mtz=args.observed_mtz)
+            _show_repeat_composition(result)
             print(
                 f"Verified {args.packet}: {len(result['bodies'])} search bodies, {result['target_nucleotides']} nt per target."
             )

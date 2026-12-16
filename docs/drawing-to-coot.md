@@ -128,7 +128,7 @@ shape hypothesis and build the remaining sites from the recipient drawing.
 A completed drawing campaign with eligible donors writes an offline arm chart
 under `placements/donor-advice/`. The terminal gives its name and JSON gives
 `private_donors.arm_report`. To compare two named designs directly, run
-`nasolve premr templates TEMPLATE_COLLECTION --compare-arms 3T17 3T18 --html > arms.html`.
+`nasolve premr templates TEMPLATE_COLLECTION --compare-arms 3T17 3T18 --html --out donor-arms.html`.
 Check the centre cut, junction positions and measured bend windows before
 choosing any transfer. [Reading the chart](pre-mr-models.md#compare-a-donor-and-recipient)
 · [Measured donor examples](pre-mr-models.md#choosing-a-duplex-and-testing-a-bend)
@@ -159,8 +159,9 @@ the shape](pre-mr-models.md#borrow-a-bend-from-a-measured-segment) into
 the same drawing body. Keep the original arm as a control. [Compare the
 two repeat searches](pre-mr-models.md#compare-two-repeat-searches) to
 locate the junctions and separate overhang clashes from contacts wholly
-inside the paired regions. The 3T18 control improved the first-ranked
-score while retaining six open strand crossings at three junctions.
+inside the paired regions. Borrowing the 3T16 shape for 3T18 raised
+the first-ranked LLG from 89 to 108. All six strand crossings at the
+three junctions stayed open.
 After `expand-repeat`, [review the complete molecule and any coordinate
 edits](pre-mr-models.md#review-a-placed-repeat-after-editing). Save the
 generator and its integer offsets with the packet. A [repair radius](pre-mr-models.md#could-a-local-repair-reach-with-the-bases-held)
@@ -257,8 +258,8 @@ standalone comparison if the same inputs and protections apply.
   dst=../G19-check
   mkdir "$dst"
   set -- "$src/inputs/model/PHASER.1.pdb" "$src/ledger.json" "$src/inputs/target/target.txt" --centre-start 19
-  nasolve-register-preview "$@" --cyclic --json > "$dst/comparison.json"
-  nasolve-register-preview "$@" --cyclic --html > "$dst/arms.html"
+  nasolve-register-preview "$@" --cyclic --json --out "$dst/comparison.json"
+  nasolve-register-preview "$@" --cyclic --html --out "$dst/arms.html"
   set -- "$@" --rod-shift 1 --comparison "$dst/comparison.json"
   nasolve-register-seed "$@" --out "$dst/test-120"
   nasolve-register-seed "$@" --inspect "$dst/test-120"
@@ -270,9 +271,9 @@ previews and use fresh output names. The [checked writer](fixed-track-register.m
 then refuses both shifted choices. Without that protection both can be
 written. Each replaces seven of 119 directed joins, including four strand
 crossings at two of the three junctions. In both models the A7→A9 jump
-gives a 1.613 Å O3′–P but
-also a 4.262 Å C3′–O3′ and a 3.672 Å O5′–C5′. The corresponding new
-junction is E7→E8 at 120° and C7→C8 at 240°. Hold both. Only the
+gives a 1.613 Å O3′–P alongside a 4.262 Å C3′–O3′ and a 3.672 Å
+O5′–C5′. The affected crossing is E7→E8 at 120° and C7→C8 at 240°.
+Hold both. Only the
 unchanged construction reaches the existing rank receiver.
 
 **Controls.** Compare both rail lengths and the crossover partitions

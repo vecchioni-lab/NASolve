@@ -312,6 +312,17 @@ def check_pose_destination(path, packet):
         raise ValueError(f"Choose an existing output directory for {path}.")
 
 
+def show_or_save(text, out):
+    """Save the exact terminal representation only when a fresh path is requested."""
+    if out is None:
+        print(text)
+        return
+    if not out.parent.is_dir():
+        raise ValueError(f"Choose an existing output directory for {out}.")
+    write_new_outputs([(out, (text + "\n").encode("utf-8"))])
+    print(f"Saved {out}")
+
+
 def write_new_report(path, report):
     """Publish a complete JSON report at a new filename, preserving earlier reports."""
     write_new_outputs([(path, report_bytes(report))])

@@ -214,6 +214,12 @@ on the clipboard or selects the text if local clipboard access is disabled.
 The installed page carries the method paths as text. Generate a new page
 after upgrading. Existing files are preserved.
 
+Two of the comparison commands also save files directly. Use `--html --out
+arms.html` for a local [strand viewer](fixed-track-register.md#compare-all-three-assignments)
+or [Birch chart](pre-mr-models.md#compare-a-donor-and-recipient).
+Use a separate `--json --out comparison.json` for the strand comparison
+a seed can reopen. Keep experimental pages private.
+
 For clickable local methods, run the same renderer inside a source checkout
 with Python 3.10 or later.
 

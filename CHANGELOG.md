@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- Save [fixed-site comparisons](docs/fixed-track-register.md#compare-all-three-assignments)
+  and [Birch arm charts](docs/pre-mr-models.md#compare-a-donor-and-recipient)
+  directly with `--out`. The campaign prints a command for each available
+  page. Existing files and the default terminal outputs are preserved.
+  Repeat verification displays both the assumed ASU and full design sizes.
 - Find [installed command examples](docs/README.md#find-a-command-offline)
   by task with `nasolve guide` or save a searchable offline page. The
   command catalogue adds routes, display titles and labels for optional

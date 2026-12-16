@@ -181,7 +181,7 @@
       "mode": "inspection",
       "availability": "Willow development branch",
       "argv": ["nasolve", "premr", "verify", "repeat-trial", "--run", "1"],
-      "result": "Reopen the chosen search. Inspect only a written rank. Add --observed-mtz ORIGINAL.mtz to each premr command in this route to recheck the original flags if the search was prepared from those observations. Omit it for a work-only packet.",
+      "result": "Reopen the chosen search. Compare the assumed asymmetric unit with the complete design. Inspect only a written rank. Add --observed-mtz ORIGINAL.mtz to each premr command in this route to recheck the original flags if the search was prepared from those observations. Omit it for a work-only packet.",
       "guide": "docs/pre-mr-models.md#follow-the-strands-across-three-crystal-images"
     },
     "pre_mr_unedited_review": {
@@ -321,10 +321,10 @@
     "fixed_site_cyclic_review": {
       "title": "Compare three assignments on fixed sites",
       "mode": "inspection",
-      "argv": ["nasolve-register-preview", "MODEL.cif", "REGISTER_LEDGER/ledger.json", "ORDER.fa", "--centre-start", "10", "--cyclic", "--json"],
+      "argv": ["nasolve-register-preview", "MODEL.cif", "REGISTER_LEDGER/ledger.json", "ORDER.fa", "--centre-start", "10", "--cyclic", "--json", "--out", "comparison.json"],
       "reopen_label": "Save the HTML view separately",
-      "reopen_argv": ["nasolve-register-preview", "MODEL.cif", "REGISTER_LEDGER/ledger.json", "ORDER.fa", "--centre-start", "10", "--cyclic", "--html"],
-      "result": "Compares three strand assignments on fixed sites. Save the JSON output as a fresh comparison.json for the seed command. Keep the HTML output in a separate local file. The comparison selects no model.",
+      "reopen_argv": ["nasolve-register-preview", "MODEL.cif", "REGISTER_LEDGER/ledger.json", "ORDER.fa", "--centre-start", "10", "--cyclic", "--html", "--out", "arms.html"],
+      "result": "Compares three strand assignments on fixed sites. Keep comparison.json for the seed command. Open arms.html locally. Use the same model, ledger, order, centre and any --protect choices for both outputs. The comparison selects no model.",
       "guide": "docs/fixed-track-register.md#compare-all-three-assignments"
     },
     "fixed_site_checked_seed": {
@@ -581,8 +581,8 @@
       "availability": "Willow development branch",
       "argv": ["nasolve", "premr", "templates", "TEMPLATE_COLLECTION", "--compare-arms", "3T17", "3T18", "--json"],
       "reopen_label": "Save the HTML view separately",
-      "reopen_argv": ["nasolve", "premr", "templates", "TEMPLATE_COLLECTION", "--compare-arms", "3T17", "3T18", "--html"],
-      "result": "Inspect physical arm registers, endpoints and observed crystal evidence. Save HTML output to a new local file for a side-by-side chart.",
+      "reopen_argv": ["nasolve", "premr", "templates", "TEMPLATE_COLLECTION", "--compare-arms", "3T17", "3T18", "--html", "--out", "donor-arms.html"],
+      "result": "Inspect physical arm registers, endpoints and observed crystal evidence. Open donor-arms.html locally for the side-by-side chart. Existing files are preserved.",
       "guide": "docs/pre-mr-models.md#compare-a-donor-and-recipient"
     },
     "campaign_donor_review": {
@@ -707,7 +707,7 @@
       "availability": "Willow development branch",
       "argv": ["nasolve", "cif-doctor", "assess", "--run", "AUTO_RUN", "--checkpoint", "CHILD", "--refined-links", "--json"],
       "guide": "docs/register-doctor.md#check-what-refinement-actually-bonded",
-      "result": "For a checked registry checkpoint, read preflight_links, refined_links, dictionary_status and status together. Inspect missing stages. Use verify-bonds separately for a DNA rank and final bond table."
+      "result": "For a checked registry checkpoint, read preflight_links, refined_links, dictionary_status and status together. UNASSESSED can mean the final rows are visible but the matching preparation is missing. Use verify-bonds separately for a DNA rank and final bond table."
     },
     "native_link_restraints": {
       "mode": "inspection",

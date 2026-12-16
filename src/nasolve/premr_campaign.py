@@ -486,8 +486,13 @@ def command(args):
             if cyclic["status"] == "COMPARED":
                 cases = ", ".join(f"{row['degrees']}° {row['status']}" for row in cyclic["candidates"])
                 print(f"  Fixed-site registers · {cases} · {cyclic['receipt']}")
-                print("  From the placements directory, redirect this command to a fresh HTML file")
-                print("  " + shlex.join(cyclic["html_argv"]))
+                # Keep the machine command relocatable. Only the live terminal uses
+                # the current root, so copying it from a different folder also works.
+                preview = cyclic["html_argv"]
+                paths = [str(root.resolve() / relative) for relative in preview[1:4]]
+                page = f"{item['case']}-{item['role']}-run-{item['run']}-rank-{item['rank']}.html"
+                print("  Save the view in your current folder. Choose a fresh filename outside the campaign.")
+                print("  " + shlex.join([preview[0], *paths, *preview[4:], "--out", page]))
             else:
                 print(f"  Fixed-site registers · {cyclic['status']} · {cyclic['reason']}")
     return 0

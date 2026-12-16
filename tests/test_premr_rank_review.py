@@ -1,5 +1,6 @@
 """Packing decisions on placement results are bound to the original working search."""
 import json
+import shlex
 import shutil
 import sys
 from types import SimpleNamespace
@@ -125,7 +126,11 @@ def test_historical_identity_adds_only_a_portable_comparison(placed_triangle, mo
     assert _review(moved) == 0
     text = capsys.readouterr().out
     assert "120°" in text and summary["receipt"] in text and item["action"] in text
-    assert "nasolve-register-preview" in text and "--html" in text
+    line, = (line for line in text.splitlines() if line.strip().startswith("nasolve-register-preview "))
+    argv = shlex.split(line)
+    assert argv[:4] == [summary["html_argv"][0], *(str(moved / p) for p in summary["html_argv"][1:4])]
+    assert argv[4:-2] == summary["html_argv"][4:]
+    assert argv[-2:] == ["--out", "a-whole-run-1-rank-1.html"]
 
 
 @pytest.mark.parametrize("member", ["review", "model", "ledger", "target", "comparison", "missing"])
