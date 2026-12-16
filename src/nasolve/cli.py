@@ -1649,10 +1649,10 @@ def _refine_doctor(args: argparse.Namespace) -> int:
         for action in triage.get("next_actions", []):
             print(f"  Next: {action}")
     if result.recommended_checkpoint:
-        inspect_command = shlex.join([
-            "nasolve", "show", str(result.run_directory),
-            "--checkpoint", result.recommended_checkpoint,
-        ])
+        inspect_args = [
+            "show", str(result.run_directory), "--checkpoint", result.recommended_checkpoint,
+        ]
+        inspect_command = shlex.join(["nasolve", *inspect_args])
         select_command = shlex.join([
             "nasolve", "checkpoints", "use", str(result.run_directory),
             result.recommended_checkpoint,
@@ -1675,10 +1675,7 @@ def _refine_doctor(args: argparse.Namespace) -> int:
                     print()
                     answer = "n"
                 if answer in {"i", "inspect"}:
-                    view_status = _show(argparse.Namespace(
-                        target=result.run_directory, dataset=None, stage=None,
-                        checkpoint=result.recommended_checkpoint, coot=None,
-                    ))
+                    view_status = _show(build_parser().parse_args(inspect_args))
                     if view_status == 0:
                         print("Inspect the model and maps in Coot, then return here to enter y or n.")
                     else:

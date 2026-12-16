@@ -406,7 +406,10 @@ If the selected MTZ contains `ANOM` and `PHANOM`, `show` also opens a named
 refinement MTZ files, it also checks the refinement MTZ recorded for that same
 checkpoint. Availability depends on the columns, so fixed-scattering and
 refined-anomalous results both work; a mean-only result without this pair opens
-its usual maps. This also works from Refine Doctor's `i` inspection option.
+its usual maps. At Refine Doctor’s selection prompt, `i` opens the
+recommended checkpoint with the same options as its printed `nasolve show`
+command. Return to the prompt to select it with `y` or keep the current
+checkpoint with `n`. A failed launch also returns you to the prompt.
 The usual maps and their refinement/scroll controls are preserved. Coot's log
 records whether the extra map was loaded, already open, absent, or failed.
 

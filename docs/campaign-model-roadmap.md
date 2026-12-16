@@ -330,6 +330,13 @@ the second site's crystal image and the deviation from its targets.
 The 899 capture covers two A/F pairs and four flanking pairs.
 Whole-model covalent geometry still requires a separate verified table.
 
+**W580 · [Review a paused placement](register-doctor.md#review-a-paused-campaign).**
+On 899-9N, both the four-cycle G19 model and the automatic Phaser
+placement allowed a local G2 recut. Both recovered the G18→19 join.
+All three sticky interfaces remained open. [Local inspection](centre-recut-diffraction.md#review-the-local-files)
+also held the original G19 files for annotation review. Resolve the
+sample order independently before attributing a cut to the mount.
+
 **Later candidate examples include 3T16 and 7R96.** Review existing evidence before choosing.
 The registered 3T16 measured-donor experiment currently ends at partial placement;
 its full preparation/refinement comparison remains open. The 7R96 data and

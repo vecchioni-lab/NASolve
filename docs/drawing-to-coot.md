@@ -106,8 +106,10 @@ For an ordinary dataset campaign, `nasolve campaign status ROOT --json` lists
 selected numerical checkpoints and the recipients that still need work after
 the batch finishes. Each proposed source retains its inspection status and
 each recipient keeps its original run. The ordinary report is read-only.
-Use `nasolve campaign run ROOT --no-private-donors` to pause it for that
-campaign. [Ordinary campaign decisions](campaign-execution.md)
+To pause local donor use without starting work, run
+`nasolve configure private-donors off`, then check `nasolve campaign status ROOT --json`.
+For a campaign-specific pause, add `--no-private-donors` only to a run you
+already intend to start or resume. [Ordinary campaign decisions](campaign-execution.md)
 
 ### Compare the duplexes before transferring a bend
 
@@ -421,8 +423,10 @@ stayed between 27.49 and 36.72 Å. A different cut could not fix this
 placement. The collection name alone cannot identify the mounted order.
 
 Starting from a [full-auto pause](register-doctor.md#review-a-paused-campaign)
-instead uses the selected Phaser placement and its map. That path can
-compare the same cuts before PostMR. It keeps the two models separate.
+uses the selected Phaser placement and its own map. Here the operator
+requested a separate join trial before PostMR. The restored bond again
+measured 1.607 Å, with all intended end contacts still 27.65–36.88 Å apart.
+Neither trial replaced its parent.
 
 The final rank and its native bond table can be checked here without an
 ordinary registry entry. `nasolve cif-doctor assess --run … --refined-links`

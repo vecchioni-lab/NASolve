@@ -22,6 +22,12 @@ nasolve campaign run ROOT --dataset CASE --through phaser --no-activate
 nasolve campaign status ROOT
 ```
 
+At this boundary, [check the status fields](campaign-execution.md#structured-output-and-exit-codes).
+For example, the public DOHU case reached `PAUSED` with `next_stage = postmr`
+and `inspection_required = true`. The native `PHASER.log` and captured
+`launcher.log` reopened separately after moving the campaign. Altering
+either on a disposable copy blocked that copy.
+
 For a nonstandard construct supply the complete ordered sequence and an
 independent model in the dataset, use its own recipe and omit `--frames-dir`.
 The original MTZ can expose test reflections during ordinary MR. Check the
@@ -56,7 +62,12 @@ sequence_file = target.fa
 Save the following recipe as `FULL_AUTO.toml` outside `ROOT`. It is
 separate from the installed planning preset. Use
 `nasolve campaign plan ROOT --preset FULL_AUTO.toml --dataset CASE`,
-then the same run and status commands above.
+then the same run and status commands above. In the 899-9N G19 example
+Phaser selected all 2,364 amplitudes, including the 136 historical test
+rows. The campaign paused after a successful placement. The
+[contact review](register-doctor.md#review-a-paused-campaign) still held
+the model. A separate P6 trial with a G1 model had no solution. The order,
+search model and crystal setting all changed between trials.
 
 ```toml
 schema_version = 2

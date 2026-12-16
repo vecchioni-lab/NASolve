@@ -390,8 +390,10 @@ it. Setting it to `on` allows lookup and contribution again in campaigns
 whose own switch is enabled. A pause also writes a
 `.private-donors-off` marker beside the active configuration. Keep them
 together when moving settings. Only an explicit `nasolve configure
-private-donors on` clears it. Older installations may ignore this marker.
-Check the active installation before using a private library. An enclosing
+private-donors on` clears it. If you paused on an older build, issue
+`nasolve configure private-donors off` once after upgrading to create the
+marker. Checking status alone leaves the settings untouched. Older builds
+may ignore the marker. Use the updated installation for private work. An enclosing
 workflow pause also applies when resuming `placements/` directly. Re-enable
 from the outer workflow.
 

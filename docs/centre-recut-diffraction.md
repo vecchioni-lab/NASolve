@@ -68,14 +68,17 @@ and final file pair. Nothing is submitted or certified.
 * **Diffraction.** For the native single-block merged-intensity export, match
   signed indices to the combined MTZ, I and σI to the input at native
   precision, every original integer flag and the selected or filtered status.
-  Keep unmeasured rows separate. This check does not recalculate R factors.
+  Keep unmeasured rows separate. Ordinary inspection replays Rwork and
+  Rfree from saved factors. The extra CIF check compares rows, flags and
+  selection without fitting a new model.
 
 New native receipts record the reflection CIF digest when written.
 An older run can report `UNBOUND`. Use `--reflection-sha256 DIGEST` only
 with an independently recorded hash from that experiment. Computing a fresh
 hash of a loose file cannot establish its origin.
 
-**899-9N example.** Both formats confirmed 119/119 links. Six ends remained
+**899-9N example.** The archived run needed the independently recorded
+reflection CIF digest for these counts. Both formats confirmed 119/119 links. Six ends remained
 unresolved and the closest intended contact was 27.49 Å. The model CIF
 marked 148 inter-base contacts as covalent and lacked polymer entity
 assignments. The intensity file retained 2,197 work and 135 test reflections

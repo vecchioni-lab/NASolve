@@ -48,6 +48,8 @@ Check `PAUSED` and `next_stage = postmr` in campaign status. Open
 `status = MR_SUCCESS`. A missing model, a
 different crystal setting or `MR_REVIEW` needs investigation first.
 
+Use the [NAPrep triangle pair register](drawing-to-coot.md#check-the-triangle-exporter)
+as `drawing.json`. It supplies the drawing numbers and duplex axes.
 In the 899 example the search model starts its centre strand at drawing
 site G19. A second oligo order starts at G2. Replace these choices and the
 three drawing axes with yours. Keep both orders in physical 5′ to 3′ order.
@@ -75,8 +77,16 @@ centre bridge matching the supplied order and seed, with no rod rotation,
 base change or new crossover. Read `recovered/recovery.json` and, for a
 tested return, `followup.json`. The diagnostic seeds use canonical DNA.
 Keep the original model for metals, alternate states and displacement
-parameters. This command leaves the campaign paused. A geometry pass
-neither selects the child nor fits diffraction data.
+parameters. This command leaves the campaign paused. The result is a
+geometry trial only. There is no selection or diffraction fit.
+
+**Reading the 899 pause.** With the verified duplicate-label warning
+accepted, both cuts and all three arm assignments were measured. The
+zero-turn G2 trial restored drawing G18→19 at 1.607 Å. The optimizer hit
+400 iterations. `WRITTEN_GEOMETRY_PASS` describes the written checks.
+The closest intended sticky contact was still 27.65 Å away. A clear
+clash screen here reflects a lack of neighbours. Revisit placement even
+if `followup.json` suggests `COMPARE_MATCHED_REFINEMENT`.
 
 ## Try a child and return to the parent
 

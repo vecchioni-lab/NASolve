@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+- Keep [Refine Doctor inspection](README.md#inspect-the-prepared-model-in-coot) working alongside the
+  offline density viewer. The `i` choice uses the same Coot defaults as
+  the printed `show` command and leaves checkpoint selection to the user.
+
 - [Pause full auto for a drawing review](docs/register-doctor.md#review-a-paused-campaign).
   `nasolve guide --route full-auto` leads through planning, placement and
   status, including the three required processing files. With a matching

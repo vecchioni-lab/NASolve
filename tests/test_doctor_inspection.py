@@ -9,7 +9,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from nasolve.cli import main
+from nasolve.cli import build_parser, main
 from nasolve.config import AppConfig
 from nasolve.coot_runtime import CootDiscoveryError, CootInstallation
 from nasolve.coot_view import launch_coot_view
@@ -91,6 +91,16 @@ class DoctorInspectionTests(unittest.TestCase):
             code=code, output=output.getvalue(), errors=errors.getvalue(),
             prompts=prompts, launch=launch, select=select, discover=discover,
         )
+
+    def test_inspection_uses_the_same_defaults_as_the_printed_show_command(self):
+        printed = self.run_prompt([], terminal=False).output.splitlines()
+        command, = [shlex.split(line.strip()) for line in printed
+                    if line.startswith("  nasolve show ")]
+        with patch("nasolve.cli._show", return_value=0) as show:
+            result = self.run_prompt(["i", "n"])
+        show.assert_called_once_with(build_parser().parse_args(command[1:]))
+        self.assertEqual(result.code, 0)
+        result.select.assert_not_called()
 
     def test_inspect_then_yes_reprompts_and_opens_exact_checkpoint(self):
         result = self.run_prompt(["i", "y"])
