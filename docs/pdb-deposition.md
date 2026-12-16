@@ -11,6 +11,12 @@ intensities and original integer flags. The amplitude-based examples below
 use different columns. Resolve unexplained links, entity assignments and
 crystal contacts before proceeding. The check has no submission step.
 
+Open `local-review.json` and check the listed reasons. `HOLD` means
+something needs attention. `INSPECTION_REQUIRED` still requires a
+scientist to review the pair. A [paused placement](register-doctor.md#review-a-paused-campaign)
+or a locally repaired seed has no new refinement file pair. Keep its
+parent files with their original experiment.
+
 ## Write both files
 
 AutoRefine already requests both CIF outputs. For a standalone `phenix.refine` job, enable model mmCIF and reflection CIF in **Output**. These two settings produce the files listed below.

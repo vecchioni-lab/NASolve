@@ -1,10 +1,13 @@
 # Recipe-controlled full auto
 
-Status: the full-auto/component patch is published; a fresh native campaign
-returned four SOLVED outcomes (EA, DiU, Q5cm and provisionally selected QiC).
-See [live evidence and reporting follow-up](full-auto-patch-handoff.md) for
-exact checkpoints, test results and remaining inspection/merge checks.
-Guarded behavior stays the default; numerical success is not user approval.
+Use a full-auto recipe when you already have a search model and want
+NASolve to follow a defined sequence of steps. The default policy is
+guarded. You can stop full auto at a named stage, inspect the model
+and resume the same run later. A numerical success still needs review.
+
+If you have a drawing and no model, [start with a drawing campaign](#starting-with-only-a-drawing-and-processed-observations).
+The [four-dataset control](full-auto-patch-handoff.md) records an earlier
+full run and the decisions that still required human inspection.
 
 ## Review one dataset
 
@@ -19,7 +22,7 @@ frame overrides.
 ```bash
 nasolve campaign plan ROOT --preset docs/recipes/full-auto-5w6w.toml --dataset CASE --frames-dir MR_frames
 nasolve campaign run ROOT --dataset CASE --through phaser --no-activate
-nasolve campaign status ROOT
+nasolve campaign status ROOT --json
 ```
 
 At this boundary, [check the status fields](campaign-execution.md#structured-output-and-exit-codes).

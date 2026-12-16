@@ -7,6 +7,13 @@ an independently built whole molecule. Compare the two routes on
 connectivity, crystal contacts, density and matched refinement.
 [Command index](#find-the-next-command)
 
+**Choose your starting point.** Use `nasolve guide --route drawing`
+to build an initial model or `nasolve guide --route campaign` for a
+collection of drawings. With an independent model, use
+[the full-auto recipe](campaign-full-auto.md#review-one-dataset).
+If that campaign is already paused after Phaser, go straight to
+[the placement review](register-doctor.md#review-a-paused-campaign).
+
 ## Check the triangle exporter
 
 Run `naprep pairs --help` in the NAPrep environment. Look for

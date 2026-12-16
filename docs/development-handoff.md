@@ -63,14 +63,17 @@ Keep all three models for inspection. The
 is automatic. Refinements run separately. B08 still needs its independent
 intact-body control.
 
-**Merge review · `41a94014`.** The full suite passed 16,469 tests and
+**Willow → main · W580.** The tested runtime is
+`41a9401498722f253e9d3ff92f02424f2c87b7d1`. The full suite passed 16,469 tests and
 342 subtests with 18 skips. Rowan checked moved campaigns and donor
 preferences. Hazel checked the atom labels, images and final files.
 The installed [command guide](README.md#find-a-command-offline),
 [public examples](p1-register-walkthrough.md) and returning-user
 checks passed. See `validation.json` beside the review for the exact
 commands, native coverage and earlier Refine Doctor failure.
-The merge decision remains with Simon.
+The integration carries that runtime and the [current user routes](README.md#find-a-command-offline).
+The scientific holds remain in force. See the local integration record at
+`NASolve:branch-artifacts/willow/2026-12-16-willow-main-001/README.md`.
 
 **Prior controls.** [W560–564](topostitch-roadmap.md) connect
 [rank review](pre-mr-models.md) to a [three-way view and explicit seed](fixed-track-register.md#use-a-reviewed-comparison).
@@ -155,15 +158,11 @@ GitHub workspace. [Check the NAPrep option](drawing-to-coot.md#check-the-triangl
 before a drawing campaign. NAPrep `c6d4acaf` reproduced both saved 899
 layouts. The tag with the same version number lacks the triangle flag.
 
-Remote branch checks on 16 December showed
-`1daaeb4bb17741bf1f0c1fbcf9336cceaa944c6a` on main and `734d683f` on Willow.
-Recheck both before merging. The [W567 study](a2t7-centre-register.md)
-and the density changes at `5d19f1b9` have their local replay in
-`NASolve:branch-artifacts/willow/2026-12-14-a2t7-centre-001/README.md`.
-Compare the earlier candidate and validation
-in `NASolve:branch-artifacts/willow/2026-12-14-merge-check-001/README.md`
-with the earlier full run at `cf9373a28bdbed59b3f336021f90c9b819249a5f`
-(16,205 tests, 342 subtests, 18 skipped). Keep generated evidence local.
+The W580 integration starts at main `1daaeb4b`. The reviewed evidence
+at `4362f10b` adds only the ledger, roadmap, figure and handoff to the
+tested runtime. The final guide changes are documentation only. Keep
+[earlier comparisons](a2t7-centre-register.md) and the installed replay
+in `NASolve:branch-artifacts/willow/2026-12-14-a2t7-centre-001/README.md`.
 
 Birch's maintained [search/template guide](pre-mr-models.md) covers drawing,
 measured-donor and physical-strand workflows. Cedar's [completion queue](cif-doctor-completion-queue.md#pipeline-position)

@@ -8,6 +8,11 @@ repository history.
 
 ## [Unreleased]
 
+- [Choose an installed workflow](docs/README.md#find-a-command-offline)
+  from the material in hand. The [quick start](README.md#start-with-what-you-have)
+  separates drawing searches, campaign pauses and final file checks and
+  explains how to update the examples and keep an earlier donor opt-out.
+
 - Keep [Refine Doctor inspection](README.md#inspect-the-prepared-model-in-coot) working alongside the
   offline density viewer. The `i` choice uses the same Coot defaults as
   the printed `show` command and leaves checkpoint selection to the user.

@@ -6,6 +6,12 @@ command contracts. The [short handoff](development-handoff.md) records ownership
 evidence and the next bounded task. The [TopoStitch descriptor](topostitch.md)
 explains the full path; the [audited roadmap](topostitch-roadmap.md) owns open gates.
 
+**Two ways to reach placement.** With a drawing, NASolve can
+[build a model from the ordered strands](drawing-to-coot.md#start-a-two-crystal-experiment).
+With an independent model, [pause the campaign after Phaser](campaign-full-auto.md#review-one-dataset).
+For a seven-strand DNA case, [compare the physical cuts](register-doctor.md#review-a-paused-campaign)
+and check the ends before proceeding. A local repair stays outside the campaign.
+
 [DOHU from diffraction to a density check](dohu-walkthrough.md) follows
 a modified pair from the published W example into one refinement.
 Use `nasolve guide --route dohu` for the commands and
@@ -200,19 +206,26 @@ nasolve guide verify-bonds
 nasolve guide --route bonds --html commands.html
 ```
 
-Choose a task by what you already have. A **saved campaign** can
-[prepare one arm from three](pre-mr-models.md#prepare-one-repeat-from-a-saved-search)
-with its original work selection before any search. A **placed repeat** leads to
-[measured images and a strand review](pre-mr-models.md#follow-the-strands-across-three-crystal-images).
-A **full-auto placement** can [pause for a seven-strand review](register-doctor.md#review-a-paused-campaign).
-A **final model or checkpoint** leads to [two distinct bond checks](register-doctor.md#check-what-refinement-actually-bonded).
-A **refined, unchanged DNA rank** supports [a local check of both CIFs](centre-recut-diffraction.md#review-the-local-files).
-These are examples and alternatives. Follow the decisions in the task
-header and substitute your own paths. The command shown by a live inspection
-carries the actual rank, operator or labels for that case. Keep that
-same written rank throughout inspection and handoff. The private donor
-switch changes the campaign setting on future resumes. Saving or copying
-an example never changes that setting.
+Use `nasolve guide --route NAME` with a name from this table.
+The guide prints commands and the decisions between them. Only running
+the commands carries out the work.
+
+| Route | Use it to |
+| --- | --- |
+| `dohu` | [Follow a public example](dohu-walkthrough.md) through refinement and a 3D density check. |
+| `drawing` | [Build a triangle](pre-mr-models.md#build-one-unplaced-triangle-from-its-ordered-strands) from its physical strands. |
+| `campaign` | [Run or reopen a drawing campaign](pre-mr-models.md#run-and-resume-a-drawing-campaign) and [prepare one arm](pre-mr-models.md#prepare-one-repeat-from-a-saved-search) if the crystal permits it. |
+| `full-auto` | [Plan with an existing model](campaign-full-auto.md#review-one-dataset) and inspect a paused placement. |
+| `birch` | [Compare donor arms](pre-mr-models.md#compare-a-donor-and-recipient) or [test a measured bend](pre-mr-models.md#compare-two-repeat-searches). |
+| `repeat` | [Expand a placed arm](pre-mr-models.md#follow-the-strands-across-three-crystal-images) and [check edits](pre-mr-models.md#review-a-placed-repeat-after-editing). |
+| `register` | [Compare strand assignments](fixed-track-register.md#compare-all-three-assignments) and inspect a phosphate. |
+| `ends` | [Inspect sticky ends](sticky-end-chi.md) and review proposed connections. |
+| `rank` | [Carry a chosen complete placement into PostMR](drawing-to-coot.md#carry-a-complete-rank-into-refinement). |
+| `bonds` | [Check a final bond table or checkpoint](register-doctor.md#check-what-refinement-actually-bonded) or [review both CIFs from an unchanged rank](centre-recut-diffraction.md#review-the-local-files). |
+
+Substitute your own paths and keep the run, rank and crystal image
+printed by the live inspection together. The private donor switch
+persists on future resumes. Reading or copying an example leaves that setting unchanged.
 
 The guide uses the installed examples even without a source checkout.
 To perform the structural checks, install `topology-fit` from the same

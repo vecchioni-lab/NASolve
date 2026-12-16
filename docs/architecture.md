@@ -2480,6 +2480,10 @@ record and its copy in `run.json` can include `reflection_cif_sha256`
 alongside the existing file inventory. `rank.json` optionally references
 `local-review.json` (`nasolve.register-local-review/1`). Existing inspections
 remain available. Missing historical reflection provenance stays visible.
+`register_local_review` compares both coordinates to the final GEO and
+checks the intensity CIF against the submitted measurements, original
+flags and combined MTZ. A separate recut has no claim on the parent's
+refinement files. Neither local outcome grants submission approval.
 
 Schema-2 recipes may explicitly freeze `postmr.checked_preparation = true`.
 The stage uses ordinary checked PostMR, retains its REVIEW root and records the
