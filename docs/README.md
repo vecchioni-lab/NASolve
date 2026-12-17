@@ -87,6 +87,9 @@ and any written seeds.
 For a **continuous strand split between crystal copies**, [fit the registered
 phosphate](cif-doctor.md#fit-a-verified-cut) with `nasolve autorefine --junctions`.
 Use `nasolve guide junctions` to find the capture, fitting and readback steps.
+If the link is already fitted but the angle is strained, [compare two
+five-cycle fits](cif-doctor.md#regularize-junction-angles) from the same
+checkpoint. Neither trial replaces the selected model.
 
 The [phosphate nick catcher](nick-catcher.md) screens a supplied signed
 difference map across all modeled nucleotide phosphorus sites. The

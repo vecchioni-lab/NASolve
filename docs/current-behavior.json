@@ -957,6 +957,14 @@
       "result": "Use the exact measured parent and its current native reading. Supply a complete junctions.json, this run’s generator-qualified Phaser/premr-placement.json or an intact Pine preview.json. Fits one bond, four angles and three torsions per declared image link. Inspect each saved ID in the child. Use a fresh receipt alone to continue the group.",
       "guide": "docs/cif-doctor.md#fit-a-verified-cut"
     },
+    "regularize_junctions": {
+      "title": "Compare strained junction angles after five Phenix cycles",
+      "mode": "opt_in",
+      "argv": ["nasolve", "refine-doctor", "RUN", "--from", "REFINEMENT_ID", "--regularize-junctions", "NEW_REVIEW"],
+      "reopen_argv": ["nasolve", "cif-doctor", "phosphate-image", "RUN", "--checkpoint", "TRIAL_ID", "--saved-continuation-id", "1", "--restraint-deviations", "--flanking-geometry"],
+      "result": "Start from a completed registered refinement. Refine Doctor captures the native chemistry and runs two unselected siblings, five cycles each. Compare all declared angles, neighbouring sugars and the matched Rwork change in NEW_REVIEW/junctions-review.json. Inspect maps and contacts. Use the actual continuation ID for each link.",
+      "guide": "docs/cif-doctor.md#regularize-junction-angles"
+    },
     "crystal_phosphate_refinement": {
       "mode": "opt_in",
       "native_bond": "New V13 single-link and V14 grouped workers verify one full crystal bond or an exact reciprocal half-energy pair with both endpoint gradients and four bonded-neighbour exclusions. Historical workers remain pinned.",

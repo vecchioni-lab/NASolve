@@ -753,7 +753,20 @@ For a duplex-like arm, retain measured-neighbour and drawing-derived placement a
 
 ### Automatic MR recovery across a campaign
 
-**Next integration priority · 16 December 2026.** Simon’s requested order
+**Keep 899-9N first until the automated solve is reproducible.** The
+two-dataset drawing campaign placed the 9N G2 duplexes on 2,228 working
+reflections with 136 withheld. TFZ-equivalent 11.1 and LLG 164 left
+12 chain labels, 13 continuous fragments and only 113 of 119 intended
+steps. Next replay the written placements against the drawing. Keep
+competing image, arm and register assignments visible. Rebuild all 126
+sites into seven physical strands with the six explicit crossovers.
+In this placement H22 follows L21. Do not join H4 to H22 across the
+numbering gap. Preserve the physical nick. Require an independent
+campaign replay through the end contacts, chemistry, maps and refinement
+before calling this solved. The historical 8CS1 hand build is a comparison
+only.
+
+**Next integration priority · 17 December 2026.** Simon’s requested order
 for triangle searches is below. Use the first compatible source. Record why
 a source is missing, incompatible, already tried or unsuccessful, then move
 on. Keep the original candidate and its result available for comparison.
@@ -788,6 +801,13 @@ and Phenix repair even if one distance is very long. Retain a control.
 
 Release the temporary inter-image terms and compare the two results with
 the same refinement settings, working reflections and original Free flags.
+Finish four or five matched Phenix macrocycles with Cedar checks before
+assessing an Rwork cost, including on the G1 rebuild. Its earlier four-cycle
+release retained 13/14 end distances in range for each repair. Rwork
+rose from 0.2978 in the untreated control to 0.3004 and 0.3011 on common
+indices. Keep both for review. This comparison does not establish which
+centre order was mounted.
+
 Keep signed density and geometry before and after. Persistent negative
 difference density after repair, damaged neighbours or a rise from a
 previously good Rwork through 0.30 should keep the trial out of automatic

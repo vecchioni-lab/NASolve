@@ -8,6 +8,14 @@ repository history.
 
 ## [Unreleased]
 
+- [Compare strained crystal junctions](docs/cif-doctor.md#regularize-junction-angles)
+  with `nasolve refine-doctor RUN --from ID --regularize-junctions NEW_REVIEW`.
+  Two five-cycle fits retain the declared image restraints and current
+  selection. The new local `junctions-review.json` compares written angles,
+  neighbours and matched Rwork. `autorefine --long-junction-fit` runs one
+  side with an explicit parent receipt. Existing defaults and checkpoint
+  formats are unchanged.
+
 - [Fit registered crystal junctions](docs/cif-doctor.md#fit-a-verified-cut)
   with `nasolve autorefine --from PARENT --junctions FILE --native-receipt RECEIPT`.
   A complete Birch junction review, a receiving slice handoff or an intact

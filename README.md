@@ -17,7 +17,7 @@ The R factors improved while a sugar angle moved away from its target.
 | --- | --- |
 | A dataset and a standard frame or your own PDB | [Run one dataset](#run-automr-through-autorefine) or [pause a campaign after Phaser](docs/campaign-full-auto.md#review-one-dataset). |
 | A NAPrep drawing, ordered strands and flagged amplitudes | [Build search models and inspect placements](docs/drawing-to-coot.md). |
-| A strand that continues across symmetry | [Fit the registered phosphate with its angles and torsions](docs/cif-doctor.md#fit-a-verified-cut) using `nasolve guide junctions`. A physical nick stays open. |
+| A strand that continues across symmetry | [Fit the registered phosphate with its angles and torsions](docs/cif-doctor.md#fit-a-verified-cut) using `nasolve guide junctions`. If the angles stay strained, [compare two five-cycle fits](docs/cif-doctor.md#regularize-junction-angles). A physical nick stays open. |
 | A placed DNA triangle | [Check strand order, cuts and sticky ends](docs/register-doctor.md). [Try a different assignment](docs/fixed-track-ledger.md#rotate-a-saved-assignment) on the same sugar sites. Confirm the intended contacts in the same crystal image. |
 | A saved refinement | [Compare two models in 3D](#compare-a-refinement-with-its-parent-offline), [inspect in Coot](#inspect-the-prepared-model-in-coot) or [check the written bonds](docs/register-doctor.md#check-what-refinement-actually-bonded). |
 | Final coordinate and reflection CIFs | [Check an unchanged four-cycle DNA rank locally](docs/centre-recut-diffraction.md#review-the-local-files) or [review a general file pair](docs/pdb-deposition.md). |

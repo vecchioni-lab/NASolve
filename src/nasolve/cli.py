@@ -280,6 +280,11 @@ def build_parser() -> argparse.ArgumentParser:
     _phosphate_topology_arguments(autorefine)
     autorefine.add_argument("--prepared-backbone-source", type=Path, metavar="RUN",
         help="fit a reviewed Coot/ReadySet candidate with the original Free-R flags. With --from postmr in the same run, use its recorded Coot construction. For an imported candidate give --registration-checkpoint")
+    autorefine.add_argument(
+        "--long-junction-fit", action="store_true",
+        help="continue inherited crystal links for five cycles with up to 200 iterations, no weight search "
+             "and no selection (give --from ID and --native-receipt)",
+    )
     autorefine.add_argument("--native-receipt", type=Path,
         help="exact native chemistry receipt for this parent and its restraints; alone continues all inherited crystal phosphates")
     doctor = subparsers.add_parser(
@@ -296,11 +301,16 @@ def build_parser() -> argparse.ArgumentParser:
         help="checkpoint ID or bookmark to diagnose (default: current)",
     )
     doctor.add_argument(
-        "--cycles", type=int, default=3,
+        "--regularize-junctions", type=Path, metavar="NEW_FOLDER",
+        help="compare two five-cycle fits of all inherited crystal links from --from ID, without selection. "
+             "Write the native reading and review outside the run",
+    )
+    doctor.add_argument(
+        "--cycles", type=int,
         help="macrocycles per bounded diagnostic branch (default: 3)",
     )
     doctor.add_argument(
-        "--max-trials", type=int, default=5,
+        "--max-trials", type=int,
         help="maximum eligible Doctor trials, 1-10 (default: 5)",
     )
     doctor.add_argument(
@@ -1399,6 +1409,8 @@ def _autorefine(args: argparse.Namespace) -> int:
                                    phenix_python_executable=python_executable)
             if phosphate is not None:
                 runtime_options["phosphate_request"] = phosphate
+        if args.long_junction_fit:
+            runtime_options["long_junction_fit"] = True
         if args.no_weight_search:
             runtime_options["optimize_weights"] = False
         result = execute_autorefine(
@@ -1570,6 +1582,24 @@ def _refine_doctor(args: argparse.Namespace) -> int:
                 + f"; full output: {log_path}"
             )
 
+        if args.regularize_junctions is not None:
+            from .campaigns import CampaignError
+            from .checkpoint_candidate import CheckpointCandidateError
+            from .junction_regularization import regularize_junctions, summary_lines
+
+            if args.cycles is not None or args.max_trials is not None:
+                raise RefineDoctorError("The junction comparison uses two five-cycle fits. "
+                                        "Omit --cycles and --max-trials.")
+            try:
+                review = regularize_junctions(run, args.from_checkpoint, args.regularize_junctions, phenix, progress)
+                for line in summary_lines(review):
+                    print(line)
+                print(f"Review file  {args.regularize_junctions / 'junctions-review.json'}")
+            except (AutoRefineError, CheckpointError, CheckpointCandidateError, CampaignError,
+                    OSError, ValueError, KeyError, TypeError) as exc:
+                raise RefineDoctorError(str(exc)) from exc
+            return 0
+
         runtime_options = {}
         if args.checked_plane_forces:
             python_executable = phenix.executables.get("phenix.python")
@@ -1584,8 +1614,8 @@ def _refine_doctor(args: argparse.Namespace) -> int:
             phenix_version=phenix.version,
             environment=phenix.environment,
             from_checkpoint=args.from_checkpoint,
-            macro_cycles=args.cycles,
-            max_trials=args.max_trials,
+            macro_cycles=3 if args.cycles is None else args.cycles,
+            max_trials=5 if args.max_trials is None else args.max_trials,
             progress=progress,
             **runtime_options,
         )

@@ -580,6 +580,54 @@ For a restart, capture the **child** again. Run `nasolve autorefine RUN
 the entire original set. A matching child Pine preview may check the same
 set again. It cannot replace the inherited registration.
 
+### Regularize junction angles
+
+**Use this after a registered link has already been fitted.** If the
+O3′–P bond is present but a phosphate or sugar angle is strained, start
+from the **ID** of that completed refinement. Choose a fresh review
+folder outside the numbered run. The command starts two real refinements.
+
+```bash
+nasolve refine-doctor RUN --from REFINEMENT_ID --regularize-junctions NEW_REVIEW
+```
+
+Refine Doctor reads the parent chemistry in Phenix, audits the original
+Free flags and carries every declared link through both fits. Each starts
+from the same coordinates, with five macrocycles and up to 200 minimizer
+iterations per step. Both use checked plane forces, one worker and no
+weight search. The second fit gives geometry more influence. The original
+targets, widths and crystal images stay the same.
+
+Read the two columns as **siblings**. The first uses the standard X-ray
+scale and the second the geometry-conservative scale. The parent column
+is for orientation. Compare Rwork only after both five-cycle logs verify
+and the original observations, selector and final signed indices and
+Free roles match. A rise through 0.30 calls for review. Changed support
+leaves the comparison unassessed. `NEW_REVIEW/junctions-review.json`
+keeps both endpoints, the bonds, angles, torsions, oxygen order and
+adjacent covalent terms. Exit 0 means the review was written.
+**Neither child is selected.** Inspect both maps, sugars, neighbouring
+base pairs and clashes. Avoid selecting a fit on Rfree.
+
+To run one side manually, use a fresh native receipt for that exact
+parent. For a matched control repeat from the same ID with
+`--recipe AutoRefine/default`. These commands also keep the current
+selection. Use each actual continuation ID when inspecting a group.
+
+```bash
+nasolve checkpoints capture-native RUN --from REFINEMENT_ID --out NEW_CAPTURE
+nasolve autorefine RUN --from REFINEMENT_ID --native-receipt NATIVE_RECEIPT.json \
+  --long-junction-fit --recipe AutoRefine/geometry-conservative
+nasolve cif-doctor phosphate-image RUN --checkpoint TRIAL_ID \
+  --saved-continuation-id 1 --restraint-deviations --flanking-geometry
+```
+
+Use the receipt named in `NEW_CAPTURE/capture.json`. The long fit
+inherits the original registration. Use [the first fit](#fit-a-verified-cut)
+to establish it. A display cut, a close contact or a physical nick alone
+cannot supply a bond. See the [5LNA comparison](backbone-chemistry.md#five-cycle-junction-comparison)
+for the difference between a printed angle and a measurement across symmetry.
+
 ### Carrying crystal phosphates through a numbered refinement
 
 Give AutoRefine the checkpoint to fit, the checkpoint where the construct was

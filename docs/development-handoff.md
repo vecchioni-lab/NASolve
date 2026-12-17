@@ -1,16 +1,23 @@
 # NASolve development handoff
 
-Updated **16 December 2026**. The [audited roadmap](topostitch-roadmap.md)
+Updated **17 December 2026**. The [audited roadmap](topostitch-roadmap.md)
 is the decision queue. Linden coordinates the Willow/Pine work. Rowan
 checks the native receiver and Hazel checks written chemistry independently.
 
-**W582 · [Refine a registered crystal junction](cif-doctor.md#fit-a-verified-cut).**
-Use `nasolve guide junctions` for Birch or Pine. Choose the exact parent
-and its native reading. On 5LNA both links received a bond, four angles
-and three torsions each in Phenix 2.2.1-6174 and again after relocation
-and restart. Keep the child under review. The first O3′–P–O5′ angle was
-still 130.82° against 104°. Check adjacent chemistry before selection.
-A display break or a physical nick cannot request a new bond.
+**First open experiment · [899-9N](campaign-model-roadmap.md#automatic-mr-recovery-across-a-campaign).**
+Keep this first until a repeatable automatic run reaches a checked solve.
+The working-data search placed three duplexes. Recover seven physical
+strands and the six crossovers before judging the ends. Leave the real
+nick open. Neither the historical hand build nor the G1 repair identifies
+the mounted order. Assess the Rwork cost of a G1 rebuild only after
+four or five matched Phenix cycles with Cedar geometry checks.
+
+**W582–583 · [Regularize registered image links](cif-doctor.md#regularize-junction-angles).**
+Fit all declared Birch or Pine continuations first. On 5LNA a five-cycle
+geometry-conservative restart brought the two O3′–P–O5′ angles to
+104.48° and 105.48°. Keep both trials unselected. Rwork was 0.3384
+against 0.2796 on the matched standard branch. Inspect the B9/G27 base
+pair and density before considering a checkpoint. Keep genuine nicks open.
 
 **W581 · [Try a strained end pair](sticky-end-chi.md#which-drawn-pairs-are-worth-trying).**
 The 899 campaign placed independent duplexes on working data for 9N and
@@ -21,12 +28,12 @@ after four Phenix cycles without the temporary end restraints. Rwork was
 0.5071. Keep for inspection. `--edge` gives advice only. Add
 `--drawn-edge off` to hide suggestions and keep all source warnings.
 
-Willow `0fd570965eb9971a66b854d914393ee50f766058` passed the unfiltered
-suite on rerun (16,501 tests, 342 subtests, 18 skips). The later edge
-change and display switch passed 102 focused tests and 165 smoke tests with 8 subtests.
-Repeat the full gate on the integrated candidate. See commands, earlier
-timeouts and the private review at
-`NASolve:branch-artifacts/willow/2026-12-16-w581-899-001/README.md`.
+W583 passed 930 focused tests and 83 subtests. The one optional
+test passed under Phenix Python. The smoke, chemistry and workflow
+profiles passed (4031 tests, 57 subtests). See the exact commands and six
+five-cycle fits at `NASolve:branch-artifacts/willow/2026-12-17-w583-junction-001/README.md`.
+The last unfiltered pass was Willow `0fd570965eb9971a66b854d914393ee50f766058`
+(16,501 tests, 342 subtests, 18 skips). Repeat before integration.
 
 **W580 · [899-9N after a pause](register-doctor.md#review-a-paused-campaign).**
 Keep both placements on hold. Guided and automatic G19 each restored
@@ -153,15 +160,7 @@ against both operator audits. Reuse the [factor warning](centre-recut-diffractio
 in ordinary Refine Doctor only after verifying its own matching outputs.
 No automatic scaling or Free R changes.
 
-1. Linden to verify how to bind whole final geometry to a new
-   prepared refinement. Keep the older 899 result limited to
-   the saved pairs. Preserve the [installed walkthrough gate](campaign-model-roadmap.md#report-style-cli-walkthroughs-queued).
-2. [B08 fixed-site review](campaign-model-roadmap.md#rotate-the-strand-assignment-on-fixed-sites)
-   measures missing slots. Repartition and chemical recovery remain open.
-   The [three intact orientations](campaign-model-roadmap.md#three-orientation-asymmetric-triangle-check-w93-planned)
-   need their own post-refinement controls with the answer withheld.
-   Keep the earlier 7U3O nondeposited register and unequal 9ZYW controls.
-3. For 899-9N, confirm which order was mounted. Linden to check
+1. For 899-9N, confirm which order was mounted. Linden to check
    a supported placement against all three interfaces before another
    fit. Keep the automatic search exposure of 136 test rows visible.
    For a changed 899 seam, establish all joins, correct base edges,
@@ -171,6 +170,14 @@ No automatic scaling or Free R changes.
    distinct. Further processing comparisons need an authenticated second
    measurement table from the same sweep. The summary alone cannot
    resolve the possible overlap at RJS-004, slot 9, dataset 3.
+2. Linden to verify how to bind whole final geometry to a new
+   prepared refinement. Keep the older 899 result limited to
+   the saved pairs. Preserve the [installed walkthrough gate](campaign-model-roadmap.md#report-style-cli-walkthroughs-queued).
+3. [B08 fixed-site review](campaign-model-roadmap.md#rotate-the-strand-assignment-on-fixed-sites)
+   measures missing slots. Repartition and chemical recovery remain open.
+   The [three intact orientations](campaign-model-roadmap.md#three-orientation-asymmetric-triangle-check-w93-planned)
+   need their own post-refinement controls with the answer withheld.
+   Keep the earlier 7U3O nondeposited register and unequal 9ZYW controls.
 4. Keep [3T18](topostitch-periodic.md#w528--recover-named-phosphate-frames-and-audit-the-written-endpoint)
    physical P1 geometry and experimental P6₃ scattering separate.
    [Check prior controls](pre-mr-models.md#compare-two-repeat-searches).

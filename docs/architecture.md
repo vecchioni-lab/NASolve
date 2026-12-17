@@ -2116,6 +2116,22 @@ automation but do not replace visual inspection or user approval.
 
 ## Refine Doctor contract
 
+The explicit [junction comparison](cif-doctor.md#regularize-junction-angles)
+uses `junction_regularization` and the existing V13/V14 receiver. It bypasses
+general recipe selection and captures fresh chemistry from a completed
+registered parent. Each child inherits every original ID. AutoRefine
+records `long_junction_fit` and `max_iterations` in the opt-in round’s
+`refinement` block. The frozen native force contracts are unchanged.
+
+A new external `junctions-review.json` (kind `junction-regularization`,
+version 1) records the receipt, parent and child identities, model and
+final geometry hashes, crystal operators, reference terms, observed
+neighbours, Free audit and paired endpoints. Phenix has to report each
+of five macrocycles in order in both verified logs. A different source
+MTZ, selector or final index/flag set suppresses the Rwork difference.
+The review has no checkpoint-selection authority. A failed branch can
+leave a completed sibling. Inspect the registry before retrying.
+
 **Planned coordinated Doctor scope:** the October 11 GeoTest follow-up bundles
 the existing refinement/data/Free-R diagnostics below with the next deterministic
 component/restraint assessor and future model geometry/connectivity assessment,
