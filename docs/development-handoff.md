@@ -6,11 +6,14 @@ checks the native receiver and Hazel checks written chemistry independently.
 
 **First open experiment · [899-9N](campaign-model-roadmap.md#automatic-mr-recovery-across-a-campaign).**
 Keep this first until a repeatable automatic run reaches a checked solve.
-The working-data search placed three duplexes. Recover seven physical
-strands and the six crossovers before judging the ends. Leave the real
-nick open. Neither the historical hand build nor the G1 repair identifies
-the mounted order. Assess the Rwork cost of a G1 rebuild only after
-four or five matched Phenix cycles with Cedar geometry checks.
+[`premr trace`](duplex-register.md) constructs seven resequenced strands
+and `--score-work` suggests a repair order. Keep both tied assignments.
+The best of nine after repair placed seventh in the initial order.
+Connect the physical strand assignments to guided Cedar repair and four
+or five matched Phenix cycles. Check all six crossings, images, ends and
+phosphates. In a separate test all 14 end distances recovered after
+release but Rwork rose. The physical opening remains unresolved.
+Apply the same matched-cycle check to the G1 rebuild before judging its fit.
 
 **W582–583 · [Regularize registered image links](cif-doctor.md#regularize-junction-angles).**
 Fit all declared Birch or Pine continuations first. On 5LNA a five-cycle
@@ -20,18 +23,16 @@ against 0.2796 on the matched standard branch. Inspect the B9/G27 base
 pair and density before considering a checkpoint. Keep genuine nicks open.
 
 **W581 · [Try a strained end pair](sticky-end-chi.md#which-drawn-pairs-are-worth-trying).**
-The 899 campaign placed independent duplexes on working data for 9N and
-8N. Both stop at 113/119 steps. Registration and rebuilding still need
-a separate experiment. In the G2 reconstruction a sound neighbour
-justified trying B2/C1 at 5.536 Å. All five B/C distances were in range
-after four Phenix cycles without the temporary end restraints. Rwork was
-0.5071. Keep for inspection. `--edge` gives advice only. Add
-`--drawn-edge off` to hide suggestions and keep all source warnings.
+The 9N and 8N drawing searches each left 113/119 continuous steps.
+The earlier G2 example at B2/C1 (5.536 Å) supports a trial beside an
+intact pair. `--edge` gives advice only. Add `--drawn-edge off` to hide
+suggestions and keep the measurements.
 
-W583 passed 930 focused tests and 83 subtests. The one optional
-test passed under Phenix Python. The smoke, chemistry and workflow
-profiles passed (4031 tests, 57 subtests). See the exact commands and six
-five-cycle fits at `NASolve:branch-artifacts/willow/2026-12-17-w583-junction-001/README.md`.
+W585 passed 135 targeted tests and the smoke and workflow profiles
+(2,633 tests and 47 subtests). The [899 example](../examples/899/README.md)
+contains the drawing and both sets of flagged amplitudes. The matched
+refinements are separate local evidence. See commands and scope at
+`NASolve:branch-artifacts/willow/2026-12-17-w585-899-001/README.md`.
 The last unfiltered pass was Willow `0fd570965eb9971a66b854d914393ee50f766058`
 (16,501 tests, 342 subtests, 18 skips). Repeat before integration.
 
@@ -148,12 +149,12 @@ when the topology supports it. The checked reader reopened all three
 **Next integration push · [automatic MR recovery](campaign-model-roadmap.md#automatic-mr-recovery-across-a-campaign).**
 W581 tested the ordinary two-dataset campaign and the independent rods,
 recut, transfer and explicit-cell alternatives separately. No accepted
-899 solution. Assemble placed fragments into the ordered strands first.
+899 solution. Pass the traced fragments and their exact images into repair.
 Compare all sticky interfaces in their actual crystal images. Preserve
 promising local repairs through matched refinement. The [drawn-pair
 check](sticky-end-chi.md#which-drawn-pairs-are-worth-trying) now reports
-the 5.5 Å starting window and adjacent support on `--edge`. Automating construction,
-release and map comparison remains open. Keep the seven-source
+the 5.5 Å starting window and adjacent support on `--edge`. Automating
+repair, release and map comparison remains open. Keep the seven-source
 AlphaFold-first fallback and [compact solve record](campaign-model-roadmap.md#a-compact-solve-record-planned)
 as planned work. Scope the next [short forms](campaign-model-roadmap.md#shorter-commands-with-the-same-checks-planned)
 against both operator audits. Reuse the [factor warning](centre-recut-diffraction.md#when-scaling-needs-review)

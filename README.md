@@ -11,6 +11,11 @@ history together.
 Place the model, refine it and inspect a modified base pair in 3D.
 The R factors improved while a sugar angle moved away from its target.
 
+**Working from a drawing?** [Trace two 899 triangles from one drawing](examples/899/README.md).
+Follow the six crossings on 9N and 8N. [Try nine junction placements](docs/duplex-register.md)
+with `nasolve guide --route trace`. Add `--score-work` to the cut command to
+suggest a repair order from the working reflections. Each cut needs repair before refinement.
+
 ## Start with what you have
 
 | Starting material | Next step |

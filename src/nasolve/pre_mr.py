@@ -45,6 +45,20 @@ def add_pre_mr_parser(subparsers):
     run.add_argument("--timeout", type=float, metavar="SECONDS", help="seconds per Phaser search, default and maximum 1200. Warnings at 1 and 10 minutes")
     run.add_argument("--fixed-space-group", action="store_true",
                      help="test only the verified work MTZ's space-group setting, with no alternative hands")
+    trace = actions.add_parser("trace", help="locate three reciprocal junctions on placed duplexes and compare ±1 bp")
+    trace.add_argument("packet", type=Path)
+    trace.add_argument("--run", type=int, required=True, help="numbered native search")
+    trace.add_argument("--rank", type=int, required=True, help="written Phaser rank to trace")
+    trace.add_argument("--observed-mtz", type=Path, help="also verify the original observations and Free R assignments")
+    products = trace.add_mutually_exclusive_group()
+    products.add_argument("--out", type=Path, help="new JSON file with measurements only")
+    products.add_argument("--cuts", type=Path, metavar="NEW", help="write nine unrepaired coordinate trials per minimum")
+    trace.add_argument("--score-work", action="store_true",
+                       help="with --cuts and --observed-mtz, suggest a repair order by working amplitude correlation")
+    trace.add_argument("--step-along", choices=("host", "drawing"), default="host",
+                       help="count ±1 bp on each placed host (default) or in the target axis direction")
+    trace.add_argument("--minimum", type=int, help="with --cuts, write only this numbered minimum (starting at 1)")
+
     pose = actions.add_parser("pose", help="measure where each submitted body sits in a written Phaser placement")
     pose.add_argument("packet", type=Path)
     pose.add_argument("--run", type=int, required=True, help="numbered native search")
@@ -973,6 +987,10 @@ def pre_mr_command(args) -> int:
             except (OSError, ImportError, ValueError, KeyError) as exc:
                 print(f"Additional strand guidance unavailable. {exc}", file=sys.stderr)
             return 0
+        if args.pre_mr_action == "trace":
+            from .pre_mr_trace import command
+
+            return command(args)
         if args.pre_mr_action == "pose":
             from .pre_mr_pose import check_pose_destination, read_pose, report_bytes, write_new_outputs
 
@@ -1174,6 +1192,7 @@ def pre_mr_command(args) -> int:
         )
     except (RuntimeError, OSError, ValueError, subprocess.SubprocessError) as exc:
         action = ("review the repeat" if args.pre_mr_action == "review-repeat" else
+                  "trace the duplex junctions" if args.pre_mr_action == "trace" else
                   "compare the repeats" if args.pre_mr_action == "compare-repeats" else "prepare the PreMR search")
         print(f"Could not {action}: {exc}", file=sys.stderr)
         return 2

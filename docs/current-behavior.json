@@ -140,6 +140,11 @@
         "pre_mr_stitch_window"
       ]
     },
+    "trace": {
+      "title": "Three duplexes and six junction crossings",
+      "decision": "Start with a written rank and its ordered drawing. Use the same run and rank for each command. Keep competing positions and real ends. Stop here for backbone repair before attempting refinement.",
+      "examples": ["pre_mr_placement_pose", "pre_mr_trace", "pre_mr_trace_cuts"]
+    },
     "register": {
       "title": "A disputed strand order",
       "decision": "Check the original order, real ends and crystal contacts first. Compare fixed physical sites without rotating the molecule. A protected conflict blocks a seed requested through its saved comparison. Rebuilding changes joins and may introduce clashes. Inspect the writer before testing any edit.",
@@ -593,6 +598,22 @@
       "argv": ["nasolve", "premr", "pose", "PREPARED_TRIAL", "--run", "1", "--rank", "1", "--out", "chosen-pose.json"],
       "result": "Measures each named input body against the written model in its map frame. Retains original work-set evidence and as-written endpoint positions for declared inter-body strand crossings. Ordinary downstream refinement requires a separate solve checkpoint.",
       "guide": "docs/pre-mr-models.md#measure-a-written-placement"
+    },
+    "pre_mr_trace": {
+      "title": "Count paired positions between junctions",
+      "mode": "inspection",
+      "availability": "Three complete equal duplexes from one drawing",
+      "argv": ["nasolve", "premr", "trace", "PREPARED_TRIAL", "--run", "1", "--rank", "1", "--observed-mtz", "ORIGINAL.mtz", "--out", "positions.json"],
+      "result": "Inspect the six physical crossings, competing crystal images and phosphorus measurements. A negative difference peak is a reason to inspect a site. The physical ends stay fixed.",
+      "guide": "docs/duplex-register.md#trace-a-written-rank"
+    },
+    "pre_mr_trace_cuts": {
+      "title": "Write nine resequenced cuts for repair",
+      "mode": "construction",
+      "availability": "Complete canonical DNA with seven 5′ hydroxyls",
+      "argv": ["nasolve", "premr", "trace", "PREPARED_TRIAL", "--run", "1", "--rank", "1", "--observed-mtz", "ORIGINAL.mtz", "--cuts", "NEW", "--minimum", "1"],
+      "result": "Compare −1, 0 and +1 bp on the placed arms at 0°, 120° and 240°. Omit --minimum to write all tied groups. Add --score-work to suggest a repair order using working amplitudes only. Check trace.json for missing trials and attachment lengths. Each written model requires repair. No selection changes.",
+      "guide": "docs/duplex-register.md#make-nine-cuts"
     },
     "pre_mr_chosen_rank_handoff": {
       "title": "Hand off a reviewed whole rank",

@@ -12,6 +12,7 @@ A successful drawing-built seed gives AutoMR enough correctly arranged DNA to fi
 | A measured neighbour with the same strand paths | Use `premr scaffold` to trim measured spans to the physical strands and resequence them, then `premr prepare --scaffold`. |
 | A triangle whose three arms have the same sequence and drawn pair register | Use `premr repeat` to choose one duplex from the parts library. When one repeat accounts for the asymmetric unit, pass its report to `prepare --asu-repeat`. |
 | A three-arm search with its original flag selection | [Prepare one repeat from the checked search](#prepare-one-repeat-from-a-saved-search) if independent crystal evidence supports one third per ASU. |
+| Three independently placed duplexes from one triangle | [`premr trace`](duplex-register.md) counts the junction intervals and writes nine resequenced trials per minimum. |
 | A placed repeat to inspect as a whole molecule | Run `premr pose --repeat-orbits`, choose a listed generator, and use `premr expand-repeat` to write the physical strands. |
 | A physical expansion with optional coordinate edits | [Review the whole path](#review-a-placed-repeat-after-editing) with `premr review-repeat`. Keep the original packet and both expansion files. |
 | A model already oriented and positioned in the target crystal | Use [`premr placed-phases`](#phase-a-triangle-that-is-already-placed) to combine its fixed-coordinate phases with the measured working amplitudes. |
@@ -1185,6 +1186,10 @@ evidence from an otherwise successful job leaves it in `OUTPUT_REVIEW`.
 in its transfer receipt. Follow the [usual chemistry and observation checks
 for handoff](#refine-a-chosen-whole-model-rank) before carrying a model into
 refinement. Previously recorded runs still reopen with their original policy.
+
+#### Locate junctions on three duplexes
+
+For a complete triangle split into three independent, equal duplexes, [trace both rails](duplex-register.md) on the written rank. A physical strand can leave a duplex and return to the same chain label. Use the drawing to identify the incoming strand. `premr trace --cuts` preserves the intended pairs and real openings. A cut requires repair and refinement before comparison. The whole-rank handoff below requires an independently complete model.
 
 #### Measure a written placement
 

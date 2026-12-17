@@ -402,7 +402,23 @@ identical scientific records, unchanged sources and the same refusals for
 stale workspaces, ambiguous choices, protected sites and edited files.
 No hidden launch, publication, dataset selection or activation.
 
-#### A compact solve record (planned)
+#### A compact solve record (prototype)
+
+The local teaching study maps 15 figures and 24 viewers to 13 questions.
+Six examples cover the two 899 construction routes, persistence of
+sticky contacts, a withheld terminal pair in 1BNA, DOHU density, ASU
+junctions in 5LNA and an FT–Hg constellation. Keep the prototypes for a
+later reporting pass as the solve logic develops. The ordinary reader
+distinguishes the selected checkpoint from the refinement being inspected.
+Automatic generation of all six studies is pending.
+
+Use measured targets, refined values and signed discrepancies. Separate
+a contact distance, a complete pair and a whole interface under one
+image. For metal sites keep the ordered vertex of every angle and show
+competing atoms. Use the same projection for constellations and the same
+camera for 3D comparisons. A withheld-coordinate test cannot stand in for
+a diffraction solution. Preserve gaps in the history and display an
+unmeasured check explicitly.
 
 A five-step strip can show input, search, assembly, refinement and
 inspection. Keep each step to its chosen file, one recorded reason, a
@@ -753,18 +769,53 @@ For a duplex-like arm, retain measured-neighbour and drawing-derived placement a
 
 ### Automatic MR recovery across a campaign
 
-**Keep 899-9N first until the automated solve is reproducible.** The
+**Keep 899-9N first until the automated solve is reproducible.**
+Use the [two-crystal example](../examples/899/README.md) to start from the drawing alone. The
 two-dataset drawing campaign placed the 9N G2 duplexes on 2,228 working
 reflections with 136 withheld. TFZ-equivalent 11.1 and LLG 164 left
 12 chain labels, 13 continuous fragments and only 113 of 119 intended
-steps. Next replay the written placements against the drawing. Keep
-competing image, arm and register assignments visible. Rebuild all 126
-sites into seven physical strands with the six explicit crossovers.
+steps. [Trace the junctions](duplex-register.md) on both rails with
+`premr trace`. The installed command can now reconstruct 126 sites in
+seven ordered strands, including all six crossovers. The two tied 9N
+assignments need separate consideration. Pass the verified assignment,
+both outer tips per arm and all six backbone connections to guided
+repair of a complete target. Keep the source, its image and its physical
+predecessor for each nucleotide. Test the new handoff against both
+assignments, then run four or five matched Phenix cycles. Compare
+common working reflections while keeping the original test assignments.
 In this placement H22 follows L21. Do not join H4 to H22 across the
 numbering gap. Preserve the physical nick. Require an independent
 campaign replay through the end contacts, chemistry, maps and refinement
 before calling this solved. The historical 8CS1 hand build is a comparison
 only.
+
+**Test an early stop after repair.** Use `--score-work` to suggest an
+order, then compare it with the complete set of repaired trials. After
+four or five matched Phenix cycles, Rwork below 0.30 prompts a pause
+to inspect phosphate density, incoming bonds, angles and handedness.
+Keep all remaining cuts available. Measure time to the first usable
+construction and any better alternatives missed by stopping there.
+The first nine put their eventual lowest Rwork seventh by initial
+correlation. No trial reached 0.30 across the 31 distinct G2 assignments.
+Keep a diverse order and test the stopping rule on another crystal before
+saving compute by omitting alternatives.
+
+**Test a bend after placement.** If two end interfaces have consistent
+partners and crystal images, try bending the remaining arm while
+preserving the supported contacts. Compare with the unchanged model
+under matched repair and refinement. Release the trial contacts and
+inspect all three interfaces, both rails, stacking, torsions, phosphate
+geometry, difference density and common working amplitudes. Keep this
+separate from bending an unplaced search model with `bend-body`.
+
+**Control for a local repair.** A later drawing assignment had two whole
+interfaces within 5.50 Å, with competing contacts. In a local trial,
+adding the distant B2/C1 pair to the five nearer pairs gave 14/14
+distances in range after release, compared with 12/14 for five pairs.
+Rwork remained above 0.51 and C1 remained syn. This tested the tips only.
+For a whole-arm test, verify the two proposed anchors against the drawing
+and density, keep the unchanged and tip-only controls and release the
+temporary restraints before comparing fit.
 
 **Next integration priority · 17 December 2026.** Simon’s requested order
 for triangle searches is below. Use the first compatible source. Record why

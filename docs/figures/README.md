@@ -1,5 +1,11 @@
 # Editable feature figures
 
+[The three 899 duplexes](899-junctions.svg) accompany the
+[junction trace](../duplex-register.md). Each row follows one axis of
+the distributed drawing. Cyan sites belong to G. Preserve the reverse
+order of the lower rail, the eight, nine and nine paired intervals
+and the G2 opening when editing the labels.
+
 [The three a2T7 fits](a2t7-density.svg) accompany the
 [centre-register comparison](../a2t7-centre-register.md). The editable
 groups show P positions in their own maps and paired uncertainty on

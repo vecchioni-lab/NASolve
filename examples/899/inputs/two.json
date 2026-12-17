@@ -1,0 +1,49 @@
+{
+  "schema": "nasolve.premr-drawing-batch/1",
+  "datasets": [
+    {
+      "id": "8N-order10",
+      "drawing": "drawing.json",
+      "target": "8N-order10.fa",
+      "observations": "8N.mtz",
+      "axes": [
+        "B",
+        "D",
+        "F"
+      ],
+      "five_prime": "hydroxyl",
+      "strand_starts": [
+        "G=10"
+      ],
+      "accepted_issues": [
+        "duplicate-label"
+      ],
+      "amplitude": "F",
+      "sigma": "SIGF",
+      "free_label": "FreeR_flag",
+      "test_value": 0
+    },
+    {
+      "id": "9N2-order2",
+      "drawing": "drawing.json",
+      "target": "9N2-order2.fa",
+      "observations": "9N.mtz",
+      "axes": [
+        "B",
+        "D",
+        "F"
+      ],
+      "five_prime": "hydroxyl",
+      "strand_starts": [
+        "G=2"
+      ],
+      "accepted_issues": [
+        "duplicate-label"
+      ],
+      "amplitude": "F",
+      "sigma": "SIGF",
+      "free_label": "FreeR_flag",
+      "test_value": 0
+    }
+  ]
+}

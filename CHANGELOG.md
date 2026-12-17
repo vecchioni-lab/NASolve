@@ -8,6 +8,21 @@ repository history.
 
 ## [Unreleased]
 
+- [Place junctions on three duplexes](docs/duplex-register.md) with
+  `nasolve premr trace`. Compare whole-arm assignments and one-base
+  shifts, inspect placed phosphorus in the difference map when available,
+  and use `--cuts` to write nine resequenced trials per minimum. Optional
+  `--score-work` suggests a repair order from the working amplitudes
+  with the original test reflections excluded. The new
+  `nasolve.premr-junction-trace/1` and `nasolve.premr-cut/1` files
+  record unselected trials for repair. Existing runs are unchanged.
+
+- [Trace 899-9N and 899-8N](examples/899/README.md) from one drawing and
+  two flagged amplitude tables in the source examples. Both physical
+  orders are explicit hypotheses. The walkthrough distinguishes the
+  six crossovers from a numbering gap. No solved coordinates, saved
+  runs or personal settings are included in the new example.
+
 - [Compare strained crystal junctions](docs/cif-doctor.md#regularize-junction-angles)
   with `nasolve refine-doctor RUN --from ID --regularize-junctions NEW_REVIEW`.
   Two five-cycle fits retain the declared image restraints and current
