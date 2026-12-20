@@ -1,6 +1,6 @@
 # NASolve documentation map
 
-Updated **16 December 2026**, unified NASolve. Start with the [user guide](../README.md)
+Updated **20 December 2026**, unified NASolve. Start with the [user guide](../README.md)
 for installed commands and the [current behavior JSON](current-behavior.json) for
 command contracts. The [short handoff](development-handoff.md) records ownership,
 evidence and the next bounded task. The [TopoStitch descriptor](topostitch.md)
@@ -59,9 +59,11 @@ have separate requirements.
 **Try a public case.** [Follow a phosphorus through three strand
 assignments](p1-register-walkthrough.md). Reopen a 7U3O seed after moving
 it and see why the unequal 9ZYW arms refuse the same operation. This starts
-from deposited coordinates and map coefficients. The [full placement and
-refinement walkthrough](campaign-model-roadmap.md#report-style-cli-walkthroughs-queued)
-remains open. The [documentation stability gate](collaboration.md#documentation-and-walkthrough-stability)
+from deposited coordinates and map coefficients. For a search from a
+drawing through cut selection for inspection, try [the two 899 crystals](../examples/899/README.md).
+For a complete refinement and map inspection, follow [DOHU](dohu-walkthrough.md).
+The [end-to-end triangle lesson](campaign-model-roadmap.md#report-style-cli-walkthroughs-queued)
+still needs a reproducible repair and refinement step. The [documentation stability gate](collaboration.md#documentation-and-walkthrough-stability)
 requires the README/GitHub entry points, guides and affected walkthrough reports
 to be updated and tested together before a feature reaches main.
 
@@ -210,6 +212,7 @@ environment. No dataset or external calculation is needed for the guide.
 ```sh
 nasolve guide
 nasolve guide --route repeat
+nasolve guide --route trace
 nasolve guide --route full-auto
 nasolve guide verify-bonds
 nasolve guide rotate
@@ -229,6 +232,7 @@ the commands carries out the work.
 | `full-auto` | [Plan with an existing model](campaign-full-auto.md#review-one-dataset) and inspect a paused placement. |
 | `birch` | [Compare donor arms](pre-mr-models.md#compare-a-donor-and-recipient) or [test a measured bend](pre-mr-models.md#compare-two-repeat-searches). |
 | `repeat` | [Expand a placed arm](pre-mr-models.md#follow-the-strands-across-three-crystal-images) and [check edits](pre-mr-models.md#review-a-placed-repeat-after-editing). |
+| `trace` | [Follow six crossings on three placed duplexes](duplex-register.md#trace-a-written-rank) and [compare the proposed cuts](duplex-register.md#which-trial-should-i-repair-first) before repair. |
 | `register` | [Compare strand assignments](fixed-track-register.md#compare-all-three-assignments) and inspect a phosphate. |
 | `ends` | [Inspect sticky ends](sticky-end-chi.md) and review proposed connections. |
 | `rank` | [Carry a chosen complete placement into PostMR](drawing-to-coot.md#carry-a-complete-rank-into-refinement). |

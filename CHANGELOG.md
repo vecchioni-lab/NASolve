@@ -8,6 +8,85 @@ repository history.
 
 ## [Unreleased]
 
+### Molecular replacement · 17 cases, 20 December 2026
+
+We checked whether the proposed strands occupy the intended positions
+(the **register**), then examined the connections and ends separately.
+The panel includes manual repairs and retrospective comparisons. The
+counts describe these experiments. They cannot estimate the success
+rate of an unattended run. A supported register still needs a chemistry
+check before deposition. Paired residuals below are Rwork / Rfree.
+
+| Outcome | Cases |
+| --- | --- |
+| **8 supported registers** | 10HD, 3T18, 5LNA, 7SPL, 9Q5J, 5VY7 and two lab cases |
+| **3 partial placements** | 3T15, 2T8 and 8EPF |
+| **3 unresolved choices** | 2T13 and two lab cases |
+| **1 failed placement** | 5VY6 |
+| **Control** | 899-9N development data |
+| **Stress test** | 9MTD |
+
+**What helped recover the register**
+
+- **10HD.** Among 322,896 assignments, the recovered cut ranked 65,285th
+  by correlation and third by predicted sugar span. We revisited it after
+  seeing the reference. It matched 39/41 positions in the original and
+  41/41 in the re-refined reference. After ten matched cycles, the fit
+  was 0.151 / 0.189 against 0.156 / 0.186 for the reference.
+- **3T18.** The 3T17 guide recovered 18/18 positions before end repair.
+  All five end distances reached their targets under restraint. After
+  release, 18/18 positions and 2/5 end distances held at 6.31 Å
+  resolution. The fit was 0.1215 / 0.1238.
+- **5LNA.** After the first automatic placement failed, both rescued
+  starts matched 17/17 positions. Using all original measurements, the
+  bent start gave 0.2776 / 0.3164 and the straight start 0.3619 / 0.4053.
+  The straight start was closer to the reference core.
+- **7SPL.** A short span identified the left-handed crossing where
+  diffraction alone tied the two directions. A shifted placement gave
+  Rwork 0.2961 after five cycles.
+- **9Q5J.** Broader sampling recovered 12/12 positions on both strands.
+  A corrected bridge with the published sequence gave 0.2925 / 0.2849.
+  The sequence discrepancy remains open.
+- **5VY7.** A fresh L-DNA duplex in the opposite orientation recovered
+  19/19 positions on both strands and five end contacts without end
+  restraints. Rwork reached 0.2537 after backbone repair. The proposed
+  crossover bonds remain uncertain.
+
+**What remains in review**
+
+- **3T15.** The central positions agreed at 15/15 when scored as pairs
+  and 10/15 when both strands had to agree independently. The screw
+  advances a unit cell in three steps. Closing a triangle would be wrong.
+- **2T8 and 8EPF.** On 2T8, the fourth candidate offered a different
+  axis and matched 12/12 crossing sugars. That test ended at docking.
+  On the 8EPF double crossover, all 24 sugars matched their assigned
+  positions at 0.90 Å RMS, yet the best five-cycle fit had Rwork 0.489.
+- **2T13 and two lab cases.** The paper and deposit disagree on the
+  2T13 sequence. The correlation and shortest-span choices matched 6/12
+  and 3/12 crossing sugars respectively. In the lab cases, position and
+  diffraction favoured different candidates.
+
+**What the failures and controls exposed**
+
+- **5VY6.** No completed trial recovered both crossings. The best fit to
+  working data left gaps of 34.23 and 28.25 Å. A control produced two
+  plausible 1.61 Å bonds in the wrong placement.
+- **899-9N.** Only 12 of 18 assignments had matched short refinements.
+  The one with the lowest Rwork on common observations ranked 3rd by
+  sugar span and 13th by initial correlation. The six unrefined alternatives
+  could change that result.
+- **9MTD.** On this nonplanar tile, remapping recovered all 14 physical
+  positions, but the nominated B connection was wrong. A retained
+  alternative matched 47 sugars at 0.624 Å RMS. A terminal phosphate
+  can explain the same peak as a proposed bridge.
+
+### Software changes
+
+- The [documentation map](docs/README.md#find-a-command-offline) now
+  lists `nasolve guide --route trace` and distinguishes the 899, DOHU
+  and P1 exercises. The [milestone ledger](docs/topostitch-roadmap.md)
+  records the teaching checks and the remaining work on automatic repair.
+
 - Review the two passages at a crossing together, including the placed
   O5′–C5′ bonds, the closest facing oxygens and other leaders under
   resolution-band omission. These checks leave the repair order unchanged.

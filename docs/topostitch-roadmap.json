@@ -4,7 +4,7 @@
   "updated": "2026-12-20",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
-  "audited_code_commit": "9a7ae9b106be9fa3aece27238192bae36c49d22c",
+  "audited_code_commit": "3ba1ea0c31a36d91979be50905169cdd8de1e363",
   "runtime_authority": false,
   "finish_lines": {
     "explicit_stitch": "One explicitly chosen canonical connection can be placed, locally qualified, compared against a matched refinement control and inspected as an immutable unselected child (S01, S03-S07). Final altered-arm end-to-end demonstration: pass the frozen geotest panel (B09), including X11_18 in P4_3 and X11_22, after the general geometry/refinement gates.",
@@ -260,14 +260,15 @@
         "E_CHECKED_SEED_JUNCTIONS",
         "E_P1_REGISTER_EXERCISE",
         "E_A2T7_CENTRE_REGISTER",
-        "E_REGISTER_QUEUE"
+        "E_REGISTER_QUEUE",
+        "E_REGISTER_TEACHING"
       ],
       "last_audit": {
         "date": "2026-12-20",
-        "code_commit": "9a7ae9b106be9fa3aece27238192bae36c49d22c",
-        "human_update": 603,
+        "human_update": 610,
+        "code_commit": "3ba1ea0c31a36d91979be50905169cdd8de1e363",
         "reviewer": "Linden",
-        "scope": "Replayed a scored duplex trace after relocation, including both directed steps and the alternative leaders of each local minimum"
+        "scope": "Checked the installed comparison and readback boundaries. Choosing a complete periodic connection automatically remains open"
       }
     },
     {
@@ -21232,6 +21233,15 @@
       "reference": "docs/duplex-register.md#which-trial-should-i-repair-first",
       "result": "Replayed a scored duplex trace after relocation, including both directed steps and the alternative leaders of each local minimum. The local run preserved the earlier correlation-only order as an explicit replay choice.",
       "limitation": "This orders equal-length three-arm hypotheses. A short distance, a strong correlation and proximity to a supplied prediction cannot establish the correct register. Private controls record the runtime used and remain outside the distribution."
+    },
+    "E_REGISTER_TEACHING": {
+      "kind": "Installed teaching workflows",
+      "date": "2026-12-20",
+      "human_update": 610,
+      "code_commit": "3ba1ea0c31a36d91979be50905169cdd8de1e363",
+      "reference": "docs/README.md#find-a-command-offline",
+      "result": "Ran both installed 899 searches, moved and replayed a scored set, and checked the junction and assignment controls offline. Reopened a relocated P1 seed, verified the unequal-arm refusal and inspected the DOHU refinement on its own map.",
+      "limitation": "The 899 lesson stops before chemical repair. P1 uses deposited coordinates. DOHU is a known refinement example. A new, blinded test must follow a triangle through selection, repair and matched refinement."
     }
   },
   "benchmarks": [
@@ -21859,8 +21869,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 606,
-    "next": 607,
+    "current": 610,
+    "next": 611,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -25306,6 +25316,30 @@
         "title": "Distinguish time to first placement from time to checked chemistry",
         "state": "RECORDED",
         "code_commit": "9a7ae9b106be9fa3aece27238192bae36c49d22c"
+      },
+      {
+        "number": 607,
+        "title": "Check an L-DNA duplex built from ideal strands and inspect its released geometry",
+        "state": "RECORDED",
+        "code_commit": "3ba1ea0c31a36d91979be50905169cdd8de1e363"
+      },
+      {
+        "number": 608,
+        "title": "Check crossover paths separately from the sites they connect",
+        "state": "RECORDED",
+        "code_commit": "3ba1ea0c31a36d91979be50905169cdd8de1e363"
+      },
+      {
+        "number": 609,
+        "title": "Distinguish a screw repeat from a closed triangle by its lattice translation",
+        "state": "RECORDED",
+        "code_commit": "3ba1ea0c31a36d91979be50905169cdd8de1e363"
+      },
+      {
+        "number": 610,
+        "title": "Verify the installed cut comparison, teaching cases and open milestones",
+        "state": "RECORDED",
+        "code_commit": "3ba1ea0c31a36d91979be50905169cdd8de1e363"
       }
     ]
   },

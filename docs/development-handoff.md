@@ -30,15 +30,30 @@ The earlier G2 example at B2/C1 (5.536 Å) supports a trial beside an
 intact pair. `--edge` gives advice only. Add `--drawn-edge off` to hide
 suggestions and keep the measurements.
 
-W601–603 added [versioned inspection and replay](duplex-register.md)
-on Willow. The latest focused tests passed 146 cases and the smoke
-profile passed 165 tests and eight subtests. See the local test record
-at `branch-artifacts/willow/2026-12-20-w601-workflow-001/README.md`
-under the everyday checkout. W604–606 record research protocols only.
-For the next comparison keep the two crossing paths together, retain
-controls with identical cleanup, and time placement and chemistry separately.
-The last unfiltered pass was Willow `0fd570965eb9971a66b854d914393ee50f766058`
-(16,501 tests, 342 subtests, 18 skips). Repeat before integration.
+**Willow integration · W610.** The installed [899 exercise](../examples/899/README.md)
+reaches the unrefined cut comparison. [DOHU](dohu-walkthrough.md)
+reaches refinement and map inspection. The [P1 exercise](p1-register-walkthrough.md)
+covers fixed sites, relocation and refusal. The automatic triangle
+workflow still needs a checked repair and refinement.
+
+**Next · Birch.** Audit source sequences and geometry. Preserve
+each original beside any verified local correction. Allow original inputs
+and whole-family exclusions, including all 2T7 relatives or all DXLs. Test
+that an excluded source cannot re-enter through a derivative.
+
+W601–603 added [versioned inspection and replay](duplex-register.md).
+W604–609 record research protocols only. Keep the two crossing paths
+together, retain controls with identical cleanup, and time placement
+and chemistry separately.
+
+**Full regression.** Willow `3ba1ea0c31a36d91979be50905169cdd8de1e363`
+passed 16,560 tests and 342 subtests with 18 skips on Python 3.12.14
+and NARestraints 1.2.0. Only documentation changed after the code freeze.
+The local integration record is
+`branch-artifacts/willow/2026-12-20-w610-main-001/README.md`.
+Use the project environment for pytest. The separate Phenix interpreter
+loaded an older workbook reader and shadowed two test libraries on
+both the baseline and the candidate.
 
 **W580 · [899-9N after a pause](register-doctor.md#review-a-paused-campaign).**
 Keep both placements on hold. Guided and automatic G19 each restored
@@ -159,7 +174,7 @@ promising local repairs through matched refinement. The [drawn-pair
 check](sticky-end-chi.md#which-drawn-pairs-are-worth-trying) now reports
 the 5.5 Å starting window and adjacent support on `--edge`. Automating
 repair, release and map comparison remains open. Keep the seven-source
-AlphaFold-first fallback and [compact solve record](campaign-model-roadmap.md#a-compact-solve-record-planned)
+AlphaFold-first fallback and [compact solve record](campaign-model-roadmap.md#a-compact-solve-record-prototype)
 as planned work. Scope the next [short forms](campaign-model-roadmap.md#shorter-commands-with-the-same-checks-planned)
 against both operator audits. Reuse the [factor warning](centre-recut-diffraction.md#when-scaling-needs-review)
 in ordinary Refine Doctor only after verifying its own matching outputs.

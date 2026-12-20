@@ -347,7 +347,12 @@ repeatable installed workflow without agent-only glue or unresolved major repair
 Reuse [template/transfer evidence](#select-measured-mr-templates-from-a-drawing)
 and [7R96 observation authority](topostitch-periodic.md#w419--compare-the-bent-seed-with-rigid-controls-on-working-amplitudes).
 
-The first walkthrough should cover input acquisition and installation, design or
+The [899 exercise](../examples/899/README.md) now takes a drawing through
+placement, a comparison of physical strand assignments and inspection of
+the unrefined cuts. The next step is to carry a chosen assignment through
+repair, refinement and inspection using the installed commands.
+
+The first triangle walkthrough should cover input acquisition and installation, design or
 related-library search model, MR, supported PostMR/chemistry preparation,
 refinement, and inspection of density, geometry and original Free-R results.
 Each stop explains **what the user has, the command to run, what should appear,

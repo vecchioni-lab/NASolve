@@ -9,7 +9,7 @@ owns the current code/validation edge, and cited evidence owns scientific claims
 A recut changes representation; a bend changes the physical structure. Neither
 operation authorizes a chemical nick or chemistry change.
 
-**Current update: W606 — Distinguish time to first placement from time to checked chemistry.** Next: W607.
+**Current update: W610 — Verify the installed cut comparison, teaching cases and open milestones.** Next: W611.
 
 Use these numbers in human updates. Exact commits remain in the machine ledger;
 earlier history is not renumbered. An update number does not close a scientific gate.
@@ -18,16 +18,16 @@ earlier history is not renumbered. An update number does not close a scientific 
 
 | Update | Work | Record |
 | --- | --- | --- |
-| W597 | Compare placement and reconstruction across three test cases | RECORDED |
-| W598 | Check human and computed assignments with matched treatments | RECORDED |
-| W599 | Distinguish shared directed connections from identical placements | RECORDED |
-| W600 | Test a drawing without a prediction model | RECORDED |
 | W601 | Version the duplex shortlist and draw its competing cuts | RECORDED |
 | W602 | Test mirrored duplexes and account for the centre opening | RECORDED |
 | W603 | Retain local correlation leaders and inspect both directed steps | RECORDED |
 | W604 | Revisit repeated arms with bend and whole-triangle controls | RECORDED |
 | W605 | Separate the placement and prediction checks on a second drawing | RECORDED |
 | W606 | Distinguish time to first placement from time to checked chemistry | RECORDED |
+| W607 | Check an L-DNA duplex built from ideal strands and inspect its released geometry | RECORDED |
+| W608 | Check crossover paths separately from the sites they connect | RECORDED |
+| W609 | Distinguish a screw repeat from a closed triangle by its lattice translation | RECORDED |
+| W610 | Verify the installed cut comparison, teaching cases and open milestones | RECORDED |
 
 ## Finish lines
 
@@ -165,8 +165,8 @@ Identify which duplex ends should meet and in which image/register, with a no-co
 - Account for all design-required ends in one periodic scheme, including permitted self-image partners. A local connection cannot strand another required end; intended free/blunt ends remain explicit.
 
 **Next action:** Test whether retaining the suggested alternatives preserves the correct register after independent chemical repair. Compare both crossover paths with matched controls before changing the queue. Use the W519 complete geometry-only assignment as one control, retaining alternatives and no connection. Generalize physical orbit capacity, including self-image incidence; the private W519 matching script assumes distinct end IDs. Require reviewed source/image/register before preparation; no automated scientific network selection is qualified.
-**Evidence:** [E_SOFTWARE](#e_software), [E_IMAGE_AUDIT](#e_image_audit), [E_SINGLE_EDGE_CAPACITY](#e_single_edge_capacity), [E_FT_USER_CONTINUATION_INTENT](#e_ft_user_continuation_intent), [E_FT_CONFIRMED_CROSSOVER_INTENT](#e_ft_confirmed_crossover_intent), [E_PROCESSED_3LNA_V51_OBSERVATION](#e_processed_3lna_v51_observation), [E_EXPLICIT_SCHEME_CAPACITY](#e_explicit_scheme_capacity), [E_PERIODIC_BEND_CONTEXT](#e_periodic_bend_context), [E_3T18_FRAGMENT_OVERLAP](#e_3t18_fragment_overlap), [E_UNBENT_MR_END_ALIGNMENT](#e_unbent_mr_end_alignment), [E_END_NEIGHBOUR_VIEWS](#e_end_neighbour_views), [E_MEASURED_STEM_WING_SOURCE](#e_measured_stem_wing_source), [E_END_MOTION_NETWORK_LIBRARY](#e_end_motion_network_library), [E_DONOR_REGISTER_REPAIR_STICKY_SCOPE](#e_donor_register_repair_sticky_scope), [E_ORDINARY_DONOR_X_SEARCH](#e_ordinary_donor_x_search), [E_LITERAL_TARGET_X_SEARCH](#e_literal_target_x_search), [E_TARGET_END_NETWORK](#e_target_end_network), [E_PAIRED_PREPARATION_REPLAY](#e_paired_preparation_replay), [E_FIXED_SLOTS_CYCLIC_REPLAY](#e_fixed_slots_cyclic_replay), [E_CHECKED_SEED_JUNCTIONS](#e_checked_seed_junctions), [E_P1_REGISTER_EXERCISE](#e_p1_register_exercise), [E_A2T7_CENTRE_REGISTER](#e_a2t7_centre_register), [E_REGISTER_QUEUE](#e_register_queue).
-**Last audit:** 2026-12-20, Linden, [W603](https://github.com/vecchioni-lab/NASolve/commit/9a7ae9b106be9fa3aece27238192bae36c49d22c); Replayed a scored duplex trace after relocation, including both directed steps and the alternative leaders of each local minimum.
+**Evidence:** [E_SOFTWARE](#e_software), [E_IMAGE_AUDIT](#e_image_audit), [E_SINGLE_EDGE_CAPACITY](#e_single_edge_capacity), [E_FT_USER_CONTINUATION_INTENT](#e_ft_user_continuation_intent), [E_FT_CONFIRMED_CROSSOVER_INTENT](#e_ft_confirmed_crossover_intent), [E_PROCESSED_3LNA_V51_OBSERVATION](#e_processed_3lna_v51_observation), [E_EXPLICIT_SCHEME_CAPACITY](#e_explicit_scheme_capacity), [E_PERIODIC_BEND_CONTEXT](#e_periodic_bend_context), [E_3T18_FRAGMENT_OVERLAP](#e_3t18_fragment_overlap), [E_UNBENT_MR_END_ALIGNMENT](#e_unbent_mr_end_alignment), [E_END_NEIGHBOUR_VIEWS](#e_end_neighbour_views), [E_MEASURED_STEM_WING_SOURCE](#e_measured_stem_wing_source), [E_END_MOTION_NETWORK_LIBRARY](#e_end_motion_network_library), [E_DONOR_REGISTER_REPAIR_STICKY_SCOPE](#e_donor_register_repair_sticky_scope), [E_ORDINARY_DONOR_X_SEARCH](#e_ordinary_donor_x_search), [E_LITERAL_TARGET_X_SEARCH](#e_literal_target_x_search), [E_TARGET_END_NETWORK](#e_target_end_network), [E_PAIRED_PREPARATION_REPLAY](#e_paired_preparation_replay), [E_FIXED_SLOTS_CYCLIC_REPLAY](#e_fixed_slots_cyclic_replay), [E_CHECKED_SEED_JUNCTIONS](#e_checked_seed_junctions), [E_P1_REGISTER_EXERCISE](#e_p1_register_exercise), [E_A2T7_CENTRE_REGISTER](#e_a2t7_centre_register), [E_REGISTER_QUEUE](#e_register_queue), [E_REGISTER_TEACHING](#e_register_teaching).
+**Last audit:** 2026-12-20, Linden, [W610](https://github.com/vecchioni-lab/NASolve/commit/3ba1ea0c31a36d91979be50905169cdd8de1e363); Checked the installed comparison and readback boundaries. Choosing a complete periodic connection automatically remains open.
 
 <a id="s04"></a>
 ### S04 — Place an intact duplex by bounded bending or straightening
@@ -4323,6 +4323,13 @@ On 899-9N the guided four-cycle G19 writer and a paused full-input Phaser writer
 [Evidence contract](duplex-register.md#which-trial-should-i-repair-first) at [W603](https://github.com/vecchioni-lab/NASolve/commit/9a7ae9b106be9fa3aece27238192bae36c49d22c).
 Replayed a scored duplex trace after relocation, including both directed steps and the alternative leaders of each local minimum. The local run preserved the earlier correlation-only order as an explicit replay choice.
 **Limit:** This orders equal-length three-arm hypotheses. A short distance, a strong correlation and proximity to a supplied prediction cannot establish the correct register. Private controls record the runtime used and remain outside the distribution.
+
+<a id="e_register_teaching"></a>
+### E_REGISTER_TEACHING — Installed teaching workflows
+
+[Evidence contract](README.md#find-a-command-offline) at [W610](https://github.com/vecchioni-lab/NASolve/commit/3ba1ea0c31a36d91979be50905169cdd8de1e363).
+Ran both installed 899 searches, moved and replayed a scored set, and checked the junction and assignment controls offline. Reopened a relocated P1 seed, verified the unequal-arm refusal and inspected the DOHU refinement on its own map.
+**Limit:** The 899 lesson stops before chemical repair. P1 uses deposited coordinates. DOHU is a known refinement example. A new, blinded test must follow a triangle through selection, repair and matched refinement.
 
 ## Deferred extensions, not hidden blockers
 
