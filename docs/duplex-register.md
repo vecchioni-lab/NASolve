@@ -73,6 +73,14 @@ The calculation uses the same direct neutral-atom IT92 scattering factors as `pr
 
 **After construction**, regularize the complete backbone, check the physical ends and handedness, then run the same four or five Phenix cycles on each model with the original test flags. Compare Rwork on common reflections and inspect the map, base contacts and phosphate geometry. A short contact alone cannot identify a junction. No trial becomes a refinement checkpoint here.
 
+### If the cut is ambiguous
+
+Select a crossing in the rotating view to highlight its reciprocal passage. Both use the assigned crystal images. The closest of the four opposing O5′ distances and the four O5′–C5′ bond lengths come from the placed hosts, before repair. A missing C5′ stays unknown. Check the incoming phosphate separately. A short oxygen contact or strained bond could be inherited from the search body. Neither changes the order.
+
+Expand **Do other cuts lead on a single measure?** to check alternatives. The `review` record in `shortlist.json` retains the shortest predicted RMS, highest working CC and leaders after omitting each of the six bands in turn. These include ties across the measured pool and within each oxygen minimum. Pooling can hide every leader from one of the tied placements. An incomplete trial can still contribute its available measurement. Inspect a competing host before spending more cycles on the same assignment. The other labels and candidates remain in the full list.
+
+When repair stalls, compare the placement, geometry-only model and refined model on both strands. Check the same ordered nucleotide addresses, image operations and original reflection flags. Test one change at a time against a matched untreated model. Release temporary forces before reassessing the local chemistry, direct working residual and scale. Record a disagreement across amplitude sources or resolution bands. A group omit map can help identify a suspect region. Rebuilding a deleted segment or splitting and rejoining the two passages remains a separate experiment.
+
 ## What happened on 899-9N?
 
 **Keep more than the first few cuts.** The two-minimum replay of the same rank put M1 0° / +1 third by predicted reach and thirteenth by correlation over 18 trials. In the first group of nine, 0° / +1 bp gave the lowest Rwork after repair and four matched Phenix cycles. It was seventh by initial correlation and second by the largest crossover discrepancy. Its Rwork was 0.4919 on 2,194 common working reflections. The centre opening is still uncertain. No cut reached the 0.30 inspection threshold used in the experiment.

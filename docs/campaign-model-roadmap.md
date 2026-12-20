@@ -803,6 +803,16 @@ correlation. No trial reached 0.30 across the 31 distinct G2 assignments.
 Keep a diverse order and test the stopping rule on another crystal before
 saving compute by omitting alternatives.
 
+**Inspect a difficult junction before escalating.** The [two-passage view](duplex-register.md#if-the-cut-is-ambiguous)
+records the oxygen contacts before repair and shows which distinct assignments
+lead on each measure. Next, follow those same sites from the ideal drawing
+through regularization and matched fits. Check both backbone paths, the
+physical nick, chirality and phosphate order. If density warrants a local
+rebuild, mask the suspect centre and fit the flanking phosphates in a
+single frame. Test a sham rebuild, release the temporary restraints and
+compare scale and chemistry on matching work rows. Reserve a split and
+restitch for an unresolved path. This rescue sequence is experimental.
+
 **Test a bend after placement.** If two end interfaces have consistent
 partners and crystal images, try bending the remaining arm while
 preserving the supported contacts. Compare with the unchanged model

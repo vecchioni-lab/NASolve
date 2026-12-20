@@ -49,10 +49,13 @@ tbody button{padding:4px 8px;font-size:14px}tbody button[aria-pressed=true]{back
 <table><thead><tr><th>Before repair</th><th class="left">Cut A</th><th class="right">Cut B</th></tr></thead><tbody id="stats"></tbody></table>
 <p id="why"></p><p class="note" id="reason"></p>
 <h2>Six directed connections</h2>
-<p class="note">Choose a crossing to zoom in. The columns show O3′ to O5′ distances in Å. Drawing numbers follow the original strand diagram.</p>
+<p class="note">Choose a crossing to inspect both passages. The columns show O3′ to O5′ distances in Å. Drawing numbers follow the original strand diagram.</p>
 <table><thead><tr><th>Drawing</th><th class="left">Cut A</th><th class="right">Cut B</th></tr></thead><tbody id="steps"></tbody></table>
 <p id="detail" role="status" class="note"></p>
+<p id="passage" class="note"></p>
 </section></div>
+<details><summary>Do other cuts lead on a single measure?</summary>
+<p id="leads" class="note"></p><p class="note">Changing the working resolution range can change the leader. Check both passages and the placed hosts before rebuilding. A short distance alone cannot confirm a cut.</p></details>
 <a href="figure.svg"><img id="figure" src="figure.svg" alt="Cut distribution, scores and shared directed links"></a>
 <footer id="provenance"></footer>
 </main>
@@ -78,12 +81,20 @@ const X=unit(sub(centers[1],centers[0])),Z=unit(cross(X,sub(centers[2],centers[0
 const basis=Math.hypot(...Z)>.9?[X,cross(Z,X),Z]:[[1,0,0],[0,1,0],[0,0,1]];
 const scenes=ids.map(id=>v.models[id]);
 const keys=v.turns.map(([i,j])=>i+"-"+j);
+function junction(m){return m.junctions?.find(group=>group.turns.includes(focus))}
+function passage(m,tag){
+ const j=junction(m);if(!j)return "";
+ const sites=j.turns.flatMap(i=>v.turns[i]);
+ const sizes=j.O5_C5_A.map((d,i)=>label(sites[i])+" "+val(d));
+ return tag+" · Nearest opposing O5′ atoms "+j.closest_sites.map(label).join(" / ")+" at "+val(j.closest_A)+" Å. O5′–C5′ lengths in Å, "+sizes.join(", ")+".";
+}
 function render(){
  const w=canvas.clientWidth,h=canvas.clientHeight,pixel=Math.min(2,devicePixelRatio||1);
  if(!w||!h)return;
  canvas.width=w*pixel;canvas.height=h*pixel;ctx.scale(pixel,pixel);
  const pts=[...a.xyz,...(get("show").checked?b.xyz:[])];
- const region=focus<0?pts:v.turns[focus].map(k=>a.xyz[k]);
+ const turns=junction(a)?.turns??[focus];
+ const region=focus<0?pts:turns.flatMap(k=>v.turns[k]).map(k=>a.xyz[k]);
  const center=mean(region),rad=Math.max(focus<0?1:14,...region.map(p=>Math.hypot(...sub(p,center))));
  const scale=zoom*.44*Math.min(w,h)/rad;
  function project(p){
@@ -111,7 +122,7 @@ function render(){
   }
   v.turns.forEach(([i,j],k)=>{
    const u=p[i],t=p[j],c=front?"#813a91":"#c6631e";
-   ctx.globalAlpha=focus<0||k===focus?1:.32;
+   ctx.globalAlpha=focus<0||turns.includes(k)?1:.32;
    line(u,t,c,2.4,[5,3]);
    const angle=Math.atan2(t[1]-u[1],t[0]-u[0]);
    for(const x of [u,t]){ctx.beginPath();ctx.arc(x[0],x[1],front?5:7,0,Math.PI*2);ctx.lineWidth=2;ctx.strokeStyle=c;ctx.stroke()}
@@ -154,6 +165,7 @@ function update(){
  });
  get("detail").textContent=focus<0?"The orange and green traces may coincide. A gap in the sugar trace is not a measured covalent bond.":
   "Focused on A. Linear positions "+v.turns[focus].map(k=>v.linear[k]).join(" → ")+". Incoming host P distance from O3′ in Å, A "+val(a.distances[focus][1])+" and B "+val(b.distances[focus][1])+". A dash means missing phosphorus.";
+ get("passage").textContent=[passage(a,"A"),passage(b,"B")].join(" ").trim();
  get("link").href="#"+[i+1,j+1,focus+1].join("/");
  render();
 }
@@ -165,6 +177,9 @@ function load(){
 }
 get("intro").textContent=r.ranked+" of "+ids.length+" labelled cuts scored. "+r.proposals.length+" proposed for repair. M is the oxygen minimum, followed by arm rotation and step in base pairs.";
 get("version").textContent=r.version;
+const names=xs=>xs.join(", ")||"unavailable";
+get("leads").textContent="Shortest predicted spans · "+names(r.review.reach)+". Highest working CC · "+names(r.review.work)+". "+
+ (r.review.unproposed.length?"Also inspect other leaders by minimum and band omission · "+names(r.review.unproposed)+".":"No other measured leader falls outside this list.");
 get("provenance").textContent="Source placement SHA256 "+r.evidence.source_sha256+" · "+r.evidence.work+" work and "+r.evidence.withheld+" withheld. No model selected.";
 for(const el of [get("a"),get("b")]){
  ids.forEach((k,i)=>el.add(new Option(k,i)));el.onchange=update;

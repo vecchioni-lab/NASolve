@@ -8,6 +8,9 @@ repository history.
 
 ## [Unreleased]
 
+- Review the two passages at a crossing together, including the placed
+  O5′–C5′ bonds, the closest facing oxygens and other leaders under
+  resolution-band omission. These checks leave the repair order unchanged.
 - Scored [duplex cuts](docs/duplex-register.md#which-trial-should-i-repair-first)
   now include an offline rotating overlay, an editable SVG and a versioned
   shortlist. Compare predicted C1′ spans with the existing six-shell

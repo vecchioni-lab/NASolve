@@ -79,6 +79,77 @@ def _reach(design, guide, positions, hosts, crystal):
     return spans, counts
 
 
+def passage_pairs(design):
+    """Pair the two exchanges by directed arms, independently of chain order."""
+    axes = [(design.slots[s, i][0], design.slots[s, i+1][0]) for s, i in design.donors]
+    where = {edge: i for i, edge in enumerate(axes)}
+    if len(where) != 6 or any(a == b or (b, a) not in where for a, b in axes):
+        raise ValueError("Expected three reciprocal pairs of directed crossings.")
+    return [(i, where[b, a]) for i, (a, b) in enumerate(axes) if i < where[b, a]]
+
+
+def backbone_checks(groups, view, hosts, xyz, crystal):
+    """Measure placed atoms on both passages before the phosphate writer runs."""
+    import gemmi
+
+    def coord(index, atom):
+        written, image = hosts[view["linear"][index]]
+        pt = xyz[written].get(atom)
+        return None if pt is None else crystal.apply(pt, gemmi.Op(image))
+
+    checks = []
+    for a, b in groups:
+        left, right = view["turns"][a], view["turns"][b]
+        oxygen = {i: coord(i, "O5'") for i in left + right}
+        if any(v is None for v in oxygen.values()):
+            raise ValueError("A crossing lacks a placed O5′.")
+        close, x, y = min((math.dist(oxygen[i], oxygen[j]), i, j) for i in left for j in right)
+        lengths = []
+        for i in left + right:
+            carbon = coord(i, "C5'")
+            lengths.append(None if carbon is None else math.dist(oxygen[i], carbon))
+        checks.append({"turns": [a, b], "closest_sites": [x, y], "closest_A": close,
+                       "O5_C5_A": lengths})
+    return checks
+
+
+def followup(result):
+    """Single-score alternatives are inspection leads and never change the shortlist."""
+    measured = result["scores"]
+    def leaders(group):
+        best_span = min((r["rms"] for r in group if r["rms"] is not None), default=None)
+        reach = [r["id"] for r in group if r["rms"] is not None
+                 and r["rms"]-best_span <= result["reach_tie_A"]]
+        best_cc = max((r["cc"] for r in group if r["cc"] is not None), default=None)
+        work = [r["id"] for r in group if r["cc"] is not None
+                and best_cc-r["cc"] <= result["cc_tie"]]
+        return {"reach": reach, "work": work, "omit_band": omissions(group, result["cc_tie"])}
+
+    overall = leaders(measured)
+    groups = {}
+    for row in measured:
+        if "minimum" in row:
+            groups.setdefault(str(row["minimum"]), []).append(row)
+    by_minimum = {k: leaders(v) for k, v in groups.items()}
+    offered = {}
+    for group in [overall, *by_minimum.values()]:
+        for names in [group["reach"], group["work"], *group["omit_band"]]:
+            for name in names:
+                offered[name] = None
+    return {**overall, "by_minimum": by_minimum,
+            "unproposed": [k for k in offered if k not in result["proposals"]]}
+
+
+def omissions(measured, tolerance):
+    sets = []
+    for band in range(6):
+        cc = {row["id"]: (sum(v)-v[band])/5 for row in measured
+              if (v := row["shell_cc"]) is not None}
+        best = max(cc.values(), default=None)
+        sets.append([k for k, value in cc.items() if best-value <= tolerance])
+    return sets
+
+
 def _view(design):
     sites = sorted(design.slots)
     indices = {value: i for i, value in enumerate(sites)}
@@ -118,6 +189,7 @@ def evidence(packet, pose, design, labels, points, crystal, trace, cuts):
     edges = [(_label((s, i)), _label((s, i+1))) for s, i in design.donors]
     positions = {_label(labels[k]): points[v] for k, v in design.slots.items()}
     view = _view(design)
+    groups = passage_pairs(design)
     rows = []
     for cut in cuts:
         key = _trial(cut)
@@ -139,6 +211,7 @@ def evidence(packet, pose, design, labels, points, crystal, trace, cuts):
         o = [e["O3_O5_A"] for e in trial["crossings"]]
         name = f"M{n} {turn}° {shift:+d}"
         _add_model(view, name, framed, positions, crystal, trial)
+        view["models"][name]["junctions"] = backbone_checks(groups, view, framed, positions, crystal)
         rows.append(dict(id=name, minimum=n, turn=turn, shift=shift,
                          hosts=trial["hosts"], register=reg, chemical=chemical, links=links,
                          counts=counts, spans=spans, oxygen_rms=math.hypot(*(v-2.5 for v in o))/math.sqrt(6),
@@ -157,6 +230,7 @@ def write_decision(folder, data, version=CURRENT, limit=3, distinct=False):
 
     result = schedule(data["rows"], version=version, limit=limit, distinct=distinct)
     result["evidence"] = {k: v for k, v in data.items() if k not in ("rows", "view")}
+    result["review"] = followup(result)
     result["evidence_digest"] = digest(data)
     svg = folder / "figure.svg"
     svg.write_text(figure(result), encoding="utf-8")
@@ -229,6 +303,9 @@ def display(result, output):
     print(f"{result['version']} · {result['ranked']}/{len(result['scores'])} scored, "
           f"{result['registers']} distinct registers. Proposed for repair · "
           f"{', '.join(result['proposals']) or 'none'}.")
+    extra = result["review"]["unproposed"]
+    if extra:
+        print("Other leaders by minimum and resolution-band omission · " + ", ".join(extra) + ".")
     for labels in result["label_alternatives"].values():
         print("Different assignments share a proposed register. Compare " + ", ".join(labels) + ".")
     if "view" in result:
