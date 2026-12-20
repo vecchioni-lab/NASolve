@@ -789,8 +789,11 @@ campaign replay through the end contacts, chemistry, maps and refinement
 before calling this solved. The historical 8CS1 hand build is a comparison
 only.
 
-**Test an early stop after repair.** Use `--score-work` to suggest an
-order, then compare it with the complete set of repaired trials. After
+**Test an early stop after repair.** Use `--score-work` and
+[compare the versioned orders](duplex-register.md#which-trial-should-i-repair-first)
+with the complete set of repaired trials. Record how many labelled assignments
+each physical cut represents. Follow up disagreements between sequence labels
+under matched treatment before testing a stopping rule. After
 four or five matched Phenix cycles, Rwork below 0.30 prompts a pause
 to inspect phosphate density, incoming bonds, angles and handedness.
 Keep all remaining cuts available. Measure time to the first usable

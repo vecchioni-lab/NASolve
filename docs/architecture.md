@@ -10,6 +10,18 @@ scientist chooses a complete rank for the ordinary PostMR handoff. The
 unchanged-rank refinement receiver verifies that handoff against the original
 diffraction source and measures the written geometry again after Phenix.
 
+Scoring a three-duplex cut series adds three connected records. The
+`nasolve.premr-junction-trace/1` record pins `cut-scores.json` by digest.
+This `nasolve.premr-cut-scores/1` table holds the predicted reaches,
+six working correlations, relative operators, chemical assignments and
+placed sugar coordinates. `nasolve.premr-shortlist/1` records the policy,
+budget, ties, proposals and output digests. The automated and replay paths
+share `pre_mr_cut_order.schedule` and the same [offline viewer and figure](duplex-register.md#which-trial-should-i-repair-first).
+The viewer uses no selection permissions. Replaying checks the original
+scores, construction records and coordinate bytes inside the supplied folder.
+SHA-256 checks detect local inconsistencies. Neither a new
+checkpoint nor a native refinement is produced.
+
 The installed [command finder](README.md#find-a-command-offline) and
 checkout renderer share `command_guide`. The wheel copies the checked
 example catalogue and the page template. Each task orders existing cards

@@ -612,7 +612,7 @@
       "mode": "construction",
       "availability": "Complete canonical DNA with seven 5′ hydroxyls",
       "argv": ["nasolve", "premr", "trace", "PREPARED_TRIAL", "--run", "1", "--rank", "1", "--observed-mtz", "ORIGINAL.mtz", "--cuts", "NEW", "--minimum", "1"],
-      "result": "Compare −1, 0 and +1 bp on the placed arms at 0°, 120° and 240°. Omit --minimum to write all tied groups. Add --score-work to suggest a repair order using working amplitudes only. Check trace.json for missing trials and attachment lengths. Each written model requires repair. No selection changes.",
+      "result": "Compare −1, 0 and +1 bp on the placed arms at 0°, 120° and 240°. Omit --minimum to write all tied groups. Add --score-work for an editable figure and interactive cut overlay using predicted sugar spans and working correlations. Repeat the ordering with nasolve premr shortlist in a new folder. Check trace.json for missing trials and attachment lengths. Each written model requires repair. No selection changes.",
       "guide": "docs/duplex-register.md#make-nine-cuts"
     },
     "pre_mr_chosen_rank_handoff": {

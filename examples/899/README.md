@@ -58,7 +58,16 @@ nasolve premr trace "$packet" --run 1 --rank 1 --observed-mtz 9N.mtz --out posit
 nasolve premr trace "$packet" --run 1 --rank 1 --observed-mtz 9N.mtz --cuts trials --minimum 1
 ```
 
-For an optional repair order, add `--score-work` to the second command and use a new directory. The six-shell correlation uses working amplitudes only. It leaves every trial available for repair.
+For a [rotating comparison and editable figure](../../docs/duplex-register.md#which-trial-should-i-repair-first), score both minima and use a new directory.
+
+```sh
+nasolve premr trace "$packet" --run 1 --rank 1 --observed-mtz 9N.mtz --cuts scored --score-work
+nasolve premr shortlist scored --score-version cc-1.0.0 --out by-correlation
+```
+
+Open `scored/index.html` to inspect the six connections and compare with
+`by-correlation/index.html`. Only working amplitudes enter the six correlations.
+Both orders leave every trial available for repair.
 
 The recorded 9N placement had two equally close assignments. Omitting `--minimum 1` writes both groups into a fresh directory. For 8N, use the `8N-order10/duplexes` directory and `8N.mtz` together. Keep each physical opening fixed. These trial coordinates need repair. A direct comparison of their unrefined R factors would mix register differences with broken attachments.
 

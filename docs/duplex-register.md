@@ -40,15 +40,42 @@ Add `--score-work` to the cut command when the original flagged amplitudes are a
 nasolve premr trace "$packet" --run 1 --rank 1 --observed-mtz 9N.mtz --cuts ordered --minimum 1 --score-work
 ```
 
-Higher correlation between observed and calculated amplitudes suggests an earlier attempt. NASolve compares the **unrepaired** models on the original working reflections. The 9N example uses 2,228 working measurements and withholds all 136 test reflections. The search has already used the working data. An early score can favour a misplaced phosphate or a distorted model. Keep the alternatives.
+Open **ordered/index.html** locally. Select two cuts, drag to rotate, or focus on any of the six arrows. The drawing and linear positions can differ when the central strand starts at a different base. The circles are placed sugars, the squares mark 5′ ends and each thin rung joins assigned partners. A single common crystal operation puts the first written site at its own image for each cut. The placement is unchanged within that image. The opening has no closing line. Each O3′–O5′ distance in the table is measured on the placed atoms before phosphate reconstruction.
 
-The calculation uses the same direct neutral-atom IT92 scattering factors as `premr placed-phases`. Six resolution shells have nearly equal numbers of working reflections. The score is the unweighted mean of their six Pearson correlations, with no refinement. `trace.json` stores the six values from low to high resolution and the suggested order under `work_order`. Ties within 10⁻⁷ share a rank. Each shell needs at least ten measurements and variation in both amplitudes. If a trial cannot be scored, its reason stays with the group and the command exits 2. Check the written trials before continuing.
+**Three panels in ordered/figure.svg** show the measured population, the first three labelled trials and pairwise counts of shared directed connections. The bins span 0.5 Å and 0.0005 in correlation. More favourable cuts have smaller predicted spans and higher correlation. Each row of dots is a count. Dots have no assigned site. This early comparison cannot report a refined residual.
+
+**What counts as one register?** Check six directed steps and the ordered partners on both rails between junctions. Remove one common crystallographic operation, including any lattice translation. Only a permutation preserving all those paths can give the same register. Different sequences or nick assignments may still occupy that register. M1 and M2 are the numbered oxygen minima, followed by the whole-arm reassignment in degrees and the signed step in base pairs.
+
+**Replay without another search.** Use an unused destination outside the input folder. Run these commands after scoring, even from a moved copy of the complete `ordered` directory.
+
+```sh
+nasolve premr shortlist --versions
+nasolve premr shortlist ordered --out diverse --limit 3 --distinct
+nasolve premr shortlist ordered --out all-labels --score-version labels-0.1.0
+nasolve premr shortlist ordered --out correlation --score-version cc-1.0.0
+```
+
+| Policy | Which candidates are proposed for repair? |
+| --- | --- |
+| `register-0.1.0` (default) | The first three labelled assignments by predicted reach, including ties. For each represented register, propose the label with the best working correlation. |
+| `labels-0.1.0` | The same register budget with all measured assignments for each represented register. Use when strand identity remains uncertain. |
+| `cc-1.0.0` | The original order by working correlation alone. Each label counts separately. |
+
+`--limit` changes the initial budget. For the first two policies, `--distinct` counts different registers. A tie can expand the budget. Keep labelled alternatives even if the same label wins every shell omission. On one drawing-only control the three leading assignments shared a register, yet the early correlation leader disagreed with the historical sequence placement.
+
+**Methods.** Fit the straight Coot guide on each uninterrupted rail by one proper least-squares rotation and translation using the available placed phosphorus atoms at paired positions 3 to the end. Require at least 84% coverage and three non-collinear sites. Carry the six opposing C1′ endpoint pairs into those frames. Order by the root mean square of the six spans in Å, shortest first, grouping within 0.005 Å of the leading member of each tie. A missing ideal guide or insufficient support leaves that score unavailable. Bent or donor coordinates cannot stand in for the ideal template. This local screen tests only the written ±1 trials at the requested minima.
+
+`cut-scores.json` preserves the measurements. `shortlist.json` records the policy, order, ties, label alternatives, omission counts and proposals. Older traces lack the new evidence. Keep them and reissue the scored trace in a new folder if needed. A replay checks the saved scores, construction records and written models before creating a new output. Partial scores stay visible. No command here starts Phenix or adopts a model.
+
+NASolve compares the **unrepaired** models on the original working reflections. The 9N example uses 2,228 working measurements and withholds all 136 test reflections. The search has already used the working data. An early score can favour a misplaced phosphate or a distorted model. Keep the alternatives.
+
+The calculation uses the same direct neutral-atom IT92 scattering factors as `premr placed-phases`. Six resolution shells have nearly equal numbers of working reflections. The score is the unweighted mean of their six Pearson correlations, with no refinement. `trace.json` stores the six values from low to high resolution and the correlation-only order under `work_order`. Ties within 10⁻⁷ share a rank. Each shell needs at least ten measurements and variation in both amplitudes. If a trial cannot be scored, its reason stays with the group and the command exits 2. Check the written trials before continuing.
 
 **After construction**, regularize the complete backbone, check the physical ends and handedness, then run the same four or five Phenix cycles on each model with the original test flags. Compare Rwork on common reflections and inspect the map, base contacts and phosphate geometry. A short contact alone cannot identify a junction. No trial becomes a refinement checkpoint here.
 
 ## What happened on 899-9N?
 
-**Keep more than the first few cuts.** In the first group of nine, 0° / +1 bp gave the lowest Rwork after repair and four matched Phenix cycles. It was seventh by initial correlation and second by the largest crossover discrepancy. Its Rwork was 0.4919 on 2,194 common working reflections. The centre opening is still uncertain. No cut reached the 0.30 inspection threshold used in the experiment.
+**Keep more than the first few cuts.** The two-minimum replay of the same rank put M1 0° / +1 third by predicted reach and thirteenth by correlation over 18 trials. In the first group of nine, 0° / +1 bp gave the lowest Rwork after repair and four matched Phenix cycles. It was seventh by initial correlation and second by the largest crossover discrepancy. Its Rwork was 0.4919 on 2,194 common working reflections. The centre opening is still uncertain. No cut reached the 0.30 inspection threshold used in the experiment.
 
 | Operation | Time on the test Mac |
 | --- | ---: |

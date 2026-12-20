@@ -55,6 +55,8 @@ nasolve = [
   "data/restraints/*.eff",
   "data/restraints/*.txt",
   "data/*.json",
+  "data/nasolve.svg",
+  "data/premr-cut-view.html",
   "data/topostitch-view.html",
   "data/nick-register-view.html",
   "data/register-density.html",

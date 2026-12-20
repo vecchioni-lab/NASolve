@@ -8,6 +8,14 @@ repository history.
 
 ## [Unreleased]
 
+- Scored [duplex cuts](docs/duplex-register.md#which-trial-should-i-repair-first)
+  now include an offline rotating overlay, an editable SVG and a versioned
+  shortlist. Compare predicted C1′ spans with the existing six-shell
+  correlation. Distinct sequence assignments remain visible even when the
+  same six connections and intervening rails coincide. Reorder new score
+  folders with `nasolve premr shortlist`. Older traces remain readable and
+  need a fresh destination for the additional measurements. No trial is adopted.
+
 - [Place junctions on three duplexes](docs/duplex-register.md) with
   `nasolve premr trace`. Compare whole-arm assignments and one-base
   shifts, inspect placed phosphorus in the difference map when available,

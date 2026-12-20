@@ -1,14 +1,16 @@
 # NASolve development handoff
 
-Updated **17 December 2026**. The [audited roadmap](topostitch-roadmap.md)
+Updated **20 December 2026**. The [audited roadmap](topostitch-roadmap.md)
 is the decision queue. Linden coordinates the Willow/Pine work. Rowan
 checks the native receiver and Hazel checks written chemistry independently.
 
 **First open experiment · [899-9N](campaign-model-roadmap.md#automatic-mr-recovery-across-a-campaign).**
 Keep this first until a repeatable automatic run reaches a checked solve.
 [`premr trace`](duplex-register.md) constructs seven resequenced strands
-and `--score-work` suggests a repair order. Keep both tied assignments.
-The best of nine after repair placed seventh in the initial order.
+and `--score-work` compares predicted sugar spans with working amplitudes.
+[Rotate and replay](duplex-register.md#which-trial-should-i-repair-first)
+the saved alternatives. Retain distinct labels within a shared register.
+The best of nine after repair placed seventh by initial correlation.
 Connect the physical strand assignments to guided Cedar repair and four
 or five matched Phenix cycles. Check all six crossings, images, ends and
 phosphates. In a separate test all 14 end distances recovered after

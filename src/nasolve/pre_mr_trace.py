@@ -306,7 +306,7 @@ def _show_trials(r, minimum):
 
 
 def _show_order(r, order):
-    print(f"Suggested repair order from {order['work']:,} working amplitudes. "
+    print(f"Correlation alone on {order['work']:,} working amplitudes. "
           f"{order['withheld']:,} test reflections excluded. Higher mean within-shell CC first.")
     for trial in order["trials"]:
         index, turn, step = (trial[k] for k in ("minimum", "rotation_degrees", "step"))
@@ -315,7 +315,7 @@ def _show_order(r, order):
         if trial["rank"] is None:
             value = "unmeasured · " + trial["reason"]
         else:
-            value = f"priority {trial['rank']:>2} · CC {trial['mean_shell_cc']:.4f}"
+            value = f"CC rank {trial['rank']:>2} · CC {trial['mean_shell_cc']:.4f}"
         print(f"  Minimum {index}  {turn:>3}°  {step:+} bp  {value}  "
               f"· largest span discrepancy {place['largest_span_discrepancy_A']:.3f} Å")
     print("The score uses unrepaired coordinates. Keep close alternatives for matched refinement.")
@@ -350,6 +350,9 @@ def command(args):
         print(f"±1 bp follows {axis}. 120° and 240° reassign whole duplexes.")
     order = r.get("work_order")
     if order:
+        from .pre_mr_shortlist import display
+
+        display(json.loads((args.cuts / "shortlist.json").read_bytes()), args.cuts)
         _show_order(r, order)
     else:
         _show_trials(r, args.minimum)

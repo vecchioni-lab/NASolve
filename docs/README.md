@@ -20,7 +20,7 @@ before inspecting the symmetry mates. The viewer uses the
 [residue geometry reader](cif-doctor.md#checking-bonds-and-angles-in-the-refined-model)
 to identify targets used in the refinement.
 
-[Two 899 crystals, one drawing](../examples/899/README.md) follows the six crossings after an independent duplex search. [Count paired positions and make nine cuts](duplex-register.md) before repair.
+[Two 899 crystals, one drawing](../examples/899/README.md) follows the six crossings after an independent duplex search. [Count paired positions and make nine cuts](duplex-register.md) before repair. [Rotate their connections and replay the scores](duplex-register.md#which-trial-should-i-repair-first) without running another placement.
 
 [From a NAPrep drawing to a model in Coot](drawing-to-coot.md) follows the
 installed commands from original working data through placement, crystal

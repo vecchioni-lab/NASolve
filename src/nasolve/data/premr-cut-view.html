@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare junction cuts · NASolve</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#15363c;font:16px/1.48 system-ui,sans-serif;background:#fafbf9}
+main,header div{max-width:1180px;margin:auto;padding:0 24px}
+header{background:white;border-bottom:1px solid #c9dad8}
+header div,.bar,.legend,nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+header div{padding-block:15px}header b{font-size:20px;color:#087367}nav{margin-left:auto}
+a{color:#006b60;text-underline-offset:3px}h1,h2{font-family:Georgia,serif;line-height:1.14;letter-spacing:-.023em}
+h1{font-size:clamp(32px,5vw,55px);margin:32px 0 8px}h2{margin:0 0 .6em;font-size:25px}p{margin:.45em 0 1em}
+.bar{margin:20px 0}select,button{font:inherit;font-weight:550;padding:7px 10px;border:1px solid #9cb5b2;color:inherit;background:white;border-radius:6px;cursor:pointer;max-width:100%}
+button[aria-pressed=true],button:hover{background:#e0f2ed;border-color:#087367}
+label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.left{color:#007466}.right{color:#ad4b1c}.focus{color:#813a91}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(330px,1fr);gap:26px;align-items:start}
+.card{background:white;border:1px solid #c9dad8;padding:16px;border-radius:12px}
+.legend,small,.note,footer{font-size:14px;color:#425f64}.legend{justify-content:space-between;gap:5px 14px}
+canvas{display:block;width:100%;height:clamp(305px,45vw,515px);touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}canvas:focus-visible{outline:2px solid #007466}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{padding:8px 3px;border-bottom:1px solid #dbe4e2;text-align:right}th:first-child{text-align:left}
+tbody button{padding:4px 8px;font-size:14px}tbody button[aria-pressed=true]{background:#f7eafa;border-color:#893e94}
+#detail{margin-top:12px;min-height:42px}#figure{background:white;max-width:100%;height:auto}footer{margin:16px 0 44px;overflow-wrap:anywhere}
+@media(max-width:860px){.grid{grid-template-columns:1fr}main,header div{padding-inline:14px}nav{margin-left:0}.bar{gap:8px 12px}.card{padding:10px 8px}td,th{padding:6px 1px;font-size:14px}}
+</style>
+<header><div><b>__NASOLVE_MARK__NASolve</b><span id="version"></span><nav><a href="figure.svg">Editable figure</a><a href="shortlist.json">Scores</a><a id="link" href="#">This view</a></nav></div></header>
+<main>
+<h1>Where do the strands cross?</h1>
+<p id="intro">Compare the proposed exchanges on the placed duplexes. Coordinates still need repair.</p>
+<noscript>Enable JavaScript for rotation, or use the figure and saved scores below.</noscript>
+<div class="bar">
+<label class="left">Cut A <select id="a"></select></label>
+<label class="right">Cut B <select id="b"></select></label>
+<button id="swap">Swap</button><button id="reset">Whole triangle</button><button id="turn">Turn 90°</button>
+<label><input type="checkbox" checked id="show">Overlay B</label>
+</div>
+<div class="grid">
+<section>
+<div class="card">
+<div class="legend"><b class="left">● Cut A</b><b class="right">○ Cut B</b><b class="focus">Dashed crossings</b><span>□ 5′ ends</span></div>
+<canvas id="scene" tabindex="0" aria-label="Paired sugar positions. Drag or use arrow keys to rotate. Use the six buttons in the table to isolate a crossing."></canvas>
+<div class="legend"><span>Drag to rotate · Arrow keys also work</span><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button></div>
+</div>
+<p class="note">Each point is a placed C1′. Thin lines mark assigned pairs. Dashed arrows follow the strand from 5′ to 3′ across proposed cuts. Each whole model uses one crystal image. No arm was fitted separately. Strand openings stay open.</p>
+</section>
+<section>
+<h2>Compare the two cuts</h2>
+<table><thead><tr><th>Before repair</th><th class="left">Cut A</th><th class="right">Cut B</th></tr></thead><tbody id="stats"></tbody></table>
+<p id="why"></p><p class="note" id="reason"></p>
+<h2>Six directed connections</h2>
+<p class="note">Choose a crossing to zoom in. The columns show O3′ to O5′ distances in Å. Drawing numbers follow the original strand diagram.</p>
+<table><thead><tr><th>Drawing</th><th class="left">Cut A</th><th class="right">Cut B</th></tr></thead><tbody id="steps"></tbody></table>
+<p id="detail" role="status" class="note"></p>
+</section></div>
+<a href="figure.svg"><img id="figure" src="figure.svg" alt="Cut distribution, scores and shared directed links"></a>
+<footer id="provenance"></footer>
+</main>
+<script id="cuts" type="application/json">__CUTS__</script>
+<script>
+"use strict";
+const get=id=>document.getElementById(id);
+const {view:v,report:r}=JSON.parse(get("cuts").textContent);
+const named=new Map(r.scores.map(x=>[x.id,x]));
+const ids=[...r.order,...r.scores.filter(x=>!r.order.includes(x.id)).map(x=>x.id)];
+const canvas=get("scene"),ctx=canvas.getContext("2d");
+const sub=(a,b)=>a.map((x,i)=>x-b[i]), dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+const mean=a=>a[0].map((_,i)=>a.reduce((s,p)=>s+p[i],0)/a.length);
+const unit=a=>a.map(x=>x/(Math.hypot(...a)||1));
+const cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x];
+const val=(x,n=2)=>x==null?"—":x.toFixed(n);
+const label=i=>v.drawing[i].replace(":","");
+let a,b,focus=-1,yaw=0,pitch=0,zoom=1,drag=null;
+const first=v.models[ids[0]].xyz;
+const count=v.pairs.length/3;
+const centers=[0,1,2].map(j=>mean(v.pairs.slice(j*count,(j+1)*count).flat().map(k=>first[k])));
+const X=unit(sub(centers[1],centers[0])),Z=unit(cross(X,sub(centers[2],centers[0])));
+const basis=Math.hypot(...Z)>.9?[X,cross(Z,X),Z]:[[1,0,0],[0,1,0],[0,0,1]];
+const scenes=ids.map(id=>v.models[id]);
+const keys=v.turns.map(([i,j])=>i+"-"+j);
+function render(){
+ const w=canvas.clientWidth,h=canvas.clientHeight,pixel=Math.min(2,devicePixelRatio||1);
+ if(!w||!h)return;
+ canvas.width=w*pixel;canvas.height=h*pixel;ctx.scale(pixel,pixel);
+ const pts=[...a.xyz,...(get("show").checked?b.xyz:[])];
+ const region=focus<0?pts:v.turns[focus].map(k=>a.xyz[k]);
+ const center=mean(region),rad=Math.max(focus<0?1:14,...region.map(p=>Math.hypot(...sub(p,center))));
+ const scale=zoom*.44*Math.min(w,h)/rad;
+ function project(p){
+  const t=sub(p,center),[x,y,z]=basis.map(u=>dot(t,u));
+  const f=x*Math.sin(yaw)+z*Math.cos(yaw);
+  return [w/2+scale*(x*Math.cos(yaw)-z*Math.sin(yaw)),h/2+scale*(y*Math.cos(pitch)-f*Math.sin(pitch)),y*Math.sin(pitch)+f*Math.cos(pitch)];
+ }
+ function line(x,y,c,width,dash=[]){
+  ctx.strokeStyle=c;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(x[0],x[1]);ctx.lineTo(y[0],y[1]);ctx.stroke();ctx.setLineDash([]);
+ }
+ function draw(m,front){
+  const p=m.xyz.map(project),color=front?"#007466":"#bc561e";
+  ctx.globalAlpha=front ? .91 : .64;
+  v.pairs.forEach(([i,j])=>line(p[i],p[j],color+"66",1.2));
+  for(const chain of v.chains){
+   for(let j=1;j<chain.length;j++){
+    const u=chain[j-1],t=chain[j];
+    if(!keys.includes(u+"-"+t))line(p[u],p[t],color,front?2.6:1.9);
+   }
+   const [x,y]=p[chain[0]];ctx.strokeStyle=color;ctx.lineWidth=2;ctx.strokeRect(x-4,y-4,8,8);
+  }
+  for(const [x,y] of p.slice().sort((l,r)=>l[2]-r[2])){
+   ctx.beginPath();ctx.arc(x,y,front?2.6:3.5,0,Math.PI*2);
+   if(front){ctx.fillStyle=color;ctx.fill()}else{ctx.strokeStyle=color;ctx.lineWidth=1.4;ctx.stroke()}
+  }
+  v.turns.forEach(([i,j],k)=>{
+   const u=p[i],t=p[j],c=front?"#813a91":"#c6631e";
+   ctx.globalAlpha=focus<0||k===focus?1:.32;
+   line(u,t,c,2.4,[5,3]);
+   const angle=Math.atan2(t[1]-u[1],t[0]-u[0]);
+   for(const x of [u,t]){ctx.beginPath();ctx.arc(x[0],x[1],front?5:7,0,Math.PI*2);ctx.lineWidth=2;ctx.strokeStyle=c;ctx.stroke()}
+   for(const off of [-.5,.5])line(t,[t[0]-10*Math.cos(angle+off),t[1]-10*Math.sin(angle+off)],c,2.8);
+   if(focus===k&&front){
+    ctx.font="bold 15px system-ui";ctx.fillStyle=c;ctx.lineWidth=4;ctx.strokeStyle="#fff";
+    for(const l of [i,j]){
+     const text=label(l)+" "+v.bases[l],x=p[l][0]+8,y=p[l][1]+(l===i?-12:19);
+     ctx.strokeText(text,x,y);ctx.fillText(text,x,y);
+    }
+   }
+  });
+ }
+ if(get("show").checked)draw(b,false);
+ draw(a,true);ctx.globalAlpha=1;
+ const bar=[1,2,5,10,20,50].filter(n=>n*scale<w*.22).pop()||1;
+ line([10,h-12],[10+bar*scale,h-12],"#15363c",2);
+ ctx.font="13px system-ui";ctx.fillStyle="#15363c";ctx.fillText(bar+" Å",14+bar*scale,h-8);
+}
+function setRow(table,head,x,y){
+ const row=table.insertRow(),cell=document.createElement("th");row.appendChild(cell);
+ if(typeof head==="string")cell.textContent=head;else cell.appendChild(head);
+ row.insertCell().textContent=x;row.insertCell().textContent=y;
+}
+function update(){
+ const i=+get("a").value,j=+get("b").value;
+ a=scenes[i];b=scenes[j];const x=named.get(ids[i]),y=named.get(ids[j]);
+ get("reason").textContent=[x,y].filter(item=>item.reason).map(item=>item.id+" · "+item.reason).join(" ");
+ const t=get("stats"),s=get("steps");t.replaceChildren();s.replaceChildren();
+ setRow(t,"Predicted RMS (Å)",val(x.rms,3),val(y.rms,3));
+ setRow(t,"Working CC",val(x.cc,5),val(y.cc,5));
+ setRow(t,"CC rank",x.cc_rank??"—",y.cc_rank??"—");
+ setRow(t,"Letters changed",a.changes,b.changes);
+ get("why").textContent=i===j?"Both views show the same assignment.":x.register===y.register?
+   (x.chemical===y.chemical?"Same register and labels.":"Same junction register, different strand assignments. Compare both sequences."):"The directed cuts or the intervening paired tracks differ.";
+ v.turns.forEach(([l,m],k)=>{
+  const btn=document.createElement("button");btn.textContent=label(l)+" → "+label(m);
+  btn.setAttribute("aria-pressed",String(k===focus));btn.onclick=()=>{focus=focus===k?-1:k;zoom=1;update()};
+  setRow(s,btn,val(a.distances[k][0]),val(b.distances[k][0]));
+ });
+ get("detail").textContent=focus<0?"The orange and green traces may coincide. A gap in the sugar trace is not a measured covalent bond.":
+  "Focused on A. Linear positions "+v.turns[focus].map(k=>v.linear[k]).join(" → ")+". Incoming host P distance from O3′ in Å, A "+val(a.distances[focus][1])+" and B "+val(b.distances[focus][1])+". A dash means missing phosphorus.";
+ get("link").href="#"+[i+1,j+1,focus+1].join("/");
+ render();
+}
+function load(){
+ const [i,j,k]=location.hash.slice(1).split("/").map(Number);
+ const pick=(n,d,max=ids.length)=>Number.isInteger(n)&&n>0&&n<=max?n-1:d;
+ get("a").value=pick(i,0);get("b").value=pick(j,Math.min(1,ids.length-1));
+ focus=pick(k,-1,v.turns.length);zoom=1;update();
+}
+get("intro").textContent=r.ranked+" of "+ids.length+" labelled cuts scored. "+r.proposals.length+" proposed for repair. M is the oxygen minimum, followed by arm rotation and step in base pairs.";
+get("version").textContent=r.version;
+get("provenance").textContent="Source placement SHA256 "+r.evidence.source_sha256+" · "+r.evidence.work+" work and "+r.evidence.withheld+" withheld. No model selected.";
+for(const el of [get("a"),get("b")]){
+ ids.forEach((k,i)=>el.add(new Option(k,i)));el.onchange=update;
+}
+get("show").onchange=render;
+get("swap").onclick=()=>{const x=get("a"),y=get("b");[x.value,y.value]=[y.value,x.value];update()};
+get("turn").onclick=()=>{yaw+=Math.PI/2;render()};
+get("reset").onclick=()=>{yaw=pitch=0;zoom=1;focus=-1;update()};
+function adjust(q){zoom=Math.min(5,Math.max(.5,zoom*q));render()}
+get("out").onclick=()=>adjust(.8);get("in").onclick=()=>adjust(1.25);
+canvas.onpointerdown=e=>{drag=e;canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(drag){yaw+=(e.clientX-drag.clientX)/140;pitch+=(e.clientY-drag.clientY)/140;drag=e;render()}};
+canvas.onlostpointercapture=()=>{drag=null};
+canvas.onkeydown=e=>{if(!["ArrowRight","ArrowLeft","ArrowUp","ArrowDown"].includes(e.key))return;
+ e.preventDefault();if(e.key.startsWith("Arrow")){yaw+=(e.key==="ArrowRight")*.15-(e.key==="ArrowLeft")*.15;pitch+=(e.key==="ArrowDown")*.15-(e.key==="ArrowUp")*.15;render()}};
+addEventListener("resize",render);addEventListener("hashchange",load);load();
+</script></html>

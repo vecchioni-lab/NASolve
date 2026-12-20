@@ -45,6 +45,16 @@ def add_pre_mr_parser(subparsers):
     run.add_argument("--timeout", type=float, metavar="SECONDS", help="seconds per Phaser search, default and maximum 1200. Warnings at 1 and 10 minutes")
     run.add_argument("--fixed-space-group", action="store_true",
                      help="test only the verified work MTZ's space-group setting, with no alternative hands")
+    from .pre_mr_cut_order import CURRENT, VERSIONS
+
+    choices = actions.add_parser("shortlist", help="compare saved cut orders without another search or refinement")
+    choices.add_argument("cuts", nargs="?", type=Path, help="scored premr trace cut directory")
+    choices.add_argument("--versions", action="store_true", help="list available scoring rules and exit")
+    choices.add_argument("--score-version", default=CURRENT, choices=tuple(VERSIONS), help="scoring rule (default %(default)s)")
+    choices.add_argument("--limit", type=int, default=3, help="first labelled rows to inspect, expanding ties (default 3)")
+    choices.add_argument("--distinct", action="store_true", help="budget distinct registers instead of labels")
+    choices.add_argument("--out", type=Path, help="new directory for the comparison and editable figure")
+
     trace = actions.add_parser("trace", help="locate three reciprocal junctions on placed duplexes and compare ±1 bp")
     trace.add_argument("packet", type=Path)
     trace.add_argument("--run", type=int, required=True, help="numbered native search")
@@ -54,7 +64,7 @@ def add_pre_mr_parser(subparsers):
     products.add_argument("--out", type=Path, help="new JSON file with measurements only")
     products.add_argument("--cuts", type=Path, metavar="NEW", help="write nine unrepaired coordinate trials per minimum")
     trace.add_argument("--score-work", action="store_true",
-                       help="with --cuts and --observed-mtz, suggest a repair order by working amplitude correlation")
+                       help="with --cuts and --observed-mtz, compare predicted spans and work CC, write an editable figure")
     trace.add_argument("--step-along", choices=("host", "drawing"), default="host",
                        help="count ±1 bp on each placed host (default) or in the target axis direction")
     trace.add_argument("--minimum", type=int, help="with --cuts, write only this numbered minimum (starting at 1)")
@@ -987,6 +997,10 @@ def pre_mr_command(args) -> int:
             except (OSError, ImportError, ValueError, KeyError) as exc:
                 print(f"Additional strand guidance unavailable. {exc}", file=sys.stderr)
             return 0
+        if args.pre_mr_action == "shortlist":
+            from .pre_mr_shortlist import command
+
+            return command(args)
         if args.pre_mr_action == "trace":
             from .pre_mr_trace import command
 
@@ -1192,6 +1206,7 @@ def pre_mr_command(args) -> int:
         )
     except (RuntimeError, OSError, ValueError, subprocess.SubprocessError) as exc:
         action = ("review the repeat" if args.pre_mr_action == "review-repeat" else
+                  "compare cut orders" if args.pre_mr_action == "shortlist" else
                   "trace the duplex junctions" if args.pre_mr_action == "trace" else
                   "compare the repeats" if args.pre_mr_action == "compare-repeats" else "prepare the PreMR search")
         print(f"Could not {action}: {exc}", file=sys.stderr)

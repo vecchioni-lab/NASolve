@@ -178,6 +178,13 @@ def write_cuts(out, minimum, packet, observed, pose, design, labels, points, cry
             from .pre_mr_trace_order import work_order
 
             trace["work_order"] = work_order(stage, result, Path(observed), pose["work_selection"])
+            from .pre_mr_shortlist import evidence, write_decision
+
+            data = evidence(packet, pose, design, labels, points, crystal, trace, result)
+            scores = stage / "cut-scores.json"
+            _write_json(scores, data)
+            trace["cut_scores"] = {"path": scores.name, "sha256": file_sha256(scores)}
+            write_decision(stage, data)
         if read_pose(packet, pose["run"], pose["rank"], observed_mtz=observed) != pose:
             raise ValueError("Source changed during cut construction.")
         _write_json(stage / "trace.json", dict(trace, cuts=result))
