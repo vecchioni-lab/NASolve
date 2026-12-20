@@ -421,13 +421,10 @@ def _write(path, record):
 
 
 def run_search(packet, phenix_root=None, timeout=None, *, fixed_space_group=False, on_request=None, on_process=None):
-    from .cif_generation import _terminate_owned_group
+    from .phaser_time import PhaserClock, launch, phaser_limit
     from .phenix_runtime import discover_phenix
 
-    if timeout is not None and (not math.isfinite(timeout) or timeout <= 0):
-        raise ValueError("The time limit must be positive and finite.")
-    if on_process is not None and timeout is None:
-        raise ValueError("A campaign search requires a finite native time limit.")
+    timeout = phaser_limit(timeout)
     packet = Path(packet).resolve(strict=True)
     setup = _regular(packet / "setup.json")
     digest = file_sha256(setup)
@@ -453,29 +450,16 @@ def run_search(packet, phenix_root=None, timeout=None, *, fixed_space_group=Fals
         try:
             code = run_owned_command([str(phenix.executables["phenix.phaser"]), "phaser.eff"],
                                      log_path=folder / "launcher.log", cwd=folder, environment=phenix.environment,
-                                     timeout_seconds=timeout, on_process=on_process)
+                                     timeout_seconds=timeout, on_process=on_process,
+                                     on_heartbeat=PhaserClock(timeout, f"Phaser in {packet.name}").warn)
         except subprocess.TimeoutExpired as exc:
             if not getattr(exc, "stopped_verified", False):
                 raise
             code, timed_out = exc.returncode if exc.returncode is not None else 124, True
     else:
-        with (folder / "launcher.log").open("xb") as log:
-            try:
-                process = subprocess.Popen([str(phenix.executables["phenix.phaser"]), "phaser.eff"],
-                                           cwd=folder, env=phenix.environment, stdin=subprocess.DEVNULL,
-                                           stdout=log, stderr=subprocess.STDOUT, start_new_session=os.name == "posix")
-            except OSError as exc:
-                log.write(f"Could not start Phaser: {exc}\n".encode())
-                code = 127
-            else:
-                try:
-                    code = process.wait(timeout=timeout)
-                except subprocess.TimeoutExpired:
-                    _terminate_owned_group(process)
-                    code, timed_out = process.returncode, True
-                except BaseException:
-                    _terminate_owned_group(process)
-                    raise
+        code, timed_out = launch([str(phenix.executables["phenix.phaser"]), "phaser.eff"],
+                                 cwd=folder, environment=phenix.environment,
+                                 log_path=folder / "launcher.log", timeout=timeout)
     if (file_sha256(setup) != digest or verify_search(packet) != search
             or parameters.read_text(encoding="utf-8") != submitted_parameters):
         raise ValueError("The submitted search changed while Phaser was running.")

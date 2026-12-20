@@ -174,12 +174,7 @@ def _measure(edges, points, operators, images):
     return rows
 
 
-def _registered_inputs(pdb, model_hash, slice_record, seams, stage):
-    target = {"kind": "sequence-family-target", "schema_version": 1,
-              "sites": [{"site": r["model_site"], "residue_code": "D"+r["base"]}
-                        for r in slice_record["representatives"]]}
-    registration = report_bytes(build_identity_registration(inspect_pdb(pdb), target, copy_id="threefold_asu"))
-    discovery = _discovery(slice_record, registration, model_hash)
+def _continuation_groups(seams):
     grouped = defaultdict(list)
     for edge in seams:
         grouped[edge["source_site"], edge["target_site"], edge["operator"]].append(edge)
@@ -195,6 +190,16 @@ def _registered_inputs(pdb, model_hash, slice_record, seams, stage):
             incomplete.append({**evidence, "missing_model_endpoint": any(e["distance_A"] is None for e in edges)})
     definitions = [{"continuation_id": i, "source_site": r["source_site"], "target_site": r["target_site"],
                     "target_operator_xyz": r["target_operator_xyz"]} for i, r in enumerate(complete, 1)]
+    return complete, incomplete, definitions
+
+
+def _registered_inputs(pdb, model_hash, slice_record, seams, stage):
+    target = {"kind": "sequence-family-target", "schema_version": 1,
+              "sites": [{"site": r["model_site"], "residue_code": "D"+r["base"]}
+                        for r in slice_record["representatives"]]}
+    registration = report_bytes(build_identity_registration(inspect_pdb(pdb), target, copy_id="threefold_asu"))
+    discovery = _discovery(slice_record, registration, model_hash)
+    complete, incomplete, definitions = _continuation_groups(seams)
     data = {"registration.json": registration, "discovery.json": report_bytes(discovery),
             "continuations.json": report_bytes(definitions)}
     for name, content in data.items():

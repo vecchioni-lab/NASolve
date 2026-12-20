@@ -348,6 +348,7 @@ def write_recipe_parameters(
     anomalous_groups: Mapping[str, Mapping[str, object]] | None = None,
     counted_protocol: str | None = None,
     counted_crystal: Mapping[str, object] | None = None,
+    long_junction_fit: bool = False,
 ) -> tuple[str, ...]:
     if counted_protocol is not None:
         from .refinement_counted import control_iteration_cap
@@ -451,6 +452,7 @@ def write_recipe_parameters(
         ] if counted_crystal is not None else []),
         "  main {",
         f"    number_of_macro_cycles = {macro_cycles}",
+        *(["    max_number_of_iterations = 200"] if long_junction_fit else []),
         '    target = "ml"' if counted_protocol is not None else '    target = "auto"',
         "    scattering_table = n_gaussian",
         f"    nproc = {processor_count}",
@@ -1736,6 +1738,7 @@ def execute_autorefine(
     counted_pair_geometry: bool = False,
     observe_declared_sites: bool = False,
     phosphate_request: PhosphateRequest | None = None,
+    long_junction_fit: bool = False,
     progress: Callable[[str, Path], None] | None = None,
 ) -> AutoRefineResult:
     """Run one quiet refinement round and append an immutable checkpoint.
@@ -1756,6 +1759,16 @@ def execute_autorefine(
         if not counted_pair_geometry:
             raise AutoRefineError('Longer counted control requires final pair geometry capture')
         counted_policy = V15_POLICY_ID if counted_protocol == COMPACT_CONTROL_PROTOCOL else V8_POLICY_ID
+    if long_junction_fit:
+        from .refinement_phosphate import PhosphateRequest
+        if (not isinstance(phosphate_request, PhosphateRequest)
+                or phosphate_request != PhosphateRequest(phosphate_request.native_receipt)
+                or not from_checkpoint or macro_cycles != 5 or not refine_coordinates
+                or recipe not in ("AutoRefine/default", "AutoRefine/geometry-conservative")):
+            raise AutoRefineError("A long junction fit needs --from with a registered refinement ID, "
+                                  "--native-receipt alone, five cycles and the default or geometry-conservative recipe")
+        auto_select_success = False
+        optimize_weights = False
     phosphate_intent = None
     backbone_trial = None
     backbone_reference = None
@@ -1815,6 +1828,8 @@ def execute_autorefine(
         if expected_registry_sha256 is not None and registry.get("record_sha256") != expected_registry_sha256:
             raise AutoRefineError("Checkpoint registry changed before refinement; preserve newer choices")
         parent = resolve_checkpoint(registry, from_checkpoint)
+        if long_junction_fit and (parent["id"] != from_checkpoint or parent["kind"] != "refinement"):
+            raise AutoRefineError("Name the exact starting refinement ID without bookmark redirection")
         if parent.get("usable") is not True:
             raise AutoRefineError(f"Checkpoint {parent.get('id')} is not reusable")
         try:
@@ -2091,6 +2106,7 @@ def execute_autorefine(
         refine_coordinates=refine_coordinates,
         xyz_wxc_scale=xyz_wxc_scale,
         optimize_weights=optimize_weights,
+        **({"long_junction_fit": True} if long_junction_fit else {}),
         anomalous_groups=anomalous_groups,
         **({'counted_protocol': counted_protocol, 'counted_crystal': counted_crystal}
            if counted_protocol is not None else {}),
@@ -2590,6 +2606,7 @@ def execute_autorefine(
         },
         "refinement": {
             "target": "ml" if counted_protocol is not None else "automatic",
+            **({"long_junction_fit": True, "max_iterations": 200} if long_junction_fit else {}),
             **({"counted_protocol": counted_protocol, "random_seed": 1, "max_iterations": control_iteration_cap(counted_protocol),
                 "working_frame": {"choice": counted_frame or "native", "crystal": counted_crystal}}
                if counted_protocol is not None else {}),

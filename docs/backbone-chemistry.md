@@ -130,6 +130,48 @@ example below follows both junctions through a restart. When the model is recut,
 the endpoints and their crystal images must be mapped to its new coordinates
 before the declaration is used again. [Command and required inputs](cif-doctor.md#carrying-crystal-phosphates-through-a-numbered-refinement).
 
+For a Birch drawing or Pine preview, [fit a verified cut](cif-doctor.md#fit-a-verified-cut)
+from the original registered model. Recutting the display preserves the
+native image. A new coordinate representation needs its own checked mapping.
+
+### Five-cycle junction comparison
+
+In a canonical 5LNA control the registered phosphates already had their
+bond, four angles and three torsions. B16 O3′–F17 P–O5′ still measured
+130.82° after two short fits. Its target was 104° with a 1.9° width.
+The adjacent F17 O5′–C5′ bond was 1.822 Å. The physical nick stayed open.
+
+[Compare the two fits](cif-doctor.md#regularize-junction-angles) from the
+same checkpoint. Each column below used five macrocycles of Phenix
+2.2.1-6174 with unchanged Cedar image terms and no weight search. The
+standard fit used `wxc_scale = 0.5` and the geometry-conservative fit
+used `0.1`. The scale modifies the X-ray weight calculated by Phenix.
+The [Phenix refinement controls](https://phenix-online.org/documentation/reference/refinement.html)
+allow more minimization within each cycle. The long fits raised
+`main.max_number_of_iterations` from 25 to 200.
+
+| Endpoint | Standard, 25 | Conservative, 25 | Standard, 200 | Conservative, 200 |
+| --- | ---: | ---: | ---: | ---: |
+| B16 → F17 O3′–P–O5′ | 122.04° | 116.80° | 107.79° | 104.48° |
+| G36 → G20 O3′–P–O5′ | 105.47° | 103.91° | 105.31° | 105.48° |
+| Ordinary covalent bonds / angles beyond four widths | 8 / 39 | 0 / 1 | 10 / 21 | 0 / 0 |
+| Rwork | 0.3514 | 0.4130 | 0.2796 | 0.3384 |
+| Rfree | 0.3319 | 0.3702 | 0.3210 | 0.3396 |
+
+All four retained the same 2,255 working and 120 Free indices. In the long
+conservative fit, all eight crossing angles were within one width. The
+image bonds measured 1.609 and 1.615 Å and F17 O5′–C5′ measured 1.428 Å.
+The ordinary counts cover 1,416 bonds and 2,177 angles. Check additional
+base restraints separately. B9 N3 to G27 N1 still measured 3.681 Å
+against 2.8 ± 0.2 Å. The 0.0588 Rwork cost relative to the long standard
+fit keeps this a local repair under review.
+
+**Use the registered image.** Holding F17 fixed, apply `-x+y,-x,z` to
+B16. The final GEO table printed 33.09° using the direct coordinates.
+The registered angle is 104.48°. For G20 apply `-y,x-y,z` to G36.
+The saved force inventory, the measured image geometry and the evidence
+for a whole model answer different questions.
+
 ### The central strand in the 5W6W scaffold
 
 **In the standard 5W6W scaffold, B:7 O3′ bonds to B:1 P across crystal

@@ -8,6 +8,156 @@ repository history.
 
 ## [Unreleased]
 
+### Molecular replacement · 17 cases, 20 December 2026
+
+We checked whether the proposed strands occupy the intended positions
+(the **register**), then examined the connections and ends separately.
+The panel includes manual repairs and retrospective comparisons. The
+counts describe these experiments. They cannot estimate the success
+rate of an unattended run. A supported register still needs a chemistry
+check before deposition. Paired residuals below are Rwork / Rfree.
+
+| Outcome | Cases |
+| --- | --- |
+| **8 supported registers** | 10HD, 3T18, 5LNA, 7SPL, 9Q5J, 5VY7 and two lab cases |
+| **3 partial placements** | 3T15, 2T8 and 8EPF |
+| **3 unresolved choices** | 2T13 and two lab cases |
+| **1 failed placement** | 5VY6 |
+| **Control** | 899-9N development data |
+| **Stress test** | 9MTD |
+
+**What helped recover the register**
+
+- **10HD.** Among 322,896 assignments, the recovered cut ranked 65,285th
+  by correlation and third by predicted sugar span. We revisited it after
+  seeing the reference. It matched 39/41 positions in the original and
+  41/41 in the re-refined reference. After ten matched cycles, the fit
+  was 0.151 / 0.189 against 0.156 / 0.186 for the reference.
+- **3T18.** The 3T17 guide recovered 18/18 positions before end repair.
+  All five end distances reached their targets under restraint. After
+  release, 18/18 positions and 2/5 end distances held at 6.31 Å
+  resolution. The fit was 0.1215 / 0.1238.
+- **5LNA.** After the first automatic placement failed, both rescued
+  starts matched 17/17 positions. Using all original measurements, the
+  bent start gave 0.2776 / 0.3164 and the straight start 0.3619 / 0.4053.
+  The straight start was closer to the reference core.
+- **7SPL.** A short span identified the left-handed crossing where
+  diffraction alone tied the two directions. A shifted placement gave
+  Rwork 0.2961 after five cycles.
+- **9Q5J.** Broader sampling recovered 12/12 positions on both strands.
+  A corrected bridge with the published sequence gave 0.2925 / 0.2849.
+  The sequence discrepancy remains open.
+- **5VY7.** A fresh L-DNA duplex in the opposite orientation recovered
+  19/19 positions on both strands and five end contacts without end
+  restraints. Rwork reached 0.2537 after backbone repair. The proposed
+  crossover bonds remain uncertain.
+
+**What remains in review**
+
+- **3T15.** The central positions agreed at 15/15 when scored as pairs
+  and 10/15 when both strands had to agree independently. The screw
+  advances a unit cell in three steps. Closing a triangle would be wrong.
+- **2T8 and 8EPF.** On 2T8, the fourth candidate offered a different
+  axis and matched 12/12 crossing sugars. That test ended at docking.
+  On the 8EPF double crossover, all 24 sugars matched their assigned
+  positions at 0.90 Å RMS, yet the best five-cycle fit had Rwork 0.489.
+- **2T13 and two lab cases.** The paper and deposit disagree on the
+  2T13 sequence. The correlation and shortest-span choices matched 6/12
+  and 3/12 crossing sugars respectively. In the lab cases, position and
+  diffraction favoured different candidates.
+
+**What the failures and controls exposed**
+
+- **5VY6.** No completed trial recovered both crossings. The best fit to
+  working data left gaps of 34.23 and 28.25 Å. A control produced two
+  plausible 1.61 Å bonds in the wrong placement.
+- **899-9N.** Only 12 of 18 assignments had matched short refinements.
+  The one with the lowest Rwork on common observations ranked 3rd by
+  sugar span and 13th by initial correlation. The six unrefined alternatives
+  could change that result.
+- **9MTD.** On this nonplanar tile, remapping recovered all 14 physical
+  positions, but the nominated B connection was wrong. A retained
+  alternative matched 47 sugars at 0.624 Å RMS. A terminal phosphate
+  can explain the same peak as a proposed bridge.
+
+### Software changes
+
+- The [documentation map](docs/README.md#find-a-command-offline) now
+  lists `nasolve guide --route trace` and distinguishes the 899, DOHU
+  and P1 exercises. The [milestone ledger](docs/topostitch-roadmap.md)
+  records the teaching checks and the remaining work on automatic repair.
+
+- Review the two passages at a crossing together, including the placed
+  O5′–C5′ bonds, the closest facing oxygens and other leaders under
+  resolution-band omission. These checks leave the repair order unchanged.
+- Scored [duplex cuts](docs/duplex-register.md#which-trial-should-i-repair-first)
+  now include an offline rotating overlay, an editable SVG and a versioned
+  shortlist. Compare predicted C1′ spans with the existing six-shell
+  correlation. Distinct sequence assignments remain visible even when the
+  same six connections and intervening rails coincide. Reorder new score
+  folders with `nasolve premr shortlist`. Older traces remain readable and
+  need a fresh destination for the additional measurements. No trial is adopted.
+
+- [Place junctions on three duplexes](docs/duplex-register.md) with
+  `nasolve premr trace`. Compare whole-arm assignments and one-base
+  shifts, inspect placed phosphorus in the difference map when available,
+  and use `--cuts` to write nine resequenced trials per minimum. Optional
+  `--score-work` suggests a repair order from the working amplitudes
+  with the original test reflections excluded. The new
+  `nasolve.premr-junction-trace/1` and `nasolve.premr-cut/1` files
+  record unselected trials for repair. Existing runs are unchanged.
+
+- [Trace 899-9N and 899-8N](examples/899/README.md) from one drawing and
+  two flagged amplitude tables in the source examples. Both physical
+  orders are explicit hypotheses. The walkthrough distinguishes the
+  six crossovers from a numbering gap. No solved coordinates, saved
+  runs or personal settings are included in the new example.
+
+- [Compare strained crystal junctions](docs/cif-doctor.md#regularize-junction-angles)
+  with `nasolve refine-doctor RUN --from ID --regularize-junctions NEW_REVIEW`.
+  Two five-cycle fits retain the declared image restraints and current
+  selection. The new local `junctions-review.json` compares written angles,
+  neighbours and matched Rwork. `autorefine --long-junction-fit` runs one
+  side with an explicit parent receipt. Existing defaults and checkpoint
+  formats are unchanged.
+
+- [Fit registered crystal junctions](docs/cif-doctor.md#fit-a-verified-cut)
+  with `nasolve autorefine --from PARENT --junctions FILE --native-receipt RECEIPT`.
+  A complete Birch junction review, a receiving slice handoff or an intact
+  Pine preview can supply the declared group. NASolve checks the original
+  crystal images and uses the existing Phenix bond, angle and torsion forces.
+  Ordinary runs, stored checkpoints and explicit registration options are unchanged.
+
+- [`nasolve-topostitch-chi --edge`](docs/sticky-end-chi.md#which-drawn-pairs-are-worth-trying)
+  now prints repair advice for intended partners through 5.5 Å and for
+  longer distances beside a sound pair in the same crystal image.
+  Add `--drawn-edge off` to hide those suggestions across all explicit
+  edges. `-edge` and `--drawn-edge LEFT RIGHT OP` also accept site
+  assignments. Stored observations, source warnings, half-turn safeguards
+  and the `--contacts` readout are unchanged.
+
+- [Rotate a saved assignment](docs/fixed-track-ledger.md#rotate-a-saved-assignment)
+  with `nasolve-register-construct --current --rotate 120` or `240`.
+  The original explicit inputs and construction format remain available.
+  Find the two kinds of context with `nasolve guide rotate` and `nasolve guide workspace`.
+- [Phaser searches](docs/campaign-execution.md#phaser-time-limits) warn
+  on standard error at one and ten minutes and stop by twenty minutes.
+  Shorter drawing timeouts still apply. AutoMR records `MR_TIMED_OUT`.
+  Campaigns retain interrupted attempts for explicit review and retry.
+- [Register refinement inspection](docs/centre-recut-diffraction.md#when-scaling-needs-review)
+  reports suspect scale or amplitude counts. The local JSON also carries
+  the scale check and any periodic trial counts. A flagged fit now holds
+  that review. Phenix defaults and Free R assignments stay unchanged.
+- Try four Phenix cycles on [one unchanged rank with close crystal
+  neighbours](docs/centre-recut-diffraction.md#try-a-close-crystal-contact-on-one-rank)
+  using `nasolve-register-refine run --try-periodic-clashes`. The trial
+  preserves the starting and final contact lists. Standard admission and
+  final inspection remain strict. Reopen these trials with this build.
+- [Prepared-source review](docs/prepared-source-review.md#run-and-reopen-a-coordinate-refinement)
+  now checks each ANISOU tensor and accepts equivalent B rounding from the
+  same tensor. Changed tensors fail even when the printed B stays fixed.
+  Earlier attempts stay immutable.
+
 - [Choose an installed workflow](docs/README.md#find-a-command-offline)
   from the material in hand. The [quick start](README.md#start-with-what-you-have)
   separates drawing searches, campaign pauses and final file checks and

@@ -140,7 +140,18 @@ def _same_atom(pdb, cif):
             and all(abs(a - b) <= .000051 for a, b in zip(pdb[4], cif[4], strict=True)))
 
 
-def review(folder, construction, interfaces, terminal, supplied, meta, original, selected, geometry):
+def _fit_checks(result, fit, periodic_trial):
+    from .register_diffraction_data import scale_warning
+    result.update(numerical_scale_screen=fit["numerical_scale_screen"], scale=fit["scale"],
+                  working=fit["working"], test=fit["test"])
+    if periodic_trial is not None:
+        result["periodic_trial"] = periodic_trial
+    if reason := scale_warning(fit):
+        result["holds"].append(reason)
+
+
+def review(folder, construction, interfaces, terminal, supplied, meta, original, selected, geometry,
+           *, fit, periodic_trial=None):
     from .register_rank_refinement import _atoms
 
     coord = folder / "refined_001.cif"
@@ -149,6 +160,7 @@ def review(folder, construction, interfaces, terminal, supplied, meta, original,
     result = {"schema": "nasolve.register-local-review/1", "status": "INSPECTION_REQUIRED",
               "backbone": {}, "cif": cif_cautions(_block(coord, meta)),
               "unresolved_ends": _unresolved(interfaces), "holds": []}
+    _fit_checks(result, fit, periodic_trial)
     holds = result["holds"]
     for path in (model, coord):
         proof = verify_bonds(path, order, folder / "refined_001_final.geo")

@@ -15,6 +15,7 @@ from .campaign_process import exclusive_lock, process_alive
 from .campaign_records import path_in, read_record, write_record
 from .campaigns import CampaignError
 from .model_assessment import file_sha256
+from .phaser_time import LIMIT_SECONDS, phaser_limit
 from .pre_mr import verify_search
 from .pre_mr_placements import _run_folder, read_numbered_search, run_search
 from .premr_campaign_inputs import check_base, copy_packet, read_batch, stage_prior, stage_sibling
@@ -39,7 +40,8 @@ def add_arguments(sub):
                    help="use an equivalent verified numbered run for duplexes or whole")
     p.add_argument("--retry", action="append", nargs=2, metavar=("ID","ROLE"),
                    help="retry only this failed or stopped attempt in a fresh numbered directory")
-    p.add_argument("--timeout", type=float, default=600, metavar="SECONDS", help="positive time limit per new native run")
+    p.add_argument("--timeout", type=float, default=LIMIT_SECONDS, metavar="SECONDS",
+                   help="seconds per new Phaser search, default and maximum 1200. Warnings at 1 and 10 minutes")
     p.add_argument("--max-new-searches", type=int, help="limit new searches. At 0 a new manifest still prepares Coot parts")
     p.add_argument("--phenix-root", type=Path, default=argparse.SUPPRESS, help="explicit Phenix installation")
     from .premr_private_donors import add_options
@@ -235,6 +237,7 @@ def _resume_attempt(packet, role, report):
 
 
 def _launch(packet, role, report, timeout, root, save):
+    timeout = phaser_limit(timeout)
     attempt = {"status": "STARTING", "timeout_seconds": timeout, "run": None, "stopped_verified": False}
     report["attempts"].append(attempt)
     report["status"] = "STARTING"

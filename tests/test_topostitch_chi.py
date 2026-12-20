@@ -165,7 +165,7 @@ def test_unsupported_or_unmatched_inputs_leave_no_candidate(tmp_path, error):
     assert not (tmp_path/"review").exists()
 
 
-def test_competing_contacts_and_model_hash_drift_are_refused(tmp_path):
+def test_competing_contacts_and_model_hash_drift_are_refused(tmp_path, capsys):
     from hashlib import sha256
 
     duplex(tmp_path)
@@ -185,6 +185,7 @@ def test_competing_contacts_and_model_hash_drift_are_refused(tmp_path):
     assert main(cmd) == 0
     result = json.loads((tmp_path/"review/review.json").read_text())
     assert result["edges"][0]["pairs"][1]["half_turn_sites"] == ["A:12"]
+    assert "Longest contact" not in capsys.readouterr().out
 
 
 def test_new_crystal_clash_blocks_otherwise_supported_turn(tmp_path):
@@ -227,3 +228,94 @@ def test_changed_opposite_seam_does_not_create_a_new_backbone(tmp_path):
     row = review(tmp_path, op="x+1,y,z")["pairs"][1]
     assert "pair_distances" in row["holds"]
     assert "preview" not in row
+
+
+def test_explicit_edge_gives_the_same_conditional_advice_with_either_spelling(tmp_path, capsys):
+    duplex(tmp_path, offset=True, sugar_peak=True)
+    ordinary = args(tmp_path, op="x+1,y,z")
+    assert main(ordinary) == 0
+    normal = capsys.readouterr().out
+    assert "5.5 Å" in normal and "if" in normal.lower() and "drawing" in normal
+    assert normal.count("Longest contact") == 2
+    old = json.loads((tmp_path/"review/review.json").read_text())
+    cmd = ordinary.copy()
+    cmd[cmd.index("--edge")] = "--drawn-edge"
+    cmd[cmd.index("--out")+1] = str(tmp_path/"drawn")
+    assert main(cmd) == 0
+    printed = capsys.readouterr().out
+    assert "sugar_difference" in printed
+    assert printed.replace(str(tmp_path/"drawn"), str(tmp_path/"review")) == normal
+    saved = json.loads((tmp_path/"drawn/review.json").read_text())
+    assert old == saved
+    assert saved["automatic_adoption"] is False
+    assert "preview" not in saved["edges"][0]["pairs"][1]
+    assert "after" in saved["edges"][0]["pairs"][1]
+
+
+@pytest.mark.parametrize("flag, option_first", [("--edge", False), ("-edge", True), ("--drawn-edge", True)])
+def test_drawn_edge_off_keeps_every_measurement_and_source_warning(tmp_path, capsys, flag, option_first):
+    duplex(tmp_path, sugar_peak=True)
+    cmd = args(tmp_path)
+    cmd[cmd.index("--edge")] = flag
+    assert main(cmd) == 0
+    normal = capsys.readouterr().out
+    assert "Longest contact" in normal and "sugar_difference" in normal
+    cmd[cmd.index("--out")+1] = str(tmp_path/"plain")
+    toggle = ["--drawn-edge", "off"]
+    assert main(toggle + cmd if option_first else cmd + toggle) == 0
+    plain = capsys.readouterr().out
+    assert "5.5 Å" not in plain and "Longest contact" not in plain
+    wanted = [s for s in normal.splitlines() if "Longest contact" not in s and not s.startswith("If the drawing")]
+    assert plain.replace(str(tmp_path/"plain"), str(tmp_path/"review")).splitlines() == wanted
+    assert (tmp_path/"plain/review.json").read_bytes() == (tmp_path/"review/review.json").read_bytes()
+
+
+def test_drawn_edge_mode_never_supplies_a_partner_or_promotes_a_contact_file(tmp_path):
+    cmd = args(tmp_path, maps=False)
+    for bad in (cmd + ["--drawn-edge", "maybe"],
+                cmd + ["--drawn-edge", "off", "--drawn-edge", "on"],
+                [cmd[0], "--drawn-edge", "off", *cmd[5:]],
+                [cmd[0], "--contacts", "contacts.json", "--drawn-edge", "on", *cmd[5:]]):
+        with pytest.raises(SystemExit) as exc:
+            main(bad)
+        assert exc.value.code == 2
+        assert not (tmp_path/"review").exists()
+
+
+def test_drawn_trial_uses_worst_contact_and_a_measured_neighbour_in_one_image():
+    import math
+    from nasolve.topostitch_chi import _drawn_advice
+
+    def rung(i, distance, *, flags=(), uncertain=False):
+        def side(name):
+            return {"site": name, "chi_class": "anti", "near_boundary": uncertain}
+        return {"before": {"wc_A": {"N1-N3": 2.90, "N6-O4": distance},
+                           "left": side(f"A:{i}"), "right": side(f"B:{5-i}")},
+                "input_alerts": [*flags, "maps_absent"]}
+
+    def advice(*pairs, polarity="antiparallel"):
+        return _drawn_advice({"pairs": pairs, "polarity": polarity})
+
+    clean = rung(1, 3.60)
+    within = rung(2, 5.50, flags=["pair_distances"])
+    beyond = rung(3, math.nextafter(5.5, math.inf), flags=["pair_distances"])
+    far = rung(4, 14., flags=["pair_distances"])
+    assert "within" in advice(clean, within)[1]
+    assert "wider" in advice(within, beyond)[1]
+    assert "A:1" in advice(clean, far)[1]
+    assert "wider" in advice(clean, beyond, far)[2]  # no cascade or wrap
+    assert "wider" in advice(rung(1, 3., uncertain=True), far)[1]
+    assert "wider" in advice(rung(1, 3., flags=["base_planes"]), far)[1]
+    assert "wider" in advice(rung(1, 3., flags=["short_contact"]), far)[1]
+    assert "wider" in advice(rung(1, 3., flags=["possible_hoogsteen"]), far)[1]
+    assert "wider" in advice(rung(1, 3., flags=["sugar_difference"]), far)[1]
+    assert "wider" in advice(clean, within, far)[2]
+    opposed = rung(1, 3.)
+    opposed["before"]["density"] = {"left": {"atoms": {"N6": {"difference": -3.0}}}}
+    assert "wider" in advice(opposed, far)[1]
+    assert "A:1" in advice(far, clean)[0]
+    assert all(v is None for v in advice(clean, far, polarity="parallel"))
+    other = rung(1, 3.)
+    other["before"]["wc_A"] = {}
+    assert advice(other, far)[0] is None
+    assert "wider" in advice(other, far)[1]

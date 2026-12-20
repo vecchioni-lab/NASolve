@@ -1339,9 +1339,10 @@ dataset's coordinate serialization become the next dataset's assumed truth.
 1. Identity registration on an ordinary current W model.
 2. Chain rename and arbitrary residue-number offset with unchanged geometry.
 3. One logical strand split across multiple coordinate chains.
-4. Disposable symmetry-spanning phosphate experiment: compare no symmetry bond
-   with an explicit Phenix symmetry-operation bond and inspect full local
-   geometry/nonbonded behavior before defining any automatic bond policy.
+4. The [PDU comparison](backbone-chemistry.md#the-central-strand-in-the-5w6w-scaffold)
+   tested an absent link, a distance alone and the full local restraints.
+   [Verified cuts](cif-doctor.md#fit-a-verified-cut) now activate the complete
+   group on request. Choosing an undeclared partner remains out of scope.
 5. Several disposable Coot single-residue RSR seam repairs with before/after
    coordinate and Phenix-interpretation audits.
 6. Blind 8D93 -> 3GBI-style Topo Net surgery with 3GBI withheld until

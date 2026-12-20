@@ -143,3 +143,48 @@ def test_skew_lattice_end_image_matches_direct_enumeration():
     got = best_image(cell, gemmi.SpaceGroup("P 1"), left, right)
     assert got["rms_A"] == pytest.approx(min(scores))
     assert got["reciprocal"] == gemmi.Op(got["operator"]).inverse().triplet()
+
+
+def test_periodic_trial_is_explicit_and_only_for_one_unchanged_rank(tmp_path, monkeypatch):
+    from nasolve import register_refinement as rr
+    root = tmp_path / "in"
+    root.mkdir()
+    (root / "packet.json").write_text("{}")
+    monkeypatch.setattr(rr, "_packet", lambda *_: {"schema": "nasolve.register-diffraction/1"})
+    with pytest.raises(ValueError, match="unchanged rank"):
+        rr.run_pair(root / "packet.json", out=tmp_path / "out", phenix=tmp_path, try_periodic_clashes=True)
+    assert not (tmp_path / "out").exists()
+
+    calls = []
+    monkeypatch.setattr(rr, "run_pair", lambda *a, **k: calls.append(k) or {})
+    cmd = ["run", str(root / "packet.json"), "--phenix", str(tmp_path), "--out", str(tmp_path / "x")]
+    assert rr.main(cmd) == 0
+    assert rr.main([*cmd, "--try-periodic-clashes"]) == 0
+    assert [k["try_periodic_clashes"] for k in calls] == [False, True]
+
+
+def test_only_periodic_short_contacts_can_be_tried():
+    from nasolve.register_diffraction_geometry import _check_start
+    hit = {"source": ["A", 13, "C1'"], "target": ["C", 1, "O5'"],
+           "image": "x-y,x,z-1/6", "distance_A": 1.425}
+    base = {"sugar_issues": [], "phosphate_issues": [], "internal_contacts": {"below_2_2": 0},
+            "directed_periodic_contacts_under_2_2_A": [hit]}
+    with pytest.raises(ValueError, match="periodic"):
+        _check_start(base, try_periodic_clashes=False)
+    _check_start(base, try_periodic_clashes=True)
+    for defect in ({"sugar_issues": ["A"]}, {"phosphate_issues": ["P"]}, {"internal_contacts": {"below_2_2": 1}}):
+        with pytest.raises(ValueError):
+            _check_start({**base, **defect}, try_periodic_clashes=True)
+
+
+def test_a_periodic_trial_cannot_reopen_as_a_regular_writer():
+    from nasolve.register_refinement import _check_trial
+    normal = {"status": "RANK_NATIVE_WRITER_CLOSED"}
+    trial = {"status": "RANK_CONTACT_TRIAL_CLOSED", "try_periodic_clashes": True}
+    for record, token, allowed in [(normal, {}, False), (trial, {"try_periodic_clashes": True}, True)]:
+        assert _check_trial(record, token, pair=False) is allowed
+    for record, token, pair in [(normal, {"try_periodic_clashes": True}, False), (trial, {}, False),
+                                 (trial, {"try_periodic_clashes": True}, True),
+                                 ({**normal, "try_periodic_clashes": True}, {"try_periodic_clashes": True}, False)]:
+        with pytest.raises(ValueError):
+            _check_trial(record, token, pair=pair)

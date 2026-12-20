@@ -141,3 +141,28 @@ def test_one_unambiguous_complete_image_is_needed_for_each_tip():
     assert missing(2.8, 3.1, ["one", "two"]) == ["A", "F"]
     assert missing(2.8, 7.1, ["one"]) == ["A", "F"]
     assert missing(2.1, 2.8, ["one"]) == ["A", "F"]
+
+
+@pytest.mark.parametrize("capped,nonpositive,zero", [(1924, 7, 9), (0, 0, 0), (0, 0, 1)])
+def test_scale_warning_is_a_local_hold_without_changing_native_selection(
+        tmp_path, capsys, monkeypatch, capped, nonpositive, zero):
+    from nasolve import register_refinement as rr
+    from nasolve.register_local_review import _fit_checks
+
+    review = any([capped, nonpositive, zero])
+    scale = {"exp40_cap": capped, "nonpositive_scale_rows": nonpositive, "zero_Fmodel": zero}
+    fit = {"numerical_scale_screen": "REVIEW" if review else "PASS", "working": 1862,
+           "test": 85, "scale": scale}
+    counts = {"initial_directed": 10, "final_directed": 0}
+    local = {"holds": []}
+    _fit_checks(local, fit, counts)
+    assert local["periodic_trial"] == counts
+    assert local["numerical_scale_screen"] == fit["numerical_scale_screen"]
+    assert local["scale"] == scale and bool(local["holds"]) == review
+    monkeypatch.setattr(rr, "inspect_pair", lambda *a, **kw: {"roles": {"rank": {"diffraction": fit}}})
+    assert rr.main(["inspect", "RUN", "--out", str(tmp_path / "out")]) == 0
+    message = capsys.readouterr().err
+    assert bool(message) == review
+    if review:
+        assert "rank" in message and f"{capped}/1947" in message and f"{zero} zero" in message
+        assert "Free" in message

@@ -10,12 +10,16 @@ README](../README.md) and run `./nasolve check` from the checkout root.
 | DOHU | `examples/DOHU` | `D:OHU` → `1AP:OHU` | AutoMR → PostMR → AutoRefine |
 | QiC | `examples/QiC_120325_0513` | `Q:iC` → `S6G:C38` | AutoMR → PostMR → conditional AutoSol → AutoRefine |
 
-Each directory contains `nasolve.txt`, `staraniso_alldata-unique.mtz`,
+Each of these two directories contains `nasolve.txt`, `staraniso_alldata-unique.mtz`,
 `Data_1_autoPROC_STARANISO_all.cif`, and `summary.html`. The user's uploaded
 `examples/QiC` inputs are byte-for-byte identical to the four corresponding
 files already stored in `examples/QiC_120325_0513`; use the dated repository
 directory. Other existing examples include `QE_120325_0607`, `EG_091325-0302`,
 and `FD_dummy` (the synthetic integration fixture).
+
+## Trace a triangle from its drawing
+
+[899-9N and 899-8N](899/README.md) use the same seven-strand drawing and separate flagged amplitude files. Run their drawing campaign in a fresh folder. It needs no solved model or frame catalogue.
 
 ## Run DOHU
 
@@ -50,7 +54,7 @@ refinement and compare bounded branches.
 
 ## Integrity and scope
 
-[inputs.sha256](inputs.sha256) covers the eight input files listed above.
+[inputs.sha256](inputs.sha256) covers eight ordinary inputs and six 899 drawing-campaign inputs.
 Verify their bytes from the repository root:
 
 ```bash

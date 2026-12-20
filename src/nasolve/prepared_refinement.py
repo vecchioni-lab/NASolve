@@ -476,6 +476,39 @@ def _same_force_policy(inventory, admission, reference):
              "Fresh native admission differs from the selected preflight force policy")
 
 
+def _atomic_adps(data):
+    """Read B, occupancy and the six optional PDB tensor fields in atom order."""
+    rows = []
+    previous = None
+    for line in data.splitlines():
+        if line.startswith((b"ATOM  ", b"HETATM")):
+            q, b = float(line[54:60]), float(line[60:66])
+            _require(math.isfinite(q) and math.isfinite(b), "Invalid atomic B or occupancy")
+            rows.append((q, b, None))
+            previous = line[6:27]
+        else:
+            if line.startswith(b"ANISOU"):
+                _require(previous == line[6:27] and len(line) >= 70, "Detached or incomplete PDB ANISOU")
+                u = tuple(int(line[i:i + 7]) for i in range(28, 70, 7))
+                rows[-1] = (*rows[-1][:2], u)
+            previous = None
+    return rows
+
+
+def _check_fixed_adps(source, child):
+    # Phenix can rewrite B from the rounded PDB tensor. The incoming B
+    # may have been printed from the original, higher-precision tensor.
+    for (q, b, u), (q2, b2, u2) in zip(_atomic_adps(source), _atomic_adps(child), strict=True):
+        _require(q == q2 and u == u2, "Fixed-B/Q refinement changed occupancy or ANISOU")
+        if b != b2:
+            _require(u is not None, "Fixed-B/Q refinement changed an isotropic B")
+            equivalent = 8 * math.pi**2 * sum(u[:3]) / 30000
+            half_b = .005 + 1e-9
+            half_u_as_b = 8 * math.pi**2 * .00005
+            _require(abs(b - equivalent) <= half_b + half_u_as_b and abs(b2 - equivalent) <= half_b,
+                     "Fixed-B/Q refinement changed B beyond ANISOU printing precision")
+
+
 def _written_child(attempt, source, paths, flags):
     import gemmi
     from . import refinement_parallelity as execution
@@ -491,12 +524,7 @@ def _written_child(attempt, source, paths, flags):
     source_bytes = paths["model"].read_bytes()
     _require(model_atom_rows(model_bytes) == model_atom_rows(source_bytes),
              "Refined PDB changed the frozen atom identities or order")
-
-    def bq(data):
-        return [(float(line[54:60]), float(line[60:66]))
-                for line in data.splitlines() if line.startswith((b"ATOM  ", b"HETATM"))]
-
-    _require(bq(model_bytes) == bq(source_bytes), "Fixed-B/Q refinement changed atomic B or occupancy")
+    _check_fixed_adps(source_bytes, model_bytes)
     _require(_measure_model(model) == source["evidence"]["chemistry"],
              "Refined PDB changed the frozen strand and backbone inventory")
     effective, expected = _reflection_table(paths["observations"], flags)

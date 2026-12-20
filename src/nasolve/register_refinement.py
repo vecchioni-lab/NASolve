@@ -14,7 +14,7 @@ from .campaign_process import CampaignProcessError, run_owned_command
 from .model_assessment import file_sha256
 from .phenix_runtime import installation_from_candidate
 from .register_diffraction_data import observations, read_factors, residuals, selection_phil, verify_selection
-from .register_diffraction_geometry import _force_signature, audit_role
+from .register_diffraction_geometry import _check_start, _force_signature, audit_role
 from .register_recovery import PASS, _check_phil, _member, _policy, _read, _save
 from .register_refinement_policy import build_policies
 from .register_local_review import REFLECTION_CIF, reflection_source
@@ -158,7 +158,7 @@ def _native_version(installation):
     return installation.version
 
 
-def _launch(root, role, phase, installation, packet, timeout):
+def _launch(root, role, phase, installation, packet, timeout, *, try_periodic_clashes):
     rel = Path(role) / phase
     cwd = root / rel
     cwd.mkdir()
@@ -182,8 +182,11 @@ def _launch(root, role, phase, installation, packet, timeout):
         raise ValueError(f"{role} {phase} exited {code}; see {rel}/launcher.log")
     verify_selection((cwd / "refined_001.eff").read_text(), meta)
     record = {"group_stopped": True, "exit": code}
+    if try_periodic_clashes:
+        record["try_periodic_clashes"] = True
     if phase == "preflight":
-        evidence = audit_role(cwd, _read(cwd.parent / "job.json"), preflight=True)
+        evidence = audit_role(cwd, _read(cwd.parent / "job.json"), preflight=True,
+                              try_periodic_clashes=try_periodic_clashes)
         _save(cwd / "geometry.json", evidence)
         names = ["refined_001.geo", "refined_001.eff", "refined_001.log", "after-start-tidy.pdb", "geometry.json",
                  "selected-data.phil", "command.json"]
@@ -201,13 +204,15 @@ def _launch(root, role, phase, installation, packet, timeout):
     return record
 
 
-def run_pair(packet_file, *, out, phenix, timeout=900):
+def run_pair(packet_file, *, out, phenix, timeout=900, try_periodic_clashes=False):
     if not 1 <= timeout <= 7200:
         raise ValueError("Each native-stage timeout must be between 1 and 7,200 seconds")
     packet_file, out = Path(packet_file).resolve(), Path(out).resolve()
     if packet_file.name != "packet.json" or out.exists():
         raise ValueError("Run a prepared packet.json in a fresh output directory")
     packet = _packet(packet_file.parent)
+    if try_periodic_clashes and packet["schema"] != "nasolve.register-rank-diffraction/1":
+        raise ValueError("--try-periodic-clashes is only for an unchanged rank from prepare-rank")
     installation = installation_from_candidate(Path(phenix), "matched diffraction", os.environ)
     out.mkdir(parents=True)
     for name, digest in packet["files"].items():
@@ -218,13 +223,16 @@ def run_pair(packet_file, *, out, phenix, timeout=900):
     _packet(out)
     run = {"schema": "nasolve.register-diffraction-run/1", "status": "UNTESTED", "native_version": _native_version(installation),
            "packet_sha256": file_sha256(out / "packet.json"), "preflight": {}, "native": {}, "reason": None}
+    if try_periodic_clashes:
+        run["try_periodic_clashes"] = True
     _save(out / "run.json", run)
     try:
         for phase in ("preflight", "native"):
             for role in packet["roles"]:
-                run[phase][role] = _launch(out, role, phase, installation, packet, timeout)
+                run[phase][role] = _launch(out, role, phase, installation, packet, timeout,
+                                           try_periodic_clashes=try_periodic_clashes)
                 _save(out / "run.json", run)
-        run["status"] = "RANK_NATIVE_WRITER_CLOSED" if "rank" in packet["roles"] else "BOTH_NATIVE_WRITERS_CLOSED"
+        run["status"] = _closed_status("rank" not in packet["roles"], try_periodic_clashes)
     except (OSError, ValueError, KeyError, TypeError, RuntimeError, CampaignProcessError,
             subprocess.TimeoutExpired, KeyboardInterrupt) as exc:
         run["reason"] = str(exc) or "Interrupted"
@@ -232,6 +240,22 @@ def run_pair(packet_file, *, out, phenix, timeout=900):
         raise
     _save(out / "run.json", run)
     return inspect_pair(out, out / "readback")
+
+
+def _closed_status(pair, trial):
+    if trial:
+        if pair:
+            raise ValueError("A periodic contact trial requires one unchanged rank")
+        return "RANK_CONTACT_TRIAL_CLOSED"
+    return "BOTH_NATIVE_WRITERS_CLOSED" if pair else "RANK_NATIVE_WRITER_CLOSED"
+
+
+def _check_trial(run, terminal, *, pair):
+    trial = run.get("try_periodic_clashes", False)
+    if (type(trial) is not bool or run["status"] != _closed_status(pair, trial)
+            or terminal.get("try_periodic_clashes", False) is not trial):
+        raise ValueError("Periodic contact policy differs between the run and its native stages")
+    return trial
 
 
 def inspect_pair(run_root, out, *, ends_from=None, local_review=False, reflection_sha256=None):
@@ -252,7 +276,7 @@ def inspect_pair(run_root, out, *, ends_from=None, local_review=False, reflectio
     pair = packet["schema"] == "nasolve.register-diffraction/1"
     if ends_from is not None and (pair or file_sha256(ends_from) != packet["construction_sha256"]):
         raise ValueError("Terminal inspection requires the unchanged rank's original construction.json")
-    closed = "BOTH_NATIVE_WRITERS_CLOSED" if pair else "RANK_NATIVE_WRITER_CLOSED"
+    closed = _closed_status(pair, run.get("try_periodic_clashes", False))
     if (run["schema"] != "nasolve.register-diffraction-run/1" or run["status"] != closed
             or run["packet_sha256"] != file_sha256(root / "packet.json")):
         raise ValueError("The required four-cycle writers must be closed before readback")
@@ -262,12 +286,16 @@ def inspect_pair(run_root, out, *, ends_from=None, local_review=False, reflectio
             terminal = _read(stage / "terminal.json")
             if terminal != run[phase][role] or not terminal["group_stopped"] or terminal["exit"] != 0:
                 raise ValueError(f"Unclosed native {role} {phase}")
+            trial = _check_trial(run, terminal, pair=pair)
             if phase == "native" and set(terminal["files"]) != set(NATIVE_FILES):
                 raise ValueError("Incomplete native writer inventory")
             if phase == "native":
                 reflection_source(stage, terminal, reflection_sha256)
             for name, digest in terminal["files"].items():
                 _member(stage, name, digest)
+            if phase == "preflight":
+                start = _read(_member(stage, "geometry.json", terminal["files"]["geometry.json"]))
+                _check_start(start, try_periodic_clashes=trial)
             if (stage / "selected-data.phil").read_text() != selection_phil(packet["observations"]):
                 raise ValueError("Native staged original data selection changed")
             verify_selection((stage / "refined_001.eff").read_text(), packet["observations"])
@@ -288,6 +316,10 @@ def inspect_pair(run_root, out, *, ends_from=None, local_review=False, reflectio
             "writer": {"path": f"{role}/native/refined_001.pdb",
                        "sha256": run["native"][role]["files"]["refined_001.pdb"]}}
     if not pair:
+        if trial:
+            result["status"] = "PERIODIC_CONTACT_TRIAL_FOR_REVIEW"
+            key = "directed_periodic_contacts_under_2_2_A"
+            result["periodic_trial"] = {"initial_directed": len(start[key]), "final_directed": len(geom[key])}
         if ends_from is not None:
             from .register_rank_interfaces import inspect_interfaces
             terminal_path = out / "terminal-interfaces.json"
@@ -297,7 +329,8 @@ def inspect_pair(run_root, out, *, ends_from=None, local_review=False, reflectio
             if local_review:
                 from .register_local_review import review
                 report = review(root / "rank/native", ends_from, interfaces, run["native"]["rank"],
-                                reflection_sha256, meta, original, selected["rank"], geom)
+                                reflection_sha256, meta, original, selected["rank"], geom,
+                                fit=fit, periodic_trial=result.get("periodic_trial"))
                 local = out / "local-review.json"
                 _save(local, report)
                 result["local_review"] = {"file": local.name, "sha256": file_sha256(local)}
@@ -339,6 +372,9 @@ def main(argv=None):
     run.add_argument("packet", type=Path)
     run.add_argument("--phenix", required=True, type=Path, help="Installed Phenix root, setup script or program")
     run.add_argument("--timeout", type=int, default=900, help="Seconds per native stage")
+    run.add_argument("--try-periodic-clashes", action="store_true",
+                     help="Try an unchanged rank despite initial crystal contacts below 2.2 Å. "
+                          "Inspect both the final packing and the intended interfaces.")
     run.add_argument("--out", required=True, type=Path)
     read = sub.add_parser("inspect", help="Recheck closed native writers and signed observations")
     read.add_argument("run", type=Path)
@@ -364,11 +400,22 @@ def main(argv=None):
                          free_label=args.free_label, test_value=args.test_flag_value, out=args.out,
                          data_root=args.data_root, ready_set=args.phenix_ready_set, processing=args.processing_mtz)
         elif args.action == "run":
-            run_pair(args.packet, out=args.out, phenix=args.phenix, timeout=args.timeout)
+            result = run_pair(args.packet, out=args.out, phenix=args.phenix, timeout=args.timeout,
+                              try_periodic_clashes=args.try_periodic_clashes)
         else:
             result = inspect_pair(args.run, args.out, ends_from=args.ends_from, local_review=args.local_review,
                                   reflection_sha256=args.reflection_sha256)
-            if args.local_review:
+        if args.action in ("run", "inspect"):
+            if trial := result.get("periodic_trial"):
+                print(f"Periodic contact trial for review. Directed contacts below 2.2 Å "
+                      f"{trial['initial_directed']} before, {trial['final_directed']} after. "
+                      "Check the intended end contacts separately.")
+            if args.action == "inspect" and not args.local_review:
+                from .register_diffraction_data import scale_warning
+                for role, row in result["roles"].items():
+                    if reason := scale_warning(row["diffraction"]):
+                        print(f"{role} · {reason}", file=sys.stderr)
+            if args.action == "inspect" and args.local_review:
                 from .register_local_review import show
                 ref = result["local_review"]
                 report = _read(_member(args.out.resolve(), ref["file"], ref["sha256"]))

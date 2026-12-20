@@ -1,6 +1,5 @@
 import json
 import shutil
-import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -21,6 +20,72 @@ class PhaserExecutionTests(unittest.TestCase):
     def _preflight(self, root: Path):
         dataset = make_dataset(root / "dataset")
         return prepare_automr(dataset, valid_ligand_codes=VALID)
+
+    def test_clock_warns_once_at_one_and_ten_minutes_without_touching_stdout(self):
+        from contextlib import redirect_stderr, redirect_stdout
+        import io
+        from nasolve.phaser_time import PhaserClock, phaser_limit
+        self.assertEqual(phaser_limit(None), 1200)
+        self.assertEqual(phaser_limit(3000), 1200)
+        self.assertEqual(phaser_limit(17), 17)
+        for invalid in (0, -1, True, float("nan"), float("inf")):
+            with self.assertRaises(ValueError):
+                phaser_limit(invalid)
+        out, err = io.StringIO(), io.StringIO()
+        with patch("nasolve.phaser_time.monotonic", return_value=5) as now, \
+                redirect_stderr(err), redirect_stdout(out):
+            timer = PhaserClock(1200, "sample 1")
+            for elapsed in (0, 59.999, 60, 60, 60.01, 599.999, 600, 601, 1199):
+                now.return_value = 5 + elapsed
+                timer.warn()
+                self.assertEqual(len(err.getvalue().splitlines()), int(elapsed >= 60) + int(elapsed >= 600))
+        self.assertEqual(out.getvalue(), "")
+        self.assertIn("sample 1", err.getvalue())
+        self.assertIn("1 minute", err.getvalue())
+        self.assertIn("10 minutes", err.getvalue())
+        self.assertIn("20 minutes", err.getvalue())
+
+    def test_phaser_time_budget_is_visible_before_launch(self):
+        import io
+        from contextlib import redirect_stdout
+        from nasolve.cli import build_parser
+        for command in (["automr"], ["campaign", "run"], ["premr", "run"], ["campaign", "premr"]):
+            output = io.StringIO()
+            with redirect_stdout(output), self.assertRaises(SystemExit) as stop:
+                build_parser().parse_args(command + ["--help"])
+            self.assertEqual(stop.exception.code, 0)
+            text = " ".join(output.getvalue().split())
+            self.assertIn("1 and 10 minutes", text)
+            self.assertTrue("20 minutes" in text or "1200" in text)
+
+    def test_phaser_timeout_keeps_log_but_never_promotes_partial_files(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            preflight = self._preflight(root)
+            executable = make_phaser(root)
+            executable.write_text(
+                "#!/bin/sh\n"
+                "echo 'REMARK TFZ==9.4 LLG=200' > PHASER.1.pdb\n"
+                "echo partial > PHASER.1.mtz\n"
+                "echo 'SOLU SET TFZ==9.4'\n"
+                "sleep 4\n"
+            )
+            from contextlib import redirect_stderr
+            import io
+            err = io.StringIO()
+            with redirect_stderr(err), patch("nasolve.phaser_time.LIMIT_SECONDS", .6), \
+                    patch("nasolve.phaser_time.WARNING_SECONDS", (.1, .25)):
+                result = execute_phaser(preflight.report_path, executable)
+            self.assertEqual(err.getvalue().count("Warning:"), 2)
+            self.assertEqual(result.status, "MR_TIMED_OUT")
+            self.assertIsNone(result.solution_pdb)
+            self.assertIsNone(result.solution_mtz)
+            self.assertIsNone(result.tfz)
+            self.assertFalse((result.phaser_directory / "mr_solution.pdb").exists())
+            self.assertIn("SOLU SET", result.log_path.read_text())
+            record = json.loads(result.report_path.read_bytes())["execution"]["phaser"]
+            self.assertTrue(record["timed_out"])
+            self.assertEqual(record["timeout_seconds"], .6)
 
     def test_one_ensemble_uses_checker_residue_count_and_preserves_hetatm(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -196,9 +261,10 @@ class PhaserExecutionTests(unittest.TestCase):
         def external(command, **kwargs):
             for name, contents in files.items():
                 (kwargs["cwd"] / name).write_text(contents)
-            return subprocess.CompletedProcess(command, 0, text)
+            kwargs["log_path"].write_text(text)
+            return 0, False
 
-        with patch("nasolve.phaser.subprocess.run", side_effect=external):
+        with patch("nasolve.phaser.launch", side_effect=external):
             return execute_phaser(preflight.report_path, executable, phenix_version="2.2.1")
 
     def test_execution_uses_selected_pdb_final_score_not_other_solution_or_history(self):

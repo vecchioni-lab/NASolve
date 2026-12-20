@@ -77,7 +77,7 @@ class CampaignExecutionTests(unittest.TestCase):
             self.after_stage(dataset["id"], stage)
         return result
 
-    def run_job(self, job, *, on_process, on_heartbeat):
+    def run_job(self, job, *, on_process, on_heartbeat, timeout_seconds=None):
         on_process(self.identity)
         return execute_job(job)
 
@@ -333,6 +333,54 @@ class CampaignExecutionTests(unittest.TestCase):
         result = execute_campaign(self.root, datasets=("A",), through="preflight")
         self.assertEqual(self.calls, [("A", "preflight")])
         self.assertEqual(self.items(result)["B"]["status"], "DISCOVERED")
+
+    def test_only_phaser_worker_has_a_twenty_minute_budget_and_timeout_requires_review(self):
+        import subprocess
+        stages = []
+
+        def timeout(job, **callbacks):
+            stage = job.parent.name
+            stages.append(stage)
+            if stage != "phaser":
+                self.assertIsNone(callbacks.pop("timeout_seconds", None))
+                return self.run_job(job, **callbacks)
+            self.assertEqual(callbacks["timeout_seconds"], 1200)
+            callbacks["on_process"](self.identity)
+            error = subprocess.TimeoutExpired(["worker"], 1200)
+            error.stopped_verified = True
+            raise error
+
+        with patch("nasolve.campaign_execution.run_job", side_effect=timeout):
+            result = execute_campaign(self.root)
+            self.assertEqual(stages, ["preflight", "phaser"] * 2)
+            execute_campaign(self.root)
+            self.assertEqual(stages, ["preflight", "phaser"] * 2)
+        for report in (result, execution_status(self.root)):
+            item = self.items(report)["A"]
+            self.assertEqual(item["status"], "AWAITING_INSPECTION")
+            self.assertIn("timed out", item["diagnostic"])
+            self.assertEqual(item["next_stage"], "phaser")
+            self.assertTrue(item["inspection_required"])
+
+    def test_timeout_wins_even_if_worker_writes_a_receipt_just_before_exit(self):
+        import subprocess
+
+        def late(job, **callbacks):
+            code = self.run_job(job, **callbacks)
+            if job.parent.name == "phaser":
+                error = subprocess.TimeoutExpired(["worker"], 1200)
+                error.stopped_verified = True
+                raise error
+            return code
+
+        with patch("nasolve.campaign_execution.run_job", side_effect=late):
+            execute_campaign(self.root, datasets=("A",))
+            execute_campaign(self.root, datasets=("A",))
+        self.assertEqual(self.calls, [("A", "preflight"), ("A", "phaser")])
+        item = self.items(execution_status(self.root))["A"]
+        self.assertEqual(item["status"], "AWAITING_INSPECTION")
+        self.assertIn("timed out", item["diagnostic"])
+        self.assertFalse(item["numerical_success"])
 
     def test_interrupted_stage_is_never_automatically_repeated(self):
         def interrupted(job, **callbacks):

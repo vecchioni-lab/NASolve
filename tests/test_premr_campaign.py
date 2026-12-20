@@ -30,6 +30,8 @@ def test_spend_one_search_then_resume_without_repeating_a_finished_row(tmp_path,
     status = json.loads((out / "progress.json").read_text())["datasets"]
     assert status["first crystal"]["duplexes"]["status"] == "NO_PLACEMENT"
     assert status["second"]["duplexes"]["status"] == "PENDING"
+    request = out / "cases/first crystal/duplexes/searches/run_001/request.json"
+    assert json.loads(request.read_bytes())["timeout_seconds"] == 1200
     first = out / "cases/first crystal/duplexes/searches/run_001/result.json"
     digest = file_sha256(first)
     assert launch(batch, out, "--max-new-searches", "1") == 0

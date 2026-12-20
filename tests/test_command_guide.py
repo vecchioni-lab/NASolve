@@ -196,3 +196,18 @@ def test_guides_distinguish_a_paused_placement_from_a_refined_rank(capsys):
     assert main(["guide", "--route", "bonds"]) == 0
     final = capsys.readouterr().out
     assert "--local-review" in final and "RANK_RUN" in final
+
+
+def test_current_rotation_and_workspace_are_distinct_handoffs(capsys):
+    from nasolve.cli import main
+    for args in (["rotate"], ["--route", "register"]):
+        assert main(["guide", *args]) == 0
+        text = capsys.readouterr().out
+        assert "nasolve-register-construct --current" in text
+        assert "--rotate 120" in text and "240" in text and "sugar" in text
+    assert main(["guide", "workspace"]) == 0
+    display = capsys.readouterr().out
+    for action in ("status", "use RUN", "clear"):
+        assert "nasolve workspace " + action in display
+    assert main(["guide", "Phaser", "minutes"]) == 0
+    assert "20 minutes" in capsys.readouterr().out

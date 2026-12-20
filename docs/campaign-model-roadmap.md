@@ -347,7 +347,12 @@ repeatable installed workflow without agent-only glue or unresolved major repair
 Reuse [template/transfer evidence](#select-measured-mr-templates-from-a-drawing)
 and [7R96 observation authority](topostitch-periodic.md#w419--compare-the-bent-seed-with-rigid-controls-on-working-amplitudes).
 
-The first walkthrough should cover input acquisition and installation, design or
+The [899 exercise](../examples/899/README.md) now takes a drawing through
+placement, a comparison of physical strand assignments and inspection of
+the unrefined cuts. The next step is to carry a chosen assignment through
+repair, refinement and inspection using the installed commands.
+
+The first triangle walkthrough should cover input acquisition and installation, design or
 related-library search model, MR, supported PostMR/chemistry preparation,
 refinement, and inspection of density, geometry and original Free-R results.
 Each stop explains **what the user has, the command to run, what should appear,
@@ -380,6 +385,60 @@ expected outputs, rendered figures, links and viewer/reopening steps for new and
 returning users. Record the checked release and walkthrough versions under the
 [documentation stability gate](collaboration.md#documentation-and-walkthrough-stability).
 Keep sealed historical results separate from the maintained teaching version.
+
+#### Shorter commands with the same checks (planned)
+
+Keep the full command available and show its resolved inputs. Distinguish
+the [active run](collaboration.md#active-workspace) from the [saved drawing
+folder](fixed-track-ledger.md#rotate-a-saved-assignment). The latter is
+already supported by `nasolve-register-construct --current`.
+
+First, print the next command for the verified campaign result and the
+selected checkpoint. Then reduce repeated run and site arguments in
+CIF Doctor, residue geometry and the density viewer. Resolve a literal
+checkpoint ID and stop if a bookmark shadows it. A paused placement may
+have a model but no refinement checkpoint. Keep that case separate.
+For a register comparison, preserve protected sites, the chosen cut,
+the exact writer and the verified image of the entire end. Never guess
+from file age or silently replace a missing selection.
+
+Test the concise and explicit forms on the same moved inputs. Require
+identical scientific records, unchanged sources and the same refusals for
+stale workspaces, ambiguous choices, protected sites and edited files.
+No hidden launch, publication, dataset selection or activation.
+
+#### A compact solve record (prototype)
+
+The local teaching study maps 15 figures and 24 viewers to 13 questions.
+Six examples cover the two 899 construction routes, persistence of
+sticky contacts, a withheld terminal pair in 1BNA, DOHU density, ASU
+junctions in 5LNA and an FT–Hg constellation. Keep the prototypes for a
+later reporting pass as the solve logic develops. The ordinary reader
+distinguishes the selected checkpoint from the refinement being inspected.
+Automatic generation of all six studies is pending.
+
+Use measured targets, refined values and signed discrepancies. Separate
+a contact distance, a complete pair and a whole interface under one
+image. For metal sites keep the ordered vertex of every angle and show
+competing atoms. Use the same projection for constellations and the same
+camera for 3D comparisons. A withheld-coordinate test cannot stand in for
+a diffraction solution. Preserve gaps in the history and display an
+unmeasured check explicitly.
+
+A five-step strip can show input, search, assembly, refinement and
+inspection. Keep each step to its chosen file, one recorded reason, a
+metric with units and a link to alternatives. Show the original data
+partition, source crystal and any exposure of test reflections. Compare
+the same named sites across steps with a rotator and dotted distance
+lines. Offer the full command and its evidence on demand.
+
+Generate a short offline page from verified campaign and checkpoint
+records. Lead with the last written model and its actual status. Step
+through attempted models, skips, named decisions and before/after rotators
+on the same sites and camera. Open maps and method details on demand.
+Show missing evidence as unmeasured. Quote the recorded reason or the
+scientist’s own note. Leave interpretation to the scientist. Test the
+same page on a stopped campaign and a successful control after relocation.
 
 ### Metal-case shortlist
 
@@ -562,9 +621,10 @@ internal-backbone chemistry and must not be mistaken for an ordinary free
 Materialization remains downstream of the preview: exact symmetry transforms
 and chain operations are recorded in an immutable manifest, Coot performs the
 coordinate surgery/local repair, and Phenix audits the resulting geometry.
-Automatic symmetry-spanning bond restraints and automated single-residue Coot
-RSR repair are deliberately deferred until dedicated live experiments establish
-safe repeatable behavior.
+[Registered symmetry links](cif-doctor.md#fit-a-verified-cut) can carry full
+phosphate restraints when explicitly requested on the correct checkpoint.
+Automatic partner assignment and single-residue Coot RSR repair still
+require separate validation.
 
 ### Topology-informed automation
 
@@ -711,6 +771,149 @@ to Phaser. Missing independent sequence evidence must remain explicit.
 Different datasets in one campaign may use different providers.
 
 For a duplex-like arm, retain measured-neighbour and drawing-derived placement alternatives through the same working-data comparison. When a chemically accounted bend improves that fit, carry the repaired unperturbed control through the same ordinary treatment. Qualification of an automatic fallback still needs a transfer dataset, a verified physical route and a retained unresolved outcome when data or chemistry cannot distinguish the candidates. [Source choice and bend checks](pre-mr-models.md#choosing-a-duplex-and-testing-a-bend).
+
+### Automatic MR recovery across a campaign
+
+**Keep 899-9N first until the automated solve is reproducible.**
+Use the [two-crystal example](../examples/899/README.md) to start from the drawing alone. The
+two-dataset drawing campaign placed the 9N G2 duplexes on 2,228 working
+reflections with 136 withheld. TFZ-equivalent 11.1 and LLG 164 left
+12 chain labels, 13 continuous fragments and only 113 of 119 intended
+steps. [Trace the junctions](duplex-register.md) on both rails with
+`premr trace`. The installed command can now reconstruct 126 sites in
+seven ordered strands, including all six crossovers. The two tied 9N
+assignments need separate consideration. Pass the verified assignment,
+both outer tips per arm and all six backbone connections to guided
+repair of a complete target. Keep the source, its image and its physical
+predecessor for each nucleotide. Test the new handoff against both
+assignments, then run four or five matched Phenix cycles. Compare
+common working reflections while keeping the original test assignments.
+In this placement H22 follows L21. Do not join H4 to H22 across the
+numbering gap. Preserve the physical nick. Require an independent
+campaign replay through the end contacts, chemistry, maps and refinement
+before calling this solved. The historical 8CS1 hand build is a comparison
+only.
+
+**Test an early stop after repair.** Use `--score-work` and
+[compare the versioned orders](duplex-register.md#which-trial-should-i-repair-first)
+with the complete set of repaired trials. Record how many labelled assignments
+each physical cut represents. Follow up disagreements between sequence labels
+under matched treatment before testing a stopping rule. After
+four or five matched Phenix cycles, Rwork below 0.30 prompts a pause
+to inspect phosphate density, incoming bonds, angles and handedness.
+Keep all remaining cuts available. Measure time to the first usable
+construction and any better alternatives missed by stopping there.
+The first nine put their eventual lowest Rwork seventh by initial
+correlation. No trial reached 0.30 across the 31 distinct G2 assignments.
+Keep a diverse order and test the stopping rule on another crystal before
+saving compute by omitting alternatives.
+
+**Inspect a difficult junction before escalating.** The [two-passage view](duplex-register.md#if-the-cut-is-ambiguous)
+records the oxygen contacts before repair and shows which distinct assignments
+lead on each measure. Next, follow those same sites from the ideal drawing
+through regularization and matched fits. Check both backbone paths, the
+physical nick, chirality and phosphate order. If density warrants a local
+rebuild, mask the suspect centre and fit the flanking phosphates in a
+single frame. Test a sham rebuild, release the temporary restraints and
+compare scale and chemistry on matching work rows. Reserve a split and
+restitch for an unresolved path. This rescue sequence is experimental.
+
+**Test a bend after placement.** If two end interfaces have consistent
+partners and crystal images, try bending the remaining arm while
+preserving the supported contacts. Compare with the unchanged model
+under matched repair and refinement. Release the trial contacts and
+inspect all three interfaces, both rails, stacking, torsions, phosphate
+geometry, difference density and common working amplitudes. Keep this
+separate from bending an unplaced search model with `bend-body`.
+
+**Control for a local repair.** A later drawing assignment had two whole
+interfaces within 5.50 Å, with competing contacts. In a local trial,
+adding the distant B2/C1 pair to the five nearer pairs gave 14/14
+distances in range after release, compared with 12/14 for five pairs.
+Rwork remained above 0.51 and C1 remained syn. This tested the tips only.
+For a whole-arm test, verify the two proposed anchors against the drawing
+and density, keep the unchanged and tip-only controls and release the
+temporary restraints before comparing fit.
+
+**Next integration priority · 17 December 2026.** Simon’s requested order
+for triangle searches is below. Use the first compatible source. Record why
+a source is missing, incompatible, already tried or unsuccessful, then move
+on. Keep the original candidate and its result available for comparison.
+
+| Try in this order | What changes |
+| --- | --- |
+| 1. AlphaFold | If available, try a compatible prediction first. Verify the ordered chains, ends, modifications, ASU content and parent. Distinguish confidence from displacement parameters. |
+| 2. Birch model | Start with an eligible intact model of the target. A motif card alone supplies no coordinates. |
+| 3. Birch duplexes | Separate a compatible model into registered arms. Keep each arm’s measured shape and record its parent. |
+| 4. Ideal duplexes | Build independent canonical duplexes from the drawing and ordered strands in Coot. Try an identical set of arms only once. |
+| 5. Bent duplexes | Test a bounded set of turns in both directions against the same working reflections. Keep the straight control. |
+| 6. Related Birch structures | Use strand topology, paired tracts, junctions and end chemistry to shortlist measured neighbours. Try a compatible whole model, individual arms or just the shape on the target sequence. |
+| 7. Another dataset in this campaign | Park the unsolved member, finish the others, and retry once per newly eligible, independent donor. A suitable refined checkpoint can precede deposition. |
+
+**After a promising placement.** Preserve alternative written ranks and
+the chosen hand. Check the physical ASU, complete strand order, crystal
+mates and register. Allow a bounded Phenix trial on a plausible but strained
+fit. The manual 899 route also motivates refining separate duplexes before
+gathering their crystal copies, rethreading the physical strands and repairing
+the crossovers. A drawing-built connected model is an additional control.
+A local cut change can restore a bond without moving the sticky ends.
+
+**Drawing-supported pairing.** The [χ reader](sticky-end-chi.md#which-drawn-pairs-are-worth-trying)
+can flag a trial for a declared pair through 5.5 Å, or farther beside
+a measured neighbour in the same image. Next connect the actual Birch
+or TopoStitch drawing and ordered physical sites to the repair. Check the
+installed NARestraints run guesser for context and use its canonical pair
+recipes. Distinguish its base-centre search from individual donor–acceptor
+distances. Inspect χ, competing faces and stacking on both rails. Carry
+a strongly supported but poorly placed base into a separate bounded Cedar
+and Phenix repair even if one distance is very long. Retain a control.
+
+Release the temporary inter-image terms and compare the two results with
+the same refinement settings, working reflections and original Free flags.
+Finish four or five matched Phenix macrocycles with Cedar checks before
+assessing an Rwork cost, including on the G1 rebuild. Its earlier four-cycle
+release retained 13/14 end distances in range for each repair. Rwork
+rose from 0.2978 in the untreated control to 0.3004 and 0.3011 on common
+indices. Keep both for review. This comparison does not establish which
+centre order was mounted.
+
+Keep signed density and geometry before and after. Persistent negative
+difference density after repair, damaged neighbours or a rise from a
+previously good Rwork through 0.30 should keep the trial out of automatic
+use. Report the change, common observations and scale warnings. A small
+crossing warrants inspection. Preserve the trial for diagnosis. Never
+choose the repair on Rfree or confuse this window with a backbone gap.
+
+**When the repair crosses an ASU boundary.** Try the existing explicit
+[P1 construction](pre-mr-models.md#which-strain-would-a-fixed-model-retain)
+in the actual cell. Keep the true opening and label every site by its
+source image. Compare geometry alone to the same movements guided by
+working-data density. Keep all copies of one observation in the same
+partition. Check the unaveraged cell first, then return through the actual
+operators and check the written model against the original symmetry,
+working data and all neighbours. Keep a divergent return for inspection.
+An isolation box supplies no measured lattice evidence.
+
+**When to stop.** Check installed Phenix capabilities first. Bound the
+number of new searches, refinement cycles and retries. A tool failure or
+unverified shutdown needs recovery. A failed fit can advance to the next
+eligible method. Retain promising candidates with local defects for matched
+refinement. Confirm the intended base edges and stacking, all true links,
+packing, density and residuals on common data before acceptance. Keep
+original Free flags out of search and selection and disclose prior exposure.
+
+**First paired test.** Keep 899-9N and 899-8N independent initially.
+Separate G1, G19 and G2 hypotheses from evidence of what was mounted.
+Test any 9N → 8N rescue as a new search using the 8N order and observations.
+Record donor provenance and any review needed for reuse. Exclude the same
+crystal, reciprocal reuse of a descendant, or a hidden solution in a
+library. Rwork can nominate a trial, but cannot authorize adoption.
+
+**Current boundary.** [Full auto](campaign-full-auto.md) freezes a supplied
+model. The [drawing workflow](drawing-to-coot.md) can already try a connected
+model after its duplexes. [Donor suggestions](pre-mr-models.md#consider-a-reviewed-model-from-another-crystal)
+require separate review. Combining these into one resumable search with
+the order above remains planned. Preserve both existing workflows.
 
 ### Select measured MR templates from a drawing
 

@@ -10,6 +10,18 @@ scientist chooses a complete rank for the ordinary PostMR handoff. The
 unchanged-rank refinement receiver verifies that handoff against the original
 diffraction source and measures the written geometry again after Phenix.
 
+Scoring a three-duplex cut series adds three connected records. The
+`nasolve.premr-junction-trace/1` record pins `cut-scores.json` by digest.
+This `nasolve.premr-cut-scores/1` table holds the predicted reaches,
+six working correlations, relative operators, chemical assignments and
+placed sugar coordinates. `nasolve.premr-shortlist/1` records the policy,
+budget, ties, proposals and output digests. The automated and replay paths
+share `pre_mr_cut_order.schedule` and the same [offline viewer and figure](duplex-register.md#which-trial-should-i-repair-first).
+The viewer uses no selection permissions. Replaying checks the original
+scores, construction records and coordinate bytes inside the supplied folder.
+SHA-256 checks detect local inconsistencies. Neither a new
+checkpoint nor a native refinement is produced.
+
 The installed [command finder](README.md#find-a-command-offline) and
 checkout renderer share `command_guide`. The wheel copies the checked
 example catalogue and the page template. Each task orders existing cards
@@ -17,6 +29,18 @@ and explains its decisions. Live follow-up commands come from the
 verified packet and measured operators. The repeat and campaign readers
 share the drawing or literal-layout arguments for Register Doctor.
 Guidance neither runs the next step nor edits the scientific record.
+
+[Phaser time limits](campaign-execution.md#phaser-time-limits) use a monotonic
+clock. The standalone launcher owns its process group on POSIX. Campaigns
+keep the native process in the worker’s group and the foreground coordinator
+emits warnings. A completed shutdown takes precedence over an apparent stage
+success at the deadline. Check `process-finished.json` for a timed-out
+ordinary worker. Existing campaign records remain readable.
+
+[Saved rotations](fixed-track-ledger.md#rotate-a-saved-assignment) reproduce
+the existing construction before reusing its inputs. The new output uses the
+same construction schema. The caller names a case or works inside it.
+The workspace pointer and modification times play no part in the choice.
 
 For [one repeat from a saved search](pre-mr-models.md#prepare-one-repeat-from-a-saved-search),
 `pre_mr_repeat` uses the campaign's verified input copy and work-parent
@@ -142,10 +166,22 @@ for refinement creates a separate schema-1 numbered attempt. A fresh local
 admission must reproduce the selected force policy before the existing
 counted owner runs one bounded fixed-weight XYZ cycle. The cold reader binds
 the native-written PDB and measured MTZ columns to the completed execution.
+It checks occupancies, isotropic B and all six anisotropic tensor fields.
+An equivalent B reprinted by Phenix must agree with the same rounded tensor.
+
 [Optional pair inspection](prepared-source-review.md#inspect-the-written-pairs)
 reuses the final native capture and the image recipe bound to the prepared
 coordinates. It reports only the declared pairs. Both records belong to the
 external REVIEW source outside the ordinary registry.
+
+A separate [single-rank contact trial](centre-recut-diffraction.md#try-a-close-crystal-contact-on-one-rank)
+keeps the schema-1 packet unchanged. The run and both native stage records
+carry `try_periodic_clashes=true` and the run closes as
+`RANK_CONTACT_TRIAL_CLOSED`. The reader checks their agreement and the
+bound preflight geometry, then reports `PERIODIC_CONTACT_TRIAL_FOR_REVIEW`
+with the two directed counts in `periodic_trial`. Older readers refuse this
+status. Existing ordinary runs need no migration. The flag has no role in
+AutoRefine, the paired experiment or campaign selection.
 
 The additive paired-template preparation command uses existing `TaperedMotion`,
 coordinate/image and run-context owners. A pure explicit-window constructor is
@@ -398,6 +434,24 @@ revalidates them offline. Existing attribution, fallback, ReadySet and v4 limits
 remain authoritative; no CLI/default activation or new executor. See the
 [discovery contract](cif-doctor.md#source-aware-bond-target-discovery-c332) and
 [request binding](cif-doctor.md#automatic-bond-discovery-in-fresh-preparation-c333).
+
+## Selecting registered phosphate links
+
+`autorefine --junctions FILE` is a short form of the existing
+[registered phosphate request](cif-doctor.md#fit-a-verified-cut).
+`refinement_junctions` checks one complete group on the named source.
+A loose Birch review is a chemical declaration. Only the receiving
+handoff also replays its original working and test indices. Pine replays
+the recut and compares fresh observations against the original partner
+and operator for every declared link. No model is transformed here.
+
+`refinement_phosphate.prepare_intent` retains the original topology bytes,
+native reference chemistry and checkpoint ancestry. A descendant keeps
+the frozen registration even when its own Pine display has a newer
+graph. The ordinary V13 or V14 worker checks the active bond, four angles,
+three torsions and exclusions per link. There is no new worker, saved
+request field or rule for guessing partners. Retain the review directory
+separately to reproduce the drawing or alternate display.
 
 ## Qualified worker transport across Willow integration
 
@@ -2073,6 +2127,22 @@ Automatic readiness requires a successful Phenix exit, a compatible model,
 automation but do not replace visual inspection or user approval.
 
 ## Refine Doctor contract
+
+The explicit [junction comparison](cif-doctor.md#regularize-junction-angles)
+uses `junction_regularization` and the existing V13/V14 receiver. It bypasses
+general recipe selection and captures fresh chemistry from a completed
+registered parent. Each child inherits every original ID. AutoRefine
+records `long_junction_fit` and `max_iterations` in the opt-in round’s
+`refinement` block. The frozen native force contracts are unchanged.
+
+A new external `junctions-review.json` (kind `junction-regularization`,
+version 1) records the receipt, parent and child identities, model and
+final geometry hashes, crystal operators, reference terms, observed
+neighbours, Free audit and paired endpoints. Phenix has to report each
+of five macrocycles in order in both verified logs. A different source
+MTZ, selector or final index/flag set suppresses the Rwork difference.
+The review has no checkpoint-selection authority. A failed branch can
+leave a completed sibling. Inspect the registry before retrying.
 
 **Planned coordinated Doctor scope:** the October 11 GeoTest follow-up bundles
 the existing refinement/data/Free-R diagnostics below with the next deterministic

@@ -26,6 +26,7 @@ class PhosphateRequest:
     registration_checkpoint: str | None = None
     additional_ids: tuple[int, ...] = ()
     prepared_backbone_source: Path | None = None
+    junctions: Path | None = None
 
 
 def _ordered_ids(values):
@@ -44,6 +45,13 @@ def request_from_args(args):
     elif args.registered_continuation is not None:
         ids = _ordered_ids([args.registered_continuation])
     source = getattr(args, "prepared_backbone_source", None)
+    junctions = getattr(args, "junctions", None)
+    if junctions is not None:
+        if (len(junctions) != 1 or source is not None or ids or any(p is not None for p in paths)
+                or args.registration_checkpoint or not args.from_checkpoint or args.native_receipt is None):
+            raise ValueError("Give one --junctions file with --from and --native-receipt. "
+                             "Use the explicit registration options separately")
+        return PhosphateRequest(args.native_receipt, junctions=junctions[0])
     if source is not None and (not ids or not args.from_checkpoint or (not args.registration_checkpoint and args.from_checkpoint != "postmr")
                                or args.native_receipt is None or any(p is None for p in paths)):
         raise ValueError("A prepared backbone trial needs a named parent, all crystal topology and a native receipt. "
@@ -147,6 +155,15 @@ def _same_native_capture(receipt, version, python_executable):
 
 def prepare_intent(run, registry, parent, choice, *, phenix_version, python_executable):
     """Read exact author inputs once; later native checks use the numbered snapshot."""
+    if choice.junctions is not None:
+        from .refinement_junctions import prepare_junctions
+        if choice.registered or choice.additional_ids or choice.registration_checkpoint or choice.prepared_backbone_source:
+            raise ValueError("A junction review cannot replace another registration choice")
+        try:
+            return prepare_junctions(run, registry, parent, choice, phenix_version=phenix_version,
+                                     python_executable=python_executable)
+        except (IndexError, AttributeError, OverflowError) as exc:
+            raise ValueError("The selected junction review is malformed") from exc
     prior = _prior_intent(run, registry, parent)
     registered = choice.registered
     if registered is None:

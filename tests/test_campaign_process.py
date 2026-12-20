@@ -63,6 +63,16 @@ class CampaignProcessTests(unittest.TestCase):
         self.assertGreaterEqual(heartbeats[-1]["heartbeat_utc"], identity["started_utc"])
         self.assertFalse(process_alive(identity))
 
+    def test_worker_time_limit_stops_its_process_group(self):
+        script = ("import subprocess, sys, time; "
+                  "subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)']); "
+                  "print('stage started', flush=True); time.sleep(60)")
+        with self.worker(script), self.assertRaises(subprocess.TimeoutExpired) as raised:
+            run_job(self.job, on_process=self.identities.append, timeout_seconds=.85, poll_interval=.02)
+        self.assertTrue(raised.exception.stopped_verified)
+        self.assertFalse(process_alive(self.identities[0]))
+        self.assertIn("stage started", (self.root / "worker.log").read_text())
+
     def test_existing_worker_log_is_never_overwritten(self):
         logfile = self.root / "worker.log"
         logfile.write_text("earlier attempt\n")

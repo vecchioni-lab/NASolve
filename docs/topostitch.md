@@ -3723,12 +3723,13 @@ Willow's separately rebuilt descendant registration; the report preserves both
 hashes without claiming that endpoint agreement proves whole-graph ancestry.
 Use the existing checkpoint/descent owners for that proof.
 
-This API is a read-only integration boundary, not a reader for untrusted user
-assertions or a refinement request. It installs no forces, writes no model,
-selects no checkpoint and approves no chemical geometry. Native refinement
-continues in the source frame through Cedar's ordinary plural continuation route;
-the recut stays a derived view. The ordinary child-to-refreshed-preview loop and
-persistent human review remain open. No migration or new CLI flag is required.
+The binding API checks correspondence only. For a real numbered round,
+[fit a verified cut](cif-doctor.md#fit-a-verified-cut) with `autorefine
+--junctions CUT/preview.json`, the named parent and its native chemistry
+receipt. The preview remains a derived view. Phenix uses the source images.
+A compatible child preview checks every inherited member against the
+original registration. Keep the existing manual registration path for
+a changed coordinate model and an explicitly named ancestor.
 
 **Reuse and negatives:** W239 already exercises explicit staggered directed
 routes and coordinate/tensor round trips; W240 supplies the installed local

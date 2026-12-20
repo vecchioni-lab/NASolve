@@ -115,6 +115,15 @@ the native refinement's retained test observations and serve as descriptive
 inspection products. The JSON report points to the PDB and native MTZ
 relative to the numbered attempt. The written result remains a REVIEW alternative.
 
+For isotropic atoms the printed B must match exactly. For anisotropic
+atoms all six `ANISOU` integers must match. Phenix can print a different
+last digit of B after reading that rounded tensor. NASolve checks the
+incoming B against 8π² times the mean of its three diagonal elements,
+allowing half a printed B step plus the rounding of U. A changed output
+B must agree with that same tensor to half a B step (0.005 Å²).
+Occupancies always have to match. A disagreement leaves the attempt for
+review. Earlier refusals remain in place.
+
 A stopped refusal writes `REFINEMENT_REFUSED` with the failed stage, preserved
 diagnostics and an empty child field. `inspect --refinement` reports that refusal
 offline. Inspect the process and logs after an incomplete or unverified stop

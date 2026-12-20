@@ -1,0 +1,261 @@
+{
+  "schema": "naprep.pair-register/2",
+  "numbering": "drawing",
+  "design": "s28-d04",
+  "slide": 28,
+  "deck": {
+    "file": "Fall 22 Designs.pptx",
+    "sha256": "4976e0f3d6cb46e899be9d79bc26735d840c2ddd887a6a664e503f1509a3f823"
+  },
+  "designs": {
+    "file": "designs.json",
+    "sha256": "177e6efeb357cdea961026faabb6d1bb618b9bd765c25123c77f068e2c450579"
+  },
+  "strands": [
+    {
+      "chain": "A",
+      "strand": 1,
+      "sequence": "TGTCTGTGGCTGC",
+      "closed_loop_in_drawing": false
+    },
+    {
+      "chain": "B",
+      "strand": 2,
+      "sequence": "GAGCAGCCTGTACTGGACATC",
+      "closed_loop_in_drawing": false
+    },
+    {
+      "chain": "C",
+      "strand": 3,
+      "sequence": "TCGATGTGGTAG",
+      "closed_loop_in_drawing": false
+    },
+    {
+      "chain": "D",
+      "strand": 4,
+      "sequence": "AACTACCTGGATCAGGACGCT",
+      "closed_loop_in_drawing": false
+    },
+    {
+      "chain": "E",
+      "strand": 5,
+      "sequence": "TTAGCGTGGCTG",
+      "closed_loop_in_drawing": false
+    },
+    {
+      "chain": "F",
+      "strand": 6,
+      "sequence": "CACAGCCTGTGAGCGGACAGA",
+      "closed_loop_in_drawing": false
+    },
+    {
+      "chain": "G",
+      "strand": 7,
+      "sequence": "ATCCACCAGTACACCGCTCACACCTG",
+      "closed_loop_in_drawing": true
+    }
+  ],
+  "groups": [
+    {
+      "boxes": [
+        "TextBox 506#507",
+        "TextBox 507#508"
+      ],
+      "runs": [
+        [
+          [
+            "B",
+            9,
+            16
+          ],
+          [
+            "G",
+            13,
+            6
+          ]
+        ]
+      ]
+    },
+    {
+      "boxes": [
+        "TextBox 504#505",
+        "TextBox 505#506"
+      ],
+      "runs": [
+        [
+          [
+            "F",
+            8,
+            16
+          ],
+          [
+            "G",
+            22,
+            14
+          ]
+        ]
+      ]
+    },
+    {
+      "boxes": [
+        "TextBox 502#503",
+        "TextBox 503#504"
+      ],
+      "runs": [
+        [
+          [
+            "D",
+            8,
+            12
+          ],
+          [
+            "G",
+            5,
+            1
+          ]
+        ],
+        [
+          [
+            "D",
+            13,
+            16
+          ],
+          [
+            "G",
+            26,
+            23
+          ]
+        ]
+      ]
+    },
+    {
+      "boxes": [
+        "TextBox 500#501",
+        "TextBox 501#502"
+      ],
+      "runs": [
+        [
+          [
+            "E",
+            8,
+            12
+          ],
+          [
+            "F",
+            7,
+            3
+          ]
+        ]
+      ]
+    },
+    {
+      "boxes": [
+        "TextBox 498#499",
+        "TextBox 499#500"
+      ],
+      "runs": [
+        [
+          [
+            "B",
+            17,
+            21
+          ],
+          [
+            "C",
+            7,
+            3
+          ]
+        ]
+      ]
+    },
+    {
+      "boxes": [
+        "TextBox 496#497",
+        "TextBox 497#498"
+      ],
+      "runs": [
+        [
+          [
+            "D",
+            17,
+            21
+          ],
+          [
+            "E",
+            7,
+            3
+          ]
+        ]
+      ]
+    },
+    {
+      "boxes": [
+        "TextBox 494#495",
+        "TextBox 495#496"
+      ],
+      "runs": [
+        [
+          [
+            "A",
+            3,
+            7
+          ],
+          [
+            "F",
+            21,
+            17
+          ]
+        ]
+      ]
+    },
+    {
+      "boxes": [
+        "TextBox 492#493",
+        "TextBox 493#494"
+      ],
+      "runs": [
+        [
+          [
+            "A",
+            8,
+            13
+          ],
+          [
+            "B",
+            8,
+            3
+          ]
+        ]
+      ]
+    },
+    {
+      "boxes": [
+        "TextBox 490#491",
+        "TextBox 491#492"
+      ],
+      "runs": [
+        [
+          [
+            "C",
+            8,
+            12
+          ],
+          [
+            "D",
+            7,
+            3
+          ]
+        ]
+      ]
+    }
+  ],
+  "held_groups": [],
+  "open_issues": [
+    "duplicate-label"
+  ],
+  "counts": {
+    "pairs": 57,
+    "unassigned_nt": 12
+  },
+  "motif": "tensegrity_triangle"
+}

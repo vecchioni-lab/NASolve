@@ -47,6 +47,60 @@ Append `--probe B:2` to the first example for a deliberate half-turn comparison,
 including at an already anti site. With any probe specified the run is
 read-only with respect to coordinates. Parallel pairs stay excluded.
 
+## Which drawn pairs are worth trying?
+
+For each explicit `--edge` the terminal shows repair advice for canonical
+pairs on antiparallel strands. Use it only if your Birch or TopoStitch
+drawing specifies those partners. For example, if B1 pairs with C2 and B2
+with C1 in this crystal image, run
+
+```sh
+nasolve-topostitch-chi model.pdb \
+  --edge B:1,2 C:2,1 'x-y-1,x-1,z-1/6' --out chi-drawn
+```
+
+The operator is specific to the placement. You supply the assignment.
+The command reads no drawing file. Add the map arguments above when
+available. Repeat `--edge` only for disjoint tracks.
+
+For the original readout, add `--drawn-edge off` once to the command.
+
+```sh
+nasolve-topostitch-chi model.pdb \
+  --edge B:1,2 C:2,1 'x-y-1,x-1,z-1/6' --drawn-edge off --out chi-plain
+```
+
+`--edge` (also `-edge`) names the sites and image. `--drawn-edge on` or
+`off` controls advice for **all** those edges in this command. The default
+is on. The older `--drawn-edge LEFT RIGHT OP` spelling still supplies an
+edge. Neither form changes the saved evidence or hides warnings. With
+`--contacts`, the partners may be incidental neighbours. This route gives
+no drawing advice and refuses an explicit request to turn it on.
+
+* **Through 5.5 Å**, keep the pair for a repair trial by distance. Use the
+  longest of the two A·T or three G·C donor–acceptor distances. Check
+  clashes, χ, competing faces and density even for short distances.
+* **Beyond 5.5 Å**, look for a sound pair immediately beside it along the
+  same antiparallel tracks, under the same operator. The command names
+  neighbours with clear anti bases and no source alerts apart from missing
+  maps. This includes the stricter 2.4–3.6 Å χ screen. Where maps are
+  supplied, a sampled atom at or below −3σ in the difference map also
+  removes that neighbour from the supporting evidence. A proposed repair
+  cannot support the next proposal.
+* **If neither neighbour qualifies**, inspect the wider helix, including
+  across any nick. A matching register farther along the helix may still
+  justify a separate trial. Do not force a remote crystal copy across the
+  cell because the sequence fits.
+
+The advice is printed only. Both settings give the same `review.json`,
+probe and coordinate-preview checks. A visibly
+misplaced base can merit a trial even if the current model gives no
+convincing contact. Examine both χ angles before suggesting a turn. A
+poorly aligned anti/anti pair can require motion of the sugars and bases
+together. The [paired construction](topostitch-paired-inputs.md) and
+[planned regularization and release](campaign-model-roadmap.md#automatic-mr-recovery-across-a-campaign)
+are separate steps. The command never runs refinement or joins two strands.
+
 ## Read the decision
 
 Open `review.json` in the new private directory. Keep the folder private as
