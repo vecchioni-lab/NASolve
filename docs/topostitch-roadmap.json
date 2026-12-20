@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "kind": "topostitch-development-roadmap",
-  "updated": "2026-12-16",
+  "updated": "2026-12-20",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
-  "audited_code_commit": "41a9401498722f253e9d3ff92f02424f2c87b7d1",
+  "audited_code_commit": "9a7ae9b106be9fa3aece27238192bae36c49d22c",
   "runtime_authority": false,
   "finish_lines": {
     "explicit_stitch": "One explicitly chosen canonical connection can be placed, locally qualified, compared against a matched refinement control and inspected as an immutable unselected child (S01, S03-S07). Final altered-arm end-to-end demonstration: pass the frozen geotest panel (B09), including X11_18 in P4_3 and X11_22, after the general geometry/refinement gates.",
@@ -227,7 +227,8 @@
         "W560 reports complete external tip images or the reason a partner cannot be measured on the proposed track.",
         "W563 locates both physical endpoints of each strand crossing and preserves separate tests for junction movement and end contacts.",
         "W566 replayed the 7U3O centre assignments. 9ZYW needs repartition before either cyclic alternative can be built.",
-        "W567 compared all three a2T7 strand assignments with 119 bonds in each writer. Changing the centre link retains a terminal phosphorus."
+        "W567 compared all three a2T7 strand assignments with 119 bonds in each writer. Changing the centre link retains a terminal phosphorus.",
+        "W601 and W603 preserve distinct directed duplex labels, alternatives from each placement and a rotatable inspection of the two reciprocal steps."
       ],
       "acceptance": [
         "A selected edge has verified physical image identity, sequence/register/orientation and capacity; wrong, ambiguous, self-orbit and impossible cases stay distinct.",
@@ -235,7 +236,7 @@
         "Freeze ranked scheme alternatives and an unconnected hypothesis. If a supported first guess fails after matched recovery, test lower-ranked eligible schemes within the declared budget; retain wrong-first, ambiguous and no-solution controls.",
         "Account for all design-required ends in one periodic scheme, including permitted self-image partners. A local connection cannot strand another required end; intended free/blunt ends remain explicit."
       ],
-      "next_action": "Use the W519 complete geometry-only assignment as one control, retaining alternatives and no connection. Generalize physical orbit capacity, including self-image incidence; the private W519 matching script assumes distinct end IDs. Require reviewed source/image/register before preparation; no automated scientific network selection is qualified.",
+      "next_action": "Test whether retaining the suggested alternatives preserves the correct register after independent chemical repair. Compare both crossover paths with matched controls before changing the queue. Use the W519 complete geometry-only assignment as one control, retaining alternatives and no connection. Generalize physical orbit capacity, including self-image incidence; the private W519 matching script assumes distinct end IDs. Require reviewed source/image/register before preparation; no automated scientific network selection is qualified.",
       "evidence": [
         "E_SOFTWARE",
         "E_IMAGE_AUDIT",
@@ -258,14 +259,15 @@
         "E_FIXED_SLOTS_CYCLIC_REPLAY",
         "E_CHECKED_SEED_JUNCTIONS",
         "E_P1_REGISTER_EXERCISE",
-        "E_A2T7_CENTRE_REGISTER"
+        "E_A2T7_CENTRE_REGISTER",
+        "E_REGISTER_QUEUE"
       ],
       "last_audit": {
-        "date": "2026-12-14",
-        "code_commit": "5d19f1b96ac3d0c81a4fd87acb7936f81c2e5d25",
-        "human_update": 567,
-        "reviewer": "Linden with independent arithmetic and Coot readback",
-        "scope": "compared all three a2T7 strand assignments with 119 bonds in each writer. Changing the centre link retains a terminal phosphorus."
+        "date": "2026-12-20",
+        "code_commit": "9a7ae9b106be9fa3aece27238192bae36c49d22c",
+        "human_update": 603,
+        "reviewer": "Linden",
+        "scope": "Replayed a scored duplex trace after relocation, including both directed steps and the alternative leaders of each local minimum"
       }
     },
     {
@@ -21221,6 +21223,15 @@
           "bytes": 14461
         }
       ]
+    },
+    "E_REGISTER_QUEUE": {
+      "kind": "Versioned register priorities and inspection",
+      "date": "2026-12-20",
+      "human_update": 603,
+      "code_commit": "9a7ae9b106be9fa3aece27238192bae36c49d22c",
+      "reference": "docs/duplex-register.md#which-trial-should-i-repair-first",
+      "result": "Replayed a scored duplex trace after relocation, including both directed steps and the alternative leaders of each local minimum. The local run preserved the earlier correlation-only order as an explicit replay choice.",
+      "limitation": "This orders equal-length three-arm hypotheses. A short distance, a strong correlation and proximity to a supplied prediction cannot establish the correct register. Private controls record the runtime used and remain outside the distribution."
     }
   },
   "benchmarks": [
@@ -21848,8 +21859,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 580,
-    "next": 581,
+    "current": 606,
+    "next": 607,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -25139,6 +25150,162 @@
         "title": "Review both 899 placements and test a centre join after a pause",
         "state": "RECORDED",
         "code_commit": "41a9401498722f253e9d3ff92f02424f2c87b7d1"
+      },
+      {
+        "number": 581,
+        "title": "Inspect strained base pairs at declared sticky ends",
+        "state": "RECORDED",
+        "code_commit": "ea5d358bef8960c3bed738b5402e1a3122322f35"
+      },
+      {
+        "number": 582,
+        "title": "Fit declared image links in checked refinement",
+        "state": "RECORDED",
+        "code_commit": "de1a6982cf56ebe2d620ddb1d00a3c3480280bd7"
+      },
+      {
+        "number": 583,
+        "title": "Compare restrained and ordinary refinement of a junction",
+        "state": "RECORDED",
+        "code_commit": "e6e84b6bcd52855553e725a2e8b73621979e5af3"
+      },
+      {
+        "number": 584,
+        "title": "Record the placement and refinement report requirements",
+        "state": "RECORDED",
+        "code_commit": "e6e84b6bcd52855553e725a2e8b73621979e5af3"
+      },
+      {
+        "number": 585,
+        "title": "Trace duplexes and score placements against working data",
+        "state": "RECORDED",
+        "code_commit": "b64f8319b0523770dd52883f0e58d78c6e3278f3"
+      },
+      {
+        "number": 586,
+        "title": "Compare matched coordinate weights after rebuilding a centre strand",
+        "state": "RECORDED",
+        "code_commit": "b64f8319b0523770dd52883f0e58d78c6e3278f3"
+      },
+      {
+        "number": 587,
+        "title": "Test alternative short sides and two-rail geometry",
+        "state": "RECORDED",
+        "code_commit": "b64f8319b0523770dd52883f0e58d78c6e3278f3"
+      },
+      {
+        "number": 588,
+        "title": "Test opposed phosphorus windows and paired junction replacement",
+        "state": "RECORDED",
+        "code_commit": "b64f8319b0523770dd52883f0e58d78c6e3278f3"
+      },
+      {
+        "number": 589,
+        "title": "Compare late register changes under matched release",
+        "state": "RECORDED",
+        "code_commit": "b64f8319b0523770dd52883f0e58d78c6e3278f3"
+      },
+      {
+        "number": 590,
+        "title": "Replay long and short assignment queues",
+        "state": "RECORDED",
+        "code_commit": "b64f8319b0523770dd52883f0e58d78c6e3278f3"
+      },
+      {
+        "number": 591,
+        "title": "Check candidate geometry and the stability of alternate registers",
+        "state": "RECORDED",
+        "code_commit": "b64f8319b0523770dd52883f0e58d78c6e3278f3"
+      },
+      {
+        "number": 592,
+        "title": "Measure which forced terminal contacts survive release",
+        "state": "RECORDED",
+        "code_commit": "b64f8319b0523770dd52883f0e58d78c6e3278f3"
+      },
+      {
+        "number": 593,
+        "title": "Compare donor spans and redirected paths at junctions",
+        "state": "RECORDED",
+        "code_commit": "b64f8319b0523770dd52883f0e58d78c6e3278f3"
+      },
+      {
+        "number": 594,
+        "title": "Test additional assignments from the placement shortlist",
+        "state": "RECORDED",
+        "code_commit": "b64f8319b0523770dd52883f0e58d78c6e3278f3"
+      },
+      {
+        "number": 595,
+        "title": "Predict facing sugars from the opposing phosphorus trace",
+        "state": "RECORDED",
+        "code_commit": "b64f8319b0523770dd52883f0e58d78c6e3278f3"
+      },
+      {
+        "number": 596,
+        "title": "Time a bounded register screen",
+        "state": "RECORDED",
+        "code_commit": "b64f8319b0523770dd52883f0e58d78c6e3278f3"
+      },
+      {
+        "number": 597,
+        "title": "Compare placement and reconstruction across three test cases",
+        "state": "RECORDED",
+        "code_commit": "b64f8319b0523770dd52883f0e58d78c6e3278f3"
+      },
+      {
+        "number": 598,
+        "title": "Check human and computed assignments with matched treatments",
+        "state": "RECORDED",
+        "code_commit": "b64f8319b0523770dd52883f0e58d78c6e3278f3"
+      },
+      {
+        "number": 599,
+        "title": "Distinguish shared directed connections from identical placements",
+        "state": "RECORDED",
+        "code_commit": "b64f8319b0523770dd52883f0e58d78c6e3278f3"
+      },
+      {
+        "number": 600,
+        "title": "Test a drawing without a prediction model",
+        "state": "RECORDED",
+        "code_commit": "b64f8319b0523770dd52883f0e58d78c6e3278f3"
+      },
+      {
+        "number": 601,
+        "title": "Version the duplex shortlist and draw its competing cuts",
+        "state": "RECORDED",
+        "code_commit": "af40b4a8d2a4d8a65ab8df81441095b13603adc8"
+      },
+      {
+        "number": 602,
+        "title": "Test mirrored duplexes and account for the centre opening",
+        "state": "RECORDED",
+        "code_commit": "af40b4a8d2a4d8a65ab8df81441095b13603adc8"
+      },
+      {
+        "number": 603,
+        "title": "Retain local correlation leaders and inspect both directed steps",
+        "state": "RECORDED",
+        "code_commit": "9a7ae9b106be9fa3aece27238192bae36c49d22c"
+      },
+      {
+        "number": 604,
+        "title": "Revisit repeated arms with bend and whole-triangle controls",
+        "state": "RECORDED",
+        "code_commit": "9a7ae9b106be9fa3aece27238192bae36c49d22c"
+      },
+      {
+        "number": 605,
+        "title": "Separate the placement and prediction checks on a second drawing",
+        "state": "RECORDED",
+        "code_commit": "9a7ae9b106be9fa3aece27238192bae36c49d22c"
+      },
+      {
+        "number": 606,
+        "title": "Distinguish time to first placement from time to checked chemistry",
+        "state": "RECORDED",
+        "code_commit": "9a7ae9b106be9fa3aece27238192bae36c49d22c"
       }
     ]
   },

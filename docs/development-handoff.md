@@ -30,11 +30,13 @@ The earlier G2 example at B2/C1 (5.536 Å) supports a trial beside an
 intact pair. `--edge` gives advice only. Add `--drawn-edge off` to hide
 suggestions and keep the measurements.
 
-W585 passed 135 targeted tests and the smoke and workflow profiles
-(2,633 tests and 47 subtests). The [899 example](../examples/899/README.md)
-contains the drawing and both sets of flagged amplitudes. The matched
-refinements are separate local evidence. See commands and scope at
-`NASolve:branch-artifacts/willow/2026-12-17-w585-899-001/README.md`.
+W601–603 added [versioned inspection and replay](duplex-register.md)
+on Willow. The latest focused tests passed 146 cases and the smoke
+profile passed 165 tests and eight subtests. See the local test record
+at `branch-artifacts/willow/2026-12-20-w601-workflow-001/README.md`
+under the everyday checkout. W604–606 record research protocols only.
+For the next comparison keep the two crossing paths together, retain
+controls with identical cleanup, and time placement and chemistry separately.
 The last unfiltered pass was Willow `0fd570965eb9971a66b854d914393ee50f766058`
 (16,501 tests, 342 subtests, 18 skips). Repeat before integration.
 

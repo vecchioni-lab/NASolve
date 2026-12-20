@@ -1,6 +1,6 @@
 # TopoStitch and Pine completion roadmap
 
-**Current audited work queue: 2026-12-16.** Generated from
+**Current audited work queue: 2026-12-20.** Generated from
 [the machine-readable ledger](topostitch-roadmap.json); edit that ledger and run
 `python scripts/audit_topostitch_roadmap.py --write`, then `--check`.
 This is one queue with two linked tracks, not two competing implementations.
@@ -9,7 +9,7 @@ owns the current code/validation edge, and cited evidence owns scientific claims
 A recut changes representation; a bend changes the physical structure. Neither
 operation authorizes a chemical nick or chemistry change.
 
-**Current update: W580 — Review both 899 placements and test a centre join after a pause.** Next: W581.
+**Current update: W606 — Distinguish time to first placement from time to checked chemistry.** Next: W607.
 
 Use these numbers in human updates. Exact commits remain in the machine ledger;
 earlier history is not renumbered. An update number does not close a scientific gate.
@@ -18,16 +18,16 @@ earlier history is not renumbered. An update number does not close a scientific 
 
 | Update | Work | Record |
 | --- | --- | --- |
-| W571 | Test a proposed local repair allowance with the C1′ positions fixed | RECORDED |
-| W572 | Count intended and false neighbours in a stationary two-molecule 3T18 cell | RECORDED |
-| W573 | Separate inherited fixed strain from new bond and angle deviations | RECORDED |
-| W574 | Test a 6.5 Å starting gap and recheck the written 3T18 backbone | RECORDED |
-| W575 | Follow a placed arm, a strand assignment and a written bond table through the installed tools | RECORDED |
-| W576 | Prepare one threefold repeat from the saved campaign with the original working reflections | RECORDED |
-| W577 | Follow the DOHU example from a catalogue search to a registered pair on the saved map | RECORDED |
-| W578 | Measure a pair and its neighbours on the saved maps | RECORDED |
-| W579 | Inspect the written pairs and their crystal images | RECORDED |
-| W580 | Review both 899 placements and test a centre join after a pause | RECORDED |
+| W597 | Compare placement and reconstruction across three test cases | RECORDED |
+| W598 | Check human and computed assignments with matched treatments | RECORDED |
+| W599 | Distinguish shared directed connections from identical placements | RECORDED |
+| W600 | Test a drawing without a prediction model | RECORDED |
+| W601 | Version the duplex shortlist and draw its competing cuts | RECORDED |
+| W602 | Test mirrored duplexes and account for the centre opening | RECORDED |
+| W603 | Retain local correlation leaders and inspect both directed steps | RECORDED |
+| W604 | Revisit repeated arms with bend and whole-triangle controls | RECORDED |
+| W605 | Separate the placement and prediction checks on a second drawing | RECORDED |
+| W606 | Distinguish time to first placement from time to checked chemistry | RECORDED |
 
 ## Finish lines
 
@@ -155,7 +155,7 @@ Reduce manual end declarations while retaining true nicks, protected junctions, 
 
 Identify which duplex ends should meet and in which image/register, with a no-connection alternative.
 
-**Delivered:** Exact nearby images and factorized one-partner alternatives exist; no physical/global assignment is approved. Periodic fitting now returns IMAGE_IDENTITY_REVIEW_REQUIRED with zero solver calls for selected-coordinate coincidences or occupancy uncertainty; no connection is automatically selected. W47 binds exact forward/reciprocal incidence to fresh selected source/transformed atom audits. Periodic fitting requires one partner in that scope; screw/centering/translation and ambiguity controls pass. Complete molecular/global identity remains open. W177 records newly explicit investigator intent for FT B7 O3-prime to B1 P symmetry continuation. The current directed target-P operator is coordinate-derived -x+y,-x,z, reciprocal to the P-fixed view; C/D crossover remains tentative. No geometry, native angle/exclusion or molecular assignment qualification; D1 terminal intent is unchanged. W178 records investigator confirmation of FT C/D crossover conditional on A21, verified by Hazel in the exact current/PostMR/MR models. Both B7-to-B1 and C/D topology are now declared; residue/image realization remains source-derived and native-unqualified. New v2 intent supersedes prior tentativeness without rewriting historical receipts. W321 combines selected-end atom-orbit evidence and reciprocal incidence across one explicit multi-edge proposal. It detects cross-edge aliases without merging identities or accepting a connection; the no-connection alternative and uncertainty remain explicit. W420 binds a source-declared outer continuation to four paired residues and six exterior boundaries in the reference-guided target orbit; retains the central ring/all-open/three nick-phase hypotheses without chemical adoption. W488: Source-bound asymmetric sticky-end and symmetric finite-orbit comparison separates local repair, sampled rigid-cap reach failure and unresolved placement, without bending. W489: Six selectable physical ends per W488 case, native transparent figures and actual full-neighbour rotatable views; no inference of solved routing. W490: Independently verified nonduplicate measured/drawing stem-wing cuts, donor image and target-register gaps; no new search or chemical acceptance. W491: Existing self-image/matching/orbit owners exercised on4end cases; complete label coverage is not physical scheme acceptance. W560 reports complete external tip images or the reason a partner cannot be measured on the proposed track. W563 locates both physical endpoints of each strand crossing and preserves separate tests for junction movement and end contacts. W566 replayed the 7U3O centre assignments. 9ZYW needs repartition before either cyclic alternative can be built. W567 compared all three a2T7 strand assignments with 119 bonds in each writer. Changing the centre link retains a terminal phosphorus.
+**Delivered:** Exact nearby images and factorized one-partner alternatives exist; no physical/global assignment is approved. Periodic fitting now returns IMAGE_IDENTITY_REVIEW_REQUIRED with zero solver calls for selected-coordinate coincidences or occupancy uncertainty; no connection is automatically selected. W47 binds exact forward/reciprocal incidence to fresh selected source/transformed atom audits. Periodic fitting requires one partner in that scope; screw/centering/translation and ambiguity controls pass. Complete molecular/global identity remains open. W177 records newly explicit investigator intent for FT B7 O3-prime to B1 P symmetry continuation. The current directed target-P operator is coordinate-derived -x+y,-x,z, reciprocal to the P-fixed view; C/D crossover remains tentative. No geometry, native angle/exclusion or molecular assignment qualification; D1 terminal intent is unchanged. W178 records investigator confirmation of FT C/D crossover conditional on A21, verified by Hazel in the exact current/PostMR/MR models. Both B7-to-B1 and C/D topology are now declared; residue/image realization remains source-derived and native-unqualified. New v2 intent supersedes prior tentativeness without rewriting historical receipts. W321 combines selected-end atom-orbit evidence and reciprocal incidence across one explicit multi-edge proposal. It detects cross-edge aliases without merging identities or accepting a connection; the no-connection alternative and uncertainty remain explicit. W420 binds a source-declared outer continuation to four paired residues and six exterior boundaries in the reference-guided target orbit; retains the central ring/all-open/three nick-phase hypotheses without chemical adoption. W488: Source-bound asymmetric sticky-end and symmetric finite-orbit comparison separates local repair, sampled rigid-cap reach failure and unresolved placement, without bending. W489: Six selectable physical ends per W488 case, native transparent figures and actual full-neighbour rotatable views; no inference of solved routing. W490: Independently verified nonduplicate measured/drawing stem-wing cuts, donor image and target-register gaps; no new search or chemical acceptance. W491: Existing self-image/matching/orbit owners exercised on4end cases; complete label coverage is not physical scheme acceptance. W560 reports complete external tip images or the reason a partner cannot be measured on the proposed track. W563 locates both physical endpoints of each strand crossing and preserves separate tests for junction movement and end contacts. W566 replayed the 7U3O centre assignments. 9ZYW needs repartition before either cyclic alternative can be built. W567 compared all three a2T7 strand assignments with 119 bonds in each writer. Changing the centre link retains a terminal phosphorus. W601 and W603 preserve distinct directed duplex labels, alternatives from each placement and a rotatable inspection of the two reciprocal steps.
 
 **Closure audit:**
 
@@ -164,9 +164,9 @@ Identify which duplex ends should meet and in which image/register, with a no-co
 - Freeze ranked scheme alternatives and an unconnected hypothesis. If a supported first guess fails after matched recovery, test lower-ranked eligible schemes within the declared budget; retain wrong-first, ambiguous and no-solution controls.
 - Account for all design-required ends in one periodic scheme, including permitted self-image partners. A local connection cannot strand another required end; intended free/blunt ends remain explicit.
 
-**Next action:** Use the W519 complete geometry-only assignment as one control, retaining alternatives and no connection. Generalize physical orbit capacity, including self-image incidence; the private W519 matching script assumes distinct end IDs. Require reviewed source/image/register before preparation; no automated scientific network selection is qualified.
-**Evidence:** [E_SOFTWARE](#e_software), [E_IMAGE_AUDIT](#e_image_audit), [E_SINGLE_EDGE_CAPACITY](#e_single_edge_capacity), [E_FT_USER_CONTINUATION_INTENT](#e_ft_user_continuation_intent), [E_FT_CONFIRMED_CROSSOVER_INTENT](#e_ft_confirmed_crossover_intent), [E_PROCESSED_3LNA_V51_OBSERVATION](#e_processed_3lna_v51_observation), [E_EXPLICIT_SCHEME_CAPACITY](#e_explicit_scheme_capacity), [E_PERIODIC_BEND_CONTEXT](#e_periodic_bend_context), [E_3T18_FRAGMENT_OVERLAP](#e_3t18_fragment_overlap), [E_UNBENT_MR_END_ALIGNMENT](#e_unbent_mr_end_alignment), [E_END_NEIGHBOUR_VIEWS](#e_end_neighbour_views), [E_MEASURED_STEM_WING_SOURCE](#e_measured_stem_wing_source), [E_END_MOTION_NETWORK_LIBRARY](#e_end_motion_network_library), [E_DONOR_REGISTER_REPAIR_STICKY_SCOPE](#e_donor_register_repair_sticky_scope), [E_ORDINARY_DONOR_X_SEARCH](#e_ordinary_donor_x_search), [E_LITERAL_TARGET_X_SEARCH](#e_literal_target_x_search), [E_TARGET_END_NETWORK](#e_target_end_network), [E_PAIRED_PREPARATION_REPLAY](#e_paired_preparation_replay), [E_FIXED_SLOTS_CYCLIC_REPLAY](#e_fixed_slots_cyclic_replay), [E_CHECKED_SEED_JUNCTIONS](#e_checked_seed_junctions), [E_P1_REGISTER_EXERCISE](#e_p1_register_exercise), [E_A2T7_CENTRE_REGISTER](#e_a2t7_centre_register).
-**Last audit:** 2026-12-14, Linden with independent arithmetic and Coot readback, [W567](https://github.com/vecchioni-lab/NASolve/commit/5d19f1b96ac3d0c81a4fd87acb7936f81c2e5d25); compared all three a2T7 strand assignments with 119 bonds in each writer. Changing the centre link retains a terminal phosphorus..
+**Next action:** Test whether retaining the suggested alternatives preserves the correct register after independent chemical repair. Compare both crossover paths with matched controls before changing the queue. Use the W519 complete geometry-only assignment as one control, retaining alternatives and no connection. Generalize physical orbit capacity, including self-image incidence; the private W519 matching script assumes distinct end IDs. Require reviewed source/image/register before preparation; no automated scientific network selection is qualified.
+**Evidence:** [E_SOFTWARE](#e_software), [E_IMAGE_AUDIT](#e_image_audit), [E_SINGLE_EDGE_CAPACITY](#e_single_edge_capacity), [E_FT_USER_CONTINUATION_INTENT](#e_ft_user_continuation_intent), [E_FT_CONFIRMED_CROSSOVER_INTENT](#e_ft_confirmed_crossover_intent), [E_PROCESSED_3LNA_V51_OBSERVATION](#e_processed_3lna_v51_observation), [E_EXPLICIT_SCHEME_CAPACITY](#e_explicit_scheme_capacity), [E_PERIODIC_BEND_CONTEXT](#e_periodic_bend_context), [E_3T18_FRAGMENT_OVERLAP](#e_3t18_fragment_overlap), [E_UNBENT_MR_END_ALIGNMENT](#e_unbent_mr_end_alignment), [E_END_NEIGHBOUR_VIEWS](#e_end_neighbour_views), [E_MEASURED_STEM_WING_SOURCE](#e_measured_stem_wing_source), [E_END_MOTION_NETWORK_LIBRARY](#e_end_motion_network_library), [E_DONOR_REGISTER_REPAIR_STICKY_SCOPE](#e_donor_register_repair_sticky_scope), [E_ORDINARY_DONOR_X_SEARCH](#e_ordinary_donor_x_search), [E_LITERAL_TARGET_X_SEARCH](#e_literal_target_x_search), [E_TARGET_END_NETWORK](#e_target_end_network), [E_PAIRED_PREPARATION_REPLAY](#e_paired_preparation_replay), [E_FIXED_SLOTS_CYCLIC_REPLAY](#e_fixed_slots_cyclic_replay), [E_CHECKED_SEED_JUNCTIONS](#e_checked_seed_junctions), [E_P1_REGISTER_EXERCISE](#e_p1_register_exercise), [E_A2T7_CENTRE_REGISTER](#e_a2t7_centre_register), [E_REGISTER_QUEUE](#e_register_queue).
+**Last audit:** 2026-12-20, Linden, [W603](https://github.com/vecchioni-lab/NASolve/commit/9a7ae9b106be9fa3aece27238192bae36c49d22c); Replayed a scored duplex trace after relocation, including both directed steps and the alternative leaders of each local minimum.
 
 <a id="s04"></a>
 ### S04 — Place an intact duplex by bounded bending or straightening
@@ -4316,6 +4316,13 @@ The installed reader reopened all six declared 899 pairs with their original ima
 [Evidence contract](register-doctor.md#review-a-paused-campaign) at [W580](https://github.com/vecchioni-lab/NASolve/commit/41a9401498722f253e9d3ff92f02424f2c87b7d1).
 On 899-9N the guided four-cycle G19 writer and a paused full-input Phaser writer both permitted the explicit G2 trial. Restoring drawing G18→19 gave 1.607 Å in each. Both passed the local written checks. All 14 intended sticky contacts stayed unchanged on each parent. The closest was 27.49 Å guided and 27.65 Å after automatic placement. The guided local file review confirmed 119/119 joins in both coordinate formats and flagged six unresolved ends, 148 covalent annotations and incomplete entity data.
 **Limit:** The mount label does not select a cut. Both geometry trials reached 400 iterations. The ordinary automatic search used all 136 historical test rows. No adoption, new diffraction fit or external validation. Neither placement supports the intended assembly.
+
+<a id="e_register_queue"></a>
+### E_REGISTER_QUEUE — Versioned register priorities and inspection
+
+[Evidence contract](duplex-register.md#which-trial-should-i-repair-first) at [W603](https://github.com/vecchioni-lab/NASolve/commit/9a7ae9b106be9fa3aece27238192bae36c49d22c).
+Replayed a scored duplex trace after relocation, including both directed steps and the alternative leaders of each local minimum. The local run preserved the earlier correlation-only order as an explicit replay choice.
+**Limit:** This orders equal-length three-arm hypotheses. A short distance, a strong correlation and proximity to a supplied prediction cannot establish the correct register. Private controls record the runtime used and remain outside the distribution.
 
 ## Deferred extensions, not hidden blockers
 
