@@ -1066,6 +1066,43 @@ def _configure_private_donors(choice: str) -> int:
     return 0
 
 
+def _remember_checked_tools(config, installation, coot) -> None:
+    """Create a first discovery record without replacing any user settings."""
+    from tempfile import TemporaryDirectory
+
+    path = default_config_path()
+    if not config.private_donors or path.exists() or path.is_symlink():
+        return
+    remember_phenix(config, installation)
+    if coot is not None:
+        remember_coot(config, coot)
+    try:
+        # Discovery can take several seconds. Publish a complete first file
+        # only if no explicit configuration or pause appeared meanwhile.
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with TemporaryDirectory(dir=path.parent, prefix=".nasolve-check-") as staging:
+            try:
+                saved = save_config(config, Path(staging) / "settings.json")
+            except ConfigError as exc:
+                if not isinstance(exc.__cause__, OSError):
+                    raise
+                raise exc.__cause__
+            if not load_config().private_donors:
+                return
+            try:
+                os.link(saved, path)
+            except FileExistsError:
+                return
+    except OSError as exc:
+        print(
+            f"Warning — could not remember tool paths in {path} ({exc.strerror or exc}). "
+            "Check directory permissions or set NASOLVE_CONFIG_FILE to a writable private file.",
+            file=sys.stderr,
+        )
+    else:
+        print(f"Remembered: {path}")
+
+
 def _check(explicit: str | None, *, offline: bool = False) -> int:
     print(f"Python {sys.version.split()[0]}: OK")
     na_version = _narestraints_version()
@@ -1075,12 +1112,24 @@ def _check(explicit: str | None, *, offline: bool = False) -> int:
         print(release_status(na_version))
     try:
         config = load_config()
-        installation = discover_phenix(config, explicit=explicit)
-        saved_at = None
-        if explicit is None:
-            remember_phenix(config, installation)
-            saved_at = save_config(config)
-    except (ConfigError, PhenixDiscoveryError) as exc:
+        if config.schema_version != 1:
+            raise ConfigError(f"Unsupported configuration version {config.schema_version}")
+        for value in (config.phenix.root, config.phenix.setup_script, config.coot.executable):
+            if value is not None and not isinstance(value, str):
+                raise ConfigError("Configured tool paths must be strings or null")
+    except ConfigError as exc:
+        print(f"Configuration check failed for {default_config_path()}. {exc}", file=sys.stderr)
+        return 1
+
+    override = os.environ.get("NASOLVE_PHENIX_ROOT")
+    try:
+        if explicit is not None:
+            installation = installation_from_candidate(explicit, source="command-line override")
+        elif override:
+            installation = installation_from_candidate(override, source="NASOLVE_PHENIX_ROOT")
+        else:
+            installation = discover_phenix(config)
+    except PhenixDiscoveryError as exc:
         print(f"Phenix: NOT CONFIGURED\n{exc}")
         print(f"Configuration file: {default_config_path()}")
         return 1
@@ -1088,19 +1137,24 @@ def _check(explicit: str | None, *, offline: bool = False) -> int:
     print(f"Source: {installation.source}")
     for name, executable in installation.executables.items():
         print(f"  {name}: {executable}")
-    if saved_at:
-        print(f"Remembered: {saved_at}")
     try:
         coot = discover_coot(config)
-        remember_coot(config, coot)
-        save_config(config)
     except CootDiscoveryError as exc:
+        coot = None
         print("Coot: NOT CONFIGURED (needed for new drawing builds and some PostMR base changes)")
         print(str(exc))
     else:
         print(f"Coot {coot.version}: OK")
         print(f"  coot: {coot.executable}")
-    return 0 if na_version != "not installed" else 1
+    if na_version == "not installed":
+        return 1
+    if explicit is None and not override and not os.environ.get("NASOLVE_COOT"):
+        try:
+            _remember_checked_tools(config, installation, coot)
+        except ConfigError as exc:
+            print(f"Configuration check failed. {exc}", file=sys.stderr)
+            return 1
+    return 0
 
 
 def _automr(args: argparse.Namespace) -> int:
