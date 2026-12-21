@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="502" viewBox="0 0 1120 502" role="img" aria-labelledby="title desc">
 <title id="title">Does following the three junctions return to the same duplex?</title>
-<desc id="desc">A complete rank fixes a common frame. In the 899 drawing B, D and F carry 8, 9 and 9 paired positions between junctions. The ordered circuit can return after one or several turns, translate or advance on a screw. The three crossover pairs and the other 113 backbone steps are separate checks.</desc>
+<desc id="desc">A complete rank fixes a common frame. In the 899 drawing B, D and F carry 8, 9 and 9 paired positions between junctions. The ordered circuit can return after one or several turns, translate or advance on a screw. The three crossover pairs and the other 113 backbone steps are separate checks. The opposite sugars follow the same returning image.</desc>
 <defs>
   <style>
     text{font:17px -apple-system,BlinkMacSystemFont,Arial,sans-serif;fill:#1c3541}
@@ -79,6 +79,6 @@
   <text x="19" y="273" class="detail">Orientation repeats after an advance.</text>
 </g>
 <text x="28" y="443" class="key">Before rebuilding</text>
-<text x="208" y="443">Inspect the six crossings and the 113 other steps. A short crossing can hide a long axial gap.</text>
+<text x="208" y="443">Compare six predicted sugar spans with the placed crossings. Check all 113 other steps too.</text>
 <text x="208" y="473" class="detail">Separate one-body searches can share a duplex. Establish a common placement before using this map.</text>
 </svg>

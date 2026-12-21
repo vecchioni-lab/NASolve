@@ -365,3 +365,70 @@ def test_empty_exploration_with_all_paths_preserves_two_face_diagnostics(tmp_pat
     data = json.loads(dest.read_bytes())
     assert data["all_paths"] is True and not data["paths"]
     assert any(sum(r["two_faces"]) for r in data["support"])
+
+
+def _with_phosphorus(tmp_path, monkeypatch):
+    from nasolve import pre_mr_shortlist
+
+    args = synthetic(tmp_path / "packet", monkeypatch)
+    design, _, points = trace.read_triangle()
+    guide = {}
+    for (axis, side, i), atoms in points.items():
+        xyz = np.array([np.sin(i), np.cos(i), i / 4])
+        if side == "A":
+            guide[axis, side, i] = xyz
+            atoms["P"] = xyz + [design.axes.index(axis), 0., 0.]
+        else:
+            guide[axis, side, i] = xyz + [0., 4., 0.]
+    monkeypatch.setattr(pre_mr_shortlist, "_template", lambda *args: guide)
+    return args, design, points
+
+
+def test_projected_sugars_follow_the_return_and_cannot_reorder_paths(tmp_path, monkeypatch, capsys):
+    args, design, points = _with_phosphorus(tmp_path, monkeypatch)
+    plain, html = tmp_path / "plain.html", tmp_path / "reach.html"
+    assert main([*args, "--out", str(plain)]) == 0
+    assert "Predicted C1′" not in plain.read_text()
+    assert main([*args, "--project-reach", "--out", str(html)]) == 0
+    assert "Predicted C1′" in html.read_text() and "Predicted C1′" in capsys.readouterr().out
+    report = json.loads(html.with_suffix(".json").read_bytes())
+    assert report.pop("project_reach") is True
+    report["warnings"].pop()
+    views = report["paths"][0]["views"]
+    shifted, current, following = [v.pop("projected_reach") for v in views]
+    assert report == json.loads(plain.with_suffix(".json").read_bytes())
+    assert current["support"] == dict.fromkeys(design.axes, 19)
+    assert len(shifted["spans_A"]) == len(following["spans_A"]) == 6
+    expected = []
+    for s, n in design.donors:
+        slots = [design.slots[s, k] for k in (n, n+1)]
+        # The second and third faces both see the translated final arm.
+        ends = [points[a, "A", i]["P"] + [0., 4., 6. * (a == design.axes[2])] for a, _, i in slots]
+        if {a for a, _, _ in slots} == {design.axes[0], design.axes[2]}:
+            ends[next(j for j, slot in enumerate(slots) if slot[0] == design.axes[0])][2] += 6.
+        expected.append(np.linalg.norm(ends[0] - ends[1]))
+    assert current["spans_A"] == pytest.approx(expected)
+    assert current["rms_A"] == pytest.approx(np.mean(np.square(expected)) ** .5)
+    assert main([*args, "--project-reach", "--check", str(html)]) == 0
+    assert main([*args, "--check", str(html)]) == 2
+    assert main([*args, "--project-reach", "--check", str(plain)]) == 2
+
+
+def test_project_reach_requires_an_independent_guide_and_exposes_missing_p(tmp_path, monkeypatch):
+    args = synthetic(tmp_path / "packet", monkeypatch)
+    assert main([*args[:-2], "--project-reach"]) == 2
+    assert main([*args, "--project-reach"]) == 2
+    case = tmp_path / "supported"
+    case.mkdir()
+    args, design, points = _with_phosphorus(case, monkeypatch)
+    for i in range(4, 7):
+        del points[design.axes[0], "A", i]["P"]
+    opts = dict(topology="explore", project_reach=True, all_paths=True)
+    def read():
+        rep = trace.trace_junctions(case / "packet", 1, 1, **opts)
+        return rep["paths"][0]["views"][1]["projected_reach"]
+    assert read()["support"][design.axes[0]] == 16
+    del points[design.axes[0], "A", 7]["P"]
+    missing = read()
+    assert missing["rms_A"] is None and missing["spans_A"] is None
+    assert "15 of 19" in missing["reason"]

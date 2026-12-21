@@ -69,7 +69,41 @@ def walks(edges):
                 yield tuple(rows)
 
 
-def _project(design, labels, points, crystal, repeats, arms, frames, step):
+def _reach(design, guide, points, crystal, at, turns, frames):
+    """Fit three through rails once. A returning first arm is an exact crystal copy."""
+    from .pre_mr_cut_order import opposite
+
+    predicted, support = {}, {}
+    slots = range(3, design.length + 1)
+    for j, axis in enumerate(design.axes):
+        if not all((axis, side, i) in guide for i in slots for side in ("A", "B")):
+            raise ValueError(f"Missing template P or paired C1′ on axis {axis}.")
+        actual = []
+        for i in slots:
+            key, image = at[j, (axis, i)]
+            atom = points[key].get("P")
+            actual.append([math.nan] * 3 if atom is None else crystal.apply(atom, image))
+        try:
+            rail, support[axis] = opposite([guide[axis, "A", i] for i in slots],
+                                           [guide[axis, "B", i] for i in slots], actual)
+        except ValueError as exc:
+            return {"rms_A": None, "spans_A": None, "reason": f"Axis {axis}. {exc}"}
+        for i, xyz in zip(slots, rail, strict=True):
+            predicted[j, i] = xyz
+            if j == 0 and len(frames) == 4:
+                predicted[3, i] = crystal.apply(xyz, frames[3])
+
+    def sugar(j, site):
+        _, side, slot = design.slots[site]
+        if side != "B" or (j, slot) not in predicted:
+            raise ValueError("Both sides of a turn must be on paired positions.")
+        return predicted[j, slot]
+
+    spans = [math.dist(sugar(i, a), sugar(j, b)) for a, b, i, j in turns]
+    return {"support": support, "spans_A": spans, "rms_A": math.sqrt(sum(d*d for d in spans) / len(spans))}
+
+
+def _project(design, labels, points, crystal, repeats, arms, frames, step, guide=None):
     """Follow one ordered circuit. The final face sees the returning first guide."""
     source_site = {v: k for k, v in design.slots.items()}
     slots = defaultdict(list)
@@ -124,13 +158,14 @@ def _project(design, labels, points, crystal, repeats, arms, frames, step):
         return {"donor": donor, "acceptor": acceptor, "O3_O5_A": math.dist(o3, o5),
                 "O3_P_A": None if p is None else math.dist(o3, crystal.apply(p, image))}
 
-    crossings = []
+    turns = []
     for site in design.donors:
         dest = site[0], site[1] + 1
         i, j = (indices[design.slots[s][0]] for s in (site, dest))
         if len(frames) == 4 and {i, j} == {0, 2}:
             i, j = (i or 3), (j or 3)
-        crossings.append(measure(site, dest, i, j))
+        turns.append((site, dest, i, j))
+    crossings = [measure(*turn) for turn in turns]
 
     # Count each physical step once and preserve the real strand ends,
     # even when the returning guide is also displayed.
@@ -156,11 +191,13 @@ def _project(design, labels, points, crystal, repeats, arms, frames, step):
                 stats["changed"].append(link)
     return {"step": step, "offsets": [a.phase for a in arms], "rails": rails,
             "along_guides": inside, "crossings": crossings,
+            **({"projected_reach": _reach(design, guide, points, crystal, at, turns, frames)}
+               if guide is not None else {}),
             "worst_A": max(abs(r["O3_O5_A"] - images.OXYGEN_SPAN)
                                                   for r in crossings)}
 
 
-def _views(row, design, labels, points, crystal, repeats, along):
+def _views(row, design, labels, points, crystal, repeats, along, guide=None):
     import gemmi
 
     ab, _, bc = (gemmi.Op(op) for op in row["operators"])
@@ -170,7 +207,7 @@ def _views(row, design, labels, points, crystal, repeats, along):
     arms = [images.Arm(k, rev, offset, crystal.identity)
             for k, rev, offset in zip(row["hosts"], row["reversed"], row["offsets"])]
     # Probe both rails of this assignment, keeping the same three face operators.
-    views = [_project(design, labels, points, crystal, repeats, variant, frames, step)
+    views = [_project(design, labels, points, crystal, repeats, variant, frames, step, guide)
              for _, step, variant in islice(images.adjacent(arms, along), 3)]
     for projected, measured in zip(views[1]["crossings"], row["spans_A"], strict=True):
         if not math.isclose(projected["O3_O5_A"], measured, abs_tol=1e-6, rel_tol=0):
@@ -188,7 +225,7 @@ def _order(design):
     return [order.index(site) for site in design.donors]
 
 
-def explore(design, labels, points, crystal, repeats, along, *, all_paths=False):
+def explore(design, labels, points, crystal, repeats, along, *, all_paths=False, guide=None):
     """Enumerate within the ordinary oxygen window. Preserve all rows and distinguish return types."""
     tables = images.pair_tables(design, points, crystal, repeats)
     axes = design.axes
@@ -230,7 +267,7 @@ def explore(design, labels, points, crystal, repeats, along, *, all_paths=False)
                             "See the complete table. No individual view was chosen.")
             continue
         for row in leaders:
-            row["views"] = _views(row, design, labels, points, crystal, repeats, along)
+            row["views"] = _views(row, design, labels, points, crystal, repeats, along, guide)
             if all_paths:
                 steps = row["views"][1]["along_guides"].values()
                 row["maximum_step_A"] = max(*row["spans_A"], *(s["longest"]["O3_O5_A"] for s in steps))
@@ -242,7 +279,14 @@ def explore(design, labels, points, crystal, repeats, along, *, all_paths=False)
         warnings.append(f"Showing every path. Including steps between junctions, the longest unshifted "
                         f"O3′–O5′ span ranges from {low:.2f} to {max(longest):.2f} Å. "
                         f"Minimum at {where}. Order still uses the six crossings alone.")
+    if guide is not None:
+        projections = [v["projected_reach"] for p in paths for v in p.get("views", ())]
+        available = sum(p["rms_A"] is not None for p in projections)
+        warnings.append(f"Predicted C1′ spans available in {available} of {len(projections)} views. "
+                        "Each fit uses placed P positions as markers. It cannot establish "
+                        "strand continuity or closure and does not change the order.")
     return {"schema": "nasolve.premr-junction-paths/1",
+            **({"project_reach": True} if guide is not None else {}),
             **({"all_paths": True} if all_paths else {}),
             "status": "PATHS_FOR_REVIEW" if paths else "NO_PATH_IN_WINDOW",
             "selected": None, "assignments_in_window": len(paths), "step_along": along,

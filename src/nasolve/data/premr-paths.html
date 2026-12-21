@@ -268,6 +268,19 @@ function shift(n){
   b.onclick=()=>select(i===focus?-1:i);
   add(tr,"td",dist(e.O3_O5_A));add(tr,"td",dist(e.O3_P_A));
  });
+ // BEGIN projected reach
+ const reach=view.projected_reach;
+ const summary=add(el("selectedMetric"),"div","");
+ summary.id="reach";
+ if(reach.spans_A){
+  const counts=r.axes.map(a=>a+" "+reach.support[a]+"/"+(r.arm_length-2)).join(" · ");
+  summary.textContent="Predicted C1′–C1′ RMS "+dist(reach.rms_A);
+  add(summary,"div","Through-rail P markers · "+counts).className="note";
+  Array.from(el("contacts").rows).forEach((tr,i)=>{
+   add(tr.cells[0],"div","C1′ "+dist(reach.spans_A[i])).className="note";
+  });
+ }else summary.textContent="Predicted C1′ spans unavailable. "+reach.reason;
+ // END projected reach
  select(focus);
 }
 function show(){

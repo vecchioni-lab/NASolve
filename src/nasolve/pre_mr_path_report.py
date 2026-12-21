@@ -30,6 +30,13 @@ def _save_or_check(report, files, check):
     outputs = [(files[0], report_bytes(report))]
     if len(files) == 2:
         page = report_template("premr-paths.html")
+        if not report.get("project_reach"):
+            # The optional panel must not change a byte of a previous HTML replay.
+            before, _, rest = page.partition(" // BEGIN projected reach\n")
+            _, end, after = rest.partition(" // END projected reach\n")
+            if not end:
+                raise ValueError("Missing projection section in the junction path template.")
+            page = before + after
         data = json.dumps(report, allow_nan=False, separators=(",", ":")).replace("<", "\\u003c")
         outputs.append((files[1], page.replace("__PATHS__", data, 1).encode("utf-8")))
     if check:
@@ -47,7 +54,7 @@ def command(args):
     report = trace_junctions(args.packet, args.run, args.rank, observed_mtz=args.observed_mtz,
                              cuts=args.cuts, minimum=args.minimum, along=args.step_along,
                              score_work=args.score_work, reach_first=args.reach_first, topology="explore",
-                             all_paths=args.all_paths)
+                             all_paths=args.all_paths, project_reach=args.project_reach)
     if files:
         _save_or_check(report, files, args.check is not None)
         print(("Verified " if args.check else "Saved ") + " and ".join(map(str, files)))
@@ -69,6 +76,10 @@ def command(args):
                   f"One path returns by {row['return']}, power {row['power']} gives {row['after']}."
                   if row else "")
         print(f"  {kind} {n}{detail}")
+        if row and report.get("project_reach") and row.get("views"):
+            p = row["views"][1]["projected_reach"]
+            result = f'{p["rms_A"]:.3f} Å RMS' if p["rms_A"] is not None else p["reason"]
+            print(f'    Predicted C1′ spans, unshifted path {row["id"]}. {result}')
     if not report["paths"]:
         print("No compatible six-span path in the window. Two-face counts by middle axis "
               f"({', '.join(report['axes'])}), third face untested:")

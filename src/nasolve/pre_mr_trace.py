@@ -212,13 +212,15 @@ def mark_phosphates(trial, sampled):
 
 
 def trace_junctions(packet, number, rank, *, observed_mtz=None, cuts=None, minimum=None, along="host",
-                    score_work=False, reach_first=None, topology="closed", all_paths=False):
+                    score_work=False, reach_first=None, topology="closed", all_paths=False, project_reach=False):
     """Read the verified placement. Optional cut trials remain separate from the search."""
     try:
         from . import pre_mr_trace_images as images
     except ImportError as exc:
         raise RuntimeError("Install NASolve[topology] for junction tracing.") from exc
 
+    if project_reach and topology != "explore":
+        raise ValueError("Use --project-reach with --topology explore.")
     if all_paths and topology != "explore":
         raise ValueError("Use --all-paths with --topology explore.")
     if topology not in ("closed", "explore"):
@@ -269,7 +271,16 @@ def trace_junctions(packet, number, rank, *, observed_mtz=None, cuts=None, minim
     if topology == "explore":
         from .pre_mr_trace_paths import explore
 
-        measurements = explore(design, labels, points, crystal, repeats, along, all_paths=all_paths)
+        guide = None
+        if project_reach:
+            from .pre_mr_shortlist import _template
+
+            guide = _template(packet, pose, design)
+            if guide is None:
+                raise ValueError("--project-reach needs the original straight duplex parts. "
+                                 "Omit it to inspect this placement without a sugar prediction.")
+        measurements = explore(design, labels, points, crystal, repeats, along,
+                               all_paths=all_paths, guide=guide)
         return {**common, "target_copies": pose["target_copies"], "placed_bodies": len(pose["bodies"]),
                 "span_reference_A": images.OXYGEN_SPAN, "maximum_span_error_A": images.SEARCH_ERROR,
                 **measurements}
@@ -347,6 +358,8 @@ def command(args):
         from .pre_mr_path_report import command as explore_paths
 
         return explore_paths(args)
+    if args.project_reach:
+        raise ValueError("Use --project-reach with --topology explore.")
     if args.all_paths:
         raise ValueError("Use --all-paths with --topology explore.")
     if args.check is not None:

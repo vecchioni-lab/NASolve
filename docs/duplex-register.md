@@ -26,7 +26,8 @@ nasolve premr trace "$packet" --run 1 --rank 1 --observed-mtz 9N.mtz --out posit
 
 **Start with a single jointly placed rank.** The diagram shows the intervals
 between junctions. The rungs give paired positions. Arrows follow image
-choices, with B′ denoting the next occurrence of B. A copy of the same
+choices, with B′ denoting the next occurrence of B. The optional C1′
+prediction follows exactly these arrows. A copy of the same
 duplex can fit several separate single-body searches. Different searches
 can also have different origins along a polar axis. Inspect them separately
 until a joint placement establishes their relative positions.
@@ -81,6 +82,42 @@ or working correlation is calculated here.
    means that a step uses a different axial image. The number of wraps may
    change when a step lands on an end. These readings do not affect the
    six-crossing order.
+
+### Predict the reach of the opposite sugars
+
+If the original search used straight duplex parts, run the following
+from the same directory. These commands use a fresh report name.
+
+~~~sh
+nasolve premr trace "$packet8" --run 1 --rank 1 --observed-mtz 8N.mtz --topology explore --project-reach --all-paths --out reach.html
+nasolve premr trace "$packet8" --run 1 --rank 1 --observed-mtz 8N.mtz --topology explore --project-reach --all-paths --check reach.html
+~~~
+
+**Read one row at a time.** O3′–O5′ measures the placed atoms at the
+proposed transfer. The C1′ value beneath the drawing label predicts the
+distance between the two opposing sugars that would have to connect.
+Try the two neighbouring steps. Check both directions on each face,
+then look for a long gap on the way to the next junction. A low average
+can hide one poor step. The oxygen order stays fixed.
+
+Each arm uses a single proper rigid fit of the original straight guide
+to the placed through-strand phosphorus markers at paired positions.
+For the 21-base arms, this spans slots 3–21. At least 84% of positions
+and at least three non-collinear markers are needed per arm (16 of 19
+here). A marker can be present across a break. It supplies a position,
+without proving a chemical bond. Carry the opposite sugars in the same fit
+and reuse the first prediction in the exact returning image, including
+the cell translation. The RMS covers the six directed C1′–C1′ distances.
+No new phosphate, observation score or fitted model enters this comparison.
+
+The JSON adds `project_reach` and a `projected_reach` record per detailed
+view. Read `spans_A` in the order of `crossings`. The record shows support
+by drawing axis or a reason for missing spans. The compact viewer measures
+only the paths it shows. Omit `--all-paths` on both calls to use that scope.
+A bent or borrowed body cannot supply its own straight reference. Omit
+`--project-reach` in that case and inspect the placed steps directly.
+
+### Interpreting the paths
 
 For the recorded 899 examples, 9N gave 52 direct returns. With the same
 space group, 8N gave 55 direct returns and 45 screws. The three smallest
