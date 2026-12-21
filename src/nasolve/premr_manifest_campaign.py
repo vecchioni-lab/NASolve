@@ -5,6 +5,7 @@ import argparse
 import json
 from pathlib import Path
 
+from . import premr_birch_sources as audited
 from .campaign_process import exclusive_lock
 from .campaign_records import path_in, read_record, write_record
 from .model_assessment import file_sha256
@@ -12,7 +13,7 @@ from .pre_mr_batch import _request, prepare_batch
 from .pre_mr_placements import _run_folder
 
 
-SCHEMA = "nasolve.drawing-campaign-workflow/1"
+SCHEMA = audited.WORKFLOW
 
 
 def executed_campaign_root(source, out=None):
@@ -21,14 +22,12 @@ def executed_campaign_root(source, out=None):
     workflow = path_in(root, "workflow.json")
     if workflow.is_file():
         record = read_record(workflow)
-        if record.get("schema") != SCHEMA:
-            raise ValueError("Unrecognized drawing workflow record.")
+        audited.binding(record, SCHEMA)
         root = path_in(root, record["execution"])
         if not root.exists():
             return None
     plan = read_record(path_in(root, "plan.json"))
-    if plan.get("schema") != "nasolve.premr-campaign/1":
-        raise ValueError("Expected a checked drawing placement plan.")
+    audited.binding(plan, audited.PLAN)
     return root
 
 
@@ -62,6 +61,7 @@ def _partial(root, workflow):
 
 def run_manifest_campaign(source, args, execute_prepared):
     from .premr_campaign import _choose
+    from .premr_private_donors import workflow_preference
     original = source.is_file()
     if original and args.out is None:
         raise ValueError("Supply --out NEW to prepare and search the drawing manifest.")
@@ -83,16 +83,22 @@ def run_manifest_campaign(source, args, execute_prepared):
                 private_donors = json.loads(request_bytes).get("private_donors", True)
             ids = _choose(args.dataset, [row["id"] for row in requested])
             extras = _extras(args, ids)
+            selection = audited.freeze(root, args, private_donors)
             root.mkdir()
-            workflow = write_record(ledger, {"schema": SCHEMA, "request_sha256": file_sha256(source),
+            identity = audited.header(SCHEMA, audited.save(root, selection, "workflow"))
+            workflow = write_record(ledger, {**identity, "request_sha256": file_sha256(source),
                 "order": ids, "supplemental_inputs": extras, "build_whole_on_fallback": args.build_whole_on_fallback,
                 "private_donors": private_donors,
                 "initial_timeout": args.timeout, "preparation": "prepared", "execution": "placements"})
         else:
             workflow = read_record(ledger)
-            if workflow.get("schema") != SCHEMA or (original and workflow["request_sha256"] != file_sha256(source)):
+            selected = audited.binding(workflow, SCHEMA)
+            if original and workflow["request_sha256"] != file_sha256(source):
                 raise ValueError("The workflow belongs to a different drawing manifest.")
-        from .premr_private_donors import workflow_preference
+            if audited.redeclared(selected, args):
+                if getattr(args, "private_donors", None) is False:
+                    workflow_preference(root, workflow, False)
+                raise ValueError(audited.RESUME)
         intake_privacy = workflow_preference(root, workflow, getattr(args, "private_donors", None))
         prepared = path_in(root, workflow["preparation"])
         placements = path_in(root, workflow["execution"])
@@ -109,9 +115,11 @@ def run_manifest_campaign(source, args, execute_prepared):
         if not request.is_file():
             raise ValueError("The original drawing manifest is missing from the completed preparation.")
         nested = argparse.Namespace(**vars(args))
+        nested.workflow_binding = audited.binding(workflow, SCHEMA)
         if placements.exists():
             plan = read_record(path_in(placements, "plan.json"))
-            if (plan["batch_sha256"] != file_sha256(report) or plan["request_sha256"] != workflow["request_sha256"]
+            if (audited.binding(plan, audited.PLAN) != nested.workflow_binding
+                    or plan["batch_sha256"] != file_sha256(report) or plan["request_sha256"] != workflow["request_sha256"]
                     or plan["order"] != workflow["order"]
                     or bool(plan.get("build_whole_on_fallback")) != workflow["build_whole_on_fallback"]):
                 raise ValueError("The placement plan no longer matches this drawing preparation and its declared choices.")

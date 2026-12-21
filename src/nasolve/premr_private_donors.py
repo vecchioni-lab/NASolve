@@ -18,6 +18,10 @@ from .private_mr_donors import birch_review, checked_review, design, read_librar
 
 def add_options(parser):
     import argparse
+    from .birch_sources import add_source_options
+    add_source_options(parser)
+    parser.add_argument("--exclude", action="append", default=[], metavar="NAME",
+                        help="with --source-audit FILE --original-only, withhold a named source (new campaign only)")
     parser.add_argument("--private-donors", action=argparse.BooleanOptionalAction, default=None,
                         help="use the local reviewed donor library after this pass (new campaign default: on)")
     parser.add_argument("--donor-library", type=Path,
@@ -52,22 +56,26 @@ def _preference(root, parent_digest, default, requested, *, persist=True):
     return enabled
 
 
-def remember_policy(root, plan, requested):
+def remember_policy(root, plan, requested, *, published=None):
     """Save only the campaign's choice and apply the current user's privacy preference."""
+    from .premr_birch_sources import PLAN, WORKFLOW, binding
+    selected = binding(plan, PLAN)
     default = json.loads(path_in(root,"request.json").read_bytes()).get("private_donors", True)
     # A workflow pause can have been saved while the placements lock was
     # busy. Check the bound wrapper even on a direct placements resume.
-    if root.name == "placements" and (root.parent / "workflow.json").exists():
-        from .premr_manifest_campaign import SCHEMA
-        outer = read_record(path_in(root.parent, "workflow.json"))
-        if (outer.get("schema") != SCHEMA or outer.get("execution") != root.name
+    owner = published or root
+    if owner.name == "placements" and (owner.parent / "workflow.json").exists():
+        outer = read_record(path_in(owner.parent, "workflow.json"))
+        if (binding(outer, WORKFLOW) != selected or outer.get("execution") != owner.name
                 or outer.get("request_sha256") != plan["request_sha256"]):
             raise ValueError("The drawing workflow does not match these placements.")
-        if not _preference(root.parent, outer["record_sha256"], outer.get("private_donors", True),
+        if not _preference(owner.parent, outer["record_sha256"], outer.get("private_donors", True),
                            None, persist=False):
             if requested:
                 raise ValueError("Private donors are paused. Re-enable them on the enclosing workflow.")
             requested = False
+    elif selected and selected["owner"] == "workflow":
+        raise ValueError("Keep these audited placements with their enclosing drawing workflow.")
     campaign_enabled = _preference(root, plan["record_sha256"], default, requested)
     return campaign_enabled and load_config().private_donors
 
@@ -223,6 +231,38 @@ def _relation(target, donor):
     return "RETHREAD_TARGET_OLIGOS_AND_REVIEW_JUNCTIONS"
 
 
+def _mixed_donors(root, args, cases, raw):
+    library, birch, anchors=library_settings(root,args)
+    admissions=[]
+    new=[]
+    for case, model, review in review_inputs(root,cases,args.reviewed_donor or ()):
+        if case not in cases or cases[case] is None:
+            raise ValueError("Choose a source crystal with a verified original search packet.")
+        try:
+            if model is None:
+                record = json.loads(review.read_bytes())
+                model = path_in(review.parent, record["coordinates"])
+            source = cases[case]
+            info = checked_review(case, Path(model), Path(review), source["setup"], source["design"], raw)
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            admissions.append({"case":case,"status":"DONOR_HELD","reason":str(exc)})
+            continue
+        new.append((Path(model),info))
+    for collection, name in args.birch_donor or ():
+        new.append(birch_review(collection,name))
+    if new:
+        library.mkdir(parents=True, exist_ok=True)
+        with exclusive_lock(library/".reviewed-mr-contribution.lock"):
+            for model,info in new:
+                key=store_donor(library,model,info)
+                admissions.append({"case":info["case"],"key":key,"status":"REVIEWED_COORDINATES_REGISTERED"})
+    donors=read_library(library)
+    manual, holds=manual_sources(birch, anchors) if birch else ([],[])
+    donors.extend(manual)
+    admissions.extend(holds)
+    return donors, admissions
+
+
 def advice(root, args):
     """Read the live policy first. An opt-out returns before even resolving the catalogue."""
     with exclusive_lock(root.parent / ("." + root.name + ".premr-campaign.lock")):
@@ -234,36 +274,15 @@ def advice(root, args):
             raise ValueError("The private donor review requires this campaign's frozen progress.")
         if not _pass_finished(progress["datasets"]):
             return {"enabled":True, "status":"AWAITING_FIRST_PASS"}
-        library, birch, anchors=library_settings(root,args)
         cases={key:_target(root,key,roles) for key,roles in progress["datasets"].items()}
         raw=set().union(*(item["raw"] for item in cases.values() if item))
-        admissions=[]
-        new=[]
-        for case, model, review in review_inputs(root,cases,args.reviewed_donor or ()):
-            if case not in cases or cases[case] is None:
-                raise ValueError("Choose a source crystal with a verified original search packet.")
-            try:
-                if model is None:
-                    record = json.loads(review.read_bytes())
-                    model = path_in(review.parent, record["coordinates"])
-                source = cases[case]
-                info = checked_review(case, Path(model), Path(review), source["setup"], source["design"], raw)
-            except (OSError, ValueError, KeyError, TypeError) as exc:
-                admissions.append({"case":case,"status":"DONOR_HELD","reason":str(exc)})
-                continue
-            new.append((Path(model),info))
-        for collection, name in args.birch_donor or ():
-            new.append(birch_review(collection,name))
-        if new:
-            library.mkdir(parents=True, exist_ok=True)
-            with exclusive_lock(library/".reviewed-mr-contribution.lock"):
-                for model,info in new:
-                    key=store_donor(library,model,info)
-                    admissions.append({"case":info["case"],"key":key,"status":"REVIEWED_COORDINATES_REGISTERED"})
-        donors=read_library(library)
-        manual, holds=manual_sources(birch, anchors) if birch else ([],[])
-        donors.extend(manual)
-        admissions.extend(holds)
+        from .premr_birch_sources import PLAN, binding, verified
+        selected = binding(plan, PLAN)
+        if selected:
+            donors = verified(root, selected, measure=True)
+            admissions = [{"case": d["case"], "key": d["key"], "status": "AUDITED_ORIGINAL"} for d in donors]
+        else:
+            donors, admissions = _mixed_donors(root, args, cases, raw)
         history=previous_trials(root,args.previous_donor or [],cases)
         by_model={}
         for donor in donors:
@@ -294,6 +313,8 @@ def advice(root, args):
                 shape = donor["shape_sha256"]
                 if cycle:
                     reason="CIRCULAR_LINEAGE"
+                elif selected and case.casefold() in {n.casefold() for n in (donor["case"], *donor["aliases"])}:
+                    reason="OWN_CRYSTAL_OR_DESCENDANT"
                 elif case in (donor["case"],*donor.get("aliases",())) or data["source_sha256"] in parents:
                     reason="OWN_CRYSTAL_OR_DESCENDANT"
                 elif donor["observations_sha256"] is None and same_frame(donor["crystal"], setup["observations"]):
@@ -335,6 +356,8 @@ def advice(root, args):
                 "plan_sha256":plan["record_sha256"],"progress_sha256":progress["record_sha256"],
                 "admissions":admissions,"target_order":sorted(targets,key=lambda name:{"FAILED_OR_HELD":0,"PLACED_AWAITING_REVIEW":1,"PREPARATION_REVIEW":2,"REVIEWED_SOURCE":3}[targets[name]["state"]]),
                 "targets":targets,"searches_started":0}
+        if selected:
+            result["birch_selection"] = selected
         comparisons = [d["arm_comparison"] for case in result["target_order"]
                        for d in targets[case]["candidates"]]
         if comparisons:

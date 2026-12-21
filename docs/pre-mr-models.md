@@ -381,6 +381,11 @@ requires more than having a coordinate for every tip.
 
 ### Consider a reviewed model from another crystal
 
+For a blind comparison either pause private donors or [restrict a fresh
+campaign to audited originals](birch-source-audit.md#restrict-a-new-drawing-campaign).
+The latter pins an explicit set of donors. The mixed-library workflow below
+continues to apply to ordinary campaigns.
+
 After the first drawing search pass, `nasolve campaign premr` checks the local private donor library by default. It lists failed or held crystals first. For each possible starting shape, the advisory gives the source crystal, model checksum, measured nucleotide count in its asymmetric unit, the receiving crystal's cell and original working/free partition, and the sequence or junction checks required before a new search. The recipient's observations always come from its own verified packet. Any later rethreading and Phaser search take a separate, explicit action.
 
 The default writable registry lives under the execution directory at `private-library/`. Set `--donor-library DIR` or `NASOLVE_PRIVATE_DONOR_LIBRARY` to share one across local campaigns. A curated Birch collection supplied as that directory is read-only; contributions then go in the campaign-local registry. Use `--birch-library DIR` or `NASOLVE_BIRCH_LIBRARY` for an additional read-only collection. Its catalogued, hand-built coordinates need the named source anchor from the card, for example `--donor-anchor Manuscripts /path/to/local/manuscripts`. A specific published reference can also be nominated with `--birch-donor COLLECTION NAME`. A shared registry stores reviewed coordinates and source facts. Diffraction arrays and Free flags stay with the original experiments.

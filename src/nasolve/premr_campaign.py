@@ -11,6 +11,7 @@ from contextlib import redirect_stdout
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from . import premr_birch_sources as audited
 from .campaign_process import exclusive_lock, process_alive
 from .campaign_records import path_in, read_record, write_record
 from .campaigns import CampaignError
@@ -130,8 +131,16 @@ def _freeze(source, stage, args):
         raise ValueError("A prior native run cannot be bound to a held preparation.")
     for name in ("request.json", "batch.json"):
         shutil.copyfile(path_in(source, name), stage / name)
+    if hasattr(args, "workflow_binding"):
+        selected = args.workflow_binding
+    else:
+        enabled = getattr(args, "private_donors", None)
+        if enabled is None:
+            enabled = json.loads((stage / "request.json").read_bytes()).get("private_donors", True)
+        request = audited.freeze(Path(args.out).expanduser().absolute(), args, enabled)
+        selected = audited.save(stage, request, "execution")
     return write_record(stage / "plan.json", {
-        "schema": "nasolve.premr-campaign/1", "batch_sha256": file_sha256(stage / "batch.json"),
+        **audited.header(audited.PLAN, selected), "batch_sha256": file_sha256(stage / "batch.json"),
         "request_sha256": file_sha256(stage / "request.json"), "order": ids, "cases": cases,
         "build_whole_on_fallback": args.build_whole_on_fallback,
     })
@@ -147,13 +156,16 @@ def _start_or_reopen(source, out, args):
             raise ValueError("Supply --out NEW when starting a prepared batch.")
         if args.retry:
             raise ValueError("A new campaign has no recorded attempt to retry.")
+        if (audited.requested(args) and not hasattr(args, "workflow_binding")
+                and out.name == "placements" and (out.parent / "workflow.json").exists()):
+            raise ValueError("Start the audited placement plan through the enclosing workflow.")
         with TemporaryDirectory(dir=out.parent, prefix=".premr-plan-") as temp:
             stage = Path(temp) / "execution"
             stage.mkdir()
             plan = _freeze(source, stage, args)
             # Publish an explicit opt-out atomically with a resumable execution.
             from .premr_private_donors import remember_policy
-            remember_policy(stage, plan, getattr(args, "private_donors", None))
+            remember_policy(stage, plan, getattr(args, "private_donors", None), published=out)
             datasets = {}
             for case_id, case in plan["cases"].items():
                 datasets[case_id] = {role: {"status": spec.get("status","PENDING"), "attempts": []}
@@ -165,13 +177,17 @@ def _start_or_reopen(source, out, args):
             stage.rename(out)
         return plan
     plan = read_record(path_in(out, "plan.json"))
-    if plan.get("schema") != "nasolve.premr-campaign/1":
-        raise ValueError("The output does not contain a drawing-search campaign.")
+    selected = audited.binding(plan, audited.PLAN)
     if any(file_sha256(path_in(out, name)) != plan[key] for name, key in
            (("request.json","request_sha256"), ("batch.json","batch_sha256"))):
         raise ValueError("The recorded preparation or request changed.")
     if args.out is not None and file_sha256(path_in(source, "batch.json")) != plan["batch_sha256"]:
         raise ValueError("This execution was frozen for a different prepared batch.")
+    if audited.redeclared(selected, args):
+        if getattr(args, "private_donors", None) is False:
+            from .premr_private_donors import remember_policy
+            remember_policy(out, plan, False)
+        raise ValueError(audited.RESUME)
     if args.build_whole_on_fallback and not plan.get("build_whole_on_fallback"):
         raise ValueError("Requesting a new connected-model alternative requires a fresh campaign.")
     # Repeating the original command is safe. Any new supplied source must be exactly the
@@ -309,7 +325,10 @@ def _execute_prepared(source, args):
         plan = _start_or_reopen(source, out, args)
         from .premr_private_donors import remember_locations, remember_policy
         if remember_policy(out, plan, getattr(args, "private_donors", None)):
-            remember_locations(out, args)
+            if selected := audited.binding(plan, audited.PLAN):
+                audited.verified(out, selected)
+            else:
+                remember_locations(out, args)
         progress = read_record(path_in(out, "progress.json"))
         if (progress.get("plan_sha256") != plan["record_sha256"] or set(progress["datasets"]) != set(plan["cases"])):
             raise ValueError("The campaign progress belongs to a different plan.")
@@ -473,6 +492,8 @@ def command(args):
         advisory = report.get("private_donors", {})
         if advisory.get("enabled") is False:
             print("Private donor lookup is off for this campaign.")
+        if advisory.get("birch_selection"):
+            print("Birch advice is limited to the named, audited originals. The shared donor library is off.")
         if advisory.get("receipt"):
             print(f"Private donor comparison: {advisory['status']} · {advisory['receipt']}")
             if "arm_report" in advisory:

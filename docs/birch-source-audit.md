@@ -120,6 +120,45 @@ The version 1 audit binds the exact index and manifest. Moving identical
 files is supported. A changed edition needs a new review. Keep the audit
 and notes with the private experiment. The separate retrospective
 `--compare-arms` reads both structures and refuses audited mode. These
-checks do not filter an external scaffold, a private registry, a supplied
-search model or an already placed arm. For an independent drawing campaign
-pause mixed private suggestions with `--no-private-donors`.
+checks cannot establish the independence of an external scaffold, a mixed
+private registry, a supplied search model or an already placed arm.
+
+## Restrict a new drawing campaign
+
+For a new `nasolve campaign premr` run, use one audited collection. Name
+each proposed original explicitly. This example checks the preparation
+without authorizing a new search. A drawing manifest can also replace the
+prepared batch. Even at zero search budget a new manifest can run Coot.
+
+~~~sh
+nasolve campaign premr "$BATCH" --out limited --max-new-searches 0 --source-audit "$AUDIT" --original-only --exclude-family 2T7 --exclude-family DXL --birch-donor "$BIRCH" 3T16
+nasolve campaign premr limited --max-new-searches 0
+nasolve campaign premr limited --max-new-searches 0 --no-private-donors
+nasolve campaign premr limited --max-new-searches 0 --private-donors
+~~~
+
+Choose exclusions for **every recipient** before starting. A restriction
+applies to the entire campaign. An arbitrary lab name cannot identify a
+recipient's relatives. Repeat `--birch-donor` for additional originals.
+If a nominated source is ineligible, resolve that before starting a fresh
+campaign. Omit all other library, contribution and earlier-donor switches.
+The personal private-donor switch and the campaign must both allow access.
+For no donor assistance use only `--no-private-donors`.
+
+This mode pins the audit and checks the named source decisions before
+placement. It reads the actual donor coordinates for advice only after
+the first pass and only while enabled. No private registry, environment
+fallback or implicit reviewed case contributes candidates in this mode.
+Nothing is added to a shared library. The receiving experiment still checks
+the crystal, prior placements and topology. Advice never launches another
+search. Any later shape transfer needs its own explicit checks.
+
+Keep the campaign, collection and audit at the same relative locations
+when moving them. The new version 2 workflow or placement plan binds
+`private-birch-selection.json` at the campaign root. Preserve that file
+and the enclosing workflow. A pause blocks access to it, even on direct
+placement resume. Re-enable at the outer workflow. Resume with the
+campaign folder alone and omit donor inputs. Changed or missing evidence
+stops review. A different choice requires a fresh campaign. Older clients
+refuse version 2. Existing version 1 campaigns keep their mixed-library
+behavior and cannot acquire the audit retroactively.
