@@ -46,6 +46,22 @@ Open **ordered/index.html** locally. Select two cuts, drag to rotate, or focus o
 
 **What counts as one register?** Check six directed steps and the ordered partners on both rails between junctions. Remove one common crystallographic operation, including any lattice translation. Only a permutation preserving all those paths can give the same register. Different sequences or nick assignments may still occupy that register. M1 and M2 are the numbered oxygen minima, followed by the whole-arm reassignment in degrees and the signed step in base pairs.
 
+#### Limit diffraction calculations
+
+To screen a placement quickly, build the same trials and calculate working correlations only for the three registers with the shortest predicted sugar spans. Use a fresh output folder. This example considers all tied oxygen minima.
+
+~~~sh
+nasolve premr trace "$packet" --run 1 --rank 1 --observed-mtz 9N.mtz --cuts quick --score-work --reach-first 3
+~~~
+
+* `--reach-first N` counts **different physical registers**. It includes ties within 0.005 Å of the start of each span group and calculates every available label at a requested register. Three registers can require more than three correlations. The rule uses the unrefined model alone to choose what to measure.
+* Open **quick/index.html**. The other cuts are still drawn. They have no CC rank. The correlation leaders and band comparisons cover only the measured subset. To look for a distant correlation leader, repeat the trace without `--reach-first` in a fresh folder.
+* A successful limited run can say `PARTIAL`. Check `screen_complete` in `shortlist.json`. It is true only if all spans and requested correlations were available, with only planned deferrals. A missing model, unavailable span or failed requested measurement gives exit 2. A deliberate deferral by itself gives exit 0. A placement without a straight duplex guide cannot use this shortcut.
+
+In the 899 exercise, measuring three registers gave the same three repair proposals as the full screen on both placements. It saved 15 of 18 correlation calculations for 9N and six of nine for 8N. The initial placements, physical construction and subsequent refinement costs are separate. Use the full screen for investigating unexpected diffraction leaders.
+
+#### Compare repair budgets
+
 **Replay without another search.** Use an unused destination outside the input folder. Run these commands after scoring, even from a moved copy of the complete `ordered` directory.
 
 ```sh
@@ -53,15 +69,17 @@ nasolve premr shortlist --versions
 nasolve premr shortlist ordered --out diverse --limit 3 --distinct
 nasolve premr shortlist ordered --out all-labels --score-version labels-0.1.0
 nasolve premr shortlist ordered --out correlation --score-version cc-1.0.0
+nasolve premr shortlist ordered --out challenge --score-version coverage-0.1.0 --limit 3
 ```
 
 | Policy | Which candidates are proposed for repair? |
 | --- | --- |
 | `register-0.1.0` (default) | The first three labelled assignments by predicted reach, including ties. For each represented register, propose the label with the best working correlation. |
 | `labels-0.1.0` | The same register budget with all measured assignments for each represented register. Use when strand identity remains uncertain. |
+| `coverage-0.1.0` (experimental) | Offer the shortest register and the working CC leader. When they coincide, cover the next shortest register. Then alternate another label on a visited register with a new register by reach. |
 | `cc-1.0.0` | The original order by working correlation alone. Each label counts separately. |
 
-`--limit` changes the initial budget. For the first two policies, `--distinct` counts different registers. A tie can expand the budget. Keep labelled alternatives even if the same label wins every shell omission. On one drawing-only control the three leading assignments shared a register, yet the early correlation leader disagreed with the historical sequence placement.
+`--limit` changes the initial budget. For all span-based policies, `--distinct` counts different registers. A tie can expand the budget. Keep labelled alternatives even if the same label wins every shell omission. On one drawing-only control the three leading assignments shared a register, yet the early correlation leader disagreed with the historical sequence placement.
 
 **Methods.** Fit the straight Coot guide on each uninterrupted rail by one proper least-squares rotation and translation using the available placed phosphorus atoms at paired positions 3 to the end. Require at least 84% coverage and three non-collinear sites. Carry the six opposing C1′ endpoint pairs into those frames. Order by the root mean square of the six spans in Å, shortest first, grouping within 0.005 Å of the leading member of each tie. A missing ideal guide or insufficient support leaves that score unavailable. Bent or donor coordinates cannot stand in for the ideal template. This local screen tests only the written ±1 trials at the requested minima.
 
@@ -71,11 +89,19 @@ NASolve compares the **unrepaired** models on the original working reflections. 
 
 The calculation uses the same direct neutral-atom IT92 scattering factors as `premr placed-phases`. Six resolution shells have nearly equal numbers of working reflections. The score is the unweighted mean of their six Pearson correlations, with no refinement. `trace.json` stores the six values from low to high resolution and the correlation-only order under `work_order`. Ties within 10⁻⁷ share a rank. Each shell needs at least ten measurements and variation in both amplitudes. If a trial cannot be scored, its reason stays with the group and the command exits 2. Check the written trials before continuing.
 
+The coverage comparison counts one repair per distinct register and complete chemical assignment. At a newly visited register it proposes the highest working CC, including ties within 10⁻⁷. Equivalent images of the same assignment are listed as aliases. Among remaining labels it takes the highest CC first. With `--distinct`, it skips the separate label rounds and keeps tied leaders. The other policies retain their original counting rules. In the viewer, choose a proposal to show it as cut B. **Next register** includes all extra proposals on the way to the next measured register, including ties. The number counts models. Their run times can differ.
+
+Use this experimental order to test a disagreement. Giving a distant correlation leader an early slot can displace a better short-span cut. Replaying a limited screen only changes the order of the measured candidates. `premr shortlist --versions` lists all four orders. The original full `--score-work` and `register-0.1.0` remain the defaults.
+
 **After construction**, regularize the complete backbone, check the physical ends and handedness, then run the same four or five Phenix cycles on each model with the original test flags. Compare Rwork on common reflections and inspect the map, base contacts and phosphate geometry. A short contact alone cannot identify a junction. No trial becomes a refinement checkpoint here.
 
 ### If the cut is ambiguous
 
 Select a crossing in the rotating view to highlight its reciprocal passage. Both use the assigned crystal images. The closest of the four opposing O5′ distances and the four O5′–C5′ bond lengths come from the placed hosts, before repair. A missing C5′ stays unknown. Check the incoming phosphate separately. A short oxygen contact or strained bond could be inherited from the search body. Neither changes the order.
+
+The focused view compares each placed C1′–C1′ span to the prediction from the opposite phosphate rails. Inspect both directions before deciding whether the assignment or the geometry needs attention. A dash means the measurement is unavailable.
+
+**Field wins** compares each cut with the full set of measured correlations. **Within register** compares chemical alternatives on a shared path. Both omit one resolution band at a time and separate sole from shared leads. A single label has no competitor at that register. The new `review.comparison` fields report this as an unavailable contest. The original `omission_wins` field still counts such a label six times for compatibility.
 
 Expand **Do other cuts lead on a single measure?** to check alternatives. The `review` record in `shortlist.json` retains the shortest predicted RMS, highest working CC and leaders after omitting each of the six bands in turn. These include ties across the measured pool and within each oxygen minimum. Pooling can hide every leader from one of the tied placements. An incomplete trial can still contribute its available measurement. Inspect a competing host before spending more cycles on the same assignment. The other labels and candidates remain in the full list.
 

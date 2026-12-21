@@ -82,6 +82,14 @@ check before deposition. Paired residuals below are Rwork / Rfree.
 
 ### Software changes
 
+- [Limit working correlations to the first registers by reach](docs/duplex-register.md#limit-diffraction-calculations)
+  with `premr trace --score-work --reach-first N`. All available cuts stay
+  visible. Planned deferrals are recorded separately from failed measurements.
+- [Compare repair costs](docs/duplex-register.md#compare-repair-budgets)
+  and try `premr shortlist --score-version coverage-0.1.0` on saved scores.
+  The viewer separates competing chemical labels from a single label
+  and shows placed and predicted sugar spans. The full screen and
+  default repair order are unchanged.
 - The [documentation map](docs/README.md#find-a-command-offline) now
   lists `nasolve guide --route trace` and distinguishes the 899, DOHU
   and P1 exercises. The [milestone ledger](docs/topostitch-roadmap.md)

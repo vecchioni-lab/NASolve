@@ -212,13 +212,18 @@ def mark_phosphates(trial, sampled):
 
 
 def trace_junctions(packet, number, rank, *, observed_mtz=None, cuts=None, minimum=None, along="host",
-                    score_work=False):
+                    score_work=False, reach_first=None):
     """Read the verified placement. Optional cut trials remain separate from the search."""
     try:
         from . import pre_mr_trace_images as images
     except ImportError as exc:
         raise RuntimeError("Install NASolve[topology] for junction tracing.") from exc
 
+    if reach_first is not None:
+        if type(reach_first) is not int or reach_first < 1:
+            raise ValueError("--reach-first needs a positive number of registers.")
+        if not score_work:
+            raise ValueError("--reach-first requires --score-work.")
     if score_work and (cuts is None or observed_mtz is None):
         raise ValueError("--score-work requires --cuts and --observed-mtz.")
     if along not in ("host", "drawing"):
@@ -287,7 +292,7 @@ def trace_junctions(packet, number, rank, *, observed_mtz=None, cuts=None, minim
     }
     if cuts is not None:
         report["cuts"] = write_cuts(cuts, minimum, packet, observed_mtz, pose, design, labels, points,
-                                    crystal, report, score_work=score_work)
+                                    crystal, report, score_work=score_work, reach_first=reach_first)
     return report
 
 
@@ -325,7 +330,8 @@ def command(args):
     if args.out:
         check_pose_destination(args.out, args.packet)
     r = trace_junctions(args.packet, args.run, args.rank, observed_mtz=args.observed_mtz,
-                        cuts=args.cuts, minimum=args.minimum, along=args.step_along, score_work=args.score_work)
+                        cuts=args.cuts, minimum=args.minimum, along=args.step_along,
+                        score_work=args.score_work, reach_first=args.reach_first)
     if args.out:
         write_pose(args.out, r, args.packet)
     print(f"Run {args.run}, rank {args.rank}, {r['source']['map_frame']['space_group']}. "
@@ -348,11 +354,13 @@ def command(args):
     if r["trials"]:
         axis = "each placed host axis after reversal" if args.step_along == "host" else "each drawing axis"
         print(f"±1 bp follows {axis}. 120° and 240° reassign whole duplexes.")
+    decision = {}
     order = r.get("work_order")
     if order:
         from .pre_mr_shortlist import display
 
-        display(json.loads((args.cuts / "shortlist.json").read_bytes()), args.cuts)
+        decision = json.loads((args.cuts / "shortlist.json").read_bytes())
+        display(decision, args.cuts)
         _show_order(r, order)
     else:
         _show_trials(r, args.minimum)
@@ -373,6 +381,8 @@ def command(args):
             print(f"Longest backbone C–O attachment across the trials "
                   f"{max(c['maximum_C_O_A'] for c in completed):.2f} Å.")
         print("No model selected. Repair the backbone attachments and refine before comparing Rwork.")
+        if order and "screen_complete" in decision:
+            return 0 if decision["screen_complete"] else 2
         return 2 if held or (order and order["status"] != "MEASURED") else 0
     print("No model selected. Add --cuts NEW to write nine unrepaired trials per minimum.")
     if args.out:

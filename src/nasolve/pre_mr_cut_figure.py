@@ -77,6 +77,8 @@ def figure(report, *, grid=None, caption=None):
     text(189, 46, report["version"], 18, MID)
     text(46, 104, "Which junction registers should we repair?", 43, INK, 700, extra='font-family="Georgia,serif"')
     scope = e.get("scope", "Measured cuts")
+    if screen := e.get("reach_screen"):
+        scope = f"CC screen on {screen['registers']} of {screen['eligible_registers']} eligible registers"
     text(48, 144, f"{scope}   ·   {n:,} with both measurements", 20, MID)
     if "work" in e:
         text(1390, 144, f"{e['work']:,} work   /   {e['withheld']:,} withheld", 18, MID, 400, "end")

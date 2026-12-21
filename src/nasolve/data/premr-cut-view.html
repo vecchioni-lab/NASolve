@@ -18,6 +18,11 @@ label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .legend,small,.note,footer{font-size:14px;color:#425f64}.legend{justify-content:space-between;gap:5px 14px}
 canvas{display:block;width:100%;height:clamp(305px,45vw,515px);touch-action:none;cursor:grab}
 canvas:active{cursor:grabbing}canvas:focus-visible{outline:2px solid #007466}
+#offers{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0 0 15px}
+#offers button{overflow-wrap:anywhere;font-size:14px;text-align:left;color:#334c52}
+#offers button[aria-pressed=true]{color:#923b18;background:#fff0e7;border-color:#c26639}
+#offers button small{display:block;font-weight:400}
+#offers:empty{display:none}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
 th,td{padding:8px 3px;border-bottom:1px solid #dbe4e2;text-align:right}th:first-child{text-align:left}
 tbody button{padding:4px 8px;font-size:14px}tbody button[aria-pressed=true]{background:#f7eafa;border-color:#893e94}
@@ -28,6 +33,7 @@ tbody button{padding:4px 8px;font-size:14px}tbody button[aria-pressed=true]{back
 <main>
 <h1>Where do the strands cross?</h1>
 <p id="intro">Compare the proposed exchanges on the placed duplexes. Coordinates still need repair.</p>
+<div id="offers" aria-label="Proposals for repair"></div>
 <noscript>Enable JavaScript for rotation, or use the figure and saved scores below.</noscript>
 <div class="bar">
 <label class="left">Cut A <select id="a"></select></label>
@@ -47,11 +53,14 @@ tbody button{padding:4px 8px;font-size:14px}tbody button[aria-pressed=true]{back
 <section>
 <h2>Compare the two cuts</h2>
 <table><thead><tr><th>Before repair</th><th class="left">Cut A</th><th class="right">Cut B</th></tr></thead><tbody id="stats"></tbody></table>
+<details class="note"><summary>How to read the six comparisons</summary>
+<p>Omit one resolution band at a time. Count how often each assignment leads by itself or shares the lead. The field includes every available working CC. Within a register, only eligible chemical alternatives compete. One scored label gives no comparison.</p></details>
 <p id="why"></p><p class="note" id="reason"></p>
 <h2>Six directed connections</h2>
 <p class="note">Choose a crossing to inspect both passages. The columns show O3′ to O5′ distances in Å. Drawing numbers follow the original strand diagram.</p>
 <table><thead><tr><th>Drawing</th><th class="left">Cut A</th><th class="right">Cut B</th></tr></thead><tbody id="steps"></tbody></table>
 <p id="detail" role="status" class="note"></p>
+<p id="sugars" class="note"></p>
 <p id="passage" class="note"></p>
 </section></div>
 <details><summary>Do other cuts lead on a single measure?</summary>
@@ -147,6 +156,34 @@ function setRow(table,head,x,y){
  if(typeof head==="string")cell.textContent=head;else cell.appendChild(head);
  row.insertCell().textContent=x;row.insertCell().textContent=y;
 }
+function wins(row,scope){
+ const c=r.review.comparison[row.id],w=c[scope];
+ if(w)return w.alone+" / 6"+(w.shared?" + "+w.shared+" tied":"");
+ if(scope==="within"&&r.order.includes(row.id)&&c.labels===1)return "Single label";
+ return "—";
+}
+function proposals(){
+ const bases={reach:"Short span",work:"Work CC",label:"Another label"};
+ const offer=get("offers");
+ for(const id of r.proposals){
+  const item=r.coverage?.rounds.find(group=>group.offers.includes(id));
+  const btn=document.createElement("button"),why=document.createElement("small");
+  btn.type="button";btn.textContent=id;btn.dataset.cut=id;
+  why.textContent=item?bases[item.basis]:"Proposed";
+  btn.appendChild(why);btn.title="Compare "+id+" as cut B";
+  btn.onclick=()=>{get("b").value=ids.indexOf(id);update()};
+  offer.appendChild(btn);
+ }
+ const next=r.review.next_register;
+ if(next){
+  const btn=document.createElement("button");
+  btn.textContent="Next register · "+next.offers.join(", ")+" · +"+next.extra_models+
+   (next.extra_models===1?" model":" models");
+  btn.title="Includes intervening offers and ties. Compare the first of these cuts as cut B.";
+  btn.onclick=()=>{get("b").value=ids.indexOf(next.offers[0]);update()};
+  offer.appendChild(btn);
+ }
+}
 function update(){
  const i=+get("a").value,j=+get("b").value;
  a=scenes[i];b=scenes[j];const x=named.get(ids[i]),y=named.get(ids[j]);
@@ -155,6 +192,9 @@ function update(){
  setRow(t,"Predicted RMS (Å)",val(x.rms,3),val(y.rms,3));
  setRow(t,"Working CC",val(x.cc,5),val(y.cc,5));
  setRow(t,"CC rank",x.cc_rank??"—",y.cc_rank??"—");
+ for(const btn of get("offers").querySelectorAll("[data-cut]"))btn.setAttribute("aria-pressed",String(btn.dataset.cut===y.id));
+ setRow(t,"Field wins",wins(x,"field"),wins(y,"field"));
+ setRow(t,"Within register",wins(x,"within"),wins(y,"within"));
  setRow(t,"Letters changed",a.changes,b.changes);
  get("why").textContent=i===j?"Both views show the same assignment.":x.register===y.register?
    (x.chemical===y.chemical?"Same register and labels.":"Same junction register, different strand assignments. Compare both sequences."):"The directed cuts or the intervening paired tracks differ.";
@@ -165,6 +205,13 @@ function update(){
  });
  get("detail").textContent=focus<0?"The orange and green traces may coincide. A gap in the sugar trace is not a measured covalent bond.":
   "Focused on A. Linear positions "+v.turns[focus].map(k=>v.linear[k]).join(" → ")+". Incoming host P distance from O3′ in Å, A "+val(a.distances[focus][1])+" and B "+val(b.distances[focus][1])+". A dash means missing phosphorus.";
+ get("sugars").textContent="";
+ if(focus>=0){
+  const [l,m]=v.turns[focus];
+  const span=(model,row)=>val(Math.hypot(...sub(model.xyz[l],model.xyz[m])))+" / "+val(row.spans?.[focus]);
+  get("sugars").textContent="C1′ span, placed / predicted (Å) · A "+span(a,x)+" · B "+span(b,y)+
+    ". Prediction uses the opposite phosphorus rail. A difference alone cannot identify which atom needs repair.";
+ }
  get("passage").textContent=[passage(a,"A"),passage(b,"B")].join(" ").trim();
  get("link").href="#"+[i+1,j+1,focus+1].join("/");
  render();
@@ -175,7 +222,13 @@ function load(){
  get("a").value=pick(i,0);get("b").value=pick(j,Math.min(1,ids.length-1));
  focus=pick(k,-1,v.turns.length);zoom=1;update();
 }
-get("intro").textContent=r.ranked+" of "+ids.length+" labelled cuts scored. "+r.proposals.length+" proposed for repair. M is the oxygen minimum, followed by arm rotation and step in base pairs.";
+proposals();
+get("intro").textContent=r.ranked+" of "+ids.length+" labelled cuts scored. "+r.proposals.length+" proposed for repair across "+r.review.registers_offered+" of "+r.registers+" scored registers. M is the oxygen minimum, followed by arm rotation and step in base pairs.";
+const screenPlan=r.evidence.reach_screen;
+if(screenPlan){
+ get("intro").textContent+=" Only the requested "+screenPlan.registers+" of "+screenPlan.eligible_registers+
+  " eligible registers were sent for scoring. CC ranks and field wins cover measured cuts only.";
+}
 get("version").textContent=r.version;
 const names=xs=>xs.join(", ")||"unavailable";
 get("leads").textContent="Shortest predicted spans · "+names(r.review.reach)+". Highest working CC · "+names(r.review.work)+". "+

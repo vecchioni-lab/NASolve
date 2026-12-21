@@ -35,9 +35,7 @@ def _correlations(table):
     return values
 
 
-def _score(stage, cut, observations, proof, flags):
-    import gemmi
-
+def _checked_model(stage, cut):
     record = stage / cut["path"]
     if file_sha256(record) != cut["sha256"]:
         raise ValueError("The construction record changed during scoring.")
@@ -45,6 +43,13 @@ def _score(stage, cut, observations, proof, flags):
     expected = json.loads(record.read_bytes())["model"]
     if model.name != expected["path"] or file_sha256(model) != expected["sha256"]:
         raise ValueError("The cut model changed during scoring.")
+    return model, expected
+
+
+def _score(stage, cut, observations, proof, flags):
+    import gemmi
+
+    model, expected = _checked_model(stage, cut)
     with TemporaryDirectory(dir=stage.parent) as name:
         folder = Path(name) / "trial"
         try:
@@ -67,7 +72,7 @@ def _score(stage, cut, observations, proof, flags):
         return {"model_sha256": expected["sha256"], "shell_cc": cc, "mean_shell_cc": sum(cc) / 6}
 
 
-def work_order(stage, cuts, observations, proof):
+def work_order(stage, cuts, observations, proof, *, deferred=()):
     """Only called on a fresh internal staging folder. No coordinates or flags are changed."""
     import gemmi
 
@@ -79,6 +84,9 @@ def work_order(stage, cuts, observations, proof):
         choice = {k: cut[k] for k in ("minimum", "rotation_degrees", "step")}
         if cut["status"] == "NO_SEED":
             value = {"reason": cut["reason"]}
+        elif (cut["minimum"], cut["rotation_degrees"], cut["step"]) in deferred:
+            _checked_model(stage, cut)
+            value = {"reason": "Working CC deferred by --reach-first.", "deferred": True}
         else:
             value = _score(stage, cut, observations, proof, flags)
         row = dict(choice, rank=None, **value)

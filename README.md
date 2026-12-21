@@ -17,7 +17,10 @@ with `nasolve guide --route trace`. Add `--score-work` to the cut command to
 compare predicted sugar spans and working reflections. Open `index.html` to
 rotate the cuts and `figure.svg` to edit the three-panel comparison.
 [Replay the ordering](docs/duplex-register.md#which-trial-should-i-repair-first)
-with `nasolve premr shortlist`. Each cut needs repair before refinement.
+with `nasolve premr shortlist`. To limit diffraction calculations, add
+[`--reach-first 3`](docs/duplex-register.md#limit-diffraction-calculations)
+to the scored trace. Compare the proposed models in the viewer. Each
+cut needs repair before refinement.
 
 ## Start with what you have
 

@@ -67,7 +67,12 @@ nasolve premr shortlist scored --score-version cc-1.0.0 --out by-correlation
 
 Open `scored/index.html` to inspect the six connections and compare with
 `by-correlation/index.html`. Only working amplitudes enter the six correlations.
-Both orders leave every trial available for repair.
+Both orders leave every trial available for repair. For a shorter calculation
+add `--reach-first 3` to the scored trace and use `--cuts quick`.
+Compare the first three registers with `scored/index.html`. A blank CC
+means the trial was deferred or unavailable. Read the reason beside it.
+To inspect a different balance of labels and registers on the full set, run
+`nasolve premr shortlist scored --score-version coverage-0.1.0 --out challenge`.
 
 The recorded 9N placement had two equally close assignments. Omitting `--minimum 1` writes both groups into a fresh directory. For 8N, use the `8N-order10/duplexes` directory and `8N.mtz` together. Keep each physical opening fixed. These trial coordinates need repair. A direct comparison of their unrefined R factors would mix register differences with broken attachments.
 

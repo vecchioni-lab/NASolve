@@ -138,7 +138,7 @@ def destination(path, packet):
         raise ValueError("Give a new --cuts directory in an existing folder.")
 
 
-def write_cuts(out, minimum, packet, observed, pose, design, labels, points, crystal, trace, *, score_work=False):
+def write_cuts(out, minimum, packet, observed, pose, design, labels, points, crystal, trace, *, score_work=False, reach_first=None):
     import gemmi
     import numpy as np
 
@@ -177,14 +177,21 @@ def write_cuts(out, minimum, packet, observed, pose, design, labels, points, cry
         if score_work:
             from .pre_mr_trace_order import work_order
 
-            trace["work_order"] = work_order(stage, result, Path(observed), pose["work_selection"])
-            from .pre_mr_shortlist import evidence, write_decision
+            from .pre_mr_shortlist import attach_work, geometry, reach_screen, write_decision
 
-            data = evidence(packet, pose, design, labels, points, crystal, trace, result)
+            data = geometry(packet, pose, design, labels, points, crystal, trace, result)
+            deferred = set()
+            if reach_first is not None:
+                screen = reach_screen(data["rows"], result, reach_first)
+                trace["reach_screen"] = data["reach_screen"] = screen
+                deferred = set(map(tuple, screen["deferred"]))
+            trace["work_order"] = work_order(stage, result, Path(observed), pose["work_selection"],
+                                             deferred=deferred)
+            attach_work(data, trace["work_order"])
             scores = stage / "cut-scores.json"
             _write_json(scores, data)
             trace["cut_scores"] = {"path": scores.name, "sha256": file_sha256(scores)}
-            write_decision(stage, data)
+            write_decision(stage, data, limit=reach_first or 3, distinct=reach_first is not None)
         if read_pose(packet, pose["run"], pose["rank"], observed_mtz=observed) != pose:
             raise ValueError("Source changed during cut construction.")
         _write_json(stage / "trace.json", dict(trace, cuts=result))

@@ -143,7 +143,7 @@
     "trace": {
       "title": "Three duplexes and six junction crossings",
       "decision": "Start with a written rank and its ordered drawing. Use the same run and rank for each command. Keep competing positions and real ends. Stop here for backbone repair before attempting refinement.",
-      "examples": ["pre_mr_placement_pose", "pre_mr_trace", "pre_mr_trace_cuts"]
+      "examples": ["pre_mr_placement_pose", "pre_mr_trace", "pre_mr_trace_cuts", "pre_mr_reach_screen", "pre_mr_replay_order"]
     },
     "register": {
       "title": "A disputed strand order",
@@ -614,6 +614,22 @@
       "argv": ["nasolve", "premr", "trace", "PREPARED_TRIAL", "--run", "1", "--rank", "1", "--observed-mtz", "ORIGINAL.mtz", "--cuts", "NEW", "--minimum", "1"],
       "result": "Compare −1, 0 and +1 bp on the placed arms at 0°, 120° and 240°. Omit --minimum to write all tied groups. Add --score-work for an editable figure and interactive cut overlay using predicted sugar spans and working correlations. Repeat the ordering with nasolve premr shortlist in a new folder. Check trace.json for missing trials and attachment lengths. Each written model requires repair. No selection changes.",
       "guide": "docs/duplex-register.md#make-nine-cuts"
+    },
+    "pre_mr_reach_screen": {
+      "title": "Limit diffraction calculations by predicted sugar reach",
+      "mode": "construction",
+      "availability": "Three straight duplexes, original flagged amplitudes and a verified placement",
+      "argv": ["nasolve", "premr", "trace", "PREPARED_TRIAL", "--run", "1", "--rank", "1", "--observed-mtz", "ORIGINAL.mtz", "--cuts", "SCORED", "--score-work", "--reach-first", "3"],
+      "result": "Keep the first three registers by predicted reach, including all their labels and ties. CC ranks cover measured cuts only. Open SCORED/index.html and check planned deferrals. Omit --reach-first 3 for a full screen in a new directory.",
+      "guide": "docs/duplex-register.md#limit-diffraction-calculations"
+    },
+    "pre_mr_replay_order": {
+      "title": "Compare repair offers from a saved cut screen",
+      "mode": "inspection",
+      "availability": "A complete saved scored trace directory",
+      "argv": ["nasolve", "premr", "shortlist", "SCORED", "--score-version", "coverage-0.1.0", "--limit", "3", "--out", "CHALLENGE"],
+      "result": "Compare the span and working leaders with a competing label. Inspect the price of another register, the six directed connections and any missing scores. This experimental order leaves the default unchanged. Replay cannot calculate omitted correlations.",
+      "guide": "docs/duplex-register.md#compare-repair-budgets"
     },
     "pre_mr_chosen_rank_handoff": {
       "title": "Hand off a reviewed whole rank",

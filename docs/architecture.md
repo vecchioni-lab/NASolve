@@ -22,6 +22,19 @@ scores, construction records and coordinate bytes inside the supplied folder.
 SHA-256 checks detect local inconsistencies. Neither a new
 checkpoint nor a native refinement is produced.
 
+A limited trace adds an optional `reach_screen` to the trace and score
+table. `reach-first-0.1.0` orders predicted spans before work correlation,
+expands through all labels and ties, and records each requested and
+deferred triple of minimum, rotation and step. Replay checks that order
+and verifies deferred constructions too. `PARTIAL` remains the scientific
+status when correlations are missing. A separate `screen_complete` records
+whether a limited request was fulfilled. No score is imputed.
+The optional `coverage-0.1.0` policy records its proposal rounds and
+equivalent assignments. Every new shortlist distinguishes measured field
+and within-register comparisons, counts repair offers and gives the cost
+of reaching another measured register. Original schedules and stored
+traces remain usable without conversion.
+
 The installed [command finder](README.md#find-a-command-offline) and
 checkout renderer share `command_guide`. The wheel copies the checked
 example catalogue and the page template. Each task orders existing cards

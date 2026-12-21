@@ -51,7 +51,7 @@ def add_pre_mr_parser(subparsers):
     choices.add_argument("cuts", nargs="?", type=Path, help="scored premr trace cut directory")
     choices.add_argument("--versions", action="store_true", help="list available scoring rules and exit")
     choices.add_argument("--score-version", default=CURRENT, choices=tuple(VERSIONS), help="scoring rule (default %(default)s)")
-    choices.add_argument("--limit", type=int, default=3, help="first labelled rows to inspect, expanding ties (default 3)")
+    choices.add_argument("--limit", type=int, default=3, help="initial label budget, or repair offers for coverage, expanding ties (default 3)")
     choices.add_argument("--distinct", action="store_true", help="budget distinct registers instead of labels")
     choices.add_argument("--out", type=Path, help="new directory for the comparison and editable figure")
 
@@ -65,6 +65,8 @@ def add_pre_mr_parser(subparsers):
     products.add_argument("--cuts", type=Path, metavar="NEW", help="write nine unrepaired coordinate trials per minimum")
     trace.add_argument("--score-work", action="store_true",
                        help="with --cuts and --observed-mtz, compare predicted spans and work CC, write an editable figure")
+    trace.add_argument("--reach-first", type=int, metavar="N",
+                       help="with --score-work, calculate CC only for the first N registers by span, including ties and alternate labels")
     trace.add_argument("--step-along", choices=("host", "drawing"), default="host",
                        help="count ±1 bp on each placed host (default) or in the target axis direction")
     trace.add_argument("--minimum", type=int, help="with --cuts, write only this numbered minimum (starting at 1)")

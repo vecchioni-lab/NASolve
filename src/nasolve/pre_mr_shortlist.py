@@ -115,7 +115,10 @@ def backbone_checks(groups, view, hosts, xyz, crystal):
 
 def followup(result):
     """Single-score alternatives are inspection leads and never change the shortlist."""
+    from .pre_mr_coverage import comparison, expansion
+
     measured = result["scores"]
+
     def leaders(group):
         best_span = min((r["rms"] for r in group if r["rms"] is not None), default=None)
         reach = [r["id"] for r in group if r["rms"] is not None
@@ -136,7 +139,7 @@ def followup(result):
         for names in [group["reach"], group["work"], *group["omit_band"]]:
             for name in names:
                 offered[name] = None
-    return {**overall, "by_minimum": by_minimum,
+    return {**overall, **expansion(result), "by_minimum": by_minimum, "comparison": comparison(result, overall["omit_band"]),
             "unproposed": [k for k in offered if k not in result["proposals"]]}
 
 
@@ -180,10 +183,8 @@ def _add_model(view, name, framed, positions, crystal, trial):
     view["models"][name] = {"xyz": xyz, "distances": links, "changes": trial["changed_letters"]}
 
 
-def evidence(packet, pose, design, labels, points, crystal, trace, cuts):
-    """Measure phosphorus before replacing bridges. Compare amplitudes on the written cuts."""
-    work = trace["work_order"]
-    cc = {_trial(r): r for r in work["trials"]}
+def geometry(packet, pose, design, labels, points, crystal, trace, cuts):
+    """Predict sugar spans from the placed phosphorus before replacing bridges."""
     templates = _template(packet, pose, design)
     tracks = _tracks(design)
     edges = [(_label((s, i)), _label((s, i+1))) for s, i in design.donors]
@@ -202,12 +203,12 @@ def evidence(packet, pose, design, labels, points, crystal, trace, cuts):
         framed = normalized(hosts)
         chemical = digest(sorted((r["physical"], *framed[r["physical"]], r["target_base"],
                                   r["target_phosphate"]) for r in trial["sites"]))
-        reason = cc[key].get("reason")
+        reason = None
         try:
             spans, counts = _reach(design, templates, positions, hosts, crystal)
         except ValueError as exc:
             spans, counts = None, {}
-            reason = " ".join(x for x in (reason, str(exc)) if x)
+            reason = str(exc)
         o = [e["O3_O5_A"] for e in trial["crossings"]]
         name = f"M{n} {turn}° {shift:+d}"
         _add_model(view, name, framed, positions, crystal, trial)
@@ -215,14 +216,67 @@ def evidence(packet, pose, design, labels, points, crystal, trace, cuts):
         rows.append(dict(id=name, minimum=n, turn=turn, shift=shift,
                          hosts=trial["hosts"], register=reg, chemical=chemical, links=links,
                          counts=counts, spans=spans, oxygen_rms=math.hypot(*(v-2.5 for v in o))/math.sqrt(6),
-                         shell_cc=cc[key].get("shell_cc"), reason=reason, model_sha256=cc[key].get("model_sha256")))
+                         reason=reason))
     return {
         "schema": "nasolve.premr-cut-scores/1", "rank": trace["rank"], "run": trace["run"],
         "scope": "Local ±1 bp trials at the requested oxygen minima",
         "arm_order": list(design.axes), "paired_counts": list(map(len, tracks)),
-        "source_sha256": pose["model"]["sha256"], "working_sha256": work["work_sha256"],
-        "work": work["work"], "withheld": work["withheld"], "rows": rows, "view": view,
+        "source_sha256": pose["model"]["sha256"], "rows": rows, "view": view,
     }
+
+
+def reach_screen(rows, cuts, limit):
+    """Spend the diffraction budget on complete register groups before looking at work."""
+    from .pre_mr_cut_order import ANGSTROM_TIE, _ranks, _score
+
+    if type(limit) is not int or limit < 1:
+        raise ValueError("--reach-first needs a positive number of registers.")
+    ready = {}
+    scores = []
+    for row, cut in zip(rows, cuts, strict=True):
+        key = (row["minimum"], row["turn"], row["shift"])
+        if key != _trial(cut):
+            raise ValueError("The reach screen and cut identities differ.")
+        scores.append(_score({**row, "shell_cc": None, "key": key}))
+        if cut["status"] == "REQUIRES_REPAIR":
+            ready[key] = row["register"]
+    # Keep the same anchored ranks as schedule(), even beside an absent seed.
+    ranks = {}
+    for row in _ranks(scores, "rms", ANGSTROM_TIE, 1):
+        if row["key"] in ready:
+            ranks.setdefault(row["register"], row["rms_rank"])
+    boundary = list(ranks.values())[min(limit, len(ranks))-1] if ranks else 0
+    included = {p for p, rank in ranks.items() if rank <= boundary}
+    return {"version": "reach-first-0.1.0", "register_limit": limit, "reach_tie_A": ANGSTROM_TIE,
+            "eligible_registers": len(ranks), "registers": len(included),
+            "measure": [list(k) for k, p in ready.items() if p in included],
+            "deferred": [list(k) for k, p in ready.items() if p not in included]}
+
+
+def attach_work(data, work):
+    cc = {_trial(r): r for r in work["trials"]}
+    for row in data["rows"]:
+        value = cc[row["minimum"], row["turn"], row["shift"]]
+        row.update(shell_cc=value.get("shell_cc"), model_sha256=value.get("model_sha256"),
+                   reason=" ".join(filter(None, [value.get("reason"), row["reason"]])) or None)
+    data.update(working_sha256=work["work_sha256"], work=work["work"], withheld=work["withheld"])
+
+
+def evidence(packet, pose, design, labels, points, crystal, trace, cuts):
+    """Keep the original full-score entry point available to existing local replays."""
+    data = geometry(packet, pose, design, labels, points, crystal, trace, cuts)
+    attach_work(data, trace["work_order"])
+    return data
+
+
+def screen_complete(rows, screen):
+    """Only deliberate omissions may be absent on a successful limited request."""
+    if not screen or not screen["measure"]:
+        return False
+    measured = {(r["minimum"], r["turn"], r["shift"]) for r in rows if r["shell_cc"] is not None}
+    return (all(r["spans"] is not None for r in rows)
+            and len(screen["measure"]) + len(screen["deferred"]) == len(rows)
+            and measured == set(map(tuple, screen["measure"])))
 
 
 def write_decision(folder, data, version=CURRENT, limit=3, distinct=False):
@@ -230,6 +284,8 @@ def write_decision(folder, data, version=CURRENT, limit=3, distinct=False):
 
     result = schedule(data["rows"], version=version, limit=limit, distinct=distinct)
     result["evidence"] = {k: v for k, v in data.items() if k not in ("rows", "view")}
+    if "reach_screen" in data:
+        result["screen_complete"] = screen_complete(data["rows"], data["reach_screen"])
     result["review"] = followup(result)
     result["evidence_digest"] = digest(data)
     svg = folder / "figure.svg"
@@ -273,10 +329,19 @@ def read_scores(folder):
     if (len(cc) != len(trace["work_order"]["trials"]) or len(cc) != len(trace["cuts"])
             or set(cc) != {_trial(c) for c in trace["cuts"]}):
         raise ValueError("Repeated or missing trial in the scored cuts.")
+    screen = data.get("reach_screen")
+    if screen != trace.get("reach_screen") or (screen is not None and (
+            not isinstance(screen, dict) or screen != reach_screen(
+                data["rows"], trace["cuts"], screen.get("register_limit")))):
+        raise ValueError("The recorded reach screen does not match the scored cuts.")
+    deferred = set(map(tuple, screen["deferred"])) if screen else set()
     for row, cut in zip(data["rows"], trace["cuts"], strict=True):
         key = _trial(cut)
         if (row["minimum"], row["turn"], row["shift"]) != key or row["shell_cc"] != cc[key].get("shell_cc"):
             raise ValueError("Trial or working amplitudes have changed.")
+        if (cc[key].get("deferred", False) != (key in deferred)
+                or (key in deferred and row["shell_cc"] is not None)):
+            raise ValueError("Inconsistent deferred correlation in the reach screen.")
         if cut["status"] == "NO_SEED":
             if row["shell_cc"] is not None:
                 raise ValueError("A missing trial cannot have a working score.")
@@ -300,9 +365,20 @@ def read_scores(folder):
 
 
 def display(result, output):
+    if screen := result["evidence"].get("reach_screen"):
+        print(f"{screen['version']} · {screen['registers']}/{screen['eligible_registers']} "
+              f"eligible registers requested. CC deferred on {len(screen['deferred'])} cuts. "
+              "CC ranks and omissions cover measured cuts only.")
     print(f"{result['version']} · {result['ranked']}/{len(result['scores'])} scored, "
           f"{result['registers']} distinct registers. Proposed for repair · "
           f"{', '.join(result['proposals']) or 'none'}.")
+    review = result["review"]
+    print(f"{len(result['proposals'])} repair offers cover "
+          f"{review['registers_offered']} of {result['registers']} scored registers.")
+    if next_group := review["next_register"]:
+        cost = next_group["extra_models"]
+        print(f"Next register in this order · {', '.join(next_group['offers'])} "
+              f"· {cost} additional {'model' if cost == 1 else 'models'} including ties.")
     extra = result["review"]["unproposed"]
     if extra:
         print("Other leaders by minimum and resolution-band omission · " + ", ".join(extra) + ".")
@@ -335,4 +411,4 @@ def command(args):
     except (KeyError, TypeError, IndexError, AttributeError) as exc:
         raise ValueError("Incomplete saved trace or cut record.") from exc
     display(result, out)
-    return 0 if result["status"] == "MEASURED" else 2
+    return 0 if result.get("screen_complete", result["status"] == "MEASURED") else 2
