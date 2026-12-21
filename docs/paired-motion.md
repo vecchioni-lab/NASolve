@@ -100,9 +100,25 @@ signed `FOFCWT/PHFOFCWT` coefficients on identical signed indices. Each grid
 uses whole-cell centring and RMS normalization. The nominal sampling rate
 is 12, falling back to 4 above 64 million grid points. Larger grids stop.
 Cubic probes use unrounded maps. Contours are sections through 21³ Cartesian
-samples around each of up to 128 lowest difference values at P, quantized to
+samples around each of up to 256 lowest difference values at P, quantized to
 0.01σ with spacing at most 1 Å and at most one third of d_min. All site
 measurements stay in the table. A clipped mesh can end at a cube boundary.
+
+For off-helix peaks, leave **Fade distant** off. Switch it on to keep
+red and green lines strong near visible atoms. The segment midpoint uses
+a smooth falloff from full strength at 1.5 Å to 15% at 3.5 Å, in 17 display
+steps. **Density** adjusts opacity independently of the σ levels.
+**Nucleotides** adds local heavy atoms. **Add symmetry atoms** toggles
+violet crystal copies separately. Pick an atom to see its name and image.
+The same-site links carry these settings across a completed comparison.
+
+The optional `nucleotides` field includes whole residues with any occupied
+heavy atom within 12 Å of the selected P, including 5′ ends without a P.
+Each copy uses one space-group operation and one integer translation.
+Alternate conformers and ambiguous residues are omitted. Local sticks
+join atoms within one residue at 1.05–1.90 Å for display only. No extra
+inter-residue bond, strand continuation or base pairing is inferred.
+Excessive image searches or more than 10,000 copies leave the trace alone.
 
 A stretch has at least two P values ≤−3σ within five consecutive listed
 nucleotides. Missing P, strand breaks or O3′–P outside 1.25–2.10 Å interrupt

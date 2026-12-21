@@ -101,7 +101,7 @@ def _cubes(rows, grids, columns):
     pitch = min(1., columns[0]["resolution_high_A"] / 3.)
     offsets = (np.indices((size,)*3).reshape(3, -1).T.astype(float)-size//2)*pitch
     patches = {}
-    for row in sorted(rows, key=lambda r: r['diff'])[:128]:
+    for row in sorted(rows, key=lambda r: r['diff'])[:256]:
         points = np.ascontiguousarray(offsets + row["xyz"])
         values = np.array([g.interpolate_position_array(points, order=3) for g in grids])
         packed = np.rint(np.clip(values,-300,300)*100).astype("<i2")
@@ -141,6 +141,76 @@ def _nearby(rows, cubes, structure):
                                        shift=delta[j].tolist()))
         near[r["site"]] = points
     return near
+
+
+def _nucleotide_scene(structure, model, rows):
+    """Local display sticks only. Keep each nucleotide in one complete image."""
+    from itertools import product
+    import gemmi
+    import numpy as np
+
+    # Include 5′ OH residues as neighbours even though they have no P probe.
+    parts, skipped = [], []
+    for chain in model:
+        for res in chain:
+            if not _nucleic_acid(res, gemmi):
+                continue
+            name = f"{chain.name}:{res.seqid}"
+            atoms = [a for a in res if not a.element.is_hydrogen and a.occ > 0]
+            coords = np.array([a.pos.tolist() for a in atoms])
+            if (not atoms or len(atoms) > 96 or not np.isfinite(coords).all() or
+                    any(a.altloc.strip(" \0") for a in atoms) or
+                    len({_name(a) for a in atoms}) != len(atoms)):
+                skipped.append(name)
+                continue
+            ids = np.triu_indices(len(atoms), 1)
+            lengths = np.linalg.norm(coords[ids[0]] - coords[ids[1]], axis=1)
+            sticks = np.column_stack(ids)[(lengths >= 1.05) & (lengths <= 1.90)]
+            parts.append((name, [(_name(a), a.element.name) for a in atoms], coords, sticks.tolist()))
+    if not parts:
+        return None
+
+    # The residue bounding sphere only shortlists images. Test individual atoms below.
+    f = np.array(structure.cell.frac.mat)
+    o = np.array(structure.cell.orth.mat)
+    centres = np.array([xyz.mean(0) for _, _, xyz, _ in parts])
+    radii = 12. + np.array([np.linalg.norm(xyz - c, axis=1).max()
+                            for (_, _, xyz, _), c in zip(parts, centres)])
+    limit = np.floor(radii.max() * np.linalg.norm(f, axis=1) + .5)
+    ops = list(structure.find_spacegroup().operations())
+    if len(rows)*len(parts)*len(ops)*math.prod(2*n+1 for n in limit) > 20_000_000:
+        return None
+    shifts = list(product(*(range(-int(n), int(n)+1) for n in limit)))
+    probes = np.array([r["xyz"] for r in rows])
+    near = {r["site"]: [] for r in rows}
+    copies, lookup = [], {}
+    for op in ops:
+        affine = np.array(op.float_seitz())
+        rotation, translation = affine[:3, :3], affine[:3, 3]
+        image = (centres @ f.T) @ rotation.T + translation
+        rot = o @ rotation @ f
+        for row, probe in zip(rows, probes):
+            delta = image - f @ probe
+            base = np.rint(-delta).astype(int)
+            for shift in shifts:
+                cells = base + shift
+                close = np.linalg.norm((delta + cells) @ o.T, axis=1) <= radii
+                for i in np.flatnonzero(close):
+                    key = i, op.triplet(), tuple(cells[i])
+                    name, labels, xyz, sticks = parts[i]
+                    points = xyz @ rot.T + o @ (translation + cells[i])
+                    if np.linalg.norm(points - probe, axis=1).min() > 12.:
+                        continue
+                    if key not in lookup:
+                        if len(copies) >= 10000:
+                            return None
+                        lookup[key] = len(copies)
+                        copies.append(dict(site=name, op=op.triplet(), cell=cells[i].tolist(),
+                                           asu=op.triplet()=="x,y,z" and not cells[i].any(),
+                                           atoms=[[a, e, p.tolist()] for (a, e), p in zip(labels, points)],
+                                           sticks=sticks))
+                    near[row['site']].append(lookup[key])
+    return dict(copies=copies, near=near, skipped=skipped)
 
 
 def _lobes(offsets, main, diff, red):
@@ -214,6 +284,7 @@ def scan(model_path, mtz_path):
     cubes = _cubes(rows,grids,columns)
     return dict(sites=rows, columns=columns, breaks=breaks, missing_P=missing,
                 contours=cubes, nearby=_nearby(rows,cubes,structure),
+                nucleotides=_nucleotide_scene(structure, model, rows),
                 red=sum(x["red"] for x in rows), blue=sum(x["blue"] for x in rows),
                 windows=_windows(rows))
 

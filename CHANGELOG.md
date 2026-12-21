@@ -10,6 +10,11 @@ repository history.
 
 ### Paired backbone motion
 
+- Inspect signed residuals at full strength or fade them away from
+  visible atoms. The helix viewer now offers local nucleotides, separately
+  labelled crystal copies and density opacity. Up to 256 P sites carry
+  contours. These controls leave the original measurements unchanged.
+
 - Add adjustable map contours and links to the same site across a
   completed paired trial. Verified tracks show both strands in register,
   with the return image and a labelled break at each change of strand.

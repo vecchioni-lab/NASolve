@@ -216,6 +216,49 @@ def test_map_context_has_one_whole_translation_and_no_invented_link():
     np.testing.assert_allclose(point['shift'],[-3,0,0])
 
 
+def test_helix_view_options_and_actual_atoms(tmp_path):
+    _, model, maps = example(tmp_path)
+    out = tmp_path/'view'
+    assert cli.main(['refine-doctor','--helix-files',str(model),str(maps),'--helix-check',str(out)]) == 0
+    report = json.loads((out/'helix.json').read_text())
+    scene = report['nucleotides']
+    layer = [scene['copies'][i] for i in scene['near']['A:1']]
+    a = next(r for r in layer if r['site']=='A:1' and r['asu'])
+    assert [r[0] for r in a['atoms']] == ['P', "C4'", "O3'"]
+    assert not a['sticks']
+    html = (out/'index.html').read_text()
+    for key in ('fade','bases','symmetry','contrast'):
+        assert f'id="{key}"' in html
+
+
+def test_helix_copies_use_one_full_screw_even_without_a_phosphate():
+    from nasolve.refinement_paired_motion import _nucleotide_scene
+    s = gemmi.Structure()
+    s.spacegroup_hm = 'P 65'
+    s.cell = gemmi.UnitCell(51,51,56,90,90,120)
+    model = gemmi.Model(1)
+    chain = gemmi.Chain('G')
+    residue = gemmi.Residue()
+    residue.name, residue.seqid = 'DC', gemmi.SeqId('2')
+    for name, x in [('N1',0),('C2',1.36),('O2',2.57)]:
+        a = gemmi.Atom()
+        a.name, a.element = name, gemmi.Element(name[0])
+        a.pos = gemmi.Position(22+x,12,9)
+        residue.add_atom(a)
+    chain.add_residue(residue)
+    model.add_chain(chain)
+    op = gemmi.Op('y,-x+y,z+1/6')
+    def mate(a):
+        frac = op.apply_to_xyz(s.cell.fractionalize(a.pos).tolist())
+        return s.cell.orthogonalize(gemmi.Fractional(frac[0]+1,frac[1]-1,frac[2])).tolist()
+    rows = [{'site':'B:1','xyz':mate(residue[0])}]
+    scene = _nucleotide_scene(s, model, rows)
+    layer = [scene['copies'][i] for i in scene['near']['B:1']]
+    image = next(r for r in layer if r['op']==op.triplet() and r['cell']==[1,-1,0])
+    assert not image['asu'] and image['site']=='G:2' and image['sticks']==[[0,1],[1,2]]
+    np.testing.assert_allclose([a[2] for a in image['atoms']], [mate(a) for a in residue], atol=1e-7)
+
+
 def test_signed_rows_and_work_provenance(tmp_path):
     from nasolve.topostitch_helix import support
     cell=gemmi.UnitCell(32,38,41,90,90,90)
