@@ -17,6 +17,10 @@ repository history.
 
 ### Paired backbone motion
 
+- Keep whole-cell views available for more low-resolution maps. When
+  the standard display exceeds one million nodes, try wider steps up
+  to 2 Å within the same budget. Local probes and saved values are unchanged.
+
 - Add a whole-model density view above the local phosphate panel in
   AutoRefine and Refine Doctor helix reports. Dim atoms, fade distant
   contours and vary map and crystal-image radii independently in 0.2×

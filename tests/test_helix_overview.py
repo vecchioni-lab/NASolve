@@ -70,6 +70,37 @@ def test_large_display_budget_keeps_the_normal_local_review(tmp_path, monkeypatc
     assert len(json.loads((out / 'helix.json').read_text())['contours']['patches']) == 6
 
 
+def test_large_coarse_cell_retains_periodic_overview_within_budget(tmp_path):
+    from nasolve.helix_overview import overview
+
+    _, pdb, _ = example(tmp_path)
+    st = gemmi.read_structure(str(pdb))
+    st.spacegroup_hm = 'C 1 2 1'
+    st.cell = gemmi.UnitCell(200, 160, 110, 90, 118, 90)
+    grid = gemmi.FloatGrid(24, 20, 16)
+    grid.set_unit_cell(st.cell)
+    grid.array[:] = np.sin(np.arange(grid.nu)[:, None, None] * (2 * np.pi / grid.nu))
+    rows = [{'xyz': [6., 0., 0.]}]
+
+    def scene(second_limit):
+        columns = [{'resolution_high_A': res} for res in (12., second_limit)]
+        return overview(st, st[0], [grid, grid], columns, rows)
+
+    coarse = scene(11.)
+    assert coarse is not None
+    assert np.prod(coarse['dims']) <= 1_000_000
+    assert 1.45 < max(np.linalg.norm(coarse['basis'], axis=1)) <= 1.60 + 1.e-9
+    assert len(coarse['operations']) == 4
+    nodes = np.array([[2, 3, 5], [109, 86, 48], [0, 9, 1]])
+    values = np.frombuffer(base64.b64decode(coarse['maps'][0]), dtype='<i2')
+    decoded = values.reshape(coarse['dims'])[tuple(nodes.T)] * coarse['quantum']
+    wrapped = nodes + coarse['dims']
+    xyz = coarse['origin'] + wrapped @ np.array(coarse['basis'])
+    reference = grid.interpolate_position_array(xyz, order=3)
+    np.testing.assert_allclose(decoded, reference, atol=coarse['quantum'] * .501)
+    assert scene(5.) is None
+
+
 def test_periodic_map_decodes_in_the_same_cartesian_frame(tmp_path):
     from nasolve.refinement_paired_motion import _read_maps, scan
 

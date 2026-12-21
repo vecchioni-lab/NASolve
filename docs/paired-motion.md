@@ -71,8 +71,12 @@ control changes the probes. Main and difference levels, opacity and atom
 brightness follow both panels. The local fade remains independent.
 
 The overview periodically samples both normalized maps in their actual
-unit cell. Each axis uses steps no larger than 1.45 Å or half the finer
-map's resolution, whichever is smaller. It linearly interpolates contour
+unit cell. The first choice uses steps no larger than 1.45 Å or half the
+finer map's resolution, whichever is smaller. When this would exceed one
+million nodes, the overview tries 1.6, 1.8 and 2.0 Å in order. Each wider
+step must retain at least four samples per resolution element of the finer
+map. The image list shows the actual spacing. The local view and phosphate
+measurements still use the original maps. The viewer interpolates contour
 crossings on the three grid axes. A separate 1.25 Å Cartesian grid of
 distances to model atoms controls shading. The HTML embeds these display
 arrays. The JSON and TSV measurements keep their original precision.

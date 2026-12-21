@@ -9,8 +9,9 @@ The one-body +TNCS diagnostic is advisory. Inspect the repeated inventory
 and crystal contacts before considering a separate matched control.
 
 **B06 · [Paired motion](paired-motion.md).** AutoRefine and Refine Doctor
-share whole-model and local map views with 0.2× radius steps. Refine Doctor
-also offers a separate P1 work-only comparison. One private
+share whole-model and local map views with 0.2× radius steps. Wider
+display sampling keeps some large low-resolution cells within the same
+budget. Refine Doctor also offers a separate P1 work-only comparison. One private
 three-arm replay recovered the ends. Further bending reopened a contact
 in both the control and the moved model. Keep the screen advisory until
 independent controls establish specificity. No automatic adoption.

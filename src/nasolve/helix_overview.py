@@ -60,13 +60,21 @@ def overview(structure, model, grids, columns, rows):
     axes = np.array(cell.orth.mat).T
     unit = min(cell.parameters[:3])
     resolution = min(c["resolution_high_A"] for c in columns)
-    # Sample a full periodic cell once. Do not downsample past the Nyquist limit.
-    dims = np.maximum(4, np.ceil(np.linalg.norm(axes, axis=1) / min(1.45, resolution / 2)))
-    volume = math.prod(dims)
+    # Prefer the original sampling. A coarser display must still have at
+    # least four samples per resolution element of the finer map.
+    lengths = np.linalg.norm(axes, axis=1)
+    for pitch in (min(1.45, resolution / 2), 1.6, 1.8, 2.0):
+        if pitch > 1.45 and pitch > resolution / 4:
+            return None
+        dims = np.maximum(4, np.ceil(lengths / pitch))
+        if 0 < math.prod(dims) <= 1_000_000:
+            break
+    else:
+        return None
     reciprocal = np.linalg.norm(np.array(cell.frac.mat), axis=1)
     # Max lattice candidates about any position, including non-orthogonal cells.
     candidates = math.prod(2 * np.ceil(2 * unit * reciprocal) + 1)
-    if (not 0 < volume <= 1_000_000 or candidates > 800
+    if (candidates > 800
             or candidates * len(rows) * len(ops) > 5_000_000
             or cell.volume < unit**3 / 3):
         return None
