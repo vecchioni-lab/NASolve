@@ -72,9 +72,21 @@ for rank in ((1,) if single else (1, 2)):
     pdb = Path(f"PHASER.{rank}.pdb")
     mtz = pdb.with_suffix(".mtz")
     pose = f"body_001 EULER {45 * rank:.2f} 0.00 0.00 FRAC {tx:.3f} 0.000 0.000"
+    if mode.startswith("single-repeat") and mode != "single-repeat-unmarked":
+        score += " +TNCS"
     pdb.write_text(f"REMARK  {score}\\nREMARK ENSEMBLE {pose}\\n"
                    "CRYST1   30.000   31.000   32.000  90.00  90.00  90.00 P 1           1\\n"
                    +base.read_text())
+    if mode.startswith("single-repeat"):
+        second = pose.replace("0.333", "0.633")
+        text = pdb.read_text().replace("CRYST1", "REMARK ENSEMBLE "+second+"\\nCRYST1")
+        atom = next(line for line in text.splitlines() if line.startswith("ATOM"))
+        extra = atom[:21]+"B"+atom[22:30]+"  10.000"+atom[38:]
+        if mode == "single-repeat-wrong":
+            extra = extra.replace("C1'", "C2'")
+        if mode != "single-repeat-partial":
+            text = text.replace("END\\n", extra+"\\nEND\\n")
+        pdb.write_text(text)
     if mode in ("rigid", "wrapped", "handoff", "rigid-triangle"):
         import math
         z = math.radians(45 * rank)
@@ -127,6 +139,8 @@ for rank in ((1,) if single else (1, 2)):
     if mode == "swapped" and rank == 1:
         pose = pose.replace("45.00", "90.00")
     print("   SOLU 6DIM ENSE "+pose+" BFAC 0")
+    if mode.startswith("single-repeat"):
+        print("   SOLU 6DIM ENSE "+second+" BFAC 0")
     print()
 if mode in cap_cases:
     if mode != "cap-unannounced":
@@ -151,6 +165,25 @@ print("EXIT STATUS: SUCCESS")
     import os
     monkeypatch.setattr(phenix_runtime, "discover_phenix", lambda *args, **kwargs: SimpleNamespace(
         version="2.2.1-test", environment=dict(os.environ), executables={"phenix.phaser":script}))
+
+
+@pytest.mark.parametrize("mode", ["single-repeat", "single-repeat-unmarked", "single-repeat-wrong",
+                                  "single-repeat-partial"])
+def test_translational_ncs_warning_needs_complete_recorded_copies(tmp_path, monkeypatch, capsys, mode):
+    from nasolve.pre_mr_placements import read_result
+
+    packet = prepared(tmp_path)
+    install_test_launcher(tmp_path, monkeypatch, mode)
+    capsys.readouterr()
+    for action, args, status in (("run", [], 3), ("verify", ["--run", "1"], 0)):
+        assert main(["premr", action, str(packet), *args]) == status
+        text = capsys.readouterr().out
+        assert ("2 transforms and 2 complete heavy-atom inventories" in text) == (mode == "single-repeat")
+        assert ("tncs.use = False" in text) == (mode == "single-repeat")
+        assert "nasolve premr pose " not in text
+        result = read_result(packet, 1)
+        assert result["status"] == "OUTPUT_REVIEW"
+        assert result["selected_rank"] is None
 
 
 def test_retention_is_part_of_the_verified_parameters(tmp_path):

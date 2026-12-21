@@ -8,6 +8,13 @@ repository history.
 
 ## [Unreleased]
 
+### PreMR copy checks
+
+- Explain a repeated one-body Phaser result on run and verification when
+  the PDB records +TNCS, matching transforms and repeated complete chain
+  inventories. Keep the original review status and suggest a separate
+  control if the crystal contents support one copy.
+
 ### Paired backbone motion
 
 - Add a whole-model density view above the local phosphate panel in

@@ -4,6 +4,10 @@ Updated **21 December 2026**. The [audited roadmap](topostitch-roadmap.md)
 is the decision queue. Linden coordinates the Willow/Pine work. Rowan
 checks the native receiver and Hazel checks written chemistry independently.
 
+**[PreMR copy check](pre-mr-models.md#when-phaser-writes-extra-copies).**
+The one-body +TNCS diagnostic is advisory. Inspect the repeated inventory
+and crystal contacts before considering a separate matched control.
+
 **B06 · [Paired motion](paired-motion.md).** AutoRefine and Refine Doctor
 share whole-model and local map views with 0.2× radius steps. Refine Doctor
 also offers a separate P1 work-only comparison. One private
