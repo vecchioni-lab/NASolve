@@ -8,6 +8,28 @@ repository history.
 
 ## [Unreleased]
 
+### From placement to refinement
+
+- Add `nasolve solve 899 --through fit` for the calibrated G1 register,
+  `--auto` for up to three independently ranked registers and `--check`
+  to verify a saved directory. The original drawing and amplitudes are
+  sufficient. New `nasolve.899-training/1` and `nasolve.training-geometry/1`
+  receipts keep trial models separate from the ordinary run registry.
+  See [899 training](docs/899-training.md) and
+  [the attachment and phosphate checks](docs/training-geometry.md).
+- Add `nasolve refine status` and `nasolve refine continue` as short forms
+  of checkpoint listing and single-round AutoRefine. Keep explicit paths,
+  bookmarks and safeguards. `nasolve sticky end check` inspects one
+  specified edge. `nasolve sticky end force` reports a proposal from saved
+  end evidence without moving any atoms.
+- Respect a global `--phenix-root` before `premr run` and
+  `premr whole --regularize`. A path after the action still takes precedence.
+- Use indexed Cartesian plane reads on the verified Phenix 2.2.1-6174
+  binary pair for direct calculations. The native log names the reader.
+  Other installations retain normal iteration. Set
+  `NASOLVE_PLANE_READS=original` for a direct comparison. Archived workers
+  retain their original code and native settings.
+
 ### Junction paths
 
 - Add `--step-axis` to `premr trace --topology explore` to move one

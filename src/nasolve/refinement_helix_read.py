@@ -56,6 +56,11 @@ def metrics(g, x, names, covalent):
 def _restraints(text, g, labels):
     internal = {frozenset((a,b)) for t in g["tracks"]
                 for a,b in list(zip(t["left"],t["right"]))[t["tips"]:]}
+    return _printed_planes(text, internal, g["stacks"], labels)
+
+
+def _printed_planes(text, internal, stacks, labels):
+    """Verify explicit interior sites against the native geometry, independent of hand."""
     angles = []
     def visit(atoms, images, origin, values):
         require(not any(images), "Unexpected symmetry angle.")
@@ -75,7 +80,7 @@ def _restraints(text, g, labels):
                 require(len(points)==1 and None not in points, "Unidentified plane atom or site.")
                 sites.extend(points)
             planes.append(frozenset(sites))
-    require(Counter(planes)==Counter([*internal,*map(frozenset,g["stacks"])]),
+    require(Counter(planes)==Counter([*internal,*map(frozenset,stacks)]),
             "Final pair or stacking planes changed.")
     return dict(angle_counts=counts,angles_over_four_widths=angles,verified_parallelity=len(planes))
 

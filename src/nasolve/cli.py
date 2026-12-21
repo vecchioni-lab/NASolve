@@ -69,6 +69,8 @@ def build_parser() -> argparse.ArgumentParser:
     subparsers = parser.add_subparsers(dest="command", required=True)
     from .pre_mr import add_pre_mr_parser
     add_pre_mr_parser(subparsers)
+    from .training_session import add_parser as add_training_parser
+    add_training_parser(subparsers)
     guide = subparsers.add_parser("guide", help="find a task, checked command example or offline guide")
     guide.add_argument("words", nargs="*", help="search examples by task, command or file")
     guide.add_argument("--route", help="task name from nasolve guide, e.g. repeat or bonds")
@@ -643,6 +645,8 @@ def build_parser() -> argparse.ArgumentParser:
                            "on the fixed child map, without launching Coot (requires --checkpoint and --site)")
     show.add_argument("--site", action="extend", nargs="+", metavar="CHAIN:NUMBER",
                       help="sites in the written asymmetric unit for --density-html, e.g. A:12 B:4")
+    from .bench_commands import add_commands
+    add_commands(subparsers, autorefine, checkpoint_list)
     return parser
 
 
@@ -3109,6 +3113,17 @@ def _cif_doctor(args: argparse.Namespace) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    if args.command == "refine":
+        if args.refine_action == "status":
+            args.checkpoint_action = "list"
+            return _checkpoints(args)
+        return _autorefine(args)
+    if args.command == "sticky":
+        from .bench_commands import sticky_end
+        return sticky_end(args)
+    if args.command == "solve":
+        from .training_session import command
+        return command(args)
     if args.command == "guide":
         from .command_guide import command
         return command(args)

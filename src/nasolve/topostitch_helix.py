@@ -174,7 +174,7 @@ def measured(path, cell):
     return mtz
 
 
-def _check_printed_factors(f, amplitudes, observed, combined, phase, scale):
+def _check_printed_factors(f, amplitudes, observed, combined, phase, scale, *, k1=1.):
     """Check a terminal writer against the rounding envelope of its complex MTZ fields."""
     positive = ('K_ISOTROPIC', 'K_ANISOTROPIC')
     waves = ('FCALC', 'FMASK', 'FMODEL')
@@ -199,8 +199,8 @@ def _check_printed_factors(f, amplitudes, observed, combined, phase, scale):
     d_scale = product(f(k),f(l),half(k),half(l))
     d_mask = product(f('FMASK'),f('K_MASK'),polar('FMASK'),half('K_MASK'))
     d_wave = polar('FCALC') + d_mask
-    bound = product(combined,f(k)*f(l),d_wave,d_scale) + polar('FMODEL')
-    computed = combined * (f(k)*f(l))
+    bound = k1 * product(combined,f(k)*f(l),d_wave,d_scale) + polar('FMODEL')
+    computed = combined * (f(k)*f(l)) * k1
     delta = abs(computed-amplitudes*np.exp(1j*np.deg2rad(phase)))
     total = observed.sum() * scale
     discrepancy = abs(abs(computed)-amplitudes)
@@ -216,7 +216,12 @@ def _check_printed_factors(f, amplitudes, observed, combined, phase, scale):
 
 def support(work, factors, maps, cell, *, release_audit=None):
     """Cross-match signed work indices and values before using any calculated term."""
-    m = measured(work, cell)
+    return _aligned_work(measured(work, cell), measured(factors, cell), measured(maps, cell),
+                         release_audit=release_audit)
+
+
+def _aligned_work(m, z, t, *, release_audit=None, native_k1=None):
+    """Reconcile observed and scaled arrays after each caller has checked its own crystal frame."""
     require(m.column_labels()==['H','K','L','F','SIGF'] and [c.type for c in m.columns][-2:]==['F','Q']
             and 60<=len(m.array)<=20000 and np.isfinite(m.array).all() and (m.array[:,3:] > 0).all(),
             "Provide only measured, positive, explicitly separated F,SIGF work data (60–20000 rows).")
@@ -230,11 +235,9 @@ def support(work, factors, maps, cell, *, release_audit=None):
         require(len(signed)==len(idx)==len(h) and set(idx)==set(map(tuple,h)),
                 f"{key} signed work set changed.")
         return np.array([idx[tuple(r)] for r in h])
-    z = measured(factors,cell)
     ix = ordered(z,'FOBS')
     require(len(z.array)==len(ix) and np.all(_column(z,'R_FREE_FLAGS')==0),
             "Require work-only native factors with no test observations.")
-    t = measured(maps,cell)
     require(not any("free" in c.label.lower() or "flag" in c.label.lower() for c in t.columns),
             "Do not submit an ordinary flagged refinement as a work-only motion packet.")
     j = ordered(t,'F-obs')
@@ -255,7 +258,16 @@ def support(work, factors, maps, cell, *, release_audit=None):
     mult = f('K_ISOTROPIC')*f('K_ANISOTROPIC')/scale
     require(np.isfinite(model).all() and np.isfinite(mult).all() and (mult>0).all(),
             "Native amplitude replay failed.")
-    if not np.allclose(mult*abs(model),f('FMODEL')/scale,atol=2.e-5,rtol=2.e-5):
+    if native_k1 is not None:
+        # Phenix exports f_model_scaled_with_k1 but the two individual K
+        # arrays do not include this last scalar. Only a terminal read may
+        # consume the explicitly recorded value, never a starting force.
+        require(release_audit is not None and np.isfinite(native_k1) and native_k1 > 0,
+                "Invalid recorded model scale.")
+        mult *= native_k1
+        release_audit.update(_check_printed_factors(
+            f, _column(t,'F-model')[j], fo, model, _column(t,'PHIF-model')[j], scale, k1=native_k1))
+    elif not np.allclose(mult*abs(model),f('FMODEL')/scale,atol=2.e-5,rtol=2.e-5):
         # Never use a rounding exception to supply a starting force or a guide.
         require(release_audit is not None, "Native amplitude replay failed.")
         release_audit.update(_check_printed_factors(
