@@ -4,7 +4,7 @@
   "updated": "2026-12-21",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
-  "audited_code_commit": "3781d6dd2c59f81a44f3d6b26f35016137d1db07",
+  "audited_code_commit": "82cbd6d83c1fae7f09bbb44d91d3f8caf4f3b686",
   "runtime_authority": false,
   "finish_lines": {
     "explicit_stitch": "One explicitly chosen canonical connection can be placed, locally qualified, compared against a matched refinement control and inspected as an immutable unselected child (S01, S03-S07). Final altered-arm end-to-end demonstration: pass the frozen geotest panel (B09), including X11_18 in P4_3 and X11_22, after the general geometry/refinement gates.",
@@ -270,9 +270,9 @@
       "last_audit": {
         "date": "2026-12-21",
         "human_update": 613,
-        "code_commit": "3781d6dd2c59f81a44f3d6b26f35016137d1db07",
+        "code_commit": "82cbd6d83c1fae7f09bbb44d91d3f8caf4f3b686",
         "reviewer": "Rowan and Linden",
-        "scope": "Checked unwrapped operators, polarities, shift directions, actual rail breaks, tied alternatives and refusal of partial inputs. No change to selection or construction."
+        "scope": "Rowan and Linden checked operators, polarities, shifts, breaks and refusal of partial inputs. Rowan checked every expanded view and the full step lengths on two 899 ranks. No change to selection or construction."
       }
     },
     {
@@ -21271,9 +21271,9 @@
       "kind": "Installed trace inspection and cold replay",
       "date": "2026-12-21",
       "human_update": 613,
-      "code_commit": "3781d6dd2c59f81a44f3d6b26f35016137d1db07",
+      "code_commit": "82cbd6d83c1fae7f09bbb44d91d3f8caf4f3b686",
       "reference": "docs/duplex-register.md#does-the-path-close",
-      "result": "The 899 traces gave 52 direct returns on 9N and 55 direct plus 45 screw paths on 8N. Both 8N leaders used a 24.80 Å axial gap. A separate ±1 view measures the six crossings and the other 113 intended steps. Both original closed reports reproduced byte for byte. The new outputs verified after relocation and refused changed inputs.",
+      "result": "The 899 traces gave 52 direct returns on 9N and 55 direct plus 45 screw paths on 8N. Both 8N leaders used a 24.80 Å axial gap. A separate ±1 view measures the six crossings and the other 113 intended steps. Both original closed reports reproduced byte for byte. The expanded reader verified all 456 views after relocation and refused changed inputs. On 8N three screw paths put the longest gap at the proposed opening, leaving a required 15.05 Å step within this search window.",
       "limitation": "Complete jointly placed ranks only. Geometry with one nearest axial continuation cannot infer independent copy count, validate a nick, resolve polar origins, establish physical closure or justify release to refinement."
     }
   },
@@ -25390,7 +25390,7 @@
         "number": 613,
         "title": "Distinguish exact returns from paths through further crystal copies on a complete duplex rank",
         "state": "RECORDED",
-        "code_commit": "3781d6dd2c59f81a44f3d6b26f35016137d1db07"
+        "code_commit": "82cbd6d83c1fae7f09bbb44d91d3f8caf4f3b686"
       }
     ]
   },

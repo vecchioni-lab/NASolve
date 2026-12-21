@@ -39,14 +39,15 @@ workflow still needs a checked repair and refinement.
 **W613 · [Inspect the return image](duplex-register.md#does-the-path-close).**
 On a complete three-duplex rank, `premr trace --topology explore`
 carries both directions at each junction and preserves cell translations.
-A short crossing can hide a long step along a guide. Verify the other
-steps and the centre opening before considering repair. The default
-closed trace is unchanged. Treat separate placements as possible
-alternatives until a common origin and independent occupancy are established.
-Next compare return classes with equal repair budgets and keep an open option.
-Rowan’s local `3781d6dd` passed 493 affected tests, the smoke and workflow
-profiles (2,633 tests and 47 subtests) and installed replay after moving both
-899 examples. See `branch-artifacts/cedar/2026-12-21-propagation-001/README.md`.
+A short crossing can hide a long step elsewhere. Add `--all-paths`
+for up to 256 assignments. Check the longest of 119 steps and the opening.
+The default closed trace is unchanged. Treat separate placements as
+possible alternatives until a common origin and independent occupancy
+are established. Next compare return classes with equal repair budgets
+and keep an open option. Rowan’s local `82cbd6d8` passed 496 affected
+tests and the smoke and workflow profiles (2,633 tests and 47 subtests).
+Both installed 899 reports replayed after relocation, with 456 detailed
+views checked. See `branch-artifacts/cedar/2026-12-21-propagation-001/README.md`.
 
 **W611–612 · Local comparison.** [Limit correlations by reach](duplex-register.md#limit-diffraction-calculations)
 or compare repair budgets on a complete saved trace. The coverage order
