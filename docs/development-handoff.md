@@ -4,6 +4,12 @@ Updated **21 December 2026**. The [audited roadmap](topostitch-roadmap.md)
 is the decision queue. Linden coordinates the Willow/Pine work. Rowan
 checks the native receiver and Hazel checks written chemistry independently.
 
+**B06 · [Paired motion](paired-motion.md).** Refine Doctor now inspects
+both rails and offers a separate P1 work-only comparison. One private
+three-arm replay recovered the ends. Further bending reopened a contact
+in both the control and the moved model. Keep the screen advisory until
+independent controls establish specificity. No automatic adoption.
+
 **First open experiment · [899-9N](campaign-model-roadmap.md#automatic-mr-recovery-across-a-campaign).**
 Keep this first until a repeatable automatic run reaches a checked solve.
 [`premr trace`](duplex-register.md) constructs seven resequenced strands

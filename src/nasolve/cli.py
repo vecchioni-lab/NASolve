@@ -278,6 +278,8 @@ def build_parser() -> argparse.ArgumentParser:
         help="fit all declared image phosphates from junctions.json, the run's premr-placement.json or a Pine "
              "preview.json. Requires --from and --native-receipt for that exact checkpoint")
     _phosphate_topology_arguments(autorefine)
+    autorefine.add_argument("--helix-check", type=Path, metavar="NEW_FOLDER",
+        help="also plot signed backbone residuals on the written checkpoint (inspection only)")
     autorefine.add_argument("--prepared-backbone-source", type=Path, metavar="RUN",
         help="fit a reviewed Coot/ReadySet candidate with the original Free-R flags. With --from postmr in the same run, use its recorded Coot construction. For an imported candidate give --registration-checkpoint")
     autorefine.add_argument(
@@ -300,6 +302,14 @@ def build_parser() -> argparse.ArgumentParser:
         "--from", dest="from_checkpoint",
         help="checkpoint ID or bookmark to diagnose (default: current)",
     )
+    doctor.add_argument("--helix-check", type=Path, metavar="NEW_FOLDER",
+                        help="plot signed backbone residuals for this refinement without changing it")
+    doctor.add_argument("--helix-files", type=Path, nargs=2, metavar=("MODEL", "MAP_FILE"),
+                        help="inspect a model and unfilled Phenix MTZ, or matching deposited model and reflection CIFs (inspection only)")
+    doctor.add_argument("--helix-work", type=Path, nargs=2, metavar=("F_SIGF", "F_MODEL"),
+                        help="verify a separated P1 working set and write an unsigned trial plan with --helix-check")
+    doctor.add_argument("--try-helix", type=Path, metavar="PLAN",
+                        help="also run a separate matched, work-only paired-motion comparison")
     doctor.add_argument(
         "--regularize-junctions", type=Path, metavar="NEW_FOLDER",
         help="compare two five-cycle fits of all inherited crystal links from --from ID, without selection. "
@@ -1389,6 +1399,9 @@ def _autorefine(args: argparse.Namespace) -> int:
             raise AutoRefineError(str(exc)) from exc
         config = load_config()
         run = _workspace_run(args.run, config)
+        if args.helix_check and (args.helix_check.resolve().exists()
+                                or args.helix_check.resolve().is_relative_to(run.resolve())):
+            raise AutoRefineError("Choose a new helix review directory outside the run.")
         phenix = discover_phenix(config, explicit=args.phenix_root)
         if args.phenix_root is None:
             remember_phenix(config, phenix)
@@ -1542,6 +1555,17 @@ def _autorefine(args: argparse.Namespace) -> int:
             "--checkpoint", result.checkpoint_id,
         ]))
     if result.exit_code == 0:
+        if args.helix_check:
+            from .refinement_paired_motion import review
+            try:
+                check = review(result.run_directory, result.checkpoint_id, None, args.helix_check)
+            except (ImportError, OSError, ValueError, RuntimeError) as exc:
+                print(f"Refinement completed. Helix inspection unavailable: {exc}", file=sys.stderr)
+                print("Retry just the inspection with " + shlex.join([
+                    "nasolve", "refine-doctor", str(result.run_directory), "--from", result.checkpoint_id,
+                    "--helix-check", str(args.helix_check)]), file=sys.stderr)
+                return 2
+            print(f"Helix inspection: {len(check['windows'])} stretches · {args.helix_check/'index.html'}")
         try:
             run_report = json.loads((run / "report.json").read_text(encoding="utf-8"))
             backbone_policy = requested_backbone_policy(run_report)
@@ -1565,6 +1589,32 @@ def _autorefine(args: argparse.Namespace) -> int:
 
 def _refine_doctor(args: argparse.Namespace) -> int:
     try:
+        if any((args.helix_check, args.helix_files, args.try_helix, args.helix_work)):
+            from .refinement_paired_motion import review
+            if args.helix_work and args.try_helix:
+                raise RefineDoctorError("Prepare the plan and run the comparison in separate steps.")
+            if not args.helix_check or args.regularize_junctions or args.checked_plane_forces or (
+                    args.max_trials is not None or args.cycles is not None):
+                raise RefineDoctorError("Use --helix-check NEW_FOLDER separately from other trials.")
+            if args.helix_files and (args.run or args.from_checkpoint is not None):
+                raise RefineDoctorError("Use RUN [--from ID] or --helix-files MODEL MAP_FILE.")
+            try:
+                run = None if args.helix_files else _workspace_run(args.run, load_config())
+                result = review(run, args.from_checkpoint, args.helix_files, args.helix_check,
+                                args.try_helix, args.phenix_root, args.helix_work)
+            except (ImportError, OSError, ValueError, RuntimeError) as exc:
+                raise RefineDoctorError(str(exc)) from exc
+            print(f"{result['red']} negative P sites, {len(result['windows'])} stretches to inspect.")
+            print(f"{args.helix_check / 'index.html'}  •  selection unchanged")
+            if args.helix_work:
+                print(f"Add complete paired tracks to {args.helix_check / 'try.json'}. "
+                      "Save beside the two working files after confirming work-only provenance.")
+            if args.try_helix:
+                for role in result["motion"]["roles"]:
+                    print(f"{role['role']}  working R {role['R']:.4f}  "
+                          f"{role['red']} red P  {role['blue']} blue P  "
+                          f"{'check geometry' if role['flag'] else 'inspect'}")
+            return 0
         config = load_config()
         run = _workspace_run(args.run, config)
         phenix = discover_phenix(config, explicit=args.phenix_root)

@@ -1,0 +1,146 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helix check · NASolve</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:24px 4%;max-width:1260px;color:#132d41;background:#f2f6f6;font:15px/1.45 system-ui}
+nav,header,.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}nav{font-weight:700}nav span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#467083}nav a:first-of-type{margin-left:auto}
+h1{font-size:clamp(29px,5vw,48px);letter-spacing:-.06em;margin:20px 0 0}em,a{color:#087366}em{font:italic 1.1em Georgia}p{margin:7px 0 16px}a{font-weight:600}section{background:white;border:1px solid #d0e0e1;padding:16px;border-radius:12px;margin:14px 0}
+button,select{background:white;border:1px solid #aecaca;border-radius:8px;padding:8px;color:#125d58;font:600 14px system-ui;max-width:100%;cursor:pointer}button:hover,select:hover{background:#def4ec}
+#read{font-size:16px;margin:12px 0;font-variant-numeric:tabular-nums}small{color:#476071}#profiles{max-height:380px;overflow:auto}.band{display:flex;margin:5px 0;align-items:center;gap:6px}.band strong{width:58px;flex-shrink:0}.band button{padding:0;min-width:17px;border:none;height:35px;font-size:11px;color:#235267;position:relative}.band button.sel{outline:3px solid #f3b642;outline-offset:1px}.band button b{height:6px;display:block;border-radius:2px}.band button span{display:block;min-width:19px}
+canvas{width:100%;background:#10273a;border-radius:10px;display:block;touch-action:none;cursor:grab}#trace{height:290px}#profile{height:175px;background:white}
+#cues{font-size:14px;color:#3f5968}details{padding:10px 0}summary{font-weight:600;cursor:pointer}.red{color:#ba294f}.blue{color:#2860ad}code{overflow-wrap:anywhere}#trial{background:#fff7df}
+.check{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:#10273a;padding:4px 14px 12px;color:white;border-radius:0 0 10px 10px}
+.check label{cursor:pointer;display:flex;gap:5px;align-items:center}#trace{height:clamp(325px,43vh,530px);border-radius:10px 10px 0 0}
+#trial a{padding-right:10px}.check small{color:#d3e1ea}input{accent-color:#008775}
+</style>
+<nav>__NASOLVE_MARK__ NASolve <span>Refine Doctor / inspection</span><a href="sites.tsv">Sites ↗</a><a href="helix.json">Record ↗</a></nav>
+<h1>Follow the <em>backbone</em></h1><p id="top"></p>
+<section id="trial" hidden></section>
+<div class="controls"><strong>Inspect</strong><select id="site" aria-label="Phosphate"></select><button id="next">Next red →</button><select id="region" aria-label="Suspicious stretches"></select><button id="reset">Reset view</button></div>
+<section>
+<div id="read"></div>
+<canvas id="trace" aria-label="Rotatable local phosphate trace with nearby positive samples"></canvas>
+<div class="check"><label style="color:#96c6ff"><input id="main" type="checkbox" checked>Main +1σ</label><label style="color:#ff8da0"><input id="loss" type="checkbox" checked>−3σ</label><label style="color:#7ee5af"><input id="gain" type="checkbox" checked>+3σ</label><button id="zoom">Local view</button><small id="cube"></small></div>
+<p id="cues">Drag to turn · scroll to zoom · pick a site. Gold selects P, pale lines follow the sugar–phosphate atoms. Green rings mark sampled residuals with main-map support. Dashed lines show offsets. Violet rings mark other strands and crystal copies.</p>
+<details><summary>Nearby phosphates and crystal images</summary><div id="neighbours"></div></details>
+<canvas id="profile" aria-label="Whole-cell sigma at sites in the current stretch"></canvas>
+<small><b class="blue">Blue</b> main density at P · <b class="red">red or green</b> signed difference at P · grey diamonds show C4′ difference. Horizontal guides at +1 main and ±3 difference.</small>
+</section>
+<section><header><strong>Strand overview</strong><small>Pick a number. Upper strip shows main ≥1σ, lower strip shows residuals at ±3σ.</small></header><div id="profiles"></div></section>
+<details open><summary>What counts as a warning?</summary><p>Two or more negative P samples at or below −3σ within five connected sites prompt inspection. An isolated negative is still shown. A red P can also have strong main density. Check B, occupancy, neighbouring sugar, partner and crystal packing before proposing a move.</p>
+<p>Same-chain O3′–P distances of 1.25–2.10 Å connect adjacent listed sites for display only. Gaps, missing P and chain boundaries split the trace. No symmetry links or terminal chemistry are inferred. Green circles mark the strongest sampled residual ≥3σ with main density ≥1σ at 2–6 Å from a red P on a 1 Å Cartesian grid. Sites may belong to neighbours. These are neither fitted atoms nor evidence of a distinct conformation.</p><p id="scope"></p></details>
+<script>
+'use strict';
+const doc=__HELIX__, rows=doc.sites, el=s=>document.getElementById(s);
+const sel=el('site'),reg=el('region'),trace=el('trace'),plot=el('profile'),fmt=n=>n==null?'—':n.toFixed(2);
+let i=Math.max(0,rows.findIndex(r=>r.red)),a=.45,b=-.28,zoom=1,drag=null,dots=[],bars=[];
+const pinned=rows.findIndex(r=>encodeURIComponent(r.site)===location.hash.slice(1)||r.site===location.hash.slice(1));
+if(pinned>=0)i=pinned;
+el('top').textContent=(doc.checkpoint||'Explicit files')+' · '+rows.length+' P sites · '+doc.red+' red · '+doc.blue+' supported by blue · '+doc.windows.length+' stretches to inspect';
+el('scope').textContent=doc.maps+'. '+doc.columns.map(c=>c.amplitude).join(' and ')+', whole-cell σ. '+doc.missing_P.length+' nucleotides without P. Selection unchanged.';
+if(doc.motion){el('trial').hidden=false;el('trial').textContent=doc.motion.message;const link=document.createElement('a'); link.href="motion.json";link.textContent=" Trial details ↗";el('trial').append(link)}
+for(const t of doc.motion?.roles||[]){
+ let line=document.createElement('p'),link=document.createElement('a');
+ link.href=t.role+'/index.html';link.textContent=t.role+' ↗';line.append(link);
+ line.append('working R '+t.R.toFixed(4)+' · '+t.red+' red · '+t.blue+' blue · '+(t.tips.length?
+ (t.tips.filter(d=>d>=2.4&&d<=3.5).length+'/'+t.tips.length+' end distances in range'):'no end terms')+(t.flag?' · check geometry':''));
+ el('trial').append(line)
+}
+let band,start=0;
+if(doc.published){el('trial').hidden=false;el('trial').textContent=doc.maps}
+if(doc.nearby===null)el('cues').textContent+=' Image context unavailable at this size.';
+rows.forEach((r,k)=>{
+ sel.add(new Option(r.site+' '+r.base,k));
+ if(!r.connected){band=document.createElement('div');band.className='band';let h=document.createElement('strong');h.textContent=r.site.split(':')[0];band.append(h);el('profiles').append(band)}
+ const p=document.createElement('button');p.title=r.site+' · '+fmt(r.diff)+'σ';p.id='p'+k;
+ for(const [tag,val,color] of [['b','',r.blue?'#4e91d5':'#e6eeee'],['span',r.site.split(':').pop(),'transparent'],['b','',r.red?'#d74360':r.diff>=3?'#19825a':'#e6eeee']]){
+ let t=document.createElement(tag);t.style.background=color;t.textContent=val;p.append(t)}
+ p.onclick=()=>jump(k);band.append(p);
+});
+reg.add(new Option('Stretches ('+doc.windows.length+')',''));doc.windows.forEach(w=>reg.add(new Option(w.start+' – '+w.end+' · '+w.red+' red',w.start)));
+function jump(k){if(k==null)return;i=k;location.hash=encodeURIComponent(rows[i].site);draw()}
+window.onhashchange=()=>{let n=rows.findIndex(r=>encodeURIComponent(r.site)===location.hash.slice(1)||r.site===location.hash.slice(1));if(n>=0){i=n;draw()}};
+reg.onchange=()=>{if(reg.value)jump(rows.findIndex(r=>r.site===reg.value))};
+sel.onchange=()=>jump(+sel.value);el('next').disabled=!doc.red;el('next').onclick=()=>{for(let j=1;j<=rows.length;j++){let k=(i+j)%rows.length;if(rows[k].red)return jump(k)}};
+el('reset').onclick=()=>{a=.45;b=-.28;zoom=1;draw()};
+el('zoom').onclick=()=>{zoom=zoom<1.5?2.35:1;draw()};
+for(const id of ['main','gain','loss'])el(id).onchange=draw;
+let mesh=null,meshSite=null;
+// Contour each orthogonal slice. Ambiguous saddles use the face centre.
+function sections(cube,site){
+ const raw=cube.patches[site];if(!raw)return [];
+ const bytes=Uint8Array.from(atob(raw),s=>s.charCodeAt(0)),data=new DataView(bytes.buffer),n=cube.edge;
+ return [['main',0,1,'#68a7ff80'],['loss',1,-3,'#ff526a'],['gain',1,3,'#52db99']].map(([id,map,level,color])=>{
+  let segs=[];
+  for(let fix=0;fix<3;fix++){
+   const index=(z,x,y)=>fix===0?[z,x,y]:fix===1?[x,z,y]:[x,y,z];
+   const value=p=>data.getInt16(2*(((map*n+p[0])*n+p[1])*n+p[2]),true)/100-level;
+   for(let z=0;z<n;z++)for(let x=0;x<n-1;x++)for(let y=0;y<n-1;y++){
+    let p=[index(z,x,y),index(z,x+1,y),index(z,x+1,y+1),index(z,x,y+1)],v=p.map(value),e=[];
+    for(let j=0;j<4;j++){
+     let k=(j+1)%4;if((v[j]>0)===(v[k]>0))continue;
+     let c=v[j]/(v[j]-v[k]);
+     e.push(p[j].map((w,m)=>(w+c*(p[k][m]-w)-(n-1)/2)*cube.spacing))
+    }
+    if(e.length===4&&((v[0]>0)!==(v.reduce((s,t)=>s+t,0)>0)))e.push(e.shift());
+    if(e.length)segs.push(...e);
+   }
+  }
+  return {id,color,segs}
+ })
+}
+function ctx(canvas){
+ let w=canvas.clientWidth,h=canvas.clientHeight,s=devicePixelRatio||1;canvas.width=w*s;canvas.height=h*s;
+ let c=canvas.getContext('2d');c.scale(s,s);c.font='12px system-ui';c.textAlign='center';return [c,w,h]}
+function line(c,p,q,color,w=1){c.strokeStyle=color;c.lineWidth=w;c.beginPath();c.moveTo(...p);c.lineTo(...q);c.stroke()}
+function point(c,p,color,z,solid=true){c.beginPath();c.arc(...p,z,0,2*Math.PI);c.fillStyle=c.strokeStyle=color;solid?c.fill():c.stroke()}
+function draw(){
+ let r=rows[i];sel.value=i;document.querySelector('.sel')?.classList.remove('sel');el('p'+i).classList.add('sel');
+ el('read').textContent=r.site+' '+r.base+'  ·  main '+fmt(r.main)+'σ  ·  difference '+fmt(r.diff)+'σ  ·  C4′ '+fmt(r.c4)+'σ  ·  Q '+fmt(r.occ)+'  ·  B '+fmt(r.B)+' Å²  ·  '+(r.mixed?'mixed support':r.red?'negative P':'inspect neighbours')+(r.green?'  ·  lobe '+fmt(r.green.diff)+'σ at '+fmt(Math.hypot(...r.green.shift))+' Å':'');
+ let lo=i,hi=i;while(lo>0&&rows[lo].connected&&i-lo<8)lo--;while(hi+1<rows.length&&rows[hi+1].connected&&hi-i<8)hi++;
+ let [c,w,h]=ctx(trace),[q,u,v]=ctx(plot),scale=Math.min(w/50,h/40)*zoom;
+ function project(xyz){let [x,y,z]=xyz.map((s,k)=>s-r.xyz[k]),X=x*Math.cos(a)-z*Math.sin(a),Z=x*Math.sin(a)+z*Math.cos(a);return [w/2+scale*X,h/2+scale*(y*Math.cos(b)-Z*Math.sin(b))]}
+ if(meshSite!==i){
+  mesh=sections(doc.contours,r.site);meshSite=i;
+  const around=doc.nearby?.[r.site];
+  el('neighbours').textContent=around==null?'Image context unavailable for this site.':
+  around.map(t=>t.site+' · '+t.op+' + ('+t.cell.join(', ')+') · '+fmt(Math.hypot(...t.shift))+' Å').join('  |  ')||'No other strand or crystal copy of P within 13 Å.';
+  el('cube').textContent=mesh.length?'Local map · '+fmt(doc.contours.spacing)+' Å samples':'Trace only · maps shown for up to 128 most negative sites'
+ }
+ el('zoom').textContent=zoom<1.5?'Local view':'Wider view';
+ for(const {id,color,segs} of mesh){
+  if(!el(id).checked)continue;
+  c.beginPath();c.lineWidth=id==='main'?1:1.45;c.strokeStyle=color;
+  segs.forEach((p,k)=>{const pt=project(p.map((x,j)=>x+r.xyz[j]));if(k%2)c.lineTo(...pt);else c.moveTo(...pt)});c.stroke();
+ }
+ let y=n=>v/2-Math.min(7,Math.max(n,-7))*(v-40)/14;
+ for(let n of [-3,0,1,3]){line(q,[24,y(n)],[u,y(n)],n===0?'#526572':'#dbe5eb');q.fillStyle='#526572';q.fillText(n,10,y(n)+4)}
+ for(const t of doc.nearby?.[r.site]||[]){
+  let p=project(t.shift.map((x,k)=>x+r.xyz[k]));point(c,p,'#d2adff',4,false);
+  if(zoom>1.45){c.fillStyle='#e6caff';c.fillText(t.site,p[0],p[1]+16)}
+ }
+ dots=[];bars=[];
+ for(let j=lo;j<=hi;j++){
+ let d=rows[j],p=project(d.xyz),x=24+(j-lo+.5)*(u-24)/(hi-lo+1);
+ const chain=j>lo?[rows[j-1].backbone.at(-1),...d.backbone]:d.backbone;
+ chain.forEach((z,k)=>{if(k&&z&&chain[k-1]&&Math.hypot(...z.map((v,l)=>v-chain[k-1][l]))<2.11)line(c,project(chain[k-1]),project(z),'#e5e9da',1.8)});
+ if(d.backbone[3])point(c,project(d.backbone[3]),'#ffd88f',2);
+ dots.push({p,j});bars.push({x,j});
+ if(d.green){let f=project(d.xyz.map((x,k)=>x+d.green.shift[k]));c.setLineDash([3,3]);line(c,p,f,'#89e3af');c.setLineDash([]);point(c,f,'#63efab',5,false)}
+ let color=d.diff<0?'#dc4264':'#139470';line(q,[x,y(0)],[x,y(d.diff)],color,Math.min(13,(u-25)/(hi-lo+1)*.44));
+ if(j>lo)line(q,[bars.at(-2).x,y(rows[j-1].main)],[x,y(d.main)],'#467cc7',2);
+ point(q,[x,y(d.main)],'#467cc7',3);if(d.c4!=null){q.fillStyle='#526572';q.fillText('◆',x,y(d.c4)+4)}
+ if(i===j)point(q,[x,y(d.main)],'#db910a',7,false);
+ if(u>560||j===i||Math.abs(j-i)%3===0){q.fillStyle='#314961';q.fillText(d.site,x,v-5)}
+ }
+ for(let {p,j} of dots){let d=rows[j];point(c,p,d.red?'#ff6885':d.blue?'#68adff':'#b8c6cd',j===i?7:4);
+ if(i===j)point(c,p,'#ffca58',10,false);
+ if(j===i||Math.abs(j-i)%2===0){c.fillStyle=j===i?'#ffce62':'white';c.fillText(d.site,p[0],p[1]-13)}}
+ const size=scale*10>w-68?5:10;c.fillStyle='#e3f3ff';line(c,[16,h-23],[16+scale*size,h-23],'white',2);c.fillText(size+' Å',34+scale*size,h-19)
+}
+trace.onpointerdown=e=>{trace.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,a,b]};
+trace.onpointermove=e=>{if(drag){a=drag[2]+(e.clientX-drag[0])*.012;b=drag[3]+(e.clientY-drag[1])*.012;draw()}};
+trace.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<4){let d=dots.findLast(t=>Math.hypot(e.offsetX-t.p[0],e.offsetY-t.p[1])<10);if(d)jump(d.j)}drag=null};
+trace.onpointercancel=()=>drag=null;trace.onwheel=e=>{e.preventDefault();zoom=Math.min(4,Math.max(.4,zoom*Math.exp(-e.deltaY*.001)));draw()};
+plot.onclick=e=>jump(bars.reduce((p,t)=>Math.abs(t.x-e.offsetX)<Math.abs(p.x-e.offsetX)?t:p).j);
+window.onresize=draw;draw()
+</script></html>

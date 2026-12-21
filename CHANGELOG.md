@@ -8,6 +8,16 @@ repository history.
 
 ## [Unreleased]
 
+### Paired backbone motion
+
+- Add `--helix-check` to AutoRefine and Refine Doctor for an offline
+  phosphate trace, local contours, strand plots and inspectable values.
+  Refine Doctor also accepts explicit files, reads matching deposited
+  coordinate and reflection CIFs for inspection, and can run a separate,
+  [work-only P1 comparison](docs/paired-motion.md) with unchanged,
+  zero-transfer and moved starts. This opt-in test leaves the checkpoint
+  registry, MR scores and automatic refinement choices unchanged.
+
 ### Birch teaching sources
 
 - Check phosphate placement inside the four oxygens on each directed

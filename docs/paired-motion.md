@@ -1,0 +1,167 @@
+# Inspect winding and bend in a refined backbone
+
+When negative difference density follows several phosphates, check the main
+map, the sugars and the opposite rail. A displaced double helix can give a
+coherent signal. Partial occupancy, local disorder, a scale or B error and
+model-biased phases can also leave residuals. The first question is whether
+the current path still has support.
+
+## Read a saved map
+
+Install the `topology` extra for viewing. Pick one route and a fresh folder
+outside the run.
+
+```sh
+nasolve refine-doctor RUN --from refine-001 --helix-check NEW_VIEW
+nasolve refine-doctor --helix-files model.cif maps.mtz --helix-check NEW_VIEW
+```
+
+The first route checks the saved registry, model, parent, map and native
+geometry record. Omit `--from` for current. The second accepts PDB or
+mmCIF and MTZ with the same cell and space group. For explicit files the
+operator must confirm the pairing of model and maps. Neither route starts
+Phenix, uses the ordinary ranking or changes the selected checkpoint.
+
+For an archive comparison you can also supply a deposited pair.
+
+```sh
+nasolve refine-doctor --helix-files 7U3Q.cif 7U3Q-sf.cif --helix-check NEW_VIEW
+```
+
+This inspection requires matching entry IDs and a single usable set of
+`pdbx_FWT/PHWT` and `pdbx_DELFWT/DELPHWT` terms. It preserves the deposited
+support of each map. Main coefficients may include extra terms. The output
+reports both counts. Neither the original filling policy nor a work-only
+subset can be inferred. This route cannot drive a trial.
+
+To add this check to a **new** ordinary round, request
+`nasolve autorefine RUN --helix-check NEW_VIEW`. Normal refinement and
+selection still apply. Inspection uses the exact returned checkpoint, even
+if unselected. If inspection fails after refinement, retry only the read
+command printed in the terminal.
+
+Open `NEW_VIEW/index.html` offline. Select a stretch, turn the view and
+toggle contours. The profile and strand strips are clickable. A site link
+ends in e.g. `#B:2`. Compare the incoming P and C4′. Check the displayed
+translation before assigning a green lobe to a strand. Violet points include
+P from other chains and translated copies within 13 Å. The image list gives
+the operator followed by an integer cell shift. It omits the same chain in
+the original ASU and is unavailable when the image enumeration exceeds its
+display budget. No pairing is inferred. Save the folder locally with its
+`sites.tsv` and `helix.json` (`nasolve.helix-check/1`). The report contains
+unpublished coordinates and local density.
+
+### Measurement
+
+For Phenix MTZs, Gemmi transforms the saved unfilled `2FOFCWT_no_fill/PH2FOFCWT_no_fill` and
+signed `FOFCWT/PHFOFCWT` coefficients on identical signed indices. Each grid
+uses whole-cell centring and RMS normalization. The nominal sampling rate
+is 12, falling back to 4 above 64 million grid points. Larger grids stop.
+Cubic probes use unrounded maps. Contours are sections through 21³ Cartesian
+samples around each of up to 128 lowest difference values at P, quantized to
+0.01σ with spacing at most 1 Å and at most one third of d_min. All site
+measurements stay in the table. A clipped mesh can end at a cube boundary.
+
+A stretch has at least two P values ≤−3σ within five consecutive listed
+nucleotides. Missing P, strand breaks or O3′–P outside 1.25–2.10 Å interrupt
+the trace. At a red P the strongest sampled difference ≥+3σ with main
+density ≥1σ on a 1 Å Cartesian grid 2–6 Å away is shown if present.
+Retain mixed sites (main ≥1σ on red P) and isolated warnings. This is a
+screening convention with no calibrated error rate. The map membership of
+ordinary inspections is unknown. Never choose a trial by a test statistic.
+
+## Compare three starts
+
+This experimental comparison needs `topology-fit`, NARestraints, Biopython
+and a compatible Phenix installation. Use a parent made using physically
+separated working reflections throughout. The operator must verify the
+original flags and upstream history. No code here converts a conventional
+mixed work/test run to an independent comparison.
+
+```sh
+nasolve refine-doctor --helix-files parent.pdb parent.mtz --helix-work data/work.mtz data/parent_f_model.mtz --helix-check NEW_VIEW
+```
+
+This also writes `NEW_VIEW/try.json` with the file digests. Save the
+completed plan as a new file beside both working MTZs. Keep the input
+digests unchanged. Set `work_only` to true only after confirming separation.
+Fill `tracks` with one object per paired axis. A finite duplex might use
+
+```json
+[{"axis":"A:1..24","return":["B:24..1"],"tips":0,"repeat":[0,0,0]}]
+```
+
+Use actual chain names and inclusive residue numbers. Specify each whole
+forward strand in written order and its antiparallel partners in order of
+pairing. The return may cross physical strand boundaries. Split ranges at
+each break. At a real opening in one strand, list the two ranges on either
+side and leave the open bond absent in the model. All nucleotides occur
+once. For a repeating track, `repeat` advances the axis by that integer
+cell vector. The partner of each of the first `tips` positions is brought
+back by **minus** that vector. Verify the physical mate from the drawing.
+No nearest-image search can supply this declaration.
+
+```sh
+nasolve refine-doctor --helix-files parent.pdb parent.mtz --helix-check NEW_TRIAL --try-helix data/try.json
+```
+
+This second command spends real CPU time. It accepts a single P1 heavy-atom
+DNA PDB with separate physical chains, complete standard residues, unit
+occupancy and one positive isotropic B. Each axis needs at least nine
+stations. Watson–Crick contacts must already be within 2.2–4.0 Å. Refusals
+include incomplete sites, anomalous spacing, open interfaces, wrong images,
+unsupported LINK records and stereochemical inversions. A registered parent
+must also have identical work observations and no inherited phases or
+restraints. No automatic recut, pairing search or forced end closure occurs.
+
+The working MTZ must contain only H,K,L,F,SIGF with 60–20,000 positive
+unique measured rows. The native F-model export must have all zero flags,
+the same signed indices, proportional observations and replayable scaled
+amplitudes. Measured values, uncertainties and unfilled coefficient support
+are checked against the parent map MTZ and again after release. Direct
+calculation is bounded to 10,000 atoms and 24 million atom–row products.
+
+### What moves
+
+TopoStitch unwraps the pair images and carries each pair rigidly. A cubic
+spline links translations and local rotations over roughly four stations
+per knot, with periodic continuation or stationary finite ends in the
+guide. The guide minimizes a smooth working amplitude residual with
+link-vector, length and displacement penalties. Direct IT92 changes are
+added to the parent's complex model with mask and scales fixed. Every
+fifth working row in resolution order is left out of the guide objective.
+That slice was exposed to the parent and contributes to the final cycles.
+It is a sensitivity check only. The guide uses no attractive force toward
+individual map maxima.
+
+1. Continue the unchanged parent.
+2. Apply the same geometry transfer with zero displacement.
+3. Transfer the calculated guide with the same geometry treatment.
+
+Arms 2 and 3 use three staged positional restraints with the native
+monomer and packing geometry, internal base distances and phosphate/sugar
+handedness barriers. The guide alone never becomes a checkpoint. Reopen
+the written starts and release all three with two equal XYZ cycles, 80
+iterations per cycle, unit fixed weights and no outlier rejection.
+Remove the positional restraints. Retain the declared internal pairing
+and stacking restraints. Apply no pairing force across the external tips.
+Finite endpoints can move during cleanup and release.
+
+### Decision
+
+Inspect `motion.json` (`nasolve.paired-comparison/1`) and the three linked
+views. Check actual signed work R from the exported scaled factors, both
+phosphate traces, joins, sugar and phosphate order, χ, ring-plane tilts,
+crystal contacts and the native GEO. Terminal and internal distances are
+screened at 2.4–3.5 Å. Distances alone do not establish hydrogen bonding.
+Read the iteration stops in `guide.json` and `stages.json`. A cap is not
+convergence. A stopped or partial comparison supplies no winner. Keep the
+original if reductions depend on forcing a tip, a different register, loss
+of main density, new packing conflicts or a small gain without corroboration.
+Ordinary MR, workspace selection and campaign policy remain unchanged.
+
+Evidence so far includes one private low-resolution P1 replay with a
+successful paired move, an open start refused before native motion and a
+further anchored bend that did not preserve every contact. These are
+method checks on exposed data. Healthy, displaced, heterogeneous and
+independent-resolution controls remain open under B06.
