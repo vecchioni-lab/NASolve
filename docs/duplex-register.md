@@ -20,6 +20,96 @@ nasolve premr trace "$packet" --run 1 --rank 1 --observed-mtz 9N.mtz --out posit
 3. **Compare both sides of each junction.** Each row assigns three whole duplexes to the drawing. A 120° or 240° turn cycles those assignments. A step of +1 advances one paired position along each placed duplex after choosing its direction. Use `--step-along drawing` to advance in the drawing direction instead. These differ for reversed duplexes. Every trial preserves the ordered strands, intended base pairs and physical ends.
 4. **Check phosphorus in the original map.** When the written rank has DELFWT/PHDELWT, Nick Catcher samples the signed difference map at the placed P atoms by Fourier summation. A value at or below −3σ merits inspection. The carried value describes the original site only. An absent P has no sample. Neither the 9N placement at 5.85 Å nor 8N at 6.39 Å showed such a negative value. That leaves the opening unresolved.
 
+## Does the path close?
+
+A triangle on paper can lead into the next unit cell. The default trace
+requires an exact return to the first duplex. To see what would be missed,
+inspect a complete three-duplex placement with the same ordered drawing.
+Run from the [899 example](../examples/899/README.md) working directory.
+Use your actual run and rank. Give each new report a fresh name outside the packet.
+
+~~~sh
+packet8=attempts/placements/cases/8N-order10/duplexes
+nasolve premr trace "$packet8" --run 1 --rank 1 --observed-mtz 8N.mtz --topology explore --out paths.html
+nasolve premr trace "$packet8" --run 1 --rank 1 --observed-mtz 8N.mtz --topology explore --check paths.html
+~~~
+
+Open **paths.html** locally. The adjacent **paths.json** records every
+compatible assignment. To save only the numbers, use a new name ending in
+`.json`. Without `--out` the terminal gives the summary. `--check` repeats
+the measurements from the numbered rank and checks the exact report bytes.
+For HTML, retain both files. Keep the same version, flags and input bytes
+when moving the packet. The original MTZ is optional for inspection.
+Providing it rechecks the observation and Free-R assignments. No density
+or working correlation is calculated here.
+
+1. **Choose the return type.** Direct return brings the first arm back
+   into exactly its starting image. Later return takes several circuits.
+   Translation preserves orientation but moves to another lattice position.
+   A screw rotates and advances. The panel shows the first return of
+   orientation and the remaining shift in cell units. An empty class means
+   no match under the current geometry and image assumptions.
+2. **Turn the guides and choose a crossing.** The ↔ buttons show both
+   directions of a junction together. Each drawing label opens the
+   physical target numbers, actual placed atoms and crystal operators.
+   The grey guide is the returning first duplex. The square and diamond
+   mark the proposed centre opening. Inspect **Axial neighbours** too. A
+   unique nearest axial repeat can still leave a long gap. Save the
+   current projection as an editable SVG. F follows a placed guide and R
+   exchanges rails while preserving chemical polarity.
+3. **Shift together.** Try −1 or +1 paired position on all three duplexes
+   while preserving the same three face images. These are probes around
+   one assignment. They do not change the counts, the target sequence
+   or the chemical ends. Add `--step-along drawing` to both commands to
+   count in the target direction through reversed duplexes.
+4. **Read both directions.** The distance from the departing O3′ to
+   the incoming O5′ is compared with 2.50 Å. O3′–P is available only
+   where the placed model carries that P. The two-junction counts keep
+   the same middle duplex in both faces and leave the third untested.
+   They leave the physical opening and bonding undecided.
+5. **Check between crossings.** The viewer measures every other intended
+   step in strand order. Click the longest span on each guide. A wrap here
+   means that a step uses a different axial image. The number of wraps may
+   change when a step lands on an end. These readings do not affect the
+   six-crossing order.
+
+For the recorded 899 examples, 9N gave 52 direct returns. With the same
+space group, 8N gave 55 direct returns and 45 screws. The three smallest
+worst errors on 8N all belonged to screws. The first advances by −1 cell
+along c after six circuits in the displayed direction. This is why each
+class gets its own comparison. Both the leading screw and leading direct
+return use a 24.80 Å axial gap on the same host even though their six
+crossing distances are much shorter. Neither establishes a usable model.
+The seven-strand order and G2 or G10 opening are inputs to this check. A path type
+does not determine the physical nick.
+
+**Method and limits.** Use three distinct equal-length duplexes, two-base
+5′ overhangs, the ordered seven-strand target and one unique nearest axial
+continuation per host. Keep the direction and offset of each entire
+duplex so the drawn spacing constrains both ends. Require both reciprocal
+steps at a junction to fit a common image, with each O3′–O5′ span within
+12 Å of 2.50 Å. This broad window finds candidates before repair.
+Intersect the other two faces on the same third host state. For a walk
+A → B → C → A′ the product AB × BC × inverse(AC) maps the starting
+copy to the next. AB carries B into A’s frame. Never wrap the resulting
+translation back into one cell.
+
+All counts refer to labelled assignments and images. The viewer takes the
+three per class with the smallest worst span error, including ties
+within 0.0000001 Å. If that would require more than twelve views of one
+class, consult its rows in the JSON. No individual view is chosen from
+that class. Excessive enumeration stops without publishing a partial
+list. With no compatible six-step path, a requested report retains the
+two-junction counts and the command returns exit code 2.
+
+**Keep the inspection separate.** A partial placement, an ASU repeat or
+several independent copies need their own physical mapping. Use
+[`premr pose`](pre-mr-models.md) to inspect the written bodies first.
+A drawing, number of independent scattering copies and number of symmetry
+mates can all differ. The explorer cannot infer any of these counts.
+It writes no coordinate trials. Omit `--topology explore` for the usual
+closed trace and `--cuts`. A path ID is never a cut minimum.
+
 ## Make nine cuts
 
 Inspect the alternatives first. If there is a tie, `--minimum 1` chooses which neighbourhood to construct. The number is an index within this report. Omit that option to construct every tied neighbourhood. Give a fresh directory outside the placement.

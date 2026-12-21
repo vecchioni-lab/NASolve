@@ -145,7 +145,7 @@
     "trace": {
       "title": "Three duplexes and six junction crossings",
       "decision": "Start with a written rank and its ordered drawing. Use the same run and rank for each command. Keep competing positions and real ends. Stop here for backbone repair before attempting refinement.",
-      "examples": ["pre_mr_placement_pose", "pre_mr_trace", "pre_mr_trace_cuts", "pre_mr_reach_screen", "pre_mr_replay_order"]
+      "examples": ["pre_mr_placement_pose", "pre_mr_trace", "pre_mr_trace_paths", "pre_mr_trace_cuts", "pre_mr_reach_screen", "pre_mr_replay_order"]
     },
     "register": {
       "title": "A disputed strand order",
@@ -608,6 +608,15 @@
       "argv": ["nasolve", "premr", "trace", "PREPARED_TRIAL", "--run", "1", "--rank", "1", "--observed-mtz", "ORIGINAL.mtz", "--out", "positions.json"],
       "result": "Inspect the six physical crossings, competing crystal images and phosphorus measurements. A negative difference peak is a reason to inspect a site. The physical ends stay fixed.",
       "guide": "docs/duplex-register.md#trace-a-written-rank"
+    },
+    "pre_mr_trace_paths": {
+      "title": "Does the path return to the starting copy?",
+      "mode": "inspection",
+      "availability": "One complete written three-duplex rank and its ordered drawing",
+      "argv": ["nasolve", "premr", "trace", "PREPARED_TRIAL", "--run", "1", "--rank", "1", "--observed-mtz", "ORIGINAL.mtz", "--topology", "explore", "--out", "paths.html"],
+      "reopen_argv": ["nasolve", "premr", "trace", "PREPARED_TRIAL", "--run", "1", "--rank", "1", "--observed-mtz", "ORIGINAL.mtz", "--topology", "explore", "--check", "paths.html"],
+      "result": "Open paths.html and keep paths.json. Inspect both directions at three junctions, axial neighbours and unwrapped crystal returns. Shift both rails together. Check the longest span on each guide. Use the separate closed trace to write coordinate trials.",
+      "guide": "docs/duplex-register.md#does-the-path-close"
     },
     "pre_mr_trace_cuts": {
       "title": "Write nine resequenced cuts for repair",

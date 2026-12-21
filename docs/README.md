@@ -20,7 +20,7 @@ before inspecting the symmetry mates. The viewer uses the
 [residue geometry reader](cif-doctor.md#checking-bonds-and-angles-in-the-refined-model)
 to identify targets used in the refinement.
 
-[Two 899 crystals, one drawing](../examples/899/README.md) follows the six crossings after an independent duplex search. [Count paired positions and make nine cuts](duplex-register.md) before repair. [Rotate their connections and replay the scores](duplex-register.md#which-trial-should-i-repair-first) without running another placement. [Limit the diffraction calculations](duplex-register.md#limit-diffraction-calculations) or [compare how many registers a repair budget covers](duplex-register.md#compare-repair-budgets).
+[Two 899 crystals, one drawing](../examples/899/README.md) follows the six crossings after an independent duplex search. [Check whether the path closes](duplex-register.md#does-the-path-close) or [count paired positions and make nine cuts](duplex-register.md) before repair. [Rotate their connections and replay the scores](duplex-register.md#which-trial-should-i-repair-first) without running another placement. [Limit the diffraction calculations](duplex-register.md#limit-diffraction-calculations) or [compare how many registers a repair budget covers](duplex-register.md#compare-repair-budgets).
 
 [From a NAPrep drawing to a model in Coot](drawing-to-coot.md) follows the
 installed commands from original working data through placement, crystal
@@ -237,7 +237,7 @@ the commands carries out the work.
 | `full-auto` | [Plan with an existing model](campaign-full-auto.md#review-one-dataset) and inspect a paused placement. |
 | `birch` | [Compare donor arms](pre-mr-models.md#compare-a-donor-and-recipient) or [test a measured bend](pre-mr-models.md#compare-two-repeat-searches). |
 | `repeat` | [Expand a placed arm](pre-mr-models.md#follow-the-strands-across-three-crystal-images) and [check edits](pre-mr-models.md#review-a-placed-repeat-after-editing). |
-| `trace` | [Follow six crossings on three placed duplexes](duplex-register.md#trace-a-written-rank) and [compare the proposed cuts](duplex-register.md#which-trial-should-i-repair-first) before repair. |
+| `trace` | [Follow six crossings](duplex-register.md#trace-a-written-rank), [check the return image](duplex-register.md#does-the-path-close) and [compare the proposed cuts](duplex-register.md#which-trial-should-i-repair-first) before repair. |
 | `register` | [Compare strand assignments](fixed-track-register.md#compare-all-three-assignments) and inspect a phosphate. |
 | `ends` | [Inspect sticky ends](sticky-end-chi.md) and review proposed connections. |
 | `rank` | [Carry a chosen complete placement into PostMR](drawing-to-coot.md#carry-a-complete-rank-into-refinement). |

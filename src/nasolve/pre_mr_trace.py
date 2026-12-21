@@ -212,13 +212,17 @@ def mark_phosphates(trial, sampled):
 
 
 def trace_junctions(packet, number, rank, *, observed_mtz=None, cuts=None, minimum=None, along="host",
-                    score_work=False, reach_first=None):
+                    score_work=False, reach_first=None, topology="closed"):
     """Read the verified placement. Optional cut trials remain separate from the search."""
     try:
         from . import pre_mr_trace_images as images
     except ImportError as exc:
         raise RuntimeError("Install NASolve[topology] for junction tracing.") from exc
 
+    if topology not in ("closed", "explore"):
+        raise ValueError("Choose closed or explore for --topology.")
+    if topology == "explore" and (cuts is not None or minimum is not None or score_work or reach_first is not None):
+        raise ValueError("--topology explore measures paths only. Omit --cuts, --minimum, --score-work and --reach-first.")
     if reach_first is not None:
         if type(reach_first) is not int or reach_first < 1:
             raise ValueError("--reach-first needs a positive number of registers.")
@@ -243,6 +247,30 @@ def trace_junctions(packet, number, rank, *, observed_mtz=None, cuts=None, minim
     crystal = images.Crystal(cell["cell"], cell["space_group"])
     steps = {a: crystal.continuation(a, design.length, points) for a in design.axes}
     repeats = {a: rows[0][1] for a, rows in steps.items()}
+    centre = design.centre
+    common = {
+        "run": number, "rank": rank, "selected": None,
+        "source": {k: pose[k] for k in ("setup", "result", "model", "map", "map_frame", "target",
+                                       "sources", "work_selection", "tfz", "llg", "score_kind")},
+        "original_rechecked": observed_mtz is not None,
+        "axes": list(design.axes), "arm_length": design.length,
+        "centre_opening_drawing": [_label(design.drawing((centre, i)))
+                                   for i in (len(design.strands[centre]), 1)],
+        "intervals": design.intervals,
+        "as_written": [{"after": _label((s, i)), "drawing_after": _label(design.drawing((s, i))),
+                        "donor": _label(labels[s, i]), "acceptor": _label(labels[s, i + 1]),
+                        "O3_P_A": e["as_written_distance_A"]}
+                       for e in pose["strand_crossings"] for s, i in [(e["strand"], e["after"])]],
+        "axial_images": {a: [{"operator": op.triplet(), "rms_A": rms, "distances_A": ds}
+                              for rms, op, ds in rows] for a, rows in steps.items()},
+    }
+    if topology == "explore":
+        from .pre_mr_trace_paths import explore
+
+        measurements = explore(design, labels, points, crystal, repeats, along)
+        return {**common, "target_copies": pose["target_copies"], "placed_bodies": len(pose["bodies"]),
+                "span_reference_A": images.OXYGEN_SPAN, "maximum_span_error_A": images.SEARCH_ERROR,
+                **measurements}
     choices = images.solve(design, points, crystal, repeats)
     best = choices[0][0] if choices else None
     tied = [arms for score, arms in choices if abs(score - best) <= 1e-7]
@@ -266,24 +294,10 @@ def trace_junctions(packet, number, rank, *, observed_mtz=None, cuts=None, minim
         return [{"host": a.host, "reverse": a.reverse, "offset": a.phase, "image": a.image.triplet()}
                 for a in arms]
 
-    centre = design.centre
     report = {
         "schema": "nasolve.premr-junction-trace/1",
         "status": "TRACES_FOR_REVIEW" if choices else "NO_TRACE_IN_WINDOW",
-        "run": number, "rank": rank, "selected": None,
-        "source": {k: pose[k] for k in ("setup", "result", "model", "map", "map_frame", "target",
-                                       "sources", "work_selection", "tfz", "llg", "score_kind")},
-        "original_rechecked": observed_mtz is not None,
-        "axes": list(design.axes), "arm_length": design.length,
-        "centre_opening_drawing": [_label(design.drawing((centre, i)))
-                                   for i in (len(design.strands[centre]), 1)],
-        "intervals": design.intervals,
-        "as_written": [{"after": _label((s, i)), "drawing_after": _label(design.drawing((s, i))),
-                        "donor": _label(labels[s, i]), "acceptor": _label(labels[s, i + 1]),
-                        "O3_P_A": e["as_written_distance_A"]}
-                       for e in pose["strand_crossings"] for s, i in [(e["strand"], e["after"])]],
-        "axial_images": {a: [{"operator": op.triplet(), "rms_A": rms, "distances_A": ds}
-                              for rms, op, ds in rows] for a, rows in steps.items()},
+        **common,
         "step_along": along, "phosphate_screen": samples,
         "span_reference_A": images.OXYGEN_SPAN, "sugar_reference_A": images.PAIRED_SUGARS,
         "maximum_span_error_A": images.SEARCH_ERROR, "assignments_in_window": len(choices),
@@ -327,6 +341,12 @@ def _show_order(r, order):
 
 
 def command(args):
+    if args.topology == "explore":
+        from .pre_mr_path_report import command as explore_paths
+
+        return explore_paths(args)
+    if args.check is not None:
+        raise ValueError("Use --check with --topology explore.")
     if args.out:
         check_pose_destination(args.out, args.packet)
     r = trace_junctions(args.packet, args.run, args.rank, observed_mtz=args.observed_mtz,

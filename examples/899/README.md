@@ -76,6 +76,27 @@ To inspect a different balance of labels and registers on the full set, run
 
 The recorded 9N placement had two equally close assignments. Omitting `--minimum 1` writes both groups into a fresh directory. For 8N, use the `8N-order10/duplexes` directory and `8N.mtz` together. Keep each physical opening fixed. These trial coordinates need repair. A direct comparison of their unrefined R factors would mix register differences with broken attachments.
 
+### Does the path reach the same copy?
+
+Try the other crystal with its own original file. The packet path below
+is relative to the same working directory as the 9N commands.
+
+~~~sh
+packet8=attempts/placements/cases/8N-order10/duplexes
+nasolve premr trace "$packet8" --run 1 --rank 1 --observed-mtz 8N.mtz --topology explore --out paths.html
+nasolve premr trace "$packet8" --run 1 --rank 1 --observed-mtz 8N.mtz --topology explore --check paths.html
+~~~
+
+Open **paths.html** and switch between Direct return and Screw.
+On the recorded rank there were 55 and 45 candidates respectively.
+Follow B → D → F → B′ and inspect both directed spans at each junction.
+On the leading screw, choose F on B under **Between crossings**.
+The 24.80 Å G17 → G18 gap still needs work. The proposed G9 → G10
+opening stays separate. Shift the three guides together and compare
+the longest step again. Keep **paths.json** beside the viewer
+for the second command. This [geometry comparison](../../docs/duplex-register.md#does-the-path-close)
+cannot select a physical assembly or feed the cut writer.
+
 ## Compare with the manual history
 
 A historical 9N Phaser search placed three copies of an 8CS1 duplex. Hand rebuilding traced the seven physical strands and used G10 as the modelled start. The 9N collection label does not distinguish the later G2 and G19 order candidates. G10 in 8N is also a working hypothesis. The example cannot determine which order was mounted.

@@ -13,7 +13,9 @@ The R factors improved while a sugar angle moved away from its target.
 
 **Working from a drawing?** [Trace two 899 triangles from one drawing](examples/899/README.md).
 Follow the six crossings on 9N and 8N. [Try nine junction placements](docs/duplex-register.md)
-with `nasolve guide --route trace`. Add `--score-work` to the cut command to
+with `nasolve guide --route trace`. [Check for a screw or a return to the same
+copy](docs/duplex-register.md#does-the-path-close) with `--topology explore`
+before choosing any connections. Add `--score-work` to the ordinary cut command to
 compare predicted sugar spans and working reflections. Open `index.html` to
 rotate the cuts and `figure.svg` to edit the three-panel comparison.
 [Replay the ordering](docs/duplex-register.md#which-trial-should-i-repair-first)

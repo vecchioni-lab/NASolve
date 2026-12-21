@@ -60,8 +60,11 @@ def add_pre_mr_parser(subparsers):
     trace.add_argument("--run", type=int, required=True, help="numbered native search")
     trace.add_argument("--rank", type=int, required=True, help="written Phaser rank to trace")
     trace.add_argument("--observed-mtz", type=Path, help="also verify the original observations and Free R assignments")
+    trace.add_argument("--topology", choices=("closed", "explore"), default="closed",
+                       help="require an exact three-arm return (default) or inspect other paths without writing cuts")
     products = trace.add_mutually_exclusive_group()
-    products.add_argument("--out", type=Path, help="new JSON file with measurements only")
+    products.add_argument("--out", type=Path, help="new JSON file, or with --topology explore a new .html plus .json")
+    products.add_argument("--check", type=Path, help="with --topology explore, verify a saved .json or .html and its .json")
     products.add_argument("--cuts", type=Path, metavar="NEW", help="write nine unrepaired coordinate trials per minimum")
     trace.add_argument("--score-work", action="store_true",
                        help="with --cuts and --observed-mtz, compare predicted spans and work CC, write an editable figure")

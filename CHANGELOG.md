@@ -8,6 +8,14 @@ repository history.
 
 ## [Unreleased]
 
+### Junction paths
+
+- Inspect a three-duplex placement with `nasolve premr trace --topology explore`.
+  Compare direct and later returns with screws and translations, check both
+  directions at each junction and move all three guides by one paired step.
+  Save or verify a new `nasolve.premr-junction-paths/1` report and offline
+  viewer. The ordinary closed trace, cut writer and saved scores are unchanged.
+
 ### Birch teaching sources
 
 - Check phosphate placement inside the four oxygens on each directed

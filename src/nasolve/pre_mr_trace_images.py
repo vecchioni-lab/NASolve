@@ -160,13 +160,12 @@ def locate(arm, side, slot, length, repeats):
     return (arm.host, rail, t), image
 
 
-def solve(design, points, crystal, repeats):
-    """Find possible traces. Each alternative maps an entire ordered target to three distinct hosts."""
+def pair_tables(design, points, crystal, repeats):
+    """Index both directed spans under one common image per face, before testing closure."""
     n, axes = design.length, design.axes
     states = list(product((False, True), range(n)))
     arrays = {}
     joins = {}
-    choices = []
     for a, b in combinations(axes, 2):
         ends = {a: [], b: []}
         for ch, i in design.donors:
@@ -188,6 +187,15 @@ def solve(design, points, crystal, repeats):
                 arrays[a, b, target, host] = np.array(rows)
         for h1, h2 in permutations(axes, 2):
             joins[a, b, h1, h2] = list(crystal.join(arrays[a, b, a, h1], arrays[a, b, b, h2], SEARCH_ERROR))
+    return joins
+
+
+def solve(design, points, crystal, repeats):
+    """Find possible traces. Each alternative maps an entire ordered target to three distinct hosts."""
+    axes = design.axes
+    states = list(product((False, True), range(design.length)))
+    joins = pair_tables(design, points, crystal, repeats)
+    choices = []
     for hosts in permutations(axes):
         pairs = [joins[axes[i], axes[j], hosts[i], hosts[j]] for i, j in combinations(range(3), 2)]
         for indices, images, ds in closed(*pairs):

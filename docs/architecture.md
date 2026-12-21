@@ -10,6 +10,22 @@ scientist chooses a complete rank for the ordinary PostMR handoff. The
 unchanged-rank refinement receiver verifies that handoff against the original
 diffraction source and measures the written geometry again after Phenix.
 
+The opt-in [junction path inspection](duplex-register.md#does-the-path-close)
+reuses the checked rank, ordered drawing, axial continuations and two-way
+distance tables from the closed trace. `nasolve.premr-junction-paths/1`
+retains all consistent guide states and unwrapped image products. Each
+`operators` array follows `pairs`, taking the second axis into the first.
+The six spans follow `crossing_order` in physical strand numbering.
+`two_faces` counts compatible pairs of junctions in `axes` order by
+middle guide, including multiple images. Rail breaks and centre markers
+use one-based positions along each 5′→3′ guide. In the detailed views,
+`along_guides` counts the other intended backbone steps once, lists changes
+of image or written residue adjacency and reports the longest span per
+target axis. The nick and the returned copy contribute no extra steps.
+These diagnostics do not change the six-crossing order. A fresh calculation
+checks a saved JSON file or both HTML and JSON. No cut or score reader
+consumes this record. Only the exact-return branch can write trials.
+
 Scoring a three-duplex cut series adds three connected records. The
 `nasolve.premr-junction-trace/1` record pins `cut-scores.json` by digest.
 This `nasolve.premr-cut-scores/1` table holds the predicted reaches,
