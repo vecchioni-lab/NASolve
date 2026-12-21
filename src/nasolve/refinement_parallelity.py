@@ -289,6 +289,13 @@ def _code(policy=None):
               and isinstance(original['topostitch_transport.py'], str),
               'Invalid frozen refinement transport source')
         frozen.update(original)
+    # Direct native calls can read the CCTBX arrays by index. Preserve every
+    # previously qualified round's exact kernel, including new v3 requests.
+    name = 'cif_parallelity_kernel.py'
+    original = json.loads((package/'data/refinement-runtime-plane-kernel.json').read_text())
+    _need(type(original) is dict and set(original) == {name} and type(original[name]) is str,
+          'Invalid frozen plane kernel')
+    frozen.update(original)
     expected=_SOURCES[policy]
     values={name:frozen[name].encode('utf-8') if name in frozen else (package/name).read_bytes()
             for name in expected}
