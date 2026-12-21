@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "kind": "topostitch-development-roadmap",
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
-  "audited_code_commit": "3ba1ea0c31a36d91979be50905169cdd8de1e363",
+  "audited_code_commit": "b06e482cc58232fb01fd7ad807f82afba3ea3c54",
   "runtime_authority": false,
   "finish_lines": {
     "explicit_stitch": "One explicitly chosen canonical connection can be placed, locally qualified, compared against a matched refinement control and inspected as an immutable unselected child (S01, S03-S07). Final altered-arm end-to-end demonstration: pass the frozen geotest panel (B09), including X11_18 in P4_3 and X11_22, after the general geometry/refinement gates.",
@@ -228,7 +228,8 @@
         "W563 locates both physical endpoints of each strand crossing and preserves separate tests for junction movement and end contacts.",
         "W566 replayed the 7U3O centre assignments. 9ZYW needs repartition before either cyclic alternative can be built.",
         "W567 compared all three a2T7 strand assignments with 119 bonds in each writer. Changing the centre link retains a terminal phosphorus.",
-        "W601 and W603 preserve distinct directed duplex labels, alternatives from each placement and a rotatable inspection of the two reciprocal steps."
+        "W601 and W603 preserve distinct directed duplex labels, alternatives from each placement and a rotatable inspection of the two reciprocal steps.",
+        "W611 adds an optional limit on working correlations, counts competing chemical labels and reports the extra cost of reaching a different register."
       ],
       "acceptance": [
         "A selected edge has verified physical image identity, sequence/register/orientation and capacity; wrong, ambiguous, self-orbit and impossible cases stay distinct.",
@@ -261,14 +262,15 @@
         "E_P1_REGISTER_EXERCISE",
         "E_A2T7_CENTRE_REGISTER",
         "E_REGISTER_QUEUE",
-        "E_REGISTER_TEACHING"
+        "E_REGISTER_TEACHING",
+        "E_REGISTER_BUDGET"
       ],
       "last_audit": {
-        "date": "2026-12-20",
-        "human_update": 610,
-        "code_commit": "3ba1ea0c31a36d91979be50905169cdd8de1e363",
+        "date": "2026-12-21",
+        "human_update": 611,
+        "code_commit": "2802416e3b775dad26e197302ddee76bf4242c5c",
         "reviewer": "Linden",
-        "scope": "Checked the installed comparison and readback boundaries. Choosing a complete periodic connection automatically remains open"
+        "scope": "Checked coverage, ties, comparison groups and the installed cut viewer. Automatic choice after chemical repair remains open."
       }
     },
     {
@@ -1645,7 +1647,8 @@
         "W574 separated eligibility to try a stitch from acceptance. All 358 steps reopened under ordinary Phenix recognition after one 6.5 Å geometry trial. Local strain, oxygen order and movement blocked AutoRefine.",
         "W575 connected the installed command guide, conditional repeat advice, explicit image expansion and register inspection. Saved strand and arm views preserve the inputs. Separate bond checks explain missing links, provenance holds and unassessed registered results.",
         "W576 prepared a separate arm from the verified three-duplex campaign. The original and relocated 3T18 inputs agree on the design and working data. Both searches remain unplaced.",
-        "W580 lets a scientist inspect six assignments on a paused seven-strand campaign and request one local centre join separately. The 899-9N campaign stayed paused."
+        "W580 lets a scientist inspect six assignments on a paused seven-strand campaign and request one local centre join separately. The 899-9N campaign stayed paused.",
+        "W612 applies an optional donor review to templates and borrowed bends. A new audited campaign can restrict advice to named original sources and recheck them on resume."
       ],
       "acceptance": [
         "Freeze campaign authorization once; re-resolve logical schemes in each member, preserve donor ancestry and negative evidence, honor vetoes and bound retries/resources.",
@@ -1667,14 +1670,15 @@
         "E_3T18_STITCH_START",
         "E_OPERATOR_HANDOFF",
         "E_CAMPAIGN_REPEAT",
-        "E_899_WILLOW_CHECKS"
+        "E_899_WILLOW_CHECKS",
+        "E_DECLARED_BIRCH_SOURCES"
       ],
       "last_audit": {
-        "date": "2026-12-16",
-        "code_commit": "41a9401498722f253e9d3ff92f02424f2c87b7d1",
-        "human_update": 580,
-        "reviewer": "Linden with independent checks by Rowan and Hazel",
-        "scope": "Reopened the automatic writer after relocation, checked the recorded successful stage and reviewed the separate recut against the guided control."
+        "date": "2026-12-21",
+        "human_update": 612,
+        "code_commit": "b06e482cc58232fb01fd7ad807f82afba3ea3c54",
+        "reviewer": "Linden and Rowan",
+        "scope": "Checked the installed audit, transfer, exclusions and isolated campaign replay on moved files. The automatic recovery experiment remains open."
       }
     },
     {
@@ -21242,6 +21246,24 @@
       "reference": "docs/README.md#find-a-command-offline",
       "result": "Ran both installed 899 searches, moved and replayed a scored set, and checked the junction and assignment controls offline. Reopened a relocated P1 seed, verified the unequal-arm refusal and inspected the DOHU refinement on its own map.",
       "limitation": "The 899 lesson stops before chemical repair. P1 uses deposited coordinates. DOHU is a known refinement example. A new, blinded test must follow a triangle through selection, repair and matched refinement."
+    },
+    "E_REGISTER_BUDGET": {
+      "kind": "Installed scoring and replay",
+      "date": "2026-12-21",
+      "human_update": 611,
+      "code_commit": "2802416e3b775dad26e197302ddee76bf4242c5c",
+      "reference": "docs/duplex-register.md#limit-diffraction-calculations",
+      "result": "An optional reach screen kept all labels and ties for the requested registers. On 899-9N it measured three of 18 labels in about seven seconds versus 19 for all 18. On 899-8N it measured three of nine in about six seconds versus ten. Retained correlations agreed. The new order and the existing versions replayed after relocation.",
+      "limitation": "These times cover scoring and construction from a saved placement. Another register can lead on working correlation. The mixed order needs a new family with matched chemical repair before considering a change of default."
+    },
+    "E_DECLARED_BIRCH_SOURCES": {
+      "kind": "Installed donor selection and campaign replay",
+      "date": "2026-12-21",
+      "human_update": 612,
+      "code_commit": "b06e482cc58232fb01fd7ad807f82afba3ea3c54",
+      "reference": "docs/birch-source-audit.md",
+      "result": "A local review of 18 templates admitted three as whole donors. Declared family exclusions followed borrowed bends through their parents. A moved campaign replay retained the two original recommendations without another search. Changed source bytes were refused.",
+      "limitation": "The audit checks declared ancestry. It cannot infer an undisclosed relative. Corrected models remain for inspection. The installed check reused completed searches and does not establish whether a transferred shape improves placement."
     }
   },
   "benchmarks": [
@@ -21869,8 +21891,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 610,
-    "next": 611,
+    "current": 612,
+    "next": 613,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -25340,6 +25362,18 @@
         "title": "Verify the installed cut comparison, teaching cases and open milestones",
         "state": "RECORDED",
         "code_commit": "3ba1ea0c31a36d91979be50905169cdd8de1e363"
+      },
+      {
+        "number": 611,
+        "title": "Measure working correlations by register and compare the next repair at equal cost",
+        "state": "RECORDED",
+        "code_commit": "2802416e3b775dad26e197302ddee76bf4242c5c"
+      },
+      {
+        "number": 612,
+        "title": "Carry Birch source reviews and family exclusions into explicit borrowing and campaign replay",
+        "state": "RECORDED",
+        "code_commit": "b06e482cc58232fb01fd7ad807f82afba3ea3c54"
       }
     ]
   },

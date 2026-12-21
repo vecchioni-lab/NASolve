@@ -30,7 +30,7 @@ The earlier G2 example at B2/C1 (5.536 Å) supports a trial beside an
 intact pair. `--edge` gives advice only. Add `--drawn-edge off` to hide
 suggestions and keep the measurements.
 
-**Willow integration · W610.** The installed [899 exercise](../examples/899/README.md)
+**Last main integration · W610.** The installed [899 exercise](../examples/899/README.md)
 reaches the unrefined cut comparison. [DOHU](dohu-walkthrough.md)
 reaches refinement and map inspection. The [P1 exercise](p1-register-walkthrough.md)
 covers fixed sites, relocation and refusal. The automatic triangle
@@ -50,11 +50,11 @@ W604–609 record research protocols only. Keep the two crossing paths
 together, retain controls with identical cleanup, and time placement
 and chemistry separately.
 
-**Full regression.** Willow `3ba1ea0c31a36d91979be50905169cdd8de1e363`
-passed 16,560 tests and 342 subtests with 18 skips on Python 3.12.14
+**Full regression.** Willow `b06e482cc58232fb01fd7ad807f82afba3ea3c54`
+passed 16,608 tests and 342 subtests with 18 skips on Python 3.12.14
 and NARestraints 1.2.0. Only documentation changed after the code freeze.
 The local integration record is
-`branch-artifacts/willow/2026-12-20-w610-main-001/README.md`.
+`branch-artifacts/willow/2026-12-21-w611-score-001/validation.md`.
 Use the project environment for pytest. The separate Phenix interpreter
 loaded an older workbook reader and shadowed two test libraries on
 both the baseline and the candidate.
