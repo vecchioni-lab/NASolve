@@ -100,6 +100,18 @@ def frames(graph):
         bases.append(weights)
         sizes.append(len(grid)-1)
     require(np.all(ids>=0) and max(_norm(xyz-centre))<=25, "Check complete pair images or an anomalous turn.")
+    if 'window' in graph:
+        # Use the unwrapped station order for the spline. Each atom retains
+        # its own image-specific pivot. Nothing joins the two open termini.
+        window = graph['window']
+        stations = np.asarray(window['stations'])
+        n = len(stations)
+        grid = np.linspace(0, n+1, max(3, round((n+1)/4))+1)
+        local = CubicSpline(grid, np.eye(len(grid))[:,1:-1], bc_type='clamped')
+        basis = np.zeros((len(axes),len(grid)-2))
+        offset = sum(len(t['groups']) for t in graph['tracks'][:window['track']])
+        basis[offset+stations] = local(np.arange(1,n+1))
+        return centre, ids, np.array(axes), basis, [len(grid)-2]
     return centre, ids, np.array(axes), block_diag(*bases), sizes
 
 
@@ -145,7 +157,11 @@ def proposal(graph,data):
         rv = np.einsum('ij,ijk->ik',pars[:,3:],axes)/9
         spin = Rotation.from_rotvec(rv).as_matrix()
         moved = np.einsum('ijk,ik->ij',spin[ids],xyz-centre)
-        return centre+moved+pars[ids,:3],moved,rv
+        candidate = centre+moved+pars[ids,:3]
+        if 'window' in graph:
+            held = ~basis.any(axis=1)[ids]
+            candidate[held] = xyz[held]
+        return candidate,moved,rv
     def target(a):
         x,moved,rv = pose(a)
         grad = np.zeros_like(x)

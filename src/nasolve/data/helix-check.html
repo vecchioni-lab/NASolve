@@ -83,7 +83,7 @@ h2{font-size:21px;letter-spacing:-.035em;margin:1px 0 0;line-height:1.2}
 <div class="controls"><strong>Inspect</strong><select id="site" aria-label="Phosphate"></select><button id="next">Next red →</button><select id="region" aria-label="Suspicious stretches"></select><button id="reset">Reset view</button></div>
 <section id="overview">
 <header><div><small class="eyebrow">01 &nbsp; / &nbsp; FULL MODEL</small><h2>Whole model</h2></div>
- <div class="controls"><button id="arms">Side view</button><button id="opposite">Other face</button><button id="homeAll">Reset</button><button id="bigAll" aria-pressed="false">Expand</button></div></header>
+ <div class="controls"><button id="arms">Side view</button><button id="opposite">Other face</button><button id="homeAll">Reset</button><button id="bigAll" aria-pressed="false">Expand</button><button type="button" data-png="whole" aria-label="Save whole model as PNG">↓ PNG</button></div></header>
 <div class="field">
 <canvas id="whole" aria-label="Whole model with saved density. Drag to turn. Click a phosphate to inspect it below." tabindex="0"></canvas>
 <div id="palette"></div>
@@ -122,7 +122,7 @@ h2{font-size:21px;letter-spacing:-.035em;margin:1px 0 0;line-height:1.2}
 <select id="mainLevel" aria-label="Main map contour"><option>0.5</option><option selected>1</option><option>1.5</option><option>2</option></select>σ
 <label style="color:#ff8da0"><input id="loss" type="checkbox" checked>Negative</label><label style="color:#7ee5af"><input id="gain" type="checkbox" checked>Positive</label>
 <select id="diffLevel" aria-label="Absolute difference map contour"><option>2</option><option>2.5</option><option selected>3</option><option>3.5</option><option>4</option><option>5</option></select>σ
-<button id="zoom">Local view</button><small id="cube"></small></div>
+<button id="zoom">Local view</button><button type="button" data-png="trace" aria-label="Save close-up as PNG">↓ PNG</button><small id="cube"></small></div>
 <div class="layers">
 <button id="fade" aria-pressed="false" title="Fade red and green away from visible atoms. Click again to see the full residual.">Fade distant</button>
 <button id="bases" aria-pressed="false" title="Show local nucleotides in this asymmetric unit">Nucleotides</button>
@@ -393,5 +393,30 @@ trace.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<4
 trace.onpointercancel=()=>drag=null;trace.onwheel=e=>{e.preventDefault();zoom=Math.min(4,Math.max(.4,zoom*Math.exp(-e.deltaY*.001)));draw()};
 plot.onclick=e=>jump(bars.reduce((p,t)=>Math.abs(t.x-e.offsetX)<Math.abs(p.x-e.offsetX)?t:p).j);
 __OVERVIEW_JS__
+// Snapshot the drawn frame after any queued camera update. Include the
+// trace's CSS backdrop without changing the interactive canvas or camera.
+for(const button of document.querySelectorAll('[data-png]')){
+ button.onclick=()=>requestAnimationFrame(()=>{
+  const source=el(button.dataset.png),image=document.createElement('canvas');
+  const site=rows[i].site.replace(/[^a-zA-Z0-9_-]/g,'-');
+  const filename=['NASolve',doc.input_sha256.model.slice(0,10),site,source===trace?'detail':'whole'].join('-')+'.png';
+  function failed(){button.textContent='Retry PNG';button.title='Image unavailable. Try a smaller window.'}
+  try{
+   if(!source.width||!source.height)return failed();
+   image.width=source.width;image.height=source.height;
+   const cx=image.getContext('2d');
+   cx.fillStyle=getComputedStyle(source).backgroundColor;
+   cx.fillRect(0,0,image.width,image.height);cx.drawImage(source,0,0);
+   image.toBlob(blob=>{
+    if(!blob)return failed();
+    const link=document.createElement('a'),url=URL.createObjectURL(blob);
+    link.href=url;link.download=filename;
+    document.body.append(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+    button.textContent='↓ PNG';button.removeAttribute('title');
+   },'image/png');
+  }catch{failed()}
+ });
+}
 window.onresize=draw;draw()
 </script></html>

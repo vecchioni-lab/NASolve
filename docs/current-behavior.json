@@ -1017,7 +1017,7 @@
       "mode": "read_only",
       "argv": ["nasolve", "refine-doctor", "RUN", "--from", "REFINEMENT_ID", "--helix-check", "NEW_VIEW"],
       "reopen_argv": ["nasolve", "refine-doctor", "--helix-files", "MODEL", "MAP_MTZ", "--helix-check", "OTHER_VIEW"],
-      "result": "Open index.html locally. Inspect main and difference density from the whole model down to individual phosphates. Adjust atom brightness, fade and map or image radii in 0.2× steps. Larger cases retain the local view. Matching deposited model and reflection CIFs also support inspection. No fitting or selection.",
+      "result": "Open index.html locally. Inspect main and difference density from the whole model down to individual phosphates. Adjust atom brightness, fade and map or image radii in 0.2× steps. Save either view as a PNG. Larger cases retain the local view. Matching deposited model and reflection CIFs also support inspection. No fitting or selection.",
       "guide": "docs/paired-motion.md"
     },
     "paired_motion": {
@@ -1025,7 +1025,7 @@
       "mode": "opt_in",
       "argv": ["nasolve", "refine-doctor", "--helix-files", "MODEL", "MAP_MTZ", "--helix-work", "WORK_MTZ", "F_MODEL_MTZ", "--helix-check", "NEW_VIEW"],
       "reopen_argv": ["nasolve", "refine-doctor", "--helix-files", "MODEL", "MAP_MTZ", "--helix-check", "NEW_TRIAL", "--try-helix", "COMPLETED_PLAN"],
-      "result": "P1 standard DNA only. Supply an independently separated working run. Complete the track plan beside its working MTZs. The second command runs three matched native arms. Compare both rails, crystal contacts and work. No selection.",
+      "result": "P1 standard DNA only. Supply an independently separated working run. Complete the track plan beside its working MTZs. Optionally specify a paired window on a declared forward rail, including across a registered repeat. The second command runs three matched native arms. Compare both rails, crystal contacts and work after all-site release. No selection.",
       "guide": "docs/paired-motion.md#compare-three-starts"
     },
     "regularize_junctions": {

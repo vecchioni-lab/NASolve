@@ -53,6 +53,14 @@ unpublished coordinates and local density.
 
 ### Whole-model controls
 
+Choose **↓ PNG** on the whole model or the close-up to save the visible
+canvas at its current pixel dimensions. Rotate, adjust the contours,
+fade and brightness, or display crystal neighbours before saving. The
+image includes the canvas background and drawn labels. Page controls and
+tables remain in the report. The filename gives the first ten characters
+of the model hash, the selected site and the view. Retain the report and
+coefficient files alongside the image for the settings and provenance.
+
 AutoRefine and Refine Doctor use the same offline overview above the
 close-up whenever the display fits the limits below. Select a phosphate
 in either panel. The map and symmetry radii move independently in 0.2×
@@ -195,6 +203,24 @@ cell vector. The partner of each of the first `tips` positions is brought
 back by **minus** that vector. Verify the physical mate from the drawing.
 No nearest-image search can supply this declaration.
 
+To test one local stretch, add an optional top-level field to the same
+work-only plan, for example `"window": ["B:37", "B:6"]`. This reads forward
+from B37 to B6 inclusive on the declared axis. On a 42-site repeat the
+window contains B37–42 and B1–6 plus the twelve registered partners, with
+the same translations as the full track. Enter both endpoints on one
+forward rail. A window needs at least four paired stations and one fixed
+flank at each end. Only a declared repeat may cross the end of the axis.
+The window cannot insert a bond or change the physical nick.
+
+The local guide tapers to zero with zero slope at the two flanking
+stations. During geometry transfer both zero and moved trials keep every
+outside atom fixed. The subsequent working-data cycles release all sites
+in all three roles. Compare the endpoint against both controls on each
+rail, including the symmetry contact and true covalent links at its edges.
+The exact station order and mobile atoms are in `intent.json`. Omit
+`window` for the full-track procedure. An older reader will refuse the
+additional field.
+
 ```sh
 nasolve refine-doctor --helix-files parent.pdb parent.mtz --helix-check NEW_TRIAL --try-helix data/try.json
 ```
@@ -214,6 +240,20 @@ the same signed indices, proportional observations and replayable scaled
 amplitudes. Measured values, uncertainties and unfilled coefficient support
 are checked against the parent map MTZ and again after release. Direct
 calculation is bounded to 10,000 atoms and 24 million atom–row products.
+
+The guide always requires the original amplitude replay. On a **released
+writer only**, near cancellation of the atomic and mask contributions can
+make the rounded amplitudes fail that point check. In that case the two
+native records must give identical final amplitudes and phases. Each complex
+residual must fit the propagated half-bin rounding bounds for its float32
+amplitudes, phases in radians and scale products. Relative to summed observed
+amplitude, the summed bound cannot exceed 10⁻⁵ and the summed absolute
+amplitude discrepancy cannot exceed 10⁻⁶. Failure keeps the hold. Success
+adds `factor_rounding` to that role's review with the count, maximum fraction
+of the bound, relative discrepancy and printed working R. The reported
+working R still uses the reconstructed factors. Inspect this warning even
+when the two residuals agree. This check establishes numerical consistency
+only. No forces or observed values change.
 
 ### What moves
 
@@ -256,6 +296,11 @@ Ordinary MR, workspace selection and campaign policy remain unchanged.
 
 Evidence so far includes one private low-resolution P1 replay with a
 successful paired move, an open start refused before native motion and a
-further anchored bend that did not preserve every contact. These are
+further anchored bend that did not preserve every contact. In another
+private comparison a twelve-station window spanned an open end and its
+translated neighbour. Working R improved against both controls, but the
+opposite rail lost density support and one end distance exceeded 3.50 Å.
+The initial point check stopped at the unchanged release. The saved
+writers passed the later complex rounding check with warnings. These are
 method checks on exposed data. Healthy, displaced, heterogeneous and
 independent-resolution controls remain open under B06.

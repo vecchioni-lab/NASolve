@@ -17,6 +17,16 @@ repository history.
 
 ### Paired backbone motion
 
+- Flag a post-release amplitude discrepancy for inspection when independently
+  printed phases and amplitudes agree and all complex residuals fit a bounded
+  single-precision rounding check. Starting guides retain the point check.
+- Allow a site-to-site window on one explicitly paired track, including a
+  translated sticky end in P1. Hold the flanks during the paired guide and
+  geometry transfer, then release all sites in the matched comparisons.
+
+- Save the displayed whole model or density close-up as a PNG from the
+  offline helix viewer. Each image retains the camera and visible layers.
+
 - Keep whole-cell views available for more low-resolution maps. When
   the standard display exceeds one million nodes, try wider steps up
   to 2 Å within the same budget. Local probes and saved values are unchanged.

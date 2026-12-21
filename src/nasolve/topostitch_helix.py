@@ -138,6 +138,29 @@ def track(model, plans):
                 cell=cell, elements=elements, b=b, stacks=stacks)
 
 
+def guide_window(graph, endpoints):
+    """Resolve an inclusive window in the declared forward direction, never by proximity."""
+    require(isinstance(endpoints,list) and len(endpoints)==2
+            and all(isinstance(site,str) for site in endpoints),
+            "Supply two forward sites in window, for example [\"B:37\", \"B:6\"].")
+    first, last = endpoints
+    hits = [(i,t) for i,t in enumerate(graph["tracks"]) if first in t["left"] and last in t["left"]]
+    require(len(hits)==1, "Window endpoints must lie on one declared forward rail.")
+    index, track = hits[0]
+    rail = track["left"]
+    start, end = rail.index(first), rail.index(last)
+    if end < start:
+        require(track["tips"], "A window can wrap only on a declared repeat.")
+        end += len(rail)
+    require(end-start>=3, "Move at least four complete paired stations.")
+    require(end-start+1<=len(rail)-2 and (track["tips"] or (start>0 and end<len(rail)-1)),
+            "Leave a fixed flanking station at each boundary.")
+    stations = [k%len(rail) for k in range(start,end+1)]
+    atoms = sorted(a for k in stations for group in track["groups"][k] for a in group)
+    return dict(track=index, stations=stations, atoms=atoms,
+                axis=[rail[k] for k in stations], partner=[track["right"][k] for k in stations])
+
+
 def _column(table, key):
     cols = [c for c in table.columns if c.label==key]
     require(len(cols)==1, f"Require exactly one {key} column.")
@@ -151,7 +174,47 @@ def measured(path, cell):
     return mtz
 
 
-def support(work, factors, maps, cell):
+def _check_printed_factors(f, amplitudes, observed, combined, phase, scale):
+    """Check a terminal writer against the rounding envelope of its complex MTZ fields."""
+    positive = ('K_ISOTROPIC', 'K_ANISOTROPIC')
+    waves = ('FCALC', 'FMASK', 'FMODEL')
+    require(all(np.all(f(k) > 0) for k in positive)
+            and all(np.all(f(k) >= 0) for k in waves + ('K_MASK',))
+            and all(np.all(abs(f('PHI'+k)) <= 360) for k in waves)
+            and np.array_equal(f('PHIFMODEL'), phase)
+            and np.array_equal(f('FMODEL'), amplitudes),
+            "Inconsistent release phases, amplitudes or scale factors.")
+
+    def half(k):
+        return .5 * np.spacing(abs(f(k)).astype('f4')).astype(float)
+
+    def polar(k):
+        # |exp(i*x)-exp(i*y)| <= |x-y| in radians.
+        return half(k) + (f(k)+half(k))*np.deg2rad(half('PHI'+k))
+
+    def product(a,b,da,db):
+        return abs(a)*db + abs(b)*da + da*db
+
+    k, l = positive
+    d_scale = product(f(k),f(l),half(k),half(l))
+    d_mask = product(f('FMASK'),f('K_MASK'),polar('FMASK'),half('K_MASK'))
+    d_wave = polar('FCALC') + d_mask
+    bound = product(combined,f(k)*f(l),d_wave,d_scale) + polar('FMODEL')
+    computed = combined * (f(k)*f(l))
+    delta = abs(computed-amplitudes*np.exp(1j*np.deg2rad(phase)))
+    total = observed.sum() * scale
+    discrepancy = abs(abs(computed)-amplitudes)
+    require(np.isfinite(bound).all() and np.all(delta <= bound)
+            and bound.sum() <= 1.e-5*total and discrepancy.sum() <= 1.e-6*total,
+            "Release exceeds the native MTZ rounding envelope.")
+    return dict(method="complex MTZ half-bin bound",
+                outside_point_tolerance=int(np.sum(discrepancy > 2.e-5*(scale+amplitudes))),
+                max_fraction=float(np.max(delta/bound)),
+                relative_amplitude_difference=float(discrepancy.sum()/total),
+                printed_Rwork=float(abs(amplitudes/scale-observed).sum()/observed.sum()))
+
+
+def support(work, factors, maps, cell, *, release_audit=None):
     """Cross-match signed work indices and values before using any calculated term."""
     m = measured(work, cell)
     require(m.column_labels()==['H','K','L','F','SIGF'] and [c.type for c in m.columns][-2:]==['F','Q']
@@ -190,9 +253,13 @@ def support(work, factors, maps, cell):
     fc = lambda k: f(k)*np.exp(1j*np.deg2rad(f("PHI"+k)))
     model = fc('FCALC')+f('K_MASK')*fc('FMASK')
     mult = f('K_ISOTROPIC')*f('K_ANISOTROPIC')/scale
-    require(np.isfinite(model).all() and (mult>0).all() and
-            np.allclose(mult*abs(model),f('FMODEL')/scale,atol=2.e-5,rtol=2.e-5),
+    require(np.isfinite(model).all() and np.isfinite(mult).all() and (mult>0).all(),
             "Native amplitude replay failed.")
+    if not np.allclose(mult*abs(model),f('FMODEL')/scale,atol=2.e-5,rtol=2.e-5):
+        # Never use a rounding exception to supply a starting force or a guide.
+        require(release_audit is not None, "Native amplitude replay failed.")
+        release_audit.update(_check_printed_factors(
+            f, _column(t,'F-model')[j], fo, model, _column(t,'PHIF-model')[j], scale))
     order = np.lexsort((h[:,2],h[:,1],h[:,0],-m.make_d_array()))
     return h,fo,model,mult,order,fc('FCALC')
 
@@ -202,7 +269,7 @@ def prepare_motion(model, maps, plan, report, phenix_root):
     from .phenix_runtime import discover_phenix
 
     request = json.loads(plan.read_text(),object_pairs_hook=_unique_object)
-    require(isinstance(request,dict) and set(request)=={'schema','input_sha256','work','factors','tracks','work_only'}
+    require(isinstance(request,dict) and set(request)-{'window'}=={'schema','input_sha256','work','factors','tracks','work_only'}
             and request['schema']=='nasolve.helix-motion/1' and request['work_only'] is True
             and request['input_sha256']==report['input_sha256'],
             "Supply a model-bound helix-motion/1 plan attesting physical work-only separation.")
@@ -221,6 +288,8 @@ def prepare_motion(model, maps, plan, report, phenix_root):
                 "This checkpoint has different observations, phases or inherited restraints. Inspection only.")
     require(model.suffix.lower()=='.pdb',"Use the PDB from the native work-only run.")
     graph = track(model, request['tracks'])
+    if 'window' in request:
+        graph['window'] = guide_window(graph, request['window'])
     data = support(work, factors, maps, graph['cell'])
     installation = discover_phenix(load_config(), explicit=phenix_root)
     require('phenix.python' in installation.executables,"The comparison requires phenix.python.")

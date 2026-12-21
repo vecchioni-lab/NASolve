@@ -199,8 +199,31 @@ def test_motion_lifts_partner_back_and_preserves_a_finite_flank():
     np.testing.assert_array_equal(ids[:12],ids[12:])
     np.testing.assert_allclose(np.linalg.det(axes),1.)
     np.testing.assert_allclose(coefs.sum(1),1.)
+    # Move a directed stretch across an open end in the declared mate.
+    # Both rails travel together. No connection to a new successor is made.
+    from nasolve.topostitch_helix import guide_window
+    track['right'] = [f"V:{j}" for j in range(12, 0, -1)]
+    track['left'] = [f"U:{j}" for j in range(1, 13)]
+    g['table'] = {f"U:{j+1}":('A',{"C1'":j}) for j in range(12)}
+    span = ["U:10","U:3"]
+    selection = guide_window(g,span)
+    assert selection['axis']==['U:10','U:11','U:12','U:1','U:2','U:3']
+    assert selection['partner']==['V:3','V:2','V:1','V:12','V:11','V:10']
+    local, pairs, _, weights, _ = frames(dict(g,window=selection))
+    np.testing.assert_allclose(local[12:14]-local[:2],[step,step])
+    assert np.array_equal(np.flatnonzero(weights[pairs].any(1)),sorted(selection['atoms']))
+    assert not weights[3:9].any()
+    assert np.array_equal(weights[pairs[:12]],weights[pairs[12:]])
+    for bad in (None, [], "U:10..3", ["U:1","V:4"], ["U:2","U:1"], ["U:7","U:7"]):
+        with pytest.raises(ValueError):
+            guide_window(g,bad)
     xyz[12:14]-=step
     track['tips']=0
+    with pytest.raises(ValueError,match="repeat"):
+        guide_window(g,span)
+    with pytest.raises(ValueError,match="flank"):
+        guide_window(g,["U:1","U:6"])
+    assert guide_window(g,["U:4","U:9"])["axis"]==track['left'][3:9]
     assert (frames(g)[3][[0,-1]]==0.).all()
 
 
@@ -285,6 +308,34 @@ def test_signed_rows_and_work_provenance(tmp_path):
     f=mtz('native.mtz',z,hkl[::-1])
     a=mtz('map.mtz',t)
     assert len(support(w,f,a,cell)[0])==65
+    # The stored result is formed before single-precision rounding. Two
+    # near-opposed terms 10001.00032 and 10000 can print as 10001 and 10000.
+    work2=mtz('work2.mtz',dict(F=1000,SIGF=1))
+    native=dict(z,FOBS=1000,FMODEL=1.00032,PHIFMODEL=0,FCALC=10001,
+                FMASK=10000,PHIFMASK=180,K_MASK=1)
+    paired={**t,'F-obs':1000,'F-obs-filtered':1000,'F-model':1.00032}
+    factors2=mtz('cancel.mtz',native,hkl[::-1])
+    maps2=mtz('cancel-map.mtz',paired)
+    with pytest.raises(ValueError,match='amplitude replay'):
+        support(work2,factors2,maps2,cell)
+    audit={}
+    support(work2,factors2,maps2,cell,release_audit=audit)
+    assert audit['outside_point_tolerance']==65 and audit['max_fraction']<1
+    for changed,other in [
+            ({'PHIFMODEL':15},{}),
+            ({'PHIFMODEL':15},{'PHIF-model':15}),
+            ({'K_MASK':1.00001},{}),
+            ({'K_ISOTROPIC':-1,'K_ANISOTROPIC':-1},{}),
+            ({'FMODEL':1.003},{'F-model':1.003}),
+            ({'FOBS':100},{'F-obs-filtered':100,'SIGF-obs-filtered':0.1})]:
+        z2={**native,**changed}
+        if 'FOBS' in changed:
+            z2['SIGFOBS']=0.1
+        receipt={}
+        with pytest.raises(ValueError):
+            support(work2,mtz('alter.mtz',z2),mtz('alt.mtz',{**paired,**other}),cell,
+                    release_audit=receipt)
+        assert not receipt
     with pytest.raises(ValueError,match='test observations'):
         support(w,mtz('flags.mtz',dict(z,R_FREE_FLAGS=1)),a,cell)
     with pytest.raises(ValueError,match='signed work set'):

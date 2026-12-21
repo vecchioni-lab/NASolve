@@ -104,10 +104,11 @@ def read_role(folder, g, geom, clock, *, pending=None):
         if origin=='covalent geometry':
             covalent.append((i,j))
     require(external==expected,"Final printed inter-residue graph changed.")
-    h,fo,model,mult,_,_ = support(folder/'work.mtz',factors,maps,g['cell'])
+    proof = {}
+    h,fo,model,mult,_,_ = support(folder/'work.mtz',factors,maps,g['cell'],release_audit=proof)
     r = float(np.sum(abs(mult*abs(model)-fo))/fo.sum())
     result = metrics(g,x,geom["names"],covalent)
-    warning = bool(printed['angles_over_four_widths'] or result['shorts'] or
+    warning = bool(proof or printed['angles_over_four_widths'] or result['shorts'] or
                    any(abs(v)<90 for v in result['chi'].values()) or
                    not all(p['in_range'] for p in result['contacts']))
     if folder.name=='unchanged':
@@ -123,4 +124,5 @@ def read_role(folder, g, geom, clock, *, pending=None):
         pending[folder.name] = screen
     return dict(clock=clock,rows=len(h),Rwork=r,sections=sections,joins=span,review_warning=warning,
                 files=dict(files,geo=file_sha256(geo),factors=file_sha256(factors)),
-                turns=screen['turns'],negative=screen["red"],blue=screen["blue"],**printed,**result)
+                turns=screen['turns'],negative=screen["red"],blue=screen["blue"],
+                **({"factor_rounding":proof} if proof else {}), **printed,**result)

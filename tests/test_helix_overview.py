@@ -22,6 +22,10 @@ def test_helix_report_includes_periodic_controls_without_altering_records(tmp_pa
         assert re.search(f'id="{control}"[^>]*step="0.2"', html)
     for control in ('atSite', 'atModel', 'atomLight', 'offFade'):
         assert f'id="{control}"' in html
+    for view in ('whole', 'trace'):
+        assert html.count(f'data-png="{view}"') == 1
+    assert 'image/png' in html and 'toBlob(' in html
+    assert 'createObjectURL(' in html and 'revokeObjectURL(' in html
     assert '<script src=' not in html and '__OVERVIEW' not in html
     assert 'nasolve-ap7' not in html and 'Coot.app' not in html
     data = json.loads((out / 'helix.json').read_text())

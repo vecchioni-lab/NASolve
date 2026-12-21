@@ -161,6 +161,8 @@ def compare(out, report, request, installation, graph, data, work, model, check)
     digest = file_sha256(worker)
     g = graph
     geom = _geometry(g)
+    if 'window' in g:
+        geom['mobile'] = g['window']['atoms']
     _check(g["xyz"],g,geom)
     inside,release = _phil(g,geom)
     roles = ['unchanged','zero','moved']
@@ -168,6 +170,8 @@ def compare(out, report, request, installation, graph, data, work, model, check)
                   selection_applied=False, native=installation.version, worker=digest, arms=roles,
                   work_rows=len(data[0]), policy="P1 paired v1, two XYZ cycles, no external pair terms",
                   restraints=_implementation())
+    if 'window' in g:
+        origin.update(window=g['window'], release_scope='all sites')
     _record(out/'intent.json',origin)
     result, screens = {}, {}
     report["paired"] = paired_display(g)
@@ -177,6 +181,10 @@ def compare(out, report, request, installation, graph, data, work, model, check)
         _writer(out/'source.pdb',model,g,geom,g['xyz'])
         start = time.monotonic()
         target,guide = proposal(g,data)
+        if 'window' in g:
+            held = np.ones(len(target),bool)
+            held[geom['mobile']] = False
+            require(np.array_equal(target[held],g["xyz"][held]), "Guide moved an atom outside the window.")
         guide.update(parent_turns=turns(g,g['xyz']), proposed_turns=turns(g,target))
         _record(out/'guide.json',dict(guide,seconds=time.monotonic()-start))
         for role in roles:
@@ -192,6 +200,8 @@ def compare(out, report, request, installation, graph, data, work, model, check)
                 np.save(folder/'goal.npy', g["xyz"] if role=="zero" else target)
                 _native(folder,installation,'geometry',worker,digest)
                 x = np.load(folder/'connected.npy',allow_pickle=False)
+                if 'window' in g:
+                    require(np.array_equal(x[held],g["xyz"][held]), "Geometry moved an atom outside the window.")
             span = _writer(folder/'start.pdb',model,g,geom,x)
             (folder/'work.mtz').write_bytes(work.read_bytes())
             require(file_sha256(folder/'work.mtz')==request['work']['sha256'], "Work changed.")

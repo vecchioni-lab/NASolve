@@ -76,25 +76,41 @@ def geometry():
                     raise ValueError("Unexpected or omitted inter-residue restraint")
 
             x = initial.copy()
+            active = slice(None)
+            if 'mobile' in job:
+                active = np.asarray(job['mobile'])
+                if (active.ndim != 1 or active.dtype.kind not in 'iu' or
+                        not 0 < len(active) < len(x) or np.min(active)<0 or np.max(active)>=len(x)
+                        or np.any(np.diff(active)<=0)):
+                    raise ValueError("Invalid paired window atom list")
+                held = np.ones(len(x),bool)
+                held[active] = False
+                # The native PDB reader and parent reader can differ in
+                # the last binary digit. Retain the exact plan coordinates.
+                parent = np.asarray(job['xyz'],dtype=float)
+                if not np.array_equal(guide[held],parent[held]):
+                    raise ValueError("Guide changed a protected atom")
+                initial[held] = x[held] = parent[held]
             check(x)
             stages = []
             for n, cap in enumerate([250, 300, 350], 1):
                 target = initial + (guide-initial)*(n/3)
 
                 def fun(flat):
-                    q = flat.reshape(-1, 3)
+                    q = initial.copy()
+                    q[active] = flat.reshape(-1, 3)
                     e = geo.energies_sites(sites_cart=live(q), compute_gradients=True, normalization=False)
                     value = float(e.target) + 6*np.sum((q-target)**2)
                     grad = np.array(e.gradients)[rev] + 12*(q-target)
                     for ids, ref, frac, weight in terms:
                         value += barrier(q, ids, ref, frac, weight, grad)
-                    return value, grad.ravel()
+                    return value, grad[active].ravel()
 
-                start = fun(x.ravel())[0]
-                r = minimize(fun, x.ravel(), jac=True, method='L-BFGS-B',
+                start = fun(x[active].ravel())[0]
+                r = minimize(fun, x[active].ravel(), jac=True, method='L-BFGS-B',
                              options=dict(maxiter=cap, maxfun=cap*2+90, maxcor=15,
                                           maxls=30, ftol=1.e-10, gtol=.0003))
-                x = r.x.reshape(-1, 3)
+                x[active] = r.x.reshape(-1, 3)
                 if not np.isfinite(x).all() or not (r.fun <= start) or (
                         not r.success and r.status != 1) or any(
                             np.min(volume(x, ids)/ref) <= 0 for ids, ref, _, _ in terms):
