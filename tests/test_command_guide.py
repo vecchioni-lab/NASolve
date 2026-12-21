@@ -223,3 +223,27 @@ def test_guide_explains_scoped_birch_discovery_and_new_campaign(capsys):
     assert "--exclude-family 8D93 --exclude-family DXL" in screen
     assert "campaign premr PREPARED_BATCH --out LIMITED --max-new-searches 0" in screen
     assert "without donor" in screen
+
+
+def test_guide_separates_taught_automatic_and_moved_review(capsys):
+    from nasolve.cli import main
+    for query in ("899", "899-9N", "899-8N"):
+        assert main(["guide", query]) == 0
+        result = capsys.readouterr().out
+        assert "899" in result
+    assert main(["guide", "--route", "899"]) == 0
+    text = capsys.readouterr().out
+    assert "nasolve solve 899 --through fit" in text
+    assert "nasolve solve 899 --auto" in text and "nasolve solve 899 --check" in text
+    assert "taught" in text.lower() and "136" in text
+    assert main(["guide", "--route", "full-auto"]) == 0
+    assert "nasolve campaign auto" in capsys.readouterr().out
+    assert main(["guide", "--route", "bench"]) == 0
+    text = capsys.readouterr().out
+    assert "nasolve refine continue" in text and "nasolve sticky end force" in text
+    assert main(["guide", "try-helix"]) == 0
+    assert "Launch" in capsys.readouterr().out
+    from nasolve.command_guide import _catalogue
+    for card in _catalogue()["workflows"].values():
+        if "OTHER_VIEW" in card.get("reopen_argv", ()):
+            assert "Launch" not in card["reopen_label"]

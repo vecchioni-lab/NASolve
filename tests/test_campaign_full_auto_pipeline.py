@@ -276,3 +276,43 @@ def test_register_reads_only_a_paused_nonstandard_writer(full_case, capsys):
     assert "pause" in capsys.readouterr().err.lower()
     assert not out.exists()
     assert case.jobs == ["preflight", "phaser"]
+
+
+def test_auto_from_one_unplaced_model_then_resume(full_case, capsys):
+    from nasolve.cli import main
+
+    root = full_case.base / "lab study"
+    root.mkdir()
+    folder = campaign_pipeline.make_dataset(root / "CASE", include_model=False)
+    (folder / "unplaced.pdb").write_text(campaign_pipeline.model_text())
+    (folder / "target.fa").write_text(">A\nAC\n")
+    (folder / "nasolve.txt").write_text(
+        "[automr]\nmode=nonstandard\nmodel=unplaced.pdb\nsequence_file=target.fa\n")
+    recipe = Path(__file__).resolve().parents[1] / "docs/recipes/full-auto-canonical-oh.toml"
+    args = ["campaign", "auto", str(root), "--preset", str(recipe), "--dataset", "CASE",
+            "--through", "phaser", "--no-private-donors"]
+    assert main(args) in (0, 3)
+    assert full_case.jobs == ["preflight", "phaser"]
+    output = capsys.readouterr().out
+    assert "nasolve campaign plan" in output and "nasolve campaign run" in output
+    status = execution_status(root)
+    entry, = status["execution"]["datasets"]
+    assert entry["status"] == "PAUSED" and entry["next_stage"] == "postmr"
+    assert not status["preset"]["policy"]["workflow"]["select_recommendation"]
+    assert main(args) == 2
+    assert full_case.jobs == ["preflight", "phaser"]
+    assert main(["campaign", "run", str(root), "--no-activate", "--through", "postmr"]) in (0, 3)
+    assert full_case.jobs == ["preflight", "phaser", "postmr"]
+
+
+def test_auto_refuses_guarded_and_changed_recipes_before_any_job(full_case):
+    from nasolve.cli import main
+    from nasolve.campaigns import CampaignError
+
+    root = full_case.base / "fresh"
+    root.mkdir()
+    assert main(["campaign", "auto", str(root), "--preset", "5w6w"]) == 2
+    assert not (root / "NASolveCampaign").exists()
+    with pytest.raises(CampaignError, match="fingerprint"):
+        execute_campaign(full_case.root, expected_fingerprint="0" * 64)
+    assert not full_case.jobs

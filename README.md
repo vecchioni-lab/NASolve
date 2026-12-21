@@ -11,6 +11,17 @@ history together.
 Place the model, refine it and inspect a modified base pair in 3D.
 The R factors improved while a sugar angle moved away from its target.
 
+**Training on 899-9N?** Run `nasolve guide 899`. The
+[guided register and automatic comparison](docs/899-training.md) both go
+from the shipped drawing to fitted models using working observations only.
+The G1 choice and the duplex bend were learned on this crystal. Inspect
+the stereochemistry even at low Rwork.
+
+**Already have an unplaced model?** [Start a full-auto campaign](docs/campaign-full-auto.md#start-from-a-model-in-one-command).
+For a continuing ordinary run use `nasolve refine status` before
+`nasolve refine continue`. See [short commands](docs/bench-commands.md)
+for the active checkpoint, explicit paths and sticky-end checks.
+
 **Working from a drawing?** [Trace two 899 triangles from one drawing](examples/899/README.md).
 Follow the six crossings on 9N and 8N. [Try nine junction placements](docs/duplex-register.md)
 with `nasolve guide --route trace`. [Check for a screw or a return to the same
@@ -92,6 +103,24 @@ and check `nasolve guide --route full-auto`. Keep the previous environment
 for reproducing older runs. Regenerate saved HTML pages under new
 filenames to use the latest controls. The `topology-fit` extra supplies
 Gemmi and SciPy for comparing and reviewing repeats.
+
+Use `command -v nasolve`, `nasolve guide 899` and `nasolve check --offline`
+to identify the active installation. With several Phenix builds, try
+`nasolve --phenix-root /path/to/phenix-installation check --offline`.
+Choose the installation directory, not its `bin` directory. A path passed
+before `premr run` or `premr whole --regularize` is now honored. An override
+on the action itself takes precedence. Discovery can remember an initial
+automatic choice. One-run overrides and existing settings are left alone.
+An unwritable first cache produces a warning. A bad path, an unreadable
+configuration or a failed explicit configuration still requires attention.
+
+A reported version confirms discovery. Individual stages can require a
+narrower set of builds. The 899 exercise was checked with Phenix 2.2.1-6174.
+For the direct plane calculation the verified binary pair uses faster
+indexed reads automatically. Check the native log for `NASolve plane reads`.
+Other binaries follow the original path. For a direct comparison set
+`NASOLVE_PLANE_READS=original` on that invocation only. No scientific
+failure is retried with different restraints or a reduced dataset.
 
 The checkout launcher runs `nasolve`. To use the separate commands in
 the guides, including `nasolve-register-preview` and `nasolve-nick-register`,

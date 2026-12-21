@@ -101,6 +101,8 @@ def test_training_reopen_after_move_and_reject_drift(tmp_path, monkeypatch, caps
     assert main(cmd + ["--through", "build"]) == 0
     assert main(cmd + ["--through", "build"]) == 0
     assert called == ["place", "build"]
+    (moved / "place/.DS_Store").write_bytes(b"Finder window state")
+    assert main(cmd + ["--check"]) == 0
     (moved / "place/result").write_text("changed")
     assert main(cmd + ["--auto"]) == 2
     assert main(cmd + ["--check"]) == 2
@@ -151,6 +153,8 @@ def test_auto_owns_its_registers_and_reuses_only_the_pose(tmp_path, monkeypatch,
     assert calls.count(("place", None)) == 1
     out = out.rename(tmp_path / "moved")
     cmd[-1] = str(out)
+    assert main(cmd + ["--check"]) == 0
+    (out / "auto/rank-2/fit/.DS_Store").write_bytes(b"Finder")
     assert main(cmd + ["--check"]) == 0
     (out / "auto/rank-2/fit/result").write_text("changed")
     assert main(cmd + ["--check"]) == 2
@@ -214,3 +218,19 @@ def test_native_k1_can_explain_only_one_global_multiplier():
     fields["FMODEL"][2] += .001
     with pytest.raises(ValueError):
         read(1.125)
+
+
+def test_matched_899_policy_and_named_close_contact():
+    from nasolve.training_fit import CYCLES, _short_warning
+
+    assert "number_of_macro_cycles = 5\n" in CYCLES
+    assert "max_number_of_iterations = 200\n" in CYCLES
+    assert "wxc_scale = 0.1\n" in CYCLES and "tls" not in CYCLES
+    assert "optimize_xyz_weight = False" in CYCLES
+    assert "optimize_adp_weight = False" in CYCLES
+    assert "nproc = 1" in CYCLES
+    assert _short_warning({"closest": None}) == ""
+    pair = {"atoms": [["F", 8, "O4"], ["G", 22, "N6"]], "distance_A": 1.199037}
+    warning = _short_warning({"closest": pair})
+    assert "F8 O4" in warning and "G22 N6" in warning
+    assert "1.199 Å" in warning and "clash" in warning.lower()

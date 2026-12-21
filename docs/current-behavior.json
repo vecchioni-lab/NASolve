@@ -67,6 +67,16 @@
     ]
   },
   "routes": {
+    "899": {
+      "title": "899-9N from the drawing to five cycles",
+      "decision": "For the known training register use --through fit. For an automatic choice of registers on that same first placement use --auto. Both start from the taught G1 order, P 65 and −35° bend. Start in a checkout with topology-fit, Coot and Phenix.",
+      "examples": ["lesson_899", "offers_899", "two_crystals_899"]
+    },
+    "bench": {
+      "title": "Continue a run or inspect an end",
+      "decision": "Check the selected checkpoint first. The ordinary shortcuts accept explicit paths. An end proposal leaves coordinates untouched.",
+      "examples": ["ordinary_continue", "edge_check", "edge_force"]
+    },
     "dohu": {
       "title": "DOHU from the published inputs to a density check",
       "decision": "Start in a fresh copy of the four DOHU inputs and matching catalogue as shown in docs/dohu-walkthrough.md. This known example uses all measured amplitudes in Phaser, including Free. Stop at each result. Replace RUN with the printed run path and ID with the same usable refinement throughout. A dictionary REVIEW or final links marked OBSERVED can still be inspected. Use Coot for lattice neighbours.",
@@ -95,7 +105,7 @@
     "full-auto": {
       "title": "Full-auto from a prepared dataset",
       "decision": "Use a new root with one folder per dataset and a reviewed schema-2 full-auto recipe. Inspect the input crystal setting and model before execution. Ordinary Phaser can use test reflections. For a drawing with no search model, start with nasolve guide --route campaign.",
-      "examples": ["campaign_plan", "campaign_screen", "campaign_register_review", "campaign_resume"]
+      "examples": ["ordinary_auto_start", "campaign_plan", "campaign_screen", "campaign_register_review", "campaign_resume"]
     },
     "campaign": {
       "title": "A drawing campaign",
@@ -198,6 +208,60 @@
     }
   },
   "workflows": {
+    "lesson_899": {
+      "title": "Reproduce the taught 899-9N register",
+      "mode": "opt_in",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve", "solve", "899", "--through", "fit"],
+      "reopen_label": "Verify without running native tools",
+      "reopen_argv": ["nasolve", "solve", "899", "--check"],
+      "result": "Original examples/899/inputs, 2,228 work and 136 withheld. Taught F/B/D route. Replace fit with place, build or repair to stop earlier. Repeat with the same --out to continue. Inspect printed warnings and fit/cycles before interpretation.",
+      "guide": "docs/899-training.md"
+    },
+    "offers_899": {
+      "title": "Try automatic 899-9N registers",
+      "mode": "opt_in",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve", "solve", "899", "--auto"],
+      "result": "Reopen the verified placement or start from the shipped drawing. Try up to three directed registers by projected sugar reach. Both the G1 choice and bend come from prior work on this crystal. A trained demonstration with no model adoption.",
+      "guide": "docs/899-training.md"
+    },
+    "ordinary_auto_start": {
+      "title": "Start a new campaign from existing models",
+      "mode": "opt_in",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve", "campaign", "auto", "ROOT", "--preset", "docs/recipes/full-auto-canonical-oh.toml", "--dataset", "CASE"],
+      "reopen_label": "Inspect the frozen plan and stage decisions",
+      "reopen_argv": ["nasolve", "campaign", "status", "ROOT", "--json"],
+      "result": "For canonical DNA with confirmed 5′ hydroxyls only. Supply a matching processing trio, target.fa, unplaced.pdb and nasolve.txt. A Birch model must already be chosen and named. Ordinary Phaser may use the test set. Add --through phaser to stop after placement. Use campaign run to resume.",
+      "guide": "docs/campaign-full-auto.md#start-from-a-model-in-one-command"
+    },
+    "ordinary_continue": {
+      "title": "Refine from the current ordinary checkpoint",
+      "mode": "inspection",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve", "refine", "status"],
+      "reopen_label": "Launch another round",
+      "reopen_argv": ["nasolve", "refine", "continue"],
+      "result": "Check which checkpoint will be used. The second command runs a real five-cycle AutoRefine round by default. Supply RUN --from ID to name the parent explicitly.",
+      "guide": "docs/bench-commands.md"
+    },
+    "edge_check": {
+      "title": "Check a sticky end in a specified crystal image",
+      "mode": "inspection",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve", "sticky", "end", "check", "A:1,2", "C:2,1", "x+1,y,z"],
+      "result": "Replace both ordered lists and the operator with your reviewed edge. Reads the active checkpoint. Use --model MODEL for a file. The output goes to a new sticky-end directory.",
+      "guide": "docs/bench-commands.md"
+    },
+    "edge_force": {
+      "title": "Inspect a proposed sticky end force",
+      "mode": "inspection",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve", "sticky", "end", "force", "FOLDER"],
+      "result": "Use reviewed model.pdb, discovery.json, registration.json and fit.json in FOLDER. Prints a proposal only. No restraints are applied, no model is moved and no checkpoint is selected.",
+      "guide": "docs/bench-commands.md"
+    },
     "command_finder": {
       "title": "Save a copy of the command guide",
       "mode": "inspection",
@@ -716,6 +780,14 @@
       "result": "Contribute a reviewed public card to the private registry and check a completed campaign without searching. The optional switch below saves the off setting for this campaign, including later resumes.",
       "guide": "docs/drawing-to-coot.md#compare-the-duplexes-before-transferring-a-bend"
     },
+    "two_crystals_899": {
+      "title": "Compare 899-9N and 899-8N on straight guides",
+      "mode": "preparation",
+      "availability": "source checkout after v0.2.0",
+      "argv": ["nasolve", "campaign", "premr", "two.json", "--out", "attempts", "--max-new-searches", "0", "--no-private-donors", "--review-ranks"],
+      "result": "Start in a fresh copy of examples/899/inputs. This is the separate G2 and G10 inspection exercise. It prepares both cases with Coot. Reopen attempts with an allowance of 2 to run both searches. Raw cut files require repair.",
+      "guide": "examples/899/README.md"
+    },
     "pre_mr_measured_scaffold": {
       "title": "Transfer a reviewed scaffold",
       "mode": "preparation",
@@ -1025,6 +1097,7 @@
       "title": "Inspect a winding or bend error along a DNA backbone",
       "mode": "read_only",
       "argv": ["nasolve", "refine-doctor", "RUN", "--from", "REFINEMENT_ID", "--helix-check", "NEW_VIEW"],
+      "reopen_label": "Inspect an explicit model and map instead",
       "reopen_argv": ["nasolve", "refine-doctor", "--helix-files", "MODEL", "MAP_MTZ", "--helix-check", "OTHER_VIEW"],
       "result": "Open index.html locally. Inspect main and difference density from the whole model down to individual phosphates. Adjust atom brightness, fade and map or image radii in 0.2× steps. Click a site label to hide labels in both views. Restore with Labels. Save either view as a PNG. Larger cases retain the local view. Matching deposited model and reflection CIFs also support inspection. No fitting or selection.",
       "guide": "docs/paired-motion.md"
@@ -1033,6 +1106,7 @@
       "title": "Test a paired helix move with unchanged and zero-transfer controls",
       "mode": "opt_in",
       "argv": ["nasolve", "refine-doctor", "--helix-files", "MODEL", "MAP_MTZ", "--helix-work", "WORK_MTZ", "F_MODEL_MTZ", "--helix-check", "NEW_VIEW"],
+      "reopen_label": "Launch the optional native helix trial",
       "reopen_argv": ["nasolve", "refine-doctor", "--helix-files", "MODEL", "MAP_MTZ", "--helix-check", "NEW_TRIAL", "--try-helix", "COMPLETED_PLAN"],
       "result": "P1 standard DNA only. Supply an independently separated working run. Complete the track plan beside its working MTZs. Optionally specify a paired window on a declared forward rail, including across a registered repeat. The second command runs three matched native arms. Compare both rails, crystal contacts and work after all-site release. No selection.",
       "guide": "docs/paired-motion.md#compare-three-starts"

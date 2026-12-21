@@ -528,6 +528,25 @@ other duplicates refuse. Default requests and old artifact semantics are unchang
 Native fixed-coordinate readback qualifies parameter delivery and term membership,
 not ordinary parent ancestry, coordinate recovery or scientific model acceptance.
 
+## Operator entry points
+
+[Ordinary refinement shortcuts](bench-commands.md) share the existing
+checkpoint and AutoRefine parsers. The end check and proposal read
+an explicit file or checksum-bound checkpoint, with no partner inference.
+`campaign auto` freezes a new full-auto plan and verifies its fingerprint
+before calling the ordinary executor. It never overwrites existing campaign
+state or activates another workspace. The underlying stage receipts and
+the existing inspection and pause rules are unchanged.
+
+The [899 exercise](899-training.md) is separate. `solve 899` binds two
+distributed files, a P 6₅ setting, G1 order, one working-data placement
+and its verified selection. The supervised and automatically shortlisted
+paths share only the placement. Fresh `nasolve.899-training/1` receipts
+bind directory-relative files and prior stages. The work-only geometry and
+reciprocal tests use one native process at a time. The coefficient read
+checks the reported k1 explicitly on this route. Other helix calculations
+retain the original scale check. No stage selects a model for AutoRefine.
+
 ## Runtime precedence
 
 Phenix is resolved in this order:

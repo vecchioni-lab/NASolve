@@ -4,6 +4,15 @@ Updated **21 December 2026**. The [audited roadmap](topostitch-roadmap.md)
 is the decision queue. Linden coordinates the Willow/Pine work. Rowan
 checks the native receiver and Hazel checks written chemistry independently.
 
+**Release check · [899 exercise](899-training.md).** Rowan coordinates
+the current release. Keep the taught G1 example distinct from its
+reach-ranked automatic register comparison and the original straight G2
+exercise. The [ordinary campaign](campaign-full-auto.md#start-from-a-model-in-one-command)
+uses an actual supplied starting model. Reopen a plan with `campaign run`.
+Do not turn a working residual into acceptance. Check the written geometry
+and the provenance of the observations. New [bench commands](bench-commands.md)
+leave the explicit commands available.
+
 **[PreMR copy check](pre-mr-models.md#when-phaser-writes-extra-copies).**
 The one-body +TNCS diagnostic is advisory. Inspect the repeated inventory
 and crystal contacts before considering a separate matched control.
@@ -27,11 +36,12 @@ and `--score-work` compares predicted sugar spans with working amplitudes.
 [Rotate and replay](duplex-register.md#which-trial-should-i-repair-first)
 the saved alternatives. Retain distinct labels within a shared register.
 The best of nine after repair placed seventh by initial correlation.
-Connect the physical strand assignments to guided Cedar repair and four
-or five matched Phenix cycles. Check all six crossings, images, ends and
+The guided and automatic G1 trials now connect these assignments to
+Cedar repair and five matched Phenix cycles. Check all six crossings, images, ends and
 phosphates. In a separate test all 14 end distances recovered after
 release but Rwork rose. The physical opening remains unresolved.
-Apply the same matched-cycle check to the G1 rebuild before judging its fit.
+The taught route lowers Rwork but leaves severe base clashes. Check whether
+those contacts persist after a matched, released repair across all registers.
 
 **W582–583 · [Regularize registered image links](cif-doctor.md#regularize-junction-angles).**
 Fit all declared Birch or Pine continuations first. On 5LNA a five-cycle

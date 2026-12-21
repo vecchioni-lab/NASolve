@@ -10,10 +10,19 @@ repository history.
 
 ### From placement to refinement
 
+- Start a new ordinary run with `nasolve campaign auto ROOT --preset FILE`.
+  Freeze a full-auto recipe, verify the plan and run eligible datasets.
+  Keep the current workspace and use `campaign run` for later stages.
+- On `check`, remember a first automatic discovery only when no settings
+  are present. Explicit paths and existing preferences remain unchanged.
+  An unavailable first cache emits a warning without hiding a detected
+  installation. An unsuccessful explicit `configure` still reports failure.
+
 - Add `nasolve solve 899 --through fit` for the calibrated G1 register,
-  `--auto` for up to three independently ranked registers and `--check`
+  `--auto` for up to three reach-ranked registers and `--check`
   to verify a saved directory. The original drawing and amplitudes are
-  sufficient. New `nasolve.899-training/1` and `nasolve.training-geometry/1`
+  sufficient. Five fixed-weight cycles report working agreement and
+  identify the closest nonadjacent clash. New `nasolve.899-training/1` and `nasolve.training-geometry/1`
   receipts keep trial models separate from the ordinary run registry.
   See [899 training](docs/899-training.md) and
   [the attachment and phosphate checks](docs/training-geometry.md).

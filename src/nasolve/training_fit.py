@@ -1,4 +1,4 @@
-"""Check the actual 899 backbone, working rows and native factors after four cycles."""
+"""Check the actual 899 backbone, working rows and native factors after five cycles."""
 from __future__ import annotations
 
 from collections import Counter
@@ -11,8 +11,8 @@ from .training_899 import read_plan
 
 CYCLES = """refinement {
   main {
-    number_of_macro_cycles = 4
-    max_number_of_iterations = 25
+    number_of_macro_cycles = 5
+    max_number_of_iterations = 200
     nproc = 1
     target = "auto"
     scattering_table = n_gaussian
@@ -23,18 +23,17 @@ CYCLES = """refinement {
     real_space_refinement = local
   }
   refine {
-    strategy = *individual_sites *individual_sites_real_space *group_adp *tls
+    strategy = *individual_sites *individual_sites_real_space *group_adp
     sites.individual = all
     adp {
       group_adp_refinement_mode = one_adp_group_per_residue
       group = all
-      tls = all
     }
   }
   target_weights {
     optimize_xyz_weight = False
     optimize_adp_weight = False
-    wxc_scale = 0.5
+    wxc_scale = 0.1
     wxu_scale = 1.0
   }
   pdb_interpretation {
@@ -149,7 +148,7 @@ def _cycle(stage, folder, inputs, installation, measured):
     evidence = json.loads((run / "calls/result.json").read_bytes())
     if (file_sha256(script) != digest or evidence["status"] != "COMPLETE"
             or not evidence["binding_restored"] or not evidence["output_binding_restored"]
-            or evidence["dry_run"] != dry or evidence["macro_cycles"] != (0 if dry else 4)
+            or evidence["dry_run"] != dry or evidence["macro_cycles"] != (0 if dry else 5)
             or any((run / name).read_bytes() != raw for name, raw in inputs.items())):
         raise ValueError(f"Incomplete or changed native {stage} job. Inspect {run}.")
     rows = json.loads((run / "observed.json").read_bytes())
@@ -219,6 +218,14 @@ def _result(run, job, measured, pairs, stacks, scales, observation_scale):
                 Rwork=residual, rounding=rounding, native_scales=scales)
 
 
+def _short_warning(review):
+    closest = review["closest"]
+    if closest is None:
+        return ""
+    a, b = (f"{chain}{residue} {atom}" for chain, residue, atom in closest["atoms"])
+    return f"Review the clash between {a} and {b} ({closest['distance_A']:.3f} Å). "
+
+
 def fit(model, place, folder, pairs, installation):
     import gemmi
     from importlib.metadata import version
@@ -255,7 +262,8 @@ def fit(model, place, folder, pairs, installation):
                f"{outliers['angle']['abs_z_gt4']} angles. "
                f"{len(review['beyond_four_widths'])} pair distances over four widths. "
                f"Under 2.2 Å: {review['nonadjacent_lt_2_2_A']} nonadjacent, "
-               f"{written['image_contacts_under_2_2_A']} crystal contacts. "
+               f"{written['image_contacts_under_2_2_A']} directed crystal-image contacts. "
+               f"{_short_warning(review)}"
                f"Median B {written['B_range_A2'][1]:.1f} Å². "
                "Review phosphates, register and ends in fit/cycles/refined_001.pdb. No adoption.")
     return dict(summary=summary, start=before, preflight=dry, refinement=live,

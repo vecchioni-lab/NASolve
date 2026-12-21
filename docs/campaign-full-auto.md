@@ -9,6 +9,39 @@ If you have a drawing and no model, [start with a drawing campaign](#starting-wi
 The [four-dataset control](full-auto-patch-handoff.md) records an earlier
 full run and the decisions that still required human inspection.
 
+## Start from a model in one command
+
+For canonical DNA with **verified 5′ hydroxyls**, a new campaign directory
+and a complete search model, start from the checkout with this command.
+
+```sh
+nasolve campaign auto ROOT --preset docs/recipes/full-auto-canonical-oh.toml --dataset CASE
+```
+
+This is a real run. Add `--through phaser` to stop after placement.
+Without `--dataset` it plans all eligible folders under ROOT. A shared
+plan is created once. Use `nasolve campaign status ROOT` for inspection,
+then `nasolve campaign run ROOT --dataset CASE --no-activate` for a
+deliberate continuation. Running `auto` again refuses the existing plan.
+Like `campaign run --no-activate`, it leaves your active workspace alone.
+
+Supply the [six files for this recipe](#canonical-dna-with-hydroxyl-starts),
+including the chosen unplaced PDB and its ordered target. A complete Birch model can be that starting PDB.
+Verify the family, sequence, physical ends and number of copies first.
+A catalogue entry or a drawing by itself does not select a model.
+The command prints the corresponding plan and run commands and checks the
+new plan fingerprint before executing it. No automatic donor substitution
+or alternative register search takes place on a failure. The default
+campaign donor list is local and provisional. Use `--no-private-donors`
+to disable that list for an independent control.
+
+The [example recipe](recipes/full-auto-canonical-oh.toml) uses the existing
+full-auto decision rules, including conditional AutoSol and Refine Doctor,
+and leaves recommendation selection off. Ordinary Phaser may read test
+observations. Use a different full-auto preset for other chemistry.
+A numerical success requires review. See [899 training](899-training.md)
+for the separate, work-only register comparison.
+
 ## Review one dataset
 
 `nasolve guide --route full-auto` starts with an existing search model. Choose
@@ -40,7 +73,9 @@ cannot assign a cut. For a matching seven-strand placement,
 If the original placement merits continuation, resume just that case with
 `nasolve campaign run ROOT --dataset CASE --no-activate`.
 
-**Nonstandard canonical DNA example.** For seven hydroxyl-start strands,
+### Canonical DNA with hydroxyl starts
+
+For seven hydroxyl-start strands,
 the tested `ROOT/CASE` directory contained these six files. Keep the actual
 strand names and physical order of the independent, unplaced model.
 

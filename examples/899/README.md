@@ -1,5 +1,54 @@
 # Two 899 crystals, one drawing
 
+## Fit 899-9N from the shipped files
+
+Run from the checkout with `topology-fit`, Coot and Phenix available.
+Use a new output folder. The **guided** command follows a register learned
+from this crystal. It builds three bent duplexes and takes all seven DNA
+strands through geometry repair and a working-data fit.
+
+```sh
+nasolve check --offline
+nasolve guide 899
+nasolve solve 899 --through fit --out lesson
+nasolve solve 899 --check --out lesson
+```
+
+For the **automatic register comparison** use the following command.
+It runs from the beginning in a new folder. Reuse the same `lesson`
+directory to share just the verified Phaser placement and skip a duplicate
+search. Both commands can be used first.
+
+```sh
+nasolve solve 899 --auto --out lesson
+```
+
+The automatic trial tries up to three distinct paths using the six
+predicted sugar spans. It never inserts the taught path into the list.
+Both trials already know the G1 opening, P 6₅ setting and −35° bend.
+G1 means that drawing position 1 on strand G is the first written
+residue. It is a starting hypothesis, not evidence for the physical nick.
+
+Check `lesson/fit/complete.json` for the guided result and
+`lesson/auto/rank-1/fit/complete.json` and its siblings for automatic
+results. Check the written coordinates and map together in each
+`fit/cycles` directory. See [what the fit measures](../../docs/899-training.md)
+for the measured results and the contact warnings. If the command is missing, check
+`command -v nasolve` and install from the same revision as this guide.
+
+The ordinary [campaign preset](../../docs/campaign-full-auto.md) is for a
+different starting point. It expects a chosen search model and the complete
+processing folder with `Data_1*.cif` and `summary.html`. These reports
+are not distributed with the two search MTZs. A placement held for review
+or a Register Doctor `KEEP_PARENT` decision does not confirm the interfaces.
+
+## Trace the two crystals with straight guides
+
+The exercise below stops at unregularized cuts. It is a useful control
+for why a plausible molecular-replacement placement can leave a large
+working residual. It uses G2 for 9N, not the guided G1 starting order.
+Do not refine the raw cuts directly.
+
 Try the step between molecular replacement and building a complete DNA triangle. Start from the shared pair drawing and the measured diffraction amplitudes. Each experiment has its own proposed centre opening and original test assignments. No placed model is supplied.
 
 | Crystal | Search ID | Assumed 5′ start on G | Cell a, c (Å) | Work | Withheld |

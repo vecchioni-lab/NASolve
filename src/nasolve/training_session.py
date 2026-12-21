@@ -106,7 +106,7 @@ def _files(folder):
     for p in folder.rglob("*"):
         if p.is_symlink():
             raise ValueError(f"Unexpected symbolic link in the lesson at {p}.")
-        if p.is_file() and p != folder / "complete.json":
+        if p.is_file() and p.name != ".DS_Store" and p != folder / "complete.json":
             pins[str(p.relative_to(folder))] = file_sha256(p)
     return pins
 
@@ -204,18 +204,28 @@ def _auto(lab, args):
     rows = offers(place)
     _save(root / "assignments.json", rows)
     choices = shortlist(rows)
-    _save(root / "plan.json", {"parent": parent, "order": choices, "tolerance_A": 0.005})
+    from .pre_mr_cut_order import ANGSTROM_TIE
+    _save(root / "plan.json", {"parent": parent, "order": choices, "tolerance_A": ANGSTROM_TIE})
+    plan_digest = file_sha256(root / "plan.json")
     panel = []
     for rank, choice in enumerate(choices, 1):
         trial = root / f"rank-{rank}"
         trial.mkdir()
         print(f"Automatic register {rank} of {len(choices)} · assignment {choice}")
-        previous = file_sha256(root / "plan.json")
+        previous = plan_digest
         for stage in STAGES[1:]:
             previous = _advance(trial, args, stage, previous, choice=choice, place=place)
-        result = _receipt(trial / "fit")["result"]
+        linked = plan_digest
+        for stage in STAGES[1:]:
+            record = _verify(trial / stage, stage, linked)
+            linked = file_sha256(trial / stage / "complete.json")
+        result = record["result"]
         panel.append(dict(rank=rank, assignment=choice, summary=result["summary"]))
     _verify(place, "place", None)
+    if (file_sha256(root / "plan.json") != plan_digest
+            or file_sha256(place / "complete.json") != parent
+            or _digest(json.loads((root / "assignments.json").read_bytes())) != _digest(rows)):
+        raise ValueError("The automatic plan, placement or register assignments changed.")
     return _seal(root, "auto", parent, start, panel)
 
 
@@ -230,6 +240,8 @@ def command(args):
     print("899-9N training · G1, 5′ OH, P 65, −35° bend, working amplitudes only.")
     try:
         if args.check:
+            if args.inputs or args.coot:
+                raise ValueError("Use --check on a saved output only. Omit --inputs and --coot.")
             records = _history(lab)
             if not records:
                 raise ValueError(f"No saved training steps in {lab}.")

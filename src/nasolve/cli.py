@@ -132,6 +132,14 @@ def build_parser() -> argparse.ArgumentParser:
         "--no-activate", action="store_true",
         help="do not make an unambiguous single-dataset result the local active Coot view",
     )
+    campaign_auto = campaign_sub.add_parser(
+        "auto", parents=[campaign_run], add_help=False,
+        help="plan and run a new campaign with starting models and a full-auto recipe",
+        description="Plan then run a fresh campaign. Requires a full-auto recipe, processed "
+                    "data and an eligible model. Specify --dataset to limit the run. "
+                    "The current workspace is unchanged. Use campaign run to resume.")
+    campaign_auto.add_argument("--preset", required=True, help="explicit full-auto preset file")
+    campaign_auto.add_argument("--frames-dir", type=Path, help="approved standard frame catalogue")
     campaign_pause = campaign_sub.add_parser("pause", help="request a pause after the active stage finishes")
     campaign_pause.add_argument("root", nargs="?", type=Path, default=Path("."), help="campaign parent directory")
     campaign_pause.add_argument("--json", action="store_true", help="print structured status")
@@ -844,6 +852,24 @@ def _preset(args: argparse.Namespace) -> int:
     return 0
 
 
+def _show_automatic_steps(args: argparse.Namespace) -> None:
+    names = [word for name in args.dataset or () for word in ("--dataset", name)]
+    command = ["nasolve"]
+    if args.phenix_root:
+        command.extend(["--phenix-root", str(args.phenix_root)])
+    plan = ["nasolve", "campaign", "plan", str(args.root), "--preset", str(args.preset), *names]
+    if args.frames_dir:
+        plan.extend(["--frames-dir", str(args.frames_dir)])
+    run = [*command, "campaign", "run", str(args.root), *names, "--no-activate"]
+    if args.through:
+        run.extend(["--through", args.through])
+    if args.private_donors is not None:
+        run.append("--private-donors" if args.private_donors else "--no-private-donors")
+    print("Campaign frozen. Equivalent steps")
+    print("  " + shlex.join(plan))
+    print("  " + shlex.join(run), flush=True)
+
+
 def _campaign(args: argparse.Namespace) -> int:
     if args.campaign_action == "premr":
         from .premr_campaign import command
@@ -863,14 +889,20 @@ def _campaign(args: argparse.Namespace) -> int:
                 execute_campaign, execution_status, request_pause, retry_dataset,
             )
 
-            if args.campaign_action == "run":
+            if args.campaign_action in {"auto", "run"}:
+                options = {}
+                datasets = tuple(args.dataset) if args.dataset is not None else None
+                if args.campaign_action == "auto":
+                    planned = plan_campaign(args.root, preset=args.preset, datasets=datasets,
+                                            frames_directory=args.frames_dir, require_full_auto=True)
+                    options["expected_fingerprint"] = planned["fingerprint"]
+                    if not args.json:
+                        _show_automatic_steps(args)
                 result = execute_campaign(
-                    args.root,
-                    datasets=tuple(args.dataset) if args.dataset is not None else None,
-                    through=args.through,
-                    private_donors=args.private_donors,
-                    phenix_root=args.phenix_root,
+                    args.root, datasets=datasets, through=args.through,
+                    private_donors=args.private_donors, phenix_root=args.phenix_root,
                     progress=None if args.json else lambda message: print(message, flush=True),
+                    **options,
                 )
             elif args.campaign_action == "pause":
                 result = request_pause(args.root)

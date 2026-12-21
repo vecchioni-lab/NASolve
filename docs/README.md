@@ -11,6 +11,11 @@ an AutoRefine round or with a separate matched P1 trial.
 
 **Two ways to reach placement.** With a drawing, NASolve can
 [build a model from the ordered strands](drawing-to-coot.md#start-a-two-crystal-experiment).
+For the [899 training exercise](899-training.md), use `nasolve guide 899`.
+For [ordinary checkpoints and end proposals](bench-commands.md), use
+`nasolve guide --route bench`. With complete model inputs you can
+[start a fresh full-auto campaign](campaign-full-auto.md#start-from-a-model-in-one-command).
+
 With an independent model, [pause the campaign after Phaser](campaign-full-auto.md#review-one-dataset).
 For a seven-strand DNA case, [compare the physical cuts](register-doctor.md#review-a-paused-campaign)
 and check the ends before proceeding. A local repair stays outside the campaign.
@@ -237,6 +242,8 @@ the commands carries out the work.
 | `dohu` | [Follow a public example](dohu-walkthrough.md) through refinement and a 3D density check. |
 | `drawing` | [Build a triangle](pre-mr-models.md#build-one-unplaced-triangle-from-its-ordered-strands) from its physical strands. |
 | `campaign` | [Run or reopen a drawing campaign](pre-mr-models.md#run-and-resume-a-drawing-campaign) and [prepare one arm](pre-mr-models.md#prepare-one-repeat-from-a-saved-search) if the crystal permits it. |
+| `899` | [Fit the taught register or compare automatic offers](899-training.md). |
+| `bench` | [Continue refinement and inspect sticky ends](bench-commands.md). |
 | `full-auto` | [Plan with an existing model](campaign-full-auto.md#review-one-dataset) and inspect a paused placement. |
 | `birch` | [Compare donor arms](pre-mr-models.md#compare-a-donor-and-recipient) or [test a measured bend](pre-mr-models.md#compare-two-repeat-searches). |
 | `repeat` | [Expand a placed arm](pre-mr-models.md#follow-the-strands-across-three-crystal-images) and [check edits](pre-mr-models.md#review-a-placed-repeat-after-editing). |

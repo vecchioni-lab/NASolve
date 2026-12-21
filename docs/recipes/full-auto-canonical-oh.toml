@@ -1,0 +1,13 @@
+schema_version = 2
+id = "canonical-dna"
+version = "1.0.0"
+description = "Canonical DNA with verified hydroxyl starts"
+[chemistry]
+terminal_phosphate_sites = []
+[workflow]
+mode = "full-auto"
+run_doctor = true
+select_recommendation = false
+[autosol]
+policy = "when-anomalous"
+on_unaccepted = "inspect"
