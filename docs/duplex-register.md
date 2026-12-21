@@ -158,12 +158,32 @@ nasolve premr trace "$packet8" --run 1 --rank 1 --observed-mtz 8N.mtz --topology
   for straight parts. Repeat all options with `--check`. These are
   inspection views only. The closed cut writer does not read them.
 
-In one previously studied bent placement, the closest historical junction
-assignment was one F step from the sugar-reach leader. After five cycles
-on the fragments, reaching the closest assignment required moving D and F.
-On a straight placement the starting host assignment had to change as
-well. These are retrospective checks of which alternatives can be seen.
-They do not identify which axis to move on a new crystal.
+**Check both ends in the recorded 9N example.** Use the `packet` set
+at the top of this page. Keep all paths so that both rows are available.
+
+```sh
+nasolve premr trace "$packet" --run 1 --rank 1 --observed-mtz 9N.mtz --topology explore --all-paths --project-reach --step-along drawing --step-axis D --out step-D.html
+nasolve premr trace "$packet" --run 1 --rank 1 --observed-mtz 9N.mtz --topology explore --all-paths --project-reach --step-along drawing --step-axis D --check step-D.html
+```
+
+In the recorded G2 rank, choose direct path 5. The D guide runs backwards
+on its host. Moving D by +1 in the drawing reduced the C7→C8 oxygen
+span from 9.44 to 5.52 Å and increased E7→E8 from 7.03 to 7.52 Å.
+The two transfers on the other face stayed fixed. Compare this with
+path 4 at zero. The two views have identical site assignments and
+images. Count that alternative once. New searches can give different
+numbers, so check the hosts, offsets and operators on your own rank.
+
+**What should travel together?** On a previously studied bent placement
+the closest historical junction assignment was one F step from the
+sugar-reach leader. After five cycles on the fragments it required D
+and F together. On a straight placement the starting host assignment
+also had to change. Separate research checks on unequal arms showed
+why the matching sequence still matters. On 9ZYW, the first three
+labels followed the same ordered path, with two leaving four sites
+unassigned. Keep each chemical possibility. A proposed simultaneous
+step is a way to inspect a hypothesis. None of these examples identifies
+the right axis in advance.
 
 ### Interpreting the paths
 

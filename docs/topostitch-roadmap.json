@@ -4,7 +4,7 @@
   "updated": "2026-12-21",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
-  "audited_code_commit": "9f6818e5da2e3b4d163b63f6b59522340c24561d",
+  "audited_code_commit": "8c4f968cd3a51d1fc1ae8688a0271ecef799d57e",
   "runtime_authority": false,
   "finish_lines": {
     "explicit_stitch": "One explicitly chosen canonical connection can be placed, locally qualified, compared against a matched refinement control and inspected as an immutable unselected child (S01, S03-S07). Final altered-arm end-to-end demonstration: pass the frozen geotest panel (B09), including X11_18 in P4_3 and X11_22, after the general geometry/refinement gates.",
@@ -231,7 +231,8 @@
         "W601 and W603 preserve distinct directed duplex labels, alternatives from each placement and a rotatable inspection of the two reciprocal steps.",
         "W611 adds an optional limit on working correlations, counts competing chemical labels and reports the extra cost of reaching a different register.",
         "W613 adds opt-in path inspection for three complete placed duplexes. Keep direct and later returns, translations and screws separate. Inspect both directions at each junction and the remaining steps before considering any repair.",
-        "W614 lets a scientist project opposing sugars from a straight guide on each complete path. Keep the six predicted distances, phosphorus fit, missing markers, observed flanking chords and placed oxygen steps separate. Path order stays fixed."
+        "W614 lets a scientist project opposing sugars from a straight guide on each complete path. Keep the six predicted distances, phosphorus fit, missing markers, observed flanking chords and placed oxygen steps separate. Path order stays fixed.",
+        "W614 lets an operator step both rails of each named drawing duplex and follow the returning copy. Check the two neighbouring views against the original and count repeated paths once. The ordinary order and cut writer are unchanged."
       ],
       "acceptance": [
         "A selected edge has verified physical image identity, sequence/register/orientation and capacity; wrong, ambiguous, self-orbit and impossible cases stay distinct.",
@@ -239,7 +240,7 @@
         "Freeze ranked scheme alternatives and an unconnected hypothesis. If a supported first guess fails after matched recovery, test lower-ranked eligible schemes within the declared budget; retain wrong-first, ambiguous and no-solution controls.",
         "Account for all design-required ends in one periodic scheme, including permitted self-image partners. A local connection cannot strand another required end; intended free/blunt ends remain explicit."
       ],
-      "next_action": "Confirm independent occupancy and joint origins before combining partial placements. Freeze an unseen family, linked spacings, direct and advancing images and an open control. Compare oxygen starts including ties with the full menu. At equal actual repair counts and recorded time compare reach alone, two by reach plus a third by backbone direction, and a third revisiting occupied sites. Count distinct footprints, directed paths, intact three-corner matches and intervening duplexes separately. Keep the mixed DJ aliases and broken marker rails as controls. Check every intended step, chemical identity, packing and common working data after releasing temporary terms. Preserve original test flags and keep them outside selection. Use the W519 complete geometry-only assignment as one control, retaining alternatives and no connection. Generalize physical orbit capacity, including self-image incidence; the private W519 matching script assumes distinct end IDs. Require reviewed source/image/register before preparation; no automated scientific network selection is qualified.",
+      "next_action": "Confirm independent occupancy and joint origins before combining partial placements. Freeze an unseen family, linked spacings, direct and advancing images and an open control. Compare oxygen starts including ties with the full menu. Before seeing the answer, specify which duplexes may step together. Compare complete four- and six-phosphorus windows to reach on identical support. Track aliases and unassigned sites separately. Retain alternatives without usable markers. At equal actual repair counts and recorded time compare reach alone, two by reach plus a third by backbone direction, and a third revisiting occupied sites. Count distinct footprints, directed paths, intact three-corner matches and intervening duplexes separately. Keep the mixed DJ aliases and broken marker rails as controls. Check every intended step, chemical identity, packing and common working data after releasing temporary terms. Preserve original test flags and keep them outside selection. Use the W519 complete geometry-only assignment as one control, retaining alternatives and no connection. Generalize physical orbit capacity, including self-image incidence; the private W519 matching script assumes distinct end IDs. Require reviewed source/image/register before preparation; no automated scientific network selection is qualified.",
       "evidence": [
         "E_SOFTWARE",
         "E_IMAGE_AUDIT",
@@ -267,14 +268,15 @@
         "E_REGISTER_TEACHING",
         "E_REGISTER_BUDGET",
         "E_JUNCTION_PATH_INSPECTION",
-        "E_PROJECTED_SUGAR_REACH"
+        "E_PROJECTED_SUGAR_REACH",
+        "E_SELECTED_JUNCTION_AXES"
       ],
       "last_audit": {
         "date": "2026-12-21",
         "human_update": 614,
-        "code_commit": "9f6818e5da2e3b4d163b63f6b59522340c24561d",
-        "reviewer": "Rowan and Linden",
-        "scope": "Rowan checked the installed measurement and its replay. Linden independently checked the archived ranks, costs, directed transfers and counterexamples. Predictions remain optional and cannot admit a cut."
+        "code_commit": "8c4f968cd3a51d1fc1ae8688a0271ecef799d57e",
+        "reviewer": "Rowan",
+        "scope": "Extended the W614 inspection to chosen drawing axes. Both 899 examples and legacy reports reopened from a moved installation test. The earlier equal-arm comparison retains Linden’s independent checks. Unequal-arm comparisons remain separate research evidence."
       }
     },
     {
@@ -21286,6 +21288,15 @@
       "reference": "docs/duplex-register.md#predict-the-reach-of-the-opposite-sugars",
       "result": "Across the two 899 ranks there were 456 views per stepping convention. An independent replay checked all 5,472 sugar spans. In a separate comparison of 1,113 archived assignments, three offers per list found four of five historical duplex labels by reach and five with a directional third offer. The latter found only one of three complete junction labels. Revisiting occupied sites without atlas geometry also found all five duplex labels.",
       "limitation": "Five lists from two previously examined crystals. An offer counts a proposed label. No repair time or prospective success was measured. Separate flanking projections can give similar lengths and widely separated sugar positions. The optional viewer uses a straight guide and never chooses the assignment, closure or nick."
+    },
+    "E_SELECTED_JUNCTION_AXES": {
+      "kind": "Installed paired step and physical register controls",
+      "date": "2026-12-21",
+      "human_update": 614,
+      "code_commit": "8c4f968cd3a51d1fc1ae8688a0271ecef799d57e",
+      "reference": "docs/duplex-register.md#step-one-duplex-at-both-junctions",
+      "result": "Across five reports on two moved 899 examples, 1,077 views reproduced 6,462 directed crossings, including 828 on a returning copy. Moving D on 9N path 5 by one drawing step gave path 4 at zero. The 8N screw remains a geometry alternative. Repeating the switch for D and F worked in either argument order.",
+      "limitation": "Display and verification only. The unequal-arm comparisons used archived placements and separate readers. Neither the step nor a phosphate pattern establishes the opening, the assembly or an automatic ranking rule."
     }
   },
   "benchmarks": [

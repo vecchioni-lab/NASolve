@@ -310,6 +310,47 @@ def test_real_face_search_measures_returning_arm_across_a_screw(tmp_path):
                 assert end["image"] == (turn.triplet() if returning else "x,y,z")
                 assert end["host_rail"] == ("A" if end["host"] == "D" else "B")
 
+        _check_projected_steps_across_screw(row, design, labels, points, crystal, along)
+
+
+def _check_projected_steps_across_screw(row, design, labels, points, crystal, along):
+    """The axial repeat along a does not commute with the P65 return."""
+    from nasolve.pre_mr_trace_paths import _views
+
+    # One turn per cell, so stepping a marker along a is a known rigid motion.
+    n = design.length
+    repeats = {axis: g.Op("x-1,y,z" if axis == "D" else "x+1,y,z") for axis in design.axes}
+
+    def helix(a, side, i):
+        theta = 2 * np.pi * i / n
+        r = 4 if side == "A" else -8
+        return np.array([137 * i / n, r * np.cos(theta) + 17 * design.axes.index(a),
+                         r * np.sin(theta)])
+
+    template = {key: helix(*key) for key in points}
+    atoms = {}
+    for key, record in points.items():
+        a, _, i = key
+        atoms[key] = {**record, "P": helix(a, "A", n + 3 - i if a == "D" else i)}
+    views = _views(row, design, labels, atoms, crystal, repeats, along,
+                   guide=template, step_axes=["B", "D"])
+    for v in views:
+        step = v["step"]
+        move = {"B": step, "D": step if along == "drawing" else -step, "F": 0}
+        expected = []
+        for s, i in design.donors:
+            slots = [design.slots[s, j] for j in (i, i + 1)]
+            ends = [helix(a, b, t + move[a]) for a, b, t in slots]
+            if {a for a, _, _ in slots} == {"F", "B"}:
+                k = int(slots[1][0] == "B")
+                x, y, z = ends[k]
+                h = np.sqrt(3) / 2
+                ends[k] = [x / 2 - h * y + 137, h * x + y / 2, z - 33]
+            expected.append(np.linalg.norm(ends[0] - ends[1]))
+        projection = v["projected_reach"]
+        assert projection["spans_A"] == pytest.approx(expected, abs=1e-7)
+        assert max(m["rms_A"] for m in projection["markers"].values()) < 1e-8
+
 
 def test_expand_every_path_is_opt_in_and_cannot_change_a_decision(tmp_path, monkeypatch):
     args = synthetic(tmp_path / "packet", monkeypatch)

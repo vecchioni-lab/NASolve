@@ -36,21 +36,20 @@ reaches refinement and map inspection. The [P1 exercise](p1-register-walkthrough
 covers fixed sites, relocation and refusal. The automatic triangle
 workflow still needs a checked repair and refinement.
 
-**W613–614 · [Inspect each return and the opposing sugars](duplex-register.md#predict-the-reach-of-the-opposite-sugars).**
-On a complete three-duplex rank, use `premr trace --topology explore`.
-Add `--all-paths --project-reach` for straight parts. To move only
-one duplex use [`--step-axis`](duplex-register.md#step-one-duplex-at-both-junctions).
-At the same spacing
-check both crossings, the remaining steps, the opening and every cell
-translation. Read the marker fit and flanking spans before trusting a
-predicted sugar. Separate placements need a common origin and independent
-occupancy. The default remains unchanged. Next compare a third offer by
-backbone direction with a revisit of occupied sites at equal repair cost
-on an unseen family. Keep the open option. Rowan’s local `9f6818e5`
-passed 501 affected checks. Both 899 ranks reopened after relocation.
-All 5,472 spans replayed across two step conventions. Full validation
-is due before integration. See the local
-`branch-artifacts/cedar/2026-12-21-linked-starts-001/README.md`.
+**W613–614 · [Step a whole duplex at both junctions](duplex-register.md#step-one-duplex-at-both-junctions).**
+On a verified three-duplex rank, use `premr trace --topology explore`.
+For straight parts add `--all-paths --project-reach`. Use `--step-axis`
+once per moving drawing axis. Check both crossings, the other steps,
+the opening, support gaps and the full return. The default is unchanged.
+Independent placements still need a common origin and distinct occupancy.
+
+Rowan’s local `8c4f968c` passed 503 affected checks. Both 899 ranks
+reopened after relocation, including earlier reports. See the local
+`branch-artifacts/cedar/2026-12-21-unequal-001/README.md`. S03 keeps
+the independent comparison open. Declare which axes to hold before
+seeing the answer. Compare the same repair budget on an unseen family,
+retaining tied labels, distinct paths and an open alternative. Full
+validation is due before integration.
 
 **W611–612 · Local comparison.** [Limit correlations by reach](duplex-register.md#limit-diffraction-calculations)
 or compare repair budgets on a complete saved trace. The coverage order
