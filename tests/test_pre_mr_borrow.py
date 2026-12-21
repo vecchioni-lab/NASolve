@@ -250,3 +250,60 @@ def test_held_report_cannot_be_relabelled(recipient, tmp_path, monkeypatch):
     assert main(["premr","prepare","--parts",str(recipient),"--bent-body","body_001",str(out),
                  "--work-mtz",str(work_mtz(tmp_path/"original.mtz")),"--out",str(packet)]) == 2
     assert not packet.exists()
+
+
+def test_audited_borrow_checks_secondary_parent_before_arm_and_replays_after_move(
+        recipient, tmp_path, monkeypatch, capsys):
+    from nasolve import birch_sources, private_mr_donors
+    from .test_birch_source_audit import _pack, _record, build
+
+    folder = tmp_path / "library"
+    folder.mkdir()
+    snapshot = evidence(recipient, .11)
+    card = json.loads(snapshot["card"])
+    for name in ("card", "layout", "strands", "geometry", "whole"):
+        (folder/name).write_text(snapshot[name])
+    row = dict(name="donor", entry="TEST", equivalent_entries=["same"], topology="test",
+               axis_nt=10, partition_bp=[2, 6, 2], resolution_A=4, arm_comparison={},
+               card=dict(relative_path="card", sha256=snapshot["card_sha256"]))
+    templates = [row, dict(row, name="related", entry="PREV", equivalent_entries=["old"])]
+    _pack(folder, templates, [_record("TEST", "young", "PREV", sha256="a"*64),
+                              _record("PREV", "family")])
+    monkeypatch.setattr(birch_sources, "_inspect", lambda r, x, f:
+                        ("a"*64 if x == row else _sha("PREV"), dict(holds=[])))
+    build(folder)
+    calls = []
+
+    def template(root, record):
+        calls.append(record)
+        return card, {"arm_profile": {"measurement": {"molecular_images": [1], "observed_matches_drawing": True}}}
+
+    monkeypatch.setattr(private_mr_donors, "template_design", template)
+
+    out = tmp_path / "borrowed"
+    args = borrow_args(recipient, out)
+    args[args.index("fixture")] = str(folder)
+    args[args.index("donor")] = "same"
+    args.extend(["--source-audit", str(folder/"audit.json")])
+    for refusal in (["--exclude", "old"], ["--exclude-family", "related"], ["--original-only"]):
+        assert main(args + refusal) == 2
+        assert "held" in capsys.readouterr().err
+        assert not out.exists() and not calls
+    assert main(args) == 0 and calls == [row]
+    folder.rename(tmp_path/"offline")
+    moved = out.rename(tmp_path/"moved")
+    check = ["premr", "inspect-bend-body", "--parts", str(recipient), "--bend", str(moved)]
+    assert main(check) == 0
+    path = moved/"body-bend.json"
+    body = json.loads(path.read_bytes())
+    receipt = body["motion"]["recipe"]["source_check"]
+    assert set(receipt["lineage"]) == {"PREV", "TEST"}
+    assert str(folder) not in path.read_text()
+    receipt["original_only"] = True
+    path.write_text(json.dumps(body))
+    assert main(check) == 2
+    receipt["sha256"] = _sha(json.dumps({k: v for k, v in receipt.items() if k != "sha256"},
+                                         sort_keys=True, separators=(",", ":")))
+    path.write_text(json.dumps(body))
+    assert main(check) == 2
+    assert "cannot supply" in capsys.readouterr().err

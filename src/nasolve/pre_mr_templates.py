@@ -12,6 +12,14 @@ from .stitch_window import add_stitch_option, gap_class, stitch_window
 
 
 def add_template_arguments(parser):
+    from .birch_sources import add_source_options
+    add_source_options(parser)
+    parser.add_argument("--make-source-audit", type=Path, metavar="NEW",
+                        help="open all measured cards and write a separate, checksummed curation record")
+    parser.add_argument("--source-notes", type=Path, metavar="FILE",
+                        help="reviewed identities, parents and coordinate digests for --make-source-audit")
+    parser.add_argument("--audit-source", metavar="NAME",
+                        help="explain one source decision without opening its coordinates")
     parser.add_argument("library", type=Path, help="local collection directory containing index.json")
     parser.add_argument("--like", help="find neighbours of this drawing or PDB entry and exclude it")
     parser.add_argument("--exclude", action="append", default=[], help="withhold another design, entry or recorded alias")
@@ -53,7 +61,7 @@ def _checked_row(row, root):
     return {key.casefold() for key in (row["name"], row["entry"], *aliases)}
 
 
-def find_templates(library, *, like=None, exclude=(), check_cards=False):
+def find_templates(library, *, like=None, exclude=(), check_cards=False, policy=None):
     """Compare directed arm lengths within a curated topology, using index metadata alone."""
     root = Path(library).resolve()
     index = json.loads((root / "index.json").read_text(encoding="utf-8"))
@@ -87,13 +95,17 @@ def find_templates(library, *, like=None, exclude=(), check_cards=False):
     for row in rows:
         if row["name"] in withheld or (target is not None and row["topology"] != target["topology"]):
             continue
+        if policy is not None and not policy.allows(row):
+            continue
         record = dict(row)
         if target is not None:
             left, middle, right = row["partition_bp"]
             tl, tm, tr = target["partition_bp"]
             record["differences_bp"] = [abs(row["axis_nt"] - target["axis_nt"]),
                                         abs(middle - tm), abs(left - tl) + abs(right - tr)]
-        if check_cards:
+        if check_cards and policy:
+            policy.check_files(root, row)
+        elif check_cards:
             from .birch_arms import verify_chart_digest
             ref = row["card"]
             raw = (root / ref["relative_path"]).read_bytes()
@@ -136,9 +148,40 @@ def _arm_hint(row):
 def report_templates(args):
     from .pre_mr_pose import show_or_save
 
+    from .birch_sources import make_audit, source_policy
+
+    if args.make_source_audit:
+        if (args.source_audit or args.exclude_family or args.original_only or args.audit_source or args.like
+                or args.exclude or args.out or args.compare_arms or args.html or args.json or args.check_cards
+                or args.stitch_max is not None):
+            raise ValueError("Create the source audit separately. Curation opens every indexed template.")
+        audit = make_audit(args.library, args.make_source_audit, args.source_notes)
+        print(f"Checked {sum('quality' in r for r in audit['sources'].values())} measured templates. "
+              f"Saved {len(audit['sources'])} source records to {args.make_source_audit}.")
+        if args.source_notes is None:
+            print("Inventory only. Supply --source-notes with a fresh output to enable reviewed donors.")
+        return 0
+    if args.source_notes:
+        raise ValueError("Use --source-notes only with --make-source-audit.")
+    policy = source_policy(args, args.library, [*args.exclude, *([args.like] if args.like is not None else [])])
     if args.out is not None and not (args.json or args.html):
         raise ValueError("Choose --json or --html with --out.")
+    if args.audit_source is not None:
+        if args.compare_arms or args.html or args.check_cards or args.stitch_max is not None:
+            raise ValueError("Inspect one Birch source separately from reading its arm files.")
+        report = policy.report(args.audit_source)
+        if args.json:
+            show_or_save(json.dumps(report, indent=2, ensure_ascii=False), args.out)
+        else:
+            print(report["entry"], "ELIGIBLE" if report["eligible"] else "HOLD")
+            for key, row in report["lineage"].items():
+                print(f"  {key} · {row['kind']} · {', '.join(row['families'])} · {row['basis']}")
+            for reason in report["reasons"]:
+                print(f"  {reason}")
+        return 0
     if args.compare_arms:
+        if policy:
+            raise ValueError("A retrospective --compare-arms opens both models. Run separately from source exclusions.")
         from .birch_arms import compare_library
         if args.like or args.exclude or (args.json and args.html):
             raise ValueError("Compare two named arms separately from a shortlist. Choose one output format.")
@@ -162,7 +205,8 @@ def report_templates(args):
         raise ValueError("Use --stitch-max with --compare-arms DONOR RECIPIENT.")
     if args.html:
         raise ValueError("Use --html with --compare-arms DONOR RECIPIENT.")
-    rows = find_templates(args.library, like=args.like, exclude=args.exclude, check_cards=args.check_cards)
+    rows = find_templates(args.library, like=args.like, exclude=() if policy else args.exclude,
+                          check_cards=args.check_cards, policy=policy)
     if args.json:
         show_or_save(json.dumps(rows, indent=2, ensure_ascii=False), args.out)
     else:
@@ -178,7 +222,9 @@ def report_templates(args):
                 have_arms = True
         if args.like:
             print("Δ gives the differences in arm length, middle paired length and the two ordered flanks combined.")
-        if have_arms:
+        if policy and not rows:
+            print("No eligible templates. Use --audit-source NAME to see the reasons.")
+        if have_arms and not policy:
             print("For retrospective inspection of both designs, use --compare-arms DONOR RECIPIENT --html.")
     return 0
 

@@ -490,6 +490,12 @@ All 18 drawings built three Coot 1.3.3 duplexes and reproduced the complete phys
 
 The 18 registered base drawings cover 2T3, 2T5, 2T6, 2T7, 2T8, 2T13, 3T7, 3T12 through 3T18, 4T7, 4T17, 4T24 and 4T28. A prospective search can use the target drawing while its solved coordinates stay closed. Eligibility of a whole donor for cutting requires the source strand/image correspondence and the target’s physical junction and nick assignments. [Transfer controls](campaign-model-roadmap.md#select-measured-mr-templates-from-a-drawing) · [Variant curation and donor criteria](campaign-model-roadmap.md#curate-variants-under-each-parent-design)
 
+For an independent comparison, [audit the Birch sources](birch-source-audit.md)
+before looking at measured coordinates. Under an audit, apply the same
+`--exclude-family` and `--original-only` choices to both the template
+shortlist and `borrow-bend`. The retrospective arm comparison below
+deliberately opens the recipient.
+
 ### Compare a donor and recipient
 
 Before borrowing a bend, check where each helical strand crosses a junction
