@@ -30,6 +30,55 @@ repository history.
   and see the largest gap over the whole backbone. The ordinary closed
   trace, compact viewer, cut writer and saved scores are unchanged.
 
+### PreMR copy checks
+
+- Explain a repeated one-body Phaser result on run and verification when
+  the PDB records +TNCS, matching transforms and repeated complete chain
+  inventories. Keep the original review status and suggest a separate
+  control if the crystal contents support one copy.
+
+### Paired backbone motion
+
+- Flag a post-release amplitude discrepancy for inspection when independently
+  printed phases and amplitudes agree and all complex residuals fit a bounded
+  single-precision rounding check. Starting guides retain the point check.
+- Allow a site-to-site window on one explicitly paired track, including a
+  translated sticky end in P1. Hold the flanks during the paired guide and
+  geometry transfer, then release all sites in the matched comparisons.
+
+- Save the displayed whole model or density close-up as a PNG from the
+  offline helix viewer. Each image retains the camera and visible layers.
+  Click a phosphate label to clear site labels and gold locators in both
+  views. Choose **Labels** to bring them back without moving the camera.
+
+- Keep whole-cell views available for more low-resolution maps. When
+  the standard display exceeds one million nodes, try wider steps up
+  to 2 Å within the same budget. Local probes and saved values are unchanged.
+
+- Add a whole-model density view above the local phosphate panel in
+  AutoRefine and Refine Doctor helix reports. Dim atoms, fade distant
+  contours and vary map and crystal-image radii independently in 0.2×
+  steps. Large cases keep the local view. No fitting or selection change.
+
+- Inspect signed residuals at full strength or fade them away from
+  visible atoms. The helix viewer now offers local nucleotides, separately
+  labelled crystal copies and density opacity. Up to 256 P sites carry
+  contours. These controls leave the original measurements unchanged.
+
+- Add adjustable map contours and links to the same site across a
+  completed paired trial. Verified tracks show both strands in register,
+  with the return image and a labelled break at each change of strand.
+- Show nearby positive difference density for each phosphate, independently
+  of negative density at the atom. Report local changes of direction over
+  15 and 21 pairs in the paired trial and each released model.
+- Add `--helix-check` to AutoRefine and Refine Doctor for an offline
+  phosphate trace, local contours, strand plots and inspectable values.
+  Refine Doctor also accepts explicit files, reads matching deposited
+  coordinate and reflection CIFs for inspection, and can run a separate,
+  [work-only P1 comparison](docs/paired-motion.md) with unchanged,
+  zero-transfer and moved starts. This opt-in test leaves the checkpoint
+  registry, MR scores and automatic refinement choices unchanged.
+
 ### Birch teaching sources
 
 - Check phosphate placement inside the four oxygens on each directed

@@ -56,6 +56,8 @@ nasolve = [
   "data/restraints/*.txt",
   "data/*.json",
   "data/nasolve.svg",
+  "data/helix-check.html",
+  "data/helix-overview.js",
   "data/premr-cut-view.html",
   "data/premr-paths.html",
   "data/topostitch-view.html",

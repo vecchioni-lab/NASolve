@@ -1,4 +1,6 @@
 """Display verified arm placements and optional drawing checks, without changing the pose."""
+from collections import Counter
+from hashlib import sha256
 import json
 from pathlib import Path
 import shlex
@@ -94,9 +96,62 @@ def _suggest(action, packet, *options, observed=None):
     print("  " + shlex.join(tokens))
 
 
+def show_repeated_body(packet, result, search=None):
+    """Explain a repeated one-body +TNCS writer without reinterpreting the rank."""
+    if result["status"] != "OUTPUT_REVIEW":
+        return
+    rows = [row for row in result["placements"] if row.get("model") and len(row.get("poses", ())) > 1]
+    if not rows:
+        return
+    from .pre_mr import composition_nucleotides
+    from .pre_mr_placements import _pose, read_numbered_search
+    from .pre_mr_pose import _chain_signatures, _heavy_atoms, heavy_atoms_from_pdb
+
+    if search is None:
+        search, checked = read_numbered_search(packet, result["run"])
+        if checked != result:
+            return
+    if search["target_copies"] != 1 or len(search["bodies"]) != 1:
+        return
+    body = search["bodies"][0]
+    if body["nucleotides"] != composition_nucleotides(search):
+        return
+    for row in rows:
+        count = len(row["poses"])
+        if (row.get("nucleotides") != count * body["nucleotides"]
+                or any(pose["ensemble"] != body["id"] for pose in row["poses"])):
+            continue
+        try:
+            path = resolve_artifact_path(row["model"], packet, verify_checksum=False)
+            if path is None:
+                continue
+            raw = path.read_bytes()
+            if sha256(raw).hexdigest() != row["model"]["sha256"]:
+                continue
+            remarks = [s for s in raw.decode("ascii").splitlines() if s.startswith("REMARK ")]
+            if not any("+TNCS" in line.split() for line in remarks):
+                continue
+            transforms = [_pose(line.removeprefix("REMARK ENSEMBLE ")) for line in remarks
+                          if line.startswith("REMARK ENSEMBLE ")]
+            if transforms != row["poses"]:
+                continue
+            source = Counter(_chain_signatures(_heavy_atoms(packet, body["model"])).values())
+            written = Counter(_chain_signatures(heavy_atoms_from_pdb(raw)).values())
+        except (OSError, RuntimeError, ValueError):
+            continue
+        if not source or written != {k: count * n for k, n in source.items()}:
+            continue
+        print(f"  Rank {row['rank']} (+TNCS). One body requested. The PDB has {count} transforms "
+              f"and {count} complete heavy-atom inventories for {body['id']}.")
+        print("  Check ASU contents, inter-copy clashes and the Patterson peak. A helical repeat can "
+              "mimic a translation. If one copy is supported, compare a separate matched Phaser "
+              "control with tncs.use = False. Keep this rank under review.")
+
+
 def show_verified_poses(packet, result, search, observed):
     """Only a written placement with a successful verified search has a pose to inspect."""
     if result["status"] != "PLACEMENTS_RECORDED":
+        show_repeated_body(packet, result, search)
         return
     repeat = "--repeat-orbits" if "asu_repeat" in search else None
     print("Inspect a written rank. The score alone cannot establish strand continuity.")

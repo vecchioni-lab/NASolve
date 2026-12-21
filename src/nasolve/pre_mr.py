@@ -1083,6 +1083,9 @@ def pre_mr_command(args) -> int:
             result = run_search(args.packet, args.phenix_root, args.timeout,
                                 fixed_space_group=args.fixed_space_group)
             print_result(result, args.packet)
+            if result["status"] == "OUTPUT_REVIEW":
+                from .pre_mr_pose_guidance import show_repeated_body
+                show_repeated_body(args.packet, result)
             if result["status"] == "PLACEMENTS_RECORDED":
                 from .pre_mr_pose_guidance import _suggest
                 print("Reopen this run to inspect its written ranks.")

@@ -1169,6 +1169,28 @@ In a nearly symmetric crystal a lower-ranked placement can put the physical nick
 
 Use `--phenix-root PATH` to select an installation or `--timeout SECONDS` to bound the run. The native job uses one CPU. An interrupted, failed or time-limited attempt keeps its directory. `premr verify PACKET --run N` rechecks the returned evidence and reproduces its recorded outcome even after moving the packet. A physical nick assignment needs strand identity, packing and matched refinement as well as a search score.
 
+#### When Phaser writes extra copies
+
+For a single body representing the full assumed ASU, check a repeated
+ensemble before handing the rank to refinement. A helical repeat can
+produce a Patterson peak. A peak alone cannot establish how many
+molecules are in the ASU.
+
+On `premr run` and `premr verify PACKET --run N`, a rank under review
+can report the number of transforms and complete heavy-atom inventories.
+The check requires a +TNCS remark, repeated transforms of the one
+submitted ensemble, and a matching multiple of the nucleotide count and
+every chain's atom identities. Renaming chains is allowed. Whole
+inventories cannot establish a rigid fit or plausible packing. Partial
+or mixed bodies do not trigger this hint.
+
+Inspect the crystal contents, inter-copy clashes and Patterson peak.
+When independent evidence supports a single copy, compare a separate
+Phaser job with `phaser.keywords.tncs.use = False` on the same work rows,
+model, composition and setting. This is a Phenix parameter. NASolve
+neither changes the numbered search nor runs that control automatically.
+The rank stays in `OUTPUT_REVIEW`.
+
 #### Search only the declared space group
 
 If an independently reviewed setting is already declared in your work MTZ,

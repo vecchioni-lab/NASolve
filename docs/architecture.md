@@ -846,6 +846,18 @@ sources stop the run. Nonstandard mode does not apply this symmetry rule.
 7. `nasolve refine-doctor RUN` audits a selected refinement and, when safe,
    runs a finite set of sibling diagnostic branches without changing the
    current checkpoint.
+   [Paired backbone motion](paired-motion.md) is a separate opt-in path.
+   AutoRefine and Refine Doctor share the offline helix report. Its
+   bounded whole-model scene uses helix_overview and the packaged
+   helix-overview.js with the saved cell, operators and normalized grids.
+   Display grids stay in HTML and do not enter checkpoint selection.
+   `refinement_paired_motion` observes the saved model, maps and registry.
+   `topostitch_helix` binds directed strands, pairs, translations and
+   working data. `topostitch_helix_motion` computes a positional guide.
+   `refinement_helix_trial` owns three local comparisons and calls
+   `_helix_native` with the existing Phenix compatibility adapter.
+   `refinement_helix_read` verifies written geometry and working amplitudes.
+   The diagnostic never offers its models to the ordinary selector.
 
 The default command still stops after step 1. `nasolve automr ... --execute`
 runs step 2 and applies step 3. A passing run exits 0; TFZ 7.0–7.99 is retained

@@ -4,6 +4,22 @@ Updated **21 December 2026**. The [audited roadmap](topostitch-roadmap.md)
 is the decision queue. Linden coordinates the Willow/Pine work. Rowan
 checks the native receiver and Hazel checks written chemistry independently.
 
+**[PreMR copy check](pre-mr-models.md#when-phaser-writes-extra-copies).**
+The one-body +TNCS diagnostic is advisory. Inspect the repeated inventory
+and crystal contacts before considering a separate matched control.
+
+**B06 · [Paired motion](paired-motion.md).** AutoRefine and Refine Doctor
+share whole-model and local map views with PNG export and 0.2× radius steps.
+Click a site label to hide labels on both canvases before export. Wider
+display sampling keeps some large low-resolution cells within the same
+budget. Refine Doctor also offers a separate P1 work-only comparison.
+An optional window follows a registered rail across its lattice repeat
+and carries the opposite strand. The final release moves all sites.
+One private replay recovered the ends. A different window improved the
+working residual yet weakened support on the opposite rail. Review both
+rails and any recorded rounding warning. Keep the screen advisory until
+independent controls establish specificity. No automatic adoption.
+
 **First open experiment · [899-9N](campaign-model-roadmap.md#automatic-mr-recovery-across-a-campaign).**
 Keep this first until a repeatable automatic run reaches a checked solve.
 [`premr trace`](duplex-register.md) constructs seven resequenced strands

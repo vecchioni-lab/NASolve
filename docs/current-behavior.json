@@ -1021,6 +1021,22 @@
       "result": "Use the exact measured parent and its current native reading. Supply a complete junctions.json, this run’s generator-qualified Phaser/premr-placement.json or an intact Pine preview.json. Fits one bond, four angles and three torsions per declared image link. Inspect each saved ID in the child. Use a fresh receipt alone to continue the group.",
       "guide": "docs/cif-doctor.md#fit-a-verified-cut"
     },
+    "helix_check": {
+      "title": "Inspect a winding or bend error along a DNA backbone",
+      "mode": "read_only",
+      "argv": ["nasolve", "refine-doctor", "RUN", "--from", "REFINEMENT_ID", "--helix-check", "NEW_VIEW"],
+      "reopen_argv": ["nasolve", "refine-doctor", "--helix-files", "MODEL", "MAP_MTZ", "--helix-check", "OTHER_VIEW"],
+      "result": "Open index.html locally. Inspect main and difference density from the whole model down to individual phosphates. Adjust atom brightness, fade and map or image radii in 0.2× steps. Click a site label to hide labels in both views. Restore with Labels. Save either view as a PNG. Larger cases retain the local view. Matching deposited model and reflection CIFs also support inspection. No fitting or selection.",
+      "guide": "docs/paired-motion.md"
+    },
+    "paired_motion": {
+      "title": "Test a paired helix move with unchanged and zero-transfer controls",
+      "mode": "opt_in",
+      "argv": ["nasolve", "refine-doctor", "--helix-files", "MODEL", "MAP_MTZ", "--helix-work", "WORK_MTZ", "F_MODEL_MTZ", "--helix-check", "NEW_VIEW"],
+      "reopen_argv": ["nasolve", "refine-doctor", "--helix-files", "MODEL", "MAP_MTZ", "--helix-check", "NEW_TRIAL", "--try-helix", "COMPLETED_PLAN"],
+      "result": "P1 standard DNA only. Supply an independently separated working run. Complete the track plan beside its working MTZs. Optionally specify a paired window on a declared forward rail, including across a registered repeat. The second command runs three matched native arms. Compare both rails, crystal contacts and work after all-site release. No selection.",
+      "guide": "docs/paired-motion.md#compare-three-starts"
+    },
     "regularize_junctions": {
       "title": "Compare strained junction angles after five Phenix cycles",
       "mode": "opt_in",

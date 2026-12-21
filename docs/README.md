@@ -6,6 +6,9 @@ command contracts. The [short handoff](development-handoff.md) records ownership
 evidence and the next bounded task. The [TopoStitch descriptor](topostitch.md)
 explains the full path; the [audited roadmap](topostitch-roadmap.md) owns open gates.
 
+[Inspect a winding or bend error](paired-motion.md) on saved maps, after
+an AutoRefine round or with a separate matched P1 trial.
+
 **Two ways to reach placement.** With a drawing, NASolve can
 [build a model from the ordered strands](drawing-to-coot.md#start-a-two-crystal-experiment).
 With an independent model, [pause the campaign after Phaser](campaign-full-auto.md#review-one-dataset).
