@@ -1169,6 +1169,21 @@ In a nearly symmetric crystal a lower-ranked placement can put the physical nick
 
 Use `--phenix-root PATH` to select an installation or `--timeout SECONDS` to bound the run. The native job uses one CPU. An interrupted, failed or time-limited attempt keeps its directory. `premr verify PACKET --run N` rechecks the returned evidence and reproduces its recorded outcome even after moving the packet. A physical nick assignment needs strand identity, packing and matched refinement as well as a search score.
 
+To check which installation NASolve finds, use the same path for the
+offline check and the search. Inspect the reported source and executable
+paths first. If the path is unusable, discovery can fall back to another
+installation.
+
+```sh
+nasolve --phenix-root "/path/to/phenix" check --offline
+nasolve --phenix-root "/path/to/phenix" premr run PACKET
+```
+
+Both `premr run` and `premr whole --regularize` accept the option before
+`premr` or after the action. If both appear, the action's path takes
+precedence. Checking an installation does not qualify its reflection
+selectors for a later AutoRefine round.
+
 #### When Phaser writes extra copies
 
 For a single body representing the full assumed ASU, check a repeated
