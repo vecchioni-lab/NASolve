@@ -223,7 +223,7 @@ def _project(design, labels, points, crystal, repeats, arms, frames, step, guide
                                                   for r in crossings)}
 
 
-def _views(row, design, labels, points, crystal, repeats, along, guide=None):
+def _views(row, design, labels, points, crystal, repeats, along, guide=None, step_axes=None):
     import gemmi
 
     ab, _, bc = (gemmi.Op(op) for op in row["operators"])
@@ -232,9 +232,14 @@ def _views(row, design, labels, points, crystal, repeats, along, guide=None):
         frames.append(gemmi.Op(row["return"]))
     arms = [images.Arm(k, rev, offset, crystal.identity)
             for k, rev, offset in zip(row["hosts"], row["reversed"], row["offsets"])]
-    # Probe both rails of this assignment, keeping the same three face operators.
-    views = [_project(design, labels, points, crystal, repeats, variant, frames, step, guide)
-             for _, step, variant in islice(images.adjacent(arms, along), 3)]
+    # Choose by drawing axis, even when a different host supplies the guide.
+    # _project reuses the first arm for its returned copy in the fourth frame.
+    views = []
+    for _, step, variant in islice(images.adjacent(arms, along), 3):
+        if step_axes is not None:
+            variant = [new if a in step_axes else old
+                       for a, new, old in zip(design.axes, variant, arms, strict=True)]
+        views.append(_project(design, labels, points, crystal, repeats, variant, frames, step, guide))
     for projected, measured in zip(views[1]["crossings"], row["spans_A"], strict=True):
         if not math.isclose(projected["O3_O5_A"], measured, abs_tol=1e-6, rel_tol=0):
             raise ValueError("The directed endpoint images do not reproduce the original span.")
@@ -251,10 +256,15 @@ def _order(design):
     return [order.index(site) for site in design.donors]
 
 
-def explore(design, labels, points, crystal, repeats, along, *, all_paths=False, guide=None):
+def explore(design, labels, points, crystal, repeats, along, *, all_paths=False, guide=None, step_axes=None):
     """Enumerate within the ordinary oxygen window. Preserve all rows and distinguish return types."""
-    tables = images.pair_tables(design, points, crystal, repeats)
     axes = design.axes
+    if step_axes is not None:
+        if (not isinstance(step_axes, (list, tuple)) or not step_axes or
+                any(a not in axes for a in step_axes) or len(set(step_axes)) != len(step_axes)):
+            raise ValueError("Use --step-axis once per chosen drawing axis from " + ", ".join(axes) + ".")
+        step_axes = [a for a in axes if a in step_axes]
+    tables = images.pair_tables(design, points, crystal, repeats)
     order = _order(design)
     paths, support = [], []
     for hosts in permutations(axes):
@@ -293,7 +303,8 @@ def explore(design, labels, points, crystal, repeats, along, *, all_paths=False,
                             "See the complete table. No individual view was chosen.")
             continue
         for row in leaders:
-            row["views"] = _views(row, design, labels, points, crystal, repeats, along, guide)
+            row["views"] = _views(row, design, labels, points, crystal, repeats, along,
+                                  guide=guide, step_axes=step_axes)
             if all_paths:
                 steps = row["views"][1]["along_guides"].values()
                 row["maximum_step_A"] = max(*row["spans_A"], *(s["longest"]["O3_O5_A"] for s in steps))
@@ -314,6 +325,7 @@ def explore(design, labels, points, crystal, repeats, along, *, all_paths=False,
     return {"schema": "nasolve.premr-junction-paths/1",
             **({"project_reach": True} if guide is not None else {}),
             **({"all_paths": True} if all_paths else {}),
+            **({"step_axes": step_axes} if step_axes is not None else {}),
             "status": "PATHS_FOR_REVIEW" if paths else "NO_PATH_IN_WINDOW",
             "selected": None, "assignments_in_window": len(paths), "step_along": along,
             "counts": counts, "support": support, "paths": paths, "warnings": warnings,

@@ -258,7 +258,7 @@ def test_shift_measures_used_axial_links_and_keeps_reciprocal_faces(tmp_path, mo
 
 def test_real_face_search_measures_returning_arm_across_a_screw(tmp_path):
     """Plant six exact spans in P65 with one reversed guide and no precomputed faces."""
-    from nasolve.pre_mr_trace_paths import explore
+    from nasolve.pre_mr_trace_paths import _views, explore
 
     strands, plans = drawings(tmp_path / "drawing", index=0)
     design = trace.triangle(strands, plans, {"G": 10})
@@ -295,6 +295,14 @@ def test_real_face_search_measures_returning_arm_across_a_screw(tmp_path):
         assert row["kind"] == "screw" and row["after"] == "x,y,z-1"
         assert row["views"][2]["offsets"] == [1, delta, 1]
         assert row["views"][0]["offsets"] == [-1, -delta, -1]
+        first_two = _views(row, design, labels, points, crystal, repeats, along, step_axes=["B", "D"])
+        assert first_two[1] == row["views"][1]
+        assert first_two[2]["offsets"] == [1, delta, 0]
+        assert first_two[0]["offsets"] == [-1, -delta, 0]
+        for j in (0, 2):
+            for k, rail in enumerate(first_two[j]["rails"]):
+                expected = row["views"][1 if rail["axis"] == "F" else j]
+                assert rail == expected["rails"][k]
         for link in row["views"][1]["crossings"]:
             d, e = link["donor"], link["acceptor"]
             for end in (d, e):
@@ -520,3 +528,59 @@ def test_predicted_spans_follow_a_rotated_return_and_wrapped_reverse_rail(tmp_pa
                         sugar = [.5*x - h*y + 42., h*x + .5*y, z - 10.5]
                     ends.append(np.array(sugar))
                 assert q["spans_A"][j] == pytest.approx(np.linalg.norm(ends[0] - ends[1]))
+
+
+def test_step_axis_carries_both_rails_and_the_return_without_moving_other_axes(tmp_path, monkeypatch, capsys):
+    args, design, _ = _with_phosphorus(tmp_path, monkeypatch)
+    args += ["--project-reach", "--all-paths", "--step-along", "drawing"]
+    paths = []
+    for name, axes in (("all", []), ("first", ["B"]), ("two", ["F", "D"])):
+        out = tmp_path / (name + ".html")
+        flags = [item for a in axes for item in ("--step-axis", a)]
+        assert main([*args, *flags, "--out", str(out)]) == 0
+        printed = capsys.readouterr().out
+        data = json.loads(out.with_suffix(".json").read_bytes())
+        if axes:
+            assert data.pop("step_axes") == [a for a in design.axes if a in axes]
+            assert "Drawing axes to step" in printed and "step_axes" in out.read_text()
+            assert main([*args, *flags, "--check", str(out)]) == 0
+            assert main([*args, "--check", str(out)]) == 2
+        else:
+            assert "step_axes" not in data and "step_axes" not in out.read_text()
+        row, = data["paths"]
+        paths.append(row.pop("views"))
+        if not axes:
+            baseline = data
+        assert data == baseline
+    assert main([*args, "--step-axis", "D", "--step-axis", "F",
+                 "--check", str(tmp_path / "two.html")]) == 0
+    assert main([*args, "--step-axis", "B", "--check", str(tmp_path / "two.html")]) == 2
+
+    # First guide occurs twice in the translating walk. Its two copies must agree.
+    full, one, two = paths
+    assert one[1] == full[1] == two[1]
+    for probe, selected in ((one, {"B"}), (two, {"D", "F"})):
+        for j in (0, 2):
+            assert probe[j]["offsets"] == [j-1 if a in selected else 0 for a in design.axes]
+            assert len(probe[j]["rails"]) == 8
+            for k, rail in enumerate(probe[j]["rails"]):
+                source = full[j] if rail["axis"] in selected else full[1]
+                assert rail == source["rails"][k]
+            for k, turn in enumerate(probe[j]["crossings"]):
+                for end in ("donor", "acceptor"):
+                    source = full[j] if turn[end]["axis"] in selected else full[1]
+                    assert turn[end] == source["crossings"][k][end]
+            assert len(probe[j]["projected_reach"]["spans_A"]) == 6
+
+
+def test_step_axis_checks_the_drawing_even_without_a_complete_path(tmp_path, monkeypatch, capsys):
+    args = synthetic(tmp_path / "packet", monkeypatch, partial=True)
+    out = tmp_path / "never.html"
+    for flags in (["--step-axis", "G"], ["--step-axis", "D", "--step-axis", "D"]):
+        assert main([*args, *flags, "--out", str(out)]) == 2
+        assert "--step-axis" in capsys.readouterr().err
+        assert not list(tmp_path.glob("never.*"))
+    assert main([*args[:-2], "--step-axis", "D", "--cuts", str(tmp_path / "never")]) == 2
+    assert not (tmp_path / "never").exists()
+    with pytest.raises(ValueError, match="--topology explore"):
+        trace.trace_junctions(tmp_path / "packet", 1, 1, step_axes=["D"])

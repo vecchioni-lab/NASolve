@@ -38,7 +38,9 @@ workflow still needs a checked repair and refinement.
 
 **W613–614 · [Inspect each return and the opposing sugars](duplex-register.md#predict-the-reach-of-the-opposite-sugars).**
 On a complete three-duplex rank, use `premr trace --topology explore`.
-Add `--all-paths --project-reach` for straight parts. At the same spacing
+Add `--all-paths --project-reach` for straight parts. To move only
+one duplex use [`--step-axis`](duplex-register.md#step-one-duplex-at-both-junctions).
+At the same spacing
 check both crossings, the remaining steps, the opening and every cell
 translation. Read the marker fit and flanking spans before trusting a
 predicted sugar. Separate placements need a common origin and independent

@@ -22,6 +22,10 @@ use one-based positions along each 5′→3′ guide. In the detailed views,
 `along_guides` counts the other intended backbone steps once, lists changes
 of image or written residue adjacency and reports the longest span per
 target axis. The nick and the returned copy contribute no extra steps.
+The optional `--step-axis` probe adds `step_axes` in drawing order.
+The two neighbouring views change only those drawing axes after resolving
+host assignments and orientation. This includes the return of the first
+guide. Omitting the switch preserves the original three-axis report.
 With `--all-paths`, the report adds `all_paths: true` and each path adds
 `maximum_step_A`, the maximum unshifted O3′–O5′ distance over all intended
 steps, including crossings. The viewer includes every row in every class

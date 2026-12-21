@@ -76,6 +76,9 @@ def add_pre_mr_parser(subparsers):
                        help="with --score-work, calculate CC only for the first N registers by span, including ties and alternate labels")
     trace.add_argument("--step-along", choices=("host", "drawing"), default="host",
                        help="count ±1 bp on each placed host (default) or in the target axis direction")
+    trace.add_argument("--step-axis", action="append", metavar="AXIS",
+                       help="with --topology explore, step both rails of this drawing axis only. "
+                            "Repeat for another axis. All three step by default.")
     trace.add_argument("--minimum", type=int, help="with --cuts, write only this numbered minimum (starting at 1)")
 
     pose = actions.add_parser("pose", help="measure where each submitted body sits in a written Phaser placement")

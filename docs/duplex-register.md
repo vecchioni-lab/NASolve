@@ -27,7 +27,8 @@ nasolve premr trace "$packet" --run 1 --rank 1 --observed-mtz 9N.mtz --out posit
 **Start with a single jointly placed rank.** The diagram shows the intervals
 between junctions. The rungs give paired positions. Arrows follow image
 choices, with B′ denoting the next occurrence of B. The optional C1′
-prediction follows exactly these arrows. A copy of the same
+prediction follows exactly these arrows. When you step only D, its two
+ends move together. B, F and the return B′ keep their positions. A copy of the same
 duplex can fit several separate single-body searches. Different searches
 can also have different origins along a polar axis. Inspect them separately
 until a joint placement establishes their relative positions.
@@ -128,6 +129,41 @@ The compact viewer measures only the paths it shows. Omit `--all-paths`
 on both calls to use that scope.
 A bent or borrowed body cannot supply its own straight reference. Omit
 `--project-reach` in that case and inspect the placed steps directly.
+
+### Step one duplex at both junctions
+
+When one face looks convincing, hold its two duplexes steady. For
+example, keep the B–D face and move F by one paired position in either
+direction. This moves the F side at **both** remaining junctions. Both
+rails move together, preserving the number of pairs between the turns.
+
+~~~sh
+nasolve premr trace "$packet8" --run 1 --rank 1 --observed-mtz 8N.mtz --topology explore --step-axis F --step-along drawing --out step-F.html
+nasolve premr trace "$packet8" --run 1 --rank 1 --observed-mtz 8N.mtz --topology explore --step-axis F --step-along drawing --check step-F.html
+~~~
+
+- Read the drawing axes in the terminal or at the top of the report.
+  Use the through-strand name from the drawing, even if a different
+  placed duplex supplies it. Here F names an axis. In the orientation
+  column F means forward.
+- To hold only B, use `--step-axis D --step-axis F` on both commands
+  with a fresh filename. Omit the axis switches to move all three.
+  Without `--step-along drawing`, +1 follows the placed host. On a
+  reversed host the two directions are opposite.
+- At zero the original rank and all crystal operators are unchanged.
+  If B moves, its returning copy B′ moves with it. Check each direction
+  on each affected face. Two endpoints on different paths cannot be
+  combined into a single repaired model.
+- Add `--all-paths` to inspect every admitted path, or `--project-reach`
+  for straight parts. Repeat all options with `--check`. These are
+  inspection views only. The closed cut writer does not read them.
+
+In one previously studied bent placement, the closest historical junction
+assignment was one F step from the sugar-reach leader. After five cycles
+on the fragments, reaching the closest assignment required moving D and F.
+On a straight placement the starting host assignment had to change as
+well. These are retrospective checks of which alternatives can be seen.
+They do not identify which axis to move on a new crystal.
 
 ### Interpreting the paths
 

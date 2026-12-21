@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="502" viewBox="0 0 1120 502" role="img" aria-labelledby="title desc">
 <title id="title">Does following the three junctions return to the same duplex?</title>
-<desc id="desc">A complete rank fixes a common frame. In the 899 drawing B, D and F carry 8, 9 and 9 paired positions between junctions. The ordered circuit can return after one or several turns, translate or advance on a screw. The three crossover pairs and the other 113 backbone steps are separate checks. The opposite sugars follow the same returning image.</desc>
+<desc id="desc">A complete rank fixes a common frame. In the 899 drawing B, D and F carry 8, 9 and 9 paired positions between junctions. The ordered circuit can return after one or several turns, translate or advance on a screw. The three crossover pairs and the other 113 backbone steps are separate checks. The opposite sugars follow the same returning image. Stepping a single duplex moves both its rails while holding the other two duplexes.</desc>
 <defs>
   <style>
     text{font:17px -apple-system,BlinkMacSystemFont,Arial,sans-serif;fill:#1c3541}
@@ -64,7 +64,7 @@
   <text x="191" y="199" text-anchor="middle" class="key">One circuit from B to B′</text>
   <text x="19" y="233">Check the two opposing steps</text>
   <text x="19" y="256">in a common image at each corner.</text>
-  <text x="19" y="280" class="detail">Whole duplexes share one frame.</text>
+  <text x="19" y="280" class="detail">Step D alone to hold B, F and B′.</text>
 </g>
 <g transform="translate(765 96)">
   <rect width="333" height="304" rx="11" class="card"/>

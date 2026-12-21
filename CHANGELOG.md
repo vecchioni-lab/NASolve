@@ -10,6 +10,11 @@ repository history.
 
 ### Junction paths
 
+- Add `--step-axis` to `premr trace --topology explore` to move one
+  drawing duplex at both junctions. Repeat for a second moving duplex.
+  The neighbouring views, saved report and SVG identify the axes.
+  Without this option all three still move and prior reports replay.
+
 - Add `--project-reach` to `premr trace --topology explore` to predict
   opposite C1′ spans from the placed phosphorus markers on straight guides.
   Each displayed step includes the returning image, marker fit error,

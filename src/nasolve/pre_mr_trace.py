@@ -212,13 +212,16 @@ def mark_phosphates(trial, sampled):
 
 
 def trace_junctions(packet, number, rank, *, observed_mtz=None, cuts=None, minimum=None, along="host",
-                    score_work=False, reach_first=None, topology="closed", all_paths=False, project_reach=False):
+                    score_work=False, reach_first=None, topology="closed", all_paths=False, project_reach=False,
+                    step_axes=None):
     """Read the verified placement. Optional cut trials remain separate from the search."""
     try:
         from . import pre_mr_trace_images as images
     except ImportError as exc:
         raise RuntimeError("Install NASolve[topology] for junction tracing.") from exc
 
+    if step_axes is not None and topology != "explore":
+        raise ValueError("Use --step-axis with --topology explore.")
     if project_reach and topology != "explore":
         raise ValueError("Use --project-reach with --topology explore.")
     if all_paths and topology != "explore":
@@ -280,7 +283,7 @@ def trace_junctions(packet, number, rank, *, observed_mtz=None, cuts=None, minim
                 raise ValueError("--project-reach needs the original straight duplex parts. "
                                  "Omit it to inspect this placement without a sugar prediction.")
         measurements = explore(design, labels, points, crystal, repeats, along,
-                               all_paths=all_paths, guide=guide)
+                               all_paths=all_paths, guide=guide, step_axes=step_axes)
         return {**common, "target_copies": pose["target_copies"], "placed_bodies": len(pose["bodies"]),
                 "span_reference_A": images.OXYGEN_SPAN, "maximum_span_error_A": images.SEARCH_ERROR,
                 **measurements}
@@ -358,6 +361,8 @@ def command(args):
         from .pre_mr_path_report import command as explore_paths
 
         return explore_paths(args)
+    if args.step_axis:
+        raise ValueError("Use --step-axis with --topology explore.")
     if args.project_reach:
         raise ValueError("Use --project-reach with --topology explore.")
     if args.all_paths:

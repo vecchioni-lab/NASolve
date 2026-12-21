@@ -30,13 +30,16 @@ def _save_or_check(report, files, check):
     outputs = [(files[0], report_bytes(report))]
     if len(files) == 2:
         page = report_template("premr-paths.html")
-        if not report.get("project_reach"):
-            # The optional panel must not change a byte of a previous HTML replay.
-            before, _, rest = page.partition(" // BEGIN projected reach\n")
-            _, end, after = rest.partition(" // END projected reach\n")
-            if not end:
-                raise ValueError("Missing projection section in the junction path template.")
-            page = before + after
+        # Keep previous HTML replays byte-identical when an option is absent.
+        for field, panel in (("project_reach", "projected reach"), ("step_axes", "step axes")):
+            if not report.get(field):
+                before, _, rest = page.partition(f" // BEGIN {panel}\n")
+                _, end, after = rest.partition(f" // END {panel}\n")
+                if not end:
+                    raise ValueError(f"Missing {panel} section in the junction path template.")
+                page = before + after
+        scope = "the chosen duplexes" if report.get("step_axes") else "all three duplexes"
+        page = page.replace("__STEP_SCOPE__", scope)
         data = json.dumps(report, allow_nan=False, separators=(",", ":")).replace("<", "\\u003c")
         outputs.append((files[1], page.replace("__PATHS__", data, 1).encode("utf-8")))
     if check:
@@ -54,7 +57,7 @@ def command(args):
     report = trace_junctions(args.packet, args.run, args.rank, observed_mtz=args.observed_mtz,
                              cuts=args.cuts, minimum=args.minimum, along=args.step_along,
                              score_work=args.score_work, reach_first=args.reach_first, topology="explore",
-                             all_paths=args.all_paths, project_reach=args.project_reach)
+                             all_paths=args.all_paths, project_reach=args.project_reach, step_axes=args.step_axis)
     if files:
         _save_or_check(report, files, args.check is not None)
         print(("Verified " if args.check else "Saved ") + " and ".join(map(str, files)))
@@ -65,6 +68,8 @@ def command(args):
              else "Original observations were not rechecked."))
     print("Paired positions between junctions: " +
           ", ".join(f"{a} {j-i}" for a, (i, j) in report["intervals"].items()))
+    if report.get("step_axes"):
+        print("Drawing axes to step " + ", ".join(report["step_axes"]) + f" (±1 along the {args.step_along}).")
     print("Nearest axial copies, before assigning junctions:")
     for axis, images in report["axial_images"].items():
         best = images[0]

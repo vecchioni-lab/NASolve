@@ -110,7 +110,7 @@ header .push{margin-left:0}header>div{gap:4px 11px}.tools button{padding:4px 8px
  <p>Each guide uses its nearest unique axial continuation. Axial RMS measures errors in two O3′–O5′ spans and two paired sugar spans relative to 2.5 and 10.6 Å. A face needs both reciprocal steps in one common image. Three faces must agree on the two ends of every arm. Offsets are relative to each placed duplex. They can differ. F and R indicate forward and reversed tracks with 5′→3′ polarity preserved.</p>
  <p>For a walk A → B → C → A′, AB carries the second guide into the first frame. The return is AB × BC × inverse(AC), with full cell translations retained. Take the first power restoring orientation. A remaining translation means the walk advances. The operation describes the path through this placement. It cannot determine how many independent molecules scatter or which ends are bonded.</p>
  <p id="operators"></p>
- <p>Only the unshifted measurements determine the lists. The adjacent steps hold the three junction images fixed while moving both rails of all three duplexes. They can fall outside the search window. O3′–P uses the original placed P if present. No relocated phosphate was built. Individual spans can be poor before chemical repair.</p>
+ <p>Only the unshifted measurements determine the lists. The adjacent steps hold the three junction images fixed while moving both rails of __STEP_SCOPE__. They can fall outside the search window. O3′–P uses the original placed P if present. No relocated phosphate was built. Individual spans can be poor before chemical repair.</p>
  <p>F follows the forward rail of the placed guide. R reverses direction and exchanges rails to preserve strand polarity. Each step moves two rails. The within-guide check follows physical strand order, including steps between different written fragments and through axial copies. A wrap crosses from one axial copy to another. The two intended nick ends stay separate.</p>
  <p id="sources"></p>
 </details>
@@ -218,6 +218,12 @@ function draw(){
  const font={"font-size":w<350?10:12,"font-family":"system-ui",fill:"#274950"};
  svg("text",{x:9,y:21,...font},"#"+row.id+" · "+labels[row.kind]+" · "+walk+" → "+r.axes[0]+(row.kind==="closed"?"":"′")+" · "+(step>0?"+1":step)+" bp");
  svg("text",{x:9,y:36,...font},"Centre  □ 5′   ◇ 3′    ·    offsets "+view.offsets.join(" / ")+(focus===-1?"":"   ·   "+(faceIds.includes(focus)?r.pairs[faceIds.indexOf(focus)].join(" ↔ "):highlighted()[0].donor.drawing+" → "+highlighted()[0].acceptor.drawing)));
+ // BEGIN step axes
+ const moving=r.step_axes.join(", "), held=r.axes.filter(a=>!r.step_axes.includes(a));
+ const caption="Step "+moving+" · "+r.step_along;
+ text("stepNote", "Drawing axes · "+caption+(held.length?" · hold "+held.join(", "):"")+" · offsets "+view.offsets.join(" / ")+(step?"":" · measured path"));
+ svg("text",{x:w-9,y:h-10,"text-anchor":"end",...font},caption);
+ // END step axes
  const bar=10*scale;
  svg("line",{x1:10,x2:10+bar,y1:h-14,y2:h-14,stroke:font.fill,"stroke-width":2});
  svg("text",{x:17+bar,y:h-10,...font},"10 Å");

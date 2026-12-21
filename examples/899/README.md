@@ -104,6 +104,10 @@ nasolve premr trace "$packet8" --run 1 --rank 1 --observed-mtz 8N.mtz --topology
 nasolve premr trace "$packet8" --run 1 --rank 1 --observed-mtz 8N.mtz --topology explore --all-paths --check all.html
 ~~~
 
+To hold B and D steady, add `--step-axis F --step-along drawing` to
+both commands with a new filename. Inspect what happens at both ends of F.
+For a second moving duplex, [repeat the axis switch](../../docs/duplex-register.md#step-one-duplex-at-both-junctions).
+
 In **all.html**, compare Screw #1 and #24 on this rank. With #24, the
 longest break falls on the supplied centre opening. B10→B11 still
 spans 15.05 Å. IDs belong to the exact rank and drawing. The expanded
