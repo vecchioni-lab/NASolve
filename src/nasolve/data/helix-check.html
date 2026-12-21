@@ -40,6 +40,8 @@ h2{font-size:21px;letter-spacing:-.035em;margin:1px 0 0;line-height:1.2}
 #palette span{display:flex;gap:4px;align-items:center;text-shadow:0 1px 4px #001721}
 #palette i{background:currentColor;width:8px;height:8px;border-radius:50%}
 #hot{left:14px;bottom:10px;color:#e4f3fc;background:#071a28d9;padding:5px 9px;border-radius:5px;pointer-events:none;font-variant-numeric:tabular-nums}
+#hot[hidden]{display:none}
+[data-labels][aria-pressed=true]{background:#d4f4ee;color:#0e3640}
 #zoomTools{flex-direction:column;right:11px;top:11px}
 #zoomTools button{background:#0b2236bd;border:1px solid #537080;color:#ebfaff;font-size:18px;width:30px;height:30px;line-height:1;padding:0}
 #sky{padding:9px 13px;border-top:1px solid #304c60}#sky select{font-size:13px;padding:4px 6px;color:#e5f3fb;background:#18384e;border-color:#45647b}#sky input{accent-color:#8ae2c8;cursor:pointer;margin:0}
@@ -83,7 +85,8 @@ h2{font-size:21px;letter-spacing:-.035em;margin:1px 0 0;line-height:1.2}
 <div class="controls"><strong>Inspect</strong><select id="site" aria-label="Phosphate"></select><button id="next">Next red →</button><select id="region" aria-label="Suspicious stretches"></select><button id="reset">Reset view</button></div>
 <section id="overview">
 <header><div><small class="eyebrow">01 &nbsp; / &nbsp; FULL MODEL</small><h2>Whole model</h2></div>
- <div class="controls"><button id="arms">Side view</button><button id="opposite">Other face</button><button id="homeAll">Reset</button><button id="bigAll" aria-pressed="false">Expand</button><button type="button" data-png="whole" aria-label="Save whole model as PNG">↓ PNG</button></div></header>
+ <div class="controls"><button id="arms">Side view</button><button id="opposite">Other face</button><button id="homeAll">Reset</button><button id="bigAll" aria-pressed="false">Expand</button>
+ <button type="button" data-labels="whole" aria-label="Phosphate labels" aria-pressed="true">Labels</button><button type="button" data-png="whole" aria-label="Save whole model as PNG">↓ PNG</button></div></header>
 <div class="field">
 <canvas id="whole" aria-label="Whole model with saved density. Drag to turn. Click a phosphate to inspect it below." tabindex="0"></canvas>
 <div id="palette"></div>
@@ -108,7 +111,7 @@ h2{font-size:21px;letter-spacing:-.035em;margin:1px 0 0;line-height:1.2}
 </div>
 
 <p id="contourLimit" role="status" hidden></p>
-<div class="below"><small>Drag to rotate · scroll to zoom · pick a phosphate to inspect below.</small><button id="goLocal">Close-up ↓</button></div>
+<div class="below"><small>Drag to rotate · scroll to zoom · pick a phosphate · click its label to hide labels.</small><button id="goLocal">Close-up ↓</button></div>
 <details><summary>Map radius and crystal images</summary>
 <p>Both radii advance in 0.2× steps. <b id="unitLabel"></b> is the shortest cell edge. Centre the spheres on the mean P position or the selected site. Zoom out for a wider field. Violet shows other crystal images clipped at P. End mates, when present, highlights the declared partners independently.</p>
 <p>Density fade dims contours away from the nucleic acid atoms in this model, including signal near other copies. Set fade to zero to see the full contour. Atom brightness follows both views. Dots use a periodic grid with steps up to <span id="spacingLabel"></span>. The local probes use the original maps. A rung indicates a supplied pairing, even if open.</p>
@@ -122,7 +125,7 @@ h2{font-size:21px;letter-spacing:-.035em;margin:1px 0 0;line-height:1.2}
 <select id="mainLevel" aria-label="Main map contour"><option>0.5</option><option selected>1</option><option>1.5</option><option>2</option></select>σ
 <label style="color:#ff8da0"><input id="loss" type="checkbox" checked>Negative</label><label style="color:#7ee5af"><input id="gain" type="checkbox" checked>Positive</label>
 <select id="diffLevel" aria-label="Absolute difference map contour"><option>2</option><option>2.5</option><option selected>3</option><option>3.5</option><option>4</option><option>5</option></select>σ
-<button id="zoom">Local view</button><button type="button" data-png="trace" aria-label="Save close-up as PNG">↓ PNG</button><small id="cube"></small></div>
+<button id="zoom">Local view</button><button type="button" data-labels="trace" aria-label="Phosphate labels" aria-pressed="true">Labels</button><button type="button" data-png="trace" aria-label="Save close-up as PNG">↓ PNG</button><small id="cube"></small></div>
 <div class="layers">
 <button id="fade" aria-pressed="false" title="Fade red and green away from visible atoms. Click again to see the full residual.">Fade distant</button>
 <button id="bases" aria-pressed="false" title="Show local nucleotides in this asymmetric unit">Nucleotides</button>
@@ -150,6 +153,15 @@ let i=Math.max(0,rows.findIndex(r=>r.red)),a=.45,b=-.28,zoom=1,drag=null,dots=[]
 const pinned=rows.findIndex(r=>encodeURIComponent(r.site)===location.hash.slice(1)||r.site===location.hash.slice(1));
 if(pinned>=0)i=pinned;
 const params=new URLSearchParams(location.search);
+// Screen-space hit boxes use CSS pixels even on a high-resolution canvas.
+const labelBoxes=new Map(),labelButtons=document.querySelectorAll('[data-labels]');
+let showLabels=params.get('labels')!=='0';
+function hitLabel(canvas,e){
+ const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
+ return showLabels&&labelBoxes.get(canvas)?.some(([cx,cy,w,h])=>Math.abs(x-cx)<=w&&Math.abs(y-cy)<=h)
+}
+function toggleLabels(){showLabels=!showLabels;draw()}
+for(const button of labelButtons)button.onclick=toggleLabels;
 for(const id of ['mainLevel','diffLevel'])if([...el(id).options].some(o=>o.value===params.get(id)))el(id).value=params.get(id);
 for(const id of ['main','loss','gain'])el(id).checked=params.get(id)!=='0';
 const camera=['a','b','zoom'].map(k=>Number(params.get(k)));
@@ -168,6 +180,7 @@ function compareLink(link,path){
   for(const id of ['mainLevel','diffLevel'])q.set(id,el(id).value);
   for(const id of ['main','loss','gain'])q.set(id,+el(id).checked);
   for(const id of layers)q.set(id,+on(id));
+  q.set('labels',+showLabels);
   q.set('contrast',el('contrast').value); overview.archive(q);
   link.href=path+'?'+q+'#'+encodeURIComponent(rows[i].site)
  }
@@ -327,6 +340,8 @@ function line(c,p,q,color,w=1){c.strokeStyle=color;c.lineWidth=w;c.beginPath();c
 function point(c,p,color,z,solid=true){c.beginPath();c.arc(...p,z,0,2*Math.PI);c.fillStyle=c.strokeStyle=color;solid?c.fill():c.stroke()}
 function nearText(d){return ' · nearby +'+fmt(d.diff)+'σ at '+fmt(Math.hypot(...d.shift))+' Å (main '+fmt(d.main)+'σ)'}
 function draw(){
+ for(const button of labelButtons)button.setAttribute('aria-pressed',showLabels);
+ el('hot').hidden=!showLabels;
  overview.sync();
  let r=rows[i];sel.value=i;document.querySelector('#profiles .sel')?.classList.remove('sel');el('p'+i).classList.add('sel');showPair(r.site);
  el('read').textContent=r.site+' '+r.base+'  ·  main '+fmt(r.main)+'σ  ·  difference '+fmt(r.diff)+'σ'+(r.nearby_green?'  ·  nearby +'+fmt(r.nearby_green.diff)+'σ':'')+(r.mixed?'  ·  mixed support':'');
@@ -356,9 +371,15 @@ function draw(){
  c.globalAlpha=Number(el('smallAtoms').value)/100;drawAtoms(c,shown,project,r);
  let y=n=>v/2-Math.min(7,Math.max(n,-7))*(v-40)/14;
  for(let n of [-3,0,1,3]){line(q,[24,y(n)],[u,y(n)],n===0?'#526572':'#dbe5eb');q.fillStyle='#526572';q.fillText(n,10,y(n)+4)}
+ const boxes=[];labelBoxes.set(trace,boxes);
+ function siteLabel(name,x,y,ink){
+  if(!showLabels||!c.globalAlpha)return;
+  c.fillStyle=ink;c.fillText(name,x,y);
+  boxes.push([x,y-4,c.measureText(name).width/2+2,8])
+ }
  for(const t of doc.nearby?.[r.site]||[]){
   let p=project(t.shift.map((x,k)=>x+r.xyz[k]));point(c,p,'#d2adff',4,false);
-  if(zoom>1.45){c.fillStyle='#e6caff';c.fillText(t.site,p[0],p[1]+16)}
+  if(zoom>1.45)siteLabel(t.site,p[0],p[1]+16,'#e6caff')
  }
  dots=[];bars=[];
  for(let j=lo;j<=hi;j++){
@@ -375,20 +396,25 @@ function draw(){
  if(i===j)point(q,[x,y(d.main)],'#db910a',7,false);
  if(u>560||j===i||Math.abs(j-i)%3===0){q.fillStyle='#314961';q.fillText(d.site,x,v-5)}
  }
- for(let {p,j} of dots){let d=rows[j];point(c,p,d.red?'#ff6885':d.blue?'#68adff':'#b8c6cd',j===i?7:4);
+ for(let {p,j} of dots){let d=rows[j];point(c,p,d.red?'#ff6885':d.blue?'#68adff':'#b8c6cd',showLabels&&j===i?7:4);
  c.globalAlpha=1;
- if(i===j)point(c,p,'#ffca58',10,false);
+ if(showLabels&&i===j)point(c,p,'#ffca58',10,false);
  c.globalAlpha=Number(el('smallAtoms').value)/100;
- if(j===i||Math.abs(j-i)%2===0){c.fillStyle=j===i?'#ffce62':'white';c.fillText(d.site,p[0],p[1]-13)}}
+ if(j===i||Math.abs(j-i)%2===0)siteLabel(d.site,p[0],p[1]-13,j===i?'#ffce62':'white')}
  c.globalAlpha=1;
  const size=scale*10>w-68?5:10;c.fillStyle='#e3f3ff';line(c,[16,h-23],[16+scale*size,h-23],'white',2);c.fillText(size+' Å',34+scale*size,h-19)
 }
 trace.onpointerdown=e=>{trace.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,a,b]};
-trace.onpointermove=e=>{if(drag){a=drag[2]+(e.clientX-drag[0])*.012;b=drag[3]+(e.clientY-drag[1])*.012;draw()}};
-trace.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<4){
+trace.onpointermove=e=>{
+ if(!drag){trace.style.cursor=hitLabel(trace,e)?'pointer':'grab';return}
+ const dx=e.clientX-drag[0],dy=e.clientY-drag[1];
+ if(Math.hypot(dx,dy)>=4)drag[4]=true;
+ if(drag[4]){a=drag[2]+dx*.012;b=drag[3]+dy*.012;draw()}
+};
+trace.onpointerup=e=>{if(drag&&!drag[4]&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<4){
  const dist=t=>Math.hypot(e.offsetX-t.p[0],e.offsetY-t.p[1]);
  let d=dots.findLast(t=>dist(t)<8),hit=pickAtoms.filter(t=>dist(t)<7).sort((l,r)=>dist(l)-dist(r))[0];
- if(d)jump(d.j);else if(hit)el('pick').textContent=hit.text
+ if(hitLabel(trace,e)||d?.j===i)toggleLabels();else if(d)jump(d.j);else if(hit)el('pick').textContent=hit.text
 }drag=null};
 trace.onpointercancel=()=>drag=null;trace.onwheel=e=>{e.preventDefault();zoom=Math.min(4,Math.max(.4,zoom*Math.exp(-e.deltaY*.001)));draw()};
 plot.onclick=e=>jump(bars.reduce((p,t)=>Math.abs(t.x-e.offsetX)<Math.abs(p.x-e.offsetX)?t:p).j);

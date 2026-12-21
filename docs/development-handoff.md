@@ -9,7 +9,8 @@ The one-body +TNCS diagnostic is advisory. Inspect the repeated inventory
 and crystal contacts before considering a separate matched control.
 
 **B06 · [Paired motion](paired-motion.md).** AutoRefine and Refine Doctor
-share whole-model and local map views with PNG export and 0.2× radius steps. Wider
+share whole-model and local map views with PNG export and 0.2× radius steps.
+Click a site label to hide labels on both canvases before export. Wider
 display sampling keeps some large low-resolution cells within the same
 budget. Refine Doctor also offers a separate P1 work-only comparison.
 An optional window follows a registered rail across its lattice repeat

@@ -26,6 +26,8 @@ repository history.
 
 - Save the displayed whole model or density close-up as a PNG from the
   offline helix viewer. Each image retains the camera and visible layers.
+  Click a phosphate label to clear site labels and gold locators in both
+  views. Choose **Labels** to bring them back without moving the camera.
 
 - Keep whole-cell views available for more low-resolution maps. When
   the standard display exceeds one million nodes, try wider steps up

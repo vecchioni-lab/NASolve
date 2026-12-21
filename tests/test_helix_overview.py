@@ -24,6 +24,11 @@ def test_helix_report_includes_periodic_controls_without_altering_records(tmp_pa
         assert f'id="{control}"' in html
     for view in ('whole', 'trace'):
         assert html.count(f'data-png="{view}"') == 1
+        assert html.count(f'data-labels="{view}"') == 1
+    assert 'aria-label="Phosphate labels"' in html
+    assert "params.get('labels')!=='0'" in html
+    assert "q.set('labels',+showLabels)" in html
+    assert 'hitLabel(' in html and 'labelBoxes' in html
     assert 'image/png' in html and 'toBlob(' in html
     assert 'createObjectURL(' in html and 'revokeObjectURL(' in html
     assert '<script src=' not in html and '__OVERVIEW' not in html

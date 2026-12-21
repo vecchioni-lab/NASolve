@@ -1017,7 +1017,7 @@
       "mode": "read_only",
       "argv": ["nasolve", "refine-doctor", "RUN", "--from", "REFINEMENT_ID", "--helix-check", "NEW_VIEW"],
       "reopen_argv": ["nasolve", "refine-doctor", "--helix-files", "MODEL", "MAP_MTZ", "--helix-check", "OTHER_VIEW"],
-      "result": "Open index.html locally. Inspect main and difference density from the whole model down to individual phosphates. Adjust atom brightness, fade and map or image radii in 0.2× steps. Save either view as a PNG. Larger cases retain the local view. Matching deposited model and reflection CIFs also support inspection. No fitting or selection.",
+      "result": "Open index.html locally. Inspect main and difference density from the whole model down to individual phosphates. Adjust atom brightness, fade and map or image radii in 0.2× steps. Click a site label to hide labels in both views. Restore with Labels. Save either view as a PNG. Larger cases retain the local view. Matching deposited model and reflection CIFs also support inspection. No fitting or selection.",
       "guide": "docs/paired-motion.md"
     },
     "paired_motion": {

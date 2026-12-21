@@ -53,10 +53,15 @@ unpublished coordinates and local density.
 
 ### Whole-model controls
 
+Click a phosphate label or the selected phosphate to hide site labels
+and gold locators in both views. **Labels** next to either PNG button
+restores them. The selected site, measurements, contours and camera stay
+in place. The setting follows links between matched treatments.
+
 Choose **↓ PNG** on the whole model or the close-up to save the visible
 canvas at its current pixel dimensions. Rotate, adjust the contours,
 fade and brightness, or display crystal neighbours before saving. The
-image includes the canvas background and drawn labels. Page controls and
+image includes the canvas background and any visible labels. Page controls and
 tables remain in the report. The filename gives the first ten characters
 of the model hash, the selected site and the view. Retain the report and
 coefficient files alongside the image for the settings and provenance.
