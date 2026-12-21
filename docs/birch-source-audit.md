@@ -111,13 +111,27 @@ The optional whole-template screen checks the drawing against observed
 strand roles and paired intervals, unique annotated complementary pairs,
 an image assignment and every expected directed intrachain link. It uses
 the existing broad 1.25–2.10 Å O3′–P interval for unplaced search bodies.
-A missing annotation can hold a model even when its arm is useful for
-a different purpose. This is a conservative teaching set, not a judgment
-of refinement quality. In the local 18-card check, 3T12, 3T13 and 3T16
-passed. 3T18 had all its links but lacked a pair annotation at slot 30.
+It then reopens the original coordinate file, reproduces the site and
+whole-molecule operations with their lattice translations, and checks
+that P lies inside the four occupied oxygen positions O3′, O5′, OP1 and
+OP2. It carries coordinate rounding through the two transformations
+and checks for consistent OP1 and OP2 order within the source. This
+requires the topology extra. An unresolved assembly, ambiguous oxygen
+positions or a missing pair annotation can hold the entire source.
+The screen controls what teaches a new model. It makes no decision
+about a candidate's register.
 
-The version 1 audit binds the exact index and manifest. Moving identical
-files is supported. A changed edition needs a new review. Keep the audit
+In the local 18-card check, 3T12 and 3T16 passed. At 3T13 B18→B19
+the O3′–P distance is 1.601 Å but P lies outside the four oxygens.
+Three warnings represent one deposited site in three related copies.
+The separate pairing check also flags the missing annotation at slot
+30 of 3T18.
+
+The version 2 audit binds the exact index and manifest. If you made a
+version 1 draft, keep it for inspection. Run `--make-source-audit` again
+with the original notes and a fresh output path before using a donor.
+A campaign bound to that draft needs a new directory for the new policy.
+An identical copy of the collection can move. A changed edition needs a new review. Keep the audit
 and notes with the private experiment. The separate retrospective
 `--compare-arms` reads both structures and refuses audited mode. These
 checks cannot establish the independence of an external scaffold, a mixed

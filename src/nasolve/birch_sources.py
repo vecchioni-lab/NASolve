@@ -11,7 +11,7 @@ from .birch_arms import _collection, _load, _member
 from .campaign_records import path_in, read_record, write_record
 from .campaigns import CampaignError, _canonical, _json_object
 
-_SCHEMA = "nasolve.birch-source-audit/1"
+_SCHEMA = "nasolve.birch-source-audit/2"
 
 
 def add_source_options(parser):
@@ -101,19 +101,27 @@ def _quality(geometry, whole, measured, order):
 
 
 def _inspect(root, row, files):
+    from .birch_phosphates import review_phosphates
     from .private_mr_donors import template_design
 
     card, physical = template_design(root, row)
     directory = Path(row["card"]["relative_path"]).parent
     dep = card["deposit"]
-    _member(root, dict(relative_path=dep["coordinates_from_collection_root"], sha256=dep["sha256"]), files)
+    raw = _member(root, dict(relative_path=dep["coordinates_from_collection_root"], sha256=dep["sha256"]), files)
 
     def read(field):
         name = card[field]
         return _load(root, dict(relative_path=(directory / name).as_posix(), sha256=card["files"][name]), files)
 
-    quality = _quality(read("geometry"), read("whole_molecule"),
-                       physical["arm_profile"]["measurement"], physical["order"])
+    geometry, whole = read("geometry"), read("whole_molecule")
+    measured = physical["arm_profile"]["measurement"]
+    quality = _quality(geometry, whole, measured, physical["order"])
+    if len(geometry["paired_sites"]) != sum(row["partition_bp"]):
+        quality["holds"].append("incomplete paired intervals")
+    review = quality["phosphates"] = review_phosphates(raw, whole, measured)
+    for item in review["issues"]:
+        step = f'{item["strand"]}{item["donor"]}→{item["acceptor"]} · ' if "strand" in item else ""
+        quality["holds"].append(step + item["reason"])
     return dep["sha256"], quality
 
 
@@ -200,6 +208,8 @@ class SourcePolicy:
     def __init__(self, library, audit, *, exclude_family=(), original_only=False, exclude=()):
         try:
             record = read_record(audit)
+            if record["schema"] == "nasolve.birch-source-audit/1":
+                raise ValueError("Regenerate the draft Birch audit with --make-source-audit to check phosphate geometry.")
             if record["schema"] != _SCHEMA or record["collection"] != _bindings(Path(library).resolve()):
                 raise ValueError("The Birch source audit belongs to a different collection.")
             self.digest = record["record_sha256"]

@@ -41,7 +41,8 @@ or compare repair budgets on a complete saved trace. The coverage order
 remains experimental. Keep every tied label, count the cost and track a
 single label separately from an actual contest. [Audit Birch sources](birch-source-audit.md)
 before excluding families and their derivatives. Restricted new campaigns
-keep the declared originals on resume. Corrections remain for inspection.
+keep the declared originals on resume. Regenerate draft audits to include
+the occupied phosphate check. Corrections remain for inspection.
 Next compare matched releases on an unused family. Require an independent
 chemistry check before any corrected source can teach a new model.
 

@@ -39,6 +39,8 @@ def read_donor(collection, name, *, policy=None):
     row, = matches
     # Decide before opening a held donor. Recheck the registered card at consumption.
     selection = policy.receipt(row) if policy is not None else None
+    if selection:
+        policy.check_files(root, row)
     card, design = template_design(root, row)
     measurement = design.get("arm_profile", {}).get("measurement", {})
     if not measurement.get("molecular_images") or not measurement.get("observed_matches_drawing"):

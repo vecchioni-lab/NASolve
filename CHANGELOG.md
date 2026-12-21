@@ -10,6 +10,10 @@ repository history.
 
 ### Birch teaching sources
 
+- Check phosphate placement inside the four oxygens on each directed
+  step before accepting a whole teaching template. Regenerate version 1
+  draft source audits with the original notes to get the version 2 checks.
+  Completed bend receipts remain available for replay.
 - [Audit measured donors](docs/birch-source-audit.md) before listing or
   borrowing them. An optional local review follows every declared parent,
   supports original-only and family exclusions and preserves the selected

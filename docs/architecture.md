@@ -37,7 +37,7 @@ traces remain usable without conversion.
 
 A [Birch source audit](birch-source-audit.md) binds the local index,
 manifest, reviewed ancestry and measured template checks with
-`nasolve.birch-source-audit/1`. The audited bend records its donor's
+`nasolve.birch-source-audit/2`. The audited bend records its donor's
 lineage for later verification without the collection. A new restricted
 drawing campaign records `nasolve.private-birch-selection/1`, names
 original donors and binds the receipt in `nasolve.premr-campaign/2`

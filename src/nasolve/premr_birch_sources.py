@@ -51,7 +51,7 @@ def redeclared(selected, args):
     return requested(args) or (selected and (_mixed(args) or args.birch_donor))
 
 
-def _decisions(library, request, root):
+def _decisions(library, request, root, *, measure=False):
     policy = SourcePolicy(library, (root / request["audit"]).resolve(), exclude_family=request["families"],
                           exclude=request["withhold"], original_only=True)
     rows = {row["entry"]: row for row in find_templates(library)}
@@ -61,6 +61,8 @@ def _decisions(library, request, root):
         if entry not in rows or entry in result:
             raise ValueError(f"Choose each registered original Birch donor exactly once. Check {name}.")
         result[entry] = policy.receipt(rows[entry])
+        if measure:
+            policy.check_files(library, rows[entry])
     return result
 
 
@@ -101,7 +103,7 @@ def verified(root, selected, *, measure=False):
     if any(Path(request[key]).is_absolute() for key in ("library", "audit")):
         raise ValueError("Expected relative source locations for this drawing campaign.")
     library = (folder / request["library"]).resolve(strict=True)
-    decisions = _decisions(library, request, folder)
+    decisions = _decisions(library, request, folder, measure=measure)
     if not decisions or decisions != request["decisions"]:
         raise ValueError("The audited Birch identities or exclusions changed.")
     donors = []
