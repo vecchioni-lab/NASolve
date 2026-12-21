@@ -227,7 +227,7 @@ def _lobes(offsets, main, diff, red):
     return strongest(positive), strongest(positive & (main >= 1)) if red else None
 
 
-def scan(model_path, mtz_path):
+def scan(model_path, mtz_path, *, for_report=False):
     """Only measured contour values are observations. Nearby lobes have no assigned identity."""
     import gemmi
     import numpy as np
@@ -282,11 +282,15 @@ def scan(model_path, mtz_path):
     if not rows:
         raise ValueError("No unique nucleic acid phosphorus sites to inspect.")
     cubes = _cubes(rows,grids,columns)
-    return dict(sites=rows, columns=columns, breaks=breaks, missing_P=missing,
+    result = dict(sites=rows, columns=columns, breaks=breaks, missing_P=missing,
                 contours=cubes, nearby=_nearby(rows,cubes,structure),
                 nucleotides=_nucleotide_scene(structure, model, rows),
                 red=sum(x["red"] for x in rows), blue=sum(x["blue"] for x in rows),
                 windows=_windows(rows))
+    if for_report:
+        from .helix_overview import overview
+        result["_overview"] = overview(structure, model, grids, columns, rows)
+    return result
 
 
 def paired_display(graph):
@@ -308,6 +312,7 @@ def comparison_views(parent, screens):
 
 
 def write_report(out, result):
+    scene = result.pop("_overview", None)
     raw = json.dumps(result, allow_nan=False, ensure_ascii=True)
     with (out/"helix.json").open("x") as f:
         f.write(raw+"\n")
@@ -317,7 +322,11 @@ def write_report(out, result):
         w.writerow(keys)
         for r in result["sites"]:
             w.writerow([json.dumps(r[k]) if isinstance(r[k], (dict,list)) else r[k] for k in keys])
-    page = report_template("helix-check.html").replace("__HELIX__", raw.replace("<","\\u003c"))
+    # Only the HTML receives display grids. The measured helix.json stays unchanged.
+    page = report_template("helix-check.html")
+    page = page.replace("__OVERVIEW_JS__", report_template("helix-overview.js"))
+    page = page.replace("__OVERVIEW__", json.dumps(scene, allow_nan=False).replace("<", "\\u003c"))
+    page = page.replace("__HELIX__", raw.replace("<","\\u003c"))
     with (out/"index.html").open("x") as f:
         f.write(page)
 
@@ -366,7 +375,7 @@ def review(run, checkpoint, files, out, plan=None, phenix_root=None, draft=None)
         raise ValueError("Deposited CIF coefficients are for inspection only.")
     result = dict(schema="nasolve.helix-check/1", checkpoint=checkpoint,
                   selection_applied=False, input_sha256=hashes, observation=observation,
-                  maps="saved coefficients, membership unverified for inspection", **scan(model, maps))
+                  maps="saved coefficients, membership unverified for inspection", **scan(model, maps, for_report=True))
     if published:
         counts = [c['coefficient_pairs'] for c in result['columns']]
         result['maps'] = (f"Deposited coefficients · {counts[0]} main and {counts[1]} difference terms. "

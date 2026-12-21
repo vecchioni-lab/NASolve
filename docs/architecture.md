@@ -821,6 +821,10 @@ sources stop the run. Nonstandard mode does not apply this symmetry rule.
    runs a finite set of sibling diagnostic branches without changing the
    current checkpoint.
    [Paired backbone motion](paired-motion.md) is a separate opt-in path.
+   AutoRefine and Refine Doctor share the offline helix report. Its
+   bounded whole-model scene uses helix_overview and the packaged
+   helix-overview.js with the saved cell, operators and normalized grids.
+   Display grids stay in HTML and do not enter checkpoint selection.
    `refinement_paired_motion` observes the saved model, maps and registry.
    `topostitch_helix` binds directed strands, pairs, translations and
    working data. `topostitch_helix_motion` computes a positional guide.

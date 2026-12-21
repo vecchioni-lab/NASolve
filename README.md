@@ -285,7 +285,7 @@ small test set gives `Rwork >= Rfree`—run the bounded triage layer:
 
 For a red and green spiral along a DNA backbone, start with
 `nasolve refine-doctor RUN --helix-check NEW_VIEW`. Rotate the
-[local contours and phosphate trace](docs/paired-motion.md), then check
+[whole model, local contours and phosphate trace](docs/paired-motion.md), then check
 both rails before deciding whether to request a same-register trial.
 
 The ordinary Refine Doctor triage never regenerates Free-R flags. Its engine preserves the current

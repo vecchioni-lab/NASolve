@@ -51,6 +51,38 @@ display budget. No pairing is inferred. Save the folder locally with its
 `sites.tsv` and `helix.json` (`nasolve.helix-check/1`). The report contains
 unpublished coordinates and local density.
 
+### Whole-model controls
+
+AutoRefine and Refine Doctor use the same offline overview above the
+close-up whenever the display fits the limits below. Select a phosphate
+in either panel. The map and symmetry radii move independently in 0.2×
+steps through 2×, with symmetry initially off. One unit is the shortest
+cell edge. Centre both spheres on the model's mean phosphate position or
+the selected phosphate. The latter is useful at a sticky end. Zoom out to
+see a wide sphere. Violet traces show other images clipped at P. Expand
+the image list for the space group operations and integer translations.
+The viewer connects consecutive sites only within a single image. Paired
+rungs and end partners require a supplied, validated track.
+
+Reduce **Atom brightness** to see through the model. **Density fade** dims
+the overview farther from the model's nucleic acid atoms. Set it to zero
+to check the entire sphere, especially near crystal neighbours. Neither
+control changes the probes. Main and difference levels, opacity and atom
+brightness follow both panels. The local fade remains independent.
+
+The overview periodically samples both normalized maps in their actual
+unit cell. Each axis uses steps no larger than 1.45 Å or half the finer
+map's resolution, whichever is smaller. It linearly interpolates contour
+crossings on the three grid axes. A separate 1.25 Å Cartesian grid of
+distances to model atoms controls shading. The HTML embeds these display
+arrays. The JSON and TSV measurements keep their original precision.
+For large cells, wide models or extensive symmetry, the report can omit
+this overview and keep the normal local controls. Limits include one
+million map nodes, 3.5 million distance nodes and 16,000 model atoms.
+If a contour would exceed two million dots, the viewer names the
+omitted layer. Reduce the radius or raise its level to inspect it.
+An absent neighbour at one radius is not evidence of an open interface.
+
 The green dot on a residue number reports the strongest sampled +3σ or
 higher difference signal 2–6 Å from P (`nearby_green`). It is filled if the
 same point has main density ≥1σ. The dashed line and `green` field still

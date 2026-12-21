@@ -10,6 +10,11 @@ repository history.
 
 ### Paired backbone motion
 
+- Add a whole-model density view above the local phosphate panel in
+  AutoRefine and Refine Doctor helix reports. Dim atoms, fade distant
+  contours and vary map and crystal-image radii independently in 0.2×
+  steps. Large cases keep the local view. No fitting or selection change.
+
 - Inspect signed residuals at full strength or fade them away from
   visible atoms. The helix viewer now offers local nucleotides, separately
   labelled crystal copies and density opacity. Up to 256 P sites carry

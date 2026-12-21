@@ -26,13 +26,96 @@ canvas{width:100%;background:#10273a;border-radius:10px;display:block;touch-acti
 .layers button:disabled{opacity:.5;cursor:default}.layers label{display:flex;align-items:center;gap:6px}
 #contrast{width:85px;cursor:pointer;accent-color:#89ddc7}.check{border-radius:0;gap:7px;font-size:13px;padding-bottom:6px}
 #cube{margin-left:auto}#read{font-size:14px}#pick{font-size:12px;color:#e0d0ff;overflow-wrap:anywhere}
+body{padding-top:19px}h1{font-size:clamp(30px,4.7vw,45px);margin-top:14px}#top{font-size:14px;color:#456075;margin-bottom:10px}
+h2{font-size:21px;letter-spacing:-.035em;margin:1px 0 0;line-height:1.2}
+.eyebrow{display:block;color:#287568;letter-spacing:.13em;font-size:10px;font-weight:780}
+#overview header,#local header,.below{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}
+#overview header{margin-bottom:13px}#overview details{font-size:13px;margin-top:5px;padding-bottom:0;color:#466474}
+.below{margin-top:9px;font-size:14px}.below small{font-size:13px}
+.field{position:relative;border-radius:11px 11px 0 0;overflow:hidden}
+#whole{border-radius:0;height:clamp(420px,54vh,690px);outline-offset:-3px}
+#overview.large #whole{height:76vh}
+#palette,#zoomTools,#hot{position:absolute;display:flex;align-items:center;gap:7px;font:650 12px system-ui}
+#palette{top:13px;left:15px;color:#d4e9ed;pointer-events:none;flex-wrap:wrap;gap:8px}
+#palette span{display:flex;gap:4px;align-items:center;text-shadow:0 1px 4px #001721}
+#palette i{background:currentColor;width:8px;height:8px;border-radius:50%}
+#hot{left:14px;bottom:10px;color:#e4f3fc;background:#071a28d9;padding:5px 9px;border-radius:5px;pointer-events:none;font-variant-numeric:tabular-nums}
+#zoomTools{flex-direction:column;right:11px;top:11px}
+#zoomTools button{background:#0b2236bd;border:1px solid #537080;color:#ebfaff;font-size:18px;width:30px;height:30px;line-height:1;padding:0}
+#sky{padding:9px 13px;border-top:1px solid #304c60}#sky select{font-size:13px;padding:4px 6px;color:#e5f3fb;background:#18384e;border-color:#45647b}#sky input{accent-color:#8ae2c8;cursor:pointer;margin:0}
+#sky #tcontrast{width:80px}#mates[aria-pressed=true]{background:#d6beff;border-color:#d6beff}
+@media(max-width:670px){body{padding:13px 10px}nav{font-size:13px;gap:8px}nav span{display:none}section{padding:10px}#overview header,#local header{gap:5px}#whole{height:clamp(340px,100vw,440px)}
+#palette{font-size:11px;gap:6px;top:12px;left:11px}#palette i{width:6px;height:6px}#hot{font-size:11px;left:7px;bottom:8px}#overview button,#local header button{font-size:12px;padding:7px 8px}#overview #zoomTools button{font-size:18px;padding:0}
+#compare{gap:6px}#compare select{max-width:100%}#site,#region{font-size:13px}#overview .controls{gap:4px}#sky{padding:8px;gap:9px}#sky label{gap:4px}.below small{max-width:72%}#local h2,h2{font-size:18px}}
+
+#sky{border-radius:0;gap:8px 15px}
+#tune{background:#10273a;border-top:1px solid #29465b;padding:10px 16px 12px;display:grid;grid-template-columns:repeat(4,minmax(100px,1fr)) auto;align-items:center;column-gap:clamp(16px,2.8vw,42px);border-radius:0 0 10px 10px;color:#d3e4f1;font:550 12px/1.45 system-ui;font-variant-numeric:tabular-nums}
+#tune .adjust{--c:#8de5d1;display:grid;grid-template-columns:1fr auto;align-items:center;cursor:pointer;gap:1px 4px}
+#tune .adjust:nth-child(2){--c:#ffda91}#tune .adjust:nth-child(3){--c:#93c9ff}#tune .adjust:nth-child(4){--c:#c9afff}
+.adjust output{font-weight:710;color:var(--c)}
+#tune input{appearance:none;-webkit-appearance:none;width:100%;min-width:0;background:none;display:block;height:21px;cursor:pointer;margin:0;grid-column:1/3;touch-action:pan-y;border-radius:5px}
+#tune input::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--c) var(--pos),#365366 var(--pos));height:4px;border-radius:4px}
+#tune input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;border-radius:100%;background:var(--c);height:12px;width:12px;margin-top:-4px;box-shadow:0 0 0 2px #152c3d}
+#tune input::-moz-range-track{background:#365366;height:4px;border-radius:4px}
+#tune input::-moz-range-progress{background:var(--c);height:4px}
+#tune input::-moz-range-thumb{background:var(--c);height:12px;width:12px;border:0}
+#tune input:focus-visible,#tune button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#originBar{display:flex;align-items:center;gap:8px}#originBar>span{color:#9bb4c6}
+#originBar>div{display:inline-flex;border:1px solid #405e74;border-radius:7px;overflow:hidden}
+#originBar button{margin:0;padding:6px 9px;color:#cde0ec;background:#18384f;border:0;border-radius:0;font:650 12px system-ui}
+#originBar button[aria-pressed=true]{background:#d4f4ee;color:#0e3640}
+#originBar button#atSite[aria-pressed=true]{background:#ffe199;color:#142942}#originBar button#atSite{min-width:45px}
+#fieldStats{margin-left:auto;font-size:12px;color:#bfd1dd;font-variant-numeric:tabular-nums}
+#tune input:hover{filter:brightness(1.2)}
+@media(max-width:1060px){#originBar>span{display:none}#tune{gap:15px}#sky{gap:7px 11px}}
+@media(max-width:925px){#tune{grid-template-columns:repeat(4,1fr);gap:10px 20px}#originBar{grid-column:1/-1}#originBar>span{display:block}}
+@media(max-width:795px){#tune{grid-template-columns:1fr 1fr;gap:5px 18px;padding:10px 12px}#tune input{height:24px}#tune input::-webkit-slider-thumb{height:15px;width:15px;margin-top:-5.5px}#tune .adjust{font-size:12px}#sky{gap:7px 10px}#fieldStats{margin:0}#originBar{gap:11px}#tune .adjust span{white-space:nowrap}#tune .adjust:nth-child(4) span{letter-spacing:-.18px}}
+@media(max-width:380px){#tune{column-gap:11px;padding:8px}#tune .adjust{font-size:11px}#tune .adjust span{white-space:normal}}
+
+#wholeImages{white-space:pre-wrap;overflow-wrap:anywhere;max-height:190px;overflow:auto}#local{scroll-margin:10px}
+#localAtoms[hidden]{display:none}#contourLimit{background:#fff5df;color:#704000;padding:8px;margin:6px 0}
+#atSite{max-width:112px;overflow-wrap:anywhere}
 </style>
 <nav>__NASOLVE_MARK__ NASolve <span>Refine Doctor / inspection</span><a href="sites.tsv">Sites ↗</a><a href="helix.json">Record ↗</a></nav>
 <h1>Follow the <em>backbone</em></h1><p id="top"></p>
 <section id="trial" hidden></section>
 <div id="compare"></div>
 <div class="controls"><strong>Inspect</strong><select id="site" aria-label="Phosphate"></select><button id="next">Next red →</button><select id="region" aria-label="Suspicious stretches"></select><button id="reset">Reset view</button></div>
-<section>
+<section id="overview">
+<header><div><small class="eyebrow">01 &nbsp; / &nbsp; FULL MODEL</small><h2>Whole model</h2></div>
+ <div class="controls"><button id="arms">Side view</button><button id="opposite">Other face</button><button id="homeAll">Reset</button><button id="bigAll" aria-pressed="false">Expand</button></div></header>
+<div class="field">
+<canvas id="whole" aria-label="Whole model with saved density. Drag to turn. Click a phosphate to inspect it below." tabindex="0"></canvas>
+<div id="palette"></div>
+<div id="zoomTools"><button aria-label="Zoom in on model" id="closer">+</button><button aria-label="Zoom out on model" id="farther">−</button></div>
+<div id="hot" aria-live="polite"></div>
+</div>
+<div class="layers" id="sky">
+<label style="color:#92caff"><input type="checkbox" id="tmain">Main <select id="tmainLevel" aria-label="Model main contour"></select>σ</label>
+<label style="color:#ff94a1"><input type="checkbox" id="tloss">Negative</label>
+<label style="color:#6defb3"><input type="checkbox" id="tgain">Positive</label>
+<label>±<select id="tdiffLevel" aria-label="Model difference contour"></select>σ</label>
+<button id="mapMode" aria-pressed="true" title="Toggle density on the whole model only">Density</button>
+<button id="mates" aria-pressed="false" title="Show the other side of each terminal pair in its crystal image">End mates</button>
+<label>Opacity <input id="tcontrast" aria-label="Model density opacity" type="range" min="10" max="100" step="5"></label><span id="fieldStats"></span>
+</div>
+<div id="tune">
+<label class="adjust" title="Fade density farther from the model. Zero leaves the full contour visible."><span>Density fade</span><output for="offFade"></output><input id="offFade" type="range" min="0" max="100" step="1" value="63"></label>
+<label class="adjust" title="Dim the model and its crystal neighbours while keeping the gold locator visible."><span>Atom brightness</span><output for="atomLight"></output><input id="atomLight" type="range" min="0" max="100" step="1" value="82"></label>
+<label class="adjust radius" title="Map radius in multiples of the shortest cell edge"><span>Density radius</span><output for="mapRange"></output><input id="mapRange" type="range" min="0.2" max="2" step="0.2" value="1.6"></label>
+<label class="adjust radius" title="Add translated crystal neighbours inside the chosen radius"><span>Symmetry radius</span><output for="mateRange"></output><input id="mateRange" type="range" min="0" max="2" step="0.2" value="0"></label>
+<div id="originBar"><span>Centre</span><div><button id="atModel" aria-pressed="true">Model</button><button id="atSite" aria-pressed="false">Site</button></div></div>
+</div>
+
+<p id="contourLimit" role="status" hidden></p>
+<div class="below"><small>Drag to rotate · scroll to zoom · pick a phosphate to inspect below.</small><button id="goLocal">Close-up ↓</button></div>
+<details><summary>Map radius and crystal images</summary>
+<p>Both radii advance in 0.2× steps. <b id="unitLabel"></b> is the shortest cell edge. Centre the spheres on the mean P position or the selected site. Zoom out for a wider field. Violet shows other crystal images clipped at P. End mates, when present, highlights the declared partners independently.</p>
+<p>Density fade dims contours away from the nucleic acid atoms in this model, including signal near other copies. Set fade to zero to see the full contour. Atom brightness follows both views. Dots use a periodic grid with steps up to <span id="spacingLabel"></span>. The local probes use the original maps. A rung indicates a supplied pairing, even if open.</p>
+<pre id="wholeImages"></pre></details>
+</section>
+<p id="overviewLimit" hidden>The whole view exceeds its display limits. Inspect the local sites below.</p>
+<section id="local">
 <div id="read"></div>
 <canvas id="trace" aria-label="Rotatable local phosphate trace with nearby positive samples"></canvas>
 <div class="check"><label style="color:#96c6ff"><input id="main" type="checkbox" checked>Main</label>
@@ -45,7 +128,7 @@ canvas{width:100%;background:#10273a;border-radius:10px;display:block;touch-acti
 <button id="bases" aria-pressed="false" title="Show local nucleotides in this asymmetric unit">Nucleotides</button>
 <button id="symmetry" aria-pressed="false" title="Show nearby crystal copies in violet">Add symmetry atoms</button>
 <label>Density <input id="contrast" aria-label="Density opacity" type="range" min="10" max="100" value="100" step="5"></label>
-<span id="pick" role="status"></span></div>
+<label id="localAtoms">Atoms <input id="smallAtoms" aria-label="Close-up atom brightness" type="range" min="0" max="100" value="100" step="1" style="width:78px;accent-color:#ffda91"></label><span id="pick" role="status"></span></div>
 <div id="paired"></div><div id="pairHint" hidden></div>
 <p id="cues">Drag to turn · scroll to zoom · pick a site. Gold marks P, violet marks neighbours. Map controls leave the strip thresholds fixed.</p>
 <details><summary>Nearby phosphates and crystal images</summary><div id="neighbours"></div></details>
@@ -85,7 +168,7 @@ function compareLink(link,path){
   for(const id of ['mainLevel','diffLevel'])q.set(id,el(id).value);
   for(const id of ['main','loss','gain'])q.set(id,+el(id).checked);
   for(const id of layers)q.set(id,+on(id));
-  q.set('contrast',el('contrast').value);
+  q.set('contrast',el('contrast').value); overview.archive(q);
   link.href=path+'?'+q+'#'+encodeURIComponent(rows[i].site)
  }
 }
@@ -244,6 +327,7 @@ function line(c,p,q,color,w=1){c.strokeStyle=color;c.lineWidth=w;c.beginPath();c
 function point(c,p,color,z,solid=true){c.beginPath();c.arc(...p,z,0,2*Math.PI);c.fillStyle=c.strokeStyle=color;solid?c.fill():c.stroke()}
 function nearText(d){return ' · nearby +'+fmt(d.diff)+'σ at '+fmt(Math.hypot(...d.shift))+' Å (main '+fmt(d.main)+'σ)'}
 function draw(){
+ overview.sync();
  let r=rows[i];sel.value=i;document.querySelector('#profiles .sel')?.classList.remove('sel');el('p'+i).classList.add('sel');showPair(r.site);
  el('read').textContent=r.site+' '+r.base+'  ·  main '+fmt(r.main)+'σ  ·  difference '+fmt(r.diff)+'σ'+(r.nearby_green?'  ·  nearby +'+fmt(r.nearby_green.diff)+'σ':'')+(r.mixed?'  ·  mixed support':'');
  el('measure').textContent='C4′ '+fmt(r.c4)+'σ  ·  Q '+fmt(r.occ)+'  ·  B '+fmt(r.B)+' Å²'+(r.green?'  ·  supported lobe '+fmt(r.green.diff)+'σ at '+fmt(Math.hypot(...r.green.shift))+' Å':'');
@@ -269,7 +353,7 @@ function draw(){
   c.beginPath();c.lineWidth=id==='main'?1:1.45;c.strokeStyle=color;
   segs.forEach((p,k)=>{const pt=project(p.map((x,j)=>x+r.xyz[j]));if(k%2)c.lineTo(...pt);else c.moveTo(...pt)});c.stroke();
  }
- c.globalAlpha=1;drawAtoms(c,shown,project,r);
+ c.globalAlpha=Number(el('smallAtoms').value)/100;drawAtoms(c,shown,project,r);
  let y=n=>v/2-Math.min(7,Math.max(n,-7))*(v-40)/14;
  for(let n of [-3,0,1,3]){line(q,[24,y(n)],[u,y(n)],n===0?'#526572':'#dbe5eb');q.fillStyle='#526572';q.fillText(n,10,y(n)+4)}
  for(const t of doc.nearby?.[r.site]||[]){
@@ -292,8 +376,11 @@ function draw(){
  if(u>560||j===i||Math.abs(j-i)%3===0){q.fillStyle='#314961';q.fillText(d.site,x,v-5)}
  }
  for(let {p,j} of dots){let d=rows[j];point(c,p,d.red?'#ff6885':d.blue?'#68adff':'#b8c6cd',j===i?7:4);
+ c.globalAlpha=1;
  if(i===j)point(c,p,'#ffca58',10,false);
+ c.globalAlpha=Number(el('smallAtoms').value)/100;
  if(j===i||Math.abs(j-i)%2===0){c.fillStyle=j===i?'#ffce62':'white';c.fillText(d.site,p[0],p[1]-13)}}
+ c.globalAlpha=1;
  const size=scale*10>w-68?5:10;c.fillStyle='#e3f3ff';line(c,[16,h-23],[16+scale*size,h-23],'white',2);c.fillText(size+' Å',34+scale*size,h-19)
 }
 trace.onpointerdown=e=>{trace.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,a,b]};
@@ -305,5 +392,6 @@ trace.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<4
 }drag=null};
 trace.onpointercancel=()=>drag=null;trace.onwheel=e=>{e.preventDefault();zoom=Math.min(4,Math.max(.4,zoom*Math.exp(-e.deltaY*.001)));draw()};
 plot.onclick=e=>jump(bars.reduce((p,t)=>Math.abs(t.x-e.offsetX)<Math.abs(p.x-e.offsetX)?t:p).j);
+__OVERVIEW_JS__
 window.onresize=draw;draw()
 </script></html>

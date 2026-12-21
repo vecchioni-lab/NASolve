@@ -57,6 +57,7 @@ nasolve = [
   "data/*.json",
   "data/nasolve.svg",
   "data/helix-check.html",
+  "data/helix-overview.js",
   "data/premr-cut-view.html",
   "data/topostitch-view.html",
   "data/nick-register-view.html",

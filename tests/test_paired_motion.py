@@ -81,6 +81,7 @@ def test_refinement_observes_returned_checkpoint(tmp_path,monkeypatch):
     out=tmp_path/'new'
     assert cli.main(['autorefine',str(run),'--helix-check',str(out)])==0
     assert json.loads((out/'helix.json').read_text())['checkpoint']=='refine-001'
+    assert 'id="mapRange" type="range" min="0.2" max="2" step="0.2"' in (out/'index.html').read_text()
 
 
 def test_clusters_need_same_unbroken_rail():

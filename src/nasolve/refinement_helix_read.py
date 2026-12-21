@@ -114,7 +114,7 @@ def read_role(folder, g, geom, clock, *, pending=None):
         result['starting_geometry'] = metrics(g,g['xyz'],geom['names'],covalent)
     files = dict(model=file_sha256(pdb),maps=file_sha256(maps))
     screen = dict(schema="nasolve.helix-check/1", checkpoint=None, selection_applied=False,
-                  input_sha256=files, maps="matched working rows", **scan(pdb,maps))
+                  input_sha256=files, maps="matched working rows", **scan(pdb,maps,for_report=True))
     screen['turns'] = turns(g,x)
     screen['paired'] = paired_display(g)
     if pending is None:
