@@ -51,8 +51,8 @@ W604–609 record research protocols only. Keep the two crossing paths
 together, retain controls with identical cleanup, and time placement
 and chemistry separately.
 
-**Full regression.** Willow `b06e482cc58232fb01fd7ad807f82afba3ea3c54`
-passed 16,608 tests and 342 subtests with 18 skips on Python 3.12.14
+**Full regression.** Willow `bfa6104171aa318fd4307b59933444bb125e9aea`
+passed 16,617 tests and 342 subtests with 18 skips on Python 3.12.14
 and NARestraints 1.2.0. Only documentation changed after the code freeze.
 The local integration record is
 `branch-artifacts/willow/2026-12-21-w611-score-001/validation.md`.
