@@ -22,6 +22,15 @@ nasolve premr trace "$packet" --run 1 --rank 1 --observed-mtz 9N.mtz --out posit
 
 ## Does the path close?
 
+![899 counts of 8, 9 and 9 pairs guide a walk through the four return classes](figures/junction-paths.svg)
+
+**Start with a single jointly placed rank.** The diagram shows the intervals
+between junctions. The rungs give paired positions. Arrows follow image
+choices, with B′ denoting the next occurrence of B. A copy of the same
+duplex can fit several separate single-body searches. Different searches
+can also have different origins along a polar axis. Inspect them separately
+until a joint placement establishes their relative positions.
+
 A triangle on paper can lead into the next unit cell. The default trace
 requires an exact return to the first duplex. To see what would be missed,
 inspect a complete three-duplex placement with the same ordered drawing.

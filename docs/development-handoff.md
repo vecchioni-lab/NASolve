@@ -36,6 +36,18 @@ reaches refinement and map inspection. The [P1 exercise](p1-register-walkthrough
 covers fixed sites, relocation and refusal. The automatic triangle
 workflow still needs a checked repair and refinement.
 
+**W613 · [Inspect the return image](duplex-register.md#does-the-path-close).**
+On a complete three-duplex rank, `premr trace --topology explore`
+carries both directions at each junction and preserves cell translations.
+A short crossing can hide a long step along a guide. Verify the other
+steps and the centre opening before considering repair. The default
+closed trace is unchanged. Treat separate placements as possible
+alternatives until a common origin and independent occupancy are established.
+Next compare return classes with equal repair budgets and keep an open option.
+Rowan’s local `3781d6dd` passed 493 affected tests, the smoke and workflow
+profiles (2,633 tests and 47 subtests) and installed replay after moving both
+899 examples. See `branch-artifacts/cedar/2026-12-21-propagation-001/README.md`.
+
 **W611–612 · Local comparison.** [Limit correlations by reach](duplex-register.md#limit-diffraction-calculations)
 or compare repair budgets on a complete saved trace. The coverage order
 remains experimental. Keep every tied label, count the cost and track a
@@ -51,9 +63,9 @@ W604–609 record research protocols only. Keep the two crossing paths
 together, retain controls with identical cleanup, and time placement
 and chemistry separately.
 
-**Full regression.** Willow `bfa6104171aa318fd4307b59933444bb125e9aea`
+**Last full regression before W613.** Willow `bfa6104171aa318fd4307b59933444bb125e9aea`
 passed 16,617 tests and 342 subtests with 18 skips on Python 3.12.14
-and NARestraints 1.2.0. Only documentation changed after the code freeze.
+and NARestraints 1.2.0. That full pass covers W611–612. Repeat it on the combined release candidate.
 The local integration record is
 `branch-artifacts/willow/2026-12-21-w611-score-001/validation.md`.
 Use the project environment for pytest. The separate Phenix interpreter

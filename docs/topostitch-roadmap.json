@@ -4,7 +4,7 @@
   "updated": "2026-12-21",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
-  "audited_code_commit": "bfa6104171aa318fd4307b59933444bb125e9aea",
+  "audited_code_commit": "3781d6dd2c59f81a44f3d6b26f35016137d1db07",
   "runtime_authority": false,
   "finish_lines": {
     "explicit_stitch": "One explicitly chosen canonical connection can be placed, locally qualified, compared against a matched refinement control and inspected as an immutable unselected child (S01, S03-S07). Final altered-arm end-to-end demonstration: pass the frozen geotest panel (B09), including X11_18 in P4_3 and X11_22, after the general geometry/refinement gates.",
@@ -229,7 +229,8 @@
         "W566 replayed the 7U3O centre assignments. 9ZYW needs repartition before either cyclic alternative can be built.",
         "W567 compared all three a2T7 strand assignments with 119 bonds in each writer. Changing the centre link retains a terminal phosphorus.",
         "W601 and W603 preserve distinct directed duplex labels, alternatives from each placement and a rotatable inspection of the two reciprocal steps.",
-        "W611 adds an optional limit on working correlations, counts competing chemical labels and reports the extra cost of reaching a different register."
+        "W611 adds an optional limit on working correlations, counts competing chemical labels and reports the extra cost of reaching a different register.",
+        "W613 adds opt-in path inspection for three complete placed duplexes. Keep direct and later returns, translations and screws separate. Inspect both directions at each junction and the remaining steps before considering any repair."
       ],
       "acceptance": [
         "A selected edge has verified physical image identity, sequence/register/orientation and capacity; wrong, ambiguous, self-orbit and impossible cases stay distinct.",
@@ -237,7 +238,7 @@
         "Freeze ranked scheme alternatives and an unconnected hypothesis. If a supported first guess fails after matched recovery, test lower-ranked eligible schemes within the declared budget; retain wrong-first, ambiguous and no-solution controls.",
         "Account for all design-required ends in one periodic scheme, including permitted self-image partners. A local connection cannot strand another required end; intended free/blunt ends remain explicit."
       ],
-      "next_action": "Test whether retaining the suggested alternatives preserves the correct register after independent chemical repair. Compare both crossover paths with matched controls before changing the queue. Use the W519 complete geometry-only assignment as one control, retaining alternatives and no connection. Generalize physical orbit capacity, including self-image incidence; the private W519 matching script assumes distinct end IDs. Require reviewed source/image/register before preparation; no automated scientific network selection is qualified.",
+      "next_action": "Confirm independent occupancy and joint origins before combining partial placements. Compare distinct return classes under the same repair budget on an unseen case and retain the open alternative. Test whether retaining the suggested alternatives preserves the correct register after independent chemical repair. Compare both crossover paths with matched controls before changing the queue. Use the W519 complete geometry-only assignment as one control, retaining alternatives and no connection. Generalize physical orbit capacity, including self-image incidence; the private W519 matching script assumes distinct end IDs. Require reviewed source/image/register before preparation; no automated scientific network selection is qualified.",
       "evidence": [
         "E_SOFTWARE",
         "E_IMAGE_AUDIT",
@@ -263,14 +264,15 @@
         "E_A2T7_CENTRE_REGISTER",
         "E_REGISTER_QUEUE",
         "E_REGISTER_TEACHING",
-        "E_REGISTER_BUDGET"
+        "E_REGISTER_BUDGET",
+        "E_JUNCTION_PATH_INSPECTION"
       ],
       "last_audit": {
         "date": "2026-12-21",
-        "human_update": 611,
-        "code_commit": "2802416e3b775dad26e197302ddee76bf4242c5c",
-        "reviewer": "Linden",
-        "scope": "Checked coverage, ties, comparison groups and the installed cut viewer. Automatic choice after chemical repair remains open."
+        "human_update": 613,
+        "code_commit": "3781d6dd2c59f81a44f3d6b26f35016137d1db07",
+        "reviewer": "Rowan and Linden",
+        "scope": "Checked unwrapped operators, polarities, shift directions, actual rail breaks, tied alternatives and refusal of partial inputs. No change to selection or construction."
       }
     },
     {
@@ -21264,6 +21266,15 @@
       "reference": "docs/birch-source-audit.md",
       "result": "An independent oxygen check covered 2,226 physical links. It caught 3T13 despite a 1.601 Å O3′–P distance, leaving two of 18 whole templates eligible. Family exclusions followed borrowed bends through their declared parents. A moved campaign retained both recommendations without another search. Changed source bytes were refused.",
       "limitation": "This optional whole-source screen cannot infer undisclosed relatives or select the right junction register. Corrected models remain for inspection. Regenerate version 1 draft audits for new work. Replaying completed searches cannot show whether a transfer improves placement."
+    },
+    "E_JUNCTION_PATH_INSPECTION": {
+      "kind": "Installed trace inspection and cold replay",
+      "date": "2026-12-21",
+      "human_update": 613,
+      "code_commit": "3781d6dd2c59f81a44f3d6b26f35016137d1db07",
+      "reference": "docs/duplex-register.md#does-the-path-close",
+      "result": "The 899 traces gave 52 direct returns on 9N and 55 direct plus 45 screw paths on 8N. Both 8N leaders used a 24.80 Å axial gap. A separate ±1 view measures the six crossings and the other 113 intended steps. Both original closed reports reproduced byte for byte. The new outputs verified after relocation and refused changed inputs.",
+      "limitation": "Complete jointly placed ranks only. Geometry with one nearest axial continuation cannot infer independent copy count, validate a nick, resolve polar origins, establish physical closure or justify release to refinement."
     }
   },
   "benchmarks": [
@@ -21891,8 +21902,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 612,
-    "next": 613,
+    "current": 613,
+    "next": 614,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -25374,6 +25385,12 @@
         "title": "Carry Birch source reviews and family exclusions into explicit borrowing and campaign replay",
         "state": "RECORDED",
         "code_commit": "bfa6104171aa318fd4307b59933444bb125e9aea"
+      },
+      {
+        "number": 613,
+        "title": "Distinguish exact returns from paths through further crystal copies on a complete duplex rank",
+        "state": "RECORDED",
+        "code_commit": "3781d6dd2c59f81a44f3d6b26f35016137d1db07"
       }
     ]
   },
