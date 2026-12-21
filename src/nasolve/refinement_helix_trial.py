@@ -154,6 +154,7 @@ def _native(folder, installation, step, worker, digest):
 
 def compare(out, report, request, installation, graph, data, work, model, check):
     from .refinement_helix_read import read_role
+    from .topostitch_helix_motion import turns
     from .cif_explicit_na_policy import _implementation
     worker = Path(__file__).with_name('_helix_native.py')
     digest = file_sha256(worker)
@@ -173,6 +174,7 @@ def compare(out, report, request, installation, graph, data, work, model, check)
         _writer(out/'source.pdb',model,g,geom,g['xyz'])
         start = time.monotonic()
         target,guide = proposal(g,data)
+        guide.update(parent_turns=turns(g,g['xyz']), proposed_turns=turns(g,target))
         _record(out/'guide.json',dict(guide,seconds=time.monotonic()-start))
         for role in roles:
             check()

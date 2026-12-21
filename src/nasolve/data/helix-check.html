@@ -5,7 +5,7 @@
 nav,header,.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}nav{font-weight:700}nav span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#467083}nav a:first-of-type{margin-left:auto}
 h1{font-size:clamp(29px,5vw,48px);letter-spacing:-.06em;margin:20px 0 0}em,a{color:#087366}em{font:italic 1.1em Georgia}p{margin:7px 0 16px}a{font-weight:600}section{background:white;border:1px solid #d0e0e1;padding:16px;border-radius:12px;margin:14px 0}
 button,select{background:white;border:1px solid #aecaca;border-radius:8px;padding:8px;color:#125d58;font:600 14px system-ui;max-width:100%;cursor:pointer}button:hover,select:hover{background:#def4ec}
-#read{font-size:16px;margin:12px 0;font-variant-numeric:tabular-nums}small{color:#476071}#profiles{max-height:380px;overflow:auto}.band{display:flex;margin:5px 0;align-items:center;gap:6px}.band strong{width:58px;flex-shrink:0}.band button{padding:0;min-width:17px;border:none;height:35px;font-size:11px;color:#235267;position:relative}.band button.sel{outline:3px solid #f3b642;outline-offset:1px}.band button b{height:6px;display:block;border-radius:2px}.band button span{display:block;min-width:19px}
+#read{font-size:16px;margin:12px 0;font-variant-numeric:tabular-nums}small{color:#476071}#profiles{max-height:380px;overflow:auto}.band{display:flex;margin:11px 0;align-items:center;gap:6px}.band strong{width:74px;flex-shrink:0;font-size:13px}.band button{padding:0;min-width:17px;border:none;height:35px;font-size:11px;color:#235267;position:relative}.band button.sel{outline:3px solid #f3b642;outline-offset:1px}.band button b{height:6px;display:block;border-radius:2px}.band button span{display:block;min-width:19px}
 canvas{width:100%;background:#10273a;border-radius:10px;display:block;touch-action:none;cursor:grab}#trace{height:290px}#profile{height:175px;background:white}
 #cues{font-size:14px;color:#3f5968}details{padding:10px 0}summary{font-weight:600;cursor:pointer}.red{color:#ba294f}.blue{color:#2860ad}code{overflow-wrap:anywhere}#trial{background:#fff7df}
 .check{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:#10273a;padding:4px 14px 12px;color:white;border-radius:0 0 10px 10px}
@@ -25,9 +25,9 @@ canvas{width:100%;background:#10273a;border-radius:10px;display:block;touch-acti
 <canvas id="profile" aria-label="Whole-cell sigma at sites in the current stretch"></canvas>
 <small><b class="blue">Blue</b> main density at P · <b class="red">red or green</b> signed difference at P · grey diamonds show C4′ difference. Horizontal guides at +1 main and ±3 difference.</small>
 </section>
-<section><header><strong>Strand overview</strong><small>Pick a number. Upper strip shows main ≥1σ, lower strip shows residuals at ±3σ.</small></header><div id="profiles"></div></section>
+<section><header><strong>Strand overview</strong><small>Pick a number. Top and bottom show main ≥1σ and difference ±3σ at P. A green dot marks nearby +3σ within 2–6 Å. A filled dot also has ≥1σ main at that point.</small></header><div id="profiles"></div></section>
 <details open><summary>What counts as a warning?</summary><p>Two or more negative P samples at or below −3σ within five connected sites prompt inspection. An isolated negative is still shown. A red P can also have strong main density. Check B, occupancy, neighbouring sugar, partner and crystal packing before proposing a move.</p>
-<p>Same-chain O3′–P distances of 1.25–2.10 Å connect adjacent listed sites for display only. Gaps, missing P and chain boundaries split the trace. No symmetry links or terminal chemistry are inferred. Green circles mark the strongest sampled residual ≥3σ with main density ≥1σ at 2–6 Å from a red P on a 1 Å Cartesian grid. Sites may belong to neighbours. These are neither fitted atoms nor evidence of a distinct conformation.</p><p id="scope"></p></details>
+<p>Same-chain O3′–P distances of 1.25–2.10 Å connect adjacent listed sites for display only. Gaps, missing P and chain boundaries split the trace. No symmetry links or terminal chemistry are inferred. Dots mark the strongest sampled positive residual ≥3σ on a 1 Å Cartesian grid 2–6 Å from each P. The dashed line from a red P shows the strongest such point with main ≥1σ, which can differ. A neighbour may account for either signal.</p><p id="scope"></p></details>
 <script>
 'use strict';
 const doc=__HELIX__, rows=doc.sites, el=s=>document.getElementById(s);
@@ -50,10 +50,15 @@ if(doc.published){el('trial').hidden=false;el('trial').textContent=doc.maps}
 if(doc.nearby===null)el('cues').textContent+=' Image context unavailable at this size.';
 rows.forEach((r,k)=>{
  sel.add(new Option(r.site+' '+r.base,k));
- if(!r.connected){band=document.createElement('div');band.className='band';let h=document.createElement('strong');h.textContent=r.site.split(':')[0];band.append(h);el('profiles').append(band)}
+ if(!r.connected){band=document.createElement('div');band.className='band';let h=document.createElement('strong');h.textContent='Chain '+r.site.split(':')[0];band.append(h);el('profiles').append(band)}
  const p=document.createElement('button');p.title=r.site+' · '+fmt(r.diff)+'σ';p.id='p'+k;
  for(const [tag,val,color] of [['b','',r.blue?'#4e91d5':'#e6eeee'],['span',r.site.split(':').pop(),'transparent'],['b','',r.red?'#d74360':r.diff>=3?'#19825a':'#e6eeee']]){
  let t=document.createElement(tag);t.style.background=color;t.textContent=val;p.append(t)}
+ if(r.nearby_green){
+  const mark=document.createElement('i');
+  mark.style.cssText='position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);width:7px;height:7px;border:1.5px solid #087354;border-radius:50%;background:'+(r.nearby_green.main>=1?'#087354':'white');
+  p.append(mark);p.title+=nearText(r.nearby_green)
+ }
  p.onclick=()=>jump(k);band.append(p);
 });
 reg.add(new Option('Stretches ('+doc.windows.length+')',''));doc.windows.forEach(w=>reg.add(new Option(w.start+' – '+w.end+' · '+w.red+' red',w.start)));
@@ -93,9 +98,14 @@ function ctx(canvas){
  let c=canvas.getContext('2d');c.scale(s,s);c.font='12px system-ui';c.textAlign='center';return [c,w,h]}
 function line(c,p,q,color,w=1){c.strokeStyle=color;c.lineWidth=w;c.beginPath();c.moveTo(...p);c.lineTo(...q);c.stroke()}
 function point(c,p,color,z,solid=true){c.beginPath();c.arc(...p,z,0,2*Math.PI);c.fillStyle=c.strokeStyle=color;solid?c.fill():c.stroke()}
+function nearText(d){return ' · nearby +'+fmt(d.diff)+'σ at '+fmt(Math.hypot(...d.shift))+' Å (main '+fmt(d.main)+'σ)'}
 function draw(){
  let r=rows[i];sel.value=i;document.querySelector('.sel')?.classList.remove('sel');el('p'+i).classList.add('sel');
  el('read').textContent=r.site+' '+r.base+'  ·  main '+fmt(r.main)+'σ  ·  difference '+fmt(r.diff)+'σ  ·  C4′ '+fmt(r.c4)+'σ  ·  Q '+fmt(r.occ)+'  ·  B '+fmt(r.B)+' Å²  ·  '+(r.mixed?'mixed support':r.red?'negative P':'inspect neighbours')+(r.green?'  ·  lobe '+fmt(r.green.diff)+'σ at '+fmt(Math.hypot(...r.green.shift))+' Å':'');
+ if(r.nearby_green)el('read').textContent+=nearText(r.nearby_green);
+ for(const t of doc.turns||[]){
+  if(t.axis===r.site||t.partner===r.site)el('read').textContent+=' · '+t.window+' pairs at '+t.axis+'/'+t.partner+' (ring / C1′) '+fmt(t.ring_deg)+'° / '+fmt(t.sugar_deg)+'°';
+ }
  let lo=i,hi=i;while(lo>0&&rows[lo].connected&&i-lo<8)lo--;while(hi+1<rows.length&&rows[hi+1].connected&&hi-i<8)hi++;
  let [c,w,h]=ctx(trace),[q,u,v]=ctx(plot),scale=Math.min(w/50,h/40)*zoom;
  function project(xyz){let [x,y,z]=xyz.map((s,k)=>s-r.xyz[k]),X=x*Math.cos(a)-z*Math.sin(a),Z=x*Math.sin(a)+z*Math.cos(a);return [w/2+scale*X,h/2+scale*(y*Math.cos(b)-Z*Math.sin(b))]}
@@ -126,6 +136,7 @@ function draw(){
  if(d.backbone[3])point(c,project(d.backbone[3]),'#ffd88f',2);
  dots.push({p,j});bars.push({x,j});
  if(d.green){let f=project(d.xyz.map((x,k)=>x+d.green.shift[k]));c.setLineDash([3,3]);line(c,p,f,'#89e3af');c.setLineDash([]);point(c,f,'#63efab',5,false)}
+ if(j===i&&d.nearby_green){let n=d.nearby_green;point(c,project(d.xyz.map((x,k)=>x+n.shift[k])),'#74ffbc',4,n.main>=1)}
  let color=d.diff<0?'#dc4264':'#139470';line(q,[x,y(0)],[x,y(d.diff)],color,Math.min(13,(u-25)/(hi-lo+1)*.44));
  if(j>lo)line(q,[bars.at(-2).x,y(rows[j-1].main)],[x,y(d.main)],'#467cc7',2);
  point(q,[x,y(d.main)],'#467cc7',3);if(d.c4!=null){q.fillStyle='#526572';q.fillText('◆',x,y(d.c4)+4)}

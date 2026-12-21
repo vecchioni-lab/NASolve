@@ -82,6 +82,7 @@ def _restraints(text, g, labels):
 
 def read_role(folder, g, geom, clock):
     from .refinement_helix_trial import _check, _reopen
+    from .topostitch_helix_motion import turns
     pdb = folder/'refined_001.pdb'
     geo = folder/'refined_001_final.geo'
     maps = folder/'refined_001.mtz'
@@ -114,7 +115,8 @@ def read_role(folder, g, geom, clock):
     files = dict(model=file_sha256(pdb),maps=file_sha256(maps))
     screen = dict(schema="nasolve.helix-check/1", checkpoint=None, selection_applied=False,
                   input_sha256=files, maps="matched working rows", **scan(pdb,maps))
+    screen['turns'] = turns(g,x)
     write_report(folder,screen)
     return dict(clock=clock,rows=len(h),Rwork=r,sections=sections,joins=span,review_warning=warning,
                 files=dict(files,geo=file_sha256(geo),factors=file_sha256(factors)),
-                negative=screen["red"],blue=screen["blue"],**printed,**result)
+                turns=screen['turns'],negative=screen["red"],blue=screen["blue"],**printed,**result)

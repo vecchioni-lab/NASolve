@@ -10,6 +10,9 @@ repository history.
 
 ### Paired backbone motion
 
+- Show nearby positive difference density for each phosphate, independently
+  of negative density at the atom. Report local changes of direction over
+  15 and 21 pairs in the paired trial and each released model.
 - Add `--helix-check` to AutoRefine and Refine Doctor for an offline
   phosphate trace, local contours, strand plots and inspectable values.
   Refine Doctor also accepts explicit files, reads matching deposited

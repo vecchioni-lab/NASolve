@@ -143,6 +143,20 @@ def _nearby(rows, cubes, structure):
     return near
 
 
+def _lobes(offsets, main, diff, red):
+    """Keep the strongest nearby residual distinct from the red-site screen."""
+    import numpy as np
+
+    def strongest(mask):
+        choices = np.flatnonzero(mask)
+        if len(choices):
+            n = choices[np.argmax(diff[choices])]
+            return dict(shift=offsets[n].tolist(), main=float(main[n]), diff=float(diff[n]))
+
+    positive = diff >= 3
+    return strongest(positive), strongest(positive & (main >= 1)) if red else None
+
+
 def scan(model_path, mtz_path):
     """Only measured contour values are observations. Nearby lobes have no assigned identity."""
     import gemmi
@@ -185,21 +199,16 @@ def scan(model_path, mtz_path):
             coord = np.array(p.pos.tolist())
             vals = [g.interpolate_value(p.pos, order=3) for g in grids]
             red, blue = vals[1] <= -3, vals[0] >= 1
-            green = None
-            if red:
-                points = np.ascontiguousarray(coord + offsets)
-                main, diff = [g.interpolate_position_array(points, order=3) for g in grids]
-                choices = np.flatnonzero((main >= 1) & (diff >= 3))
-                if len(choices):
-                    n = choices[np.argmax(diff[choices])]
-                    green = dict(shift=offsets[n].tolist(), main=float(main[n]), diff=float(diff[n]))
+            points = np.ascontiguousarray(coord + offsets)
+            main, diff = [g.interpolate_position_array(points, order=3) for g in grids]
+            near, green = _lobes(offsets, main, diff, red)
             backbone = [atoms[n].pos.tolist() if n in atoms else None for n in
                         ("P", "O5'", "C5'", "C4'", "C3'", "O3'")]
             rows.append(dict(site=site, base=res.name, connected=conn, main=vals[0], diff=vals[1],
                              backbone=backbone,
                              c4=grids[1].interpolate_value(atoms["C4'"].pos, order=3) if "C4'" in atoms else None,
                              occ=p.occ, B=p.b_iso, xyz=coord.tolist(), red=red, blue=blue, mixed=red and blue,
-                             green=green))
+                             green=green, nearby_green=near))
     if not rows:
         raise ValueError("No unique nucleic acid phosphorus sites to inspect.")
     cubes = _cubes(rows,grids,columns)

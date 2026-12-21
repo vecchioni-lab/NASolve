@@ -19,6 +19,49 @@ def _unit(x):
     return x/length[...,None]
 
 
+def turns(graph, xyz):
+    """Compare local slopes of each paired rail midpoint trace in the track frame."""
+    names = ["C1'", "N1", "C2", "N3", "C4", "C5", "C6"]
+
+    def markers(site):
+        atoms = graph["table"][site][1]
+        points = xyz[[atoms[name] for name in names]]
+        return np.array([points[0], points[1:].mean(axis=0)])
+
+    rows = []
+    for tr in graph["tracks"]:
+        left, right = tr["left"], tr["right"]
+        n, step = len(left), tr["step"]
+        if n < 15:
+            continue
+        points = np.array([(markers(a) + markers(b) - (step if i < tr["tips"] else 0)) / 2
+                           for i, (a, b) in enumerate(zip(left, right))])
+        for half in (7, 10):
+            width = 2*half + 1
+            if n < width:
+                continue
+            z = np.arange(half+1)
+            phase = z * (2*np.pi/10.5)
+            design = np.column_stack((z, np.ones_like(z), np.cos(phase), np.sin(phase)))
+            slope = np.linalg.pinv(design)[0]
+            for i in range(n) if tr["tips"] else range(half, n-half):
+                k = np.arange(i-half, i+half+1)
+                path = points[k % n] + (k//n)[:, None, None]*step
+                wings = np.stack([path[:half+1], path[half:]])
+                direction = np.einsum("i,wijk->wjk", slope, wings)
+                lengths = _norm(direction)
+                angles = []
+                for j in range(2):
+                    if min(lengths[:, j]) <= 1.e-6:
+                        angles.append(None)
+                        continue
+                    dot = direction[0,j] @ direction[1,j] / lengths[:, j].prod()
+                    angles.append(float(np.degrees(np.arccos(np.clip(dot, -1., 1.)))))
+                rows.append(dict(axis=left[i], partner=right[i], window=width,
+                                 sugar_deg=angles[0], ring_deg=angles[1]))
+    return rows
+
+
 def frames(graph):
     """Unwrap each axis, and return the centres to each atom's own image."""
     xyz = graph['xyz']

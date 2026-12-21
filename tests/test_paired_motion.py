@@ -38,6 +38,7 @@ def test_check_flags_breaks_and_retains_registry(tmp_path, monkeypatch):
     assert cli.main(['refine-doctor', str(run), '--from', 'refine-001', '--helix-check', str(out)]) == 0
     report = json.loads((out/'helix.json').read_text())
     assert report['checkpoint'] == 'refine-001' and not report['selection_applied']
+    assert all('nearby_green' in row for row in report['sites'])
     assert len(report['sites']) == 6 and report['breaks'] == [['A:3','A:4']]
     assert (out/'index.html').exists() and (out/'sites.tsv').exists()
     assert (run/'AutoRefine/checkpoints.json').read_bytes() == before
@@ -109,6 +110,44 @@ def test_invalid_inputs_stop_before_discovery(tmp_path,monkeypatch):
         assert cli.main(['refine-doctor','--helix-files',str(m),str(t),'--helix-check',str(out),
                          '--try-helix',str(p)])==2
         assert not out.exists()
+
+
+def test_nearby_lobe_is_distinct_from_an_escape():
+    from nasolve.refinement_paired_motion import _lobes
+    offsets = np.array([[2.,0,0],[3.,0,0]])
+    main, diff = np.array([.5,1.]), np.array([4.,3.])
+    near, escape = _lobes(offsets, main, diff, red=False)
+    assert near['diff'] == 4 and escape is None
+    near, escape = _lobes(offsets, main, diff, red=True)
+    assert near['main'] == .5 and escape['shift'] == [3.,0,0]
+    assert _lobes(offsets, main, diff-2, red=True) == (None, None)
+
+
+def test_bend_windows_lift_the_return_and_count_distinct_stations():
+    pytest.importorskip('scipy')
+    from nasolve.topostitch_helix_motion import turns
+    i = np.arange(21)
+    left, right = ([f'{c}:{j}' for j in order] for c,order in [('U',i+1),('V',21-i)])
+    step = np.array([0.,0.,21*3.4])
+    tr = dict(left=left, right=right, tips=2, step=step)
+    names = "C1' N1 C2 N3 C4 C5 C6".split()
+    g = dict(tracks=[tr], table={s:('A',dict.fromkeys(names,k)) for k,s in enumerate(left+right)})
+    xyz = np.zeros((42,3))
+    xyz[:,2] = np.tile(i*3.4,2)
+    xyz[21:23] += step
+    rows = turns(g,xyz)
+    assert len(rows)==42 and max(r['ring_deg'] for r in rows)<1.e-5
+    tr.update(tips=0,step=np.zeros(3))
+    xyz[21:23] -= step
+    xyz[:,0] = np.tile(3.4*np.maximum(0,i-10),2)
+    rows = turns(g,xyz)
+    assert len(rows)==8
+    centre, = (r for r in rows if r['window']==21)
+    assert (centre['axis'],centre['partner'])==('U:11','V:11')
+    assert centre['ring_deg']==pytest.approx(45.)
+    assert centre['sugar_deg']==pytest.approx(45.)
+    tr.update(left=left[:12],right=right[:12],tips=1,step=step)
+    assert turns(g,xyz)==[]
 
 
 def test_motion_lifts_partner_back_and_preserves_a_finite_flank():

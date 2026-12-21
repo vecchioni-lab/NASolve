@@ -51,6 +51,37 @@ display budget. No pairing is inferred. Save the folder locally with its
 `sites.tsv` and `helix.json` (`nasolve.helix-check/1`). The report contains
 unpublished coordinates and local density.
 
+The green dot on a residue number reports the strongest sampled +3σ or
+higher difference signal 2–6 Å from P (`nearby_green`). It is filled if the
+same point has main density ≥1σ. The dashed line and `green` field still
+refer to a red P and require support from both maps. A weaker peak can
+pass that test while the highest peak fails. Several sites can see the
+same peak, including a peak belonging to a different strand.
+
+### Reading a long bend
+
+In a paired trial, compare `parent_turns` and `proposed_turns` in
+`guide.json` with `turns` in each released model's `review.json`.
+Pick a station on either strand in a released view to see both measures.
+Each row names the axis and return residue. At each centre we measure the
+angle between the slopes of two half-windows sharing that centre. We use
+15 and 21 distinct pairs, once with C1′ midpoints and once with midpoints
+of the two six-membered ring centres. We fit each Cartesian component to
+station number, a constant and sine and cosine terms of period 10.5
+stations to reduce the rotational ripple. This period is a convention for
+measurement. It imposes no restraint on twist. Only declared repeats wrap,
+using their cell translation. No window is reported without enough distinct
+stations. An undefined direction gives a null angle.
+
+Compare the same span and labels in all arms. A peak that persists across
+windows and both markers is a place to check the two rails. The angle
+alone gives neither the allowed bend nor its cause. In a low-resolution
+42-station repeat the largest 21-pair ring turn was about 41° internally
+and about 20° at the opening. Continuing without a shift also reopened a
+terminal contact. Check the control, close neighbours and each released
+contact before interpreting any improvement in working R. No turn selects
+a model or changes the refinement restraints.
+
 ### Measurement
 
 For Phenix MTZs, Gemmi transforms the saved unfilled `2FOFCWT_no_fill/PH2FOFCWT_no_fill` and
