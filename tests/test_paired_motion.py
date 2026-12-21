@@ -123,6 +123,32 @@ def test_nearby_lobe_is_distinct_from_an_escape():
     assert _lobes(offsets, main, diff-2, red=True) == (None, None)
 
 
+def test_paired_display_uses_validated_images_and_compares_only_complete_roles():
+    from nasolve.refinement_paired_motion import paired_display, comparison_views
+    track = dict(left=['U:1','U:2','U:3'], right=['V:1','K:5','K:4'],
+                 step=np.array([12.,-4.,18.]), tips=1)
+    panel, = paired_display({'tracks':[track]})
+    assert panel == dict(axis=track['left'], partner=track['right'],
+                         tips=1, partner_shift=[-12.,4.,-18.])
+    parent, zero, moved = {}, {}, {}
+    comparison_views(parent, {'zero':zero,'moved':moved})
+    assert parent['current_role']=='parent' and moved['current_role']=='moved'
+    assert parent['compare'] == {'zero':'zero/index.html','moved':'moved/index.html'}
+    assert moved['compare'] == {'parent':'../index.html','zero':'../zero/index.html'}
+    assert zero['compare'] == {'parent':'../index.html','moved':'../moved/index.html'}
+    with pytest.raises(ValueError):
+        comparison_views({}, {'../foreign':{}})
+
+
+def test_standalone_map_has_no_invented_rail_or_comparison(tmp_path):
+    _, model, maps = example(tmp_path)
+    out = tmp_path/'view'
+    assert cli.main(['refine-doctor','--helix-files',str(model),str(maps),'--helix-check',str(out)]) == 0
+    screen = json.loads((out/'helix.json').read_text())
+    assert 'paired' not in screen and 'compare' not in screen
+    assert 'id="diffLevel"' in (out/'index.html').read_text()
+
+
 def test_bend_windows_lift_the_return_and_count_distinct_stations():
     pytest.importorskip('scipy')
     from nasolve.topostitch_helix_motion import turns

@@ -218,6 +218,24 @@ def scan(model_path, mtz_path):
                 windows=_windows(rows))
 
 
+def paired_display(graph):
+    """Only the explicit, validated paired trial defines the return image."""
+    return [dict(axis=t["left"], partner=t["right"], tips=t["tips"],
+                 partner_shift=(-t["step"]).tolist()) for t in graph["tracks"]]
+
+
+def comparison_views(parent, screens):
+    """Link only read-back siblings with the same physical atom addresses."""
+    if not set(screens) <= {"unchanged", "zero", "moved"}:
+        raise ValueError("Unexpected comparison role")
+    parent["current_role"] = "parent"
+    parent["compare"] = {role: role + "/index.html" for role in screens}
+    for key, screen in screens.items():
+        screen["current_role"] = key
+        screen["compare"] = {"parent": "../index.html"}
+        screen["compare"].update({k: "../" + path for k, path in parent["compare"].items() if k != key})
+
+
 def write_report(out, result):
     raw = json.dumps(result, allow_nan=False, ensure_ascii=True)
     with (out/"helix.json").open("x") as f:

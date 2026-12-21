@@ -58,6 +58,17 @@ refer to a red P and require support from both maps. A weaker peak can
 pass that test while the highest peak fails. Several sites can see the
 same peak, including a peak belonging to a different strand.
 
+Use the main and difference contour controls to inspect weaker or stronger
+features, as in the density inspector. They change the mesh only. The
+colour strips and warnings keep their original thresholds. Completed
+paired trials add a second row in antiparallel order and show the actual
+translation applied to the lower rail at the selected pair. A dash means
+there is no phosphorus to sample. Pick the same site in the parent or a
+different arm of the trial to keep the viewing direction, zoom and contour
+settings. Each view centres on that model's phosphate. This is a comparison
+in a shared register, without a new superposition. Standalone files have
+no authenticated pairing table and show individual strands only.
+
 ### Reading a long bend
 
 In a paired trial, compare `parent_turns` and `proposed_turns` in

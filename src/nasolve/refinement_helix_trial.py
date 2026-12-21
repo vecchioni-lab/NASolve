@@ -154,6 +154,7 @@ def _native(folder, installation, step, worker, digest):
 
 def compare(out, report, request, installation, graph, data, work, model, check):
     from .refinement_helix_read import read_role
+    from .refinement_paired_motion import paired_display, comparison_views, write_report
     from .topostitch_helix_motion import turns
     from .cif_explicit_na_policy import _implementation
     worker = Path(__file__).with_name('_helix_native.py')
@@ -168,7 +169,9 @@ def compare(out, report, request, installation, graph, data, work, model, check)
                   work_rows=len(data[0]), policy="P1 paired v1, two XYZ cycles, no external pair terms",
                   restraints=_implementation())
     _record(out/'intent.json',origin)
-    result = {}
+    result, screens = {}, {}
+    report["paired"] = paired_display(g)
+    report["turns"] = turns(g,g['xyz'])
     try:
         check()
         _writer(out/'source.pdb',model,g,geom,g['xyz'])
@@ -203,12 +206,15 @@ def compare(out, report, request, installation, graph, data, work, model, check)
                     "Release input changed.")
             check()
             clock = _native(folder,installation,'release',worker,digest)
-            result[role] = read_role(folder,g,geom,clock)
+            result[role] = read_role(folder,g,geom,clock,pending=screens)
             require(result[role]['rows']==len(data[0]) and
                     file_sha256(folder/'work.mtz')==request['work']['sha256'],
                     "Working comparison changed.")
             _record(folder/'review.json',result[role])
         check()
+        comparison_views(report, screens)
+        for role, screen in screens.items():
+            write_report(out/role, screen)
         _record(out/'motion.json',dict(origin,status='INSPECT',results=result,guide=guide))
     except Exception as exc:
         _record(out/'hold.json',dict(status='HOLD',completed=list(result),reason=str(exc)))

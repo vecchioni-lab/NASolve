@@ -10,7 +10,7 @@ from .model_assessment import file_sha256
 from .cif_phosphate_angles import visit_printed_angles
 from .cif_printed_parallelity import parse_printed_parallelity
 from .refinement_link_geometry import _model_labels, _printed_rows
-from .refinement_paired_motion import scan, write_report
+from .refinement_paired_motion import paired_display, scan, write_report
 from .topostitch_helix import require, support, _RING
 
 
@@ -80,7 +80,7 @@ def _restraints(text, g, labels):
     return dict(angle_counts=counts,angles_over_four_widths=angles,verified_parallelity=len(planes))
 
 
-def read_role(folder, g, geom, clock):
+def read_role(folder, g, geom, clock, *, pending=None):
     from .refinement_helix_trial import _check, _reopen
     from .topostitch_helix_motion import turns
     pdb = folder/'refined_001.pdb'
@@ -116,7 +116,11 @@ def read_role(folder, g, geom, clock):
     screen = dict(schema="nasolve.helix-check/1", checkpoint=None, selection_applied=False,
                   input_sha256=files, maps="matched working rows", **scan(pdb,maps))
     screen['turns'] = turns(g,x)
-    write_report(folder,screen)
+    screen['paired'] = paired_display(g)
+    if pending is None:
+        write_report(folder,screen)
+    else:
+        pending[folder.name] = screen
     return dict(clock=clock,rows=len(h),Rwork=r,sections=sections,joins=span,review_warning=warning,
                 files=dict(files,geo=file_sha256(geo),factors=file_sha256(factors)),
                 turns=screen['turns'],negative=screen["red"],blue=screen["blue"],**printed,**result)

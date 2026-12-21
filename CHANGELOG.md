@@ -10,6 +10,9 @@ repository history.
 
 ### Paired backbone motion
 
+- Add adjustable map contours and links to the same site across a
+  completed paired trial. Verified tracks show both strands in register,
+  with the return image and a labelled break at each change of strand.
 - Show nearby positive difference density for each phosphate, independently
   of negative density at the atom. Report local changes of direction over
   15 and 21 pairs in the paired trial and each released model.

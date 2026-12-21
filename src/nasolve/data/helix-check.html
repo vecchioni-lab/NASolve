@@ -11,16 +11,30 @@ canvas{width:100%;background:#10273a;border-radius:10px;display:block;touch-acti
 .check{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:#10273a;padding:4px 14px 12px;color:white;border-radius:0 0 10px 10px}
 .check label{cursor:pointer;display:flex;gap:5px;align-items:center}#trace{height:clamp(325px,43vh,530px);border-radius:10px 10px 0 0}
 #trial a{padding-right:10px}.check small{color:#d3e1ea}input{accent-color:#008775}
+#compare{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0;font-size:14px}#compare:empty{display:none}
+#paired{margin-top:10px;overflow:auto}.rails{display:grid;gap:2px;grid-template-rows:24px 43px 43px 24px;align-items:center;margin:5px 0}
+.rails strong{font-size:12px;text-align:center;background:#edf4f4;padding:2px;white-space:nowrap}
+.rails button{padding:0;border:0;color:#153449;background:#edf3f4;border-radius:3px;font-size:12px;height:39px;position:relative}
+.rails button b{display:block;width:100%;height:5px}.rails button span{display:block;line-height:24px;padding-bottom:5px}
+.rails button.sel{outline:2px solid #d79624;background:#ffeabc}.rails button:disabled{color:#7e8a91}
+.rails button:hover{background:#f9dda3}.rails button.ext{box-shadow:inset 2px 0 #70639e}.rails button i{bottom:7px!important}
+#pairHint{font-size:14px;color:#375667;min-height:21px}.check select{font-size:13px;padding:4px;max-width:100%}
 </style>
 <nav>__NASOLVE_MARK__ NASolve <span>Refine Doctor / inspection</span><a href="sites.tsv">Sites ↗</a><a href="helix.json">Record ↗</a></nav>
 <h1>Follow the <em>backbone</em></h1><p id="top"></p>
 <section id="trial" hidden></section>
+<div id="compare"></div>
 <div class="controls"><strong>Inspect</strong><select id="site" aria-label="Phosphate"></select><button id="next">Next red →</button><select id="region" aria-label="Suspicious stretches"></select><button id="reset">Reset view</button></div>
 <section>
 <div id="read"></div>
 <canvas id="trace" aria-label="Rotatable local phosphate trace with nearby positive samples"></canvas>
-<div class="check"><label style="color:#96c6ff"><input id="main" type="checkbox" checked>Main +1σ</label><label style="color:#ff8da0"><input id="loss" type="checkbox" checked>−3σ</label><label style="color:#7ee5af"><input id="gain" type="checkbox" checked>+3σ</label><button id="zoom">Local view</button><small id="cube"></small></div>
-<p id="cues">Drag to turn · scroll to zoom · pick a site. Gold selects P, pale lines follow the sugar–phosphate atoms. Green rings mark sampled residuals with main-map support. Dashed lines show offsets. Violet rings mark other strands and crystal copies.</p>
+<div class="check"><label style="color:#96c6ff"><input id="main" type="checkbox" checked>Main</label>
+<select id="mainLevel" aria-label="Main map contour"><option>0.5</option><option selected>1</option><option>1.5</option><option>2</option></select>σ
+<label style="color:#ff8da0"><input id="loss" type="checkbox" checked>Negative</label><label style="color:#7ee5af"><input id="gain" type="checkbox" checked>Positive</label>
+<select id="diffLevel" aria-label="Absolute difference map contour"><option>2</option><option>2.5</option><option selected>3</option><option>3.5</option><option>4</option><option>5</option></select>σ
+<button id="zoom">Local view</button><small id="cube"></small></div>
+<div id="paired"></div><div id="pairHint" hidden></div>
+<p id="cues">Drag to turn · scroll to zoom · pick a site. Gold selects P. Violet rings mark neighbours. Dashed lines show supported offsets. Contours change the view only. Strips use +1σ main and ±3σ difference throughout.</p>
 <details><summary>Nearby phosphates and crystal images</summary><div id="neighbours"></div></details>
 <canvas id="profile" aria-label="Whole-cell sigma at sites in the current stretch"></canvas>
 <small><b class="blue">Blue</b> main density at P · <b class="red">red or green</b> signed difference at P · grey diamonds show C4′ difference. Horizontal guides at +1 main and ±3 difference.</small>
@@ -35,12 +49,33 @@ const sel=el('site'),reg=el('region'),trace=el('trace'),plot=el('profile'),fmt=n
 let i=Math.max(0,rows.findIndex(r=>r.red)),a=.45,b=-.28,zoom=1,drag=null,dots=[],bars=[];
 const pinned=rows.findIndex(r=>encodeURIComponent(r.site)===location.hash.slice(1)||r.site===location.hash.slice(1));
 if(pinned>=0)i=pinned;
+const params=new URLSearchParams(location.search);
+for(const id of ['mainLevel','diffLevel'])if([...el(id).options].some(o=>o.value===params.get(id)))el(id).value=params.get(id);
+for(const id of ['main','loss','gain'])el(id).checked=params.get(id)!=='0';
+const camera=['a','b','zoom'].map(k=>Number(params.get(k)));
+if(camera.every(Number.isFinite)&&camera[2]>=.4&&camera[2]<=4)[a,b,zoom]=camera;
+const siteLinks=[];
+function compareLink(link,path){
+ siteLinks.push([link,path]);
+ link.onclick=()=>{const q=new URLSearchParams({a,b,zoom});
+  for(const id of ['mainLevel','diffLevel'])q.set(id,el(id).value);
+  for(const id of ['main','loss','gain'])q.set(id,+el(id).checked);
+  link.href=path+'?'+q+'#'+encodeURIComponent(rows[i].site)
+ }
+}
+if(doc.compare&&Object.keys(doc.compare).length){
+ const current=document.createElement('strong');current.textContent=doc.current_role;
+ el('compare').append(current,' · Same site in');
+ for(const [label,path] of Object.entries(doc.compare)){
+  const link=document.createElement('a');link.textContent=label;compareLink(link,path);el('compare').append(link)
+ }
+}
 el('top').textContent=(doc.checkpoint||'Explicit files')+' · '+rows.length+' P sites · '+doc.red+' red · '+doc.blue+' supported by blue · '+doc.windows.length+' stretches to inspect';
 el('scope').textContent=doc.maps+'. '+doc.columns.map(c=>c.amplitude).join(' and ')+', whole-cell σ. '+doc.missing_P.length+' nucleotides without P. Selection unchanged.';
 if(doc.motion){el('trial').hidden=false;el('trial').textContent=doc.motion.message;const link=document.createElement('a'); link.href="motion.json";link.textContent=" Trial details ↗";el('trial').append(link)}
 for(const t of doc.motion?.roles||[]){
  let line=document.createElement('p'),link=document.createElement('a');
- link.href=t.role+'/index.html';link.textContent=t.role+' ↗';line.append(link);
+ compareLink(link,t.role+'/index.html');link.textContent=t.role+' ↗';line.append(link);
  line.append('working R '+t.R.toFixed(4)+' · '+t.red+' red · '+t.blue+' blue · '+(t.tips.length?
  (t.tips.filter(d=>d>=2.4&&d<=3.5).length+'/'+t.tips.length+' end distances in range'):'no end terms')+(t.flag?' · check geometry':''));
  el('trial').append(line)
@@ -51,7 +86,10 @@ if(doc.nearby===null)el('cues').textContent+=' Image context unavailable at this
 rows.forEach((r,k)=>{
  sel.add(new Option(r.site+' '+r.base,k));
  if(!r.connected){band=document.createElement('div');band.className='band';let h=document.createElement('strong');h.textContent='Chain '+r.site.split(':')[0];band.append(h);el('profiles').append(band)}
- const p=document.createElement('button');p.title=r.site+' · '+fmt(r.diff)+'σ';p.id='p'+k;
+ const p=seat(k);p.id='p'+k;band.append(p);
+});
+function seat(k){
+ const r=rows[k],p=document.createElement('button');p.title=r.site+' · main '+fmt(r.main)+'σ · difference '+fmt(r.diff)+'σ';
  for(const [tag,val,color] of [['b','',r.blue?'#4e91d5':'#e6eeee'],['span',r.site.split(':').pop(),'transparent'],['b','',r.red?'#d74360':r.diff>=3?'#19825a':'#e6eeee']]){
  let t=document.createElement(tag);t.style.background=color;t.textContent=val;p.append(t)}
  if(r.nearby_green){
@@ -59,8 +97,37 @@ rows.forEach((r,k)=>{
   mark.style.cssText='position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);width:7px;height:7px;border:1.5px solid #087354;border-radius:50%;background:'+(r.nearby_green.main>=1?'#087354':'white');
   p.append(mark);p.title+=nearText(r.nearby_green)
  }
- p.onclick=()=>jump(k);band.append(p);
-});
+ p.setAttribute('aria-label',p.title);p.onclick=()=>jump(k);return p
+}
+const byName=new Map(rows.map((r,k)=>[r.site,k]));
+let lastPair=-1;
+function showPair(site){
+ if(lastPair===i)return;lastPair=i;
+ for(const [link,path] of siteLinks)link.href=path+'#'+encodeURIComponent(site);
+ const t=doc.paired?.find(t=>t.axis.includes(site)||t.partner.includes(site));
+ const frame=el('paired'),hint=el('pairHint');frame.replaceChildren();hint.hidden=!t;if(!t)return;
+ const rails=document.createElement('div');rails.className='rails';frame.append(rails);
+ const n=t.axis.length;rails.style.gridTemplateColumns='repeat('+n+', minmax(24px,1fr))';
+ const col=Math.max(t.axis.indexOf(site),t.partner.indexOf(site));
+ const mate=t.axis[col]===site?t.partner[col]:t.axis[col];
+ const msg=site+' / '+mate+(col<t.tips?' · shift on lower rail ('+t.partner_shift.map(fmt).join(', ')+') Å':' · same cell');
+ hint.textContent=msg+' · Green dot, nearby +3σ. Filled with main support. Violet edge, translated pair.';
+ for(const [rail,names] of [t.axis,t.partner].entries()){
+  let start=0;
+  names.forEach((name,j)=>{
+   const k=byName.get(name),cell=k===undefined?document.createElement('button'):seat(k);
+   if(k===undefined){cell.disabled=true;cell.textContent='–';cell.title=name+' · no P'}
+   if(k===i)cell.classList.add('sel');if(j<t.tips)cell.classList.add('ext');
+   cell.style.gridArea=(2+rail)+'/'+(j+1);rails.append(cell);
+   const chain=name.split(':')[0];
+   if(j===n-1||names[j+1].split(':')[0]!==chain||Number(names[j+1].split(':')[1])-Number(name.split(':')[1])!==(rail?-1:1)){
+    const title=document.createElement('strong');title.textContent=(j-start<2?'':'Chain ')+chain;
+    title.style.gridArea=(rail?4:1)+'/'+(start+1)+'/'+(rail?5:2)+'/'+(j+2);rails.append(title);start=j+1
+   }
+  })
+ }
+ const chosen=rails.querySelector('.sel');frame.scrollLeft=chosen.offsetLeft-rails.offsetLeft-(frame.clientWidth-chosen.offsetWidth)/2;
+}
 reg.add(new Option('Stretches ('+doc.windows.length+')',''));doc.windows.forEach(w=>reg.add(new Option(w.start+' – '+w.end+' · '+w.red+' red',w.start)));
 function jump(k){if(k==null)return;i=k;location.hash=encodeURIComponent(rows[i].site);draw()}
 window.onhashchange=()=>{let n=rows.findIndex(r=>encodeURIComponent(r.site)===location.hash.slice(1)||r.site===location.hash.slice(1));if(n>=0){i=n;draw()}};
@@ -70,11 +137,13 @@ el('reset').onclick=()=>{a=.45;b=-.28;zoom=1;draw()};
 el('zoom').onclick=()=>{zoom=zoom<1.5?2.35:1;draw()};
 for(const id of ['main','gain','loss'])el(id).onchange=draw;
 let mesh=null,meshSite=null;
+for(const id of ['mainLevel','diffLevel'])el(id).onchange=()=>{meshSite=null;draw()};
 // Contour each orthogonal slice. Ambiguous saddles use the face centre.
 function sections(cube,site){
  const raw=cube.patches[site];if(!raw)return [];
  const bytes=Uint8Array.from(atob(raw),s=>s.charCodeAt(0)),data=new DataView(bytes.buffer),n=cube.edge;
- return [['main',0,1,'#68a7ff80'],['loss',1,-3,'#ff526a'],['gain',1,3,'#52db99']].map(([id,map,level,color])=>{
+ const d=Number(el('diffLevel').value);
+ return [['main',0,Number(el('mainLevel').value),'#68a7ff80'],['loss',1,-d,'#ff526a'],['gain',1,d,'#52db99']].map(([id,map,level,color])=>{
   let segs=[];
   for(let fix=0;fix<3;fix++){
    const index=(z,x,y)=>fix===0?[z,x,y]:fix===1?[x,z,y]:[x,y,z];
@@ -100,7 +169,7 @@ function line(c,p,q,color,w=1){c.strokeStyle=color;c.lineWidth=w;c.beginPath();c
 function point(c,p,color,z,solid=true){c.beginPath();c.arc(...p,z,0,2*Math.PI);c.fillStyle=c.strokeStyle=color;solid?c.fill():c.stroke()}
 function nearText(d){return ' · nearby +'+fmt(d.diff)+'σ at '+fmt(Math.hypot(...d.shift))+' Å (main '+fmt(d.main)+'σ)'}
 function draw(){
- let r=rows[i];sel.value=i;document.querySelector('.sel')?.classList.remove('sel');el('p'+i).classList.add('sel');
+ let r=rows[i];sel.value=i;document.querySelector('#profiles .sel')?.classList.remove('sel');el('p'+i).classList.add('sel');showPair(r.site);
  el('read').textContent=r.site+' '+r.base+'  ·  main '+fmt(r.main)+'σ  ·  difference '+fmt(r.diff)+'σ  ·  C4′ '+fmt(r.c4)+'σ  ·  Q '+fmt(r.occ)+'  ·  B '+fmt(r.B)+' Å²  ·  '+(r.mixed?'mixed support':r.red?'negative P':'inspect neighbours')+(r.green?'  ·  lobe '+fmt(r.green.diff)+'σ at '+fmt(Math.hypot(...r.green.shift))+' Å':'');
  if(r.nearby_green)el('read').textContent+=nearText(r.nearby_green);
  for(const t of doc.turns||[]){
