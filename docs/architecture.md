@@ -22,6 +22,12 @@ use one-based positions along each 5′→3′ guide. In the detailed views,
 `along_guides` counts the other intended backbone steps once, lists changes
 of image or written residue adjacency and reports the longest span per
 target axis. The nick and the returned copy contribute no extra steps.
+With `--all-paths`, the report adds `all_paths: true` and each path adds
+`maximum_step_A`, the maximum unshifted O3′–O5′ distance over all intended
+steps, including crossings. The viewer includes every row in every class
+and `view_depth` records the largest class size. The expanded view has a
+256-path limit on the complete report, with no truncation. The default
+compact JSON and HTML omit these additions and replay unchanged.
 These diagnostics do not change the six-crossing order. A fresh calculation
 checks a saved JSON file or both HTML and JSON. No cut or score reader
 consumes this record. Only the exact-return branch can write trials.

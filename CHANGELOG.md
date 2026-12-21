@@ -14,7 +14,9 @@ repository history.
   Compare direct and later returns with screws and translations, check both
   directions at each junction and move all three guides by one paired step.
   Save or verify a new `nasolve.premr-junction-paths/1` report and offline
-  viewer. The ordinary closed trace, cut writer and saved scores are unchanged.
+  viewer. Add `--all-paths` to rotate every assignment in a bounded report
+  and see the largest gap over the whole backbone. The ordinary closed
+  trace, compact viewer, cut writer and saved scores are unchanged.
 
 ### Birch teaching sources
 

@@ -111,6 +111,20 @@ that class. Excessive enumeration stops without publishing a partial
 list. With no compatible six-step path, a requested report retains the
 two-junction counts and the command returns exit code 2.
 
+**Inspect the other rows.** A path well down the list can have a shorter
+gap along the backbone. Add `--all-paths` to both commands with a fresh
+name to turn every assignment and its two shifts. The expanded report
+gives the range of the longest O3′–O5′ span across all intended steps
+before shifting, excluding strand ends. The IDs, order and physical opening
+stay fixed. Above 256 assignments this option stops before writing.
+Omit it to keep the complete numeric list with compact views.
+
+On the recorded 8N input try **Screw → #24**, then #28 and #75.
+All three put the 24.80 Å break at the supplied G9→G10 opening. The
+longest required step is now B10→B11 at 15.05 Å. Even this lower
+value calls for a different placement or repair. A gap at the proposed
+opening cannot independently establish where the nick belongs.
+
 **Keep the inspection separate.** A partial placement, an ASU repeat or
 several independent copies need their own physical mapping. Use
 [`premr pose`](pre-mr-models.md) to inspect the written bodies first.

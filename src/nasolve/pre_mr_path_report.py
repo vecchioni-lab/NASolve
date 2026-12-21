@@ -46,7 +46,8 @@ def command(args):
     files = _files(args)
     report = trace_junctions(args.packet, args.run, args.rank, observed_mtz=args.observed_mtz,
                              cuts=args.cuts, minimum=args.minimum, along=args.step_along,
-                             score_work=args.score_work, reach_first=args.reach_first, topology="explore")
+                             score_work=args.score_work, reach_first=args.reach_first, topology="explore",
+                             all_paths=args.all_paths)
     if files:
         _save_or_check(report, files, args.check is not None)
         print(("Verified " if args.check else "Saved ") + " and ".join(map(str, files)))

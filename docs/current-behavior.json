@@ -615,7 +615,7 @@
       "availability": "One complete written three-duplex rank and its ordered drawing",
       "argv": ["nasolve", "premr", "trace", "PREPARED_TRIAL", "--run", "1", "--rank", "1", "--observed-mtz", "ORIGINAL.mtz", "--topology", "explore", "--out", "paths.html"],
       "reopen_argv": ["nasolve", "premr", "trace", "PREPARED_TRIAL", "--run", "1", "--rank", "1", "--observed-mtz", "ORIGINAL.mtz", "--topology", "explore", "--check", "paths.html"],
-      "result": "Open paths.html and keep paths.json. Inspect both directions at three junctions, axial neighbours and unwrapped crystal returns. Shift both rails together. Check the longest span on each guide. Use the separate closed trace to write coordinate trials.",
+      "result": "Open paths.html and keep paths.json. Inspect both directions at three junctions, axial neighbours and unwrapped crystal returns. Shift both rails together. Check the longest span on each guide. For up to 256 paths, add --all-paths to both commands with a fresh filename to rotate every assignment. Use the separate closed trace to write coordinate trials.",
       "guide": "docs/duplex-register.md#does-the-path-close"
     },
     "pre_mr_trace_cuts": {

@@ -15,6 +15,7 @@ _KINDS = ("closed", "finite", "translation", "screw")
 _TIE = 1e-7
 _SHOW = 3
 _MAX_DETAILS = 12  # never split the final tie
+_MAX_ALL_PATHS = 256  # each row adds three full sets of guide and endpoint coordinates
 
 
 def circuit(ab, ac, bc):
@@ -187,7 +188,7 @@ def _order(design):
     return [order.index(site) for site in design.donors]
 
 
-def explore(design, labels, points, crystal, repeats, along):
+def explore(design, labels, points, crystal, repeats, along, *, all_paths=False):
     """Enumerate within the ordinary oxygen window. Preserve all rows and distinguish return types."""
     tables = images.pair_tables(design, points, crystal, repeats)
     axes = design.axes
@@ -198,6 +199,9 @@ def explore(design, labels, points, crystal, repeats, along):
         support.append({"hosts": list(hosts), "faces": list(map(len, edges)),
                         "two_faces": partial_counts(edges)})
         for ab, ac, bc in walks(edges):
+            if all_paths and len(paths) >= _MAX_ALL_PATHS:
+                raise ValueError(f"More than {_MAX_ALL_PATHS} paths. Omit --all-paths for the compact "
+                                 "viewer and complete assignment table. No partial report was written.")
             if len(paths) >= images._MAX_TRIANGLES:
                 raise ValueError("Too many paths to enumerate. No partial ranking was published.")
             offsets = [divmod(s, design.length) for s in (ab[0], ab[1], ac[1])]
@@ -217,19 +221,33 @@ def explore(design, labels, points, crystal, repeats, along):
         counts[kind] = len(group)
         if not group:
             continue
-        threshold = group[min(_SHOW, len(group)) - 1]["worst_A"] + _TIE
-        leaders = [p for p in group if p["worst_A"] <= threshold]
-        if len(leaders) > _MAX_DETAILS:
+        leaders = group
+        if not all_paths:
+            threshold = group[min(_SHOW, len(group)) - 1]["worst_A"] + _TIE
+            leaders = [p for p in group if p["worst_A"] <= threshold]
+        if not all_paths and len(leaders) > _MAX_DETAILS:
             warnings.append(f"{kind}: {len(leaders)} paths through third place including ties. "
                             "See the complete table. No individual view was chosen.")
             continue
         for row in leaders:
             row["views"] = _views(row, design, labels, points, crystal, repeats, along)
+            if all_paths:
+                steps = row["views"][1]["along_guides"].values()
+                row["maximum_step_A"] = max(*row["spans_A"], *(s["longest"]["O3_O5_A"] for s in steps))
+    if all_paths and paths:
+        longest = [row["maximum_step_A"] for row in paths]
+        low = min(longest)
+        ids = [str(p["id"]) for p in paths if p["maximum_step_A"] <= low + _TIE]
+        where = "path IDs " + ", ".join(ids) if len(ids) <= _MAX_DETAILS else f"{len(ids)} tied paths"
+        warnings.append(f"Showing every path. Including steps between junctions, the longest unshifted "
+                        f"O3′–O5′ span ranges from {low:.2f} to {max(longest):.2f} Å. "
+                        f"Minimum at {where}. Order still uses the six crossings alone.")
     return {"schema": "nasolve.premr-junction-paths/1",
+            **({"all_paths": True} if all_paths else {}),
             "status": "PATHS_FOR_REVIEW" if paths else "NO_PATH_IN_WINDOW",
             "selected": None, "assignments_in_window": len(paths), "step_along": along,
             "counts": counts, "support": support, "paths": paths, "warnings": warnings,
-            "view_depth": _SHOW, "tie_A": _TIE,
+            "view_depth": max(counts.values()) if all_paths else _SHOW, "tie_A": _TIE,
             "pairs": [[axes[i], axes[j]] for i, j in _PAIRS],
             "crossing_order": [_label(site) for site in design.donors],
             "scope": "Whole duplex guides, one axial continuation per host. "

@@ -97,6 +97,18 @@ the longest step again. Keep **paths.json** beside the viewer
 for the second command. This [geometry comparison](../../docs/duplex-register.md#does-the-path-close)
 cannot select a physical assembly or feed the cut writer.
 
+To inspect paths beyond the leading group, use a fresh pair of files.
+
+~~~sh
+nasolve premr trace "$packet8" --run 1 --rank 1 --observed-mtz 8N.mtz --topology explore --all-paths --out all.html
+nasolve premr trace "$packet8" --run 1 --rank 1 --observed-mtz 8N.mtz --topology explore --all-paths --check all.html
+~~~
+
+In **all.html**, compare Screw #1 and #24 on this rank. With #24, the
+longest break falls on the supplied centre opening. B10→B11 still
+spans 15.05 Å. IDs belong to the exact rank and drawing. The expanded
+view stops above 256 paths and leaves all search and cut choices alone.
+
 ## Compare with the manual history
 
 A historical 9N Phaser search placed three copies of an 8CS1 duplex. Hand rebuilding traced the seven physical strands and used G10 as the modelled start. The 9N collection label does not distinguish the later G2 and G19 order candidates. G10 in 8N is also a working hypothesis. The example cannot determine which order was mounted.

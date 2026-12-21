@@ -62,6 +62,8 @@ def add_pre_mr_parser(subparsers):
     trace.add_argument("--observed-mtz", type=Path, help="also verify the original observations and Free R assignments")
     trace.add_argument("--topology", choices=("closed", "explore"), default="closed",
                        help="require an exact three-arm return (default) or inspect other paths without writing cuts")
+    trace.add_argument("--all-paths", action="store_true",
+                       help="with --topology explore, view every path and its two shifts (up to 256 paths)")
     products = trace.add_mutually_exclusive_group()
     products.add_argument("--out", type=Path, help="new JSON file, or with --topology explore a new .html plus .json")
     products.add_argument("--check", type=Path, help="with --topology explore, verify a saved .json or .html and its .json")

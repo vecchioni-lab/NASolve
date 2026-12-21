@@ -301,3 +301,67 @@ def test_real_face_search_measures_returning_arm_across_a_screw(tmp_path):
                 returning = end["host"] == "B" and {d["host"], e["host"]} == {"B", "F"}
                 assert end["image"] == (turn.triplet() if returning else "x,y,z")
                 assert end["host_rail"] == ("A" if end["host"] == "D" else "B")
+
+
+def test_expand_every_path_is_opt_in_and_cannot_change_a_decision(tmp_path, monkeypatch):
+    args = synthetic(tmp_path / "packet", monkeypatch)
+    compact, full = (tmp_path / s for s in ("compact.json", "complete.html"))
+    assert main([*args, "--out", str(compact)]) == 0
+    original = json.loads(compact.read_bytes())
+    assert "all_paths" not in original
+    assert main([*args, "--all-paths", "--out", str(full)]) == 0
+    expanded = json.loads(full.with_suffix(".json").read_bytes())
+    assert expanded["all_paths"] is True and expanded["selected"] is None
+    assert expanded["counts"] == original["counts"]
+    row, = expanded["paths"]
+    view = row["views"][1]
+    along = [s["longest"]["O3_O5_A"] for s in view["along_guides"].values()]
+    assert row.pop("maximum_step_A") == max(*row["spans_A"], *along)
+    assert row == original["paths"][0]
+    assert main([*args, "--all-paths", "--check", str(full)]) == 0
+    assert main([*args, "--check", str(full)]) == 2
+    assert main([*args, "--all-paths", "--check", str(compact)]) == 2
+    assert main([*args, "--check", str(compact)]) == 0
+    assert main([*args[:-2], "--all-paths", "--out", str(tmp_path / "closed.json")]) == 2
+    assert not (tmp_path / "closed.json").exists()
+
+
+def test_expansion_includes_ties_and_never_truncates(tmp_path, monkeypatch):
+    from nasolve import pre_mr_trace_paths as paths
+
+    args = synthetic(tmp_path / "packet", monkeypatch)
+    base = im.pair_tables
+
+    def faces(*a):
+        tables = base(*a)
+        # Repeat an identical synthetic join only to control the view budget.
+        group = next(v for v in tables.values() if v)
+        group *= 4
+        return tables
+
+    monkeypatch.setattr(im, "pair_tables", faces)
+    monkeypatch.setattr(paths, "_MAX_DETAILS", 3)
+    monkeypatch.setattr(paths, "_MAX_ALL_PATHS", 4)
+    small = tmp_path / "small.json"
+    assert main([*args, "--out", str(small)]) == 0
+    assert not any("views" in p for p in json.loads(small.read_bytes())["paths"])
+    big = tmp_path / "big.json"
+    assert main([*args, "--all-paths", "--out", str(big)]) == 0
+    data = json.loads(big.read_bytes())
+    assert len(data["paths"]) == 4 and data["selected"] is None
+    assert all(len(p["views"]) == 3 for p in data["paths"])
+    assert data["view_depth"] == 4
+    assert "4 tied paths" in data["warnings"][0]
+    monkeypatch.setattr(paths, "_MAX_ALL_PATHS", 3)
+    monkeypatch.setattr(paths, "_views", lambda *a: pytest.fail("partial view"))
+    assert main([*args, "--all-paths", "--out", str(tmp_path / "excess.html")]) == 2
+    assert not list(tmp_path.glob("excess.*"))
+
+
+def test_empty_exploration_with_all_paths_preserves_two_face_diagnostics(tmp_path, monkeypatch):
+    args = synthetic(tmp_path / "packet", monkeypatch, partial=True)
+    dest = tmp_path / "empty.json"
+    assert main([*args, "--all-paths", "--out", str(dest)]) == 2
+    data = json.loads(dest.read_bytes())
+    assert data["all_paths"] is True and not data["paths"]
+    assert any(sum(r["two_faces"]) for r in data["support"])
