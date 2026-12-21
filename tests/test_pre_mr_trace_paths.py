@@ -424,11 +424,99 @@ def test_project_reach_requires_an_independent_guide_and_exposes_missing_p(tmp_p
     for i in range(4, 7):
         del points[design.axes[0], "A", i]["P"]
     opts = dict(topology="explore", project_reach=True, all_paths=True)
+
     def read():
         rep = trace.trace_junctions(case / "packet", 1, 1, **opts)
         return rep["paths"][0]["views"][1]["projected_reach"]
+
     assert read()["support"][design.axes[0]] == 16
     del points[design.axes[0], "A", 7]["P"]
     missing = read()
     assert missing["rms_A"] is None and missing["spans_A"] is None
     assert "15 of 19" in missing["reason"]
+
+
+def test_projection_marker_error_and_gaps_are_not_the_sugar_distance(tmp_path, monkeypatch):
+    args, design, points = _with_phosphorus(tmp_path, monkeypatch)
+    out = tmp_path / "reach.html"
+    axis = design.axes[0]
+    del points[axis, "A", 9]["P"]
+    points[axis, "A", 10]["P"] += np.array([0, 0, 8.])
+    assert main([*args, "--project-reach", "--out", str(out)]) == 0
+    path, = json.loads(out.with_suffix(".json").read_bytes())["paths"]
+    q = path["views"][1]["projected_reach"]
+    assert q["support"][axis] == 18
+    check = q["markers"][axis]
+    assert check["missing_slots"] == [9]
+    assert check["rms_A"] > 1.
+    assert check["widest"]["slots"] == [10, 11]
+    gap = np.linalg.norm(points[axis, "A", 10]["P"] - points[axis, "A", 11]["P"])
+    assert check["widest"]["distance_A"] == pytest.approx(gap)
+    assert q["markers"][design.axes[1]]["rms_A"] < 1e-10
+    assert "Fit RMS" in out.read_text()
+    assert main([*args, "--project-reach", "--check", str(out)]) == 0
+    points[axis, "A", 10]["P"] += np.array([1., 0, 0])
+    assert main([*args, "--project-reach", "--check", str(out)]) == 2
+
+
+def test_missing_markers_are_bracketed_only_with_two_supported_flanks(tmp_path, monkeypatch):
+    _, design, points = _with_phosphorus(tmp_path, monkeypatch)
+    axis = design.axes[0]
+    for j in (3, 11, 12):
+        del points[axis, "A", j]["P"]
+    points[axis, "A", 13]["P"] += np.array([2., 0., 0.])
+    report = trace.trace_junctions(tmp_path / "packet", 1, 1, topology="explore", project_reach=True)
+    d = report["paths"][0]["views"][1]["projected_reach"]["markers"][axis]
+    assert d["missing_slots"] == [3, 11, 12]
+    bracket, = d["across_missing"]
+    assert bracket["slots"] == [10, 13]
+    v = points[axis, "A", 13]["P"] - points[axis, "A", 10]["P"]
+    assert bracket["distance_A"] == pytest.approx(np.linalg.norm(v))
+    assert bracket["ideal_A"] == pytest.approx(np.linalg.norm(v - [2, 0, 0]))
+
+
+def test_predicted_spans_follow_a_rotated_return_and_wrapped_reverse_rail(tmp_path):
+    """Analytic helices have known sugars after a step, even across a lifted cell boundary."""
+    from nasolve.pre_mr_trace_paths import _project
+
+    strands, plans = drawings(tmp_path / "drawing")
+    design = trace.triangle(strands, plans, {"G": 2})
+    labels = trace.chain_labels(design, _body_layout(strands, plans)[0])
+    crystal = im.Crystal([42., 42., 63., 90., 90., 120.], "P 65")
+    frames = [crystal.identity] * 3 + [g.Op("x-y+1,x,z-1/6")]
+    shift = {"B": 7, "D": 6, "F": 9}
+    centre = {"B": [4, 3, 1], "D": [13, 2, -3], "F": [5, 19, 7]}
+    repeats = {a: g.Op("x,y,z-1" if a == "D" else "x,y,z+1") for a in design.axes}
+
+    def helix(i, radius):
+        t = 2 * np.pi * i / design.length
+        return np.array([radius*np.cos(t), radius*np.sin(t), 3.*i])
+
+    points, guide = {}, {}
+    for key in design.slots.values():
+        a, side, i = key
+        guide[key] = helix(i, 4 if side == "A" else -3)
+        local = design.length + 3 - i if a == "D" else i
+        xyz = helix(local, 4) + centre[a]
+        points[key] = {atom: xyz for atom in ("C1'", "O3'", "O5'", "P")}
+    for convention in ("host", "drawing"):
+        for delta in (-1, 0, 1):
+            phase = {a: shift[a] + (-delta if convention == "drawing" and a == "D" else delta)
+                     for a in design.axes}
+            arms = [im.Arm(a, a == "D", phase[a], crystal.identity) for a in design.axes]
+            v = _project(design, labels, points, crystal, repeats, arms, frames, delta, guide)
+            q = v["projected_reach"]
+            assert all(m["rms_A"] < 1e-10 for m in q["markers"].values())
+            assert all(d["image_changes"] for d in v["along_guides"].values())
+            for j, (chain, i) in enumerate(design.donors):
+                pos = [design.slots[chain, n] for n in (i, i+1)]
+                ends = []
+                for a, _, slot in pos:
+                    sugar = helix(slot + (-phase[a] if a == "D" else phase[a]), -3) + centre[a]
+                    if a == "B" and any(x[0] == "F" for x in pos):
+                        # +60° about c, +a, then -c/6 in Cartesian space.
+                        x, y, z = sugar
+                        h = np.sqrt(3.) / 2
+                        sugar = [.5*x - h*y + 42., h*x + .5*y, z - 10.5]
+                    ends.append(np.array(sugar))
+                assert q["spans_A"][j] == pytest.approx(np.linalg.norm(ends[0] - ends[1]))

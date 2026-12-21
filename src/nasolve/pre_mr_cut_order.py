@@ -19,7 +19,7 @@ ANGSTROM_TIE = 0.005
 CC_TIE = 1e-7
 
 
-def opposite(reference, other, actual):
+def opposite(reference, other, actual, *, with_error=False):
     """Carry the opposite sugars with one proper fit to supported through-rail P."""
     import numpy as np
 
@@ -38,7 +38,11 @@ def opposite(reference, other, actual):
         raise ValueError("Cannot orient a degenerate phosphorus rail.")
     if np.linalg.det(u @ vt) < 0:
         u[:, 2] *= -1
-    return (z-a.mean(0)) @ (u @ vt) + b.mean(0), n
+    fitted = (z-a.mean(0)) @ (u @ vt) + b.mean(0)
+    if with_error:
+        residual = (a-a.mean(0)) @ (u @ vt) + b.mean(0) - b
+        return fitted, n, float(np.linalg.norm(residual) / math.sqrt(n))
+    return fitted, n
 
 
 def digest(obj):

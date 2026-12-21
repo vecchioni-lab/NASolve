@@ -79,6 +79,6 @@
   <text x="19" y="273" class="detail">Orientation repeats after an advance.</text>
 </g>
 <text x="28" y="443" class="key">Before rebuilding</text>
-<text x="208" y="443">Compare six predicted sugar spans with the placed crossings. Check all 113 other steps too.</text>
+<text x="208" y="443">Check P fits and gaps, six predicted sugar spans, the crossings and all 113 other steps.</text>
 <text x="208" y="473" class="detail">Separate one-body searches can share a duplex. Establish a common placement before using this map.</text>
 </svg>

@@ -73,25 +73,50 @@ def _reach(design, guide, points, crystal, at, turns, frames):
     """Fit three through rails once. A returning first arm is an exact crystal copy."""
     from .pre_mr_cut_order import opposite
 
-    predicted, support = {}, {}
+    predicted, support, markers, problems = {}, {}, {}, []
     slots = range(3, design.length + 1)
     for j, axis in enumerate(design.axes):
         if not all((axis, side, i) in guide for i in slots for side in ("A", "B")):
             raise ValueError(f"Missing template P or paired C1′ on axis {axis}.")
-        actual = []
+        actual, missing, jumps, gaps = [], [], [], []
+        previous = None
         for i in slots:
             key, image = at[j, (axis, i)]
             atom = points[key].get("P")
-            actual.append([math.nan] * 3 if atom is None else crystal.apply(atom, image))
+            if atom is None:
+                missing.append(i)
+                actual.append([math.nan] * 3)
+                continue
+            pt = crystal.apply(atom, image)
+            if previous is not None:
+                k, prior = previous
+                span = {"slots": [k, i], "distance_A": math.dist(prior, pt)}
+                if i == k + 1:
+                    jumps.append(span)
+                else:
+                    span["ideal_A"] = math.dist(guide[axis, "A", k], guide[axis, "A", i])
+                    gaps.append(span)
+            previous = i, pt
+            actual.append(pt)
+        support[axis] = len(slots) - len(missing)
+        markers[axis] = {"rms_A": None, "missing_slots": missing,
+                         "across_missing": gaps,
+                         "widest": max(jumps, key=lambda x: x["distance_A"], default=None)}
+        reference = [guide[axis, "A", i] for i in slots]
+        partner = [guide[axis, "B", i] for i in slots]
         try:
-            rail, support[axis] = opposite([guide[axis, "A", i] for i in slots],
-                                           [guide[axis, "B", i] for i in slots], actual)
+            rail, _, markers[axis]["rms_A"] = opposite(reference, partner, actual, with_error=True)
         except ValueError as exc:
-            return {"rms_A": None, "spans_A": None, "reason": f"Axis {axis}. {exc}"}
+            problems.append(f"Axis {axis}. {exc}")
+            continue
         for i, xyz in zip(slots, rail, strict=True):
             predicted[j, i] = xyz
             if j == 0 and len(frames) == 4:
                 predicted[3, i] = crystal.apply(xyz, frames[3])
+
+    if problems:
+        return {"support": support, "markers": markers, "rms_A": None, "spans_A": None,
+                "reason": " ".join(problems)}
 
     def sugar(j, site):
         _, side, slot = design.slots[site]
@@ -100,7 +125,8 @@ def _reach(design, guide, points, crystal, at, turns, frames):
         return predicted[j, slot]
 
     spans = [math.dist(sugar(i, a), sugar(j, b)) for a, b, i, j in turns]
-    return {"support": support, "spans_A": spans, "rms_A": math.sqrt(sum(d*d for d in spans) / len(spans))}
+    return {"support": support, "markers": markers, "spans_A": spans,
+            "rms_A": math.sqrt(sum(d*d for d in spans) / len(spans))}
 
 
 def _project(design, labels, points, crystal, repeats, arms, frames, step, guide=None):

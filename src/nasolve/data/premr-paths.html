@@ -273,13 +273,32 @@ function shift(n){
  const summary=add(el("selectedMetric"),"div","");
  summary.id="reach";
  if(reach.spans_A){
-  const counts=r.axes.map(a=>a+" "+reach.support[a]+"/"+(r.arm_length-2)).join(" · ");
   summary.textContent="Predicted C1′–C1′ RMS "+dist(reach.rms_A);
-  add(summary,"div","Through-rail P markers · "+counts).className="note";
   Array.from(el("contacts").rows).forEach((tr,i)=>{
    add(tr.cells[0],"div","C1′ "+dist(reach.spans_A[i])).className="note";
   });
  }else summary.textContent="Predicted C1′ spans unavailable. "+reach.reason;
+ const fitTable=add(summary,"table","");
+ fitTable.setAttribute("aria-label","Through-rail phosphorus fit");
+ const head=add(add(fitTable,"thead",""),"tr","");
+ for(const label of ["Axis · P","Fit RMS","Widest P–P","Slots"])add(head,"th",label);
+ const fitRows=add(fitTable,"tbody","");
+ for(const a of r.axes){
+  const m=reach.markers[a], jump=m.widest;
+  const tr=add(fitRows,"tr","");
+  for(const t of [a+" "+reach.support[a]+"/"+(r.arm_length-2),dist(m.rms_A),
+                  dist(jump?.distance_A??null),jump?jump.slots.join("–"):"—"])add(tr,"td",t);
+ }
+ add(summary,"div","Check the guide fit even when most P sites are present. Only adjacent slots with both markers contribute to the widest spacing.").className="note";
+ const missing=r.axes.filter(a=>reach.markers[a].missing_slots.length);
+ if(missing.length){
+  const more=add(summary,"details","");more.className="note";
+  add(more,"summary","Missing P · "+missing.map(a=>a+" "+reach.markers[a].missing_slots.join(", ")).join(" · "));
+  add(more,"p","Where both flanks exist, compare their separation with the same interval on the straight guide. These distances span multiple steps.");
+  for(const a of missing)for(const gap of reach.markers[a].across_missing){
+   add(more,"div",a+" "+gap.slots.join("–")+" · placed "+dist(gap.distance_A)+" · guide "+dist(gap.ideal_A));
+  }
+ }
  // END projected reach
  select(focus);
 }

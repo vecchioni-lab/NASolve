@@ -12,9 +12,10 @@ repository history.
 
 - Add `--project-reach` to `premr trace --topology explore` to predict
   opposite C1′ spans from the placed phosphorus markers on straight guides.
-  Each displayed step includes the returning image, support or a reason the
-  prediction is missing. Reuse the same options for verification. The list,
-  existing reports and all choices of model are unchanged.
+  Each displayed step includes the returning image, marker fit error,
+  widest adjacent P spacing and longer distances across missing markers.
+  Reuse the same options for verification. The list, existing reports and
+  all choices of model are unchanged.
 
 - Inspect a three-duplex placement with `nasolve premr trace --topology explore`.
   Compare direct and later returns with screws and translations, check both

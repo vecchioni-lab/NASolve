@@ -80,6 +80,10 @@ def command(args):
             p = row["views"][1]["projected_reach"]
             result = f'{p["rms_A"]:.3f} Å RMS' if p["rms_A"] is not None else p["reason"]
             print(f'    Predicted C1′ spans, unshifted path {row["id"]}. {result}')
+            for a, fit in p["markers"].items():
+                if fit["rms_A"] is not None:
+                    print(f'      {a}  {p["support"][a]}/{report["arm_length"]-2} P markers, '
+                          f'fit RMS {fit["rms_A"]:.2f} Å')
     if not report["paths"]:
         print("No compatible six-span path in the window. Two-face counts by middle axis "
               f"({', '.join(report['axes'])}), third face untested:")

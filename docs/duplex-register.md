@@ -112,8 +112,20 @@ No new phosphate, observation score or fitted model enters this comparison.
 
 The JSON adds `project_reach` and a `projected_reach` record per detailed
 view. Read `spans_A` in the order of `crossings`. The record shows support
-by drawing axis or a reason for missing spans. The compact viewer measures
-only the paths it shows. Omit `--all-paths` on both calls to use that scope.
+by drawing axis and gives a reason for any missing spans. Compare **Fit RMS**
+on each axis with the predicted distance across a junction. Fit RMS is the
+disagreement between the placed and fitted P positions in ångströms.
+A high count can still give a poor fit across a wrap. **Widest P–P**
+measures the largest spacing of two consecutive through-rail slots with
+both markers present, even across a break. The slots are one-based, in
+the target direction. Open **Missing P** to see longer distances spanning
+gaps, compared with the same interval on the straight guide. Both flanks
+must be present. The `markers` record lists every missing slot, including
+those at the ends. A small adjacent spacing can hide a break at one of
+these positions. Neither measurement sets a rejection threshold.
+
+The compact viewer measures only the paths it shows. Omit `--all-paths`
+on both calls to use that scope.
 A bent or borrowed body cannot supply its own straight reference. Omit
 `--project-reach` in that case and inspect the placed steps directly.
 
@@ -128,6 +140,35 @@ return use a 24.80 Å axial gap on the same host even though their six
 crossing distances are much shorter. Neither establishes a usable model.
 The seven-strand order and G2 or G10 opening are inputs to this check. A path type
 does not determine the physical nick.
+
+**Count routes before paying for a repair.** The 52 direct paths of
+9N give 156 views when both neighbours are included. Matching the full
+126-site assignment under one common crystal image leaves 106 unique
+labelled routes on 57 different sets of occupied sites. Two views on the
+same sites can send the backbone to different partners. A step at fixed
+images does not enumerate every cyclic reassignment. These counts came
+from a separate comparison with the saved assignments.
+
+**Check where a prediction comes from.** One straight 9N path had
+18 of 19 P markers on each arm. Its widest adjacent P spacing was only
+6.63 Å. The three missing positions hid two-step spans of 15.50–15.86 Å
+against about 12.8 Å on the guides. The P fits missed by 8.26–8.51 Å RMS.
+The first useful question is whether the proposed neighbouring copies
+are consistent at the gap. Keep both directions and the intervening
+duplex together. A poor guide fit is a warning to investigate.
+
+**Which evidence should order a rebuild?** In a retrospective comparison
+of five lists from two crystals, giving a third offer to local backbone
+directions alongside two by predicted sugar reach recovered one extra
+historical duplex label. Revisiting the same occupied sites also recovered
+that label. On a smaller set of linked starts the span order alone found
+the same five. Only one of three complete junction comparisons agreed
+with the closest historical junction label. Opposing phosphate distances
+alone missed all five track labels at three offers on the full lists.
+No atlas rule or fixed number of starting paths is recommended from this
+check. The viewer measures the original path and neighbours only.
+Use the [closed cut comparison](#which-trial-should-i-repair-first)
+separately for eligible models and working diffraction.
 
 **Method and limits.** Use three distinct equal-length duplexes, two-base
 5′ overhangs, the ordered seven-strand target and one unique nearest axial
