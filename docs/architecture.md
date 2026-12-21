@@ -35,6 +35,18 @@ and within-register comparisons, counts repair offers and gives the cost
 of reaching another measured register. Original schedules and stored
 traces remain usable without conversion.
 
+A [Birch source audit](birch-source-audit.md) binds the local index,
+manifest, reviewed ancestry and measured template checks with
+`nasolve.birch-source-audit/1`. The audited bend records its donor's
+lineage for later verification without the collection. A new restricted
+drawing campaign records `nasolve.private-birch-selection/1`, names
+original donors and binds the receipt in `nasolve.premr-campaign/2`
+and, for a manifest, `nasolve.drawing-campaign-workflow/2`. Older
+readers refuse these plans. An enclosing workflow's pause also applies
+to direct placement resume. Unrestricted runs keep version 1.
+The audit affects eligibility for advice or transfer. It cannot certify
+a relationship absent from the curator's records or choose a cut.
+
 The installed [command finder](README.md#find-a-command-offline) and
 checkout renderer share `command_guide`. The wheel copies the checked
 example catalogue and the page template. Each task orders existing cards

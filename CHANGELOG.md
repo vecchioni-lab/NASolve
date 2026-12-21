@@ -8,6 +8,16 @@ repository history.
 
 ## [Unreleased]
 
+### Birch teaching sources
+
+- [Audit measured donors](docs/birch-source-audit.md) before listing or
+  borrowing them. An optional local review follows every declared parent,
+  supports original-only and family exclusions and preserves the selected
+  ancestry in the bend receipt. Existing unaudited searches are unchanged.
+- New drawing campaigns may limit donor advice to named, audited originals.
+  Version 2 plans keep the exclusions through relocation, pause and resume.
+  Existing version 1 plans continue to use their original donor settings.
+
 ### Molecular replacement · 17 cases, 20 December 2026
 
 We checked whether the proposed strands occupy the intended positions

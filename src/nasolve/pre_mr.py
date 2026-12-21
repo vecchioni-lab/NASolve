@@ -195,6 +195,10 @@ def add_pre_mr_parser(subparsers):
     physical_bend.add_argument("--parts", required=True, type=Path, help="original physical duplex library")
     physical_bend.add_argument("--body", required=True, help="one explicit physical body ID from parts.json")
     borrow = actions.add_parser("borrow-bend", help="carry a matched Birch duplex shape onto a complete target arm")
+    from .birch_sources import add_source_options
+    add_source_options(borrow)
+    borrow.add_argument("--exclude", action="append", default=[], metavar="NAME",
+                        help="under --source-audit, withhold a source and all derivatives (repeatable)")
     borrow.add_argument("--parts", required=True, type=Path, help="the recipient duplex library")
     borrow.add_argument("--body", required=True, help="recipient body ID in parts.json")
     borrow.add_argument("--birch-donor", required=True, nargs=2, metavar=("COLLECTION", "NAME"),
@@ -807,8 +811,12 @@ def pre_mr_command(args) -> int:
         if args.pre_mr_action == "borrow-bend":
             from .pre_mr_borrow import borrow_bend
             from .pre_mr_physical_arm import require_searchable
+            from .birch_sources import source_policy
+            policy = source_policy(args, args.birch_donor[0], args.exclude)
+            if args.exclude and policy is None:
+                raise ValueError("Use --source-audit FILE to withhold named sources when borrowing.")
             report = borrow_bend(args.parts, args.body, args.out, *args.birch_donor,
-                                 args.source_arm, args.source_start, args.target_span, args.max_shift)
+                                 args.source_arm, args.source_start, args.target_span, args.max_shift, policy=policy)
             motion = report["motion"]
             print(f"Applied {motion['donor']} ({motion['entry']}) over {len(motion['pairs'])} paired positions. "
                   f"Held slot {motion['anchor_slot']}. Maximum movement {report['maximum_written_shift_A']:.3f} Å.")

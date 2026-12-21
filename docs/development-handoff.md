@@ -1,6 +1,6 @@
 # NASolve development handoff
 
-Updated **20 December 2026**. The [audited roadmap](topostitch-roadmap.md)
+Updated **21 December 2026**. The [audited roadmap](topostitch-roadmap.md)
 is the decision queue. Linden coordinates the Willow/Pine work. Rowan
 checks the native receiver and Hazel checks written chemistry independently.
 
@@ -36,10 +36,14 @@ reaches refinement and map inspection. The [P1 exercise](p1-register-walkthrough
 covers fixed sites, relocation and refusal. The automatic triangle
 workflow still needs a checked repair and refinement.
 
-**Next · Birch.** Audit source sequences and geometry. Preserve
-each original beside any verified local correction. Allow original inputs
-and whole-family exclusions, including all 2T7 relatives or all DXLs. Test
-that an excluded source cannot re-enter through a derivative.
+**W611–612 · Local comparison.** [Limit correlations by reach](duplex-register.md#limit-diffraction-calculations)
+or compare repair budgets on a complete saved trace. The coverage order
+remains experimental. Keep every tied label, count the cost and track a
+single label separately from an actual contest. [Audit Birch sources](birch-source-audit.md)
+before excluding families and their derivatives. Restricted new campaigns
+keep the declared originals on resume. Corrections remain for inspection.
+Next compare matched releases on an unused family. Require an independent
+chemistry check before any corrected source can teach a new model.
 
 W601–603 added [versioned inspection and replay](duplex-register.md).
 W604–609 record research protocols only. Keep the two crossing paths

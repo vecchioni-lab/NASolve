@@ -211,3 +211,15 @@ def test_current_rotation_and_workspace_are_distinct_handoffs(capsys):
         assert "nasolve workspace " + action in display
     assert main(["guide", "Phaser", "minutes"]) == 0
     assert "20 minutes" in capsys.readouterr().out
+
+
+def test_guide_explains_scoped_birch_discovery_and_new_campaign(capsys):
+    from nasolve.cli import main
+
+    assert main(["guide", "--route", "birch"]) == 0
+    screen = capsys.readouterr().out
+    assert "--audit-source 3T16" in screen
+    assert "--source-audit REVIEW.json --original-only" in screen
+    assert "--exclude-family 8D93 --exclude-family DXL" in screen
+    assert "campaign premr PREPARED_BATCH --out LIMITED --max-new-searches 0" in screen
+    assert "without donor" in screen

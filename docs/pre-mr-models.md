@@ -381,6 +381,11 @@ requires more than having a coordinate for every tip.
 
 ### Consider a reviewed model from another crystal
 
+For a blind comparison either pause private donors or [restrict a fresh
+campaign to audited originals](birch-source-audit.md#restrict-a-new-drawing-campaign).
+The latter pins an explicit set of donors. The mixed-library workflow below
+continues to apply to ordinary campaigns.
+
 After the first drawing search pass, `nasolve campaign premr` checks the local private donor library by default. It lists failed or held crystals first. For each possible starting shape, the advisory gives the source crystal, model checksum, measured nucleotide count in its asymmetric unit, the receiving crystal's cell and original working/free partition, and the sequence or junction checks required before a new search. The recipient's observations always come from its own verified packet. Any later rethreading and Phaser search take a separate, explicit action.
 
 The default writable registry lives under the execution directory at `private-library/`. Set `--donor-library DIR` or `NASOLVE_PRIVATE_DONOR_LIBRARY` to share one across local campaigns. A curated Birch collection supplied as that directory is read-only; contributions then go in the campaign-local registry. Use `--birch-library DIR` or `NASOLVE_BIRCH_LIBRARY` for an additional read-only collection. Its catalogued, hand-built coordinates need the named source anchor from the card, for example `--donor-anchor Manuscripts /path/to/local/manuscripts`. A specific published reference can also be nominated with `--birch-donor COLLECTION NAME`. A shared registry stores reviewed coordinates and source facts. Diffraction arrays and Free flags stay with the original experiments.
@@ -489,6 +494,12 @@ All 18 drawings built three Coot 1.3.3 duplexes and reproduced the complete phys
 **Validation, 9 December.** The installed drawing lookup and the standalone collection reader agreed after moving the files and withholding both target cards and their coordinate files. The unfiltered Birch suite passed 13,817 tests and 321 subtests, with two opt-in native modules skipped. The local collection check verified 951 files. All 101 distinct measured views, including the historical 899 model, opened offline and reproduced picked distances. All 6,812 public sugar positions matched the original mmCIF Cartesian coordinates. The ordinary lookup applies to the 18 registered drawings. Local evidence is under the everyday checkout at `branch-artifacts/birch/2026-12-09-tertiary-library/evidence` and `branch-artifacts/birch/2026-12-09-extended-library`.
 
 The 18 registered base drawings cover 2T3, 2T5, 2T6, 2T7, 2T8, 2T13, 3T7, 3T12 through 3T18, 4T7, 4T17, 4T24 and 4T28. A prospective search can use the target drawing while its solved coordinates stay closed. Eligibility of a whole donor for cutting requires the source strand/image correspondence and the target’s physical junction and nick assignments. [Transfer controls](campaign-model-roadmap.md#select-measured-mr-templates-from-a-drawing) · [Variant curation and donor criteria](campaign-model-roadmap.md#curate-variants-under-each-parent-design)
+
+For an independent comparison, [audit the Birch sources](birch-source-audit.md)
+before looking at measured coordinates. Under an audit, apply the same
+`--exclude-family` and `--original-only` choices to both the template
+shortlist and `borrow-bend`. The retrospective arm comparison below
+deliberately opens the recipient.
 
 ### Compare a donor and recipient
 

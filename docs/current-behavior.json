@@ -115,6 +115,8 @@
       "decision": "Compare arm order, lengths and the centre opening before borrowing a shape. Counts alone do not establish chemistry or packing. Keep a straight control on the same target working data. The scaffold and measured bend are alternatives. Run only missing searches and use the actual numbers when comparing them.",
       "examples": [
         "pre_mr_template_library",
+        "pre_mr_audit_donor",
+        "pre_mr_closed_donors",
         "compare_birch_arms",
         "pre_mr_measured_scaffold",
         "pre_mr_borrow_bend",
@@ -669,6 +671,22 @@
       "argv": ["nasolve", "premr", "templates", "TEMPLATE_COLLECTION", "--like", "TARGET_DRAWING", "--json"],
       "result": "Lists measured neighbours in a curated local topology using the 5′ to 3′ drawing intervals. The target, recorded aliases and explicit exclusions stay outside the donor list. The command uses collection metadata only.",
       "guide": "docs/pre-mr-models.md#look-up-a-local-triangle-template"
+    },
+    "pre_mr_audit_donor": {
+      "title": "Check a measured donor and exclude whole families",
+      "mode": "inspection",
+      "availability": "A Birch v4 collection and a matching curated audit with these families",
+      "argv": ["nasolve", "premr", "templates", "TEMPLATE_COLLECTION", "--source-audit", "REVIEW.json", "--original-only", "--exclude-family", "8D93", "--exclude-family", "DXL", "--audit-source", "3T16", "--json"],
+      "result": "Read eligible and reasons for one source. A member names its declared families. An excluded parent also blocks descendants. Repeat the same restrictions on borrow-bend. Keep corrections for inspection.",
+      "guide": "docs/birch-source-audit.md#use-a-prepared-local-review"
+    },
+    "pre_mr_closed_donors": {
+      "title": "Limit a new campaign to named, reviewed originals",
+      "mode": "construction",
+      "availability": "A new prepared drawing batch and the reviewed Birch collection",
+      "argv": ["nasolve", "campaign", "premr", "PREPARED_BATCH", "--out", "LIMITED", "--max-new-searches", "0", "--source-audit", "REVIEW.json", "--original-only", "--exclude-family", "8D93", "--exclude-family", "DXL", "--birch-donor", "TEMPLATE_COLLECTION", "3T16"],
+      "result": "Pin the list for this new campaign. No new searches here. Resume LIMITED without donor arguments. Keep the collection and audit in the same relative positions. For a run without donor advice, use the separate private donor pause.",
+      "guide": "docs/birch-source-audit.md#restrict-a-new-drawing-campaign"
     },
     "compare_birch_arms": {
       "mode": "inspection",

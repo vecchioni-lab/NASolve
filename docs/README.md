@@ -27,6 +27,11 @@ installed commands from original working data through placement, crystal
 contacts, physical strand assignment and a qualified PostMR refinement.
 The worked 899 and threefold cases show where the route stops.
 
+[Check a Birch source](birch-source-audit.md) before borrowing a bend.
+A local review can withhold an entire family, including descendants.
+For a new [restricted drawing campaign](birch-source-audit.md#restrict-a-new-drawing-campaign),
+name the permitted originals at the start. Only declared ancestry can be checked.
+
 [Compare a donor and recipient](pre-mr-models.md#compare-a-donor-and-recipient)
 opens the side-by-side Birch arm chart from a drawing campaign or from two
 named designs. It separates the molecular repeat from the observed crystal images.
