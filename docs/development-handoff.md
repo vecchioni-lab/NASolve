@@ -36,18 +36,19 @@ reaches refinement and map inspection. The [P1 exercise](p1-register-walkthrough
 covers fixed sites, relocation and refusal. The automatic triangle
 workflow still needs a checked repair and refinement.
 
-**W613 · [Inspect the return image](duplex-register.md#does-the-path-close).**
-On a complete three-duplex rank, `premr trace --topology explore`
-carries both directions at each junction and preserves cell translations.
-A short crossing can hide a long step elsewhere. Add `--all-paths`
-for up to 256 assignments. Check the longest of 119 steps and the opening.
-The default closed trace is unchanged. Treat separate placements as
-possible alternatives until a common origin and independent occupancy
-are established. Next compare return classes with equal repair budgets
-and keep an open option. Rowan’s local `82cbd6d8` passed 496 affected
-tests and the smoke and workflow profiles (2,633 tests and 47 subtests).
-Both installed 899 reports replayed after relocation, with 456 detailed
-views checked. See `branch-artifacts/cedar/2026-12-21-propagation-001/README.md`.
+**W613–614 · [Inspect each return and the opposing sugars](duplex-register.md#predict-the-reach-of-the-opposite-sugars).**
+On a complete three-duplex rank, use `premr trace --topology explore`.
+Add `--all-paths --project-reach` for straight parts. At the same spacing
+check both crossings, the remaining steps, the opening and every cell
+translation. Read the marker fit and flanking spans before trusting a
+predicted sugar. Separate placements need a common origin and independent
+occupancy. The default remains unchanged. Next compare a third offer by
+backbone direction with a revisit of occupied sites at equal repair cost
+on an unseen family. Keep the open option. Rowan’s local `9f6818e5`
+passed 501 affected checks. Both 899 ranks reopened after relocation.
+All 5,472 spans replayed across two step conventions. Full validation
+is due before integration. See the local
+`branch-artifacts/cedar/2026-12-21-linked-starts-001/README.md`.
 
 **W611–612 · Local comparison.** [Limit correlations by reach](duplex-register.md#limit-diffraction-calculations)
 or compare repair budgets on a complete saved trace. The coverage order
