@@ -8,6 +8,10 @@ repository history.
 
 ## [Unreleased]
 
+### Documentation
+
+- Open the saved-map guide from the density viewer image at the top of the README.
+
 ### From placement to refinement
 
 - Start a new ordinary run with `nasolve campaign auto ROOT --preset FILE`.

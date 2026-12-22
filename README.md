@@ -7,6 +7,12 @@ history together.
 
 [Install NASolve](#install) · [Check your tools](#check-the-runtime) · [Find a command](docs/README.md#find-a-command-offline)
 
+<p align="center">
+  <a href="docs/paired-motion.md#read-a-saved-map">
+    <img src="docs/figures/helix-density.png" width="740" alt="Inspect the phosphate at E:18 in a DNA crystal. Blue shows the main map at 1σ. Green and red show differences at ±4σ. The viewer controls adjust density fade, atom brightness and the reach of the map and symmetry copies.">
+  </a>
+</p>
+
 **First time here?** Follow [DOHU from diffraction to a density check](docs/dohu-walkthrough.md).
 Place the model, refine it and inspect a modified base pair in 3D.
 The R factors improved while a sugar angle moved away from its target.
