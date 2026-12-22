@@ -8,16 +8,18 @@ import math
 from itertools import product
 
 CURRENT = "register-0.1.0"
+COVERAGE = "coverage-0.1.0"
 LABELS = "labels-0.1.0"
 LEGACY = "cc-1.0.0"
 VERSIONS = {CURRENT: "Six predicted sugar spans, then work CC within each register",
+            COVERAGE: "Cover short spans and the work leader, then alternate chemical labels and new registers",
             LABELS: "Six predicted sugar spans, retaining every label at the proposed registers",
             LEGACY: "Six-shell working correlation only, retaining the original labelled rows"}
 ANGSTROM_TIE = 0.005
 CC_TIE = 1e-7
 
 
-def opposite(reference, other, actual):
+def opposite(reference, other, actual, *, with_error=False):
     """Carry the opposite sugars with one proper fit to supported through-rail P."""
     import numpy as np
 
@@ -36,7 +38,11 @@ def opposite(reference, other, actual):
         raise ValueError("Cannot orient a degenerate phosphorus rail.")
     if np.linalg.det(u @ vt) < 0:
         u[:, 2] *= -1
-    return (z-a.mean(0)) @ (u @ vt) + b.mean(0), n
+    fitted = (z-a.mean(0)) @ (u @ vt) + b.mean(0)
+    if with_error:
+        residual = (a-a.mean(0)) @ (u @ vt) + b.mean(0) - b
+        return fitted, n, float(np.linalg.norm(residual) / math.sqrt(n))
+    return fitted, n
 
 
 def digest(obj):
@@ -132,19 +138,26 @@ def schedule(candidates, *, version=CURRENT, limit=3, distinct=False):
                 (sum(v["shell_cc"])-v["shell_cc"][i])/5 -
                 (sum(r["shell_cc"])-r["shell_cc"][i])/5 <= CC_TIE
                 for v in group) for i in range(6))
-    field = "cc_rank" if version == LEGACY else "rms_rank"
-    pool = [g[0] for g in groups.values()] if distinct else ranked
-    cutoff = pool[min(limit, len(pool))-1][field] if pool else 0
-    first = [r for r in ranked if r[field] <= cutoff]
-    if version == LEGACY:
-        proposals = first
+    extra = {}
+    if version == COVERAGE:
+        from .pre_mr_coverage import cover
+        ranked, proposals, extra["coverage"] = cover(groups, limit, distinct, ANGSTROM_TIE, CC_TIE)
+        first = proposals
     else:
-        wanted = {r["register"] for r in first}
-        proposals = [x for k, g in groups.items() if k in wanted for x in g
-                     if x["representative"] or version == LABELS]
+        field = "cc_rank" if version == LEGACY else "rms_rank"
+        pool = [g[0] for g in groups.values()] if distinct else ranked
+        cutoff = pool[min(limit, len(pool))-1][field] if pool else 0
+        first = [r for r in ranked if r[field] <= cutoff]
+        if version == LEGACY:
+            proposals = first
+        else:
+            wanted = {r["register"] for r in first}
+            proposals = [x for k, g in groups.items() if k in wanted for x in g
+                         if x["representative"] or version == LABELS]
     alternatives = {k: [x["id"] for x in g] for k, g in groups.items()
                     if len({x["chemical"] for x in g}) > 1 and any(x in first for x in g)}
     return {
+        **extra,
         "schema": "nasolve.premr-shortlist/1", "version": version, "method": VERSIONS[version],
         "limit": limit, "distinct": distinct, "reach_tie_A": ANGSTROM_TIE, "cc_tie": CC_TIE,
         "status": "MEASURED" if len(ranked) == len(rows) else ("PARTIAL" if ranked else "UNASSESSED"),

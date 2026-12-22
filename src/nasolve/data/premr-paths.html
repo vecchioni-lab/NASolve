@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Junction paths · NASolve</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#17383d;--muted:#496267;--line:#cedcd9;--green:#087367;--tint:#e2f2ec;--blue:#38579a;--amber:#a85b27}
+body{margin:0;background:#f6f8f5;color:var(--ink);font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{max-width:1220px;margin:auto;padding-inline:26px}
+header{background:white;border-bottom:1px solid var(--line)}header>div{padding-block:15px}
+header b{font-size:20px;color:var(--green)}
+.flex,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.push{margin-left:auto}
+small,.muted,.eyebrow,.note,footer{color:var(--muted);font-size:14px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:750;color:var(--green)}
+h1,h2,p{margin:0}h1{font:clamp(34px,4vw,50px)/1.1 Georgia,serif;letter-spacing:-.025em}
+h2{font:27px/1.2 Georgia,serif}
+h3{font-size:17px;margin:.8em 0 .3em}
+.intro{margin:26px 0 19px;gap:16px}.intro p{margin-top:6px}
+#intervals{font-weight:640;padding:7px 0}
+button,select{font:inherit;color:inherit;background:white;border:1px solid #adc2bd;padding:7px 12px;min-height:36px;border-radius:8px;cursor:pointer}
+button:focus-visible,select:focus-visible,svg:focus-visible,summary:focus-visible{outline:3px solid #e29432;outline-offset:2px}
+button:disabled{opacity:.65;cursor:default}
+button:hover:enabled,button[aria-pressed=true]{color:#00594e;background:var(--tint);border-color:var(--green)}
+nav{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:14px}
+nav button{display:flex;align-items:center;gap:10px;justify-content:space-between;text-align:left;padding:10px 15px}
+nav button strong{font-size:23px}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:19px;min-width:0}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+[hidden]{display:none!important}
+#stage{background:linear-gradient(160deg,#fff,#f0f6f4);display:flex;flex-direction:column}
+#stage svg{width:100%;height:clamp(310px,46vw,500px);min-width:0;touch-action:none;cursor:grab}
+#stage svg:active{cursor:grabbing}
+#selectPath{max-width:100%;font-size:15px;font-weight:620}
+#step button,.tools button{font-size:14px;padding:5px 10px}
+#step button{min-width:43px;font-weight:680}
+#faces{margin:10px 0 3px;gap:6px 8px;font-weight:620;font-size:14px}
+#faces button{padding:3px 8px}
+#along{margin-top:4px}
+#legend{display:flex;gap:4px 14px;flex-wrap:wrap;font-size:14px;font-weight:620;margin-top:auto}
+.tools{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);gap:7px}
+#description{min-height:2.9em;margin-top:7px}
+#walk{font-size:15px;line-height:1.75;background:#f2f6f5;border-radius:8px;padding:9px 12px;margin:10px 0}
+code{font:14px ui-monospace,monospace;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:5px;text-align:right;border-bottom:1px solid #e0e9e6}
+th:first-child,td:first-child{text-align:left}th{font-weight:570;color:var(--muted)}
+td button{font-size:14px;min-height:29px;font-weight:680;padding:4px 6px;border-color:transparent;background:none}
+td:first-child{padding-inline-start:0}tr[data-active]{background:#f2f8f6}
+#selection{padding-top:9px;min-height:4.8em;overflow-wrap:anywhere}
+#selectedMetric{font-size:15px;color:var(--green);font-weight:650;margin:7px 0}
+.callout{background:#fff6e8;color:#794018;border:1px solid #dfcbae;margin:12px 0;padding:13px;border-radius:10px}
+details{margin-top:15px}summary{font-weight:670;cursor:pointer}details p,details table{margin-top:10px}
+.scroll{overflow:auto}footer{padding:20px 0 34px}#sources{overflow-wrap:anywhere}
+@media(max-width:860px){.grid{grid-template-columns:1fr}main,header>div{padding-inline:15px}.intro .push{margin-left:0}
+nav{grid-template-columns:1fr 1fr;gap:7px}nav button{padding:6px 11px;font-size:14px;gap:4px}nav button strong{font-size:19px}
+.panel{padding:13px}.intro{margin:20px 0 10px;gap:4px}.note,small{font-size:13px}#stage svg{height:350px}.tools{gap:6px}
+header .push{margin-left:0}header>div{gap:4px 11px}.tools button{padding:4px 8px}#step{gap:5px}}
+</style>
+<header><div class="flex"><b>__NASOLVE_MARK__NASolve</b><span> / Junction paths</span><span class="push muted" id="rank"></span></div></header>
+<main>
+<div class="intro flex">
+ <div><h1>Does the path close?</h1><p id="overview"></p></div>
+ <div class="push"><span class="eyebrow">Paired positions between junctions</span><p id="intervals"></p></div>
+</div>
+<nav id="families" aria-label="Path type and number of assignments"></nav>
+<div class="callout" id="warning" hidden></div>
+<div class="grid" id="review">
+ <section class="panel" id="stage">
+  <div class="flex">
+   <select id="selectPath" aria-label="Path to view"></select>
+   <div id="step" class="flex push" aria-label="Shift both rails of every duplex">
+    <small>Shift together</small><button data-step="-1">−1</button><button data-step="0">0</button><button data-step="1">+1</button>
+   </div>
+  </div>
+  <p id="stepNote" class="note"></p>
+  <div id="faces" class="flex">Both directions</div>
+  <svg id="scene" xmlns="http://www.w3.org/2000/svg" tabindex="0" aria-label="Drag to rotate the three guides, or use the arrow keys" role="img"></svg>
+  <div id="legend"></div>
+  <p class="note">Dark dots are O3′, gold dots O5′. The C1′ tracks show duplex guides. Purple □ and ◇ mark the centre’s 5′ and 3′ sugars. Lines do not establish bonds.</p>
+  <div class="tools flex"><button id="side">Side</button><button id="end">End</button><button id="home">Reset</button>
+   <button id="save" class="push">Save view as SVG</button></div>
+  <p class="note">Drag or use arrow keys to rotate. Choose a row to isolate a step.</p>
+  <h3>Between crossings</h3>
+  <table id="along"><thead><tr><th>Guide</th><th>Used wraps</th><th>Longest step</th><th>O3′–O5′</th></tr></thead><tbody id="longest"></tbody></table>
+  <p class="note" id="links"></p>
+ </section>
+ <section class="panel">
+  <p class="eyebrow" id="label"></p><h2 id="outcome"></h2>
+  <p id="description"></p><div id="walk"></div>
+  <div class="flex"><strong>Six directed steps</strong><button class="push" id="all">Show all</button></div>
+  <div id="selectedMetric"></div>
+  <table aria-label="Directed spans on this path"><thead><tr><th>Drawing</th><th>O3′–O5′</th><th>O3′–P</th></tr></thead><tbody id="contacts"></tbody></table>
+  <div id="selection" class="note" aria-live="polite"></div>
+  <h3>Axial neighbours</h3>
+  <table><thead><tr><th>Host · nearest copy</th><th>RMS error</th><th>Longest O3′–O5′</th></tr></thead><tbody id="axial"></tbody></table>
+  <p class="note">A clear nearest copy can still be a poor fit. Inspect both ends.</p>
+ </section>
+</div>
+<details class="panel" id="coverage">
+ <summary>Where do two junctions agree?</summary>
+ <p>Each number counts two-face image combinations sharing a single state of the indicated middle guide. The third junction is untested. A large count can reflect ambiguity. A missing third junction cannot establish a nick.</p>
+ <div class="scroll"><table><thead><tr id="supportKeys"></tr></thead><tbody id="supportRows"></tbody></table></div>
+</details>
+<details class="panel">
+ <summary>How to read the measurements</summary>
+ <p id="method"></p>
+ <p>Each guide uses its nearest unique axial continuation. Axial RMS measures errors in two O3′–O5′ spans and two paired sugar spans relative to 2.5 and 10.6 Å. A face needs both reciprocal steps in one common image. Three faces must agree on the two ends of every arm. Offsets are relative to each placed duplex. They can differ. F and R indicate forward and reversed tracks with 5′→3′ polarity preserved.</p>
+ <p>For a walk A → B → C → A′, AB carries the second guide into the first frame. The return is AB × BC × inverse(AC), with full cell translations retained. Take the first power restoring orientation. A remaining translation means the walk advances. The operation describes the path through this placement. It cannot determine how many independent molecules scatter or which ends are bonded.</p>
+ <p id="operators"></p>
+ <p>Only the unshifted measurements determine the lists. The adjacent steps hold the three junction images fixed while moving both rails of __STEP_SCOPE__. They can fall outside the search window. O3′–P uses the original placed P if present. No relocated phosphate was built. Individual spans can be poor before chemical repair.</p>
+ <p>F follows the forward rail of the placed guide. R reverses direction and exchanges rails to preserve strand polarity. Each step moves two rails. The within-guide check follows physical strand order, including steps between different written fragments and through axial copies. A wrap crosses from one axial copy to another. The two intended nick ends stay separate.</p>
+ <p id="sources"></p>
+</details>
+<footer>Geometry for review only · No strand reconnected, no score fitted, no model selected.</footer>
+</main>
+<script type="application/json" id="evidence">__PATHS__</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id), r = JSON.parse(el("evidence").textContent);
+const labels = {closed:"Direct return",finite:"Later return",translation:"Translation",screw:"Screw"};
+const colors = ["#087367","#4164ae","#ad5427","#838c92"];
+const dist = n => n === null ? "—" : n.toFixed(2)+" Å";
+const text = (id,t) => el(id).textContent = t;
+function add(parent,tag,t){
+ const x=document.createElement(tag); x.textContent=t;parent.append(x);return x;
+}
+const walk = r.axes.join(" → "), scene=el("scene");
+let row, view, step=0, focus=-1, yaw=.4, tilt=.3, drag;
+text("rank", "Run "+r.run+" · Rank "+r.rank+" · "+r.source.map_frame.space_group+" · Inspection only");
+text("intervals", r.axes.map(a=>a+"  "+(r.intervals[a][1]-r.intervals[a][0])+" bp").join("     /     "));
+text("overview",r.assignments_in_window+" image assignments in the window. Drawn opening "+r.centre_opening_drawing.join(" → ")+" stays open.");
+text("method","The oxygen reference is "+dist(r.span_reference_A)+". Every directed distance must be within "+dist(r.maximum_span_error_A)+" of it. The JSON lists every compatible path. Views include the first "+r.view_depth+" per type by worst absolute error, plus ties within "+r.tie_A+" Å. The number is a row ID, not a confidence. No winner is implied.");
+const flags = r.source.work_selection;
+text("sources","Target copies declared "+r.target_copies+" · "+r.placed_bodies+" placed duplexes. "+
+ (flags ? flags.work+" working rows and "+flags.withheld+" reserved. " : "No original working split reported. ")+
+ (r.original_rechecked?"Original observations rechecked. ":"Original observations were not rechecked. ")+
+ "Placement SHA-256 "+r.source.model.sha256);
+for(const host of r.axes){
+ const q=r.axial_images[host][0], tr=add(el("axial"),"tr","");
+ add(add(tr,"td",host+"  "),"code",q.operator);
+ add(tr,"td",dist(q.rms_A));add(tr,"td",dist(Math.max(...q.distances_A.slice(0,2))));
+}
+for(const label of ["Hosts in "+r.axes.join(" / ")+" order",...r.axes.map(a=>a+" in the middle")]) add(el("supportKeys"),"th",label);
+for(const q of r.support){
+ const tr=add(el("supportRows"),"tr","");
+ for(const s of [q.hosts.join(" / "), ...q.two_faces]) add(tr,"td",s);
+}
+function svg(tag, attributes, t=""){
+ const p=document.createElementNS(scene.namespaceURI,tag);
+ for(const [k,v] of Object.entries(attributes))p.setAttribute(k,v);
+ p.textContent=t;scene.append(p);
+}
+const faceIds = r.pairs.map((_,i)=>6+i);
+const alongIds = r.axes.map((_,i)=>6+r.pairs.length+i);
+function highlighted(){
+ if(focus<0)return view.crossings;
+ if(alongIds.includes(focus))return [view.along_guides[r.axes[alongIds.indexOf(focus)]].longest];
+ if(faceIds.includes(focus)){
+  const pair=r.pairs[faceIds.indexOf(focus)];
+  return view.crossings.filter(j=>pair.includes(j.donor.axis)&&pair.includes(j.acceptor.axis));
+ }
+ return [view.crossings[focus]];
+}
+r.pairs.forEach(([a,b],j)=>{
+ const btn=add(el("faces"),"button",a+" ↔ "+b);
+ btn.dataset.face=j;
+ btn.onclick=()=>select(focus===faceIds[j]?-1:faceIds[j]);
+});
+function draw(){
+ if(!view)return;
+ const w=scene.clientWidth,h=scene.clientHeight;if(w<1||h<1)return;
+ scene.replaceChildren();scene.setAttribute("viewBox","0 0 "+w+" "+h);
+ const all=view.rails.flatMap(a=>a.sugars);
+ const center=[0,1,2].map(i=>all.reduce((s,p)=>s+p[i],0)/all.length);
+ function project(p){
+  const [x,y,z]=p.map((v,i)=>v-center[i]);
+  const a=x*Math.cos(yaw)-y*Math.sin(yaw), b=x*Math.sin(yaw)+y*Math.cos(yaw);
+  return [a,b*Math.sin(tilt)-z*Math.cos(tilt),b*Math.cos(tilt)+z*Math.sin(tilt)];
+ }
+ const ends=view.crossings.concat(r.axes.map(a=>view.along_guides[a].longest));
+ const cloud=all.concat(ends.flatMap(e=>[e.donor.xyz_A,e.acceptor.xyz_A])).map(project);
+ const limit=i=>{const xs=cloud.map(p=>p[i]);return [Math.min(...xs),Math.max(...xs)]};
+ const [[xl,xh],[yl,yh]]=[limit(0),limit(1)];
+ const scale=Math.min((w-35)/Math.max(1,xh-xl),(h-72)/Math.max(1,yh-yl));
+ function xyz(p){
+  const [x,y,z]=project(p);
+  return [w/2+scale*(x-(xl+xh)/2),h/2+scale*(y-(yl+yh)/2),z];
+ }
+ const layers=[];
+ for(const a of view.rails){
+  const color=colors[a.returning?3:r.axes.indexOf(a.axis)];
+  const points=a.sugars.map(xyz);
+  points.forEach(([x,y,z],i)=>{
+   if(i&&!a.break_after.includes(i)&&Math.hypot(...a.sugars[i].map((s,j)=>s-a.sugars[i-1][j]))<9){
+    const [p,q,d]=points[i-1];
+    layers.push([(z+d)/2,()=>svg("line",{x1:p,y1:q,x2:x,y2:y,stroke:color,"stroke-width":2,opacity:.75})]);
+   }
+   layers.push([z,()=>svg("circle",{cx:x,cy:y,r:Math.min(3.5,1.5+.32*scale),fill:color,stroke:"#fff","stroke-width":.6})]);
+  });
+ }
+ layers.sort((a,b)=>a[0]-b[0]).forEach(a=>a[1]());
+ highlighted().forEach(e=>{
+  for(const [end,color] of [[e.donor,"#112730"],[e.acceptor,"#efac28"]]){
+   const [x,y]=xyz(end.xyz_A);
+   svg("circle",{cx:x,cy:y,r:focus<0?5:7,fill:color,stroke:"#fff","stroke-width":1.5});
+  }
+ });
+ for(const a of view.rails){
+  for(const [k,j] of Object.entries(a.centre_ends)){
+   const [x,y]=xyz(a.sugars[j-1]);
+   svg("rect",{x:x-6,y:y-6,width:12,height:12,fill:"none",stroke:"#803589","stroke-width":2,
+     transform:"rotate("+(k==="5"?0:45)+" "+x+" "+y+")","data-end":k});
+  }
+ }
+ const font={"font-size":w<350?10:12,"font-family":"system-ui",fill:"#274950"};
+ svg("text",{x:9,y:21,...font},"#"+row.id+" · "+labels[row.kind]+" · "+walk+" → "+r.axes[0]+(row.kind==="closed"?"":"′")+" · "+(step>0?"+1":step)+" bp");
+ svg("text",{x:9,y:36,...font},"Centre  □ 5′   ◇ 3′    ·    offsets "+view.offsets.join(" / ")+(focus===-1?"":"   ·   "+(faceIds.includes(focus)?r.pairs[faceIds.indexOf(focus)].join(" ↔ "):highlighted()[0].donor.drawing+" → "+highlighted()[0].acceptor.drawing)));
+ // BEGIN step axes
+ const moving=r.step_axes.join(", "), held=r.axes.filter(a=>!r.step_axes.includes(a));
+ const caption="Step "+moving+" · "+r.step_along;
+ text("stepNote", "Drawing axes · "+caption+(held.length?" · hold "+held.join(", "):"")+" · offsets "+view.offsets.join(" / ")+(step?"":" · measured path"));
+ svg("text",{x:w-9,y:h-10,"text-anchor":"end",...font},caption);
+ // END step axes
+ const bar=10*scale;
+ svg("line",{x1:10,x2:10+bar,y1:h-14,y2:h-14,stroke:font.fill,"stroke-width":2});
+ svg("text",{x:17+bar,y:h-10,...font},"10 Å");
+}
+function select(i){
+ focus=i;
+ const active=highlighted();
+ for(const [j,b] of Array.from(el("faces").children).entries())b.setAttribute("aria-pressed",faceIds[j]===i);
+ for(const [j,tr] of Array.from(el("longest").children).entries()){
+  tr.toggleAttribute("data-active",alongIds[j]===i);
+  tr.querySelector("button").setAttribute("aria-pressed",alongIds[j]===i);
+ }
+ for(const [j,tr] of Array.from(el("contacts").children).entries()){
+  tr.toggleAttribute("data-active",i>=0&&active.includes(view.crossings[j]));
+  tr.querySelector("button").setAttribute("aria-pressed",i===j);
+ }
+ const box=el("selection");box.replaceChildren();
+ if(i<0)add(box,"p","The table uses drawing numbers. P is the placed phosphate where present. Choose a row for target sites and images.");
+ else for(const pair of active)for(const [name,p] of [["O3′",pair.donor],["O5′",pair.acceptor]]){
+  const l=add(box,"div",name+" · target "+p.physical+" · placed "+p.written+" · "+p.host+" slot "+p.host_slot+" · ");
+  add(l,"code",p.image);
+ }
+ draw();
+}
+function shift(n){
+ step=n;view=row.views[n+1];
+ document.querySelectorAll("[data-step]").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.step)===n));
+ const motion=r.step_along==="drawing"?"drawing":"placed host";
+ text("stepNote", "Along the "+motion+" · offsets "+view.offsets.join(" / ")+" · "+(n?"adjacent probe":"measured path"));
+ text("selectedMetric", "Worst crossing error "+dist(view.worst_A)+(view.worst_A>r.maximum_span_error_A+r.tie_A?" · outside window":""));
+ el("longest").replaceChildren();
+ let nlinks=0;
+ r.axes.forEach((a,j)=>{
+  const s=view.along_guides[a], t=s.longest;
+  const tr=add(el("longest"),"tr","");
+  nlinks+=s.steps;
+  add(tr,"td",a+" on "+row.hosts[j]);
+  add(tr,"td",s.image_changes);
+  const b=add(add(tr,"td",""),"button",t.donor.drawing+" → "+t.acceptor.drawing);
+  b.onclick=()=>select(focus===alongIds[j]?-1:alongIds[j]);
+  add(tr,"td",dist(t.O3_O5_A));
+ });
+ text("links",nlinks+" other steps in strand order. Check the longest on each guide. These spans and the opening stay outside the six-crossing score.");
+ el("contacts").replaceChildren();
+ view.crossings.forEach((e,i)=>{
+  const tr=add(el("contacts"),"tr","");
+  const b=add(add(tr,"td",""),"button",e.donor.drawing+" → "+e.acceptor.drawing);
+  b.onclick=()=>select(i===focus?-1:i);
+  add(tr,"td",dist(e.O3_O5_A));add(tr,"td",dist(e.O3_P_A));
+ });
+ // BEGIN projected reach
+ const reach=view.projected_reach;
+ const summary=add(el("selectedMetric"),"div","");
+ summary.id="reach";
+ if(reach.spans_A){
+  summary.textContent="Predicted C1′–C1′ RMS "+dist(reach.rms_A);
+  Array.from(el("contacts").rows).forEach((tr,i)=>{
+   add(tr.cells[0],"div","C1′ "+dist(reach.spans_A[i])).className="note";
+  });
+ }else summary.textContent="Predicted C1′ spans unavailable. "+reach.reason;
+ const fitTable=add(summary,"table","");
+ fitTable.setAttribute("aria-label","Through-rail phosphorus fit");
+ const head=add(add(fitTable,"thead",""),"tr","");
+ for(const label of ["Axis · P","Fit RMS","Widest P–P","Slots"])add(head,"th",label);
+ const fitRows=add(fitTable,"tbody","");
+ for(const a of r.axes){
+  const m=reach.markers[a], jump=m.widest;
+  const tr=add(fitRows,"tr","");
+  for(const t of [a+" "+reach.support[a]+"/"+(r.arm_length-2),dist(m.rms_A),
+                  dist(jump?.distance_A??null),jump?jump.slots.join("–"):"—"])add(tr,"td",t);
+ }
+ add(summary,"div","Check the guide fit even when most P sites are present. Only adjacent slots with both markers contribute to the widest spacing.").className="note";
+ const missing=r.axes.filter(a=>reach.markers[a].missing_slots.length);
+ if(missing.length){
+  const more=add(summary,"details","");more.className="note";
+  add(more,"summary","Missing P · "+missing.map(a=>a+" "+reach.markers[a].missing_slots.join(", ")).join(" · "));
+  add(more,"p","Where both flanks exist, compare their separation with the same interval on the straight guide. These distances span multiple steps.");
+  for(const a of missing)for(const gap of reach.markers[a].across_missing){
+   add(more,"div",a+" "+gap.slots.join("–")+" · placed "+dist(gap.distance_A)+" · guide "+dist(gap.ideal_A));
+  }
+ }
+ // END projected reach
+ select(focus);
+}
+function show(){
+ row=r.paths[Number(el("selectPath").value)-1];
+ const closed=row.kind==="closed", k=row.power;
+ text("label",walk+" → "+r.axes[0]+(closed?"":"′"));
+ text("outcome",{closed:"Back to the start",finite:"Back after "+k+" circuits",translation:"One circuit translates",screw:"A screw carries the path"}[row.kind]);
+ text("description",{closed:"All six crossings reach the same three images. The physical ends still need review.",
+ finite:"The first arm returns in a new orientation. Following the same operation "+k+" times gives the original image.",
+ translation:"The first arm returns in the same orientation at another lattice position.",
+ screw:"After "+k+" circuits the orientation repeats with a translation of ("+row.shift_fractional.join(", ")+") in cell units."}[row.kind]);
+ const summary=el("walk");summary.replaceChildren();
+ add(summary,"span","One circuit  ");add(summary,"code",row.return);
+ if(k>1){add(summary,"br","");add(summary,"span","After "+k+" circuits  ");add(summary,"code",row.after)}
+ text("operators", "Displayed path #"+row.id+". "+r.pairs.map(([a,b],i)=>b+" into "+a+"  "+row.operators[i]).join(" · ")+".");
+ el("legend").replaceChildren();
+ row.hosts.forEach((host,i)=>add(el("legend"),"span","● "+r.axes[i]+" on "+host+" · "+(row.reversed[i]?"R":"F")).style.color=colors[i]);
+ if(!closed)add(el("legend"),"span","● Returning "+r.axes[0]+"′").style.color="#56656d";
+ focus=-1;shift(0);
+}
+function choose(k){
+ for(const b of el("families").children)b.setAttribute("aria-pressed",b.dataset.family===k);
+ const menu=el("selectPath");menu.replaceChildren();
+ for(const p of r.paths.filter(p=>p.kind===k&&p.views)){
+  add(menu,"option","#"+p.id+"   "+p.hosts.join(" / ")+"   ·   "+dist(p.worst_A)).value=p.id;
+ }
+ if(menu.options.length)show();
+}
+let first=null;
+for(const [k,label] of Object.entries(labels)){
+ const b=add(el("families"),"button",label);add(b,"strong",r.counts[k]);b.dataset.family=k;
+ b.disabled=!r.paths.some(p=>p.kind===k&&p.views);b.onclick=()=>choose(k);
+ if(!b.disabled&&!first)first=k;
+}
+const warnings=[...r.warnings];
+if(first)choose(first);
+else{el("review").hidden=true;el("coverage").open=true}
+if(!r.paths.length)warnings.push("No six-span path fits the window. Inspect the two-junction counts before changing the drawing.");
+if(warnings.length){text("warning",warnings.join(" "));el("warning").hidden=false}
+el("selectPath").onchange=show;
+document.querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>shift(Number(b.dataset.step)));
+el("all").onclick=()=>select(-1);
+function setAngles(y,t){yaw=y;tilt=t;draw()}
+el("home").onclick=()=>setAngles(.4,.3);
+el("side").onclick=()=>setAngles(0,0);
+el("end").onclick=()=>setAngles(0,Math.PI/2);
+scene.onpointerdown=e=>{scene.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};
+scene.onpointermove=e=>{
+ if(!drag)return;
+ setAngles(yaw+(e.clientX-drag[0])*.012,tilt+(e.clientY-drag[1])*.012);
+ drag=[e.clientX,e.clientY];
+};
+scene.onlostpointercapture=()=>{drag=null};
+scene.onkeydown=e=>{
+ const d={ArrowLeft:[-.13,0],ArrowRight:[.13,0],ArrowUp:[0,.13],ArrowDown:[0,-.13]}[e.key];
+ if(d){e.preventDefault();setAngles(yaw+d[0],tilt+d[1])}
+};
+el("save").onclick=()=>{
+ const link=document.createElement("a");
+ link.download="junction-path-"+row.id+"-step-"+step+".svg";
+ link.href=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(scene)],{type:"image/svg+xml"}));
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000);
+};
+window.addEventListener("resize",draw);
+</script>
+</html>

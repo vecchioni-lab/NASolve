@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import math
 import shutil
@@ -41,7 +42,7 @@ def add_pre_mr_parser(subparsers):
     verify.add_argument("--observed-mtz", type=Path, help="replay selection against the original flagged observations")
     run = actions.add_parser("run", help="run Phaser on a verified packet and retain each ranked model and map")
     run.add_argument("packet", type=Path)
-    run.add_argument("--phenix-root", type=Path, help="use this Phenix installation")
+    run.add_argument("--phenix-root", type=Path, default=argparse.SUPPRESS, help="use this Phenix installation")
     run.add_argument("--timeout", type=float, metavar="SECONDS", help="seconds per Phaser search, default and maximum 1200. Warnings at 1 and 10 minutes")
     run.add_argument("--fixed-space-group", action="store_true",
                      help="test only the verified work MTZ's space-group setting, with no alternative hands")
@@ -51,7 +52,7 @@ def add_pre_mr_parser(subparsers):
     choices.add_argument("cuts", nargs="?", type=Path, help="scored premr trace cut directory")
     choices.add_argument("--versions", action="store_true", help="list available scoring rules and exit")
     choices.add_argument("--score-version", default=CURRENT, choices=tuple(VERSIONS), help="scoring rule (default %(default)s)")
-    choices.add_argument("--limit", type=int, default=3, help="first labelled rows to inspect, expanding ties (default 3)")
+    choices.add_argument("--limit", type=int, default=3, help="initial label budget, or repair offers for coverage, expanding ties (default 3)")
     choices.add_argument("--distinct", action="store_true", help="budget distinct registers instead of labels")
     choices.add_argument("--out", type=Path, help="new directory for the comparison and editable figure")
 
@@ -60,13 +61,25 @@ def add_pre_mr_parser(subparsers):
     trace.add_argument("--run", type=int, required=True, help="numbered native search")
     trace.add_argument("--rank", type=int, required=True, help="written Phaser rank to trace")
     trace.add_argument("--observed-mtz", type=Path, help="also verify the original observations and Free R assignments")
+    trace.add_argument("--topology", choices=("closed", "explore"), default="closed",
+                       help="require an exact three-arm return (default) or inspect other paths without writing cuts")
+    trace.add_argument("--all-paths", action="store_true",
+                       help="with --topology explore, view every path and its two shifts (up to 256 paths)")
+    trace.add_argument("--project-reach", action="store_true",
+                       help="with --topology explore, predict six C1′ spans for each view from placed P and straight guides")
     products = trace.add_mutually_exclusive_group()
-    products.add_argument("--out", type=Path, help="new JSON file with measurements only")
+    products.add_argument("--out", type=Path, help="new JSON file, or with --topology explore a new .html plus .json")
+    products.add_argument("--check", type=Path, help="with --topology explore, verify a saved .json or .html and its .json")
     products.add_argument("--cuts", type=Path, metavar="NEW", help="write nine unrepaired coordinate trials per minimum")
     trace.add_argument("--score-work", action="store_true",
                        help="with --cuts and --observed-mtz, compare predicted spans and work CC, write an editable figure")
+    trace.add_argument("--reach-first", type=int, metavar="N",
+                       help="with --score-work, calculate CC only for the first N registers by span, including ties and alternate labels")
     trace.add_argument("--step-along", choices=("host", "drawing"), default="host",
                        help="count ±1 bp on each placed host (default) or in the target axis direction")
+    trace.add_argument("--step-axis", action="append", metavar="AXIS",
+                       help="with --topology explore, step both rails of this drawing axis only. "
+                            "Repeat for another axis. All three step by default.")
     trace.add_argument("--minimum", type=int, help="with --cuts, write only this numbered minimum (starting at 1)")
 
     pose = actions.add_parser("pose", help="measure where each submitted body sits in a written Phaser placement")
@@ -193,6 +206,10 @@ def add_pre_mr_parser(subparsers):
     physical_bend.add_argument("--parts", required=True, type=Path, help="original physical duplex library")
     physical_bend.add_argument("--body", required=True, help="one explicit physical body ID from parts.json")
     borrow = actions.add_parser("borrow-bend", help="carry a matched Birch duplex shape onto a complete target arm")
+    from .birch_sources import add_source_options
+    add_source_options(borrow)
+    borrow.add_argument("--exclude", action="append", default=[], metavar="NAME",
+                        help="under --source-audit, withhold a source and all derivatives (repeatable)")
     borrow.add_argument("--parts", required=True, type=Path, help="the recipient duplex library")
     borrow.add_argument("--body", required=True, help="recipient body ID in parts.json")
     borrow.add_argument("--birch-donor", required=True, nargs=2, metavar=("COLLECTION", "NAME"),
@@ -805,8 +822,12 @@ def pre_mr_command(args) -> int:
         if args.pre_mr_action == "borrow-bend":
             from .pre_mr_borrow import borrow_bend
             from .pre_mr_physical_arm import require_searchable
+            from .birch_sources import source_policy
+            policy = source_policy(args, args.birch_donor[0], args.exclude)
+            if args.exclude and policy is None:
+                raise ValueError("Use --source-audit FILE to withhold named sources when borrowing.")
             report = borrow_bend(args.parts, args.body, args.out, *args.birch_donor,
-                                 args.source_arm, args.source_start, args.target_span, args.max_shift)
+                                 args.source_arm, args.source_start, args.target_span, args.max_shift, policy=policy)
             motion = report["motion"]
             print(f"Applied {motion['donor']} ({motion['entry']}) over {len(motion['pairs'])} paired positions. "
                   f"Held slot {motion['anchor_slot']}. Maximum movement {report['maximum_written_shift_A']:.3f} Å.")
@@ -1063,6 +1084,9 @@ def pre_mr_command(args) -> int:
             result = run_search(args.packet, args.phenix_root, args.timeout,
                                 fixed_space_group=args.fixed_space_group)
             print_result(result, args.packet)
+            if result["status"] == "OUTPUT_REVIEW":
+                from .pre_mr_pose_guidance import show_repeated_body
+                show_repeated_body(args.packet, result)
             if result["status"] == "PLACEMENTS_RECORDED":
                 from .pre_mr_pose_guidance import _suggest
                 print("Reopen this run to inspect its written ranks.")

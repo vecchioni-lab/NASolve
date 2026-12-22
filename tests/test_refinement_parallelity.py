@@ -242,7 +242,11 @@ def test_frozen_reader_survives_current_helper_upgrade_and_relocation(tmp_path,m
     policy={1:module.LEGACY_POLICY_ID,2:module.V2_POLICY_ID,3:module.V3_POLICY_ID}[version]
     for name,digest in module._SOURCES[policy].items():
         path=fixture/name if (fixture/name).exists() else package/name
-        data=module._code(module.V3_POLICY_ID)['code/_nasolve_refinement/'+name] if version==3 else path.read_bytes()
+        # v1 and v2 also used the original kernel now archived with v3.
+        if version == 3 or name == 'cif_parallelity_kernel.py':
+            data = module._code(module.V3_POLICY_ID)['code/_nasolve_refinement/'+name]
+        else:
+            data = path.read_bytes()
         assert sha256(data).hexdigest()==digest
         code['code/_nasolve_refinement/'+name]=data
     with monkeypatch.context() as legacy:

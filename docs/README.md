@@ -6,8 +6,16 @@ command contracts. The [short handoff](development-handoff.md) records ownership
 evidence and the next bounded task. The [TopoStitch descriptor](topostitch.md)
 explains the full path; the [audited roadmap](topostitch-roadmap.md) owns open gates.
 
+[Inspect a winding or bend error](paired-motion.md) on saved maps, after
+an AutoRefine round or with a separate matched P1 trial.
+
 **Two ways to reach placement.** With a drawing, NASolve can
 [build a model from the ordered strands](drawing-to-coot.md#start-a-two-crystal-experiment).
+For the [899 training exercise](899-training.md), use `nasolve guide 899`.
+For [ordinary checkpoints and end proposals](bench-commands.md), use
+`nasolve guide --route bench`. With complete model inputs you can
+[start a fresh full-auto campaign](campaign-full-auto.md#start-from-a-model-in-one-command).
+
 With an independent model, [pause the campaign after Phaser](campaign-full-auto.md#review-one-dataset).
 For a seven-strand DNA case, [compare the physical cuts](register-doctor.md#review-a-paused-campaign)
 and check the ends before proceeding. A local repair stays outside the campaign.
@@ -20,12 +28,17 @@ before inspecting the symmetry mates. The viewer uses the
 [residue geometry reader](cif-doctor.md#checking-bonds-and-angles-in-the-refined-model)
 to identify targets used in the refinement.
 
-[Two 899 crystals, one drawing](../examples/899/README.md) follows the six crossings after an independent duplex search. [Count paired positions and make nine cuts](duplex-register.md) before repair. [Rotate their connections and replay the scores](duplex-register.md#which-trial-should-i-repair-first) without running another placement.
+[Two 899 crystals, one drawing](../examples/899/README.md) follows the six crossings after an independent duplex search. [Check whether the path closes](duplex-register.md#does-the-path-close) or [count paired positions and make nine cuts](duplex-register.md) before repair. [Rotate their connections and replay the scores](duplex-register.md#which-trial-should-i-repair-first) without running another placement. [Limit the diffraction calculations](duplex-register.md#limit-diffraction-calculations) or [compare how many registers a repair budget covers](duplex-register.md#compare-repair-budgets).
 
 [From a NAPrep drawing to a model in Coot](drawing-to-coot.md) follows the
 installed commands from original working data through placement, crystal
 contacts, physical strand assignment and a qualified PostMR refinement.
 The worked 899 and threefold cases show where the route stops.
+
+[Check a Birch source](birch-source-audit.md) before borrowing a bend.
+A local review can withhold an entire family, including descendants.
+For a new [restricted drawing campaign](birch-source-audit.md#restrict-a-new-drawing-campaign),
+name the permitted originals at the start. Only declared ancestry can be checked.
 
 [Compare a donor and recipient](pre-mr-models.md#compare-a-donor-and-recipient)
 opens the side-by-side Birch arm chart from a drawing campaign or from two
@@ -229,10 +242,12 @@ the commands carries out the work.
 | `dohu` | [Follow a public example](dohu-walkthrough.md) through refinement and a 3D density check. |
 | `drawing` | [Build a triangle](pre-mr-models.md#build-one-unplaced-triangle-from-its-ordered-strands) from its physical strands. |
 | `campaign` | [Run or reopen a drawing campaign](pre-mr-models.md#run-and-resume-a-drawing-campaign) and [prepare one arm](pre-mr-models.md#prepare-one-repeat-from-a-saved-search) if the crystal permits it. |
+| `899` | [Fit the taught register or compare automatic offers](899-training.md). |
+| `bench` | [Continue refinement and inspect sticky ends](bench-commands.md). |
 | `full-auto` | [Plan with an existing model](campaign-full-auto.md#review-one-dataset) and inspect a paused placement. |
 | `birch` | [Compare donor arms](pre-mr-models.md#compare-a-donor-and-recipient) or [test a measured bend](pre-mr-models.md#compare-two-repeat-searches). |
 | `repeat` | [Expand a placed arm](pre-mr-models.md#follow-the-strands-across-three-crystal-images) and [check edits](pre-mr-models.md#review-a-placed-repeat-after-editing). |
-| `trace` | [Follow six crossings on three placed duplexes](duplex-register.md#trace-a-written-rank) and [compare the proposed cuts](duplex-register.md#which-trial-should-i-repair-first) before repair. |
+| `trace` | [Follow six crossings](duplex-register.md#trace-a-written-rank), [check the return image](duplex-register.md#does-the-path-close) and [compare the proposed cuts](duplex-register.md#which-trial-should-i-repair-first) before repair. |
 | `register` | [Compare strand assignments](fixed-track-register.md#compare-all-three-assignments) and inspect a phosphate. |
 | `ends` | [Inspect sticky ends](sticky-end-chi.md) and review proposed connections. |
 | `rank` | [Carry a chosen complete placement into PostMR](drawing-to-coot.md#carry-a-complete-rank-into-refinement). |

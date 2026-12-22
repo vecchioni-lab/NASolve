@@ -123,3 +123,26 @@ def test_refuse_changed_construction_before_ordering(tmp_path):
     (tmp_path / rows[0]["path"]).write_text("{}")
     with pytest.raises(ValueError, match="construction record changed"):
         work_order(tmp_path, rows, obs, proof)
+
+
+def test_reach_first_never_calculates_deferred_scores_but_checks_all_files(tmp_path, monkeypatch):
+    from nasolve import pre_mr_trace_order as module
+    trials = [position(tmp_path, a, x) for a, x in [(0, 14.), (120, 19.), (240, 17.)]]
+    obs, proof = experiment(tmp_path)
+    full = module.work_order(tmp_path, trials, obs, proof)
+    original, calls = module.placed_work_phases, []
+
+    def counted(model, *args):
+        calls.append(model.parent.name)
+        return original(model, *args)
+
+    monkeypatch.setattr(module, "placed_work_phases", counted)
+    quick = module.work_order(tmp_path, trials, obs, proof, deferred={(1, 120, 0)})
+    assert quick["status"] == "PARTIAL" and calls == ["0", "240"]
+    scores = {r["rotation_degrees"]: r["shell_cc"] for r in full["trials"]}
+    assert quick["trials"][-1]["reason"] and quick["trials"][-1]["rank"] is None
+    for r in quick["trials"][:-1]:
+        assert r["shell_cc"] == scores[r["rotation_degrees"]]
+    (tmp_path / "120/unrepaired.cif").write_text("changed")
+    with pytest.raises(ValueError, match="changed"):
+        module.work_order(tmp_path, trials, obs, proof, deferred={(1, 120, 0)})

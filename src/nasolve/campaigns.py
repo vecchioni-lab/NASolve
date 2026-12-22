@@ -537,7 +537,7 @@ def _publish(root: Path, staging: Path) -> Path:
 
 def plan_campaign(root: Path, *, preset: str | Path = "5w6w",
                   datasets: tuple[str, ...] | None = None,
-                  frames_directory: Path | None = None) -> dict[str, Any]:
+                  frames_directory: Path | None = None, require_full_auto: bool = False) -> dict[str, Any]:
     """Freeze direct-child datasets and reviewed resources without executing tools."""
     campaign = _root(root)
     destination = campaign / _STATE_DIRECTORY
@@ -549,6 +549,9 @@ def plan_campaign(root: Path, *, preset: str | Path = "5w6w",
             if not frames_directory.is_dir():
                 raise CampaignError("Explicit frames directory must be an existing directory")
         project = load_preset(preset)
+        if require_full_auto and project.to_dict().get("workflow", {}).get("mode") != "full-auto":
+            raise CampaignError("campaign auto requires an explicit full-auto recipe. "
+                                "Use campaign plan for a guarded recipe.")
         selected = _discover(campaign, datasets)
         if not selected:
             raise CampaignError("No dataset candidates found; choose a root containing dataset directories "

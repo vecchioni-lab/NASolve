@@ -8,6 +8,122 @@ repository history.
 
 ## [Unreleased]
 
+### From placement to refinement
+
+- Start a new ordinary run with `nasolve campaign auto ROOT --preset FILE`.
+  Freeze a full-auto recipe, verify the plan and run eligible datasets.
+  Keep the current workspace and use `campaign run` for later stages.
+- On `check`, remember a first automatic discovery only when no settings
+  are present. Explicit paths and existing preferences remain unchanged.
+  An unavailable first cache emits a warning without hiding a detected
+  installation. An unsuccessful explicit `configure` still reports failure.
+
+- Add `nasolve solve 899 --through fit` for the calibrated G1 register,
+  `--auto` for up to three reach-ranked registers and `--check`
+  to verify a saved directory. The original drawing and amplitudes are
+  sufficient. Five fixed-weight cycles report working agreement and
+  identify the closest nonadjacent clash. New `nasolve.899-training/1` and `nasolve.training-geometry/1`
+  receipts keep trial models separate from the ordinary run registry.
+  See [899 training](docs/899-training.md) and
+  [the attachment and phosphate checks](docs/training-geometry.md).
+- Add `nasolve refine status` and `nasolve refine continue` as short forms
+  of checkpoint listing and single-round AutoRefine. Keep explicit paths,
+  bookmarks and safeguards. `nasolve sticky end check` inspects one
+  specified edge. `nasolve sticky end force` reports a proposal from saved
+  end evidence without moving any atoms.
+- Respect a global `--phenix-root` before `premr run` and
+  `premr whole --regularize`. A path after the action still takes precedence.
+- Use indexed Cartesian plane reads on the verified Phenix 2.2.1-6174
+  binary pair for direct calculations. The native log names the reader.
+  Other installations retain normal iteration. Set
+  `NASOLVE_PLANE_READS=original` for a direct comparison. Archived workers
+  retain their original code and native settings.
+
+### Junction paths
+
+- Add `--step-axis` to `premr trace --topology explore` to move one
+  drawing duplex at both junctions. Repeat for a second moving duplex.
+  The neighbouring views, saved report and SVG identify the axes.
+  Without this option all three still move and prior reports replay.
+
+- Add `--project-reach` to `premr trace --topology explore` to predict
+  opposite C1′ spans from the placed phosphorus markers on straight guides.
+  Each displayed step includes the returning image, marker fit error,
+  widest adjacent P spacing and longer distances across missing markers.
+  Reuse the same options for verification. The list, existing reports and
+  all choices of model are unchanged.
+
+- Inspect a three-duplex placement with `nasolve premr trace --topology explore`.
+  Compare direct and later returns with screws and translations, check both
+  directions at each junction and move all three guides by one paired step.
+  Save or verify a new `nasolve.premr-junction-paths/1` report and offline
+  viewer. Add `--all-paths` to rotate every assignment in a bounded report
+  and see the largest gap over the whole backbone. The ordinary closed
+  trace, compact viewer, cut writer and saved scores are unchanged.
+
+### PreMR copy checks
+
+- Explain a repeated one-body Phaser result on run and verification when
+  the PDB records +TNCS, matching transforms and repeated complete chain
+  inventories. Keep the original review status and suggest a separate
+  control if the crystal contents support one copy.
+
+### Paired backbone motion
+
+- Flag a post-release amplitude discrepancy for inspection when independently
+  printed phases and amplitudes agree and all complex residuals fit a bounded
+  single-precision rounding check. Starting guides retain the point check.
+- Allow a site-to-site window on one explicitly paired track, including a
+  translated sticky end in P1. Hold the flanks during the paired guide and
+  geometry transfer, then release all sites in the matched comparisons.
+
+- Save the displayed whole model or density close-up as a PNG from the
+  offline helix viewer. Each image retains the camera and visible layers.
+  Click a phosphate label to clear site labels and gold locators in both
+  views. Choose **Labels** to bring them back without moving the camera.
+
+- Keep whole-cell views available for more low-resolution maps. When
+  the standard display exceeds one million nodes, try wider steps up
+  to 2 Å within the same budget. Local probes and saved values are unchanged.
+
+- Add a whole-model density view above the local phosphate panel in
+  AutoRefine and Refine Doctor helix reports. Dim atoms, fade distant
+  contours and vary map and crystal-image radii independently in 0.2×
+  steps. Large cases keep the local view. No fitting or selection change.
+
+- Inspect signed residuals at full strength or fade them away from
+  visible atoms. The helix viewer now offers local nucleotides, separately
+  labelled crystal copies and density opacity. Up to 256 P sites carry
+  contours. These controls leave the original measurements unchanged.
+
+- Add adjustable map contours and links to the same site across a
+  completed paired trial. Verified tracks show both strands in register,
+  with the return image and a labelled break at each change of strand.
+- Show nearby positive difference density for each phosphate, independently
+  of negative density at the atom. Report local changes of direction over
+  15 and 21 pairs in the paired trial and each released model.
+- Add `--helix-check` to AutoRefine and Refine Doctor for an offline
+  phosphate trace, local contours, strand plots and inspectable values.
+  Refine Doctor also accepts explicit files, reads matching deposited
+  coordinate and reflection CIFs for inspection, and can run a separate,
+  [work-only P1 comparison](docs/paired-motion.md) with unchanged,
+  zero-transfer and moved starts. This opt-in test leaves the checkpoint
+  registry, MR scores and automatic refinement choices unchanged.
+
+### Birch teaching sources
+
+- Check phosphate placement inside the four oxygens on each directed
+  step before accepting a whole teaching template. Regenerate version 1
+  draft source audits with the original notes to get the version 2 checks.
+  Completed bend receipts remain available for replay.
+- [Audit measured donors](docs/birch-source-audit.md) before listing or
+  borrowing them. An optional local review follows every declared parent,
+  supports original-only and family exclusions and preserves the selected
+  ancestry in the bend receipt. Existing unaudited searches are unchanged.
+- New drawing campaigns may limit donor advice to named, audited originals.
+  Version 2 plans keep the exclusions through relocation, pause and resume.
+  Existing version 1 plans continue to use their original donor settings.
+
 ### Molecular replacement · 17 cases, 20 December 2026
 
 We checked whether the proposed strands occupy the intended positions
@@ -82,6 +198,14 @@ check before deposition. Paired residuals below are Rwork / Rfree.
 
 ### Software changes
 
+- [Limit working correlations to the first registers by reach](docs/duplex-register.md#limit-diffraction-calculations)
+  with `premr trace --score-work --reach-first N`. All available cuts stay
+  visible. Planned deferrals are recorded separately from failed measurements.
+- [Compare repair costs](docs/duplex-register.md#compare-repair-budgets)
+  and try `premr shortlist --score-version coverage-0.1.0` on saved scores.
+  The viewer separates competing chemical labels from a single label
+  and shows placed and predicted sugar spans. The full screen and
+  default repair order are unchanged.
 - The [documentation map](docs/README.md#find-a-command-offline) now
   lists `nasolve guide --route trace` and distinguishes the 899, DOHU
   and P1 exercises. The [milestone ledger](docs/topostitch-roadmap.md)

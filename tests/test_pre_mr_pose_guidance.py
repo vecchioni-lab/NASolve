@@ -11,6 +11,36 @@ from nasolve.pre_mr import _reference
 from .test_pre_mr_stitch_register import drawing
 
 
+def test_translational_ncs_advice_checks_full_body_and_current_files(tmp_path, capsys):
+    from nasolve.pre_mr_placements import _pose
+    from nasolve.pre_mr_pose_guidance import show_repeated_body
+
+    atom = "ATOM      1  C1'  DA A   1       1.000   2.000   3.000  1.00 20.00           C\n"
+    source, model = tmp_path / "input.pdb", tmp_path / "out.pdb"
+    source.write_text(atom)
+    poses = [f"a EULER 0 0 0 FRAC {i} 0 0" for i in (0, 0.3)]
+    header = "REMARK RFZ=4 +TNCS PAK=7 LLG=46\n" + "".join(f"REMARK ENSEMBLE {p}\n" for p in poses)
+    model.write_text(header + atom + atom.replace(" A   1", " B   1"))
+    row = dict(poses=list(map(_pose, poses)), rank=2, nucleotides=2, model=_reference(model, tmp_path))
+    result = dict(status="OUTPUT_REVIEW", placements=[row])
+    body = dict(id="a", nucleotides=1, model=_reference(source, tmp_path))
+    search = dict(target_nucleotides=1, target_copies=1, bodies=[body])
+
+    def shows(**kwargs):
+        show_repeated_body(tmp_path, result, {**search, **kwargs})
+        return bool(capsys.readouterr().out)
+
+    assert shows()
+    assert not shows(target_copies=2)
+    assert not shows(target_nucleotides=2)
+    assert not shows(bodies=[body, body])
+    source.write_text(atom + "END\n")
+    assert not shows()
+    source.write_text(atom)
+    model.write_text(model.read_text() + "END\n")
+    assert not shows()
+
+
 @pytest.fixture
 def placement(tmp_path, monkeypatch):
     packet = tmp_path / "A lab's $trial"

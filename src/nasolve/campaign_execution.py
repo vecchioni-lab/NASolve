@@ -384,7 +384,7 @@ def _runnable(item: dict[str, Any], through: str) -> bool:
 def execute_campaign(
     root: Path, *, datasets: tuple[str, ...] | None = None, through: str | None = None,
     phenix_root: str | None = None, progress: Callable[[str], None] | None = None,
-    private_donors: bool | None = None,
+    private_donors: bool | None = None, expected_fingerprint: str | None = None,
 ) -> dict[str, Any]:
     """Execute eligible datasets sequentially, continuing only from verified receipts."""
     if os.name != "posix":
@@ -393,6 +393,8 @@ def execute_campaign(
         raise CampaignError(f"Unknown campaign stop stage: {through}")
     root = root.expanduser().resolve()
     plan = campaign_status(root)
+    if expected_fingerprint is not None and plan["fingerprint"] != expected_fingerprint:
+        raise CampaignError("The campaign fingerprint changed after planning. No jobs started.")
     if through is None:
         through = default_endpoint(plan["preset"]["policy"])
     known = {entry["id"] for entry in plan["datasets"]}

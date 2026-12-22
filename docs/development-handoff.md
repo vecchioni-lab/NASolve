@@ -1,8 +1,33 @@
 # NASolve development handoff
 
-Updated **20 December 2026**. The [audited roadmap](topostitch-roadmap.md)
+Updated **21 December 2026**. The [audited roadmap](topostitch-roadmap.md)
 is the decision queue. Linden coordinates the Willow/Pine work. Rowan
 checks the native receiver and Hazel checks written chemistry independently.
+
+**Release check · [899 exercise](899-training.md).** Rowan coordinates
+the current release. Keep the taught G1 example distinct from its
+reach-ranked automatic register comparison and the original straight G2
+exercise. The [ordinary campaign](campaign-full-auto.md#start-from-a-model-in-one-command)
+uses an actual supplied starting model. Reopen a plan with `campaign run`.
+Do not turn a working residual into acceptance. Check the written geometry
+and the provenance of the observations. New [bench commands](bench-commands.md)
+leave the explicit commands available.
+
+**[PreMR copy check](pre-mr-models.md#when-phaser-writes-extra-copies).**
+The one-body +TNCS diagnostic is advisory. Inspect the repeated inventory
+and crystal contacts before considering a separate matched control.
+
+**B06 · [Paired motion](paired-motion.md).** AutoRefine and Refine Doctor
+share whole-model and local map views with PNG export and 0.2× radius steps.
+Click a site label to hide labels on both canvases before export. Wider
+display sampling keeps some large low-resolution cells within the same
+budget. Refine Doctor also offers a separate P1 work-only comparison.
+An optional window follows a registered rail across its lattice repeat
+and carries the opposite strand. The final release moves all sites.
+One private replay recovered the ends. A different window improved the
+working residual yet weakened support on the opposite rail. Review both
+rails and any recorded rounding warning. Keep the screen advisory until
+independent controls establish specificity. No automatic adoption.
 
 **First open experiment · [899-9N](campaign-model-roadmap.md#automatic-mr-recovery-across-a-campaign).**
 Keep this first until a repeatable automatic run reaches a checked solve.
@@ -11,11 +36,12 @@ and `--score-work` compares predicted sugar spans with working amplitudes.
 [Rotate and replay](duplex-register.md#which-trial-should-i-repair-first)
 the saved alternatives. Retain distinct labels within a shared register.
 The best of nine after repair placed seventh by initial correlation.
-Connect the physical strand assignments to guided Cedar repair and four
-or five matched Phenix cycles. Check all six crossings, images, ends and
+The guided and automatic G1 trials now connect these assignments to
+Cedar repair and five matched Phenix cycles. Check all six crossings, images, ends and
 phosphates. In a separate test all 14 end distances recovered after
 release but Rwork rose. The physical opening remains unresolved.
-Apply the same matched-cycle check to the G1 rebuild before judging its fit.
+The taught route lowers Rwork but leaves severe base clashes. Check whether
+those contacts persist after a matched, released repair across all registers.
 
 **W582–583 · [Regularize registered image links](cif-doctor.md#regularize-junction-angles).**
 Fit all declared Birch or Pine continuations first. On 5LNA a five-cycle
@@ -30,27 +56,47 @@ The earlier G2 example at B2/C1 (5.536 Å) supports a trial beside an
 intact pair. `--edge` gives advice only. Add `--drawn-edge off` to hide
 suggestions and keep the measurements.
 
-**Willow integration · W610.** The installed [899 exercise](../examples/899/README.md)
+**Last main integration · W610.** The installed [899 exercise](../examples/899/README.md)
 reaches the unrefined cut comparison. [DOHU](dohu-walkthrough.md)
 reaches refinement and map inspection. The [P1 exercise](p1-register-walkthrough.md)
 covers fixed sites, relocation and refusal. The automatic triangle
 workflow still needs a checked repair and refinement.
 
-**Next · Birch.** Audit source sequences and geometry. Preserve
-each original beside any verified local correction. Allow original inputs
-and whole-family exclusions, including all 2T7 relatives or all DXLs. Test
-that an excluded source cannot re-enter through a derivative.
+**W613–614 · [Step a whole duplex at both junctions](duplex-register.md#step-one-duplex-at-both-junctions).**
+On a verified three-duplex rank, use `premr trace --topology explore`.
+For straight parts add `--all-paths --project-reach`. Use `--step-axis`
+once per moving drawing axis. Check both crossings, the other steps,
+the opening, support gaps and the full return. The default is unchanged.
+Independent placements still need a common origin and distinct occupancy.
+
+Rowan’s local `8c4f968c` passed 503 affected checks. Both 899 ranks
+reopened after relocation, including earlier reports. See the local
+`branch-artifacts/cedar/2026-12-21-unequal-001/README.md`. S03 keeps
+the independent comparison open. Declare which axes to hold before
+seeing the answer. Compare the same repair budget on an unseen family,
+retaining tied labels, distinct paths and an open alternative. Full
+validation is due before integration.
+
+**W611–612 · Local comparison.** [Limit correlations by reach](duplex-register.md#limit-diffraction-calculations)
+or compare repair budgets on a complete saved trace. The coverage order
+remains experimental. Keep every tied label, count the cost and track a
+single label separately from an actual contest. [Audit Birch sources](birch-source-audit.md)
+before excluding families and their derivatives. Restricted new campaigns
+keep the declared originals on resume. Regenerate draft audits to include
+the occupied phosphate check. Corrections remain for inspection.
+Next compare matched releases on an unused family. Require an independent
+chemistry check before any corrected source can teach a new model.
 
 W601–603 added [versioned inspection and replay](duplex-register.md).
 W604–609 record research protocols only. Keep the two crossing paths
 together, retain controls with identical cleanup, and time placement
 and chemistry separately.
 
-**Full regression.** Willow `3ba1ea0c31a36d91979be50905169cdd8de1e363`
-passed 16,560 tests and 342 subtests with 18 skips on Python 3.12.14
-and NARestraints 1.2.0. Only documentation changed after the code freeze.
+**Last full regression before W613.** Willow `bfa6104171aa318fd4307b59933444bb125e9aea`
+passed 16,617 tests and 342 subtests with 18 skips on Python 3.12.14
+and NARestraints 1.2.0. That full pass covers W611–612. Repeat it on the combined release candidate.
 The local integration record is
-`branch-artifacts/willow/2026-12-20-w610-main-001/README.md`.
+`branch-artifacts/willow/2026-12-21-w611-score-001/validation.md`.
 Use the project environment for pytest. The separate Phenix interpreter
 loaded an older workbook reader and shadowed two test libraries on
 both the baseline and the candidate.

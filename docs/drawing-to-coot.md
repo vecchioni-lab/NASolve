@@ -118,6 +118,12 @@ To pause local donor use without starting work, run
 For a campaign-specific pause, add `--no-private-donors` only to a run you
 already intend to start or resume. [Ordinary campaign decisions](campaign-execution.md)
 
+If a new drawing campaign should use only specific reviewed originals,
+[declare the allowed Birch donors and excluded families](birch-source-audit.md#restrict-a-new-drawing-campaign)
+at creation. Preserve the audit, collection and campaign together. A
+restricted run cannot silently add candidates from a private pool. Existing
+campaigns keep the policy they started with.
+
 ### Compare the duplexes before transferring a bend
 
 Read each helical strand from 5′ to 3′. Record its full length in nucleotides,

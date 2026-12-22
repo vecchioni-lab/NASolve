@@ -69,6 +69,8 @@ def build_parser() -> argparse.ArgumentParser:
     subparsers = parser.add_subparsers(dest="command", required=True)
     from .pre_mr import add_pre_mr_parser
     add_pre_mr_parser(subparsers)
+    from .training_session import add_parser as add_training_parser
+    add_training_parser(subparsers)
     guide = subparsers.add_parser("guide", help="find a task, checked command example or offline guide")
     guide.add_argument("words", nargs="*", help="search examples by task, command or file")
     guide.add_argument("--route", help="task name from nasolve guide, e.g. repeat or bonds")
@@ -130,6 +132,14 @@ def build_parser() -> argparse.ArgumentParser:
         "--no-activate", action="store_true",
         help="do not make an unambiguous single-dataset result the local active Coot view",
     )
+    campaign_auto = campaign_sub.add_parser(
+        "auto", parents=[campaign_run], add_help=False,
+        help="plan and run a new campaign with starting models and a full-auto recipe",
+        description="Plan then run a fresh campaign. Requires a full-auto recipe, processed "
+                    "data and an eligible model. Specify --dataset to limit the run. "
+                    "The current workspace is unchanged. Use campaign run to resume.")
+    campaign_auto.add_argument("--preset", required=True, help="explicit full-auto preset file")
+    campaign_auto.add_argument("--frames-dir", type=Path, help="approved standard frame catalogue")
     campaign_pause = campaign_sub.add_parser("pause", help="request a pause after the active stage finishes")
     campaign_pause.add_argument("root", nargs="?", type=Path, default=Path("."), help="campaign parent directory")
     campaign_pause.add_argument("--json", action="store_true", help="print structured status")
@@ -278,6 +288,8 @@ def build_parser() -> argparse.ArgumentParser:
         help="fit all declared image phosphates from junctions.json, the run's premr-placement.json or a Pine "
              "preview.json. Requires --from and --native-receipt for that exact checkpoint")
     _phosphate_topology_arguments(autorefine)
+    autorefine.add_argument("--helix-check", type=Path, metavar="NEW_FOLDER",
+        help="also plot signed backbone residuals on the written checkpoint (inspection only)")
     autorefine.add_argument("--prepared-backbone-source", type=Path, metavar="RUN",
         help="fit a reviewed Coot/ReadySet candidate with the original Free-R flags. With --from postmr in the same run, use its recorded Coot construction. For an imported candidate give --registration-checkpoint")
     autorefine.add_argument(
@@ -300,6 +312,14 @@ def build_parser() -> argparse.ArgumentParser:
         "--from", dest="from_checkpoint",
         help="checkpoint ID or bookmark to diagnose (default: current)",
     )
+    doctor.add_argument("--helix-check", type=Path, metavar="NEW_FOLDER",
+                        help="plot signed backbone residuals for this refinement without changing it")
+    doctor.add_argument("--helix-files", type=Path, nargs=2, metavar=("MODEL", "MAP_FILE"),
+                        help="inspect a model and unfilled Phenix MTZ, or matching deposited model and reflection CIFs (inspection only)")
+    doctor.add_argument("--helix-work", type=Path, nargs=2, metavar=("F_SIGF", "F_MODEL"),
+                        help="verify a separated P1 working set and write an unsigned trial plan with --helix-check")
+    doctor.add_argument("--try-helix", type=Path, metavar="PLAN",
+                        help="also run a separate matched, work-only paired-motion comparison")
     doctor.add_argument(
         "--regularize-junctions", type=Path, metavar="NEW_FOLDER",
         help="compare two five-cycle fits of all inherited crystal links from --from ID, without selection. "
@@ -633,6 +653,8 @@ def build_parser() -> argparse.ArgumentParser:
                            "on the fixed child map, without launching Coot (requires --checkpoint and --site)")
     show.add_argument("--site", action="extend", nargs="+", metavar="CHAIN:NUMBER",
                       help="sites in the written asymmetric unit for --density-html, e.g. A:12 B:4")
+    from .bench_commands import add_commands
+    add_commands(subparsers, autorefine, checkpoint_list)
     return parser
 
 
@@ -830,6 +852,24 @@ def _preset(args: argparse.Namespace) -> int:
     return 0
 
 
+def _show_automatic_steps(args: argparse.Namespace) -> None:
+    names = [word for name in args.dataset or () for word in ("--dataset", name)]
+    command = ["nasolve"]
+    if args.phenix_root:
+        command.extend(["--phenix-root", str(args.phenix_root)])
+    plan = ["nasolve", "campaign", "plan", str(args.root), "--preset", str(args.preset), *names]
+    if args.frames_dir:
+        plan.extend(["--frames-dir", str(args.frames_dir)])
+    run = [*command, "campaign", "run", str(args.root), *names, "--no-activate"]
+    if args.through:
+        run.extend(["--through", args.through])
+    if args.private_donors is not None:
+        run.append("--private-donors" if args.private_donors else "--no-private-donors")
+    print("Campaign frozen. Equivalent steps")
+    print("  " + shlex.join(plan))
+    print("  " + shlex.join(run), flush=True)
+
+
 def _campaign(args: argparse.Namespace) -> int:
     if args.campaign_action == "premr":
         from .premr_campaign import command
@@ -849,14 +889,20 @@ def _campaign(args: argparse.Namespace) -> int:
                 execute_campaign, execution_status, request_pause, retry_dataset,
             )
 
-            if args.campaign_action == "run":
+            if args.campaign_action in {"auto", "run"}:
+                options = {}
+                datasets = tuple(args.dataset) if args.dataset is not None else None
+                if args.campaign_action == "auto":
+                    planned = plan_campaign(args.root, preset=args.preset, datasets=datasets,
+                                            frames_directory=args.frames_dir, require_full_auto=True)
+                    options["expected_fingerprint"] = planned["fingerprint"]
+                    if not args.json:
+                        _show_automatic_steps(args)
                 result = execute_campaign(
-                    args.root,
-                    datasets=tuple(args.dataset) if args.dataset is not None else None,
-                    through=args.through,
-                    private_donors=args.private_donors,
-                    phenix_root=args.phenix_root,
+                    args.root, datasets=datasets, through=args.through,
+                    private_donors=args.private_donors, phenix_root=args.phenix_root,
                     progress=None if args.json else lambda message: print(message, flush=True),
+                    **options,
                 )
             elif args.campaign_action == "pause":
                 result = request_pause(args.root)
@@ -1066,6 +1112,43 @@ def _configure_private_donors(choice: str) -> int:
     return 0
 
 
+def _remember_checked_tools(config, installation, coot) -> None:
+    """Create a first discovery record without replacing any user settings."""
+    from tempfile import TemporaryDirectory
+
+    path = default_config_path()
+    if not config.private_donors or path.exists() or path.is_symlink():
+        return
+    remember_phenix(config, installation)
+    if coot is not None:
+        remember_coot(config, coot)
+    try:
+        # Discovery can take several seconds. Publish a complete first file
+        # only if no explicit configuration or pause appeared meanwhile.
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with TemporaryDirectory(dir=path.parent, prefix=".nasolve-check-") as staging:
+            try:
+                saved = save_config(config, Path(staging) / "settings.json")
+            except ConfigError as exc:
+                if not isinstance(exc.__cause__, OSError):
+                    raise
+                raise exc.__cause__
+            if not load_config().private_donors:
+                return
+            try:
+                os.link(saved, path)
+            except FileExistsError:
+                return
+    except OSError as exc:
+        print(
+            f"Warning — could not remember tool paths in {path} ({exc.strerror or exc}). "
+            "Check directory permissions or set NASOLVE_CONFIG_FILE to a writable private file.",
+            file=sys.stderr,
+        )
+    else:
+        print(f"Remembered: {path}")
+
+
 def _check(explicit: str | None, *, offline: bool = False) -> int:
     print(f"Python {sys.version.split()[0]}: OK")
     na_version = _narestraints_version()
@@ -1075,12 +1158,24 @@ def _check(explicit: str | None, *, offline: bool = False) -> int:
         print(release_status(na_version))
     try:
         config = load_config()
-        installation = discover_phenix(config, explicit=explicit)
-        saved_at = None
-        if explicit is None:
-            remember_phenix(config, installation)
-            saved_at = save_config(config)
-    except (ConfigError, PhenixDiscoveryError) as exc:
+        if config.schema_version != 1:
+            raise ConfigError(f"Unsupported configuration version {config.schema_version}")
+        for value in (config.phenix.root, config.phenix.setup_script, config.coot.executable):
+            if value is not None and not isinstance(value, str):
+                raise ConfigError("Configured tool paths must be strings or null")
+    except ConfigError as exc:
+        print(f"Configuration check failed for {default_config_path()}. {exc}", file=sys.stderr)
+        return 1
+
+    override = os.environ.get("NASOLVE_PHENIX_ROOT")
+    try:
+        if explicit is not None:
+            installation = installation_from_candidate(explicit, source="command-line override")
+        elif override:
+            installation = installation_from_candidate(override, source="NASOLVE_PHENIX_ROOT")
+        else:
+            installation = discover_phenix(config)
+    except PhenixDiscoveryError as exc:
         print(f"Phenix: NOT CONFIGURED\n{exc}")
         print(f"Configuration file: {default_config_path()}")
         return 1
@@ -1088,19 +1183,24 @@ def _check(explicit: str | None, *, offline: bool = False) -> int:
     print(f"Source: {installation.source}")
     for name, executable in installation.executables.items():
         print(f"  {name}: {executable}")
-    if saved_at:
-        print(f"Remembered: {saved_at}")
     try:
         coot = discover_coot(config)
-        remember_coot(config, coot)
-        save_config(config)
     except CootDiscoveryError as exc:
+        coot = None
         print("Coot: NOT CONFIGURED (needed for new drawing builds and some PostMR base changes)")
         print(str(exc))
     else:
         print(f"Coot {coot.version}: OK")
         print(f"  coot: {coot.executable}")
-    return 0 if na_version != "not installed" else 1
+    if na_version == "not installed":
+        return 1
+    if explicit is None and not override and not os.environ.get("NASOLVE_COOT"):
+        try:
+            _remember_checked_tools(config, installation, coot)
+        except ConfigError as exc:
+            print(f"Configuration check failed. {exc}", file=sys.stderr)
+            return 1
+    return 0
 
 
 def _automr(args: argparse.Namespace) -> int:
@@ -1389,6 +1489,9 @@ def _autorefine(args: argparse.Namespace) -> int:
             raise AutoRefineError(str(exc)) from exc
         config = load_config()
         run = _workspace_run(args.run, config)
+        if args.helix_check and (args.helix_check.resolve().exists()
+                                or args.helix_check.resolve().is_relative_to(run.resolve())):
+            raise AutoRefineError("Choose a new helix review directory outside the run.")
         phenix = discover_phenix(config, explicit=args.phenix_root)
         if args.phenix_root is None:
             remember_phenix(config, phenix)
@@ -1542,6 +1645,17 @@ def _autorefine(args: argparse.Namespace) -> int:
             "--checkpoint", result.checkpoint_id,
         ]))
     if result.exit_code == 0:
+        if args.helix_check:
+            from .refinement_paired_motion import review
+            try:
+                check = review(result.run_directory, result.checkpoint_id, None, args.helix_check)
+            except (ImportError, OSError, ValueError, RuntimeError) as exc:
+                print(f"Refinement completed. Helix inspection unavailable: {exc}", file=sys.stderr)
+                print("Retry just the inspection with " + shlex.join([
+                    "nasolve", "refine-doctor", str(result.run_directory), "--from", result.checkpoint_id,
+                    "--helix-check", str(args.helix_check)]), file=sys.stderr)
+                return 2
+            print(f"Helix inspection: {len(check['windows'])} stretches · {args.helix_check/'index.html'}")
         try:
             run_report = json.loads((run / "report.json").read_text(encoding="utf-8"))
             backbone_policy = requested_backbone_policy(run_report)
@@ -1565,6 +1679,32 @@ def _autorefine(args: argparse.Namespace) -> int:
 
 def _refine_doctor(args: argparse.Namespace) -> int:
     try:
+        if any((args.helix_check, args.helix_files, args.try_helix, args.helix_work)):
+            from .refinement_paired_motion import review
+            if args.helix_work and args.try_helix:
+                raise RefineDoctorError("Prepare the plan and run the comparison in separate steps.")
+            if not args.helix_check or args.regularize_junctions or args.checked_plane_forces or (
+                    args.max_trials is not None or args.cycles is not None):
+                raise RefineDoctorError("Use --helix-check NEW_FOLDER separately from other trials.")
+            if args.helix_files and (args.run or args.from_checkpoint is not None):
+                raise RefineDoctorError("Use RUN [--from ID] or --helix-files MODEL MAP_FILE.")
+            try:
+                run = None if args.helix_files else _workspace_run(args.run, load_config())
+                result = review(run, args.from_checkpoint, args.helix_files, args.helix_check,
+                                args.try_helix, args.phenix_root, args.helix_work)
+            except (ImportError, OSError, ValueError, RuntimeError) as exc:
+                raise RefineDoctorError(str(exc)) from exc
+            print(f"{result['red']} negative P sites, {len(result['windows'])} stretches to inspect.")
+            print(f"{args.helix_check / 'index.html'}  •  selection unchanged")
+            if args.helix_work:
+                print(f"Add complete paired tracks to {args.helix_check / 'try.json'}. "
+                      "Save beside the two working files after confirming work-only provenance.")
+            if args.try_helix:
+                for role in result["motion"]["roles"]:
+                    print(f"{role['role']}  working R {role['R']:.4f}  "
+                          f"{role['red']} red P  {role['blue']} blue P  "
+                          f"{'check geometry' if role['flag'] else 'inspect'}")
+            return 0
         config = load_config()
         run = _workspace_run(args.run, config)
         phenix = discover_phenix(config, explicit=args.phenix_root)
@@ -3059,6 +3199,17 @@ def _cif_doctor(args: argparse.Namespace) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    if args.command == "refine":
+        if args.refine_action == "status":
+            args.checkpoint_action = "list"
+            return _checkpoints(args)
+        return _autorefine(args)
+    if args.command == "sticky":
+        from .bench_commands import sticky_end
+        return sticky_end(args)
+    if args.command == "solve":
+        from .training_session import command
+        return command(args)
     if args.command == "guide":
         from .command_guide import command
         return command(args)

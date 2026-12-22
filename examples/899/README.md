@@ -1,5 +1,54 @@
 # Two 899 crystals, one drawing
 
+## Fit 899-9N from the shipped files
+
+Run from the checkout with `topology-fit`, Coot and Phenix available.
+Use a new output folder. The **guided** command follows a register learned
+from this crystal. It builds three bent duplexes and takes all seven DNA
+strands through geometry repair and a working-data fit.
+
+```sh
+nasolve check --offline
+nasolve guide 899
+nasolve solve 899 --through fit --out lesson
+nasolve solve 899 --check --out lesson
+```
+
+For the **automatic register comparison** use the following command.
+It runs from the beginning in a new folder. Reuse the same `lesson`
+directory to share just the verified Phaser placement and skip a duplicate
+search. Both commands can be used first.
+
+```sh
+nasolve solve 899 --auto --out lesson
+```
+
+The automatic trial tries up to three distinct paths using the six
+predicted sugar spans. It never inserts the taught path into the list.
+Both trials already know the G1 opening, P 6₅ setting and −35° bend.
+G1 means that drawing position 1 on strand G is the first written
+residue. It is a starting hypothesis, not evidence for the physical nick.
+
+Check `lesson/fit/complete.json` for the guided result and
+`lesson/auto/rank-1/fit/complete.json` and its siblings for automatic
+results. Check the written coordinates and map together in each
+`fit/cycles` directory. See [what the fit measures](../../docs/899-training.md)
+for the measured results and the contact warnings. If the command is missing, check
+`command -v nasolve` and install from the same revision as this guide.
+
+The ordinary [campaign preset](../../docs/campaign-full-auto.md) is for a
+different starting point. It expects a chosen search model and the complete
+processing folder with `Data_1*.cif` and `summary.html`. These reports
+are not distributed with the two search MTZs. A placement held for review
+or a Register Doctor `KEEP_PARENT` decision does not confirm the interfaces.
+
+## Trace the two crystals with straight guides
+
+The exercise below stops at unregularized cuts. It is a useful control
+for why a plausible molecular-replacement placement can leave a large
+working residual. It uses G2 for 9N, not the guided G1 starting order.
+Do not refine the raw cuts directly.
+
 Try the step between molecular replacement and building a complete DNA triangle. Start from the shared pair drawing and the measured diffraction amplitudes. Each experiment has its own proposed centre opening and original test assignments. No placed model is supplied.
 
 | Crystal | Search ID | Assumed 5′ start on G | Cell a, c (Å) | Work | Withheld |
@@ -67,9 +116,51 @@ nasolve premr shortlist scored --score-version cc-1.0.0 --out by-correlation
 
 Open `scored/index.html` to inspect the six connections and compare with
 `by-correlation/index.html`. Only working amplitudes enter the six correlations.
-Both orders leave every trial available for repair.
+Both orders leave every trial available for repair. For a shorter calculation
+add `--reach-first 3` to the scored trace and use `--cuts quick`.
+Compare the first three registers with `scored/index.html`. A blank CC
+means the trial was deferred or unavailable. Read the reason beside it.
+To inspect a different balance of labels and registers on the full set, run
+`nasolve premr shortlist scored --score-version coverage-0.1.0 --out challenge`.
 
 The recorded 9N placement had two equally close assignments. Omitting `--minimum 1` writes both groups into a fresh directory. For 8N, use the `8N-order10/duplexes` directory and `8N.mtz` together. Keep each physical opening fixed. These trial coordinates need repair. A direct comparison of their unrefined R factors would mix register differences with broken attachments.
+
+### Does the path reach the same copy?
+
+Try the other crystal with its own original file. The packet path below
+is relative to the same working directory as the 9N commands.
+
+~~~sh
+packet8=attempts/placements/cases/8N-order10/duplexes
+nasolve premr trace "$packet8" --run 1 --rank 1 --observed-mtz 8N.mtz --topology explore --out paths.html
+nasolve premr trace "$packet8" --run 1 --rank 1 --observed-mtz 8N.mtz --topology explore --check paths.html
+~~~
+
+Open **paths.html** and switch between Direct return and Screw.
+On the recorded rank there were 55 and 45 candidates respectively.
+Follow B → D → F → B′ and inspect both directed spans at each junction.
+On the leading screw, choose F on B under **Between crossings**.
+The 24.80 Å G17 → G18 gap still needs work. The proposed G9 → G10
+opening stays separate. Shift the three guides together and compare
+the longest step again. Keep **paths.json** beside the viewer
+for the second command. This [geometry comparison](../../docs/duplex-register.md#does-the-path-close)
+cannot select a physical assembly or feed the cut writer.
+
+To inspect paths beyond the leading group, use a fresh pair of files.
+
+~~~sh
+nasolve premr trace "$packet8" --run 1 --rank 1 --observed-mtz 8N.mtz --topology explore --all-paths --out all.html
+nasolve premr trace "$packet8" --run 1 --rank 1 --observed-mtz 8N.mtz --topology explore --all-paths --check all.html
+~~~
+
+To hold B and D steady, add `--step-axis F --step-along drawing` to
+both commands with a new filename. Inspect what happens at both ends of F.
+For a second moving duplex, [repeat the axis switch](../../docs/duplex-register.md#step-one-duplex-at-both-junctions).
+
+In **all.html**, compare Screw #1 and #24 on this rank. With #24, the
+longest break falls on the supplied centre opening. B10→B11 still
+spans 15.05 Å. IDs belong to the exact rank and drawing. The expanded
+view stops above 256 paths and leaves all search and cut choices alone.
 
 ## Compare with the manual history
 

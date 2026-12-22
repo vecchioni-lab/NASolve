@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "kind": "topostitch-development-roadmap",
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "status_authority": "This JSON is the single work/status source; the Markdown is its generated human view.",
   "branch": "willow",
-  "audited_code_commit": "3ba1ea0c31a36d91979be50905169cdd8de1e363",
+  "audited_code_commit": "8c4f968cd3a51d1fc1ae8688a0271ecef799d57e",
   "runtime_authority": false,
   "finish_lines": {
     "explicit_stitch": "One explicitly chosen canonical connection can be placed, locally qualified, compared against a matched refinement control and inspected as an immutable unselected child (S01, S03-S07). Final altered-arm end-to-end demonstration: pass the frozen geotest panel (B09), including X11_18 in P4_3 and X11_22, after the general geometry/refinement gates.",
@@ -228,7 +228,11 @@
         "W563 locates both physical endpoints of each strand crossing and preserves separate tests for junction movement and end contacts.",
         "W566 replayed the 7U3O centre assignments. 9ZYW needs repartition before either cyclic alternative can be built.",
         "W567 compared all three a2T7 strand assignments with 119 bonds in each writer. Changing the centre link retains a terminal phosphorus.",
-        "W601 and W603 preserve distinct directed duplex labels, alternatives from each placement and a rotatable inspection of the two reciprocal steps."
+        "W601 and W603 preserve distinct directed duplex labels, alternatives from each placement and a rotatable inspection of the two reciprocal steps.",
+        "W611 adds an optional limit on working correlations, counts competing chemical labels and reports the extra cost of reaching a different register.",
+        "W613 adds opt-in path inspection for three complete placed duplexes. Keep direct and later returns, translations and screws separate. Inspect both directions at each junction and the remaining steps before considering any repair.",
+        "W614 lets a scientist project opposing sugars from a straight guide on each complete path. Keep the six predicted distances, phosphorus fit, missing markers, observed flanking chords and placed oxygen steps separate. Path order stays fixed.",
+        "W614 lets an operator step both rails of each named drawing duplex and follow the returning copy. Check the two neighbouring views against the original and count repeated paths once. The ordinary order and cut writer are unchanged."
       ],
       "acceptance": [
         "A selected edge has verified physical image identity, sequence/register/orientation and capacity; wrong, ambiguous, self-orbit and impossible cases stay distinct.",
@@ -236,7 +240,7 @@
         "Freeze ranked scheme alternatives and an unconnected hypothesis. If a supported first guess fails after matched recovery, test lower-ranked eligible schemes within the declared budget; retain wrong-first, ambiguous and no-solution controls.",
         "Account for all design-required ends in one periodic scheme, including permitted self-image partners. A local connection cannot strand another required end; intended free/blunt ends remain explicit."
       ],
-      "next_action": "Test whether retaining the suggested alternatives preserves the correct register after independent chemical repair. Compare both crossover paths with matched controls before changing the queue. Use the W519 complete geometry-only assignment as one control, retaining alternatives and no connection. Generalize physical orbit capacity, including self-image incidence; the private W519 matching script assumes distinct end IDs. Require reviewed source/image/register before preparation; no automated scientific network selection is qualified.",
+      "next_action": "Confirm independent occupancy and joint origins before combining partial placements. Freeze an unseen family, linked spacings, direct and advancing images and an open control. Compare oxygen starts including ties with the full menu. Before seeing the answer, specify which duplexes may step together. Compare complete four- and six-phosphorus windows to reach on identical support. Track aliases and unassigned sites separately. Retain alternatives without usable markers. At equal actual repair counts and recorded time compare reach alone, two by reach plus a third by backbone direction, and a third revisiting occupied sites. Count distinct footprints, directed paths, intact three-corner matches and intervening duplexes separately. Keep the mixed DJ aliases and broken marker rails as controls. Check every intended step, chemical identity, packing and common working data after releasing temporary terms. Preserve original test flags and keep them outside selection. Use the W519 complete geometry-only assignment as one control, retaining alternatives and no connection. Generalize physical orbit capacity, including self-image incidence; the private W519 matching script assumes distinct end IDs. Require reviewed source/image/register before preparation; no automated scientific network selection is qualified.",
       "evidence": [
         "E_SOFTWARE",
         "E_IMAGE_AUDIT",
@@ -261,14 +265,18 @@
         "E_P1_REGISTER_EXERCISE",
         "E_A2T7_CENTRE_REGISTER",
         "E_REGISTER_QUEUE",
-        "E_REGISTER_TEACHING"
+        "E_REGISTER_TEACHING",
+        "E_REGISTER_BUDGET",
+        "E_JUNCTION_PATH_INSPECTION",
+        "E_PROJECTED_SUGAR_REACH",
+        "E_SELECTED_JUNCTION_AXES"
       ],
       "last_audit": {
-        "date": "2026-12-20",
-        "human_update": 610,
-        "code_commit": "3ba1ea0c31a36d91979be50905169cdd8de1e363",
-        "reviewer": "Linden",
-        "scope": "Checked the installed comparison and readback boundaries. Choosing a complete periodic connection automatically remains open"
+        "date": "2026-12-21",
+        "human_update": 614,
+        "code_commit": "8c4f968cd3a51d1fc1ae8688a0271ecef799d57e",
+        "reviewer": "Rowan",
+        "scope": "Extended the W614 inspection to chosen drawing axes. Both 899 examples and legacy reports reopened from a moved installation test. The earlier equal-arm comparison retains Linden’s independent checks. Unequal-arm comparisons remain separate research evidence."
       }
     },
     {
@@ -1645,7 +1653,8 @@
         "W574 separated eligibility to try a stitch from acceptance. All 358 steps reopened under ordinary Phenix recognition after one 6.5 Å geometry trial. Local strain, oxygen order and movement blocked AutoRefine.",
         "W575 connected the installed command guide, conditional repeat advice, explicit image expansion and register inspection. Saved strand and arm views preserve the inputs. Separate bond checks explain missing links, provenance holds and unassessed registered results.",
         "W576 prepared a separate arm from the verified three-duplex campaign. The original and relocated 3T18 inputs agree on the design and working data. Both searches remain unplaced.",
-        "W580 lets a scientist inspect six assignments on a paused seven-strand campaign and request one local centre join separately. The 899-9N campaign stayed paused."
+        "W580 lets a scientist inspect six assignments on a paused seven-strand campaign and request one local centre join separately. The 899-9N campaign stayed paused.",
+        "W612 applies an optional donor review to templates and borrowed bends. A new audited campaign can restrict advice to named original sources and recheck them on resume."
       ],
       "acceptance": [
         "Freeze campaign authorization once; re-resolve logical schemes in each member, preserve donor ancestry and negative evidence, honor vetoes and bound retries/resources.",
@@ -1667,14 +1676,15 @@
         "E_3T18_STITCH_START",
         "E_OPERATOR_HANDOFF",
         "E_CAMPAIGN_REPEAT",
-        "E_899_WILLOW_CHECKS"
+        "E_899_WILLOW_CHECKS",
+        "E_DECLARED_BIRCH_SOURCES"
       ],
       "last_audit": {
-        "date": "2026-12-16",
-        "code_commit": "41a9401498722f253e9d3ff92f02424f2c87b7d1",
-        "human_update": 580,
-        "reviewer": "Linden with independent checks by Rowan and Hazel",
-        "scope": "Reopened the automatic writer after relocation, checked the recorded successful stage and reviewed the separate recut against the guided control."
+        "date": "2026-12-21",
+        "human_update": 612,
+        "code_commit": "bfa6104171aa318fd4307b59933444bb125e9aea",
+        "reviewer": "Linden and Rowan",
+        "scope": "Verified phosphate enclosure independently. Repeated template, bend and campaign checks on a relocated installation. Automated recovery remains open."
       }
     },
     {
@@ -21242,6 +21252,51 @@
       "reference": "docs/README.md#find-a-command-offline",
       "result": "Ran both installed 899 searches, moved and replayed a scored set, and checked the junction and assignment controls offline. Reopened a relocated P1 seed, verified the unequal-arm refusal and inspected the DOHU refinement on its own map.",
       "limitation": "The 899 lesson stops before chemical repair. P1 uses deposited coordinates. DOHU is a known refinement example. A new, blinded test must follow a triangle through selection, repair and matched refinement."
+    },
+    "E_REGISTER_BUDGET": {
+      "kind": "Installed scoring and replay",
+      "date": "2026-12-21",
+      "human_update": 611,
+      "code_commit": "2802416e3b775dad26e197302ddee76bf4242c5c",
+      "reference": "docs/duplex-register.md#limit-diffraction-calculations",
+      "result": "An optional reach screen kept all labels and ties for the requested registers. On 899-9N it measured three of 18 labels in about seven seconds versus 19 for all 18. On 899-8N it measured three of nine in about six seconds versus ten. Retained correlations agreed. The new order and the existing versions replayed after relocation.",
+      "limitation": "These times cover scoring and construction from a saved placement. Another register can lead on working correlation. The mixed order needs a new family with matched chemical repair before considering a change of default."
+    },
+    "E_DECLARED_BIRCH_SOURCES": {
+      "kind": "Installed donor selection and campaign replay",
+      "date": "2026-12-21",
+      "human_update": 612,
+      "code_commit": "bfa6104171aa318fd4307b59933444bb125e9aea",
+      "reference": "docs/birch-source-audit.md",
+      "result": "An independent oxygen check covered 2,226 physical links. It caught 3T13 despite a 1.601 Å O3′–P distance, leaving two of 18 whole templates eligible. Family exclusions followed borrowed bends through their declared parents. A moved campaign retained both recommendations without another search. Changed source bytes were refused.",
+      "limitation": "This optional whole-source screen cannot infer undisclosed relatives or select the right junction register. Corrected models remain for inspection. Regenerate version 1 draft audits for new work. Replaying completed searches cannot show whether a transfer improves placement."
+    },
+    "E_JUNCTION_PATH_INSPECTION": {
+      "kind": "Installed trace inspection and cold replay",
+      "date": "2026-12-21",
+      "human_update": 613,
+      "code_commit": "82cbd6d83c1fae7f09bbb44d91d3f8caf4f3b686",
+      "reference": "docs/duplex-register.md#does-the-path-close",
+      "result": "The 899 traces gave 52 direct returns on 9N and 55 direct plus 45 screw paths on 8N. Both 8N leaders used a 24.80 Å axial gap. A separate ±1 view measures the six crossings and the other 113 intended steps. Both original closed reports reproduced byte for byte. The expanded reader verified all 456 views after relocation and refused changed inputs. On 8N three screw paths put the longest gap at the proposed opening, leaving a required 15.05 Å step within this search window.",
+      "limitation": "Complete jointly placed ranks only. Geometry with one nearest axial continuation cannot infer independent copy count, validate a nick, resolve polar origins, establish physical closure or justify release to refinement."
+    },
+    "E_PROJECTED_SUGAR_REACH": {
+      "kind": "Installed marker projection and retrospective shortlist comparison",
+      "date": "2026-12-21",
+      "human_update": 614,
+      "code_commit": "9f6818e5da2e3b4d163b63f6b59522340c24561d",
+      "reference": "docs/duplex-register.md#predict-the-reach-of-the-opposite-sugars",
+      "result": "Across the two 899 ranks there were 456 views per stepping convention. An independent replay checked all 5,472 sugar spans. In a separate comparison of 1,113 archived assignments, three offers per list found four of five historical duplex labels by reach and five with a directional third offer. The latter found only one of three complete junction labels. Revisiting occupied sites without atlas geometry also found all five duplex labels.",
+      "limitation": "Five lists from two previously examined crystals. An offer counts a proposed label. No repair time or prospective success was measured. Separate flanking projections can give similar lengths and widely separated sugar positions. The optional viewer uses a straight guide and never chooses the assignment, closure or nick."
+    },
+    "E_SELECTED_JUNCTION_AXES": {
+      "kind": "Installed paired step and physical register controls",
+      "date": "2026-12-21",
+      "human_update": 614,
+      "code_commit": "8c4f968cd3a51d1fc1ae8688a0271ecef799d57e",
+      "reference": "docs/duplex-register.md#step-one-duplex-at-both-junctions",
+      "result": "Across five reports on two moved 899 examples, 1,077 views reproduced 6,462 directed crossings, including 828 on a returning copy. Moving D on 9N path 5 by one drawing step gave path 4 at zero. The 8N screw remains a geometry alternative. Repeating the switch for D and F worked in either argument order.",
+      "limitation": "Display and verification only. The unequal-arm comparisons used archived placements and separate readers. Neither the step nor a phosphate pattern establishes the opening, the assembly or an automatic ranking rule."
     }
   },
   "benchmarks": [
@@ -21308,7 +21363,7 @@
         "S04",
         "S06"
       ],
-      "remaining": "After qualified geometric placement and matched refinement, add a read-only model/map-bound detector of sustained negative difference-density patches along sugar-phosphate backbones. Calibrate with Simon against healthy/noisy and displaced controls across resolution, occupancy/ADP and map-processing conditions before proposing motion. Then consider nonuniform/strand-specific density-guided fitting; a red voxel or universal sigma cutoff is not a displacement instruction. Also qualify bend center/width and localized, distributed or distal curvature variants using support before and after refinement. Construct 4T28/PDB 8SJW at 7.64 A is a user-proposed localized B:11 bend control; entry identity verified, residue/density interpretation pending. Predeclare search budgets and retain all attempts; avoid repeated Rfree-guided tuning. Reuse Hazel's maintained nasolve.metal.map_diagnostics and saved-coefficient provenance/periodic-sampling checks through a shared owner; keep own-endpoint versus common-reference sampling distinct. Hg sigma/radius and occupancy/scattering assumptions are not phosphate calibration; no new map reader or density decision implementation is authorized by this reuse note. Before density-guided search, bind coefficient generation including work/free selection, missing-data fill, filtering/isotropization/sharpening. Ordinary display maps are not implicitly work-only; exact coefficient membership does not alone establish use of observed amplitudes. W153 adds an experimental counterexample to geometry-only acceptance: no-op/reference drift, more ideal planes and persistent B2P negative density with fixed B/occupancy. Preserve original raw observations/Free and explicitly record adaptive effective-work filtering. Common endpoint R arithmetic does not retroactively equalize trajectories. W155 now records prescribed known-phase displacement/Q/B scattering counterexamples, not an experimental/model-assisted/noisy attribution matrix. Its original version-API capture is unavailable and explicitly retained. Hazel's matched global-scale and own/common-position controls remain separate precedents. W160 adds the declared noiseless model-assisted zero/position/B panel and near-zero normalization caveat; noisy/experimental attribution and detector calibration remain open. W480 fixed-flank core searches remain unselected; resume local source-measured paired-step/taper construction from the corrected placed bridge.",
+      "remaining": "AutoRefine and Refine Doctor helix reports now pair a whole-model periodic density view with the local contours and connected negative P stretches. Keep PNG export on both canvases, the two 0.2× radii, density fade and atom brightness as the default controls in future solve reports where full map coefficients and image provenance are available. For local meshes or incomplete inputs, show only the supported scene. A declared paired window can cross a translated tip without creating a bond. Its guide and geometry keep other atoms fixed. Review both rails after all-site release, including any factor rounding warning. A separate, explicit P1 same-register comparison supports work-only heavy DNA with one B and qualified paired images. Preserve both controls and open-start refusals. See docs/paired-motion.md. Next, qualify the detector across resolutions and distinguish displaced winding from disorder before considering a campaign trigger. Calibrate with Simon against healthy/noisy and displaced controls across resolution, occupancy/ADP and map-processing conditions before proposing motion. Then consider nonuniform/strand-specific density-guided fitting; a red voxel or universal sigma cutoff is not a displacement instruction. Also qualify bend center/width and localized, distributed or distal curvature variants using support before and after refinement. Construct 4T28/PDB 8SJW at 7.64 A is a user-proposed localized B:11 bend control; entry identity verified, residue/density interpretation pending. Predeclare search budgets and retain all attempts; avoid repeated Rfree-guided tuning. Reuse Hazel's maintained nasolve.metal.map_diagnostics and saved-coefficient provenance/periodic-sampling checks through a shared owner; keep own-endpoint versus common-reference sampling distinct. Hg sigma/radius and occupancy/scattering assumptions are not phosphate calibration; no new map reader or density decision implementation is authorized by this reuse note. Before density-guided search, bind coefficient generation including work/free selection, missing-data fill, filtering/isotropization/sharpening. Ordinary display maps are not implicitly work-only; exact coefficient membership does not alone establish use of observed amplitudes. W153 adds an experimental counterexample to geometry-only acceptance: no-op/reference drift, more ideal planes and persistent B2P negative density with fixed B/occupancy. Preserve original raw observations/Free and explicitly record adaptive effective-work filtering. Common endpoint R arithmetic does not retroactively equalize trajectories. W155 now records prescribed known-phase displacement/Q/B scattering counterexamples, not an experimental/model-assisted/noisy attribution matrix. Its original version-API capture is unavailable and explicitly retained. Hazel's matched global-scale and own/common-position controls remain separate precedents. W160 adds the declared noiseless model-assisted zero/position/B panel and near-zero normalization caveat; noisy/experimental attribution and detector calibration remain open. W480 fixed-flank core searches remain unselected; resume local source-measured paired-step/taper construction from the corrected placed bridge.",
       "drawing_led_transfer_plan": {
         "status": "PLANNED_AFTER_MOVING_WINDOW_GATE",
         "requested": "2026-12-07",
@@ -21869,8 +21924,8 @@
   "human_updates": {
     "prefix": "W",
     "starts_at": 33,
-    "current": 610,
-    "next": 611,
+    "current": 614,
+    "next": 615,
     "rule": "One number per substantial audited Willow update; corrections retain their number. Earlier history is not renumbered. Git commits remain machine provenance.",
     "entries": [
       {
@@ -25340,6 +25395,30 @@
         "title": "Verify the installed cut comparison, teaching cases and open milestones",
         "state": "RECORDED",
         "code_commit": "3ba1ea0c31a36d91979be50905169cdd8de1e363"
+      },
+      {
+        "number": 611,
+        "title": "Measure working correlations by register and compare the next repair at equal cost",
+        "state": "RECORDED",
+        "code_commit": "2802416e3b775dad26e197302ddee76bf4242c5c"
+      },
+      {
+        "number": 612,
+        "title": "Carry Birch source reviews and family exclusions into explicit borrowing and campaign replay",
+        "state": "RECORDED",
+        "code_commit": "bfa6104171aa318fd4307b59933444bb125e9aea"
+      },
+      {
+        "number": 613,
+        "title": "Distinguish exact returns from paths through further crystal copies on a complete duplex rank",
+        "state": "RECORDED",
+        "code_commit": "82cbd6d83c1fae7f09bbb44d91d3f8caf4f3b686"
+      },
+      {
+        "number": 614,
+        "title": "Inspect predicted sugar spans and gaps in the placed phosphorus markers before rebuilding",
+        "state": "RECORDED",
+        "code_commit": "9f6818e5da2e3b4d163b63f6b59522340c24561d"
       }
     ]
   },

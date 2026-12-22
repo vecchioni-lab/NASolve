@@ -794,6 +794,15 @@ campaign replay through the end contacts, chemistry, maps and refinement
 before calling this solved. The historical 8CS1 hand build is a comparison
 only.
 
+**Before repair.** [Limit work correlations](duplex-register.md#limit-diffraction-calculations)
+only when prioritizing reach. Keep the full order as a control. Compare
+the same number of actual repair offers, charging alternative labels
+and ties. Track early misses separately for core placement, both directed
+junctions, physical ends and chemical labels. Challenge the selected
+order on a new design with its whole source family excluded. A sliding
+junction fit on ideal duplexes still needs evidence of improvement on
+actual placements before it can change the default.
+
 **Test an early stop after repair.** Use `--score-work` and
 [compare the versioned orders](duplex-register.md#which-trial-should-i-repair-first)
 with the complete set of repaired trials. Record how many labelled assignments

@@ -212,13 +212,29 @@ def mark_phosphates(trial, sampled):
 
 
 def trace_junctions(packet, number, rank, *, observed_mtz=None, cuts=None, minimum=None, along="host",
-                    score_work=False):
+                    score_work=False, reach_first=None, topology="closed", all_paths=False, project_reach=False,
+                    step_axes=None):
     """Read the verified placement. Optional cut trials remain separate from the search."""
     try:
         from . import pre_mr_trace_images as images
     except ImportError as exc:
         raise RuntimeError("Install NASolve[topology] for junction tracing.") from exc
 
+    if step_axes is not None and topology != "explore":
+        raise ValueError("Use --step-axis with --topology explore.")
+    if project_reach and topology != "explore":
+        raise ValueError("Use --project-reach with --topology explore.")
+    if all_paths and topology != "explore":
+        raise ValueError("Use --all-paths with --topology explore.")
+    if topology not in ("closed", "explore"):
+        raise ValueError("Choose closed or explore for --topology.")
+    if topology == "explore" and (cuts is not None or minimum is not None or score_work or reach_first is not None):
+        raise ValueError("--topology explore measures paths only. Omit --cuts, --minimum, --score-work and --reach-first.")
+    if reach_first is not None:
+        if type(reach_first) is not int or reach_first < 1:
+            raise ValueError("--reach-first needs a positive number of registers.")
+        if not score_work:
+            raise ValueError("--reach-first requires --score-work.")
     if score_work and (cuts is None or observed_mtz is None):
         raise ValueError("--score-work requires --cuts and --observed-mtz.")
     if along not in ("host", "drawing"):
@@ -238,6 +254,39 @@ def trace_junctions(packet, number, rank, *, observed_mtz=None, cuts=None, minim
     crystal = images.Crystal(cell["cell"], cell["space_group"])
     steps = {a: crystal.continuation(a, design.length, points) for a in design.axes}
     repeats = {a: rows[0][1] for a, rows in steps.items()}
+    centre = design.centre
+    common = {
+        "run": number, "rank": rank, "selected": None,
+        "source": {k: pose[k] for k in ("setup", "result", "model", "map", "map_frame", "target",
+                                       "sources", "work_selection", "tfz", "llg", "score_kind")},
+        "original_rechecked": observed_mtz is not None,
+        "axes": list(design.axes), "arm_length": design.length,
+        "centre_opening_drawing": [_label(design.drawing((centre, i)))
+                                   for i in (len(design.strands[centre]), 1)],
+        "intervals": design.intervals,
+        "as_written": [{"after": _label((s, i)), "drawing_after": _label(design.drawing((s, i))),
+                        "donor": _label(labels[s, i]), "acceptor": _label(labels[s, i + 1]),
+                        "O3_P_A": e["as_written_distance_A"]}
+                       for e in pose["strand_crossings"] for s, i in [(e["strand"], e["after"])]],
+        "axial_images": {a: [{"operator": op.triplet(), "rms_A": rms, "distances_A": ds}
+                              for rms, op, ds in rows] for a, rows in steps.items()},
+    }
+    if topology == "explore":
+        from .pre_mr_trace_paths import explore
+
+        guide = None
+        if project_reach:
+            from .pre_mr_shortlist import _template
+
+            guide = _template(packet, pose, design)
+            if guide is None:
+                raise ValueError("--project-reach needs the original straight duplex parts. "
+                                 "Omit it to inspect this placement without a sugar prediction.")
+        measurements = explore(design, labels, points, crystal, repeats, along,
+                               all_paths=all_paths, guide=guide, step_axes=step_axes)
+        return {**common, "target_copies": pose["target_copies"], "placed_bodies": len(pose["bodies"]),
+                "span_reference_A": images.OXYGEN_SPAN, "maximum_span_error_A": images.SEARCH_ERROR,
+                **measurements}
     choices = images.solve(design, points, crystal, repeats)
     best = choices[0][0] if choices else None
     tied = [arms for score, arms in choices if abs(score - best) <= 1e-7]
@@ -261,24 +310,10 @@ def trace_junctions(packet, number, rank, *, observed_mtz=None, cuts=None, minim
         return [{"host": a.host, "reverse": a.reverse, "offset": a.phase, "image": a.image.triplet()}
                 for a in arms]
 
-    centre = design.centre
     report = {
         "schema": "nasolve.premr-junction-trace/1",
         "status": "TRACES_FOR_REVIEW" if choices else "NO_TRACE_IN_WINDOW",
-        "run": number, "rank": rank, "selected": None,
-        "source": {k: pose[k] for k in ("setup", "result", "model", "map", "map_frame", "target",
-                                       "sources", "work_selection", "tfz", "llg", "score_kind")},
-        "original_rechecked": observed_mtz is not None,
-        "axes": list(design.axes), "arm_length": design.length,
-        "centre_opening_drawing": [_label(design.drawing((centre, i)))
-                                   for i in (len(design.strands[centre]), 1)],
-        "intervals": design.intervals,
-        "as_written": [{"after": _label((s, i)), "drawing_after": _label(design.drawing((s, i))),
-                        "donor": _label(labels[s, i]), "acceptor": _label(labels[s, i + 1]),
-                        "O3_P_A": e["as_written_distance_A"]}
-                       for e in pose["strand_crossings"] for s, i in [(e["strand"], e["after"])]],
-        "axial_images": {a: [{"operator": op.triplet(), "rms_A": rms, "distances_A": ds}
-                              for rms, op, ds in rows] for a, rows in steps.items()},
+        **common,
         "step_along": along, "phosphate_screen": samples,
         "span_reference_A": images.OXYGEN_SPAN, "sugar_reference_A": images.PAIRED_SUGARS,
         "maximum_span_error_A": images.SEARCH_ERROR, "assignments_in_window": len(choices),
@@ -287,7 +322,7 @@ def trace_junctions(packet, number, rank, *, observed_mtz=None, cuts=None, minim
     }
     if cuts is not None:
         report["cuts"] = write_cuts(cuts, minimum, packet, observed_mtz, pose, design, labels, points,
-                                    crystal, report, score_work=score_work)
+                                    crystal, report, score_work=score_work, reach_first=reach_first)
     return report
 
 
@@ -322,10 +357,23 @@ def _show_order(r, order):
 
 
 def command(args):
+    if args.topology == "explore":
+        from .pre_mr_path_report import command as explore_paths
+
+        return explore_paths(args)
+    if args.step_axis:
+        raise ValueError("Use --step-axis with --topology explore.")
+    if args.project_reach:
+        raise ValueError("Use --project-reach with --topology explore.")
+    if args.all_paths:
+        raise ValueError("Use --all-paths with --topology explore.")
+    if args.check is not None:
+        raise ValueError("Use --check with --topology explore.")
     if args.out:
         check_pose_destination(args.out, args.packet)
     r = trace_junctions(args.packet, args.run, args.rank, observed_mtz=args.observed_mtz,
-                        cuts=args.cuts, minimum=args.minimum, along=args.step_along, score_work=args.score_work)
+                        cuts=args.cuts, minimum=args.minimum, along=args.step_along,
+                        score_work=args.score_work, reach_first=args.reach_first)
     if args.out:
         write_pose(args.out, r, args.packet)
     print(f"Run {args.run}, rank {args.rank}, {r['source']['map_frame']['space_group']}. "
@@ -348,11 +396,13 @@ def command(args):
     if r["trials"]:
         axis = "each placed host axis after reversal" if args.step_along == "host" else "each drawing axis"
         print(f"±1 bp follows {axis}. 120° and 240° reassign whole duplexes.")
+    decision = {}
     order = r.get("work_order")
     if order:
         from .pre_mr_shortlist import display
 
-        display(json.loads((args.cuts / "shortlist.json").read_bytes()), args.cuts)
+        decision = json.loads((args.cuts / "shortlist.json").read_bytes())
+        display(decision, args.cuts)
         _show_order(r, order)
     else:
         _show_trials(r, args.minimum)
@@ -373,6 +423,8 @@ def command(args):
             print(f"Longest backbone C–O attachment across the trials "
                   f"{max(c['maximum_C_O_A'] for c in completed):.2f} Å.")
         print("No model selected. Repair the backbone attachments and refine before comparing Rwork.")
+        if order and "screen_complete" in decision:
+            return 0 if decision["screen_complete"] else 2
         return 2 if held or (order and order["status"] != "MEASURED") else 0
     print("No model selected. Add --cuts NEW to write nine unrepaired trials per minimum.")
     if args.out:

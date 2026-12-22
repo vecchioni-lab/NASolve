@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="502" viewBox="0 0 1120 502" role="img" aria-labelledby="title desc">
+<title id="title">Does following the three junctions return to the same duplex?</title>
+<desc id="desc">A complete rank fixes a common frame. In the 899 drawing B, D and F carry 8, 9 and 9 paired positions between junctions. The ordered circuit can return after one or several turns, translate or advance on a screw. The three crossover pairs and the other 113 backbone steps are separate checks. The opposite sugars follow the same returning image. Stepping a single duplex moves both its rails while holding the other two duplexes.</desc>
+<defs>
+  <style>
+    text{font:17px -apple-system,BlinkMacSystemFont,Arial,sans-serif;fill:#1c3541}
+    .eyebrow{font-size:14px;letter-spacing:2px;font-weight:700;fill:#087367}
+    .header{font:700 28px Georgia,serif;fill:#143c44}
+    .key{font-weight:700}.detail{font-size:15px;fill:#53666d}
+    .reached{font-size:19px;font-weight:700;text-anchor:middle;fill:white}
+    .arm{stroke-width:4;stroke-linecap:round;fill:none}
+    .edge{stroke:#506a74;stroke-width:2;fill:none;marker-end:url(#arrow)}
+    .card{fill:#fff;stroke:#c7d9d8}
+  </style>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M0 0 L10 5 0 10 3 5Z" fill="#506a74"/>
+  </marker>
+  <g id="rungs" stroke="currentColor" stroke-width="2">
+    <path d="M0 0v16 M13 0v16 M26 0v16 M39 0v16 M52 0v16 M65 0v16 M78 0v16 M91 0v16"/>
+  </g>
+</defs>
+<rect width="1120" height="502" fill="#f2f7f6" rx="14"/>
+<text x="28" y="36" class="eyebrow">899   /   JUNCTION PATHS</text>
+<text x="28" y="73" class="header">One placement, four possible kinds of return</text>
+<text x="1090" y="37" text-anchor="end" class="detail">Inspection only  ·  Arrows follow images</text>
+<g transform="translate(22 96)">
+  <rect width="333" height="304" rx="11" class="card"/>
+  <text x="19" y="32" class="eyebrow">1   /   READ THE DRAWING</text>
+  <text x="19" y="64" class="key">Keep both rails together</text>
+  <g transform="translate(21 93)">
+    <text y="14" class="key">B</text>
+    <path class="arm" stroke="#087367" d="M39 0h124 M39 16h124"/>
+    <use href="#rungs" x="55" color="#087367"/>
+    <text x="191" y="14">8 pairs</text>
+  </g>
+  <g transform="translate(21 143)">
+    <text y="14" class="key">D</text>
+    <path class="arm" stroke="#4164ae" d="M39 0h137 M39 16h137"/>
+    <use href="#rungs" x="55" color="#4164ae"/>
+    <path d="M159 0v16" stroke="#4164ae" stroke-width="2"/>
+    <text x="191" y="14">9 pairs</text>
+  </g>
+  <g transform="translate(21 193)">
+    <text y="14" class="key">F</text>
+    <path class="arm" stroke="#ad5427" d="M39 0h137 M39 16h137"/>
+    <use href="#rungs" x="55" color="#ad5427"/>
+    <path d="M159 0v16" stroke="#ad5427" stroke-width="2"/>
+    <text x="191" y="14">9 pairs</text>
+  </g>
+  <text x="19" y="255">Count between both junctions.</text>
+  <text x="19" y="279" class="detail">Keep the physical opening fixed.</text>
+</g>
+<g transform="translate(369 96)">
+  <rect width="382" height="304" rx="11" class="card"/>
+  <text x="19" y="32" class="eyebrow">2   /   FOLLOW THE IMAGES</text>
+  <text x="19" y="64" class="key">Carry the full cell translation</text>
+  <g transform="translate(49 136)">
+    <path class="edge" d="M28 0h37"/><path class="edge" d="M122 0h37"/><path class="edge" d="M216 0h37"/>
+    <circle r="23" fill="#087367"/><text y="7" class="reached">B</text>
+    <circle cx="94" r="23" fill="#4164ae"/><text x="94" y="7" class="reached">D</text>
+    <circle cx="188" r="23" fill="#ad5427"/><text x="188" y="7" class="reached">F</text>
+    <circle cx="282" r="23" fill="#65777f"/><text x="282" y="7" class="reached">B′</text>
+  </g>
+  <text x="191" y="199" text-anchor="middle" class="key">One circuit from B to B′</text>
+  <text x="19" y="233">Check the two opposing steps</text>
+  <text x="19" y="256">in a common image at each corner.</text>
+  <text x="19" y="280" class="detail">Step D alone to hold B, F and B′.</text>
+</g>
+<g transform="translate(765 96)">
+  <rect width="333" height="304" rx="11" class="card"/>
+  <text x="19" y="32" class="eyebrow">3   /   CHECK THE RETURN</text>
+  <text x="19" y="67" class="key">Direct return</text>
+  <text x="19" y="90" class="detail">Same image after one circuit.</text>
+  <text x="19" y="128" class="key">Later return</text>
+  <text x="19" y="151" class="detail">Same image after several circuits.</text>
+  <text x="19" y="189" class="key">Translation</text>
+  <text x="19" y="212" class="detail">Same orientation, a different cell.</text>
+  <text x="19" y="250" class="key">Screw</text>
+  <text x="19" y="273" class="detail">Orientation repeats after an advance.</text>
+</g>
+<text x="28" y="443" class="key">Before rebuilding</text>
+<text x="208" y="443">Check P fits and gaps, six predicted sugar spans, the crossings and all 113 other steps.</text>
+<text x="208" y="473" class="detail">Separate one-body searches can share a duplex. Establish a common placement before using this map.</text>
+</svg>

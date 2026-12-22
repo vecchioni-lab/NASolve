@@ -10,6 +10,32 @@ scientist chooses a complete rank for the ordinary PostMR handoff. The
 unchanged-rank refinement receiver verifies that handoff against the original
 diffraction source and measures the written geometry again after Phenix.
 
+The opt-in [junction path inspection](duplex-register.md#does-the-path-close)
+reuses the checked rank, ordered drawing, axial continuations and two-way
+distance tables from the closed trace. `nasolve.premr-junction-paths/1`
+retains all consistent guide states and unwrapped image products. Each
+`operators` array follows `pairs`, taking the second axis into the first.
+The six spans follow `crossing_order` in physical strand numbering.
+`two_faces` counts compatible pairs of junctions in `axes` order by
+middle guide, including multiple images. Rail breaks and centre markers
+use one-based positions along each 5′→3′ guide. In the detailed views,
+`along_guides` counts the other intended backbone steps once, lists changes
+of image or written residue adjacency and reports the longest span per
+target axis. The nick and the returned copy contribute no extra steps.
+The optional `--step-axis` probe adds `step_axes` in drawing order.
+The two neighbouring views change only those drawing axes after resolving
+host assignments and orientation. This includes the return of the first
+guide. Omitting the switch preserves the original three-axis report.
+With `--all-paths`, the report adds `all_paths: true` and each path adds
+`maximum_step_A`, the maximum unshifted O3′–O5′ distance over all intended
+steps, including crossings. The viewer includes every row in every class
+and `view_depth` records the largest class size. The expanded view has a
+256-path limit on the complete report, with no truncation. The default
+compact JSON and HTML omit these additions and replay unchanged.
+These diagnostics do not change the six-crossing order. A fresh calculation
+checks a saved JSON file or both HTML and JSON. No cut or score reader
+consumes this record. Only the exact-return branch can write trials.
+
 Scoring a three-duplex cut series adds three connected records. The
 `nasolve.premr-junction-trace/1` record pins `cut-scores.json` by digest.
 This `nasolve.premr-cut-scores/1` table holds the predicted reaches,
@@ -21,6 +47,31 @@ The viewer uses no selection permissions. Replaying checks the original
 scores, construction records and coordinate bytes inside the supplied folder.
 SHA-256 checks detect local inconsistencies. Neither a new
 checkpoint nor a native refinement is produced.
+
+A limited trace adds an optional `reach_screen` to the trace and score
+table. `reach-first-0.1.0` orders predicted spans before work correlation,
+expands through all labels and ties, and records each requested and
+deferred triple of minimum, rotation and step. Replay checks that order
+and verifies deferred constructions too. `PARTIAL` remains the scientific
+status when correlations are missing. A separate `screen_complete` records
+whether a limited request was fulfilled. No score is imputed.
+The optional `coverage-0.1.0` policy records its proposal rounds and
+equivalent assignments. Every new shortlist distinguishes measured field
+and within-register comparisons, counts repair offers and gives the cost
+of reaching another measured register. Original schedules and stored
+traces remain usable without conversion.
+
+A [Birch source audit](birch-source-audit.md) binds the local index,
+manifest, reviewed ancestry and measured template checks with
+`nasolve.birch-source-audit/2`. The audited bend records its donor's
+lineage for later verification without the collection. A new restricted
+drawing campaign records `nasolve.private-birch-selection/1`, names
+original donors and binds the receipt in `nasolve.premr-campaign/2`
+and, for a manifest, `nasolve.drawing-campaign-workflow/2`. Older
+readers refuse these plans. An enclosing workflow's pause also applies
+to direct placement resume. Unrestricted runs keep version 1.
+The audit affects eligibility for advice or transfer. It cannot certify
+a relationship absent from the curator's records or choose a cut.
 
 The installed [command finder](README.md#find-a-command-offline) and
 checkout renderer share `command_guide`. The wheel copies the checked
@@ -477,6 +528,25 @@ other duplicates refuse. Default requests and old artifact semantics are unchang
 Native fixed-coordinate readback qualifies parameter delivery and term membership,
 not ordinary parent ancestry, coordinate recovery or scientific model acceptance.
 
+## Operator entry points
+
+[Ordinary refinement shortcuts](bench-commands.md) share the existing
+checkpoint and AutoRefine parsers. The end check and proposal read
+an explicit file or checksum-bound checkpoint, with no partner inference.
+`campaign auto` freezes a new full-auto plan and verifies its fingerprint
+before calling the ordinary executor. It never overwrites existing campaign
+state or activates another workspace. The underlying stage receipts and
+the existing inspection and pause rules are unchanged.
+
+The [899 exercise](899-training.md) is separate. `solve 899` binds two
+distributed files, a P 6₅ setting, G1 order, one working-data placement
+and its verified selection. The supervised and automatically shortlisted
+paths share only the placement. Fresh `nasolve.899-training/1` receipts
+bind directory-relative files and prior stages. The work-only geometry and
+reciprocal tests use one native process at a time. The coefficient read
+checks the reported k1 explicitly on this route. Other helix calculations
+retain the original scale check. No stage selects a model for AutoRefine.
+
 ## Runtime precedence
 
 Phenix is resolved in this order:
@@ -795,6 +865,18 @@ sources stop the run. Nonstandard mode does not apply this symmetry rule.
 7. `nasolve refine-doctor RUN` audits a selected refinement and, when safe,
    runs a finite set of sibling diagnostic branches without changing the
    current checkpoint.
+   [Paired backbone motion](paired-motion.md) is a separate opt-in path.
+   AutoRefine and Refine Doctor share the offline helix report. Its
+   bounded whole-model scene uses helix_overview and the packaged
+   helix-overview.js with the saved cell, operators and normalized grids.
+   Display grids stay in HTML and do not enter checkpoint selection.
+   `refinement_paired_motion` observes the saved model, maps and registry.
+   `topostitch_helix` binds directed strands, pairs, translations and
+   working data. `topostitch_helix_motion` computes a positional guide.
+   `refinement_helix_trial` owns three local comparisons and calls
+   `_helix_native` with the existing Phenix compatibility adapter.
+   `refinement_helix_read` verifies written geometry and working amplitudes.
+   The diagnostic never offers its models to the ordinary selector.
 
 The default command still stops after step 1. `nasolve automr ... --execute`
 runs step 2 and applies step 3. A passing run exits 0; TFZ 7.0–7.99 is retained

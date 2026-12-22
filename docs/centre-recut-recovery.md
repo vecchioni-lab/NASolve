@@ -27,6 +27,35 @@ The changed edge defines the two bridged residues and their immediate linear nei
 
 The receiver reads all covalent interresidue proxies from the live model. It requires the declared O3′–P bond, four link angles and three link torsions on every ordered edge. Extra image links or an unexpected covalent connection fail the physical graph check. Every written model is measured again at its serialized coordinates. A successful writer also has to survive a fresh Phenix interpretation from disk. The checks cover phosphate enclosure and oxygen order, the three signed sugar stereocentres, backbone continuity, heavy-atom contacts within the molecule and across the actual lattice, and native covalent bond and angle deviations. The acceptance limits are 2.2 Å for eligible interresidue contacts and 5σ for native bonds and angles. The closure result records both local O–C attachment lengths and the O3′–P distance.
 
+### How NASolve reads base planes
+
+Direct calls to the installed Cartesian plane calculation, including this
+recovery step, can read atom indices and individual gradient vectors by
+position. This avoids repeated traversal through the Python iterator in
+the tested Phenix 2.2.1-6174 build. It requires both recorded CCTBX binary
+digests and the exact native array types. Other installations retain the
+original iteration path and the same Phenix compatibility checks.
+
+Look in `worker.log` for `NASolve plane reads indexed` or
+`NASolve plane reads original`. Direct Python callers see the same line
+on standard error when a nonempty plane set first uses that path.
+The default is `NASOLVE_PLANE_READS=auto`. For a conventional comparison
+prefix the same command with `NASOLVE_PLANE_READS=original` and choose a
+new output directory. A failed scientific check still stops that calculation.
+
+NASolve reads the current restraints on every call. It evaluates both
+plane orders, checks individual energies against the native sum and
+adds gradients in the original order. It reuses no coordinates or forces.
+Previously qualified round-local workers keep their archived source.
+This does not change Phenix settings, iteration limits or model selection.
+
+In two matched replays the installed code reproduced every energy,
+incoming and outgoing gradient buffer, and written coordinate file.
+One three-stage geometry calculation used 1,662 calls. A second model
+used two preflight calls and 194 calls in two refinement cycles. The
+signed working reflections and final residual were unchanged. Time saved
+depends on how much of a job is spent reading these small arrays.
+
 ## Read the return
 
 `recovery.json` uses schema `nasolve.register-recovery/1`. It binds the source coordinates, construction, constructed seed, two force inputs and any written coordinate file by SHA-256. Run directories are immutable. A new attempt requires a new destination.

@@ -1,6 +1,7 @@
 """Construct one unplaced seven-strand DNA molecule from ordered canonical duplexes."""
 from __future__ import annotations
 
+import argparse
 import json
 import math
 from pathlib import Path
@@ -29,7 +30,8 @@ def add_arguments(actions):
     parser.add_argument("--five-prime", choices=("hydroxyl",), help="declare physical terminal chemistry for a raw NAPrep drawing")
     parser.add_argument("--coot", type=Path, help="headless Coot for fresh canonical parts")
     parser.add_argument("--regularize", action="store_true", help="also run an unplaced, geometry-only Phenix minimization")
-    parser.add_argument("--phenix-root", type=Path, help="Phenix installation for --regularize")
+    parser.add_argument("--phenix-root", type=Path, default=argparse.SUPPRESS,
+                        help="Phenix installation for --regularize")
     parser.add_argument("--timeout", type=float, default=300., help="native geometry-minimization timeout in seconds")
     parser.add_argument("--out", type=Path, required=True)
     verify = actions.add_parser("verify-whole", help="reopen the whole-body packet and remeasure its written coordinates")

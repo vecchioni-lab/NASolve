@@ -11,13 +11,29 @@ history together.
 Place the model, refine it and inspect a modified base pair in 3D.
 The R factors improved while a sugar angle moved away from its target.
 
+**Training on 899-9N?** Run `nasolve guide 899`. The
+[guided register and automatic comparison](docs/899-training.md) both go
+from the shipped drawing to fitted models using working observations only.
+The G1 choice and the duplex bend were learned on this crystal. Inspect
+the stereochemistry even at low Rwork.
+
+**Already have an unplaced model?** [Start a full-auto campaign](docs/campaign-full-auto.md#start-from-a-model-in-one-command).
+For a continuing ordinary run use `nasolve refine status` before
+`nasolve refine continue`. See [short commands](docs/bench-commands.md)
+for the active checkpoint, explicit paths and sticky-end checks.
+
 **Working from a drawing?** [Trace two 899 triangles from one drawing](examples/899/README.md).
 Follow the six crossings on 9N and 8N. [Try nine junction placements](docs/duplex-register.md)
-with `nasolve guide --route trace`. Add `--score-work` to the cut command to
+with `nasolve guide --route trace`. [Check for a screw or a return to the same
+copy](docs/duplex-register.md#does-the-path-close) with `--topology explore`
+before choosing any connections. Add `--score-work` to the ordinary cut command to
 compare predicted sugar spans and working reflections. Open `index.html` to
 rotate the cuts and `figure.svg` to edit the three-panel comparison.
 [Replay the ordering](docs/duplex-register.md#which-trial-should-i-repair-first)
-with `nasolve premr shortlist`. Each cut needs repair before refinement.
+with `nasolve premr shortlist`. To limit diffraction calculations, add
+[`--reach-first 3`](docs/duplex-register.md#limit-diffraction-calculations)
+to the scored trace. Compare the proposed models in the viewer. Each
+cut needs repair before refinement.
 
 ## Start with what you have
 
@@ -25,6 +41,7 @@ with `nasolve premr shortlist`. Each cut needs repair before refinement.
 | --- | --- |
 | A dataset and a standard frame or your own PDB | [Run one dataset](#run-automr-through-autorefine) or [pause a campaign after Phaser](docs/campaign-full-auto.md#review-one-dataset). |
 | A NAPrep drawing, ordered strands and flagged amplitudes | [Build search models and inspect placements](docs/drawing-to-coot.md). |
+| A reviewed Birch collection | [Check a donor and withhold whole families](docs/birch-source-audit.md) or [restrict a new drawing campaign](docs/birch-source-audit.md#restrict-a-new-drawing-campaign). |
 | A strand that continues across symmetry | [Fit the registered phosphate with its angles and torsions](docs/cif-doctor.md#fit-a-verified-cut) using `nasolve guide junctions`. If the angles stay strained, [compare two five-cycle fits](docs/cif-doctor.md#regularize-junction-angles). A physical nick stays open. |
 | A placed DNA triangle | [Check strand order, cuts and sticky ends](docs/register-doctor.md). [Try a different assignment](docs/fixed-track-ledger.md#rotate-a-saved-assignment) on the same sugar sites. Confirm the intended contacts in the same crystal image. |
 | A saved refinement | [Compare two models in 3D](#compare-a-refinement-with-its-parent-offline), [inspect in Coot](#inspect-the-prepared-model-in-coot) or [check the written bonds](docs/register-doctor.md#check-what-refinement-actually-bonded). |
@@ -86,6 +103,24 @@ and check `nasolve guide --route full-auto`. Keep the previous environment
 for reproducing older runs. Regenerate saved HTML pages under new
 filenames to use the latest controls. The `topology-fit` extra supplies
 Gemmi and SciPy for comparing and reviewing repeats.
+
+Use `command -v nasolve`, `nasolve guide 899` and `nasolve check --offline`
+to identify the active installation. With several Phenix builds, try
+`nasolve --phenix-root /path/to/phenix-installation check --offline`.
+Choose the installation directory, not its `bin` directory. A path passed
+before `premr run` or `premr whole --regularize` is now honored. An override
+on the action itself takes precedence. Discovery can remember an initial
+automatic choice. One-run overrides and existing settings are left alone.
+An unwritable first cache produces a warning. A bad path, an unreadable
+configuration or a failed explicit configuration still requires attention.
+
+A reported version confirms discovery. Individual stages can require a
+narrower set of builds. The 899 exercise was checked with Phenix 2.2.1-6174.
+For the direct plane calculation the verified binary pair uses faster
+indexed reads automatically. Check the native log for `NASolve plane reads`.
+Other binaries follow the original path. For a direct comparison set
+`NASOLVE_PLANE_READS=original` on that invocation only. No scientific
+failure is retried with different restraints or a reduced dataset.
 
 The checkout launcher runs `nasolve`. To use the separate commands in
 the guides, including `nasolve-register-preview` and `nasolve-nick-register`,
@@ -279,7 +314,12 @@ small test set gives `Rwork >= Rfree`—run the bounded triage layer:
 ./nasolve refine-doctor "$RUN"
 ```
 
-Refine Doctor never regenerates Free-R flags. Its engine preserves the current
+For a red and green spiral along a DNA backbone, start with
+`nasolve refine-doctor RUN --helix-check NEW_VIEW`. Rotate the
+[whole model, local contours and phosphate trace](docs/paired-motion.md), then check
+both rails before deciding whether to request a same-register trial.
+
+The ordinary Refine Doctor triage never regenerates Free-R flags. Its engine preserves the current
 checkpoint; the interactive CLI changes it only when you explicitly select one.
 It requires an available, valid Free-R audit, tries eligible sibling branches
 in declared order, and stops at the first numerical pass or a technical error.

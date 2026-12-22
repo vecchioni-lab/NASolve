@@ -26,7 +26,7 @@ def _checked_text(root, name, digest):
     return raw.decode("utf-8")
 
 
-def read_donor(collection, name):
+def read_donor(collection, name, *, policy=None):
     """Read just the chosen template. Do not resolve a recipient deposit."""
     from .pre_mr_templates import find_templates
     from .private_mr_donors import template_design
@@ -37,6 +37,10 @@ def read_donor(collection, name):
     if len(matches) != 1 or "arm_comparison" not in matches[0]:
         raise ValueError("Choose one registered Birch template with a measured arm.")
     row, = matches
+    # Decide before opening a held donor. Recheck the registered card at consumption.
+    selection = policy.receipt(row) if policy is not None else None
+    if selection:
+        policy.check_files(root, row)
     card, design = template_design(root, row)
     measurement = design.get("arm_profile", {}).get("measurement", {})
     if not measurement.get("molecular_images") or not measurement.get("observed_matches_drawing"):
@@ -45,8 +49,11 @@ def read_donor(collection, name):
     directory = path_in(root, ref["relative_path"]).parent
     # The numerical source is the registered C1′ trace. Preserve the exact records
     # needed to reproduce that choice after relocation, without copying a library.
-    return {"card_sha256": ref["sha256"], "card": _checked_text(root, ref["relative_path"], ref["sha256"]),
-            **{key: _checked_text(directory, path, card["files"][path]) for key, path in _files(card).items()}}
+    evidence = {"card_sha256": ref["sha256"], "card": _checked_text(root, ref["relative_path"], ref["sha256"]),
+                **{key: _checked_text(directory, path, card["files"][path]) for key, path in _files(card).items()}}
+    if selection:
+        evidence["source_check"] = selection
+    return evidence
 
 
 def _reopen(snapshot):
@@ -178,7 +185,10 @@ def _fit(rows, slots, lookup):
 def transfer(sites, pairs, source, recipe):
     """Reconstruct the matched motion from its archived measured trace and the checked recipient."""
     try:
-        if set(recipe) != {"evidence", "source_arm", "source_start", "target_span", "max_shift_A"}:
+        if "source_check" in recipe:
+            from .birch_sources import verify_receipt
+            verify_receipt(recipe["source_check"], recipe["evidence"])
+        if set(recipe) - {"source_check"} != {"evidence", "source_arm", "source_start", "target_span", "max_shift_A"}:
             raise ValueError("Expected a complete measured-arm recipe.")
         limit = recipe["max_shift_A"]
         if type(limit) not in (int, float) or not math.isfinite(limit) or limit <= 0:
@@ -187,7 +197,9 @@ def transfer(sites, pairs, source, recipe):
 
         def proposal(slots, model_pairs, lookup, origins):
             rotations, mids, windows = _fit(rows, slots, lookup)
-            return {"method": "paired_C1_windows", "donor": card["name"], "entry": card["deposit"]["entry"],
+            audit = ({"source_audit_sha256": recipe["source_check"]["audit_sha256"]}
+                     if "source_check" in recipe else {})
+            return {**audit, "method": "paired_C1_windows", "donor": card["name"], "entry": card["deposit"]["entry"],
                     "anchor_slot": rows[len(rows)//2]["slot"], "pairs": rows, "windows": windows,
                     "recipe": recipe}, rotations, mids
 
@@ -196,12 +208,15 @@ def transfer(sites, pairs, source, recipe):
         raise ValueError("Incomplete measured-arm source, interval or physical register.") from exc
 
 
-def borrow_bend(parts, body, out, collection, name, arm, first, span, max_shift):
+def borrow_bend(parts, body, out, collection, name, arm, first, span, max_shift, *, policy=None):
     from .pre_mr_physical_arm import build_physical_bend
 
     try:
-        evidence = read_donor(collection, name)
+        evidence = (read_donor(collection, name) if policy is None else
+                    read_donor(collection, name, policy=policy))
     except (KeyError, IndexError, TypeError, AttributeError, OverflowError) as exc:
         raise ValueError("Invalid registered Birch donor evidence.") from exc
     recipe = dict(evidence=evidence, source_arm=arm, source_start=first, target_span=list(span), max_shift_A=max_shift)
+    if policy is not None:
+        recipe["source_check"] = evidence.pop("source_check")
     return build_physical_bend(parts, body, out, borrow=recipe)
